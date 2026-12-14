@@ -21,11 +21,11 @@ const panicSite12 = Location.at("tooling/fixtures/src/program_iterators.rs", 183
 const panicSite13 = Location.at("tooling/fixtures/src/program_iterators.rs", 184, 22);
 const panicSite14 = Location.at("tooling/fixtures/src/program_iterators.rs", 198, 44);
 const panicSite15 = Location.at("tooling/fixtures/src/program_iterators.rs", 204, 25);
-type Fib = {
+export type Fib = {
 	current: bigint;
 	next: bigint;
 };
-const Fib = { make: function(): Fib {
+export const Fib = { make: function(): Fib {
 	return {
 		current: 0n,
 		next: 1n
@@ -51,7 +51,7 @@ export function next(self: Fib): OptionType<bigint> {
 	self.next = value2;
 	return some(value);
 }
-type Reading = {
+export type Reading = {
 	station: string;
 	values: number[];
 };
@@ -64,7 +64,7 @@ export function clone2(self: Reading): Reading {
 		values: Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0)).clone(self.values)
 	} satisfies Reading;
 }
-function groupedTotals(readings: Reading[] | SliceMut<Reading>): [string, [number, number | bigint]][] {
+export function groupedTotals(readings: Reading[] | SliceMut<Reading>): [string, [number, number | bigint]][] {
 	const groups2: HashMapType<string, [number, number | bigint], RandomStateType> = Iter.fold(Vec.iter(readings), HashMap.new(Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
@@ -135,7 +135,7 @@ function groupedTotals(readings: Reading[] | SliceMut<Reading>): [string, [numbe
 	});
 	return sorted;
 }
-function parseAll(fields: string[] | SliceMut<string>): ResultType<number[], ParseIntErrorType> {
+export function parseAll(fields: string[] | SliceMut<string>): ResultType<number[], ParseIntErrorType> {
 	return Iter.collectResultVec(Iter.map(Vec.iter(fields), (field: string): ResultType<number, ParseIntErrorType> => {
 		return I32.fromStr(field);
 	}), void 0, {
@@ -149,7 +149,7 @@ function parseAll(fields: string[] | SliceMut<string>): ResultType<number[], Par
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function tokenize(expression: string): RustStringType[] {
+export function tokenize(expression: string): RustStringType[] {
 	let characters: Peekable<string> = Iter.peekable(Str.chars(expression));
 	let tokens: RustStringType[] = Vec.made(Vec.new(), {
 		size: 24,
@@ -177,7 +177,7 @@ function tokenize(expression: string): RustStringType[] {
 			if (Char.isAsciiDigit(ch)) {
 				let number_: RustStringType = RustString.fromChar(ch);
 				loop2: while (true) {
-					if (Option.isSomeAnd(Iter.peek(characters), pointed$[crate]_262604)) {
+					if (Option.isSomeAnd(Iter.peek(characters), pointed$[crate]_288002)) {
 						const string_: Ref<RustStringType> = ref(() => {
 							return number_;
 						}, (value: RustStringType) => {
@@ -198,7 +198,7 @@ function tokenize(expression: string): RustStringType[] {
 	}
 	return tokens;
 }
-function rollingAverages(values: number[] | SliceMut<number>, windowSize: number | bigint): number[] {
+export function rollingAverages(values: number[] | SliceMut<number>, windowSize: number | bigint): number[] {
 	return Iter.collectVec(Iter.map(Vec.windows(values, IntegerCrossing.narrowHybrid(windowSize), panicSite3), (window: number[] | SliceMut<number>): number => {
 		return Iter.sum(Vec.iter(window), I32) / Number(IntegerCrossing.wideHybrid(Vec.len(window)));
 	}), void 0, {
@@ -212,7 +212,7 @@ function rollingAverages(values: number[] | SliceMut<number>, windowSize: number
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function countInitials<Parameter1>(names: Parameter1, dictionary1: {
+export function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 	readonly next: (iterator: Parameter1, caller0?: LocationType) => OptionType<string>;
 	readonly sizeHint?: ((iterator: Parameter1, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: Parameter1, caller0?: LocationType) => number | bigint) | undefined;
@@ -236,92 +236,32 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 }, drop0?: (value: Parameter1) => void): [string, number | bigint][] {
 	let live = true;
 	{
-		let unwound4 = false;
+		let unwound2 = false;
 		try {
 			const impl = dictionary1;
 			let provided!: FilterMapIter<string, string>;
 			const own = Reflect.get(impl, "filterMap");
 			if (own !== void 0) {
 				live = false;
-				const held2: Parameter1 = names;
-				let s2!: {
-					"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): OptionType<string>;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (name2: string): OptionType<string> => {
-							return Iter.next(Str.chars(name2));
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held2, s2, panicSite4);
+				provided = own(names, (name2: string): OptionType<string> => {
+					return Iter.next(Str.chars(name2));
+				}, panicSite4);
 			} else {
 				live = false;
-				const held: Parameter1 = names;
-				let s!: {
-					"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): OptionType<string>;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (name: string): OptionType<string> => {
-							return Iter.next(Str.chars(name));
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.filterMap(Iter.fromRecordHybrid(held, dictionary1, drop0), s);
+				provided = Iter.filterMap(Iter.fromRecordHybrid(names, dictionary1, drop0), (name: string): OptionType<string> => {
+					return Iter.next(Str.chars(name));
+				});
 			}
-			const held3: FilterMapIter<string, string> = provided;
-			let s3!: HashMapType<string, number | bigint, RandomStateType>;
-			let s4!: {
+			const held: FilterMapIter<string, string> = provided;
+			let s!: HashMapType<string, number | bigint, RandomStateType>;
+			let s2!: {
 				"call"(arg0: HashMapType<string, number | bigint, RandomStateType>, arg1: string, caller0?: LocationType, traitCaller?: LocationType): HashMapType<string, number | bigint, RandomStateType>;
 			}["call"];
-			let live4 = true;
+			let live2 = true;
 			{
-				let unwound3 = false;
+				let unwound = false;
 				try {
-					s3 = HashMap.new(Char.Hash, {
+					s = HashMap.new(Char.Hash, {
 						...Char.PartialEq,
 						isEq: true
 					}, {
@@ -340,29 +280,29 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE) satisfies HashMapType<string, number | bigint, RandomStateType>;
-					s4 = (counts: HashMapType<string, number | bigint, RandomStateType>, initial: string): HashMapType<string, number | bigint, RandomStateType> => {
+					s2 = (counts: HashMapType<string, number | bigint, RandomStateType>, initial: string): HashMapType<string, number | bigint, RandomStateType> => {
 						const place: Ref<number | bigint> = HashMap.orDefault(HashMap.entry(counts, initial), Usize.Default);
 						place.v = Usize.add(place.v, 1, panicSite5);
 						return counts;
 					};
-					live4 = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live4) {
-							Iter.drop(held3);
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							Iter.drop(held);
 						}
 					});
-					throw thrown3;
+					throw thrown;
 				} finally {
-					if (!unwound3) {
-						if (live4) {
-							Iter.drop(held3);
+					if (!unwound) {
+						if (live2) {
+							Iter.drop(held);
 						}
 					}
 				}
 			}
-			const counts2: HashMapType<string, number | bigint, RandomStateType> = Iter.fold(held3, s3, s4);
+			const counts2: HashMapType<string, number | bigint, RandomStateType> = Iter.fold(held, s, s2);
 			let sorted: [string, number | bigint][] = Iter.collectVec(HashMap.intoIter(counts2), void 0, {
 				size: 16,
 				align: 8,
@@ -401,18 +341,18 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			return sorted;
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(names);
 					}
 				}
 			});
-			throw thrown4;
+			throw thrown2;
 		} finally {
-			if (!unwound4) {
+			if (!unwound2) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(names);
@@ -422,7 +362,7 @@ function countInitials<Parameter1>(names: Parameter1, dictionary1: {
 		}
 	}
 }
-function adjacentPairs<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function adjacentPairs<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -1148,9 +1088,9 @@ export const impl4 = { fmt: (arg0: Reading, arg1: FormatterType): ResultType<und
 export const impl5 = { clone: (arg0: Reading, _at?: LocationType): Reading => {
 	return clone2(arg0);
 } };
-const pointed$[crate]_262604: {
+const pointed$[crate]_288002: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isAsciiDigit(argument0_);
 };
-Island.registerValue("[crate]:262604", pointed$[crate]_262604);
+Island.registerValue("[crate]:288002", pointed$[crate]_288002);

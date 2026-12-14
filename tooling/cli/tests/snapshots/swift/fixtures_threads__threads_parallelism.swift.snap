@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -10,11 +10,11 @@ extension crate {
                 var temporary: Swift.Optional<RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.IoError>> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value: RydshiftMirror.Arguments
-                    let operand: Swift.Optional<RydshiftMirror.RustResult<Swift.UInt, RydshiftMirror.IoError>> = .`some`(RydshiftMirror.Threads.availableParallelism())
+                    let operand: RydshiftMirror.RustResult<Swift.UInt, RydshiftMirror.IoError> = RydshiftMirror.Threads.availableParallelism()
                     let called_closure_0: (Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.Bool = { (count: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.Bool in
                         return count > (0 as Swift.UInt)
                     }
-                    temporary = .`some`(try operand!.map(called_closure_0))
+                    temporary = .`some`(try operand.map(called_closure_0))
                     let args: RydshiftMirror.Tuple1<RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.IoError>> = RydshiftMirror.Tuple1(temporary!)
                     let value_1: RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.IoError> = args._0
                     let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

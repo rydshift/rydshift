@@ -34,10 +34,10 @@ const panicSite26 = Location.at("tooling/fixtures/src/temporary_scopes.rs", 144,
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
-const Noisy = { value: function(self: Noisy): number {
+export const Noisy = { value: function(self: Noisy): number {
 	return I32.cast(IntegerCrossing.wideHybrid(Str.len(self[0])), "usize");
 } };
 export function drop(self: Noisy): undefined {
@@ -58,7 +58,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function conditionThenMutate(items: RefCellType<number[]>): undefined {
+export function conditionThenMutate(items: RefCellType<number[]>): undefined {
 	let v!: boolean;
 	let tmp!: BorrowRefType<number[]> | undefined;
 	{
@@ -225,7 +225,7 @@ function conditionThenMutate(items: RefCellType<number[]>): undefined {
 	}
 	return;
 }
-function earlyReturn(cache: RefCellType<HashMapType<RustStringType, number, RandomStateType>>, key: string): OptionType<number> {
+export function earlyReturn(cache: RefCellType<HashMapType<RustStringType, number, RandomStateType>>, key: string): OptionType<number> {
 	let v!: number;
 	let tmp!: BorrowRefType<HashMapType<RustStringType, number, RandomStateType>> | undefined;
 	{
@@ -302,7 +302,7 @@ function earlyReturn(cache: RefCellType<HashMapType<RustStringType, number, Rand
 	}
 	return some(found);
 }
-function returnInsideStatement(items: RefCellType<number[]>, wanted: number): boolean {
+export function returnInsideStatement(items: RefCellType<number[]>, wanted: number): boolean {
 	loop: for (const item of Range.new<number | bigint>(0, 3)) {
 		const index: number | bigint = item;
 		let v!: boolean;
@@ -364,7 +364,7 @@ function returnInsideStatement(items: RefCellType<number[]>, wanted: number): bo
 	}
 	return false;
 }
-function closureTail(items: RefCellType<number[]>): undefined {
+export function closureTail(items: RefCellType<number[]>): undefined {
 	const items2: RefCellType<number[]> = items;
 	const push: {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
@@ -477,7 +477,7 @@ function closureTail(items: RefCellType<number[]>): undefined {
 	}
 	return;
 }
-function matchArms(items: RefCellType<number[]>, pick2: number): number {
+export function matchArms(items: RefCellType<number[]>, pick2: number): number {
 	let matched: boolean = false;
 	if (!matched && pick2 === 0) {
 		matched = true;
@@ -560,7 +560,7 @@ function matchArms(items: RefCellType<number[]>, pick2: number): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function dropOrder(): number {
+export function dropOrder(): number {
 	const kept: Noisy = { 0: "kept" } satisfies Noisy;
 	{
 		let unwound5 = false;
@@ -681,7 +681,7 @@ function dropOrder(): number {
 		}
 	}
 }
-function breakWithTemporary(items: RefCellType<number[]>): number | bigint {
+export function breakWithTemporary(items: RefCellType<number[]>): number | bigint {
 	let rounds: number | bigint = 0;
 	loop: while (true) {
 		rounds = Usize.add(rounds, 1, panicSite20);
@@ -738,7 +738,7 @@ function breakWithTemporary(items: RefCellType<number[]>): number | bigint {
 	}
 	return rounds;
 }
-function make(name: string): Noisy {
+export function make(name: string): Noisy {
 	let v!: Arguments;
 	const args: [string] = [name] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -756,7 +756,7 @@ function make(name: string): Noisy {
 	print(v);
 	return { 0: name } satisfies Noisy;
 }
-function pick(flag: boolean): string {
+export function pick(flag: boolean): string {
 	let tmp!: Noisy | undefined;
 	{
 		let unwound = false;
@@ -794,7 +794,7 @@ function pick(flag: boolean): string {
 		}
 	}
 }
-function readInPlace(): undefined {
+export function readInPlace(): undefined {
 	let v!: string;
 	let tmp!: Noisy | undefined;
 	{

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Fmt, Dyn, Closure, print, Island, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Range, deref, Discriminant, RangeTo, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Fmt, Dyn, Closure, print, Island, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Range, ref, deref, lent, Discriminant, RangeTo, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
 import type { DynType, OptionType, Arguments, Argument, IterType, ErasedIteratorRecord, Ref, SliceMut, SortLayout, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 import { offset, sliced } from "../crossed_iterators.ts";
 const panicSite0 = Location.at("tooling/testground/src/crossed_iterators/nested.rs", 14, 10);
@@ -536,7 +536,11 @@ export function keptTwice<
 	{
 		let unwound3 = false;
 		try {
-			const doubled: number = Option.mapOr(dictionary3.kept(items), -1, (function_: F): number => {
+			const doubled: number = Option.mapOr(dictionary3.kept(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			}))), -1, (function_: F): number => {
 				{
 					let unwound2 = false;
 					try {
@@ -878,7 +882,11 @@ export function appliedTo<
 								{
 									let unwound = false;
 									try {
-										const t: OptionType<F> = Iter.next(Iter.fromRecordHybrid(items3, dictionary2));
+										const t: OptionType<F> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+											return items3;
+										}, (value: I) => {
+											items3 = value;
+										})), dictionary2));
 										tmp = t;
 									} catch (thrown) {
 										unwound = true;
@@ -1019,7 +1027,7 @@ export function appliedTo<
 							{
 								let unwound6 = false;
 								try {
-									s = (Island.instanceValue("[crate]:79932:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+									s = (Island.instanceValue("[crate]:82944:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 										return (argument0: I): number | bigint => {
 											return countedItems(argument0, dictionary2, drop0);
 										};
@@ -1145,7 +1153,11 @@ export function slicedPlaces<
 	{
 		let unwound = false;
 		try {
-			const first: number = Option.mapOr(Iter.next(Iter.fromRecordHybrid(items, dictionary2)), 0, (function_: F | Ref<F>): number => {
+			const first: number = Option.mapOr(Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary2)), 0, (function_: F | Ref<F>): number => {
 				return deref(function_)(panicSite16, Location.stdAt(stdSite0));
 			});
 			const rest: number = Iter.sum(Iter.map(Vec.iter(dictionary3.asRef(items)), (function_2: F): number => {
@@ -1829,7 +1841,7 @@ export function impl3<F extends {
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
 }, dictionary3: AppliedRecord<I>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: I) => void, drop1?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:79932:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+	return [(Island.instanceValue("[crate]:82944:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: I): number | bigint => {
 			return countedItems(argument0, dictionary2, drop0);
 		};
@@ -1893,7 +1905,7 @@ export function impl3<F extends {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:2610", function<
+Island.registerMaker("values:[crate]:2649", function<
 	I,
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -1920,7 +1932,7 @@ Island.registerMaker("values:[crate]:2610", function<
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
 }, dictionary3: AppliedRecord<I>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: I) => void, drop1?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:79932:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+	return [(Island.instanceValue("[crate]:82944:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
 		return (argument0: I): number | bigint => {
 			return countedItems(argument0, dictionary2, drop0);
 		};

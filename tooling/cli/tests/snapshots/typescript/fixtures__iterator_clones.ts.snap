@@ -32,12 +32,7 @@ function dropGlue0(value: Countdown): void {
 function dropGlue1(value: Loud): void {
 	drop(value);
 }
-function dropGlue2(value: OptionType<Loud>): void {
-	if (value !== null) {
-		dropGlue1(value);
-	}
-}
-type Point = {
+export type Point = {
 	x: number;
 };
 export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -50,7 +45,7 @@ export function clone(self: Point): Point {
 export function eq(self: Point, other: Point): boolean {
 	return self.x === other.x;
 }
-type Loud = {
+export type Loud = {
 	0: number;
 };
 export function fmt2(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -92,7 +87,7 @@ export function drop(self: Loud): undefined {
 	print(v);
 	return;
 }
-type Countdown = {
+export type Countdown = {
 	left: number;
 	name: string;
 };
@@ -143,7 +138,7 @@ export function drop_2(self: Countdown): undefined {
 	print(v);
 	return;
 }
-function halves<I>(iterator: I, dictionary1: {
+export function halves<I>(iterator: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -211,7 +206,7 @@ function halves<I>(iterator: I, dictionary1: {
 							};
 							readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 							readonly Item_drop?: ((value: number) => void) | undefined;
-						}, dropTaken?: (value: Taken) => void): number[] => {
+						}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 							return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
 								size: 4,
 								align: 4,
@@ -270,7 +265,7 @@ function halves<I>(iterator: I, dictionary1: {
 							};
 							readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 							readonly Item_drop?: ((value: number) => void) | undefined;
-						}, dropTaken?: (value: Taken) => void): number[] => {
+						}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 							return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
 								size: 4,
 								align: 4,
@@ -337,7 +332,7 @@ function halves<I>(iterator: I, dictionary1: {
 		}
 	}
 }
-function cycles(): undefined {
+export function cycles(): undefined {
 	const values: number[] = [
 		1,
 		2,
@@ -483,32 +478,7 @@ function cycles(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const s4: unknown = Vec.new() satisfies unknown;
-	const held2: Loud = { 0: 1 } satisfies Loud;
-	let s3!: Loud;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			s3 = { 0: 2 } satisfies Loud;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue1(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue1(held2);
-				}
-			}
-		}
-	}
-	const held3: CycleIter<Loud> = Iter.cycle(Vec.intoIter<Loud>(Vec.made([held2, s3] satisfies Loud[], {
+	const held2: CycleIter<Loud> = Iter.cycle(Vec.intoIter<Loud>(Vec.made([{ 0: 1 } satisfies Loud, { 0: 2 } satisfies Loud] satisfies Loud[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -518,73 +488,47 @@ function cycles(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), dropGlue1), Iter.cloneVecArray<Loud>(impl7));
-	let s5!: number;
-	let live3 = true;
+	let s3!: number;
+	let live2 = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
-			s5 = IntegerCrossing.narrowHybrid(3);
-			live3 = false;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
-				if (live3) {
-					Iter.drop(held3);
+			s3 = IntegerCrossing.narrowHybrid(3);
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					Iter.drop(held2);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
-				if (live3) {
-					Iter.drop(held3);
+			if (!unwound2) {
+				if (live2) {
+					Iter.drop(held2);
 				}
 			}
 		}
 	}
-	const held4: TakeIter<Loud> = Iter.take(held3, s5);
-	let s6!: {
-		"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"];
-	let live4 = true;
-	{
-		let unwound5 = false;
-		try {
-			s6 = (loud: Loud): number => {
-				{
-					let unwound4 = false;
-					try {
-						return loud[0];
-					} catch (thrown4) {
-						unwound4 = true;
-						unwinding(thrown4, () => {
-							dropGlue1(loud);
-						});
-						throw thrown4;
-					} finally {
-						if (!unwound4) {
-							dropGlue1(loud);
-						}
-					}
-				}
-			};
-			live4 = false;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
-				if (live4) {
-					Iter.drop(held4);
-				}
-			});
-			throw thrown5;
-		} finally {
-			if (!unwound5) {
-				if (live4) {
-					Iter.drop(held4);
+	const loud2: number[] = Iter.collectVec(Iter.map(Iter.take(held2, s3), (loud: Loud): number => {
+		{
+			let unwound3 = false;
+			try {
+				return loud[0];
+			} catch (thrown3) {
+				unwound3 = true;
+				unwinding(thrown3, () => {
+					dropGlue1(loud);
+				});
+				throw thrown3;
+			} finally {
+				if (!unwound3) {
+					dropGlue1(loud);
 				}
 			}
 		}
-	}
-	const loud2: number[] = Iter.collectVec(Iter.map(held4, s6), void 0, {
+	}), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -627,7 +571,7 @@ function cycles(): undefined {
 	print(v6);
 	return;
 }
-function clones(): undefined {
+export function clones(): undefined {
 	const values: number[] = [
 		1,
 		2,
@@ -1190,7 +1134,7 @@ function clones(): undefined {
 	print(v14);
 	return;
 }
-function sources(): undefined {
+export function sources(): undefined {
 	const text: string = "héllo wörld";
 	let characters: TextIter<string> = Str.chars(text);
 	Iter.next(characters);
@@ -1577,7 +1521,7 @@ function sources(): undefined {
 		}
 	}
 }
-function copiesAndFuses(): undefined {
+export function copiesAndFuses(): undefined {
 	const points: Point[] = Vec.made([{ x: 1 } satisfies Point, { x: 2 } satisfies Point] satisfies Point[], {
 		size: 4,
 		align: 4,
@@ -1639,7 +1583,7 @@ function copiesAndFuses(): undefined {
 	} }, dropGlue0));
 	let live = true;
 	{
-		let unwound7 = false;
+		let unwound5 = false;
 		try {
 			let v2!: Arguments;
 			const args3: [OptionType<number>] = [Iter.next(fused)] satisfies [OptionType<number>];
@@ -1733,7 +1677,7 @@ function copiesAndFuses(): undefined {
 			} }, dropGlue0), s);
 			let live3 = true;
 			{
-				let unwound6 = false;
+				let unwound4 = false;
 				try {
 					let v5!: Arguments;
 					const args9: [OptionType<number>] = [Iter.next(chained)] satisfies [OptionType<number>];
@@ -1857,84 +1801,32 @@ function copiesAndFuses(): undefined {
 						debugHex: null
 					}]);
 					print(v9);
-					const held2: OptionType<Loud> = some({ 0: 1 } satisfies Loud);
-					let s2!: {
-						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): OptionType<Loud>;
-					}["call"];
+					let pending: SuccessorsIter<Loud> = Iter.successors(some({ 0: 1 } satisfies Loud), (loud: Loud): OptionType<Loud> => {
+						return some({ 0: U32.add(loud[0], 1, panicSite18) } satisfies Loud);
+					}, dropGlue1);
 					let live4 = true;
 					{
-						let unwound2 = false;
-						try {
-							s2 = (loud: Loud): OptionType<Loud> => {
-								return some({ 0: U32.add(loud[0], 1, panicSite18) } satisfies Loud);
-							};
-							live4 = false;
-						} catch (thrown2) {
-							unwound2 = true;
-							unwinding(thrown2, () => {
-								if (live4) {
-									dropGlue2(held2);
-								}
-							});
-							throw thrown2;
-						} finally {
-							if (!unwound2) {
-								if (live4) {
-									dropGlue2(held2);
-								}
-							}
-						}
-					}
-					let pending: SuccessorsIter<Loud> = Iter.successors(held2, s2, dropGlue1);
-					let live5 = true;
-					{
-						let unwound5 = false;
+						let unwound3 = false;
 						try {
 							let v10!: Arguments;
-							const held3: OptionType<Loud> = Iter.next(pending);
-							let s3!: {
-								"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): number;
-							}["call"];
-							let live6 = true;
-							{
-								let unwound4 = false;
-								try {
-									s3 = (loud2: Loud): number => {
-										{
-											let unwound3 = false;
-											try {
-												return loud2[0];
-											} catch (thrown3) {
-												unwound3 = true;
-												unwinding(thrown3, () => {
-													dropGlue1(loud2);
-												});
-												throw thrown3;
-											} finally {
-												if (!unwound3) {
-													dropGlue1(loud2);
-												}
-											}
-										}
-									};
-									live6 = false;
-								} catch (thrown4) {
-									unwound4 = true;
-									unwinding(thrown4, () => {
-										if (live6) {
-											dropGlue2(held3);
-										}
-									});
-									throw thrown4;
-								} finally {
-									if (!unwound4) {
-										if (live6) {
-											dropGlue2(held3);
+							const args19: [OptionType<number>] = [Option.map(Iter.next(pending), (loud2: Loud): number => {
+								{
+									let unwound2 = false;
+									try {
+										return loud2[0];
+									} catch (thrown2) {
+										unwound2 = true;
+										unwinding(thrown2, () => {
+											dropGlue1(loud2);
+										});
+										throw thrown2;
+									} finally {
+										if (!unwound2) {
+											dropGlue1(loud2);
 										}
 									}
 								}
-							}
-							const args19: [OptionType<number>] = [Option.map(held3, s3)] satisfies [OptionType<number>];
+							})] satisfies [OptionType<number>];
 							const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 							v10 = Fmt.compose(["", "\n"], args20, [{
 								arg: 0,
@@ -1948,51 +1840,51 @@ function copiesAndFuses(): undefined {
 								debugHex: null
 							}]);
 							print(v10);
-							live5 = false;
+							live4 = false;
 							Iter.drop(pending);
 							return;
-						} catch (thrown5) {
-							unwound5 = true;
-							unwinding(thrown5, () => {
-								if (live5) {
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live4) {
 									Iter.drop(pending);
 								}
 							});
-							throw thrown5;
+							throw thrown3;
 						} finally {
-							if (!unwound5) {
-								if (live5) {
+							if (!unwound3) {
+								if (live4) {
 									Iter.drop(pending);
 								}
 							}
 						}
 					}
-				} catch (thrown6) {
-					unwound6 = true;
-					unwinding(thrown6, () => {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
 						if (live3) {
 							Iter.drop(chained);
 						}
 					});
-					throw thrown6;
+					throw thrown4;
 				} finally {
-					if (!unwound6) {
+					if (!unwound4) {
 						if (live3) {
 							Iter.drop(chained);
 						}
 					}
 				}
 			}
-		} catch (thrown7) {
-			unwound7 = true;
-			unwinding(thrown7, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				if (live) {
 					Iter.drop(fused);
 				}
 			});
-			throw thrown7;
+			throw thrown5;
 		} finally {
-			if (!unwound7) {
+			if (!unwound5) {
 				if (live) {
 					Iter.drop(fused);
 				}
@@ -2000,7 +1892,7 @@ function copiesAndFuses(): undefined {
 		}
 	}
 }
-function remainingSources(): undefined {
+export function remainingSources(): undefined {
 	let ownedResult: ArrayIter<number> = Result.intoIter<number, undefined>(ok(3));
 	Iter.next(ownedResult);
 	let v!: Arguments;
@@ -2082,7 +1974,7 @@ function remainingSources(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$[crate]_175141, "predicate"), (crossed) => {
+	let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$[crate]_187808, "predicate"), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
@@ -2432,9 +2324,9 @@ export const impl9 = { clone: (arg0: Countdown, _at?: LocationType): Countdown =
 export const impl10 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return next(deref(arg0));
 } };
-const pointed$[crate]_175141: {
+const pointed$[crate]_187808: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isNumeric(argument0_);
 };
-Island.registerValue("[crate]:175141", pointed$[crate]_175141);
+Island.registerValue("[crate]:187808", pointed$[crate]_187808);

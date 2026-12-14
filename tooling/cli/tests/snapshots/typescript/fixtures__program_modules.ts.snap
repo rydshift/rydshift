@@ -4,7 +4,8 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U32, Bool, Str, RustString, Fmt, print, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, RustStringType, LocationType } from "@rydshift/mirror";
-import { impl0 } from "./program_modules/implementation.ts";
+import { TIMES } from "./program_modules/__rydshift_impl0_7tripled_6factor.ts";
+import { impl0 as impl0_2 } from "./program_modules/implementation.ts";
 import { DEFAULT_RATE, APPLICATION, Reading, impl4, ZERO, capped } from "./program_modules/model.ts";
 import { valid } from "./program_modules/model/validation.ts";
 import { report } from "./program_modules/nested/first/second.ts";
@@ -14,10 +15,17 @@ import { impl1 } from "./program_modules/utilities/math/detail.ts";
 import { headline, scaledLabel } from "./program_modules/utilities/text.ts";
 import type { Level, SummaryRecord } from "./program_modules/model.ts";
 import type { Label } from "./program_modules/utilities/math/detail.ts";
-const panicSite0 = Location.at("tooling/fixtures/src/program_modules.rs", 173, 61);
-function kindOf<T>(dictionary1: SummaryRecord<T>, drop0?: (value: T) => void): string {
+const panicSite0 = Location.at("tooling/fixtures/src/program_modules.rs", 149, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/program_modules.rs", 185, 61);
+export function kindOf<T>(dictionary1: SummaryRecord<T>, drop0?: (value: T) => void): string {
 	return dictionary1.KIND();
 }
+export type Gauge = {
+	0: number;
+};
+export const Gauge = { tripled: function(self: Gauge): number {
+	return U32.mul(self[0], TIMES(), panicSite0);
+} };
 export function main(): undefined {
 	const readings: Reading[] = [
 		Reading.make("cold", -4, ("Low" satisfies Level) as Level),
@@ -76,10 +84,11 @@ export function main(): undefined {
 		}
 	]);
 	print(v);
-	loop: for (const item of readings) {
-		const reading: Reading = item;
+	const len = readings.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const reading: Reading = readings[i] as Reading;
 		let v2!: Arguments;
-		const args3: [RustStringType, boolean] = [headline<Reading>(reading, impl0), valid(reading)] satisfies [RustStringType, boolean];
+		const args3: [RustStringType, boolean] = [headline<Reading>(reading, impl0_2), valid(reading)] satisfies [RustStringType, boolean];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",
@@ -138,7 +147,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Label, string] = [label("public"), kindOf<Reading>(impl0)] satisfies [Label, string];
+	const args7: [Label, string] = [label("public"), kindOf<Reading>(impl0_2)] satisfies [Label, string];
 	const args8: Argument[] = [Fmt.arg(args7[0], impl1.fmt), Fmt.arg(args7[1], Str.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"reexport ",
@@ -170,7 +179,7 @@ export function main(): undefined {
 	const args9: [number] = [map<number, number, {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>(21, (value: number): number => {
-		return I32.mul(value, 2, panicSite0);
+		return I32.mul(value, 2, panicSite1);
 	})] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], I32.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["generic ", "\n"], args10, [{
@@ -244,5 +253,20 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
+	let v9!: Arguments;
+	const args17: [number] = [Gauge.tripled({ 0: 5 } satisfies Gauge)] satisfies [number];
+	const args18: Argument[] = [Fmt.arg(args17[0], U32.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["local ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
 	return;
 }

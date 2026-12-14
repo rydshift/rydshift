@@ -74,15 +74,15 @@ extension crate {
         }
 
         public static func applied(_ function: RydshiftMirror.Owning<Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, _ value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            let operand: Swift.Optional<RydshiftMirror.Owning<Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = .`some`(function)
-            return try operand!.call(value, RydshiftMirror.Location(file: "tooling/fixtures/src/function_pointer_containers.rs", line: (27 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+            let operand: RydshiftMirror.Owning<Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = function
+            return try operand.call(value, RydshiftMirror.Location(file: "tooling/fixtures/src/function_pointer_containers.rs", line: (27 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
         }
 
         public static func in_vector() throws(RydshiftMirror.Panic) -> () {
             let called_closure_0: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = crate.function_pointer_containers.doubled
-            let function: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(10590504734859861292), index: 3283 }", []), called_closure_0)
+            let function: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(9774284034735247716), index: 3625 }", []), called_closure_0)
             let called_closure_1: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = crate.function_pointer_containers.tripled
-            let other: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(10590504734859861292), index: 3284 }", []), called_closure_1)
+            let other: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(9774284034735247716), index: 3626 }", []), called_closure_1)
             let held: RydshiftMirror.Vec<RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>> = RydshiftMirror.Vec<RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>>(elements: [function, function, other], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
             do {
                 var value: RydshiftMirror.Arguments
@@ -169,10 +169,10 @@ extension crate {
 
         public static func in_option() throws(RydshiftMirror.Panic) -> () {
             let called_closure_0: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = crate.function_pointer_containers.doubled
-            let function: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(10590504734859861292), index: 3283 }", []), called_closure_0)
+            let function: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(9774284034735247716), index: 3625 }", []), called_closure_0)
             let held: Swift.Optional<RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>> = Swift.Optional<RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>>.`some`(function)
             let called_closure_1: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = crate.function_pointer_containers.tripled
-            let other: Swift.Optional<RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>> = Swift.Optional<RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>>.`some`(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(10590504734859861292), index: 3284 }", []), called_closure_1))
+            let other: Swift.Optional<RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>> = Swift.Optional<RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>>.`some`(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(9774284034735247716), index: 3626 }", []), called_closure_1))
             do {
                 var value: RydshiftMirror.Arguments
                 let called_closure_2: (RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.UInt = { (each: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.UInt in
@@ -202,9 +202,9 @@ extension crate {
 
         public static func through_generics() throws(RydshiftMirror.Panic) -> () {
             let called_closure_0: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = crate.function_pointer_containers.doubled
-            let function: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(10590504734859861292), index: 3283 }", []), called_closure_0)
+            let function: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(9774284034735247716), index: 3625 }", []), called_closure_0)
             let called_closure_1: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = crate.function_pointer_containers.tripled
-            let other: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(10590504734859861292), index: 3284 }", []), called_closure_1)
+            let other: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(9774284034735247716), index: 3626 }", []), called_closure_1)
             do {
                 var value: RydshiftMirror.Arguments
                 let args: (Swift.Bool, Swift.Bool, Swift.Bool) = (try crate.function_pointer_containers.equal(function, function, RydshiftMirror.EqPartialEq<RydshiftMirror.FnPointerEq<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>>.self), try crate.function_pointer_containers.equal(function, other, RydshiftMirror.EqPartialEq<RydshiftMirror.FnPointerEq<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>>.self), try crate.function_pointer_containers.equal(Swift.Optional<RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>>.`some`(other), Swift.Optional<RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>>.`some`(other), RydshiftMirror.EqPartialEq<RydshiftMirror.Option<RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.FnPointerEq<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>>>>.self, RydshiftMirror.NoGlue<Swift.Optional<RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32>>>.self))
@@ -258,15 +258,15 @@ extension crate {
             let value_13 = function
             let value_14 = RydshiftMirror.Owning(value_13.function, drop: nil)
             let called_closure_10: (RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> (Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted: RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> (Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return { (argument: Swift.Int32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    return try adapted.call(argument)
+                return { (argument_1: Swift.Int32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                    return try adapted.call(argument_1)
                 }
             }
             let value_15 = value_14.adapted(called_closure_10)
             RydshiftMirror.FnAddresses.lent(value_13.address, as: RydshiftMirror.Memory.objectAddress(of: value_15))
             let value_16 = try crate.function_pointer_containers.returned(value_15)
-            let called_closure_11: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (argument_1: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                return try value_16.call(argument_1, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+            let called_closure_11: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (argument_2: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                return try value_16.call(argument_2, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
             }
             let back: RydshiftMirror.FnPointer<(Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.given(RydshiftMirror.Memory.objectAddress(of: value_16)), called_closure_11)
             do {
@@ -275,8 +275,8 @@ extension crate {
                 let value_20: Swift.Bool = back.address == other.address
                 let value_18 = RydshiftMirror.Owning(back.function, address: back.address)
                 let called_closure_12: (RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> (Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_1: RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> (Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    return { (argument_2: Swift.Int32, caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                        return try adapted_1.call(argument_2)
+                    return { (argument_3: Swift.Int32, caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try adapted_1.call(argument_3)
                     }
                 }
                 let args_4: (Swift.Bool, Swift.Bool, Swift.Int32, Swift.Int32) = (value_19, value_20, try crate.function_pointer_containers.applied(value_18.adapted(called_closure_12), (4 as Swift.Int32)), try RydshiftMirror.Elements((try [(3 as Swift.Int32), (4 as Swift.Int32)].map(back.function))[...], .coercible).accumulate((0 as Swift.Int32), RydshiftMirror.Integer<Swift.Int32>.sumAdd))

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Str, Fmt, print, Vec, unwinding, Option, RangeInclusive, Range, RangeFrom, deref, RangeFull, Discriminant, RangeTo, RangeToInclusive, Location, Bound } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Str, Fmt, print, Vec, unwinding, Option, RangeInclusive, Range, RangeFrom, deref, derefPlace, RangeFull, Discriminant, RangeTo, RangeToInclusive, Location, Bound } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, RangeInclusiveType, RangeType, RangeFromType, Ref, FormatterType, RangeFullType, SliceMut, RangeToType, RangeToInclusiveType, BoundType, SliceIndexRecord, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/index_bounds.rs", 22, 15);
 const panicSite1 = Location.at("tooling/testground/src/index_bounds.rs", 32, 14);
@@ -161,11 +161,9 @@ export function filled<
 	C,
 	I
 >(container: C | Ref<C>, index2: I, value: number, dictionary2: {
-	"indexMut"(left: C | Ref<C>, right: I, at?: LocationType): number[] | SliceMut<number>;
+	"indexMut"(left: C | Ref<C>, right: I, at?: LocationType): (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>;
 }, dictionary3: {
 	readonly index: (left: C, right: I, at?: LocationType) => number[];
-} & {
-	readonly Output_drop?: ((value: number[] | SliceMut<number>) => void) | undefined;
 }, drop0?: (value: C) => void, drop1?: (value: I) => void): undefined {
 	let live = true;
 	{
@@ -173,7 +171,7 @@ export function filled<
 		try {
 			const s: C | Ref<C> = container;
 			live = false;
-			Vec.fill(dictionary2.indexMut(s, index2, panicSite1), value, U32.Clone);
+			Vec.fill(derefPlace<number[] | SliceMut<number>>((dictionary2.indexMut(s, index2, panicSite1) as unknown) as number[] | SliceMut<number>), value, U32.Clone);
 			return;
 		} catch (thrown) {
 			unwound = true;

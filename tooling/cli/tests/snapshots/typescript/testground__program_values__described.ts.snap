@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { U8, U32, Str, RustString, Fmt, Closure, print, Vec, unwinding, Option, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Str, RustString, Fmt, Closure, print, Vec, unwinding, Option, Tuple, ref, deref, lent, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 import { impl1 as impl1_2, call } from "../program_values.ts";
 import type { Adder } from "../program_values.ts";
@@ -327,7 +327,11 @@ export function counted<F extends {
 	{
 		let unwound2 = false;
 		try {
-			const called: number = made(panicSite3, Location.stdAt(stdSite1));
+			const called: number = lent(ref(() => {
+				return made;
+			}, (value: F) => {
+				made = value;
+			}))(panicSite3, Location.stdAt(stdSite1));
 			const s: number = called;
 			const impl = dictionary2;
 			let provided!: number[];

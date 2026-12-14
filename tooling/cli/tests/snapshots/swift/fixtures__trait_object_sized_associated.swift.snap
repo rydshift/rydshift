@@ -8,23 +8,23 @@ extension crate {
         public protocol Visible {
             associatedtype Value
 
-            associatedtype _Associated9932_Hidden
+            associatedtype _Associated11265_Hidden
 
-            static func _drop_Associated9932_Hidden(_ param0: _Associated9932_Hidden) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated11265_Hidden(_ param0: _Associated11265_Hidden) throws(RydshiftMirror.Panic) -> ()
 
             static func value(_ param0: Value) throws(RydshiftMirror.Panic) -> Swift.UInt8
         }
 
-        public enum Visible__Associated9932_Hidden_Glue<Witness: Visible>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated9932_Hidden
+        public enum Visible__Associated11265_Hidden_Glue<Witness: Visible>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated11265_Hidden
 
-            public static func drop(_ value: Witness._Associated9932_Hidden) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated9932_Hidden(value)
+            public static func drop(_ value: Witness._Associated11265_Hidden) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated11265_Hidden(value)
             }
         }
 
         public protocol Object_Visible: RydshiftMirror.DynamicLayout {
-            func Visible_value() throws(RydshiftMirror.Panic) -> Swift.UInt8
+            func fixtures_trait_object_sized_associated_Visible_value() throws(RydshiftMirror.Panic) -> Swift.UInt8
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -45,7 +45,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func Visible_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                public func fixtures_trait_object_sized_associated_Visible_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
                     return try ObjectImplWitness.value(self.value.value)
                 }
 
@@ -55,6 +55,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -69,9 +81,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Visible_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                public func fixtures_trait_object_sized_associated_Visible_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
                     return try ObjectImplWitness.value(self.value.value)
                 }
 
@@ -81,6 +94,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -95,9 +122,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Visible_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                public func fixtures_trait_object_sized_associated_Visible_value() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
                     return try ObjectImplWitness.value(self.value)
                 }
 
@@ -107,6 +135,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
         }
@@ -122,9 +164,9 @@ extension crate {
         public enum impl0: crate.trait_object_sized_associated.Visible {
             public typealias Value = crate.trait_object_sized_associated.Number
 
-            public typealias _Associated9932_Hidden = RydshiftMirror.RustString
+            public typealias _Associated11265_Hidden = RydshiftMirror.RustString
 
-            public static func _drop_Associated9932_Hidden(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated11265_Hidden(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func value(_ this: crate.trait_object_sized_associated.Number) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
@@ -133,7 +175,7 @@ extension crate {
         }
 
         public static func read(_ value: any crate.trait_object_sized_associated.Object_Visible) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
-            return try value.Visible_value()
+            return try value.fixtures_trait_object_sized_associated_Visible_value()
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
@@ -176,7 +218,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 12324747986721174830, high: 9168854219878499777)
+                return RydshiftMirror.TypeId(low: 11469149092503320122, high: 15468082509854122813)
             }
         }
     }

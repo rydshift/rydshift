@@ -7,28 +7,24 @@ import RydshiftIsland_fixtures_islands
 extension crate {
     public enum island_statics {
         public static func log_in_the_island(_ entry: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> () {
-            let called_closure_0: () -> () = { () -> () in
-                let called_closure_0: (Swift.Optional<Swift.UnsafePointer<Swift.UInt8>>, Swift.UInt) -> () = { (start: Swift.Optional<Swift.UnsafePointer<Swift.UInt8>>, length: Swift.UInt) -> () in
-                    rydshift_lib_fixtures_islands_island_1869(start, length)
-                }
-                RydshiftMirror.Island.lendText(entry, called_closure_0)
-            }
-            try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            try RydshiftMirror.Island.call(crate._islandEntries, { () -> () in
+                RydshiftMirror.Island.lendText(entry, { (start: Swift.Optional<Swift.UnsafePointer<Swift.UInt8>>, length: Swift.UInt) -> () in
+                    rydshift_lib_fixtures_islands_island_2786(start, length)
+                })
+            })
         }
 
         public static func read_in_the_program() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
-                return rydshift_lib_fixtures_islands_island_1870()
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt32 in
+                return rydshift_lib_fixtures_islands_island_2787()
+            })
         }
 
         public static func last_entry() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
             let writer = RydshiftMirror.Island.begin()
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1871()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_2788()
+            })
             let value: RydshiftMirror.RustString = try RydshiftMirror.IslandCodecs.string.decode(&reader)
             try reader.finish()
             return value
@@ -72,16 +68,15 @@ extension crate {
             }
             var writer = RydshiftMirror.Island.begin()
             RydshiftMirror.Island.proxyTypes(proxies, &writer)
-            let called_closure_1: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1875()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_1)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_2792()
+            })
             let value: Count = try RydshiftMirror.Island.proxyMoved(held, &reader)
             try reader.finish()
             return value
         }
 
-        public struct Entry {
+        public struct Entry: RydshiftMirror.IslandPlaced {
             public var _handle: RydshiftMirror.IslandHandle
 
             public init(_handle: RydshiftMirror.IslandHandle) {
@@ -90,10 +85,9 @@ extension crate {
         }
 
         public static func hold_in_the_island() throws(RydshiftMirror.Panic) -> () {
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1879()
-            }
-            try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            try RydshiftMirror.Island.call(crate._islandEntries, { () -> () in
+                rydshift_lib_fixtures_islands_island_2796()
+            })
         }
 
         public struct Level {
@@ -180,10 +174,9 @@ extension crate {
             public static func fromStr(_ text: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<crate.island_statics.Level, RydshiftMirror.RustString> {
                 var writer = RydshiftMirror.Island.begin()
                 try RydshiftMirror.IslandCodecs.text.encode(text, &writer)
-                let called_closure_0: () -> () = { () -> () in
-                    rydshift_lib_fixtures_islands_island_1892()
-                }
-                var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+                var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                    rydshift_lib_fixtures_islands_island_2809()
+                })
                 let value: RydshiftMirror.RustResult<crate.island_statics.Level, RydshiftMirror.RustString> = try RydshiftMirror.IslandCodecs.result(crate.island_statics.Level._islandCodec(), RydshiftMirror.IslandCodecs.string).decode(&reader)
                 try reader.finish()
                 return value

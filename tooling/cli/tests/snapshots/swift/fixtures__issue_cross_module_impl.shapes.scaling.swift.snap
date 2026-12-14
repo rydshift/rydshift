@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -25,7 +25,7 @@ extension crate.issue_cross_module_impl.shapes.Meter {
         return this.reading
     }
 
-    public static func zero() throws(RydshiftMirror.Panic) -> crate.issue_cross_module_impl.shapes.Meter {
-        return try crate.issue_cross_module_impl.shapes.Meter.new((0 as Swift.Int64))
+    public static func zero() -> crate.issue_cross_module_impl.shapes.Meter {
+        return crate.issue_cross_module_impl.shapes.Meter.new((0 as Swift.Int64))
     }
 }

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -109,8 +109,8 @@ extension crate {
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
             do {
-                let operand: Swift.Optional<crate.drop_operand_panics.Noisy> = .`some`(try crate.drop_operand_panics.make(RydshiftMirror.Str("first")))
-                try crate.drop_operand_panics.take(operand!, (1 as Swift.UInt32))
+                let operand: crate.drop_operand_panics.Noisy = try crate.drop_operand_panics.make(RydshiftMirror.Str("first"))
+                try crate.drop_operand_panics.take(operand, (1 as Swift.UInt32))
             }
             do {
                 var operand_1: Swift.Optional<crate.drop_operand_panics.Noisy> = .`some`(try crate.drop_operand_panics.make(RydshiftMirror.Str("second")))

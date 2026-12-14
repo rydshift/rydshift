@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U16, U32, U64, Usize, Bool, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Io, Island, Vec, some, ok, err, panicArguments, unwinding, Option, Result, Tuple, Unit, ref, FmtError, Discriminant, Unwind, Location, Cow, Hasher, DefaultHasher } from "@rydshift/mirror";
+import { U8, U16, U32, U64, Usize, Bool, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Io, Island, Vec, Ptr, some, ok, err, panicArguments, unwinding, Option, Result, Tuple, Unit, ref, deref, FmtError, Discriminant, Unwind, Location, Cow, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { DynType, ErrorVtable, ErrorKind, IoError, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, HasherRecord, WriteRecord, IoWriteRecord, DefaultHasherType, CowType, SortLayout, LocationType, PanicHookInfo } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/object_layouts.rs", 56, 51);
 const panicSite1 = Location.at("tooling/testground/src/object_layouts.rs", 109, 46);
@@ -752,6 +752,9 @@ export function comparisonsAndViews(): undefined {
 	}
 }
 export function writersAndHashers(): undefined {
+	const textAddress = Ptr.storage(0n);
+	const bytesAddress = Ptr.storage(0n);
+	const plainAddress = Ptr.storage(0n);
 	let text: RustStringType = RustString.new();
 	const vt = RustString.FmtWrite;
 	const written: DynType<{
@@ -760,7 +763,7 @@ export function writersAndHashers(): undefined {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}> = Dyn.lent(ref(() => {
+	}> = Ptr.dynPlaced(Dyn.lent(ref(() => {
 		return text;
 	}, (value: RustStringType) => {
 		text = value;
@@ -783,7 +786,7 @@ export function writersAndHashers(): undefined {
 		...vt,
 		FmtWrite: vt,
 		[Dyn.PLACED]: true
-	});
+	}), textAddress);
 	let v!: Arguments;
 	const args: [[number | bigint, number | bigint], ResultType<undefined, FmtErrorType>] = [measured<DynType<{
 		readonly FmtWrite: WriteRecord<unknown>;
@@ -815,8 +818,14 @@ export function writersAndHashers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: string) => {
-			return writer.vtable.FmtWrite.writeStr(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: string) => {
+			return deref(writer).vtable.FmtWrite.writeStr(Dyn.place(deref(writer)), operand);
 		},
 		writeChar: (writer: DynType<{
 			readonly FmtWrite: WriteRecord<unknown>;
@@ -824,8 +833,14 @@ export function writersAndHashers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: string) => {
-			return writer.vtable.FmtWrite.writeChar(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: string) => {
+			return deref(writer).vtable.FmtWrite.writeChar(Dyn.place(deref(writer)), operand);
 		},
 		writeFmt: (writer: DynType<{
 			readonly FmtWrite: WriteRecord<unknown>;
@@ -833,8 +848,14 @@ export function writersAndHashers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: Arguments) => {
-			return writer.vtable.FmtWrite.writeFmt(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: Arguments) => {
+			return deref(writer).vtable.FmtWrite.writeFmt(Dyn.place(deref(writer)), operand);
 		}
 	}.writeStr(written, "w")] satisfies [[number | bigint, number | bigint], ResultType<undefined, FmtErrorType>];
 	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args[1], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
@@ -936,8 +957,14 @@ export function writersAndHashers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: number[] | SliceMut<number>) => {
-			return writer.vtable.IoWrite.write(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: number[] | SliceMut<number>) => {
+			return deref(writer).vtable.IoWrite.write(Dyn.place(deref(writer)), operand);
 		},
 		writeAll: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -945,8 +972,14 @@ export function writersAndHashers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: number[] | SliceMut<number>) => {
-			return writer.vtable.IoWrite.writeAll(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: number[] | SliceMut<number>) => {
+			return deref(writer).vtable.IoWrite.writeAll(Dyn.place(deref(writer)), operand);
 		},
 		writeVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -954,8 +987,14 @@ export function writersAndHashers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
-			return writer.vtable.IoWrite.writeVectored(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+			return deref(writer).vtable.IoWrite.writeVectored(Dyn.place(deref(writer)), operand);
 		},
 		writeAllVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -963,8 +1002,14 @@ export function writersAndHashers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
-			return writer.vtable.IoWrite.writeAllVectored(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+			return deref(writer).vtable.IoWrite.writeAllVectored(Dyn.place(deref(writer)), operand);
 		},
 		isWriteVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -972,8 +1017,14 @@ export function writersAndHashers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return writer.vtable.IoWrite.isWriteVectored(Dyn.place(writer));
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(writer).vtable.IoWrite.isWriteVectored(Dyn.place(deref(writer)));
 		},
 		writeFmt: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -981,8 +1032,14 @@ export function writersAndHashers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: Arguments) => {
-			return writer.vtable.IoWrite.writeFmt(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: Arguments) => {
+			return deref(writer).vtable.IoWrite.writeFmt(Dyn.place(deref(writer)), operand);
 		},
 		flush: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -990,8 +1047,14 @@ export function writersAndHashers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return writer.vtable.IoWrite.flush(Dyn.place(writer));
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(writer).vtable.IoWrite.flush(Dyn.place(deref(writer)));
 		}
 	}.write(sink, [1, 2] satisfies number[]);
 	let v3!: OptionType<number | bigint>;
@@ -1045,8 +1108,8 @@ export function writersAndHashers(): undefined {
 	print(v2);
 	let plain: DefaultHasherType = DefaultHasher.new();
 	const vt3 = Hasher.record;
-	const hasher: DynType<HasherRecord<unknown> & {
-		readonly Hasher: HasherRecord<unknown>;
+	const hasher: DynType<HasherRecord<unknown, number | bigint> & {
+		readonly Hasher: HasherRecord<unknown, number | bigint>;
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
@@ -1070,8 +1133,8 @@ export function writersAndHashers(): undefined {
 	};
 	Hasher.writeU8(Hasher.dynamicHybrid(hasher), 1);
 	let v4!: Arguments;
-	const args5: [[number | bigint, number | bigint]] = [measured<DynType<HasherRecord<unknown> & {
-		readonly Hasher: HasherRecord<unknown>;
+	const args5: [[number | bigint, number | bigint]] = [measured<DynType<HasherRecord<unknown, number | bigint> & {
+		readonly Hasher: HasherRecord<unknown, number | bigint>;
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
@@ -1085,8 +1148,8 @@ export function writersAndHashers(): undefined {
 		name: "dyn core::hash::Hasher",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, (value: DynType<HasherRecord<unknown> & {
-		readonly Hasher: HasherRecord<unknown>;
+	}, (value: DynType<HasherRecord<unknown, number | bigint> & {
+		readonly Hasher: HasherRecord<unknown, number | bigint>;
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
@@ -1110,6 +1173,7 @@ export function writersAndHashers(): undefined {
 	return;
 }
 export function errorsAndAny(): undefined {
+	const totalAddress = Ptr.storage(0n);
 	const vt = impl2;
 	const failure: DynType<ErrorVtable> = {
 		data: {
@@ -1370,7 +1434,7 @@ export function errorsAndAny(): undefined {
 								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}> = Dyn.lent(ref(() => {
+							}> = Ptr.dynPlaced(Dyn.lent(ref(() => {
 								return total;
 							}, (value: number) => {
 								total = value;
@@ -1387,7 +1451,7 @@ export function errorsAndAny(): undefined {
 								...vt3,
 								AddAssign: vt3,
 								[Dyn.PLACED]: true
-							});
+							}), totalAddress);
 							({ addAssign: (left: DynType<{
 								"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 							} & {
@@ -1622,7 +1686,7 @@ export function conversions(): undefined {
 			Error: vt2,
 			Debug: impl0,
 			Display: impl1,
-			[Dyn.COPY_KEY]: "[crate]:201656"
+			[Dyn.COPY_KEY]: "[crate]:221810"
 		}
 	};
 	{
@@ -2420,7 +2484,7 @@ export function questioned(text: CowType<string, RustStringType>): ResultType<nu
 	return ok(value);
 }
 export function textErrors(): undefined {
-	const lent: DynType<ErrorVtable> = Dyn.textError("lent", {
+	const lent2: DynType<ErrorVtable> = Dyn.textError("lent", {
 		size: 24,
 		align: 8,
 		niche: {
@@ -2440,7 +2504,7 @@ export function textErrors(): undefined {
 		let unwound8 = false;
 		try {
 			let v!: Arguments;
-			const args: [[number | bigint, number | bigint], DynType<ErrorVtable>] = [measured<DynType<ErrorVtable>>(lent, {
+			const args: [[number | bigint, number | bigint], DynType<ErrorVtable>] = [measured<DynType<ErrorVtable>>(lent2, {
 				size: 0,
 				align: 1,
 				copy: false,
@@ -2451,7 +2515,7 @@ export function textErrors(): undefined {
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, (value: DynType<ErrorVtable>): void => {
 				Dyn.drop(value);
-			}), lent] satisfies [[number | bigint, number | bigint], DynType<ErrorVtable>];
+			}), lent2] satisfies [[number | bigint, number | bigint], DynType<ErrorVtable>];
 			const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args[1], (Dyn.Display as {
 				"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 			}).fmt)] satisfies Argument[];
@@ -2984,12 +3048,12 @@ export function textErrors(): undefined {
 		} catch (thrown8) {
 			unwound8 = true;
 			unwinding(thrown8, () => {
-				Dyn.drop(lent);
+				Dyn.drop(lent2);
 			});
 			throw thrown8;
 		} finally {
 			if (!unwound8) {
-				Dyn.drop(lent);
+				Dyn.drop(lent2);
 			}
 		}
 	}
@@ -3036,7 +3100,7 @@ Dyn.textErrorLayout({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:201656", Island.of<Failure>({
+Island.registerObject("[crate]:221810", Island.of<Failure>({
 	encode: (writer, value) => {
 		Island.u32.encode(writer, value[0]);
 		Island.u16.encode(writer, value[1]);
@@ -3054,7 +3118,7 @@ Island.registerObject("[crate]:201656", Island.of<Failure>({
 		Error: vt,
 		Debug: impl0,
 		Display: impl1,
-		[Dyn.COPY_KEY]: "[crate]:201656"
+		[Dyn.COPY_KEY]: "[crate]:221810"
 	};
 }, {
 	size: 8,

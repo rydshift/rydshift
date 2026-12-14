@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -24,12 +24,18 @@ extension crate {
                     let tmp: Swift.Int32 = value
                     do {
                         var value_1: RydshiftMirror.Arguments
-                        let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(tmp)
-                        let value_2: Swift.Int32 = args._0
+                        let value_2: Swift.Int32 = tmp
+                        let value_3 = { () throws(RydshiftMirror.Panic) -> () in
+                        }
                         let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_2, formatter)
                         }
-                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                        let args: RydshiftMirror.Tuple1<RydshiftMirror.DynDebug> = RydshiftMirror.Tuple1(RydshiftMirror.DynDebug(called_closure_0, value_3, crate.simple_macro_test._Layout0.rust))
+                        let value_4: RydshiftMirror.DynDebug = args._0
+                        let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.DynDebug.Debug.fmt(value_4, formatter_1)
+                        }
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
                         value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("[tooling/fixtures/src/simple_macro_test.rs:11:5] x * 2 = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: true, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                         try RydshiftMirror.Io.eprint(value_1)
                     }
@@ -68,6 +74,32 @@ extension crate {
                 try RydshiftMirror.Io.print(value_2)
             }
             return
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (1 as Swift.UInt128), end: (18446744073709551615 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("&i32")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 10338633643913687368, high: 13769321024153644109)
+            }
         }
     }
 }

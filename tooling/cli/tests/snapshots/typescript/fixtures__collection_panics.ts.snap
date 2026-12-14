@@ -13,7 +13,7 @@ const panicSite5 = Location.at("tooling/fixtures/src/collection_panics.rs", 52, 
 const panicSite6 = Location.at("tooling/fixtures/src/collection_panics.rs", 58, 23);
 const panicSite7 = Location.at("tooling/fixtures/src/collection_panics.rs", 63, 23);
 const panicSite8 = Location.at("tooling/fixtures/src/collection_panics.rs", 68, 25);
-function sized(length: number | bigint): number[] {
+export function sized(length: number | bigint): number[] {
 	return Iter.collectVec(Iter.map(Range.new<number | bigint>(0, length), (index: number | bigint): number => {
 		return U32.cast(index, "usize");
 	}), void 0, {

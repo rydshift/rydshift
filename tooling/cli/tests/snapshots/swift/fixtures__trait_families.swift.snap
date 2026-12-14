@@ -69,11 +69,11 @@ extension crate {
         public enum impl2: crate.trait_families.family.Encoder {
             public typealias Value = crate.trait_families.Text
 
-            public typealias _Associated9906_Done = crate.trait_families.Line
+            public typealias _Associated11239_Done = crate.trait_families.Line
 
-            public typealias _Associated9906_DoneBound0 = crate.trait_families.impl0
+            public typealias _Associated11239_DoneBound0 = crate.trait_families.impl0
 
-            public static func _drop_Associated9906_Done(_ dropped: crate.trait_families.Line) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated11239_Done(_ dropped: crate.trait_families.Line) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func number(_ this: RydshiftMirror.MutRef<crate.trait_families.Text>, _ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.trait_families.Line {
@@ -82,27 +82,25 @@ extension crate {
 
             public static func record<F, Witness1: crate.trait_families.family.Fields, DropF: RydshiftMirror.DropGlue>(_ this: RydshiftMirror.MutRef<crate.trait_families.Text>, _ name: RydshiftMirror.Str, _ fields: F, _ witness1: Witness1.Type, _ dropF: DropF.Type) throws(RydshiftMirror.Panic) -> crate.trait_families.Line where Witness1.Value == F, DropF.Value == F {
                 var writer: crate.trait_families.Writer<crate.trait_families.Text> = crate.trait_families.Writer<crate.trait_families.Text>(encoder: this, parts: RydshiftMirror.Vec<RydshiftMirror.RustString>(growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
-                let called_closure_0: () -> crate.trait_families.Writer<crate.trait_families.Text> = { () -> crate.trait_families.Writer<crate.trait_families.Text> in
+                try Witness1.each(fields, RydshiftMirror.MutRef(get: { () -> crate.trait_families.Writer<crate.trait_families.Text> in
                     return writer
-                }
-                let called_closure_1: (crate.trait_families.Writer<crate.trait_families.Text>) -> () = { (written: crate.trait_families.Writer<crate.trait_families.Text>) -> () in
+                }, set: { (written: crate.trait_families.Writer<crate.trait_families.Text>) -> () in
                     writer = written
-                }
-                try Witness1.each(fields, RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), crate.trait_families.impl3<crate.trait_families.Text, crate.trait_families.impl2, RydshiftMirror.NoGlue<crate.trait_families.Text>>.self, RydshiftMirror.NoGlue<crate.trait_families.Writer<crate.trait_families.Text>>.self)
+                }), crate.trait_families.impl3<crate.trait_families.Text, crate.trait_families.impl2, RydshiftMirror.NoGlue<crate.trait_families.Text>>.self, RydshiftMirror.NoGlue<crate.trait_families.Writer<crate.trait_families.Text>>.self)
                 var value: RydshiftMirror.RustString
                 var value_1: RydshiftMirror.Arguments
                 let temporary: RydshiftMirror.RustString = try RydshiftMirror.Str.join(writer.parts.elements[...], RydshiftMirror.Str(", "))
                 let args: (RydshiftMirror.RustString, RydshiftMirror.Str) = (temporary, name)
                 let value_2: RydshiftMirror.Str = args.1
-                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Str.Display.fmt(value_2, formatter)
                 }
-                let value_4: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
+                let value_4: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
                 let value_3: RydshiftMirror.RustString = args.0
-                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Display.fmt(value_3, formatter_1)
                 }
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument(called_closure_3)]
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument(called_closure_1)]
                 value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" { "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" }")], args_1)
                 value = try RydshiftMirror.RustString.format(value_1)
                 return crate.trait_families.Line(value)
@@ -146,14 +144,14 @@ extension crate {
             public typealias Value = crate.trait_families.Writer<E>
 
             public static func field<V, Witness3: crate.trait_families.family.Encode, DropV: RydshiftMirror.DropGlue>(_ this: RydshiftMirror.MutRef<crate.trait_families.Writer<E>>, _ name: RydshiftMirror.Str, _ value: V, _ witness3: Witness3.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == V, DropV.Value == V {
-                let done: Witness1._Associated9906_Done = try Witness3.encode(value, this.value.encoder, Witness1.self, DropE.self)
+                let done: Witness1._Associated11239_Done = try Witness3.encode(value, this.value.encoder, Witness1.self, DropE.self)
                 var live_done: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
                         let value_6: RydshiftMirror.Vec<RydshiftMirror.RustString> = this.value.parts
                         var value_1: RydshiftMirror.RustString
                         var value_2: RydshiftMirror.Arguments
-                        let temporary: RydshiftMirror.RustString = try Witness1._Associated9906_DoneBound0.report(done)
+                        let temporary: RydshiftMirror.RustString = try Witness1._Associated11239_DoneBound0.report(done)
                         let args: (RydshiftMirror.RustString, RydshiftMirror.Str) = (temporary, name)
                         let value_3: RydshiftMirror.Str = args.1
                         let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -171,13 +169,13 @@ extension crate {
                     }
                     if RydshiftMirror.Live.holds(live_done) {
                         live_done = false
-                        try Witness1._drop_Associated9906_Done(done)
+                        try Witness1._drop_Associated11239_Done(done)
                     }
                     return
                 } catch let panic {
                     let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_done) {
-                            try Witness1._drop_Associated9906_Done(done)
+                            try Witness1._drop_Associated11239_Done(done)
                         }
                     }
                     RydshiftMirror.Panics.unwinding(panic, called_closure_2)
@@ -194,11 +192,11 @@ extension crate {
         public enum impl4: crate.trait_families.family.Encoder {
             public typealias Value = crate.trait_families.Count
 
-            public typealias _Associated9906_Done = crate.trait_families.Total
+            public typealias _Associated11239_Done = crate.trait_families.Total
 
-            public typealias _Associated9906_DoneBound0 = crate.trait_families.impl1
+            public typealias _Associated11239_DoneBound0 = crate.trait_families.impl1
 
-            public static func _drop_Associated9906_Done(_ dropped: crate.trait_families.Total) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated11239_Done(_ dropped: crate.trait_families.Total) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func number(_ this: RydshiftMirror.MutRef<crate.trait_families.Count>, _ _value: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.trait_families.Total {
@@ -207,13 +205,11 @@ extension crate {
 
             public static func record<F, Witness1: crate.trait_families.family.Fields, DropF: RydshiftMirror.DropGlue>(_ this: RydshiftMirror.MutRef<crate.trait_families.Count>, _ _name: RydshiftMirror.Str, _ fields: F, _ witness1: Witness1.Type, _ dropF: DropF.Type) throws(RydshiftMirror.Panic) -> crate.trait_families.Total where Witness1.Value == F, DropF.Value == F {
                 var tally: crate.trait_families.Tally<crate.trait_families.Count> = crate.trait_families.Tally<crate.trait_families.Count>(encoder: this, total: (0 as Swift.UInt32))
-                let called_closure_0: () -> crate.trait_families.Tally<crate.trait_families.Count> = { () -> crate.trait_families.Tally<crate.trait_families.Count> in
+                try Witness1.each(fields, RydshiftMirror.MutRef(get: { () -> crate.trait_families.Tally<crate.trait_families.Count> in
                     return tally
-                }
-                let called_closure_1: (crate.trait_families.Tally<crate.trait_families.Count>) -> () = { (written: crate.trait_families.Tally<crate.trait_families.Count>) -> () in
+                }, set: { (written: crate.trait_families.Tally<crate.trait_families.Count>) -> () in
                     tally = written
-                }
-                try Witness1.each(fields, RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), crate.trait_families.impl5<crate.trait_families.Count, crate.trait_families.impl4, RydshiftMirror.NoGlue<crate.trait_families.Count>>.self, RydshiftMirror.NoGlue<crate.trait_families.Tally<crate.trait_families.Count>>.self)
+                }), crate.trait_families.impl5<crate.trait_families.Count, crate.trait_families.impl4, RydshiftMirror.NoGlue<crate.trait_families.Count>>.self, RydshiftMirror.NoGlue<crate.trait_families.Tally<crate.trait_families.Count>>.self)
                 return crate.trait_families.Total(tally.total)
             }
 
@@ -238,15 +234,15 @@ extension crate {
 
             public static func field<V, Witness3: crate.trait_families.family.Encode, DropV: RydshiftMirror.DropGlue>(_ this: RydshiftMirror.MutRef<crate.trait_families.Tally<E>>, _ _name: RydshiftMirror.Str, _ value: V, _ witness3: Witness3.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == V, DropV.Value == V {
                 let weight: Swift.UInt32
-                var temporary: Swift.Optional<Witness1._Associated9906_Done> = nil
+                var temporary: Swift.Optional<Witness1._Associated11239_Done> = nil
                 do throws(RydshiftMirror.Panic) {
                     temporary = .`some`(try Witness3.encode(value, this.value.encoder, Witness1.self, DropE.self))
-                    weight = try Witness1._Associated9906_DoneBound0.weight(temporary!)
+                    weight = try Witness1._Associated11239_DoneBound0.weight(temporary!)
                 } catch let panic {
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = temporary {
                             temporary = nil
-                            try Witness1._drop_Associated9906_Done(dropped)
+                            try Witness1._drop_Associated11239_Done(dropped)
                         }
                     }
                     RydshiftMirror.Panics.unwinding(panic, called_closure_0)
@@ -254,7 +250,7 @@ extension crate {
                 }
                 if case .`some`(let dropped) = temporary {
                     temporary = nil
-                    try Witness1._drop_Associated9906_Done(dropped)
+                    try Witness1._drop_Associated11239_Done(dropped)
                 }
                 do {
                     let value_1: Swift.UInt32 = RydshiftMirror.Integer<Swift.UInt32>.saturatingAdd(this.value.total, weight)
@@ -268,7 +264,7 @@ extension crate {
         public enum impl6: crate.trait_families.family.Encode {
             public typealias Value = Swift.UInt32
 
-            public static func encode<E, Witness1: crate.trait_families.family.Encoder, DropE: RydshiftMirror.DropGlue>(_ this: Swift.UInt32, _ encoder: RydshiftMirror.MutRef<E>, _ witness1: Witness1.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated9906_Done where Witness1.Value == E, DropE.Value == E {
+            public static func encode<E, Witness1: crate.trait_families.family.Encoder, DropE: RydshiftMirror.DropGlue>(_ this: Swift.UInt32, _ encoder: RydshiftMirror.MutRef<E>, _ witness1: Witness1.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated11239_Done where Witness1.Value == E, DropE.Value == E {
                 return try Witness1.number(encoder, this)
             }
         }
@@ -297,7 +293,7 @@ extension crate {
         public enum impl8: crate.trait_families.family.Encode {
             public typealias Value = crate.trait_families.Point
 
-            public static func encode<E, Witness1: crate.trait_families.family.Encoder, DropE: RydshiftMirror.DropGlue>(_ this: crate.trait_families.Point, _ encoder: RydshiftMirror.MutRef<E>, _ witness1: Witness1.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated9906_Done where Witness1.Value == E, DropE.Value == E {
+            public static func encode<E, Witness1: crate.trait_families.family.Encoder, DropE: RydshiftMirror.DropGlue>(_ this: crate.trait_families.Point, _ encoder: RydshiftMirror.MutRef<E>, _ witness1: Witness1.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated11239_Done where Witness1.Value == E, DropE.Value == E {
                 return try Witness1.record(encoder, RydshiftMirror.Str("Point"), this, crate.trait_families.impl7.self, RydshiftMirror.NoGlue<crate.trait_families.Point>.self)
             }
         }
@@ -332,12 +328,12 @@ extension crate {
 
             public static func label<E, Witness1: crate.trait_families.family.Encoder, DropE: RydshiftMirror.DropGlue>(_ this: crate.trait_families.Kind, _ encoder: RydshiftMirror.MutRef<E>, _ witness1: Witness1.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == E, DropE.Value == E {
                 var value: RydshiftMirror.RustString
-                var temporary: Swift.Optional<Witness1._Associated9906_Done> = nil
+                var temporary: Swift.Optional<Witness1._Associated11239_Done> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_1: RydshiftMirror.Arguments
                     let value_2: RydshiftMirror.Str = this._0
                     temporary = .`some`(try Witness1.number(encoder, try crate.trait_families.impl9.weight(this)))
-                    let temporary_1: RydshiftMirror.RustString = try Witness1._Associated9906_DoneBound0.report(temporary!)
+                    let temporary_1: RydshiftMirror.RustString = try Witness1._Associated11239_DoneBound0.report(temporary!)
                     let args: (RydshiftMirror.Str, RydshiftMirror.RustString) = (value_2, temporary_1)
                     let value_3: RydshiftMirror.Str = args.0
                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -355,7 +351,7 @@ extension crate {
                     let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = temporary {
                             temporary = nil
-                            try Witness1._drop_Associated9906_Done(dropped)
+                            try Witness1._drop_Associated11239_Done(dropped)
                         }
                     }
                     RydshiftMirror.Panics.unwinding(panic, called_closure_2)
@@ -363,7 +359,7 @@ extension crate {
                 }
                 if case .`some`(let dropped) = temporary {
                     temporary = nil
-                    try Witness1._drop_Associated9906_Done(dropped)
+                    try Witness1._drop_Associated11239_Done(dropped)
                 }
                 return value
             }
@@ -387,26 +383,26 @@ extension crate {
         public enum impl11<T, Witness1: crate.trait_families.family.Encode, DropT: RydshiftMirror.DropGlue>: crate.trait_families.family.Encode where Witness1.Value == T, DropT.Value == T {
             public typealias Value = crate.trait_families.Tagged<T>
 
-            public static func encode<E, Witness3: crate.trait_families.family.Encoder, DropE: RydshiftMirror.DropGlue>(_ this: crate.trait_families.Tagged<T>, _ encoder: RydshiftMirror.MutRef<E>, _ witness3: Witness3.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Witness3._Associated9906_Done where Witness3.Value == E, DropE.Value == E {
+            public static func encode<E, Witness3: crate.trait_families.family.Encoder, DropE: RydshiftMirror.DropGlue>(_ this: crate.trait_families.Tagged<T>, _ encoder: RydshiftMirror.MutRef<E>, _ witness3: Witness3.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> Witness3._Associated11239_Done where Witness3.Value == E, DropE.Value == E {
                 return try Witness3.tagged(encoder, this._0, this._1, crate.trait_families.impl10.self, Witness1.self, RydshiftMirror.NoGlue<crate.trait_families.Kind>.self, DropT.self)
             }
         }
 
         public static func written<V, E, Witness2: crate.trait_families.family.Encode, Witness3: crate.trait_families.family.Encoder, DropV: RydshiftMirror.DropGlue, DropE: RydshiftMirror.DropGlue>(_ value: V, _ encoder: RydshiftMirror.MutRef<E>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropV: DropV.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness2.Value == V, Witness3.Value == E, DropV.Value == V, DropE.Value == E {
-            var temporary: Swift.Optional<Witness3._Associated9906_Done> = nil
+            var temporary: Swift.Optional<Witness3._Associated11239_Done> = nil
             do throws(RydshiftMirror.Panic) {
                 temporary = .`some`(try Witness2.encode(value, encoder, Witness3.self, DropE.self))
-                let result: RydshiftMirror.RustString = try Witness3._Associated9906_DoneBound0.report(temporary!)
+                let result: RydshiftMirror.RustString = try Witness3._Associated11239_DoneBound0.report(temporary!)
                 if case .`some`(let dropped) = temporary {
                     temporary = nil
-                    try Witness3._drop_Associated9906_Done(dropped)
+                    try Witness3._drop_Associated11239_Done(dropped)
                 }
                 return result
             } catch let panic {
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if case .`some`(let dropped_1) = temporary {
                         temporary = nil
-                        try Witness3._drop_Associated9906_Done(dropped_1)
+                        try Witness3._drop_Associated11239_Done(dropped_1)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic, called_closure_0)
@@ -416,7 +412,7 @@ extension crate {
 
         public static func reports(_ items: Swift.ArraySlice<any crate.trait_families.family.Object_Report>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.RustString> {
             let called_closure_0: (any crate.trait_families.family.Object_Report) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (item: any crate.trait_families.family.Object_Report) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
-                return try item.Report_report()
+                return try item.fixtures_trait_families_family_Report_report()
             }
             return try RydshiftMirror.Elements(items, .coercible).map(called_closure_0).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
         }
@@ -426,24 +422,24 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
+            let lineAddress = RydshiftMirror.RawPointers.storage(0)
+            let totalAddress = RydshiftMirror.RawPointers.storage(0)
             let point: crate.trait_families.Point = crate.trait_families.Point(x: (3 as Swift.UInt32), y: (4 as Swift.UInt32))
             do {
                 var value: RydshiftMirror.Arguments
                 let value_1: crate.trait_families.Point = point
                 var borrowed: crate.trait_families.Text = crate.trait_families.Text()
-                let called_closure_0: () -> crate.trait_families.Text = { () -> crate.trait_families.Text in
+                let temporary: RydshiftMirror.RustString = try crate.trait_families.written(value_1, RydshiftMirror.MutRef(get: { () -> crate.trait_families.Text in
                     return borrowed
-                }
-                let called_closure_1: (crate.trait_families.Text) -> () = { (written: crate.trait_families.Text) -> () in
+                }, set: { (written: crate.trait_families.Text) -> () in
                     borrowed = written
-                }
-                let temporary: RydshiftMirror.RustString = try crate.trait_families.written(value_1, RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), crate.trait_families.impl8.self, crate.trait_families.impl2.self, RydshiftMirror.NoGlue<crate.trait_families.Point>.self, RydshiftMirror.NoGlue<crate.trait_families.Text>.self)
+                }), crate.trait_families.impl8.self, crate.trait_families.impl2.self, RydshiftMirror.NoGlue<crate.trait_families.Point>.self, RydshiftMirror.NoGlue<crate.trait_families.Text>.self)
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
                 let value_2: RydshiftMirror.RustString = args._0
-                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Display.fmt(value_2, formatter)
                 }
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                 value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value)
             }
@@ -451,19 +447,17 @@ extension crate {
                 var value_3: RydshiftMirror.Arguments
                 let value_4: crate.trait_families.Point = point
                 var borrowed_1: crate.trait_families.Count = crate.trait_families.Count()
-                let called_closure_3: () -> crate.trait_families.Count = { () -> crate.trait_families.Count in
+                let temporary_1: RydshiftMirror.RustString = try crate.trait_families.written(value_4, RydshiftMirror.MutRef(get: { () -> crate.trait_families.Count in
                     return borrowed_1
-                }
-                let called_closure_4: (crate.trait_families.Count) -> () = { (written_1: crate.trait_families.Count) -> () in
+                }, set: { (written_1: crate.trait_families.Count) -> () in
                     borrowed_1 = written_1
-                }
-                let temporary_1: RydshiftMirror.RustString = try crate.trait_families.written(value_4, RydshiftMirror.MutRef(get: called_closure_3, set: called_closure_4), crate.trait_families.impl8.self, crate.trait_families.impl4.self, RydshiftMirror.NoGlue<crate.trait_families.Point>.self, RydshiftMirror.NoGlue<crate.trait_families.Count>.self)
+                }), crate.trait_families.impl8.self, crate.trait_families.impl4.self, RydshiftMirror.NoGlue<crate.trait_families.Point>.self, RydshiftMirror.NoGlue<crate.trait_families.Count>.self)
                 let args_2: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_1)
                 let value_5: RydshiftMirror.RustString = args_2._0
-                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Display.fmt(value_5, formatter_1)
                 }
-                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_5)]
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
                 value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_3)
             }
@@ -472,19 +466,17 @@ extension crate {
                 var value_6: RydshiftMirror.Arguments
                 let value_7: crate.trait_families.Tagged<crate.trait_families.Point> = tagged
                 var borrowed_2: crate.trait_families.Text = crate.trait_families.Text()
-                let called_closure_6: () -> crate.trait_families.Text = { () -> crate.trait_families.Text in
+                let temporary_2: RydshiftMirror.RustString = try crate.trait_families.written(value_7, RydshiftMirror.MutRef(get: { () -> crate.trait_families.Text in
                     return borrowed_2
-                }
-                let called_closure_7: (crate.trait_families.Text) -> () = { (written_2: crate.trait_families.Text) -> () in
+                }, set: { (written_2: crate.trait_families.Text) -> () in
                     borrowed_2 = written_2
-                }
-                let temporary_2: RydshiftMirror.RustString = try crate.trait_families.written(value_7, RydshiftMirror.MutRef(get: called_closure_6, set: called_closure_7), crate.trait_families.impl11<crate.trait_families.Point, crate.trait_families.impl8, RydshiftMirror.NoGlue<crate.trait_families.Point>>.self, crate.trait_families.impl2.self, RydshiftMirror.NoGlue<crate.trait_families.Tagged<crate.trait_families.Point>>.self, RydshiftMirror.NoGlue<crate.trait_families.Text>.self)
+                }), crate.trait_families.impl11<crate.trait_families.Point, crate.trait_families.impl8, RydshiftMirror.NoGlue<crate.trait_families.Point>>.self, crate.trait_families.impl2.self, RydshiftMirror.NoGlue<crate.trait_families.Tagged<crate.trait_families.Point>>.self, RydshiftMirror.NoGlue<crate.trait_families.Text>.self)
                 let args_4: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_2)
                 let value_8: RydshiftMirror.RustString = args_4._0
-                let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Display.fmt(value_8, formatter_2)
                 }
-                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_8)]
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
                 value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_6)
             }
@@ -492,19 +484,17 @@ extension crate {
                 var value_9: RydshiftMirror.Arguments
                 let value_10: crate.trait_families.Tagged<crate.trait_families.Point> = tagged
                 var borrowed_3: crate.trait_families.Count = crate.trait_families.Count()
-                let called_closure_9: () -> crate.trait_families.Count = { () -> crate.trait_families.Count in
+                let temporary_3: RydshiftMirror.RustString = try crate.trait_families.written(value_10, RydshiftMirror.MutRef(get: { () -> crate.trait_families.Count in
                     return borrowed_3
-                }
-                let called_closure_10: (crate.trait_families.Count) -> () = { (written_3: crate.trait_families.Count) -> () in
+                }, set: { (written_3: crate.trait_families.Count) -> () in
                     borrowed_3 = written_3
-                }
-                let temporary_3: RydshiftMirror.RustString = try crate.trait_families.written(value_10, RydshiftMirror.MutRef(get: called_closure_9, set: called_closure_10), crate.trait_families.impl11<crate.trait_families.Point, crate.trait_families.impl8, RydshiftMirror.NoGlue<crate.trait_families.Point>>.self, crate.trait_families.impl4.self, RydshiftMirror.NoGlue<crate.trait_families.Tagged<crate.trait_families.Point>>.self, RydshiftMirror.NoGlue<crate.trait_families.Count>.self)
+                }), crate.trait_families.impl11<crate.trait_families.Point, crate.trait_families.impl8, RydshiftMirror.NoGlue<crate.trait_families.Point>>.self, crate.trait_families.impl4.self, RydshiftMirror.NoGlue<crate.trait_families.Tagged<crate.trait_families.Point>>.self, RydshiftMirror.NoGlue<crate.trait_families.Count>.self)
                 let args_6: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_3)
                 let value_11: RydshiftMirror.RustString = args_6._0
-                let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Display.fmt(value_11, formatter_3)
                 }
-                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_11)]
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_3)]
                 value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                 try RydshiftMirror.Io.print(value_9)
             }
@@ -513,19 +503,17 @@ extension crate {
                 var value_12: RydshiftMirror.Arguments
                 let value_13: crate.trait_families.Tagged<crate.trait_families.Tagged<Swift.UInt32>> = nested
                 var borrowed_4: crate.trait_families.Text = crate.trait_families.Text()
-                let called_closure_12: () -> crate.trait_families.Text = { () -> crate.trait_families.Text in
+                let temporary_4: RydshiftMirror.RustString = try crate.trait_families.written(value_13, RydshiftMirror.MutRef(get: { () -> crate.trait_families.Text in
                     return borrowed_4
-                }
-                let called_closure_13: (crate.trait_families.Text) -> () = { (written_4: crate.trait_families.Text) -> () in
+                }, set: { (written_4: crate.trait_families.Text) -> () in
                     borrowed_4 = written_4
-                }
-                let temporary_4: RydshiftMirror.RustString = try crate.trait_families.written(value_13, RydshiftMirror.MutRef(get: called_closure_12, set: called_closure_13), crate.trait_families.impl11<crate.trait_families.Tagged<Swift.UInt32>, crate.trait_families.impl11<Swift.UInt32, crate.trait_families.impl6, RydshiftMirror.NoGlue<Swift.UInt32>>, RydshiftMirror.NoGlue<crate.trait_families.Tagged<Swift.UInt32>>>.self, crate.trait_families.impl2.self, RydshiftMirror.NoGlue<crate.trait_families.Tagged<crate.trait_families.Tagged<Swift.UInt32>>>.self, RydshiftMirror.NoGlue<crate.trait_families.Text>.self)
+                }), crate.trait_families.impl11<crate.trait_families.Tagged<Swift.UInt32>, crate.trait_families.impl11<Swift.UInt32, crate.trait_families.impl6, RydshiftMirror.NoGlue<Swift.UInt32>>, RydshiftMirror.NoGlue<crate.trait_families.Tagged<Swift.UInt32>>>.self, crate.trait_families.impl2.self, RydshiftMirror.NoGlue<crate.trait_families.Tagged<crate.trait_families.Tagged<Swift.UInt32>>>.self, RydshiftMirror.NoGlue<crate.trait_families.Text>.self)
                 let args_8: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_4)
                 let value_14: RydshiftMirror.RustString = args_8._0
-                let called_closure_14: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Display.fmt(value_14, formatter_4)
                 }
-                let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_14)]
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_4)]
                 value_12 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
                 try RydshiftMirror.Io.print(value_12)
             }
@@ -533,19 +521,17 @@ extension crate {
                 var value_15: RydshiftMirror.Arguments
                 let value_16: crate.trait_families.Tagged<crate.trait_families.Tagged<Swift.UInt32>> = nested
                 var borrowed_5: crate.trait_families.Count = crate.trait_families.Count()
-                let called_closure_15: () -> crate.trait_families.Count = { () -> crate.trait_families.Count in
+                let temporary_5: RydshiftMirror.RustString = try crate.trait_families.written(value_16, RydshiftMirror.MutRef(get: { () -> crate.trait_families.Count in
                     return borrowed_5
-                }
-                let called_closure_16: (crate.trait_families.Count) -> () = { (written_5: crate.trait_families.Count) -> () in
+                }, set: { (written_5: crate.trait_families.Count) -> () in
                     borrowed_5 = written_5
-                }
-                let temporary_5: RydshiftMirror.RustString = try crate.trait_families.written(value_16, RydshiftMirror.MutRef(get: called_closure_15, set: called_closure_16), crate.trait_families.impl11<crate.trait_families.Tagged<Swift.UInt32>, crate.trait_families.impl11<Swift.UInt32, crate.trait_families.impl6, RydshiftMirror.NoGlue<Swift.UInt32>>, RydshiftMirror.NoGlue<crate.trait_families.Tagged<Swift.UInt32>>>.self, crate.trait_families.impl4.self, RydshiftMirror.NoGlue<crate.trait_families.Tagged<crate.trait_families.Tagged<Swift.UInt32>>>.self, RydshiftMirror.NoGlue<crate.trait_families.Count>.self)
+                }), crate.trait_families.impl11<crate.trait_families.Tagged<Swift.UInt32>, crate.trait_families.impl11<Swift.UInt32, crate.trait_families.impl6, RydshiftMirror.NoGlue<Swift.UInt32>>, RydshiftMirror.NoGlue<crate.trait_families.Tagged<Swift.UInt32>>>.self, crate.trait_families.impl4.self, RydshiftMirror.NoGlue<crate.trait_families.Tagged<crate.trait_families.Tagged<Swift.UInt32>>>.self, RydshiftMirror.NoGlue<crate.trait_families.Count>.self)
                 let args_10: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_5)
                 let value_17: RydshiftMirror.RustString = args_10._0
-                let called_closure_17: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Display.fmt(value_17, formatter_5)
                 }
-                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_17)]
+                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_5)]
                 value_15 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
                 try RydshiftMirror.Io.print(value_15)
             }
@@ -556,75 +542,69 @@ extension crate {
                 let value_19: crate.trait_families.Line = line
                 let value_20 = { () throws(RydshiftMirror.Panic) -> () in
                 }
-                let value_23: any crate.trait_families.family.Object_Report = (crate.trait_families.family.Dyn_Report.Lent<crate.trait_families.impl0>(value_19, crate.trait_families._Layout0.rust, value_20) as any crate.trait_families.family.Object_Report)
+                let value_23: any crate.trait_families.family.Object_Report = (crate.trait_families.family.Dyn_Report.Lent<crate.trait_families.impl0>(value_19, crate.trait_families._Layout0.rust, value_20).placed(at: lineAddress) as any crate.trait_families.family.Object_Report)
                 let value_21: crate.trait_families.Total = total
                 let value_22 = { () throws(RydshiftMirror.Panic) -> () in
                 }
-                let value_26: any crate.trait_families.family.Object_Report = (crate.trait_families.family.Dyn_Report.Lent<crate.trait_families.impl1>(value_21, crate.trait_families._Layout1.rust, value_22) as any crate.trait_families.family.Object_Report)
+                let value_26: any crate.trait_families.family.Object_Report = (crate.trait_families.family.Dyn_Report.Lent<crate.trait_families.impl1>(value_21, crate.trait_families._Layout1.rust, value_22).placed(at: totalAddress) as any crate.trait_families.family.Object_Report)
                 let value_24: crate.trait_families.Kind = crate.trait_families.Kind(RydshiftMirror.Str("kind"))
                 let value_25 = { () throws(RydshiftMirror.Panic) -> () in
                 }
                 let temporary_6: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.trait_families.reports([value_23, value_26, (crate.trait_families.family.Dyn_Report.Lent<crate.trait_families.impl9>(value_24, crate.trait_families._Layout2.rust, value_25) as any crate.trait_families.family.Object_Report)][...])
                 let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.RustString>> = RydshiftMirror.Tuple1(temporary_6)
                 let value_27: RydshiftMirror.Vec<RydshiftMirror.RustString> = args_12._0
-                let called_closure_18: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Vec<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>.fmt(value_27, formatter_6)
                 }
-                let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_18)]
+                let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_6)]
                 value_18 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
                 try RydshiftMirror.Io.print(value_18)
             }
             let value_28: crate.trait_families.Total = total
             let value_29 = { () throws(RydshiftMirror.Panic) -> () in
             }
-            let object: any crate.trait_families.family.Object_Report = (crate.trait_families.family.Dyn_Report.Lent<crate.trait_families.impl1>(value_28, crate.trait_families._Layout1.rust, value_29) as any crate.trait_families.family.Object_Report)
+            let object: any crate.trait_families.family.Object_Report = (crate.trait_families.family.Dyn_Report.Lent<crate.trait_families.impl1>(value_28, crate.trait_families._Layout1.rust, value_29).placed(at: totalAddress) as any crate.trait_families.family.Object_Report)
             do {
                 var value_30: RydshiftMirror.Arguments
                 let args_14: (Swift.UInt32, Swift.UInt32) = (try crate.trait_families.weighed(line, crate.trait_families.impl0.self, RydshiftMirror.NoGlue<crate.trait_families.Line>.self), try crate.trait_families.weighed(object, crate.trait_families.family.Dyn_Report.Witness.self, crate.trait_families.drop_glue_0.self))
                 let value_31: Swift.UInt32 = args_14.0
-                let called_closure_19: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_31, formatter_7)
                 }
-                let value_33: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_19)
+                let value_33: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_7)
                 let value_32: Swift.UInt32 = args_14.1
-                let called_closure_20: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_32, formatter_8)
                 }
-                let args_15: Swift.Array<RydshiftMirror.Argument> = [value_33, RydshiftMirror.Argument(called_closure_20)]
+                let args_15: Swift.Array<RydshiftMirror.Argument> = [value_33, RydshiftMirror.Argument(called_closure_8)]
                 value_30 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
                 try RydshiftMirror.Io.print(value_30)
             }
             var text: crate.trait_families.Text = crate.trait_families.Text()
-            let called_closure_21: () -> crate.trait_families.Text = { () -> crate.trait_families.Text in
+            var writer: crate.trait_families.Writer<crate.trait_families.Text> = crate.trait_families.Writer<crate.trait_families.Text>(encoder: RydshiftMirror.MutRef(get: { () -> crate.trait_families.Text in
                 return text
-            }
-            let called_closure_22: (crate.trait_families.Text) -> () = { (written_6: crate.trait_families.Text) -> () in
+            }, set: { (written_6: crate.trait_families.Text) -> () in
                 text = written_6
-            }
-            var writer: crate.trait_families.Writer<crate.trait_families.Text> = crate.trait_families.Writer<crate.trait_families.Text>(encoder: RydshiftMirror.MutRef(get: called_closure_21, set: called_closure_22), parts: RydshiftMirror.Vec<RydshiftMirror.RustString>(growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
-            let called_closure_23: () -> crate.trait_families.Writer<crate.trait_families.Text> = { () -> crate.trait_families.Writer<crate.trait_families.Text> in
+            }), parts: RydshiftMirror.Vec<RydshiftMirror.RustString>(growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
+            try crate.trait_families.impl0.visited(line, RydshiftMirror.MutRef(get: { () -> crate.trait_families.Writer<crate.trait_families.Text> in
                 return writer
-            }
-            let called_closure_24: (crate.trait_families.Writer<crate.trait_families.Text>) -> () = { (written_7: crate.trait_families.Writer<crate.trait_families.Text>) -> () in
+            }, set: { (written_7: crate.trait_families.Writer<crate.trait_families.Text>) -> () in
                 writer = written_7
-            }
-            try crate.trait_families.impl0.visited(line, RydshiftMirror.MutRef(get: called_closure_23, set: called_closure_24), crate.trait_families.impl3<crate.trait_families.Text, crate.trait_families.impl2, RydshiftMirror.NoGlue<crate.trait_families.Text>>.self, RydshiftMirror.NoGlue<crate.trait_families.Writer<crate.trait_families.Text>>.self)
-            let called_closure_25: () -> crate.trait_families.Writer<crate.trait_families.Text> = { () -> crate.trait_families.Writer<crate.trait_families.Text> in
+            }), crate.trait_families.impl3<crate.trait_families.Text, crate.trait_families.impl2, RydshiftMirror.NoGlue<crate.trait_families.Text>>.self, RydshiftMirror.NoGlue<crate.trait_families.Writer<crate.trait_families.Text>>.self)
+            try crate.trait_families.impl1.visited(total, RydshiftMirror.MutRef(get: { () -> crate.trait_families.Writer<crate.trait_families.Text> in
                 return writer
-            }
-            let called_closure_26: (crate.trait_families.Writer<crate.trait_families.Text>) -> () = { (written_8: crate.trait_families.Writer<crate.trait_families.Text>) -> () in
+            }, set: { (written_8: crate.trait_families.Writer<crate.trait_families.Text>) -> () in
                 writer = written_8
-            }
-            try crate.trait_families.impl1.visited(total, RydshiftMirror.MutRef(get: called_closure_25, set: called_closure_26), crate.trait_families.impl3<crate.trait_families.Text, crate.trait_families.impl2, RydshiftMirror.NoGlue<crate.trait_families.Text>>.self, RydshiftMirror.NoGlue<crate.trait_families.Writer<crate.trait_families.Text>>.self)
+            }), crate.trait_families.impl3<crate.trait_families.Text, crate.trait_families.impl2, RydshiftMirror.NoGlue<crate.trait_families.Text>>.self, RydshiftMirror.NoGlue<crate.trait_families.Writer<crate.trait_families.Text>>.self)
             do {
                 var value_34: RydshiftMirror.Arguments
                 let temporary_7: RydshiftMirror.RustString = try RydshiftMirror.Str.join(writer.parts.elements[...], RydshiftMirror.Str("; "))
                 let args_16: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_7)
                 let value_35: RydshiftMirror.RustString = args_16._0
-                let called_closure_27: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Display.fmt(value_35, formatter_9)
                 }
-                let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_27)]
+                let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_9)]
                 value_34 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
                 try RydshiftMirror.Io.print(value_34)
             }
@@ -661,7 +641,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 8098158118801048982, high: 8454633127696861405)
+                return RydshiftMirror.TypeId(low: 17205690611649643172, high: 4080893101674174771)
             }
         }
 
@@ -687,7 +667,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 1377507699630282355, high: 15361082307474942518)
+                return RydshiftMirror.TypeId(low: 13394985752091554246, high: 12785185900839446372)
             }
         }
 
@@ -713,7 +693,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 2063709172207469916, high: 1717286166600205099)
+                return RydshiftMirror.TypeId(low: 1912462952882904738, high: 15873946531313465164)
             }
         }
     }

@@ -37,7 +37,7 @@ function dropGlue3(value: RcType<{
 		Closure.drop(value.value);
 	}
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function clone(self: Noisy): Noisy {
@@ -61,23 +61,23 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function name(noisy: Noisy): string {
+export function name(noisy: Noisy): string {
 	return noisy[0];
 }
-function tupleName(held: [Noisy, RustStringType]): [string, number | bigint] {
+export function tupleName(held: [Noisy, RustStringType]): [string, number | bigint] {
 	return [held[0][0], IntegerCrossing.wideHybrid(RustString.len(held[1]))] satisfies [string, number | bigint];
 }
-function callTwice(callback: Ref<{
+export function callTwice(callback: Ref<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"]>): number | bigint {
 	return Usize.add(callback.v(Location.stdAt(stdSite0), Location.stdAt(stdSite0)), callback.v(Location.stdAt(stdSite0), Location.stdAt(stdSite0)), panicSite0);
 }
-function callShared(callback: {
+export function callShared(callback: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]): number {
 	return I32.add(callback(1, Location.stdAt(stdSite1), Location.stdAt(stdSite1)), callback(2, Location.stdAt(stdSite1), Location.stdAt(stdSite1)), panicSite1);
 }
-function consume(callback: {
+export function consume(callback: {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"]): string {
 	let live = true;
@@ -648,8 +648,10 @@ export function main(): undefined {
 					{
 						let unwound15 = false;
 						try {
-							loop: for (const item of ["first", "second"] satisfies string[]) {
-								const label: string = item;
+							const items: string[] = ["first", "second"] satisfies string[];
+							const len = items.length;
+							loop: for (let i = 0; i < len; i = i + 1) {
+								const label: string = items[i] as string;
 								const held11: Noisy = { 0: label } satisfies Noisy;
 								let live10 = true;
 								{
@@ -710,10 +712,13 @@ export function main(): undefined {
 									}
 								}
 							}
-							loop2: for (const item2 of callbacks) {
+							const len2 = callbacks.length;
+							loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
 								const callback2: {
 									"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-								}["call"] = item2;
+								}["call"] = callbacks[i2] as {
+									"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+								}["call"];
 								let v11!: Arguments;
 								const args17: [RustStringType] = [callback2(Location.stdAt(stdSite1), Location.stdAt(stdSite1))] satisfies [RustStringType];
 								const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt)] satisfies Argument[];
@@ -903,7 +908,7 @@ export function main(): undefined {
 		}
 	}
 }
-function doubled(value: number): number {
+export function doubled(value: number): number {
 	return I32.mul(value, 2, panicSite7);
 }
 export function panicCaseClosureBody(): undefined {
@@ -919,7 +924,7 @@ export function panicCaseClosureBody(): undefined {
 				let owned = true;
 				return Closure.remade(Closure.owning((): number | bigint => {
 					if (IntegerCrossing.wideHybrid(Str.len(name(held2))) > 2) {
-						panicArguments(Fmt.compose(["the closure panicked"], [], []), panicSite8);
+						return panicArguments(Fmt.compose(["the closure panicked"], [], []), panicSite8);
 					}
 					return 0;
 				}, (): void => {

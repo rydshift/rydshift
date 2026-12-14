@@ -2,44 +2,44 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { U8, IntegerCrossing, Bool, Str, Fmt, print, Island, Vec, Option, Result, Tuple, Discriminant, Iter, Location, OsStr, Env } from "@rydshift/mirror";
-import type { EnvArgsType, EnvVarsType, OptionType, Arguments, Argument } from "@rydshift/mirror";
+import { U8, IntegerCrossing, Bool, RustString, Fmt, print, Island, Vec, Option, Result, Tuple, Discriminant, Iter, Location, OsStr, Env } from "@rydshift/mirror";
+import type { EnvArgsType, EnvVarsType, OptionType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
 const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite0 = Location.at("tooling/testground/islands/src/crossed_environment.rs", 24, 45);
-export function environment(name: string): [string[], [string, string][], OptionType<string>] {
+export function environment(name: string): [RustStringType[], [RustStringType, RustStringType][], OptionType<RustStringType>] {
 	const call = Island.begin();
 	Island.text.encode(call, name);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1765", call);
-	const value = Island.of<[string[], [string, string][], OptionType<string>]>({
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1796", call);
+	const value = Island.of<[RustStringType[], [RustStringType, RustStringType][], OptionType<RustStringType>]>({
 		encode: (writer, value2) => {
-			Island.ownedVec(Island.string).encode(writer, value2[0]);
-			Island.ownedVec(Island.of<[string, string]>({
+			Island.ownedVec(Island.rustString).encode(writer, value2[0]);
+			Island.ownedVec(Island.of<[RustStringType, RustStringType]>({
 				encode: (writer2, value3) => {
-					Island.string.encode(writer2, value3[0]);
-					Island.string.encode(writer2, value3[1]);
+					Island.rustString.encode(writer2, value3[0]);
+					Island.rustString.encode(writer2, value3[1]);
 				},
 				decode: (reader2) => {
-					return [Island.string.decode(reader2), Island.string.decode(reader2)];
+					return [Island.rustString.decode(reader2), Island.rustString.decode(reader2)];
 				}
 			})).encode(writer, value2[1]);
-			Island.option(Island.string).encode(writer, value2[2]);
+			Island.option(Island.rustString).encode(writer, value2[2]);
 		},
 		decode: (reader) => {
 			return [
-				Island.ownedVec(Island.string).decode(reader),
-				Island.ownedVec(Island.of<[string, string]>({
+				Island.ownedVec(Island.rustString).decode(reader),
+				Island.ownedVec(Island.of<[RustStringType, RustStringType]>({
 					encode: (writer3, value4) => {
-						Island.string.encode(writer3, value4[0]);
-						Island.string.encode(writer3, value4[1]);
+						Island.rustString.encode(writer3, value4[0]);
+						Island.rustString.encode(writer3, value4[1]);
 					},
 					decode: (reader3) => {
-						return [Island.string.decode(reader3), Island.string.decode(reader3)];
+						return [Island.rustString.decode(reader3), Island.rustString.decode(reader3)];
 					}
 				})).decode(reader),
-				Island.option(Island.string).decode(reader)
+				Island.option(Island.rustString).decode(reader)
 			];
 		}
 	}).decode(answer);
@@ -47,19 +47,19 @@ export function environment(name: string): [string[], [string, string][], Option
 	return value;
 }
 export function main(): undefined {
-	let arguments_!: string[];
-	let variables!: [string, string][];
-	let path!: OptionType<string>;
+	let arguments_!: RustStringType[];
+	let variables!: [RustStringType, RustStringType][];
+	let path!: OptionType<RustStringType>;
 	const patternValue = environment("PATH");
 	true && (arguments_ = patternValue[0], true) && (variables = patternValue[1], true) && (path = patternValue[2], true);
 	let v!: Arguments;
 	const args: [boolean] = [{
 		...Vec.PartialEq({
-			...Str.PartialEq,
+			...RustString.PartialEq,
 			isEq: true
 		}, Location.stdAt(stdSite0)),
 		isEq: true
-	}.eq(arguments_, Iter.collectVec(Env.args(Env.PLAIN_STRINGS) satisfies EnvArgsType<string>, void 0, {
+	}.eq(arguments_, Iter.collectVec(Env.args(Env.STRING_OBJECTS) satisfies EnvArgsType<RustStringType>, void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -89,7 +89,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [boolean] = [IntegerCrossing.wideHybrid(Vec.len(arguments_)) === IntegerCrossing.wideHybrid(Iter.count(Env.args(Env.PLAIN_STRINGS) satisfies EnvArgsType<string>, void 0, panicSite0))] satisfies [boolean];
+	const args3: [boolean] = [IntegerCrossing.wideHybrid(Vec.len(arguments_)) === IntegerCrossing.wideHybrid(Iter.count(Env.args(Env.STRING_OBJECTS) satisfies EnvArgsType<RustStringType>, void 0, panicSite0))] satisfies [boolean];
 	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["as many arguments: ", "\n"], args4, [{
 		arg: 0,
@@ -106,17 +106,17 @@ export function main(): undefined {
 	let v3!: Arguments;
 	const args5: [boolean] = [{
 		...Vec.PartialEq({
-			...Tuple.PartialEq<[string, string]>([{
-				...Str.PartialEq,
+			...Tuple.PartialEq<[RustStringType, RustStringType]>([{
+				...RustString.PartialEq,
 				isEq: true
 			}, {
-				...Str.PartialEq,
+				...RustString.PartialEq,
 				isEq: true
 			}]),
 			isEq: true
 		}, Location.stdAt(stdSite0)),
 		isEq: true
-	}.eq(variables, Iter.collectVec(Env.vars(Env.PLAIN_STRINGS) satisfies EnvVarsType<string>, void 0, {
+	}.eq(variables, Iter.collectVec(Env.vars(Env.STRING_OBJECTS) satisfies EnvVarsType<RustStringType>, void 0, {
 		size: 48,
 		align: 8,
 		niche: {
@@ -148,11 +148,11 @@ export function main(): undefined {
 	let v4!: Arguments;
 	const args7: [boolean] = [{
 		...Option.PartialEq({
-			...Str.PartialEq,
+			...RustString.PartialEq,
 			isEq: true
 		}),
 		isEq: true
-	}.eq(path, Result.ok(Env.variable(OsStr.ofText("PATH"), Env.PLAIN_STRINGS)))] satisfies [boolean];
+	}.eq(path, Result.ok(Env.variable(OsStr.ofText("PATH"), Env.STRING_OBJECTS)))] satisfies [boolean];
 	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["same PATH: ", "\n"], args8, [{
 		arg: 0,

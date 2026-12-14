@@ -5,14 +5,14 @@ import RydshiftMirror
 
 extension crate {
     public enum from_iterator_kinds {
-        public static func gathered<Item, Collection, Witness2: RydshiftMirror.FromIteratorWitness, DropItem: RydshiftMirror.DropGlue, DropCollection: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<Item>, _ witness2: Witness2.Type, _ dropItem: DropItem.Type, _ dropCollection: DropCollection.Type) throws(RydshiftMirror.Panic) -> Collection where Witness2.Value == Collection, Witness2.A == Item, DropItem.Value == Item, DropCollection.Value == Collection {
+        public static func gathered<Item, Collection, Witness2: RydshiftMirror.FromIteratorWitness, DropItem: RydshiftMirror.DropGlue, DropCollection: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<Item>, _ witness2: Witness2.Type, _ dropItem: DropItem.Type, _ dropCollection: DropCollection.Type) throws(RydshiftMirror.Panic) -> Collection where Witness2.Value == Collection, Witness2.Item == Item, DropItem.Value == Item, DropCollection.Value == Collection {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_values = false
                 let called_closure_0: (Item) throws(RydshiftMirror.Panic) -> () = { (dropped: Item) throws(RydshiftMirror.Panic) -> () in
                     try DropItem.drop(dropped)
                 }
-                let result: Collection = try Witness2.fromIter(values.intoIter(.sequential).dropping(called_closure_0), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Item, RydshiftMirror.Elements<Item>>>.self)
+                let result: Collection = try Witness2.fromIter(values.intoIter(.sequential).dropping(called_closure_0), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Item, RydshiftMirror.Elements<Item>>>.self, at: RydshiftMirror.StdLocations.current.iterators.collectFromIter)
                 if RydshiftMirror.Live.holds(live_values) {
                     live_values = false
                     let called_closure_1: (Item) throws(RydshiftMirror.Panic) -> () = { (element: Item) throws(RydshiftMirror.Panic) -> () in

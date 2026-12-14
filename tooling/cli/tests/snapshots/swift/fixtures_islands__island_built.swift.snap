@@ -6,7 +6,7 @@ import RydshiftIsland_fixtures_islands
 
 extension crate {
     public enum island_built {
-        public struct Failure {
+        public struct Failure: RydshiftMirror.IslandPlaced {
             public var _handle: RydshiftMirror.IslandHandle
 
             public init(_handle: RydshiftMirror.IslandHandle) {
@@ -14,7 +14,7 @@ extension crate {
             }
 
             public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
-                try RydshiftMirror.Island.release(crate._islandEntries, value._handle, rydshift_lib_fixtures_islands_drop_1021)
+                try RydshiftMirror.Island.release(crate._islandEntries, value._handle, rydshift_lib_fixtures_islands_drop_1717)
             }
 
             public static func _islandCodec() -> RydshiftMirror.IslandCodec<crate.island_built.Failure> {
@@ -31,10 +31,9 @@ extension crate {
         public static func Failure_Message(_ field0: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> crate.island_built.Failure {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.string.encode(field0, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_2074()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_3145()
+            })
             let value: crate.island_built.Failure = try crate.island_built.Failure._islandCodec().decode(&reader)
             try reader.finish()
             return value
@@ -44,10 +43,9 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.string.encode(field0, &writer)
             try RydshiftMirror.IslandCodecs.u32.encode(field1, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_2075()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_3146()
+            })
             let value: crate.island_built.Failure = try crate.island_built.Failure._islandCodec().decode(&reader)
             try reader.finish()
             return value
@@ -55,20 +53,18 @@ extension crate {
 
         public static func Failure_Missing() throws(RydshiftMirror.Panic) -> crate.island_built.Failure {
             let writer = RydshiftMirror.Island.begin()
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_2076()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_3147()
+            })
             let value: crate.island_built.Failure = try crate.island_built.Failure._islandCodec().decode(&reader)
             try reader.finish()
             return value
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1028()
-            }
-            try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            try RydshiftMirror.Island.call(crate._islandEntries, { () -> () in
+                rydshift_lib_fixtures_islands_island_1724()
+            })
         }
     }
 }
@@ -78,7 +74,7 @@ extension crate.island_built.Failure {
         var live_text: Swift.Bool = true
         do throws(RydshiftMirror.Panic) {
             live_text = false
-            let result: crate.island_built.Failure = try crate.island_built.Failure_Message(try Witness1.into(text, at: RydshiftMirror.Location(file: "tooling/fixtures/islands/src/island_built.rs", line: (20 as Swift.UInt32), column: (31 as Swift.UInt32))))
+            let result: crate.island_built.Failure = try crate.island_built.Failure_Message(try Witness1.into(text, at: RydshiftMirror.Location(file: "tooling/fixtures/islands/src/island_built.rs", line: (21 as Swift.UInt32), column: (31 as Swift.UInt32))))
             if RydshiftMirror.Live.holds(live_text) {
                 live_text = false
                 try DropT0.drop(text)
@@ -145,10 +141,9 @@ extension crate.island_built.Failure {
     public static func describe(_ this: crate.island_built.Failure) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
         var writer = RydshiftMirror.Island.begin()
         try crate.island_built.Failure._islandCodec().encode(this, &writer)
-        let called_closure_0: () -> () = { () -> () in
-            rydshift_lib_fixtures_islands_island_1026()
-        }
-        var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+        var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+            rydshift_lib_fixtures_islands_island_1722()
+        })
         let value: RydshiftMirror.RustString = try RydshiftMirror.IslandCodecs.string.decode(&reader)
         try reader.finish()
         return value

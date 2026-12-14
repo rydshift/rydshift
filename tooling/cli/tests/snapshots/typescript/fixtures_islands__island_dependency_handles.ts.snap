@@ -2,10 +2,71 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { Island } from "@rydshift/mirror";
+import { Fmt, Island, ref, deref } from "@rydshift/mirror";
+import type { ResultType, Ref, FormatterType, FmtErrorType, LocationType } from "@rydshift/mirror";
 import "./island_errors.ts";
 import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
+export type Tagged<T> = {
+	0: T;
+};
+export function eq<T>(self: string, tagged: Tagged<T>, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): boolean {
+	const forwarded = (argument0_: T, argument1_: FormatterType): ResultType<undefined, FmtErrorType> => {
+		return Fmt.outcome(dictionary1.fmt(argument0_, argument1_));
+	};
+	const proxies = Island.proxies(island, [(receiver, input, output) => {
+		const argument0_2 = Island.proxyRead(held, receiver);
+		const argument1_2 = Island.lentFormatter.decode(input);
+		Island.finish(input);
+		Island.result(Island.unit, Island.fmtError).encode(output, forwarded(argument0_2, argument1_2));
+		Island.lentFormatter.encode(output, argument1_2);
+		return void 0;
+	}]);
+	const held = Island.proxySlot<T, T | Ref<T>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value) => {
+		if (drop0 !== void 0) {
+			drop0(value);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.text.encode(call, self);
+		Island.of<Tagged<T>>({
+			encode: (writer, value2) => {
+				held.reading.encode(writer, value2[0]);
+			},
+			decode: (reader) => {
+				return { 0: held.reading.decode(reader) };
+			}
+		}).encode(call, tagged);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1805", call);
+		const value3 = Island.bool.decode(answer);
+		Island.finish(answer);
+		return value3;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
 export function main(): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:1108");
+	Island.call(island, "rydshift:lib:fixtures_islands:island:1812");
+}
+export function impl0<T>(dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+}, drop0?: (value: T) => void): {
+	readonly eq: (left: string, right: Tagged<T>, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: string): undefined;
+} {
+	const record = { eq: (arg0: string, arg1: Tagged<T>, _at?: LocationType): boolean => {
+		return eq<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
 }

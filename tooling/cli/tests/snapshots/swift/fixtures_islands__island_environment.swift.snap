@@ -1,0 +1,96 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import RydshiftIsland_fixtures_islands
+
+extension crate {
+    public enum island_environment {
+        public static func island_arguments() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.RustString> {
+            let writer = RydshiftMirror.Island.begin()
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1885()
+            })
+            let value: RydshiftMirror.Vec<RydshiftMirror.RustString> = try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.string).decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func island_variables(_ name: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.RustString)>, Swift.Optional<RydshiftMirror.RustString>) {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.text.encode(name, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1886()
+            })
+            let value: (RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.RustString)>, Swift.Optional<RydshiftMirror.RustString>) = try RydshiftMirror.IslandCodecs.tuple(RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.tuple(RydshiftMirror.IslandCodecs.string, RydshiftMirror.IslandCodecs.string)), RydshiftMirror.IslandCodecs.option(RydshiftMirror.IslandCodecs.string)).decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let arguments: RydshiftMirror.Vec<RydshiftMirror.RustString> = try crate.island_environment.island_arguments()
+            do {
+                var value: RydshiftMirror.Arguments
+                let value_1: RydshiftMirror.Vec<RydshiftMirror.RustString> = arguments
+                let temporary: RydshiftMirror.Vec<RydshiftMirror.RustString> = try RydshiftMirror.Env.args().collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
+                let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.Vec<RydshiftMirror.RustString>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(value_1, temporary, at: RydshiftMirror.Location(file: "tooling/fixtures/islands/src/island_environment.rs", line: (29 as Swift.UInt32), column: (9 as Swift.UInt32))))
+                let value_2: Swift.Bool = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_2, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("same arguments: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                var value_3: RydshiftMirror.Arguments
+                let value_5: Swift.UInt = arguments.len
+                let value_4 = RydshiftMirror.Env.args()
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
+                    return try value_4.count()
+                }
+                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    try value_4.drop()
+                }
+                let args_2: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(value_5 == (try RydshiftMirror.Panics.withCleanup(called_closure_1, called_closure_2)))
+                let value_6: Swift.Bool = args_2._0
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_6, formatter_1)
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_3)]
+                value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("as many arguments: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_3)
+            }
+            let value_7: (RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.RustString)>, Swift.Optional<RydshiftMirror.RustString>) = try crate.island_environment.island_variables(RydshiftMirror.Str("PATH"))
+            let variables: RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.RustString)> = value_7.0
+            let path: Swift.Optional<RydshiftMirror.RustString> = value_7.1
+            do {
+                var value_8: RydshiftMirror.Arguments
+                let value_9: RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.RustString)> = variables
+                let temporary_1: RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.RustString)> = try RydshiftMirror.Env.vars().collectVec(RydshiftMirror.VecGrowth(size: (48 as Swift.Int), align: (8 as Swift.Int)))
+                let args_4: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.Vec<(RydshiftMirror.RustString, RydshiftMirror.RustString)>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.TuplePartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>, RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>>>.eq(value_9, temporary_1, at: RydshiftMirror.Location(file: "tooling/fixtures/islands/src/island_environment.rs", line: (38 as Swift.UInt32), column: (9 as Swift.UInt32))))
+                let value_10: Swift.Bool = args_4._0
+                let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_10, formatter_2)
+                }
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_4)]
+                value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("same variables: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_8)
+            }
+            do {
+                var value_11: RydshiftMirror.Arguments
+                let value_12: Swift.Optional<RydshiftMirror.RustString> = path
+                let temporary_2: Swift.Optional<RydshiftMirror.RustString> = RydshiftMirror.Env.variable(try RydshiftMirror.OsStrs.OfStr.asRef(RydshiftMirror.Str("PATH"))).ok()
+                let args_6: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(try RydshiftMirror.EqPartialEq<RydshiftMirror.Option<RydshiftMirror.RustString>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>>>.eq(value_12, temporary_2, at: RydshiftMirror.Location(file: "tooling/fixtures/islands/src/island_environment.rs", line: (40 as Swift.UInt32), column: (31 as Swift.UInt32))))
+                let value_13: Swift.Bool = args_6._0
+                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_13, formatter_3)
+                }
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_5)]
+                value_11 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("same PATH: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_11)
+            }
+            return
+        }
+    }
+}

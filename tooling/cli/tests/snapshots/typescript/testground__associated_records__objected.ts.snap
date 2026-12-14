@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { U8, Usize, Str, RustString, Fmt, Dyn, print, Vec, some, unwinding, Option, Tuple, RefRecord, deref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import { U8, Usize, Str, RustString, Fmt, Dyn, print, Vec, Ptr, some, unwinding, Option, Tuple, RefRecord, deref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, TypeLambda, Applied, FmtErrorType, RustStringType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/associated_records/objected.rs", 78, 17);
 function dropGlue0<V>(value: [V, number], drop0?: (value: V) => void): void {
@@ -953,6 +953,7 @@ export function frames<
 	Associated0 extends TypeLambda = TypeLambda,
 	Associated1 extends TypeLambda = TypeLambda
 >(framer: F, dictionary1: FramerRecord<F, Associated0, Associated1>, layout0: SortLayout, drop0?: (value: F) => void): RustStringType {
+	const tallyAddress = Ptr.storage(0n);
 	const frame2: Applied<Associated1, [string]> = dictionary1.frame(framer, "tile", Str.Debug, RefRecord.cloneShared<string>());
 	{
 		let unwound4 = false;

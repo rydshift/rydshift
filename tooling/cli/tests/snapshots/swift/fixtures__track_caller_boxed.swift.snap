@@ -21,8 +21,8 @@ extension crate {
                 var live_boxed: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
-                        let operand_1: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, ()>> = .`some`(boxed)
-                        try operand_1!.call((1 as Swift.UInt8))
+                        let operand_1: RydshiftMirror.Owning<Swift.UInt8, ()> = boxed
+                        try operand_1.call((1 as Swift.UInt8))
                     }
                     live_boxed = false
                     value = boxed
@@ -96,8 +96,8 @@ extension crate {
             var live_boxed: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
-                    let operand: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, ()>> = .`some`(boxed)
-                    try operand!.call((3 as Swift.UInt8))
+                    let operand: RydshiftMirror.Owning<Swift.UInt8, ()> = boxed
+                    try operand.call((3 as Swift.UInt8))
                 }
                 do {
                     var temporary: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, ()>> = nil
@@ -138,8 +138,8 @@ extension crate {
                         }
                         let value_9 = RydshiftMirror.Owning(called_closure_3, drop: nil)
                         let called_closure_4: (RydshiftMirror.Owning<Swift.UInt8, ()>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = { (adapted: RydshiftMirror.Owning<Swift.UInt8, ()>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
-                            return { (argument_1: Swift.UInt8, caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
-                                return try adapted.call(argument_1)
+                            return { (argument_3: Swift.UInt8, caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                                return try adapted.call(argument_3)
                             }
                         }
                         temporary_1 = .`some`(try crate.track_caller_boxed.boxed_of(value_9.adapted(called_closure_4), crate.track_caller_boxed._Layout1.self))
@@ -177,8 +177,8 @@ extension crate {
                     }
                     let value_13 = RydshiftMirror.Owning(called_closure_6, drop: nil)
                     let called_closure_7: (RydshiftMirror.Owning<Swift.UInt8, ()>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = { (adapted_1: RydshiftMirror.Owning<Swift.UInt8, ()>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
-                        return { (argument_2: Swift.UInt8, caller_2: RydshiftMirror.Location, trait_caller_2: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
-                            return try adapted_1.call(argument_2)
+                        return { (argument_6: Swift.UInt8, caller_2: RydshiftMirror.Location, trait_caller_2: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                            return try adapted_1.call(argument_6)
                         }
                     }
                     try crate.track_caller_boxed.called_through(value_13.adapted(called_closure_7), crate.track_caller_boxed._Layout2.self)
@@ -221,7 +221,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 16319103114055847624, high: 17991709896718624248)
+                return RydshiftMirror.TypeId(low: 13838454563232179517, high: 12591058257771082489)
             }
         }
 
@@ -247,7 +247,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 6912936443877091738, high: 8511653744084202844)
+                return RydshiftMirror.TypeId(low: 8613997351663677326, high: 6518552399304288965)
             }
         }
 
@@ -273,7 +273,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 14648144539654418808, high: 17686464211238507913)
+                return RydshiftMirror.TypeId(low: 5698180473684947615, high: 13921990124354131796)
             }
         }
     }

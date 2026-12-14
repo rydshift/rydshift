@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -154,11 +154,11 @@ extension crate {
         }
 
         public static func panic_case_btree_index() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<RydshiftMirror.Elements<Swift.UInt32>> = .`some`((try crate.collection_panics.sized((2 as Swift.UInt))).intoIter(.positional))
+            let operand: RydshiftMirror.Elements<Swift.UInt32> = (try crate.collection_panics.sized((2 as Swift.UInt))).intoIter(.positional)
             let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> (Swift.UInt32, Swift.UInt32) = { (key: Swift.UInt32) throws(RydshiftMirror.Panic) -> (Swift.UInt32, Swift.UInt32) in
                 return (key, key)
             }
-            let map: RydshiftMirror.BTreeMap<Swift.UInt32, Swift.UInt32> = try RydshiftMirror.BTreeMap<Swift.UInt32, Swift.UInt32>.gathered(operand!.map(called_closure_0), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.SortLayout(size: (8 as Swift.Int), copy: true, freeze: true))
+            let map: RydshiftMirror.BTreeMap<Swift.UInt32, Swift.UInt32> = try RydshiftMirror.BTreeMap<Swift.UInt32, Swift.UInt32>.gathered(operand.map(called_closure_0), RydshiftMirror.Integer<Swift.UInt32>.Ord.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt32>.PartialEq>.self, RydshiftMirror.SortLayout(size: (8 as Swift.Int), copy: true, freeze: true))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try map.index((7 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/collection_panics.rs", line: (63 as Swift.UInt32), column: (23 as Swift.UInt32))))

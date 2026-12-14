@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U32, F64, Bool, Fmt, print, Location } from "@rydshift/mirror";
@@ -106,15 +106,17 @@ export function factorial(n: number): number {
 	}
 }
 export function main(): undefined {
-	loop: for (const item of [
+	const items: [number, number][] = [
 		[5, 3] satisfies [number, number],
 		[-10, 7] satisfies [number, number],
 		[0, 0] satisfies [number, number]
-	] satisfies [number, number][]) {
-		const item2: [number, number] = item;
+	] satisfies [number, number][];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const item: [number, number] = items[i] as [number, number];
 		let left!: number;
 		let right!: number;
-		const patternValue = item2;
+		const patternValue = item;
 		true && (left = patternValue[0], true) && (right = patternValue[1], true);
 		let v!: Arguments;
 		const args: [number, number, number] = [
@@ -296,12 +298,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	loop2: for (const item3 of [
+	const items2: number[] = [
 		-2,
 		0,
 		7
-	] satisfies number[]) {
-		const number_: number = item3;
+	] satisfies number[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const number_: number = items2[i2] as number;
 		let v8!: Arguments;
 		const args15: [boolean, number] = [isEven(number_), number_] satisfies [boolean, number];
 		const args16: Argument[] = [Fmt.arg(args15[1], I32.Display.fmt), Fmt.arg(args15[0], Bool.Debug.fmt)] satisfies Argument[];
@@ -332,12 +336,14 @@ export function main(): undefined {
 		}]);
 		print(v8);
 	}
-	loop3: for (const item4 of [
+	const items3: number[] = [
 		-3,
 		0,
 		5
-	] satisfies number[]) {
-		const value: number = item4;
+	] satisfies number[];
+	const len3 = items3.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const value: number = items3[i3] as number;
 		let v9!: Arguments;
 		const args17: [boolean, number] = [isPositive(value), value] satisfies [boolean, number];
 		const args18: Argument[] = [Fmt.arg(args17[1], F64.Display.fmt), Fmt.arg(args17[0], Bool.Debug.fmt)] satisfies Argument[];
@@ -577,13 +583,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v22);
-	loop4: for (const item5 of [
+	const items4: number[] = [
 		0,
 		1,
 		5,
 		10
-	] satisfies number[]) {
-		const number_2: number = item5;
+	] satisfies number[];
+	const len4 = items4.length;
+	loop4: for (let i4 = 0; i4 < len4; i4 = i4 + 1) {
+		const number_2: number = items4[i4] as number;
 		let v23!: Arguments;
 		const args45: [number, number] = [factorial(number_2), number_2] satisfies [number, number];
 		const args46: Argument[] = [Fmt.arg(args45[1], U32.Display.fmt), Fmt.arg(args45[0], U32.Debug.fmt)] satisfies Argument[];

@@ -4,7 +4,7 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I64, U8, U16, U32, F32, F64, Char, Str, RustString, Fmt, print, Vec, ok, Result, Unit, deref, FmtError, Discriminant } from "@rydshift/mirror";
 import type { ResultType, Arguments, Argument, Ref, FmtErrorType, RustStringType } from "@rydshift/mirror";
-type Calls = {
+export type Calls = {
 	seen: RustStringType[];
 };
 export function default_(): Calls {
@@ -67,7 +67,7 @@ export function writeChar(self: Calls, character: string): ResultType<undefined,
 	Vec.push(s, v);
 	return ok(void 0);
 }
-function calls(arguments_: Arguments): RustStringType {
+export function calls(arguments_: Arguments): RustStringType {
 	let sink: Calls = impl0.default();
 	const written: ResultType<undefined, FmtErrorType> = impl1.writeFmt(sink, arguments_);
 	let v!: RustStringType;

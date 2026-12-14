@@ -9,7 +9,7 @@ extension crate {
         public static func checksum(_ bytes: Swift.ArraySlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
             return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt32 in
                 return RydshiftMirror.Island.lendSlice(bytes, { (start: Swift.Optional<Swift.UnsafePointer<Swift.UInt8>>, length: Swift.UInt) -> Swift.UInt32 in
-                    return rydshift_lib_testground_islands_island_1709(start, length)
+                    return rydshift_lib_testground_islands_island_2696(start, length)
                 })
             })
         }
@@ -120,7 +120,7 @@ extension crate.forced_aside.Accumulator {
             this = try crate.forced_aside.Accumulator._islandCodec().decode(&changed)
         }
         var reader = try RydshiftMirror.Island.sendChanging(crate._islandEntries, writer, { () -> () in
-            rydshift_lib_testground_islands_island_1713()
+            rydshift_lib_testground_islands_island_2700()
         }, receive)
         let value_1: Swift.UInt64 = try RydshiftMirror.IslandCodecs.u64.decode(&reader)
         try reader.finish()

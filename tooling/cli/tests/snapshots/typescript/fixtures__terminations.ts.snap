@@ -2,10 +2,10 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Bool, RustString, Fmt, print, Process, ok, err, panicArguments, unwinding, Never, ExitCode, Location } from "@rydshift/mirror";
+import { Bool, RustString, Fmt, print, Process, ok, err, panicArguments, unwinding, ExitCode, Location } from "@rydshift/mirror";
 import type { ResultType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/terminations.rs", 41, 5);
-type Outcome = {
+export type Outcome = {
 	failed: boolean;
 };
 export function report(self: Outcome): number {
@@ -30,7 +30,7 @@ export function report(self: Outcome): number {
 		return 0;
 	}
 }
-function reported<T>(value: T, dictionary1: {
+export function reported<T>(value: T, dictionary1: {
 	readonly report: (value: T) => number;
 }, drop0?: (value: T) => void): number {
 	let live = true;
@@ -172,8 +172,7 @@ export function panicCaseReportedError(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	panicArguments(Fmt.compose(["reported"], [], []), panicSite0);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["reported"], [], []), panicSite0);
 }
 export const impl0 = { report: (arg0: Outcome): number => {
 	return report(arg0);

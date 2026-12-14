@@ -2,13 +2,43 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, Fmt, print, Discriminant, Layouts } from "@rydshift/mirror";
-import type { Arguments, Argument, TypeLambda, SortLayout, LocationType } from "@rydshift/mirror";
+import { U8, Usize, Fmt, print, continued, continueUnwinding, Discriminant, Layouts } from "@rydshift/mirror";
+import type { Arguments, Argument, TypeLambda, Applied, SortLayout, LocationType } from "@rydshift/mirror";
+function dropGlue0<
+	T,
+	U
+>(value: [T, U], drop0?: (value: T) => void, drop1?: (value: U) => void): void {
+	let failure!: unknown;
+	try {
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped2 = value[1];
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
 export type CombinedLayoutRecord<
 	Self,
 	Associated0 extends TypeLambda
 > = {
 	"combinedLayout"<U>(arg0: Self, required0: SortLayout, caller0?: LocationType, drop1?: (value: U) => void): number | bigint;
+	readonly Output_drop?: (<U>(drop0?: (value: U) => void) => ((value: Applied<Associated0, [U]>) => void) | undefined) | undefined;
 };
 export type Holder<T> = {
 	0: T;
@@ -59,10 +89,18 @@ export interface impl0_Output<T> extends TypeLambda {
 	readonly target: [T, this["arguments"][0]];
 }
 export function impl0<T>(layout0: SortLayout, drop0?: (value: T) => void): {
-	"combinedLayout"<U>(arg0: Holder<T>, required0: SortLayout, caller0?: LocationType, drop1?: (value: U) => void): number | bigint;
+	"combinedLayout"<U_>(arg0: Holder<T>, required0: SortLayout, caller0?: LocationType, drop1?: (value: U_) => void): number | bigint;
+	readonly Output_drop?: (<U>(drop0?: (value: U) => void) => ((value: [T, U]) => void) | undefined) | undefined;
 } {
-	const record = { combinedLayout: <U>(arg0: Holder<T>, required0: SortLayout, caller0?: LocationType, drop1?: (value: U) => void): number | bigint => {
-		return combinedLayout(arg0, layout0, required0, drop0, drop1);
-	} };
+	const record = {
+		combinedLayout: <U>(arg0: Holder<T>, required0: SortLayout, caller0?: LocationType, drop1?: (value: U) => void): number | bigint => {
+			return combinedLayout(arg0, layout0, required0, drop0, drop1);
+		},
+		Output_drop: <U>(drop?: (value: U) => void): ((value: [T, U]) => void) | undefined => {
+			return (value: [T, U]): void => {
+				dropGlue0(value, drop0, drop);
+			};
+		}
+	};
 	return record;
 }

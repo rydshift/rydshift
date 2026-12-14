@@ -3,14 +3,11 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Fmt, print } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
 export type ConcreteRecord<Self> = {
 	"value"(): number;
 };
-export type ConcreteObjectRecord<Self> = {
-	"value"(): number;
-};
-export function value<Self>(dictionary2: DynBound<Self, ConcreteObjectRecord<Self>, ConcreteRecord<Self>>, drop0?: (value: Self) => void): number {
+export function value<Self>(dictionary2: ConcreteRecord<Self>, drop0?: (value: Self) => void): number {
 	return U8.Default.default();
 }
 export function main(): undefined {

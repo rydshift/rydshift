@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -292,21 +292,21 @@ extension crate {
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         let value = (0 as Swift.UInt32)
                         let value_1 = (100 as Swift.UInt32)
-                        var next: Swift.Optional<Swift.UInt32> = RydshiftMirror.Integer<Swift.UInt32>.rangeStart(value, value_1)
-                        block: while let key: Swift.UInt32 = next {
-                            next = RydshiftMirror.Integer<Swift.UInt32>.rangeNext(key, value_1)
-                            do {
-                                let value_2: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = map
-                                let operand: Swift.Optional<crate.hash_growth.Key> = .`some`(crate.hash_growth.Key(key: key, id: key))
-                                let called_closure_0: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
-                                    try crate.hash_growth.Key._drop(dropped)
-                                }
-                                let called_closure_1: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
-                                    try crate.hash_growth.Value._drop(dropped)
-                                }
-                                let discarded: Swift.Optional<crate.hash_growth.Value> = try value_2.insert(operand!, crate.hash_growth.Value(key), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_0, value: called_closure_1))
-                                if case .`some`(let payload) = discarded {
-                                    try crate.hash_growth.Value._drop(payload)
+                        if value < value_1 {
+                            block: for key: Swift.UInt32 in value ..< value_1 {
+                                do {
+                                    let value_2: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = map
+                                    let operand: crate.hash_growth.Key = crate.hash_growth.Key(key: key, id: key)
+                                    let called_closure_0: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.hash_growth.Key._drop(dropped)
+                                    }
+                                    let called_closure_1: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.hash_growth.Value._drop(dropped)
+                                    }
+                                    let discarded: Swift.Optional<crate.hash_growth.Value> = try value_2.insert(operand, crate.hash_growth.Value(key), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_0, value: called_closure_1))
+                                    if case .`some`(let payload) = discarded {
+                                        try crate.hash_growth.Value._drop(payload)
+                                    }
                                 }
                             }
                         }
@@ -324,21 +324,21 @@ extension crate {
                     let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         let value_4 = (0 as Swift.UInt32)
                         let value_5 = (20 as Swift.UInt32)
-                        var next_1: Swift.Optional<Swift.UInt32> = RydshiftMirror.Integer<Swift.UInt32>.rangeStart(value_4, value_5)
-                        block_1: while let key_1: Swift.UInt32 = next_1 {
-                            next_1 = RydshiftMirror.Integer<Swift.UInt32>.rangeNext(key_1, value_5)
-                            do {
-                                let value_6: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = map
-                                let operand_2: Swift.Optional<crate.hash_growth.Key> = .`some`(crate.hash_growth.Key(key: key_1, id: key_1))
-                                let called_closure_0: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
-                                    try crate.hash_growth.Key._drop(dropped)
-                                }
-                                let called_closure_1: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
-                                    try crate.hash_growth.Value._drop(dropped)
-                                }
-                                let discarded_1: Swift.Optional<crate.hash_growth.Value> = try value_6.insert(operand_2!, crate.hash_growth.Value(key_1), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_0, value: called_closure_1))
-                                if case .`some`(let payload) = discarded_1 {
-                                    try crate.hash_growth.Value._drop(payload)
+                        if value_4 < value_5 {
+                            block_1: for key_1: Swift.UInt32 in value_4 ..< value_5 {
+                                do {
+                                    let value_6: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = map
+                                    let operand_2: crate.hash_growth.Key = crate.hash_growth.Key(key: key_1, id: key_1)
+                                    let called_closure_0: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.hash_growth.Key._drop(dropped)
+                                    }
+                                    let called_closure_1: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
+                                        try crate.hash_growth.Value._drop(dropped)
+                                    }
+                                    let discarded_1: Swift.Optional<crate.hash_growth.Value> = try value_6.insert(operand_2, crate.hash_growth.Value(key_1), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_0, value: called_closure_1))
+                                    if case .`some`(let payload) = discarded_1 {
+                                        try crate.hash_growth.Value._drop(payload)
+                                    }
                                 }
                             }
                         }
@@ -383,10 +383,9 @@ extension crate {
                                 let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.UInt32, Swift.Bool> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.UInt32, Swift.Bool> in
                                     return make_1()
                                 }
-                                let called_closure_2: () -> RydshiftMirror.Owning<Swift.UInt32, Swift.Bool> = { () -> RydshiftMirror.Owning<Swift.UInt32, Swift.Bool> in
+                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<Swift.UInt32, Swift.Bool> in
                                     return make_1()
-                                }
-                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                })
                             }
                             let value_10 = value_9.filter(make_1())
                             let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
@@ -412,10 +411,9 @@ extension crate {
                         let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<()> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<()> in
                             return make()
                         }
-                        let called_closure_2: () -> RydshiftMirror.Owning<()> = { () -> RydshiftMirror.Owning<()> in
+                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<()> in
                             return make()
-                        }
-                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                        })
                     }
                     let value_14 = make()
                     let called_closure_4: (RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = { (adapted_2: RydshiftMirror.Owning<()>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
@@ -430,21 +428,21 @@ extension crate {
                         do {
                             let value_15 = (200 as Swift.UInt32)
                             let value_16 = (260 as Swift.UInt32)
-                            var next_2: Swift.Optional<Swift.UInt32> = RydshiftMirror.Integer<Swift.UInt32>.rangeStart(value_15, value_16)
-                            block_2: while let key_3: Swift.UInt32 = next_2 {
-                                next_2 = RydshiftMirror.Integer<Swift.UInt32>.rangeNext(key_3, value_16)
-                                do {
-                                    let called_closure_0: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
-                                        try crate.hash_growth.Key._drop(dropped)
+                            if value_15 < value_16 {
+                                block_2: for key_3: Swift.UInt32 in value_15 ..< value_16 {
+                                    do {
+                                        let called_closure_0: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.hash_growth.Key._drop(dropped)
+                                        }
+                                        let called_closure_1: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.hash_growth.Value._drop(dropped)
+                                        }
+                                        let operand_6: RydshiftMirror.HashEntry<crate.hash_growth.Key, crate.hash_growth.Value> = try map.entry(crate.hash_growth.Key(key: key_3, id: key_3), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_0, value: called_closure_1))
+                                        let called_closure_2: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.hash_growth.Value._drop(dropped)
+                                        }
+                                        _ = try operand_6.orInsert(crate.hash_growth.Value(key_3), called_closure_2)
                                     }
-                                    let called_closure_1: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
-                                        try crate.hash_growth.Value._drop(dropped)
-                                    }
-                                    let operand_6: Swift.Optional<RydshiftMirror.HashEntry<crate.hash_growth.Key, crate.hash_growth.Value>> = .`some`(try map.entry(crate.hash_growth.Key(key: key_3, id: key_3), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_0, value: called_closure_1)))
-                                    let called_closure_2: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
-                                        try crate.hash_growth.Value._drop(dropped)
-                                    }
-                                    _ = try operand_6!.orInsert(crate.hash_growth.Value(key_3), called_closure_2)
                                 }
                             }
                         }
@@ -473,37 +471,37 @@ extension crate {
                     let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         let value_20 = (0 as Swift.UInt32)
                         let value_21 = (40 as Swift.UInt32)
-                        var next_3: Swift.Optional<Swift.UInt32> = RydshiftMirror.Integer<Swift.UInt32>.rangeStart(value_20, value_21)
-                        block_3: while let key_4: Swift.UInt32 = next_3 {
-                            next_3 = RydshiftMirror.Integer<Swift.UInt32>.rangeNext(key_4, value_21)
-                            do {
-                                var temporary_1: Swift.Optional<crate.hash_growth.Key> = nil
-                                do throws(RydshiftMirror.Panic) {
-                                    let value_22: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = map
-                                    temporary_1 = .`some`(crate.hash_growth.Key(key: key_4, id: (0 as Swift.UInt32)))
-                                    let called_closure_0: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
-                                        try crate.hash_growth.Key._drop(dropped)
-                                    }
-                                    let called_closure_1: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
-                                        try crate.hash_growth.Value._drop(dropped)
-                                    }
-                                    let discarded_2: Swift.Optional<crate.hash_growth.Value> = try value_22.removeBorrowed(temporary_1!, RydshiftMirror.Itself<crate.hash_growth.Key>.self, crate.hash_growth.impl3.self, RydshiftMirror.EqPartialEq<crate.hash_growth.impl1>.self, RydshiftMirror.RandomState.BuildHasher.self, RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_0, value: called_closure_1))
-                                    if case .`some`(let payload) = discarded_2 {
-                                        try crate.hash_growth.Value._drop(payload)
-                                    }
-                                } catch let panic_1 {
-                                    let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
-                                        if case .`some`(let dropped_2) = temporary_1 {
-                                            temporary_1 = nil
-                                            try crate.hash_growth.Key._drop(dropped_2)
+                        if value_20 < value_21 {
+                            block_3: for key_4: Swift.UInt32 in value_20 ..< value_21 {
+                                do {
+                                    var temporary_1: Swift.Optional<crate.hash_growth.Key> = nil
+                                    do throws(RydshiftMirror.Panic) {
+                                        let value_22: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = map
+                                        temporary_1 = .`some`(crate.hash_growth.Key(key: key_4, id: (0 as Swift.UInt32)))
+                                        let called_closure_0: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.hash_growth.Key._drop(dropped)
                                         }
+                                        let called_closure_1: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
+                                            try crate.hash_growth.Value._drop(dropped)
+                                        }
+                                        let discarded_2: Swift.Optional<crate.hash_growth.Value> = try value_22.removeBorrowed(temporary_1!, RydshiftMirror.Itself<crate.hash_growth.Key>.self, crate.hash_growth.impl3.self, RydshiftMirror.EqPartialEq<crate.hash_growth.impl1>.self, RydshiftMirror.RandomState.BuildHasher.self, RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_0, value: called_closure_1))
+                                        if case .`some`(let payload) = discarded_2 {
+                                            try crate.hash_growth.Value._drop(payload)
+                                        }
+                                    } catch let panic_1 {
+                                        let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                            if case .`some`(let dropped_2) = temporary_1 {
+                                                temporary_1 = nil
+                                                try crate.hash_growth.Key._drop(dropped_2)
+                                            }
+                                        }
+                                        RydshiftMirror.Panics.unwinding(panic_1, called_closure_2)
+                                        throw panic_1
                                     }
-                                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_2)
-                                    throw panic_1
-                                }
-                                if case .`some`(let dropped_2) = temporary_1 {
-                                    temporary_1 = nil
-                                    try crate.hash_growth.Key._drop(dropped_2)
+                                    if case .`some`(let dropped_2) = temporary_1 {
+                                        temporary_1 = nil
+                                        try crate.hash_growth.Key._drop(dropped_2)
+                                    }
                                 }
                             }
                         }
@@ -525,21 +523,21 @@ extension crate {
                             do {
                                 let value_24 = (0 as Swift.UInt32)
                                 let value_25 = (12 as Swift.UInt32)
-                                var next_4: Swift.Optional<Swift.UInt32> = RydshiftMirror.Integer<Swift.UInt32>.rangeStart(value_24, value_25)
-                                block_4: while let key_5: Swift.UInt32 = next_4 {
-                                    next_4 = RydshiftMirror.Integer<Swift.UInt32>.rangeNext(key_5, value_25)
-                                    do {
-                                        let value_26: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = refilled
-                                        let operand_8: Swift.Optional<crate.hash_growth.Key> = .`some`(crate.hash_growth.Key(key: key_5, id: key_5))
-                                        let called_closure_0: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
-                                            try crate.hash_growth.Key._drop(dropped)
-                                        }
-                                        let called_closure_1: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
-                                            try crate.hash_growth.Value._drop(dropped)
-                                        }
-                                        let discarded_3: Swift.Optional<crate.hash_growth.Value> = try value_26.insert(operand_8!, crate.hash_growth.Value(key_5), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_0, value: called_closure_1))
-                                        if case .`some`(let payload) = discarded_3 {
-                                            try crate.hash_growth.Value._drop(payload)
+                                if value_24 < value_25 {
+                                    block_4: for key_5: Swift.UInt32 in value_24 ..< value_25 {
+                                        do {
+                                            let value_26: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = refilled
+                                            let operand_8: crate.hash_growth.Key = crate.hash_growth.Key(key: key_5, id: key_5)
+                                            let called_closure_0: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
+                                                try crate.hash_growth.Key._drop(dropped)
+                                            }
+                                            let called_closure_1: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
+                                                try crate.hash_growth.Value._drop(dropped)
+                                            }
+                                            let discarded_3: Swift.Optional<crate.hash_growth.Value> = try value_26.insert(operand_8, crate.hash_growth.Value(key_5), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_0, value: called_closure_1))
+                                            if case .`some`(let payload) = discarded_3 {
+                                                try crate.hash_growth.Value._drop(payload)
+                                            }
                                         }
                                     }
                                 }
@@ -547,37 +545,37 @@ extension crate {
                             do {
                                 let value_27 = (0 as Swift.UInt32)
                                 let value_28 = (8 as Swift.UInt32)
-                                var next_5: Swift.Optional<Swift.UInt32> = RydshiftMirror.Integer<Swift.UInt32>.rangeStart(value_27, value_28)
-                                block_5: while let key_6: Swift.UInt32 = next_5 {
-                                    next_5 = RydshiftMirror.Integer<Swift.UInt32>.rangeNext(key_6, value_28)
-                                    do {
-                                        var temporary_2: Swift.Optional<crate.hash_growth.Key> = nil
-                                        do throws(RydshiftMirror.Panic) {
-                                            let value_29: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = refilled
-                                            temporary_2 = .`some`(crate.hash_growth.Key(key: key_6, id: (0 as Swift.UInt32)))
-                                            let called_closure_2: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
-                                                try crate.hash_growth.Key._drop(dropped)
-                                            }
-                                            let called_closure_3: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
-                                                try crate.hash_growth.Value._drop(dropped)
-                                            }
-                                            let discarded_4: Swift.Optional<crate.hash_growth.Value> = try value_29.removeBorrowed(temporary_2!, RydshiftMirror.Itself<crate.hash_growth.Key>.self, crate.hash_growth.impl3.self, RydshiftMirror.EqPartialEq<crate.hash_growth.impl1>.self, RydshiftMirror.RandomState.BuildHasher.self, RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_2, value: called_closure_3))
-                                            if case .`some`(let payload) = discarded_4 {
-                                                try crate.hash_growth.Value._drop(payload)
-                                            }
-                                        } catch let panic_2 {
-                                            let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
-                                                if case .`some`(let dropped_3) = temporary_2 {
-                                                    temporary_2 = nil
-                                                    try crate.hash_growth.Key._drop(dropped_3)
+                                if value_27 < value_28 {
+                                    block_5: for key_6: Swift.UInt32 in value_27 ..< value_28 {
+                                        do {
+                                            var temporary_2: Swift.Optional<crate.hash_growth.Key> = nil
+                                            do throws(RydshiftMirror.Panic) {
+                                                let value_29: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = refilled
+                                                temporary_2 = .`some`(crate.hash_growth.Key(key: key_6, id: (0 as Swift.UInt32)))
+                                                let called_closure_2: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
+                                                    try crate.hash_growth.Key._drop(dropped)
                                                 }
+                                                let called_closure_3: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
+                                                    try crate.hash_growth.Value._drop(dropped)
+                                                }
+                                                let discarded_4: Swift.Optional<crate.hash_growth.Value> = try value_29.removeBorrowed(temporary_2!, RydshiftMirror.Itself<crate.hash_growth.Key>.self, crate.hash_growth.impl3.self, RydshiftMirror.EqPartialEq<crate.hash_growth.impl1>.self, RydshiftMirror.RandomState.BuildHasher.self, RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_2, value: called_closure_3))
+                                                if case .`some`(let payload) = discarded_4 {
+                                                    try crate.hash_growth.Value._drop(payload)
+                                                }
+                                            } catch let panic_2 {
+                                                let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                                    if case .`some`(let dropped_3) = temporary_2 {
+                                                        temporary_2 = nil
+                                                        try crate.hash_growth.Key._drop(dropped_3)
+                                                    }
+                                                }
+                                                RydshiftMirror.Panics.unwinding(panic_2, called_closure_4)
+                                                throw panic_2
                                             }
-                                            RydshiftMirror.Panics.unwinding(panic_2, called_closure_4)
-                                            throw panic_2
-                                        }
-                                        if case .`some`(let dropped_3) = temporary_2 {
-                                            temporary_2 = nil
-                                            try crate.hash_growth.Key._drop(dropped_3)
+                                            if case .`some`(let dropped_3) = temporary_2 {
+                                                temporary_2 = nil
+                                                try crate.hash_growth.Key._drop(dropped_3)
+                                            }
                                         }
                                     }
                                 }
@@ -585,21 +583,21 @@ extension crate {
                             do {
                                 let value_30 = (20 as Swift.UInt32)
                                 let value_31 = (40 as Swift.UInt32)
-                                var next_6: Swift.Optional<Swift.UInt32> = RydshiftMirror.Integer<Swift.UInt32>.rangeStart(value_30, value_31)
-                                block_6: while let key_7: Swift.UInt32 = next_6 {
-                                    next_6 = RydshiftMirror.Integer<Swift.UInt32>.rangeNext(key_7, value_31)
-                                    do {
-                                        let value_32: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = refilled
-                                        let operand_10: Swift.Optional<crate.hash_growth.Key> = .`some`(crate.hash_growth.Key(key: key_7, id: key_7))
-                                        let called_closure_5: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
-                                            try crate.hash_growth.Key._drop(dropped)
-                                        }
-                                        let called_closure_6: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
-                                            try crate.hash_growth.Value._drop(dropped)
-                                        }
-                                        let discarded_5: Swift.Optional<crate.hash_growth.Value> = try value_32.insert(operand_10!, crate.hash_growth.Value(key_7), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_5, value: called_closure_6))
-                                        if case .`some`(let payload) = discarded_5 {
-                                            try crate.hash_growth.Value._drop(payload)
+                                if value_30 < value_31 {
+                                    block_6: for key_7: Swift.UInt32 in value_30 ..< value_31 {
+                                        do {
+                                            let value_32: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = refilled
+                                            let operand_10: crate.hash_growth.Key = crate.hash_growth.Key(key: key_7, id: key_7)
+                                            let called_closure_5: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
+                                                try crate.hash_growth.Key._drop(dropped)
+                                            }
+                                            let called_closure_6: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
+                                                try crate.hash_growth.Value._drop(dropped)
+                                            }
+                                            let discarded_5: Swift.Optional<crate.hash_growth.Value> = try value_32.insert(operand_10, crate.hash_growth.Value(key_7), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_5, value: called_closure_6))
+                                            if case .`some`(let payload) = discarded_5 {
+                                                try crate.hash_growth.Value._drop(payload)
+                                            }
                                         }
                                     }
                                 }
@@ -661,7 +659,7 @@ extension crate {
                         do throws(RydshiftMirror.Panic) {
                             do {
                                 let value_36: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = copy
-                                let operand_12: Swift.Optional<RydshiftMirror.Iter<(crate.hash_growth.Key, crate.hash_growth.Value)>> = .`some`(map.drain().dropping({ (dropped: (crate.hash_growth.Key, crate.hash_growth.Value)) throws(RydshiftMirror.Panic) -> () in
+                                let operand_12: RydshiftMirror.Iter<(crate.hash_growth.Key, crate.hash_growth.Value)> = map.drain().dropping({ (dropped: (crate.hash_growth.Key, crate.hash_growth.Value)) throws(RydshiftMirror.Panic) -> () in
                                     do throws(RydshiftMirror.Panic) {
                                         try crate.hash_growth.Key._drop(dropped.0)
                                     } catch let dropping {
@@ -672,14 +670,14 @@ extension crate {
                                         throw dropping
                                     }
                                     try crate.hash_growth.Value._drop(dropped.1)
-                                }))
+                                })
                                 let called_closure_0: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
                                     try crate.hash_growth.Key._drop(dropped)
                                 }
                                 let called_closure_1: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
                                     try crate.hash_growth.Value._drop(dropped)
                                 }
-                                try value_36.extend(operand_12!.take((30 as Swift.UInt)).dropping({ (dropped: (crate.hash_growth.Key, crate.hash_growth.Value)) throws(RydshiftMirror.Panic) -> () in
+                                try value_36.extend(operand_12.take((30 as Swift.UInt)).dropping({ (dropped: (crate.hash_growth.Key, crate.hash_growth.Value)) throws(RydshiftMirror.Panic) -> () in
                                     do throws(RydshiftMirror.Panic) {
                                         try crate.hash_growth.Key._drop(dropped.0)
                                     } catch let dropping {
@@ -695,21 +693,21 @@ extension crate {
                             do {
                                 let value_37 = (300 as Swift.UInt32)
                                 let value_38 = (340 as Swift.UInt32)
-                                var next_7: Swift.Optional<Swift.UInt32> = RydshiftMirror.Integer<Swift.UInt32>.rangeStart(value_37, value_38)
-                                block_7: while let key_8: Swift.UInt32 = next_7 {
-                                    next_7 = RydshiftMirror.Integer<Swift.UInt32>.rangeNext(key_8, value_38)
-                                    do {
-                                        let value_39: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = copy
-                                        let operand_14: Swift.Optional<crate.hash_growth.Key> = .`some`(crate.hash_growth.Key(key: key_8, id: key_8))
-                                        let called_closure_2: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
-                                            try crate.hash_growth.Key._drop(dropped)
-                                        }
-                                        let called_closure_3: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
-                                            try crate.hash_growth.Value._drop(dropped)
-                                        }
-                                        let discarded_6: Swift.Optional<crate.hash_growth.Value> = try value_39.insert(operand_14!, crate.hash_growth.Value(key_8), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_2, value: called_closure_3))
-                                        if case .`some`(let payload) = discarded_6 {
-                                            try crate.hash_growth.Value._drop(payload)
+                                if value_37 < value_38 {
+                                    block_7: for key_8: Swift.UInt32 in value_37 ..< value_38 {
+                                        do {
+                                            let value_39: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = copy
+                                            let operand_14: crate.hash_growth.Key = crate.hash_growth.Key(key: key_8, id: key_8)
+                                            let called_closure_2: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
+                                                try crate.hash_growth.Key._drop(dropped)
+                                            }
+                                            let called_closure_3: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
+                                                try crate.hash_growth.Value._drop(dropped)
+                                            }
+                                            let discarded_6: Swift.Optional<crate.hash_growth.Value> = try value_39.insert(operand_14, crate.hash_growth.Value(key_8), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_2, value: called_closure_3))
+                                            if case .`some`(let payload) = discarded_6 {
+                                                try crate.hash_growth.Value._drop(payload)
+                                            }
                                         }
                                     }
                                 }
@@ -777,21 +775,21 @@ extension crate {
                             do {
                                 let value_45 = (0 as Swift.UInt32)
                                 let value_46 = (60 as Swift.UInt32)
-                                var next_8: Swift.Optional<Swift.UInt32> = RydshiftMirror.Integer<Swift.UInt32>.rangeStart(value_45, value_46)
-                                block_8: while let key_9: Swift.UInt32 = next_8 {
-                                    next_8 = RydshiftMirror.Integer<Swift.UInt32>.rangeNext(key_9, value_46)
-                                    do {
-                                        let value_47: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = sized
-                                        let operand_16: Swift.Optional<crate.hash_growth.Key> = .`some`(crate.hash_growth.Key(key: key_9, id: key_9))
-                                        let called_closure_0: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
-                                            try crate.hash_growth.Key._drop(dropped)
-                                        }
-                                        let called_closure_1: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
-                                            try crate.hash_growth.Value._drop(dropped)
-                                        }
-                                        let discarded_7: Swift.Optional<crate.hash_growth.Value> = try value_47.insert(operand_16!, crate.hash_growth.Value(key_9), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_0, value: called_closure_1))
-                                        if case .`some`(let payload) = discarded_7 {
-                                            try crate.hash_growth.Value._drop(payload)
+                                if value_45 < value_46 {
+                                    block_8: for key_9: Swift.UInt32 in value_45 ..< value_46 {
+                                        do {
+                                            let value_47: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = sized
+                                            let operand_16: crate.hash_growth.Key = crate.hash_growth.Key(key: key_9, id: key_9)
+                                            let called_closure_0: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
+                                                try crate.hash_growth.Key._drop(dropped)
+                                            }
+                                            let called_closure_1: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
+                                                try crate.hash_growth.Value._drop(dropped)
+                                            }
+                                            let discarded_7: Swift.Optional<crate.hash_growth.Value> = try value_47.insert(operand_16, crate.hash_growth.Value(key_9), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_0, value: called_closure_1))
+                                            if case .`some`(let payload) = discarded_7 {
+                                                try crate.hash_growth.Value._drop(payload)
+                                            }
                                         }
                                     }
                                 }
@@ -849,8 +847,8 @@ extension crate {
                 do {
                     let called_closure_15: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> (crate.hash_growth.Key, crate.hash_growth.Value) = { (key_10: Swift.UInt32) throws(RydshiftMirror.Panic) -> (crate.hash_growth.Key, crate.hash_growth.Value) in
-                            let operand_18: Swift.Optional<crate.hash_growth.Key> = .`some`(crate.hash_growth.Key(key: try RydshiftMirror.Integer<Swift.UInt32>.rem(key_10, (50 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hash_growth.rs", line: (170 as Swift.UInt32), column: (30 as Swift.UInt32))), id: key_10))
-                            return (operand_18!, crate.hash_growth.Value(key_10))
+                            let operand_18: crate.hash_growth.Key = crate.hash_growth.Key(key: try RydshiftMirror.Integer<Swift.UInt32>.rem(key_10, (50 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/hash_growth.rs", line: (170 as Swift.UInt32), column: (30 as Swift.UInt32))), id: key_10)
+                            return (operand_18, crate.hash_growth.Value(key_10))
                         }
                         let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
                             return try RydshiftMirror.RandomState.Default.`default`()
@@ -938,10 +936,10 @@ extension crate {
                         do {
                             let value_57 = (0 as Swift.UInt8)
                             let value_58 = (40 as Swift.UInt8)
-                            var next_9: Swift.Optional<Swift.UInt8> = RydshiftMirror.Integer<Swift.UInt8>.rangeStart(value_57, value_58)
-                            block_9: while let byte: Swift.UInt8 = next_9 {
-                                next_9 = RydshiftMirror.Integer<Swift.UInt8>.rangeNext(byte, value_58)
-                                _ = try tiny.insert(crate.hash_growth.Tiny(byte))
+                            if value_57 < value_58 {
+                                block_9: for byte: Swift.UInt8 in value_57 ..< value_58 {
+                                    _ = try tiny.insert(crate.hash_growth.Tiny(byte))
+                                }
                             }
                         }
                         do {
@@ -1050,28 +1048,28 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     do {
                         let value_74: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = small
-                        let operand_22: Swift.Optional<crate.hash_growth.Key> = .`some`(crate.hash_growth.Key(key: (1 as Swift.UInt32), id: (1001 as Swift.UInt32)))
+                        let operand_22: crate.hash_growth.Key = crate.hash_growth.Key(key: (1 as Swift.UInt32), id: (1001 as Swift.UInt32))
                         let called_closure_21: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
                             try crate.hash_growth.Key._drop(dropped)
                         }
                         let called_closure_22: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
                             try crate.hash_growth.Value._drop(dropped)
                         }
-                        let discarded_8: Swift.Optional<crate.hash_growth.Value> = try value_74.insert(operand_22!, crate.hash_growth.Value((1001 as Swift.UInt32)), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_21, value: called_closure_22))
+                        let discarded_8: Swift.Optional<crate.hash_growth.Value> = try value_74.insert(operand_22, crate.hash_growth.Value((1001 as Swift.UInt32)), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_21, value: called_closure_22))
                         if case .`some`(let payload) = discarded_8 {
                             try crate.hash_growth.Value._drop(payload)
                         }
                     }
                     do {
                         let value_75: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = small
-                        let operand_24: Swift.Optional<crate.hash_growth.Key> = .`some`(crate.hash_growth.Key(key: (2 as Swift.UInt32), id: (1002 as Swift.UInt32)))
+                        let operand_24: crate.hash_growth.Key = crate.hash_growth.Key(key: (2 as Swift.UInt32), id: (1002 as Swift.UInt32))
                         let called_closure_23: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
                             try crate.hash_growth.Key._drop(dropped)
                         }
                         let called_closure_24: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
                             try crate.hash_growth.Value._drop(dropped)
                         }
-                        let discarded_9: Swift.Optional<crate.hash_growth.Value> = try value_75.insert(operand_24!, crate.hash_growth.Value((1002 as Swift.UInt32)), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_23, value: called_closure_24))
+                        let discarded_9: Swift.Optional<crate.hash_growth.Value> = try value_75.insert(operand_24, crate.hash_growth.Value((1002 as Swift.UInt32)), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_23, value: called_closure_24))
                         if case .`some`(let payload) = discarded_9 {
                             try crate.hash_growth.Value._drop(payload)
                         }
@@ -1084,11 +1082,11 @@ extension crate {
                         let called_closure_26: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
                             try crate.hash_growth.Value._drop(dropped)
                         }
-                        let operand_27: Swift.Optional<RydshiftMirror.HashEntry<crate.hash_growth.Key, crate.hash_growth.Value>> = .`some`(try small.entry(crate.hash_growth.Key(key: (1 as Swift.UInt32), id: (1003 as Swift.UInt32)), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_25, value: called_closure_26)))
+                        let operand_27: RydshiftMirror.HashEntry<crate.hash_growth.Key, crate.hash_growth.Value> = try small.entry(crate.hash_growth.Key(key: (1 as Swift.UInt32), id: (1003 as Swift.UInt32)), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_25, value: called_closure_26))
                         let called_closure_27: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
                             try crate.hash_growth.Value._drop(dropped)
                         }
-                        let args_18: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1((try operand_27!.orInsert(crate.hash_growth.Value((1004 as Swift.UInt32)), called_closure_27)).value._0)
+                        let args_18: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1((try operand_27.orInsert(crate.hash_growth.Value((1004 as Swift.UInt32)), called_closure_27)).value._0)
                         let value_77: Swift.UInt32 = args_18._0
                         let called_closure_28: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_77, formatter_13)
@@ -1100,14 +1098,14 @@ extension crate {
                     do {
                         var value_78: RydshiftMirror.Arguments
                         let value_79: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = small
-                        let operand_29: Swift.Optional<crate.hash_growth.Key> = .`some`(crate.hash_growth.Key(key: (2 as Swift.UInt32), id: (1005 as Swift.UInt32)))
+                        let operand_29: crate.hash_growth.Key = crate.hash_growth.Key(key: (2 as Swift.UInt32), id: (1005 as Swift.UInt32))
                         let called_closure_29: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
                             try crate.hash_growth.Key._drop(dropped)
                         }
                         let called_closure_30: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
                             try crate.hash_growth.Value._drop(dropped)
                         }
-                        let operand_31: Swift.Optional<Swift.Optional<crate.hash_growth.Value>> = .`some`(try value_79.insert(operand_29!, crate.hash_growth.Value((1006 as Swift.UInt32)), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_29, value: called_closure_30)))
+                        let operand_31: Swift.Optional<crate.hash_growth.Value> = try value_79.insert(operand_29, crate.hash_growth.Value((1006 as Swift.UInt32)), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_29, value: called_closure_30))
                         let called_closure_31: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (old: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                             var live_old: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
@@ -1127,7 +1125,7 @@ extension crate {
                                 throw panic_7
                             }
                         }
-                        let args_20: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try operand_31!.map(called_closure_31))
+                        let args_20: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try operand_31.map(called_closure_31))
                         let value_80: Swift.Optional<Swift.UInt32> = args_20._0
                         let called_closure_32: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_80, formatter_14)
@@ -1148,7 +1146,7 @@ extension crate {
                             let called_closure_34: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
                                 try crate.hash_growth.Value._drop(dropped)
                             }
-                            let operand_32: Swift.Optional<Swift.Optional<crate.hash_growth.Value>> = .`some`(try value_82.removeBorrowed(temporary_4!, RydshiftMirror.Itself<crate.hash_growth.Key>.self, crate.hash_growth.impl3.self, RydshiftMirror.EqPartialEq<crate.hash_growth.impl1>.self, RydshiftMirror.RandomState.BuildHasher.self, RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_33, value: called_closure_34)))
+                            let operand_32: Swift.Optional<crate.hash_growth.Value> = try value_82.removeBorrowed(temporary_4!, RydshiftMirror.Itself<crate.hash_growth.Key>.self, crate.hash_growth.impl3.self, RydshiftMirror.EqPartialEq<crate.hash_growth.impl1>.self, RydshiftMirror.RandomState.BuildHasher.self, RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_33, value: called_closure_34))
                             let called_closure_35: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (value_83: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                                 var live_value_83: Swift.Bool = true
                                 do throws(RydshiftMirror.Panic) {
@@ -1168,7 +1166,7 @@ extension crate {
                                     throw panic_8
                                 }
                             }
-                            let args_22: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try operand_32!.map(called_closure_35))
+                            let args_22: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try operand_32.map(called_closure_35))
                             let value_84: Swift.Optional<Swift.UInt32> = args_22._0
                             let called_closure_36: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                 return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_84, formatter_15)
@@ -1271,14 +1269,14 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 do {
                     let value: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = map
-                    let operand: Swift.Optional<crate.hash_growth.Key> = .`some`(crate.hash_growth.Key(key: (1 as Swift.UInt32), id: (1001 as Swift.UInt32)))
+                    let operand: crate.hash_growth.Key = crate.hash_growth.Key(key: (1 as Swift.UInt32), id: (1001 as Swift.UInt32))
                     let called_closure_0: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
                         try crate.hash_growth.Key._drop(dropped)
                     }
                     let called_closure_1: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
                         try crate.hash_growth.Value._drop(dropped)
                     }
-                    let discarded: Swift.Optional<crate.hash_growth.Value> = try value.insert(operand!, crate.hash_growth.Value((1001 as Swift.UInt32)), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_0, value: called_closure_1))
+                    let discarded: Swift.Optional<crate.hash_growth.Value> = try value.insert(operand, crate.hash_growth.Value((1001 as Swift.UInt32)), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_0, value: called_closure_1))
                     if case .`some`(let payload) = discarded {
                         try crate.hash_growth.Value._drop(payload)
                     }
@@ -1286,14 +1284,14 @@ extension crate {
                 try crate.hash_growth.panic_after((1 as Swift.UInt32))
                 do {
                     let value_1: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = map
-                    let operand_2: Swift.Optional<crate.hash_growth.Key> = .`some`(crate.hash_growth.Key(key: (7 as Swift.UInt32), id: (1500 as Swift.UInt32)))
+                    let operand_2: crate.hash_growth.Key = crate.hash_growth.Key(key: (7 as Swift.UInt32), id: (1500 as Swift.UInt32))
                     let called_closure_2: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
                         try crate.hash_growth.Key._drop(dropped)
                     }
                     let called_closure_3: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
                         try crate.hash_growth.Value._drop(dropped)
                     }
-                    let discarded_1: Swift.Optional<crate.hash_growth.Value> = try value_1.insert(operand_2!, crate.hash_growth.Value((1500 as Swift.UInt32)), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_2, value: called_closure_3))
+                    let discarded_1: Swift.Optional<crate.hash_growth.Value> = try value_1.insert(operand_2, crate.hash_growth.Value((1500 as Swift.UInt32)), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_2, value: called_closure_3))
                     if case .`some`(let payload) = discarded_1 {
                         try crate.hash_growth.Value._drop(payload)
                     }
@@ -1338,21 +1336,21 @@ extension crate {
                 do {
                     let value = (0 as Swift.UInt32)
                     let value_1 = (3 as Swift.UInt32)
-                    var next: Swift.Optional<Swift.UInt32> = RydshiftMirror.Integer<Swift.UInt32>.rangeStart(value, value_1)
-                    block: while let key: Swift.UInt32 = next {
-                        next = RydshiftMirror.Integer<Swift.UInt32>.rangeNext(key, value_1)
-                        do {
-                            let value_2: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = map
-                            let operand: Swift.Optional<crate.hash_growth.Key> = .`some`(crate.hash_growth.Key(key: key, id: key))
-                            let called_closure_0: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
-                                try crate.hash_growth.Key._drop(dropped)
-                            }
-                            let called_closure_1: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
-                                try crate.hash_growth.Value._drop(dropped)
-                            }
-                            let discarded: Swift.Optional<crate.hash_growth.Value> = try value_2.insert(operand!, crate.hash_growth.Value(key), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_0, value: called_closure_1))
-                            if case .`some`(let payload) = discarded {
-                                try crate.hash_growth.Value._drop(payload)
+                    if value < value_1 {
+                        block: for key: Swift.UInt32 in value ..< value_1 {
+                            do {
+                                let value_2: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = map
+                                let operand: crate.hash_growth.Key = crate.hash_growth.Key(key: key, id: key)
+                                let called_closure_0: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.hash_growth.Key._drop(dropped)
+                                }
+                                let called_closure_1: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
+                                    try crate.hash_growth.Value._drop(dropped)
+                                }
+                                let discarded: Swift.Optional<crate.hash_growth.Value> = try value_2.insert(operand, crate.hash_growth.Value(key), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_0, value: called_closure_1))
+                                if case .`some`(let payload) = discarded {
+                                    try crate.hash_growth.Value._drop(payload)
+                                }
                             }
                         }
                     }
@@ -1360,14 +1358,14 @@ extension crate {
                 try crate.hash_growth.panic_after((2 as Swift.UInt32))
                 do {
                     let value_3: RydshiftMirror.HashMap<crate.hash_growth.Key, crate.hash_growth.Value, RydshiftMirror.RandomState> = map
-                    let operand_2: Swift.Optional<crate.hash_growth.Key> = .`some`(crate.hash_growth.Key(key: (9 as Swift.UInt32), id: (1009 as Swift.UInt32)))
+                    let operand_2: crate.hash_growth.Key = crate.hash_growth.Key(key: (9 as Swift.UInt32), id: (1009 as Swift.UInt32))
                     let called_closure_2: (crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Key) throws(RydshiftMirror.Panic) -> () in
                         try crate.hash_growth.Key._drop(dropped)
                     }
                     let called_closure_3: (crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.hash_growth.Value) throws(RydshiftMirror.Panic) -> () in
                         try crate.hash_growth.Value._drop(dropped)
                     }
-                    let discarded_1: Swift.Optional<crate.hash_growth.Value> = try value_3.insert(operand_2!, crate.hash_growth.Value((1009 as Swift.UInt32)), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_2, value: called_closure_3))
+                    let discarded_1: Swift.Optional<crate.hash_growth.Value> = try value_3.insert(operand_2, crate.hash_growth.Value((1009 as Swift.UInt32)), RydshiftMirror.EntryDrops<crate.hash_growth.Key, crate.hash_growth.Value>(key: called_closure_2, value: called_closure_3))
                     if case .`some`(let payload) = discarded_1 {
                         try crate.hash_growth.Value._drop(payload)
                     }

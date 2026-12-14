@@ -184,12 +184,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	loop: for (const item of [
+	const items: Color[] = [
 		("Red" satisfies Color) as Color,
 		("Green" satisfies Color) as Color,
 		("Blue" satisfies Color) as Color
-	] satisfies Color[]) {
-		const color: Color = item;
+	] satisfies Color[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const color: Color = items[i] as Color;
 		let v6!: string;
 		let matched: boolean = false;
 		if (!matched && color === "Red") {
@@ -224,7 +226,7 @@ export function main(): undefined {
 		}]);
 		print(v7);
 	}
-	loop2: for (const item2 of [
+	const items2: Message[] = [
 		({ tag: "Quit" } satisfies Message) as Message,
 		({
 			tag: "Move",
@@ -235,8 +237,10 @@ export function main(): undefined {
 			tag: "Write",
 			0: RustString.toString("hello", Str.Display)
 		} satisfies Message) as Message
-	] satisfies Message[]) {
-		const message: Message = item2;
+	] satisfies Message[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const message: Message = items2[i2] as Message;
 		let v8!: RustStringType;
 		let matched2: boolean = false;
 		if (!matched2 && true && message.tag === "Quit") {

@@ -11,9 +11,9 @@ extension crate {
                 var live_right: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_left = false
-                    let operand: Swift.Optional<T> = .`some`(left)
+                    let operand: T = left
                     live_right = false
-                    let result: T = try Witness1.add(operand!, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/set_operators.rs", line: (8 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let result: T = try Witness1.add(operand, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/set_operators.rs", line: (8 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_right) {
                         live_right = false
                         try DropT.drop(right)

@@ -7,53 +7,53 @@ import type { Arguments, Argument } from "@rydshift/mirror";
 import "./island_errors.ts";
 import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
-function bitsOf(value: number): bigint {
-	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1247", Island.f64.lower(value)));
+export function bitsOf(value: number): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1974", Island.f64.lower(value)));
 }
-function fromBits(bits: bigint): number {
-	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1248", Island.u64.lower(bits)));
+export function fromBits(bits: bigint): number {
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1975", Island.u64.lower(bits)));
 }
-function singleBitsOf(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1249", Island.f32.lower(value)));
+export function singleBitsOf(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1976", Island.f32.lower(value)));
 }
-function singleFromBits(bits: number): number {
-	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1250", Island.u32.lower(bits)));
+export function singleFromBits(bits: number): number {
+	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1977", Island.u32.lower(bits)));
 }
-function halve(value: number): number {
-	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1251", Island.f64.lower(value)));
+export function halve(value: number): number {
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1978", Island.f64.lower(value)));
 }
-function addSingles(left: number, right: number): number {
-	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1252", Island.f32.lower(left), Island.f32.lower(right)));
+export function addSingles(left: number, right: number): number {
+	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1979", Island.f32.lower(left), Island.f32.lower(right)));
 }
-function multiplySingles(left: number, right: number): number {
-	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1253", Island.f32.lower(left), Island.f32.lower(right)));
+export function multiplySingles(left: number, right: number): number {
+	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1980", Island.f32.lower(left), Island.f32.lower(right)));
 }
-function narrow(value: number): number {
-	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1254", Island.f64.lower(value)));
+export function narrow(value: number): number {
+	return Island.f32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1981", Island.f64.lower(value)));
 }
-function widen(value: number): number {
-	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1255", Island.f32.lower(value)));
+export function widen(value: number): number {
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1982", Island.f32.lower(value)));
 }
-function root(value: number): number {
-	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1256", Island.f64.lower(value)));
+export function root(value: number): number {
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1983", Island.f64.lower(value)));
 }
-function isNan(value: number): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1257", Island.f64.lower(value)));
+export function isNan(value: number): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1984", Island.f64.lower(value)));
 }
-function isSingleNan(value: number): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1258", Island.f32.lower(value)));
+export function isSingleNan(value: number): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1985", Island.f32.lower(value)));
 }
-function notANumber(): number {
-	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1259"));
+export function notANumber(): number {
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1986"));
 }
-function truncate(value: number): number {
-	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1260", Island.f64.lower(value)));
+export function truncate(value: number): number {
+	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1987", Island.f64.lower(value)));
 }
-function truncateWide(value: number): bigint {
-	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1261", Island.f64.lower(value)));
+export function truncateWide(value: number): bigint {
+	return Island.u64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1988", Island.f64.lower(value)));
 }
-function fromInteger(value: bigint): number {
-	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1262", Island.i64.lower(value)));
+export function fromInteger(value: bigint): number {
+	return Island.f64.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1989", Island.i64.lower(value)));
 }
 export function main(): undefined {
 	const doubles: number[] = [
@@ -71,8 +71,10 @@ export function main(): undefined {
 		Number.POSITIVE_INFINITY,
 		-Infinity
 	] satisfies number[];
-	loop: for (const item of doubles.slice()) {
-		const value: number = item;
+	const items: number[] = doubles.slice();
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: number = items[i] as number;
 		let v!: Arguments;
 		const args: [number, bigint, number, number, number, boolean] = [
 			value,
@@ -168,7 +170,7 @@ export function main(): undefined {
 		]);
 		print(v);
 	}
-	loop2: for (const item2 of [
+	const items2: bigint[] = [
 		0n,
 		9223372036854775808n,
 		4607182418800017409n,
@@ -176,8 +178,10 @@ export function main(): undefined {
 		1n,
 		9218868437227405312n,
 		18442240474082181120n
-	] satisfies bigint[]) {
-		const bits: bigint = item2;
+	] satisfies bigint[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const bits: bigint = items2[i2] as bigint;
 		let v2!: Arguments;
 		const args3: [bigint, number] = [bits, fromBits(bits)] satisfies [bigint, number];
 		const args4: Argument[] = [Fmt.arg(args3[0], U64.LowerHex.fmt), Fmt.arg(args3[1], F64.Debug.fmt)] satisfies Argument[];
@@ -222,8 +226,10 @@ export function main(): undefined {
 		Number.POSITIVE_INFINITY,
 		-Infinity
 	] satisfies number[];
-	loop3: for (const item3 of singles.slice()) {
-		const value2: number = item3;
+	const items3: number[] = singles.slice();
+	const len3 = items3.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const value2: number = items3[i3] as number;
 		let v3!: Arguments;
 		const args5: [number, number, number, boolean] = [
 			value2,
@@ -291,7 +297,7 @@ export function main(): undefined {
 		]);
 		print(v3);
 	}
-	loop4: for (const item4 of [
+	const items4: number[] = [
 		0,
 		2147483648,
 		1065353217,
@@ -299,8 +305,10 @@ export function main(): undefined {
 		1,
 		2139095040,
 		4286578688
-	] satisfies number[]) {
-		const bits2: number = item4;
+	] satisfies number[];
+	const len4 = items4.length;
+	loop4: for (let i4 = 0; i4 < len4; i4 = i4 + 1) {
+		const bits2: number = items4[i4] as number;
 		let v4!: Arguments;
 		const args7: [number, number] = [bits2, singleFromBits(bits2)] satisfies [number, number];
 		const args8: Argument[] = [Fmt.arg(args7[0], U32.LowerHex.fmt), Fmt.arg(args7[1], F32.Debug.fmt)] satisfies Argument[];
@@ -463,7 +471,7 @@ export function main(): undefined {
 		}
 	]);
 	print(v6);
-	loop5: for (const item5 of [
+	const items5: number[] = [
 		.9,
 		-.9,
 		2147483647.9,
@@ -471,8 +479,10 @@ export function main(): undefined {
 		3e9,
 		-3e9,
 		Number.NaN
-	] satisfies number[]) {
-		const value3: number = item5;
+	] satisfies number[];
+	const len5 = items5.length;
+	loop5: for (let i5 = 0; i5 < len5; i5 = i5 + 1) {
+		const value3: number = items5[i5] as number;
 		let v7!: Arguments;
 		const args13: [number, number, bigint] = [
 			value3,

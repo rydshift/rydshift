@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { Str, Fmt, Island, Vec, RefRecord, Location } from "@rydshift/mirror";
-import type { ResultType, FormatterType, FmtErrorType, LocationType } from "@rydshift/mirror";
+import { Str, RustString, Fmt, Island, Vec, RefRecord, Location } from "@rydshift/mirror";
+import type { ResultType, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
@@ -30,21 +30,21 @@ export function eq(self: Tagged, other: Tagged): boolean {
 	}.eq(self.tag, other.tag);
 }
 export type Finding = {
-	name: string;
+	name: RustStringType;
 	dropped: string[];
 };
 export function fmt(self: Finding, f: FormatterType): ResultType<undefined, FmtErrorType> {
-	return Fmt.debugStructFieldsFinish(f, "Finding", ["name", "dropped"], [self.name, self.dropped], [Str.Debug, Vec.Debug(Str.Debug)]);
+	return Fmt.debugStructFieldsFinish(f, "Finding", ["name", "dropped"], [self.name, self.dropped], [RustString.Debug, Vec.Debug(Str.Debug)]);
 }
 export function clone2(self: Finding): Finding {
 	return {
-		name: Str.Clone.clone(self.name),
+		name: RustString.Clone.clone(self.name),
 		dropped: Vec.Clone(RefRecord.cloneShared<string>(), void 0, Location.stdAt(stdSite0)).clone(self.dropped)
 	} satisfies Finding;
 }
 export function eq2(self: Finding, other: Finding): boolean {
 	return {
-		...Str.PartialEq,
+		...RustString.PartialEq,
 		isEq: true
 	}.eq(self.name, other.name) && {
 		...Vec.PartialEq({
@@ -58,7 +58,7 @@ export function eq2(self: Finding, other: Finding): boolean {
 	}.eq(self.dropped, other.dropped);
 }
 export function main(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:2085");
+	Island.call(island, "rydshift:lib:testground_islands:island:2222");
 }
 export const impl2 = { clone: (arg0: Tagged, _at?: LocationType): Tagged => {
 	return clone(arg0);

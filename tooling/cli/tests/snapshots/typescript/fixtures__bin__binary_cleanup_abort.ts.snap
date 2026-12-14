@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./binary_cleanup_abort.std-locations.ts";
 import { U32, Fmt, print, Process, panicArguments, unwinding, Never, Location } from "@rydshift/mirror";
@@ -9,7 +9,7 @@ const panicSite1 = Location.at("tooling/fixtures/src/bin/binary_cleanup_abort.rs
 function dropGlue0(value: Bomb): void {
 	drop(value);
 }
-type Bomb = {
+export type Bomb = {
 	0: number;
 };
 export function drop(self: Bomb): undefined {
@@ -43,7 +43,7 @@ export function drop(self: Bomb): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite0);
+		return panicArguments(v2, panicSite0);
 	}
 }
 function main(): undefined {
@@ -59,7 +59,7 @@ function main(): undefined {
 					{
 						let unwound = false;
 						try {
-							panicArguments(Fmt.compose(["first panic"], [], []), panicSite1);
+							return panicArguments(Fmt.compose(["first panic"], [], []), panicSite1);
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {

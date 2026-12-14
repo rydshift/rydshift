@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -341,11 +341,11 @@ extension crate {
         }
 
         public protocol Object_Drawable: RydshiftMirror.DynamicLayout {
-            func Drawable_draw() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func fixtures_advanced_features_Drawable_draw() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            func Drawable_area() throws(RydshiftMirror.Panic) -> Swift.Double
+            func fixtures_advanced_features_Drawable_area() throws(RydshiftMirror.Panic) -> Swift.Double
 
-            func Drawable_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func fixtures_advanced_features_Drawable_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -366,15 +366,15 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func Drawable_draw() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func fixtures_advanced_features_Drawable_draw() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness._shim_draw(self.value.value)
                 }
 
-                public func Drawable_area() throws(RydshiftMirror.Panic) -> Swift.Double {
+                public func fixtures_advanced_features_Drawable_area() throws(RydshiftMirror.Panic) -> Swift.Double {
                     return try ObjectImplWitness._shim_area(self.value.value)
                 }
 
-                public func Drawable_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func fixtures_advanced_features_Drawable_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness._shim_name(self.value.value)
                 }
 
@@ -384,6 +384,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -398,17 +410,18 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Drawable_draw() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func fixtures_advanced_features_Drawable_draw() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness._shim_draw(self.value.value)
                 }
 
-                public func Drawable_area() throws(RydshiftMirror.Panic) -> Swift.Double {
+                public func fixtures_advanced_features_Drawable_area() throws(RydshiftMirror.Panic) -> Swift.Double {
                     return try ObjectImplWitness._shim_area(self.value.value)
                 }
 
-                public func Drawable_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func fixtures_advanced_features_Drawable_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness._shim_name(self.value.value)
                 }
 
@@ -418,6 +431,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -432,17 +459,18 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Drawable_draw() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func fixtures_advanced_features_Drawable_draw() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness._shim_draw(self.value)
                 }
 
-                public func Drawable_area() throws(RydshiftMirror.Panic) -> Swift.Double {
+                public func fixtures_advanced_features_Drawable_area() throws(RydshiftMirror.Panic) -> Swift.Double {
                     return try ObjectImplWitness._shim_area(self.value)
                 }
 
-                public func Drawable_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func fixtures_advanced_features_Drawable_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness._shim_name(self.value)
                 }
 
@@ -452,6 +480,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -467,7 +509,7 @@ extension crate {
                 }
 
                 public static func draw(_ param0: any crate.advanced_features.Object_Drawable) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Drawable_draw()
+                    return try param0.fixtures_advanced_features_Drawable_draw()
                 }
 
                 public static func area(_ param0: any crate.advanced_features.Object_Drawable, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Double {
@@ -479,7 +521,7 @@ extension crate {
                 }
 
                 public static func area(_ param0: any crate.advanced_features.Object_Drawable) throws(RydshiftMirror.Panic) -> Swift.Double {
-                    return try param0.Drawable_area()
+                    return try param0.fixtures_advanced_features_Drawable_area()
                 }
 
                 public static func name(_ param0: any crate.advanced_features.Object_Drawable, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
@@ -491,7 +533,7 @@ extension crate {
                 }
 
                 public static func name(_ param0: any crate.advanced_features.Object_Drawable) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Drawable_name()
+                    return try param0.fixtures_advanced_features_Drawable_name()
                 }
 
                 public static func _dropValue(_ dropped: any crate.advanced_features.Object_Drawable) throws(RydshiftMirror.Panic) -> () {
@@ -961,24 +1003,20 @@ extension crate {
                 var value: RydshiftMirror.MutRef<F>
                 live_future = false
                 var pinned: F = future
-                let called_closure_0: () -> F = { () -> F in
+                value = RydshiftMirror.MutRef(get: { () -> F in
                     return pinned
-                }
-                let called_closure_1: (F) -> () = { (written: F) -> () in
+                }, set: { (written: F) -> () in
                     pinned = written
-                }
-                value = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+                })
                 var pinned_future: RydshiftMirror.MutRef<F> = value
                 var live_pinned: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     block: while true {
-                        let called_closure_2: () -> RydshiftMirror.MutRef<F> = { () -> RydshiftMirror.MutRef<F> in
+                        let value_1: RydshiftMirror.Poll<Witness1.Output> = try Witness1.pollInPlace(&RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<F> in
                             return pinned_future
-                        }
-                        let called_closure_3: (RydshiftMirror.MutRef<F>) -> () = { (written_1: RydshiftMirror.MutRef<F>) -> () in
+                        }, set: { (written_1: RydshiftMirror.MutRef<F>) -> () in
                             pinned_future = written_1
-                        }
-                        let value_1: RydshiftMirror.Poll<Witness1.Output> = try Witness1.pollInPlace(&RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3).value.value, context, at: RydshiftMirror.Location(file: "tooling/fixtures/src/advanced_features.rs", line: (313 as Swift.UInt32), column: (38 as Swift.UInt32)))
+                        }).value.value, context, at: RydshiftMirror.Location(file: "tooling/fixtures/src/advanced_features.rs", line: (313 as Swift.UInt32), column: (38 as Swift.UInt32)))
                         block_1: do {
                             block_2: do {
                                 if !value_1.isReady {
@@ -1003,12 +1041,12 @@ extension crate {
                                     }
                                     return result
                                 } catch let panic {
-                                    let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                         if RydshiftMirror.Live.holds(live_output) {
                                             try DropOutput1.drop(output)
                                         }
                                     }
-                                    RydshiftMirror.Panics.unwinding(panic, called_closure_4)
+                                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                                     throw panic
                                 }
                             }
@@ -1022,21 +1060,21 @@ extension crate {
                         }
                     }
                 } catch let panic_1 {
-                    let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_pinned) {
                             try DropF.drop(pinned)
                         }
                     }
-                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_5)
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
                     throw panic_1
                 }
             } catch let panic_2 {
-                let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_future) {
                         try DropF.drop(future)
                     }
                 }
-                RydshiftMirror.Panics.unwinding(panic_2, called_closure_6)
+                RydshiftMirror.Panics.unwinding(panic_2, called_closure_2)
                 throw panic_2
             }
         }

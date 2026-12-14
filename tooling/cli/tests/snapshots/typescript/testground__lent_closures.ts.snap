@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Bool, RustString, Fmt, Closure, print, Island, Vec, some, panicArguments, unwinding, Option, Tuple, Range, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
-import type { OptionType, Arguments, Argument, OrderingType, SliceMut, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, EntryType, BTreeEntryType, HasherType, RandomStateType, BuildHasherDefaultType, MapIter, Remade, LocationType } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, RustString, Fmt, Closure, print, Island, Vec, some, panicArguments, unwinding, Option, Tuple, Range, derefPlace, lent, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, Hasher, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, OrderingType, SliceMut, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, EntryType, BTreeEntryType, HasherType, HasherRecord, RandomStateType, BuildHasherDefaultType, MapIter, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_3, drop_4, ticks } from "./kit.ts";
 import type { Loud, Tick } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/lent_closures.rs", 63, 67);
@@ -134,8 +134,8 @@ export function partialCmp2(self: Tagged, other: Tagged): OptionType<OrderingTyp
 export function cmp2(self: Tagged, other: Tagged): OrderingType {
 	return U8.Ord.cmp(self[0], other[0]);
 }
-export function hash<H>(self: Tagged, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	U8.Hash.hash(self[0], state);
+export function hash<H>(self: Tagged, state: H, dictionary1: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: H) => void): undefined {
+	U8.Hash.hash(self[0], Hasher.ofHybrid(state, dictionary1));
 	return;
 }
 export function drop_2(self: Tagged): undefined {
@@ -171,7 +171,7 @@ export function drop_2(self: Tagged): undefined {
 	return;
 }
 export function tagged(pairs: [number, number][] | SliceMut<[number, number]>): MapIter<[number, number], Tagged> {
-	return Iter.map(Vec.iter(pairs), closureOf$[crate]_178207());
+	return Iter.map(Vec.iter(pairs), closureOf$[crate]_185746());
 }
 export function main(): undefined {
 	const largest: OptionType<Tick> = Iter.maxByKey(Vec.intoIter<Tick>(ticks(Range.new<number>(10, 14)), dropGlue0), (tick: Tick): Key => {
@@ -516,7 +516,7 @@ export function panicCaseVecRetainMut(): undefined {
 		try {
 			const s: Tick[] = values;
 			let v!: Remade<{
-				"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				"call"(arg0: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture: Loud = { 0: "retain mut closure" } satisfies Loud;
 			let live = true;
@@ -525,10 +525,11 @@ export function panicCaseVecRetainMut(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
+						"call"(arg0: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned = true;
-						return Closure.remade(Closure.owning((tick: Tick): boolean => {
+						return Closure.remade(Closure.owning((handed: Tick | Ref<Tick>): boolean => {
+							const tick: Tick = derefPlace<Tick>((handed as unknown) as Tick);
 							if (tick[0] === 13) {
 								let v2!: Arguments;
 								const args: [number] = [tick[0]] satisfies [number];
@@ -552,7 +553,7 @@ export function panicCaseVecRetainMut(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
+							"call"(arg0: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -576,7 +577,7 @@ export function panicCaseVecRetainMut(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				"call"(arg0: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v;
 			let v3!: undefined;
 			{
@@ -631,7 +632,7 @@ export function panicCaseVecDedupBy(): undefined {
 		try {
 			const s: Tick[] = values;
 			let v!: Remade<{
-				"call"(arg0: Tick, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				"call"(arg0: Tick | Ref<Tick>, arg1: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture: Loud = { 0: "dedup closure" } satisfies Loud;
 			let live = true;
@@ -640,10 +641,12 @@ export function panicCaseVecDedupBy(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Tick, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
+						"call"(arg0: Tick | Ref<Tick>, arg1: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned = true;
-						return Closure.remade(Closure.owning((later: Tick, earlier: Tick): boolean => {
+						return Closure.remade(Closure.owning((handed: Tick | Ref<Tick>, handed2: Tick | Ref<Tick>): boolean => {
+							const later: Tick = derefPlace<Tick>((handed as unknown) as Tick);
+							const earlier: Tick = derefPlace<Tick>((handed2 as unknown) as Tick);
 							if (later[0] === 21 && earlier[0] === 21) {
 								let v2!: Arguments;
 								const args: [number, number] = [later[0], earlier[0]] satisfies [number, number];
@@ -681,7 +684,7 @@ export function panicCaseVecDedupBy(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Tick, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
+							"call"(arg0: Tick | Ref<Tick>, arg1: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -705,7 +708,7 @@ export function panicCaseVecDedupBy(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: Tick, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				"call"(arg0: Tick | Ref<Tick>, arg1: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v;
 			let v3!: undefined;
 			{
@@ -745,7 +748,7 @@ export function panicCaseVecDedupByKey(): undefined {
 		try {
 			const s: Tick[] = values;
 			let v!: Remade<{
-				"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): Key;
+				"call"(arg0: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): Key;
 			}["call"]>;
 			const capture: Loud = { 0: "dedup key closure" } satisfies Loud;
 			let live = true;
@@ -754,10 +757,11 @@ export function panicCaseVecDedupByKey(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): Key;
+						"call"(arg0: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): Key;
 					}["call"]> => {
 						let owned = true;
-						return Closure.remade(Closure.owning((tick: Tick): Key => {
+						return Closure.remade(Closure.owning((handed: Tick | Ref<Tick>): Key => {
+							const tick: Tick = derefPlace<Tick>((handed as unknown) as Tick);
 							if (tick[0] === 26) {
 								let v2!: Arguments;
 								const args: [number] = [tick[0]] satisfies [number];
@@ -781,7 +785,7 @@ export function panicCaseVecDedupByKey(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): Key;
+							"call"(arg0: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): Key;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -805,7 +809,7 @@ export function panicCaseVecDedupByKey(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: Tick, caller0?: LocationType, traitCaller?: LocationType): Key;
+				"call"(arg0: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): Key;
 			}["call"]> = v;
 			let v3!: undefined;
 			{
@@ -1069,7 +1073,7 @@ export function panicCaseBtreeMapRetain(): undefined {
 		try {
 			const s: BTreeMapType<number, Tick> = values;
 			let v!: Remade<{
-				"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				"call"(arg0: number, arg1: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture: Loud = { 0: "tree closure" } satisfies Loud;
 			let live = true;
@@ -1078,10 +1082,11 @@ export function panicCaseBtreeMapRetain(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
+						"call"(arg0: number, arg1: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned = true;
-						return Closure.remade(Closure.owning((key2: number, _value: Tick): boolean => {
+						return Closure.remade(Closure.owning((key2: number, handed: Tick | Ref<Tick>): boolean => {
+							const _value: Tick = derefPlace<Tick>((handed as unknown) as Tick);
 							if (key2 === 43) {
 								let v2!: Arguments;
 								const args: [number] = [key2] satisfies [number];
@@ -1105,7 +1110,7 @@ export function panicCaseBtreeMapRetain(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
+							"call"(arg0: number, arg1: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -1129,7 +1134,7 @@ export function panicCaseBtreeMapRetain(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				"call"(arg0: number, arg1: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v;
 			let v3!: undefined;
 			{
@@ -1181,7 +1186,7 @@ export function panicCaseHashMapRetain(): undefined {
 		try {
 			const s: HashMapType<number, Tick, RandomStateType> = values;
 			let v!: Remade<{
-				"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				"call"(arg0: number, arg1: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture: Loud = { 0: "hash closure" } satisfies Loud;
 			let live = true;
@@ -1190,10 +1195,11 @@ export function panicCaseHashMapRetain(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
+						"call"(arg0: number, arg1: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned = true;
-						return Closure.remade(Closure.owning((key: number, _value: Tick): boolean => {
+						return Closure.remade(Closure.owning((key: number, handed: Tick | Ref<Tick>): boolean => {
+							const _value: Tick = derefPlace<Tick>((handed as unknown) as Tick);
 							let b: boolean = key !== 50;
 							let v2!: Arguments;
 							if (!b) {
@@ -1218,7 +1224,7 @@ export function panicCaseHashMapRetain(): undefined {
 								dropGlue7(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
+							"call"(arg0: number, arg1: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
 							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue7], Location.stdAt(stdSite0)).clone([capture2]);
 							return make(made[0]);
@@ -1242,7 +1248,7 @@ export function panicCaseHashMapRetain(): undefined {
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: number, arg1: Tick, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				"call"(arg0: number, arg1: Tick | Ref<Tick>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v;
 			let v3!: undefined;
 			{
@@ -1957,13 +1963,13 @@ export const impl8 = { partialCmp: (arg0: Tagged, arg1: Tagged, _at?: LocationTy
 export const impl9 = { cmp: (arg0: Tagged, arg1: Tagged): OrderingType => {
 	return cmp2(arg0, arg1);
 } };
-export const impl10 = { hash: <H>(arg0: Tagged, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl10 = { hash: <H>(arg0: Tagged, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
-const closureOf$[crate]_178207 = (): {
+const closureOf$[crate]_185746 = (): {
 	"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): Tagged;
 }["call"] => {
-	return Island.closureMade("[crate]:178207", [], (parameter: [number, number]): Tagged => {
+	return Island.closureMade("[crate]:185746", [], (parameter: [number, number]): Tagged => {
 		let value!: number;
 		let tag!: number;
 		const patternValue = parameter;
@@ -1974,9 +1980,9 @@ const closureOf$[crate]_178207 = (): {
 		} satisfies Tagged;
 	});
 };
-Island.registerClosure("[crate]:178207", Island.of<[]>({
+Island.registerClosure("[crate]:185746", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_178207);
+}), closureOf$[crate]_185746);

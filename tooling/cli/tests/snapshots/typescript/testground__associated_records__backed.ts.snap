@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, some, unwrapSome, unwinding, Option, Tuple, Range, RefRecord, deref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, some, unwrapSome, unwinding, Option, Tuple, Range, ref, RefRecord, deref, lent, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, TypeLambda, Applied, FmtErrorType, RustStringType, SortLayout, RevIter, LocationType } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite0 = Location.at("tooling/testground/src/associated_records/backed.rs", 22, 25);
@@ -414,14 +414,22 @@ export function backed<
 			{
 				let unwound5 = false;
 				try {
-					const back2: OptionType<T> = Iter.nextBack(Iter.fromRecordHybrid(stepping, {
+					const back2: OptionType<T> = Iter.nextBack(Iter.fromRecordHybrid(lent(ref(() => {
+						return stepping;
+					}, (value: P) => {
+						stepping = value;
+					})), {
 						...dictionary3,
 						...dictionary2
 					}));
 					{
 						let unwound4 = false;
 						try {
-							const nth: OptionType<T> = Iter.nthBack(Iter.fromRecordHybrid(stepping, {
+							const nth: OptionType<T> = Iter.nthBack(Iter.fromRecordHybrid(lent(ref(() => {
+								return stepping;
+							}, (value2: P) => {
+								stepping = value2;
+							})), {
 								...dictionary3,
 								...dictionary2
 							}), IntegerCrossing.narrowHybrid(1), dictionary3.Item_drop);
@@ -451,7 +459,11 @@ export function backed<
 												let unwound = false;
 												try {
 													let v4!: Arguments;
-													const t: OptionType<T> = Iter.next(Iter.fromRecordHybrid(stepping, {
+													const t: OptionType<T> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+														return stepping;
+													}, (value3: P) => {
+														stepping = value3;
+													})), {
 														...dictionary3,
 														...dictionary2
 													}));
@@ -692,7 +704,11 @@ export function measured<
 					{
 						let unwound = false;
 						try {
-							const t: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(stepping, {
+							const t: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+								return stepping;
+							}, (value: P) => {
+								stepping = value;
+							})), {
 								...dictionary3,
 								...dictionary2
 							}));

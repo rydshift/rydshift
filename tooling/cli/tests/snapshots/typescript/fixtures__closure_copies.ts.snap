@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, RustString, Fmt, Closure, print, panicLiteral, Tuple, ref, deref, Location, Future } from "@rydshift/mirror";
+import { I32, U32, RustString, Fmt, Closure, print, panicLiteral, Tuple, ref, fieldRef, deref, Location, Future } from "@rydshift/mirror";
 import type { ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, FutureType, ContextType, PollType, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/closure_copies.rs", 29, 9);
 const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
@@ -23,7 +23,7 @@ const panicSite13 = Location.at("tooling/fixtures/src/closure_copies.rs", 139, 2
 const panicSite14 = Location.at("tooling/fixtures/src/closure_copies.rs", 139, 9);
 const panicSite15 = Location.at("tooling/fixtures/src/closure_copies.rs", 142, 5);
 const panicSite16 = Location.at("tooling/fixtures/src/closure_copies.rs", 143, 47);
-type Point = {
+export type Point = {
 	x: number;
 	y: number;
 };
@@ -37,24 +37,24 @@ export function clone(self: Point): Point {
 		y: copy.y
 	} satisfies Point;
 }
-type Plain = {
+export type Plain = {
 	0: number;
 };
 export function fmt2(self: Plain, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Plain", [self[0]], [I32.Debug]);
 }
-type Holder = {
+export type Holder = {
 	plain: Plain;
 	other: number;
 };
-type Named = {
+export type Named = {
 	name: RustStringType;
 	count: number;
 };
 export function fmt3(self: Named, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Named", ["name", "count"], [self.name, self.count], [RustString.Debug, U32.Debug]);
 }
-function counters(): undefined {
+export function counters(): undefined {
 	let count: number = 0;
 	const make = (count2: number): Remade<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -223,7 +223,7 @@ function counters(): undefined {
 	print(v4);
 	return;
 }
-function snapshots(): undefined {
+export function snapshots(): undefined {
 	let value: number = 1;
 	const make = (value2: number): Remade<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -329,7 +329,7 @@ function snapshots(): undefined {
 	print(v2);
 	return;
 }
-function parts(): undefined {
+export function parts(): undefined {
 	let point: Point = {
 		x: 1,
 		y: 2
@@ -468,12 +468,7 @@ function parts(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const place: Named = named;
-	const string_: Ref<RustStringType> = ref(() => {
-		return place.name;
-	}, (value5: RustStringType) => {
-		place.name = value5;
-	});
+	const string_: Ref<RustStringType> = fieldRef(named, "name");
 	string_.v = RustString.pushStr(string_.v, " behind");
 	let v4!: Arguments;
 	const args7: [Named] = [named] satisfies [Named];
@@ -492,7 +487,7 @@ function parts(): undefined {
 	print(v4);
 	return;
 }
-function nested(): undefined {
+export function nested(): undefined {
 	let point: Point = {
 		x: 0,
 		y: 0
@@ -833,7 +828,7 @@ function nested(): undefined {
 	print(v4);
 	return;
 }
-function boxed(): undefined {
+export function boxed(): undefined {
 	const held: Holder = {
 		plain: { 0: 1 } satisfies Plain,
 		other: 2
@@ -941,7 +936,7 @@ function boxed(): undefined {
 	print(v2);
 	return;
 }
-function later(value: number): FutureType<number> {
+export function later(value: number): FutureType<number> {
 	const value2: number = value;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const value3: number = value2;

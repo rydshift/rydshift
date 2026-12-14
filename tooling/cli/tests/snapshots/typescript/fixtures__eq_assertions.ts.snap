@@ -2,10 +2,10 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Bool, Fmt, print, Vec, Cmp, some, Option, RefRecord, Discriminant, Location } from "@rydshift/mirror";
+import { U8, Bool, Fmt, knot, print, Vec, Cmp, some, Option, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, FormatterType, OrderingType, FmtErrorType, LocationType } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
-type Loud = {
+export type Loud = {
 	0: number;
 };
 export function eq(self: Loud, other: Loud): boolean {
@@ -38,7 +38,7 @@ export function partialCmp(self: Loud, other: Loud): OptionType<OrderingType> {
 export function cmp(self: Loud, other: Loud): OrderingType {
 	return U8.Ord.cmp(self[0], other[0]);
 }
-type Quiet = {
+export type Quiet = {
 	0: number;
 };
 export function eq2(self: Quiet, other: Quiet): boolean {
@@ -58,15 +58,7 @@ export type KeyedRecord<Self> = {
 		"assertReceiverIsTotalEq"?(value: Self): undefined;
 	};
 };
-export type KeyedObjectRecord<Self> = {
-	readonly PartialEq: {
-		readonly eq: (left: Self, right: Self, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-		"assertReceiverIsTotalEq"?(value: Self): undefined;
-	};
-};
-function throughEq<T>(value: T, dictionary2: {
+export function throughEq<T>(value: T, dictionary2: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
@@ -78,7 +70,7 @@ function throughEq<T>(value: T, dictionary2: {
 	}, value);
 	return;
 }
-function throughOrd<T>(value: T, dictionary1: {
+export function throughOrd<T>(value: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -94,14 +86,19 @@ function throughOrd<T>(value: T, dictionary1: {
 	}, value);
 	return;
 }
-function throughKeyed<T>(value: T, dictionary1: KeyedRecord<T>, drop0?: (value: T) => void): undefined {
+export function throughKeyed<T>(value: T, dictionary1: KeyedRecord<T>, dictionary2: {
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
+}, drop0?: (value: T) => void): undefined {
 	throughEq<T>(value, {
-		...dictionary1.PartialEq,
+		...dictionary2,
 		isEq: true
 	}, drop0);
 	return;
 }
-function forwarded<T>(value: T, dictionary2: {
+export function forwarded<T>(value: T, dictionary2: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
@@ -120,47 +117,89 @@ function forwarded<T>(value: T, dictionary2: {
 	});
 	return;
 }
-function made(): Loud {
+export function made(): Loud {
 	print(Fmt.compose(["made\n"], [], []));
 	return { 0: 9 } satisfies Loud;
 }
 export function main(): undefined {
 	assertReceiverIsTotalEq({ 0: 1 } satisfies Loud);
 	assertReceiverIsTotalEq(made());
-	throughEq<Loud>({ 0: 2 } satisfies Loud, {
-		...impl1,
-		isEq: true,
-		assertReceiverIsTotalEq: impl3.assertReceiverIsTotalEq
-	});
-	throughOrd<Loud>({ 0: 3 } satisfies Loud, impl5, impl4, {
-		...impl1,
-		isEq: true,
-		assertReceiverIsTotalEq: impl3.assertReceiverIsTotalEq
-	});
-	throughKeyed<Loud>({ 0: 4 } satisfies Loud, impl10({
-		...impl1,
-		isEq: true,
-		assertReceiverIsTotalEq: impl3.assertReceiverIsTotalEq
-	}));
-	forwarded<Loud>({ 0: 5 } satisfies Loud, {
-		...impl1,
-		isEq: true,
-		assertReceiverIsTotalEq: impl3.assertReceiverIsTotalEq
-	});
-	throughEq<Loud>({ 0: 6 } satisfies Loud, {
-		...RefRecord.sharedPartialEq({
+	throughEq<Loud>({ 0: 2 } satisfies Loud, knot((knot2: {
+		readonly eq: (left: Loud, right: Loud, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: Loud): undefined;
+	}) => {
+		return {
 			...impl1,
 			isEq: true,
 			assertReceiverIsTotalEq: impl3.assertReceiverIsTotalEq
-		}),
+		};
+	}));
+	throughOrd<Loud>({ 0: 3 } satisfies Loud, impl5, impl4, knot((knot3: {
+		readonly eq: (left: Loud, right: Loud, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: Loud): undefined;
+	}) => {
+		return {
+			...impl1,
+			isEq: true,
+			assertReceiverIsTotalEq: impl3.assertReceiverIsTotalEq
+		};
+	}));
+	throughKeyed<Loud>({ 0: 4 } satisfies Loud, impl10, knot((knot4: {
+		readonly eq: (left: Loud, right: Loud, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: Loud): undefined;
+	}) => {
+		return {
+			...impl1,
+			isEq: true,
+			assertReceiverIsTotalEq: impl3.assertReceiverIsTotalEq
+		};
+	}));
+	forwarded<Loud>({ 0: 5 } satisfies Loud, knot((knot5: {
+		readonly eq: (left: Loud, right: Loud, at?: LocationType) => boolean;
+	} & {
+		readonly isEq?: boolean | undefined;
+		"assertReceiverIsTotalEq"?(value: Loud): undefined;
+	}) => {
+		return {
+			...impl1,
+			isEq: true,
+			assertReceiverIsTotalEq: impl3.assertReceiverIsTotalEq
+		};
+	}));
+	throughEq<Loud>({ 0: 6 } satisfies Loud, {
+		...RefRecord.sharedPartialEq(knot((knot6: {
+			readonly eq: (left: Loud, right: Loud, at?: LocationType) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: Loud): undefined;
+		}) => {
+			return {
+				...impl1,
+				isEq: true,
+				assertReceiverIsTotalEq: impl3.assertReceiverIsTotalEq
+			};
+		})),
 		isEq: true
 	});
 	throughEq<OptionType<Loud>>(some({ 0: 7 } satisfies Loud), {
-		...Option.PartialEq({
-			...impl1,
-			isEq: true,
-			assertReceiverIsTotalEq: impl3.assertReceiverIsTotalEq
-		}),
+		...Option.PartialEq(knot((knot7: {
+			readonly eq: (left: Loud, right: Loud, at?: LocationType) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: Loud): undefined;
+		}) => {
+			return {
+				...impl1,
+				isEq: true,
+				assertReceiverIsTotalEq: impl3.assertReceiverIsTotalEq
+			};
+		})),
 		isEq: true
 	});
 	throughEq<Quiet>({ 0: 8 } satisfies Quiet, {
@@ -174,11 +213,18 @@ export function main(): undefined {
 	void ({ 0: 10 } satisfies Quiet);
 	let v!: Arguments;
 	const args: [boolean] = [{
-		...Vec.PartialEq({
-			...impl1,
-			isEq: true,
-			assertReceiverIsTotalEq: impl3.assertReceiverIsTotalEq
-		}, Location.stdAt(stdSite0)),
+		...Vec.PartialEq(knot((knot8: {
+			readonly eq: (left: Loud, right: Loud, at?: LocationType) => boolean;
+		} & {
+			readonly isEq?: boolean | undefined;
+			"assertReceiverIsTotalEq"?(value: Loud): undefined;
+		}) => {
+			return {
+				...impl1,
+				isEq: true,
+				assertReceiverIsTotalEq: impl3.assertReceiverIsTotalEq
+			};
+		}), Location.stdAt(stdSite0)),
 		isEq: true
 	}.eq(Vec.made([{ 0: 11 } satisfies Loud] satisfies Loud[], {
 		size: 1,
@@ -235,19 +281,15 @@ export const impl7 = { eq: (arg0: Quiet, arg1: Quiet, _at?: LocationType): boole
 export const impl9 = { fmt: (arg0: Quiet, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export function impl10(supertrait0: {
+export const impl10 = { PartialEq: knot((knot9: {
 	readonly eq: (left: Loud, right: Loud, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
 	"assertReceiverIsTotalEq"?(value: Loud): undefined;
-}): {
-	readonly PartialEq: {
-		readonly eq: (left: Loud, right: Loud, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-		"assertReceiverIsTotalEq"?(value: Loud): undefined;
+}) => {
+	return {
+		...impl1,
+		isEq: true,
+		assertReceiverIsTotalEq: impl3.assertReceiverIsTotalEq
 	};
-} {
-	const record = { PartialEq: supertrait0 };
-	return record;
-}
+}) };

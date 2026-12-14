@@ -6,10 +6,10 @@ import { I8, I32, I64, Isize, U8, U16, U64, Usize, IntegerCrossing, F64, Bool, F
 import type { OptionType, ResultType, Arguments, Argument, FormatterType, OrderingType, FmtErrorType, DiscriminantObject, HashSetType, RandomStateType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/enum_discriminants.rs", 124, 28);
 const panicSite1 = Location.at("tooling/fixtures/src/enum_discriminants.rs", 124, 61);
-function genericDiscriminant<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): DiscriminantObject {
+export function genericDiscriminant<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): DiscriminantObject {
 	return Discriminant.fromLayout(layout0, value);
 }
-type Shape = {
+export type Shape = {
 	readonly tag: "Circle";
 	0: number;
 } | {
@@ -18,7 +18,7 @@ type Shape = {
 } | {
 	readonly tag: "Point";
 };
-function size(shape: Shape): number {
+export function size(shape: Shape): number {
 	let matched: boolean = false;
 	let radius!: number;
 	if (!matched && true && shape.tag === "Circle" && (radius = shape[0], true)) {
@@ -36,7 +36,7 @@ function size(shape: Shape): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Level = "Low" | "Middle" | "High";
+export type Level = "Low" | "Middle" | "High";
 export function clone(self: Level): Level {
 	return self;
 }
@@ -76,7 +76,7 @@ export function cmp(self: Level, other: Level): OrderingType {
 	const enum_2: Level = other;
 	return Isize.Ord.cmp(s, enum_2 === "Low" ? 10 : enum_2 === "Middle" ? 2 : 3);
 }
-type Signed = "Negative" | "Next" | "Big";
+export type Signed = "Negative" | "Next" | "Big";
 export function clone2(self: Signed): Signed {
 	return self;
 }
@@ -101,7 +101,7 @@ export function fmt2(self: Signed, f: FormatterType): ResultType<undefined, FmtE
 	}
 	return Formatter.writeStr(s, v);
 }
-type Wide = "Small" | "Huge";
+export type Wide = "Small" | "Huge";
 export function clone3(self: Wide): Wide {
 	return self;
 }
@@ -122,11 +122,11 @@ export function fmt3(self: Wide, f: FormatterType): ResultType<undefined, FmtErr
 	}
 	return Formatter.writeStr(s, v);
 }
-type Byte = "Top";
+export type Byte = "Top";
 export function clone4(self: Byte): Byte {
 	return self;
 }
-function number_(level: Level): number {
+export function number_(level: Level): number {
 	const enum_: Level = level;
 	return I32.cast(enum_ === "Low" ? 10 : enum_ === "Middle" ? 2 : 3, "isize");
 }
@@ -443,7 +443,7 @@ export function main(): undefined {
 		some(1),
 		null,
 		some(2)
-	] satisfies OptionType<number>[]), pointed$[crate]_97146), Discriminant.Hash, {
+	] satisfies OptionType<number>[]), pointed$[crate]_108788), Discriminant.Hash, {
 		...Discriminant.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -476,8 +476,10 @@ export function main(): undefined {
 		("Middle" satisfies Level) as Level,
 		("High" satisfies Level) as Level
 	] satisfies Level[];
-	loop: for (const item of levels.slice()) {
-		const level: Level = item;
+	const items: Level[] = levels.slice();
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const level: Level = items[i] as Level;
 		let v4!: Arguments;
 		const enum_: Level = level;
 		const s: number = I32.cast(enum_ === "Low" ? 10 : enum_ === "Middle" ? 2 : 3, "isize");
@@ -623,12 +625,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	loop2: for (const item2 of [
+	const items2: Signed[] = [
 		("Negative" satisfies Signed) as Signed,
 		("Next" satisfies Signed) as Signed,
 		("Big" satisfies Signed) as Signed
-	] satisfies Signed[]) {
-		const signed: Signed = item2;
+	] satisfies Signed[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const signed: Signed = items2[i2] as Signed;
 		let v7!: Arguments;
 		const enum_3: Signed = signed;
 		const s2: number = enum_3 === "Negative" ? -2 : enum_3 === "Next" ? -1 : 127;
@@ -702,8 +706,10 @@ export function main(): undefined {
 		]);
 		print(v7);
 	}
-	loop3: for (const item3 of [("Small" satisfies Wide) as Wide, ("Huge" satisfies Wide) as Wide] satisfies Wide[]) {
-		const wide: Wide = item3;
+	const items3: Wide[] = [("Small" satisfies Wide) as Wide, ("Huge" satisfies Wide) as Wide] satisfies Wide[];
+	const len3 = items3.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const wide: Wide = items3[i3] as Wide;
 		let v8!: Arguments;
 		const enum_6: Wide = wide;
 		const s5: bigint = enum_6 === "Small" ? 1n : 18446744073709551615n;
@@ -884,7 +890,7 @@ export function main(): undefined {
 		} satisfies Shape) as Shape,
 		({ tag: "Point" } satisfies Shape) as Shape
 	] satisfies Shape[];
-	const kinds: HashSetType<DiscriminantObject, RandomStateType> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), pointed$[crate]_97537), Discriminant.Hash, {
+	const kinds: HashSetType<DiscriminantObject, RandomStateType> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), pointed$[crate]_109179), Discriminant.Hash, {
 		...Discriminant.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -1019,7 +1025,7 @@ export const impl18 = { clone: (arg0: Byte, _at?: LocationType): Byte => {
 export const impl19 = { clone: (value: Byte): Byte => {
 	return value;
 } };
-const pointed$[crate]_97146: {
+const pointed$[crate]_108788: {
 	"call"(arg0: OptionType<number>, caller0?: LocationType, traitCaller?: LocationType): DiscriminantObject;
 }["call"] = (argument0: OptionType<number>): DiscriminantObject => {
 	return genericDiscriminant<OptionType<number>>(argument0, {
@@ -1045,11 +1051,11 @@ const pointed$[crate]_97146: {
 		}], Isize.Debug, Isize.Hash)
 	});
 };
-Island.registerValue("[crate]:97146", pointed$[crate]_97146);
-const pointed$[crate]_97537: {
+Island.registerValue("[crate]:108788", pointed$[crate]_108788);
+const pointed$[crate]_109179: {
 	"call"(arg0: Shape, caller0?: LocationType, traitCaller?: LocationType): DiscriminantObject;
 }["call"] = (argument0_: Shape): DiscriminantObject => {
 	const enum_16: Shape = argument0_;
 	return Discriminant.make(enum_16.tag === "Circle" ? 0 : enum_16.tag === "Square" ? 1 : 2, Isize.Debug, Isize.Hash);
 };
-Island.registerValue("[crate]:97537", pointed$[crate]_97537);
+Island.registerValue("[crate]:109179", pointed$[crate]_109179);

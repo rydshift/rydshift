@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, I32, I64, I128, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, RangeFull, Discriminant, HashMap, BTreeMap, BTreeSet, VecDeque, RangeTo, RangeToInclusive, Iter, Location, Bound, RandomState } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, IterType, RangeInclusiveType, RangeType, RangeFromType, Ref, FormatterType, OrderingType, RangeFullType, SliceMut, FmtErrorType, HashMapType, BTreeMapType, BTreeSetType, VecDequeType, RustStringType, RangeToType, RangeToInclusiveType, HasherType, RandomStateType, BoundType, RangeBoundsRecord, LocationType } from "@rydshift/mirror";
+import { I8, I32, I64, I128, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, lent, RangeFull, Discriminant, HashMap, BTreeMap, BTreeSet, VecDeque, RangeTo, RangeToInclusive, Iter, Location, Bound, Hasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, IterType, RangeInclusiveType, RangeType, RangeFromType, Ref, FormatterType, OrderingType, RangeFullType, SliceMut, FmtErrorType, HashMapType, BTreeMapType, BTreeSetType, VecDequeType, RustStringType, RangeToType, RangeToInclusiveType, HasherType, HasherRecord, RandomStateType, BoundType, RangeBoundsRecord, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/ranges.rs", 34, 9);
 const panicSite1 = Location.at("tooling/testground/src/ranges.rs", 37, 5);
 const panicSite2 = Location.at("tooling/testground/src/ranges.rs", 76, 24);
@@ -98,8 +98,8 @@ export function default_(): Span {
 export function assertFieldsAreEq(self: Span): undefined {
 	return;
 }
-export function hash<__H>(self: Span, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	return Range.Hash(Usize.Hash).hash(self.range, state);
+export function hash<__H>(self: Span, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	return Range.Hash(Usize.Hash).hash(self.range, Hasher.ofHybrid(state, dictionary1));
 }
 export function eq(self: Span, other: Span): boolean {
 	return {
@@ -792,7 +792,7 @@ export function valuesAndFields(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	const wide: bigint = Iter.sum(Iter.map(RangeInclusive.new<number>(I32.sub(2147483647, 2, panicSite3), 2147483647, I32), pointed$[crate]_254352), I64);
+	const wide: bigint = Iter.sum(Iter.map(RangeInclusive.new<number>(I32.sub(2147483647, 2, panicSite3), 2147483647, I32), pointed$[crate]_275511), I64);
 	let v9!: Arguments;
 	const args17: [bigint[], bigint[], bigint] = [
 		Iter.collectVec(RangeInclusive.new<bigint>(U64.sub(18446744073709551615n, 1n, panicSite4), 18446744073709551615n, U64), void 0, {
@@ -3306,8 +3306,8 @@ export const impl2 = { default: (): Span => {
 export const impl6 = { eq: (arg0: Span, arg1: Span, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { hash: <__H>(arg0: Span, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl4 = { hash: <__H>(arg0: Span, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
 export const impl7 = {
 	startBound: (arg0: UpTo): BoundType<number | bigint> => {
@@ -3367,9 +3367,9 @@ export const impl9 = {
 		return endBound3(arg0);
 	}
 };
-const pointed$[crate]_254352: {
+const pointed$[crate]_275511: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): bigint;
 }["call"] = (argument0_: number): bigint => {
 	return I64.cast(argument0_, "i32");
 };
-Island.registerValue("[crate]:254352", pointed$[crate]_254352);
+Island.registerValue("[crate]:275511", pointed$[crate]_275511);

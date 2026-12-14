@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -64,6 +64,18 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Placed<ObjectImplWitness: crate.trait_bounds.Mathy>: Object_Mathy {
@@ -77,6 +89,7 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias T = ObjectImplWitness.T
@@ -87,6 +100,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -101,6 +128,7 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias T = ObjectImplWitness.T
@@ -111,6 +139,46 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public enum Witness<ObjectAssociated0, ObjectParameterBound0: RydshiftMirror.AddWitness, ObjectParameterBound1: RydshiftMirror.CopyWitness, ObjectParameterBound2: RydshiftMirror.CloneWitness, ObjectParameterBound3: RydshiftMirror.DebugWitness>: crate.trait_bounds.Mathy where ObjectParameterBound0.Value == ObjectAssociated0, ObjectParameterBound0.Rhs == ObjectAssociated0, ObjectParameterBound0.Output == ObjectAssociated0, ObjectParameterBound1.Value == ObjectAssociated0, ObjectParameterBound2.Value == ObjectAssociated0, ObjectParameterBound3.Value == ObjectAssociated0 {
+                public typealias Value = any crate.trait_bounds.Object_Mathy<ObjectAssociated0>
+
+                public typealias T = ObjectAssociated0
+
+                public typealias Bound2 = ObjectParameterBound0
+
+                public typealias Bound3 = ObjectParameterBound1
+
+                public typealias Bound4 = ObjectParameterBound2
+
+                public typealias Bound5 = ObjectParameterBound3
+
+                public static func add_three(_ param0: T, _ param1: T, _ param2: T, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> T {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+
+                public static func _shim_add_three(_ param0: T, _ param1: T, _ param2: T) throws(RydshiftMirror.Panic) -> T {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+
+                public static func _dropValue(_ dropped: any crate.trait_bounds.Object_Mathy<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> () {
+                    try dropped.drop()
                 }
             }
         }
@@ -133,8 +201,8 @@ extension crate {
         public static func apply(_ function: RydshiftMirror.Owning<Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, _ value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
             var live_function: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let operand: Swift.Optional<RydshiftMirror.Owning<Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = .`some`(function)
-                let result: Swift.Int32 = try operand!.call(value, RydshiftMirror.Location(file: "tooling/fixtures/src/trait_bounds.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                let operand: RydshiftMirror.Owning<Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = function
+                let result: Swift.Int32 = try operand.call(value, RydshiftMirror.Location(file: "tooling/fixtures/src/trait_bounds.rs", line: (16 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                 if RydshiftMirror.Live.holds(live_function) {
                     live_function = false
                     try function.drop()
@@ -190,8 +258,8 @@ extension crate {
                 }
                 let value_4 = RydshiftMirror.Owning(called_closure_1, drop: nil)
                 let called_closure_2: (RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> (Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted: RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> (Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    return { (argument: Swift.Int32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                        return try adapted.call(argument)
+                    return { (argument_1: Swift.Int32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try adapted.call(argument_1)
                     }
                 }
                 let args_2: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.trait_bounds.apply(value_4.adapted(called_closure_2), (21 as Swift.Int32)))
@@ -266,10 +334,9 @@ extension crate {
                     let cloned: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(total_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                     return make(cloned)
                 }
-                let called_closure_2: () -> RydshiftMirror.Owning<Swift.Int32> = { () -> RydshiftMirror.Owning<Swift.Int32> in
+                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<Swift.Int32> in
                     return make(total_1)
-                }
-                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                })
             }
             value_16 = make(total)
             let step: RydshiftMirror.Owning<Swift.Int32> = value_16

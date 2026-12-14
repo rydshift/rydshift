@@ -1,11 +1,14 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_threads.std-locations.ts";
 import { Str, Fmt, Dyn, print, Island } from "@rydshift/mirror";
-import type { Arguments, Argument, Context, Poll } from "@rydshift/mirror";
+import type { DynType, Arguments, Argument, ContextType, PollType } from "@rydshift/mirror";
 import { island } from "./fixtures_threads.island.ts";
-type Noisy = {
+const islandCodec0 = Island.lazy<Body>(() => {
+	return Island.names<Body>(["AsyncFn", "AsyncBlock"]);
+});
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -26,11 +29,11 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Shared = Dyn<{
-	"poll"(value: unknown, right: Context): Poll<number>;
+export type Shared = DynType<{
+	"poll"(value: unknown, right: ContextType): PollType<number>;
 } & {
 	readonly Future: {
-		"poll"(value: unknown, right: Context): Poll<number>;
+		"poll"(value: unknown, right: ContextType): PollType<number>;
 	};
 } & {
 	[Dyn.DROP_GLUE]?(value: never): void;
@@ -40,7 +43,7 @@ type Shared = Dyn<{
 export type Body = "AsyncFn" | "AsyncBlock";
 export function poisoned(body: Body): undefined {
 	const call = Island.begin();
-	Island.names<Body>(["AsyncFn", "AsyncBlock"]).encode(call, body);
+	islandCodec0.encode(call, body);
 	const answer = Island.send(island, "rydshift:lib:fixtures_threads:island:107", call);
 	Island.finish(answer);
 }

@@ -10,7 +10,7 @@ function dropGlue0(value: Noisy): void {
 function dropGlue1(value: [ReverseType<Noisy>, number]): void {
 	dropGlue0(value[0][0]);
 }
-type Noisy = {
+export type Noisy = {
 	0: number;
 };
 export function drop(self: Noisy): undefined {
@@ -40,7 +40,7 @@ export type drop_glueObjectRecord<Self> = {
 export function get(self: Noisy): number {
 	return self[0];
 }
-function later(): number {
+export function later(): number {
 	print(Fmt.compose(["later\n"], [], []));
 	return 3;
 }

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Bool, Str, Fmt, print, Vec, some, panicLiteral, Option, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Bool, Str, Fmt, print, Vec, some, panicLiteral, Option, Tuple, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/control_flow.rs", 13, 12);
 const panicSite1 = Location.at("tooling/fixtures/src/control_flow.rs", 16, 9);
@@ -56,9 +56,7 @@ export function findWhile(limit: number): number {
 }
 export function returnFromLoop(value: number): number {
 	loop: while (true) {
-		if (false) {
-			continue loop;
-		}
+		{}
 		if (value >= 0) {
 			return I32.add(value, 1, panicSite2);
 		}
@@ -129,8 +127,9 @@ export function forControls(limit: number): number[] {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
-	loop: for (const item of Range.new<number>(0, limit)) {
-		const current: number = item;
+	const end: number = limit;
+	loop: for (let i = 0; i < end; i = i + 1) {
+		const current: number = i;
 		if (current < 2) {
 			continue loop;
 		}
@@ -179,10 +178,10 @@ export function labeledGrid(stop2: number): [number, number][] {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies [number, number][];
-	loop: for (const item of Range.new<number>(0, 4)) {
-		const row: number = item;
-		loop2: for (const item2 of Range.new<number>(0, 4)) {
-			const column: number = item2;
+	loop: for (let i = 0; i < 4; i = i + 1) {
+		const row: number = i;
+		loop2: for (let i2 = 0; i2 < 4; i2 = i2 + 1) {
+			const column: number = i2;
 			if (column === 1) {
 				continue loop2;
 			}
@@ -205,10 +204,11 @@ export function labeledContinue(limit: number): [number, number][] {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies [number, number][];
-	loop: for (const item of Range.new<number>(0, limit)) {
-		const row: number = item;
-		loop2: for (const item2 of Range.new<number>(0, 3)) {
-			const column: number = item2;
+	const end: number = limit;
+	loop: for (let i = 0; i < end; i = i + 1) {
+		const row: number = i;
+		loop2: for (let i2 = 0; i2 < 3; i2 = i2 + 1) {
+			const column: number = i2;
 			if (column === 1) {
 				continue loop;
 			}
@@ -219,8 +219,8 @@ export function labeledContinue(limit: number): [number, number][] {
 }
 export function labeledValue(limit: number): number {
 	loop: while (true) {
-		loop2: for (const item of Range.new<number>(0, 10)) {
-			const value: number = item;
+		loop2: for (let i = 0; i < 10; i = i + 1) {
+			const value: number = i;
 			if (value >= limit) {
 				return I32.mul(value, 2, panicSite8);
 				break loop;
@@ -232,9 +232,13 @@ export function expressionValues(condition: boolean, value: number): [number, nu
 	const c: boolean = condition;
 	let v3!: number;
 	if (c) {
-		v3 = 1;
+		let v!: number;
+		v = 1;
+		v3 = v;
 	} else {
-		v3 = 2;
+		let v2!: number;
+		v2 = 2;
+		v3 = v2;
 	}
 	const conditional: number = I32.add(v3, 1, panicSite9);
 	let v4!: number;
@@ -353,12 +357,14 @@ export function main(): undefined {
 		3,
 		5
 	] satisfies number[];
-	loop: for (const item of [
+	const items: number[] = [
 		1,
 		5,
 		9
-	] satisfies number[]) {
-		const target: number = item;
+	] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const target: number = items[i] as number;
 		let v!: Arguments;
 		const args: [number, number] = [findFor(values, target), target] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[1], I32.Display.fmt), Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
@@ -389,12 +395,14 @@ export function main(): undefined {
 		}]);
 		print(v);
 	}
-	loop2: for (const item2 of [
+	const items2: number[] = [
 		0,
 		5,
 		10
-	] satisfies number[]) {
-		const limit: number = item2;
+	] satisfies number[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const limit: number = items2[i2] as number;
 		let v2!: Arguments;
 		const args3: [number, number] = [findWhile(limit), limit] satisfies [number, number];
 		const args4: Argument[] = [Fmt.arg(args3[1], I32.Display.fmt), Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
@@ -425,12 +433,14 @@ export function main(): undefined {
 		}]);
 		print(v2);
 	}
-	loop3: for (const item3 of [
+	const items3: number[] = [
 		-2,
 		0,
 		8
-	] satisfies number[]) {
-		const value: number = item3;
+	] satisfies number[];
+	const len3 = items3.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const value: number = items3[i3] as number;
 		let v3!: Arguments;
 		const args5: [number, number] = [returnFromLoop(value), value] satisfies [number, number];
 		const args6: Argument[] = [Fmt.arg(args5[1], I32.Display.fmt), Fmt.arg(args5[0], I32.Debug.fmt)] satisfies Argument[];
@@ -461,12 +471,14 @@ export function main(): undefined {
 		}]);
 		print(v3);
 	}
-	loop4: for (const item4 of [
+	const items4: number[] = [
 		0,
 		4,
 		12
-	] satisfies number[]) {
-		const value2: number = item4;
+	] satisfies number[];
+	const len4 = items4.length;
+	loop4: for (let i4 = 0; i4 < len4; i4 = i4 + 1) {
+		const value2: number = items4[i4] as number;
 		let v4!: Arguments;
 		const args7: [string, number] = [classifyReturn(value2), value2] satisfies [string, number];
 		const args8: Argument[] = [Fmt.arg(args7[1], I32.Display.fmt), Fmt.arg(args7[0], Str.Debug.fmt)] satisfies Argument[];
@@ -497,8 +509,10 @@ export function main(): undefined {
 		}]);
 		print(v4);
 	}
-	loop5: for (const item5 of [false, true] satisfies boolean[]) {
-		const enabled: boolean = item5;
+	const items5: boolean[] = [false, true] satisfies boolean[];
+	const len5 = items5.length;
+	loop5: for (let i5 = 0; i5 < len5; i5 = i5 + 1) {
+		const enabled: boolean = items5[i5] as boolean;
 		let v5!: Arguments;
 		const args9: [number, boolean] = [nestedReturn(enabled), enabled] satisfies [number, boolean];
 		const args10: Argument[] = [Fmt.arg(args9[1], Bool.Display.fmt), Fmt.arg(args9[0], I32.Debug.fmt)] satisfies Argument[];
@@ -529,12 +543,14 @@ export function main(): undefined {
 		}]);
 		print(v5);
 	}
-	loop6: for (const item6 of [
+	const items6: number[] = [
 		0,
 		5,
 		12
-	] satisfies number[]) {
-		const limit2: number = item6;
+	] satisfies number[];
+	const len6 = items6.length;
+	loop6: for (let i6 = 0; i6 < len6; i6 = i6 + 1) {
+		const limit2: number = items6[i6] as number;
 		let v6!: Arguments;
 		const args11: [number[], number] = [whileControls(limit2), limit2] satisfies [number[], number];
 		const args12: Argument[] = [Fmt.arg(args11[1], I32.Display.fmt), Fmt.arg(args11[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -565,12 +581,14 @@ export function main(): undefined {
 		}]);
 		print(v6);
 	}
-	loop7: for (const item7 of [
+	const items7: number[] = [
 		1,
 		5,
 		9
-	] satisfies number[]) {
-		const limit3: number = item7;
+	] satisfies number[];
+	const len7 = items7.length;
+	loop7: for (let i7 = 0; i7 < len7; i7 = i7 + 1) {
+		const limit3: number = items7[i7] as number;
 		let v7!: Arguments;
 		const args13: [number[], number] = [forControls(limit3), limit3] satisfies [number[], number];
 		const args14: Argument[] = [Fmt.arg(args13[1], I32.Display.fmt), Fmt.arg(args13[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -601,12 +619,14 @@ export function main(): undefined {
 		}]);
 		print(v7);
 	}
-	loop8: for (const item8 of [
+	const items8: number[] = [
 		1,
 		5,
 		8
-	] satisfies number[]) {
-		const limit4: number = item8;
+	] satisfies number[];
+	const len8 = items8.length;
+	loop8: for (let i8 = 0; i8 < len8; i8 = i8 + 1) {
+		const limit4: number = items8[i8] as number;
 		let v8!: Arguments;
 		const args15: [[number[], number], number] = [loopControls(limit4), limit4] satisfies [[number[], number], number];
 		const args16: Argument[] = [Fmt.arg(args15[1], I32.Display.fmt), Fmt.arg(args15[0], Tuple.Debug<[number[], number]>([Vec.Debug(I32.Debug), I32.Debug]).fmt)] satisfies Argument[];
@@ -637,12 +657,14 @@ export function main(): undefined {
 		}]);
 		print(v8);
 	}
-	loop9: for (const item9 of [
+	const items9: number[] = [
 		1,
 		4,
 		7
-	] satisfies number[]) {
-		const stop2: number = item9;
+	] satisfies number[];
+	const len9 = items9.length;
+	loop9: for (let i9 = 0; i9 < len9; i9 = i9 + 1) {
+		const stop2: number = items9[i9] as number;
 		let v9!: Arguments;
 		const args17: [[number, number][], number] = [labeledGrid(stop2), stop2] satisfies [[number, number][], number];
 		const args18: Argument[] = [Fmt.arg(args17[1], I32.Display.fmt), Fmt.arg(args17[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
@@ -673,12 +695,14 @@ export function main(): undefined {
 		}]);
 		print(v9);
 	}
-	loop10: for (const item10 of [
+	const items10: number[] = [
 		0,
 		2,
 		4
-	] satisfies number[]) {
-		const limit5: number = item10;
+	] satisfies number[];
+	const len10 = items10.length;
+	loop10: for (let i10 = 0; i10 < len10; i10 = i10 + 1) {
+		const limit5: number = items10[i10] as number;
 		let v10!: Arguments;
 		const args19: [[number, number][], number] = [labeledContinue(limit5), limit5] satisfies [[number, number][], number];
 		const args20: Argument[] = [Fmt.arg(args19[1], I32.Display.fmt), Fmt.arg(args19[0], Vec.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
@@ -709,12 +733,14 @@ export function main(): undefined {
 		}]);
 		print(v10);
 	}
-	loop11: for (const item11 of [
+	const items11: number[] = [
 		0,
 		3,
 		8
-	] satisfies number[]) {
-		const limit6: number = item11;
+	] satisfies number[];
+	const len11 = items11.length;
+	loop11: for (let i11 = 0; i11 < len11; i11 = i11 + 1) {
+		const limit6: number = items11[i11] as number;
 		let v11!: Arguments;
 		const args21: [number, number] = [labeledValue(limit6), limit6] satisfies [number, number];
 		const args22: Argument[] = [Fmt.arg(args21[1], I32.Display.fmt), Fmt.arg(args21[0], I32.Debug.fmt)] satisfies Argument[];
@@ -745,8 +771,10 @@ export function main(): undefined {
 		}]);
 		print(v11);
 	}
-	loop12: for (const item12 of [false, true] satisfies boolean[]) {
-		const condition: boolean = item12;
+	const items12: boolean[] = [false, true] satisfies boolean[];
+	const len12 = items12.length;
+	loop12: for (let i12 = 0; i12 < len12; i12 = i12 + 1) {
+		const condition: boolean = items12[i12] as boolean;
 		let v12!: Arguments;
 		const args23: [[number, number, number], boolean] = [expressionValues(condition, 0), condition] satisfies [[number, number, number], boolean];
 		const args24: Argument[] = [Fmt.arg(args23[1], Bool.Display.fmt), Fmt.arg(args23[0], Tuple.Debug<[number, number, number]>([
@@ -819,12 +847,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v14);
-	loop13: for (const item13 of [
+	const items13: [number, number][] = [
 		[0, 4] satisfies [number, number],
 		[3, 2] satisfies [number, number],
 		[8, 2] satisfies [number, number]
-	] satisfies [number, number][]) {
-		const pair: [number, number] = item13;
+	] satisfies [number, number][];
+	const len13 = items13.length;
+	loop13: for (let i13 = 0; i13 < len13; i13 = i13 + 1) {
+		const pair: [number, number] = items13[i13] as [number, number];
 		let v15!: Arguments;
 		const args29: [number[], [number, number]] = [complexWhile(pair[0], pair[1]), pair] satisfies [number[], [number, number]];
 		const args30: Argument[] = [Fmt.arg(args29[1], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt), Fmt.arg(args29[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -870,12 +900,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v16);
-	loop14: for (const item14 of [
+	const items14: OptionType<number>[] = [
 		null,
 		some(0),
 		some(6)
-	] satisfies OptionType<number>[]) {
-		const value3: OptionType<number> = item14;
+	] satisfies OptionType<number>[];
+	const len14 = items14.length;
+	loop14: for (let i14 = 0; i14 < len14; i14 = i14 + 1) {
+		const value3: OptionType<number> = items14[i14] as OptionType<number>;
 		let v17!: Arguments;
 		const args33: [number, OptionType<number>] = [letElse(value3), value3] satisfies [number, OptionType<number>];
 		const args34: Argument[] = [Fmt.arg(args33[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args33[0], I32.Debug.fmt)] satisfies Argument[];
@@ -906,12 +938,14 @@ export function main(): undefined {
 		}]);
 		print(v17);
 	}
-	loop15: for (const item15 of [
+	const items15: number[] = [
 		-1,
 		0,
 		4
-	] satisfies number[]) {
-		const value4: number = item15;
+	] satisfies number[];
+	const len15 = items15.length;
+	loop15: for (let i15 = 0; i15 < len15; i15 = i15 + 1) {
+		const value4: number = items15[i15] as number;
 		let v18!: Arguments;
 		const args35: [[number, number], number] = [shadowing(value4), value4] satisfies [[number, number], number];
 		const args36: Argument[] = [Fmt.arg(args35[1], I32.Display.fmt), Fmt.arg(args35[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
@@ -993,9 +1027,13 @@ export function main(): undefined {
 	const c: boolean = true;
 	let v26!: number;
 	if (c) {
-		v26 = 4;
+		let v24!: number;
+		v24 = 4;
+		v26 = v24;
 	} else {
-		v26 = 5;
+		let v25!: number;
+		v25 = 5;
+		v26 = v25;
 	}
 	const args41: [number] = [I32.mul(2, v26, panicSite26)] satisfies [number];
 	const args42: Argument[] = [Fmt.arg(args41[0], I32.Debug.fmt)] satisfies Argument[];

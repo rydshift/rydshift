@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, Discriminant, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Discriminant, Location } from "@rydshift/mirror";
 import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, SliceMut, FmtErrorType, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/impl_selection.rs", 15, 18);
 const panicSite1 = Location.at("tooling/fixtures/src/impl_selection.rs", 53, 35);
@@ -80,17 +80,9 @@ export type ShapeRecord<Self> = {
 		"fmt"(value: Self, formatter: FormatterType): unknown;
 	};
 };
-export type ShapeObjectRecord<Self> = {
-	"area"(arg0: Self, caller0?: LocationType): number;
-	"describe"(arg0: Self, caller0?: LocationType): RustStringType;
-	readonly SIDES: () => number;
-	readonly Display: {
-		"fmt"(value: Self, formatter: FormatterType): unknown;
-	};
-};
 export function describe<Self>(self: Self, dictionary1: {
 	"fmt"(value: Self, formatter: FormatterType): unknown;
-}, dictionary2: DynBound<Self, ShapeObjectRecord<Self>, ShapeRecord<Self>>, drop0?: (value: Self) => void): RustStringType {
+}, dictionary2: ShapeRecord<Self>, drop0?: (value: Self) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [Self, number, number] = [
@@ -246,7 +238,7 @@ export function SIDES2(): number {
 	}
 	return SIDES2Cell.v;
 }
-function show<S>(shape: S, dictionary1: ShapeRecord<S>, drop0?: (value: S) => void): RustStringType {
+export function show<S>(shape: S, dictionary1: ShapeRecord<S>, drop0?: (value: S) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [RustStringType, S] = [dictionary1.describe(shape, panicSite1), shape] satisfies [RustStringType, S];
@@ -424,6 +416,9 @@ export function fmt6<T>(self: Holder<T>, f: FormatterType, dictionary1: {
 		Vec.Debug(impl12)
 	]);
 }
+export interface ContainerTypes {
+	readonly A0: unknown;
+}
 export type ContainerRecord<
 	Self,
 	Associated0
@@ -448,7 +443,7 @@ export function first(self: Pair): number {
 export function first2(self: Wrapper<string>): RustStringType {
 	return RustString.toUppercase(self[0]);
 }
-function firstTwice<
+export function firstTwice<
 	C,
 	Associated0 = unknown
 >(container: C, dictionary1: ContainerRecord<C, Associated0>, drop0?: (value: C) => void): [Associated0, Associated0] {
@@ -482,7 +477,7 @@ function firstTwice<
 	}
 	return [held, s] satisfies [Associated0, Associated0];
 }
-function largest<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function largest<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary2: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
@@ -508,7 +503,7 @@ function largest<T>(values: T[] | SliceMut<T>, dictionary1: {
 	}
 	return dictionary3.clone(best);
 }
-function convert<
+export function convert<
 	T,
 	U
 >(value: T, dictionary2: {
@@ -558,7 +553,7 @@ export function fmt7(self: Point, f: FormatterType): ResultType<undefined, FmtEr
 export function eq3(self: Point, other: Point): boolean {
 	return self.x === other.x && self.y === other.y;
 }
-function twice<T>(value: T, dictionary1: {
+export function twice<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -567,7 +562,7 @@ function twice<T>(value: T, dictionary1: {
 }): [T, T] {
 	return [dictionary1.clone(value), dictionary1.clone(value)] satisfies [T, T];
 }
-function overwrite<T>(pair: [T, T], replacement: T, dictionary1: {
+export function overwrite<T>(pair: [T, T], replacement: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -583,7 +578,7 @@ function overwrite<T>(pair: [T, T], replacement: T, dictionary1: {
 	const copy3: [T, T] = changed;
 	return [s, [dictionary1.clone(copy3[0]), dictionary1.clone(copy3[1])] as [T, T]] satisfies [[T, T], [T, T]];
 }
-function replaceFirst<T>(values: T[], replacement: T, dictionary1: {
+export function replaceFirst<T>(values: T[], replacement: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -594,7 +589,7 @@ function replaceFirst<T>(values: T[], replacement: T, dictionary1: {
 		return dictionary1.clone(element);
 	});
 	const value: T = dictionary1.clone(replacement);
-	Vec.indexMut(changed, IntegerCrossing.narrowHybrid(0), panicSite9).v = value;
+	Vec.setIndex(changed, IntegerCrossing.narrowHybrid(0), value, panicSite9);
 	return [values.map((element2: T): T => {
 		return dictionary1.clone(element2);
 	}), changed.map((element3: T): T => {
@@ -612,7 +607,7 @@ export type WeightObjectRecord<Self> = {
 export function doubled<Self>(self: Self, dictionary1: DynBound<Self, WeightObjectRecord<Self>, WeightRecord<Self>>, drop0?: (value: Self) => void): number {
 	return I32.mul(dictionary1.weight(self), 2, panicSite10);
 }
-type Parcel = {
+export type Parcel = {
 	0: number;
 };
 export function weight(self: Parcel): number {
@@ -620,9 +615,10 @@ export function weight(self: Parcel): number {
 }
 export function weight2<T>(self: T[], dictionary1: WeightRecord<T>, drop0?: (value: T) => void): number {
 	let total: number = 0;
-	loop: for (const item of self) {
-		const item2: T = item;
-		total = I32.add(total, dictionary1.weight(item2), panicSite11);
+	const len = self.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const item: T = self[i] as T;
+		total = I32.add(total, dictionary1.weight(item), panicSite11);
 	}
 	return total;
 }
@@ -651,7 +647,7 @@ export function weight5<
 >(self: [First, Second], dictionary2: WeightRecord<First>, dictionary3: WeightRecord<Second>, drop0?: (value: First) => void, drop1?: (value: Second) => void): number {
 	return I32.add(dictionary2.weight(self[0]), dictionary3.weight(self[1]), panicSite14);
 }
-function weigh<T>(value: T, dictionary1: WeightRecord<T>, drop0?: (value: T) => void): RustStringType {
+export function weigh<T>(value: T, dictionary1: WeightRecord<T>, drop0?: (value: T) => void): RustStringType {
 	{
 		let unwound = false;
 		try {
@@ -715,7 +711,7 @@ export type RenderObjectRecord<
 > = {
 	"render"(arg0: Self): Target;
 };
-type Celsius = {
+export type Celsius = {
 	0: number;
 };
 export function render(self: Celsius): number {
@@ -740,7 +736,7 @@ export function render2(self: Celsius): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-function renderBoth<T>(value: T, dictionary1: {
+export function renderBoth<T>(value: T, dictionary1: {
 	"render"(arg0: T): number;
 }, dictionary2: {
 	"render"(arg0: T): RustStringType;
@@ -783,11 +779,7 @@ export type MakeRecord<Self> = {
 	"make"(arg0: number): Self;
 	readonly LIMIT: () => number;
 };
-export type MakeObjectRecord<Self> = {
-	"make"(arg0: number): Self;
-	readonly LIMIT: () => number;
-};
-type Token = {
+export type Token = {
 	id: number;
 };
 export function fmt8(self: Token, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -814,7 +806,7 @@ export function LIMIT(): number {
 	}
 	return LIMITCell.v;
 }
-function makeAll<T>(dictionary1: MakeRecord<T>, dictionary2: {
+export function makeAll<T>(dictionary1: MakeRecord<T>, dictionary2: {
 	readonly default: () => T;
 }, dictionary3: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
@@ -830,8 +822,9 @@ function makeAll<T>(dictionary1: MakeRecord<T>, dictionary2: {
 	{
 		let unwound2 = false;
 		try {
-			loop: for (const item of Range.new<number>(0, dictionary1.LIMIT())) {
-				const seed: number = item;
+			const end: number = dictionary1.LIMIT();
+			loop: for (let i = 0; i < end; i = i + 1) {
+				const seed: number = i;
 				Vec.push(made, dictionary1.make(seed));
 			}
 			const empty: T = dictionary2.default();
@@ -844,8 +837,9 @@ function makeAll<T>(dictionary1: MakeRecord<T>, dictionary2: {
 						return dictionary3.eq(candidate, empty, panicSite17);
 					};
 					let defaults: number = 0;
-					loop2: for (const item2 of made) {
-						const candidate2: T = item2;
+					const len = made.length;
+					loop2: for (let i2 = 0; i2 < len; i2 = i2 + 1) {
+						const candidate2: T = made[i2] as T;
 						if (isEmpty(candidate2)) {
 							defaults = I32.add(defaults, 1, panicSite18);
 						}
@@ -910,10 +904,10 @@ function makeAll<T>(dictionary1: MakeRecord<T>, dictionary2: {
 		}
 	}
 }
-type Selected<T> = {
+export type Selected<T> = {
 	0: T;
 };
-const Selected = {
+export const Selected = {
 	take: function(self: Selected<number>): number {
 		return self[0];
 	},
@@ -927,7 +921,7 @@ const Selected = {
 };
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [RustStringType] = [show<Square>({ 0: 2 } satisfies Square, impl2(impl0))] satisfies [RustStringType];
+	const args: [RustStringType] = [show<Square>({ 0: 2 } satisfies Square, impl2)] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -945,7 +939,7 @@ export function main(): undefined {
 	const args3: [RustStringType] = [show<Triangle>({
 		0: 3,
 		1: 4
-	} satisfies Triangle, impl3(impl1))] satisfies [RustStringType];
+	} satisfies Triangle, impl3)] satisfies [RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -1128,7 +1122,8 @@ export function main(): undefined {
 	const copy: Holder<Counted> = impl14<Counted>(impl13).clone(holder);
 	let v8!: Arguments;
 	const args15: [Holder<Counted>] = [holder] satisfies [Holder<Counted>];
-	const args16: Argument[] = [Fmt.arg(args15[0], impl15<Counted>(impl12).fmt)] satisfies Argument[];
+	const record = impl15<Counted>(impl12);
+	const args16: Argument[] = [Fmt.arg(args15[0], record.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
@@ -1143,7 +1138,8 @@ export function main(): undefined {
 	print(v8);
 	let v9!: Arguments;
 	const args17: [Holder<Counted>] = [copy] satisfies [Holder<Counted>];
-	const args18: Argument[] = [Fmt.arg(args17[0], impl15<Counted>(impl12).fmt)] satisfies Argument[];
+	const record2 = impl15<Counted>(impl12);
+	const args18: Argument[] = [Fmt.arg(args17[0], record2.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
 		fill: " ",
@@ -1322,7 +1318,9 @@ export function main(): undefined {
 	let before!: [number, number];
 	let after!: [number, number];
 	let patternValue: [[number, number], [number, number]] = overwrite<number>([1, 2] satisfies [number, number], 9, I32.Clone, I32.Clone);
-	true && (before = Tuple.copy(patternValue[0]), true) && (after = Tuple.copy(patternValue[1]), true);
+	let held!: [number, number];
+	let held2!: [number, number];
+	true && (held = patternValue[0], before = [held[0], held[1]] as [number, number], true) && (held2 = patternValue[1], after = [held2[0], held2[1]] as [number, number], true);
 	let v13!: Arguments;
 	const args25: [[number, number], [number, number]] = [before, after] satisfies [[number, number], [number, number]];
 	const args26: Argument[] = [Fmt.arg(args25[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt), Fmt.arg(args25[1], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
@@ -1354,40 +1352,42 @@ export function main(): undefined {
 	print(v13);
 	let before2!: [Point, Point];
 	let after2!: [Point, Point];
-	const copy3: Point = origin;
+	const copy5: Point = origin;
 	const s: Point = {
-		x: copy3.x,
-		y: copy3.y
+		x: copy5.x,
+		y: copy5.y
 	} satisfies Point;
-	const copy4: Point = origin;
+	const copy6: Point = origin;
 	let patternValue2: [[Point, Point], [Point, Point]] = overwrite<Point>([s, {
-		x: copy4.x,
-		y: copy4.y
+		x: copy6.x,
+		y: copy6.y
 	} satisfies Point] satisfies [Point, Point], {
 		x: 1,
 		y: 1
 	} satisfies Point, impl20, impl19);
-	true && (before2 = function(): [Point, Point] {
-		const copy8: [Point, Point] = patternValue2[0];
-		const copy9: Point = copy8[0];
-		const copy10: Point = copy8[1];
+	let held3!: [Point, Point];
+	let held4!: [Point, Point];
+	true && (held3 = patternValue2[0], before2 = function(): [Point, Point] {
+		const copy10: [Point, Point] = held3;
+		const copy11: Point = copy10[0];
+		const copy12: Point = copy10[1];
 		return [{
-			x: copy9.x,
-			y: copy9.y
+			x: copy11.x,
+			y: copy11.y
 		} satisfies Point, {
-			x: copy10.x,
-			y: copy10.y
+			x: copy12.x,
+			y: copy12.y
 		} satisfies Point] as [Point, Point];
-	}(), true) && (after2 = function(): [Point, Point] {
-		const copy14: [Point, Point] = patternValue2[1];
-		const copy15: Point = copy14[0];
-		const copy16: Point = copy14[1];
+	}(), true) && (held4 = patternValue2[1], after2 = function(): [Point, Point] {
+		const copy16: [Point, Point] = held4;
+		const copy17: Point = copy16[0];
+		const copy18: Point = copy16[1];
 		return [{
-			x: copy15.x,
-			y: copy15.y
+			x: copy17.x,
+			y: copy17.y
 		} satisfies Point, {
-			x: copy16.x,
-			y: copy16.y
+			x: copy18.x,
+			y: copy18.y
 		} satisfies Point] as [Point, Point];
 	}(), true);
 	let v14!: Arguments;
@@ -1421,32 +1421,32 @@ export function main(): undefined {
 	print(v14);
 	let before3!: Point[];
 	let after3!: Point[];
-	const copy17: Point = origin;
+	const copy19: Point = origin;
 	const repeat: Point = {
-		x: copy17.x,
-		y: copy17.y
+		x: copy19.x,
+		y: copy19.y
 	} satisfies Point;
-	const copy18: Point = repeat;
+	const copy20: Point = repeat;
 	let patternValue3: [Point[], Point[]] = replaceFirst<Point>(Array.from({ length: 3 }, () => {
 		return {
-			x: copy18.x,
-			y: copy18.y
+			x: copy20.x,
+			y: copy20.y
 		} satisfies Point;
 	}), {
 		x: 2,
 		y: 2
 	} satisfies Point, impl20, impl19);
 	true && (before3 = patternValue3[0].map((element: Point): Point => {
-		const copy19: Point = element;
+		const copy21: Point = element;
 		return {
-			x: copy19.x,
-			y: copy19.y
+			x: copy21.x,
+			y: copy21.y
 		} satisfies Point;
 	}), true) && (after3 = patternValue3[1].map((element2: Point): Point => {
-		const copy20: Point = element2;
+		const copy22: Point = element2;
 		return {
-			x: copy20.x,
-			y: copy20.y
+			x: copy22.x,
+			y: copy22.y
 		} satisfies Point;
 	}), true);
 	let v15!: Arguments;
@@ -1478,37 +1478,37 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v15);
-	const copy21: Point = origin;
+	const copy23: Point = origin;
 	const repeat2: Point = {
-		x: copy21.x,
-		y: copy21.y
+		x: copy23.x,
+		y: copy23.y
 	} satisfies Point;
-	const copy22: Point = repeat2;
+	const copy24: Point = repeat2;
 	const repeat3: Point[] = Array.from({ length: 2 }, () => {
 		return {
-			x: copy22.x,
-			y: copy22.y
+			x: copy24.x,
+			y: copy24.y
 		} satisfies Point;
 	});
 	const grid: Point[][] = Array.from({ length: 2 }, () => {
 		return repeat3.map((element3: Point): Point => {
-			const copy23: Point = element3;
+			const copy25: Point = element3;
 			return {
-				x: copy23.x,
-				y: copy23.y
+				x: copy25.x,
+				y: copy25.y
 			} satisfies Point;
 		});
 	});
 	let other: Point[][] = grid.map((element4: Point[]): Point[] => {
 		return element4.map((element5: Point): Point => {
-			const copy24: Point = element5;
+			const copy26: Point = element5;
 			return {
-				x: copy24.x,
-				y: copy24.y
+				x: copy26.x,
+				y: copy26.y
 			} satisfies Point;
 		});
 	});
-	Vec.indexMut(Vec.indexMut(other, IntegerCrossing.narrowHybrid(0), panicSite21).v, IntegerCrossing.narrowHybrid(0), panicSite21).v.x = 5;
+	Vec.index(Vec.index(other, IntegerCrossing.narrowHybrid(0), panicSite21), IntegerCrossing.narrowHybrid(0), panicSite21).x = 5;
 	let v16!: Arguments;
 	const args31: [Point, Point] = [Vec.index(Vec.index(grid, IntegerCrossing.narrowHybrid(0), panicSite22), IntegerCrossing.narrowHybrid(0), panicSite22), Vec.index(Vec.index(other, IntegerCrossing.narrowHybrid(0), panicSite23), IntegerCrossing.narrowHybrid(0), panicSite23)] satisfies [Point, Point];
 	const args32: Argument[] = [Fmt.arg(args31[0], impl21.fmt), Fmt.arg(args31[1], impl21.fmt)] satisfies Argument[];
@@ -1541,7 +1541,9 @@ export function main(): undefined {
 	const parcel: Parcel = { 0: 6 } satisfies Parcel;
 	const twiceBorrowed: Parcel = parcel;
 	let v17!: Arguments;
-	const args33: [RustStringType, RustStringType] = [weigh<Parcel>(parcel, impl27<Parcel>(impl24)), weigh<Parcel>(twiceBorrowed, impl27<Parcel>(impl27<Parcel>(impl24)))] satisfies [RustStringType, RustStringType];
+	const s2: RustStringType = weigh<Parcel>(parcel, impl27<Parcel>(impl24));
+	const record3 = impl27<Parcel>(impl24);
+	const args33: [RustStringType, RustStringType] = [s2, weigh<Parcel>(twiceBorrowed, impl27<Parcel>(record3))] satisfies [RustStringType, RustStringType];
 	const args34: Argument[] = [Fmt.arg(args33[0], RustString.Display.fmt), Fmt.arg(args33[1], RustString.Display.fmt)] satisfies Argument[];
 	v17 = Fmt.compose([
 		"",
@@ -1623,6 +1625,7 @@ export function main(): undefined {
 	}]);
 	print(v19);
 	let v20!: Arguments;
+	const record4 = impl27<Parcel>(impl24);
 	const args39: [RustStringType] = [weigh<[OptionType<Parcel>, OptionType<Parcel>[]]>([some(parcel), Vec.made([some({ 0: 5 } satisfies Parcel)] satisfies OptionType<Parcel>[], {
 		size: 8,
 		align: 4,
@@ -1644,7 +1647,7 @@ export function main(): undefined {
 			name: "Some",
 			value: 1
 		}], Isize.Debug, Isize.Hash)
-	})] satisfies [OptionType<Parcel>, OptionType<Parcel>[]], impl28<OptionType<Parcel>, OptionType<Parcel>[]>(impl26<Parcel>(impl27<Parcel>(impl24)), impl25<OptionType<Parcel>>(impl26<Parcel>(impl24))))] satisfies [RustStringType];
+	})] satisfies [OptionType<Parcel>, OptionType<Parcel>[]], impl28<OptionType<Parcel>, OptionType<Parcel>[]>(impl26<Parcel>(record4), impl25<OptionType<Parcel>>(impl26<Parcel>(impl24))))] satisfies [RustStringType];
 	const args40: Argument[] = [Fmt.arg(args39[0], RustString.Display.fmt)] satisfies Argument[];
 	v20 = Fmt.compose(["", "\n"], args40, [{
 		arg: 0,
@@ -1719,7 +1722,7 @@ export function main(): undefined {
 	}]);
 	print(v23);
 	const add: {
-		"call"(arg0: Selected<number>, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
+		"call"(arg0: Selected<number> | Ref<Selected<number>>, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = Selected.add;
 	let selected: Selected<number> = { 0: 4 } satisfies Selected<number>;
 	let v24!: Arguments;
@@ -1739,7 +1742,7 @@ export function main(): undefined {
 	print(v24);
 	const length: {
 		"call"(arg0: Selected<number[]>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
-	}["call"] = pointed$[crate]_140602;
+	}["call"] = pointed$[crate]_153267;
 	let v25!: Arguments;
 	const args49: [number | bigint] = [Selected.length<number>({ 0: Vec.made([
 		1,
@@ -1776,67 +1779,43 @@ export const impl0 = { fmt: (arg0: Square, arg1: FormatterType): ResultType<unde
 export const impl1 = { fmt: (arg0: Triangle, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export function impl2(supertrait0: {
-	"fmt"(value: Square, formatter: FormatterType): unknown;
-}): {
-	"area"(arg0: Square, caller0?: LocationType): number;
-	"describe"(arg0: Square, caller0?: LocationType): RustStringType;
-	readonly SIDES: () => number;
-	readonly Display: {
-		"fmt"(value: Square, formatter: FormatterType): unknown;
-	};
-} {
-	const record = {
-		area: (arg0: Square, caller0?: LocationType): number => {
-			return area(arg0);
-		},
-		describe: (arg0: Square, caller0?: LocationType): RustStringType => {
-			return describe<Square>(arg0, supertrait0, record);
-		},
-		SIDES,
-		Display: supertrait0
-	};
-	return record;
-}
-export function impl3(supertrait0: {
-	"fmt"(value: Triangle, formatter: FormatterType): unknown;
-}): {
-	"area"(arg0: Triangle, caller0?: LocationType): number;
-	"describe"(arg0: Triangle, caller0?: LocationType): RustStringType;
-	readonly SIDES: () => number;
-	readonly Display: {
-		"fmt"(value: Triangle, formatter: FormatterType): unknown;
-	};
-} {
-	const record2 = {
-		area: (arg0: Triangle, caller0?: LocationType): number => {
-			return area2(arg0);
-		},
-		describe: (arg0: Triangle, caller0?: LocationType): RustStringType => {
-			return describe2(arg0);
-		},
-		SIDES: SIDES2,
-		Display: supertrait0
-	};
-	return record2;
-}
+export const impl2 = {
+	area: (arg0: Square, caller0?: LocationType): number => {
+		return area(arg0);
+	},
+	describe: (arg0: Square, caller0?: LocationType): RustStringType => {
+		return describe<Square>(arg0, impl0, impl2);
+	},
+	SIDES,
+	Display: impl0
+};
+export const impl3 = {
+	area: (arg0: Triangle, caller0?: LocationType): number => {
+		return area2(arg0);
+	},
+	describe: (arg0: Triangle, caller0?: LocationType): RustStringType => {
+		return describe2(arg0);
+	},
+	SIDES: SIDES2,
+	Display: impl1
+};
 export function impl4<T>(dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): {
 	"fmt"(value: Wrapper<T>, formatter: FormatterType): unknown;
 } {
-	const record3 = { fmt: (arg0: Wrapper<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	const record5 = { fmt: (arg0: Wrapper<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt3<T>(arg0, arg1, dictionary1, drop0);
 	} };
-	return record3;
+	return record5;
 }
 export function impl5<T>(dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): DescribeRecord<T> {
-	const record4 = { text: (arg0: T, caller0?: LocationType): RustStringType => {
+	const record6 = { text: (arg0: T, caller0?: LocationType): RustStringType => {
 		return text<T>(arg0, dictionary1, drop0);
 	} };
-	return record4;
+	return record6;
 }
 export const impl6 = { fmt: (arg0: Meters, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
@@ -1868,10 +1847,10 @@ export function impl14<T>(dictionary1: {
 } & {
 	"cloneFrom"?(target: Holder<T>, source: Holder<T>, at?: LocationType): undefined;
 } {
-	const record5 = { clone: (arg0: Holder<T>, _at?: LocationType): Holder<T> => {
+	const record7 = { clone: (arg0: Holder<T>, _at?: LocationType): Holder<T> => {
 		return clone2<T>(arg0, dictionary1, drop0);
 	} };
-	return record5;
+	return record7;
 }
 export function impl15<T>(dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
@@ -1882,10 +1861,10 @@ export function impl15<T>(dictionary1: {
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record6 = { fmt: (arg0: Holder<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	const record8 = { fmt: (arg0: Holder<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt6<T>(arg0, arg1, dictionary1, drop0);
 	} };
-	return record6;
+	return record8;
 }
 export const impl16 = { first: (arg0: Pair, caller0?: LocationType): number => {
 	return first(arg0);
@@ -1897,10 +1876,10 @@ export const impl19 = { clone: (arg0: Point, _at?: LocationType): Point => {
 	return clone3(arg0);
 } };
 export const impl20 = { clone: (value: Point): Point => {
-	const copy25: Point = value;
+	const copy27: Point = value;
 	return {
-		x: copy25.x,
-		y: copy25.y
+		x: copy27.x,
+		y: copy27.y
 	} satisfies Point;
 } };
 export const impl21 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
@@ -1921,23 +1900,23 @@ export function impl25<T>(dictionary1: WeightRecord<T>, drop0?: (value: T) => vo
 	"weight"(arg0: T[]): number;
 	"doubled"(arg0: T[]): number;
 } {
-	const record7 = {
+	const record9 = {
 		weight: (arg0: T[]): number => {
 			return weight2<T>(arg0, dictionary1, drop0);
 		},
 		doubled: (arg0: T[]): number => {
-			return doubled<T[]>(arg0, record7, (value: T[]): void => {
+			return doubled<T[]>(arg0, record9, (value: T[]): void => {
 				dropGlue1(value, drop0);
 			});
 		}
 	};
-	return record7;
+	return record9;
 }
 export function impl26<T>(dictionary1: WeightRecord<T>, drop0?: (value: T) => void): {
 	"weight"(arg0: OptionType<T>): number;
 	"doubled"(arg0: OptionType<T>): number;
 } {
-	const record8 = {
+	const record10 = {
 		weight: (arg0: OptionType<T>): number => {
 			return weight3<T>(arg0, dictionary1, drop0);
 		},
@@ -1945,21 +1924,21 @@ export function impl26<T>(dictionary1: WeightRecord<T>, drop0?: (value: T) => vo
 			return doubled2<T>(arg0, dictionary1, drop0);
 		}
 	};
-	return record8;
+	return record10;
 }
 export function impl27<T>(dictionary1: WeightRecord<T>, drop0?: (value: T) => void): {
 	"weight"(arg0: T): number;
 	"doubled"(arg0: T): number;
 } {
-	const record9 = {
+	const record11 = {
 		weight: (arg0: T): number => {
 			return weight4<T>(arg0, dictionary1, drop0);
 		},
 		doubled: (arg0: T): number => {
-			return doubled<T>(arg0, record9);
+			return doubled<T>(arg0, record11);
 		}
 	};
-	return record9;
+	return record11;
 }
 export function impl28<
 	First,
@@ -1968,17 +1947,17 @@ export function impl28<
 	"weight"(arg0: [First, Second]): number;
 	"doubled"(arg0: [First, Second]): number;
 } {
-	const record10 = {
+	const record12 = {
 		weight: (arg0: [First, Second]): number => {
 			return weight5<First, Second>(arg0, dictionary2, dictionary3, drop0, drop1);
 		},
 		doubled: (arg0: [First, Second]): number => {
-			return doubled<[First, Second]>(arg0, record10, (value: [First, Second]): void => {
+			return doubled<[First, Second]>(arg0, record12, (value: [First, Second]): void => {
 				dropGlue2(value, drop0, drop1);
 			});
 		}
 	};
-	return record10;
+	return record12;
 }
 export const impl29 = { render: (arg0: Celsius): number => {
 	return render(arg0);
@@ -2004,9 +1983,9 @@ export const impl36 = {
 	},
 	LIMIT
 };
-const pointed$[crate]_140602: {
+const pointed$[crate]_153267: {
 	"call"(arg0: Selected<number[]>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0: Selected<number[]>): number | bigint => {
 	return Selected.length<number>(argument0);
 };
-Island.registerValue("[crate]:140602", pointed$[crate]_140602);
+Island.registerValue("[crate]:153267", pointed$[crate]_153267);

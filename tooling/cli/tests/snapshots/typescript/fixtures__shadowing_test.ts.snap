@@ -52,12 +52,14 @@ export function paramShadow(x: number): number {
 }
 export function loopShadow(): number {
 	let sum: number = 0;
-	loop: for (const item of [
+	const items: number[] = [
 		1,
 		2,
 		3
-	] satisfies number[]) {
-		const x: number = item;
+	] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const x: number = items[i] as number;
 		const x2: number = I32.mul(x, 10, panicSite8);
 		sum = I32.add(sum, x2, panicSite9);
 	}

@@ -1,0 +1,28 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../fixtures.std-locations.ts";
+import { U32, Island, Location } from "@rydshift/mirror";
+import type { LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/module_homes.rs", 63, 22);
+export function scaler(factor: number): {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"] {
+	return closureOf$[crate]_227510(factor);
+}
+const closureOf$[crate]_227510 = (factor2: number): {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"] => {
+	const factor3: number = factor2;
+	return Island.closureMade("[crate]:227510", [factor2], (value: number): number => {
+		return U32.mul(value, factor3, panicSite0);
+	});
+};
+Island.registerClosure("[crate]:227510", Island.of<[number]>({
+	encode: (writer, value2) => {
+		Island.u32.encode(writer, value2[0]);
+	},
+	decode: (reader) => {
+		return [Island.u32.decode(reader)];
+	}
+}), closureOf$[crate]_227510);

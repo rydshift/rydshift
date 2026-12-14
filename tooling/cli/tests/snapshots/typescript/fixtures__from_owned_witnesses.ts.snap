@@ -5,7 +5,7 @@ import "./fixtures.std-locations.ts";
 import { U8, U32, Bool, RustString, Fmt, print, Io, Vec, unwinding, Discriminant, VecDeque, BinaryHeap, ExitCode, Iter, Location } from "@rydshift/mirror";
 import type { ErrorKind, IoError, Arguments, Argument, VecDequeType, BinaryHeapType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/from_owned_witnesses.rs", 9, 5);
-function convert<
+export function convert<
 	S,
 	T
 >(source: S, dictionary2: {

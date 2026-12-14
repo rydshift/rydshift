@@ -9,7 +9,7 @@ const panicSite1 = Location.at("tooling/fixtures/src/into_iterator_kinds.rs", 18
 const panicSite2 = Location.at("tooling/fixtures/src/into_iterator_kinds.rs", 25, 24);
 const panicSite3 = Location.at("tooling/fixtures/src/into_iterator_kinds.rs", 43, 9);
 const panicSite4 = Location.at("tooling/fixtures/src/into_iterator_kinds.rs", 49, 9);
-function addMut<
+export function addMut<
 	Iterable,
 	Associated0 = unknown
 >(values: Iterable, dictionary1: {
@@ -91,7 +91,7 @@ function addMut<
 		}
 	}
 }
-function sumShared<
+export function sumShared<
 	Iterable,
 	Associated0 = unknown
 >(values: Iterable, dictionary1: {
@@ -158,7 +158,7 @@ function sumShared<
 		}
 	}
 }
-function sumOwned<
+export function sumOwned<
 	Iterable,
 	Associated0 = unknown
 >(values: Iterable, dictionary1: {
@@ -218,7 +218,7 @@ function sumOwned<
 					"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 					"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): number => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): number => {
 					return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), I32);
 				} }, panicSite2);
 			} else {

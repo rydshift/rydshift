@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Island, Vec, some, ok, err, proceed, unwrapSome, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, BTreeSet, BinaryHeap, Iter, IterDebug, Layouts, Location, Cow, Browser } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Island, Vec, some, ok, err, proceed, unwrapSome, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, ref, RefRecord, deref, derefPlace, lent, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, BTreeSet, BinaryHeap, Iter, IterDebug, Layouts, Location, Cow, Browser } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument, ErasedIteratorRecord, ControlFlow, RangeType, Ref, RcType, RefCellType, BorrowRefType, BorrowRefMutType, FormatterType, OrderingType, SliceMut, FmtErrorType, BTreeSetType, BinaryHeapType, RustStringType, CowType, SortLayout, ArrayIter, MapIter, ZipIter, BTreeSetDifference, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/iteration.rs", 65, 14);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
@@ -364,8 +364,8 @@ export function names<
 				{
 					let unwound4 = false;
 					try {
-						s2 = (Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
-							return (argument0_2: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
+						s2 = (Island.instanceValue("[crate]:173178:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+							return (argument0_2: S): RustStringType => {
 								let live4 = true;
 								{
 									let unwound3 = false;
@@ -428,8 +428,8 @@ export function names<
 				{
 					let unwound2 = false;
 					try {
-						s = (Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
-							return (argument0_: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
+						s = (Island.instanceValue("[crate]:173178:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+							return (argument0_: S): RustStringType => {
 								let live2 = true;
 								{
 									let unwound = false;
@@ -481,7 +481,7 @@ export function names<
 						}
 					}
 				}
-				provided = Iter.mapTracked(Iter.fromRecordHybrid(held, dictionary3.intoIter_0, dictionary3.IntoIter_drop), s);
+				provided = Iter.map(Iter.fromRecordHybrid(held, dictionary3.intoIter_0, dictionary3.IntoIter_drop), s);
 			}
 			return Iter.collectVec(provided, void 0, {
 				size: 24,
@@ -579,9 +579,17 @@ export function drained<I>(iterator: I, dictionary2: {
 			let provided!: I;
 			const own = Reflect.get(impl, "byRef");
 			if (own !== void 0) {
-				provided = own(iterator, panicSite2);
+				provided = own(lent(ref(() => {
+					return iterator;
+				}, (value2: I) => {
+					iterator = value2;
+				})), panicSite2);
 			} else {
-				provided = iterator;
+				provided = lent(ref(() => {
+					return iterator;
+				}, (value: I) => {
+					iterator = value;
+				}));
 			}
 			const seen: number[] = Iter.collectVec(Iter.byRef(Iter.fromRecordHybrid(provided, dictionary2)), dictionary2.Item_drop, {
 				size: 4,
@@ -593,7 +601,11 @@ export function drained<I>(iterator: I, dictionary2: {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-			return [seen, Iter.next(Iter.fromRecordHybrid(iterator, dictionary2))] satisfies [number[], OptionType<number>];
+			return [seen, Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return iterator;
+			}, (value3: I) => {
+				iterator = value3;
+			})), dictionary2))] satisfies [number[], OptionType<number>];
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -885,7 +897,7 @@ export function protocol(): undefined {
 		print(v);
 	}
 	let manual: Countdown = { 0: 5 } satisfies Countdown;
-	const iterator2: Countdown = manual;
+	const iterator2: Countdown = derefPlace<Countdown>((manual as unknown) as Countdown);
 	loop2: for (const item2 of Iter.fromRecordHybrid(iterator2, Iter.mutRefRecord({ next: (iterator: Countdown) => {
 		return next(iterator);
 	} }, true))) {
@@ -3801,136 +3813,69 @@ export const impl8 = {
 	readonly Item_drop?: ((value: S) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, layout1: SortLayout, drop0?: (value: S) => void, drop1?: (value: Parameter1) => void): unknown {
-	return [
-		(Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
-			return (argument0_: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
-				let live = true;
-				{
-					let unwound = false;
-					try {
-						live = false;
-						return dictionary2.into(argument0_, Location.stdAt(stdSite0));
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live) {
-								if (drop0 !== void 0) {
-									drop0(argument0_);
-								}
+	return [(Island.instanceValue("[crate]:173178:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0_: S): RustStringType => {
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					live = false;
+					return dictionary2.into(argument0_, Location.stdAt(stdSite0));
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(argument0_);
 							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live) {
-								if (drop0 !== void 0) {
-									drop0(argument0_);
-								}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(argument0_);
 							}
 						}
 					}
 				}
-			};
-		}) as unknown) as {
-			"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"],
-		(Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
-			return (argument0_2: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
-				let live2 = true;
-				{
-					let unwound2 = false;
-					try {
-						live2 = false;
-						return dictionary2.into(argument0_2, Location.stdAt(stdSite0));
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(argument0_2);
-								}
+			}
+		};
+	}) as unknown) as {
+		"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"], (Island.instanceValue("[crate]:173178:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0_2: S): RustStringType => {
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					live2 = false;
+					return dictionary2.into(argument0_2, Location.stdAt(stdSite0));
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(argument0_2);
 							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(argument0_2);
-								}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(argument0_2);
 							}
 						}
 					}
 				}
-			};
-		}) as unknown) as {
-			"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"],
-		(Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
-			return (argument0_3: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
-				let live3 = true;
-				{
-					let unwound3 = false;
-					try {
-						live3 = false;
-						return dictionary2.into(argument0_3, Location.stdAt(stdSite0));
-					} catch (thrown3) {
-						unwound3 = true;
-						unwinding(thrown3, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(argument0_3);
-								}
-							}
-						});
-						throw thrown3;
-					} finally {
-						if (!unwound3) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(argument0_3);
-								}
-							}
-						}
-					}
-				}
-			};
-		}) as unknown) as {
-			"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"],
-		(Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
-			return (argument0_4: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
-				let live4 = true;
-				{
-					let unwound4 = false;
-					try {
-						live4 = false;
-						return dictionary2.into(argument0_4, Location.stdAt(stdSite0));
-					} catch (thrown4) {
-						unwound4 = true;
-						unwinding(thrown4, () => {
-							if (live4) {
-								if (drop0 !== void 0) {
-									drop0(argument0_4);
-								}
-							}
-						});
-						throw thrown4;
-					} finally {
-						if (!unwound4) {
-							if (live4) {
-								if (drop0 !== void 0) {
-									drop0(argument0_4);
-								}
-							}
-						}
-					}
-				}
-			};
-		}) as unknown) as {
-			"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"]
-	];
+			}
+		};
+	}) as unknown) as {
+		"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"]];
 })(void 0 as never, { into: (value: string, at?: LocationType) => {
 	return RustString.from(value);
 } }, {
@@ -3982,7 +3927,7 @@ export const impl8 = {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:5115", function<
+Island.registerMaker("values:[crate]:5267", function<
 	S,
 	Parameter1,
 	Associated0 = unknown
@@ -4016,134 +3961,67 @@ Island.registerMaker("values:[crate]:5115", function<
 	readonly Item_drop?: ((value: S) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout, layout1: SortLayout, drop0?: (value: S) => void, drop1?: (value: Parameter1) => void): unknown {
-	return [
-		(Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
-			return (argument0_: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
-				let live = true;
-				{
-					let unwound = false;
-					try {
-						live = false;
-						return dictionary2.into(argument0_, Location.stdAt(stdSite0));
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live) {
-								if (drop0 !== void 0) {
-									drop0(argument0_);
-								}
+	return [(Island.instanceValue("[crate]:173178:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0_: S): RustStringType => {
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					live = false;
+					return dictionary2.into(argument0_, Location.stdAt(stdSite0));
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(argument0_);
 							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live) {
-								if (drop0 !== void 0) {
-									drop0(argument0_);
-								}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(argument0_);
 							}
 						}
 					}
 				}
-			};
-		}) as unknown) as {
-			"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"],
-		(Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
-			return (argument0_2: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
-				let live2 = true;
-				{
-					let unwound2 = false;
-					try {
-						live2 = false;
-						return dictionary2.into(argument0_2, Location.stdAt(stdSite0));
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(argument0_2);
-								}
+			}
+		};
+	}) as unknown) as {
+		"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"], (Island.instanceValue("[crate]:173178:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0_2: S): RustStringType => {
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					live2 = false;
+					return dictionary2.into(argument0_2, Location.stdAt(stdSite0));
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(argument0_2);
 							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(argument0_2);
-								}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(argument0_2);
 							}
 						}
 					}
 				}
-			};
-		}) as unknown) as {
-			"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"],
-		(Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
-			return (argument0_3: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
-				let live3 = true;
-				{
-					let unwound3 = false;
-					try {
-						live3 = false;
-						return dictionary2.into(argument0_3, Location.stdAt(stdSite0));
-					} catch (thrown3) {
-						unwound3 = true;
-						unwinding(thrown3, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(argument0_3);
-								}
-							}
-						});
-						throw thrown3;
-					} finally {
-						if (!unwound3) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(argument0_3);
-								}
-							}
-						}
-					}
-				}
-			};
-		}) as unknown) as {
-			"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"],
-		(Island.instanceValue("[crate]:166299:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
-			return (argument0_4: S, caller0: LocationType, traitCaller: LocationType): RustStringType => {
-				let live4 = true;
-				{
-					let unwound4 = false;
-					try {
-						live4 = false;
-						return dictionary2.into(argument0_4, Location.stdAt(stdSite0));
-					} catch (thrown4) {
-						unwound4 = true;
-						unwinding(thrown4, () => {
-							if (live4) {
-								if (drop0 !== void 0) {
-									drop0(argument0_4);
-								}
-							}
-						});
-						throw thrown4;
-					} finally {
-						if (!unwound4) {
-							if (live4) {
-								if (drop0 !== void 0) {
-									drop0(argument0_4);
-								}
-							}
-						}
-					}
-				}
-			};
-		}) as unknown) as {
-			"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"]
-	];
+			}
+		};
+	}) as unknown) as {
+		"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"]];
 } as never);

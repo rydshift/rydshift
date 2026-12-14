@@ -57,10 +57,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const repeat: number = 0;
-	const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.partitionPoint(Array.from({ length: 0 }, () => {
-		return repeat;
-	}), (_: number): boolean => {
+	const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.partitionPoint(Array<number>(0).fill(0), (_: number): boolean => {
 		return true;
 	}))] satisfies [number | bigint];
 	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];

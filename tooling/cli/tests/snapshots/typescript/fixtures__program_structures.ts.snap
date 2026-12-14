@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, RangeInclusive, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, fieldRef, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, WeakType, RefCellType, BorrowRefType, BorrowRefMutType, FormatterType, OrderingType, FmtErrorType, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/program_structures.rs", 22, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/program_structures.rs", 28, 13);
@@ -147,68 +147,42 @@ function dropGlue10(value: OptionType<RcType<RefCellType<FamilyNode>>>): void {
 		dropGlue6(value);
 	}
 }
-type ListNode = {
+export type ListNode = {
 	value: number;
 	next: OptionType<ListNode>;
 };
 export function fmt(self: ListNode, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "ListNode", ["value", "next"], [self.value, self.next], [I32.Debug, Option.Debug(impl0)]);
 }
-type List = {
+export type List = {
 	head: OptionType<ListNode>;
 	len: number | bigint;
 };
-const List = {
+export const List = {
 	push: function(self: List, value: number): undefined {
-		const s: number = value;
-		const place: List = self;
-		const value3: OptionType<ListNode> = some({
-			value: s,
-			next: Option.take(ref(() => {
-				return place.head;
-			}, (value2: OptionType<ListNode>) => {
-				place.head = value2;
-			}))
+		const value2: OptionType<ListNode> = some({
+			value,
+			next: Option.take(fieldRef(self, "head"))
 		} satisfies ListNode);
-		self.head = value3;
+		self.head = value2;
 		self.len = Usize.add(self.len, 1, panicSite0);
 		return;
 	},
 	pop: function(self: List): OptionType<number> {
-		const place: List = self;
-		return Option.map(Option.take(ref(() => {
-			return place.head;
-		}, (value: OptionType<ListNode>) => {
-			place.head = value;
-		})), (node: ListNode): number => {
-			const place2: ListNode = node;
-			const value3: OptionType<ListNode> = Option.take(ref(() => {
-				return place2.next;
-			}, (value2: OptionType<ListNode>) => {
-				place2.next = value2;
-			}));
-			self.head = value3;
+		return Option.map(Option.take(fieldRef(self, "head")), (node: ListNode): number => {
+			const value: OptionType<ListNode> = Option.take(fieldRef(node, "next"));
+			self.head = value;
 			self.len = Usize.sub(self.len, 1, panicSite1);
 			return node.value;
 		});
 	},
 	reverse: function(self: List): undefined {
-		const place: List = self;
-		let current: OptionType<ListNode> = Option.take(ref(() => {
-			return place.head;
-		}, (value: OptionType<ListNode>) => {
-			place.head = value;
-		}));
+		let current: OptionType<ListNode> = Option.take(fieldRef(self, "head"));
 		let reversed: OptionType<ListNode> = null;
 		loop: while (true) {
 			let node!: ListNode;
 			if (true && current !== null && (node = current, true)) {
-				const place2: ListNode = node;
-				current = Option.take(ref(() => {
-					return place2.next;
-				}, (value2: OptionType<ListNode>) => {
-					place2.next = value2;
-				}));
+				current = Option.take(fieldRef(node, "next"));
 				node.next = reversed;
 				reversed = some(node);
 			} else {
@@ -228,7 +202,7 @@ export function default_(): List {
 		len: Usize.Default.default()
 	} satisfies List;
 }
-type ListIter = {
+export type ListIter = {
 	next: OptionType<ListNode>;
 };
 export function next(self: ListIter): OptionType<number> {
@@ -238,34 +212,19 @@ export function next(self: ListIter): OptionType<number> {
 		return node.value;
 	});
 }
-type ListIterMut = {
+export type ListIterMut = {
 	next: OptionType<ListNode>;
 };
 export function next2(self: ListIterMut): OptionType<Ref<number>> {
-	const place: ListIterMut = self;
-	return Option.map(Option.take(ref(() => {
-		return place.next;
-	}, (value: OptionType<ListNode>) => {
-		place.next = value;
-	})), (node: ListNode): Ref<number> => {
+	return Option.map(Option.take(fieldRef(self, "next")), (node: ListNode): Ref<number> => {
 		let v!: Ref<number>;
-		const place2: ListNode = node;
-		const value3: OptionType<ListNode> = Option.asMut(ref(() => {
-			return place2.next;
-		}, (value2: OptionType<ListNode>) => {
-			place2.next = value2;
-		}), false);
-		self.next = value3;
-		const place3: ListNode = node;
-		v = ref(() => {
-			return place3.value;
-		}, (value4: number) => {
-			place3.value = value4;
-		});
+		const value: OptionType<ListNode> = Option.asMut(fieldRef(node, "next"), false);
+		self.next = value;
+		v = fieldRef(node, "value");
 		return v;
 	});
 }
-type ListIntoIter = {
+export type ListIntoIter = {
 	0: List;
 };
 export function next3(self: ListIntoIter): OptionType<number> {
@@ -275,17 +234,12 @@ export function intoIter(self: List): ListIter {
 	return { next: Option.asDeref(self.head) } satisfies ListIter;
 }
 export function intoIter2(self: List): ListIterMut {
-	const place: List = self;
-	return { next: Option.asMut(ref(() => {
-		return place.head;
-	}, (value: OptionType<ListNode>) => {
-		place.head = value;
-	}), false) } satisfies ListIterMut;
+	return { next: Option.asMut(fieldRef(self, "head"), false) } satisfies ListIterMut;
 }
 export function intoIter3(self: List): ListIntoIter {
 	return { 0: self } satisfies ListIntoIter;
 }
-type TreeNode<T> = {
+export type TreeNode<T> = {
 	value: T;
 	left: OptionType<TreeNode<T>>;
 	right: OptionType<TreeNode<T>>;
@@ -309,10 +263,10 @@ export function fmt3<T>(self: TreeNode<T>, f: FormatterType, dictionary1: {
 		Option.Debug(impl10<T>(dictionary1, drop0))
 	]);
 }
-type SearchTree<T> = {
+export type SearchTree<T> = {
 	root: OptionType<TreeNode<T>>;
 };
-const SearchTree = {
+export const SearchTree = {
 	insert: function<T>(self: SearchTree<T>, value: T, dictionary1: {
 		readonly cmp: (left: T, right: T) => OrderingType;
 	}, dictionary2: {
@@ -327,12 +281,7 @@ const SearchTree = {
 		{
 			let unwound = false;
 			try {
-				const place: SearchTree<T> = self;
-				let link: Ref<OptionType<TreeNode<T>>> = ref(() => {
-					return place.root;
-				}, (value2: OptionType<TreeNode<T>>) => {
-					place.root = value2;
-				});
+				let link: Ref<OptionType<TreeNode<T>>> = fieldRef(self, "root");
 				loop: while (true) {
 					let matched: boolean = false;
 					let node!: TreeNode<T>;
@@ -342,45 +291,35 @@ const SearchTree = {
 						let matched2: boolean = false;
 						if (!matched2 && true && patternValue === Ordering.Less) {
 							matched2 = true;
-							const place2: TreeNode<T> = node;
-							link = ref(() => {
-								return place2.left;
-							}, (value3: OptionType<TreeNode<T>>) => {
-								place2.left = value3;
-							});
+							link = fieldRef(node, "left");
 						}
 						if (!matched2 && true && patternValue === Ordering.Greater) {
 							matched2 = true;
-							const place3: TreeNode<T> = node;
-							link = ref(() => {
-								return place3.right;
-							}, (value4: OptionType<TreeNode<T>>) => {
-								place3.right = value4;
-							});
+							link = fieldRef(node, "right");
 						}
 						if (!matched2 && true && patternValue === Ordering.Equal) {
 							matched2 = true;
 							return false;
 						}
 						if (!matched2) {
-							panicLiteral("internal error: entered unreachable code: no match arm matched");
+							return panicLiteral("internal error: entered unreachable code: no match arm matched");
 						}
 					}
 					if (!matched && true && link.v === null) {
 						matched = true;
 						live = false;
-						const value5: OptionType<TreeNode<T>> = some({
+						const value2: OptionType<TreeNode<T>> = some({
 							value,
 							left: null,
 							right: null
 						} satisfies TreeNode<T>);
 						const old: OptionType<TreeNode<T>> = link.v;
-						link.v = value5;
+						link.v = value2;
 						dropGlue0(old, drop0);
 						return true;
 					}
 					if (!matched) {
-						panicLiteral("internal error: entered unreachable code: no match arm matched");
+						return panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
 				}
 			} catch (thrown) {
@@ -528,12 +467,7 @@ const SearchTree = {
 		readonly isEq?: boolean | undefined;
 		"assertReceiverIsTotalEq"?(value: T): undefined;
 	}, drop0?: (value: T) => void): boolean {
-		const place: SearchTree<T> = self;
-		return removeNode<T>(ref(() => {
-			return place.root;
-		}, (value2: OptionType<TreeNode<T>>) => {
-			place.root = value2;
-		}), value, dictionary1, dictionary2, {
+		return removeNode<T>(fieldRef(self, "root"), value, dictionary1, dictionary2, {
 			...dictionary3,
 			isEq: true
 		}, drop0);
@@ -551,7 +485,7 @@ export function default_2<T>(dictionary1: {
 }, drop0?: (value: T) => void): SearchTree<T> {
 	return { root: Option.Default<TreeNode<T>>().default() satisfies OptionType<TreeNode<T>> } satisfies SearchTree<T>;
 }
-function walk<T>(node: OptionType<TreeNode<T>>, values: T[], drop0?: (value: T) => void): undefined {
+export function walk<T>(node: OptionType<TreeNode<T>>, values: T[], drop0?: (value: T) => void): undefined {
 	let node2!: TreeNode<T>;
 	if (true && node !== null && (node2 = node, true)) {
 		walk<T>(Option.asDeref(node2.left), values, drop0);
@@ -560,12 +494,12 @@ function walk<T>(node: OptionType<TreeNode<T>>, values: T[], drop0?: (value: T) 
 		return;
 	}
 }
-function height<T>(node: OptionType<TreeNode<T>>, drop0?: (value: T) => void): number | bigint {
+export function height<T>(node: OptionType<TreeNode<T>>, drop0?: (value: T) => void): number | bigint {
 	return Option.mapOr(node, 0, (node2: TreeNode<T>): number | bigint => {
 		return Usize.add(1, Usize.max(height<T>(Option.asDeref(node2.left), drop0), height<T>(Option.asDeref(node2.right), drop0)), panicSite2);
 	});
 }
-function takeMin<T>(link: Ref<OptionType<TreeNode<T>>>, drop0?: (value: T) => void): T {
+export function takeMin<T>(link: Ref<OptionType<TreeNode<T>>>, drop0?: (value: T) => void): T {
 	if (Option.isSomeAnd(Option.asRef(link.v), (node: TreeNode<T>): boolean => {
 		return Option.isNone(node.left);
 	})) {
@@ -574,14 +508,9 @@ function takeMin<T>(link: Ref<OptionType<TreeNode<T>>>, drop0?: (value: T) => vo
 		{
 			let unwound = false;
 			try {
-				const place: TreeNode<T> = node2;
-				const value2: OptionType<TreeNode<T>> = Option.take(ref(() => {
-					return place.right;
-				}, (value: OptionType<TreeNode<T>>) => {
-					place.right = value;
-				}));
+				const value: OptionType<TreeNode<T>> = Option.take(fieldRef(node2, "right"));
 				const old: OptionType<TreeNode<T>> = link.v;
-				link.v = value2;
+				link.v = value;
 				dropGlue2(old, drop0);
 				moved = true;
 				return node2.value;
@@ -620,15 +549,10 @@ function takeMin<T>(link: Ref<OptionType<TreeNode<T>>>, drop0?: (value: T) => vo
 			}
 		}
 	} else {
-		const place2: TreeNode<T> = Option.expect(Option.asMut(link, false), "subtree exists", panicSite4);
-		return takeMin<T>(ref(() => {
-			return place2.left;
-		}, (value3: OptionType<TreeNode<T>>) => {
-			place2.left = value3;
-		}), drop0);
+		return takeMin<T>(fieldRef(Option.expect(Option.asMut(link, false), "subtree exists", panicSite4), "left"), drop0);
 	}
 }
-function removeNode<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1: {
+export function removeNode<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -643,23 +567,13 @@ function removeNode<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1
 		return false;
 	}
 	if (Cmp.lt(RefRecord.sharedPartialOrd(dictionary2), value, node.value)) {
-		const place: TreeNode<T> = node;
-		return removeNode<T>(ref(() => {
-			return place.left;
-		}, (value2: OptionType<TreeNode<T>>) => {
-			place.left = value2;
-		}), value, dictionary1, dictionary2, {
+		return removeNode<T>(fieldRef(node, "left"), value, dictionary1, dictionary2, {
 			...dictionary3,
 			isEq: true
 		}, drop0);
 	}
 	if (Cmp.gt(RefRecord.sharedPartialOrd(dictionary2), value, node.value)) {
-		const place2: TreeNode<T> = node;
-		return removeNode<T>(ref(() => {
-			return place2.right;
-		}, (value3: OptionType<TreeNode<T>>) => {
-			place2.right = value3;
-		}), value, dictionary1, dictionary2, {
+		return removeNode<T>(fieldRef(node, "right"), value, dictionary1, dictionary2, {
 			...dictionary3,
 			isEq: true
 		}, drop0);
@@ -669,23 +583,13 @@ function removeNode<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1
 	{
 		let unwound5 = false;
 		try {
-			const place3: TreeNode<T> = removed;
-			const held: OptionType<TreeNode<T>> = Option.take(ref(() => {
-				return place3.left;
-			}, (value4: OptionType<TreeNode<T>>) => {
-				place3.left = value4;
-			}));
+			const held: OptionType<TreeNode<T>> = Option.take(fieldRef(removed, "left"));
 			let s!: OptionType<TreeNode<T>>;
 			let live2 = true;
 			{
 				let unwound = false;
 				try {
-					const place4: TreeNode<T> = removed;
-					s = Option.take(ref(() => {
-						return place4.right;
-					}, (value5: OptionType<TreeNode<T>>) => {
-						place4.right = value5;
-					}));
+					s = Option.take(fieldRef(removed, "right"));
 					live2 = false;
 				} catch (thrown) {
 					unwound = true;
@@ -778,21 +682,16 @@ function removeNode<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1
 						const old4: OptionType<TreeNode<T>> = removed.right;
 						removed.right = right2;
 						dropGlue4(old4, drop0);
-						const place5: TreeNode<T> = removed;
-						const value7: T = takeMin<T>(ref(() => {
-							return place5.right;
-						}, (value6: OptionType<TreeNode<T>>) => {
-							place5.right = value6;
-						}), drop0);
+						const value2: T = takeMin<T>(fieldRef(removed, "right"), drop0);
 						const old5: T = removed.value;
-						removed.value = value7;
+						removed.value = value2;
 						if (drop0 !== void 0) {
 							drop0(old5);
 						}
 						live = false;
-						const value8: OptionType<TreeNode<T>> = some(removed);
+						const value3: OptionType<TreeNode<T>> = some(removed);
 						const old6: OptionType<TreeNode<T>> = link.v;
-						link.v = value8;
+						link.v = value3;
 						dropGlue4(old6, drop0);
 					} catch (thrown4) {
 						unwound4 = true;
@@ -842,7 +741,7 @@ function removeNode<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1
 				}
 			}
 			if (!matched) {
-				panicLiteral("internal error: entered unreachable code: no match arm matched");
+				return panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			return true;
 		} catch (thrown5) {
@@ -862,7 +761,7 @@ function removeNode<T>(link: Ref<OptionType<TreeNode<T>>>, value: T, dictionary1
 		}
 	}
 }
-type FamilyNode = {
+export type FamilyNode = {
 	name: RustStringType;
 	parent: WeakType<RefCellType<FamilyNode>>;
 	children: RcType<RefCellType<FamilyNode>>[];
@@ -882,7 +781,7 @@ export function fmt5(self: FamilyNode, f: FormatterType): ResultType<undefined, 
 		Vec.Debug(Rc.Debug(RefCell.Debug(impl14)))
 	]);
 }
-function familyNode(name: string): RcType<RefCellType<FamilyNode>> {
+export function familyNode(name: string): RcType<RefCellType<FamilyNode>> {
 	const s: RustStringType = RustString.from(name);
 	const held: WeakType<RefCellType<FamilyNode>> = Weak.new() satisfies WeakType<RefCellType<FamilyNode>>;
 	let s2!: RcType<RefCellType<FamilyNode>>[];
@@ -929,7 +828,7 @@ function familyNode(name: string): RcType<RefCellType<FamilyNode>> {
 		children: s2
 	} satisfies FamilyNode));
 }
-function addChild(parent: RcType<RefCellType<FamilyNode>>, child: RcType<RefCellType<FamilyNode>>): undefined {
+export function addChild(parent: RcType<RefCellType<FamilyNode>>, child: RcType<RefCellType<FamilyNode>>): undefined {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -1025,7 +924,7 @@ function addChild(parent: RcType<RefCellType<FamilyNode>>, child: RcType<RefCell
 		}
 	}
 }
-function pathToRoot(start: RcType<RefCellType<FamilyNode>>): RustStringType[] {
+export function pathToRoot(start: RcType<RefCellType<FamilyNode>>): RustStringType[] {
 	let path: RustStringType[] = Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
@@ -1166,89 +1065,63 @@ function pathToRoot(start: RcType<RefCellType<FamilyNode>>): RustStringType[] {
 		}
 	}
 }
-function siblingCount(node: RcType<RefCellType<FamilyNode>>): number | bigint {
+export function siblingCount(node: RcType<RefCellType<FamilyNode>>): number | bigint {
 	let tmp!: BorrowRefType<FamilyNode> | undefined;
 	{
-		let unwound4 = false;
+		let unwound3 = false;
 		try {
 			const t: BorrowRefType<FamilyNode> = RefCell.borrow(node.value, panicSite10);
 			tmp = t;
-			const held: OptionType<RcType<RefCellType<FamilyNode>>> = Weak.upgrade(t.v.parent);
-			let s!: {
-				"call"(arg0: RcType<RefCellType<FamilyNode>>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
-			}["call"];
-			let live = true;
-			{
-				let unwound3 = false;
-				try {
-					s = (parent: RcType<RefCellType<FamilyNode>>): number | bigint => {
+			return Option.mapOr(Weak.upgrade(t.v.parent), 0, (parent: RcType<RefCellType<FamilyNode>>): number | bigint => {
+				{
+					let unwound2 = false;
+					try {
+						let tmp2!: BorrowRefType<FamilyNode> | undefined;
 						{
-							let unwound2 = false;
+							let unwound = false;
 							try {
-								let tmp2!: BorrowRefType<FamilyNode> | undefined;
-								{
-									let unwound = false;
-									try {
-										const t2: BorrowRefType<FamilyNode> = RefCell.borrow(parent.value, panicSite11);
-										tmp2 = t2;
-										return Usize.saturatingSub(IntegerCrossing.wideHybrid(Vec.len(t2.v.children)), 1);
-									} catch (thrown) {
-										unwound = true;
-										unwinding(thrown, () => {
-											if (tmp2 !== void 0) {
-												BorrowRef.drop(tmp2);
-											}
-										});
-										throw thrown;
-									} finally {
-										if (!unwound) {
-											if (tmp2 !== void 0) {
-												BorrowRef.drop(tmp2);
-											}
-										}
+								const t2: BorrowRefType<FamilyNode> = RefCell.borrow(parent.value, panicSite11);
+								tmp2 = t2;
+								return Usize.saturatingSub(IntegerCrossing.wideHybrid(Vec.len(t2.v.children)), 1);
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (tmp2 !== void 0) {
+										BorrowRef.drop(tmp2);
 									}
-								}
-							} catch (thrown2) {
-								unwound2 = true;
-								unwinding(thrown2, () => {
-									dropGlue6(parent);
 								});
-								throw thrown2;
+								throw thrown;
 							} finally {
-								if (!unwound2) {
-									dropGlue6(parent);
+								if (!unwound) {
+									if (tmp2 !== void 0) {
+										BorrowRef.drop(tmp2);
+									}
 								}
 							}
 						}
-					};
-					live = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live) {
-							dropGlue10(held);
-						}
-					});
-					throw thrown3;
-				} finally {
-					if (!unwound3) {
-						if (live) {
-							dropGlue10(held);
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							dropGlue6(parent);
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							dropGlue6(parent);
 						}
 					}
 				}
-			}
-			return Option.mapOr(held, 0, s);
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+			});
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (tmp !== void 0) {
 					BorrowRef.drop(tmp);
 				}
 			});
-			throw thrown4;
+			throw thrown3;
 		} finally {
-			if (!unwound4) {
+			if (!unwound3) {
 				if (tmp !== void 0) {
 					BorrowRef.drop(tmp);
 				}
@@ -1258,8 +1131,8 @@ function siblingCount(node: RcType<RefCellType<FamilyNode>>): number | bigint {
 }
 export function main(): undefined {
 	let list: List = impl2.default();
-	loop: for (const item of RangeInclusive.new<number>(1, 5, I32)) {
-		const value: number = item;
+	loop: for (let i = 1; i <= 5; i = i + 1) {
+		const value: number = i;
 		List.push(list, value);
 	}
 	let v!: Arguments;
@@ -1303,10 +1176,10 @@ export function main(): undefined {
 	}]);
 	print(v);
 	const iterator: ListIterMut = intoIter2(list);
-	loop2: for (const item2 of Iter.fromRecordHybrid(iterator, { next: (iterator: ListIterMut) => {
+	loop2: for (const item of Iter.fromRecordHybrid(iterator, { next: (iterator: ListIterMut) => {
 		return next2(iterator);
 	} })) {
-		const value3: Ref<number> = item2;
+		const value3: Ref<number> = item;
 		value3.v = I32.mul(value3.v, 10, panicSite12);
 	}
 	List.reverse(list);
@@ -1392,7 +1265,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let tree: SearchTree<number> = impl12<number>(I32.Default).default();
-	loop3: for (const item3 of [
+	const items: number[] = [
 		8,
 		3,
 		10,
@@ -1402,8 +1275,10 @@ export function main(): undefined {
 		4,
 		7,
 		13
-	] satisfies number[]) {
-		const value5: number = item3;
+	] satisfies number[];
+	const len = items.length;
+	loop3: for (let i2 = 0; i2 < len; i2 = i2 + 1) {
+		const value5: number = items[i2] as number;
 		let v5!: Arguments;
 		const args9: [boolean, number] = [SearchTree.insert<number>(tree, value5, I32.Ord, I32.PartialOrd, {
 			...I32.PartialEq,
@@ -1578,13 +1453,15 @@ export function main(): undefined {
 		}
 	]);
 	print(v9);
-	loop4: for (const item4 of [
+	const items2: number[] = [
 		1,
 		14,
 		3,
 		8
-	] satisfies number[]) {
-		const value6: number = item4;
+	] satisfies number[];
+	const len2 = items2.length;
+	loop4: for (let i3 = 0; i3 < len2; i3 = i3 + 1) {
+		const value6: number = items2[i3] as number;
 		let v10!: Arguments;
 		const args19: [boolean, number[], number] = [
 			SearchTree.remove<number>(tree, value6, I32.Ord, I32.PartialOrd, {

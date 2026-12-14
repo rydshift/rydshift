@@ -529,7 +529,7 @@ extension crate {
             RydshiftMirror.Island.proxyMutable(held, &writer, second)
             RydshiftMirror.Island.proxyShared(held, &writer, third)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1169()
+                rydshift_lib_testground_islands_island_1903()
             })
             let value: Counted = try RydshiftMirror.Island.proxyMoved(held, &reader)
             try reader.finish()
@@ -727,7 +727,7 @@ extension crate {
             RydshiftMirror.Island.proxyShared(held, &writer, left)
             RydshiftMirror.Island.proxyShared(held_1, &writer, right)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1170()
+                rydshift_lib_testground_islands_island_1904()
             })
             let value: RydshiftMirror.RustString = try RydshiftMirror.IslandCodecs.string.decode(&reader)
             try reader.finish()
@@ -835,7 +835,7 @@ extension crate {
             RydshiftMirror.Island.proxyMutable(held, &writer, value)
             try RydshiftMirror.IslandCodecs.u32.encode(amount, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1171()
+                rydshift_lib_testground_islands_island_1905()
             })
             let value_1: Swift.UInt32 = try RydshiftMirror.IslandCodecs.u32.decode(&reader)
             try reader.finish()
@@ -851,7 +851,7 @@ extension crate {
         }
 
         public protocol Object_Gauge: RydshiftMirror.DynamicLayout {
-            func Gauge_level() throws(RydshiftMirror.Panic) -> Swift.UInt32
+            func testground_islands_crossed_generics_Gauge_level() throws(RydshiftMirror.Panic) -> Swift.UInt32
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -872,7 +872,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func Gauge_level() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func testground_islands_crossed_generics_Gauge_level() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness._shim_level(self.value.value)
                 }
 
@@ -882,6 +882,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -896,9 +908,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Gauge_level() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func testground_islands_crossed_generics_Gauge_level() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness._shim_level(self.value.value)
                 }
 
@@ -908,6 +921,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -922,9 +949,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Gauge_level() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func testground_islands_crossed_generics_Gauge_level() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness._shim_level(self.value)
                 }
 
@@ -934,6 +962,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -949,7 +991,7 @@ extension crate {
                 }
 
                 public static func level(_ param0: any crate.crossed_generics.Object_Gauge) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-                    return try param0.Gauge_level()
+                    return try param0.testground_islands_crossed_generics_Gauge_level()
                 }
             }
         }
@@ -957,31 +999,31 @@ extension crate {
         public protocol Source {
             associatedtype Value
 
-            associatedtype _Associated1175_Reading
+            associatedtype _Associated1909_Reading
 
-            associatedtype _Associated1175_ReadingBound0: crate.crossed_generics.Gauge where _Associated1175_ReadingBound0.Value == Self._Associated1175_Reading
+            associatedtype _Associated1909_ReadingBound0: crate.crossed_generics.Gauge where _Associated1909_ReadingBound0.Value == Self._Associated1909_Reading
 
-            static func _drop_Associated1175_Reading(_ param0: _Associated1175_Reading) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated1909_Reading(_ param0: _Associated1909_Reading) throws(RydshiftMirror.Panic) -> ()
 
-            static func _shim_reading(_ param0: Value, _ param1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Self._Associated1175_Reading
+            static func _shim_reading(_ param0: Value, _ param1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Self._Associated1909_Reading
 
-            static func reading(_ param0: Value, _ param1: Swift.UInt32, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Self._Associated1175_Reading
+            static func reading(_ param0: Value, _ param1: Swift.UInt32, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Self._Associated1909_Reading
         }
 
-        public enum Source__Associated1175_Reading_Glue<Witness: Source>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated1175_Reading
+        public enum Source__Associated1909_Reading_Glue<Witness: Source>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated1909_Reading
 
-            public static func drop(_ value: Witness._Associated1175_Reading) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated1175_Reading(value)
+            public static func drop(_ value: Witness._Associated1909_Reading) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated1909_Reading(value)
             }
         }
 
-        public protocol Object_Source<_Associated1175_Reading>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated1175_Reading
+        public protocol Object_Source<_Associated1909_Reading>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated1909_Reading
 
-            associatedtype _Associated1175_ReadingBound0: crate.crossed_generics.Gauge where _Associated1175_ReadingBound0.Value == _Associated1175_Reading
+            associatedtype _Associated1909_ReadingBound0: crate.crossed_generics.Gauge where _Associated1909_ReadingBound0.Value == _Associated1909_Reading
 
-            func Source_reading(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated1175_Reading
+            func testground_islands_crossed_generics_Source_reading(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated1909_Reading
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -1002,11 +1044,11 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated1175_Reading = ObjectImplWitness._Associated1175_Reading
+                public typealias _Associated1909_Reading = ObjectImplWitness._Associated1909_Reading
 
-                public typealias _Associated1175_ReadingBound0 = ObjectImplWitness._Associated1175_ReadingBound0
+                public typealias _Associated1909_ReadingBound0 = ObjectImplWitness._Associated1909_ReadingBound0
 
-                public func Source_reading(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated1175_Reading {
+                public func testground_islands_crossed_generics_Source_reading(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated1909_Reading {
                     return try ObjectImplWitness._shim_reading(self.value.value, param0)
                 }
 
@@ -1016,6 +1058,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -1030,13 +1084,14 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public typealias _Associated1175_Reading = ObjectImplWitness._Associated1175_Reading
+                public typealias _Associated1909_Reading = ObjectImplWitness._Associated1909_Reading
 
-                public typealias _Associated1175_ReadingBound0 = ObjectImplWitness._Associated1175_ReadingBound0
+                public typealias _Associated1909_ReadingBound0 = ObjectImplWitness._Associated1909_ReadingBound0
 
-                public func Source_reading(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated1175_Reading {
+                public func testground_islands_crossed_generics_Source_reading(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated1909_Reading {
                     return try ObjectImplWitness._shim_reading(self.value.value, param0)
                 }
 
@@ -1046,6 +1101,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -1060,13 +1129,14 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public typealias _Associated1175_Reading = ObjectImplWitness._Associated1175_Reading
+                public typealias _Associated1909_Reading = ObjectImplWitness._Associated1909_Reading
 
-                public typealias _Associated1175_ReadingBound0 = ObjectImplWitness._Associated1175_ReadingBound0
+                public typealias _Associated1909_ReadingBound0 = ObjectImplWitness._Associated1909_ReadingBound0
 
-                public func Source_reading(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated1175_Reading {
+                public func testground_islands_crossed_generics_Source_reading(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> _Associated1909_Reading {
                     return try ObjectImplWitness._shim_reading(self.value, param0)
                 }
 
@@ -1077,18 +1147,32 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue, ObjectAssociatedBound0_0: crate.crossed_generics.Gauge>: crate.crossed_generics.Source where ObjectAssociatedDrop0.Value == ObjectAssociated0, ObjectAssociatedBound0_0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.crossed_generics.Object_Source<ObjectAssociated0>
 
-                public typealias _Associated1175_Reading = ObjectAssociated0
+                public typealias _Associated1909_Reading = ObjectAssociated0
 
-                public static func _drop_Associated1175_Reading(_ param0: _Associated1175_Reading) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated1909_Reading(_ param0: _Associated1909_Reading) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
-                public typealias _Associated1175_ReadingBound0 = ObjectAssociatedBound0_0
+                public typealias _Associated1909_ReadingBound0 = ObjectAssociatedBound0_0
 
                 public static func reading(_ param0: any crate.crossed_generics.Object_Source<ObjectAssociated0>, _ param1: Swift.UInt32, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> ObjectAssociated0 {
                     return try Self.reading(param0, param1)
@@ -1099,7 +1183,7 @@ extension crate {
                 }
 
                 public static func reading(_ param0: any crate.crossed_generics.Object_Source<ObjectAssociated0>, _ param1: Swift.UInt32) throws(RydshiftMirror.Panic) -> ObjectAssociated0 {
-                    return try param0.Source_reading(param1)
+                    return try param0.testground_islands_crossed_generics_Source_reading(param1)
                 }
             }
         }
@@ -1113,7 +1197,7 @@ extension crate {
         }
 
         public protocol Object_Labelled: RydshiftMirror.DynamicLayout {
-            func Labelled_label() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_islands_crossed_generics_Labelled_label() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -1134,7 +1218,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func Labelled_label() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_islands_crossed_generics_Labelled_label() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness._shim_label(self.value.value)
                 }
 
@@ -1144,6 +1228,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -1158,9 +1254,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Labelled_label() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_islands_crossed_generics_Labelled_label() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness._shim_label(self.value.value)
                 }
 
@@ -1170,6 +1267,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -1184,9 +1295,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Labelled_label() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_islands_crossed_generics_Labelled_label() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness._shim_label(self.value)
                 }
 
@@ -1196,6 +1308,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -1211,7 +1337,7 @@ extension crate {
                 }
 
                 public static func label(_ param0: any crate.crossed_generics.Object_Labelled) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Labelled_label()
+                    return try param0.testground_islands_crossed_generics_Labelled_label()
                 }
             }
         }
@@ -1287,11 +1413,11 @@ extension crate {
         public enum impl13: crate.crossed_generics.Source {
             public typealias Value = crate.crossed_generics.Meter
 
-            public typealias _Associated1175_Reading = crate.crossed_generics.Dial
+            public typealias _Associated1909_Reading = crate.crossed_generics.Dial
 
-            public typealias _Associated1175_ReadingBound0 = crate.crossed_generics.impl12
+            public typealias _Associated1909_ReadingBound0 = crate.crossed_generics.impl12
 
-            public static func _drop_Associated1175_Reading(_ dropped: crate.crossed_generics.Dial) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1909_Reading(_ dropped: crate.crossed_generics.Dial) throws(RydshiftMirror.Panic) -> () {
                 try crate.crossed_generics.Dial._drop(dropped)
             }
 
@@ -1340,11 +1466,11 @@ extension crate {
                 try DropT0.drop(dropped)
             }
             let held = RydshiftMirror.Island.proxySlot(proxies, T0.self, called_closure_0)
-            let called_closure_1: (Witness1._Associated1175_Reading) throws(RydshiftMirror.Panic) -> () = { (dropped: Witness1._Associated1175_Reading) throws(RydshiftMirror.Panic) -> () in
-                try Witness1._drop_Associated1175_Reading(dropped)
+            let called_closure_1: (Witness1._Associated1909_Reading) throws(RydshiftMirror.Panic) -> () = { (dropped: Witness1._Associated1909_Reading) throws(RydshiftMirror.Panic) -> () in
+                try Witness1._drop_Associated1909_Reading(dropped)
             }
-            let held_1 = RydshiftMirror.Island.proxySlot(proxies, Witness1._Associated1175_Reading.self, called_closure_1)
-            let forwarded = { (argument0: T0, argument1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Witness1._Associated1175_Reading in
+            let held_1 = RydshiftMirror.Island.proxySlot(proxies, Witness1._Associated1909_Reading.self, called_closure_1)
+            let forwarded = { (argument0: T0, argument1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Witness1._Associated1909_Reading in
                 return try Witness1.reading(argument0, argument1, RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_generics.rs", line: (223 as Swift.UInt32), column: (1 as Swift.UInt32)))
             }
             let method: RydshiftMirror.ProxyMethod = { (receiver: Swift.UInt64, call: RydshiftMirror.ProxyCall) throws(RydshiftMirror.Panic) -> () in
@@ -1353,8 +1479,8 @@ extension crate {
                 try call.input.finish()
                 RydshiftMirror.Island.proxyOwned(held_1, &call.output, try forwarded(argument0_1, argument1_1))
             }
-            let forwarded_1 = { (argument0_2: Witness1._Associated1175_Reading) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                return try Witness1._Associated1175_ReadingBound0.level(argument0_2, RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_generics.rs", line: (223 as Swift.UInt32), column: (1 as Swift.UInt32)))
+            let forwarded_1 = { (argument0_2: Witness1._Associated1909_Reading) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                return try Witness1._Associated1909_ReadingBound0.level(argument0_2, RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_generics.rs", line: (223 as Swift.UInt32), column: (1 as Swift.UInt32)))
             }
             let method_1: RydshiftMirror.ProxyMethod = { (receiver_1: Swift.UInt64, call_1: RydshiftMirror.ProxyCall) throws(RydshiftMirror.Panic) -> () in
                 let argument0_3 = RydshiftMirror.Island.proxyRead(held_1, receiver_1)
@@ -1369,24 +1495,24 @@ extension crate {
             RydshiftMirror.Island.proxyTypes(proxies, &writer)
             RydshiftMirror.Island.proxyShared(held, &writer, source)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1192()
+                rydshift_lib_testground_islands_island_1926()
             })
             let value: Swift.UInt32 = try RydshiftMirror.IslandCodecs.u32.decode(&reader)
             try reader.finish()
             return value
         }
 
-        public static func read_out<Sourced, Witness1: crate.crossed_generics.Source, DropSourced: RydshiftMirror.DropGlue>(_ source: Sourced, _ witness1: Witness1.Type, _ dropSourced: DropSourced.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated1175_Reading where Witness1.Value == Sourced, DropSourced.Value == Sourced {
+        public static func read_out<Sourced, Witness1: crate.crossed_generics.Source, DropSourced: RydshiftMirror.DropGlue>(_ source: Sourced, _ witness1: Witness1.Type, _ dropSourced: DropSourced.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated1909_Reading where Witness1.Value == Sourced, DropSourced.Value == Sourced {
             let proxies = RydshiftMirror.Island.proxies()
             let called_closure_0: (Sourced) throws(RydshiftMirror.Panic) -> () = { (dropped: Sourced) throws(RydshiftMirror.Panic) -> () in
                 try DropSourced.drop(dropped)
             }
             let held = RydshiftMirror.Island.proxySlot(proxies, Sourced.self, called_closure_0)
-            let called_closure_1: (Witness1._Associated1175_Reading) throws(RydshiftMirror.Panic) -> () = { (dropped: Witness1._Associated1175_Reading) throws(RydshiftMirror.Panic) -> () in
-                try Witness1._drop_Associated1175_Reading(dropped)
+            let called_closure_1: (Witness1._Associated1909_Reading) throws(RydshiftMirror.Panic) -> () = { (dropped: Witness1._Associated1909_Reading) throws(RydshiftMirror.Panic) -> () in
+                try Witness1._drop_Associated1909_Reading(dropped)
             }
-            let held_1 = RydshiftMirror.Island.proxySlot(proxies, Witness1._Associated1175_Reading.self, called_closure_1)
-            let forwarded = { (argument0: Sourced, argument1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Witness1._Associated1175_Reading in
+            let held_1 = RydshiftMirror.Island.proxySlot(proxies, Witness1._Associated1909_Reading.self, called_closure_1)
+            let forwarded = { (argument0: Sourced, argument1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Witness1._Associated1909_Reading in
                 return try Witness1.reading(argument0, argument1, RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_generics.rs", line: (231 as Swift.UInt32), column: (1 as Swift.UInt32)))
             }
             let method: RydshiftMirror.ProxyMethod = { (receiver: Swift.UInt64, call: RydshiftMirror.ProxyCall) throws(RydshiftMirror.Panic) -> () in
@@ -1395,8 +1521,8 @@ extension crate {
                 try call.input.finish()
                 RydshiftMirror.Island.proxyOwned(held_1, &call.output, try forwarded(argument0_1, argument1_1))
             }
-            let forwarded_1 = { (argument0_2: Witness1._Associated1175_Reading) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                return try Witness1._Associated1175_ReadingBound0.level(argument0_2, RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_generics.rs", line: (231 as Swift.UInt32), column: (1 as Swift.UInt32)))
+            let forwarded_1 = { (argument0_2: Witness1._Associated1909_Reading) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                return try Witness1._Associated1909_ReadingBound0.level(argument0_2, RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_generics.rs", line: (231 as Swift.UInt32), column: (1 as Swift.UInt32)))
             }
             let method_1: RydshiftMirror.ProxyMethod = { (receiver_1: Swift.UInt64, call_1: RydshiftMirror.ProxyCall) throws(RydshiftMirror.Panic) -> () in
                 let argument0_3 = RydshiftMirror.Island.proxyRead(held_1, receiver_1)
@@ -1411,9 +1537,9 @@ extension crate {
             RydshiftMirror.Island.proxyTypes(proxies, &writer)
             RydshiftMirror.Island.proxyShared(held, &writer, source)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1193()
+                rydshift_lib_testground_islands_island_1927()
             })
-            let value: Witness1._Associated1175_Reading = try RydshiftMirror.Island.proxyMoved(held_1, &reader)
+            let value: Witness1._Associated1909_Reading = try RydshiftMirror.Island.proxyMoved(held_1, &reader)
             try reader.finish()
             return value
         }
@@ -1441,7 +1567,7 @@ extension crate {
             RydshiftMirror.Island.proxyShared(held, &writer, value)
             try RydshiftMirror.IslandCodecs.text.encode(prefix, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1194()
+                rydshift_lib_testground_islands_island_1928()
             })
             let value_1: RydshiftMirror.RustString = try RydshiftMirror.IslandCodecs.string.decode(&reader)
             try reader.finish()
@@ -1628,7 +1754,7 @@ extension crate {
                 }().decode(&changed)
             }
             var reader = try RydshiftMirror.Island.sendChanging(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1198()
+                rydshift_lib_testground_islands_island_1932()
             }, receive)
             let value: (Swift.Optional<Counted>, RydshiftMirror.RustResult<crate.crossed_generics.Noted<Counted>, RydshiftMirror.RustString>) = try RydshiftMirror.IslandCodecs.tuple(RydshiftMirror.IslandCodecs.option(held.moving), RydshiftMirror.IslandCodecs.result({ () -> RydshiftMirror.IslandCodec<crate.crossed_generics.Noted<Counted>> in
                 func encode0(_ value: crate.crossed_generics.Noted<Counted>, _ writer: inout RydshiftMirror.IslandWriter) throws(RydshiftMirror.Panic) -> () {
@@ -1661,7 +1787,7 @@ extension crate {
                 return RydshiftMirror.IslandCodec(encode: encode0, decode: decode0)
             }().encode(wrapped, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1199()
+                rydshift_lib_testground_islands_island_1933()
             })
             let value: crate.crossed_generics.Noted<Swift.UInt64> = try { () -> RydshiftMirror.IslandCodec<crate.crossed_generics.Noted<Swift.UInt64>> in
                 func encode0(_ value: crate.crossed_generics.Noted<Swift.UInt64>, _ writer: inout RydshiftMirror.IslandWriter) throws(RydshiftMirror.Panic) -> () {
@@ -1693,7 +1819,7 @@ extension crate {
             RydshiftMirror.Island.proxyTypes(proxies, &writer)
             RydshiftMirror.Island.proxyOwned(held, &writer, value)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1200()
+                rydshift_lib_testground_islands_island_1934()
             })
             let value_1: Held = try RydshiftMirror.Island.proxyMoved(held, &reader)
             try reader.finish()
@@ -1864,7 +1990,7 @@ extension crate {
             try RydshiftMirror.IslandCodecs.u32.encode(wanted, &writer)
             RydshiftMirror.Island.proxyShared(held, &writer, sought)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1201()
+                rydshift_lib_testground_islands_island_1935()
             })
             let value: RydshiftMirror.RustString = try RydshiftMirror.IslandCodecs.string.decode(&reader)
             try reader.finish()
@@ -1909,7 +2035,7 @@ extension crate {
             RydshiftMirror.Island.proxyTypes(proxies, &writer)
             RydshiftMirror.Island.proxyShared(held, &writer, value)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1204()
+                rydshift_lib_testground_islands_island_1938()
             })
             let value_1: Swift.UInt32 = try RydshiftMirror.IslandCodecs.u32.decode(&reader)
             try reader.finish()
@@ -1967,7 +2093,7 @@ extension crate {
                 try crate.crossed_generics.Tag._islandCodec().encode(this, &writer)
                 RydshiftMirror.Island.proxyShared(held, &writer, other)
                 var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                    rydshift_lib_testground_islands_island_1207()
+                    rydshift_lib_testground_islands_island_1941()
                 })
                 let value: Swift.Bool = try RydshiftMirror.IslandCodecs.bool.decode(&reader)
                 try reader.finish()
@@ -2118,7 +2244,7 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try crate.crossed_generics.Classes._islandCodec().encode(classes, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1215()
+                rydshift_lib_testground_islands_island_1949()
             })
             let value: RydshiftMirror.RustString = try RydshiftMirror.IslandCodecs.string.decode(&reader)
             try reader.finish()

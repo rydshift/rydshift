@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { U8, Usize, Str, Fmt, print, Vec, unwinding, continued, continueUnwinding, Discriminant } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import { U8, Usize, RustString, Fmt, print, Vec, unwinding, continued, continueUnwinding, Discriminant } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
 import { drop, swapped, narrowed, louds, nameLengths } from "./deps/fixtures_islands_edition_dependency-0.1.0-[crate]/index.ts";
 import type { Loud } from "./deps/fixtures_islands_edition_dependency-0.1.0-[crate]/index.ts";
 function dropGlue0(value: Loud): void {
@@ -16,8 +16,8 @@ function dropGlue1(value: Loud[]): void {
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [string[]] = [swapped(["a", "b"] satisfies string[])] satisfies [string[]];
-	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args: [RustStringType[]] = [swapped([RustString.from("a"), RustString.from("b")] satisfies RustStringType[])] satisfies [RustStringType[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -126,23 +126,73 @@ export function main(): undefined {
 	const patternValue = v3;
 	true && patternValue.length === 2 && (first = Vec.index(patternValue, 0), live2 = true, true) && (second = Vec.index(patternValue, 1), live3 = true, true);
 	{
-		let unwound3 = false;
+		let unwound5 = false;
 		try {
 			live3 = false;
 			dropGlue0(second);
 			live2 = false;
 			dropGlue0(first);
-			const named: Loud[] = [
-				{ name: "x" } satisfies Loud,
-				{ name: "yy" } satisfies Loud,
-				{ name: "zzz" } satisfies Loud
-			] satisfies Loud[];
-			let live4 = true;
+			const held2: Loud = { name: RustString.from("x") } satisfies Loud;
+			let s2!: Loud;
+			let s3!: Loud;
+			let live5 = true;
 			{
-				let unwound2 = false;
+				let unwound3 = false;
+				try {
+					const held: Loud = { name: RustString.from("yy") } satisfies Loud;
+					let s!: Loud;
+					let live4 = true;
+					{
+						let unwound2 = false;
+						try {
+							s = { name: RustString.from("zzz") } satisfies Loud;
+							live4 = false;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live4) {
+									dropGlue0(held);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live4) {
+									dropGlue0(held);
+								}
+							}
+						}
+					}
+					s2 = held;
+					s3 = s;
+					live5 = false;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (live5) {
+							dropGlue0(held2);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (live5) {
+							dropGlue0(held2);
+						}
+					}
+				}
+			}
+			const named: Loud[] = [
+				held2,
+				s2,
+				s3
+			] satisfies Loud[];
+			let live6 = true;
+			{
+				let unwound4 = false;
 				try {
 					let v4!: Arguments;
-					live4 = false;
+					live6 = false;
 					const args5: [number | bigint] = [nameLengths(named)] satisfies [number | bigint];
 					const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
 					v4 = Fmt.compose(["", " letters\n"], args6, [{
@@ -158,25 +208,25 @@ export function main(): undefined {
 					}]);
 					print(v4);
 					return;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live4) {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live6) {
 							dropGlue1(named);
 						}
 					});
-					throw thrown2;
+					throw thrown4;
 				} finally {
-					if (!unwound2) {
-						if (live4) {
+					if (!unwound4) {
+						if (live6) {
 							dropGlue1(named);
 						}
 					}
 				}
 			}
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				let failure2!: unknown;
 				try {
 					if (live3) {
@@ -196,9 +246,9 @@ export function main(): undefined {
 					throw continueUnwinding(failure2);
 				}
 			});
-			throw thrown3;
+			throw thrown5;
 		} finally {
-			if (!unwound3) {
+			if (!unwound5) {
 				let failure2!: unknown;
 				try {
 					if (live3) {

@@ -225,11 +225,13 @@ export function testTemplateLiteralIssues(): undefined {
 	const c: boolean = testUser.isActive;
 	let v14!: string;
 	if (c) {
-		v14 = "Active";
+		let v12!: string;
+		v12 = "Active";
+		v14 = v12;
 	} else {
-		let v15!: string;
-		v15 = "Inactive";
-		v14 = v15;
+		let v13!: string;
+		v13 = "Inactive";
+		v14 = v13;
 	}
 	const args21: [string, number] = [v14, testUser.accountBalance] satisfies [string, number];
 	const args22: Argument[] = [Fmt.arg(args21[0], Str.Display.fmt), Fmt.arg(args21[1], F64.Display.fmt)] satisfies Argument[];
@@ -259,24 +261,26 @@ export function testTemplateLiteralIssues(): undefined {
 		debugHex: null
 	}]);
 	print(v11);
-	let v16!: Arguments;
+	let v15!: Arguments;
 	const s: RustStringType = TestUser.getDisplayName(testUser);
 	const s2: number = testUser.userId;
 	const s3: number = testUser.accountBalance;
 	const c2: boolean = TestUser.isPremiumUser(testUser);
-	let v19!: string;
+	let v18!: string;
 	if (c2) {
-		v19 = "premium";
+		let v16!: string;
+		v16 = "premium";
+		v18 = v16;
 	} else {
-		let v20!: string;
-		v20 = "standard";
-		v19 = v20;
+		let v17!: string;
+		v17 = "standard";
+		v18 = v17;
 	}
 	const args23: [RustStringType, number, number, string] = [
 		s,
 		s2,
 		s3,
-		v19
+		v18
 	] satisfies [RustStringType, number, number, string];
 	const args24: Argument[] = [
 		Fmt.arg(args23[0], RustString.Display.fmt),
@@ -284,7 +288,7 @@ export function testTemplateLiteralIssues(): undefined {
 		Fmt.arg(args23[2], F64.Display.fmt),
 		Fmt.arg(args23[3], Str.Display.fmt)
 	] satisfies Argument[];
-	v16 = Fmt.compose([
+	v15 = Fmt.compose([
 		"Summary: ",
 		" (",
 		") has $",
@@ -336,7 +340,7 @@ export function testTemplateLiteralIssues(): undefined {
 			debugHex: null
 		}
 	]);
-	print(v16);
+	print(v15);
 	return;
 }
 export function testConstructorParameters(): undefined {

@@ -22,7 +22,7 @@ function dropGlue2(value: Loud[]): void {
 		dropGlue0(element);
 	});
 }
-type Counted = {
+export type Counted = {
 	left: number;
 	hint: number | bigint;
 };
@@ -66,7 +66,7 @@ export function sizeHint(self: Counted): [number | bigint, OptionType<number | b
 	print(v);
 	return [self.hint, null] satisfies [number | bigint, OptionType<number | bigint>];
 }
-type Loud = {
+export type Loud = {
 	0: number;
 };
 export function drop(self: Loud): undefined {
@@ -87,7 +87,7 @@ export function drop(self: Loud): undefined {
 	print(v);
 	return;
 }
-function lazy(): undefined {
+export function lazy(): undefined {
 	let values: number[] = Vec.made([
 		1,
 		2,
@@ -211,7 +211,7 @@ function lazy(): undefined {
 		}
 	}
 }
-function exactHint(): undefined {
+export function exactHint(): undefined {
 	let values: number[] = Vec.made([
 		1,
 		2,
@@ -301,7 +301,7 @@ function exactHint(): undefined {
 	print(v);
 	return;
 }
-function shorter(): undefined {
+export function shorter(): undefined {
 	let values: number[] = Vec.made([
 		1,
 		2,
@@ -391,7 +391,7 @@ function shorter(): undefined {
 	print(v);
 	return;
 }
-function atEnd(): undefined {
+export function atEnd(): undefined {
 	let values: number[] = Vec.made([
 		1,
 		2,
@@ -479,7 +479,7 @@ function atEnd(): undefined {
 	print(v);
 	return;
 }
-function arrays(): undefined {
+export function arrays(): undefined {
 	let values: number[] = Vec.made([
 		1,
 		2,
@@ -656,62 +656,11 @@ function arrays(): undefined {
 		}
 	}
 }
-function dropped(): undefined {
-	const s4: unknown = Vec.new() satisfies unknown;
-	const held2: Loud = { 0: 1 } satisfies Loud;
-	let s2!: Loud;
-	let s3!: Loud;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			const held: Loud = { 0: 2 } satisfies Loud;
-			let s!: Loud;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: 3 } satisfies Loud;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue0(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue0(held);
-						}
-					}
-				}
-			}
-			s2 = held;
-			s3 = s;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			}
-		}
-	}
+export function dropped(): undefined {
 	let values: Loud[] = Vec.made([
-		held2,
-		s2,
-		s3
+		{ 0: 1 } satisfies Loud,
+		{ 0: 2 } satisfies Loud,
+		{ 0: 3 } satisfies Loud
 	] satisfies Loud[], {
 		size: 4,
 		align: 4,
@@ -723,19 +672,19 @@ function dropped(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
-		let unwound5 = false;
+		let unwound3 = false;
 		try {
 			let spliced: SpliceIter<Loud> = Vec.splice(values, IntegerCrossing.range(Range.new<number | bigint>(0, 2), (crossed) => {
 				return IntegerCrossing.narrowHybrid(crossed);
 			}), [{ 0: 4 } satisfies Loud] satisfies Loud[], dropGlue0);
-			let live3 = true;
+			let live = true;
 			{
-				let unwound4 = false;
+				let unwound2 = false;
 				try {
 					const first: OptionType<Loud> = Iter.next(spliced);
-					let live4 = true;
+					let live2 = true;
 					{
-						let unwound3 = false;
+						let unwound = false;
 						try {
 							let v!: Arguments;
 							const args: [number] = [Option.mapOr(Option.asRef(first), 0, (loud: Loud): number => {
@@ -754,10 +703,10 @@ function dropped(): undefined {
 								debugHex: null
 							}]);
 							print(v);
-							live3 = false;
+							live = false;
 							Iter.drop(spliced);
 							print(Fmt.compose(["spliced\n"], [], []));
-							live4 = false;
+							live2 = false;
 							dropGlue1(first);
 							let v2!: Arguments;
 							const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(values))] satisfies [number | bigint];
@@ -775,52 +724,52 @@ function dropped(): undefined {
 							}]);
 							print(v2);
 							return;
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
-								if (live4) {
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live2) {
 									dropGlue1(first);
 								}
 							});
-							throw thrown3;
+							throw thrown;
 						} finally {
-							if (!unwound3) {
-								if (live4) {
+							if (!unwound) {
+								if (live2) {
 									dropGlue1(first);
 								}
 							}
 						}
 					}
-				} catch (thrown4) {
-					unwound4 = true;
-					unwinding(thrown4, () => {
-						if (live3) {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
 							Iter.drop(spliced);
 						}
 					});
-					throw thrown4;
+					throw thrown2;
 				} finally {
-					if (!unwound4) {
-						if (live3) {
+					if (!unwound2) {
+						if (live) {
 							Iter.drop(spliced);
 						}
 					}
 				}
 			}
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				dropGlue2(values);
 			});
-			throw thrown5;
+			throw thrown3;
 		} finally {
-			if (!unwound5) {
+			if (!unwound3) {
 				dropGlue2(values);
 			}
 		}
 	}
 }
-function mapped(): undefined {
+export function mapped(): undefined {
 	let values: number[] = Vec.made([
 		1,
 		2,
@@ -920,61 +869,10 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseReplacementPanics(): undefined {
-	const s4: unknown = Vec.new() satisfies unknown;
-	const held2: Loud = { 0: 1 } satisfies Loud;
-	let s2!: Loud;
-	let s3!: Loud;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			const held: Loud = { 0: 2 } satisfies Loud;
-			let s!: Loud;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: 3 } satisfies Loud;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue0(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue0(held);
-						}
-					}
-				}
-			}
-			s2 = held;
-			s3 = s;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			}
-		}
-	}
 	let values: Loud[] = Vec.made([
-		held2,
-		s2,
-		s3
+		{ 0: 1 } satisfies Loud,
+		{ 0: 2 } satisfies Loud,
+		{ 0: 3 } satisfies Loud
 	] satisfies Loud[], {
 		size: 4,
 		align: 4,
@@ -986,12 +884,12 @@ export function panicCaseReplacementPanics(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
-		let unwound4 = false;
+		let unwound2 = false;
 		try {
 			let made: number = 10;
 			let tmp!: SpliceIter<Loud> | undefined;
 			{
-				let unwound3 = false;
+				let unwound = false;
 				try {
 					const t: SpliceIter<Loud> = Vec.splice(values, IntegerCrossing.range(Range.new<number | bigint>(0, 1), (crossed) => {
 						return IntegerCrossing.narrowHybrid(crossed);
@@ -1012,21 +910,21 @@ export function panicCaseReplacementPanics(): undefined {
 								precision: null,
 								debugHex: null
 							}]);
-							panicArguments(v, panicSite4);
+							return panicArguments(v, panicSite4);
 						}
 						return some({ 0: made } satisfies Loud);
 					}), dropGlue0);
 					tmp = t;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						if (tmp !== void 0) {
 							Iter.drop(tmp);
 						}
 					});
-					throw thrown3;
+					throw thrown;
 				} finally {
-					if (!unwound3) {
+					if (!unwound) {
 						if (tmp !== void 0) {
 							Iter.drop(tmp);
 						}
@@ -1034,14 +932,14 @@ export function panicCaseReplacementPanics(): undefined {
 				}
 			}
 			return;
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				dropGlue2(values);
 			});
-			throw thrown4;
+			throw thrown2;
 		} finally {
-			if (!unwound4) {
+			if (!unwound2) {
 				dropGlue2(values);
 			}
 		}

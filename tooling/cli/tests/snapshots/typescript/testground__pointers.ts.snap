@@ -26,9 +26,9 @@ const panicSite12 = Location.at("tooling/testground/src/pointers.rs", 253, 18);
 const stdSite4 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite13 = Location.at("tooling/testground/src/pointers.rs", 358, 9);
 const panicSite14 = Location.at("tooling/testground/src/pointers.rs", 366, 28);
-const panicSite15 = Location.at("tooling/testground/src/pointers.rs", 465, 24);
-const panicSite16 = Location.at("tooling/testground/src/pointers.rs", 466, 25);
-const panicSite17 = Location.at("tooling/testground/src/pointers.rs", 473, 9);
+const panicSite15 = Location.at("tooling/testground/src/pointers.rs", 467, 24);
+const panicSite16 = Location.at("tooling/testground/src/pointers.rs", 468, 25);
+const panicSite17 = Location.at("tooling/testground/src/pointers.rs", 475, 9);
 function dropGlue1(value: Loud): void {
 	drop(value);
 }
@@ -3058,7 +3058,69 @@ export function cowText(): undefined {
 		}
 	]);
 	print(v3);
+	const lent2: string = "abcdef";
 	let v4!: Arguments;
+	const args7: [boolean, boolean, boolean] = [
+		{
+			...RustString.StrPartialEq,
+			isEq: true
+		}.eq(lent2, named),
+		{
+			...RustString.StrPartialEq,
+			isEq: true
+		}.eq(lent2, named),
+		{
+			...RustString.PartialEqStr,
+			isEq: true
+		}.eq(named, lent2)
+	] satisfies [boolean, boolean, boolean];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Bool.Display.fmt),
+		Fmt.arg(args7[1], Bool.Display.fmt),
+		Fmt.arg(args7[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
 	const variant2: CowType<string, RustStringType> = {
 		tag: "Owned",
 		0: RustString.withCapacity(10)
@@ -3068,13 +3130,13 @@ export function cowText(): undefined {
 		tag: "Borrowed",
 		0: "xyz"
 	};
-	const args7: [number | bigint, number | bigint] = [s, room(variant3)] satisfies [number | bigint, number | bigint];
-	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
-	v4 = Fmt.compose([
+	const args9: [number | bigint, number | bigint] = [s, room(variant3)] satisfies [number | bigint, number | bigint];
+	const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt), Fmt.arg(args9[1], Usize.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
 		"",
 		" ",
 		"\n"
-	], args8, [{
+	], args10, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -3095,7 +3157,7 @@ export function cowText(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v4);
+	print(v5);
 	const variant4: CowType<string, RustStringType> = {
 		tag: "Borrowed",
 		0: "maybe"
@@ -3114,8 +3176,8 @@ export function cowText(): undefined {
 			return value.text;
 		} }
 	});
-	let v5!: Arguments;
-	const args9: [OptionType<string>, OptionType<string>, number | bigint, RustStringType] = [
+	let v6!: Arguments;
+	const args11: [OptionType<string>, OptionType<string>, number | bigint, RustStringType] = [
 		Option.map(maybe, (held: CowType<string, RustStringType>) => {
 			return Cow.deref(held, {
 				toOwned: (value: string) => {
@@ -3139,19 +3201,19 @@ export function cowText(): undefined {
 		IntegerCrossing.wideHybrid(RustString.capacity(made)),
 		made
 	] satisfies [OptionType<string>, OptionType<string>, number | bigint, RustStringType];
-	const args10: Argument[] = [
-		Fmt.arg(args9[0], Option.Debug(Str.Debug).fmt),
-		Fmt.arg(args9[1], Option.Debug(Str.Debug).fmt),
-		Fmt.arg(args9[3], RustString.Display.fmt),
-		Fmt.arg(args9[2], Usize.Display.fmt)
+	const args12: Argument[] = [
+		Fmt.arg(args11[0], Option.Debug(Str.Debug).fmt),
+		Fmt.arg(args11[1], Option.Debug(Str.Debug).fmt),
+		Fmt.arg(args11[3], RustString.Display.fmt),
+		Fmt.arg(args11[2], Usize.Display.fmt)
 	] satisfies Argument[];
-	v5 = Fmt.compose([
+	v6 = Fmt.compose([
 		"",
 		" ",
 		" ",
 		" ",
 		"\n"
-	], args10, [
+	], args12, [
 		{
 			arg: 0,
 			fill: " ",
@@ -3197,7 +3259,7 @@ export function cowText(): undefined {
 			debugHex: null
 		}
 	]);
-	print(v5);
+	print(v6);
 	const words: CowType<string, RustStringType>[] = Iter.collectVec(Iter.map(Vec.intoIter<string>(["a", "bc"] satisfies string[], void 0, "positional"), (value: string): CowType<string, RustStringType> => {
 		const variant6: CowType<string, RustStringType> = {
 			tag: "Borrowed",
@@ -3269,8 +3331,8 @@ export function cowText(): undefined {
 			value: 1
 		}], Isize.Debug, Isize.Hash)
 	});
-	let v6!: Arguments;
-	const args11: [number | bigint, CowType<string, RustStringType>[], CowType<string, RustStringType>[]] = [
+	let v7!: Arguments;
+	const args13: [number | bigint, CowType<string, RustStringType>[], CowType<string, RustStringType>[]] = [
 		Iter.sum(Iter.map(Iter.chain(Vec.iter(words), ownedWords, void 0, "coercible"), (word: CowType<string, RustStringType>): number | bigint => {
 			return IntegerCrossing.wideHybrid(Str.len(Cow.deref(word, {
 				toOwned: (value: string) => {
@@ -3284,107 +3346,24 @@ export function cowText(): undefined {
 		words,
 		ownedWords
 	] satisfies [number | bigint, CowType<string, RustStringType>[], CowType<string, RustStringType>[]];
-	const args12: Argument[] = [
-		Fmt.arg(args11[1], Vec.Debug(Cow.Debug(Str.Debug, {
-			toOwned: (value: string) => {
-				return RustString.from(value);
-			},
-			owned_0: { borrow: (value: RustStringType) => {
-				return value.text;
-			} }
-		}, RustString.Debug)).fmt),
-		Fmt.arg(args11[2], Vec.Debug(Cow.Debug(Str.Debug, {
-			toOwned: (value: string) => {
-				return RustString.from(value);
-			},
-			owned_0: { borrow: (value: RustStringType) => {
-				return value.text;
-			} }
-		}, RustString.Debug)).fmt),
-		Fmt.arg(args11[0], Usize.Display.fmt)
-	] satisfies Argument[];
-	v6 = Fmt.compose([
-		"",
-		" ",
-		" ",
-		"\n"
-	], args12, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		}
-	]);
-	print(v6);
-	const kept: RustStringType = RustString.from("kept");
-	let v7!: Arguments;
-	const args13: [string, string, string] = [
-		kind<string, RustStringType>({
-			tag: "Borrowed",
-			0: "from"
-		}, {
-			toOwned: (value: string) => {
-				return RustString.from(value);
-			},
-			owned_0: { borrow: (value: RustStringType) => {
-				return value.text;
-			} }
-		}, Str.Debug, RustString.Debug),
-		kind<string, RustStringType>({
-			tag: "Owned",
-			0: RustString.from("string")
-		}, {
-			toOwned: (value: string) => {
-				return RustString.from(value);
-			},
-			owned_0: { borrow: (value: RustStringType) => {
-				return value.text;
-			} }
-		}, Str.Debug, RustString.Debug),
-		kind<string, RustStringType>({
-			tag: "Borrowed",
-			0: kept.text
-		}, {
-			toOwned: (value: string) => {
-				return RustString.from(value);
-			},
-			owned_0: { borrow: (value: RustStringType) => {
-				return value.text;
-			} }
-		}, Str.Debug, RustString.Debug)
-	] satisfies [string, string, string];
 	const args14: Argument[] = [
-		Fmt.arg(args13[0], Str.Display.fmt),
-		Fmt.arg(args13[1], Str.Display.fmt),
-		Fmt.arg(args13[2], Str.Display.fmt)
+		Fmt.arg(args13[1], Vec.Debug(Cow.Debug(Str.Debug, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustStringType) => {
+				return value.text;
+			} }
+		}, RustString.Debug)).fmt),
+		Fmt.arg(args13[2], Vec.Debug(Cow.Debug(Str.Debug, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustStringType) => {
+				return value.text;
+			} }
+		}, RustString.Debug)).fmt),
+		Fmt.arg(args13[0], Usize.Display.fmt)
 	] satisfies Argument[];
 	v7 = Fmt.compose([
 		"",
@@ -3427,6 +3406,89 @@ export function cowText(): undefined {
 		}
 	]);
 	print(v7);
+	const kept: RustStringType = RustString.from("kept");
+	let v8!: Arguments;
+	const args15: [string, string, string] = [
+		kind<string, RustStringType>({
+			tag: "Borrowed",
+			0: "from"
+		}, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustStringType) => {
+				return value.text;
+			} }
+		}, Str.Debug, RustString.Debug),
+		kind<string, RustStringType>({
+			tag: "Owned",
+			0: RustString.from("string")
+		}, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustStringType) => {
+				return value.text;
+			} }
+		}, Str.Debug, RustString.Debug),
+		kind<string, RustStringType>({
+			tag: "Borrowed",
+			0: kept.text
+		}, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustStringType) => {
+				return value.text;
+			} }
+		}, Str.Debug, RustString.Debug)
+	] satisfies [string, string, string];
+	const args16: Argument[] = [
+		Fmt.arg(args15[0], Str.Display.fmt),
+		Fmt.arg(args15[1], Str.Display.fmt),
+		Fmt.arg(args15[2], Str.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args16, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
 	return;
 }
 export function main(): undefined {

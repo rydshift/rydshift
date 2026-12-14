@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I64, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, Cmp, unwinding, Option, ref, deref as mirrorDeref, Ordering, Discriminant, Location } from "@rydshift/mirror";
+import { I64, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Vec, Ptr, Cmp, unwinding, Option, ref, fieldRef, deref as mirrorDeref, Ordering, Discriminant, Location } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/dyn_operators.rs", 26, 19);
 const panicSite1 = Location.at("tooling/fixtures/src/dyn_operators.rs", 26, 9);
@@ -12,7 +12,7 @@ const panicSite4 = Location.at("tooling/fixtures/src/dyn_operators.rs", 83, 12);
 const panicSite5 = Location.at("tooling/fixtures/src/dyn_operators.rs", 84, 27);
 const panicSite6 = Location.at("tooling/fixtures/src/dyn_operators.rs", 53, 5);
 const panicSite7 = Location.at("tooling/fixtures/src/dyn_operators.rs", 59, 5);
-type Score = {
+export type Score = {
 	0: number;
 };
 export function fmt(self: Score, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -35,7 +35,7 @@ export function addAssign(self: Score, other: number): undefined {
 	self[0] = U32.add(self[0], value, panicSite1);
 	return;
 }
-type Holder = {
+export type Holder = {
 	0: RustStringType;
 };
 export function deref(self: Holder): RustStringType {
@@ -43,15 +43,10 @@ export function deref(self: Holder): RustStringType {
 }
 export function derefMut(self: Holder): Ref<RustStringType> {
 	let v!: Ref<RustStringType>;
-	const place: Holder = self;
-	v = ref(() => {
-		return place[0];
-	}, (value: RustStringType) => {
-		place[0] = value;
-	});
+	v = fieldRef(self, 0);
 	return v;
 }
-type Backwards = {
+export type Backwards = {
 	0: number[];
 };
 export function index(self: Backwards, index2: number | bigint, caller0: LocationType): number {
@@ -63,7 +58,7 @@ export function indexMut(self: Backwards, index2: number | bigint, caller0: Loca
 	v = Vec.indexMut(self[0], Usize.sub(last, index2, caller0), caller0);
 	return v;
 }
-function compared(equal: DynType<({
+export function compared(equal: DynType<({
 	"eq"(left: unknown, right: number, at?: LocationType): boolean;
 } & {
 	readonly isEq?: boolean | undefined;
@@ -305,7 +300,7 @@ function compared(equal: DynType<({
 	print(v2);
 	return;
 }
-function dereferenced(held: DynType<{
+export function dereferenced(held: DynType<{
 	"deref"(left: unknown): RustStringType;
 } & {
 	readonly Deref: {
@@ -382,7 +377,7 @@ function dereferenced(held: DynType<{
 		debugHex: null
 	}]);
 	print(v);
-	const string_: Ref<RustStringType> = Dyn.objectDerefMut((value: DynType<{
+	const string_: Ref<RustStringType> = (Dyn.objectDerefMut((value: DynType<{
 		"derefMut"(left: unknown): Ref<RustStringType>;
 	} & {
 		readonly DerefMut: {
@@ -397,7 +392,7 @@ function dereferenced(held: DynType<{
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable;
-	}).derefMut(changed);
+	}).derefMut(changed) as unknown) as Ref<RustStringType>;
 	string_.v = RustString.pushStr(string_.v, " more");
 	let v2!: Arguments;
 	const args3: [string] = [Dyn.objectDeref((value: DynType<{
@@ -431,7 +426,7 @@ function dereferenced(held: DynType<{
 	print(v2);
 	return;
 }
-function indexed(values: DynType<{
+export function indexed(values: DynType<{
 	"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 } & {
 	readonly Index: {
@@ -508,7 +503,7 @@ function indexed(values: DynType<{
 		debugHex: null
 	}]);
 	print(v);
-	Dyn.objectIndexMut((value: DynType<{
+	((Dyn.objectIndexMut((value: DynType<{
 		"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Ref<number>;
 	} & {
 		readonly IndexMut: {
@@ -523,7 +518,7 @@ function indexed(values: DynType<{
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable;
-	}).indexMut(changed, 0, panicSite4).v = 99;
+	}).indexMut(changed, 0, panicSite4) as unknown) as Ref<number>).v = 99;
 	let v2!: Arguments;
 	const args3: [number] = [Dyn.objectIndex((value: DynType<{
 		"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Ref<number>;
@@ -556,7 +551,7 @@ function indexed(values: DynType<{
 	print(v2);
 	return;
 }
-function assigned(sum: DynType<{
+export function assigned(sum: DynType<{
 	"addAssign"(left: unknown, right: number, at?: LocationType): undefined;
 } & {
 	readonly AddAssign: {
@@ -606,6 +601,16 @@ function assigned(sum: DynType<{
 	return;
 }
 export function main(): undefined {
+	const scoreAddress = Ptr.storage(0n);
+	const holderAddress = Ptr.storage(0n);
+	const changedAddress = Ptr.storage(0n);
+	const boxedStringAddress = Ptr.storage(0n);
+	const backwardsAddress = Ptr.storage(0n);
+	const targetAddress = Ptr.storage(0n);
+	const vectorAddress = Ptr.storage(0n);
+	const sumAddress = Ptr.storage(0n);
+	const productAddress = Ptr.storage(0n);
+	const plainAddress = Ptr.storage(0n);
 	const score: Score = { 0: 3 } satisfies Score;
 	const vt = {
 		...impl4,
@@ -912,7 +917,7 @@ export function main(): undefined {
 			const vt9 = { derefMut: (value: Ref<RustStringType>) => {
 				return value;
 			} };
-			dereferenced(s4, Dyn.lent(ref(() => {
+			dereferenced(s4, Ptr.dynPlaced(Dyn.lent(ref(() => {
 				return boxedString;
 			}, (value: RustStringType) => {
 				boxedString = value;
@@ -938,7 +943,7 @@ export function main(): undefined {
 					return value;
 				} },
 				[Dyn.PLACED]: true
-			}));
+			}), boxedStringAddress));
 			let v3!: Arguments;
 			const args5: [RustStringType] = [boxedString] satisfies [RustStringType];
 			const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
@@ -1188,7 +1193,7 @@ export function main(): undefined {
 			const vt15 = { mulAssign: (left: Ref<bigint>, right: bigint): undefined => {
 				left.v = I64.Mul.mul(left.v, right);
 			} };
-			assigned(s7, Dyn.lent(ref(() => {
+			assigned(s7, Ptr.dynPlaced(Dyn.lent(ref(() => {
 				return product;
 			}, (value2: bigint) => {
 				product = value2;
@@ -1205,7 +1210,7 @@ export function main(): undefined {
 				...vt15,
 				MulAssign: vt15,
 				[Dyn.PLACED]: true
-			}));
+			}), productAddress));
 			let plain: number = 10;
 			const vt16 = { addAssign: (left: Ref<number>, right: number): undefined => {
 				left.v = U32.Add.add(left.v, right);
@@ -1220,7 +1225,7 @@ export function main(): undefined {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}> = Dyn.lent(ref(() => {
+			}> = Ptr.dynPlaced(Dyn.lent(ref(() => {
 				return plain;
 			}, (value3: number) => {
 				plain = value3;
@@ -1237,11 +1242,11 @@ export function main(): undefined {
 				...vt16,
 				AddAssign: vt16,
 				[Dyn.PLACED]: true
-			});
+			}), plainAddress);
 			const vt17 = { mulAssign: (left: Ref<bigint>, right: bigint): undefined => {
 				left.v = I64.Mul.mul(left.v, right);
 			} };
-			assigned(s8, Dyn.lent(ref(() => {
+			assigned(s8, Ptr.dynPlaced(Dyn.lent(ref(() => {
 				return product;
 			}, (value4: bigint) => {
 				product = value4;
@@ -1258,7 +1263,7 @@ export function main(): undefined {
 				...vt17,
 				MulAssign: vt17,
 				[Dyn.PLACED]: true
-			}));
+			}), productAddress));
 			let v6!: Arguments;
 			const args11: [Score, bigint, number] = [
 				sum,

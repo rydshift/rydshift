@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -168,11 +168,11 @@ extension crate {
                         }
                         try value_5.drop(called_closure_9, called_closure_10)
                     }
-                    let operand_2: Swift.Optional<crate.std_drop_room.Noisy> = .`some`(crate.std_drop_room.Noisy(RydshiftMirror.Str("deque front")))
+                    let operand_2: crate.std_drop_room.Noisy = crate.std_drop_room.Noisy(RydshiftMirror.Str("deque front"))
                     let called_closure_11: (crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () in
                         try crate.std_drop_room.Noisy._drop(dropped)
                     }
-                    let deque: RydshiftMirror.VecDeque<crate.std_drop_room.Noisy> = try RydshiftMirror.VecDeque<crate.std_drop_room.Noisy>.gathered(RydshiftMirror.Elements([operand_2!, crate.std_drop_room.Noisy(RydshiftMirror.Str("deque back"))], .sequential).dropping(called_closure_11), RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+                    let deque: RydshiftMirror.VecDeque<crate.std_drop_room.Noisy> = try RydshiftMirror.VecDeque<crate.std_drop_room.Noisy>.gathered(RydshiftMirror.Elements([operand_2, crate.std_drop_room.Noisy(RydshiftMirror.Str("deque back"))], .sequential).dropping(called_closure_11), RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                     var live_deque: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         try deque.rotateLeft((1 as Swift.UInt))
@@ -200,14 +200,14 @@ extension crate {
                             }
                             try RydshiftMirror.Panics.dropAll(value_9.elements, called_closure_14)
                         }
-                        let operand_4: Swift.Optional<crate.std_drop_room.Noisy> = .`some`(crate.std_drop_room.Noisy(RydshiftMirror.Str("heap low")))
+                        let operand_4: crate.std_drop_room.Noisy = crate.std_drop_room.Noisy(RydshiftMirror.Str("heap low"))
                         let called_closure_15: (crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () in
                             try crate.std_drop_room.Noisy._drop(dropped)
                         }
                         let called_closure_16: (crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () in
                             try crate.std_drop_room.Noisy._drop(dropped)
                         }
-                        let heap: RydshiftMirror.BinaryHeap<crate.std_drop_room.Noisy> = try RydshiftMirror.BinaryHeap<crate.std_drop_room.Noisy>.from(RydshiftMirror.Elements([operand_4!, crate.std_drop_room.Noisy(RydshiftMirror.Str("heap high"))], .sequential).dropping(called_closure_15), crate.std_drop_room.impl4.self, RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)), called_closure_16)
+                        let heap: RydshiftMirror.BinaryHeap<crate.std_drop_room.Noisy> = try RydshiftMirror.BinaryHeap<crate.std_drop_room.Noisy>.from(RydshiftMirror.Elements([operand_4, crate.std_drop_room.Noisy(RydshiftMirror.Str("heap high"))], .sequential).dropping(called_closure_15), crate.std_drop_room.impl4.self, RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)), called_closure_16)
                         var live_heap: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             try heap.reserve((64 as Swift.UInt))
@@ -326,11 +326,11 @@ extension crate {
         }
 
         public static func duplicates() throws(RydshiftMirror.Panic) -> () {
-            let operand_1: Swift.Optional<(Swift.Int32, crate.std_drop_room.Noisy)> = .`some`(((1 as Swift.Int32), crate.std_drop_room.Noisy(RydshiftMirror.Str("tree first"))))
+            let operand_1: (Swift.Int32, crate.std_drop_room.Noisy) = ((1 as Swift.Int32), crate.std_drop_room.Noisy(RydshiftMirror.Str("tree first")))
             let called_closure_0: (crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.std_drop_room.Noisy._drop(dropped)
             }
-            let tree: RydshiftMirror.BTreeMap<Swift.Int32, crate.std_drop_room.Noisy> = try RydshiftMirror.BTreeMap<Swift.Int32, crate.std_drop_room.Noisy>.gathered(RydshiftMirror.Elements([operand_1!, ((1 as Swift.Int32), crate.std_drop_room.Noisy(RydshiftMirror.Str("tree replacement")))], .sequential).dropping({ (dropped: (Swift.Int32, crate.std_drop_room.Noisy)) throws(RydshiftMirror.Panic) -> () in
+            let tree: RydshiftMirror.BTreeMap<Swift.Int32, crate.std_drop_room.Noisy> = try RydshiftMirror.BTreeMap<Swift.Int32, crate.std_drop_room.Noisy>.gathered(RydshiftMirror.Elements([operand_1, ((1 as Swift.Int32), crate.std_drop_room.Noisy(RydshiftMirror.Str("tree replacement")))], .sequential).dropping({ (dropped: (Swift.Int32, crate.std_drop_room.Noisy)) throws(RydshiftMirror.Panic) -> () in
                 try crate.std_drop_room.Noisy._drop(dropped.1)
             }), RydshiftMirror.Integer<Swift.Int32>.Ord.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>.self, RydshiftMirror.SortLayout(size: (24 as Swift.Int), copy: false, freeze: true), RydshiftMirror.EntryDrops<Swift.Int32, crate.std_drop_room.Noisy>(key: nil, value: called_closure_0))
             var live_tree: Swift.Bool = true
@@ -351,14 +351,14 @@ extension crate {
                     let value_2: RydshiftMirror.BTreeMap<Swift.Int32, crate.std_drop_room.Noisy> = tree
                     try value_2.drop()
                 }
-                let operand_4: Swift.Optional<crate.std_drop_room.Noisy> = .`some`(crate.std_drop_room.Noisy(RydshiftMirror.Str("tree set twice")))
+                let operand_4: crate.std_drop_room.Noisy = crate.std_drop_room.Noisy(RydshiftMirror.Str("tree set twice"))
                 let called_closure_2: (crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.std_drop_room.Noisy._drop(dropped)
                 }
                 let called_closure_3: (crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.std_drop_room.Noisy._drop(dropped)
                 }
-                let set: RydshiftMirror.BTreeSet<crate.std_drop_room.Noisy> = try RydshiftMirror.BTreeSet<crate.std_drop_room.Noisy>.gathered(RydshiftMirror.Elements([operand_4!, crate.std_drop_room.Noisy(RydshiftMirror.Str("tree set twice"))], .sequential).dropping(called_closure_2), crate.std_drop_room.impl5.self, RydshiftMirror.EqPartialEq<crate.std_drop_room.impl2>.self, RydshiftMirror.SortLayout(size: (16 as Swift.Int), copy: false, freeze: true), RydshiftMirror.EntryDrops<crate.std_drop_room.Noisy, ()>(key: called_closure_3, value: nil))
+                let set: RydshiftMirror.BTreeSet<crate.std_drop_room.Noisy> = try RydshiftMirror.BTreeSet<crate.std_drop_room.Noisy>.gathered(RydshiftMirror.Elements([operand_4, crate.std_drop_room.Noisy(RydshiftMirror.Str("tree set twice"))], .sequential).dropping(called_closure_2), crate.std_drop_room.impl5.self, RydshiftMirror.EqPartialEq<crate.std_drop_room.impl2>.self, RydshiftMirror.SortLayout(size: (16 as Swift.Int), copy: false, freeze: true), RydshiftMirror.EntryDrops<crate.std_drop_room.Noisy, ()>(key: called_closure_3, value: nil))
                 var live_set: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
@@ -377,14 +377,14 @@ extension crate {
                         let value_5: RydshiftMirror.BTreeSet<crate.std_drop_room.Noisy> = set
                         try value_5.drop()
                     }
-                    let operand_7: Swift.Optional<(Swift.Int32, crate.std_drop_room.Noisy)> = .`some`(((1 as Swift.Int32), crate.std_drop_room.Noisy(RydshiftMirror.Str("map first"))))
+                    let operand_7: (Swift.Int32, crate.std_drop_room.Noisy) = ((1 as Swift.Int32), crate.std_drop_room.Noisy(RydshiftMirror.Str("map first")))
                     let called_closure_5: () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
                         return try RydshiftMirror.RandomState.Default.`default`()
                     }
                     let called_closure_6: (crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () in
                         try crate.std_drop_room.Noisy._drop(dropped)
                     }
-                    let map: RydshiftMirror.HashMap<Swift.Int32, crate.std_drop_room.Noisy, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<Swift.Int32, crate.std_drop_room.Noisy, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([operand_7!, ((1 as Swift.Int32), crate.std_drop_room.Noisy(RydshiftMirror.Str("map replacement")))], .sequential).dropping({ (dropped: (Swift.Int32, crate.std_drop_room.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                    let map: RydshiftMirror.HashMap<Swift.Int32, crate.std_drop_room.Noisy, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<Swift.Int32, crate.std_drop_room.Noisy, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([operand_7, ((1 as Swift.Int32), crate.std_drop_room.Noisy(RydshiftMirror.Str("map replacement")))], .sequential).dropping({ (dropped: (Swift.Int32, crate.std_drop_room.Noisy)) throws(RydshiftMirror.Panic) -> () in
                         try crate.std_drop_room.Noisy._drop(dropped.1)
                     }), called_closure_5, RydshiftMirror.Integer<Swift.Int32>.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.Int32>.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self, (24 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<Swift.Int32, crate.std_drop_room.Noisy>(key: nil, value: called_closure_6), nil)
                     var live_map: Swift.Bool = true
@@ -412,7 +412,7 @@ extension crate {
                             }
                             try value_8.drop(called_closure_8, called_closure_9, called_closure_10)
                         }
-                        let operand_10: Swift.Optional<crate.std_drop_room.Noisy> = .`some`(crate.std_drop_room.Noisy(RydshiftMirror.Str("hash set twice")))
+                        let operand_10: crate.std_drop_room.Noisy = crate.std_drop_room.Noisy(RydshiftMirror.Str("hash set twice"))
                         let called_closure_11: (crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () in
                             try crate.std_drop_room.Noisy._drop(dropped)
                         }
@@ -422,7 +422,7 @@ extension crate {
                         let called_closure_13: (crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () in
                             try crate.std_drop_room.Noisy._drop(dropped)
                         }
-                        let set_1: RydshiftMirror.HashSet<crate.std_drop_room.Noisy, RydshiftMirror.RandomState> = try RydshiftMirror.HashSet<crate.std_drop_room.Noisy, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([operand_10!, crate.std_drop_room.Noisy(RydshiftMirror.Str("hash set twice"))], .sequential).dropping(called_closure_11), called_closure_12, crate.std_drop_room.impl6.self, RydshiftMirror.EqPartialEq<crate.std_drop_room.impl2>.self, RydshiftMirror.RandomState.BuildHasher.self, (16 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<crate.std_drop_room.Noisy, ()>(key: called_closure_13, value: nil), nil)
+                        let set_1: RydshiftMirror.HashSet<crate.std_drop_room.Noisy, RydshiftMirror.RandomState> = try RydshiftMirror.HashSet<crate.std_drop_room.Noisy, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([operand_10, crate.std_drop_room.Noisy(RydshiftMirror.Str("hash set twice"))], .sequential).dropping(called_closure_11), called_closure_12, crate.std_drop_room.impl6.self, RydshiftMirror.EqPartialEq<crate.std_drop_room.impl2>.self, RydshiftMirror.RandomState.BuildHasher.self, (16 as Swift.Int), RydshiftMirror.TableGroup.wide, RydshiftMirror.EntryDrops<crate.std_drop_room.Noisy, ()>(key: called_closure_13, value: nil), nil)
                         var live_set_1: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             do {
@@ -446,14 +446,14 @@ extension crate {
                                 }
                                 try value_11.drop(called_closure_15, called_closure_16)
                             }
-                            let operand_12: Swift.Optional<crate.std_drop_room.Noisy> = .`some`(crate.std_drop_room.Noisy(RydshiftMirror.Str("from heap a")))
+                            let operand_12: crate.std_drop_room.Noisy = crate.std_drop_room.Noisy(RydshiftMirror.Str("from heap a"))
                             let called_closure_17: (crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () in
                                 try crate.std_drop_room.Noisy._drop(dropped)
                             }
                             let called_closure_18: (crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_room.Noisy) throws(RydshiftMirror.Panic) -> () in
                                 try crate.std_drop_room.Noisy._drop(dropped)
                             }
-                            let heap: RydshiftMirror.BinaryHeap<crate.std_drop_room.Noisy> = try RydshiftMirror.BinaryHeap<crate.std_drop_room.Noisy>.from(RydshiftMirror.Elements([operand_12!, crate.std_drop_room.Noisy(RydshiftMirror.Str("from heap b"))], .sequential).dropping(called_closure_17), crate.std_drop_room.impl4.self, RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)), called_closure_18)
+                            let heap: RydshiftMirror.BinaryHeap<crate.std_drop_room.Noisy> = try RydshiftMirror.BinaryHeap<crate.std_drop_room.Noisy>.from(RydshiftMirror.Elements([operand_12, crate.std_drop_room.Noisy(RydshiftMirror.Str("from heap b"))], .sequential).dropping(called_closure_17), crate.std_drop_room.impl4.self, RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)), called_closure_18)
                             var live_heap: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 do {

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -833,7 +833,7 @@ extension crate {
                     RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                     throw panic
                 }
-                let operand_1: Swift.Optional<crate.std_drop_choices.Noisy> = .`some`(value)
+                let operand_1: crate.std_drop_choices.Noisy = value
                 live_held = false
                 let held_1: crate.std_drop_choices.Held = held
                 var owned_held_1: Swift.Bool = true
@@ -842,7 +842,7 @@ extension crate {
                     return try RydshiftMirror.Integer<Swift.UInt8>.Ord.cmp(left.rank, right.rank)
                 }
                 let value_2 = operand!
-                let value_3 = operand_1!
+                let value_3 = operand_1
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(owned_held_1) {
                         owned_held_1 = false
@@ -890,7 +890,7 @@ extension crate {
                             RydshiftMirror.Panics.unwinding(panic_1, called_closure_6)
                             throw panic_1
                         }
-                        let operand_4: Swift.Optional<crate.std_drop_choices.Noisy> = .`some`(value_7)
+                        let operand_4: crate.std_drop_choices.Noisy = value_7
                         live_held_2 = false
                         let held_3: crate.std_drop_choices.Held = held_2
                         var owned_held_3: Swift.Bool = true
@@ -899,7 +899,7 @@ extension crate {
                             return try RydshiftMirror.Integer<Swift.UInt8>.Ord.cmp(left_1.rank, right_1.rank)
                         }
                         let value_9 = operand_3!
-                        let value_10 = operand_4!
+                        let value_10 = operand_4
                         let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(owned_held_3) {
                                 owned_held_3 = false
@@ -947,7 +947,7 @@ extension crate {
                                     RydshiftMirror.Panics.unwinding(panic_2, called_closure_12)
                                     throw panic_2
                                 }
-                                let operand_7: Swift.Optional<crate.std_drop_choices.Noisy> = .`some`(value_14)
+                                let operand_7: crate.std_drop_choices.Noisy = value_14
                                 live_held_4 = false
                                 let held_5: crate.std_drop_choices.Held = held_4
                                 var owned_held_5: Swift.Bool = true
@@ -956,7 +956,7 @@ extension crate {
                                     return value_15.rank
                                 }
                                 let value_17 = operand_6!
-                                let value_18 = operand_7!
+                                let value_18 = operand_7
                                 let called_closure_13: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     if RydshiftMirror.Live.holds(owned_held_5) {
                                         owned_held_5 = false
@@ -1004,7 +1004,7 @@ extension crate {
                                             RydshiftMirror.Panics.unwinding(panic_3, called_closure_18)
                                             throw panic_3
                                         }
-                                        let operand_10: Swift.Optional<crate.std_drop_choices.Noisy> = .`some`(value_22)
+                                        let operand_10: crate.std_drop_choices.Noisy = value_22
                                         live_held_6 = false
                                         let held_7: crate.std_drop_choices.Held = held_6
                                         var owned_held_7: Swift.Bool = true
@@ -1013,7 +1013,7 @@ extension crate {
                                             return value_23.rank
                                         }
                                         let value_25 = operand_9!
-                                        let value_26 = operand_10!
+                                        let value_26 = operand_10
                                         let called_closure_19: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                             if RydshiftMirror.Live.holds(owned_held_7) {
                                                 owned_held_7 = false
@@ -1058,7 +1058,7 @@ extension crate {
                                                 RydshiftMirror.Panics.unwinding(panic_4, called_closure_24)
                                                 throw panic_4
                                             }
-                                            let operand_13: Swift.Optional<crate.std_drop_choices.Noisy> = .`some`(value_30)
+                                            let operand_13: crate.std_drop_choices.Noisy = value_30
                                             let called_closure_25: (crate.std_drop_choices.Noisy) throws(RydshiftMirror.Panic) -> crate.std_drop_choices.Noisy = { (value_31: crate.std_drop_choices.Noisy) throws(RydshiftMirror.Panic) -> crate.std_drop_choices.Noisy in
                                                 var value_32: RydshiftMirror.Str
                                                 if value_31.rank == (1 as Swift.UInt8) {
@@ -1074,7 +1074,7 @@ extension crate {
                                             let called_closure_27: (crate.std_drop_choices.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_drop_choices.Noisy) throws(RydshiftMirror.Panic) -> () in
                                                 try crate.std_drop_choices.Noisy._drop(dropped)
                                             }
-                                            let larger_2: crate.std_drop_choices.Noisy = try RydshiftMirror.Cmp.maxByKey(operand_12!, operand_13!, called_closure_25, crate.std_drop_choices.impl5.self, called_closure_26, called_closure_27)
+                                            let larger_2: crate.std_drop_choices.Noisy = try RydshiftMirror.Cmp.maxByKey(operand_12!, operand_13, called_closure_25, crate.std_drop_choices.impl5.self, called_closure_26, called_closure_27)
                                             var live_larger_2: Swift.Bool = true
                                             do throws(RydshiftMirror.Panic) {
                                                 do {
@@ -1673,7 +1673,7 @@ extension crate {
                     RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                     throw panic
                 }
-                let operand_1: Swift.Optional<crate.std_drop_choices.Noisy> = .`some`(value)
+                let operand_1: crate.std_drop_choices.Noisy = value
                 live_held = false
                 let held_1: crate.std_drop_choices.Held = held
                 var owned_held_1: Swift.Bool = true
@@ -1682,7 +1682,7 @@ extension crate {
                     try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("max_by compare panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_choices.rs", line: (218 as Swift.UInt32), column: (13 as Swift.UInt32)))
                 }
                 let value_2 = operand!
-                let value_3 = operand_1!
+                let value_3 = operand_1
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(owned_held_1) {
                         owned_held_1 = false
@@ -1749,7 +1749,7 @@ extension crate {
                     RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                     throw panic
                 }
-                let operand_1: Swift.Optional<crate.std_drop_choices.Noisy> = .`some`(value)
+                let operand_1: crate.std_drop_choices.Noisy = value
                 live_held = false
                 let held_1: crate.std_drop_choices.Held = held
                 var owned_held_1: Swift.Bool = true
@@ -1761,7 +1761,7 @@ extension crate {
                     return value_1.rank
                 }
                 let value_3 = operand!
-                let value_4 = operand_1!
+                let value_4 = operand_1
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(owned_held_1) {
                         owned_held_1 = false
@@ -1828,7 +1828,7 @@ extension crate {
                     RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                     throw panic
                 }
-                let operand_1: Swift.Optional<crate.std_drop_choices.Noisy> = .`some`(value)
+                let operand_1: crate.std_drop_choices.Noisy = value
                 live_held = false
                 let held_1: crate.std_drop_choices.Held = held
                 var owned_held_1: Swift.Bool = true
@@ -1837,7 +1837,7 @@ extension crate {
                     return try RydshiftMirror.Integer<Swift.UInt8>.Ord.cmp(left.rank, right.rank)
                 }
                 let value_2 = operand!
-                let value_3 = operand_1!
+                let value_3 = operand_1
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(owned_held_1) {
                         owned_held_1 = false

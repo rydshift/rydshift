@@ -155,8 +155,9 @@ export function main(): undefined {
 			value: 1
 		}], Isize.Debug, Isize.Hash)
 	});
-	loop: for (const item of nested) {
-		const value2: OptionType<OptionType<number>> = item;
+	const len = nested.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value2: OptionType<OptionType<number>> = nested[i] as OptionType<OptionType<number>>;
 		let matched: boolean = false;
 		if (!matched && true && value2 === null) {
 			matched = true;
@@ -186,7 +187,7 @@ export function main(): undefined {
 			print(v3);
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let v4!: Arguments;

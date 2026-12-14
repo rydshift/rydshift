@@ -391,10 +391,7 @@ export function guarded(value: number): string {
 		}
 	}
 	if (!matched && value === 4) {
-		if (false) {
-			matched = true;
-			return "unreachable guard";
-		}
+		{}
 	}
 	if (!matched && value === 4) {
 		matched = true;
@@ -417,7 +414,7 @@ export function nestedTuple(value: [OptionType<number>, Shape]): number {
 	let matched: boolean = false;
 	let number_!: number;
 	let radius!: number;
-	if (!matched && true && true && value[0] !== null && (number_ = unwrapSome<number>(value[0]), true) && true && value[1].tag === "Circle" && (radius = value[1][0], true)) {
+	if (!matched && true && true && value[0] !== null && (number_ = value[0], true) && true && value[1].tag === "Circle" && (radius = value[1][0], true)) {
 		matched = true;
 		return I32.add(number_, radius, panicSite5);
 	}
@@ -432,7 +429,7 @@ export function nestedTuple(value: [OptionType<number>, Shape]): number {
 		return I32.mul(width, height, panicSite6);
 	}
 	let number_2!: number;
-	if (!matched && true && true && value[0] !== null && (number_2 = unwrapSome<number>(value[0]), true) && true && value[1].tag === "Empty") {
+	if (!matched && true && true && value[0] !== null && (number_2 = value[0], true) && true && value[1].tag === "Empty") {
 		matched = true;
 		return number_2;
 	}
@@ -485,7 +482,7 @@ export function refBindings(value: OptionType<RustStringType>): [number | bigint
 	const length: number | bigint = v;
 	let text2!: Ref<RustStringType>;
 	if (true && value !== null && (text2 = ref(() => {
-		return unwrapSome<RustStringType>(value);
+		return unwrapSome(value);
 	}, (value2: RustStringType) => {
 		return value = some(value2);
 	}), true)) {
@@ -495,12 +492,14 @@ export function refBindings(value: OptionType<RustStringType>): [number | bigint
 	return [length, Option.unwrapOr(value, RustString.new())] satisfies [number | bigint, RustStringType];
 }
 export function main(): undefined {
-	loop: for (const item of [
+	const items: OptionType<number>[] = [
 		null,
 		some(0),
 		some(7)
-	] satisfies OptionType<number>[]) {
-		const value: OptionType<number> = item;
+	] satisfies OptionType<number>[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: OptionType<number> = items[i] as OptionType<number>;
 		let v!: Arguments;
 		const args: [number, OptionType<number>] = [optionValue(value), value] satisfies [number, OptionType<number>];
 		const args2: Argument[] = [Fmt.arg(args[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
@@ -531,7 +530,7 @@ export function main(): undefined {
 		}]);
 		print(v);
 	}
-	loop2: for (const item2 of [
+	const items2: number[][] = [
 		Vec.made(Vec.new(), {
 			size: 4,
 			align: 4,
@@ -566,8 +565,10 @@ export function main(): undefined {
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
-	] satisfies number[][]) {
-		const values: number[] = item2;
+	] satisfies number[][];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const values: number[] = items2[i2] as number[];
 		let v2!: Arguments;
 		const args3: [number[], number[]] = [popAll(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0)).clone(values)), values] satisfies [number[], number[]];
 		const args4: Argument[] = [Fmt.arg(args3[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args3[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -610,8 +611,9 @@ export function main(): undefined {
 			height: 5
 		} satisfies Shape) as Shape
 	] satisfies Shape[];
-	loop3: for (const item3 of shapes) {
-		const shape: Shape = item3;
+	const len3 = shapes.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const shape: Shape = shapes[i3] as Shape;
 		let v3!: Arguments;
 		const args5: [number, Shape] = [area(shape), shape] satisfies [number, Shape];
 		const args6: Argument[] = [Fmt.arg(args5[1], impl0.fmt), Fmt.arg(args5[0], I32.Debug.fmt)] satisfies Argument[];
@@ -675,8 +677,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	loop4: for (const item4 of [null, some(void 0)] satisfies OptionType<undefined>[]) {
-		const value2: OptionType<undefined> = item4;
+	const items3: OptionType<undefined>[] = [null, some(void 0)] satisfies OptionType<undefined>[];
+	const len4 = items3.length;
+	loop4: for (let i4 = 0; i4 < len4; i4 = i4 + 1) {
+		const value2: OptionType<undefined> = items3[i4] as OptionType<undefined>;
 		let v6!: Arguments;
 		const args11: [string, OptionType<undefined>] = [unitOption(value2), value2] satisfies [string, OptionType<undefined>];
 		const args12: Argument[] = [Fmt.arg(args11[1], Option.Debug(Unit.Debug).fmt), Fmt.arg(args11[0], Str.Debug.fmt)] satisfies Argument[];
@@ -707,7 +711,7 @@ export function main(): undefined {
 		}]);
 		print(v6);
 	}
-	loop5: for (const item5 of [
+	const items4: number[] = [
 		-10,
 		-1,
 		0,
@@ -718,8 +722,10 @@ export function main(): undefined {
 		9,
 		42,
 		50
-	] satisfies number[]) {
-		const value3: number = item5;
+	] satisfies number[];
+	const len5 = items4.length;
+	loop5: for (let i5 = 0; i5 < len5; i5 = i5 + 1) {
+		const value3: number = items4[i5] as number;
 		let v7!: Arguments;
 		const args13: [string, number] = [classifyNumber(value3), value3] satisfies [string, number];
 		const args14: Argument[] = [Fmt.arg(args13[1], I32.Display.fmt), Fmt.arg(args13[0], Str.Debug.fmt)] satisfies Argument[];
@@ -750,13 +756,15 @@ export function main(): undefined {
 		}]);
 		print(v7);
 	}
-	loop6: for (const item6 of [
+	const items5: string[] = [
 		"a",
 		"z",
 		"Q",
 		"7"
-	] satisfies string[]) {
-		const value4: string = item6;
+	] satisfies string[];
+	const len6 = items5.length;
+	loop6: for (let i6 = 0; i6 < len6; i6 = i6 + 1) {
+		const value4: string = items5[i6] as string;
 		let v8!: Arguments;
 		const args15: [string, string] = [classifyChar(value4), value4] satisfies [string, string];
 		const args16: Argument[] = [Fmt.arg(args15[1], Char.Debug.fmt), Fmt.arg(args15[0], Str.Debug.fmt)] satisfies Argument[];
@@ -883,7 +891,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v13);
-	loop7: for (const item7 of [
+	const items6: number[][] = [
 		Vec.made(Vec.new(), {
 			size: 4,
 			align: 4,
@@ -929,8 +937,10 @@ export function main(): undefined {
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
-	] satisfies number[][]) {
-		const values2: number[] = item7;
+	] satisfies number[][];
+	const len7 = items6.length;
+	loop7: for (let i7 = 0; i7 < len7; i7 = i7 + 1) {
+		const values2: number[] = items6[i7] as number[];
 		let v14!: Arguments;
 		const args27: [OptionType<[number, number]>, number[]] = [sliceEnds(values2), values2] satisfies [OptionType<[number, number]>, number[]];
 		const args28: Argument[] = [Fmt.arg(args27[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args27[0], Option.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt)] satisfies Argument[];
@@ -961,7 +971,7 @@ export function main(): undefined {
 		}]);
 		print(v14);
 	}
-	loop8: for (const item8 of [
+	const items7: number[][] = [
 		Vec.made(Vec.new(), {
 			size: 4,
 			align: 4,
@@ -996,8 +1006,10 @@ export function main(): undefined {
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
-	] satisfies number[][]) {
-		const values3: number[] = item8;
+	] satisfies number[][];
+	const len8 = items7.length;
+	loop8: for (let i8 = 0; i8 < len8; i8 = i8 + 1) {
+		const values3: number[] = items7[i8] as number[];
 		let v15!: Arguments;
 		const args29: [[number, number[]], number[]] = [sliceRest(values3), values3] satisfies [[number, number[]], number[]];
 		const args30: Argument[] = [Fmt.arg(args29[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args29[0], Tuple.Debug<[number, number[]]>([I32.Debug, Vec.Debug(I32.Debug)]).fmt)] satisfies Argument[];
@@ -1028,13 +1040,15 @@ export function main(): undefined {
 		}]);
 		print(v15);
 	}
-	loop9: for (const item9 of [
+	const items8: number[] = [
 		4,
 		6,
 		11,
 		3
-	] satisfies number[]) {
-		const value5: number = item9;
+	] satisfies number[];
+	const len9 = items8.length;
+	loop9: for (let i9 = 0; i9 < len9; i9 = i9 + 1) {
+		const value5: number = items8[i9] as number;
 		let v16!: Arguments;
 		const args31: [string, number] = [guarded(value5), value5] satisfies [string, number];
 		const args32: Argument[] = [Fmt.arg(args31[1], I32.Display.fmt), Fmt.arg(args31[0], Str.Debug.fmt)] satisfies Argument[];
@@ -1065,12 +1079,14 @@ export function main(): undefined {
 		}]);
 		print(v16);
 	}
-	loop10: for (const item10 of [
+	const items9: OptionType<number>[] = [
 		null,
 		some(2),
 		some(5)
-	] satisfies OptionType<number>[]) {
-		const value6: OptionType<number> = item10;
+	] satisfies OptionType<number>[];
+	const len10 = items9.length;
+	loop10: for (let i10 = 0; i10 < len10; i10 = i10 + 1) {
+		const value6: OptionType<number> = items9[i10] as OptionType<number>;
 		let v17!: Arguments;
 		const args33: [number, OptionType<number>] = [ifLetElse(value6), value6] satisfies [number, OptionType<number>];
 		const args34: Argument[] = [Fmt.arg(args33[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args33[0], I32.Debug.fmt)] satisfies Argument[];

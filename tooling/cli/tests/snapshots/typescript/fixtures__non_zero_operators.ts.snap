@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, RustString, Fmt, print, Vec, unwinding, Option, Result, ref, ParseIntError, Discriminant, Location } from "@rydshift/mirror";
+import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, RustString, Fmt, print, Vec, unwinding, Option, Result, ref, fieldRef, ParseIntError, Discriminant, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, FormatterType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/non_zero_operators.rs", 13, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/non_zero_operators.rs", 20, 5);
@@ -18,10 +18,10 @@ const stdSite2 = Location.librarySite("library/core/src/num/nonzero.rs", 2761, 1
 const stdSite3 = Location.librarySite("library/core/src/num/nonzero.rs", 2848, 1);
 const stdSite4 = Location.librarySite("library/core/src/num/nonzero.rs", 2797, 1);
 const stdSite5 = Location.librarySite("library/core/src/num/nonzero.rs", 2773, 1);
-type Holder = {
+export type Holder = {
 	value: number;
 };
-function negated<T>(value: T, dictionary1: {
+export function negated<T>(value: T, dictionary1: {
 	readonly neg: (value: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -53,14 +53,14 @@ function negated<T>(value: T, dictionary1: {
 		}
 	}
 }
-function negatedThrough<T>(value: T, dictionary1: {
+export function negatedThrough<T>(value: T, dictionary1: {
 	readonly neg: (value: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.neg(value, panicSite1);
 }
-function ored<
+export function ored<
 	T,
 	U,
 	O
@@ -166,7 +166,7 @@ function ored<
 		}
 	}
 }
-function orAssigned<
+export function orAssigned<
 	T,
 	U
 >(place: T, rhs: U, dictionary2: {
@@ -242,7 +242,7 @@ function orAssigned<
 		}
 	}
 }
-function position(at: number | bigint): number | bigint {
+export function position(at: number | bigint): number | bigint {
 	let v!: Arguments;
 	const args: [number | bigint] = [at] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -260,7 +260,7 @@ function position(at: number | bigint): number | bigint {
 	print(v);
 	return at;
 }
-function operand<T>(value: T, drop0?: (value: T) => void): T {
+export function operand<T>(value: T, drop0?: (value: T) => void): T {
 	let live = true;
 	{
 		let unwound = false;
@@ -289,18 +289,13 @@ function operand<T>(value: T, drop0?: (value: T) => void): T {
 		}
 	}
 }
-function slot(holder: Holder): Ref<number> {
+export function slot(holder: Holder): Ref<number> {
 	let v!: Ref<number>;
 	print(Fmt.compose(["slot\n"], [], []));
-	const place: Holder = holder;
-	v = ref(() => {
-		return place.value;
-	}, (value: number) => {
-		place.value = value;
-	});
+	v = fieldRef(holder, "value");
 	return v;
 }
-function computed(): undefined {
+export function computed(): undefined {
 	const one: number = 1;
 	let values: number[] = [
 		one,
@@ -315,10 +310,10 @@ function computed(): undefined {
 	const value: number = operand<number>(Option.unwrapOr(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(8), one));
-	assigned.v = U32.bitOr(assigned.v, value);
+	assigned.v = (assigned.v | value) >>> 0;
 	const assigned2: Ref<number> = Vec.indexMut(values, IntegerCrossing.narrowHybrid(position(2)), panicSite4);
 	const value2: number = operand<number>(1);
-	assigned2.v = U32.bitOr(assigned2.v, value2);
+	assigned2.v = (assigned2.v | value2) >>> 0;
 	let v!: Arguments;
 	const args: [number[]] = [values] satisfies [number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -337,7 +332,7 @@ function computed(): undefined {
 	let holder: Holder = { value: one } satisfies Holder;
 	const assigned3: Ref<number> = slot(holder);
 	const value3: number = operand<number>(6);
-	assigned3.v = U32.bitOr(assigned3.v, value3);
+	assigned3.v = (assigned3.v | value3) >>> 0;
 	let v2!: Arguments;
 	const args3: [number] = [holder.value] satisfies [number];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(U32.Display).fmt)] satisfies Argument[];
@@ -387,17 +382,14 @@ function computed(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const repeat: number = 7;
-	const repeat2: number[] = Array.from({ length: 2 }, () => {
-		return repeat;
-	});
+	const repeat: number[] = Array<number>(2).fill(7);
 	let grid: number[][] = Array.from({ length: 2 }, () => {
-		return repeat2.slice();
+		return repeat.slice();
 	});
 	const by: number = Option.unwrapOr(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(2), 1);
-	const assigned6: Ref<number> = Vec.indexMut(Vec.indexMut(grid, IntegerCrossing.narrowHybrid(position(1)), panicSite7).v, IntegerCrossing.narrowHybrid(position(0)), panicSite7);
+	const assigned6: Ref<number> = Vec.indexMut(Vec.index(grid, IntegerCrossing.narrowHybrid(position(1)), panicSite7), IntegerCrossing.narrowHybrid(position(0)), panicSite7);
 	const value6: number = U8.div(assigned6.v, operand<number>(by));
 	assigned6.v = value6;
 	let v4!: Arguments;
@@ -417,7 +409,7 @@ function computed(): undefined {
 	print(v4);
 	return;
 }
-function referred(): undefined {
+export function referred(): undefined {
 	const signed: number = Option.unwrapOr(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(-5), -2147483648);
@@ -460,8 +452,8 @@ function referred(): undefined {
 	const value: number = Option.unwrapOr(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(1), 1);
-	holder.value = U32.bitOr(holder.value, value);
-	holder.value = U32.bitOr(holder.value, 16);
+	holder.value = (holder.value | value) >>> 0;
+	holder.value = (holder.value | 16) >>> 0;
 	let v3!: Arguments;
 	const args5: [number] = [holder.value] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(U32.Display).fmt)] satisfies Argument[];
@@ -479,7 +471,7 @@ function referred(): undefined {
 	print(v3);
 	return;
 }
-function generic(): undefined {
+export function generic(): undefined {
 	const small: number = Option.unwrapOr(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(-7), -128);
@@ -642,7 +634,7 @@ function generic(): undefined {
 	print(v9);
 	return;
 }
-function radix(): undefined {
+export function radix(): undefined {
 	let v!: Arguments;
 	const args: [ResultType<number, ParseIntErrorType>] = [ParseIntError.zeroRefused(U8.fromStrRadix("A", 16))] satisfies [ResultType<number, ParseIntErrorType>];
 	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(U8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];

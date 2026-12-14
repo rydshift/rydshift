@@ -1,0 +1,45 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import fixtures_islands_handle_dependency_0_1_0_[crate]
+
+extension crate.crossed_reexports {
+    public enum handled {
+        public typealias IslandValue = fixtures_islands_handle_dependency_0_1_0_[crate].crate.IslandValue
+
+        public typealias Marked = fixtures_islands_handle_dependency_0_1_0_[crate].crate.Marked
+
+        public typealias Bag = fixtures_islands_handle_dependency_0_1_0_[crate].crate.Bag
+
+        public static func fill<Target, Witness1: RydshiftMirror.ExtendWitness, DropTarget: RydshiftMirror.DropGlue>(_ value0: RydshiftMirror.MutRef<Target>, _ value1: Swift.UInt32, _ witness1: Witness1.Type, _ dropTarget: DropTarget.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == Target, Witness1.Item == Swift.UInt32, DropTarget.Value == Target {
+            return try fixtures_islands_handle_dependency_0_1_0_[crate].crate.fill(value0, value1, witness1, dropTarget)
+        }
+
+        public typealias Sack = fixtures_islands_handle_dependency_0_1_0_[crate].crate.Sack
+
+        public typealias Letters = fixtures_islands_handle_dependency_0_1_0_[crate].crate.Letters
+
+        public typealias Lettered = fixtures_islands_handle_dependency_0_1_0_[crate].crate.Lettered
+
+        public static func first_letter<Text, Witness1: fixtures_islands_handle_dependency_0_1_0_[crate].crate.Lettered, DropText: RydshiftMirror.DropGlue>(_ value0: Text, _ witness1: Witness1.Type, _ dropText: DropText.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Unicode.Scalar> where Witness1.Value == Text, DropText.Value == Text {
+            return try fixtures_islands_handle_dependency_0_1_0_[crate].crate.first_letter(value0, witness1, dropText)
+        }
+
+        public typealias Listed = fixtures_islands_handle_dependency_0_1_0_[crate].crate.Listed
+
+        public typealias Spelled = fixtures_islands_handle_dependency_0_1_0_[crate].crate.Spelled
+
+        public typealias Measured = fixtures_islands_handle_dependency_0_1_0_[crate].crate.Measured
+
+        public typealias Described = fixtures_islands_handle_dependency_0_1_0_[crate].crate.Described
+
+        public typealias Failure = fixtures_islands_handle_dependency_0_1_0_[crate].crate.Failure
+
+        public typealias Style = fixtures_islands_handle_dependency_0_1_0_[crate].crate.Style
+
+        public typealias Plain = fixtures_islands_handle_dependency_0_1_0_[crate].crate.Plain
+
+        public typealias Ranked = fixtures_islands_handle_dependency_0_1_0_[crate].crate.Ranked
+    }
+}

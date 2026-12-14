@@ -1,10 +1,10 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_dependent.std-locations.ts";
 import { U8, Bool, Fmt, print, Cmp, TypeId, Discriminant } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-import { callbackPairIdentity, borrowedCallbackPairIdentity, functionPairIdentity, closurePairIdentity, coroutinePairIdentity } from "./deps/fixtures_dependency-0.1.0-[crate]/index.ts";
+import { callbackPairIdentity, borrowedCallbackPairIdentity, functionPairIdentity, closurePairIdentity, coroutinePairIdentity, opaquePairIdentity } from "./deps/fixtures_dependency-0.1.0-[crate]/index.ts";
 export function main(): undefined {
 	let v!: Arguments;
 	const args: [boolean, boolean] = [{
@@ -15,6 +15,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -26,6 +27,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -66,6 +68,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -92,6 +95,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -118,6 +122,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -126,6 +131,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -137,6 +143,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -145,6 +152,7 @@ export function main(): undefined {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -185,6 +193,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -193,6 +202,7 @@ export function main(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures_dependency::coroutine_pair_identity<u8>::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -201,6 +211,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -209,6 +220,7 @@ export function main(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures_dependency::coroutine_pair_identity<u8>::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -220,6 +232,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -228,6 +241,7 @@ export function main(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures_dependency::coroutine_pair_identity<u8>::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -236,6 +250,7 @@ export function main(): undefined {
 		align: 2,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u16",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -244,6 +259,7 @@ export function main(): undefined {
 		align: 1,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures_dependency::coroutine_pair_identity<u16>::{{closure}}",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -275,5 +291,76 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
+	let v6!: Arguments;
+	const args11: [boolean, boolean] = [{
+		...TypeId.PartialEq,
+		isEq: true
+	}.eq(opaquePairIdentity<number>({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), opaquePairIdentity<number>({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})), Cmp.ne({
+		...TypeId.PartialEq,
+		isEq: true
+	}, opaquePairIdentity<number>({
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), opaquePairIdentity<number>({
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u16",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [boolean, boolean];
+	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt), Fmt.arg(args11[1], Bool.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
 	return;
 }

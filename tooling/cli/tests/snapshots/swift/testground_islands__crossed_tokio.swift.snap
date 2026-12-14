@@ -1,0 +1,83 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import RydshiftIsland_testground_islands
+
+extension crate {
+    public enum crossed_tokio {
+        public static func echoed() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt64>), RydshiftMirror.IoError> {
+            let writer = RydshiftMirror.Island.begin()
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_testground_islands_island_2411()
+            })
+            let value: RydshiftMirror.RustResult<(RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt64>), RydshiftMirror.IoError> = try RydshiftMirror.IslandCodecs.result(RydshiftMirror.IslandCodecs.tuple(RydshiftMirror.IslandCodecs.string, RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u64)), RydshiftMirror.IslandCodecs.ioError(crate._islandEntries)).decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let value: RydshiftMirror.RustResult<(RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt64>), RydshiftMirror.IoError> = try crate.crossed_tokio.echoed()
+            block: do {
+                block_1: do {
+                    if !value.isOk {
+                        break block_1
+                    }
+                    let answer: RydshiftMirror.RustString = value.okValue.0
+                    let joined: RydshiftMirror.Vec<Swift.UInt64> = value.okValue.1
+                    do {
+                        var value_1: RydshiftMirror.Arguments
+                        let args: (RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt64>) = (answer, joined)
+                        let value_2: RydshiftMirror.RustString = args.0
+                        let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Debug.fmt(value_2, formatter)
+                        }
+                        let value_4: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                        let value_3: RydshiftMirror.Vec<Swift.UInt64> = args.1
+                        let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Vec<Swift.UInt64>.Debug<RydshiftMirror.Integer<Swift.UInt64>.Debug>.fmt(value_3, formatter_1)
+                        }
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_4, RydshiftMirror.Argument(called_closure_1)]
+                        value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("echoed "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(", joined "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value_1)
+                    }
+                    return
+                }
+                block_2: do {
+                    if !(!value.isOk) {
+                        break block_2
+                    }
+                    let error: RydshiftMirror.IoError = value.errValue
+                    var live_error: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        do {
+                            var value_5: RydshiftMirror.Arguments
+                            let args_2: RydshiftMirror.Tuple1<Swift.String> = RydshiftMirror.Tuple1(RydshiftMirror.IoError.kind(error))
+                            let value_6: Swift.String = args_2._0
+                            let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.IoError.ErrorKindDebug.fmt(value_6, formatter_2)
+                            }
+                            let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
+                            value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("failed: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                            try RydshiftMirror.Io.print(value_5)
+                        }
+                        if RydshiftMirror.Live.holds(live_error) {
+                            live_error = false
+                            try error.drop()
+                        }
+                        return
+                    } catch let panic {
+                        let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_error) {
+                                try error.drop()
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic, called_closure_3)
+                        throw panic
+                    }
+                }
+                RydshiftMirror.Panics.unmatched()
+            }
+        }
+    }
+}

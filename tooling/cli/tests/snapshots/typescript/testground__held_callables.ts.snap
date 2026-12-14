@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, Isize, U8, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Vec, some, unwinding, Option, Result, Tuple, Unit, RangeFrom, ref, RefRecord, deref, Rc, FmtError, Discriminant, HashMap, BTreeMap, VecDeque, RangeTo, RangeToInclusive, Iter, Location, Future, Waker, Context, Poll, Bound } from "@rydshift/mirror";
+import { I32, Isize, U8, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Vec, some, unwinding, Option, Result, Tuple, Unit, RangeFrom, ref, RefRecord, deref, lent, Rc, FmtError, Discriminant, HashMap, BTreeMap, VecDeque, RangeTo, RangeToInclusive, Iter, Location, Future, Waker, Context, Poll, Bound } from "@rydshift/mirror";
 import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, Ref, RcType, RcValue, FormatterType, SliceMut, FmtErrorType, HashMapType, BTreeMapType, VecDequeType, RustStringType, WriteRecord, RandomStateType, FutureType, ContextType, PollType, BoundType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/held_callables.rs", 23, 41);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
@@ -1362,7 +1362,11 @@ export function back<
 	{
 		let unwound = false;
 		try {
-			return Iter.nextBack(Iter.fromRecordHybrid(iterator, {
+			return Iter.nextBack(Iter.fromRecordHybrid(lent(ref(() => {
+				return iterator;
+			}, (value: I) => {
+				iterator = value;
+			})), {
 				...dictionary2,
 				...dictionary1
 			}));
@@ -2394,8 +2398,14 @@ export function adaptedIterators(): undefined {
 									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
-								}>, operand: string) => {
-									return writer.vtable.FmtWrite.writeStr(Dyn.place(writer), operand);
+								}> | Ref<DynType<{
+									readonly FmtWrite: WriteRecord<unknown>;
+								} & {
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
+								}>>, operand: string) => {
+									return deref(writer).vtable.FmtWrite.writeStr(Dyn.place(deref(writer)), operand);
 								},
 								writeChar: (writer: DynType<{
 									readonly FmtWrite: WriteRecord<unknown>;
@@ -2403,8 +2413,14 @@ export function adaptedIterators(): undefined {
 									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
-								}>, operand: string) => {
-									return writer.vtable.FmtWrite.writeChar(Dyn.place(writer), operand);
+								}> | Ref<DynType<{
+									readonly FmtWrite: WriteRecord<unknown>;
+								} & {
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
+								}>>, operand: string) => {
+									return deref(writer).vtable.FmtWrite.writeChar(Dyn.place(deref(writer)), operand);
 								},
 								writeFmt: (writer: DynType<{
 									readonly FmtWrite: WriteRecord<unknown>;
@@ -2412,8 +2428,14 @@ export function adaptedIterators(): undefined {
 									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
-								}>, operand: Arguments) => {
-									return writer.vtable.FmtWrite.writeFmt(Dyn.place(writer), operand);
+								}> | Ref<DynType<{
+									readonly FmtWrite: WriteRecord<unknown>;
+								} & {
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
+								}>>, operand: Arguments) => {
+									return deref(writer).vtable.FmtWrite.writeFmt(Dyn.place(deref(writer)), operand);
 								}
 							}.writeFmt(s15, v7);
 							let v8!: Arguments;

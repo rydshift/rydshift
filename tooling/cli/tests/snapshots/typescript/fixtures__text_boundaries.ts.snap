@@ -959,18 +959,17 @@ export function panicCaseSliceInsideAWideCharacter(): undefined {
 	print(v);
 	return;
 }
-function encoded(): undefined {
-	const repeat: number = 0;
-	let buffer: number[] = Array.from({ length: 4 }, () => {
-		return repeat;
-	});
-	loop: for (const item of [
+export function encoded(): undefined {
+	let buffer: number[] = Array<number>(4).fill(0);
+	const items: string[] = [
 		"a",
 		"é",
 		"€",
 		"🦀"
-	] satisfies string[]) {
-		const character: string = item;
+	] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const character: string = items[i] as string;
 		const s: string = character;
 		const slice: number[] = buffer;
 		const text: Ref<string> = Char.encodeUtf8(s, Vec.sliceMut(slice, 0, Vec.len(slice)));
@@ -1068,10 +1067,7 @@ function encoded(): undefined {
 	}, (value: RustStringType) => {
 		written = value;
 	});
-	const repeat2: number = 0;
-	const slice2: number[] = Array.from({ length: 4 }, () => {
-		return repeat2;
-	});
+	const slice2: number[] = Array<number>(4).fill(0);
 	const string_2: Ref<RustStringType> = s2;
 	string_2.v = RustString.pushStr(string_2.v, Char.encodeUtf8("ß", Vec.sliceMut(slice2, 0, Vec.len(slice2))).v);
 	let v5!: Arguments;
@@ -1190,10 +1186,7 @@ function encoded(): undefined {
 	return;
 }
 export function panicCaseEncodeIntoAShortBuffer(): undefined {
-	const repeat: number = 0;
-	let buffer: number[] = Array.from({ length: 1 }, () => {
-		return repeat;
-	});
+	let buffer: number[] = Array<number>(1).fill(0);
 	let v!: Arguments;
 	const slice: number[] = buffer;
 	const args: [Ref<string>] = [Char.encodeUtf8("ß", Vec.sliceMut(slice, 0, Vec.len(slice)))] satisfies [Ref<string>];

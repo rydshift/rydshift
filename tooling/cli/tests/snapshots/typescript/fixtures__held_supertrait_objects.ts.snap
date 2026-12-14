@@ -42,21 +42,19 @@ function dropGlue2(value: DynType<{
 		});
 	}
 }
+export interface PickerTypes {}
 export type PickerRecord<Self> = {
 	"label"(arg0: Self): string;
-	readonly SliceIndex: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, Self, number[] | SliceMut<number>, number[] | SliceMut<number>> & {
-		readonly Output_drop?: ((value: number[] | SliceMut<number>) => void) | undefined;
-	};
+	readonly SliceIndex: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, Self, number[] | SliceMut<number>, number[] | SliceMut<number>>;
 };
 export type PickerObjectRecord<Self> = {
 	"label"(arg0: Self): string;
-	readonly SliceIndex: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, Self, number[] | SliceMut<number>, number[] | SliceMut<number>> & {
-		readonly Output_drop?: ((value: number[] | SliceMut<number>) => void) | undefined;
-	};
+	readonly SliceIndex: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, Self, number[] | SliceMut<number>, number[] | SliceMut<number>>;
 };
 export function label(self: RangeType<number | bigint>): string {
 	return "r";
 }
+export interface NegatedTypes {}
 export type NegatedRecord<Self> = {
 	"base"(arg0: Self): number;
 	readonly Neg: {
@@ -76,7 +74,7 @@ export type NegatedObjectRecord<Self> = {
 export function base(self: number): number {
 	return self;
 }
-type Loud = {
+export type Loud = {
 	0: number;
 };
 export function neg(self: Loud): number {
@@ -118,6 +116,7 @@ export function drop(self: Loud): undefined {
 	print(v);
 	return;
 }
+export interface SummedTypes {}
 export type SummedRecord<Self> = {
 	"twice"(arg0: Self): number;
 	readonly Add: {
@@ -136,6 +135,9 @@ export type SummedObjectRecord<Self> = {
 };
 export function twice(self: number): number {
 	return I32.mul(self, 2, panicSite1);
+}
+export interface FlippedTypes {
+	readonly A0: unknown;
 }
 export type FlippedRecord<
 	Self,
@@ -177,6 +179,7 @@ export type EndedObjectRecord<Self> = {
 export function code(self: number): number {
 	return 3;
 }
+export interface ListedTypes {}
 export type ListedRecord<Self> = {
 	"count"(arg0: Self): number | bigint;
 	readonly IntoIterator: {
@@ -242,21 +245,14 @@ export type ListedObjectRecord<Self> = {
 export function count(self: number[]): number | bigint {
 	return IntegerCrossing.wideHybrid(Vec.len(self));
 }
-export type DeepRecord<
-	Self,
-	Associated0,
-	Associated1
-> = {
+export interface DeepTypes {}
+export type DeepRecord<Self> = {
 	readonly listed: DynBound<Self, ListedObjectRecord<Self>, ListedRecord<Self>>;
 };
-export type DeepObjectRecord<
-	Self,
-	Associated0,
-	Associated1
-> = {
+export type DeepObjectRecord<Self> = {
 	readonly listed: DynBound<Self, ListedObjectRecord<Self>, ListedRecord<Self>>;
 };
-function measured<
+export function measured<
 	I,
 	Associated0 = unknown
 >(index: I, dictionary1: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, I, Associated0, Associated0 | Ref<Associated0>> & {
@@ -264,39 +260,39 @@ function measured<
 }, layout0: SortLayout, drop0?: (value: I) => void): number | bigint {
 	return Dyn.layoutOfValue(layout0, index).size;
 }
-function labeled<P>(picker: P, dictionary1: DynBound<P, PickerObjectRecord<P>, PickerRecord<P>>, layout0: SortLayout, drop0?: (value: P) => void): [string, number | bigint] {
+export function labeled<P>(picker: P, dictionary1: DynBound<P, PickerObjectRecord<P>, PickerRecord<P>>, layout0: SortLayout, drop0?: (value: P) => void): [string, number | bigint] {
 	return [dictionary1.label(picker), measured(picker, dictionary1.SliceIndex, layout0, drop0)] satisfies [string, number | bigint];
 }
-function negatable<T>(value: T, dictionary1: {
+export function negatable<T>(value: T, dictionary1: {
 	readonly neg: (value: T, at?: LocationType) => number;
 } & {
 	readonly Output_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
 	return Dyn.layoutOfValue(layout0, value).size;
 }
-function based<T>(value: T, dictionary1: DynBound<T, NegatedObjectRecord<T>, NegatedRecord<T>>, layout0: SortLayout, drop0?: (value: T) => void): [number, number | bigint] {
+export function based<T>(value: T, dictionary1: DynBound<T, NegatedObjectRecord<T>, NegatedRecord<T>>, layout0: SortLayout, drop0?: (value: T) => void): [number, number | bigint] {
 	return [dictionary1.base(value), negatable<T>(value, dictionary1.Neg, layout0, drop0)] satisfies [number, number | bigint];
 }
-function addable<T>(value: T, dictionary1: {
+export function addable<T>(value: T, dictionary1: {
 	readonly add: (left: T, right: number, at?: LocationType) => number;
 } & {
 	readonly Output_drop?: ((value: number) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
 	return Dyn.layoutOfValue(layout0, value).size;
 }
-function flippable<T>(value: T, dictionary1: {
+export function flippable<T>(value: T, dictionary1: {
 	readonly not: (value: T, at?: LocationType) => boolean;
 } & {
 	readonly Output_drop?: ((value: boolean) => void) | undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
 	return Dyn.layoutOfValue(layout0, value).size;
 }
-function ending<T>(value: T, dictionary1: {
+export function ending<T>(value: T, dictionary1: {
 	readonly report: (value: T) => number;
 }, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
 	return Dyn.layoutOfValue(layout0, value).size;
 }
-function listing<
+export function listing<
 	T,
 	Associated0 = unknown
 >(value: T, dictionary1: {
@@ -329,7 +325,7 @@ function listing<
 }, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
 	return Dyn.layoutOfValue(layout0, value).size;
 }
-function stepped<
+export function stepped<
 	T,
 	Associated0 = unknown
 >(_value: T, iterator: Associated0, dictionary1: {
@@ -397,7 +393,7 @@ function stepped<
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): number[] => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 					return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
 						size: 1,
 						align: 1,
@@ -444,24 +440,11 @@ function stepped<
 		}
 	}
 }
-function counted<T>(value: T, dictionary1: DynBound<T, ListedObjectRecord<T>, ListedRecord<T>>, layout0: SortLayout, drop0?: (value: T) => void): [number | bigint, number | bigint] {
+export function counted<T>(value: T, dictionary1: DynBound<T, ListedObjectRecord<T>, ListedRecord<T>>, layout0: SortLayout, drop0?: (value: T) => void): [number | bigint, number | bigint] {
 	return [dictionary1.count(value), listing(value, dictionary1.IntoIterator, layout0, drop0)] satisfies [number | bigint, number | bigint];
 }
-function pickers(): undefined {
-	const vt = impl0({
-		get: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
-			return Vec.getRange(left, IntegerCrossing.narrowRangeHybrid(right));
-		},
-		getMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
-			return Vec.getMutRange(left, IntegerCrossing.narrowRangeHybrid(right));
-		},
-		index: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
-			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
-		},
-		indexMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
-			return Vec.indexMutRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
-		}
-	});
+export function pickers(): undefined {
+	const vt = impl0;
 	const picker: DynType<{
 		"label"(arg0: unknown): string;
 	} & {
@@ -637,20 +620,7 @@ function pickers(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const vt2 = impl0({
-		get: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
-			return Vec.getRange(left, IntegerCrossing.narrowRangeHybrid(right));
-		},
-		getMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
-			return Vec.getMutRange(left, IntegerCrossing.narrowRangeHybrid(right));
-		},
-		index: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
-			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
-		},
-		indexMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
-			return Vec.indexMutRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
-		}
-	});
+	const vt2 = impl0;
 	const boxed: DynType<{
 		"label"(arg0: unknown): string;
 	} & {
@@ -839,8 +809,8 @@ function pickers(): undefined {
 		}
 	}
 }
-function operators(): undefined {
-	const vt = impl1(I32.Neg);
+export function operators(): undefined {
+	const vt = impl1;
 	const negated: DynType<{
 		"base"(arg0: unknown): number;
 	} & {
@@ -1055,7 +1025,7 @@ function operators(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const vt2 = impl3(impl2);
+	const vt2 = impl3;
 	const loud: DynType<{
 		"base"(arg0: unknown): number;
 	} & {
@@ -1200,7 +1170,7 @@ function operators(): undefined {
 					print(v4);
 					live2 = false;
 					Dyn.drop(loudUp);
-					const vt3 = impl3(impl2);
+					const vt3 = impl3;
 					const shared: DynType<{
 						"base"(arg0: unknown): number;
 					} & {
@@ -1334,7 +1304,7 @@ function operators(): undefined {
 									print(Fmt.compose(["kept\n"], [], []));
 									live4 = false;
 									dropGlue2(sharedUp);
-									const vt4 = impl5(I32.Add);
+									const vt4 = impl5;
 									const summed: DynType<{
 										"twice"(arg0: unknown): number;
 									} & {
@@ -1486,7 +1456,7 @@ function operators(): undefined {
 														debugHex: null
 													}]);
 													print(v7);
-													const vt5 = impl6(Bool.Not);
+													const vt5 = impl6;
 													const flipped: DynType<{
 														"held"(arg0: unknown): boolean;
 													} & {
@@ -1730,8 +1700,8 @@ function operators(): undefined {
 		}
 	}
 }
-function ends(): undefined {
-	const vt = impl7(Process.TerminationExitCode);
+export function ends(): undefined {
+	const vt = impl7;
 	const ended: DynType<{
 		"code"(arg0: unknown): number;
 	} & {
@@ -1892,26 +1862,8 @@ function ends(): undefined {
 		}
 	}
 }
-function lists(): undefined {
-	const vt = impl8({
-		intoIter: (value: number[]) => {
-			return Vec.intoIter<number>(value, void 0, "positional");
-		},
-		intoIter_0: {
-			next: (iterator: ArrayIter<number>) => {
-				return Iter.next(iterator);
-			},
-			sizeHint: (iterator: ArrayIter<number>) => {
-				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
-					return IntegerCrossing.wideHybrid(crossed);
-				}, (crossed2) => {
-					return Option.map(crossed2, (crossed3) => {
-						return IntegerCrossing.wideHybrid(crossed3);
-					});
-				});
-			}
-		}
-	});
+export function lists(): undefined {
+	const vt = impl8;
 	const listed: DynType<{
 		"count"(arg0: unknown): number | bigint;
 	} & {
@@ -2001,11 +1953,11 @@ function lists(): undefined {
 						return Iter.next(iterator);
 					},
 					sizeHint: (iterator: ArrayIter<number>) => {
-						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
-							return IntegerCrossing.wideHybrid(crossed4);
-						}, (crossed5) => {
-							return Option.map(crossed5, (crossed6) => {
-								return IntegerCrossing.wideHybrid(crossed6);
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+							return IntegerCrossing.wideHybrid(crossed);
+						}, (crossed2) => {
+							return Option.map(crossed2, (crossed3) => {
+								return IntegerCrossing.wideHybrid(crossed3);
 							});
 						});
 					}
@@ -2042,11 +1994,11 @@ function lists(): undefined {
 					return Iter.next(iterator);
 				},
 				sizeHint: (iterator: ArrayIter<number>) => {
-					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
-						return IntegerCrossing.wideHybrid(crossed7);
-					}, (crossed8) => {
-						return Option.map(crossed8, (crossed9) => {
-							return IntegerCrossing.wideHybrid(crossed9);
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+						return IntegerCrossing.wideHybrid(crossed4);
+					}, (crossed5) => {
+						return Option.map(crossed5, (crossed6) => {
+							return IntegerCrossing.wideHybrid(crossed6);
 						});
 					});
 				}
@@ -2149,11 +2101,11 @@ function lists(): undefined {
 				return Iter.next(iterator);
 			},
 			sizeHint: (iterator: ArrayIter<number>) => {
-				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
-					return IntegerCrossing.wideHybrid(crossed10);
-				}, (crossed11) => {
-					return Option.map(crossed11, (crossed12) => {
-						return IntegerCrossing.wideHybrid(crossed12);
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+					return IntegerCrossing.wideHybrid(crossed7);
+				}, (crossed8) => {
+					return Option.map(crossed8, (crossed9) => {
+						return IntegerCrossing.wideHybrid(crossed9);
 					});
 				});
 			}
@@ -2200,11 +2152,11 @@ function lists(): undefined {
 				return Iter.next(iterator);
 			},
 			sizeHint: (iterator: ArrayIter<number>) => {
-				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
-					return IntegerCrossing.wideHybrid(crossed13);
-				}, (crossed14) => {
-					return Option.map(crossed14, (crossed15) => {
-						return IntegerCrossing.wideHybrid(crossed15);
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+					return IntegerCrossing.wideHybrid(crossed10);
+				}, (crossed11) => {
+					return Option.map(crossed11, (crossed12) => {
+						return IntegerCrossing.wideHybrid(crossed12);
 					});
 				});
 			}
@@ -2238,25 +2190,7 @@ function lists(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const vt2 = impl9(impl8({
-		intoIter: (value: number[]) => {
-			return Vec.intoIter<number>(value, void 0, "positional");
-		},
-		intoIter_0: {
-			next: (iterator: ArrayIter<number>) => {
-				return Iter.next(iterator);
-			},
-			sizeHint: (iterator: ArrayIter<number>) => {
-				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
-					return IntegerCrossing.wideHybrid(crossed16);
-				}, (crossed17) => {
-					return Option.map(crossed17, (crossed18) => {
-						return IntegerCrossing.wideHybrid(crossed18);
-					});
-				});
-			}
-		}
-	}));
+	const vt2 = impl9;
 	const deep: DynType<{} & {
 		readonly Deep: {};
 		readonly Listed: {
@@ -2300,25 +2234,7 @@ function lists(): undefined {
 		vtable: {
 			...vt2,
 			Deep: vt2,
-			Listed: impl8({
-				intoIter: (value: number[]) => {
-					return Vec.intoIter<number>(value, void 0, "positional");
-				},
-				intoIter_0: {
-					next: (iterator: ArrayIter<number>) => {
-						return Iter.next(iterator);
-					},
-					sizeHint: (iterator: ArrayIter<number>) => {
-						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
-							return IntegerCrossing.wideHybrid(crossed19);
-						}, (crossed20) => {
-							return Option.map(crossed20, (crossed21) => {
-								return IntegerCrossing.wideHybrid(crossed21);
-							});
-						});
-					}
-				}
-			})
+			Listed: impl8
 		}
 	};
 	{
@@ -2356,11 +2272,11 @@ function lists(): undefined {
 							return Iter.next(iterator);
 						},
 						sizeHint: (iterator: ArrayIter<number>) => {
-							return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed22) => {
-								return IntegerCrossing.wideHybrid(crossed22);
-							}, (crossed23) => {
-								return Option.map(crossed23, (crossed24) => {
-									return IntegerCrossing.wideHybrid(crossed24);
+							return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+								return IntegerCrossing.wideHybrid(crossed13);
+							}, (crossed14) => {
+								return Option.map(crossed14, (crossed15) => {
+									return IntegerCrossing.wideHybrid(crossed15);
 								});
 							});
 						}
@@ -2395,11 +2311,11 @@ function lists(): undefined {
 						return Iter.next(iterator);
 					},
 					sizeHint: (iterator: ArrayIter<number>) => {
-						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed25) => {
-							return IntegerCrossing.wideHybrid(crossed25);
-						}, (crossed26) => {
-							return Option.map(crossed26, (crossed27) => {
-								return IntegerCrossing.wideHybrid(crossed27);
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+							return IntegerCrossing.wideHybrid(crossed16);
+						}, (crossed17) => {
+							return Option.map(crossed17, (crossed18) => {
+								return IntegerCrossing.wideHybrid(crossed18);
 							});
 						});
 					}
@@ -2480,11 +2396,11 @@ function lists(): undefined {
 						return Iter.next(iterator);
 					},
 					sizeHint: (iterator: ArrayIter<number>) => {
-						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed28) => {
-							return IntegerCrossing.wideHybrid(crossed28);
-						}, (crossed29) => {
-							return Option.map(crossed29, (crossed30) => {
-								return IntegerCrossing.wideHybrid(crossed30);
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
+							return IntegerCrossing.wideHybrid(crossed19);
+						}, (crossed20) => {
+							return Option.map(crossed20, (crossed21) => {
+								return IntegerCrossing.wideHybrid(crossed21);
 							});
 						});
 					}
@@ -2535,151 +2451,81 @@ export function main(): undefined {
 	lists();
 	return;
 }
-export function impl0(supertrait0: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, RangeType<number | bigint>, number[] | SliceMut<number>, number[] | SliceMut<number>> & {
-	readonly Output_drop?: ((value: number[] | SliceMut<number>) => void) | undefined;
-}): {
-	"label"(arg0: RangeType<number | bigint>): string;
-	readonly SliceIndex: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, RangeType<number | bigint>, number[] | SliceMut<number>, number[] | SliceMut<number>> & {
-		readonly Output_drop?: ((value: number[] | SliceMut<number>) => void) | undefined;
-	};
-} {
-	const record = {
-		label: (arg0: RangeType<number | bigint>): string => {
-			return label(arg0);
+export const impl0 = {
+	label: (arg0: RangeType<number | bigint>): string => {
+		return label(arg0);
+	},
+	SliceIndex: ({
+		get: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
+			return Vec.getRange(left, IntegerCrossing.narrowRangeHybrid(right));
 		},
-		SliceIndex: supertrait0
-	};
-	return record;
-}
-export function impl1(supertrait0: {
-	readonly neg: (value: number, at?: LocationType) => number;
-} & {
-	readonly Output_drop?: ((value: number) => void) | undefined;
-}): {
-	"base"(arg0: number): number;
-	readonly Neg: {
-		readonly neg: (value: number, at?: LocationType) => number;
-	} & {
-		readonly Output_drop?: ((value: number) => void) | undefined;
-	};
-} {
-	const record2 = {
-		base: (arg0: number): number => {
-			return base(arg0);
+		getMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
+			return Vec.getMutRange(left, IntegerCrossing.narrowRangeHybrid(right));
 		},
-		Neg: supertrait0
-	};
-	return record2;
-}
+		index: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
+			return Vec.indexRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
+		},
+		indexMut: (left: number[] | SliceMut<number>, right: RangeType<number | bigint>, at?: LocationType) => {
+			return Vec.indexMutRange(left, IntegerCrossing.narrowRangeHybrid(right), at);
+		}
+	} satisfies SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, RangeType<number | bigint>, number[] | SliceMut<number>, number[] | SliceMut<number>>) as SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, RangeType<number | bigint>, number[] | SliceMut<number>, number[] | SliceMut<number>>
+};
+export const impl1 = {
+	base: (arg0: number): number => {
+		return base(arg0);
+	},
+	Neg: I32.Neg
+};
 export const impl2 = { neg: (arg0: Loud): number => {
 	return neg(arg0);
 } };
-export function impl3(supertrait0: {
-	readonly neg: (value: Loud, at?: LocationType) => number;
-} & {
-	readonly Output_drop?: ((value: number) => void) | undefined;
-}): {
-	"base"(arg0: Loud): number;
-	readonly Neg: {
-		readonly neg: (value: Loud, at?: LocationType) => number;
-	} & {
-		readonly Output_drop?: ((value: number) => void) | undefined;
-	};
-} {
-	const record3 = {
-		base: (arg0: Loud): number => {
-			return base2(arg0);
+export const impl3 = {
+	base: (arg0: Loud): number => {
+		return base2(arg0);
+	},
+	Neg: impl2
+};
+export const impl5 = {
+	twice: (arg0: number): number => {
+		return twice(arg0);
+	},
+	Add: I32.Add
+};
+export const impl6 = {
+	held: (arg0: boolean): boolean => {
+		return held(arg0);
+	},
+	Not: Bool.Not
+};
+export const impl7 = {
+	code: (arg0: number): number => {
+		return code(arg0);
+	},
+	Termination: Process.TerminationExitCode
+};
+export const impl8 = {
+	count: (arg0: number[]): number | bigint => {
+		return count(arg0);
+	},
+	IntoIterator: ({
+		intoIter: (value: number[]) => {
+			return Vec.intoIter<number>(value, void 0, "positional");
 		},
-		Neg: supertrait0
-	};
-	return record3;
-}
-export function impl5(supertrait0: {
-	readonly add: (left: number, right: number, at?: LocationType) => number;
-} & {
-	readonly Output_drop?: ((value: number) => void) | undefined;
-}): {
-	"twice"(arg0: number): number;
-	readonly Add: {
-		readonly add: (left: number, right: number, at?: LocationType) => number;
-	} & {
-		readonly Output_drop?: ((value: number) => void) | undefined;
-	};
-} {
-	const record4 = {
-		twice: (arg0: number): number => {
-			return twice(arg0);
-		},
-		Add: supertrait0
-	};
-	return record4;
-}
-export function impl6(supertrait0: {
-	readonly not: (value: boolean, at?: LocationType) => boolean;
-} & {
-	readonly Output_drop?: ((value: boolean) => void) | undefined;
-}): {
-	"held"(arg0: boolean): boolean;
-	readonly Not: {
-		readonly not: (value: boolean, at?: LocationType) => boolean;
-	} & {
-		readonly Output_drop?: ((value: boolean) => void) | undefined;
-	};
-} {
-	const record5 = {
-		held: (arg0: boolean): boolean => {
-			return held(arg0);
-		},
-		Not: supertrait0
-	};
-	return record5;
-}
-export function impl7(supertrait0: {
-	readonly report: (value: number) => number;
-}): {
-	"code"(arg0: number): number;
-	readonly Termination: {
-		readonly report: (value: number) => number;
-	};
-} {
-	const record6 = {
-		code: (arg0: number): number => {
-			return code(arg0);
-		},
-		Termination: supertrait0
-	};
-	return record6;
-}
-export function impl8(supertrait0: {
-	readonly intoIter: (value: number[]) => ArrayIter<number>;
-	readonly intoIter_0: {
-		readonly next: (iterator: ArrayIter<number>, caller0?: LocationType) => OptionType<number>;
-		readonly sizeHint?: ((iterator: ArrayIter<number>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: ArrayIter<number>, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: ArrayIter<number>, caller0?: LocationType) => OptionType<number>) | undefined;
-		readonly nth?: ((iterator: ArrayIter<number>, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-		"fold"?<Folded>(iterator: ArrayIter<number>, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-		"any"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
-		"rfind"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
-		"position"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
-		"maxBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
-		"minBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
-		"nthBack"?(iterator: ArrayIter<number>, index: number | bigint, caller0?: LocationType): OptionType<number>;
-		"findMap"?<Mapped>(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-		readonly Item_drop?: ((value: number) => void) | undefined;
-	};
-	readonly Item_drop?: ((value: number) => void) | undefined;
-} & {
-	readonly Item_drop?: ((value: number) => void) | undefined;
-	readonly IntoIter_drop?: ((value: ArrayIter<number>) => void) | undefined;
-}): {
-	"count"(arg0: number[]): number | bigint;
-	readonly IntoIterator: {
+		intoIter_0: {
+			next: (iterator: ArrayIter<number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<number>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
+				});
+			}
+		}
+	} satisfies {
 		readonly intoIter: (value: number[]) => ArrayIter<number>;
 		readonly intoIter_0: {
 			readonly next: (iterator: ArrayIter<number>, caller0?: LocationType) => OptionType<number>;
@@ -2706,19 +2552,7 @@ export function impl8(supertrait0: {
 	} & {
 		readonly Item_drop?: ((value: number) => void) | undefined;
 		readonly IntoIter_drop?: ((value: ArrayIter<number>) => void) | undefined;
-	};
-} {
-	const record7 = {
-		count: (arg0: number[]): number | bigint => {
-			return count(arg0);
-		},
-		IntoIterator: supertrait0
-	};
-	return record7;
-}
-export function impl9(supertrait0: {
-	"count"(arg0: number[]): number | bigint;
-	readonly IntoIterator: {
+	}) as {
 		readonly intoIter: (value: number[]) => ArrayIter<number>;
 		readonly intoIter_0: {
 			readonly next: (iterator: ArrayIter<number>, caller0?: LocationType) => OptionType<number>;
@@ -2745,40 +2579,6 @@ export function impl9(supertrait0: {
 	} & {
 		readonly Item_drop?: ((value: number) => void) | undefined;
 		readonly IntoIter_drop?: ((value: ArrayIter<number>) => void) | undefined;
-	};
-}): {
-	readonly listed: {
-		"count"(arg0: number[]): number | bigint;
-		readonly IntoIterator: {
-			readonly intoIter: (value: number[]) => ArrayIter<number>;
-			readonly intoIter_0: {
-				readonly next: (iterator: ArrayIter<number>, caller0?: LocationType) => OptionType<number>;
-				readonly sizeHint?: ((iterator: ArrayIter<number>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-				readonly count?: ((iterator: ArrayIter<number>, caller0?: LocationType) => number | bigint) | undefined;
-				readonly last?: ((iterator: ArrayIter<number>, caller0?: LocationType) => OptionType<number>) | undefined;
-				readonly nth?: ((iterator: ArrayIter<number>, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-				"fold"?<Folded>(iterator: ArrayIter<number>, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-				"any"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): boolean;
-				"all"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): boolean;
-				"find"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
-				"rfind"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
-				"position"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"rposition"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"forEach"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): undefined;
-				"reduce"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
-				"maxBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
-				"minBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
-				"nthBack"?(iterator: ArrayIter<number>, index: number | bigint, caller0?: LocationType): OptionType<number>;
-				"findMap"?<Mapped>(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-				readonly Item_drop?: ((value: number) => void) | undefined;
-			};
-			readonly Item_drop?: ((value: number) => void) | undefined;
-		} & {
-			readonly Item_drop?: ((value: number) => void) | undefined;
-			readonly IntoIter_drop?: ((value: ArrayIter<number>) => void) | undefined;
-		};
-	};
-} {
-	const record8 = { listed: supertrait0 };
-	return record8;
-}
+	}
+};
+export const impl9 = { listed: impl8 };

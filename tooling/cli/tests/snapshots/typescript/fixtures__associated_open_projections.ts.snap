@@ -44,7 +44,15 @@ function dropGlue3<V>(value: Listed<[V, number][], [V, number]>, drop0?: (value:
 		throw continueUnwinding(failure);
 	}
 }
-type Listed<
+function dropGlue4<V>(value: Sack<V>, drop0?: (value: V) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+export type Listed<
 	C,
 	Associated0
 > = {
@@ -105,6 +113,11 @@ export function fmt<
 		Option.Debug(dictionary3),
 		U8.Debug
 	]);
+}
+export interface BaggedTypes {
+	readonly A0: unknown;
+	readonly A1: unknown;
+	readonly A2: unknown;
 }
 export type BaggedRecord<
 	Self,
@@ -237,8 +250,9 @@ export type BaggerRecord<
 	} & {
 		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, required0: SortLayout | undefined) => DynBound<Applied<Associated3, [V]>, BaggedObjectRecord<Applied<Associated3, [V]>, Applied<Associated0, [V]>, Applied<Associated1, [V]>, Applied<Associated2, [V]>>, BaggedRecord<Applied<Associated3, [V]>, Applied<Associated0, [V]>, Applied<Associated1, [V]>, Applied<Associated2, [V]>>>;
+	readonly Bagging_drop?: (<V>(drop0?: (value: V) => void) => ((value: Applied<Associated3, [V]>) => void) | undefined) | undefined;
 };
-type Sack<V> = {
+export type Sack<V> = {
 	0: V;
 	1: number;
 };
@@ -485,7 +499,7 @@ export function unlisted<V>(self: Sack<V>, listed2: Listed<[V, number][], [V, nu
 		}
 	}
 }
-type Bagging = {
+export type Bagging = {
 	0: number;
 };
 export function bagging<V>(self: Bagging, value: V, dictionary1: {
@@ -555,7 +569,7 @@ export function bagging<V>(self: Bagging, value: V, dictionary1: {
 		}
 	}
 }
-function bags<
+export function bags<
 	B,
 	Associated0 extends TypeLambda = TypeLambda,
 	Associated1 extends TypeLambda = TypeLambda,
@@ -563,301 +577,326 @@ function bags<
 	Associated3 extends TypeLambda = TypeLambda
 >(bagger: B, dictionary1: BaggerRecord<B, Associated0, Associated1, Associated2, Associated3>, drop0?: (value: B) => void): RustStringType {
 	const sack: Applied<Associated3, [string]> = dictionary1.bagging(bagger, "s", Char.Debug, Char.Clone);
-	let items!: Applied<Associated2, [string]>;
-	let first!: OptionType<Applied<Associated1, [string]>>;
-	let tag!: number;
-	const patternValue = dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).listed(sack);
-	true && (items = patternValue.items, true) && (first = patternValue.first, true) && (tag = patternValue.tag, true);
-	let v!: RustStringType;
-	let v2!: Arguments;
-	const args: [Applied<Associated2, [string]>] = [items] satisfies [Applied<Associated2, [string]>];
-	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).bag_0.fmt)] satisfies Argument[];
-	v2 = Fmt.compose(["", ""], args2, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	v = RustString.format(v2);
-	const shown: RustStringType = v;
-	const again: RustStringType = dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).unlisted(sack, {
-		items: dictionary1.bagging_0(Char.Debug, Char.Clone, {
-			size: 4,
-			align: 4,
-			niche: {
-				offset: 0,
-				bytes: 4,
-				start: 0n,
-				end: 1114111n
-			},
-			copy: true,
-			freeze: true,
-			dropFree: true,
-			name: "char",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}).bag_1.clone(items, panicSite2),
-		first,
-		tag: U8.wrappingAdd(tag, 1)
-	} satisfies Listed<Applied<Associated2, [string]>, Applied<Associated1, [string]>>);
-	const emptied: RustStringType = dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).unlisted(sack, {
-		items,
-		first: null,
-		tag
-	} satisfies Listed<Applied<Associated2, [string]>, Applied<Associated1, [string]>>);
-	const given: Listed<Applied<Associated2, [string]>, Applied<Associated1, [string]>> = dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).listed(sack);
-	const count: number | bigint = IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).bag_2.intoIter(dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).bag_1.clone(given.items, panicSite3)), dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).bag_2.intoIter_0), dictionary1.bagging_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).bag_2.intoIter_0.Item_drop, panicSite4));
-	let v3!: RustStringType;
-	let v4!: Arguments;
-	const args3: [RustStringType, RustStringType, number, RustStringType, RustStringType, number | bigint] = [
-		dictionary1.bagging_0(Char.Debug, Char.Clone, {
-			size: 4,
-			align: 4,
-			niche: {
-				offset: 0,
-				bytes: 4,
-				start: 0n,
-				end: 1114111n
-			},
-			copy: true,
-			freeze: true,
-			dropFree: true,
-			name: "char",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}).unlisted(sack, given),
-		shown,
-		tag,
-		again,
-		emptied,
-		count
-	] satisfies [RustStringType, RustStringType, number, RustStringType, RustStringType, number | bigint];
-	const args4: Argument[] = [
-		Fmt.arg(args3[1], RustString.Display.fmt),
-		Fmt.arg(args3[2], U8.Display.fmt),
-		Fmt.arg(args3[3], RustString.Display.fmt),
-		Fmt.arg(args3[4], RustString.Display.fmt),
-		Fmt.arg(args3[5], Usize.Display.fmt),
-		Fmt.arg(args3[0], RustString.Display.fmt)
-	] satisfies Argument[];
-	v4 = Fmt.compose([
-		"",
-		" ",
-		" | ",
-		" | ",
-		" | ",
-		" ",
-		""
-	], args4, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 3,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 4,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 5,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
+	{
+		let unwound = false;
+		try {
+			let items!: Applied<Associated2, [string]>;
+			let first!: OptionType<Applied<Associated1, [string]>>;
+			let tag!: number;
+			const patternValue = dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).listed(sack);
+			true && (items = patternValue.items, true) && (first = patternValue.first, true) && (tag = patternValue.tag, true);
+			let v!: RustStringType;
+			let v2!: Arguments;
+			const args: [Applied<Associated2, [string]>] = [items] satisfies [Applied<Associated2, [string]>];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).bag_0.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+			const shown: RustStringType = v;
+			const again: RustStringType = dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).unlisted(sack, {
+				items: dictionary1.bagging_0(Char.Debug, Char.Clone, {
+					size: 4,
+					align: 4,
+					niche: {
+						offset: 0,
+						bytes: 4,
+						start: 0n,
+						end: 1114111n
+					},
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "char",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}).bag_1.clone(items, panicSite2),
+				first,
+				tag: U8.wrappingAdd(tag, 1)
+			} satisfies Listed<Applied<Associated2, [string]>, Applied<Associated1, [string]>>);
+			const emptied: RustStringType = dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).unlisted(sack, {
+				items,
+				first: null,
+				tag
+			} satisfies Listed<Applied<Associated2, [string]>, Applied<Associated1, [string]>>);
+			const given: Listed<Applied<Associated2, [string]>, Applied<Associated1, [string]>> = dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).listed(sack);
+			const count: number | bigint = IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).bag_2.intoIter(dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).bag_1.clone(given.items, panicSite3)), dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).bag_2.intoIter_0), dictionary1.bagging_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).bag_2.intoIter_0.Item_drop, panicSite4));
+			let v3!: RustStringType;
+			let v4!: Arguments;
+			const args3: [RustStringType, RustStringType, number, RustStringType, RustStringType, number | bigint] = [
+				dictionary1.bagging_0(Char.Debug, Char.Clone, {
+					size: 4,
+					align: 4,
+					niche: {
+						offset: 0,
+						bytes: 4,
+						start: 0n,
+						end: 1114111n
+					},
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "char",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}).unlisted(sack, given),
+				shown,
+				tag,
+				again,
+				emptied,
+				count
+			] satisfies [RustStringType, RustStringType, number, RustStringType, RustStringType, number | bigint];
+			const args4: Argument[] = [
+				Fmt.arg(args3[1], RustString.Display.fmt),
+				Fmt.arg(args3[2], U8.Display.fmt),
+				Fmt.arg(args3[3], RustString.Display.fmt),
+				Fmt.arg(args3[4], RustString.Display.fmt),
+				Fmt.arg(args3[5], Usize.Display.fmt),
+				Fmt.arg(args3[0], RustString.Display.fmt)
+			] satisfies Argument[];
+			v4 = Fmt.compose([
+				"",
+				" ",
+				" | ",
+				" | ",
+				" | ",
+				" ",
+				""
+			], args4, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 4,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 5,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			v3 = RustString.format(v4);
+			return v3;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				{
+					const glue = dictionary1.Bagging_drop?.(void 0);
+					if (glue !== void 0) {
+						glue(sack);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				{
+					const glue = dictionary1.Bagging_drop?.(void 0);
+					if (glue !== void 0) {
+						glue(sack);
+					}
+				}
+			}
 		}
-	]);
-	v3 = RustString.format(v4);
-	return v3;
+	}
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -1157,6 +1196,11 @@ export const impl3 = {
 	}, drop0?: (value: V) => void): Sack<V> => {
 		return bagging(arg0, arg1, dictionary1, dictionary2, drop0);
 	},
+	Bagging_drop: <V>(drop?: (value: V) => void): ((value: Sack<V>) => void) | undefined => {
+		return (value: Sack<V>): void => {
+			dropGlue4(value, drop);
+		};
+	},
 	bagging_0: <V>(dictionary1: {
 		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
@@ -1212,16 +1256,7 @@ export const impl3 = {
 			readonly IntoIter_drop?: ((value: ArrayIter<[V, number]>) => void) | undefined;
 		};
 		readonly Bag_drop?: ((value: [V, number][]) => void) | undefined;
-	} & {
-		readonly Debug: {
-			"fmt"(value: Sack<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl2<V>(dictionary1, dictionary2, impl1<V>(dictionary1), required0),
-			Debug: impl1<V>(dictionary1)
-		};
+		return impl2<V>(dictionary1, dictionary2, impl1<V>(dictionary1), required0);
 	}
 };

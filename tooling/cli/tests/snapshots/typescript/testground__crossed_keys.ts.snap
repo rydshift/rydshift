@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Usize, Bool, Atomic, AtomicOrdering, Fmt, Closure, print, Island, Vec, some, unwinding, Option, Tuple, Discriminant, HashMap, BTreeMap, BTreeSet, Iter, Layouts, Location, DefaultHasher, BuildHasherDefault } from "@rydshift/mirror";
-import type { OptionType, Arguments, Argument, Ref, OrderingType, HashMapType, BTreeMapType, BTreeSetType, EntryType, BTreeEntryType, HasherType, BuildHasherDefaultType, AtomicType, SortLayout, LocationType } from "@rydshift/mirror";
+import { I32, U8, Usize, Bool, Atomic, AtomicOrdering, Fmt, Closure, print, Island, Vec, some, unwinding, Option, Tuple, lent as mirrorLent, Discriminant, HashMap, BTreeMap, BTreeSet, Iter, Layouts, Location, Hasher, DefaultHasher, BuildHasherDefault } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, OrderingType, HashMapType, BTreeMapType, BTreeSetType, EntryType, BTreeEntryType, HasherType, HasherRecord, BuildHasherDefaultType, AtomicType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/crossed_keys.rs", 20, 13);
 const panicSite1 = Location.at("tooling/testground/src/crossed_keys.rs", 23, 10);
 const panicSite2 = Location.at("tooling/testground/src/crossed_keys.rs", 83, 9);
@@ -139,7 +139,7 @@ export type Fixed = BuildHasherDefaultType;
 export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_81531(base, by);
+	return closureOf$[crate]_84543(base, by);
 }
 export type Keyed<F> = {
 	id: number;
@@ -162,9 +162,9 @@ export function eq<F>(self: Keyed<F>, other: Keyed<F>, drop0?: (value: F) => voi
 export function hash<
 	F,
 	H
->(self: Keyed<F>, state: HasherType, drop0?: (value: F) => void, drop1?: (value: HasherType) => void): undefined {
+>(self: Keyed<F>, state: H, dictionary2: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: F) => void, drop1?: (value: H) => void): undefined {
 	Atomic.fetchAdd(CALLS(), 1, AtomicOrdering.Relaxed);
-	U8.Hash.hash(self.id, state);
+	U8.Hash.hash(self.id, Hasher.ofHybrid(state, dictionary2));
 	return;
 }
 export function partialCmp<F>(self: Keyed<F>, other: Keyed<F>, drop0?: (value: F) => void): OptionType<OrderingType> {
@@ -1469,8 +1469,8 @@ export function impl1<F>(drop0?: (value: F) => void): {
 export function impl3<F>(drop0?: (value: F) => void): {
 	"hash"(value: Keyed<F>, right: HasherType): undefined;
 } {
-	const record3 = { hash: <H>(arg0: Keyed<F>, arg1: HasherType, drop1?: (value: HasherType) => void): undefined => {
-		return hash(arg0, arg1, drop0, drop1);
+	const record3 = { hash: <H>(arg0: Keyed<F>, arg1: HasherType): undefined => {
+		return hash(arg0, mirrorLent(arg1), Hasher.record, drop0);
 	} };
 	return record3;
 }
@@ -1490,16 +1490,16 @@ export function impl5<F>(drop0?: (value: F) => void): {
 	} };
 	return record5;
 }
-const closureOf$[crate]_81531 = (base2: number, by2: number): {
+const closureOf$[crate]_84543 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:81531", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:84543", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:81531", Island.of<[number, number]>({
+Island.registerClosure("[crate]:84543", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -1507,4 +1507,4 @@ Island.registerClosure("[crate]:81531", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_81531);
+}), closureOf$[crate]_84543);

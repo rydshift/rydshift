@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, F32, Char, Fmt, print, Vec, Tuple, Iter, Location } from "@rydshift/mirror";
@@ -44,7 +44,7 @@ const panicSite36 = Location.at("tooling/fixtures/src/issue_numerics.rs", 235, 2
 const panicSite37 = Location.at("tooling/fixtures/src/issue_numerics.rs", 239, 20);
 const panicSite38 = Location.at("tooling/fixtures/src/issue_numerics.rs", 243, 20);
 const panicSite39 = Location.at("tooling/fixtures/src/issue_numerics.rs", 247, 41);
-function signedDivision(): undefined {
+export function signedDivision(): undefined {
 	let v!: Arguments;
 	const args: [[number, number, number, number]] = [[
 		I8.div(-7, 2, panicSite0),
@@ -197,7 +197,7 @@ function signedDivision(): undefined {
 	print(v6);
 	return;
 }
-function shifts(): undefined {
+export function shifts(): undefined {
 	let v!: Arguments;
 	const args: [[number, number, number, bigint, bigint, number | bigint]] = [[
 		U8.shr(255, 1, panicSite24),
@@ -229,7 +229,7 @@ function shifts(): undefined {
 	print(v);
 	return;
 }
-function casts(): undefined {
+export function casts(): undefined {
 	let v!: Arguments;
 	const args: [[number, number, number, bigint, bigint, number | bigint]] = [[
 		U8.cast(-1, "i8"),
@@ -847,7 +847,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number] = [I32.not(5)] satisfies [number];
+	const args5: [number] = [~5] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], I32.Debug.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["bitwise not = ", "\n"], args6, [{
 		arg: 0,

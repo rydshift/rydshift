@@ -7,23 +7,23 @@ import type { OptionType, Arguments, Argument, SliceMut, BTreeMapType, BTreeSetT
 import "./island_errors.ts";
 import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
-function totals(scores: BTreeMapType<RustStringType, number[]>): BTreeMapType<RustStringType, number> {
+export function totals(scores: BTreeMapType<RustStringType, number[]>): BTreeMapType<RustStringType, number> {
 	const call = Island.begin();
 	Island.btreeMap(Island.rustString, Island.ownedVec(Island.u32), RustString.Ord).encode(call, scores);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1724", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2509", call);
 	const value = Island.btreeMap(Island.rustString, Island.u32, RustString.Ord).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function distinct(values: number[] | SliceMut<number>): BTreeSetType<number> {
+export function distinct(values: number[] | SliceMut<number>): BTreeSetType<number> {
 	const call = Island.begin();
 	Island.vec(Island.u16).encode(call, values);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1725", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2510", call);
 	const value = Island.btreeSet(Island.u16, U16.Ord).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function counted(counts: BTreeMapType<[string, number], number>, word: string): undefined {
+export function counted(counts: BTreeMapType<[string, number], number>, word: string): undefined {
 	const call = Island.begin();
 	Island.btreeMap(Island.of<[string, number]>({
 		encode: (writer2, value2) => {
@@ -35,7 +35,7 @@ function counted(counts: BTreeMapType<[string, number], number>, word: string): 
 		}
 	}), Island.u32, Tuple.Ord<[string, number]>([Char.Ord, U8.Ord])).encode(call, counts);
 	Island.text.encode(call, word);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1726", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:2511", call, (changed) => {
 		assignInPlace(counts, Island.btreeMap(Island.of<[string, number]>({
 			encode: (writer, value) => {
 				Island.char.encode(writer, value[0]);
@@ -48,10 +48,10 @@ function counted(counts: BTreeMapType<[string, number], number>, word: string): 
 	});
 	Island.finish(answer);
 }
-function smallest(set: BTreeSetType<OptionType<bigint>>): OptionType<OptionType<bigint>> {
+export function smallest(set: BTreeSetType<OptionType<bigint>>): OptionType<OptionType<bigint>> {
 	const call = Island.begin();
 	Island.btreeSet(Island.option(Island.i64), Option.Ord(I64.Ord)).encode(call, set);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1727", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2512", call);
 	const value = Island.option(Island.option(Island.i64)).decode(answer);
 	Island.finish(answer);
 	return value;

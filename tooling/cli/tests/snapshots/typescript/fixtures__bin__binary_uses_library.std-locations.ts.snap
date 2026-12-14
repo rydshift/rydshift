@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./binary_uses_library.tabled-layouts.ts";
 import { Location, TypeId } from "@rydshift/mirror";
@@ -8,19 +8,15 @@ Location.setStd("[rust-src]/");
 TypeId.setComposed([
 	["[identity]", ["[identity]"], "[identity]"],
 	["[identity]", ["[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
 	["[identity]", ["[identity]"], "[identity]"],
 	["[identity]", ["[identity]"], "[identity]"],
 	["[identity]", ["[identity]"], "[identity]"],
 	["[identity]", ["[identity]"], "[identity]"],
-	["[identity]", ["[identity]", "[identity]"], "[identity]"],
-	["[identity]", ["[identity]"], "[identity]"],
-	["[identity]", ["[identity]"], "[identity]"],
-	["[identity]", ["[identity]", "[identity]"], "[identity]"],
-	["[identity]", ["[identity]", "[identity]"], "[identity]"],
-	["[identity]", ["[identity]", "[identity]"], "[identity]"],
-	["[identity]", ["[identity]", "[identity]"], "[identity]"],
-	["[identity]", ["[identity]", "[identity]"], "[identity]"],
-	["[identity]", ["[identity]", "[identity]"], "[identity]"],
 	["[identity]", ["[identity]", "[identity]"], "[identity]"],
 	["[identity]", ["[identity]"], "[identity]"],
 	["[identity]", ["[identity]"], "[identity]"],
@@ -33,6 +29,13 @@ TypeId.setComposed([
 	["[identity]", ["[identity]", "[identity]"], "[identity]"],
 	["[identity]", ["[identity]", "[identity]"], "[identity]"],
 	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
 	["[identity]", ["[identity]"], "[identity]"],
 	["[identity]", ["[identity]"], "[identity]"],
 	["[identity]", ["[identity]", "[identity]"], "[identity]"],
@@ -40,4 +43,8 @@ TypeId.setComposed([
 	["[identity]", ["[identity]", "[identity]"], "[identity]"],
 	["[identity]", ["[identity]", "[identity]"], "[identity]"],
 	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+	["[identity]", ["[identity]"], "[identity]"],
+	["[identity]", ["[identity]"], "[identity]"],
+	["[identity]", ["[identity]"], "[identity]"],
+	["[identity]", ["[identity]"], "[identity]"],
 ]);

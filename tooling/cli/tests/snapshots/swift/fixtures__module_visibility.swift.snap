@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -84,7 +84,7 @@ extension crate {
                 value_12 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
                 try RydshiftMirror.Io.print(value_12)
             }
-            var counter: crate.module_visibility.naming.Counter = try crate.module_visibility.naming.Counter.new((3 as Swift.UInt32))
+            var counter: crate.module_visibility.naming.Counter = crate.module_visibility.naming.Counter.new((3 as Swift.UInt32))
             try crate.module_visibility.naming.Counter.tick(&counter)
             try crate.module_visibility.naming.Counter.tick(&counter)
             do {

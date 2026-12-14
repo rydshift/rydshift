@@ -52,8 +52,8 @@ extension crate {
                                 _ = try set.insert(try Witness5.clone(key, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_tables.rs", line: (17 as Swift.UInt32), column: (24 as Swift.UInt32))), RydshiftMirror.EntryDrops<K, ()>(key: called_closure_3, value: nil))
                                 do {
                                     let value_3: RydshiftMirror.HashMap<(K, Swift.UInt8), Swift.Optional<V>, RydshiftMirror.RandomState> = pairs
-                                    let operand_3: Swift.Optional<K> = .`some`(try Witness5.clone(key, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_tables.rs", line: (18 as Swift.UInt32), column: (27 as Swift.UInt32))))
-                                    var operand_4: Swift.Optional<(K, Swift.UInt8)> = .`some`((operand_3!, (1 as Swift.UInt8)))
+                                    let operand_3: K = try Witness5.clone(key, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_tables.rs", line: (18 as Swift.UInt32), column: (27 as Swift.UInt32)))
+                                    var operand_4: Swift.Optional<(K, Swift.UInt8)> = .`some`((operand_3, (1 as Swift.UInt8)))
                                     var value_4: Swift.Optional<V>
                                     do throws(RydshiftMirror.Panic) {
                                         value_4 = Swift.Optional<V>.`some`(try Witness9.clone(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_tables.rs", line: (18 as Swift.UInt32), column: (51 as Swift.UInt32))))
@@ -246,11 +246,11 @@ extension crate {
                 let called_closure_0: (K) throws(RydshiftMirror.Panic) -> Swift.UInt = { (key: K) throws(RydshiftMirror.Panic) -> Swift.UInt in
                     do {
                         let value: RydshiftMirror.HashMap<K, (), RydshiftMirror.RandomState> = index.seen
-                        let operand: Swift.Optional<K> = .`some`(try Witness4.clone(key, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_tables.rs", line: (44 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                        let operand: K = try Witness4.clone(key, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_tables.rs", line: (44 as Swift.UInt32), column: (35 as Swift.UInt32)))
                         let called_closure_0: (K) throws(RydshiftMirror.Panic) -> () = { (dropped: K) throws(RydshiftMirror.Panic) -> () in
                             try DropK.drop(dropped)
                         }
-                        _ = try value.insert(operand!, (), RydshiftMirror.EntryDrops<K, ()>(key: called_closure_0, value: nil))
+                        _ = try value.insert(operand, (), RydshiftMirror.EntryDrops<K, ()>(key: called_closure_0, value: nil))
                     }
                     return index.seen.capacity
                 }
@@ -363,6 +363,18 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Placed<ObjectImplWitness: crate.generic_tables.Tallied>: Object_Tallied {
@@ -376,6 +388,7 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Item = ObjectImplWitness.Bound1.Item
@@ -399,6 +412,20 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Lent<ObjectImplWitness: crate.generic_tables.Tallied>: Object_Tallied {
@@ -412,6 +439,7 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Item = ObjectImplWitness.Bound1.Item
@@ -434,6 +462,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -1030,8 +1072,8 @@ extension crate.generic_tables.Tallied {
                                     let called_closure_0: (Self.Bound1.Item) throws(RydshiftMirror.Panic) -> () = { (dropped: Self.Bound1.Item) throws(RydshiftMirror.Panic) -> () in
                                         try crate.generic_tables.Tallied_Bound1Item_Glue<Self>.drop(dropped)
                                     }
-                                    let operand_1: Swift.Optional<RydshiftMirror.HashEntry<Self.Bound1.Item, Swift.UInt>> = .`some`(try value.entry(item, RydshiftMirror.EntryDrops<Self.Bound1.Item, Swift.UInt>(key: called_closure_0, value: nil)))
-                                    let value_1 = try operand_1!.orInsert((0 as Swift.UInt))
+                                    let operand_1: RydshiftMirror.HashEntry<Self.Bound1.Item, Swift.UInt> = try value.entry(item, RydshiftMirror.EntryDrops<Self.Bound1.Item, Swift.UInt>(key: called_closure_0, value: nil))
+                                    let value_1 = try operand_1.orInsert((0 as Swift.UInt))
                                     value_1.value = try RydshiftMirror.Integer<Swift.UInt>.add(value_1.value, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_tables.rs", line: (67 as Swift.UInt32), column: (13 as Swift.UInt32)))
                                 }
                             } catch let panic {

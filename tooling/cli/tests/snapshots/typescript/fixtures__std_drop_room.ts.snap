@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Str, Fmt, print, Vec, some, unwinding, Option, RefRecord, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Str, Fmt, print, Vec, some, unwinding, Option, RefRecord, lent, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Hasher } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, HasherType, HasherRecord, RandomStateType, LocationType } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -32,20 +32,17 @@ function dropGlue5(value: BinaryHeapType<Noisy>): void {
 		dropGlue0(element);
 	});
 }
-function dropGlue6(value: [number, Noisy]): void {
-	dropGlue0(value[1]);
-}
-function dropGlue7(value: BTreeMapType<number, Noisy>): void {
+function dropGlue6(value: BTreeMapType<number, Noisy>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		dropGlue0(entry[1]);
 	});
 }
-function dropGlue8(value: BTreeSetType<Noisy>): void {
+function dropGlue7(value: BTreeSetType<Noisy>): void {
 	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
 		dropGlue0(element);
 	});
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function fmt(self: Noisy, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -84,11 +81,11 @@ export function partialCmp(self: Noisy, other: Noisy): OptionType<OrderingType> 
 export function cmp(self: Noisy, other: Noisy): OrderingType {
 	return Str.Ord.cmp(self[0], other[0]);
 }
-export function hash<H>(self: Noisy, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	Str.Hash.hash(self[0], state);
+export function hash<H>(self: Noisy, state: H, dictionary1: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: H) => void): undefined {
+	Str.Hash.hash(self[0], Hasher.ofHybrid(state, dictionary1));
 	return;
 }
-function room(): undefined {
+export function room(): undefined {
 	let map: HashMapType<number, Noisy, RandomStateType> = HashMap.new(I32.Hash, {
 		...I32.PartialEq,
 		isEq: true
@@ -110,7 +107,7 @@ function room(): undefined {
 	}, HashMap.WIDE) satisfies HashMapType<number, Noisy, RandomStateType>;
 	let live = true;
 	{
-		let unwound7 = false;
+		let unwound5 = false;
 		try {
 			let tmp!: OptionType<Noisy> | undefined;
 			{
@@ -173,7 +170,7 @@ function room(): undefined {
 			}, HashMap.WIDE) satisfies HashSetType<Noisy, RandomStateType>;
 			let live2 = true;
 			{
-				let unwound6 = false;
+				let unwound4 = false;
 				try {
 					HashSet.insert(set, { 0: "set element" } satisfies Noisy, dropGlue0);
 					HashSet.reserve(set, 64, dropGlue0);
@@ -194,31 +191,7 @@ function room(): undefined {
 					print(v2);
 					live2 = false;
 					dropGlue3(set);
-					const held: Noisy = { 0: "deque front" } satisfies Noisy;
-					let s!: Noisy;
-					let live3 = true;
-					{
-						let unwound2 = false;
-						try {
-							s = { 0: "deque back" } satisfies Noisy;
-							live3 = false;
-						} catch (thrown2) {
-							unwound2 = true;
-							unwinding(thrown2, () => {
-								if (live3) {
-									dropGlue0(held);
-								}
-							});
-							throw thrown2;
-						} finally {
-							if (!unwound2) {
-								if (live3) {
-									dropGlue0(held);
-								}
-							}
-						}
-					}
-					let deque: VecDequeType<Noisy> = VecDeque.from([held, s] satisfies Noisy[], {
+					let deque: VecDequeType<Noisy> = VecDeque.from([{ 0: "deque front" } satisfies Noisy, { 0: "deque back" } satisfies Noisy] satisfies Noisy[], {
 						size: 16,
 						align: 8,
 						niche: {
@@ -234,9 +207,9 @@ function room(): undefined {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
-					let live4 = true;
+					let live3 = true;
 					{
-						let unwound5 = false;
+						let unwound3 = false;
 						try {
 							VecDeque.rotateLeft(deque, IntegerCrossing.narrowHybrid(1));
 							VecDeque.reserve(deque, 64, {
@@ -288,33 +261,9 @@ function room(): undefined {
 								debugHex: null
 							}]);
 							print(v3);
-							live4 = false;
+							live3 = false;
 							dropGlue4(deque);
-							const held2: Noisy = { 0: "heap low" } satisfies Noisy;
-							let s2!: Noisy;
-							let live5 = true;
-							{
-								let unwound3 = false;
-								try {
-									s2 = { 0: "heap high" } satisfies Noisy;
-									live5 = false;
-								} catch (thrown3) {
-									unwound3 = true;
-									unwinding(thrown3, () => {
-										if (live5) {
-											dropGlue0(held2);
-										}
-									});
-									throw thrown3;
-								} finally {
-									if (!unwound3) {
-										if (live5) {
-											dropGlue0(held2);
-										}
-									}
-								}
-							}
-							let heap: BinaryHeapType<Noisy> = BinaryHeap.from([held2, s2] satisfies Noisy[], impl4, {
+							let heap: BinaryHeapType<Noisy> = BinaryHeap.from([{ 0: "heap low" } satisfies Noisy, { 0: "heap high" } satisfies Noisy] satisfies Noisy[], impl4, {
 								size: 16,
 								align: 8,
 								niche: {
@@ -330,9 +279,9 @@ function room(): undefined {
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, dropGlue0);
-							let live6 = true;
+							let live4 = true;
 							{
-								let unwound4 = false;
+								let unwound2 = false;
 								try {
 									BinaryHeap.reserve(heap, 64, {
 										size: 16,
@@ -383,67 +332,67 @@ function room(): undefined {
 										debugHex: null
 									}]);
 									print(v4);
-									live6 = false;
+									live4 = false;
 									dropGlue5(heap);
 									return;
-								} catch (thrown4) {
-									unwound4 = true;
-									unwinding(thrown4, () => {
-										if (live6) {
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										if (live4) {
 											dropGlue5(heap);
 										}
 									});
-									throw thrown4;
+									throw thrown2;
 								} finally {
-									if (!unwound4) {
-										if (live6) {
+									if (!unwound2) {
+										if (live4) {
 											dropGlue5(heap);
 										}
 									}
 								}
 							}
-						} catch (thrown5) {
-							unwound5 = true;
-							unwinding(thrown5, () => {
-								if (live4) {
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live3) {
 									dropGlue4(deque);
 								}
 							});
-							throw thrown5;
+							throw thrown3;
 						} finally {
-							if (!unwound5) {
-								if (live4) {
+							if (!unwound3) {
+								if (live3) {
 									dropGlue4(deque);
 								}
 							}
 						}
 					}
-				} catch (thrown6) {
-					unwound6 = true;
-					unwinding(thrown6, () => {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
 						if (live2) {
 							dropGlue3(set);
 						}
 					});
-					throw thrown6;
+					throw thrown4;
 				} finally {
-					if (!unwound6) {
+					if (!unwound4) {
 						if (live2) {
 							dropGlue3(set);
 						}
 					}
 				}
 			}
-		} catch (thrown7) {
-			unwound7 = true;
-			unwinding(thrown7, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				if (live) {
 					dropGlue2(map);
 				}
 			});
-			throw thrown7;
+			throw thrown5;
 		} finally {
-			if (!unwound7) {
+			if (!unwound5) {
 				if (live) {
 					dropGlue2(map);
 				}
@@ -451,32 +400,8 @@ function room(): undefined {
 		}
 	}
 }
-function duplicates(): undefined {
-	const held: [number, Noisy] = [1, { 0: "tree first" } satisfies Noisy] satisfies [number, Noisy];
-	let s!: [number, Noisy];
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = [1, { 0: "tree replacement" } satisfies Noisy] satisfies [number, Noisy];
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue6(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue6(held);
-				}
-			}
-		}
-	}
-	const tree: BTreeMapType<number, Noisy> = BTreeMap.from([held, s] satisfies [number, Noisy][], I32.Ord, {
+export function duplicates(): undefined {
+	const tree: BTreeMapType<number, Noisy> = BTreeMap.from([[1, { 0: "tree first" } satisfies Noisy] satisfies [number, Noisy], [1, { 0: "tree replacement" } satisfies Noisy] satisfies [number, Noisy]] satisfies [number, Noisy][], I32.Ord, {
 		...I32.PartialEq,
 		isEq: true
 	}, {
@@ -495,9 +420,9 @@ function duplicates(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, { value: dropGlue0 });
-	let live2 = true;
+	let live = true;
 	{
-		let unwound10 = false;
+		let unwound5 = false;
 		try {
 			let v!: Arguments;
 			const args: [number | bigint] = [IntegerCrossing.wideHybrid(BTreeMap.len(tree))] satisfies [number | bigint];
@@ -514,33 +439,9 @@ function duplicates(): undefined {
 				debugHex: null
 			}]);
 			print(v);
-			live2 = false;
-			dropGlue7(tree);
-			const held2: Noisy = { 0: "tree set twice" } satisfies Noisy;
-			let s2!: Noisy;
-			let live3 = true;
-			{
-				let unwound2 = false;
-				try {
-					s2 = { 0: "tree set twice" } satisfies Noisy;
-					live3 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live3) {
-							dropGlue0(held2);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live3) {
-							dropGlue0(held2);
-						}
-					}
-				}
-			}
-			const set: BTreeSetType<Noisy> = BTreeSet.from([held2, s2] satisfies Noisy[], impl5, impl4, {
+			live = false;
+			dropGlue6(tree);
+			const set: BTreeSetType<Noisy> = BTreeSet.from([{ 0: "tree set twice" } satisfies Noisy, { 0: "tree set twice" } satisfies Noisy] satisfies Noisy[], impl5, impl4, {
 				...impl2,
 				isEq: true
 			}, {
@@ -559,9 +460,9 @@ function duplicates(): undefined {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}, dropGlue0);
-			let live4 = true;
+			let live2 = true;
 			{
-				let unwound9 = false;
+				let unwound4 = false;
 				try {
 					let v2!: Arguments;
 					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(BTreeSet.len(set))] satisfies [number | bigint];
@@ -578,33 +479,9 @@ function duplicates(): undefined {
 						debugHex: null
 					}]);
 					print(v2);
-					live4 = false;
-					dropGlue8(set);
-					const held3: [number, Noisy] = [1, { 0: "map first" } satisfies Noisy] satisfies [number, Noisy];
-					let s3!: [number, Noisy];
-					let live5 = true;
-					{
-						let unwound3 = false;
-						try {
-							s3 = [1, { 0: "map replacement" } satisfies Noisy] satisfies [number, Noisy];
-							live5 = false;
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
-								if (live5) {
-									dropGlue6(held3);
-								}
-							});
-							throw thrown3;
-						} finally {
-							if (!unwound3) {
-								if (live5) {
-									dropGlue6(held3);
-								}
-							}
-						}
-					}
-					const map: HashMapType<number, Noisy, RandomStateType> = HashMap.from([held3, s3] satisfies [number, Noisy][], I32.Hash, {
+					live2 = false;
+					dropGlue7(set);
+					const map: HashMapType<number, Noisy, RandomStateType> = HashMap.from([[1, { 0: "map first" } satisfies Noisy] satisfies [number, Noisy], [1, { 0: "map replacement" } satisfies Noisy] satisfies [number, Noisy]] satisfies [number, Noisy][], I32.Hash, {
 						...I32.PartialEq,
 						isEq: true
 					}, {
@@ -623,9 +500,9 @@ function duplicates(): undefined {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, HashMap.WIDE, { value: dropGlue0 });
-					let live6 = true;
+					let live3 = true;
 					{
-						let unwound8 = false;
+						let unwound3 = false;
 						try {
 							let v3!: Arguments;
 							const args5: [number | bigint] = [IntegerCrossing.wideHybrid(HashMap.len(map))] satisfies [number | bigint];
@@ -642,33 +519,9 @@ function duplicates(): undefined {
 								debugHex: null
 							}]);
 							print(v3);
-							live6 = false;
+							live3 = false;
 							dropGlue2(map);
-							const held4: Noisy = { 0: "hash set twice" } satisfies Noisy;
-							let s4!: Noisy;
-							let live7 = true;
-							{
-								let unwound4 = false;
-								try {
-									s4 = { 0: "hash set twice" } satisfies Noisy;
-									live7 = false;
-								} catch (thrown4) {
-									unwound4 = true;
-									unwinding(thrown4, () => {
-										if (live7) {
-											dropGlue0(held4);
-										}
-									});
-									throw thrown4;
-								} finally {
-									if (!unwound4) {
-										if (live7) {
-											dropGlue0(held4);
-										}
-									}
-								}
-							}
-							const set2: HashSetType<Noisy, RandomStateType> = HashSet.from([held4, s4] satisfies Noisy[], impl6, {
+							const set2: HashSetType<Noisy, RandomStateType> = HashSet.from([{ 0: "hash set twice" } satisfies Noisy, { 0: "hash set twice" } satisfies Noisy] satisfies Noisy[], impl6, {
 								...impl2,
 								isEq: true
 							}, {
@@ -687,9 +540,9 @@ function duplicates(): undefined {
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}, HashMap.WIDE, dropGlue0);
-							let live8 = true;
+							let live4 = true;
 							{
-								let unwound7 = false;
+								let unwound2 = false;
 								try {
 									let v4!: Arguments;
 									const args7: [number | bigint] = [IntegerCrossing.wideHybrid(HashSet.len(set2))] satisfies [number | bigint];
@@ -706,33 +559,9 @@ function duplicates(): undefined {
 										debugHex: null
 									}]);
 									print(v4);
-									live8 = false;
+									live4 = false;
 									dropGlue3(set2);
-									const held5: Noisy = { 0: "from heap a" } satisfies Noisy;
-									let s5!: Noisy;
-									let live9 = true;
-									{
-										let unwound5 = false;
-										try {
-											s5 = { 0: "from heap b" } satisfies Noisy;
-											live9 = false;
-										} catch (thrown5) {
-											unwound5 = true;
-											unwinding(thrown5, () => {
-												if (live9) {
-													dropGlue0(held5);
-												}
-											});
-											throw thrown5;
-										} finally {
-											if (!unwound5) {
-												if (live9) {
-													dropGlue0(held5);
-												}
-											}
-										}
-									}
-									const heap: BinaryHeapType<Noisy> = BinaryHeap.from([held5, s5] satisfies Noisy[], impl4, {
+									const heap: BinaryHeapType<Noisy> = BinaryHeap.from([{ 0: "from heap a" } satisfies Noisy, { 0: "from heap b" } satisfies Noisy] satisfies Noisy[], impl4, {
 										size: 16,
 										align: 8,
 										niche: {
@@ -748,9 +577,9 @@ function duplicates(): undefined {
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}, dropGlue0);
-									let live10 = true;
+									let live5 = true;
 									{
-										let unwound6 = false;
+										let unwound = false;
 										try {
 											let v5!: Arguments;
 											const args9: [number | bigint] = [IntegerCrossing.wideHybrid(BinaryHeap.len(heap))] satisfies [number | bigint];
@@ -767,85 +596,85 @@ function duplicates(): undefined {
 												debugHex: null
 											}]);
 											print(v5);
-											live10 = false;
+											live5 = false;
 											dropGlue5(heap);
 											return;
-										} catch (thrown6) {
-											unwound6 = true;
-											unwinding(thrown6, () => {
-												if (live10) {
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
+												if (live5) {
 													dropGlue5(heap);
 												}
 											});
-											throw thrown6;
+											throw thrown;
 										} finally {
-											if (!unwound6) {
-												if (live10) {
+											if (!unwound) {
+												if (live5) {
 													dropGlue5(heap);
 												}
 											}
 										}
 									}
-								} catch (thrown7) {
-									unwound7 = true;
-									unwinding(thrown7, () => {
-										if (live8) {
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										if (live4) {
 											dropGlue3(set2);
 										}
 									});
-									throw thrown7;
+									throw thrown2;
 								} finally {
-									if (!unwound7) {
-										if (live8) {
+									if (!unwound2) {
+										if (live4) {
 											dropGlue3(set2);
 										}
 									}
 								}
 							}
-						} catch (thrown8) {
-							unwound8 = true;
-							unwinding(thrown8, () => {
-								if (live6) {
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live3) {
 									dropGlue2(map);
 								}
 							});
-							throw thrown8;
+							throw thrown3;
 						} finally {
-							if (!unwound8) {
-								if (live6) {
+							if (!unwound3) {
+								if (live3) {
 									dropGlue2(map);
 								}
 							}
 						}
 					}
-				} catch (thrown9) {
-					unwound9 = true;
-					unwinding(thrown9, () => {
-						if (live4) {
-							dropGlue8(set);
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live2) {
+							dropGlue7(set);
 						}
 					});
-					throw thrown9;
+					throw thrown4;
 				} finally {
-					if (!unwound9) {
-						if (live4) {
-							dropGlue8(set);
+					if (!unwound4) {
+						if (live2) {
+							dropGlue7(set);
 						}
 					}
 				}
 			}
-		} catch (thrown10) {
-			unwound10 = true;
-			unwinding(thrown10, () => {
-				if (live2) {
-					dropGlue7(tree);
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live) {
+					dropGlue6(tree);
 				}
 			});
-			throw thrown10;
+			throw thrown5;
 		} finally {
-			if (!unwound10) {
-				if (live2) {
-					dropGlue7(tree);
+			if (!unwound5) {
+				if (live) {
+					dropGlue6(tree);
 				}
 			}
 		}
@@ -868,6 +697,6 @@ export const impl4 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: LocationType
 export const impl5 = { cmp: (arg0: Noisy, arg1: Noisy): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl6 = { hash: <H>(arg0: Noisy, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl6 = { hash: <H>(arg0: Noisy, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };

@@ -1,0 +1,297 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U32, Str, RustString, Fmt, Dyn, print, Island, unwinding, fieldRef, derefPlace, Discriminant, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, FormatterType, RustStringType, LocationType } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/core/src/pin.rs", 1544, 27);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
+const panicSite0 = Location.at("tooling/fixtures/src/pin_maps.rs", 35, 5);
+const stdSite2 = Location.librarySite("library/core/src/pin.rs", 1650, 27);
+export type Pair = {
+	left: number;
+	right: RustStringType;
+};
+export function project<
+	T,
+	U,
+	Parameter2 extends {
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): U;
+	}["call"]
+>(pinned: T, field: Parameter2, drop0?: (value: T) => void, drop1?: (value: U) => void, drop2?: (value: Parameter2) => void): U {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const once: Parameter2 = field;
+			let v!: U;
+			{
+				let unwound = false;
+				try {
+					v = once(pinned, Location.stdAt(stdSite0), Location.stdAt(stdSite1));
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop2 !== void 0) {
+							drop2(once);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop2 !== void 0) {
+							drop2(once);
+						}
+					}
+				}
+			}
+			return v;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop2 !== void 0) {
+						drop2(field);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop2 !== void 0) {
+						drop2(field);
+					}
+				}
+			}
+		}
+	}
+}
+export function trackedLeft(pair: Pair, caller0: LocationType): number {
+	let v!: Arguments;
+	const args: [LocationType] = [caller0] satisfies [LocationType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
+	v = Fmt.compose(["item at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return pair.left;
+}
+export function main(): undefined {
+	let pair: Pair = {
+		left: 4,
+		right: RustString.from("pinned")
+	} satisfies Pair;
+	let v!: RustStringType;
+	v = ((pair2: Pair): RustStringType => {
+		return pair2.right;
+	})(pair);
+	const right: RustStringType = v;
+	let v2!: Arguments;
+	const args: [RustStringType] = [right] satisfies [RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["right ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Ref<number>;
+	v3 = (((handed: Pair | Ref<Pair>): Ref<number> => {
+		const pair3: Pair = derefPlace<Pair>((handed as unknown) as Pair);
+		return fieldRef(pair3, "left");
+	})(pair) as unknown) as Ref<number>;
+	let left: Ref<number> = v3;
+	left.v = U32.add(left.v, 3, panicSite0);
+	let v4!: Arguments;
+	const args3: [number] = [pair.left] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["left ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const text: string = project<Pair, string, {
+		"call"(arg0: Pair, caller0?: LocationType, traitCaller?: LocationType): string;
+	}["call"]>(pair, (pair4: Pair): string => {
+		return pair4.right.text;
+	});
+	let v5!: Arguments;
+	const args5: [string] = [text] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["text ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const shown: unknown = project<Pair, unknown, {
+		"call"(arg0: Pair, caller0?: LocationType, traitCaller?: LocationType): unknown;
+	}["call"]>(pair, (pair5: Pair): unknown => {
+		const vt = U32.Display;
+		return {
+			data: pair5.left,
+			layout: {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt,
+				Display: vt,
+				[Dyn.PLACED]: true
+			}
+		};
+	}, void 0, (value: unknown): void => {
+		Dyn.drop(value);
+	});
+	let v6!: Arguments;
+	const args7: [unknown] = [shown] satisfies [unknown];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.unspecialized(Dyn.Display as {
+		"fmt"(value: unknown, formatter: FormatterType): unknown;
+	}).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["shown ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: number;
+	v7 = ((pair6: Pair, caller0: LocationType, traitCaller: LocationType): number => {
+		let v8!: number;
+		let v9!: Arguments;
+		const args9: [LocationType] = [caller0] satisfies [LocationType];
+		const args10: Argument[] = [Fmt.arg(args9[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
+		v9 = Fmt.compose(["closure at ", "\n"], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v9);
+		v8 = pair6.left;
+		return v8;
+	})(pair, Location.stdAt(stdSite0), Location.stdAt(stdSite1));
+	const located: number = v7;
+	let v10!: Arguments;
+	const args11: [number] = [located] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.unspecialized(U32.Display).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["located ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Ref<RustStringType>;
+	v11 = (((handed2: Pair | Ref<Pair>, caller0: LocationType, traitCaller: LocationType): Ref<RustStringType> => {
+		const pair7: Pair = derefPlace<Pair>((handed2 as unknown) as Pair);
+		let v12!: Ref<RustStringType>;
+		let v13!: Arguments;
+		const args13: [LocationType] = [caller0] satisfies [LocationType];
+		const args14: Argument[] = [Fmt.arg(args13[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
+		v13 = Fmt.compose(["mutable closure at ", "\n"], args14, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v13);
+		v12 = fieldRef(pair7, "right");
+		return v12;
+	})(pair, Location.stdAt(stdSite2), Location.stdAt(stdSite1)) as unknown) as Ref<RustStringType>;
+	let written: Ref<RustStringType> = v11;
+	const string_: Ref<RustStringType> = written;
+	string_.v = RustString.pushStr(string_.v, " twice");
+	let v14!: Arguments;
+	const args15: [RustStringType] = [pair.right] satisfies [RustStringType];
+	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["written ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let v15!: number;
+	v15 = ((argument0: Pair): number => {
+		return trackedLeft(argument0, Location.stdAt(stdSite1));
+	})(pair);
+	const item: number = v15;
+	let v16!: Arguments;
+	const args17: [number] = [item] satisfies [number];
+	const args18: Argument[] = [Fmt.arg(args17[0], RustString.unspecialized(U32.Display).fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["item ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	return;
+}
+Island.registerValue("[crate]:7734", trackedLeft);

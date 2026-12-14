@@ -332,7 +332,7 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try crate.crossed_destructors.Noisy._islandCodec().encode(noisy, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1049()
+                rydshift_lib_testground_islands_island_1781()
             })
             let value: Swift.UInt = try RydshiftMirror.IslandCodecs.usize.decode(&reader)
             try reader.finish()
@@ -343,7 +343,7 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try crate.crossed_destructors.Noisy._islandCodec().encode(noisy, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1050()
+                rydshift_lib_testground_islands_island_1782()
             })
             let value: RydshiftMirror.RustString = try RydshiftMirror.IslandCodecs.string.decode(&reader)
             try reader.finish()
@@ -357,7 +357,7 @@ extension crate {
                 noisy = try crate.crossed_destructors.Noisy._islandCodec().decode(&changed)
             }
             let reader = try RydshiftMirror.Island.sendChanging(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1051()
+                rydshift_lib_testground_islands_island_1783()
             }, receive)
             try reader.finish()
         }
@@ -370,7 +370,7 @@ extension crate {
                 noisy = try crate.crossed_destructors.Noisy._islandCodec().decode(&changed)
             }
             let reader = try RydshiftMirror.Island.sendChanging(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1052()
+                rydshift_lib_testground_islands_island_1784()
             }, receive)
             try reader.finish()
         }
@@ -379,7 +379,7 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.text.encode(name, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1053()
+                rydshift_lib_testground_islands_island_1785()
             })
             let value: crate.crossed_destructors.Noisy = try crate.crossed_destructors.Noisy._islandCodec().decode(&reader)
             try reader.finish()
@@ -390,7 +390,7 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try crate.crossed_destructors.Noisy._islandCodec().encode(noisy, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1054()
+                rydshift_lib_testground_islands_island_1786()
             })
             let value: crate.crossed_destructors.Noisy = try crate.crossed_destructors.Noisy._islandCodec().decode(&reader)
             try reader.finish()
@@ -402,7 +402,7 @@ extension crate {
             try RydshiftMirror.IslandCodecs.text.encode(first, &writer)
             try RydshiftMirror.IslandCodecs.text.encode(second, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1055()
+                rydshift_lib_testground_islands_island_1787()
             })
             let value: crate.crossed_destructors.Pair = try crate.crossed_destructors.Pair._islandCodec().decode(&reader)
             try reader.finish()
@@ -413,7 +413,7 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try crate.crossed_destructors.Pair._islandCodec().encode(pair, &writer)
             let reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1056()
+                rydshift_lib_testground_islands_island_1788()
             })
             try reader.finish()
         }
@@ -422,7 +422,7 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.slice(crate.crossed_destructors.Noisy._islandCodec()).encode(all, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1057()
+                rydshift_lib_testground_islands_island_1789()
             })
             let value: Swift.UInt32 = try RydshiftMirror.IslandCodecs.u32.decode(&reader)
             try reader.finish()
@@ -433,7 +433,7 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.vec(crate.crossed_destructors.Noisy._islandCodec()).encode(all, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1058()
+                rydshift_lib_testground_islands_island_1790()
             })
             let value: RydshiftMirror.Vec<crate.crossed_destructors.Noisy> = try RydshiftMirror.IslandCodecs.vec(crate.crossed_destructors.Noisy._islandCodec()).decode(&reader)
             try reader.finish()
@@ -444,7 +444,7 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try crate.crossed_destructors.Held._islandCodec().encode(held, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1059()
+                rydshift_lib_testground_islands_island_1791()
             })
             let value: Swift.Bool = try RydshiftMirror.IslandCodecs.bool.decode(&reader)
             try reader.finish()
@@ -455,7 +455,7 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try crate.crossed_destructors.Held._islandCodec().encode(held, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1060()
+                rydshift_lib_testground_islands_island_1792()
             })
             let value: crate.crossed_destructors.Held = try crate.crossed_destructors.Held._islandCodec().decode(&reader)
             try reader.finish()
@@ -466,7 +466,7 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.option(RydshiftMirror.IslandCodecs.text).encode(name, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1061()
+                rydshift_lib_testground_islands_island_1793()
             })
             let value: Swift.Optional<crate.crossed_destructors.Noisy> = try RydshiftMirror.IslandCodecs.option(crate.crossed_destructors.Noisy._islandCodec()).decode(&reader)
             try reader.finish()

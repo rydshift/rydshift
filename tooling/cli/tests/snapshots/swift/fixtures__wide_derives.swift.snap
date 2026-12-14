@@ -395,6 +395,8 @@ extension crate {
             public typealias Value = crate.wide_derives.Event
 
             public static func fmt(_ this: crate.wide_derives.Event, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let _ = RydshiftMirror.RawPointers.storage(0)
+                let _ = RydshiftMirror.RawPointers.storage(0)
                 let value: crate.wide_derives.Event = this
                 block: do {
                     block_1: do {
@@ -816,7 +818,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 5729593318782477365, high: 8347687737900126485)
+                return RydshiftMirror.TypeId(low: 15475957615973573792, high: 1201454086794693309)
             }
         }
 
@@ -1154,7 +1156,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 11253437541047041358, high: 2116254707058167361)
+                return RydshiftMirror.TypeId(low: 10953022578191798580, high: 16914444787364764268)
             }
         }
 

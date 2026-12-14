@@ -29,7 +29,7 @@ function dropGlue2(value: [Loud, number]): void {
 function dropGlue3(value: [number | bigint, Loud]): void {
 	dropGlue0(value[1]);
 }
-type Loud = {
+export type Loud = {
 	0: string;
 };
 export function drop(self: Loud): undefined {
@@ -50,7 +50,7 @@ export function drop(self: Loud): undefined {
 	print(v);
 	return;
 }
-function spread(first: Loud, parameter: [Loud, Loud], last: Loud): undefined {
+export function spread(first: Loud, parameter: [Loud, Loud], last: Loud): undefined {
 	let moved = false;
 	moved = true;
 	let bound!: Loud;
@@ -180,7 +180,7 @@ function spread(first: Loud, parameter: [Loud, Loud], last: Loud): undefined {
 		}
 	}
 }
-function both(parameter: [Loud, Loud]): undefined {
+export function both(parameter: [Loud, Loud]): undefined {
 	let moved = false;
 	let moved2 = false;
 	moved = true;
@@ -290,7 +290,7 @@ function both(parameter: [Loud, Loud]): undefined {
 		}
 	}
 }
-function kept(parameter: [Loud, number]): Loud {
+export function kept(parameter: [Loud, number]): Loud {
 	let moved = false;
 	moved = true;
 	let value!: Loud;
@@ -339,110 +339,12 @@ function kept(parameter: [Loud, number]): Loud {
 	}
 }
 export function main(): undefined {
-	const held3: Loud = { 0: "first" } satisfies Loud;
-	let s3!: [Loud, Loud];
-	let s4!: Loud;
-	let live3 = true;
-	{
-		let unwound3 = false;
-		try {
-			const held: Loud = { 0: "bound" } satisfies Loud;
-			let s!: Loud;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: "rest" } satisfies Loud;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue0(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue0(held);
-						}
-					}
-				}
-			}
-			const held2: [Loud, Loud] = [held, s] satisfies [Loud, Loud];
-			let s2!: Loud;
-			let live2 = true;
-			{
-				let unwound2 = false;
-				try {
-					s2 = { 0: "last" } satisfies Loud;
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							dropGlue1(held2);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live2) {
-							dropGlue1(held2);
-						}
-					}
-				}
-			}
-			s3 = held2;
-			s4 = s2;
-			live3 = false;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
-				if (live3) {
-					dropGlue0(held3);
-				}
-			});
-			throw thrown3;
-		} finally {
-			if (!unwound3) {
-				if (live3) {
-					dropGlue0(held3);
-				}
-			}
-		}
-	}
-	spread(held3, s3, s4);
-	const held4: Loud = { 0: "left" } satisfies Loud;
-	let s5!: Loud;
-	let live4 = true;
-	{
-		let unwound4 = false;
-		try {
-			s5 = { 0: "right" } satisfies Loud;
-			live4 = false;
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
-				if (live4) {
-					dropGlue0(held4);
-				}
-			});
-			throw thrown4;
-		} finally {
-			if (!unwound4) {
-				if (live4) {
-					dropGlue0(held4);
-				}
-			}
-		}
-	}
-	both([held4, s5] satisfies [Loud, Loud]);
+	spread({ 0: "first" } satisfies Loud, [{ 0: "bound" } satisfies Loud, { 0: "rest" } satisfies Loud] satisfies [Loud, Loud], { 0: "last" } satisfies Loud);
+	both([{ 0: "left" } satisfies Loud, { 0: "right" } satisfies Loud] satisfies [Loud, Loud]);
 	const value: Loud = kept([{ 0: "kept" } satisfies Loud, 7] satisfies [Loud, number]);
-	let live5 = true;
+	let live = true;
 	{
-		let unwound18 = false;
+		let unwound9 = false;
 		try {
 			let v!: Arguments;
 			const args: [string] = [value[0]] satisfies [string];
@@ -459,98 +361,26 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v);
-			live5 = false;
+			live = false;
 			dropGlue0(value);
-			const held5: Loud = { 0: "l1" } satisfies Loud;
-			let s6!: Loud;
-			let live6 = true;
-			{
-				let unwound5 = false;
-				try {
-					s6 = { 0: "r1" } satisfies Loud;
-					live6 = false;
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
-						if (live6) {
-							dropGlue0(held5);
-						}
-					});
-					throw thrown5;
-				} finally {
-					if (!unwound5) {
-						if (live6) {
-							dropGlue0(held5);
-						}
-					}
-				}
-			}
-			const held7: [Loud, Loud] = [held5, s6] satisfies [Loud, Loud];
-			let s8!: [Loud, Loud];
-			let live8 = true;
-			{
-				let unwound7 = false;
-				try {
-					const held6: Loud = { 0: "l2" } satisfies Loud;
-					let s7!: Loud;
-					let live7 = true;
-					{
-						let unwound6 = false;
-						try {
-							s7 = { 0: "r2" } satisfies Loud;
-							live7 = false;
-						} catch (thrown6) {
-							unwound6 = true;
-							unwinding(thrown6, () => {
-								if (live7) {
-									dropGlue0(held6);
-								}
-							});
-							throw thrown6;
-						} finally {
-							if (!unwound6) {
-								if (live7) {
-									dropGlue0(held6);
-								}
-							}
-						}
-					}
-					s8 = [held6, s7] satisfies [Loud, Loud];
-					live8 = false;
-				} catch (thrown7) {
-					unwound7 = true;
-					unwinding(thrown7, () => {
-						if (live8) {
-							dropGlue1(held7);
-						}
-					});
-					throw thrown7;
-				} finally {
-					if (!unwound7) {
-						if (live8) {
-							dropGlue1(held7);
-						}
-					}
-				}
-			}
-			const items: [Loud, Loud][] = [held7, s8] satisfies [Loud, Loud][];
+			const items: [Loud, Loud][] = [[{ 0: "l1" } satisfies Loud, { 0: "r1" } satisfies Loud] satisfies [Loud, Loud], [{ 0: "l2" } satisfies Loud, { 0: "r2" } satisfies Loud] satisfies [Loud, Loud]] satisfies [Loud, Loud][];
 			let taken = 0;
 			{
-				let unwound10 = false;
+				let unwound3 = false;
 				try {
 					loop: for (const item of items) {
 						taken = taken + 1;
 						const item2: [Loud, Loud] = item;
 						let moved = false;
 						{
-							let unwound9 = false;
+							let unwound2 = false;
 							try {
 								moved = true;
 								let left!: Loud;
 								const patternValue = item2;
 								true && (left = patternValue[0], true) && true;
 								{
-									let unwound8 = false;
+									let unwound = false;
 									try {
 										let v2!: Arguments;
 										const args3: [string] = [left[0]] satisfies [string];
@@ -567,21 +397,21 @@ export function main(): undefined {
 											debugHex: null
 										}]);
 										print(v2);
-									} catch (thrown8) {
-										unwound8 = true;
-										unwinding(thrown8, () => {
+									} catch (thrown) {
+										unwound = true;
+										unwinding(thrown, () => {
 											dropGlue0(left);
 										});
-										throw thrown8;
+										throw thrown;
 									} finally {
-										if (!unwound8) {
+										if (!unwound) {
 											dropGlue0(left);
 										}
 									}
 								}
-							} catch (thrown9) {
-								unwound9 = true;
-								unwinding(thrown9, () => {
+							} catch (thrown2) {
+								unwound2 = true;
+								unwinding(thrown2, () => {
 									{
 										if (!moved) {
 											dropGlue0(item2[0]);
@@ -589,9 +419,9 @@ export function main(): undefined {
 										dropGlue0(item2[1]);
 									}
 								});
-								throw thrown9;
+								throw thrown2;
 							} finally {
-								if (!unwound9) {
+								if (!unwound2) {
 									{
 										if (!moved) {
 											dropGlue0(item2[0]);
@@ -602,48 +432,23 @@ export function main(): undefined {
 							}
 						}
 					}
-				} catch (thrown10) {
-					unwound10 = true;
-					unwinding(thrown10, () => {
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
 						Vec.dropEach(items.slice(taken), (rest) => {
 							dropGlue1(rest);
 						});
 					});
-					throw thrown10;
+					throw thrown3;
 				} finally {
-					if (!unwound10) {
+					if (!unwound3) {
 						Vec.dropEach(items.slice(taken), (rest) => {
 							dropGlue1(rest);
 						});
 					}
 				}
 			}
-			const s10: unknown = Vec.new() satisfies unknown;
-			const held8: Loud = { 0: "a" } satisfies Loud;
-			let s9!: Loud;
-			let live9 = true;
-			{
-				let unwound11 = false;
-				try {
-					s9 = { 0: "b" } satisfies Loud;
-					live9 = false;
-				} catch (thrown11) {
-					unwound11 = true;
-					unwinding(thrown11, () => {
-						if (live9) {
-							dropGlue0(held8);
-						}
-					});
-					throw thrown11;
-				} finally {
-					if (!unwound11) {
-						if (live9) {
-							dropGlue0(held8);
-						}
-					}
-				}
-			}
-			const iterator: MapIter<[number, Loud], [number | bigint, Loud]> = IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<Loud>(Vec.made([held8, s9] satisfies Loud[], {
+			const iterator: MapIter<[number, Loud], [number | bigint, Loud]> = IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<Loud>(Vec.made([{ 0: "a" } satisfies Loud, { 0: "b" } satisfies Loud] satisfies Loud[], {
 				size: 16,
 				align: 8,
 				niche: {
@@ -664,13 +469,13 @@ export function main(): undefined {
 				}, IntegerCrossing.same);
 			});
 			{
-				let unwound14 = false;
+				let unwound6 = false;
 				try {
 					loop2: for (const item3 of iterator) {
 						const item4: [number | bigint, Loud] = item3;
 						let moved2 = false;
 						{
-							let unwound13 = false;
+							let unwound5 = false;
 							try {
 								moved2 = true;
 								let index!: number | bigint;
@@ -678,7 +483,7 @@ export function main(): undefined {
 								const patternValue2 = item4;
 								true && (index = patternValue2[0], true) && (item5 = patternValue2[1], true);
 								{
-									let unwound12 = false;
+									let unwound4 = false;
 									try {
 										if (index === 1) {
 											break loop2;
@@ -712,28 +517,28 @@ export function main(): undefined {
 											debugHex: null
 										}]);
 										print(v3);
-									} catch (thrown12) {
-										unwound12 = true;
-										unwinding(thrown12, () => {
+									} catch (thrown4) {
+										unwound4 = true;
+										unwinding(thrown4, () => {
 											dropGlue0(item5);
 										});
-										throw thrown12;
+										throw thrown4;
 									} finally {
-										if (!unwound12) {
+										if (!unwound4) {
 											dropGlue0(item5);
 										}
 									}
 								}
-							} catch (thrown13) {
-								unwound13 = true;
-								unwinding(thrown13, () => {
+							} catch (thrown5) {
+								unwound5 = true;
+								unwinding(thrown5, () => {
 									if (!moved2) {
 										dropGlue0(item4[1]);
 									}
 								});
-								throw thrown13;
+								throw thrown5;
 							} finally {
-								if (!unwound13) {
+								if (!unwound5) {
 									if (!moved2) {
 										dropGlue0(item4[1]);
 									}
@@ -741,14 +546,14 @@ export function main(): undefined {
 							}
 						}
 					}
-				} catch (thrown14) {
-					unwound14 = true;
-					unwinding(thrown14, () => {
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
 						Iter.drop(iterator);
 					});
-					throw thrown14;
+					throw thrown6;
 				} finally {
-					if (!unwound14) {
+					if (!unwound6) {
 						Iter.drop(iterator);
 					}
 				}
@@ -762,10 +567,10 @@ export function main(): undefined {
 				const patternValue3 = parameter;
 				true && (taken2 = patternValue3[0], true) && true;
 				{
-					let unwound16 = false;
+					let unwound8 = false;
 					try {
 						{
-							let unwound15 = false;
+							let unwound7 = false;
 							try {
 								let v4!: Arguments;
 								const args7: [string] = [taken2[0]] satisfies [string];
@@ -783,21 +588,21 @@ export function main(): undefined {
 								}]);
 								print(v4);
 								return;
-							} catch (thrown15) {
-								unwound15 = true;
-								unwinding(thrown15, () => {
+							} catch (thrown7) {
+								unwound7 = true;
+								unwinding(thrown7, () => {
 									dropGlue0(taken2);
 								});
-								throw thrown15;
+								throw thrown7;
 							} finally {
-								if (!unwound15) {
+								if (!unwound7) {
 									dropGlue0(taken2);
 								}
 							}
 						}
-					} catch (thrown16) {
-						unwound16 = true;
-						unwinding(thrown16, () => {
+					} catch (thrown8) {
+						unwound8 = true;
+						unwinding(thrown8, () => {
 							{
 								if (!moved3) {
 									dropGlue0(parameter[0]);
@@ -805,9 +610,9 @@ export function main(): undefined {
 								dropGlue0(parameter[1]);
 							}
 						});
-						throw thrown16;
+						throw thrown8;
 					} finally {
-						if (!unwound16) {
+						if (!unwound8) {
 							{
 								if (!moved3) {
 									dropGlue0(parameter[0]);
@@ -818,44 +623,20 @@ export function main(): undefined {
 					}
 				}
 			};
-			const held9: Loud = { 0: "p" } satisfies Loud;
-			let s11!: Loud;
-			let live10 = true;
-			{
-				let unwound17 = false;
-				try {
-					s11 = { 0: "q" } satisfies Loud;
-					live10 = false;
-				} catch (thrown17) {
-					unwound17 = true;
-					unwinding(thrown17, () => {
-						if (live10) {
-							dropGlue0(held9);
-						}
-					});
-					throw thrown17;
-				} finally {
-					if (!unwound17) {
-						if (live10) {
-							dropGlue0(held9);
-						}
-					}
-				}
-			}
-			closure([held9, s11] satisfies [Loud, Loud]);
+			closure([{ 0: "p" } satisfies Loud, { 0: "q" } satisfies Loud] satisfies [Loud, Loud]);
 			print(Fmt.compose(["end\n"], [], []));
 			return;
-		} catch (thrown18) {
-			unwound18 = true;
-			unwinding(thrown18, () => {
-				if (live5) {
+		} catch (thrown9) {
+			unwound9 = true;
+			unwinding(thrown9, () => {
+				if (live) {
 					dropGlue0(value);
 				}
 			});
-			throw thrown18;
+			throw thrown9;
 		} finally {
-			if (!unwound18) {
-				if (live5) {
+			if (!unwound9) {
+				if (live) {
 					dropGlue0(value);
 				}
 			}

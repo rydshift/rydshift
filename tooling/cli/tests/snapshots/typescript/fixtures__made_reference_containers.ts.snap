@@ -1,0 +1,777 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, IntegerCrossing, Str, RustString, Fmt, Dyn, Closure, print, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, ref, fieldRef, deref, derefPlace, asRef, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, ErasedIteratorRecord, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, SortLayout, ArrayIter, RevIter, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 51, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 56, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 99, 9);
+const panicSite3 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 101, 20);
+const panicSite4 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 105, 9);
+const panicSite5 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 108, 9);
+const panicSite6 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 111, 9);
+const panicSite7 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 117, 9);
+const panicSite8 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 120, 9);
+const panicSite9 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 122, 19);
+const panicSite10 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 122, 5);
+const panicSite11 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 123, 28);
+const panicSite12 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 124, 42);
+const panicSite13 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 127, 13);
+const panicSite14 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 131, 9);
+const panicSite15 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 134, 9);
+const panicSite16 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 145, 5);
+const panicSite17 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 147, 9);
+const panicSite18 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 149, 20);
+const panicSite19 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 156, 9);
+const panicSite20 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 159, 9);
+const panicSite21 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 162, 9);
+const panicSite22 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 165, 9);
+const panicSite23 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 171, 9);
+const panicSite24 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 174, 9);
+const panicSite25 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 176, 21);
+const panicSite26 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 176, 5);
+const panicSite27 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 177, 28);
+const panicSite28 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 178, 42);
+const panicSite29 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 180, 9);
+const panicSite30 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 184, 5);
+const panicSite31 = Location.at("tooling/fixtures/src/made_reference_containers.rs", 186, 9);
+export type Counter = {
+	count: number;
+};
+export function fmt(self: Counter, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Counter", ["count"], [self.count], [I32.Debug]);
+}
+export function clone(self: Counter): Counter {
+	return { count: I32.Clone.clone(self.count) } satisfies Counter;
+}
+export function eq(self: Counter, other: Counter): boolean {
+	return self.count === other.count;
+}
+export function items<Value>(list: Value[], drop0?: (value: Value) => void): ArrayIter<Value | Ref<Value>> {
+	return Vec.iterMut(list);
+}
+export function opaque<Value>(list: Value[], drop0?: (value: Value) => void): RevIter<Value | Ref<Value>> {
+	return Iter.rev<Value | Ref<Value>>(Vec.iterMut(list));
+}
+export function boxed<Value>(list: Value[], layout0: SortLayout, drop0?: (value: Value) => void): DynType<ErasedIteratorRecord<Value | Ref<Value>, number | bigint> & {
+	readonly Iterator: ErasedIteratorRecord<Value | Ref<Value>, number | bigint>;
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}> {
+	let v!: DynType<ErasedIteratorRecord<Value | Ref<Value>, number | bigint> & {
+		readonly Iterator: ErasedIteratorRecord<Value | Ref<Value>, number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	const vt = {
+		next: (iterator: ArrayIter<Value | Ref<Value>>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<Value | Ref<Value>>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	};
+	v = {
+		data: Vec.iterMut(list),
+		layout: Layouts.laid({
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			}
+		}, false, true, true, [
+			"core::slice::iter::IterMut<'_, ",
+			layout0,
+			">"
+		]),
+		vtable: {
+			...vt,
+			Iterator: vt
+		}
+	};
+	return v;
+}
+export function gathered<Value>(list: Value[], layout0: SortLayout | undefined, drop0?: (value: Value) => void): (Value | Ref<Value>)[] {
+	return Iter.collectVec(Vec.iterMut(list), void 0, Layouts.laid({
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		}
+	}, false, true, true, ["&mut ", layout0]));
+}
+export function tried<Value>(list: Value[], drop0?: (value: Value) => void): ResultType<Value | Ref<Value>, RustStringType> {
+	return Option.okOrElse(Vec.firstMut(list), (): RustStringType => {
+		return RustString.toString("none", Str.Display);
+	});
+}
+export function failed<Value>(list: Value[], drop0?: (value: Value) => void): ResultType<number, Value | Ref<Value>> {
+	let patternValue: OptionType<Value | Ref<Value>> = Vec.firstMut(list);
+	let matched: boolean = false;
+	let first!: Value | Ref<Value>;
+	if (!matched && true && patternValue !== null && (first = unwrapSome<Value | Ref<Value>>(patternValue), true)) {
+		matched = true;
+		return err(first);
+	}
+	if (!matched && true && patternValue === null) {
+		matched = true;
+		return ok(1);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function paired<Value>(list: Value[], drop0?: (value: Value) => void): OptionType<[Value | Ref<Value>, number | bigint]> {
+	return Option.map(Vec.firstMut(list), (first: Value | Ref<Value>): [Value | Ref<Value>, number | bigint] => {
+		return [first, 3] satisfies [Value | Ref<Value>, number | bigint];
+	});
+}
+export function held<Value>(value: Value | Ref<Value>, drop0?: (value: Value) => void): Value | Ref<Value> {
+	return value;
+}
+export function array<Value>(value: Ref<[Value, Value]>, drop0?: (value: Value) => void): (Value | Ref<Value>)[] {
+	let first!: Value | Ref<Value>;
+	let second!: Value | Ref<Value>;
+	true && (first = fieldRef(value.v, 0), true) && (second = fieldRef(value.v, 1), true);
+	return [first, second] satisfies (Value | Ref<Value>)[];
+}
+export function each<
+	Value,
+	Parameter1 extends {
+		"call"(arg0: Value | Ref<Value>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]
+>(list: Value[] | SliceMut<Value>, change: Parameter1, drop0?: (value: Value) => void, drop1?: (value: Parameter1) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			loop: for (const item of Vec.iterMut(list)) {
+				const value: Value | Ref<Value> = item;
+				deref(ref(() => {
+					return change;
+				}, (value2: Parameter1) => {
+					change = value2;
+				}))(value, panicSite0, Location.stdAt(stdSite0));
+			}
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop1 !== void 0) {
+					drop1(change);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop1 !== void 0) {
+					drop1(change);
+				}
+			}
+		}
+	}
+}
+export function eachPair<
+	Value,
+	Parameter1 extends {
+		"call"(arg0: [number | bigint, Value | Ref<Value>], caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]
+>(list: Value[] | SliceMut<Value>, change: Parameter1, drop0?: (value: Value) => void, drop1?: (value: Parameter1) => void): undefined {
+	{
+		let unwound = false;
+		try {
+			loop: for (const item of IntegerCrossing.iterator(Iter.enumerate<Value | Ref<Value>>(Vec.iterMut(list)), (crossed) => {
+				return IntegerCrossing.pair(crossed, (crossed2) => {
+					return IntegerCrossing.wideHybrid(crossed2);
+				}, IntegerCrossing.same);
+			})) {
+				const pair: [number | bigint, Value | Ref<Value>] = item;
+				deref(ref(() => {
+					return change;
+				}, (value: Parameter1) => {
+					change = value;
+				}))(pair, panicSite1, Location.stdAt(stdSite0));
+			}
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop1 !== void 0) {
+					drop1(change);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop1 !== void 0) {
+					drop1(change);
+				}
+			}
+		}
+	}
+}
+export function eachOption<Value>(list: Value[] | SliceMut<Value>, change: Ref<{
+	"call"(arg0: OptionType<Value | Ref<Value>>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+}["call"]>, drop0?: (value: Value) => void): undefined {
+	change.v(Vec.firstMut(list), Location.stdAt(stdSite0), Location.stdAt(stdSite0));
+	change.v(null, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
+	return;
+}
+export type Walk<Value> = {
+	rest: ArrayIter<Value | Ref<Value>>;
+};
+export function next<Value>(self: Walk<Value>, drop0?: (value: Value) => void): OptionType<Value | Ref<Value>> {
+	return Iter.next(self.rest);
+}
+export function walk<Value>(list: Value[], drop0?: (value: Value) => void): Walk<Value> {
+	return { rest: Vec.iterMut(list) } satisfies Walk<Value>;
+}
+export interface LendTypes {
+	readonly A0: unknown;
+}
+export type LendRecord<
+	Self,
+	Associated0
+> = {
+	"lend"(arg0: Self | Ref<Self>): Associated0 | Ref<Associated0>;
+	"lendOption"(arg0: Self | Ref<Self>): OptionType<Associated0 | Ref<Associated0>>;
+	readonly Held_drop?: ((value: Associated0) => void) | undefined;
+};
+export type LendObjectRecord<
+	Self,
+	Associated0
+> = {
+	"lend"(arg0: Self | Ref<Self>): Associated0 | Ref<Associated0>;
+	"lendOption"(arg0: Self | Ref<Self>): OptionType<Associated0 | Ref<Associated0>>;
+	readonly Held_drop?: ((value: Associated0) => void) | undefined;
+};
+export type Keeper<Value> = {
+	kept: Value;
+};
+export function lend<Value>(self: Keeper<Value>, drop0?: (value: Value) => void): Value | Ref<Value> {
+	let v!: Value | Ref<Value>;
+	v = fieldRef(self, "kept");
+	return v;
+}
+export function lendOption<Value>(self: Keeper<Value>, drop0?: (value: Value) => void): OptionType<Value | Ref<Value>> {
+	return some(fieldRef(self, "kept"));
+}
+export function main(): undefined {
+	let list: Counter[] = Vec.made([{ count: 1 } satisfies Counter, { count: 2 } satisfies Counter] satisfies Counter[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::made_reference_containers::Counter",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	loop: for (const item of Closure.mapRemaining((items<Counter>(list) as unknown) as ArrayIter<Counter>, (element: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element as unknown) as Counter);
+	})) {
+		const item2: Counter = item;
+		item2.count = I32.add(item2.count, 10, panicSite2);
+		const value: Counter = { count: I32.mul(item2.count, 2, panicSite3) } satisfies Counter;
+		item2.count = value.count;
+	}
+	loop2: for (const item3 of (Closure.itemsOf((opaque<Counter>(list) as unknown) as RevIter<Counter>, (element2: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element2 as unknown) as Counter);
+	}) as unknown) as RevIter<Counter>) {
+		const item4: Counter = item3;
+		item4.count = I32.add(item4.count, 1, panicSite4);
+	}
+	const iterator: DynType<ErasedIteratorRecord<Counter, number | bigint> & {
+		readonly Iterator: ErasedIteratorRecord<Counter, number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = (boxed<Counter>(list, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::made_reference_containers::Counter",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) as unknown) as DynType<ErasedIteratorRecord<Counter, number | bigint> & {
+		readonly Iterator: ErasedIteratorRecord<Counter, number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	const dyn: DynType<ErasedIteratorRecord<Counter, number | bigint> & {
+		readonly Iterator: ErasedIteratorRecord<Counter, number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(iterator);
+	{
+		let unwound = false;
+		try {
+			loop3: for (const item5 of Iter.fromRecordHybrid(Dyn.place(dyn), Iter.turnedRecord(Iter.objectMembers(dyn.vtable.Iterator), (element3: Counter | Ref<Counter>) => {
+				return derefPlace<Counter>((element3 as unknown) as Counter);
+			}))) {
+				const item6: Counter = item5;
+				item6.count = I32.add(item6.count, 1, panicSite5);
+			}
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				Dyn.drop(iterator);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				Dyn.drop(iterator);
+			}
+		}
+	}
+	const items2: Counter[] = Closure.callablesOf((gathered<Counter>(list, {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::made_reference_containers::Counter",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) as unknown) as Counter[], (element4: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element4 as unknown) as Counter);
+	});
+	const len = items2.length;
+	loop4: for (let i = 0; i < len; i = i + 1) {
+		const item7: Counter = items2[i] as Counter;
+		item7.count = I32.add(item7.count, 1, panicSite6);
+	}
+	let first!: Counter;
+	let patternValue: ResultType<Counter, RustStringType> = Result.map((tried<Counter>(list) as unknown) as ResultType<Counter, RustStringType>, (element5: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element5 as unknown) as Counter);
+	});
+	if (true && patternValue.ok && (first = patternValue.value, true)) {
+		first.count = 5;
+	}
+	let first2!: Counter;
+	let patternValue2: ResultType<number, Counter> = Result.mapErr((failed<Counter>(list) as unknown) as ResultType<number, Counter>, (element6: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element6 as unknown) as Counter);
+	});
+	if (true && !patternValue2.ok && (first2 = patternValue2.error, true)) {
+		first2.count = I32.add(first2.count, 5, panicSite7);
+	}
+	let first3!: Counter;
+	let by!: number | bigint;
+	let patternValue3: OptionType<[Counter, number | bigint]> = Option.map((paired<Counter>(list) as unknown) as OptionType<[Counter, number | bigint]>, (element7: [Counter | Ref<Counter>, number | bigint]) => {
+		return IntegerCrossing.pair((element7 as unknown) as [Counter, number | bigint], (element8: Counter | Ref<Counter>) => {
+			return derefPlace<Counter>((element8 as unknown) as Counter);
+		}, IntegerCrossing.same);
+	});
+	if (true && patternValue3 !== null && true && (first3 = patternValue3[0], true) && (by = patternValue3[1], true)) {
+		const value2: number = I32.cast(by, "usize");
+		first3.count = I32.add(first3.count, value2, panicSite8);
+	}
+	const place: Counter = derefPlace<Counter>((held<Counter>(Vec.index(list, 1, panicSite9)) as unknown) as Counter);
+	place.count = I32.add(place.count, 7, panicSite10);
+	each<Counter, {
+		"call"(arg0: Counter | Ref<Counter>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]>(list, (handed: Counter | Ref<Counter>): undefined => {
+		const item8: Counter = derefPlace<Counter>((handed as unknown) as Counter);
+		item8.count = I32.mul(item8.count, 2, panicSite11);
+		return;
+	});
+	eachPair<Counter, {
+		"call"(arg0: [number | bigint, Counter | Ref<Counter>], caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]>(list, (handed2: [number | bigint, Counter | Ref<Counter>]): undefined => {
+		const parameter: [number | bigint, Counter] = IntegerCrossing.pair((handed2 as unknown) as [number | bigint, Counter], IntegerCrossing.same, (element9: Counter | Ref<Counter>) => {
+			return derefPlace<Counter>((element9 as unknown) as Counter);
+		});
+		let index!: number | bigint;
+		let item9!: Counter;
+		const patternValue4 = parameter;
+		true && (index = patternValue4[0], true) && (item9 = patternValue4[1], true);
+		const value3: number = I32.cast(index, "usize");
+		item9.count = I32.add(item9.count, value3, panicSite12);
+		return;
+	});
+	const s: Counter[] | SliceMut<Counter> = list;
+	let borrow: {
+		"call"(arg0: OptionType<Counter | Ref<Counter>>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"] = (handed3: OptionType<Counter | Ref<Counter>>): undefined => {
+		const item10: OptionType<Counter> = Option.map((handed3 as unknown) as OptionType<Counter>, (element10: Counter | Ref<Counter>) => {
+			return derefPlace<Counter>((element10 as unknown) as Counter);
+		});
+		let item11!: Counter;
+		if (true && item10 !== null && (item11 = item10, true)) {
+			item11.count = I32.add(item11.count, 100, panicSite13);
+			return;
+		}
+	};
+	eachOption<Counter>(s, ref(() => {
+		return borrow;
+	}, (value4: {
+		"call"(arg0: OptionType<Counter | Ref<Counter>>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]) => {
+		borrow = value4;
+	}));
+	const given: Walk<Counter> = walk<Counter>(list);
+	given.rest = (Closure.mapRemaining(given.rest, (element11: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element11 as unknown) as Counter);
+	}) as unknown) as ArrayIter<Counter>;
+	const given2: Walk<Counter> = given as Walk<Counter>;
+	given2.rest = (Closure.mapRemaining(given2.rest, (element12: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element12 as unknown) as Counter);
+	}) as unknown) as ArrayIter<Counter>;
+	const record = impl4<Counter>();
+	const iterator2: Walk<Counter> = given2 as Walk<Counter>;
+	loop5: for (const item12 of Iter.fromRecordHybrid(iterator2, (Iter.turnedRecord({ next: (iterator: Walk<Counter>) => {
+		return Iter.own(record.next)(iterator);
+	} }, (element13: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element13 as unknown) as Counter);
+	}) as unknown) as ErasedIteratorRecord<Counter, number | bigint>)) {
+		const item13: Counter = item12;
+		item13.count = I32.add(item13.count, 1e3, panicSite14);
+	}
+	let item14!: Counter;
+	const given3: Walk<Counter> = walk<Counter>(list);
+	given3.rest = (Closure.mapRemaining(given3.rest, (element14: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element14 as unknown) as Counter);
+	}) as unknown) as ArrayIter<Counter>;
+	const lent2: Walk<Counter> = given3 as Walk<Counter>;
+	let given5!: OptionType<Counter>;
+	{
+		let unwound2 = false;
+		try {
+			given5 = (next<Counter>(lent2) as unknown) as OptionType<Counter>;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				{
+					const given4: Walk<Counter> = lent2;
+					given4.rest = (Closure.mapRemaining(given4.rest, (element15: Counter | Ref<Counter>) => {
+						return derefPlace<Counter>((element15 as unknown) as Counter);
+					}) as unknown) as ArrayIter<Counter>;
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				{
+					const given4: Walk<Counter> = lent2;
+					given4.rest = (Closure.mapRemaining(given4.rest, (element15: Counter | Ref<Counter>) => {
+						return derefPlace<Counter>((element15 as unknown) as Counter);
+					}) as unknown) as ArrayIter<Counter>;
+				}
+			}
+		}
+	}
+	let patternValue5: OptionType<Counter> = Option.map((given5 as unknown) as OptionType<Counter>, (element16: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element16 as unknown) as Counter);
+	});
+	if (true && patternValue5 !== null && (item14 = patternValue5, true)) {
+		item14.count = I32.add(item14.count, 1, panicSite15);
+	}
+	let v!: Arguments;
+	const args: [Counter[]] = [list] satisfies [Counter[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let pair: [Counter, Counter] = [{ count: 0 } satisfies Counter, { count: 0 } satisfies Counter] satisfies [Counter, Counter];
+	let first4!: Counter;
+	let second!: Counter;
+	const patternValue6 = Closure.callablesOf((array<Counter>(ref(() => {
+		return pair;
+	}, (value5: [Counter, Counter]) => {
+		pair = value5;
+	})) as unknown) as Counter[], (element17: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element17 as unknown) as Counter);
+	});
+	true && patternValue6.length === 2 && (first4 = Vec.index(patternValue6, 0), true) && (second = Vec.index(patternValue6, 1), true);
+	first4.count = 1;
+	second.count = 2;
+	let v2!: Arguments;
+	const args3: [[Counter, Counter]] = [pair] satisfies [[Counter, Counter]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[Counter, Counter]>([impl0, impl0]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let keeper: Keeper<Counter> = { kept: { count: 3 } satisfies Counter } satisfies Keeper<Counter>;
+	const place2: Counter = derefPlace<Counter>((lend<Counter>(keeper) as unknown) as Counter);
+	place2.count = I32.add(place2.count, 1, panicSite16);
+	let kept!: Counter;
+	let patternValue7: OptionType<Counter> = Option.map((lendOption<Counter>(keeper) as unknown) as OptionType<Counter>, (element18: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element18 as unknown) as Counter);
+	});
+	if (true && patternValue7 !== null && (kept = patternValue7, true)) {
+		kept.count = I32.mul(kept.count, 10, panicSite17);
+		const value6: Counter = { count: I32.add(kept.count, 1, panicSite18) } satisfies Counter;
+		kept.count = value6.count;
+	}
+	let v3!: Arguments;
+	const args5: [Counter] = [keeper.kept] satisfies [Counter];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl0.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let list2: number[] = Vec.made([1, 2] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "i32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	loop6: for (const item15 of (items<number>(list2) as unknown) as ArrayIter<Ref<number>>) {
+		const item16: Ref<number> = item15;
+		item16.v = I32.add(item16.v, 10, panicSite19);
+	}
+	loop7: for (const item17 of (opaque<number>(list2) as unknown) as RevIter<Ref<number>>) {
+		const item18: Ref<number> = item17;
+		item18.v = I32.add(item18.v, 1, panicSite20);
+	}
+	const iterator3: DynType<ErasedIteratorRecord<Ref<number>, number | bigint> & {
+		readonly Iterator: ErasedIteratorRecord<Ref<number>, number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = (boxed<number>(list2, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "i32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) as unknown) as DynType<ErasedIteratorRecord<Ref<number>, number | bigint> & {
+		readonly Iterator: ErasedIteratorRecord<Ref<number>, number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	const dyn2: DynType<ErasedIteratorRecord<Ref<number>, number | bigint> & {
+		readonly Iterator: ErasedIteratorRecord<Ref<number>, number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(iterator3);
+	{
+		let unwound3 = false;
+		try {
+			loop8: for (const item19 of Iter.fromRecordHybrid(Dyn.place(dyn2), Iter.objectMembers(dyn2.vtable.Iterator))) {
+				const item20: Ref<number> = item19;
+				item20.v = I32.add(item20.v, 1, panicSite21);
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				Dyn.drop(iterator3);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				Dyn.drop(iterator3);
+			}
+		}
+	}
+	const items3: Ref<number>[] = (gathered<number>(list2, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "i32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) as unknown) as Ref<number>[];
+	const len2 = items3.length;
+	loop9: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const item21: Ref<number> = items3[i2] as Ref<number>;
+		item21.v = I32.add(item21.v, 1, panicSite22);
+	}
+	let first5!: Ref<number>;
+	let patternValue8: ResultType<Ref<number>, RustStringType> = (tried<number>(list2) as unknown) as ResultType<Ref<number>, RustStringType>;
+	if (true && patternValue8.ok && (first5 = patternValue8.value, true)) {
+		first5.v = 5;
+	}
+	let first6!: Ref<number>;
+	let patternValue9: ResultType<number, Ref<number>> = (failed<number>(list2) as unknown) as ResultType<number, Ref<number>>;
+	if (true && !patternValue9.ok && (first6 = patternValue9.error, true)) {
+		first6.v = I32.add(first6.v, 5, panicSite23);
+	}
+	let first7!: Ref<number>;
+	let by2!: number | bigint;
+	let patternValue10: OptionType<[Ref<number>, number | bigint]> = (paired<number>(list2) as unknown) as OptionType<[Ref<number>, number | bigint]>;
+	if (true && patternValue10 !== null && true && (first7 = patternValue10[0], true) && (by2 = patternValue10[1], true)) {
+		const value7: number = I32.cast(by2, "usize");
+		first7.v = I32.add(first7.v, value7, panicSite24);
+	}
+	const place3: Ref<number> = (held<number>(Vec.indexMut(list2, 1, panicSite25)) as unknown) as Ref<number>;
+	place3.v = I32.add(place3.v, 7, panicSite26);
+	each<number, {
+		"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]>(list2, (item22: Ref<number>): undefined => {
+		item22.v = I32.mul(item22.v, 2, panicSite27);
+		return;
+	});
+	eachPair<number, {
+		"call"(arg0: [number | bigint, Ref<number>], caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]>(list2, (parameter2: [number | bigint, Ref<number>]): undefined => {
+		let index2!: number | bigint;
+		let item23!: Ref<number>;
+		const patternValue11 = parameter2;
+		true && (index2 = patternValue11[0], true) && (item23 = patternValue11[1], true);
+		const value8: number = I32.cast(index2, "usize");
+		item23.v = I32.add(item23.v, value8, panicSite28);
+		return;
+	});
+	const record2 = impl4<number>();
+	const iterator4: Walk<number> = walk<number>(list2);
+	loop10: for (const item24 of Iter.fromRecordHybrid(iterator4, ({ next: (iterator: Walk<number>) => {
+		return Iter.own(record2.next)(iterator);
+	} } as unknown) as ErasedIteratorRecord<Ref<number>, number | bigint>)) {
+		const item25: Ref<number> = item24;
+		item25.v = I32.add(item25.v, 1e3, panicSite29);
+	}
+	let v4!: Arguments;
+	const args7: [number[]] = [list2] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let keeper2: Keeper<number> = { kept: 3 } satisfies Keeper<number>;
+	const place4: Ref<number> = asRef(lend<number>(keeper2));
+	place4.v = I32.add(place4.v, 1, panicSite30);
+	let kept2!: Ref<number>;
+	let patternValue12: OptionType<Ref<number>> = (lendOption<number>(keeper2) as unknown) as OptionType<Ref<number>>;
+	if (true && patternValue12 !== null && (kept2 = patternValue12, true)) {
+		kept2.v = I32.mul(kept2.v, 10, panicSite31);
+	}
+	let v5!: Arguments;
+	const args9: [number] = [keeper2.kept] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], I32.Debug.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+export const impl0 = { fmt: (arg0: Counter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { clone: (arg0: Counter, _at?: LocationType): Counter => {
+	return clone(arg0);
+} };
+export const impl3 = { eq: (arg0: Counter, arg1: Counter, _at?: LocationType): boolean => {
+	return eq(arg0, arg1);
+} };
+export function impl4<Value>(drop0?: (value: Value) => void): {
+	readonly next: (iterator: Walk<Value>, caller0?: LocationType) => OptionType<Value | Ref<Value>>;
+	readonly sizeHint?: ((iterator: Walk<Value>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Walk<Value>, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: Walk<Value>, caller0?: LocationType) => OptionType<Value | Ref<Value>>) | undefined;
+	readonly nth?: ((iterator: Walk<Value>, index: number | bigint, caller0?: LocationType) => OptionType<Value | Ref<Value>>) | undefined;
+	"fold"?<Folded>(iterator: Walk<Value>, initial: Folded, folder: (accumulated: Folded, value: Value | Ref<Value>) => Folded): Folded;
+	"any"?(iterator: Walk<Value>, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: Walk<Value>, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: Walk<Value>, value: unknown, caller0?: LocationType): OptionType<Value | Ref<Value>>;
+	"rfind"?(iterator: Walk<Value>, value: unknown, caller0?: LocationType): OptionType<Value | Ref<Value>>;
+	"position"?(iterator: Walk<Value>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: Walk<Value>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: Walk<Value>, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: Walk<Value>, value: unknown, caller0?: LocationType): OptionType<Value | Ref<Value>>;
+	"maxBy"?(iterator: Walk<Value>, value: unknown, caller0?: LocationType): OptionType<Value | Ref<Value>>;
+	"minBy"?(iterator: Walk<Value>, value: unknown, caller0?: LocationType): OptionType<Value | Ref<Value>>;
+	"nthBack"?(iterator: Walk<Value>, index: number | bigint, caller0?: LocationType): OptionType<Value | Ref<Value>>;
+	"findMap"?<Mapped>(iterator: Walk<Value>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: Value | Ref<Value>) => void) | undefined;
+} {
+	const record3 = { next: (arg0: Walk<Value> | Ref<Walk<Value>>): OptionType<Value | Ref<Value>> => {
+		return next<Value>(deref(arg0), drop0);
+	} };
+	return record3;
+}
+export function impl5<Value>(drop0?: (value: Value) => void): {
+	"lend"(arg0: Keeper<Value> | Ref<Keeper<Value>>): Value | Ref<Value>;
+	"lendOption"(arg0: Keeper<Value> | Ref<Keeper<Value>>): OptionType<Value | Ref<Value>>;
+	readonly Held_drop?: ((value: Value) => void) | undefined;
+} {
+	const record4 = {
+		lend: (arg0: Keeper<Value> | Ref<Keeper<Value>>): Value | Ref<Value> => {
+			return lend<Value>(deref(arg0), drop0);
+		},
+		lendOption: (arg0: Keeper<Value> | Ref<Keeper<Value>>): OptionType<Value | Ref<Value>> => {
+			return lendOption<Value>(deref(arg0), drop0);
+		},
+		Held_drop: drop0
+	};
+	return record4;
+}

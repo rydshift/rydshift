@@ -2,105 +2,202 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Island, Vec, Mem, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, ref, RefRecord, deref, Rc, Cell, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Island, Vec, Mem, Cmp, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, ref, RefRecord, deref, derefPlace, Rc, Cell, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, IterType, Ref, RcType, CellType, OrderingType, SliceMut, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, EntryType, BTreeEntryType, RandomStateType, ArrayIter, SpliceIter, MapIter, FilterIter, TakeIter, SkipIter, ScanIter, Remade, LocationType } from "@rydshift/mirror";
-import { impl0 as impl0_2, impl3 as impl3_2, impl4, cmp, impl6, impl7, drop as drop_3, mark } from "./kit.ts";
+import { impl0 as impl0_2, impl3 as impl3_2, impl4 as impl4_2, cmp, impl6 as impl6_2, impl7, drop as drop_4, mark } from "./kit.ts";
 import type { Loud } from "./kit.ts";
-const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
-const panicSite0 = Location.at("tooling/testground/src/drops_library.rs", 334, 13);
-const panicSite1 = Location.at("tooling/testground/src/drops_library.rs", 346, 17);
-const panicSite2 = Location.at("tooling/testground/src/drops_library.rs", 354, 66);
-const panicSite3 = Location.at("tooling/testground/src/drops_library.rs", 358, 66);
-const panicSite4 = Location.at("tooling/testground/src/drops_library.rs", 364, 13);
-const panicSite5 = Location.at("tooling/testground/src/drops_library.rs", 373, 13);
-function dropGlue0(value: Buffer, const0: number | bigint): void {
-	drop(value, const0);
+const panicSite0 = Location.at("tooling/testground/src/drops_library.rs", 68, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
+const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+const panicSite1 = Location.at("tooling/testground/src/drops_library.rs", 396, 13);
+const panicSite2 = Location.at("tooling/testground/src/drops_library.rs", 408, 17);
+const panicSite3 = Location.at("tooling/testground/src/drops_library.rs", 416, 66);
+const panicSite4 = Location.at("tooling/testground/src/drops_library.rs", 420, 66);
+const panicSite5 = Location.at("tooling/testground/src/drops_library.rs", 426, 13);
+const panicSite6 = Location.at("tooling/testground/src/drops_library.rs", 435, 13);
+function dropGlue0(value: Buffer, N: number | bigint): void {
+	drop(value, N);
 }
-function dropGlue1(value: Buffer, const0: number | bigint): void {
-	drop(value, const0);
+function dropGlue2(value: [Buffer, Buffer], const0: number | bigint, const1: number | bigint): void {
+	let failure!: unknown;
+	try {
+		dropGlue0(value[0], const0);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue0(value[1], const1);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
 }
-function dropGlue2(value: Loud): void {
+function dropGlue1(value: OptionType<[Buffer, Buffer]>, const0: number | bigint, const1: number | bigint): void {
+	if (value !== null) {
+		dropGlue2(value, const0, const1);
+	}
+}
+function dropGlue3(value: Buffer[], const0: number | bigint): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element, const0);
+	});
+}
+function dropGlue4(value: Buffer[][], const0: number | bigint): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue3(element, const0);
+	});
+}
+function dropGlue6(value: [Buffer, Buffer], const0: number | bigint): void {
+	let failure2!: unknown;
+	try {
+		dropGlue0(value[0], const0);
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		dropGlue0(value[1], 7);
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+function dropGlue5(value: Cased<[Buffer, Buffer]>, N: number | bigint, const0: number | bigint): void {
+	let failure3!: unknown;
+	try {
+		dropGlue0(value._buffer, N);
+	} catch (error5) {
+		failure3 = continued(failure3, error5);
+	}
+	try {
+		dropGlue6(value._held, const0);
+	} catch (error6) {
+		failure3 = continued(failure3, error6);
+	}
+	if (failure3 !== void 0) {
+		throw continueUnwinding(failure3);
+	}
+}
+function dropGlue7(value: Span, FROM: number, TO: number): void {
+	drop_2(value, TO, FROM);
+}
+function dropGlue8(value: [Span, number | bigint]): void {
+	dropGlue7(value[0], 3, 4);
+}
+function dropGlue9(value: [Buffer, number], const0: number | bigint): void {
+	dropGlue0(value[0], const0);
+}
+function dropGlue10<Held>(value: [Buffer, Held], const0: number | bigint, drop0?: (value: Held) => void): void {
+	let failure!: unknown;
+	try {
+		dropGlue0(value[0], const0);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped = value[1];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue11(value: [Buffer, {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+}["call"]], const0: number | bigint): void {
+	dropGlue0(value[0], const0);
+}
+function dropGlue12(value: Loud): void {
+	drop_4(value);
+}
+function dropGlue13(value: Loud[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue12(element);
+	});
+}
+function dropGlue14(value: Countdown): void {
 	drop_3(value);
 }
-function dropGlue3(value: Loud[]): void {
+function dropGlue15(value: Loud[]): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue2(element);
+		dropGlue12(element);
 	});
 }
-function dropGlue4(value: Countdown): void {
-	drop_2(value);
+function dropGlue16(value: CellType<Loud>): void {
+	dropGlue12(Cell.intoInner(value));
 }
-function dropGlue5(value: Loud[]): void {
-	Vec.dropEach(value, (element) => {
-		dropGlue2(element);
-	});
-}
-function dropGlue6(value: CellType<Loud>): void {
-	dropGlue2(Cell.intoInner(value));
-}
-function dropGlue7(value: OptionType<Loud>): void {
+function dropGlue17(value: OptionType<Loud>): void {
 	if (value !== null) {
-		dropGlue2(value);
+		dropGlue12(value);
 	}
 }
-function dropGlue8(value: VecDequeType<Loud>): void {
+function dropGlue18(value: VecDequeType<Loud>): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue2(element);
+		dropGlue12(element);
 	});
 }
-function dropGlue9(value: EntryType<Loud, Loud>): void {
+function dropGlue19(value: EntryType<Loud, Loud>): void {
 	HashMap.dropVacant(value, (key: Loud): void => {
-		dropGlue2(key);
+		dropGlue12(key);
 	});
 }
-function dropGlue10(value: BTreeEntryType<Loud, Loud>): void {
+function dropGlue20(value: BTreeEntryType<Loud, Loud>): void {
 	BTreeMap.dropVacant(value, (key: Loud): void => {
-		dropGlue2(key);
+		dropGlue12(key);
 	});
 }
-function dropGlue11(value: BTreeSetType<Loud>): void {
+function dropGlue21(value: BTreeSetType<Loud>): void {
 	Vec.dropEach(BTreeSet.dropOrder(value), (element) => {
-		dropGlue2(element);
+		dropGlue12(element);
 	});
 }
-function dropGlue12(value: BinaryHeapType<Loud>): void {
+function dropGlue22(value: BinaryHeapType<Loud>): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue2(element);
+		dropGlue12(element);
 	});
 }
-function dropGlue13(value: RcType<number>): void {
+function dropGlue23(value: RcType<number>): void {
 	Rc.drop(value);
 }
-function dropGlue14(value: RcType<number>[]): void {
+function dropGlue24(value: RcType<number>[]): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue13(element);
+		dropGlue23(element);
 	});
 }
-function dropGlue15(value: HashSetType<Loud, RandomStateType>): void {
+function dropGlue25(value: HashSetType<Loud, RandomStateType>): void {
 	for (const entry of value) {
-		dropGlue2(entry);
+		dropGlue12(entry);
 	}
 }
-function dropGlue16(value: BTreeMapType<Loud, number>): void {
+function dropGlue26(value: BTreeMapType<Loud, number>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
-		dropGlue2(entry[0]);
+		dropGlue12(entry[0]);
 	});
 }
-function dropGlue17(value: BTreeMapType<string, Loud>): void {
+function dropGlue27(value: BTreeMapType<string, Loud>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
-		dropGlue2(entry[1]);
+		dropGlue12(entry[1]);
 	});
 }
-function dropGlue18(value: BTreeMapType<Loud, Loud>): void {
+function dropGlue28(value: BTreeMapType<Loud, Loud>): void {
 	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
 		let failure!: unknown;
 		try {
-			dropGlue2(entry[0]);
+			dropGlue12(entry[0]);
 		} catch (error) {
 			failure = continued(failure, error);
 		}
 		try {
-			dropGlue2(entry[1]);
+			dropGlue12(entry[1]);
 		} catch (error2) {
 			failure = continued(failure, error2);
 		}
@@ -109,16 +206,16 @@ function dropGlue18(value: BTreeMapType<Loud, Loud>): void {
 		}
 	});
 }
-function dropGlue19(value: HashMapType<Loud, Loud, RandomStateType>): void {
+function dropGlue29(value: HashMapType<Loud, Loud, RandomStateType>): void {
 	for (const entry of value) {
 		let failure2!: unknown;
 		try {
-			dropGlue2(entry[0]);
+			dropGlue12(entry[0]);
 		} catch (error3) {
 			failure2 = continued(failure2, error3);
 		}
 		try {
-			dropGlue2(entry[1]);
+			dropGlue12(entry[1]);
 		} catch (error4) {
 			failure2 = continued(failure2, error4);
 		}
@@ -127,9 +224,9 @@ function dropGlue19(value: HashMapType<Loud, Loud, RandomStateType>): void {
 		}
 	}
 }
-function dropGlue20(value: Loud[]): void {
+function dropGlue30(value: Loud[]): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue2(element);
+		dropGlue12(element);
 	});
 }
 export type Buffer = {
@@ -170,6 +267,418 @@ export function drop(self: Buffer, N: number | bigint): undefined {
 export function buffer(label: string, N: number | bigint): Buffer {
 	return { 0: label } satisfies Buffer;
 }
+export type Span = {};
+export function drop_2(self: Span, END: number, START: number): undefined {
+	let v!: Arguments;
+	const args: [number, number] = [START, END] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"drop ",
+		" to ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export type Cased<Held> = {
+	_buffer: Buffer;
+	_held: Held;
+};
+export function nested(N: number | bigint, M: number | bigint): undefined {
+	const held: Buffer = buffer("first of two", N);
+	let s!: Buffer;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = buffer("second of two", M);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held, N);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held, N);
+				}
+			}
+		}
+	}
+	const pair: [Buffer, Buffer] = [held, s] satisfies [Buffer, Buffer];
+	let live2 = true;
+	{
+		let unwound5 = false;
+		try {
+			live2 = false;
+			dropGlue1(some(pair), N, M);
+			const s3: unknown = Vec.new() satisfies unknown;
+			const held2: Buffer[] = [buffer("in an array", M)] satisfies Buffer[];
+			let s2!: Buffer[];
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					s2 = [buffer("beside it", M)] satisfies Buffer[];
+					live3 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							dropGlue3(held2, M);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							dropGlue3(held2, M);
+						}
+					}
+				}
+			}
+			dropGlue4(Vec.made([held2, s2] satisfies Buffer[][], Layouts.laid({
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				}
+			}, false, true, false, ["[testground::drops_library::Buffer<M>; 1]"])), M);
+			const held4: Buffer = buffer("own", N);
+			let s5!: [Buffer, Buffer];
+			let live5 = true;
+			{
+				let unwound4 = false;
+				try {
+					const held3: Buffer = buffer("held", M);
+					let s4!: Buffer;
+					let live4 = true;
+					{
+						let unwound3 = false;
+						try {
+							s4 = buffer("fixed", 7);
+							live4 = false;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live4) {
+									dropGlue0(held3, M);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (live4) {
+									dropGlue0(held3, M);
+								}
+							}
+						}
+					}
+					s5 = [held3, s4] satisfies [Buffer, Buffer];
+					live5 = false;
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live5) {
+							dropGlue0(held4, N);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (live5) {
+							dropGlue0(held4, N);
+						}
+					}
+				}
+			}
+			dropGlue5({
+				_buffer: held4,
+				_held: s5
+			} satisfies Cased<[Buffer, Buffer]>, N, M);
+			dropGlue7({} satisfies Span, 1, -2);
+			dropGlue8([{} satisfies Span, N] satisfies [Span, number | bigint]);
+			return;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live2) {
+					dropGlue2(pair, N, M);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live2) {
+					dropGlue2(pair, N, M);
+				}
+			}
+		}
+	}
+}
+export type KeptRecord<Self> = {
+	"kept"(arg0: Self): string;
+};
+export type KeptObjectRecord<Self> = {
+	"kept"(arg0: Self): string;
+};
+export function kept(self: [Buffer, number], N: number | bigint): string {
+	{
+		let unwound = false;
+		try {
+			return self[0][0];
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue9(self, N);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue9(self, N);
+			}
+		}
+	}
+}
+export function kept2<Held extends {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+}["call"]>(self: [Buffer, Held], N: number | bigint, drop0?: (value: Held) => void): string {
+	let moved = false;
+	{
+		let unwound2 = false;
+		try {
+			moved = true;
+			const once: Held = self[1];
+			{
+				let unwound = false;
+				try {
+					once(panicSite0, Location.stdAt(stdSite0));
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop0 !== void 0) {
+							drop0(once);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop0 !== void 0) {
+							drop0(once);
+						}
+					}
+				}
+			}
+			return self[0][0];
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				{
+					dropGlue0(self[0], N);
+					if (!moved) {
+						{
+							const dropped2 = self[1];
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
+						}
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				{
+					dropGlue0(self[0], N);
+					if (!moved) {
+						{
+							const dropped2 = self[1];
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+export function keep<Value>(value: Value, unused: Value, dictionary1: KeptRecord<Value>, drop0?: (value: Value) => void): undefined {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const kept3: string = dictionary1.kept(value);
+					let v!: Arguments;
+					const args: [string] = [kept3] satisfies [string];
+					const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["kept ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					live2 = false;
+					if (drop0 !== void 0) {
+						drop0(unused);
+					}
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(unused);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(unused);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function keptAt(N: number | bigint): undefined {
+	const held: [Buffer, number] = [buffer("kept", N), 1] satisfies [Buffer, number];
+	let s!: [Buffer, number];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = [buffer("unused", N), 2] satisfies [Buffer, number];
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue9(held, N);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue9(held, N);
+				}
+			}
+		}
+	}
+	keep<[Buffer, number]>(held, s, impl2(N), (value: [Buffer, number]): void => {
+		dropGlue9(value, N);
+	});
+	const said: {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"] = (): undefined => {
+		print(Fmt.compose(["said\n"], [], []));
+		return;
+	};
+	const held2: [Buffer, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]] = [buffer("called", N), said] satisfies [Buffer, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]];
+	let s2!: [Buffer, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]];
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			s2 = [buffer("uncalled", N), said] satisfies [Buffer, {
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+			}["call"]];
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue11(held2, N);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue11(held2, N);
+				}
+			}
+		}
+	}
+	keep<[Buffer, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]]>(held2, s2, impl3<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]>(N), (value: [Buffer, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]]): void => {
+		dropGlue11(value, N);
+	});
+	return;
+}
 export type Countdown = {
 	0: number;
 };
@@ -179,7 +688,7 @@ export function next(self: Countdown): OptionType<number> {
 	self[0] = value2;
 	return value !== 0 ? some(value) : null;
 }
-export function drop_2(self: Countdown): undefined {
+export function drop_3(self: Countdown): undefined {
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
@@ -203,7 +712,7 @@ export function intoIter(self: Two): Countdown {
 }
 export function ownedClosures(): undefined {
 	dropGlue0(buffer("small", 3), 3);
-	dropGlue1(buffer("large", 64), 64);
+	dropGlue0(buffer("large", 64), 64);
 	let filled: Loud[] = [{ 0: "old one" } satisfies Loud, { 0: "old two" } satisfies Loud] satisfies Loud[];
 	let live = true;
 	{
@@ -228,12 +737,12 @@ export function ownedClosures(): undefined {
 							return { 0: "filled" } satisfies Loud;
 						}, (): void => {
 							if (owned) {
-								dropGlue2(capture2);
+								dropGlue12(capture2);
 							}
 						}), (): Remade<{
 							"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture2]);
 							return make(made[0]);
 						});
 					};
@@ -242,14 +751,14 @@ export function ownedClosures(): undefined {
 					unwound = true;
 					unwinding(thrown, () => {
 						if (live2) {
-							dropGlue2(capture);
+							dropGlue12(capture);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (live2) {
-							dropGlue2(capture);
+							dropGlue12(capture);
 						}
 					}
 				}
@@ -261,7 +770,7 @@ export function ownedClosures(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					v2 = Vec.fillWith(s, closure, dropGlue2);
+					v2 = Vec.fillWith(s, closure, dropGlue12);
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
@@ -275,15 +784,15 @@ export function ownedClosures(): undefined {
 				}
 			}
 			live = false;
-			dropGlue3(filled);
+			dropGlue13(filled);
 			const cell2: CellType<Loud> = Cell.new({ 0: "cell old" } satisfies Loud);
 			let live3 = true;
 			{
 				let unwound25 = false;
 				try {
-					Cell.set(cell2, { 0: "cell new" } satisfies Loud, dropGlue2);
+					Cell.set(cell2, { 0: "cell new" } satisfies Loud, dropGlue12);
 					live3 = false;
-					dropGlue2(Cell.intoInner(cell2));
+					dropGlue12(Cell.intoInner(cell2));
 					const s2: ArrayIter<number> = Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional");
 					let v3!: Remade<{
 						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -302,12 +811,12 @@ export function ownedClosures(): undefined {
 									return value;
 								}, (): void => {
 									if (owned2) {
-										dropGlue2(capture4);
+										dropGlue12(capture4);
 									}
 								}), (): Remade<{
 									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 								}["call"]> => {
-									const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture4]);
+									const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture4]);
 									return make2(made2[0]);
 								});
 							};
@@ -316,14 +825,14 @@ export function ownedClosures(): undefined {
 							unwound3 = true;
 							unwinding(thrown3, () => {
 								if (live4) {
-									dropGlue2(capture3);
+									dropGlue12(capture3);
 								}
 							});
 							throw thrown3;
 						} finally {
 							if (!unwound3) {
 								if (live4) {
-									dropGlue2(capture3);
+									dropGlue12(capture3);
 								}
 							}
 						}
@@ -360,12 +869,12 @@ export function ownedClosures(): undefined {
 													return value2 === 2;
 												}, (): void => {
 													if (owned3) {
-														dropGlue2(capture6);
+														dropGlue12(capture6);
 													}
 												}), (): Remade<{
 													"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 												}["call"]> => {
-													const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture6]);
+													const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture6]);
 													return make3(made3[0]);
 												});
 											};
@@ -374,14 +883,14 @@ export function ownedClosures(): undefined {
 											unwound4 = true;
 											unwinding(thrown4, () => {
 												if (live6) {
-													dropGlue2(capture5);
+													dropGlue12(capture5);
 												}
 											});
 											throw thrown4;
 										} finally {
 											if (!unwound4) {
 												if (live6) {
-													dropGlue2(capture5);
+													dropGlue12(capture5);
 												}
 											}
 										}
@@ -413,14 +922,14 @@ export function ownedClosures(): undefined {
 									unwound6 = true;
 									unwinding(thrown6, () => {
 										if (tmp !== void 0) {
-											dropGlue4(tmp);
+											dropGlue14(tmp);
 										}
 									});
 									throw thrown6;
 								} finally {
 									if (!unwound6) {
 										if (tmp !== void 0) {
-											dropGlue4(tmp);
+											dropGlue14(tmp);
 										}
 									}
 								}
@@ -459,7 +968,7 @@ export function ownedClosures(): undefined {
 							}), (state: Loud[], _: number): OptionType<number> => {
 								Vec.push(state, { 0: "scan pushed" } satisfies Loud);
 								return some(1);
-							}, dropGlue5);
+							}, dropGlue15);
 							let live7 = true;
 							{
 								let unwound23 = false;
@@ -468,7 +977,7 @@ export function ownedClosures(): undefined {
 									Iter.drop(scanned);
 									Iter.drop(Iter.scan<number, Loud, number>(Vec.intoIter<number>([2] satisfies number[], void 0, "positional"), { 0: "scan value state" } satisfies Loud, (_2: Loud, value3: number): OptionType<number> => {
 										return some(value3);
-									}, dropGlue2));
+									}, dropGlue12));
 									const s4: ArrayIter<number> = Vec.intoIter<number>([2, 1] satisfies number[], void 0, "positional");
 									let v8!: Remade<{
 										"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
@@ -498,12 +1007,12 @@ export function ownedClosures(): undefined {
 													return { 0: v11 } satisfies Loud;
 												}, (): void => {
 													if (owned4) {
-														dropGlue2(capture8);
+														dropGlue12(capture8);
 													}
 												}), (): Remade<{
 													"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
 												}["call"]> => {
-													const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture8]);
+													const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture8]);
 													return make4(made4[0]);
 												});
 											};
@@ -512,14 +1021,14 @@ export function ownedClosures(): undefined {
 											unwound7 = true;
 											unwinding(thrown7, () => {
 												if (live8) {
-													dropGlue2(capture7);
+													dropGlue12(capture7);
 												}
 											});
 											throw thrown7;
 										} finally {
 											if (!unwound7) {
 												if (live8) {
-													dropGlue2(capture7);
+													dropGlue12(capture7);
 												}
 											}
 										}
@@ -531,7 +1040,7 @@ export function ownedClosures(): undefined {
 									{
 										let unwound8 = false;
 										try {
-											v12 = Iter.minByKey(s4, closure3, impl4, impl7, void 0, dropGlue2);
+											v12 = Iter.minByKey(s4, closure3, impl4_2, impl7, void 0, dropGlue12);
 										} catch (thrown8) {
 											unwound8 = true;
 											unwinding(thrown8, () => {
@@ -584,14 +1093,14 @@ export function ownedClosures(): undefined {
 											unwound9 = true;
 											unwinding(thrown9, () => {
 												if (tmp2 !== void 0) {
-													dropGlue4(tmp2);
+													dropGlue14(tmp2);
 												}
 											});
 											throw thrown9;
 										} finally {
 											if (!unwound9) {
 												if (tmp2 !== void 0) {
-													dropGlue4(tmp2);
+													dropGlue14(tmp2);
 												}
 											}
 										}
@@ -613,12 +1122,12 @@ export function ownedClosures(): undefined {
 													return { 0: "from fn" } satisfies Loud;
 												}, (): void => {
 													if (owned5) {
-														dropGlue2(capture10);
+														dropGlue12(capture10);
 													}
 												}), (): Remade<{
 													"call"(arg0: number | bigint, caller0?: LocationType, traitCaller?: LocationType): Loud;
 												}["call"]> => {
-													const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture10]);
+													const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture10]);
 													return make5(made5[0]);
 												});
 											};
@@ -627,14 +1136,14 @@ export function ownedClosures(): undefined {
 											unwound10 = true;
 											unwinding(thrown10, () => {
 												if (live9) {
-													dropGlue2(capture9);
+													dropGlue12(capture9);
 												}
 											});
 											throw thrown10;
 										} finally {
 											if (!unwound10) {
 												if (live9) {
-													dropGlue2(capture9);
+													dropGlue12(capture9);
 												}
 											}
 										}
@@ -650,7 +1159,7 @@ export function ownedClosures(): undefined {
 									{
 										let unwound11 = false;
 										try {
-											v15 = Vec.fromFn(2, closure4, dropGlue2);
+											v15 = Vec.fromFn(2, closure4, dropGlue12);
 										} catch (thrown11) {
 											unwound11 = true;
 											unwinding(thrown11, () => {
@@ -669,8 +1178,8 @@ export function ownedClosures(): undefined {
 										let unwound22 = false;
 										try {
 											live10 = false;
-											dropGlue3(made6);
-											dropGlue3(Vec.map([{ 0: "array one" } satisfies Loud, { 0: "array two" } satisfies Loud] satisfies Loud[], (value5: Loud): Loud => {
+											dropGlue13(made6);
+											dropGlue13(Vec.map([{ 0: "array one" } satisfies Loud, { 0: "array two" } satisfies Loud] satisfies Loud[], (value5: Loud): Loud => {
 												{
 													let unwound12 = false;
 													try {
@@ -678,16 +1187,16 @@ export function ownedClosures(): undefined {
 													} catch (thrown12) {
 														unwound12 = true;
 														unwinding(thrown12, () => {
-															dropGlue2(value5);
+															dropGlue12(value5);
 														});
 														throw thrown12;
 													} finally {
 														if (!unwound12) {
-															dropGlue2(value5);
+															dropGlue12(value5);
 														}
 													}
 												}
-											}, dropGlue2, dropGlue2));
+											}, dropGlue12, dropGlue12));
 											const held2: Loud = { 0: "left" } satisfies Loud;
 											let s6!: Loud;
 											let s7!: Remade<{
@@ -722,12 +1231,12 @@ export function ownedClosures(): undefined {
 																			return { 0: value6[0] } satisfies Loud;
 																		}, (): void => {
 																			if (owned6) {
-																				dropGlue2(capture12);
+																				dropGlue12(capture12);
 																			}
 																		}), (): Remade<{
 																			"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 																		}["call"]> => {
-																			const made7: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture12]);
+																			const made7: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture12]);
 																			return make6(made7[0]);
 																		});
 																	};
@@ -736,14 +1245,14 @@ export function ownedClosures(): undefined {
 																	unwound13 = true;
 																	unwinding(thrown13, () => {
 																		if (live11) {
-																			dropGlue2(capture11);
+																			dropGlue12(capture11);
 																		}
 																	});
 																	throw thrown13;
 																} finally {
 																	if (!unwound13) {
 																		if (live11) {
-																			dropGlue2(capture11);
+																			dropGlue12(capture11);
 																		}
 																	}
 																}
@@ -754,14 +1263,14 @@ export function ownedClosures(): undefined {
 															unwound14 = true;
 															unwinding(thrown14, () => {
 																if (live12) {
-																	dropGlue2(held);
+																	dropGlue12(held);
 																}
 															});
 															throw thrown14;
 														} finally {
 															if (!unwound14) {
 																if (live12) {
-																	dropGlue2(held);
+																	dropGlue12(held);
 																}
 															}
 														}
@@ -773,14 +1282,14 @@ export function ownedClosures(): undefined {
 													unwound15 = true;
 													unwinding(thrown15, () => {
 														if (live13) {
-															dropGlue2(held2);
+															dropGlue12(held2);
 														}
 													});
 													throw thrown15;
 												} finally {
 													if (!unwound15) {
 														if (live13) {
-															dropGlue2(held2);
+															dropGlue12(held2);
 														}
 													}
 												}
@@ -792,7 +1301,7 @@ export function ownedClosures(): undefined {
 											{
 												let unwound16 = false;
 												try {
-													v17 = Cmp.minByKey(held2, s6, closure5, impl7, dropGlue2, dropGlue2);
+													v17 = Cmp.minByKey(held2, s6, closure5, impl7, dropGlue12, dropGlue12);
 												} catch (thrown16) {
 													unwound16 = true;
 													unwinding(thrown16, () => {
@@ -826,12 +1335,12 @@ export function ownedClosures(): undefined {
 													}]);
 													print(v18);
 													live14 = false;
-													dropGlue2(chosen);
-													dropGlue2(Cmp.maxBy({ 0: "max by left" } satisfies Loud, { 0: "max by right" } satisfies Loud, pointed$[crate]_95289, dropGlue2));
-													dropGlue2(Cmp.minBy({ 0: "min by left" } satisfies Loud, { 0: "min by right" } satisfies Loud, pointed$[crate]_95300, dropGlue2));
-													dropGlue2(Cmp.maxByKey({ 0: "max key left" } satisfies Loud, { 0: "max key right" } satisfies Loud, (value7: Loud): Loud => {
+													dropGlue12(chosen);
+													dropGlue12(Cmp.maxBy({ 0: "max by left" } satisfies Loud, { 0: "max by right" } satisfies Loud, pointed$[crate]_98541, dropGlue12));
+													dropGlue12(Cmp.minBy({ 0: "min by left" } satisfies Loud, { 0: "min by right" } satisfies Loud, pointed$[crate]_98552, dropGlue12));
+													dropGlue12(Cmp.maxByKey({ 0: "max key left" } satisfies Loud, { 0: "max key right" } satisfies Loud, (value7: Loud): Loud => {
 														return { 0: value7[0] } satisfies Loud;
-													}, impl7, dropGlue2, dropGlue2));
+													}, impl7, dropGlue12, dropGlue12));
 													const s8: OptionType<number> = some(1);
 													let v19!: Remade<{
 														"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
@@ -850,12 +1359,12 @@ export function ownedClosures(): undefined {
 																	return;
 																}, (): void => {
 																	if (owned7) {
-																		dropGlue2(capture14);
+																		dropGlue12(capture14);
 																	}
 																}), (): Remade<{
 																	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 																}["call"]> => {
-																	const made8: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture14]);
+																	const made8: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture14]);
 																	return make7(made8[0]);
 																});
 															};
@@ -864,14 +1373,14 @@ export function ownedClosures(): undefined {
 															unwound17 = true;
 															unwinding(thrown17, () => {
 																if (live15) {
-																	dropGlue2(capture13);
+																	dropGlue12(capture13);
 																}
 															});
 															throw thrown17;
 														} finally {
 															if (!unwound17) {
 																if (live15) {
-																	dropGlue2(capture13);
+																	dropGlue12(capture13);
 																}
 															}
 														}
@@ -922,12 +1431,12 @@ export function ownedClosures(): undefined {
 																	return value8;
 																}, (): void => {
 																	if (owned8) {
-																		dropGlue2(capture16);
+																		dropGlue12(capture16);
 																	}
 																}), (): Remade<{
 																	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 																}["call"]> => {
-																	const made9: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture16]);
+																	const made9: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture16]);
 																	return make8(made9[0]);
 																});
 															};
@@ -936,14 +1445,14 @@ export function ownedClosures(): undefined {
 															unwound19 = true;
 															unwinding(thrown19, () => {
 																if (live16) {
-																	dropGlue2(capture15);
+																	dropGlue12(capture15);
 																}
 															});
 															throw thrown19;
 														} finally {
 															if (!unwound19) {
 																if (live16) {
-																	dropGlue2(capture15);
+																	dropGlue12(capture15);
 																}
 															}
 														}
@@ -1014,14 +1523,14 @@ export function ownedClosures(): undefined {
 													unwound21 = true;
 													unwinding(thrown21, () => {
 														if (live14) {
-															dropGlue2(chosen);
+															dropGlue12(chosen);
 														}
 													});
 													throw thrown21;
 												} finally {
 													if (!unwound21) {
 														if (live14) {
-															dropGlue2(chosen);
+															dropGlue12(chosen);
 														}
 													}
 												}
@@ -1030,14 +1539,14 @@ export function ownedClosures(): undefined {
 											unwound22 = true;
 											unwinding(thrown22, () => {
 												if (live10) {
-													dropGlue3(made6);
+													dropGlue13(made6);
 												}
 											});
 											throw thrown22;
 										} finally {
 											if (!unwound22) {
 												if (live10) {
-													dropGlue3(made6);
+													dropGlue13(made6);
 												}
 											}
 										}
@@ -1078,14 +1587,14 @@ export function ownedClosures(): undefined {
 					unwound25 = true;
 					unwinding(thrown25, () => {
 						if (live3) {
-							dropGlue6(cell2);
+							dropGlue16(cell2);
 						}
 					});
 					throw thrown25;
 				} finally {
 					if (!unwound25) {
 						if (live3) {
-							dropGlue6(cell2);
+							dropGlue16(cell2);
 						}
 					}
 				}
@@ -1094,14 +1603,14 @@ export function ownedClosures(): undefined {
 			unwound26 = true;
 			unwinding(thrown26, () => {
 				if (live) {
-					dropGlue3(filled);
+					dropGlue13(filled);
 				}
 			});
 			throw thrown26;
 		} finally {
 			if (!unwound26) {
 				if (live) {
-					dropGlue3(filled);
+					dropGlue13(filled);
 				}
 			}
 		}
@@ -1127,7 +1636,7 @@ export function sequences(): undefined {
 	{
 		let unwound36 = false;
 		try {
-			Vec.clear(values, dropGlue2);
+			Vec.clear(values, dropGlue12);
 			mark("vec clear");
 			let values2: Loud[] = Vec.made([
 				{ 0: "vec keep" } satisfies Loud,
@@ -1152,7 +1661,7 @@ export function sequences(): undefined {
 			{
 				let unwound35 = false;
 				try {
-					Vec.truncate(values2, IntegerCrossing.narrowCountHybrid(1), dropGlue2);
+					Vec.truncate(values2, IntegerCrossing.narrowCountHybrid(1), dropGlue12);
 					mark("vec truncate");
 					let values3: Loud[] = Vec.made([{ 0: "vec retain a" } satisfies Loud, { 0: "vec retain b" } satisfies Loud] satisfies Loud[], {
 						size: 16,
@@ -1191,12 +1700,12 @@ export function sequences(): undefined {
 											return Str.endsWith(value[0], "b");
 										}, (): void => {
 											if (owned) {
-												dropGlue2(capture2);
+												dropGlue12(capture2);
 											}
 										}), (): Remade<{
 											"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 										}["call"]> => {
-											const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
+											const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture2]);
 											return make(made[0]);
 										});
 									};
@@ -1205,14 +1714,14 @@ export function sequences(): undefined {
 									unwound = true;
 									unwinding(thrown, () => {
 										if (live) {
-											dropGlue2(capture);
+											dropGlue12(capture);
 										}
 									});
 									throw thrown;
 								} finally {
 									if (!unwound) {
 										if (live) {
-											dropGlue2(capture);
+											dropGlue12(capture);
 										}
 									}
 								}
@@ -1224,7 +1733,7 @@ export function sequences(): undefined {
 							{
 								let unwound2 = false;
 								try {
-									v2 = Vec.retain(s, closure, dropGlue2);
+									v2 = Vec.retain(s, closure, dropGlue12);
 								} catch (thrown2) {
 									unwound2 = true;
 									unwinding(thrown2, () => {
@@ -1259,7 +1768,7 @@ export function sequences(): undefined {
 								try {
 									const s2: Loud[] = values4;
 									let v3!: Remade<{
-										"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
+										"call"(arg0: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 									}["call"]>;
 									const capture3: Loud = { 0: "vec retain mut closure" } satisfies Loud;
 									let live2 = true;
@@ -1268,19 +1777,20 @@ export function sequences(): undefined {
 										try {
 											live2 = false;
 											const make2 = (capture4: Loud): Remade<{
-												"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
+												"call"(arg0: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 											}["call"]> => {
 												let owned2 = true;
-												return Closure.remade(Closure.owning((value2: Loud): boolean => {
+												return Closure.remade(Closure.owning((handed: Loud | Ref<Loud>): boolean => {
+													const value2: Loud = derefPlace<Loud>((handed as unknown) as Loud);
 													return Str.endsWith(value2[0], "b");
 												}, (): void => {
 													if (owned2) {
-														dropGlue2(capture4);
+														dropGlue12(capture4);
 													}
 												}), (): Remade<{
-													"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
+													"call"(arg0: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 												}["call"]> => {
-													const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture4]);
+													const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture4]);
 													return make2(made2[0]);
 												});
 											};
@@ -1289,26 +1799,26 @@ export function sequences(): undefined {
 											unwound3 = true;
 											unwinding(thrown3, () => {
 												if (live2) {
-													dropGlue2(capture3);
+													dropGlue12(capture3);
 												}
 											});
 											throw thrown3;
 										} finally {
 											if (!unwound3) {
 												if (live2) {
-													dropGlue2(capture3);
+													dropGlue12(capture3);
 												}
 											}
 										}
 									}
 									const closure2: Remade<{
-										"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
+										"call"(arg0: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 									}["call"]> = v3;
 									let v4!: undefined;
 									{
 										let unwound4 = false;
 										try {
-											v4 = Vec.retainMutObjects(s2, closure2, dropGlue2);
+											v4 = Vec.retainMutObjects(s2, closure2, dropGlue12);
 										} catch (thrown4) {
 											unwound4 = true;
 											unwinding(thrown4, () => {
@@ -1346,9 +1856,9 @@ export function sequences(): undefined {
 										let unwound32 = false;
 										try {
 											Vec.dedup(values5, {
-												...impl6,
+												...impl6_2,
 												isEq: true
-											}, dropGlue2);
+											}, dropGlue12);
 											mark("vec dedup");
 											let values6: Loud[] = Vec.made([
 												{ 0: "key a" } satisfies Loud,
@@ -1375,7 +1885,7 @@ export function sequences(): undefined {
 												try {
 													const s3: Loud[] = values6;
 													let v5!: Remade<{
-														"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
+														"call"(arg0: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): string;
 													}["call"]>;
 													const capture5: Loud = { 0: "vec dedup key closure" } satisfies Loud;
 													let live3 = true;
@@ -1384,19 +1894,20 @@ export function sequences(): undefined {
 														try {
 															live3 = false;
 															const make3 = (capture6: Loud): Remade<{
-																"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
+																"call"(arg0: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): string;
 															}["call"]> => {
 																let owned3 = true;
-																return Closure.remade(Closure.owning((value3: Loud): string => {
+																return Closure.remade(Closure.owning((handed2: Loud | Ref<Loud>): string => {
+																	const value3: Loud = derefPlace<Loud>((handed2 as unknown) as Loud);
 																	return value3[0];
 																}, (): void => {
 																	if (owned3) {
-																		dropGlue2(capture6);
+																		dropGlue12(capture6);
 																	}
 																}), (): Remade<{
-																	"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
+																	"call"(arg0: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): string;
 																}["call"]> => {
-																	const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture6]);
+																	const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture6]);
 																	return make3(made3[0]);
 																});
 															};
@@ -1405,20 +1916,20 @@ export function sequences(): undefined {
 															unwound5 = true;
 															unwinding(thrown5, () => {
 																if (live3) {
-																	dropGlue2(capture5);
+																	dropGlue12(capture5);
 																}
 															});
 															throw thrown5;
 														} finally {
 															if (!unwound5) {
 																if (live3) {
-																	dropGlue2(capture5);
+																	dropGlue12(capture5);
 																}
 															}
 														}
 													}
 													const closure3: Remade<{
-														"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): string;
+														"call"(arg0: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): string;
 													}["call"]> = v5;
 													let v6!: undefined;
 													{
@@ -1430,7 +1941,7 @@ export function sequences(): undefined {
 																	isEq: true
 																}),
 																isEq: true
-															}, dropGlue2);
+															}, dropGlue12);
 														} catch (thrown6) {
 															unwound6 = true;
 															unwinding(thrown6, () => {
@@ -1469,7 +1980,7 @@ export function sequences(): undefined {
 														try {
 															const s4: Loud[] = values7;
 															let v7!: Remade<{
-																"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
+																"call"(arg0: Loud | Ref<Loud>, arg1: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 															}["call"]>;
 															const capture7: Loud = { 0: "vec dedup by closure" } satisfies Loud;
 															let live4 = true;
@@ -1478,10 +1989,12 @@ export function sequences(): undefined {
 																try {
 																	live4 = false;
 																	const make4 = (capture8: Loud): Remade<{
-																		"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
+																		"call"(arg0: Loud | Ref<Loud>, arg1: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																	}["call"]> => {
 																		let owned4 = true;
-																		return Closure.remade(Closure.owning((later: Loud, earlier: Loud): boolean => {
+																		return Closure.remade(Closure.owning((handed3: Loud | Ref<Loud>, handed4: Loud | Ref<Loud>): boolean => {
+																			const later: Loud = derefPlace<Loud>((handed3 as unknown) as Loud);
+																			const earlier: Loud = derefPlace<Loud>((handed4 as unknown) as Loud);
 																			return {
 																				...RefRecord.sharedPartialEq({
 																					...Str.PartialEq,
@@ -1491,12 +2004,12 @@ export function sequences(): undefined {
 																			}.eq(later[0], earlier[0]);
 																		}, (): void => {
 																			if (owned4) {
-																				dropGlue2(capture8);
+																				dropGlue12(capture8);
 																			}
 																		}), (): Remade<{
-																			"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
+																			"call"(arg0: Loud | Ref<Loud>, arg1: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																		}["call"]> => {
-																			const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture8]);
+																			const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture8]);
 																			return make4(made4[0]);
 																		});
 																	};
@@ -1505,26 +2018,26 @@ export function sequences(): undefined {
 																	unwound7 = true;
 																	unwinding(thrown7, () => {
 																		if (live4) {
-																			dropGlue2(capture7);
+																			dropGlue12(capture7);
 																		}
 																	});
 																	throw thrown7;
 																} finally {
 																	if (!unwound7) {
 																		if (live4) {
-																			dropGlue2(capture7);
+																			dropGlue12(capture7);
 																		}
 																	}
 																}
 															}
 															const closure4: Remade<{
-																"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
+																"call"(arg0: Loud | Ref<Loud>, arg1: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 															}["call"]> = v7;
 															let v8!: undefined;
 															{
 																let unwound8 = false;
 																try {
-																	v8 = Vec.dedupByObjects(s4, closure4, dropGlue2);
+																	v8 = Vec.dedupByObjects(s4, closure4, dropGlue12);
 																} catch (thrown8) {
 																	unwound8 = true;
 																	unwinding(thrown8, () => {
@@ -1557,7 +2070,7 @@ export function sequences(): undefined {
 															{
 																let unwound29 = false;
 																try {
-																	Vec.resize(values8, IntegerCrossing.narrowHybrid(1), { 0: "resize value" } satisfies Loud, impl0_2, dropGlue2);
+																	Vec.resize(values8, IntegerCrossing.narrowHybrid(1), { 0: "resize value" } satisfies Loud, impl0_2, dropGlue12);
 																	mark("vec resize");
 																	let values9: Loud[] = Vec.made([{ 0: "resize with keep" } satisfies Loud, { 0: "resize with drop" } satisfies Loud] satisfies Loud[], {
 																		size: 16,
@@ -1597,12 +2110,12 @@ export function sequences(): undefined {
 																							return { 0: "unused" } satisfies Loud;
 																						}, (): void => {
 																							if (owned5) {
-																								dropGlue2(capture10);
+																								dropGlue12(capture10);
 																							}
 																						}), (): Remade<{
 																							"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 																						}["call"]> => {
-																							const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture10]);
+																							const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture10]);
 																							return make5(made5[0]);
 																						});
 																					};
@@ -1611,14 +2124,14 @@ export function sequences(): undefined {
 																					unwound9 = true;
 																					unwinding(thrown9, () => {
 																						if (live5) {
-																							dropGlue2(capture9);
+																							dropGlue12(capture9);
 																						}
 																					});
 																					throw thrown9;
 																				} finally {
 																					if (!unwound9) {
 																						if (live5) {
-																							dropGlue2(capture9);
+																							dropGlue12(capture9);
 																						}
 																					}
 																				}
@@ -1630,7 +2143,7 @@ export function sequences(): undefined {
 																			{
 																				let unwound10 = false;
 																				try {
-																					v10 = Vec.resizeWith(s5, s6, closure5, dropGlue2);
+																					v10 = Vec.resizeWith(s5, s6, closure5, dropGlue12);
 																				} catch (thrown10) {
 																					unwound10 = true;
 																					unwinding(thrown10, () => {
@@ -1669,11 +2182,11 @@ export function sequences(): undefined {
 																				try {
 																					let splice: SpliceIter<Loud> = Vec.splice(values10, IntegerCrossing.range(Range.new<number | bigint>(0, 2), (crossed) => {
 																						return IntegerCrossing.narrowHybrid(crossed);
-																					}), [{ 0: "splice new" } satisfies Loud] satisfies Loud[], dropGlue2);
+																					}), [{ 0: "splice new" } satisfies Loud] satisfies Loud[], dropGlue12);
 																					{
 																						let unwound11 = false;
 																						try {
-																							dropGlue7(Iter.next(splice));
+																							dropGlue17(Iter.next(splice));
 																							mark("vec splice next");
 																						} catch (thrown11) {
 																							unwound11 = true;
@@ -1690,12 +2203,12 @@ export function sequences(): undefined {
 																				} catch (thrown12) {
 																					unwound12 = true;
 																					unwinding(thrown12, () => {
-																						dropGlue5(values10);
+																						dropGlue15(values10);
 																					});
 																					throw thrown12;
 																				} finally {
 																					if (!unwound12) {
-																						dropGlue5(values10);
+																						dropGlue15(values10);
 																					}
 																				}
 																			}
@@ -1723,11 +2236,11 @@ export function sequences(): undefined {
 																			{
 																				let unwound14 = false;
 																				try {
-																					let drain: IterType<Loud> = Vec.drain(values11, RangeFull.new(), dropGlue2);
+																					let drain: IterType<Loud> = Vec.drain(values11, RangeFull.new(), dropGlue12);
 																					{
 																						let unwound13 = false;
 																						try {
-																							dropGlue7(Iter.next(drain));
+																							dropGlue17(Iter.next(drain));
 																							mark("vec drain next");
 																						} catch (thrown13) {
 																							unwound13 = true;
@@ -1744,12 +2257,12 @@ export function sequences(): undefined {
 																				} catch (thrown14) {
 																					unwound14 = true;
 																					unwinding(thrown14, () => {
-																						dropGlue5(values11);
+																						dropGlue15(values11);
 																					});
 																					throw thrown14;
 																				} finally {
 																					if (!unwound14) {
-																						dropGlue5(values11);
+																						dropGlue15(values11);
 																					}
 																				}
 																			}
@@ -1773,7 +2286,7 @@ export function sequences(): undefined {
 																			{
 																				let unwound27 = false;
 																				try {
-																					VecDeque.clear(deque, dropGlue2);
+																					VecDeque.clear(deque, dropGlue12);
 																					mark("deque clear");
 																					let deque2: VecDequeType<Loud> = VecDeque.from([{ 0: "deque keep" } satisfies Loud, { 0: "deque truncate" } satisfies Loud] satisfies Loud[], {
 																						size: 16,
@@ -1794,7 +2307,7 @@ export function sequences(): undefined {
 																					{
 																						let unwound26 = false;
 																						try {
-																							VecDeque.truncate(deque2, IntegerCrossing.narrowCountHybrid(1), dropGlue2);
+																							VecDeque.truncate(deque2, IntegerCrossing.narrowCountHybrid(1), dropGlue12);
 																							mark("deque truncate");
 																							let deque3: VecDequeType<Loud> = VecDeque.from([{ 0: "deque retain a" } satisfies Loud, { 0: "deque retain b" } satisfies Loud] satisfies Loud[], {
 																								size: 16,
@@ -1833,12 +2346,12 @@ export function sequences(): undefined {
 																													return Str.endsWith(value4[0], "b");
 																												}, (): void => {
 																													if (owned6) {
-																														dropGlue2(capture12);
+																														dropGlue12(capture12);
 																													}
 																												}), (): Remade<{
 																													"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																												}["call"]> => {
-																													const made6: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture12]);
+																													const made6: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture12]);
 																													return make6(made6[0]);
 																												});
 																											};
@@ -1847,14 +2360,14 @@ export function sequences(): undefined {
 																											unwound15 = true;
 																											unwinding(thrown15, () => {
 																												if (live6) {
-																													dropGlue2(capture11);
+																													dropGlue12(capture11);
 																												}
 																											});
 																											throw thrown15;
 																										} finally {
 																											if (!unwound15) {
 																												if (live6) {
-																													dropGlue2(capture11);
+																													dropGlue12(capture11);
 																												}
 																											}
 																										}
@@ -1866,7 +2379,7 @@ export function sequences(): undefined {
 																									{
 																										let unwound16 = false;
 																										try {
-																											v12 = VecDeque.retain(s7, closure6, dropGlue2);
+																											v12 = VecDeque.retain(s7, closure6, dropGlue12);
 																										} catch (thrown16) {
 																											unwound16 = true;
 																											unwinding(thrown16, () => {
@@ -1899,11 +2412,11 @@ export function sequences(): undefined {
 																									{
 																										let unwound18 = false;
 																										try {
-																											let drain2: IterType<Loud> = VecDeque.drain(deque4, RangeFull.new(), dropGlue2);
+																											let drain2: IterType<Loud> = VecDeque.drain(deque4, RangeFull.new(), dropGlue12);
 																											{
 																												let unwound17 = false;
 																												try {
-																													dropGlue7(Iter.next(drain2));
+																													dropGlue17(Iter.next(drain2));
 																													mark("deque drain next");
 																												} catch (thrown17) {
 																													unwound17 = true;
@@ -1920,12 +2433,12 @@ export function sequences(): undefined {
 																										} catch (thrown18) {
 																											unwound18 = true;
 																											unwinding(thrown18, () => {
-																												dropGlue8(deque4);
+																												dropGlue18(deque4);
 																											});
 																											throw thrown18;
 																										} finally {
 																											if (!unwound18) {
-																												dropGlue8(deque4);
+																												dropGlue18(deque4);
 																											}
 																										}
 																									}
@@ -1949,11 +2462,11 @@ export function sequences(): undefined {
 																										name: "testground::kit::Loud",
 																										identity: "[identity]",
 																										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-																									}), dropGlue2);
+																									}), dropGlue12);
 																									{
 																										let unwound19 = false;
 																										try {
-																											dropGlue7(Iter.next(iterator));
+																											dropGlue17(Iter.next(iterator));
 																											mark("iterator partial");
 																										} catch (thrown19) {
 																											unwound19 = true;
@@ -1987,7 +2500,7 @@ export function sequences(): undefined {
 																										name: "testground::kit::Loud",
 																										identity: "[identity]",
 																										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-																									}), dropGlue2);
+																									}), dropGlue12);
 																									let s8!: number;
 																									let live7 = true;
 																									{
@@ -2011,11 +2524,11 @@ export function sequences(): undefined {
 																											}
 																										}
 																									}
-																									let skipped: SkipIter<Loud> = Iter.skip(held, s8, dropGlue2);
+																									let skipped: SkipIter<Loud> = Iter.skip(held, s8, dropGlue12);
 																									{
 																										let unwound21 = false;
 																										try {
-																											dropGlue7(Iter.next(skipped));
+																											dropGlue17(Iter.next(skipped));
 																											mark("skip next");
 																										} catch (thrown21) {
 																											unwound21 = true;
@@ -2049,13 +2562,13 @@ export function sequences(): undefined {
 																										name: "testground::kit::Loud",
 																										identity: "[identity]",
 																										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-																									}), dropGlue2), (value5: Loud): boolean => {
+																									}), dropGlue12), (value5: Loud): boolean => {
 																										return Str.endsWith(value5[0], "b");
-																									}, dropGlue2);
+																									}, dropGlue12);
 																									{
 																										let unwound22 = false;
 																										try {
-																											dropGlue7(Iter.next(filtered));
+																											dropGlue17(Iter.next(filtered));
 																											mark("filter next");
 																										} catch (thrown22) {
 																											unwound22 = true;
@@ -2089,7 +2602,7 @@ export function sequences(): undefined {
 																										name: "testground::kit::Loud",
 																										identity: "[identity]",
 																										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-																									}), dropGlue2);
+																									}), dropGlue12);
 																									let s9!: number;
 																									let live8 = true;
 																									{
@@ -2117,7 +2630,7 @@ export function sequences(): undefined {
 																									{
 																										let unwound24 = false;
 																										try {
-																											dropGlue7(Iter.next(taken));
+																											dropGlue17(Iter.next(taken));
 																											mark("take next");
 																										} catch (thrown24) {
 																											unwound24 = true;
@@ -2136,151 +2649,151 @@ export function sequences(): undefined {
 																								} catch (thrown25) {
 																									unwound25 = true;
 																									unwinding(thrown25, () => {
-																										dropGlue8(deque3);
+																										dropGlue18(deque3);
 																									});
 																									throw thrown25;
 																								} finally {
 																									if (!unwound25) {
-																										dropGlue8(deque3);
+																										dropGlue18(deque3);
 																									}
 																								}
 																							}
 																						} catch (thrown26) {
 																							unwound26 = true;
 																							unwinding(thrown26, () => {
-																								dropGlue8(deque2);
+																								dropGlue18(deque2);
 																							});
 																							throw thrown26;
 																						} finally {
 																							if (!unwound26) {
-																								dropGlue8(deque2);
+																								dropGlue18(deque2);
 																							}
 																						}
 																					}
 																				} catch (thrown27) {
 																					unwound27 = true;
 																					unwinding(thrown27, () => {
-																						dropGlue8(deque);
+																						dropGlue18(deque);
 																					});
 																					throw thrown27;
 																				} finally {
 																					if (!unwound27) {
-																						dropGlue8(deque);
+																						dropGlue18(deque);
 																					}
 																				}
 																			}
 																		} catch (thrown28) {
 																			unwound28 = true;
 																			unwinding(thrown28, () => {
-																				dropGlue5(values9);
+																				dropGlue15(values9);
 																			});
 																			throw thrown28;
 																		} finally {
 																			if (!unwound28) {
-																				dropGlue5(values9);
+																				dropGlue15(values9);
 																			}
 																		}
 																	}
 																} catch (thrown29) {
 																	unwound29 = true;
 																	unwinding(thrown29, () => {
-																		dropGlue5(values8);
+																		dropGlue15(values8);
 																	});
 																	throw thrown29;
 																} finally {
 																	if (!unwound29) {
-																		dropGlue5(values8);
+																		dropGlue15(values8);
 																	}
 																}
 															}
 														} catch (thrown30) {
 															unwound30 = true;
 															unwinding(thrown30, () => {
-																dropGlue5(values7);
+																dropGlue15(values7);
 															});
 															throw thrown30;
 														} finally {
 															if (!unwound30) {
-																dropGlue5(values7);
+																dropGlue15(values7);
 															}
 														}
 													}
 												} catch (thrown31) {
 													unwound31 = true;
 													unwinding(thrown31, () => {
-														dropGlue5(values6);
+														dropGlue15(values6);
 													});
 													throw thrown31;
 												} finally {
 													if (!unwound31) {
-														dropGlue5(values6);
+														dropGlue15(values6);
 													}
 												}
 											}
 										} catch (thrown32) {
 											unwound32 = true;
 											unwinding(thrown32, () => {
-												dropGlue5(values5);
+												dropGlue15(values5);
 											});
 											throw thrown32;
 										} finally {
 											if (!unwound32) {
-												dropGlue5(values5);
+												dropGlue15(values5);
 											}
 										}
 									}
 								} catch (thrown33) {
 									unwound33 = true;
 									unwinding(thrown33, () => {
-										dropGlue5(values4);
+										dropGlue15(values4);
 									});
 									throw thrown33;
 								} finally {
 									if (!unwound33) {
-										dropGlue5(values4);
+										dropGlue15(values4);
 									}
 								}
 							}
 						} catch (thrown34) {
 							unwound34 = true;
 							unwinding(thrown34, () => {
-								dropGlue5(values3);
+								dropGlue15(values3);
 							});
 							throw thrown34;
 						} finally {
 							if (!unwound34) {
-								dropGlue5(values3);
+								dropGlue15(values3);
 							}
 						}
 					}
 				} catch (thrown35) {
 					unwound35 = true;
 					unwinding(thrown35, () => {
-						dropGlue5(values2);
+						dropGlue15(values2);
 					});
 					throw thrown35;
 				} finally {
 					if (!unwound35) {
-						dropGlue5(values2);
+						dropGlue15(values2);
 					}
 				}
 			}
 		} catch (thrown36) {
 			unwound36 = true;
 			unwinding(thrown36, () => {
-				dropGlue5(values);
+				dropGlue15(values);
 			});
 			throw thrown36;
 		} finally {
 			if (!unwound36) {
-				dropGlue5(values);
+				dropGlue15(values);
 			}
 		}
 	}
 }
 export function keyed(): undefined {
 	let map: HashMapType<Loud, Loud, RandomStateType> = HashMap.new(impl3_2, {
-		...impl6,
+		...impl6_2,
 		isEq: true
 	}, {
 		size: 32,
@@ -2306,34 +2819,34 @@ export function keyed(): undefined {
 				let unwound = false;
 				try {
 					const t: OptionType<Loud> = HashMap.insert(map, { 0: "hash key" } satisfies Loud, { 0: "hash old" } satisfies Loud, {
-						key: dropGlue2,
-						value: dropGlue2
+						key: dropGlue12,
+						value: dropGlue12
 					});
 					tmp = t;
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
 						if (tmp !== void 0) {
-							dropGlue7(tmp);
+							dropGlue17(tmp);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (tmp !== void 0) {
-							dropGlue7(tmp);
+							dropGlue17(tmp);
 						}
 					}
 				}
 			}
 			HashMap.extend(map, [[{ 0: "hash key" } satisfies Loud, { 0: "hash new" } satisfies Loud] satisfies [Loud, Loud]] satisfies [Loud, Loud][], {
-				key: dropGlue2,
-				value: dropGlue2
+				key: dropGlue12,
+				value: dropGlue12
 			});
 			mark("hash extend");
 			HashMap.clear(map, {
-				key: dropGlue2,
-				value: dropGlue2
+				key: dropGlue12,
+				value: dropGlue12
 			});
 			mark("hash clear");
 			let tmp2!: OptionType<Loud> | undefined;
@@ -2341,29 +2854,29 @@ export function keyed(): undefined {
 				let unwound2 = false;
 				try {
 					const t2: OptionType<Loud> = HashMap.insert(map, { 0: "hash retain a" } satisfies Loud, { 0: "hash retain value a" } satisfies Loud, {
-						key: dropGlue2,
-						value: dropGlue2
+						key: dropGlue12,
+						value: dropGlue12
 					});
 					tmp2 = t2;
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
 						if (tmp2 !== void 0) {
-							dropGlue7(tmp2);
+							dropGlue17(tmp2);
 						}
 					});
 					throw thrown2;
 				} finally {
 					if (!unwound2) {
 						if (tmp2 !== void 0) {
-							dropGlue7(tmp2);
+							dropGlue17(tmp2);
 						}
 					}
 				}
 			}
 			const s: HashMapType<Loud, Loud, RandomStateType> = map;
 			let v!: Remade<{
-				"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				"call"(arg0: Loud, arg1: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]>;
 			const capture: Loud = { 0: "hash retain closure" } satisfies Loud;
 			let live = true;
@@ -2372,19 +2885,20 @@ export function keyed(): undefined {
 				try {
 					live = false;
 					const make = (capture2: Loud): Remade<{
-						"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
+						"call"(arg0: Loud, arg1: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> => {
 						let owned = true;
-						return Closure.remade(Closure.owning((key: Loud, _value: Loud): boolean => {
+						return Closure.remade(Closure.owning((key: Loud, handed: Loud | Ref<Loud>): boolean => {
+							const _value: Loud = derefPlace<Loud>((handed as unknown) as Loud);
 							return Str.endsWith(key[0], "z");
 						}, (): void => {
 							if (owned) {
-								dropGlue2(capture2);
+								dropGlue12(capture2);
 							}
 						}), (): Remade<{
-							"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
+							"call"(arg0: Loud, arg1: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture2]);
 							return make(made[0]);
 						});
 					};
@@ -2393,28 +2907,28 @@ export function keyed(): undefined {
 					unwound3 = true;
 					unwinding(thrown3, () => {
 						if (live) {
-							dropGlue2(capture);
+							dropGlue12(capture);
 						}
 					});
 					throw thrown3;
 				} finally {
 					if (!unwound3) {
 						if (live) {
-							dropGlue2(capture);
+							dropGlue12(capture);
 						}
 					}
 				}
 			}
 			const closure: Remade<{
-				"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				"call"(arg0: Loud, arg1: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"]> = v;
 			let v2!: undefined;
 			{
 				let unwound4 = false;
 				try {
 					v2 = HashMap.retainValue(s, closure, {
-						key: dropGlue2,
-						value: dropGlue2
+						key: dropGlue12,
+						value: dropGlue12
 					});
 				} catch (thrown4) {
 					unwound4 = true;
@@ -2430,8 +2944,8 @@ export function keyed(): undefined {
 			}
 			mark("hash retain");
 			const held: EntryType<Loud, Loud> = HashMap.entry(map, { 0: "hash vacant" } satisfies Loud, {
-				key: dropGlue2,
-				value: dropGlue2
+				key: dropGlue12,
+				value: dropGlue12
 			});
 			let s2!: Remade<{
 				"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
@@ -2457,12 +2971,12 @@ export function keyed(): undefined {
 									return { 0: "hash inserted" } satisfies Loud;
 								}, (): void => {
 									if (owned2) {
-										dropGlue2(capture4);
+										dropGlue12(capture4);
 									}
 								}), (): Remade<{
 									"call"(caller0?: LocationType, traitCaller?: LocationType): Loud;
 								}["call"]> => {
-									const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture4]);
+									const made2: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture4]);
 									return make2(made2[0]);
 								});
 							};
@@ -2471,14 +2985,14 @@ export function keyed(): undefined {
 							unwound5 = true;
 							unwinding(thrown5, () => {
 								if (live2) {
-									dropGlue2(capture3);
+									dropGlue12(capture3);
 								}
 							});
 							throw thrown5;
 						} finally {
 							if (!unwound5) {
 								if (live2) {
-									dropGlue2(capture3);
+									dropGlue12(capture3);
 								}
 							}
 						}
@@ -2489,14 +3003,14 @@ export function keyed(): undefined {
 					unwound6 = true;
 					unwinding(thrown6, () => {
 						if (live3) {
-							dropGlue9(held);
+							dropGlue19(held);
 						}
 					});
 					throw thrown6;
 				} finally {
 					if (!unwound6) {
 						if (live3) {
-							dropGlue9(held);
+							dropGlue19(held);
 						}
 					}
 				}
@@ -2523,18 +3037,18 @@ export function keyed(): undefined {
 			}
 			mark("hash or_insert_with");
 			const held2: EntryType<Loud, Loud> = HashMap.entry(map, { 0: "hash vacant" } satisfies Loud, {
-				key: dropGlue2,
-				value: dropGlue2
+				key: dropGlue12,
+				value: dropGlue12
 			});
 			let s3!: Remade<{
-				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
+				"call"(arg0: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>;
 			let live5 = true;
 			{
 				let unwound9 = false;
 				try {
 					let v5!: Remade<{
-						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
+						"call"(arg0: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 					}["call"]>;
 					const capture5: Loud = { 0: "hash modify closure" } satisfies Loud;
 					let live4 = true;
@@ -2543,20 +3057,21 @@ export function keyed(): undefined {
 						try {
 							live4 = false;
 							const make3 = (capture6: Loud): Remade<{
-								"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
+								"call"(arg0: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 							}["call"]> => {
 								let owned3 = true;
-								return Closure.remade(Closure.owning((value: Loud): undefined => {
+								return Closure.remade(Closure.owning((handed2: Loud | Ref<Loud>): undefined => {
+									const value: Loud = derefPlace<Loud>((handed2 as unknown) as Loud);
 									value[0] = "hash modified";
 									return;
 								}, (): void => {
 									if (owned3) {
-										dropGlue2(capture6);
+										dropGlue12(capture6);
 									}
 								}), (): Remade<{
-									"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
+									"call"(arg0: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 								}["call"]> => {
-									const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture6]);
+									const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture6]);
 									return make3(made3[0]);
 								});
 							};
@@ -2565,14 +3080,14 @@ export function keyed(): undefined {
 							unwound8 = true;
 							unwinding(thrown8, () => {
 								if (live4) {
-									dropGlue2(capture5);
+									dropGlue12(capture5);
 								}
 							});
 							throw thrown8;
 						} finally {
 							if (!unwound8) {
 								if (live4) {
-									dropGlue2(capture5);
+									dropGlue12(capture5);
 								}
 							}
 						}
@@ -2583,20 +3098,20 @@ export function keyed(): undefined {
 					unwound9 = true;
 					unwinding(thrown9, () => {
 						if (live5) {
-							dropGlue9(held2);
+							dropGlue19(held2);
 						}
 					});
 					throw thrown9;
 				} finally {
 					if (!unwound9) {
 						if (live5) {
-							dropGlue9(held2);
+							dropGlue19(held2);
 						}
 					}
 				}
 			}
 			const closure3: Remade<{
-				"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): undefined;
+				"call"(arg0: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> = s3;
 			let v6!: EntryType<Loud, Loud>;
 			{
@@ -2615,9 +3130,9 @@ export function keyed(): undefined {
 					}
 				}
 			}
-			dropGlue9(v6);
+			dropGlue19(v6);
 			mark("hash and_modify");
-			let tree: BTreeMapType<Loud, Loud> = BTreeMap.new(impl4) satisfies BTreeMapType<Loud, Loud>;
+			let tree: BTreeMapType<Loud, Loud> = BTreeMap.new(impl4_2) satisfies BTreeMapType<Loud, Loud>;
 			{
 				let unwound42 = false;
 				try {
@@ -2626,22 +3141,22 @@ export function keyed(): undefined {
 						let unwound11 = false;
 						try {
 							const t3: OptionType<Loud> = BTreeMap.insert(tree, { 0: "btree key a" } satisfies Loud, { 0: "btree value a" } satisfies Loud, {
-								key: dropGlue2,
-								value: dropGlue2
+								key: dropGlue12,
+								value: dropGlue12
 							});
 							tmp3 = t3;
 						} catch (thrown11) {
 							unwound11 = true;
 							unwinding(thrown11, () => {
 								if (tmp3 !== void 0) {
-									dropGlue7(tmp3);
+									dropGlue17(tmp3);
 								}
 							});
 							throw thrown11;
 						} finally {
 							if (!unwound11) {
 								if (tmp3 !== void 0) {
-									dropGlue7(tmp3);
+									dropGlue17(tmp3);
 								}
 							}
 						}
@@ -2651,29 +3166,29 @@ export function keyed(): undefined {
 						let unwound12 = false;
 						try {
 							const t4: OptionType<Loud> = BTreeMap.insert(tree, { 0: "btree key b" } satisfies Loud, { 0: "btree value b" } satisfies Loud, {
-								key: dropGlue2,
-								value: dropGlue2
+								key: dropGlue12,
+								value: dropGlue12
 							});
 							tmp4 = t4;
 						} catch (thrown12) {
 							unwound12 = true;
 							unwinding(thrown12, () => {
 								if (tmp4 !== void 0) {
-									dropGlue7(tmp4);
+									dropGlue17(tmp4);
 								}
 							});
 							throw thrown12;
 						} finally {
 							if (!unwound12) {
 								if (tmp4 !== void 0) {
-									dropGlue7(tmp4);
+									dropGlue17(tmp4);
 								}
 							}
 						}
 					}
 					const s4: BTreeMapType<Loud, Loud> = tree;
 					let v7!: Remade<{
-						"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
+						"call"(arg0: Loud, arg1: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]>;
 					const capture7: Loud = { 0: "btree retain closure" } satisfies Loud;
 					let live6 = true;
@@ -2682,19 +3197,20 @@ export function keyed(): undefined {
 						try {
 							live6 = false;
 							const make4 = (capture8: Loud): Remade<{
-								"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
+								"call"(arg0: Loud, arg1: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 							}["call"]> => {
 								let owned4 = true;
-								return Closure.remade(Closure.owning((key2: Loud, _value2: Loud): boolean => {
+								return Closure.remade(Closure.owning((key2: Loud, handed3: Loud | Ref<Loud>): boolean => {
+									const _value2: Loud = derefPlace<Loud>((handed3 as unknown) as Loud);
 									return Str.endsWith(key2[0], "b");
 								}, (): void => {
 									if (owned4) {
-										dropGlue2(capture8);
+										dropGlue12(capture8);
 									}
 								}), (): Remade<{
-									"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
+									"call"(arg0: Loud, arg1: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 								}["call"]> => {
-									const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture8]);
+									const made4: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture8]);
 									return make4(made4[0]);
 								});
 							};
@@ -2703,28 +3219,28 @@ export function keyed(): undefined {
 							unwound13 = true;
 							unwinding(thrown13, () => {
 								if (live6) {
-									dropGlue2(capture7);
+									dropGlue12(capture7);
 								}
 							});
 							throw thrown13;
 						} finally {
 							if (!unwound13) {
 								if (live6) {
-									dropGlue2(capture7);
+									dropGlue12(capture7);
 								}
 							}
 						}
 					}
 					const closure4: Remade<{
-						"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
+						"call"(arg0: Loud, arg1: Loud | Ref<Loud>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"]> = v7;
 					let v8!: undefined;
 					{
 						let unwound14 = false;
 						try {
 							v8 = BTreeMap.retainValue(s4, closure4, {
-								key: dropGlue2,
-								value: dropGlue2
+								key: dropGlue12,
+								value: dropGlue12
 							});
 						} catch (thrown14) {
 							unwound14 = true;
@@ -2739,7 +3255,7 @@ export function keyed(): undefined {
 						}
 					}
 					mark("btree retain");
-					const held3: BTreeEntryType<Loud, Loud> = BTreeMap.entry(tree, { 0: "btree vacant" } satisfies Loud, dropGlue2);
+					const held3: BTreeEntryType<Loud, Loud> = BTreeMap.entry(tree, { 0: "btree vacant" } satisfies Loud, dropGlue12);
 					let s5!: Remade<{
 						"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 					}["call"]>;
@@ -2764,12 +3280,12 @@ export function keyed(): undefined {
 											return { 0: "btree inserted" } satisfies Loud;
 										}, (): void => {
 											if (owned5) {
-												dropGlue2(capture10);
+												dropGlue12(capture10);
 											}
 										}), (): Remade<{
 											"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 										}["call"]> => {
-											const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture10]);
+											const made5: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture10]);
 											return make5(made5[0]);
 										});
 									};
@@ -2778,14 +3294,14 @@ export function keyed(): undefined {
 									unwound15 = true;
 									unwinding(thrown15, () => {
 										if (live7) {
-											dropGlue2(capture9);
+											dropGlue12(capture9);
 										}
 									});
 									throw thrown15;
 								} finally {
 									if (!unwound15) {
 										if (live7) {
-											dropGlue2(capture9);
+											dropGlue12(capture9);
 										}
 									}
 								}
@@ -2796,14 +3312,14 @@ export function keyed(): undefined {
 							unwound16 = true;
 							unwinding(thrown16, () => {
 								if (live8) {
-									dropGlue10(held3);
+									dropGlue20(held3);
 								}
 							});
 							throw thrown16;
 						} finally {
 							if (!unwound16) {
 								if (live8) {
-									dropGlue10(held3);
+									dropGlue20(held3);
 								}
 							}
 						}
@@ -2830,12 +3346,12 @@ export function keyed(): undefined {
 					}
 					mark("btree or_insert_with_key");
 					BTreeMap.extend(tree, [[{ 0: "btree key b" } satisfies Loud, { 0: "btree value new" } satisfies Loud] satisfies [Loud, Loud]] satisfies [Loud, Loud][], {
-						key: dropGlue2,
-						value: dropGlue2
+						key: dropGlue12,
+						value: dropGlue12
 					});
 					mark("btree extend");
-					let other: BTreeMapType<Loud, Loud> = BTreeMap.from([[{ 0: "btree key b" } satisfies Loud, { 0: "btree append" } satisfies Loud] satisfies [Loud, Loud]] satisfies [Loud, Loud][], impl4, {
-						...impl6,
+					let other: BTreeMapType<Loud, Loud> = BTreeMap.from([[{ 0: "btree key b" } satisfies Loud, { 0: "btree append" } satisfies Loud] satisfies [Loud, Loud]] satisfies [Loud, Loud][], impl4_2, {
+						...impl6_2,
 						isEq: true
 					}, {
 						size: 32,
@@ -2853,15 +3369,15 @@ export function keyed(): undefined {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}, {
-						key: dropGlue2,
-						value: dropGlue2
+						key: dropGlue12,
+						value: dropGlue12
 					});
 					{
 						let unwound41 = false;
 						try {
 							BTreeMap.append(tree, other, {
-								key: dropGlue2,
-								value: dropGlue2
+								key: dropGlue12,
+								value: dropGlue12
 							});
 							mark("btree append");
 							let valuesOnly: BTreeMapType<string, Loud> = BTreeMap.from([["plain key", { 0: "btree value only" } satisfies Loud] satisfies [string, Loud]] satisfies [string, Loud][], Str.Ord, {
@@ -2885,14 +3401,14 @@ export function keyed(): undefined {
 								name: "(&str, testground::kit::Loud)",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-							}, { value: dropGlue2 });
+							}, { value: dropGlue12 });
 							{
 								let unwound40 = false;
 								try {
-									BTreeMap.clear(valuesOnly, { value: dropGlue2 });
+									BTreeMap.clear(valuesOnly, { value: dropGlue12 });
 									mark("btree value glue");
-									let keysOnly: BTreeMapType<Loud, number> = BTreeMap.from([[{ 0: "btree key only" } satisfies Loud, 1] satisfies [Loud, number]] satisfies [Loud, number][], impl4, {
-										...impl6,
+									let keysOnly: BTreeMapType<Loud, number> = BTreeMap.from([[{ 0: "btree key only" } satisfies Loud, 1] satisfies [Loud, number]] satisfies [Loud, number][], impl4_2, {
+										...impl6_2,
 										isEq: true
 									}, {
 										size: 24,
@@ -2909,14 +3425,14 @@ export function keyed(): undefined {
 										name: "(testground::kit::Loud, i32)",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-									}, { key: dropGlue2 });
+									}, { key: dropGlue12 });
 									{
 										let unwound39 = false;
 										try {
-											BTreeMap.clear(keysOnly, { key: dropGlue2 });
+											BTreeMap.clear(keysOnly, { key: dropGlue12 });
 											mark("btree key glue");
 											let hashSet: HashSetType<Loud, RandomStateType> = HashSet.from([{ 0: "hash set same" } satisfies Loud] satisfies Loud[], impl3_2, {
-												...impl6,
+												...impl6_2,
 												isEq: true
 											}, {
 												size: 16,
@@ -2933,11 +3449,11 @@ export function keyed(): undefined {
 												name: "testground::kit::Loud",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-											}, HashMap.WIDE, dropGlue2);
+											}, HashMap.WIDE, dropGlue12);
 											{
 												let unwound38 = false;
 												try {
-													HashSet.extend(hashSet, [{ 0: "hash set same" } satisfies Loud] satisfies Loud[], dropGlue2);
+													HashSet.extend(hashSet, [{ 0: "hash set same" } satisfies Loud] satisfies Loud[], dropGlue12);
 													mark("hash set extend");
 													const s6: HashSetType<Loud, RandomStateType> = hashSet;
 													let v11!: Remade<{
@@ -2957,12 +3473,12 @@ export function keyed(): undefined {
 																	return Str.endsWith(value2[0], "same");
 																}, (): void => {
 																	if (owned6) {
-																		dropGlue2(capture12);
+																		dropGlue12(capture12);
 																	}
 																}), (): Remade<{
 																	"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																}["call"]> => {
-																	const made6: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture12]);
+																	const made6: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture12]);
 																	return make6(made6[0]);
 																});
 															};
@@ -2971,14 +3487,14 @@ export function keyed(): undefined {
 															unwound18 = true;
 															unwinding(thrown18, () => {
 																if (live9) {
-																	dropGlue2(capture11);
+																	dropGlue12(capture11);
 																}
 															});
 															throw thrown18;
 														} finally {
 															if (!unwound18) {
 																if (live9) {
-																	dropGlue2(capture11);
+																	dropGlue12(capture11);
 																}
 															}
 														}
@@ -2990,7 +3506,7 @@ export function keyed(): undefined {
 													{
 														let unwound19 = false;
 														try {
-															v12 = HashSet.retain(s6, closure6, dropGlue2);
+															v12 = HashSet.retain(s6, closure6, dropGlue12);
 														} catch (thrown19) {
 															unwound19 = true;
 															unwinding(thrown19, () => {
@@ -3004,16 +3520,16 @@ export function keyed(): undefined {
 														}
 													}
 													mark("hash set retain");
-													HashSet.clear(hashSet, dropGlue2);
+													HashSet.clear(hashSet, dropGlue12);
 													mark("hash set clear");
-													let set: BTreeSetType<Loud> = BTreeSet.new(impl4) satisfies BTreeSetType<Loud>;
+													let set: BTreeSetType<Loud> = BTreeSet.new(impl4_2) satisfies BTreeSetType<Loud>;
 													{
 														let unwound37 = false;
 														try {
-															BTreeSet.insert(set, { 0: "set same" } satisfies Loud, dropGlue2);
-															BTreeSet.insert(set, { 0: "set same" } satisfies Loud, dropGlue2);
+															BTreeSet.insert(set, { 0: "set same" } satisfies Loud, dropGlue12);
+															BTreeSet.insert(set, { 0: "set same" } satisfies Loud, dropGlue12);
 															mark("set insert");
-															BTreeSet.extend(set, [{ 0: "set same" } satisfies Loud, { 0: "set other" } satisfies Loud] satisfies Loud[], dropGlue2);
+															BTreeSet.extend(set, [{ 0: "set same" } satisfies Loud, { 0: "set other" } satisfies Loud] satisfies Loud[], dropGlue12);
 															mark("set extend");
 															const s7: BTreeSetType<Loud> = set;
 															let v13!: Remade<{
@@ -3033,12 +3549,12 @@ export function keyed(): undefined {
 																			return Str.endsWith(value3[0], "other");
 																		}, (): void => {
 																			if (owned7) {
-																				dropGlue2(capture14);
+																				dropGlue12(capture14);
 																			}
 																		}), (): Remade<{
 																			"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																		}["call"]> => {
-																			const made7: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture14]);
+																			const made7: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture14]);
 																			return make7(made7[0]);
 																		});
 																	};
@@ -3047,14 +3563,14 @@ export function keyed(): undefined {
 																	unwound20 = true;
 																	unwinding(thrown20, () => {
 																		if (live10) {
-																			dropGlue2(capture13);
+																			dropGlue12(capture13);
 																		}
 																	});
 																	throw thrown20;
 																} finally {
 																	if (!unwound20) {
 																		if (live10) {
-																			dropGlue2(capture13);
+																			dropGlue12(capture13);
 																		}
 																	}
 																}
@@ -3066,7 +3582,7 @@ export function keyed(): undefined {
 															{
 																let unwound21 = false;
 																try {
-																	v14 = BTreeSet.retain(s7, closure7, dropGlue2);
+																	v14 = BTreeSet.retain(s7, closure7, dropGlue12);
 																} catch (thrown21) {
 																	unwound21 = true;
 																	unwinding(thrown21, () => {
@@ -3080,10 +3596,10 @@ export function keyed(): undefined {
 																}
 															}
 															mark("set retain");
-															BTreeSet.clear(set, dropGlue2);
+															BTreeSet.clear(set, dropGlue12);
 															mark("set clear");
-															let left: BTreeSetType<Loud> = BTreeSet.from([{ 0: "set append same" } satisfies Loud] satisfies Loud[], impl4, impl7, {
-																...impl6,
+															let left: BTreeSetType<Loud> = BTreeSet.from([{ 0: "set append same" } satisfies Loud] satisfies Loud[], impl4_2, impl7, {
+																...impl6_2,
 																isEq: true
 															}, {
 																size: 16,
@@ -3100,7 +3616,7 @@ export function keyed(): undefined {
 																name: "testground::kit::Loud",
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-															}, dropGlue2);
+															}, dropGlue12);
 															{
 																let unwound36 = false;
 																try {
@@ -3109,8 +3625,8 @@ export function keyed(): undefined {
 																		let unwound22 = false;
 																		try {
 																			const s8: BTreeSetType<Loud> = left;
-																			const t5: BTreeSetType<Loud> = BTreeSet.from([{ 0: "set append same" } satisfies Loud] satisfies Loud[], impl4, impl7, {
-																				...impl6,
+																			const t5: BTreeSetType<Loud> = BTreeSet.from([{ 0: "set append same" } satisfies Loud] satisfies Loud[], impl4_2, impl7, {
+																				...impl6_2,
 																				isEq: true
 																			}, {
 																				size: 16,
@@ -3127,21 +3643,21 @@ export function keyed(): undefined {
 																				name: "testground::kit::Loud",
 																				identity: "[identity]",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-																			}, dropGlue2);
+																			}, dropGlue12);
 																			tmp5 = t5;
-																			BTreeSet.append(s8, t5, dropGlue2);
+																			BTreeSet.append(s8, t5, dropGlue12);
 																		} catch (thrown22) {
 																			unwound22 = true;
 																			unwinding(thrown22, () => {
 																				if (tmp5 !== void 0) {
-																					dropGlue11(tmp5);
+																					dropGlue21(tmp5);
 																				}
 																			});
 																			throw thrown22;
 																		} finally {
 																			if (!unwound22) {
 																				if (tmp5 !== void 0) {
-																					dropGlue11(tmp5);
+																					dropGlue21(tmp5);
 																				}
 																			}
 																		}
@@ -3162,7 +3678,7 @@ export function keyed(): undefined {
 																		name: "testground::kit::Loud",
 																		identity: "[identity]",
 																		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-																	}, dropGlue2);
+																	}, dropGlue12);
 																	{
 																		let unwound35 = false;
 																		try {
@@ -3184,12 +3700,12 @@ export function keyed(): undefined {
 																							return Str.endsWith(value4[0], "b");
 																						}, (): void => {
 																							if (owned8) {
-																								dropGlue2(capture16);
+																								dropGlue12(capture16);
 																							}
 																						}), (): Remade<{
 																							"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): boolean;
 																						}["call"]> => {
-																							const made8: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture16]);
+																							const made8: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture16]);
 																							return make8(made8[0]);
 																						});
 																					};
@@ -3198,14 +3714,14 @@ export function keyed(): undefined {
 																					unwound23 = true;
 																					unwinding(thrown23, () => {
 																						if (live11) {
-																							dropGlue2(capture15);
+																							dropGlue12(capture15);
 																						}
 																					});
 																					throw thrown23;
 																				} finally {
 																					if (!unwound23) {
 																						if (live11) {
-																							dropGlue2(capture15);
+																							dropGlue12(capture15);
 																						}
 																					}
 																				}
@@ -3217,7 +3733,7 @@ export function keyed(): undefined {
 																			{
 																				let unwound24 = false;
 																				try {
-																					v16 = BinaryHeap.retain(s9, closure8, dropGlue2);
+																					v16 = BinaryHeap.retain(s9, closure8, dropGlue12);
 																				} catch (thrown24) {
 																					unwound24 = true;
 																					unwinding(thrown24, () => {
@@ -3231,7 +3747,7 @@ export function keyed(): undefined {
 																				}
 																			}
 																			mark("heap retain");
-																			BinaryHeap.clear(heap, dropGlue2);
+																			BinaryHeap.clear(heap, dropGlue12);
 																			mark("heap clear");
 																			let heap2: BinaryHeapType<Loud> = BinaryHeap.from([{ 0: "heap drain a" } satisfies Loud, { 0: "heap drain b" } satisfies Loud] satisfies Loud[], impl7, {
 																				size: 16,
@@ -3248,15 +3764,15 @@ export function keyed(): undefined {
 																				name: "testground::kit::Loud",
 																				identity: "[identity]",
 																				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-																			}, dropGlue2);
+																			}, dropGlue12);
 																			{
 																				let unwound26 = false;
 																				try {
-																					let drain: IterType<Loud> = BinaryHeap.drain(heap2, dropGlue2);
+																					let drain: IterType<Loud> = BinaryHeap.drain(heap2, dropGlue12);
 																					{
 																						let unwound25 = false;
 																						try {
-																							dropGlue7(Iter.next(drain));
+																							dropGlue17(Iter.next(drain));
 																							mark("heap drain next");
 																						} catch (thrown25) {
 																							unwound25 = true;
@@ -3273,12 +3789,12 @@ export function keyed(): undefined {
 																				} catch (thrown26) {
 																					unwound26 = true;
 																					unwinding(thrown26, () => {
-																						dropGlue12(heap2);
+																						dropGlue22(heap2);
 																					});
 																					throw thrown26;
 																				} finally {
 																					if (!unwound26) {
-																						dropGlue12(heap2);
+																						dropGlue22(heap2);
 																					}
 																				}
 																			}
@@ -3292,21 +3808,21 @@ export function keyed(): undefined {
 																						return option;
 																					}, (value5: OptionType<Loud>) => {
 																						option = value5;
-																					}), { 0: "option new" } satisfies Loud, false, dropGlue2);
+																					}), { 0: "option new" } satisfies Loud, false, dropGlue12);
 																					mark("option insert");
 																					live12 = false;
-																					dropGlue7(option);
+																					dropGlue17(option);
 																					let option2: OptionType<Loud> = some({ 0: "option replace old" } satisfies Loud);
 																					{
 																						let unwound33 = false;
 																						try {
-																							dropGlue7(Option.replace(ref(() => {
+																							dropGlue17(Option.replace(ref(() => {
 																								return option2;
 																							}, (value6: OptionType<Loud>) => {
 																								option2 = value6;
 																							}), { 0: "option replace new" } satisfies Loud));
 																							mark("option replace");
-																							dropGlue7(Option.take(ref(() => {
+																							dropGlue17(Option.take(ref(() => {
 																								return option2;
 																							}, (value7: OptionType<Loud>) => {
 																								option2 = value7;
@@ -3321,7 +3837,7 @@ export function keyed(): undefined {
 																										let unwound31 = false;
 																										try {
 																											Mem.swapObjects(left2, right);
-																											dropGlue2(Mem.replaceObject(left2, { 0: "mem replacement" } satisfies Loud));
+																											dropGlue12(Mem.replaceObject(left2, { 0: "mem replacement" } satisfies Loud));
 																											mark("mem moves");
 																											const shared: RcType<number> = Rc.new(7);
 																											{
@@ -3347,14 +3863,14 @@ export function keyed(): undefined {
 																																	unwound27 = true;
 																																	unwinding(thrown27, () => {
 																																		if (live13) {
-																																			dropGlue13(held4);
+																																			dropGlue23(held4);
 																																		}
 																																	});
 																																	throw thrown27;
 																																} finally {
 																																	if (!unwound27) {
 																																		if (live13) {
-																																			dropGlue13(held4);
+																																			dropGlue23(held4);
 																																		}
 																																	}
 																																}
@@ -3366,14 +3882,14 @@ export function keyed(): undefined {
 																															unwound28 = true;
 																															unwinding(thrown28, () => {
 																																if (live14) {
-																																	dropGlue13(held5);
+																																	dropGlue23(held5);
 																																}
 																															});
 																															throw thrown28;
 																														} finally {
 																															if (!unwound28) {
 																																if (live14) {
-																																	dropGlue13(held5);
+																																	dropGlue23(held5);
 																																}
 																															}
 																														}
@@ -3416,7 +3932,7 @@ export function keyed(): undefined {
 																																debugHex: null
 																															}]);
 																															print(v17);
-																															Vec.truncate(counts, IntegerCrossing.narrowCountHybrid(1), dropGlue13);
+																															Vec.truncate(counts, IntegerCrossing.narrowCountHybrid(1), dropGlue23);
 																															let v18!: Arguments;
 																															const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number | bigint];
 																															const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
@@ -3436,60 +3952,60 @@ export function keyed(): undefined {
 																														} catch (thrown29) {
 																															unwound29 = true;
 																															unwinding(thrown29, () => {
-																																dropGlue14(counts);
+																																dropGlue24(counts);
 																															});
 																															throw thrown29;
 																														} finally {
 																															if (!unwound29) {
-																																dropGlue14(counts);
+																																dropGlue24(counts);
 																															}
 																														}
 																													}
 																												} catch (thrown30) {
 																													unwound30 = true;
 																													unwinding(thrown30, () => {
-																														dropGlue13(shared);
+																														dropGlue23(shared);
 																													});
 																													throw thrown30;
 																												} finally {
 																													if (!unwound30) {
-																														dropGlue13(shared);
+																														dropGlue23(shared);
 																													}
 																												}
 																											}
 																										} catch (thrown31) {
 																											unwound31 = true;
 																											unwinding(thrown31, () => {
-																												dropGlue2(right);
+																												dropGlue12(right);
 																											});
 																											throw thrown31;
 																										} finally {
 																											if (!unwound31) {
-																												dropGlue2(right);
+																												dropGlue12(right);
 																											}
 																										}
 																									}
 																								} catch (thrown32) {
 																									unwound32 = true;
 																									unwinding(thrown32, () => {
-																										dropGlue2(left2);
+																										dropGlue12(left2);
 																									});
 																									throw thrown32;
 																								} finally {
 																									if (!unwound32) {
-																										dropGlue2(left2);
+																										dropGlue12(left2);
 																									}
 																								}
 																							}
 																						} catch (thrown33) {
 																							unwound33 = true;
 																							unwinding(thrown33, () => {
-																								dropGlue7(option2);
+																								dropGlue17(option2);
 																							});
 																							throw thrown33;
 																						} finally {
 																							if (!unwound33) {
-																								dropGlue7(option2);
+																								dropGlue17(option2);
 																							}
 																						}
 																					}
@@ -3497,14 +4013,14 @@ export function keyed(): undefined {
 																					unwound34 = true;
 																					unwinding(thrown34, () => {
 																						if (live12) {
-																							dropGlue7(option);
+																							dropGlue17(option);
 																						}
 																					});
 																					throw thrown34;
 																				} finally {
 																					if (!unwound34) {
 																						if (live12) {
-																							dropGlue7(option);
+																							dropGlue17(option);
 																						}
 																					}
 																				}
@@ -3512,113 +4028,115 @@ export function keyed(): undefined {
 																		} catch (thrown35) {
 																			unwound35 = true;
 																			unwinding(thrown35, () => {
-																				dropGlue12(heap);
+																				dropGlue22(heap);
 																			});
 																			throw thrown35;
 																		} finally {
 																			if (!unwound35) {
-																				dropGlue12(heap);
+																				dropGlue22(heap);
 																			}
 																		}
 																	}
 																} catch (thrown36) {
 																	unwound36 = true;
 																	unwinding(thrown36, () => {
-																		dropGlue11(left);
+																		dropGlue21(left);
 																	});
 																	throw thrown36;
 																} finally {
 																	if (!unwound36) {
-																		dropGlue11(left);
+																		dropGlue21(left);
 																	}
 																}
 															}
 														} catch (thrown37) {
 															unwound37 = true;
 															unwinding(thrown37, () => {
-																dropGlue11(set);
+																dropGlue21(set);
 															});
 															throw thrown37;
 														} finally {
 															if (!unwound37) {
-																dropGlue11(set);
+																dropGlue21(set);
 															}
 														}
 													}
 												} catch (thrown38) {
 													unwound38 = true;
 													unwinding(thrown38, () => {
-														dropGlue15(hashSet);
+														dropGlue25(hashSet);
 													});
 													throw thrown38;
 												} finally {
 													if (!unwound38) {
-														dropGlue15(hashSet);
+														dropGlue25(hashSet);
 													}
 												}
 											}
 										} catch (thrown39) {
 											unwound39 = true;
 											unwinding(thrown39, () => {
-												dropGlue16(keysOnly);
+												dropGlue26(keysOnly);
 											});
 											throw thrown39;
 										} finally {
 											if (!unwound39) {
-												dropGlue16(keysOnly);
+												dropGlue26(keysOnly);
 											}
 										}
 									}
 								} catch (thrown40) {
 									unwound40 = true;
 									unwinding(thrown40, () => {
-										dropGlue17(valuesOnly);
+										dropGlue27(valuesOnly);
 									});
 									throw thrown40;
 								} finally {
 									if (!unwound40) {
-										dropGlue17(valuesOnly);
+										dropGlue27(valuesOnly);
 									}
 								}
 							}
 						} catch (thrown41) {
 							unwound41 = true;
 							unwinding(thrown41, () => {
-								dropGlue18(other);
+								dropGlue28(other);
 							});
 							throw thrown41;
 						} finally {
 							if (!unwound41) {
-								dropGlue18(other);
+								dropGlue28(other);
 							}
 						}
 					}
 				} catch (thrown42) {
 					unwound42 = true;
 					unwinding(thrown42, () => {
-						dropGlue18(tree);
+						dropGlue28(tree);
 					});
 					throw thrown42;
 				} finally {
 					if (!unwound42) {
-						dropGlue18(tree);
+						dropGlue28(tree);
 					}
 				}
 			}
 		} catch (thrown43) {
 			unwound43 = true;
 			unwinding(thrown43, () => {
-				dropGlue19(map);
+				dropGlue29(map);
 			});
 			throw thrown43;
 		} finally {
 			if (!unwound43) {
-				dropGlue19(map);
+				dropGlue29(map);
 			}
 		}
 	}
 }
 export function main(): undefined {
+	nested(5, 6);
+	keptAt(8);
 	ownedClosures();
 	sequences();
 	keyed();
@@ -3644,35 +4162,35 @@ export function panicCaseArrayMap(): undefined {
 							}),
 							isEq: true
 						}.eq(value[0], "panic input")) {
-							return panicArguments(Fmt.compose(["array map"], [], []), panicSite0);
+							return panicArguments(Fmt.compose(["array map"], [], []), panicSite1);
 						}
 						return { 0: "mapped" } satisfies Loud;
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
-							dropGlue2(value);
+							dropGlue12(value);
 						});
 						throw thrown;
 					} finally {
 						if (!unwound) {
-							dropGlue2(value);
+							dropGlue12(value);
 						}
 					}
 				}
-			}, dropGlue2, dropGlue2);
+			}, dropGlue12, dropGlue12);
 			tmp = t;
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
 				if (tmp !== void 0) {
-					dropGlue20(tmp);
+					dropGlue30(tmp);
 				}
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
 				if (tmp !== void 0) {
-					dropGlue20(tmp);
+					dropGlue30(tmp);
 				}
 			}
 		}
@@ -3722,17 +4240,17 @@ export function panicCaseMinByKey(): undefined {
 												}),
 												isEq: true
 											}.eq(value[0], "left")) {
-												return panicArguments(Fmt.compose(["choice key"], [], []), panicSite1);
+												return panicArguments(Fmt.compose(["choice key"], [], []), panicSite2);
 											}
 											return { 0: "key" } satisfies Loud;
 										}, (): void => {
 											if (owned) {
-												dropGlue2(capture2);
+												dropGlue12(capture2);
 											}
 										}), (): Remade<{
 											"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): Loud;
 										}["call"]> => {
-											const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
+											const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture2]);
 											return make(made[0]);
 										});
 									};
@@ -3741,14 +4259,14 @@ export function panicCaseMinByKey(): undefined {
 									unwound = true;
 									unwinding(thrown, () => {
 										if (live) {
-											dropGlue2(capture);
+											dropGlue12(capture);
 										}
 									});
 									throw thrown;
 								} finally {
 									if (!unwound) {
 										if (live) {
-											dropGlue2(capture);
+											dropGlue12(capture);
 										}
 									}
 								}
@@ -3759,14 +4277,14 @@ export function panicCaseMinByKey(): undefined {
 							unwound2 = true;
 							unwinding(thrown2, () => {
 								if (live2) {
-									dropGlue2(held);
+									dropGlue12(held);
 								}
 							});
 							throw thrown2;
 						} finally {
 							if (!unwound2) {
 								if (live2) {
-									dropGlue2(held);
+									dropGlue12(held);
 								}
 							}
 						}
@@ -3778,14 +4296,14 @@ export function panicCaseMinByKey(): undefined {
 					unwound3 = true;
 					unwinding(thrown3, () => {
 						if (live3) {
-							dropGlue2(held2);
+							dropGlue12(held2);
 						}
 					});
 					throw thrown3;
 				} finally {
 					if (!unwound3) {
 						if (live3) {
-							dropGlue2(held2);
+							dropGlue12(held2);
 						}
 					}
 				}
@@ -3797,7 +4315,7 @@ export function panicCaseMinByKey(): undefined {
 			{
 				let unwound4 = false;
 				try {
-					v2 = Cmp.minByKey(held2, s2, closure, impl7, dropGlue2, dropGlue2);
+					v2 = Cmp.minByKey(held2, s2, closure, impl7, dropGlue12, dropGlue12);
 				} catch (thrown4) {
 					unwound4 = true;
 					unwinding(thrown4, () => {
@@ -3816,14 +4334,14 @@ export function panicCaseMinByKey(): undefined {
 			unwound5 = true;
 			unwinding(thrown5, () => {
 				if (tmp !== void 0) {
-					dropGlue2(tmp);
+					dropGlue12(tmp);
 				}
 			});
 			throw thrown5;
 		} finally {
 			if (!unwound5) {
 				if (tmp !== void 0) {
-					dropGlue2(tmp);
+					dropGlue12(tmp);
 				}
 			}
 		}
@@ -3836,21 +4354,21 @@ export function panicCaseMaxBy(): undefined {
 		let unwound = false;
 		try {
 			const t: Loud = Cmp.maxBy({ 0: "left" } satisfies Loud, { 0: "right" } satisfies Loud, (_: Loud, _2: Loud): never => {
-				return panicArguments(Fmt.compose(["max comparison"], [], []), panicSite2);
-			}, dropGlue2);
+				return panicArguments(Fmt.compose(["max comparison"], [], []), panicSite3);
+			}, dropGlue12);
 			tmp = t;
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (tmp !== void 0) {
-					dropGlue2(tmp);
+					dropGlue12(tmp);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (tmp !== void 0) {
-					dropGlue2(tmp);
+					dropGlue12(tmp);
 				}
 			}
 		}
@@ -3863,21 +4381,21 @@ export function panicCaseMinBy(): undefined {
 		let unwound = false;
 		try {
 			const t: Loud = Cmp.minBy({ 0: "left" } satisfies Loud, { 0: "right" } satisfies Loud, (_: Loud, _2: Loud): never => {
-				return panicArguments(Fmt.compose(["min comparison"], [], []), panicSite3);
-			}, dropGlue2);
+				return panicArguments(Fmt.compose(["min comparison"], [], []), panicSite4);
+			}, dropGlue12);
 			tmp = t;
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (tmp !== void 0) {
-					dropGlue2(tmp);
+					dropGlue12(tmp);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (tmp !== void 0) {
-					dropGlue2(tmp);
+					dropGlue12(tmp);
 				}
 			}
 		}
@@ -3897,23 +4415,23 @@ export function panicCaseMaxByKey(): undefined {
 					}),
 					isEq: true
 				}.eq(value[0], "left")) {
-					return panicArguments(Fmt.compose(["max key"], [], []), panicSite4);
+					return panicArguments(Fmt.compose(["max key"], [], []), panicSite5);
 				}
 				return { 0: "key" } satisfies Loud;
-			}, impl7, dropGlue2, dropGlue2);
+			}, impl7, dropGlue12, dropGlue12);
 			tmp = t;
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (tmp !== void 0) {
-					dropGlue2(tmp);
+					dropGlue12(tmp);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (tmp !== void 0) {
-					dropGlue2(tmp);
+					dropGlue12(tmp);
 				}
 			}
 		}
@@ -3943,17 +4461,17 @@ export function panicCaseIteratorClosure(): undefined {
 						let owned = true;
 						return Closure.remade(Closure.owning((value: number): boolean => {
 							if (value === 1) {
-								return panicArguments(Fmt.compose(["iterator closure"], [], []), panicSite5);
+								return panicArguments(Fmt.compose(["iterator closure"], [], []), panicSite6);
 							}
 							return false;
 						}, (): void => {
 							if (owned) {
-								dropGlue2(capture2);
+								dropGlue12(capture2);
 							}
 						}), (): Remade<{
 							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 						}["call"]> => {
-							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue2], Location.stdAt(stdSite0)).clone([capture2]);
+							const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue12], Location.stdAt(stdSite1)).clone([capture2]);
 							return make(made[0]);
 						});
 					};
@@ -3962,14 +4480,14 @@ export function panicCaseIteratorClosure(): undefined {
 					unwound = true;
 					unwinding(thrown, () => {
 						if (live) {
-							dropGlue2(capture);
+							dropGlue12(capture);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (live) {
-							dropGlue2(capture);
+							dropGlue12(capture);
 						}
 					}
 				}
@@ -4000,39 +4518,57 @@ export function panicCaseIteratorClosure(): undefined {
 			unwound3 = true;
 			unwinding(thrown3, () => {
 				if (tmp !== void 0) {
-					dropGlue4(tmp);
+					dropGlue14(tmp);
 				}
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
 				if (tmp !== void 0) {
-					dropGlue4(tmp);
+					dropGlue14(tmp);
 				}
 			}
 		}
 	}
 	return;
 }
-export const impl1 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
+export function impl2(N: number | bigint): {
+	"kept"(arg0: [Buffer, number]): string;
+} {
+	const record = { kept: (arg0: [Buffer, number]): string => {
+		return kept(arg0, N);
+	} };
+	return record;
+}
+export function impl3<Held extends {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+}["call"]>(N: number | bigint, drop0?: (value: Held) => void): {
+	"kept"(arg0: [Buffer, Held]): string;
+} {
+	const record2 = { kept: (arg0: [Buffer, Held]): string => {
+		return kept2<Held>(arg0, N, drop0);
+	} };
+	return record2;
+}
+export const impl4 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return next(deref(arg0));
 } };
-export const impl3 = {
+export const impl6 = {
 	intoIter: (arg0: Two): Countdown => {
 		return intoIter(arg0);
 	},
-	IntoIter_drop: dropGlue4,
-	intoIter_0: impl1
+	IntoIter_drop: dropGlue14,
+	intoIter_0: impl4
 };
-const pointed$[crate]_95289: {
+const pointed$[crate]_98541: {
 	"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 }["call"] = (argument0_: Loud, argument1_: Loud): OrderingType => {
 	return cmp(argument0_, argument1_);
 };
-Island.registerValue("[crate]:95289", pointed$[crate]_95289);
-const pointed$[crate]_95300: {
+Island.registerValue("[crate]:98541", pointed$[crate]_98541);
+const pointed$[crate]_98552: {
 	"call"(arg0: Loud, arg1: Loud, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 }["call"] = (argument0_2: Loud, argument1_2: Loud): OrderingType => {
 	return cmp(argument0_2, argument1_2);
 };
-Island.registerValue("[crate]:95300", pointed$[crate]_95300);
+Island.registerValue("[crate]:98552", pointed$[crate]_98552);

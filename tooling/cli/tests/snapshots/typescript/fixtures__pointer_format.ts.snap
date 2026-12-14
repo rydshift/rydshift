@@ -4,7 +4,7 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U32, RustString, Fmt, Formatter, print } from "@rydshift/mirror";
 import type { ResultType, Arguments, Argument, FormatterType, FmtErrorType, RustStringType } from "@rydshift/mirror";
-type Handle = {
+export type Handle = {
 	0: number;
 };
 export function fmt(self: Handle, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -27,7 +27,7 @@ export function fmt(self: Handle, formatter: FormatterType): ResultType<undefine
 	const text: RustStringType = v;
 	return Formatter.pad(formatter, text.text);
 }
-function shown<T>(value: T, dictionary1: {
+export function shown<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): RustStringType {
 	let v!: RustStringType;

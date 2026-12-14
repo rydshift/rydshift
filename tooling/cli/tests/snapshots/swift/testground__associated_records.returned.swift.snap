@@ -106,21 +106,21 @@ extension crate.associated_records {
 
             associatedtype _Associated848_PartBound1: RydshiftMirror.CloneWitness where _Associated848_PartBound1.Value == _Associated848_Part
 
-            func Stocked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated848_Part
+            func testground_associated_records_returned_Stocked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated848_Part
 
-            func Stocked_items(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<_Associated848_Part>
+            func testground_associated_records_returned_Stocked_items(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<_Associated848_Part>
 
-            func Stocked_queue(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.VecDeque<_Associated848_Part>
+            func testground_associated_records_returned_Stocked_queue(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.VecDeque<_Associated848_Part>
 
-            func Stocked_shelf(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>
+            func testground_associated_records_returned_Stocked_shelf(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>
 
-            func Stocked_split(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<_Associated848_Part>, RydshiftMirror.MutRef<Swift.UInt8>)
+            func testground_associated_records_returned_Stocked_split(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<_Associated848_Part>, RydshiftMirror.MutRef<Swift.UInt8>)
 
-            func Stocked_filled(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<_Associated848_Part>>
+            func testground_associated_records_returned_Stocked_filled(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<_Associated848_Part>>
 
-            func Stocked_own() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<_Associated848_Part>
+            func testground_associated_records_returned_Stocked_own() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<_Associated848_Part>
 
-            func Stocked_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_associated_records_returned_Stocked_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
             func Debug_fmt(_ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult
 
@@ -149,31 +149,31 @@ extension crate.associated_records {
 
                 public typealias _Associated848_PartBound1 = ObjectImplWitness._Associated848_PartBound1
 
-                public func Stocked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated848_Part {
+                public func testground_associated_records_returned_Stocked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated848_Part {
                     return try ObjectImplWitness.part(self.value.value, param0)
                 }
 
-                public func Stocked_items(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<_Associated848_Part> {
+                public func testground_associated_records_returned_Stocked_items(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<_Associated848_Part> {
                     return try ObjectImplWitness.items(self.value.value, param0)
                 }
 
-                public func Stocked_queue(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.VecDeque<_Associated848_Part> {
+                public func testground_associated_records_returned_Stocked_queue(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.VecDeque<_Associated848_Part> {
                     return try ObjectImplWitness.queue(self.value.value, param0)
                 }
 
-                public func Stocked_shelf(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>> {
+                public func testground_associated_records_returned_Stocked_shelf(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>> {
                     return try ObjectImplWitness.shelf(self.value.value, param0)
                 }
 
-                public func Stocked_split(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<_Associated848_Part>, RydshiftMirror.MutRef<Swift.UInt8>) {
+                public func testground_associated_records_returned_Stocked_split(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<_Associated848_Part>, RydshiftMirror.MutRef<Swift.UInt8>) {
                     return try ObjectImplWitness.split(self.value.value, param0)
                 }
 
-                public func Stocked_filled(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<_Associated848_Part>> {
+                public func testground_associated_records_returned_Stocked_filled(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<_Associated848_Part>> {
                     return try ObjectImplWitness.filled(self.value.value, param0)
                 }
 
-                public func Stocked_own() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<_Associated848_Part> {
+                public func testground_associated_records_returned_Stocked_own() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<_Associated848_Part> {
                     return try ObjectImplWitness.own(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
                         return self.value.value
                     }, set: { (newValue: ObjectImplWitness.Value) -> () in
@@ -181,7 +181,7 @@ extension crate.associated_records {
                     }))
                 }
 
-                public func Stocked_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_returned_Stocked_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.counted(self.value.value)
                 }
 
@@ -195,6 +195,18 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -209,6 +221,7 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias _Associated848_Part = ObjectImplWitness._Associated848_Part
@@ -217,35 +230,35 @@ extension crate.associated_records {
 
                 public typealias _Associated848_PartBound1 = ObjectImplWitness._Associated848_PartBound1
 
-                public func Stocked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated848_Part {
+                public func testground_associated_records_returned_Stocked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated848_Part {
                     return try ObjectImplWitness.part(self.value.value, param0)
                 }
 
-                public func Stocked_items(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<_Associated848_Part> {
+                public func testground_associated_records_returned_Stocked_items(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<_Associated848_Part> {
                     return try ObjectImplWitness.items(self.value.value, param0)
                 }
 
-                public func Stocked_queue(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.VecDeque<_Associated848_Part> {
+                public func testground_associated_records_returned_Stocked_queue(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.VecDeque<_Associated848_Part> {
                     return try ObjectImplWitness.queue(self.value.value, param0)
                 }
 
-                public func Stocked_shelf(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>> {
+                public func testground_associated_records_returned_Stocked_shelf(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>> {
                     return try ObjectImplWitness.shelf(self.value.value, param0)
                 }
 
-                public func Stocked_split(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<_Associated848_Part>, RydshiftMirror.MutRef<Swift.UInt8>) {
+                public func testground_associated_records_returned_Stocked_split(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<_Associated848_Part>, RydshiftMirror.MutRef<Swift.UInt8>) {
                     return try ObjectImplWitness.split(self.value.value, param0)
                 }
 
-                public func Stocked_filled(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<_Associated848_Part>> {
+                public func testground_associated_records_returned_Stocked_filled(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<_Associated848_Part>> {
                     return try ObjectImplWitness.filled(self.value.value, param0)
                 }
 
-                public func Stocked_own() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<_Associated848_Part> {
+                public func testground_associated_records_returned_Stocked_own() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<_Associated848_Part> {
                     return try ObjectImplWitness.own(self.value)
                 }
 
-                public func Stocked_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_returned_Stocked_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.counted(self.value.value)
                 }
 
@@ -260,6 +273,20 @@ extension crate.associated_records {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Lent<ObjectImplWitness: crate.associated_records.returned.Stocked>: Object_Stocked {
@@ -273,6 +300,7 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias _Associated848_Part = ObjectImplWitness._Associated848_Part
@@ -281,35 +309,35 @@ extension crate.associated_records {
 
                 public typealias _Associated848_PartBound1 = ObjectImplWitness._Associated848_PartBound1
 
-                public func Stocked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated848_Part {
+                public func testground_associated_records_returned_Stocked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated848_Part {
                     return try ObjectImplWitness.part(self.value, param0)
                 }
 
-                public func Stocked_items(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<_Associated848_Part> {
+                public func testground_associated_records_returned_Stocked_items(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<_Associated848_Part> {
                     return try ObjectImplWitness.items(self.value, param0)
                 }
 
-                public func Stocked_queue(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.VecDeque<_Associated848_Part> {
+                public func testground_associated_records_returned_Stocked_queue(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.VecDeque<_Associated848_Part> {
                     return try ObjectImplWitness.queue(self.value, param0)
                 }
 
-                public func Stocked_shelf(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>> {
+                public func testground_associated_records_returned_Stocked_shelf(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>> {
                     return try ObjectImplWitness.shelf(self.value, param0)
                 }
 
-                public func Stocked_split(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<_Associated848_Part>, RydshiftMirror.MutRef<Swift.UInt8>) {
+                public func testground_associated_records_returned_Stocked_split(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<_Associated848_Part>, RydshiftMirror.MutRef<Swift.UInt8>) {
                     return try ObjectImplWitness.split(self.value, param0)
                 }
 
-                public func Stocked_filled(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<_Associated848_Part>> {
+                public func testground_associated_records_returned_Stocked_filled(_ param0: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<_Associated848_Part>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<_Associated848_Part>> {
                     return try ObjectImplWitness.filled(self.value, param0)
                 }
 
-                public func Stocked_own() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<_Associated848_Part> {
+                public func testground_associated_records_returned_Stocked_own() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<_Associated848_Part> {
                     Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
                 }
 
-                public func Stocked_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_returned_Stocked_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.counted(self.value)
                 }
 
@@ -323,6 +351,20 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -342,35 +384,35 @@ extension crate.associated_records {
                 public typealias Bound1 = Debug<ObjectAssociated0>
 
                 public static func part(_ param0: any crate.associated_records.returned.Object_Stocked<ObjectAssociated0>, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> ObjectAssociated0 {
-                    return try param0.Stocked_part(param1)
+                    return try param0.testground_associated_records_returned_Stocked_part(param1)
                 }
 
                 public static func items(_ param0: any crate.associated_records.returned.Object_Stocked<ObjectAssociated0>, _ param1: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<ObjectAssociated0> {
-                    return try param0.Stocked_items(param1)
+                    return try param0.testground_associated_records_returned_Stocked_items(param1)
                 }
 
                 public static func queue(_ param0: any crate.associated_records.returned.Object_Stocked<ObjectAssociated0>, _ param1: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.VecDeque<ObjectAssociated0> {
-                    return try param0.Stocked_queue(param1)
+                    return try param0.testground_associated_records_returned_Stocked_queue(param1)
                 }
 
                 public static func shelf(_ param0: any crate.associated_records.returned.Object_Stocked<ObjectAssociated0>, _ param1: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<ObjectAssociated0>> {
-                    return try param0.Stocked_shelf(param1)
+                    return try param0.testground_associated_records_returned_Stocked_shelf(param1)
                 }
 
                 public static func split(_ param0: any crate.associated_records.returned.Object_Stocked<ObjectAssociated0>, _ param1: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<ObjectAssociated0>, RydshiftMirror.MutRef<Swift.UInt8>) {
-                    return try param0.Stocked_split(param1)
+                    return try param0.testground_associated_records_returned_Stocked_split(param1)
                 }
 
                 public static func filled(_ param0: any crate.associated_records.returned.Object_Stocked<ObjectAssociated0>, _ param1: RydshiftMirror.MutRef<crate.associated_records.returned.Shelf<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Vec<ObjectAssociated0>> {
-                    return try param0.Stocked_filled(param1)
+                    return try param0.testground_associated_records_returned_Stocked_filled(param1)
                 }
 
                 public static func own(_ param0: RydshiftMirror.MutRef<any crate.associated_records.returned.Object_Stocked<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<ObjectAssociated0> {
-                    return try param0.value.Stocked_own()
+                    return try param0.value.testground_associated_records_returned_Stocked_own()
                 }
 
                 public static func counted(_ param0: any crate.associated_records.returned.Object_Stocked<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Stocked_counted()
+                    return try param0.testground_associated_records_returned_Stocked_counted()
                 }
             }
 
@@ -762,8 +804,8 @@ extension crate.associated_records {
                 return crate.associated_records.returned.impl2<_Own0, Witness1, Witness2, Witness3, Drop_Own0>.self
             }
 
-            public static func hold<V, Witness3: RydshiftMirror.DebugWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DefaultWitness, DropV: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TableItemsKind>(_ param0: Value, _ param1: V, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ required0: Required0.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> Any where Witness3.Value == V, Witness4.Value == V, Witness5.Value == V, DropV.Value == V {
-                let given: crate.associated_records.returned.Stock<V> = try Self.hold(param0, param1, witness3, witness4, witness5, required0, dropV)
+            @_disfavoredOverload public static func hold<LentV, LentWitness3: RydshiftMirror.DebugWitness, LentWitness4: RydshiftMirror.CloneWitness, LentWitness5: RydshiftMirror.DefaultWitness, LentDropV: RydshiftMirror.DropGlue, LentRequired0: RydshiftMirror.TableItemsKind>(_ param0: Value, _ param1: LentV, _ witness3: LentWitness3.Type, _ witness4: LentWitness4.Type, _ witness5: LentWitness5.Type, _ required0: LentRequired0.Type, _ dropV: LentDropV.Type) throws(RydshiftMirror.Panic) -> Any where LentWitness3.Value == LentV, LentWitness4.Value == LentV, LentWitness5.Value == LentV, LentDropV.Value == LentV {
+                let given: crate.associated_records.returned.Stock<LentV> = try Self.hold(param0, param1, witness3, witness4, witness5, required0, dropV)
                 return given
             }
 

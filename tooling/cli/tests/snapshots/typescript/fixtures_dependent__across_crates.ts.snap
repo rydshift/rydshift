@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_dependent.std-locations.ts";
 import { I32, Isize, U8, U32, Usize, IntegerCrossing, F64, Char, Str, Fmt, format, print, Island, Vec, some, unwinding, continued, continueUnwinding, Option, Tuple, Discriminant, Iter, Layouts } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, FormatterType, OrderingType, SliceMut, FmtErrorType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, OrderingType, SliceMut, FmtErrorType, SortLayout, LocationType } from "@rydshift/mirror";
 import { GREETING, drop, shout, largest, ranked, checkedDivide, Counter } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
 import { Shape, impl1 as impl1_2 } from "./deps/fixtures_dependency_base-0.1.0-[crate]/shapes.ts";
 import { impl0 as impl0_2, describe as describe2, describeAll, loudPair, impl2 as impl2_2, baseGreeting, impl0_2 as impl0_2_2 } from "./deps/fixtures_dependency-0.1.0-[crate]/index.ts";
@@ -32,10 +32,10 @@ function dropGlue3(value: Loud[]): void {
 		dropGlue2(element);
 	});
 }
-type Local = {
+export type Local = {
 	0: number;
 };
-type Shown = {
+export type Shown = {
 	0: number;
 };
 export function fmt(self: Shown, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -82,7 +82,7 @@ export function cmp(self: Shown, other: Shown): OrderingType {
 	print(v);
 	return U8.Ord.cmp(self[0], other[0]);
 }
-function rankedMarked<T>(items: T[], dictionary1: {
+export function rankedMarked<T>(items: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -90,66 +90,41 @@ function rankedMarked<T>(items: T[], dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
 }, layout0: SortLayout, drop0?: (value: T) => void): [T, string][] {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			live = false;
-			const held: ArrayIter<T> = Vec.intoIter<T>(items, drop0);
-			let s!: {
-				"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): [T, string];
-			}["call"];
-			let live3 = true;
-			{
-				let unwound2 = false;
-				try {
-					s = (item: T): [T, string] => {
-						let live2 = true;
-						{
-							let unwound = false;
-							try {
-								live2 = false;
-								return [item, "x"] satisfies [T, string];
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (live2) {
-										if (drop0 !== void 0) {
-											drop0(item);
-										}
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (live2) {
-										if (drop0 !== void 0) {
-											drop0(item);
-										}
-									}
+			return ranked<[T, string]>(Iter.collectVec(Iter.map(Vec.intoIter<T>(items, drop0), (item: T): [T, string] => {
+				let live2 = true;
+				{
+					let unwound = false;
+					try {
+						live2 = false;
+						return [item, "x"] satisfies [T, string];
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (live2) {
+								if (drop0 !== void 0) {
+									drop0(item);
+								}
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (live2) {
+								if (drop0 !== void 0) {
+									drop0(item);
 								}
 							}
 						}
-					};
-					live3 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live3) {
-							Iter.drop(held);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live3) {
-							Iter.drop(held);
-						}
 					}
 				}
-			}
-			return ranked<[T, string]>(Iter.collectVec(Iter.map(held, s), (value: [T, string]): void => {
+			}), (value: [T, string]): void => {
 				dropGlue0(value, drop0);
 			}, Layouts.tuple([layout0, {
 				size: 4,
@@ -193,16 +168,16 @@ function rankedMarked<T>(items: T[], dictionary1: {
 			}]), (value: [T, string]): void => {
 				dropGlue0(value, drop0);
 			});
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (live) {
 					dropGlue1(items, drop0);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				if (live) {
 					dropGlue1(items, drop0);
 				}
@@ -473,8 +448,9 @@ export function main(): undefined {
 		tag: "Square",
 		side: 2
 	} satisfies Shape) as Shape] satisfies Shape[];
-	loop: for (const item of shapes) {
-		const shape: Shape = item;
+	const len = shapes.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const shape: Shape = shapes[i] as Shape;
 		let v11!: Arguments;
 		const args21: [number, Shape] = [Shape.area(shape), shape] satisfies [number, Shape];
 		const args22: Argument[] = [Fmt.arg(args21[1], impl1_2.fmt), Fmt.arg(args21[0], F64.Display.fmt)] satisfies Argument[];
@@ -604,7 +580,7 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v14);
-			const louds: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([4, 5] satisfies number[], void 0, "positional"), pointed$[crate]_612), dropGlue2, {
+			const louds: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([4, 5] satisfies number[], void 0, "positional"), pointed$[crate]_776), dropGlue2, {
 				size: 1,
 				align: 1,
 				copy: false,
@@ -635,7 +611,7 @@ export function main(): undefined {
 					print(v15);
 					live = false;
 					dropGlue3(louds);
-					const readings: Reading[] = Iter.collectVec(Iter.chain(Iter.map(Vec.intoIter<number>([3, -1] satisfies number[], void 0, "positional"), pointed$[crate]_646), [({ tag: "Missing" } satisfies Reading) as Reading] satisfies Reading[]), void 0, {
+					const readings: Reading[] = Iter.collectVec(Iter.chain(Iter.map(Vec.intoIter<number>([3, -1] satisfies number[], void 0, "positional"), pointed$[crate]_810), [({ tag: "Missing" } satisfies Reading) as Reading] satisfies Reading[]), void 0, {
 						size: 4,
 						align: 2,
 						niche: {
@@ -757,13 +733,13 @@ export const impl6 = {
 		return shout<Local>(arg0, impl6);
 	}
 };
-const pointed$[crate]_612: {
+const pointed$[crate]_776: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:612", pointed$[crate]_612);
-const pointed$[crate]_646: {
+Island.registerValue("[crate]:776", pointed$[crate]_776);
+const pointed$[crate]_810: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Reading;
 }["call"] = (argument0: number) => {
 	return {
@@ -771,4 +747,4 @@ const pointed$[crate]_646: {
 		0: argument0
 	};
 };
-Island.registerValue("[crate]:646", pointed$[crate]_646);
+Island.registerValue("[crate]:810", pointed$[crate]_810);

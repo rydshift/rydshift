@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Bool, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, Tuple, ref, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, Bool, Str, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Tuple, ref, fieldRef, Discriminant, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/option_reference_patterns.rs", 6, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/option_reference_patterns.rs", 7, 9);
@@ -12,25 +12,17 @@ const panicSite4 = Location.at("tooling/fixtures/src/option_reference_patterns.r
 const panicSite5 = Location.at("tooling/fixtures/src/option_reference_patterns.rs", 33, 9);
 const panicSite6 = Location.at("tooling/fixtures/src/option_reference_patterns.rs", 34, 9);
 const panicSite7 = Location.at("tooling/fixtures/src/option_reference_patterns.rs", 43, 13);
-function bumpFirst(pairs: [number, number][] | SliceMut<[number, number]>): undefined {
+export function bumpFirst(pairs: [number, number][] | SliceMut<[number, number]>): undefined {
 	let left!: Ref<number>;
 	let right!: Ref<number>;
 	let patternValue: OptionType<Ref<[number, number]>> = Vec.firstMut(pairs);
-	if (true && patternValue !== null && true && (left = ref(() => {
-		return unwrapSome<Ref<[number, number]>>(patternValue).v[0];
-	}, (value: number) => {
-		return unwrapSome<Ref<[number, number]>>(patternValue).v[0] = value;
-	}), true) && (right = ref(() => {
-		return unwrapSome<Ref<[number, number]>>(patternValue).v[1];
-	}, (value2: number) => {
-		return unwrapSome<Ref<[number, number]>>(patternValue).v[1] = value2;
-	}), true)) {
+	if (true && patternValue !== null && true && (left = fieldRef(patternValue.v, 0), true) && (right = fieldRef(patternValue.v, 1), true)) {
 		left.v = I32.add(left.v, 7, panicSite0);
 		right.v = I32.add(right.v, 8, panicSite1);
 		return;
 	}
 }
-function readFirst(pairs: [number, number][] | SliceMut<[number, number]>): number {
+export function readFirst(pairs: [number, number][] | SliceMut<[number, number]>): number {
 	let patternValue: OptionType<[number, number]> = Vec.first(pairs);
 	let matched: boolean = false;
 	let left!: number;
@@ -45,21 +37,13 @@ function readFirst(pairs: [number, number][] | SliceMut<[number, number]>): numb
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function drainStack(stack: [number, number][]): number {
+export function drainStack(stack: [number, number][]): number {
 	let total: number = 0;
 	loop: while (true) {
 		let remaining!: Ref<number>;
 		let weight!: Ref<number>;
 		let patternValue: OptionType<Ref<[number, number]>> = Vec.lastMut(stack);
-		if (true && patternValue !== null && true && (remaining = ref(() => {
-			return unwrapSome<Ref<[number, number]>>(patternValue).v[0];
-		}, (value: number) => {
-			return unwrapSome<Ref<[number, number]>>(patternValue).v[0] = value;
-		}), true) && (weight = ref(() => {
-			return unwrapSome<Ref<[number, number]>>(patternValue).v[1];
-		}, (value2: number) => {
-			return unwrapSome<Ref<[number, number]>>(patternValue).v[1] = value2;
-		}), true)) {
+		if (true && patternValue !== null && true && (remaining = fieldRef(patternValue.v, 0), true) && (weight = fieldRef(patternValue.v, 1), true)) {
 			if (remaining.v === 0) {
 				Vec.pop(stack);
 				continue loop;
@@ -72,32 +56,20 @@ function drainStack(stack: [number, number][]): number {
 	}
 	return total;
 }
-function bumpPair(held: Ref<OptionType<[number, number]>>): boolean {
+export function bumpPair(held: Ref<OptionType<[number, number]>>): boolean {
 	let left!: Ref<number>;
 	let right!: Ref<number>;
-	if (true && held.v !== null && true && (left = ref(() => {
-		return unwrapSome<[number, number]>(held.v)[0];
-	}, (value: number) => {
-		return unwrapSome<[number, number]>(held.v)[0] = value;
-	}), true) && (right = ref(() => {
-		return unwrapSome<[number, number]>(held.v)[1];
-	}, (value2: number) => {
-		return unwrapSome<[number, number]>(held.v)[1] = value2;
-	}), true)) {
+	if (true && held.v !== null && true && (left = fieldRef(held.v, 0), true) && (right = fieldRef(held.v, 1), true)) {
 		left.v = I32.add(left.v, 1, panicSite5);
 		right.v = I32.mul(right.v, 2, panicSite6);
 		return true;
 	}
 	return false;
 }
-function bumpInner(held: Ref<OptionType<OptionType<number>>>): string {
+export function bumpInner(held: Ref<OptionType<OptionType<number>>>): string {
 	let matched: boolean = false;
 	let inner!: Ref<number>;
-	if (!matched && true && held.v !== null && true && unwrapSome<OptionType<number>>(held.v) !== null && (inner = ref(() => {
-		return unwrapSome<number>(unwrapSome<OptionType<number>>(held.v));
-	}, (value: number) => {
-		return held.v = some(some(value));
-	}), true)) {
+	if (!matched && true && held.v !== null && true && unwrapSome<OptionType<number>>(held.v) !== null && (inner = Option.payloadRef<number>(Option.payloadRef<OptionType<number>>(held)), true)) {
 		matched = true;
 		inner.v = I32.add(inner.v, 1, panicSite7);
 		return "inner";

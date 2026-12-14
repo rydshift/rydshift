@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Bool, Char, RustString, Fmt, Dyn, print, Vec, unwinding, Option, Tuple, Range, deref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, Char, RustString, Fmt, Dyn, print, Vec, unwinding, Option, Tuple, Range, ref, deref, lent, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, RangeType, Ref, FormatterType, TypeLambda, Applied, FmtErrorType, RustStringType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/associated_glued_objects.rs", 72, 36);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
@@ -23,6 +23,14 @@ function dropGlue2<V>(value: [V, number | bigint][], drop0?: (value: V) => void)
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element, drop0);
 	});
+}
+function dropGlue3<V>(value: Row<V>, drop0?: (value: V) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
 }
 export type PickerRecord<
 	Self,
@@ -94,7 +102,7 @@ export type PickerObjectRecord<
 		readonly IntoIter_drop?: ((value: Associated1) => void) | undefined;
 	}): OptionType<Associated0>;
 };
-type Front = {};
+export type Front = {};
 export function name<P>(self: Front, drop0?: (value: P) => void): RustStringType {
 	return RustString.from("front");
 }
@@ -141,7 +149,12 @@ export function first<
 					live = false;
 					const t: Associated0 = dictionary1.intoIter(part2);
 					tmp = t;
-					return Iter.next(Iter.fromRecordHybrid(t, dictionary1.intoIter_0));
+					let borrow: Associated0 = t;
+					return Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: Associated0) => {
+						borrow = value;
+					})), dictionary1.intoIter_0));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -183,7 +196,7 @@ export function first<
 		}
 	}
 }
-type Skipping = {
+export type Skipping = {
 	0: number | bigint;
 };
 export function name2<P>(self: Skipping, drop0?: (value: P) => void): RustStringType {
@@ -248,7 +261,12 @@ export function first2<
 					live = false;
 					const t: Associated0 = dictionary1.intoIter(part2);
 					tmp = t;
-					return Iter.nth(Iter.fromRecordHybrid(t, dictionary1.intoIter_0), IntegerCrossing.narrowHybrid(self[0]), dictionary1.intoIter_0.Item_drop);
+					let borrow: Associated0 = t;
+					return Iter.nth(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: Associated0) => {
+						borrow = value;
+					})), dictionary1.intoIter_0), IntegerCrossing.narrowHybrid(self[0]), dictionary1.intoIter_0.Item_drop);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -289,6 +307,11 @@ export function first2<
 			}
 		}
 	}
+}
+export interface PickedTypes {
+	readonly A0: unknown;
+	readonly A1: unknown;
+	readonly A2: unknown;
 }
 export type PickedRecord<
 	Self,
@@ -687,8 +710,9 @@ export type PickRecord<
 	} & {
 		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, required0: SortLayout) => DynBound<Applied<Associated3, [V]>, PickedObjectRecord<Applied<Associated3, [V]>, Applied<Associated0, [V]>, Applied<Associated1, [V]>, Applied<Associated2, [V]>>, PickedRecord<Applied<Associated3, [V]>, Applied<Associated0, [V]>, Applied<Associated1, [V]>, Applied<Associated2, [V]>>>;
+	readonly Picks_drop?: (<V>(drop0?: (value: V) => void) => ((value: Applied<Associated3, [V]>) => void) | undefined) | undefined;
 };
-type Row<V> = {
+export type Row<V> = {
 	0: V;
 	1: number | bigint;
 };
@@ -1212,7 +1236,7 @@ export function picker<V>(self: Row<V>, dictionary1: {
 	};
 	return v;
 }
-type Rows = {
+export type Rows = {
 	0: number | bigint;
 };
 export function picks<V>(self: Rows, value: V, dictionary1: {
@@ -1282,7 +1306,7 @@ export function picks<V>(self: Rows, value: V, dictionary1: {
 		}
 	}
 }
-function picks2<
+export function picks2<
 	P,
 	Associated0 extends TypeLambda = TypeLambda,
 	Associated1 extends TypeLambda = TypeLambda,
@@ -1290,160 +1314,78 @@ function picks2<
 	Associated3 extends TypeLambda = TypeLambda
 >(pick: P, dictionary1: PickRecord<P, Associated0, Associated1, Associated2, Associated3>, layout0: SortLayout, drop0?: (value: P) => void): RustStringType {
 	const row: Applied<Associated3, [string]> = dictionary1.picks(pick, "r", Char.Debug, Char.Clone);
-	const s: Applied<Associated3, [string]> = row;
-	const vt = impl0<Applied<Associated2, [string]>>();
-	const front: RustStringType = dictionary1.picks_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).picked(s, {
-		data: {} satisfies Front,
-		layout: {
-			size: 0,
-			align: 1,
-			copy: false,
-			freeze: true,
-			dropFree: true,
-			name: "fixtures::associated_glued_objects::Front",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		},
-		vtable: {
-			...vt,
-			Picker: vt
-		}
-	});
-	const s2: Applied<Associated3, [string]> = row;
-	const vt2 = impl1<Applied<Associated2, [string]>>();
-	const skipping: RustStringType = dictionary1.picks_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).picked(s2, {
-		data: { 0: 2 } satisfies Skipping,
-		layout: {
-			size: 8,
-			align: 8,
-			copy: false,
-			freeze: true,
-			dropFree: true,
-			name: "fixtures::associated_glued_objects::Skipping",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		},
-		vtable: {
-			...vt2,
-			Picker: vt2
-		}
-	});
-	const picker2: DynType<{
-		"name"(arg0: unknown): RustStringType;
-		"first"(arg0: unknown, arg1: Applied<Associated2, [string]>, dictionary3: {
-			readonly intoIter: (value: Applied<Associated2, [string]>) => Applied<Associated0, [string]>;
-			readonly intoIter_0: {
-				readonly next: (iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>;
-				readonly sizeHint?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-				readonly count?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => number | bigint) | undefined;
-				readonly last?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
-				readonly nth?: ((iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
-				"fold"?<Folded>(iterator: Applied<Associated0, [string]>, initial: Folded, folder: (accumulated: Folded, value: Applied<Associated1, [string]>) => Folded): Folded;
-				"any"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
-				"all"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
-				"find"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-				"rfind"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-				"position"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"rposition"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-				"forEach"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): undefined;
-				"reduce"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-				"maxBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-				"minBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-				"nthBack"?(iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-				"findMap"?<Mapped>(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-				readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-			};
-			readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-		} & {
-			readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-			readonly IntoIter_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-		}): OptionType<Applied<Associated1, [string]>>;
-	} & {
-		readonly Picker: {
-			"name"(arg0: unknown): RustStringType;
-			"first"(arg0: unknown, arg1: Applied<Associated2, [string]>, dictionary3: {
-				readonly intoIter: (value: Applied<Associated2, [string]>) => Applied<Associated0, [string]>;
-				readonly intoIter_0: {
-					readonly next: (iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>;
-					readonly sizeHint?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-					readonly count?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => number | bigint) | undefined;
-					readonly last?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
-					readonly nth?: ((iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
-					"fold"?<Folded>(iterator: Applied<Associated0, [string]>, initial: Folded, folder: (accumulated: Folded, value: Applied<Associated1, [string]>) => Folded): Folded;
-					"any"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
-					"all"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
-					"find"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-					"rfind"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-					"position"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-					"rposition"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-					"forEach"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): undefined;
-					"reduce"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-					"maxBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-					"minBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-					"nthBack"?(iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-					"findMap"?<Mapped>(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-					readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-				};
-				readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-			} & {
-				readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-				readonly IntoIter_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-			}): OptionType<Applied<Associated1, [string]>>;
-		};
-	} & {
-		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-		readonly [Dyn.COPY_KEY]?: string;
-		readonly [Dyn.PLACED]?: boolean;
-	}> = dictionary1.picks_0(Char.Debug, Char.Clone, {
-		size: 4,
-		align: 4,
-		niche: {
-			offset: 0,
-			bytes: 4,
-			start: 0n,
-			end: 1114111n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "char",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).picker(row);
 	{
-		let unwound2 = false;
+		let unwound3 = false;
 		try {
-			const dyn: DynType<{
+			const s: Applied<Associated3, [string]> = row;
+			const vt = impl0<Applied<Associated2, [string]>>();
+			const front: RustStringType = dictionary1.picks_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).picked(s, {
+				data: {} satisfies Front,
+				layout: {
+					size: 0,
+					align: 1,
+					copy: false,
+					freeze: true,
+					dropFree: true,
+					name: "fixtures::associated_glued_objects::Front",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt,
+					Picker: vt
+				}
+			});
+			const s2: Applied<Associated3, [string]> = row;
+			const vt2 = impl1<Applied<Associated2, [string]>>();
+			const skipping: RustStringType = dictionary1.picks_0(Char.Debug, Char.Clone, {
+				size: 4,
+				align: 4,
+				niche: {
+					offset: 0,
+					bytes: 4,
+					start: 0n,
+					end: 1114111n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "char",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).picked(s2, {
+				data: { 0: 2 } satisfies Skipping,
+				layout: {
+					size: 8,
+					align: 8,
+					copy: false,
+					freeze: true,
+					dropFree: true,
+					name: "fixtures::associated_glued_objects::Skipping",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt2,
+					Picker: vt2
+				}
+			});
+			const picker2: DynType<{
 				"name"(arg0: unknown): RustStringType;
 				"first"(arg0: unknown, arg1: Applied<Associated2, [string]>, dictionary3: {
 					readonly intoIter: (value: Applied<Associated2, [string]>) => Applied<Associated0, [string]>;
@@ -1509,8 +1451,7 @@ function picks2<
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}> = deref(picker2);
-			const given: boolean = Option.isSome(dyn.vtable.first(dyn.data, dictionary1.picks_0(Char.Debug, Char.Clone, {
+			}> = dictionary1.picks_0(Char.Debug, Char.Clone, {
 				size: 4,
 				align: 4,
 				niche: {
@@ -1525,95 +1466,11 @@ function picks2<
 				name: "char",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part(row), dictionary1.picks_0(Char.Debug, Char.Clone, {
-				size: 4,
-				align: 4,
-				niche: {
-					offset: 0,
-					bytes: 4,
-					start: 0n,
-					end: 1114111n
-				},
-				copy: true,
-				freeze: true,
-				dropFree: true,
-				name: "char",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part_2));
-			let v!: RustStringType;
-			let tmp!: DynType<{
-				"name"(arg0: unknown): RustStringType;
-				"first"(arg0: unknown, arg1: Applied<Associated2, [string]>, dictionary3: {
-					readonly intoIter: (value: Applied<Associated2, [string]>) => Applied<Associated0, [string]>;
-					readonly intoIter_0: {
-						readonly next: (iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>;
-						readonly sizeHint?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-						readonly count?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => number | bigint) | undefined;
-						readonly last?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
-						readonly nth?: ((iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
-						"fold"?<Folded>(iterator: Applied<Associated0, [string]>, initial: Folded, folder: (accumulated: Folded, value: Applied<Associated1, [string]>) => Folded): Folded;
-						"any"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
-						"all"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
-						"find"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-						"rfind"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-						"position"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-						"rposition"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-						"forEach"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): undefined;
-						"reduce"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-						"maxBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-						"minBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-						"nthBack"?(iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-						"findMap"?<Mapped>(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-						readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-					};
-					readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-				} & {
-					readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-					readonly IntoIter_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-				}): OptionType<Applied<Associated1, [string]>>;
-			} & {
-				readonly Picker: {
-					"name"(arg0: unknown): RustStringType;
-					"first"(arg0: unknown, arg1: Applied<Associated2, [string]>, dictionary3: {
-						readonly intoIter: (value: Applied<Associated2, [string]>) => Applied<Associated0, [string]>;
-						readonly intoIter_0: {
-							readonly next: (iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>;
-							readonly sizeHint?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-							readonly count?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => number | bigint) | undefined;
-							readonly last?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
-							readonly nth?: ((iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
-							"fold"?<Folded>(iterator: Applied<Associated0, [string]>, initial: Folded, folder: (accumulated: Folded, value: Applied<Associated1, [string]>) => Folded): Folded;
-							"any"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
-							"all"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
-							"find"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-							"rfind"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-							"position"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-							"rposition"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-							"forEach"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): undefined;
-							"reduce"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-							"maxBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-							"minBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-							"nthBack"?(iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-							"findMap"?<Mapped>(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-							readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-						};
-						readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-					} & {
-						readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-						readonly IntoIter_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-					}): OptionType<Applied<Associated1, [string]>>;
-				};
-			} & {
-				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-				readonly [Dyn.COPY_KEY]?: string;
-				readonly [Dyn.PLACED]?: boolean;
-			}> | undefined;
+			}).picker(row);
 			{
-				let unwound = false;
+				let unwound2 = false;
 				try {
-					const s3: Applied<Associated3, [string]> = row;
-					const t: DynType<{
+					const dyn: DynType<{
 						"name"(arg0: unknown): RustStringType;
 						"first"(arg0: unknown, arg1: Applied<Associated2, [string]>, dictionary3: {
 							readonly intoIter: (value: Applied<Associated2, [string]>) => Applied<Associated0, [string]>;
@@ -1679,7 +1536,8 @@ function picks2<
 						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}> = dictionary1.picks_0(Char.Debug, Char.Clone, {
+					}> = deref(picker2);
+					const given: boolean = Option.isSome(dyn.vtable.first(dyn.data, dictionary1.picks_0(Char.Debug, Char.Clone, {
 						size: 4,
 						align: 4,
 						niche: {
@@ -1694,9 +1552,7 @@ function picks2<
 						name: "char",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					}).picker(row);
-					tmp = t;
-					v = dictionary1.picks_0(Char.Debug, Char.Clone, {
+					}).part(row), dictionary1.picks_0(Char.Debug, Char.Clone, {
 						size: 4,
 						align: 4,
 						niche: {
@@ -1711,182 +1567,375 @@ function picks2<
 						name: "char",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					}).picked(s3, t);
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (tmp !== void 0) {
-							Dyn.drop(tmp);
+					}).part_2));
+					let v!: RustStringType;
+					let tmp!: DynType<{
+						"name"(arg0: unknown): RustStringType;
+						"first"(arg0: unknown, arg1: Applied<Associated2, [string]>, dictionary3: {
+							readonly intoIter: (value: Applied<Associated2, [string]>) => Applied<Associated0, [string]>;
+							readonly intoIter_0: {
+								readonly next: (iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>;
+								readonly sizeHint?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+								readonly count?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => number | bigint) | undefined;
+								readonly last?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
+								readonly nth?: ((iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
+								"fold"?<Folded>(iterator: Applied<Associated0, [string]>, initial: Folded, folder: (accumulated: Folded, value: Applied<Associated1, [string]>) => Folded): Folded;
+								"any"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
+								"all"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
+								"find"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+								"rfind"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+								"position"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+								"rposition"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+								"forEach"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): undefined;
+								"reduce"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+								"maxBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+								"minBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+								"nthBack"?(iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+								"findMap"?<Mapped>(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+								readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+							};
+							readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+						} & {
+							readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+							readonly IntoIter_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+						}): OptionType<Applied<Associated1, [string]>>;
+					} & {
+						readonly Picker: {
+							"name"(arg0: unknown): RustStringType;
+							"first"(arg0: unknown, arg1: Applied<Associated2, [string]>, dictionary3: {
+								readonly intoIter: (value: Applied<Associated2, [string]>) => Applied<Associated0, [string]>;
+								readonly intoIter_0: {
+									readonly next: (iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>;
+									readonly sizeHint?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+									readonly count?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => number | bigint) | undefined;
+									readonly last?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
+									readonly nth?: ((iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
+									"fold"?<Folded>(iterator: Applied<Associated0, [string]>, initial: Folded, folder: (accumulated: Folded, value: Applied<Associated1, [string]>) => Folded): Folded;
+									"any"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
+									"all"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
+									"find"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+									"rfind"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+									"position"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+									"rposition"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+									"forEach"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): undefined;
+									"reduce"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+									"maxBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+									"minBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+									"nthBack"?(iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+									"findMap"?<Mapped>(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+									readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+								};
+								readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+							} & {
+								readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+								readonly IntoIter_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+							}): OptionType<Applied<Associated1, [string]>>;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> | undefined;
+					{
+						let unwound = false;
+						try {
+							const s3: Applied<Associated3, [string]> = row;
+							const t: DynType<{
+								"name"(arg0: unknown): RustStringType;
+								"first"(arg0: unknown, arg1: Applied<Associated2, [string]>, dictionary3: {
+									readonly intoIter: (value: Applied<Associated2, [string]>) => Applied<Associated0, [string]>;
+									readonly intoIter_0: {
+										readonly next: (iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>;
+										readonly sizeHint?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+										readonly count?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => number | bigint) | undefined;
+										readonly last?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
+										readonly nth?: ((iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
+										"fold"?<Folded>(iterator: Applied<Associated0, [string]>, initial: Folded, folder: (accumulated: Folded, value: Applied<Associated1, [string]>) => Folded): Folded;
+										"any"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
+										"all"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
+										"find"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+										"rfind"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+										"position"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+										"rposition"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+										"forEach"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): undefined;
+										"reduce"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+										"maxBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+										"minBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+										"nthBack"?(iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+										"findMap"?<Mapped>(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+										readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+									};
+									readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+								} & {
+									readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+									readonly IntoIter_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+								}): OptionType<Applied<Associated1, [string]>>;
+							} & {
+								readonly Picker: {
+									"name"(arg0: unknown): RustStringType;
+									"first"(arg0: unknown, arg1: Applied<Associated2, [string]>, dictionary3: {
+										readonly intoIter: (value: Applied<Associated2, [string]>) => Applied<Associated0, [string]>;
+										readonly intoIter_0: {
+											readonly next: (iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>;
+											readonly sizeHint?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+											readonly count?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => number | bigint) | undefined;
+											readonly last?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
+											readonly nth?: ((iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
+											"fold"?<Folded>(iterator: Applied<Associated0, [string]>, initial: Folded, folder: (accumulated: Folded, value: Applied<Associated1, [string]>) => Folded): Folded;
+											"any"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
+											"all"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
+											"find"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+											"rfind"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+											"position"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+											"rposition"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+											"forEach"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): undefined;
+											"reduce"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+											"maxBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+											"minBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+											"nthBack"?(iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+											"findMap"?<Mapped>(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+											readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+										};
+										readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+									} & {
+										readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+										readonly IntoIter_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+									}): OptionType<Applied<Associated1, [string]>>;
+								};
+							} & {
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}> = dictionary1.picks_0(Char.Debug, Char.Clone, {
+								size: 4,
+								align: 4,
+								niche: {
+									offset: 0,
+									bytes: 4,
+									start: 0n,
+									end: 1114111n
+								},
+								copy: true,
+								freeze: true,
+								dropFree: true,
+								name: "char",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}).picker(row);
+							tmp = t;
+							v = dictionary1.picks_0(Char.Debug, Char.Clone, {
+								size: 4,
+								align: 4,
+								niche: {
+									offset: 0,
+									bytes: 4,
+									start: 0n,
+									end: 1114111n
+								},
+								copy: true,
+								freeze: true,
+								dropFree: true,
+								name: "char",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}).picked(s3, t);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (tmp !== void 0) {
+									Dyn.drop(tmp);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (tmp !== void 0) {
+									Dyn.drop(tmp);
+								}
+							}
 						}
+					}
+					const again: RustStringType = v;
+					let v2!: RustStringType;
+					let v3!: Arguments;
+					const dyn2: DynType<{
+						"name"(arg0: unknown): RustStringType;
+						"first"(arg0: unknown, arg1: Applied<Associated2, [string]>, dictionary3: {
+							readonly intoIter: (value: Applied<Associated2, [string]>) => Applied<Associated0, [string]>;
+							readonly intoIter_0: {
+								readonly next: (iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>;
+								readonly sizeHint?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+								readonly count?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => number | bigint) | undefined;
+								readonly last?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
+								readonly nth?: ((iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
+								"fold"?<Folded>(iterator: Applied<Associated0, [string]>, initial: Folded, folder: (accumulated: Folded, value: Applied<Associated1, [string]>) => Folded): Folded;
+								"any"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
+								"all"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
+								"find"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+								"rfind"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+								"position"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+								"rposition"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+								"forEach"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): undefined;
+								"reduce"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+								"maxBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+								"minBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+								"nthBack"?(iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+								"findMap"?<Mapped>(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+								readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+							};
+							readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+						} & {
+							readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+							readonly IntoIter_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+						}): OptionType<Applied<Associated1, [string]>>;
+					} & {
+						readonly Picker: {
+							"name"(arg0: unknown): RustStringType;
+							"first"(arg0: unknown, arg1: Applied<Associated2, [string]>, dictionary3: {
+								readonly intoIter: (value: Applied<Associated2, [string]>) => Applied<Associated0, [string]>;
+								readonly intoIter_0: {
+									readonly next: (iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>;
+									readonly sizeHint?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+									readonly count?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => number | bigint) | undefined;
+									readonly last?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
+									readonly nth?: ((iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
+									"fold"?<Folded>(iterator: Applied<Associated0, [string]>, initial: Folded, folder: (accumulated: Folded, value: Applied<Associated1, [string]>) => Folded): Folded;
+									"any"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
+									"all"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
+									"find"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+									"rfind"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+									"position"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+									"rposition"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+									"forEach"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): undefined;
+									"reduce"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+									"maxBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+									"minBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+									"nthBack"?(iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
+									"findMap"?<Mapped>(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+									readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+								};
+								readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+							} & {
+								readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
+								readonly IntoIter_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+							}): OptionType<Applied<Associated1, [string]>>;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(picker2);
+					const args: [RustStringType, RustStringType, RustStringType, RustStringType, boolean] = [
+						dyn2.vtable.name(dyn2.data),
+						front,
+						skipping,
+						again,
+						given
+					] satisfies [RustStringType, RustStringType, RustStringType, RustStringType, boolean];
+					const args2: Argument[] = [
+						Fmt.arg(args[1], RustString.Display.fmt),
+						Fmt.arg(args[2], RustString.Display.fmt),
+						Fmt.arg(args[3], RustString.Display.fmt),
+						Fmt.arg(args[0], RustString.Display.fmt),
+						Fmt.arg(args[4], Bool.Display.fmt)
+					] satisfies Argument[];
+					v3 = Fmt.compose([
+						"",
+						" | ",
+						" | ",
+						" | ",
+						" ",
+						""
+					], args2, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 3,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 4,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					v2 = RustString.format(v3);
+					return v2;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						Dyn.drop(picker2);
 					});
-					throw thrown;
+					throw thrown2;
 				} finally {
-					if (!unwound) {
-						if (tmp !== void 0) {
-							Dyn.drop(tmp);
-						}
+					if (!unwound2) {
+						Dyn.drop(picker2);
 					}
 				}
 			}
-			const again: RustStringType = v;
-			let v2!: RustStringType;
-			let v3!: Arguments;
-			const dyn2: DynType<{
-				"name"(arg0: unknown): RustStringType;
-				"first"(arg0: unknown, arg1: Applied<Associated2, [string]>, dictionary3: {
-					readonly intoIter: (value: Applied<Associated2, [string]>) => Applied<Associated0, [string]>;
-					readonly intoIter_0: {
-						readonly next: (iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>;
-						readonly sizeHint?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-						readonly count?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => number | bigint) | undefined;
-						readonly last?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
-						readonly nth?: ((iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
-						"fold"?<Folded>(iterator: Applied<Associated0, [string]>, initial: Folded, folder: (accumulated: Folded, value: Applied<Associated1, [string]>) => Folded): Folded;
-						"any"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
-						"all"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
-						"find"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-						"rfind"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-						"position"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-						"rposition"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-						"forEach"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): undefined;
-						"reduce"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-						"maxBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-						"minBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-						"nthBack"?(iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-						"findMap"?<Mapped>(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-						readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-					};
-					readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-				} & {
-					readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-					readonly IntoIter_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-				}): OptionType<Applied<Associated1, [string]>>;
-			} & {
-				readonly Picker: {
-					"name"(arg0: unknown): RustStringType;
-					"first"(arg0: unknown, arg1: Applied<Associated2, [string]>, dictionary3: {
-						readonly intoIter: (value: Applied<Associated2, [string]>) => Applied<Associated0, [string]>;
-						readonly intoIter_0: {
-							readonly next: (iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>;
-							readonly sizeHint?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-							readonly count?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => number | bigint) | undefined;
-							readonly last?: ((iterator: Applied<Associated0, [string]>, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
-							readonly nth?: ((iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType) => OptionType<Applied<Associated1, [string]>>) | undefined;
-							"fold"?<Folded>(iterator: Applied<Associated0, [string]>, initial: Folded, folder: (accumulated: Folded, value: Applied<Associated1, [string]>) => Folded): Folded;
-							"any"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
-							"all"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): boolean;
-							"find"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-							"rfind"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-							"position"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-							"rposition"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-							"forEach"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): undefined;
-							"reduce"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-							"maxBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-							"minBy"?(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-							"nthBack"?(iterator: Applied<Associated0, [string]>, index: number | bigint, caller0?: LocationType): OptionType<Applied<Associated1, [string]>>;
-							"findMap"?<Mapped>(iterator: Applied<Associated0, [string]>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-							readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-						};
-						readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-					} & {
-						readonly Item_drop?: ((value: Applied<Associated1, [string]>) => void) | undefined;
-						readonly IntoIter_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-					}): OptionType<Applied<Associated1, [string]>>;
-				};
-			} & {
-				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-				readonly [Dyn.COPY_KEY]?: string;
-				readonly [Dyn.PLACED]?: boolean;
-			}> = deref(picker2);
-			const args: [RustStringType, RustStringType, RustStringType, RustStringType, boolean] = [
-				dyn2.vtable.name(dyn2.data),
-				front,
-				skipping,
-				again,
-				given
-			] satisfies [RustStringType, RustStringType, RustStringType, RustStringType, boolean];
-			const args2: Argument[] = [
-				Fmt.arg(args[1], RustString.Display.fmt),
-				Fmt.arg(args[2], RustString.Display.fmt),
-				Fmt.arg(args[3], RustString.Display.fmt),
-				Fmt.arg(args[0], RustString.Display.fmt),
-				Fmt.arg(args[4], Bool.Display.fmt)
-			] satisfies Argument[];
-			v3 = Fmt.compose([
-				"",
-				" | ",
-				" | ",
-				" | ",
-				" ",
-				""
-			], args2, [
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				{
-					arg: 0,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				},
-				{
-					arg: 1,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				},
-				{
-					arg: 2,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				},
-				{
-					arg: 3,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				},
-				{
-					arg: 4,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
+					const glue = dictionary1.Picks_drop?.(void 0);
+					if (glue !== void 0) {
+						glue(row);
+					}
 				}
-			]);
-			v2 = RustString.format(v3);
-			return v2;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				Dyn.drop(picker2);
 			});
-			throw thrown2;
+			throw thrown3;
 		} finally {
-			if (!unwound2) {
-				Dyn.drop(picker2);
+			if (!unwound3) {
+				{
+					const glue = dictionary1.Picks_drop?.(void 0);
+					if (glue !== void 0) {
+						glue(row);
+					}
+				}
 			}
 		}
 	}
@@ -2610,6 +2659,11 @@ export const impl4 = {
 	}, drop0?: (value: V) => void): Row<V> => {
 		return picks(arg0, arg1, dictionary1, dictionary2, drop0);
 	},
+	Picks_drop: <V>(drop?: (value: V) => void): ((value: Row<V>) => void) | undefined => {
+		return (value: Row<V>): void => {
+			dropGlue3(value, drop);
+		};
+	},
 	picks_0: <V>(dictionary1: {
 		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
@@ -2810,16 +2864,7 @@ export const impl4 = {
 			readonly IntoIter_drop?: ((value: ArrayIter<[V, number | bigint]>) => void) | undefined;
 		};
 		readonly Part_drop?: ((value: [V, number | bigint][]) => void) | undefined;
-	} & {
-		readonly Debug: {
-			"fmt"(value: Row<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl3<V>(dictionary1, dictionary2, impl2<V>(dictionary1), required0),
-			Debug: impl2<V>(dictionary1)
-		};
+		return impl3<V>(dictionary1, dictionary2, impl2<V>(dictionary1), required0);
 	}
 };

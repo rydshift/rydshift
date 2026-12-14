@@ -2,11 +2,11 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, unwinding, Result, deref, Discriminant, Iter } from "@rydshift/mirror";
+import { U8, U32, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, Ptr, unwinding, Result, deref, Discriminant, Iter } from "@rydshift/mirror";
 import type { DynType, DynBound, Arguments, Argument, Ref, SliceMut, RustStringType } from "@rydshift/mirror";
 import { visited } from "./trait_families/family.ts";
 import type { EncoderRecord, EncodeRecord, FieldsRecord, VisitorRecord, TagRecord, ReportRecord, ReportObjectRecord } from "./trait_families/family.ts";
-type Line = {
+export type Line = {
 	0: RustStringType;
 };
 export function report(self: Line): RustStringType {
@@ -15,7 +15,7 @@ export function report(self: Line): RustStringType {
 export function weight(self: Line): number {
 	return Result.unwrapOr(U32.tryCast(IntegerCrossing.wideHybrid(RustString.len(self[0])), "usize"), 4294967295);
 }
-type Total = {
+export type Total = {
 	0: number;
 };
 export function report2(self: Total): RustStringType {
@@ -40,7 +40,7 @@ export function report2(self: Total): RustStringType {
 export function weight2(self: Total): number {
 	return self[0];
 }
-type Text = {};
+export type Text = {};
 export function number_(self: Text, value: number): Line {
 	return { 0: RustString.toString(value, U32.Display) } satisfies Line;
 }
@@ -64,7 +64,7 @@ export function record<F>(self: Text, name: string, fields: F, dictionary1: Fiel
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies RustStringType[]
 	} satisfies Writer<Text>;
-	dictionary1.each(fields, writer, impl3(impl2));
+	dictionary1.each(fields, writer, impl3<Text, Line>(impl2));
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [RustStringType, string] = [RustString.joinBorrowed(writer.parts, ", ", { borrow: (value: RustStringType) => {
@@ -136,7 +136,7 @@ export function tagged<
 	v = RustString.format(v2);
 	return { 0: v } satisfies Line;
 }
-type Writer<E> = {
+export type Writer<E> = {
 	encoder: E | Ref<E>;
 	parts: RustStringType[];
 };
@@ -199,7 +199,7 @@ export function field<
 		}
 	}
 }
-type Count = {};
+export type Count = {};
 export function number_2(self: Count, _value: number): Total {
 	return { 0: 1 } satisfies Total;
 }
@@ -208,7 +208,7 @@ export function record2<F>(self: Count, _name: string, fields: F, dictionary1: F
 		encoder: self,
 		total: 0
 	} satisfies Tally<Count>;
-	dictionary1.each(fields, tally, impl5(impl4));
+	dictionary1.each(fields, tally, impl5<Count, Total>(impl4));
 	return { 0: tally.total } satisfies Total;
 }
 export function tagged2<
@@ -217,7 +217,7 @@ export function tagged2<
 >(self: Count, tag: T, inner: E, dictionary2: TagRecord<T>, dictionary3: EncodeRecord<E>, drop0?: (value: T) => void, drop1?: (value: E) => void): Total {
 	return { 0: U32.saturatingAdd(dictionary2.report.weight(tag), weight2(dictionary3.encode(inner, self, impl4))) } satisfies Total;
 }
-type Tally<E> = {
+export type Tally<E> = {
 	encoder: E | Ref<E>;
 	total: number;
 };
@@ -265,7 +265,7 @@ export function encode<
 >(self: number, encoder: E | Ref<E>, dictionary1: EncoderRecord<E, Associated0>, drop0?: (value: E) => void): Associated0 {
 	return dictionary1.number(encoder, self);
 }
-type Point = {
+export type Point = {
 	x: number;
 	y: number;
 };
@@ -280,7 +280,7 @@ export function encode2<
 >(self: Point, encoder: E | Ref<E>, dictionary1: EncoderRecord<E, Associated0>, drop0?: (value: E) => void): Associated0 {
 	return dictionary1.record(encoder, "Point", self, impl7);
 }
-type Kind = {
+export type Kind = {
 	0: string;
 };
 export function report3(self: Kind): RustStringType {
@@ -352,7 +352,7 @@ export function label<
 	}
 	return v;
 }
-type Tagged<T> = {
+export type Tagged<T> = {
 	0: Kind;
 	1: T;
 };
@@ -361,9 +361,9 @@ export function encode3<
 	E,
 	Associated0 = unknown
 >(self: Tagged<T>, encoder: E | Ref<E>, dictionary1: EncodeRecord<T>, dictionary3: EncoderRecord<E, Associated0>, drop0?: (value: T) => void, drop1?: (value: E) => void): Associated0 {
-	return dictionary3.tagged(encoder, self[0], self[1], impl10(impl9), dictionary1, void 0, drop0);
+	return dictionary3.tagged(encoder, self[0], self[1], impl10, dictionary1, void 0, drop0);
 }
-function written<
+export function written<
 	V,
 	E,
 	Associated0 = unknown
@@ -396,7 +396,7 @@ function written<
 		}
 	}
 }
-function reports(items: DynType<{
+export function reports(items: DynType<{
 	"report"(arg0: unknown): RustStringType;
 	"weight"(arg0: unknown): number;
 } & {
@@ -465,10 +465,12 @@ function reports(items: DynType<{
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function weighed<R>(item: R, dictionary1: DynBound<R, ReportObjectRecord<R>, ReportRecord<R>>, drop0?: (value: R) => void): number {
+export function weighed<R>(item: R, dictionary1: DynBound<R, ReportObjectRecord<R>, ReportRecord<R>>, drop0?: (value: R) => void): number {
 	return dictionary1.weight(item);
 }
 export function main(): undefined {
+	const lineAddress = Ptr.storage(0n);
+	const totalAddress = Ptr.storage(0n);
 	const point: Point = {
 		x: 3,
 		y: 4
@@ -548,7 +550,8 @@ export function main(): undefined {
 		} satisfies Tagged<number>
 	} satisfies Tagged<Tagged<number>>;
 	let v5!: Arguments;
-	const args9: [RustStringType] = [written<Tagged<Tagged<number>>, Text, Line>(nested, {} satisfies Text, impl11<Tagged<number>>(impl11<number>(impl6)), impl2)] satisfies [RustStringType];
+	const record3 = impl11<number>(impl6);
+	const args9: [RustStringType] = [written<Tagged<Tagged<number>>, Text, Line>(nested, {} satisfies Text, impl11<Tagged<number>>(record3), impl2)] satisfies [RustStringType];
 	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -563,7 +566,8 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [RustStringType] = [written<Tagged<Tagged<number>>, Count, Total>(nested, {} satisfies Count, impl11<Tagged<number>>(impl11<number>(impl6)), impl4)] satisfies [RustStringType];
+	const record4 = impl11<number>(impl6);
+	const args11: [RustStringType] = [written<Tagged<Tagged<number>>, Count, Total>(nested, {} satisfies Count, impl11<Tagged<number>>(record4), impl4)] satisfies [RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
@@ -848,8 +852,8 @@ export function main(): undefined {
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies RustStringType[]
 	} satisfies Writer<Text>;
-	visited<Line, Writer<Text>>(line, writer, impl0, impl3(impl2));
-	visited<Total, Writer<Text>>(total, writer, impl1, impl3(impl2));
+	visited<Line, Writer<Text>>(line, writer, impl0, impl3<Text, Line>(impl2));
+	visited<Total, Writer<Text>>(total, writer, impl1, impl3<Text, Line>(impl2));
 	let v9!: Arguments;
 	const args17: [RustStringType] = [RustString.joinBorrowed(writer.parts, "; ", { borrow: (value: RustStringType) => {
 		return value.text;
@@ -912,10 +916,10 @@ export function impl3<
 >(dictionary1: EncoderRecord<E, Associated0>, drop0?: (value: E) => void): {
 	"field"<E_>(arg0: Writer<E> | Ref<Writer<E>>, arg1: string, arg2: E_, dictionary3: EncodeRecord<E_>, drop1?: (value: E_) => void): undefined;
 } {
-	const record3 = { field: <V>(arg0: Writer<E> | Ref<Writer<E>>, arg1: string, arg2: V, dictionary3: EncodeRecord<V>, drop1?: (value: V) => void): undefined => {
+	const record5 = { field: <V>(arg0: Writer<E> | Ref<Writer<E>>, arg1: string, arg2: V, dictionary3: EncodeRecord<V>, drop1?: (value: V) => void): undefined => {
 		return field(deref(arg0), arg1, arg2, dictionary1, dictionary3, drop0, drop1);
 	} };
-	return record3;
+	return record5;
 }
 export const impl4 = {
 	number: (arg0: Count | Ref<Count>, arg1: number): Total => {
@@ -938,10 +942,10 @@ export function impl5<
 >(dictionary1: EncoderRecord<E, Associated0>, drop0?: (value: E) => void): {
 	"field"<E_>(arg0: Tally<E> | Ref<Tally<E>>, arg1: string, arg2: E_, dictionary3: EncodeRecord<E_>, drop1?: (value: E_) => void): undefined;
 } {
-	const record4 = { field: <V>(arg0: Tally<E> | Ref<Tally<E>>, arg1: string, arg2: V, dictionary3: EncodeRecord<V>, drop1?: (value: V) => void): undefined => {
+	const record6 = { field: <V>(arg0: Tally<E> | Ref<Tally<E>>, arg1: string, arg2: V, dictionary3: EncodeRecord<V>, drop1?: (value: V) => void): undefined => {
 		return field2(deref(arg0), arg1, arg2, dictionary1, dictionary3, drop0, drop1);
 	} };
-	return record4;
+	return record6;
 }
 export const impl6 = { encode: <
 	E,
@@ -969,43 +973,26 @@ export const impl9 = {
 		return visited<Kind, V>(arg0, arg1, impl9, dictionary1, void 0, drop0);
 	}
 };
-export function impl10(supertrait0: {
-	"report"(arg0: Kind): RustStringType;
-	"weight"(arg0: Kind): number;
-	"visited"<V>(arg0: Kind, arg1: V | Ref<V>, dictionary3: VisitorRecord<V>, drop1?: (value: V) => void): undefined;
-}): {
-	"label"<
+export const impl10 = {
+	label: <
 		E,
 		Associated0 = unknown
-	>(arg0: Kind, arg1: E | Ref<E>, dictionary4: EncoderRecord<E, Associated0>, drop1?: (value: E) => void): RustStringType;
-	readonly report: {
-		"report"(arg0: Kind): RustStringType;
-		"weight"(arg0: Kind): number;
-		"visited"<V>(arg0: Kind, arg1: V | Ref<V>, dictionary3: VisitorRecord<V>, drop1?: (value: V) => void): undefined;
-	};
-} {
-	const record5 = {
-		label: <
-			E,
-			Associated0 = unknown
-		>(arg0: Kind, arg1: E | Ref<E>, dictionary1: EncoderRecord<E, Associated0>, drop0?: (value: E) => void): RustStringType => {
-			return label(arg0, arg1, dictionary1, drop0);
-		},
-		report: supertrait0
-	};
-	return record5;
-}
+	>(arg0: Kind, arg1: E | Ref<E>, dictionary1: EncoderRecord<E, Associated0>, drop0?: (value: E) => void): RustStringType => {
+		return label(arg0, arg1, dictionary1, drop0);
+	},
+	report: impl9
+};
 export function impl11<T>(dictionary1: EncodeRecord<T>, drop0?: (value: T) => void): {
 	"encode"<
 		E,
 		Associated0 = unknown
 	>(arg0: Tagged<T>, arg1: E | Ref<E>, dictionary3: EncoderRecord<E, Associated0>, drop1?: (value: E) => void): Associated0;
 } {
-	const record6 = { encode: <
+	const record7 = { encode: <
 		E,
 		Associated0 = unknown
 	>(arg0: Tagged<T>, arg1: E | Ref<E>, dictionary3: EncoderRecord<E, Associated0>, drop1?: (value: E) => void): Associated0 => {
 		return encode3(arg0, arg1, dictionary1, dictionary3, drop0, drop1);
 	} };
-	return record6;
+	return record7;
 }

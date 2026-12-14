@@ -10,8 +10,8 @@ import { island } from "./fixtures_islands.island.ts";
 const panicSite0 = Location.at("tooling/fixtures/islands/src/island_closures.rs", 35, 1);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
-const panicSite1 = Location.at("tooling/fixtures/islands/src/island_closures.rs", 262, 45);
-type Loud = {
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_closures.rs", 267, 45);
+export type Loud = {
 	0: string;
 };
 export function drop(self: Loud): undefined {
@@ -32,7 +32,7 @@ export function drop(self: Loud): undefined {
 	print(v);
 	return;
 }
-function applied<Step extends {
+export function applied<Step extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(step: Step, start: number, drop0?: (value: Step) => void): number {
 	const forwarded = (argument0_: Step | Ref<Step>, argument1_: number): number => {
@@ -116,7 +116,7 @@ function applied<Step extends {
 		Island.proxyTypes(proxies, call);
 		Island.proxyOwned(held, call, step);
 		Island.u32.encode(call, start);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1052", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1748", call);
 		const value2 = Island.u32.decode(answer);
 		Island.finish(answer);
 		return value2;
@@ -148,10 +148,10 @@ export type VisitorRecord<Self> = {
 		readonly Item_drop?: ((value: number) => void) | undefined;
 	}, required0: SortLayout, caller0?: LocationType, drop1?: (value: Items) => void): RustStringType;
 };
-type Finder = {
+export type Finder = {
 	over: number;
 };
-type Shelf = {
+export type Shelf = {
 	items: ArrayIter<Loud>;
 };
 export type NamedRecord<Self> = {
@@ -160,14 +160,14 @@ export type NamedRecord<Self> = {
 export type NamedObjectRecord<Self> = {
 	"name"(arg0: Self, caller0?: LocationType): RustStringType;
 };
-type Roll = {
+export type Roll = {
 	items: ArrayIter<Loud>;
 };
-type Maybes = {
+export type Maybes = {
 	items: ArrayIter<OptionType<Loud>>;
 };
 export function main(): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:1087");
+	Island.call(island, "rydshift:lib:fixtures_islands:island:1783");
 }
 export function panicCaseProgramPanicsInAProxiedClosure(): undefined {
 	applied<{

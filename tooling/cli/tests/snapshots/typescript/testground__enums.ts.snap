@@ -123,11 +123,7 @@ export function turnAll(directions: Direction[] | SliceMut<Direction>): undefine
 }
 export function turnPresent(direction: Ref<OptionType<Direction>>): undefined {
 	let direction2!: Ref<Direction>;
-	if (true && direction.v !== null && (direction2 = ref(() => {
-		return unwrapSome(direction.v);
-	}, (value: Direction) => {
-		return direction.v = some(value);
-	}), true)) {
+	if (true && direction.v !== null && (direction2 = Option.payloadRef<Direction>(direction), true)) {
 		turn(direction2);
 		return;
 	}
@@ -1008,8 +1004,9 @@ export function straightLineMatches(): undefined {
 	}
 	const missing: OptionType<Point> = null;
 	let point!: Point;
-	if (true && missing !== null && (point = function(): Point {
-		const copy2: Point = unwrapSome(missing);
+	let held!: Point;
+	if (true && missing !== null && (held = missing, point = function(): Point {
+		const copy2: Point = held;
 		return {
 			x: copy2.x,
 			y: copy2.y
@@ -2011,7 +2008,7 @@ export function discriminants(): undefined {
 		some(1),
 		null,
 		some(2)
-	] satisfies OptionType<number>[]), pointed$[crate]_98546), Discriminant.Hash, {
+	] satisfies OptionType<number>[]), pointed$[crate]_101803), Discriminant.Hash, {
 		...Discriminant.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -2458,7 +2455,7 @@ export function discriminants(): undefined {
 		} satisfies Shape) as Shape,
 		({ tag: "Point" } satisfies Shape) as Shape
 	] satisfies Shape[];
-	const kinds: HashSetType<DiscriminantObject, RandomStateType> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), pointed$[crate]_98937), Discriminant.Hash, {
+	const kinds: HashSetType<DiscriminantObject, RandomStateType> = Iter.collectHashSet(Iter.map(Vec.iter(shapes), pointed$[crate]_102194), Discriminant.Hash, {
 		...Discriminant.PartialEq,
 		isEq: true
 	}, RandomState.Default, RandomState.BuildHasher, {
@@ -3017,7 +3014,7 @@ export const impl51 = { clone: (arg0: Event, _at?: LocationType): Event => {
 export const impl53 = { eq: (arg0: Event, arg1: Event, _at?: LocationType): boolean => {
 	return eq6(arg0, arg1);
 } };
-const pointed$[crate]_98546: {
+const pointed$[crate]_101803: {
 	"call"(arg0: OptionType<number>, caller0?: LocationType, traitCaller?: LocationType): DiscriminantObject;
 }["call"] = (argument0: OptionType<number>): DiscriminantObject => {
 	return genericDiscriminant<OptionType<number>>(argument0, {
@@ -3043,11 +3040,11 @@ const pointed$[crate]_98546: {
 		}], Isize.Debug, Isize.Hash)
 	});
 };
-Island.registerValue("[crate]:98546", pointed$[crate]_98546);
-const pointed$[crate]_98937: {
+Island.registerValue("[crate]:101803", pointed$[crate]_101803);
+const pointed$[crate]_102194: {
 	"call"(arg0: Shape, caller0?: LocationType, traitCaller?: LocationType): DiscriminantObject;
 }["call"] = (argument0_: Shape): DiscriminantObject => {
 	const enum_16: Shape = argument0_;
 	return Discriminant.make(enum_16.tag === "Circle" ? 0 : enum_16.tag === "Square" ? 1 : 2, Isize.Debug, Isize.Hash);
 };
-Island.registerValue("[crate]:98937", pointed$[crate]_98937);
+Island.registerValue("[crate]:102194", pointed$[crate]_102194);

@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, Island, Vec, unwinding, continued, continueUnwinding, Tuple, assignInPlace, Discriminant, HashMap, HashSet, Iter, Layouts, Location, Hasher, RandomState } from "@rydshift/mirror";
-import type { OptionType, Arguments, Argument, Ref, OrderingType, SliceMut, HashMapType, HashSetType, RandomStateType, SortLayout, LocationType } from "@rydshift/mirror";
+import { U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, panicLiteral, unwinding, continued, continueUnwinding, Tuple, assignInPlace, Discriminant, HashMap, HashSet, Iter, Layouts, Location, Hasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, OrderingType, SliceMut, HashMapType, HashSetType, RustStringType, RandomStateType, SortLayout, LocationType } from "@rydshift/mirror";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
@@ -47,33 +47,33 @@ function dropGlue1<
 		dropGlue0(element, drop0, drop1);
 	});
 }
-export function walked(map: HashMapType<string, number, RandomStateType>): string[] {
+export function walked(map: HashMapType<RustStringType, number, RandomStateType>): RustStringType[] {
 	const call = Island.begin();
-	Island.hashMap(Island.string, Island.u32, Str.Hash, Str.PartialEq, HashMap.WIDE).encode(call, map);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1945", call);
-	const value = Island.ownedVec(Island.string).decode(answer);
+	Island.hashMap(Island.rustString, Island.u32, RustString.Hash, RustString.PartialEq, HashMap.WIDE).encode(call, map);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1976", call);
+	const value = Island.ownedVec(Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export function totals(scores: HashMapType<string, number[], RandomStateType>): HashMapType<string, number, RandomStateType> {
+export function totals(scores: HashMapType<RustStringType, number[], RandomStateType>): HashMapType<RustStringType, number, RandomStateType> {
 	const call = Island.begin();
-	Island.hashMap(Island.string, Island.ownedVec(Island.u32), Str.Hash, Str.PartialEq, HashMap.WIDE).encode(call, scores);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1946", call);
-	const value = Island.hashMap(Island.string, Island.u32, Str.Hash, Str.PartialEq, HashMap.WIDE).decode(answer);
+	Island.hashMap(Island.rustString, Island.ownedVec(Island.u32), RustString.Hash, RustString.PartialEq, HashMap.WIDE).encode(call, scores);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1977", call);
+	const value = Island.hashMap(Island.rustString, Island.u32, RustString.Hash, RustString.PartialEq, HashMap.WIDE).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export function built(count: number): [HashMapType<string, number, RandomStateType>, string[]] {
+export function built(count: number): [HashMapType<RustStringType, number, RandomStateType>, RustStringType[]] {
 	const call = Island.begin();
 	Island.u32.encode(call, count);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1947", call);
-	const value = Island.of<[HashMapType<string, number, RandomStateType>, string[]]>({
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1978", call);
+	const value = Island.of<[HashMapType<RustStringType, number, RandomStateType>, RustStringType[]]>({
 		encode: (writer, value2) => {
-			Island.hashMap(Island.string, Island.u32, Str.Hash, Str.PartialEq, HashMap.WIDE).encode(writer, value2[0]);
-			Island.ownedVec(Island.string).encode(writer, value2[1]);
+			Island.hashMap(Island.rustString, Island.u32, RustString.Hash, RustString.PartialEq, HashMap.WIDE).encode(writer, value2[0]);
+			Island.ownedVec(Island.rustString).encode(writer, value2[1]);
 		},
 		decode: (reader) => {
-			return [Island.hashMap(Island.string, Island.u32, Str.Hash, Str.PartialEq, HashMap.WIDE).decode(reader), Island.ownedVec(Island.string).decode(reader)];
+			return [Island.hashMap(Island.rustString, Island.u32, RustString.Hash, RustString.PartialEq, HashMap.WIDE).decode(reader), Island.ownedVec(Island.rustString).decode(reader)];
 		}
 	}).decode(answer);
 	Island.finish(answer);
@@ -83,7 +83,7 @@ export function counted(counts: HashMapType<string, number, RandomStateType>, wo
 	const call = Island.begin();
 	Island.hashMap(Island.char, Island.u32, Char.Hash, Char.PartialEq, HashMap.WIDE).encode(call, counts);
 	Island.text.encode(call, word);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1948", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1979", call, (changed) => {
 		assignInPlace(counts, Island.hashMap(Island.char, Island.u32, Char.Hash, Char.PartialEq, HashMap.WIDE).decode(changed));
 	});
 	Island.finish(answer);
@@ -91,7 +91,7 @@ export function counted(counts: HashMapType<string, number, RandomStateType>, wo
 export function distinct(values: number[] | SliceMut<number>): HashSetType<number, RandomStateType> {
 	const call = Island.begin();
 	Island.vec(Island.u16).encode(call, values);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1949", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1980", call);
 	const value = Island.hashSet(Island.u16, U16.Hash, U16.PartialEq, HashMap.WIDE).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -107,7 +107,7 @@ export function members(set: HashSetType<[number, boolean], RandomStateType>): [
 			return [Island.u8.decode(reader), Island.bool.decode(reader)];
 		}
 	}), Tuple.Hash<[number, boolean]>([U8.Hash, Bool.Hash]), Tuple.PartialEq<[number, boolean]>([U8.PartialEq, Bool.PartialEq]), HashMap.WIDE).encode(call, set);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1950", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1981", call);
 	const value2 = Island.ownedVec(Island.of<[number, boolean]>({
 		encode: (writer2, value3) => {
 			Island.u8.encode(writer2, value3[0]);
@@ -124,7 +124,7 @@ export function hashed(state: RandomStateType, text: string): bigint {
 	const call = Island.begin();
 	Island.randomState.encode(call, state);
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1951", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1982", call);
 	const value = Island.u64.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -214,8 +214,8 @@ export function sorted<
 	}
 }
 export function main(): undefined {
-	let scores: HashMapType<string, number[], RandomStateType> = HashMap.new(Str.Hash, {
-		...Str.PartialEq,
+	let scores: HashMapType<RustStringType, number[], RandomStateType> = HashMap.new(RustString.Hash, {
+		...RustString.PartialEq,
 		isEq: true
 	}, {
 		size: 48,
@@ -232,8 +232,8 @@ export function main(): undefined {
 		name: "(alloc::string::String, alloc::vec::Vec<u32>)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMapType<string, number[], RandomStateType>;
-	HashMap.insert(scores, "cy", Vec.made([10] satisfies number[], {
+	}, HashMap.WIDE) satisfies HashMapType<RustStringType, number[], RandomStateType>;
+	HashMap.insert(scores, RustString.from("cy"), Vec.made([10] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -243,7 +243,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	HashMap.insert(scores, "ada", Vec.made([3, 4] satisfies number[], {
+	HashMap.insert(scores, RustString.from("ada"), Vec.made([3, 4] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -253,7 +253,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	HashMap.insert(scores, "bo", Vec.made(Vec.new(), {
+	HashMap.insert(scores, RustString.from("bo"), Vec.made(Vec.new(), {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -263,12 +263,12 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[]);
-	let answered: HashMapType<string, number, RandomStateType> = totals(scores);
+	let answered: HashMapType<RustStringType, number, RandomStateType> = totals(scores);
 	let v!: Arguments;
-	const args: [[string, number][], number | bigint] = [sorted<string, number>(answered, Str.Ord, Str.PartialOrd, {
-		...Str.PartialEq,
+	const args: [[RustStringType, number][], number | bigint] = [sorted<RustStringType, number>(answered, RustString.Ord, RustString.PartialOrd, {
+		...RustString.PartialEq,
 		isEq: true
-	}, Str.Clone, U32.Clone, {
+	}, RustString.Clone, U32.Clone, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -292,8 +292,8 @@ export function main(): undefined {
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), IntegerCrossing.wideHybrid(HashMap.capacity(answered))] satisfies [[string, number][], number | bigint];
-	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, U32.Debug])).fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	}), IntegerCrossing.wideHybrid(HashMap.capacity(answered))] satisfies [[RustStringType, number][], number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[RustStringType, number]>([RustString.Debug, U32.Debug])).fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
 		" ",
@@ -320,19 +320,19 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	HashMap.insert(answered, "aa", 1);
-	HashMap.removeBorrowed(answered, "bo", { borrow: (value: string) => {
-		return value;
+	HashMap.insert(answered, RustString.from("aa"), 1);
+	HashMap.removeBorrowed(answered, "bo", { borrow: (value: RustStringType) => {
+		return value.text;
 	} }, Str.Hash, {
 		...Str.PartialEq,
 		isEq: true
 	}, RandomState.BuildHasher);
 	let v2!: Arguments;
-	const args3: [[string, number][], number | bigint, number | bigint] = [
-		sorted<string, number>(answered, Str.Ord, Str.PartialOrd, {
-			...Str.PartialEq,
+	const args3: [[RustStringType, number][], number | bigint, number | bigint] = [
+		sorted<RustStringType, number>(answered, RustString.Ord, RustString.PartialOrd, {
+			...RustString.PartialEq,
 			isEq: true
-		}, Str.Clone, U32.Clone, {
+		}, RustString.Clone, U32.Clone, {
 			size: 24,
 			align: 8,
 			niche: {
@@ -359,9 +359,9 @@ export function main(): undefined {
 		}),
 		IntegerCrossing.wideHybrid(HashMap.len(answered)),
 		IntegerCrossing.wideHybrid(HashMap.capacity(answered))
-	] satisfies [[string, number][], number | bigint, number | bigint];
+	] satisfies [[RustStringType, number][], number | bigint, number | bigint];
 	const args4: Argument[] = [
-		Fmt.arg(args3[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, U32.Debug])).fmt),
+		Fmt.arg(args3[0], Vec.Debug(Tuple.Debug<[RustStringType, number]>([RustString.Debug, U32.Debug])).fmt),
 		Fmt.arg(args3[1], Usize.Display.fmt),
 		Fmt.arg(args3[2], Usize.Display.fmt)
 	] satisfies Argument[];
@@ -409,11 +409,11 @@ export function main(): undefined {
 	let v3!: Arguments;
 	const args5: [boolean] = [{
 		...Vec.PartialEq({
-			...Str.PartialEq,
+			...RustString.PartialEq,
 			isEq: true
 		}, Location.stdAt(stdSite0)),
 		isEq: true
-	}.eq(walked(answered), Iter.collectVec(Iter.cloned(HashMap.keys(answered), Str.Clone), void 0, {
+	}.eq(walked(answered), Iter.collectVec(Iter.cloned(HashMap.keys(answered), RustString.Clone), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -442,21 +442,36 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	let made!: HashMapType<string, number, RandomStateType>;
-	let order!: string[];
+	let made!: HashMapType<RustStringType, number, RandomStateType>;
+	let order!: RustStringType[];
 	const patternValue = built(20);
 	true && (made = patternValue[0], true) && (order = patternValue[1], true);
 	let v4!: Arguments;
-	const args7: [number | bigint, number | bigint, boolean] = [
-		IntegerCrossing.wideHybrid(HashMap.len(made)),
-		IntegerCrossing.wideHybrid(HashMap.capacity(made)),
+	const s: number | bigint = IntegerCrossing.wideHybrid(HashMap.len(made));
+	let v5!: boolean;
+	let patternValue2: number | bigint = IntegerCrossing.wideHybrid(HashMap.capacity(made));
+	let matched: boolean = false;
+	if (!matched && (false || patternValue2 === 27 || patternValue2 === 28)) {
+		matched = true;
+		v5 = true;
+	}
+	if (!matched && true) {
+		matched = true;
+		v5 = false;
+	}
+	if (!matched) {
+		v5 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const args7: [number | bigint, boolean, boolean] = [
+		s,
+		v5,
 		{
 			...Vec.PartialEq({
-				...Str.PartialEq,
+				...RustString.PartialEq,
 				isEq: true
 			}, Location.stdAt(stdSite0)),
 			isEq: true
-		}.eq(Iter.collectVec(Iter.cloned(HashMap.keys(made), Str.Clone), void 0, {
+		}.eq(Iter.collectVec(Iter.cloned(HashMap.keys(made), RustString.Clone), void 0, {
 			size: 24,
 			align: 8,
 			niche: {
@@ -472,10 +487,10 @@ export function main(): undefined {
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}), order)
-	] satisfies [number | bigint, number | bigint, boolean];
+	] satisfies [number | bigint, boolean, boolean];
 	const args8: Argument[] = [
 		Fmt.arg(args7[0], Usize.Display.fmt),
-		Fmt.arg(args7[1], Usize.Display.fmt),
+		Fmt.arg(args7[1], Bool.Display.fmt),
 		Fmt.arg(args7[2], Bool.Display.fmt)
 	] satisfies Argument[];
 	v4 = Fmt.compose([
@@ -519,8 +534,8 @@ export function main(): undefined {
 		}
 	]);
 	print(v4);
-	let roomy: HashMapType<string, number, RandomStateType> = HashMap.withCapacity(100, Str.Hash, {
-		...Str.PartialEq,
+	let roomy: HashMapType<RustStringType, number, RandomStateType> = HashMap.withCapacity(100, RustString.Hash, {
+		...RustString.PartialEq,
 		isEq: true
 	}, {
 		size: 32,
@@ -538,11 +553,11 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
-	HashMap.insert(roomy, "x", 1);
-	let v5!: Arguments;
-	const args9: [string[], number | bigint] = [walked(roomy), IntegerCrossing.wideHybrid(HashMap.capacity(roomy))] satisfies [string[], number | bigint];
-	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Str.Debug).fmt), Fmt.arg(args9[1], Usize.Display.fmt)] satisfies Argument[];
-	v5 = Fmt.compose([
+	HashMap.insert(roomy, RustString.from("x"), 1);
+	let v6!: Arguments;
+	const args9: [RustStringType[], number | bigint] = [walked(roomy), IntegerCrossing.wideHybrid(HashMap.capacity(roomy))] satisfies [RustStringType[], number | bigint];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(RustString.Debug).fmt), Fmt.arg(args9[1], Usize.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
 		"",
 		" ",
 		"\n"
@@ -567,7 +582,7 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v5);
+	print(v6);
 	let counts: HashMapType<string, number, RandomStateType> = HashMap.new(Char.Hash, {
 		...Char.PartialEq,
 		isEq: true
@@ -589,7 +604,7 @@ export function main(): undefined {
 	}, HashMap.WIDE) satisfies HashMapType<string, number, RandomStateType>;
 	HashMap.insert(counts, "z", 7);
 	counted(counts, "abcab");
-	let v6!: Arguments;
+	let v7!: Arguments;
 	const args11: [[string, number][], number | bigint] = [sorted<string, number>(counts, Char.Ord, Char.PartialOrd, {
 		...Char.PartialEq,
 		isEq: true
@@ -619,7 +634,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), IntegerCrossing.wideHybrid(HashMap.capacity(counts))] satisfies [[string, number][], number | bigint];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Tuple.Debug<[string, number]>([Char.Debug, U32.Debug])).fmt), Fmt.arg(args11[1], Usize.Display.fmt)] satisfies Argument[];
-	v6 = Fmt.compose([
+	v7 = Fmt.compose([
 		"",
 		" ",
 		"\n"
@@ -644,7 +659,7 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v6);
+	print(v7);
 	const set: HashSetType<number, RandomStateType> = distinct([
 		5,
 		1,
@@ -671,7 +686,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let v7!: Arguments;
+	let v8!: Arguments;
 	const args13: [boolean, boolean, number | bigint, number[]] = [
 		HashSet.containsBorrowed(set, 3, { borrow: (value: number) => {
 			return value;
@@ -694,7 +709,7 @@ export function main(): undefined {
 		Fmt.arg(args13[1], Bool.Display.fmt),
 		Fmt.arg(args13[2], Usize.Display.fmt)
 	] satisfies Argument[];
-	v7 = Fmt.compose([
+	v8 = Fmt.compose([
 		"",
 		" ",
 		" ",
@@ -746,7 +761,7 @@ export function main(): undefined {
 			debugHex: null
 		}
 	]);
-	print(v7);
+	print(v8);
 	const pairs: HashSetType<[number, boolean], RandomStateType> = HashSet.from([
 		[1, true] satisfies [number, boolean],
 		[2, false] satisfies [number, boolean],
@@ -776,7 +791,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
-	let v8!: Arguments;
+	let v9!: Arguments;
 	const args15: [boolean] = [{
 		...Vec.PartialEq({
 			...Tuple.PartialEq<[number, boolean]>([{
@@ -808,7 +823,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}))] satisfies [boolean];
 	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt)] satisfies Argument[];
-	v8 = Fmt.compose(["", "\n"], args16, [{
+	v9 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -819,9 +834,9 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v8);
-	const nothing: HashMapType<string, number, RandomStateType> = totals(HashMap.new(Str.Hash, {
-		...Str.PartialEq,
+	print(v9);
+	const nothing: HashMapType<RustStringType, number, RandomStateType> = totals(HashMap.new(RustString.Hash, {
+		...RustString.PartialEq,
 		isEq: true
 	}, {
 		size: 48,
@@ -838,11 +853,11 @@ export function main(): undefined {
 		name: "(alloc::string::String, alloc::vec::Vec<u32>)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, HashMap.WIDE) satisfies HashMapType<string, number[], RandomStateType>);
-	let v9!: Arguments;
+	}, HashMap.WIDE) satisfies HashMapType<RustStringType, number[], RandomStateType>);
+	let v10!: Arguments;
 	const args17: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(HashMap.len(nothing)), IntegerCrossing.wideHybrid(HashMap.capacity(nothing))] satisfies [number | bigint, number | bigint];
 	const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt), Fmt.arg(args17[1], Usize.Display.fmt)] satisfies Argument[];
-	v9 = Fmt.compose([
+	v10 = Fmt.compose([
 		"",
 		" ",
 		"\n"
@@ -867,12 +882,12 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v9);
+	print(v10);
 	const state: RandomStateType = RandomState.new();
-	let v10!: Arguments;
+	let v11!: Arguments;
 	const args19: [boolean] = [hashed(state, "word") === Hasher.hashOne(RandomState.BuildHasher, state, "word", Str.Hash)] satisfies [boolean];
 	const args20: Argument[] = [Fmt.arg(args19[0], Bool.Display.fmt)] satisfies Argument[];
-	v10 = Fmt.compose(["", "\n"], args20, [{
+	v11 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -883,6 +898,6 @@ export function main(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	print(v10);
+	print(v11);
 	return;
 }

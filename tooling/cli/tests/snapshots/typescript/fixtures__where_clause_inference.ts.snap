@@ -1,0 +1,171 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U64, Fmt, Dyn, print, unwinding, Rc, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, RcType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/where_clause_inference.rs", 30, 9);
+function dropGlue0<B>(value: RcType<B>, drop0?: (value: B) => void): void {
+	if (Dyn.isWrappedRc(value)) {
+		Dyn.dropWrappedRc(value);
+	} else if (Rc.drop(value)) {
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue1(value: RcType<Rows>): void {
+	Rc.drop(value);
+}
+export interface BatchTypes {
+	readonly A0: unknown;
+}
+export type BatchRecord<
+	Self,
+	Associated0
+> = {
+	"element"(arg0: Self): Associated0;
+	readonly Element_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SetElementRecord<
+	Self,
+	T
+> = {
+	"setElement"(arg0: Self, arg1: T): bigint;
+};
+export type SetElementObjectRecord<
+	Self,
+	T
+> = {
+	"setElement"(arg0: Self, arg1: T): bigint;
+};
+export type Rows = {
+	0: bigint;
+};
+export function element(self: Rows): bigint {
+	return self[0];
+}
+export type Sum = {
+	0: bigint;
+};
+export function setElement(self: Sum, element2: bigint): bigint {
+	return U64.add(self[0], element2, panicSite0);
+}
+export function setChunk<
+	B,
+	DP,
+	Associated0 = unknown
+>(provider: DP, batch: B, dictionary2: BatchRecord<B, Associated0>, dictionary3: SetElementRecord<DP, Associated0>, drop0?: (value: B) => void, drop1?: (value: DP) => void): bigint {
+	return dictionary3.setElement(provider, dictionary2.element(batch));
+}
+export function setElements<
+	B,
+	DP,
+	Associated0 = unknown
+>(provider: DP, batch: RcType<B>, dictionary2: BatchRecord<B, Associated0>, dictionary3: SetElementRecord<DP, Associated0>, drop0?: (value: B) => void, drop1?: (value: DP) => void): bigint {
+	const shared: RcType<B> = Rc.Clone<B>().clone(batch);
+	{
+		let unwound = false;
+		try {
+			return setChunk<B, DP, Associated0>(provider, shared.value, dictionary2, dictionary3, drop0, drop1);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(shared, drop0);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(shared, drop0);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let tmp!: RcType<Rows> | undefined;
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const s: Sum = { 0: 2n } satisfies Sum;
+			const t: RcType<Rows> = Rc.new({ 0: 7n } satisfies Rows);
+			tmp = t;
+			const args: [bigint] = [setElements<Rows, Sum, bigint>(s, t, impl0, impl1)] satisfies [bigint];
+			const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue1(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue1(tmp);
+				}
+			}
+		}
+	}
+	let tmp2!: RcType<Rows> | undefined;
+	{
+		let unwound2 = false;
+		try {
+			let v2!: Arguments;
+			const s2: Sum = { 0: 40n } satisfies Sum;
+			const t2: RcType<Rows> = Rc.new({ 0: 2n } satisfies Rows);
+			tmp2 = t2;
+			const args3: [bigint] = [setElements<Rows, Sum, bigint>(s2, t2, impl0, impl1)] satisfies [bigint];
+			const args4: Argument[] = [Fmt.arg(args3[0], U64.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (tmp2 !== void 0) {
+					dropGlue1(tmp2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (tmp2 !== void 0) {
+					dropGlue1(tmp2);
+				}
+			}
+		}
+	}
+	return;
+}
+export const impl0 = { element: (arg0: Rows): bigint => {
+	return element(arg0);
+} };
+export const impl1 = { setElement: (arg0: Sum, arg1: bigint): bigint => {
+	return setElement(arg0, arg1);
+} };

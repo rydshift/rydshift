@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -24,13 +24,11 @@ extension crate {
 
         public static func test_method_chaining() throws(RydshiftMirror.Panic) -> Swift.Int32 {
             var instance: crate.constructor_fix_test.TestClass = try crate.constructor_fix_test.TestClass.new((5 as Swift.Int32))
-            let called_closure_0: () -> crate.constructor_fix_test.TestClass = { () -> crate.constructor_fix_test.TestClass in
+            _ = try crate.constructor_fix_test.TestClass.increment(try crate.constructor_fix_test.TestClass.multiply(try crate.constructor_fix_test.TestClass.increment(RydshiftMirror.MutRef(get: { () -> crate.constructor_fix_test.TestClass in
                 return instance
-            }
-            let called_closure_1: (crate.constructor_fix_test.TestClass) -> () = { (written: crate.constructor_fix_test.TestClass) -> () in
+            }, set: { (written: crate.constructor_fix_test.TestClass) -> () in
                 instance = written
-            }
-            _ = try crate.constructor_fix_test.TestClass.increment(try crate.constructor_fix_test.TestClass.multiply(try crate.constructor_fix_test.TestClass.increment(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)), (3 as Swift.Int32)))
+            })), (3 as Swift.Int32)))
             return instance.value
         }
 
@@ -200,21 +198,19 @@ extension crate {
                 try RydshiftMirror.Io.print(value_8)
             }
             var final_test: crate.constructor_fix_test.TestClass = try crate.constructor_fix_test.TestClass.new((1 as Swift.Int32))
-            let called_closure_5: () -> crate.constructor_fix_test.TestClass = { () -> crate.constructor_fix_test.TestClass in
+            _ = try crate.constructor_fix_test.TestClass.increment(try crate.constructor_fix_test.TestClass.multiply(try crate.constructor_fix_test.TestClass.increment(RydshiftMirror.MutRef(get: { () -> crate.constructor_fix_test.TestClass in
                 return final_test
-            }
-            let called_closure_6: (crate.constructor_fix_test.TestClass) -> () = { (written: crate.constructor_fix_test.TestClass) -> () in
+            }, set: { (written: crate.constructor_fix_test.TestClass) -> () in
                 final_test = written
-            }
-            _ = try crate.constructor_fix_test.TestClass.increment(try crate.constructor_fix_test.TestClass.multiply(try crate.constructor_fix_test.TestClass.increment(RydshiftMirror.MutRef(get: called_closure_5, set: called_closure_6)), (10 as Swift.Int32)))
+            })), (10 as Swift.Int32)))
             do {
                 var value_10: RydshiftMirror.Arguments
                 let args_10: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(final_test.value)
                 let value_11: Swift.Int32 = args_10._0
-                let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_11, formatter_5)
                 }
-                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_7)]
+                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_5)]
                 value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("Final chaining test: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
                 try RydshiftMirror.Io.print(value_10)
             }

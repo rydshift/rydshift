@@ -63,9 +63,7 @@ export function squareOver(limit: number): number {
 }
 export function fromLoop(value: number): number {
 	loop: while (true) {
-		if (false) {
-			continue loop;
-		}
+		{}
 		if (value >= 0) {
 			return I32.add(value, 1, panicSite2);
 		}
@@ -768,7 +766,7 @@ export function main(): undefined {
 	const direct: number = Process.id();
 	const id: {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"] = pointed$[crate]_111975;
+	}["call"] = pointed$[crate]_115295;
 	const indirect: number = Process.id();
 	let v14!: Arguments;
 	const args17: [boolean, boolean, boolean] = [
@@ -824,9 +822,9 @@ export function main(): undefined {
 	print(v14);
 	return;
 }
-const pointed$[crate]_111975: {
+const pointed$[crate]_115295: {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (): number => {
 	return Process.id();
 };
-Island.registerValue("[crate]:111975", pointed$[crate]_111975);
+Island.registerValue("[crate]:115295", pointed$[crate]_115295);

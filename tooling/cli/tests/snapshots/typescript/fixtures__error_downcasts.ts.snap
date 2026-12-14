@@ -4,12 +4,7 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U16, Usize, IntegerCrossing, Bool, Str, Fmt, Formatter, Dyn, print, Io, Island, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, ref, deref, Utf8Error, Discriminant, CStr, IntoStringError } from "@rydshift/mirror";
 import type { DynType, ErrorVtable, IoError, NulErrorType, IntoStringErrorType, OptionType, ResultType, Arguments, Argument, Utf8ErrorType, FormatterType, FmtErrorType, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
-function dropGlue0(value: ResultType<Missing, DynType<ErrorVtable>>): void {
-	if (value.ok) {} else {
-		Dyn.drop(value.error);
-	}
-}
-type Missing = {
+export type Missing = {
 	key: number;
 };
 export function fmt(self: Missing, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -36,7 +31,7 @@ export function fmt2(self: Missing, formatter: FormatterType): ResultType<undefi
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-type Wrapped<T> = {
+export type Wrapped<T> = {
 	0: T;
 };
 export function fmt3<T>(self: Wrapped<T>, f: FormatterType, dictionary1: {
@@ -91,7 +86,7 @@ export type FailureObjectRecord<Self> = {
 export function code(self: Missing): number {
 	return 4;
 }
-function boxed<E>(error: E, dictionary1: {
+export function boxed<E>(error: E, dictionary1: {
 	readonly source: (value: E) => OptionType<DynType<ErrorVtable>>;
 } & {
 	readonly description: (value: E) => string;
@@ -145,7 +140,7 @@ function boxed<E>(error: E, dictionary1: {
 		}
 	}
 }
-function told(label: string, error: DynType<ErrorVtable>): undefined {
+export function told(label: string, error: DynType<ErrorVtable>): undefined {
 	let v!: Arguments;
 	const object_: DynType<ErrorVtable> = error;
 	const identity = "[identity]";
@@ -286,7 +281,7 @@ export function main(): undefined {
 		}
 	};
 	{
-		let unwound15 = false;
+		let unwound14 = false;
 		try {
 			told("made", made);
 			let tmp!: DynType<ErrorVtable> | undefined;
@@ -370,7 +365,7 @@ export function main(): undefined {
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
 			{
-				let unwound14 = false;
+				let unwound13 = false;
 				try {
 					told("text", text);
 					const vt3 = impl4;
@@ -391,11 +386,11 @@ export function main(): undefined {
 							Error: vt3,
 							Debug: impl0,
 							Display: impl3,
-							[Dyn.COPY_KEY]: "[crate]:98841"
+							[Dyn.COPY_KEY]: "[crate]:110483"
 						}
 					};
 					{
-						let unwound13 = false;
+						let unwound12 = false;
 						try {
 							let v!: Arguments;
 							const object_: DynType<ErrorVtable> = sendable;
@@ -431,7 +426,7 @@ export function main(): undefined {
 								debugHex: null
 							}]);
 							print(v);
-							const vt4 = impl8(impl4);
+							const vt4 = impl8;
 							const failure: DynType<{
 								"code"(arg0: unknown): number;
 							} & {
@@ -545,7 +540,7 @@ export function main(): undefined {
 								}
 							};
 							{
-								let unwound12 = false;
+								let unwound11 = false;
 								try {
 									let missing!: Missing;
 									const object_3: DynType<ErrorVtable> = changed;
@@ -687,7 +682,7 @@ export function main(): undefined {
 													}
 												}
 												if (!matched2) {
-													panicLiteral("internal error: entered unreachable code: no match arm matched");
+													return panicLiteral("internal error: entered unreachable code: no match arm matched");
 												}
 											} catch (thrown4) {
 												unwound4 = true;
@@ -707,7 +702,7 @@ export function main(): undefined {
 										}
 									}
 									if (!matched) {
-										panicLiteral("internal error: entered unreachable code: no match arm matched");
+										return panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
 									const vt7 = impl4;
 									const sent: DynType<ErrorVtable> = {
@@ -727,12 +722,12 @@ export function main(): undefined {
 											Error: vt7,
 											Debug: impl0,
 											Display: impl3,
-											[Dyn.COPY_KEY]: "[crate]:99050"
+											[Dyn.COPY_KEY]: "[crate]:110694"
 										}
 									};
 									let live2 = true;
 									{
-										let unwound11 = false;
+										let unwound10 = false;
 										try {
 											live2 = false;
 											const object_7: DynType<ErrorVtable> = sent;
@@ -795,7 +790,7 @@ export function main(): undefined {
 												}
 											}
 											if (!matched3) {
-												panicLiteral("internal error: entered unreachable code: no match arm matched");
+												return panicLiteral("internal error: entered unreachable code: no match arm matched");
 											}
 											const vt9 = impl4;
 											const io: IoError = Io.other({ from: (value: Missing) => {
@@ -816,12 +811,12 @@ export function main(): undefined {
 														Error: vt9,
 														Debug: impl0,
 														Display: impl3,
-														[Dyn.COPY_KEY]: "[crate]:99105"
+														[Dyn.COPY_KEY]: "[crate]:110749"
 													}
 												};
 											} }.from({ key: 10 } satisfies Missing));
 											{
-												let unwound10 = false;
+												let unwound9 = false;
 												try {
 													let v9!: Arguments;
 													const args17: [OptionType<Missing>, OptionType<boolean>] = [Option.andThen(Io.getRef(io), (inner: DynType<ErrorVtable>): OptionType<Missing> => {
@@ -879,13 +874,13 @@ export function main(): undefined {
 																Error: vt11,
 																Debug: impl0,
 																Display: impl3,
-																[Dyn.COPY_KEY]: "[crate]:99154"
+																[Dyn.COPY_KEY]: "[crate]:110798"
 															}
 														};
 													} }.from({ key: 11 } satisfies Missing));
 													let live3 = true;
 													{
-														let unwound9 = false;
+														let unwound8 = false;
 														try {
 															let missing4!: Missing;
 															let patternValue5: OptionType<Missing> = Option.andThen(Io.getMut(ref(() => {
@@ -921,56 +916,30 @@ export function main(): undefined {
 															let patternValue6: OptionType<DynType<ErrorVtable>> = Io.intoInner(owned);
 															if (true && patternValue6 !== null && (inner4 = patternValue6, live4 = true, true)) {
 																{
-																	let unwound8 = false;
+																	let unwound7 = false;
 																	try {
 																		let v11!: Arguments;
 																		live4 = false;
 																		const object_11: DynType<ErrorVtable> = inner4;
 																		const identity11 = "[identity]";
-																		const held: ResultType<Missing, DynType<ErrorVtable>> = Dyn.holdsError<Missing>(object_11.data, object_11.layout, identity11) ? ok(object_11.data) : err(object_11);
-																		let s2!: {
-																			"call"(arg0: Missing, caller0?: LocationType, traitCaller?: LocationType): number;
-																		}["call"];
-																		let live5 = true;
+																		const operand: ResultType<number, DynType<ErrorVtable>> = Result.map(Dyn.holdsError<Missing>(object_11.data, object_11.layout, identity11) ? ok(object_11.data) : err(object_11), (missing5: Missing): number => {
+																			return missing5.key;
+																		});
+																		let v12!: OptionType<number>;
 																		{
 																			let unwound6 = false;
 																			try {
-																				s2 = (missing5: Missing): number => {
-																					return missing5.key;
-																				};
-																				live5 = false;
+																				v12 = Result.ok(operand);
 																			} catch (thrown6) {
 																				unwound6 = true;
 																				unwinding(thrown6, () => {
-																					if (live5) {
-																						dropGlue0(held);
+																					if (!operand.ok) {
+																						Dyn.drop(operand.error);
 																					}
 																				});
 																				throw thrown6;
 																			} finally {
 																				if (!unwound6) {
-																					if (live5) {
-																						dropGlue0(held);
-																					}
-																				}
-																			}
-																		}
-																		const operand: ResultType<number, DynType<ErrorVtable>> = Result.map(held, s2);
-																		let v12!: OptionType<number>;
-																		{
-																			let unwound7 = false;
-																			try {
-																				v12 = Result.ok(operand);
-																			} catch (thrown7) {
-																				unwound7 = true;
-																				unwinding(thrown7, () => {
-																					if (!operand.ok) {
-																						Dyn.drop(operand.error);
-																					}
-																				});
-																				throw thrown7;
-																			} finally {
-																				if (!unwound7) {
 																					if (!operand.ok) {
 																						Dyn.drop(operand.error);
 																					}
@@ -991,16 +960,16 @@ export function main(): undefined {
 																			debugHex: null
 																		}]);
 																		print(v11);
-																	} catch (thrown8) {
-																		unwound8 = true;
-																		unwinding(thrown8, () => {
+																	} catch (thrown7) {
+																		unwound7 = true;
+																		unwinding(thrown7, () => {
 																			if (live4) {
 																				Dyn.drop(inner4);
 																			}
 																		});
-																		throw thrown8;
+																		throw thrown7;
 																	} finally {
-																		if (!unwound8) {
+																		if (!unwound7) {
 																			if (live4) {
 																				Dyn.drop(inner4);
 																			}
@@ -1019,7 +988,7 @@ export function main(): undefined {
 																name: "u8",
 																identity: "[identity]",
 																discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-															}))), pointed$[crate]_99243);
+															}))), pointed$[crate]_110887);
 															let error!: IntoStringErrorType;
 															let b: boolean = true && invalid.ok && true && !invalid.value.ok && (error = invalid.value.error, true);
 															let source!: DynType<ErrorVtable>;
@@ -1071,10 +1040,10 @@ export function main(): undefined {
 																let v13!: Arguments;
 																const object_12: DynType<ErrorVtable> = source;
 																const identity12 = "[identity]";
-																const s3: boolean = Dyn.holdsError<Utf8ErrorType>(object_12.data, object_12.layout, identity12);
+																const s2: boolean = Dyn.holdsError<Utf8ErrorType>(object_12.data, object_12.layout, identity12);
 																const object_13: DynType<ErrorVtable> = source;
 																const identity13 = "[identity]";
-																const args23: [boolean, number | bigint] = [s3, Option.mapOr(Dyn.holdsError<Utf8ErrorType>(object_13.data, object_13.layout, identity13) ? some(object_13.data) : null, 0, (utf8: Utf8ErrorType): number | bigint => {
+																const args23: [boolean, number | bigint] = [s2, Option.mapOr(Dyn.holdsError<Utf8ErrorType>(object_13.data, object_13.layout, identity13) ? some(object_13.data) : null, 0, (utf8: Utf8ErrorType): number | bigint => {
 																	return IntegerCrossing.wideHybrid(Utf8Error.validUpTo(utf8));
 																})] satisfies [boolean, number | bigint];
 																const args24: Argument[] = [Fmt.arg(args23[0], Bool.Display.fmt), Fmt.arg(args23[1], Usize.Display.fmt)] satisfies Argument[];
@@ -1106,94 +1075,94 @@ export function main(): undefined {
 																print(v13);
 																return;
 															}
-														} catch (thrown9) {
-															unwound9 = true;
-															unwinding(thrown9, () => {
+														} catch (thrown8) {
+															unwound8 = true;
+															unwinding(thrown8, () => {
 																if (live3) {
 																	Io.dropError(owned);
 																}
 															});
-															throw thrown9;
+															throw thrown8;
 														} finally {
-															if (!unwound9) {
+															if (!unwound8) {
 																if (live3) {
 																	Io.dropError(owned);
 																}
 															}
 														}
 													}
-												} catch (thrown10) {
-													unwound10 = true;
-													unwinding(thrown10, () => {
+												} catch (thrown9) {
+													unwound9 = true;
+													unwinding(thrown9, () => {
 														Io.dropError(io);
 													});
-													throw thrown10;
+													throw thrown9;
 												} finally {
-													if (!unwound10) {
+													if (!unwound9) {
 														Io.dropError(io);
 													}
 												}
 											}
-										} catch (thrown11) {
-											unwound11 = true;
-											unwinding(thrown11, () => {
+										} catch (thrown10) {
+											unwound10 = true;
+											unwinding(thrown10, () => {
 												if (live2) {
 													Dyn.drop(sent);
 												}
 											});
-											throw thrown11;
+											throw thrown10;
 										} finally {
-											if (!unwound11) {
+											if (!unwound10) {
 												if (live2) {
 													Dyn.drop(sent);
 												}
 											}
 										}
 									}
-								} catch (thrown12) {
-									unwound12 = true;
-									unwinding(thrown12, () => {
+								} catch (thrown11) {
+									unwound11 = true;
+									unwinding(thrown11, () => {
 										Dyn.drop(changed);
 									});
-									throw thrown12;
+									throw thrown11;
 								} finally {
-									if (!unwound12) {
+									if (!unwound11) {
 										Dyn.drop(changed);
 									}
 								}
 							}
-						} catch (thrown13) {
-							unwound13 = true;
-							unwinding(thrown13, () => {
+						} catch (thrown12) {
+							unwound12 = true;
+							unwinding(thrown12, () => {
 								Dyn.drop(sendable);
 							});
-							throw thrown13;
+							throw thrown12;
 						} finally {
-							if (!unwound13) {
+							if (!unwound12) {
 								Dyn.drop(sendable);
 							}
 						}
 					}
-				} catch (thrown14) {
-					unwound14 = true;
-					unwinding(thrown14, () => {
+				} catch (thrown13) {
+					unwound13 = true;
+					unwinding(thrown13, () => {
 						Dyn.drop(text);
 					});
-					throw thrown14;
+					throw thrown13;
 				} finally {
-					if (!unwound14) {
+					if (!unwound13) {
 						Dyn.drop(text);
 					}
 				}
 			}
-		} catch (thrown15) {
-			unwound15 = true;
-			unwinding(thrown15, () => {
+		} catch (thrown14) {
+			unwound14 = true;
+			unwinding(thrown14, () => {
 				Dyn.drop(made);
 			});
-			throw thrown15;
+			throw thrown14;
 		} finally {
-			if (!unwound15) {
+			if (!unwound14) {
 				Dyn.drop(made);
 			}
 		}
@@ -1269,30 +1238,12 @@ export function impl7<T>(dictionary1: {
 	};
 	return record3;
 }
-export function impl8(supertrait0: {
-	readonly source: (value: Missing) => OptionType<DynType<ErrorVtable>>;
-} & {
-	readonly description: (value: Missing) => string;
-} & {
-	readonly cause: (value: Missing) => OptionType<DynType<ErrorVtable>>;
-}): {
-	"code"(arg0: Missing): number;
-	readonly Error: {
-		readonly source: (value: Missing) => OptionType<DynType<ErrorVtable>>;
-	} & {
-		readonly description: (value: Missing) => string;
-	} & {
-		readonly cause: (value: Missing) => OptionType<DynType<ErrorVtable>>;
-	};
-} {
-	const record4 = {
-		code: (arg0: Missing): number => {
-			return code(arg0);
-		},
-		Error: supertrait0
-	};
-	return record4;
-}
+export const impl8 = {
+	code: (arg0: Missing): number => {
+		return code(arg0);
+	},
+	Error: impl4
+};
 Dyn.textErrorLayout({
 	size: 24,
 	align: 8,
@@ -1309,7 +1260,7 @@ Dyn.textErrorLayout({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:98841", Island.of<Missing>({
+Island.registerObject("[crate]:110483", Island.of<Missing>({
 	encode: (writer, value) => {
 		Island.u16.encode(writer, value.key);
 	},
@@ -1323,7 +1274,7 @@ Island.registerObject("[crate]:98841", Island.of<Missing>({
 		Error: vt2,
 		Debug: impl0,
 		Display: impl3,
-		[Dyn.COPY_KEY]: "[crate]:98841"
+		[Dyn.COPY_KEY]: "[crate]:110483"
 	};
 }, {
 	size: 2,
@@ -1335,7 +1286,7 @@ Island.registerObject("[crate]:98841", Island.of<Missing>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:99050", Island.of<Missing>({
+Island.registerObject("[crate]:110694", Island.of<Missing>({
 	encode: (writer2, value2) => {
 		Island.u16.encode(writer2, value2.key);
 	},
@@ -1349,7 +1300,7 @@ Island.registerObject("[crate]:99050", Island.of<Missing>({
 		Error: vt6,
 		Debug: impl0,
 		Display: impl3,
-		[Dyn.COPY_KEY]: "[crate]:99050"
+		[Dyn.COPY_KEY]: "[crate]:110694"
 	};
 }, {
 	size: 2,
@@ -1361,7 +1312,7 @@ Island.registerObject("[crate]:99050", Island.of<Missing>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:99105", Island.of<Missing>({
+Island.registerObject("[crate]:110749", Island.of<Missing>({
 	encode: (writer3, value3) => {
 		Island.u16.encode(writer3, value3.key);
 	},
@@ -1375,7 +1326,7 @@ Island.registerObject("[crate]:99105", Island.of<Missing>({
 		Error: vt8,
 		Debug: impl0,
 		Display: impl3,
-		[Dyn.COPY_KEY]: "[crate]:99105"
+		[Dyn.COPY_KEY]: "[crate]:110749"
 	};
 }, {
 	size: 2,
@@ -1387,7 +1338,7 @@ Island.registerObject("[crate]:99105", Island.of<Missing>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:99154", Island.of<Missing>({
+Island.registerObject("[crate]:110798", Island.of<Missing>({
 	encode: (writer4, value4) => {
 		Island.u16.encode(writer4, value4.key);
 	},
@@ -1401,7 +1352,7 @@ Island.registerObject("[crate]:99154", Island.of<Missing>({
 		Error: vt10,
 		Debug: impl0,
 		Display: impl3,
-		[Dyn.COPY_KEY]: "[crate]:99154"
+		[Dyn.COPY_KEY]: "[crate]:110798"
 	};
 }, {
 	size: 2,
@@ -1413,9 +1364,9 @@ Island.registerObject("[crate]:99154", Island.of<Missing>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-const pointed$[crate]_99243: {
+const pointed$[crate]_110887: {
 	"call"(arg0: number[], caller0?: LocationType, traitCaller?: LocationType): ResultType<RustStringType, IntoStringErrorType>;
 }["call"] = (argument0_: number[]): ResultType<RustStringType, IntoStringErrorType> => {
 	return CStr.intoRustString(argument0_);
 };
-Island.registerValue("[crate]:99243", pointed$[crate]_99243);
+Island.registerValue("[crate]:110887", pointed$[crate]_110887);

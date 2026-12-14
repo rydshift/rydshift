@@ -17,7 +17,7 @@ const panicSite8 = Location.at("tooling/fixtures/src/program_patterns.rs", 167, 
 const panicSite9 = Location.at("tooling/fixtures/src/program_patterns.rs", 193, 9);
 const panicSite10 = Location.at("tooling/fixtures/src/program_patterns.rs", 201, 52);
 const panicSite11 = Location.at("tooling/fixtures/src/program_patterns.rs", 230, 9);
-type Payload = {
+export type Payload = {
 	readonly tag: "Text";
 	0: RustStringType;
 } | {
@@ -72,7 +72,7 @@ export function clone(self: Payload): Payload {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Envelope = {
+export type Envelope = {
 	id: number;
 	payload: OptionType<ResultType<Payload, RustStringType>>;
 };
@@ -85,7 +85,7 @@ export function clone2(self: Envelope): Envelope {
 		payload: Option.Clone(Result.Clone(impl1, RustString.Clone)).clone(self.payload)
 	} satisfies Envelope;
 }
-function describe(envelope: Envelope): RustStringType {
+export function describe(envelope: Envelope): RustStringType {
 	let matched: boolean = false;
 	let id!: number;
 	let x!: number;
@@ -370,7 +370,7 @@ function describe(envelope: Envelope): RustStringType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function sliceDescription(values: number[] | SliceMut<number>): RustStringType {
+export function sliceDescription(values: number[] | SliceMut<number>): RustStringType {
 	let matched: boolean = false;
 	if (!matched && true && values.length === 0) {
 		matched = true;
@@ -490,7 +490,7 @@ function sliceDescription(values: number[] | SliceMut<number>): RustStringType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function firstPositive(values: number[] | SliceMut<number>): ResultType<number, RustStringType> {
+export function firstPositive(values: number[] | SliceMut<number>): ResultType<number, RustStringType> {
 	let value!: number;
 	let patternValue: OptionType<number> = Iter.find(Iter.copied(Vec.iter(values)), (value3: number): boolean => {
 		return value3 > 0;
@@ -500,7 +500,7 @@ function firstPositive(values: number[] | SliceMut<number>): ResultType<number, 
 	}
 	return ok(value);
 }
-function classify(value: OptionType<ResultType<number, string>>): string {
+export function classify(value: OptionType<ResultType<number, string>>): string {
 	let number_!: number;
 	if (true && value !== null && true && value.ok && (number_ = value.value, true)) {
 		if (number_ > 0) {
@@ -516,7 +516,7 @@ function classify(value: OptionType<ResultType<number, string>>): string {
 		return "absent";
 	}
 }
-type Expr = {
+export type Expr = {
 	readonly tag: "Number";
 	0: number;
 } | {
@@ -706,7 +706,7 @@ export function eq(self: Expr, other: Expr): boolean {
 	}
 	return b;
 }
-function simplify(expression: Expr): Expr {
+export function simplify(expression: Expr): Expr {
 	let matched: boolean = false;
 	let left!: Expr;
 	let right!: Expr;
@@ -819,7 +819,7 @@ function simplify(expression: Expr): Expr {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function boxedValue(value: Expr): number {
+export function boxedValue(value: Expr): number {
 	let matched: boolean = false;
 	let inner!: Expr;
 	if (!matched && true && value.tag === "Neg" && (inner = value[0], true)) {
@@ -886,8 +886,9 @@ export function main(): undefined {
 			payload: null
 		} satisfies Envelope
 	] satisfies Envelope[];
-	loop: for (const item of envelopes) {
-		const envelope: Envelope = item;
+	const len = envelopes.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const envelope: Envelope = envelopes[i] as Envelope;
 		let v!: Arguments;
 		const args: [RustStringType] = [describe(envelope)] satisfies [RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
@@ -946,7 +947,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	loop2: for (const item2 of [
+	const items: (number[] | SliceMut<number>)[] = [
 		Vec.indexRange([] satisfies number[], RangeFull.new(), panicSite5),
 		Vec.indexRange([7] satisfies number[], RangeFull.new(), panicSite6),
 		Vec.indexRange([
@@ -960,8 +961,10 @@ export function main(): undefined {
 			3,
 			4
 		] satisfies number[], RangeFull.new(), panicSite8)
-	] satisfies (number[] | SliceMut<number>)[]) {
-		const values: number[] | SliceMut<number> = item2;
+	] satisfies (number[] | SliceMut<number>)[];
+	const len2 = items.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const values: number[] | SliceMut<number> = items[i2] as number[] | SliceMut<number>;
 		let v4!: Arguments;
 		const args7: [RustStringType] = [sliceDescription(values)] satisfies [RustStringType];
 		const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
@@ -1125,14 +1128,16 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	loop3: for (const item3 of [
+	const items2: OptionType<ResultType<number, string>>[] = [
 		some(ok(2)),
 		some(ok(0)),
 		some(err("retry")),
 		some(err("stop")),
 		null
-	] satisfies OptionType<ResultType<number, string>>[]) {
-		const value: OptionType<ResultType<number, string>> = item3;
+	] satisfies OptionType<ResultType<number, string>>[];
+	const len3 = items2.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const value: OptionType<ResultType<number, string>> = items2[i3] as OptionType<ResultType<number, string>>;
 		let v7!: Arguments;
 		const args13: [string] = [classify(value)] satisfies [string];
 		const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
@@ -1209,8 +1214,12 @@ export function main(): undefined {
 		some(err("x")),
 		null
 	] satisfies OptionType<ResultType<number, string>>[];
-	loop5: for (const item4 of candidates.slice()) {
-		const candidate: OptionType<ResultType<number, string>> = item4;
+	const items3: OptionType<ResultType<number, string>>[] = candidates.map((element: OptionType<ResultType<number, string>>): OptionType<ResultType<number, string>> => {
+		return element;
+	});
+	const len4 = items3.length;
+	loop5: for (let i4 = 0; i4 < len4; i4 = i4 + 1) {
+		const candidate: OptionType<ResultType<number, string>> = items3[i4] as OptionType<ResultType<number, string>>;
 		let v9!: Arguments;
 		let v10!: boolean;
 		let matched: boolean = false;
@@ -1311,7 +1320,7 @@ export function main(): undefined {
 		print(Fmt.compose(["other point\n"], [], []));
 	}
 	if (!matched2) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const boxed: Expr = ({
 		tag: "Neg",
@@ -1394,7 +1403,7 @@ export function panicCaseLetElse(): undefined {
 	let value!: number;
 	let patternValue: ResultType<number, RustStringType> = firstPositive([-3, 0] satisfies number[]);
 	if (!(true && patternValue.ok && (value = patternValue.value, true))) {
-		panicArguments(Fmt.compose(["positive value required"], [], []), panicSite11);
+		return panicArguments(Fmt.compose(["positive value required"], [], []), panicSite11);
 	}
 	let v!: Arguments;
 	const args: [number] = [value] satisfies [number];

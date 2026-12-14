@@ -158,7 +158,7 @@ export function clone(self: Point): Point {
 export function eq(self: Point, other: Point): boolean {
 	return self.x === other.x && self.y === other.y;
 }
-type Label = {
+export type Label = {
 	text: RustStringType;
 	at: Point;
 	tags: RustStringType[];
@@ -190,7 +190,7 @@ export function clone2(self: Label): Label {
 		weight: Option.Clone(F64.Clone).clone(self.weight)
 	} satisfies Label;
 }
-type Pair = {
+export type Pair = {
 	0: number;
 	1: boolean;
 };
@@ -204,11 +204,11 @@ export function clone3(self: Pair): Pair {
 		1: copy[1]
 	} satisfies Pair;
 }
-type Marker = {};
+export type Marker = {};
 export function fmt4(self: Marker, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(f, "Marker");
 }
-type Wide = {
+export type Wide = {
 	low: bigint;
 	high: bigint;
 	letter: string;
@@ -232,62 +232,62 @@ export function fmt5(self: Wide, f: FormatterType): ResultType<undefined, FmtErr
 		Tuple.Debug<[number, number[]]>([U16.Debug, Vec.Debug(U8.Debug)])
 	]);
 }
-function origin(): Point {
+export function origin(): Point {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1999", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2837", call);
 	const value = islandCodec0.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function moved(point: Point, byX: number, byY: number): Point {
+export function moved(point: Point, byX: number, byY: number): Point {
 	const call = Island.begin();
 	islandCodec0.encode(call, point);
 	Island.i32.encode(call, byX);
 	Island.i32.encode(call, byY);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2000", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2838", call);
 	const value = islandCodec0.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function distance(from: Point, to: Point): number {
+export function distance(from: Point, to: Point): number {
 	const call = Island.begin();
 	islandCodec0.encode(call, from);
 	islandCodec0.encode(call, to);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2001", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2839", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function described(label: Label): RustStringType {
+export function described(label: Label): RustStringType {
 	const call = Island.begin();
 	islandCodec1.encode(call, label);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2002", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2840", call);
 	const value2 = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function tagged(label: Label, tag: string): Label {
+export function tagged(label: Label, tag: string): Label {
 	const call = Island.begin();
 	islandCodec1.encode(call, label);
 	Island.text.encode(call, tag);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2003", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2841", call);
 	const value = islandCodec1.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function flipped(pair: Pair): Pair {
+export function flipped(pair: Pair): Pair {
 	const call = Island.begin();
 	islandCodec2.encode(call, pair);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2004", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2842", call);
 	const value2 = islandCodec2.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function marked(marker: Marker, times: number): [Marker, number] {
+export function marked(marker: Marker, times: number): [Marker, number] {
 	const call = Island.begin();
 	islandCodec3.encode(call, marker);
 	Island.u8.encode(call, times);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2005", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2843", call);
 	const value2 = Island.of<[Marker, number]>({
 		encode: (writer2, value3) => {
 			islandCodec3.encode(writer2, value3[0]);
@@ -300,18 +300,18 @@ function marked(marker: Marker, times: number): [Marker, number] {
 	Island.finish(answer);
 	return value2;
 }
-function wide(low: bigint): Wide {
+export function wide(low: bigint): Wide {
 	const call = Island.begin();
 	Island.u64.encode(call, low);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2006", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2844", call);
 	const value = islandCodec4.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function corners(points: Point[] | SliceMut<Point>): OptionType<[Point, Point]> {
+export function corners(points: Point[] | SliceMut<Point>): OptionType<[Point, Point]> {
 	const call = Island.begin();
 	Island.vec(islandCodec0).encode(call, points);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2007", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2845", call);
 	const value = Island.option(Island.of<[Point, Point]>({
 		encode: (writer, value2) => {
 			islandCodec0.encode(writer, value2[0]);
@@ -324,15 +324,15 @@ function corners(points: Point[] | SliceMut<Point>): OptionType<[Point, Point]> 
 	Island.finish(answer);
 	return value;
 }
-function path(steps: number): Point[] {
+export function path(steps: number): Point[] {
 	const call = Island.begin();
 	Island.u8.encode(call, steps);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2008", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2846", call);
 	const value = Island.ownedVec(islandCodec0).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-type Chain = {
+export type Chain = {
 	label: RustStringType;
 	next: OptionType<Chain>;
 };
@@ -347,7 +347,7 @@ export function clone4(self: Chain): Chain {
 		} }).clone(self.next)
 	} satisfies Chain;
 }
-type Tree = {
+export type Tree = {
 	readonly tag: "Leaf";
 	0: number;
 } | {
@@ -368,34 +368,34 @@ export function fmt7(self: Tree, f: FormatterType): ResultType<undefined, FmtErr
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function chained(labels: RustStringType[] | SliceMut<RustStringType>): OptionType<Chain> {
+export function chained(labels: RustStringType[] | SliceMut<RustStringType>): OptionType<Chain> {
 	const call = Island.begin();
 	Island.vec(Island.rustString).encode(call, labels);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2017", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2855", call);
 	const value = Island.option(islandCodec5).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function chainLength(chain: Chain): number {
+export function chainLength(chain: Chain): number {
 	const call = Island.begin();
 	islandCodec5.encode(call, chain);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2018", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2856", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function grown(depth: number): Tree {
+export function grown(depth: number): Tree {
 	const call = Island.begin();
 	Island.u8.encode(call, depth);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2019", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2857", call);
 	const value = islandCodec6.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function total(tree: Tree): bigint {
+export function total(tree: Tree): bigint {
 	const call = Island.begin();
 	islandCodec6.encode(call, tree);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2020", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2858", call);
 	const value = Island.u64.decode(answer);
 	Island.finish(answer);
 	return value;

@@ -5,7 +5,7 @@ import "./fixtures.std-locations.ts";
 import { U8, RustString, Fmt, print, some, unwinding, Option, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/option_from_witness.rs", 4, 5);
-function convert<
+export function convert<
 	Target,
 	Source
 >(value: Source, dictionary2: {

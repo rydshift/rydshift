@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { U8, U32, U64, IntegerCrossing, Bool, Str, Fmt, format, print, Island, Vec, Cmp, unwinding, continued, continueUnwinding, Option, Result, ref, deref, assignInPlace, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, LocationType } from "@rydshift/mirror";
+import { U8, U32, U64, IntegerCrossing, Bool, Str, RustString, Fmt, print, Island, Vec, Cmp, unwinding, continued, continueUnwinding, Option, Result, ref, deref, assignInPlace, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 import type { MarkedRecord } from "./crossed_generics/marked.ts";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
@@ -35,7 +35,7 @@ function dropGlue0(value: Coins): void {
 function dropGlue2(value: Noted<Coins>): void {
 	dropGlue0(value.held);
 }
-function dropGlue1(value: ResultType<Noted<Coins>, string>): void {
+function dropGlue1(value: ResultType<Noted<Coins>, RustStringType>): void {
 	if (value.ok) {
 		dropGlue2(value.value);
 	} else {}
@@ -52,12 +52,12 @@ const islandCodec0 = Island.lazy<Noted<number>>(() => {
 	return Island.of<Noted<number>>({
 		encode: (writer, value) => {
 			Island.u32.encode(writer, value.held);
-			Island.string.encode(writer, value.note);
+			Island.rustString.encode(writer, value.note);
 		},
 		decode: (reader) => {
 			return {
 				held: Island.u32.decode(reader),
-				note: Island.string.decode(reader)
+				note: Island.rustString.decode(reader)
 			};
 		}
 	});
@@ -66,12 +66,12 @@ const islandCodec1 = Island.lazy<Noted<bigint>>(() => {
 	return Island.of<Noted<bigint>>({
 		encode: (writer2, value3) => {
 			Island.u64.encode(writer2, value3.held);
-			Island.string.encode(writer2, value3.note);
+			Island.rustString.encode(writer2, value3.note);
 		},
 		decode: (reader2) => {
 			return {
 				held: Island.u64.decode(reader2),
-				note: Island.string.decode(reader2)
+				note: Island.rustString.decode(reader2)
 			};
 		}
 	});
@@ -79,10 +79,10 @@ const islandCodec1 = Island.lazy<Noted<bigint>>(() => {
 const islandCodec2 = Island.lazy<Tag>(() => {
 	return Island.of<Tag>({
 		encode: (writer, value2) => {
-			Island.string.encode(writer, value2[0]);
+			Island.rustString.encode(writer, value2[0]);
 		},
 		decode: (reader) => {
-			return { 0: Island.string.decode(reader) };
+			return { 0: Island.rustString.decode(reader) };
 		}
 	});
 });
@@ -175,7 +175,7 @@ const islandCodec7 = Island.lazy<Classes>(() => {
 export type TallyRecord<Self> = {
 	"total"(arg0: Self, caller0?: LocationType): number;
 	"add"(arg0: Self | Ref<Self>, arg1: number, caller0?: LocationType): undefined;
-	"named"(arg0: Self, arg1: string, caller0?: LocationType): string;
+	"named"(arg0: Self, arg1: string, caller0?: LocationType): RustStringType;
 	"intoTotal"(arg0: Self, caller0?: LocationType): bigint;
 	"zero"(caller0?: LocationType): Self;
 	"split"(arg0: Self, caller0?: LocationType): Self;
@@ -188,21 +188,21 @@ export type TallyRecord<Self> = {
 };
 export type Coins = {
 	count: number;
-	label: string;
+	label: RustStringType;
 };
 export function fmt(self: Coins, f: FormatterType): ResultType<undefined, FmtErrorType> {
-	return Fmt.debugStructFieldsFinish(f, "Coins", ["count", "label"], [self.count, self.label], [U32.Debug, Str.Debug]);
+	return Fmt.debugStructFieldsFinish(f, "Coins", ["count", "label"], [self.count, self.label], [U32.Debug, RustString.Debug]);
 }
 export function eq(self: Coins, other: Coins): boolean {
 	return self.count === other.count && {
-		...Str.PartialEq,
+		...RustString.PartialEq,
 		isEq: true
 	}.eq(self.label, other.label);
 }
 export function drop(self: Coins): undefined {
 	let v!: Arguments;
-	const args: [string, number] = [self.label, self.count] satisfies [string, number];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	const args: [RustStringType, number] = [self.label, self.count] satisfies [RustStringType, number];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"dropped ",
 		" at ",
@@ -236,8 +236,8 @@ export function eq2(self: number, other: Coins): boolean {
 }
 export function partialCmp(self: number, other: Coins): OptionType<OrderingType> {
 	let v!: Arguments;
-	const args: [string, number] = [other.label, self] satisfies [string, number];
-	const args2: Argument[] = [Fmt.arg(args[1], U32.Display.fmt), Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustStringType, number] = [other.label, self] satisfies [RustStringType, number];
+	const args2: Argument[] = [Fmt.arg(args[1], RustString.unspecialized(U32.Display).fmt), Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"comparing ",
 		" with ",
@@ -273,17 +273,17 @@ export function add(self: Coins, amount: number): undefined {
 	self.count = U32.add(self.count, amount, panicSite0);
 	return;
 }
-export function named(self: Coins, prefix: string): string {
-	let v!: string;
+export function named(self: Coins, prefix: string): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [string, number, string] = [
+	const args: [RustStringType, number, string] = [
 		self.label,
 		self.count,
 		prefix
-	] satisfies [string, number, string];
+	] satisfies [RustStringType, number, string];
 	const args2: Argument[] = [
 		Fmt.arg(args[2], Str.Display.fmt),
-		Fmt.arg(args[0], Str.Display.fmt),
+		Fmt.arg(args[0], RustString.Display.fmt),
 		Fmt.arg(args[1], U32.Display.fmt)
 	] satisfies Argument[];
 	v2 = Fmt.compose([
@@ -326,7 +326,7 @@ export function named(self: Coins, prefix: string): string {
 			debugHex: null
 		}
 	]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 export function intoTotal(self: Coins): bigint {
@@ -350,15 +350,15 @@ export function intoTotal(self: Coins): bigint {
 export function zero(): Coins {
 	return {
 		count: 0,
-		label: "zero"
+		label: RustString.from("zero")
 	} satisfies Coins;
 }
 export function split(self: Coins): Coins {
 	const s: number = U32.div(self.count, 2, panicSite2);
-	let v!: string;
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [string] = [self.label] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustStringType] = [self.label] satisfies [RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["half of ", ""], args2, [{
 		arg: 0,
 		fill: " ",
@@ -370,7 +370,7 @@ export function split(self: Coins): Coins {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return {
 		count: s,
 		label: v
@@ -398,8 +398,8 @@ export function add2(self: Marks, amount: number): undefined {
 	Vec.push(self[0], Result.unwrapOr(U8.tryCast(U32.rem(amount, 256, panicSite3), "u32"), 255));
 	return;
 }
-export function named2(self: Marks, prefix: string): string {
-	let v!: string;
+export function named2(self: Marks, prefix: string): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number[], string] = [self[0], prefix] satisfies [number[], string];
 	const args2: Argument[] = [Fmt.arg(args[1], Str.Display.fmt), Fmt.arg(args[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
@@ -428,7 +428,7 @@ export function named2(self: Marks, prefix: string): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 export function intoTotal2(self: Marks): bigint {
@@ -465,7 +465,7 @@ export function combined<Counted>(first: Counted, second: Counted | Ref<Counted>
 	const forwarded2 = (argument0_3: Counted | Ref<Counted>, argument1_: number): undefined => {
 		return dictionary1.add(argument0_3, argument1_, panicSite4);
 	};
-	const forwarded3 = (argument0_5: Counted, argument1_3: string): string => {
+	const forwarded3 = (argument0_5: Counted, argument1_3: string): RustStringType => {
 		return dictionary1.named(argument0_5, argument1_3, panicSite4);
 	};
 	const forwarded4 = (argument0_7: Counted): bigint => {
@@ -526,7 +526,7 @@ export function combined<Counted>(first: Counted, second: Counted | Ref<Counted>
 			const argument0_6 = Island.proxyRead(held, receiver3);
 			const argument1_4 = Island.text.decode(input3);
 			Island.finish(input3);
-			Island.string.encode(output3, forwarded3(argument0_6, argument1_4));
+			Island.rustString.encode(output3, forwarded3(argument0_6, argument1_4));
 			return void 0;
 		},
 		(receiver4, input4, output4) => {
@@ -577,7 +577,7 @@ export function combined<Counted>(first: Counted, second: Counted | Ref<Counted>
 		Island.proxyOwned(held, call, first);
 		Island.proxyMutable(held, call, second);
 		Island.proxyShared(held, call, third);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1872", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1903", call);
 		const value2 = Island.proxyMoved(held, answer);
 		Island.finish(answer);
 		return value2;
@@ -588,14 +588,14 @@ export function combined<Counted>(first: Counted, second: Counted | Ref<Counted>
 export function paired<
 	Left,
 	Right
->(left: Left, right: Right, dictionary2: TallyRecord<Left>, dictionary3: TallyRecord<Right>, drop0?: (value: Left) => void, drop1?: (value: Right) => void): string {
+>(left: Left, right: Right, dictionary2: TallyRecord<Left>, dictionary3: TallyRecord<Right>, drop0?: (value: Left) => void, drop1?: (value: Right) => void): RustStringType {
 	const forwarded = (argument0_: Left): number => {
 		return dictionary2.total(argument0_, panicSite7);
 	};
 	const forwarded2 = (argument0_3: Left | Ref<Left>, argument1_: number): undefined => {
 		return dictionary2.add(argument0_3, argument1_, panicSite7);
 	};
-	const forwarded3 = (argument0_5: Left, argument1_3: string): string => {
+	const forwarded3 = (argument0_5: Left, argument1_3: string): RustStringType => {
 		return dictionary2.named(argument0_5, argument1_3, panicSite7);
 	};
 	const forwarded4 = (argument0_7: Left): bigint => {
@@ -644,7 +644,7 @@ export function paired<
 	const forwarded10 = (argument0_17: Right | Ref<Right>, argument1_9: number): undefined => {
 		return dictionary3.add(argument0_17, argument1_9, panicSite7);
 	};
-	const forwarded11 = (argument0_19: Right, argument1_11: string): string => {
+	const forwarded11 = (argument0_19: Right, argument1_11: string): RustStringType => {
 		return dictionary3.named(argument0_19, argument1_11, panicSite7);
 	};
 	const forwarded12 = (argument0_21: Right): bigint => {
@@ -705,7 +705,7 @@ export function paired<
 			const argument0_6 = Island.proxyRead(held, receiver3);
 			const argument1_4 = Island.text.decode(input3);
 			Island.finish(input3);
-			Island.string.encode(output3, forwarded3(argument0_6, argument1_4));
+			Island.rustString.encode(output3, forwarded3(argument0_6, argument1_4));
 			return void 0;
 		},
 		(receiver4, input4, output4) => {
@@ -756,7 +756,7 @@ export function paired<
 			const argument0_20 = Island.proxyRead(held2, receiver11);
 			const argument1_12 = Island.text.decode(input11);
 			Island.finish(input11);
-			Island.string.encode(output11, forwarded11(argument0_20, argument1_12));
+			Island.rustString.encode(output11, forwarded11(argument0_20, argument1_12));
 			return void 0;
 		},
 		(receiver12, input12, output12) => {
@@ -816,8 +816,8 @@ export function paired<
 		Island.proxyTypes(proxies, call);
 		Island.proxyShared(held, call, left);
 		Island.proxyShared(held2, call, right);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1873", call);
-		const value3 = Island.string.decode(answer);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1904", call);
+		const value3 = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value3;
 	} finally {
@@ -831,7 +831,7 @@ export function checked<Parameter0>(value: Parameter0 | Ref<Parameter0>, amount:
 	const forwarded2 = (argument0_3: Parameter0 | Ref<Parameter0>, argument1_: number): undefined => {
 		return dictionary1.add(argument0_3, argument1_, panicSite8);
 	};
-	const forwarded3 = (argument0_5: Parameter0, argument1_3: string): string => {
+	const forwarded3 = (argument0_5: Parameter0, argument1_3: string): RustStringType => {
 		return dictionary1.named(argument0_5, argument1_3, panicSite8);
 	};
 	const forwarded4 = (argument0_7: Parameter0): bigint => {
@@ -892,7 +892,7 @@ export function checked<Parameter0>(value: Parameter0 | Ref<Parameter0>, amount:
 			const argument0_6 = Island.proxyRead(held, receiver3);
 			const argument1_4 = Island.text.decode(input3);
 			Island.finish(input3);
-			Island.string.encode(output3, forwarded3(argument0_6, argument1_4));
+			Island.rustString.encode(output3, forwarded3(argument0_6, argument1_4));
 			return void 0;
 		},
 		(receiver4, input4, output4) => {
@@ -942,7 +942,7 @@ export function checked<Parameter0>(value: Parameter0 | Ref<Parameter0>, amount:
 		Island.proxyTypes(proxies, call);
 		Island.proxyMutable(held, call, value);
 		Island.u32.encode(call, amount);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1874", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1905", call);
 		const value3 = Island.u32.decode(answer);
 		Island.finish(answer);
 		return value3;
@@ -976,10 +976,10 @@ export type SourceObjectRecord<
 	readonly Reading_drop?: ((value: Associated0) => void) | undefined;
 };
 export type LabelledRecord<Self> = {
-	"label"(arg0: Self, caller0?: LocationType): string;
+	"label"(arg0: Self, caller0?: LocationType): RustStringType;
 };
 export type LabelledObjectRecord<Self> = {
-	"label"(arg0: Self, caller0?: LocationType): string;
+	"label"(arg0: Self, caller0?: LocationType): RustStringType;
 };
 export type Dial = {
 	0: number;
@@ -1014,8 +1014,8 @@ export type Meter = {
 export function reading(self: Meter, scale: number): Dial {
 	return { 0: U32.mul(self.base, scale, panicSite9) } satisfies Dial;
 }
-export function label(self: Meter): string {
-	let v!: string;
+export function label(self: Meter): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [self.base] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -1030,7 +1030,7 @@ export function label(self: Meter): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 export function surveyed<
@@ -1079,7 +1079,7 @@ export function surveyed<
 		const call = Island.begin();
 		Island.proxyTypes(proxies, call);
 		Island.proxyShared(held, call, source);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1895", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1926", call);
 		const value3 = Island.u32.decode(answer);
 		Island.finish(answer);
 		return value3;
@@ -1133,7 +1133,7 @@ export function readOut<
 		const call = Island.begin();
 		Island.proxyTypes(proxies, call);
 		Island.proxyShared(held, call, source);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1896", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1927", call);
 		const value3 = Island.proxyMoved(held2, answer);
 		Island.finish(answer);
 		return value3;
@@ -1141,14 +1141,14 @@ export function readOut<
 		Island.proxiesEnd(proxies);
 	}
 }
-export function labelled<Labels>(value: Labels, prefix: string, dictionary1: LabelledRecord<Labels>, drop0?: (value: Labels) => void): string {
-	const forwarded = (argument0_: Labels): string => {
+export function labelled<Labels>(value: Labels, prefix: string, dictionary1: LabelledRecord<Labels>, drop0?: (value: Labels) => void): RustStringType {
+	const forwarded = (argument0_: Labels): RustStringType => {
 		return dictionary1.label(argument0_, panicSite12);
 	};
 	const proxies = Island.proxies(island, [(receiver, input, output) => {
 		const argument0_2 = Island.proxyRead(held, receiver);
 		Island.finish(input);
-		Island.string.encode(output, forwarded(argument0_2));
+		Island.rustString.encode(output, forwarded(argument0_2));
 		return void 0;
 	}]);
 	const held = Island.proxySlot<Labels, Labels | Ref<Labels>>(proxies, (get, set) => {
@@ -1166,8 +1166,8 @@ export function labelled<Labels>(value: Labels, prefix: string, dictionary1: Lab
 		Island.proxyTypes(proxies, call);
 		Island.proxyShared(held, call, value);
 		Island.text.encode(call, prefix);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1897", call);
-		const value3 = Island.string.decode(answer);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1928", call);
+		const value3 = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value3;
 	} finally {
@@ -1176,23 +1176,23 @@ export function labelled<Labels>(value: Labels, prefix: string, dictionary1: Lab
 }
 export type Noted<Held> = {
 	held: Held;
-	note: string;
+	note: RustStringType;
 };
 export function fmt4<Held>(self: Noted<Held>, f: FormatterType, dictionary1: {
 	"fmt"(value: Held, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 }, drop0?: (value: Held) => void): ResultType<undefined, FmtErrorType> {
-	return Fmt.debugStructFieldsFinish(f, "Noted", ["held", "note"], [self.held, self.note], [dictionary1, Str.Debug]);
+	return Fmt.debugStructFieldsFinish(f, "Noted", ["held", "note"], [self.held, self.note], [dictionary1, RustString.Debug]);
 }
-export function regrouped<Counted>(first: Noted<Counted>, second: Noted<Counted>, third: Noted<Counted>, dictionary1: TallyRecord<Counted>, drop0?: (value: Counted) => void): [OptionType<Counted>, ResultType<Noted<Counted>, string>] {
+export function regrouped<Counted>(first: Noted<Counted>, second: Noted<Counted>, third: Noted<Counted>, dictionary1: TallyRecord<Counted>, drop0?: (value: Counted) => void): [OptionType<Counted>, ResultType<Noted<Counted>, RustStringType>] {
 	const forwarded = (argument0_: Counted): number => {
 		return dictionary1.total(argument0_, panicSite13);
 	};
 	const forwarded2 = (argument0_3: Counted | Ref<Counted>, argument1_: number): undefined => {
 		return dictionary1.add(argument0_3, argument1_, panicSite13);
 	};
-	const forwarded3 = (argument0_5: Counted, argument1_3: string): string => {
+	const forwarded3 = (argument0_5: Counted, argument1_3: string): RustStringType => {
 		return dictionary1.named(argument0_5, argument1_3, panicSite13);
 	};
 	const forwarded4 = (argument0_7: Counted): bigint => {
@@ -1253,7 +1253,7 @@ export function regrouped<Counted>(first: Noted<Counted>, second: Noted<Counted>
 			const argument0_6 = Island.proxyRead(held, receiver3);
 			const argument1_4 = Island.text.decode(input3);
 			Island.finish(input3);
-			Island.string.encode(output3, forwarded3(argument0_6, argument1_4));
+			Island.rustString.encode(output3, forwarded3(argument0_6, argument1_4));
 			return void 0;
 		},
 		(receiver4, input4, output4) => {
@@ -1304,82 +1304,82 @@ export function regrouped<Counted>(first: Noted<Counted>, second: Noted<Counted>
 		Island.of<Noted<Counted>>({
 			encode: (writer, value2) => {
 				held.moving.encode(writer, value2.held);
-				Island.string.encode(writer, value2.note);
+				Island.rustString.encode(writer, value2.note);
 			},
 			decode: (reader) => {
 				return {
 					held: held.moving.decode(reader),
-					note: Island.string.decode(reader)
+					note: Island.rustString.decode(reader)
 				};
 			}
 		}).encode(call, first);
 		Island.of<Noted<Counted>>({
 			encode: (writer2, value3) => {
 				held.reading.encode(writer2, value3.held);
-				Island.string.encode(writer2, value3.note);
+				Island.rustString.encode(writer2, value3.note);
 			},
 			decode: (reader2) => {
 				return {
 					held: held.reading.decode(reader2),
-					note: Island.string.decode(reader2)
+					note: Island.rustString.decode(reader2)
 				};
 			}
 		}).encode(call, second);
 		Island.of<Noted<Counted>>({
 			encode: (writer4, value5) => {
 				held.moving.encode(writer4, value5.held);
-				Island.string.encode(writer4, value5.note);
+				Island.rustString.encode(writer4, value5.note);
 			},
 			decode: (reader4) => {
 				return {
 					held: held.moving.decode(reader4),
-					note: Island.string.decode(reader4)
+					note: Island.rustString.decode(reader4)
 				};
 			}
 		}).encode(call, third);
-		const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1901", call, (changed) => {
+		const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1932", call, (changed) => {
 			assignInPlace(third, Island.of<Noted<Counted>>({
 				encode: (writer3, value4) => {
 					held.moving.encode(writer3, value4.held);
-					Island.string.encode(writer3, value4.note);
+					Island.rustString.encode(writer3, value4.note);
 				},
 				decode: (reader3) => {
 					return {
 						held: held.moving.decode(reader3),
-						note: Island.string.decode(reader3)
+						note: Island.rustString.decode(reader3)
 					};
 				}
 			}).decode(changed));
 		});
-		const value6 = Island.of<[OptionType<Counted>, ResultType<Noted<Counted>, string>]>({
+		const value6 = Island.of<[OptionType<Counted>, ResultType<Noted<Counted>, RustStringType>]>({
 			encode: (writer5, value7) => {
 				Island.option(held.moving).encode(writer5, value7[0]);
 				Island.result(Island.of<Noted<Counted>>({
 					encode: (writer6, value8) => {
 						held.moving.encode(writer6, value8.held);
-						Island.string.encode(writer6, value8.note);
+						Island.rustString.encode(writer6, value8.note);
 					},
 					decode: (reader6) => {
 						return {
 							held: held.moving.decode(reader6),
-							note: Island.string.decode(reader6)
+							note: Island.rustString.decode(reader6)
 						};
 					}
-				}), Island.string).encode(writer5, value7[1]);
+				}), Island.rustString).encode(writer5, value7[1]);
 			},
 			decode: (reader5) => {
 				return [Island.option(held.moving).decode(reader5), Island.result(Island.of<Noted<Counted>>({
 					encode: (writer7, value9) => {
 						held.moving.encode(writer7, value9.held);
-						Island.string.encode(writer7, value9.note);
+						Island.rustString.encode(writer7, value9.note);
 					},
 					decode: (reader7) => {
 						return {
 							held: held.moving.decode(reader7),
-							note: Island.string.decode(reader7)
+							note: Island.rustString.decode(reader7)
 						};
 					}
-				}), Island.string).decode(reader5)];
+				}), Island.rustString).decode(reader5)];
 			}
 		}).decode(answer);
 		Island.finish(answer);
@@ -1391,7 +1391,7 @@ export function regrouped<Counted>(first: Noted<Counted>, second: Noted<Counted>
 export function doubled(wrapped: Noted<number>): Noted<bigint> {
 	const call = Island.begin();
 	islandCodec0.encode(call, wrapped);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1902", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1933", call);
 	const value2 = islandCodec1.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -1412,7 +1412,7 @@ export function heldAsGiven<Held>(value: Held, drop0?: (value: Held) => void): H
 		const call = Island.begin();
 		Island.proxyTypes(proxies, call);
 		Island.proxyOwned(held, call, value);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1903", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1934", call);
 		const value3 = Island.proxyMoved(held, answer);
 		Island.finish(answer);
 		return value3;
@@ -1427,14 +1427,14 @@ export function compared<Sought>(wanted: number, sought: Sought, dictionary1: Ta
 } & {
 	readonly isEq?: boolean | undefined;
 	"assertReceiverIsTotalEq"?(value: number): undefined;
-}, drop0?: (value: Sought) => void): string {
+}, drop0?: (value: Sought) => void): RustStringType {
 	const forwarded = (argument0_: Sought): number => {
 		return dictionary1.total(argument0_, panicSite14);
 	};
 	const forwarded2 = (argument0_3: Sought | Ref<Sought>, argument1_: number): undefined => {
 		return dictionary1.add(argument0_3, argument1_, panicSite14);
 	};
-	const forwarded3 = (argument0_5: Sought, argument1_3: string): string => {
+	const forwarded3 = (argument0_5: Sought, argument1_3: string): RustStringType => {
 		return dictionary1.named(argument0_5, argument1_3, panicSite14);
 	};
 	const forwarded4 = (argument0_7: Sought): bigint => {
@@ -1522,7 +1522,7 @@ export function compared<Sought>(wanted: number, sought: Sought, dictionary1: Ta
 			const argument0_6 = Island.proxyRead(held, receiver3);
 			const argument1_4 = Island.text.decode(input3);
 			Island.finish(input3);
-			Island.string.encode(output3, forwarded3(argument0_6, argument1_4));
+			Island.rustString.encode(output3, forwarded3(argument0_6, argument1_4));
 			return void 0;
 		},
 		(receiver4, input4, output4) => {
@@ -1625,8 +1625,8 @@ export function compared<Sought>(wanted: number, sought: Sought, dictionary1: Ta
 		Island.proxyTypes(proxies, call);
 		Island.u32.encode(call, wanted);
 		Island.proxyShared(held, call, sought);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1904", call);
-		const value2 = Island.string.decode(answer);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1935", call);
+		const value2 = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value2;
 	} finally {
@@ -1660,7 +1660,7 @@ export function marked<Value>(value: Value, dictionary1: MarkedRecord<Value>, dr
 		const call = Island.begin();
 		Island.proxyTypes(proxies, call);
 		Island.proxyShared(held, call, value);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1907", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1938", call);
 		const value3 = Island.u32.decode(answer);
 		Island.finish(answer);
 		return value3;
@@ -1669,7 +1669,7 @@ export function marked<Value>(value: Value, dictionary1: MarkedRecord<Value>, dr
 	}
 }
 export type Tag = {
-	0: string;
+	0: RustStringType;
 };
 export function eq4<T>(self: Tag, other: T, dictionary1: {
 	"asRef"(value: T): string;
@@ -1698,7 +1698,7 @@ export function eq4<T>(self: Tag, other: T, dictionary1: {
 		Island.proxyTypes(proxies, call);
 		islandCodec2.encode(call, self);
 		Island.proxyShared(held, call, other);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1910", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1941", call);
 		const value3 = Island.bool.decode(answer);
 		Island.finish(answer);
 		return value3;
@@ -1725,41 +1725,41 @@ export type Classes = {
 	bytes: Ranges<Byte>;
 	letters: Ranges<Letter>;
 };
-export function described(classes: Classes): string {
+export function described(classes: Classes): RustStringType {
 	const call = Island.begin();
 	islandCodec7.encode(call, classes);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1918", call);
-	const value10 = Island.string.decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1949", call);
+	const value10 = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value10;
 }
 export function main(): undefined {
 	let second: Coins = {
 		count: 5,
-		label: "second"
+		label: RustString.from("second")
 	} satisfies Coins;
 	{
-		let unwound15 = false;
+		let unwound19 = false;
 		try {
 			const third: Coins = {
 				count: 9,
-				label: "third"
+				label: RustString.from("third")
 			} satisfies Coins;
 			{
-				let unwound14 = false;
+				let unwound18 = false;
 				try {
 					const first: Coins = {
 						count: 4,
-						label: "first"
+						label: RustString.from("first")
 					} satisfies Coins;
 					let live = true;
 					{
-						let unwound13 = false;
+						let unwound17 = false;
 						try {
 							live = false;
 							const half: Coins = combined<Coins>(first, second, third, impl6, dropGlue0);
 							{
-								let unwound12 = false;
+								let unwound16 = false;
 								try {
 									let v!: Arguments;
 									const args: [Coins, Coins] = [half, second] satisfies [Coins, Coins];
@@ -1854,8 +1854,8 @@ export function main(): undefined {
 									}]);
 									print(v2);
 									let v3!: Arguments;
-									const args5: [string] = [paired<Coins, Marks>(second, marks, impl6, impl9, dropGlue0)] satisfies [string];
-									const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+									const args5: [RustStringType] = [paired<Coins, Marks>(second, marks, impl6, impl9, dropGlue0)] satisfies [RustStringType];
+									const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 									v3 = Fmt.compose(["", "\n"], args6, [{
 										arg: 0,
 										fill: " ",
@@ -1901,7 +1901,7 @@ export function main(): undefined {
 									print(v5);
 									const dial: Dial = readOut<Meter, Dial>(meter, impl13);
 									{
-										let unwound11 = false;
+										let unwound15 = false;
 										try {
 											let v6!: Arguments;
 											const args11: [number] = [level(dial)] satisfies [number];
@@ -1919,8 +1919,8 @@ export function main(): undefined {
 											}]);
 											print(v6);
 											let v7!: Arguments;
-											const args13: [string] = [labelled<Meter>(meter, "label", impl14)] satisfies [string];
-											const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+											const args13: [RustStringType] = [labelled<Meter>(meter, "label", impl14)] satisfies [RustStringType];
+											const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
 											v7 = Fmt.compose(["", "\n"], args14, [{
 												arg: 0,
 												fill: " ",
@@ -1938,51 +1938,123 @@ export function main(): undefined {
 											}["call"] = (count: number, label2: string): Coins => {
 												return {
 													count,
-													label: label2
+													label: RustString.from(label2)
 												} satisfies Coins;
 											};
+											const held: Coins = coins(2, "kept");
+											let s!: RustStringType;
+											let live2 = true;
+											{
+												let unwound = false;
+												try {
+													s = RustString.from("kept");
+													live2 = false;
+												} catch (thrown) {
+													unwound = true;
+													unwinding(thrown, () => {
+														if (live2) {
+															dropGlue0(held);
+														}
+													});
+													throw thrown;
+												} finally {
+													if (!unwound) {
+														if (live2) {
+															dropGlue0(held);
+														}
+													}
+												}
+											}
 											let kept: Noted<Coins> = {
-												held: coins(2, "kept"),
-												note: "kept"
+												held,
+												note: s
 											} satisfies Noted<Coins>;
 											{
-												let unwound10 = false;
+												let unwound14 = false;
 												try {
-													const lent: Noted<Coins> = {
-														held: coins(3, "lent"),
-														note: "lent"
+													const held2: Coins = coins(3, "lent");
+													let s2!: RustStringType;
+													let live3 = true;
+													{
+														let unwound2 = false;
+														try {
+															s2 = RustString.from("lent");
+															live3 = false;
+														} catch (thrown2) {
+															unwound2 = true;
+															unwinding(thrown2, () => {
+																if (live3) {
+																	dropGlue0(held2);
+																}
+															});
+															throw thrown2;
+														} finally {
+															if (!unwound2) {
+																if (live3) {
+																	dropGlue0(held2);
+																}
+															}
+														}
+													}
+													const lent2: Noted<Coins> = {
+														held: held2,
+														note: s2
 													} satisfies Noted<Coins>;
 													{
-														let unwound9 = false;
+														let unwound13 = false;
 														try {
-															const taken: Noted<Coins> = {
-																held: coins(6, "taken"),
-																note: "taken"
-															} satisfies Noted<Coins>;
-															let live2 = true;
+															const held3: Coins = coins(6, "taken");
+															let s3!: RustStringType;
+															let live4 = true;
 															{
-																let unwound8 = false;
+																let unwound3 = false;
 																try {
-																	live2 = false;
+																	s3 = RustString.from("taken");
+																	live4 = false;
+																} catch (thrown3) {
+																	unwound3 = true;
+																	unwinding(thrown3, () => {
+																		if (live4) {
+																			dropGlue0(held3);
+																		}
+																	});
+																	throw thrown3;
+																} finally {
+																	if (!unwound3) {
+																		if (live4) {
+																			dropGlue0(held3);
+																		}
+																	}
+																}
+															}
+															const taken: Noted<Coins> = {
+																held: held3,
+																note: s3
+															} satisfies Noted<Coins>;
+															let live5 = true;
+															{
+																let unwound12 = false;
+																try {
+																	live5 = false;
 																	let moved!: OptionType<Coins>;
-																	let made!: ResultType<Noted<Coins>, string>;
-																	const patternValue = regrouped<Coins>(taken, lent, kept, impl6, dropGlue0);
+																	let made!: ResultType<Noted<Coins>, RustStringType>;
+																	const patternValue = regrouped<Coins>(taken, lent2, kept, impl6, dropGlue0);
 																	true && (moved = patternValue[0], true) && (made = patternValue[1], true);
 																	{
-																		let unwound7 = false;
+																		let unwound11 = false;
 																		try {
 																			let v8!: Arguments;
-																			const args15: [OptionType<Coins>, ResultType<Noted<Coins>, string>, Noted<Coins>] = [
+																			const args15: [OptionType<Coins>, ResultType<Noted<Coins>, RustStringType>, Noted<Coins>] = [
 																				moved,
 																				made,
 																				kept
-																			] satisfies [OptionType<Coins>, ResultType<Noted<Coins>, string>, Noted<Coins>];
-																			const s: Argument = Fmt.arg(args15[0], Option.Debug(impl0).fmt);
-																			const s2: Argument = Fmt.arg(args15[1], Result.Debug(impl15<Coins>(impl0, dropGlue0), Str.Debug).fmt);
+																			] satisfies [OptionType<Coins>, ResultType<Noted<Coins>, RustStringType>, Noted<Coins>];
+																			const s4: Argument = Fmt.arg(args15[0], Option.Debug(impl0).fmt);
+																			const s5: Argument = Fmt.arg(args15[1], Result.Debug(impl15<Coins>(impl0, dropGlue0), RustString.Debug).fmt);
 																			const record = impl15<Coins>(impl0, dropGlue0);
 																			const args16: Argument[] = [
-																				s,
-																				s2,
+																				s4,
+																				s5,
 																				Fmt.arg(args15[2], record.fmt)
 																			] satisfies Argument[];
 																			v8 = Fmt.compose([
@@ -2026,34 +2098,58 @@ export function main(): undefined {
 																				}
 																			]);
 																			print(v8);
-																			const empty: Noted<Coins> = {
-																				held: coins(0, "empty"),
-																				note: "empty"
-																			} satisfies Noted<Coins>;
-																			let live3 = true;
+																			const held4: Coins = coins(0, "empty");
+																			let s6!: RustStringType;
+																			let live6 = true;
 																			{
-																				let unwound6 = false;
+																				let unwound4 = false;
 																				try {
-																					live3 = false;
+																					s6 = RustString.from("empty");
+																					live6 = false;
+																				} catch (thrown4) {
+																					unwound4 = true;
+																					unwinding(thrown4, () => {
+																						if (live6) {
+																							dropGlue0(held4);
+																						}
+																					});
+																					throw thrown4;
+																				} finally {
+																					if (!unwound4) {
+																						if (live6) {
+																							dropGlue0(held4);
+																						}
+																					}
+																				}
+																			}
+																			const empty: Noted<Coins> = {
+																				held: held4,
+																				note: s6
+																			} satisfies Noted<Coins>;
+																			let live7 = true;
+																			{
+																				let unwound10 = false;
+																				try {
+																					live7 = false;
 																					let none!: OptionType<Coins>;
-																					let refused!: ResultType<Noted<Coins>, string>;
-																					const patternValue2 = regrouped<Coins>(empty, lent, kept, impl6, dropGlue0);
+																					let refused!: ResultType<Noted<Coins>, RustStringType>;
+																					const patternValue2 = regrouped<Coins>(empty, lent2, kept, impl6, dropGlue0);
 																					true && (none = patternValue2[0], true) && (refused = patternValue2[1], true);
 																					{
-																						let unwound5 = false;
+																						let unwound9 = false;
 																						try {
 																							let v9!: Arguments;
-																							const args17: [OptionType<Coins>, ResultType<Noted<Coins>, string>, Noted<Coins>] = [
+																							const args17: [OptionType<Coins>, ResultType<Noted<Coins>, RustStringType>, Noted<Coins>] = [
 																								none,
 																								refused,
 																								kept
-																							] satisfies [OptionType<Coins>, ResultType<Noted<Coins>, string>, Noted<Coins>];
-																							const s3: Argument = Fmt.arg(args17[0], Option.Debug(impl0).fmt);
-																							const s4: Argument = Fmt.arg(args17[1], Result.Debug(impl15<Coins>(impl0, dropGlue0), Str.Debug).fmt);
+																							] satisfies [OptionType<Coins>, ResultType<Noted<Coins>, RustStringType>, Noted<Coins>];
+																							const s7: Argument = Fmt.arg(args17[0], Option.Debug(impl0).fmt);
+																							const s8: Argument = Fmt.arg(args17[1], Result.Debug(impl15<Coins>(impl0, dropGlue0), RustString.Debug).fmt);
 																							const record2 = impl15<Coins>(impl0, dropGlue0);
 																							const args18: Argument[] = [
-																								s3,
-																								s4,
+																								s7,
+																								s8,
 																								Fmt.arg(args17[2], record2.fmt)
 																							] satisfies Argument[];
 																							v9 = Fmt.compose([
@@ -2099,16 +2195,16 @@ export function main(): undefined {
 																							print(v9);
 																							let tmp!: Coins | undefined;
 																							{
-																								let unwound = false;
+																								let unwound5 = false;
 																								try {
 																									let v10!: Arguments;
 																									const t: Coins = coins(5, "five");
 																									tmp = t;
-																									const args19: [string] = [compared<Coins>(3, t, impl6, impl5, {
+																									const args19: [RustStringType] = [compared<Coins>(3, t, impl6, impl5, {
 																										...impl4,
 																										isEq: true
-																									}, dropGlue0)] satisfies [string];
-																									const args20: Argument[] = [Fmt.arg(args19[0], Str.Display.fmt)] satisfies Argument[];
+																									}, dropGlue0)] satisfies [RustStringType];
+																									const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt)] satisfies Argument[];
 																									v10 = Fmt.compose(["compared: ", "\n"], args20, [{
 																										arg: 0,
 																										fill: " ",
@@ -2121,16 +2217,16 @@ export function main(): undefined {
 																										debugHex: null
 																									}]);
 																									print(v10);
-																								} catch (thrown) {
-																									unwound = true;
-																									unwinding(thrown, () => {
+																								} catch (thrown5) {
+																									unwound5 = true;
+																									unwinding(thrown5, () => {
 																										if (tmp !== void 0) {
 																											dropGlue0(tmp);
 																										}
 																									});
-																									throw thrown;
+																									throw thrown5;
 																								} finally {
-																									if (!unwound) {
+																									if (!unwound5) {
 																										if (tmp !== void 0) {
 																											dropGlue0(tmp);
 																										}
@@ -2139,16 +2235,16 @@ export function main(): undefined {
 																							}
 																							let tmp2!: Coins | undefined;
 																							{
-																								let unwound2 = false;
+																								let unwound6 = false;
 																								try {
 																									let v11!: Arguments;
 																									const t2: Coins = coins(5, "same");
 																									tmp2 = t2;
-																									const args21: [string] = [compared<Coins>(5, t2, impl6, impl5, {
+																									const args21: [RustStringType] = [compared<Coins>(5, t2, impl6, impl5, {
 																										...impl4,
 																										isEq: true
-																									}, dropGlue0)] satisfies [string];
-																									const args22: Argument[] = [Fmt.arg(args21[0], Str.Display.fmt)] satisfies Argument[];
+																									}, dropGlue0)] satisfies [RustStringType];
+																									const args22: Argument[] = [Fmt.arg(args21[0], RustString.Display.fmt)] satisfies Argument[];
 																									v11 = Fmt.compose(["compared: ", "\n"], args22, [{
 																										arg: 0,
 																										fill: " ",
@@ -2161,16 +2257,16 @@ export function main(): undefined {
 																										debugHex: null
 																									}]);
 																									print(v11);
-																								} catch (thrown2) {
-																									unwound2 = true;
-																									unwinding(thrown2, () => {
+																								} catch (thrown6) {
+																									unwound6 = true;
+																									unwinding(thrown6, () => {
 																										if (tmp2 !== void 0) {
 																											dropGlue0(tmp2);
 																										}
 																									});
-																									throw thrown2;
+																									throw thrown6;
 																								} finally {
-																									if (!unwound2) {
+																									if (!unwound6) {
 																										if (tmp2 !== void 0) {
 																											dropGlue0(tmp2);
 																										}
@@ -2179,7 +2275,7 @@ export function main(): undefined {
 																							}
 																							let tmp3!: Coins | undefined;
 																							{
-																								let unwound3 = false;
+																								let unwound7 = false;
 																								try {
 																									let v12!: Arguments;
 																									const t3: Coins = heldAsGiven<Coins>(coins(8, "whole"), dropGlue0);
@@ -2198,16 +2294,16 @@ export function main(): undefined {
 																										debugHex: null
 																									}]);
 																									print(v12);
-																								} catch (thrown3) {
-																									unwound3 = true;
-																									unwinding(thrown3, () => {
+																								} catch (thrown7) {
+																									unwound7 = true;
+																									unwinding(thrown7, () => {
 																										if (tmp3 !== void 0) {
 																											dropGlue0(tmp3);
 																										}
 																									});
-																									throw thrown3;
+																									throw thrown7;
 																								} finally {
-																									if (!unwound3) {
+																									if (!unwound7) {
 																										if (tmp3 !== void 0) {
 																											dropGlue0(tmp3);
 																										}
@@ -2216,7 +2312,7 @@ export function main(): undefined {
 																							}
 																							let tmp4!: Coins | undefined;
 																							{
-																								let unwound4 = false;
+																								let unwound8 = false;
 																								try {
 																									let v13!: Arguments;
 																									const t4: Coins = coins(1, "marked");
@@ -2235,16 +2331,16 @@ export function main(): undefined {
 																										debugHex: null
 																									}]);
 																									print(v13);
-																								} catch (thrown4) {
-																									unwound4 = true;
-																									unwinding(thrown4, () => {
+																								} catch (thrown8) {
+																									unwound8 = true;
+																									unwinding(thrown8, () => {
 																										if (tmp4 !== void 0) {
 																											dropGlue0(tmp4);
 																										}
 																									});
-																									throw thrown4;
+																									throw thrown8;
 																								} finally {
-																									if (!unwound4) {
+																									if (!unwound8) {
 																										if (tmp4 !== void 0) {
 																											dropGlue0(tmp4);
 																										}
@@ -2254,7 +2350,7 @@ export function main(): undefined {
 																							let v14!: Arguments;
 																							const args27: [Noted<bigint>] = [doubled({
 																								held: 21,
-																								note: "half"
+																								note: RustString.from("half")
 																							} satisfies Noted<number>)] satisfies [Noted<bigint>];
 																							const args28: Argument[] = [Fmt.arg(args27[0], impl15<bigint>(U64.Debug).fmt)] satisfies Argument[];
 																							v14 = Fmt.compose(["", "\n"], args28, [{
@@ -2270,9 +2366,9 @@ export function main(): undefined {
 																							}]);
 																							print(v14);
 																							return;
-																						} catch (thrown5) {
-																							unwound5 = true;
-																							unwinding(thrown5, () => {
+																						} catch (thrown9) {
+																							unwound9 = true;
+																							unwinding(thrown9, () => {
 																								let failure!: unknown;
 																								try {
 																									dropGlue1(refused);
@@ -2288,9 +2384,9 @@ export function main(): undefined {
 																									throw continueUnwinding(failure);
 																								}
 																							});
-																							throw thrown5;
+																							throw thrown9;
 																						} finally {
-																							if (!unwound5) {
+																							if (!unwound9) {
 																								let failure!: unknown;
 																								try {
 																									dropGlue1(refused);
@@ -2308,25 +2404,25 @@ export function main(): undefined {
 																							}
 																						}
 																					}
-																				} catch (thrown6) {
-																					unwound6 = true;
-																					unwinding(thrown6, () => {
-																						if (live3) {
+																				} catch (thrown10) {
+																					unwound10 = true;
+																					unwinding(thrown10, () => {
+																						if (live7) {
 																							dropGlue2(empty);
 																						}
 																					});
-																					throw thrown6;
+																					throw thrown10;
 																				} finally {
-																					if (!unwound6) {
-																						if (live3) {
+																					if (!unwound10) {
+																						if (live7) {
 																							dropGlue2(empty);
 																						}
 																					}
 																				}
 																			}
-																		} catch (thrown7) {
-																			unwound7 = true;
-																			unwinding(thrown7, () => {
+																		} catch (thrown11) {
+																			unwound11 = true;
+																			unwinding(thrown11, () => {
 																				let failure2!: unknown;
 																				try {
 																					dropGlue1(made);
@@ -2342,9 +2438,9 @@ export function main(): undefined {
 																					throw continueUnwinding(failure2);
 																				}
 																			});
-																			throw thrown7;
+																			throw thrown11;
 																		} finally {
-																			if (!unwound7) {
+																			if (!unwound11) {
 																				let failure2!: unknown;
 																				try {
 																					dropGlue1(made);
@@ -2362,106 +2458,106 @@ export function main(): undefined {
 																			}
 																		}
 																	}
-																} catch (thrown8) {
-																	unwound8 = true;
-																	unwinding(thrown8, () => {
-																		if (live2) {
+																} catch (thrown12) {
+																	unwound12 = true;
+																	unwinding(thrown12, () => {
+																		if (live5) {
 																			dropGlue2(taken);
 																		}
 																	});
-																	throw thrown8;
+																	throw thrown12;
 																} finally {
-																	if (!unwound8) {
-																		if (live2) {
+																	if (!unwound12) {
+																		if (live5) {
 																			dropGlue2(taken);
 																		}
 																	}
 																}
 															}
-														} catch (thrown9) {
-															unwound9 = true;
-															unwinding(thrown9, () => {
-																dropGlue2(lent);
+														} catch (thrown13) {
+															unwound13 = true;
+															unwinding(thrown13, () => {
+																dropGlue2(lent2);
 															});
-															throw thrown9;
+															throw thrown13;
 														} finally {
-															if (!unwound9) {
-																dropGlue2(lent);
+															if (!unwound13) {
+																dropGlue2(lent2);
 															}
 														}
 													}
-												} catch (thrown10) {
-													unwound10 = true;
-													unwinding(thrown10, () => {
+												} catch (thrown14) {
+													unwound14 = true;
+													unwinding(thrown14, () => {
 														dropGlue2(kept);
 													});
-													throw thrown10;
+													throw thrown14;
 												} finally {
-													if (!unwound10) {
+													if (!unwound14) {
 														dropGlue2(kept);
 													}
 												}
 											}
-										} catch (thrown11) {
-											unwound11 = true;
-											unwinding(thrown11, () => {
+										} catch (thrown15) {
+											unwound15 = true;
+											unwinding(thrown15, () => {
 												dropGlue4(dial);
 											});
-											throw thrown11;
+											throw thrown15;
 										} finally {
-											if (!unwound11) {
+											if (!unwound15) {
 												dropGlue4(dial);
 											}
 										}
 									}
-								} catch (thrown12) {
-									unwound12 = true;
-									unwinding(thrown12, () => {
+								} catch (thrown16) {
+									unwound16 = true;
+									unwinding(thrown16, () => {
 										dropGlue0(half);
 									});
-									throw thrown12;
+									throw thrown16;
 								} finally {
-									if (!unwound12) {
+									if (!unwound16) {
 										dropGlue0(half);
 									}
 								}
 							}
-						} catch (thrown13) {
-							unwound13 = true;
-							unwinding(thrown13, () => {
+						} catch (thrown17) {
+							unwound17 = true;
+							unwinding(thrown17, () => {
 								if (live) {
 									dropGlue0(first);
 								}
 							});
-							throw thrown13;
+							throw thrown17;
 						} finally {
-							if (!unwound13) {
+							if (!unwound17) {
 								if (live) {
 									dropGlue0(first);
 								}
 							}
 						}
 					}
-				} catch (thrown14) {
-					unwound14 = true;
-					unwinding(thrown14, () => {
+				} catch (thrown18) {
+					unwound18 = true;
+					unwinding(thrown18, () => {
 						dropGlue0(third);
 					});
-					throw thrown14;
+					throw thrown18;
 				} finally {
-					if (!unwound14) {
+					if (!unwound18) {
 						dropGlue0(third);
 					}
 				}
 			}
-		} catch (thrown15) {
-			unwound15 = true;
-			unwinding(thrown15, () => {
+		} catch (thrown19) {
+			unwound19 = true;
+			unwinding(thrown19, () => {
 				dropGlue0(second);
 			});
-			throw thrown15;
+			throw thrown19;
 		} finally {
-			if (!unwound15) {
+			if (!unwound19) {
 				dropGlue0(second);
 			}
 		}
@@ -2470,20 +2566,20 @@ export function main(): undefined {
 export function panicCaseProgramPanicsInAProxiedMethod(): undefined {
 	let coins: Coins = {
 		count: 4294967295,
-		label: "full"
+		label: RustString.from("full")
 	} satisfies Coins;
 	{
 		let unwound = false;
 		try {
 			checked<Coins>(coins, 1, impl6, dropGlue0);
-			const tag: Tag = { 0: "alpha" } satisfies Tag;
+			const tag: Tag = { 0: RustString.from("alpha") } satisfies Tag;
 			let v!: Arguments;
 			const args: [boolean, boolean, boolean] = [
 				eq4<string>(tag, "alpha", { asRef: (value: string) => {
 					return value;
 				} }),
-				eq4<string>(tag, "beta", { asRef: (value: string) => {
-					return value;
+				eq4<RustStringType>(tag, RustString.from("beta"), { asRef: (value: RustStringType) => {
+					return value.text;
 				} }),
 				eq4<Spelled>(tag, { 0: "alpha" } satisfies Spelled, impl18)
 			] satisfies [boolean, boolean, boolean];
@@ -2562,8 +2658,8 @@ export function panicCaseProgramPanicsInAProxiedMethod(): undefined {
 				}) } satisfies Ranges<Letter>
 			} satisfies Classes;
 			let v2!: Arguments;
-			const args3: [string] = [described(classes)] satisfies [string];
-			const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+			const args3: [RustStringType] = [described(classes)] satisfies [RustStringType];
+			const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["", "\n"], args4, [{
 				arg: 0,
 				fill: " ",
@@ -2609,7 +2705,7 @@ export const impl6 = {
 	add: (arg0: Coins | Ref<Coins>, arg1: number, caller0?: LocationType): undefined => {
 		return add(deref(arg0), arg1);
 	},
-	named: (arg0: Coins, arg1: string, caller0?: LocationType): string => {
+	named: (arg0: Coins, arg1: string, caller0?: LocationType): RustStringType => {
 		return named(arg0, arg1);
 	},
 	intoTotal: (arg0: Coins, caller0?: LocationType): bigint => {
@@ -2644,7 +2740,7 @@ export const impl9 = {
 	add: (arg0: Marks | Ref<Marks>, arg1: number, caller0?: LocationType): undefined => {
 		return add2(deref(arg0), arg1);
 	},
-	named: (arg0: Marks, arg1: string, caller0?: LocationType): string => {
+	named: (arg0: Marks, arg1: string, caller0?: LocationType): RustStringType => {
 		return named2(arg0, arg1);
 	},
 	intoTotal: (arg0: Marks, caller0?: LocationType): bigint => {
@@ -2674,7 +2770,7 @@ export const impl13 = {
 	Reading_drop: dropGlue4,
 	reading_0: impl12
 };
-export const impl14 = { label: (arg0: Meter, caller0?: LocationType): string => {
+export const impl14 = { label: (arg0: Meter, caller0?: LocationType): RustStringType => {
 	return label(arg0);
 } };
 export function impl15<Held>(dictionary1: {

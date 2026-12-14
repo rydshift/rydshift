@@ -547,8 +547,8 @@ extension crate {
             }
             do {
                 var value_65: RydshiftMirror.Arguments
-                let operand_9: Swift.Optional<RydshiftMirror.EnumerateIter<Swift.Int32>> = .`some`(RydshiftMirror.Elements(sequence.elements[...], .coercible).rev().enumerate())
-                let temporary_13: RydshiftMirror.Vec<(Swift.UInt, Swift.Int32)> = try operand_9!.map({ (parameter_1: (Swift.UInt, Swift.Int32)) throws(RydshiftMirror.Panic) -> (Swift.UInt, Swift.Int32) in
+                let operand_9: RydshiftMirror.EnumerateIter<Swift.Int32> = RydshiftMirror.Elements(sequence.elements[...], .coercible).rev().enumerate()
+                let temporary_13: RydshiftMirror.Vec<(Swift.UInt, Swift.Int32)> = try operand_9.map({ (parameter_1: (Swift.UInt, Swift.Int32)) throws(RydshiftMirror.Panic) -> (Swift.UInt, Swift.Int32) in
                     let index: Swift.UInt = parameter_1.0
                     let value_66: Swift.Int32 = parameter_1.1
                     return (index, value_66)
@@ -573,8 +573,8 @@ extension crate {
             let value_69: (RydshiftMirror.Vec<RydshiftMirror.Str>, RydshiftMirror.Vec<Swift.Int32>) = try RydshiftMirror.Panics.withCleanup(called_closure_41, called_closure_42)
             let letters: RydshiftMirror.Vec<RydshiftMirror.Str> = value_69.0
             let values: RydshiftMirror.Vec<Swift.Int32> = value_69.1
-            let operand_11: Swift.Optional<RydshiftMirror.Elements<Swift.Int32>> = .`some`(values.intoIter(.positional))
-            let value_71 = operand_11!
+            let operand_11: RydshiftMirror.Elements<Swift.Int32> = values.intoIter(.positional)
+            let value_71 = operand_11
             let called_closure_43: () throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>) = { () throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<Swift.Int32>, RydshiftMirror.Vec<Swift.Int32>) in
                 let called_closure_0: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool = { (value_70: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
                     return value_70 < (3 as Swift.Int32)

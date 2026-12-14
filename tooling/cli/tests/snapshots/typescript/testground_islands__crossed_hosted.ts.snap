@@ -2,14 +2,20 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { U32, Usize, Str, Fmt, print, Island } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
-import { Map_, impl0, impl6 } from "./deps/fixtures_islands_hosted_dependency-0.1.0-[crate]/index.ts";
+import { U8, U16, U32, Usize, Str, RustString, Fmt, print, Island, some, unwinding, Option, Location } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
+import { Mark, impl8 } from "./deps/fixtures_islands_hosted_base-0.1.0-[crate]/stamp.ts";
+import { Map_, impl0 as impl0_2, impl6 as impl6_2, impl10, impl14, impl15 } from "./deps/fixtures_islands_hosted_dependency-0.1.0-[crate]/index.ts";
+import { Sample, impl0 as impl0_3 } from "./deps/fixtures_islands_sealed_dependency-0.1.0-[crate]/index.ts";
+import { taken, impl5 as impl5_2 } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
 import type { Stamp, Zone } from "./deps/fixtures_islands_hosted_base-0.1.0-[crate]/stamp.ts";
-import type { Entry } from "./deps/fixtures_islands_hosted_dependency-0.1.0-[crate]/index.ts";
+import type { Entry, Group, Measure } from "./deps/fixtures_islands_hosted_dependency-0.1.0-[crate]/index.ts";
+import type { Wrapped } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
+const panicSite0 = Location.at("tooling/testground/islands/src/crossed_hosted.rs", 44, 17);
+const panicSite1 = Location.at("tooling/testground/islands/src/crossed_hosted.rs", 44, 24);
 const islandCodec0 = Island.lazy<Zone>(() => {
 	return Island.of<Zone>({
 		encode: (writer4, value5) => {
@@ -46,11 +52,11 @@ const islandCodec1 = Island.lazy<Stamp>(() => {
 		}
 	});
 });
-const islandCodec2 = Island.lazy<Map_<string, Entry>>(() => {
-	return Island.recursive<Map_<string, Entry>>((own) => {
-		return Island.of<Map_<string, Entry>>({
+const islandCodec2 = Island.lazy<Map_<RustStringType, Entry>>(() => {
+	return Island.recursive<Map_<RustStringType, Entry>>((own) => {
+		return Island.of<Map_<RustStringType, Entry>>({
 			encode: (writer, value2) => {
-				Island.btreeMap(Island.string, Island.of<Entry>({
+				Island.btreeMap(Island.rustString, Island.of<Entry>({
 					encode: (writer2, value3) => {
 						if (value3.tag === "Count") {
 							Island.writeVariant(writer2, 0);
@@ -85,10 +91,10 @@ const islandCodec2 = Island.lazy<Map_<string, Entry>>(() => {
 							}
 						]);
 					}
-				}), Str.Ord).encode(writer, value2.entries);
+				}), RustString.Ord).encode(writer, value2.entries);
 			},
 			decode: (reader) => {
-				return { entries: Island.btreeMap(Island.string, Island.of<Entry>({
+				return { entries: Island.btreeMap(Island.rustString, Island.of<Entry>({
 					encode: (writer5, value6) => {
 						if (value6.tag === "Count") {
 							Island.writeVariant(writer5, 0);
@@ -123,7 +129,7 @@ const islandCodec2 = Island.lazy<Map_<string, Entry>>(() => {
 							}
 						]);
 					}
-				}), Str.Ord).decode(reader) };
+				}), RustString.Ord).decode(reader) };
 			}
 		});
 	});
@@ -176,9 +182,178 @@ const islandCodec4 = Island.lazy<Map_<number, Entry>>(() => {
 		}
 	});
 });
-export function made(): Map_<string, Entry> {
+const islandCodec5 = Island.lazy<Map_<number, number>>(() => {
+	return Island.of<Map_<number, number>>({
+		encode: (writer2, value2) => {
+			Island.btreeMap(Island.u8, Island.u16, U8.Ord).encode(writer2, value2.entries);
+		},
+		decode: (reader2) => {
+			return { entries: Island.btreeMap(Island.u8, Island.u16, U8.Ord).decode(reader2) };
+		}
+	});
+});
+const islandCodec6 = Island.lazy<Group<number>>(() => {
+	return Island.recursive<Group<number>>((own) => {
+		return Island.of<Group<number>>({
+			encode: (writer, value) => {
+				if (value.tag === "One") {
+					Island.writeVariant(writer, 0);
+					islandCodec5.encode(writer, value[0]);
+				} else if (value.tag === "Many") {
+					Island.writeVariant(writer, 1);
+					Island.ownedVec(islandCodec5).encode(writer, value[0]);
+				} else if (value.tag === "Nested") {
+					Island.writeVariant(writer, 2);
+					own.encode(writer, value[0]);
+				} else {
+					Island.writeVariant(writer, 3);
+					Island.u16.encode(writer, value[0]);
+				}
+			},
+			decode: (reader) => {
+				return Island.variant<Group<number>>(reader, [
+					(reader3) => {
+						return {
+							tag: "One",
+							0: islandCodec5.decode(reader3)
+						};
+					},
+					(reader4) => {
+						return {
+							tag: "Many",
+							0: Island.ownedVec(islandCodec5).decode(reader4)
+						};
+					},
+					(reader5) => {
+						return {
+							tag: "Nested",
+							0: own.decode(reader5)
+						};
+					},
+					(reader6) => {
+						return {
+							tag: "Held",
+							0: Island.u16.decode(reader6)
+						};
+					}
+				]);
+			}
+		});
+	});
+});
+const islandCodec7 = Island.lazy<Measure<number, RustStringType>>(() => {
+	return Island.of<Measure<number, RustStringType>>({
+		encode: (writer, value) => {
+			Island.u16.encode(writer, value.of);
+			Island.rustString.encode(writer, value.unit);
+		},
+		decode: (reader) => {
+			return {
+				of: Island.u16.decode(reader),
+				unit: Island.rustString.decode(reader)
+			};
+		}
+	});
+});
+const islandCodec8 = Island.lazy<Label>(() => {
+	return Island.of<Label>({
+		encode: (writer3, value3) => {
+			Island.rustString.encode(writer3, value3.name);
+			Island.u8.encode(writer3, value3.rank);
+		},
+		decode: (reader3) => {
+			return {
+				name: Island.rustString.decode(reader3),
+				rank: Island.u8.decode(reader3)
+			};
+		}
+	});
+});
+const islandCodec9 = Island.lazy<Pair<Label>>(() => {
+	return Island.of<Pair<Label>>({
+		encode: (writer2, value2) => {
+			islandCodec8.encode(writer2, value2.first);
+			Island.option(islandCodec8).encode(writer2, value2.second);
+		},
+		decode: (reader2) => {
+			return {
+				first: islandCodec8.decode(reader2),
+				second: Island.option(islandCodec8).decode(reader2)
+			};
+		}
+	});
+});
+const islandCodec10 = Island.lazy<Map_<RustStringType, Pair<Label>>>(() => {
+	return Island.of<Map_<RustStringType, Pair<Label>>>({
+		encode: (writer, value) => {
+			Island.btreeMap(Island.rustString, islandCodec9, RustString.Ord).encode(writer, value.entries);
+		},
+		decode: (reader) => {
+			return { entries: Island.btreeMap(Island.rustString, islandCodec9, RustString.Ord).decode(reader) };
+		}
+	});
+});
+const islandCodec11 = Island.lazy<Mark>(() => {
+	return Island.of<Mark>({
+		encode: (writer, value) => {
+			Island.u64.encode(writer, value.at);
+			Island.rustString.encode(writer, value.by);
+		},
+		decode: (reader) => {
+			return {
+				at: Island.u64.decode(reader),
+				by: Island.rustString.decode(reader)
+			};
+		}
+	});
+});
+const islandCodec12 = Island.lazy<Sample>(() => {
+	return Island.of<Sample>({
+		encode: (writer2, value2) => {
+			Island.u32.encode(writer2, value2.value);
+			Island.bool.encode(writer2, value2.taken);
+		},
+		decode: (reader2) => {
+			return {
+				value: Island.u32.decode(reader2),
+				taken: Island.bool.decode(reader2)
+			};
+		}
+	});
+});
+const islandCodec13 = Island.lazy<Map_<RustStringType, Sample>>(() => {
+	return Island.of<Map_<RustStringType, Sample>>({
+		encode: (writer, value) => {
+			Island.btreeMap(Island.rustString, islandCodec12, RustString.Ord).encode(writer, value.entries);
+		},
+		decode: (reader) => {
+			return { entries: Island.btreeMap(Island.rustString, islandCodec12, RustString.Ord).decode(reader) };
+		}
+	});
+});
+const islandCodec14 = Island.lazy<Wrapped<Sample>>(() => {
+	return Island.of<Wrapped<Sample>>({
+		encode: (writer2, value2) => {
+			islandCodec12.encode(writer2, value2[0]);
+		},
+		decode: (reader2) => {
+			return { 0: islandCodec12.decode(reader2) };
+		}
+	});
+});
+const islandCodec15 = Island.lazy<Map_<number, Wrapped<Sample>>>(() => {
+	return Island.of<Map_<number, Wrapped<Sample>>>({
+		encode: (writer, value) => {
+			Island.btreeMap(Island.u8, islandCodec14, U8.Ord).encode(writer, value.entries);
+		},
+		decode: (reader) => {
+			return { entries: Island.btreeMap(Island.u8, islandCodec14, U8.Ord).decode(reader) };
+		}
+	});
+});
+export function made(): Map_<RustStringType, Entry> {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1954", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2040", call);
 	const value = islandCodec2.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -186,15 +361,320 @@ export function made(): Map_<string, Entry> {
 export function counted(map: Map_<number, Entry>): number | bigint {
 	const call = Island.begin();
 	islandCodec4.encode(call, map);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1955", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2041", call);
 	const value3 = Island.usize.decode(answer);
 	Island.finish(answer);
 	return value3;
 }
+export type Label = {
+	name: RustStringType;
+	rank: number;
+};
+export function fmt(self: Label, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Label", ["name", "rank"], [self.name, self.rank], [RustString.Debug, U8.Debug]);
+}
+export function clone(self: Label): Label {
+	return {
+		name: RustString.Clone.clone(self.name),
+		rank: U8.Clone.clone(self.rank)
+	} satisfies Label;
+}
+export function eq(self: Label, other: Label): boolean {
+	return self.rank === other.rank && {
+		...RustString.PartialEq,
+		isEq: true
+	}.eq(self.name, other.name);
+}
+export type Pair<Held> = {
+	first: Held;
+	second: OptionType<Held>;
+};
+export function fmt2<Held>(self: Pair<Held>, f: FormatterType, dictionary1: {
+	"fmt"(value: Held, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Held) => void): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Pair", ["first", "second"], [self.first, self.second], [dictionary1, Option.Debug(dictionary1)]);
+}
+export function clone2<Held>(self: Pair<Held>, dictionary1: {
+	readonly clone: (value: Held, at?: LocationType) => Held;
+} & {
+	"cloneFrom"?(target: Held | Ref<Held>, source: Held, at?: LocationType): undefined;
+}, drop0?: (value: Held) => void): Pair<Held> {
+	const held: Held = dictionary1.clone(self.first, panicSite0);
+	let s!: OptionType<Held>;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = Option.Clone(dictionary1).clone(self.second);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			}
+		}
+	}
+	return {
+		first: held,
+		second: s
+	} satisfies Pair<Held>;
+}
+export function eq2<Held>(self: Pair<Held>, other: Pair<Held>, dictionary1: {
+	readonly eq: (left: Held, right: Held, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: Held): undefined;
+}, drop0?: (value: Held) => void): boolean {
+	return dictionary1.eq(self.first, other.first, panicSite1) && Option.PartialEq(dictionary1).eq(self.second, other.second);
+}
+export function nested(entry: Entry): Entry {
+	const call = Island.begin();
+	islandCodec3.encode(call, entry);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2058", call);
+	const value = islandCodec3.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function grouped(group: Group<number>): Group<number> {
+	const call = Island.begin();
+	islandCodec6.encode(call, group);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2059", call);
+	const value3 = islandCodec6.decode(answer);
+	Island.finish(answer);
+	return value3;
+}
+export function measured(measure: Measure<number, RustStringType>): Measure<number, RustStringType> {
+	const call = Island.begin();
+	islandCodec7.encode(call, measure);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2060", call);
+	const value2 = islandCodec7.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function labelled(map: Map_<RustStringType, Pair<Label>>): Map_<RustStringType, Pair<Label>> {
+	const call = Island.begin();
+	islandCodec10.encode(call, map);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2061", call);
+	const value4 = islandCodec10.decode(answer);
+	Island.finish(answer);
+	return value4;
+}
+export function marked(mark: Mark): Mark {
+	const call = Island.begin();
+	islandCodec11.encode(call, mark);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2062", call);
+	const value2 = islandCodec11.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function nestedAndHeld(): undefined {
+	let v!: Arguments;
+	const args: [Entry] = [nested(nested(({
+		tag: "Count",
+		0: 3n
+	} satisfies Entry) as Entry))] satisfies [Entry];
+	const args2: Argument[] = [Fmt.arg(args[0], impl6_2.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let group: Group<number> = ({
+		tag: "Held",
+		0: 5
+	} satisfies Group<number>) as Group<number>;
+	loop: for (let i = 0; i < 3; i = i + 1) {
+		const _: number = i;
+		group = grouped(group);
+		let v2!: Arguments;
+		const args3: [Group<number>] = [group] satisfies [Group<number>];
+		const args4: Argument[] = [Fmt.arg(args3[0], impl10<number>(U16.Debug).fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	let v3!: Arguments;
+	const args5: [Measure<number, RustStringType>] = [measured({
+		of: 2,
+		unit: RustString.from("metre")
+	} satisfies Measure<number, RustStringType>)] satisfies [Measure<number, RustStringType>];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl15<number, RustStringType>(U16.Debug, impl14, RustString.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let labels: Map_<RustStringType, Pair<Label>> = Map_.make<RustStringType, Pair<Label>>(RustString.Ord, RustString.PartialOrd, {
+		...RustString.PartialEq,
+		isEq: true
+	});
+	Map_.insert<RustStringType, Pair<Label>>(labels, RustString.from("program"), {
+		first: {
+			name: RustString.from("first"),
+			rank: 1
+		} satisfies Label,
+		second: some({
+			name: RustString.from("second"),
+			rank: 2
+		} satisfies Label)
+	} satisfies Pair<Label>, RustString.Ord, RustString.PartialOrd, {
+		...RustString.PartialEq,
+		isEq: true
+	});
+	let v4!: Arguments;
+	const args7: [Map_<RustStringType, Pair<Label>>] = [labelled(labels)] satisfies [Map_<RustStringType, Pair<Label>>];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl0_2<RustStringType, Pair<Label>>(RustString.Debug, impl4<Label>(impl0)).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const mark: Mark = marked(Mark.make(8n, "program"));
+	let v5!: Arguments;
+	const args9: [string, Mark] = [Mark.by(mark), mark] satisfies [string, Mark];
+	const args10: Argument[] = [Fmt.arg(args9[1], impl8.fmt), Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+export function sampled(samples: Map_<RustStringType, Sample>): Map_<RustStringType, Sample> {
+	const call = Island.begin();
+	islandCodec13.encode(call, samples);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2064", call);
+	const value3 = islandCodec13.decode(answer);
+	Island.finish(answer);
+	return value3;
+}
+export function wrapped(map: Map_<number, Wrapped<Sample>>): Map_<number, Wrapped<Sample>> {
+	const call = Island.begin();
+	islandCodec15.encode(call, map);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2065", call);
+	const value3 = islandCodec15.decode(answer);
+	Island.finish(answer);
+	return value3;
+}
+export function strangers(): undefined {
+	let samples: Map_<RustStringType, Sample> = Map_.make<RustStringType, Sample>(RustString.Ord, RustString.PartialOrd, {
+		...RustString.PartialEq,
+		isEq: true
+	});
+	Map_.insert<RustStringType, Sample>(samples, RustString.from("program"), Sample.make(3), RustString.Ord, RustString.PartialOrd, {
+		...RustString.PartialEq,
+		isEq: true
+	});
+	let v!: Arguments;
+	const args: [Map_<RustStringType, Sample>] = [taken(sampled(samples), ["dependency"] satisfies string[])] satisfies [Map_<RustStringType, Sample>];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0_2<RustStringType, Sample>(RustString.Debug, impl0_3).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let map: Map_<number, Wrapped<Sample>> = Map_.make<number, Wrapped<Sample>>(U8.Ord, U8.PartialOrd, {
+		...U8.PartialEq,
+		isEq: true
+	});
+	Map_.insert<number, Wrapped<Sample>>(map, 1, { 0: Sample.make(5) } satisfies Wrapped<Sample>, U8.Ord, U8.PartialOrd, {
+		...U8.PartialEq,
+		isEq: true
+	});
+	let v2!: Arguments;
+	const args3: [Map_<number, Wrapped<Sample>>] = [wrapped(map)] satisfies [Map_<number, Wrapped<Sample>>];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl0_2<number, Wrapped<Sample>>(U8.Debug, impl5_2<Sample>(impl0_3)).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [Map_<string, Entry>] = [made()] satisfies [Map_<string, Entry>];
-	const args2: Argument[] = [Fmt.arg(args[0], impl0<string, Entry>(Str.Debug, impl6).fmt)] satisfies Argument[];
+	const args: [Map_<RustStringType, Entry>] = [made()] satisfies [Map_<RustStringType, Entry>];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0_2<RustStringType, Entry>(RustString.Debug, impl6_2).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -240,5 +720,60 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
+	nestedAndHeld();
+	strangers();
 	return;
+}
+export const impl0 = { fmt: (arg0: Label, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { clone: (arg0: Label, _at?: LocationType): Label => {
+	return clone(arg0);
+} };
+export const impl3 = { eq: (arg0: Label, arg1: Label, _at?: LocationType): boolean => {
+	return eq(arg0, arg1);
+} };
+export function impl4<Held>(dictionary1: {
+	"fmt"(value: Held, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Held) => void): {
+	"fmt"(value: Pair<Held>, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record = { fmt: (arg0: Pair<Held>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+		return fmt2<Held>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl5<Held>(dictionary1: {
+	readonly clone: (value: Held, at?: LocationType) => Held;
+} & {
+	"cloneFrom"?(target: Held | Ref<Held>, source: Held, at?: LocationType): undefined;
+}, drop0?: (value: Held) => void): {
+	readonly clone: (value: Pair<Held>, at?: LocationType) => Pair<Held>;
+} & {
+	"cloneFrom"?(target: Pair<Held>, source: Pair<Held>, at?: LocationType): undefined;
+} {
+	const record2 = { clone: (arg0: Pair<Held>, _at?: LocationType): Pair<Held> => {
+		return clone2<Held>(arg0, dictionary1, drop0);
+	} };
+	return record2;
+}
+export function impl7<Held>(dictionary1: {
+	readonly eq: (left: Held, right: Held, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: Held): undefined;
+}, drop0?: (value: Held) => void): {
+	readonly eq: (left: Pair<Held>, right: Pair<Held>, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: Pair<Held>): undefined;
+} {
+	const record3 = { eq: (arg0: Pair<Held>, arg1: Pair<Held>, _at?: LocationType): boolean => {
+		return eq2<Held>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record3;
 }

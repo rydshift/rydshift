@@ -15,7 +15,7 @@ const panicSite7 = Location.at("tooling/fixtures/src/thread_locals.rs", 70, 35);
 var COUNTERCell: {
 	v: LocalKeyType<CellType<number>>;
 } | undefined;
-function COUNTER(): LocalKeyType<CellType<number>> {
+export function COUNTER(): LocalKeyType<CellType<number>> {
 	if (COUNTERCell === void 0) {
 		COUNTERCell = { v: LocalKey.new((): CellType<number> => {
 			let v!: CellType<number>;
@@ -29,7 +29,7 @@ function COUNTER(): LocalKeyType<CellType<number>> {
 var PRESETCell: {
 	v: LocalKeyType<CellType<number>>;
 } | undefined;
-function PRESET(): LocalKeyType<CellType<number>> {
+export function PRESET(): LocalKeyType<CellType<number>> {
 	if (PRESETCell === void 0) {
 		PRESETCell = { v: LocalKey.new((): CellType<number> => {
 			let v!: CellType<number>;
@@ -43,7 +43,7 @@ function PRESET(): LocalKeyType<CellType<number>> {
 var DEPTHCell: {
 	v: LocalKeyType<CellType<number>>;
 } | undefined;
-function DEPTH(): LocalKeyType<CellType<number>> {
+export function DEPTH(): LocalKeyType<CellType<number>> {
 	if (DEPTHCell === void 0) {
 		DEPTHCell = { v: LocalKey.new((): CellType<number> => {
 			let v!: CellType<number>;
@@ -56,7 +56,7 @@ function DEPTH(): LocalKeyType<CellType<number>> {
 var NAMESCell: {
 	v: LocalKeyType<RefCellType<number[]>>;
 } | undefined;
-function NAMES(): LocalKeyType<RefCellType<number[]>> {
+export function NAMES(): LocalKeyType<RefCellType<number[]>> {
 	if (NAMESCell === void 0) {
 		NAMESCell = { v: LocalKey.new((): RefCellType<number[]> => {
 			let v!: RefCellType<number[]>;
@@ -79,7 +79,7 @@ function NAMES(): LocalKeyType<RefCellType<number[]>> {
 var TOTALCell: {
 	v: LocalKeyType<RefCellType<bigint>>;
 } | undefined;
-function TOTAL(): LocalKeyType<RefCellType<bigint>> {
+export function TOTAL(): LocalKeyType<RefCellType<bigint>> {
 	if (TOTALCell === void 0) {
 		TOTALCell = { v: LocalKey.new((): RefCellType<bigint> => {
 			let v!: RefCellType<bigint>;
@@ -92,7 +92,7 @@ function TOTAL(): LocalKeyType<RefCellType<bigint>> {
 var GUARDEDCell: {
 	v: LocalKeyType<RefCellType<number[]>>;
 } | undefined;
-function GUARDED(): LocalKeyType<RefCellType<number[]>> {
+export function GUARDED(): LocalKeyType<RefCellType<number[]>> {
 	if (GUARDEDCell === void 0) {
 		GUARDEDCell = { v: LocalKey.new((): RefCellType<number[]> => {
 			let v!: RefCellType<number[]>;
@@ -526,9 +526,9 @@ export function panicCaseWithBorrowMutWhileBorrowed(): undefined {
 	});
 	return;
 }
-Island.registerValue("[crate]:9740", COUNTER());
-Island.registerValue("[crate]:9741", PRESET());
-Island.registerValue("[crate]:9742", DEPTH());
-Island.registerValue("[crate]:9743", NAMES());
-Island.registerValue("[crate]:9744", TOTAL());
-Island.registerValue("[crate]:9745", GUARDED());
+Island.registerValue("[crate]:10944", COUNTER());
+Island.registerValue("[crate]:10945", PRESET());
+Island.registerValue("[crate]:10946", DEPTH());
+Island.registerValue("[crate]:10947", NAMES());
+Island.registerValue("[crate]:10948", TOTAL());
+Island.registerValue("[crate]:10949", GUARDED());

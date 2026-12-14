@@ -1,0 +1,1427 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { Isize, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, print, Vec, Mem, some, ok, err, unwrapSome, panicLiteral, Option, Result, Tuple, ref, fieldRef, RefRecord, Discriminant, Location, Cow } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, CowType, LocationType } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/core/src/clone/uninit.rs", 20, 33);
+const panicSite0 = Location.at("tooling/testground/src/held_variants.rs", 22, 74);
+const panicSite1 = Location.at("tooling/testground/src/held_variants.rs", 30, 17);
+const panicSite2 = Location.at("tooling/testground/src/held_variants.rs", 35, 21);
+const panicSite3 = Location.at("tooling/testground/src/held_variants.rs", 52, 13);
+const panicSite4 = Location.at("tooling/testground/src/held_variants.rs", 61, 13);
+const panicSite5 = Location.at("tooling/testground/src/held_variants.rs", 71, 54);
+const panicSite6 = Location.at("tooling/testground/src/held_variants.rs", 89, 13);
+const panicSite7 = Location.at("tooling/testground/src/held_variants.rs", 109, 13);
+const panicSite8 = Location.at("tooling/testground/src/held_variants.rs", 150, 28);
+export type Part = {
+	readonly tag: "Literal";
+	0: RustStringType;
+} | {
+	readonly tag: "Count";
+	0: number;
+} | {
+	readonly tag: "Pair";
+	left: OptionType<number>;
+	right: RustStringType;
+} | {
+	readonly tag: "Nested";
+	0: Part;
+} | {
+	readonly tag: "Empty";
+};
+export function fmt(self: Part, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	let matched: boolean = false;
+	let __self0!: RustStringType;
+	if (!matched && true && self.tag === "Literal" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Literal", [__self0], [RustString.Debug]);
+	}
+	let __self0_2!: number;
+	if (!matched && true && self.tag === "Count" && (__self0_2 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Count", [__self0_2], [U32.Debug]);
+	}
+	let __self0_3!: OptionType<number>;
+	let __self1!: RustStringType;
+	if (!matched && true && self.tag === "Pair" && (__self0_3 = self.left, true) && (__self1 = self.right, true)) {
+		matched = true;
+		return Fmt.debugStructFieldsFinish(f, "Pair", ["left", "right"], [__self0_3, __self1], [Option.Debug(U32.Debug), RustString.Debug]);
+	}
+	let __self0_4!: Part;
+	if (!matched && true && self.tag === "Nested" && (__self0_4 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Nested", [__self0_4], [impl0]);
+	}
+	if (!matched && true && self.tag === "Empty") {
+		matched = true;
+		return Formatter.writeStr(f, "Empty");
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function clone(self: Part): Part {
+	let matched: boolean = false;
+	let __self0!: RustStringType;
+	if (!matched && true && self.tag === "Literal" && (__self0 = self[0], true)) {
+		matched = true;
+		return ({
+			tag: "Literal",
+			0: RustString.Clone.clone(__self0)
+		} satisfies Part) as Part;
+	}
+	let __self0_2!: number;
+	if (!matched && true && self.tag === "Count" && (__self0_2 = self[0], true)) {
+		matched = true;
+		return ({
+			tag: "Count",
+			0: U32.Clone.clone(__self0_2)
+		} satisfies Part) as Part;
+	}
+	let __self0_3!: OptionType<number>;
+	let __self1!: RustStringType;
+	if (!matched && true && self.tag === "Pair" && (__self0_3 = self.left, true) && (__self1 = self.right, true)) {
+		matched = true;
+		return ({
+			tag: "Pair",
+			left: Option.Clone(U32.Clone).clone(__self0_3),
+			right: RustString.Clone.clone(__self1)
+		} satisfies Part) as Part;
+	}
+	let __self0_4!: Part;
+	if (!matched && true && self.tag === "Nested" && (__self0_4 = self[0], true)) {
+		matched = true;
+		return ({
+			tag: "Nested",
+			0: { clone: (value: Part) => {
+				return impl1.clone(value, Location.stdAt(stdSite0));
+			} }.clone(__self0_4)
+		} satisfies Part) as Part;
+	}
+	if (!matched && true && self.tag === "Empty") {
+		matched = true;
+		return ({ tag: "Empty" } satisfies Part) as Part;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function eq(self: Part, other: Part): boolean {
+	const enum_: Part = self;
+	const s: number | bigint = enum_.tag === "Literal" ? 0 : enum_.tag === "Count" ? 1 : enum_.tag === "Pair" ? 2 : enum_.tag === "Nested" ? 3 : 4;
+	const enum_2: Part = other;
+	let b: boolean = s === (enum_2.tag === "Literal" ? 0 : enum_2.tag === "Count" ? 1 : enum_2.tag === "Pair" ? 2 : enum_2.tag === "Nested" ? 3 : 4);
+	let v!: boolean;
+	let __self0!: RustStringType;
+	let __arg10!: RustStringType;
+	let __self0_2!: number;
+	let __arg10_2!: number;
+	let __self0_3!: OptionType<number>;
+	let __self1!: RustStringType;
+	let __arg10_3!: OptionType<number>;
+	let __arg11!: RustStringType;
+	let __self0_4!: Part;
+	let __arg10_4!: Part;
+	if (b) {
+		let patternValue: [Part, Part] = [self, other] satisfies [Part, Part];
+		let matched: boolean = false;
+		if (!matched && true && true && patternValue[0].tag === "Literal" && (__self0 = patternValue[0][0], true) && true && patternValue[1].tag === "Literal" && (__arg10 = patternValue[1][0], true)) {
+			matched = true;
+			v = {
+				...RefRecord.sharedPartialEq({
+					...RustString.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0, __arg10);
+		}
+		if (!matched && true && true && patternValue[0].tag === "Count" && (__self0_2 = patternValue[0][0], true) && true && patternValue[1].tag === "Count" && (__arg10_2 = patternValue[1][0], true)) {
+			matched = true;
+			v = {
+				...RefRecord.sharedPartialEq({
+					...U32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0_2, __arg10_2);
+		}
+		if (!matched && true && true && patternValue[0].tag === "Pair" && (__self0_3 = patternValue[0].left, true) && (__self1 = patternValue[0].right, true) && true && patternValue[1].tag === "Pair" && (__arg10_3 = patternValue[1].left, true) && (__arg11 = patternValue[1].right, true)) {
+			matched = true;
+			v = {
+				...RefRecord.sharedPartialEq({
+					...Option.PartialEq({
+						...U32.PartialEq,
+						isEq: true
+					}),
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self0_3, __arg10_3) && {
+				...RefRecord.sharedPartialEq({
+					...RustString.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			}.eq(__self1, __arg11);
+		}
+		if (!matched && true && true && patternValue[0].tag === "Nested" && (__self0_4 = patternValue[0][0], true) && true && patternValue[1].tag === "Nested" && (__arg10_4 = patternValue[1][0], true)) {
+			matched = true;
+			v = {
+				...RefRecord.sharedPartialEq({
+					...{
+						...impl3,
+						isEq: false
+					},
+					isEq: false
+				}),
+				isEq: false
+			}.eq(__self0_4, __arg10_4);
+		}
+		if (!matched && true) {
+			matched = true;
+			v = true;
+		}
+		if (!matched) {
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		b = v;
+	}
+	return b;
+}
+export function merge(parts: Part[]): Part[] {
+	let merged: Part[] = Vec.made(Vec.new(), {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775812n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "testground::held_variants::Part",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([
+			{
+				name: "Literal",
+				value: 0
+			},
+			{
+				name: "Count",
+				value: 1
+			},
+			{
+				name: "Pair",
+				value: 2
+			},
+			{
+				name: "Nested",
+				value: 3
+			},
+			{
+				name: "Empty",
+				value: 4
+			}
+		], Isize.Debug, Isize.Hash)
+	}) satisfies Part[];
+	const len = parts.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const part: Part = parts[i] as Part;
+		let patternValue: [OptionType<Part>, Part] = [Vec.last(merged), part] satisfies [OptionType<Part>, Part];
+		let matched: boolean = false;
+		let previous!: Ref<RustStringType>;
+		let next!: RustStringType;
+		if (!matched && true && true && patternValue[0] !== null && true && patternValue[0].tag === "Literal" && (previous = fieldRef(patternValue[0], 0), true) && true && patternValue[1].tag === "Literal" && (next = patternValue[1][0], true)) {
+			matched = true;
+			const string_: Ref<RustStringType> = previous;
+			string_.v = RustString.pushStr(string_.v, next.text);
+		}
+		let count!: Ref<number>;
+		let more!: number;
+		if (!matched && true && true && patternValue[0] !== null && true && patternValue[0].tag === "Count" && (count = fieldRef(patternValue[0], 0), true) && true && patternValue[1].tag === "Count" && (more = patternValue[1][0], true)) {
+			if (more > 1) {
+				matched = true;
+				count.v = U32.add(count.v, more, panicSite0);
+			}
+		}
+		let left!: Ref<number>;
+		let right!: Ref<RustStringType>;
+		let more2!: number;
+		if (!matched && true && true && patternValue[0] !== null && true && patternValue[0].tag === "Pair" && true && patternValue[0].left !== null && (left = Option.payloadRef<number>(fieldRef(patternValue[0], "left")), true) && (right = fieldRef(patternValue[0], "right"), true) && true && patternValue[1].tag === "Count" && (more2 = patternValue[1][0], true)) {
+			matched = true;
+			left.v = U32.add(left.v, more2, panicSite1);
+			const string_2: Ref<RustStringType> = right;
+			string_2.v = RustString.push(string_2.v, "+");
+		}
+		let inner!: Part;
+		if (!matched && true && true && patternValue[0] !== null && true && patternValue[0].tag === "Nested" && (inner = patternValue[0][0], true) && true && patternValue[1].tag === "Empty") {
+			matched = true;
+			let count2!: Ref<number>;
+			let patternValue2: Part = inner;
+			if (true && patternValue2.tag === "Count" && (count2 = fieldRef(patternValue2, 0), true)) {
+				count2.v = U32.mul(count2.v, 10, panicSite2);
+			}
+		}
+		let part2!: Part;
+		if (!matched && true && true && (part2 = patternValue[1], true)) {
+			matched = true;
+			Vec.push(merged, part2);
+		}
+		if (!matched) {
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+	}
+	return merged;
+}
+export function slices(parts: Part[] | SliceMut<Part>): RustStringType {
+	let matched: boolean = false;
+	let first!: Ref<RustStringType>;
+	let last!: Ref<RustStringType>;
+	let held!: Part;
+	let held2!: Part;
+	if (!matched && true && parts.length >= 2 && true && (held = Vec.index(parts, 0), true) && held.tag === "Literal" && (first = fieldRef(held, 0), true) && true && (held2 = Vec.index(parts, parts.length - 1), true) && held2.tag === "Literal" && (last = fieldRef(held2, 0), true)) {
+		matched = true;
+		const string_: Ref<RustStringType> = first;
+		string_.v = RustString.pushStr(string_.v, last.v.text);
+		const string_2: Ref<RustStringType> = last;
+		string_2.v = RustString.clear(string_2.v);
+		let v!: RustStringType;
+		let v2!: Arguments;
+		const args: [Ref<RustStringType>] = [first] satisfies [Ref<RustStringType>];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(RefRecord.fmt(RustString.Display)).fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["both ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = RustString.format(v2);
+		return v;
+	}
+	let count!: Ref<number>;
+	let rest!: Part[] | SliceMut<Part>;
+	let held3!: Part;
+	let rest2!: Part[] | SliceMut<Part>;
+	if (!matched && true && parts.length >= 1 && true && (held3 = Vec.index(parts, 0), true) && held3.tag === "Count" && (count = fieldRef(held3, 0), true) && (rest2 = Vec.sliceMut(parts, 1, parts.length - 0), true) && true && (rest = rest2, true) && true) {
+		matched = true;
+		count.v = U32.add(count.v, 1, panicSite3);
+		let v3!: RustStringType;
+		let v4!: Arguments;
+		const args3: [number | bigint, Ref<number>] = [IntegerCrossing.wideHybrid(Vec.len(rest)), count] satisfies [number | bigint, Ref<number>];
+		const args4: Argument[] = [Fmt.arg(args3[1], RustString.unspecialized(RefRecord.fmt(U32.Display)).fmt), Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose([
+			"",
+			" and ",
+			""
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = RustString.format(v4);
+		return v3;
+	}
+	let left!: Ref<number>;
+	let held4!: Part;
+	if (!matched && true && parts.length >= 1 && true && (held4 = Vec.index(parts, parts.length - 1), true) && held4.tag === "Pair" && true && held4.left !== null && (left = Option.payloadRef<number>(fieldRef(held4, "left")), true)) {
+		matched = true;
+		left.v = U32.add(left.v, 5, panicSite4);
+		let v5!: RustStringType;
+		let v6!: Arguments;
+		const args5: [Ref<number>] = [left] satisfies [Ref<number>];
+		const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(RefRecord.fmt(U32.Display)).fmt)] satisfies Argument[];
+		v6 = Fmt.compose(["left ", ""], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v5 = RustString.format(v6);
+		return v5;
+	}
+	if (!matched && true && parts.length === 0) {
+		matched = true;
+		return RustString.from("none");
+	}
+	if (!matched && true) {
+		matched = true;
+		return RustString.from("other");
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function readSlice(parts: Part[] | SliceMut<Part>): number {
+	let matched: boolean = false;
+	let first!: number;
+	let second!: number;
+	let held!: Part;
+	let held2!: Part;
+	if (!matched && true && parts.length === 2 && true && (held = Vec.index(parts, 0), true) && held.tag === "Count" && (first = held[0], true) && true && (held2 = Vec.index(parts, 1), true) && held2.tag === "Count" && (second = held2[0], true)) {
+		matched = true;
+		return U32.add(first, second, panicSite5);
+	}
+	let left!: number;
+	let right!: RustStringType;
+	let held3!: Part;
+	if (!matched && true && parts.length === 1 && true && (held3 = Vec.index(parts, 0), true) && held3.tag === "Pair" && true && held3.left !== null && (left = held3.left, true) && (right = held3.right, true)) {
+		if (!RustString.isEmpty(right)) {
+			matched = true;
+			return left;
+		}
+	}
+	let inner!: Part;
+	let held4!: Part;
+	if (!matched && true && parts.length >= 1 && true && (held4 = Vec.index(parts, 0), true) && held4.tag === "Nested" && (inner = held4[0], true)) {
+		matched = true;
+		let patternValue: Part = inner;
+		let matched2: boolean = false;
+		let count!: number;
+		if (!matched2 && true && patternValue.tag === "Count" && (count = patternValue[0], true)) {
+			matched2 = true;
+			return count;
+		}
+		if (!matched2 && true) {
+			matched2 = true;
+			return 1;
+		}
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	if (!matched && true) {
+		matched = true;
+		return 0;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function doubled(held: Ref<OptionType<OptionType<Part>>>): number {
+	let matched: boolean = false;
+	let count!: Ref<number>;
+	let held2!: Part;
+	if (!matched && true && held.v !== null && true && unwrapSome<OptionType<Part>>(held.v) !== null && true && (held2 = unwrapSome<Part>(unwrapSome<OptionType<Part>>(held.v)), true) && held2.tag === "Count" && (count = fieldRef(held2, 0), true)) {
+		matched = true;
+		count.v = U32.add(count.v, 1, panicSite6);
+		return count.v;
+	}
+	let text!: Ref<RustStringType>;
+	let held3!: Part;
+	if (!matched && true && held.v !== null && true && unwrapSome<OptionType<Part>>(held.v) !== null && true && (held3 = unwrapSome<Part>(unwrapSome<OptionType<Part>>(held.v)), true) && held3.tag === "Literal" && (text = fieldRef(held3, 0), true)) {
+		matched = true;
+		const string_: Ref<RustStringType> = text;
+		string_.v = RustString.push(string_.v, "?");
+		return 2;
+	}
+	let left!: Ref<OptionType<number>>;
+	let held4!: Part;
+	if (!matched && true && held.v !== null && true && unwrapSome<OptionType<Part>>(held.v) !== null && true && (held4 = unwrapSome<Part>(unwrapSome<OptionType<Part>>(held.v)), true) && held4.tag === "Pair" && true && (left = fieldRef(held4, "left"), true) && true && held4.left !== null && true) {
+		matched = true;
+		return Option.unwrapOr(Option.take(left), 0);
+	}
+	if (!matched && true && held.v !== null && true && unwrapSome<OptionType<Part>>(held.v) !== null && true) {
+		matched = true;
+		return 3;
+	}
+	if (!matched && true && held.v !== null && true && unwrapSome<OptionType<Part>>(held.v) === null) {
+		matched = true;
+		return 4;
+	}
+	if (!matched && true && held.v === null) {
+		matched = true;
+		return 5;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function outcomes(pair: Ref<[ResultType<Part, RustStringType>, OptionType<ResultType<number, Part>>]>): RustStringType {
+	let matched: boolean = false;
+	let text!: Ref<RustStringType>;
+	let count!: Ref<number>;
+	if (!matched && true && true && pair.v[0].ok && true && pair.v[0].value.tag === "Literal" && (text = fieldRef(pair.v[0].value, 0), true) && true && pair.v[1] !== null && true && pair.v[1].ok && (count = fieldRef(pair.v[1], "value"), true)) {
+		matched = true;
+		count.v = U32.add(count.v, 1, panicSite7);
+		const string_: Ref<RustStringType> = text;
+		string_.v = RustString.pushStr(string_.v, "ok");
+		let v!: RustStringType;
+		let v2!: Arguments;
+		const args: [Ref<RustStringType>, Ref<number>] = [text, count] satisfies [Ref<RustStringType>, Ref<number>];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(RefRecord.fmt(RustString.Display)).fmt), Fmt.arg(args[1], RustString.unspecialized(RefRecord.fmt(U32.Display)).fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" ",
+			""
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = RustString.format(v2);
+		return v;
+	}
+	let error!: Ref<RustStringType>;
+	let text2!: Ref<RustStringType>;
+	if (!matched && true && true && !pair.v[0].ok && (error = fieldRef(pair.v[0], "error"), true) && true && pair.v[1] !== null && true && !pair.v[1].ok && true && pair.v[1].error.tag === "Literal" && (text2 = fieldRef(pair.v[1].error, 0), true)) {
+		matched = true;
+		const string_2: Ref<RustStringType> = error;
+		string_2.v = RustString.pushStr(string_2.v, text2.v.text);
+		const string_3: Ref<RustStringType> = text2;
+		string_3.v = RustString.clear(string_3.v);
+		return RustString.Clone.clone(error.v);
+	}
+	let part!: Part;
+	if (!matched && true && true && pair.v[0].ok && (part = pair.v[0].value, true) && true && pair.v[1] === null) {
+		matched = true;
+		Mem.replaceObject(part, ({ tag: "Empty" } satisfies Part) as Part);
+		return RustString.from("emptied");
+	}
+	if (!matched && true && true && true && pair.v[1] !== null && (false || true && !pair.v[1].ok && true || true && pair.v[1].ok && true)) {
+		matched = true;
+		return RustString.from("rest");
+	}
+	let error2!: Ref<RustStringType>;
+	if (!matched && true && true && !pair.v[0].ok && (error2 = fieldRef(pair.v[0], "error"), true) && true && pair.v[1] === null) {
+		matched = true;
+		return RustString.Clone.clone(error2.v);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function tagged(pair: [OptionType<CowType<string, RustStringType>>, OptionType<OptionType<ResultType<RustStringType, number>>>]): RustStringType {
+	let matched: boolean = false;
+	let text!: string;
+	let more!: RustStringType;
+	let held!: ResultType<RustStringType, number>;
+	if (!matched && true && true && pair[0] !== null && true && pair[0].tag === "Borrowed" && (text = pair[0][0], true) && true && pair[1] !== null && true && unwrapSome<OptionType<ResultType<RustStringType, number>>>(pair[1]) !== null && true && (held = unwrapSome<ResultType<RustStringType, number>>(unwrapSome<OptionType<ResultType<RustStringType, number>>>(pair[1])), true) && held.ok && (more = held.value, true)) {
+		matched = true;
+		let v!: RustStringType;
+		let v2!: Arguments;
+		const args: [string, RustStringType] = [text, more] satisfies [string, RustStringType];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			"",
+			""
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = RustString.format(v2);
+		return v;
+	}
+	let text2!: RustStringType;
+	let code!: number;
+	let held2!: ResultType<RustStringType, number>;
+	if (!matched && true && true && pair[0] !== null && true && pair[0].tag === "Owned" && (text2 = pair[0][0], true) && true && pair[1] !== null && true && unwrapSome<OptionType<ResultType<RustStringType, number>>>(pair[1]) !== null && true && (held2 = unwrapSome<ResultType<RustStringType, number>>(unwrapSome<OptionType<ResultType<RustStringType, number>>>(pair[1])), true) && !held2.ok && (code = held2.error, true)) {
+		matched = true;
+		let v3!: RustStringType;
+		let v4!: Arguments;
+		const args3: [RustStringType, number] = [text2, code] satisfies [RustStringType, number];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], U32.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose([
+			"",
+			" ",
+			""
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = RustString.format(v4);
+		return v3;
+	}
+	let code2!: number;
+	let held3!: ResultType<RustStringType, number>;
+	if (!matched && true && true && pair[0] === null && true && pair[1] !== null && true && unwrapSome<OptionType<ResultType<RustStringType, number>>>(pair[1]) !== null && true && (held3 = unwrapSome<ResultType<RustStringType, number>>(unwrapSome<OptionType<ResultType<RustStringType, number>>>(pair[1])), true) && !held3.ok && (code2 = held3.error, true)) {
+		matched = true;
+		return RustString.toString(code2, U32.Display);
+	}
+	let text3!: OptionType<CowType<string, RustStringType>>;
+	if (!matched && true && (text3 = pair[0], true) && true) {
+		matched = true;
+		let v5!: RustStringType;
+		let v6!: Arguments;
+		const args5: [OptionType<CowType<string, RustStringType>>] = [text3] satisfies [OptionType<CowType<string, RustStringType>>];
+		const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Cow.Debug(Str.Debug, {
+			toOwned: (value: string) => {
+				return RustString.from(value);
+			},
+			owned_0: { borrow: (value: RustStringType) => {
+				return value.text;
+			} }
+		}, RustString.Debug)).fmt)] satisfies Argument[];
+		v6 = Fmt.compose(["", ""], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v5 = RustString.format(v6);
+		return v5;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function either(parts: [OptionType<Part>, OptionType<Part>]): number {
+	let matched: boolean = false;
+	let count!: number;
+	if (!matched && (false || true && true && parts[0] !== null && true && parts[0].tag === "Count" && (count = parts[0][0], true) && true || true && true && parts[0] === null && true && parts[1] !== null && true && parts[1].tag === "Count" && (count = parts[1][0], true))) {
+		matched = true;
+		return count;
+	}
+	let text!: RustStringType;
+	let alternative: number = -1;
+	if (!matched && true && true && parts[0] !== null && (false || true && parts[0].tag === "Literal" && (text = parts[0][0], true) && (alternative = 0, true) || true && parts[0].tag === "Pair" && (text = parts[0].right, true) && (alternative = 1, true)) && true && parts[1] === null) {
+		matched = true;
+		return Result.unwrapOr(U32.tryCast(IntegerCrossing.wideHybrid(RustString.len(text)), "usize"), 0);
+	}
+	let first!: OptionType<Part>;
+	let second!: OptionType<Part>;
+	if (!matched && true && (first = parts[0], true) && (second = parts[1], true)) {
+		matched = true;
+		return U32.add(U32.cast(Option.isSome(first), "bool"), U32.cast(Option.isSome(second), "bool"), panicSite8);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function main(): undefined {
+	const text2: {
+		"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): Part;
+	}["call"] = (text: string): Part => {
+		return ({
+			tag: "Literal",
+			0: RustString.from(text)
+		} satisfies Part) as Part;
+	};
+	const pair: {
+		"call"(arg0: OptionType<number>, caller0?: LocationType, traitCaller?: LocationType): Part;
+	}["call"] = (left: OptionType<number>): Part => {
+		return ({
+			tag: "Pair",
+			left,
+			right: RustString.from("r")
+		} satisfies Part) as Part;
+	};
+	let v!: Arguments;
+	const args: [Part[]] = [merge(Vec.made([
+		text2("a"),
+		text2("b"),
+		({
+			tag: "Count",
+			0: 1
+		} satisfies Part) as Part,
+		({
+			tag: "Count",
+			0: 2
+		} satisfies Part) as Part,
+		({
+			tag: "Count",
+			0: 1
+		} satisfies Part) as Part
+	] satisfies Part[], {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775812n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "testground::held_variants::Part",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([
+			{
+				name: "Literal",
+				value: 0
+			},
+			{
+				name: "Count",
+				value: 1
+			},
+			{
+				name: "Pair",
+				value: 2
+			},
+			{
+				name: "Nested",
+				value: 3
+			},
+			{
+				name: "Empty",
+				value: 4
+			}
+		], Isize.Debug, Isize.Hash)
+	}))] satisfies [Part[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Part[]] = [merge(Vec.made([
+		pair(some(1)),
+		({
+			tag: "Count",
+			0: 4
+		} satisfies Part) as Part,
+		pair(null),
+		({
+			tag: "Count",
+			0: 4
+		} satisfies Part) as Part
+	] satisfies Part[], {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775812n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "testground::held_variants::Part",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([
+			{
+				name: "Literal",
+				value: 0
+			},
+			{
+				name: "Count",
+				value: 1
+			},
+			{
+				name: "Pair",
+				value: 2
+			},
+			{
+				name: "Nested",
+				value: 3
+			},
+			{
+				name: "Empty",
+				value: 4
+			}
+		], Isize.Debug, Isize.Hash)
+	}))] satisfies [Part[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Part[]] = [merge(Vec.made([
+		({
+			tag: "Nested",
+			0: ({
+				tag: "Count",
+				0: 3
+			} satisfies Part) as Part
+		} satisfies Part) as Part,
+		({ tag: "Empty" } satisfies Part) as Part,
+		({ tag: "Empty" } satisfies Part) as Part
+	] satisfies Part[], {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775812n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "testground::held_variants::Part",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([
+			{
+				name: "Literal",
+				value: 0
+			},
+			{
+				name: "Count",
+				value: 1
+			},
+			{
+				name: "Pair",
+				value: 2
+			},
+			{
+				name: "Nested",
+				value: 3
+			},
+			{
+				name: "Empty",
+				value: 4
+			}
+		], Isize.Debug, Isize.Hash)
+	}))] satisfies [Part[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const items: Part[][] = [
+		Vec.made([
+			text2("a"),
+			({ tag: "Empty" } satisfies Part) as Part,
+			text2("b")
+		] satisfies Part[], {
+			size: 32,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775812n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "testground::held_variants::Part",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([
+				{
+					name: "Literal",
+					value: 0
+				},
+				{
+					name: "Count",
+					value: 1
+				},
+				{
+					name: "Pair",
+					value: 2
+				},
+				{
+					name: "Nested",
+					value: 3
+				},
+				{
+					name: "Empty",
+					value: 4
+				}
+			], Isize.Debug, Isize.Hash)
+		}),
+		Vec.made([({
+			tag: "Count",
+			0: 1
+		} satisfies Part) as Part, ({ tag: "Empty" } satisfies Part) as Part] satisfies Part[], {
+			size: 32,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775812n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "testground::held_variants::Part",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([
+				{
+					name: "Literal",
+					value: 0
+				},
+				{
+					name: "Count",
+					value: 1
+				},
+				{
+					name: "Pair",
+					value: 2
+				},
+				{
+					name: "Nested",
+					value: 3
+				},
+				{
+					name: "Empty",
+					value: 4
+				}
+			], Isize.Debug, Isize.Hash)
+		}),
+		Vec.made([({ tag: "Empty" } satisfies Part) as Part, pair(some(2))] satisfies Part[], {
+			size: 32,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775812n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "testground::held_variants::Part",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([
+				{
+					name: "Literal",
+					value: 0
+				},
+				{
+					name: "Count",
+					value: 1
+				},
+				{
+					name: "Pair",
+					value: 2
+				},
+				{
+					name: "Nested",
+					value: 3
+				},
+				{
+					name: "Empty",
+					value: 4
+				}
+			], Isize.Debug, Isize.Hash)
+		}),
+		Vec.made([pair(null)] satisfies Part[], {
+			size: 32,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775812n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "testground::held_variants::Part",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([
+				{
+					name: "Literal",
+					value: 0
+				},
+				{
+					name: "Count",
+					value: 1
+				},
+				{
+					name: "Pair",
+					value: 2
+				},
+				{
+					name: "Nested",
+					value: 3
+				},
+				{
+					name: "Empty",
+					value: 4
+				}
+			], Isize.Debug, Isize.Hash)
+		}),
+		Vec.made(Vec.new(), {
+			size: 32,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775812n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "testground::held_variants::Part",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([
+				{
+					name: "Literal",
+					value: 0
+				},
+				{
+					name: "Count",
+					value: 1
+				},
+				{
+					name: "Pair",
+					value: 2
+				},
+				{
+					name: "Nested",
+					value: 3
+				},
+				{
+					name: "Empty",
+					value: 4
+				}
+			], Isize.Debug, Isize.Hash)
+		}) satisfies Part[]
+	] satisfies Part[][];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		let parts: Part[] = items[i] as Part[];
+		let v4!: Arguments;
+		const args7: [RustStringType, Part[]] = [slices(parts), parts] satisfies [RustStringType, Part[]];
+		const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], Vec.Debug(impl0).fmt)] satisfies Argument[];
+		v4 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args8, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v4);
+	}
+	let v5!: Arguments;
+	const args9: [number, number, number, number] = [
+		readSlice([({
+			tag: "Count",
+			0: 1
+		} satisfies Part) as Part, ({
+			tag: "Count",
+			0: 2
+		} satisfies Part) as Part] satisfies Part[]),
+		readSlice([pair(some(9))] satisfies Part[]),
+		readSlice([({
+			tag: "Nested",
+			0: ({
+				tag: "Count",
+				0: 8
+			} satisfies Part) as Part
+		} satisfies Part) as Part, ({ tag: "Empty" } satisfies Part) as Part] satisfies Part[]),
+		readSlice([pair(null)] satisfies Part[])
+	] satisfies [number, number, number, number];
+	const args10: Argument[] = [
+		Fmt.arg(args9[0], U32.Display.fmt),
+		Fmt.arg(args9[1], U32.Display.fmt),
+		Fmt.arg(args9[2], U32.Display.fmt),
+		Fmt.arg(args9[3], U32.Display.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args10, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	const items2: OptionType<OptionType<Part>>[] = [
+		some(some(({
+			tag: "Count",
+			0: 1
+		} satisfies Part) as Part)),
+		some(some(text2("t"))),
+		some(some(pair(some(6)))),
+		some(some(pair(null))),
+		some(null),
+		null
+	] satisfies OptionType<OptionType<Part>>[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		let held: OptionType<OptionType<Part>> = items2[i2] as OptionType<OptionType<Part>>;
+		let v6!: Arguments;
+		const args11: [number, OptionType<OptionType<Part>>] = [doubled(ref(() => {
+			return held;
+		}, (value: OptionType<OptionType<Part>>) => {
+			held = value;
+		})), held] satisfies [number, OptionType<OptionType<Part>>];
+		const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt), Fmt.arg(args11[1], Option.Debug(Option.Debug(impl0)).fmt)] satisfies Argument[];
+		v6 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v6);
+	}
+	const items3: [ResultType<Part, RustStringType>, OptionType<ResultType<number, Part>>][] = [
+		[ok(text2("x")), some(ok(1))] satisfies [ResultType<Part, RustStringType>, OptionType<ResultType<number, Part>>],
+		[err(RustString.from("e")), some(err(text2("more")))] satisfies [ResultType<Part, RustStringType>, OptionType<ResultType<number, Part>>],
+		[ok(({
+			tag: "Count",
+			0: 1
+		} satisfies Part) as Part), null] satisfies [ResultType<Part, RustStringType>, OptionType<ResultType<number, Part>>],
+		[err(RustString.from("f")), some(ok(1))] satisfies [ResultType<Part, RustStringType>, OptionType<ResultType<number, Part>>],
+		[err(RustString.from("g")), null] satisfies [ResultType<Part, RustStringType>, OptionType<ResultType<number, Part>>]
+	] satisfies [ResultType<Part, RustStringType>, OptionType<ResultType<number, Part>>][];
+	const len3 = items3.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		let held2: [ResultType<Part, RustStringType>, OptionType<ResultType<number, Part>>] = items3[i3] as [ResultType<Part, RustStringType>, OptionType<ResultType<number, Part>>];
+		let v7!: Arguments;
+		const args13: [RustStringType, [ResultType<Part, RustStringType>, OptionType<ResultType<number, Part>>]] = [outcomes(ref(() => {
+			return held2;
+		}, (value2: [ResultType<Part, RustStringType>, OptionType<ResultType<number, Part>>]) => {
+			held2 = value2;
+		})), held2] satisfies [RustStringType, [ResultType<Part, RustStringType>, OptionType<ResultType<number, Part>>]];
+		const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt), Fmt.arg(args13[1], Tuple.Debug<[ResultType<Part, RustStringType>, OptionType<ResultType<number, Part>>]>([Result.Debug(impl0, RustString.Debug), Option.Debug(Result.Debug(U32.Debug, impl0))]).fmt)] satisfies Argument[];
+		v7 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args14, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v7);
+	}
+	let v8!: Arguments;
+	const variant: CowType<string, RustStringType> = {
+		tag: "Borrowed",
+		0: "b"
+	};
+	const args15: [RustStringType] = [tagged([some(variant), some(some(ok(RustString.from("c"))))] satisfies [OptionType<CowType<string, RustStringType>>, OptionType<OptionType<ResultType<RustStringType, number>>>])] satisfies [RustStringType];
+	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const variant2: CowType<string, RustStringType> = {
+		tag: "Owned",
+		0: RustString.from("o")
+	};
+	const args17: [RustStringType] = [tagged([some(variant2), some(some(err(3)))] satisfies [OptionType<CowType<string, RustStringType>>, OptionType<OptionType<ResultType<RustStringType, number>>>])] satisfies [RustStringType];
+	const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [RustStringType, RustStringType] = [tagged([null, some(some(err(4)))] satisfies [OptionType<CowType<string, RustStringType>>, OptionType<OptionType<ResultType<RustStringType, number>>>]), tagged([null, some(null)] satisfies [OptionType<CowType<string, RustStringType>>, OptionType<OptionType<ResultType<RustStringType, number>>>])] satisfies [RustStringType, RustStringType];
+	const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt), Fmt.arg(args19[1], RustString.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [number, number, number, number, number] = [
+		either([some(({
+			tag: "Count",
+			0: 3
+		} satisfies Part) as Part), null] satisfies [OptionType<Part>, OptionType<Part>]),
+		either([null, some(({
+			tag: "Count",
+			0: 4
+		} satisfies Part) as Part)] satisfies [OptionType<Part>, OptionType<Part>]),
+		either([some(text2("abc")), null] satisfies [OptionType<Part>, OptionType<Part>]),
+		either([some(pair(null)), null] satisfies [OptionType<Part>, OptionType<Part>]),
+		either([some(({ tag: "Empty" } satisfies Part) as Part), some(({ tag: "Empty" } satisfies Part) as Part)] satisfies [OptionType<Part>, OptionType<Part>])
+	] satisfies [number, number, number, number, number];
+	const args22: Argument[] = [
+		Fmt.arg(args21[0], U32.Display.fmt),
+		Fmt.arg(args21[1], U32.Display.fmt),
+		Fmt.arg(args21[2], U32.Display.fmt),
+		Fmt.arg(args21[3], U32.Display.fmt),
+		Fmt.arg(args21[4], U32.Display.fmt)
+	] satisfies Argument[];
+	v11 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args22, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 4,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v11);
+	return;
+}
+export const impl0 = { fmt: (arg0: Part, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { clone: (arg0: Part, _at?: LocationType): Part => {
+	return clone(arg0);
+} };
+export const impl3 = { eq: (arg0: Part, arg1: Part, _at?: LocationType): boolean => {
+	return eq(arg0, arg1);
+} };

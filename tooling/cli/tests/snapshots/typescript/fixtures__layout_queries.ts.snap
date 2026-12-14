@@ -31,7 +31,7 @@ export type Choice = {
 	readonly tag: "Word";
 	0: number;
 };
-function generic<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): [number | bigint, number | bigint, number | bigint, number | bigint] {
+export function generic<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): [number | bigint, number | bigint, number | bigint, number | bigint] {
 	return [
 		layout0.size,
 		layout0.align,
@@ -39,7 +39,7 @@ function generic<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): 
 		Dyn.layoutOfValue(layout0, value).align
 	] satisfies [number | bigint, number | bigint, number | bigint, number | bigint];
 }
-function dynamic(value: DynType<{
+export function dynamic(value: DynType<{
 	"marker"(arg0: unknown, caller0?: LocationType): number;
 } & {
 	readonly Marker: {
@@ -52,7 +52,7 @@ function dynamic(value: DynType<{
 }>): [number | bigint, number | bigint] {
 	return [Dyn.layout(value).size, Dyn.layout(value).align] satisfies [number | bigint, number | bigint];
 }
-function genericOffset<T>(layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
+export function genericOffset<T>(layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
 	return Layouts.fieldOffset(Layouts.structure([{
 		size: 1,
 		align: 1,
@@ -75,10 +75,10 @@ function genericOffset<T>(layout0: SortLayout, drop0?: (value: T) => void): numb
 		]
 	}), 0, 1);
 }
-function throughNestedFunction(): number | bigint {
+export function throughNestedFunction(): number | bigint {
 	return inner();
 }
-function inner(): number | bigint {
+export function inner(): number | bigint {
 	return {
 		size: 8,
 		align: 8,
@@ -90,11 +90,11 @@ function inner(): number | bigint {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.align;
 }
-type Meter = {};
-const Meter = { throughMethod: function(self: Meter): number | bigint {
+export type Meter = {};
+export const Meter = { throughMethod: function(self: Meter): number | bigint {
 	return inner2();
 } };
-function inner2(): number | bigint {
+export function inner2(): number | bigint {
 	return {
 		size: 4,
 		align: 4,

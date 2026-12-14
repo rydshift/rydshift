@@ -59,65 +59,65 @@ extension crate {
         public protocol Bagged {
             associatedtype Value
 
-            associatedtype _Associated734_Bag
+            associatedtype _Associated832_Bag
 
-            associatedtype _Associated734_BagBound0: RydshiftMirror.DebugWitness where _Associated734_BagBound0.Value == Self._Associated734_Bag
+            associatedtype _Associated832_BagBound0: RydshiftMirror.DebugWitness where _Associated832_BagBound0.Value == Self._Associated832_Bag
 
-            associatedtype _Associated734_BagBound1: RydshiftMirror.CloneWitness where _Associated734_BagBound1.Value == Self._Associated734_Bag
+            associatedtype _Associated832_BagBound1: RydshiftMirror.CloneWitness where _Associated832_BagBound1.Value == Self._Associated832_Bag
 
-            associatedtype _Associated734_BagBound2: RydshiftMirror.IntoIteratorWitness where _Associated734_BagBound2.Value == Self._Associated734_Bag
+            associatedtype _Associated832_BagBound2: RydshiftMirror.IntoIteratorWitness where _Associated832_BagBound2.Value == Self._Associated832_Bag
 
             associatedtype Bound1: RydshiftMirror.DebugWitness where Bound1.Value == Value
 
-            static func _drop_Associated734_Bag(_ param0: _Associated734_Bag) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated832_Bag(_ param0: _Associated832_Bag) throws(RydshiftMirror.Panic) -> ()
 
-            static func _drop_Associated734_BagBound2IntoIter(_ param0: _Associated734_BagBound2.IntoIter) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated832_BagBound2IntoIter(_ param0: _Associated832_BagBound2.IntoIter) throws(RydshiftMirror.Panic) -> ()
 
-            static func _drop_Associated734_BagBound2Item(_ param0: _Associated734_BagBound2.Item) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated832_BagBound2Item(_ param0: _Associated832_BagBound2.Item) throws(RydshiftMirror.Panic) -> ()
 
-            static func listed(_ param0: Value) throws(RydshiftMirror.Panic) -> crate.associated_open_projections.Listed<Self._Associated734_Bag, Self._Associated734_BagBound2.Item>
+            static func listed(_ param0: Value) throws(RydshiftMirror.Panic) -> crate.associated_open_projections.Listed<Self._Associated832_Bag, Self._Associated832_BagBound2.Item>
 
-            static func unlisted(_ param0: Value, _ param1: crate.associated_open_projections.Listed<Self._Associated734_Bag, Self._Associated734_BagBound2.Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            static func unlisted(_ param0: Value, _ param1: crate.associated_open_projections.Listed<Self._Associated832_Bag, Self._Associated832_BagBound2.Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
         }
 
-        public enum Bagged__Associated734_Bag_Glue<Witness: Bagged>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated734_Bag
+        public enum Bagged__Associated832_Bag_Glue<Witness: Bagged>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated832_Bag
 
-            public static func drop(_ value: Witness._Associated734_Bag) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated734_Bag(value)
+            public static func drop(_ value: Witness._Associated832_Bag) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated832_Bag(value)
             }
         }
 
-        public enum Bagged__Associated734_BagBound2IntoIter_Glue<Witness: Bagged>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated734_BagBound2.IntoIter
+        public enum Bagged__Associated832_BagBound2IntoIter_Glue<Witness: Bagged>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated832_BagBound2.IntoIter
 
-            public static func drop(_ value: Witness._Associated734_BagBound2.IntoIter) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated734_BagBound2IntoIter(value)
+            public static func drop(_ value: Witness._Associated832_BagBound2.IntoIter) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated832_BagBound2IntoIter(value)
             }
         }
 
-        public enum Bagged__Associated734_BagBound2Item_Glue<Witness: Bagged>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated734_BagBound2.Item
+        public enum Bagged__Associated832_BagBound2Item_Glue<Witness: Bagged>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated832_BagBound2.Item
 
-            public static func drop(_ value: Witness._Associated734_BagBound2.Item) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated734_BagBound2Item(value)
+            public static func drop(_ value: Witness._Associated832_BagBound2.Item) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated832_BagBound2Item(value)
             }
         }
 
-        public protocol Object_Bagged<_Associated734_Bag, _Associated734_BagBound2Item>: RydshiftMirror.DynamicLayout where _Associated734_BagBound2.Item == _Associated734_BagBound2Item {
-            associatedtype _Associated734_Bag
+        public protocol Object_Bagged<_Associated832_Bag, _Associated832_BagBound2Item>: RydshiftMirror.DynamicLayout where _Associated832_BagBound2.Item == _Associated832_BagBound2Item {
+            associatedtype _Associated832_Bag
 
-            associatedtype _Associated734_BagBound2Item
+            associatedtype _Associated832_BagBound2Item
 
-            associatedtype _Associated734_BagBound0: RydshiftMirror.DebugWitness where _Associated734_BagBound0.Value == _Associated734_Bag
+            associatedtype _Associated832_BagBound0: RydshiftMirror.DebugWitness where _Associated832_BagBound0.Value == _Associated832_Bag
 
-            associatedtype _Associated734_BagBound1: RydshiftMirror.CloneWitness where _Associated734_BagBound1.Value == _Associated734_Bag
+            associatedtype _Associated832_BagBound1: RydshiftMirror.CloneWitness where _Associated832_BagBound1.Value == _Associated832_Bag
 
-            associatedtype _Associated734_BagBound2: RydshiftMirror.IntoIteratorWitness where _Associated734_BagBound2.Value == _Associated734_Bag
+            associatedtype _Associated832_BagBound2: RydshiftMirror.IntoIteratorWitness where _Associated832_BagBound2.Value == _Associated832_Bag
 
-            func Bagged_listed() throws(RydshiftMirror.Panic) -> crate.associated_open_projections.Listed<_Associated734_Bag, Self._Associated734_BagBound2.Item>
+            func fixtures_associated_open_projections_Bagged_listed() throws(RydshiftMirror.Panic) -> crate.associated_open_projections.Listed<_Associated832_Bag, Self._Associated832_BagBound2.Item>
 
-            func Bagged_unlisted(_ param0: crate.associated_open_projections.Listed<_Associated734_Bag, Self._Associated734_BagBound2.Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func fixtures_associated_open_projections_Bagged_unlisted(_ param0: crate.associated_open_projections.Listed<_Associated832_Bag, Self._Associated832_BagBound2.Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
             func Debug_fmt(_ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult
 
@@ -140,21 +140,21 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated734_Bag = ObjectImplWitness._Associated734_Bag
+                public typealias _Associated832_Bag = ObjectImplWitness._Associated832_Bag
 
-                public typealias _Associated734_BagBound2Item = ObjectImplWitness._Associated734_BagBound2.Item
+                public typealias _Associated832_BagBound2Item = ObjectImplWitness._Associated832_BagBound2.Item
 
-                public typealias _Associated734_BagBound0 = ObjectImplWitness._Associated734_BagBound0
+                public typealias _Associated832_BagBound0 = ObjectImplWitness._Associated832_BagBound0
 
-                public typealias _Associated734_BagBound1 = ObjectImplWitness._Associated734_BagBound1
+                public typealias _Associated832_BagBound1 = ObjectImplWitness._Associated832_BagBound1
 
-                public typealias _Associated734_BagBound2 = ObjectImplWitness._Associated734_BagBound2
+                public typealias _Associated832_BagBound2 = ObjectImplWitness._Associated832_BagBound2
 
-                public func Bagged_listed() throws(RydshiftMirror.Panic) -> crate.associated_open_projections.Listed<_Associated734_Bag, Self._Associated734_BagBound2.Item> {
+                public func fixtures_associated_open_projections_Bagged_listed() throws(RydshiftMirror.Panic) -> crate.associated_open_projections.Listed<_Associated832_Bag, Self._Associated832_BagBound2.Item> {
                     return try ObjectImplWitness.listed(self.value.value)
                 }
 
-                public func Bagged_unlisted(_ param0: crate.associated_open_projections.Listed<_Associated734_Bag, Self._Associated734_BagBound2.Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func fixtures_associated_open_projections_Bagged_unlisted(_ param0: crate.associated_open_projections.Listed<_Associated832_Bag, Self._Associated832_BagBound2.Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.unlisted(self.value.value, param0)
                 }
 
@@ -168,6 +168,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -182,23 +194,24 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public typealias _Associated734_Bag = ObjectImplWitness._Associated734_Bag
+                public typealias _Associated832_Bag = ObjectImplWitness._Associated832_Bag
 
-                public typealias _Associated734_BagBound2Item = ObjectImplWitness._Associated734_BagBound2.Item
+                public typealias _Associated832_BagBound2Item = ObjectImplWitness._Associated832_BagBound2.Item
 
-                public typealias _Associated734_BagBound0 = ObjectImplWitness._Associated734_BagBound0
+                public typealias _Associated832_BagBound0 = ObjectImplWitness._Associated832_BagBound0
 
-                public typealias _Associated734_BagBound1 = ObjectImplWitness._Associated734_BagBound1
+                public typealias _Associated832_BagBound1 = ObjectImplWitness._Associated832_BagBound1
 
-                public typealias _Associated734_BagBound2 = ObjectImplWitness._Associated734_BagBound2
+                public typealias _Associated832_BagBound2 = ObjectImplWitness._Associated832_BagBound2
 
-                public func Bagged_listed() throws(RydshiftMirror.Panic) -> crate.associated_open_projections.Listed<_Associated734_Bag, Self._Associated734_BagBound2.Item> {
+                public func fixtures_associated_open_projections_Bagged_listed() throws(RydshiftMirror.Panic) -> crate.associated_open_projections.Listed<_Associated832_Bag, Self._Associated832_BagBound2.Item> {
                     return try ObjectImplWitness.listed(self.value.value)
                 }
 
-                public func Bagged_unlisted(_ param0: crate.associated_open_projections.Listed<_Associated734_Bag, Self._Associated734_BagBound2.Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func fixtures_associated_open_projections_Bagged_unlisted(_ param0: crate.associated_open_projections.Listed<_Associated832_Bag, Self._Associated832_BagBound2.Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.unlisted(self.value.value, param0)
                 }
 
@@ -213,6 +226,20 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Lent<ObjectImplWitness: crate.associated_open_projections.Bagged>: Object_Bagged {
@@ -226,23 +253,24 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public typealias _Associated734_Bag = ObjectImplWitness._Associated734_Bag
+                public typealias _Associated832_Bag = ObjectImplWitness._Associated832_Bag
 
-                public typealias _Associated734_BagBound2Item = ObjectImplWitness._Associated734_BagBound2.Item
+                public typealias _Associated832_BagBound2Item = ObjectImplWitness._Associated832_BagBound2.Item
 
-                public typealias _Associated734_BagBound0 = ObjectImplWitness._Associated734_BagBound0
+                public typealias _Associated832_BagBound0 = ObjectImplWitness._Associated832_BagBound0
 
-                public typealias _Associated734_BagBound1 = ObjectImplWitness._Associated734_BagBound1
+                public typealias _Associated832_BagBound1 = ObjectImplWitness._Associated832_BagBound1
 
-                public typealias _Associated734_BagBound2 = ObjectImplWitness._Associated734_BagBound2
+                public typealias _Associated832_BagBound2 = ObjectImplWitness._Associated832_BagBound2
 
-                public func Bagged_listed() throws(RydshiftMirror.Panic) -> crate.associated_open_projections.Listed<_Associated734_Bag, Self._Associated734_BagBound2.Item> {
+                public func fixtures_associated_open_projections_Bagged_listed() throws(RydshiftMirror.Panic) -> crate.associated_open_projections.Listed<_Associated832_Bag, Self._Associated832_BagBound2.Item> {
                     return try ObjectImplWitness.listed(self.value)
                 }
 
-                public func Bagged_unlisted(_ param0: crate.associated_open_projections.Listed<_Associated734_Bag, Self._Associated734_BagBound2.Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func fixtures_associated_open_projections_Bagged_unlisted(_ param0: crate.associated_open_projections.Listed<_Associated832_Bag, Self._Associated832_BagBound2.Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.unlisted(self.value, param0)
                 }
 
@@ -257,48 +285,62 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue, ObjectAssociatedBound0_0: RydshiftMirror.DebugWitness, ObjectAssociatedBound0_1: RydshiftMirror.CloneWitness, ObjectAssociatedBound0_2: RydshiftMirror.IntoIteratorWitness, ObjectAssociatedBoundDrop0_2_0: RydshiftMirror.DropGlue, ObjectAssociatedBoundDrop0_2_1: RydshiftMirror.DropGlue>: crate.associated_open_projections.Bagged where ObjectAssociatedDrop0.Value == ObjectAssociated0, ObjectAssociatedBound0_0.Value == ObjectAssociated0, ObjectAssociatedBound0_1.Value == ObjectAssociated0, ObjectAssociatedBound0_2.Value == ObjectAssociated0, ObjectAssociatedBoundDrop0_2_0.Value == ObjectAssociatedBound0_2.IntoIter, ObjectAssociatedBoundDrop0_2_1.Value == ObjectAssociatedBound0_2.Item {
-                public typealias Value = any crate.associated_open_projections.Object_Bagged<ObjectAssociated0, _Associated734_BagBound2Item>
+                public typealias Value = any crate.associated_open_projections.Object_Bagged<ObjectAssociated0, _Associated832_BagBound2Item>
 
-                public typealias _Associated734_Bag = ObjectAssociated0
+                public typealias _Associated832_Bag = ObjectAssociated0
 
-                public static func _drop_Associated734_Bag(_ param0: _Associated734_Bag) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated832_Bag(_ param0: _Associated832_Bag) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
-                public typealias _Associated734_BagBound0 = ObjectAssociatedBound0_0
+                public typealias _Associated832_BagBound0 = ObjectAssociatedBound0_0
 
-                public typealias _Associated734_BagBound1 = ObjectAssociatedBound0_1
+                public typealias _Associated832_BagBound1 = ObjectAssociatedBound0_1
 
-                public typealias _Associated734_BagBound2 = ObjectAssociatedBound0_2
+                public typealias _Associated832_BagBound2 = ObjectAssociatedBound0_2
 
-                public static func _drop_Associated734_BagBound2IntoIter(_ param0: _Associated734_BagBound2.IntoIter) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated832_BagBound2IntoIter(_ param0: _Associated832_BagBound2.IntoIter) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedBoundDrop0_2_0.drop(param0)
                 }
 
-                public static func _drop_Associated734_BagBound2Item(_ param0: _Associated734_BagBound2.Item) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated832_BagBound2Item(_ param0: _Associated832_BagBound2.Item) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedBoundDrop0_2_1.drop(param0)
                 }
 
-                public typealias _Associated734_BagBound2Item = _Associated734_BagBound2.Item
+                public typealias _Associated832_BagBound2Item = _Associated832_BagBound2.Item
 
                 public typealias Bound1 = Debug<ObjectAssociated0, ObjectAssociatedBound0_2.Item>
 
-                public static func listed(_ param0: any crate.associated_open_projections.Object_Bagged<ObjectAssociated0, _Associated734_BagBound2Item>) throws(RydshiftMirror.Panic) -> crate.associated_open_projections.Listed<ObjectAssociated0, ObjectAssociatedBound0_2.Item> {
-                    return try param0.Bagged_listed()
+                public static func listed(_ param0: any crate.associated_open_projections.Object_Bagged<ObjectAssociated0, _Associated832_BagBound2Item>) throws(RydshiftMirror.Panic) -> crate.associated_open_projections.Listed<ObjectAssociated0, ObjectAssociatedBound0_2.Item> {
+                    return try param0.fixtures_associated_open_projections_Bagged_listed()
                 }
 
-                public static func unlisted(_ param0: any crate.associated_open_projections.Object_Bagged<ObjectAssociated0, _Associated734_BagBound2Item>, _ param1: crate.associated_open_projections.Listed<ObjectAssociated0, ObjectAssociatedBound0_2.Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Bagged_unlisted(param1)
+                public static func unlisted(_ param0: any crate.associated_open_projections.Object_Bagged<ObjectAssociated0, _Associated832_BagBound2Item>, _ param1: crate.associated_open_projections.Listed<ObjectAssociated0, ObjectAssociatedBound0_2.Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try param0.fixtures_associated_open_projections_Bagged_unlisted(param1)
                 }
             }
 
-            public enum Debug<_Associated734_Bag, _Associated734_BagBound2Item>: RydshiftMirror.DebugWitness {
-                public typealias Value = any crate.associated_open_projections.Object_Bagged<_Associated734_Bag, _Associated734_BagBound2Item>
+            public enum Debug<_Associated832_Bag, _Associated832_BagBound2Item>: RydshiftMirror.DebugWitness {
+                public typealias Value = any crate.associated_open_projections.Object_Bagged<_Associated832_Bag, _Associated832_BagBound2Item>
 
-                public static func fmt(_ value: any crate.associated_open_projections.Object_Bagged<_Associated734_Bag, _Associated734_BagBound2Item>, _ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult {
+                public static func fmt(_ value: any crate.associated_open_projections.Object_Bagged<_Associated832_Bag, _Associated832_BagBound2Item>, _ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult {
                     return try value.Debug_fmt(formatter)
                 }
             }
@@ -307,108 +349,104 @@ extension crate {
         public protocol Bagger {
             associatedtype Value
 
-            static func __Associated738_Bagging_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
+            static func __Associated836_Bagging_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
 
-            static func __Associated738_Bagging_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ required0: Required0.Type) -> any crate.associated_open_projections.Bagged.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0
+            static func __Associated836_Bagging_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ required0: Required0.Type) -> any crate.associated_open_projections.Bagged.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0
 
             static func bagging<V, Witness3: RydshiftMirror.DebugWitness, Witness4: RydshiftMirror.CloneWitness, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: V, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> Any where Witness3.Value == V, Witness4.Value == V, DropV.Value == V
         }
 
-        public enum Bagger__Associated738_Bagging_Glue<Witness3: Bagger, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
+        public enum Bagger__Associated836_Bagging_Glue<Witness3: Bagger, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
             public static var erased: any RydshiftMirror.DropGlue.Type {
-                    return Witness3.__Associated738_Bagging_glue(Drop_Own0.self)
+                    return Witness3.__Associated836_Bagging_glue(Drop_Own0.self)
             }
         }
 
-        public enum Bagger__Associated738_Bagging_Bound0<Witness3: Bagger, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: crate.associated_open_projections.Bagged where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+        public enum Bagger__Associated836_Bagging_Bound0<Witness3: Bagger, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: crate.associated_open_projections.Bagged where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
             public typealias Value = Any
 
-            public typealias _Associated734_Bag = Any
+            public typealias _Associated832_Bag = Any
 
-            public typealias _Associated734_BagBound0 = Bagger__Associated738_Bagging_Bound0__Associated734_BagBound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
+            public typealias _Associated832_BagBound0 = Bagger__Associated836_Bagging_Bound0__Associated832_BagBound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
 
-            public typealias _Associated734_BagBound1 = Bagger__Associated738_Bagging_Bound0__Associated734_BagBound1<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
+            public typealias _Associated832_BagBound1 = Bagger__Associated836_Bagging_Bound0__Associated832_BagBound1<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
 
-            public typealias _Associated734_BagBound2 = Bagger__Associated738_Bagging_Bound0__Associated734_BagBound2<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
+            public typealias _Associated832_BagBound2 = Bagger__Associated836_Bagging_Bound0__Associated832_BagBound2<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
 
-            public typealias Bound1 = Bagger__Associated738_Bagging_Bound0_Bound1<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
+            public typealias Bound1 = Bagger__Associated836_Bagging_Bound0_Bound1<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>
 
-            public static func _drop_Associated734_Bag(_ param0: _Associated734_Bag) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated832_Bag(_ param0: _Associated832_Bag) throws(RydshiftMirror.Panic) -> () {
                 func opened<Opened: crate.associated_open_projections.Bagged>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> () {
-                    return try Opened._drop_Associated734_Bag((param0 as? Opened._Associated734_Bag)!)
+                    return try Opened._drop_Associated832_Bag((param0 as? Opened._Associated832_Bag)!)
                 }
                 return try opened(Self._erasedImpl)
             }
 
-            public static func _drop_Associated734_BagBound2IntoIter(_ param0: _Associated734_BagBound2.IntoIter) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated832_BagBound2IntoIter(_ param0: _Associated832_BagBound2.IntoIter) throws(RydshiftMirror.Panic) -> () {
                 func opened<Opened: crate.associated_open_projections.Bagged>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> () {
-                    return try Opened._drop_Associated734_BagBound2IntoIter((param0 as? Opened._Associated734_BagBound2.IntoIter)!)
+                    return try Opened._drop_Associated832_BagBound2IntoIter((param0 as? Opened._Associated832_BagBound2.IntoIter)!)
                 }
                 return try opened(Self._erasedImpl)
             }
 
-            public static func _drop_Associated734_BagBound2Item(_ param0: _Associated734_BagBound2.Item) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated832_BagBound2Item(_ param0: _Associated832_BagBound2.Item) throws(RydshiftMirror.Panic) -> () {
                 func opened<Opened: crate.associated_open_projections.Bagged>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> () {
-                    return try Opened._drop_Associated734_BagBound2Item((param0 as? Opened._Associated734_BagBound2.Item)!)
+                    return try Opened._drop_Associated832_BagBound2Item((param0 as? Opened._Associated832_BagBound2.Item)!)
                 }
                 return try opened(Self._erasedImpl)
             }
 
-            public static func listed(_ param0: Value) throws(RydshiftMirror.Panic) -> crate.associated_open_projections.Listed<Self._Associated734_Bag, Self._Associated734_BagBound2.Item> {
-                func opened<Opened: crate.associated_open_projections.Bagged>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> crate.associated_open_projections.Listed<Self._Associated734_Bag, Self._Associated734_BagBound2.Item> {
-                    let given: crate.associated_open_projections.Listed<Opened._Associated734_Bag, Opened._Associated734_BagBound2.Item> = try Opened.listed((param0 as? Opened.Value)!)
-                    let called_closure_0: (Opened._Associated734_Bag) -> Any = { (part: Opened._Associated734_Bag) -> Any in
+            public static func listed(_ param0: Value) throws(RydshiftMirror.Panic) -> crate.associated_open_projections.Listed<Self._Associated832_Bag, Self._Associated832_BagBound2.Item> {
+                func opened<Opened: crate.associated_open_projections.Bagged>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> crate.associated_open_projections.Listed<Self._Associated832_Bag, Self._Associated832_BagBound2.Item> {
+                    let given: crate.associated_open_projections.Listed<Opened._Associated832_Bag, Opened._Associated832_BagBound2.Item> = try Opened.listed((param0 as? Opened.Value)!)
+                    return Bagger__Associated836_Bagging_Bound0_recast_crate_associated_open_projections_Listed(given, { (part: Opened._Associated832_Bag) -> Any in
                         return part
-                    }
-                    let called_closure_1: (Opened._Associated734_BagBound2.Item) -> Any = { (part: Opened._Associated734_BagBound2.Item) -> Any in
+                    }, { (part: Opened._Associated832_BagBound2.Item) -> Any in
                         return part
-                    }
-                    return Bagger__Associated738_Bagging_Bound0_recast_crate_associated_open_projections_Listed(given, called_closure_0, called_closure_1)
+                    })
                 }
                 return try opened(Self._erasedImpl)
             }
 
-            public static func unlisted(_ param0: Value, _ param1: crate.associated_open_projections.Listed<Self._Associated734_Bag, Self._Associated734_BagBound2.Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            public static func unlisted(_ param0: Value, _ param1: crate.associated_open_projections.Listed<Self._Associated832_Bag, Self._Associated832_BagBound2.Item>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                 func opened<Opened: crate.associated_open_projections.Bagged>(_ witness: Opened.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    let called_closure_0: (Any) -> Opened._Associated734_Bag = { (part: Any) -> Opened._Associated734_Bag in
-                        return (part as? Opened._Associated734_Bag)!
-                    }
-                    let called_closure_1: (Any) -> Opened._Associated734_BagBound2.Item = { (part: Any) -> Opened._Associated734_BagBound2.Item in
-                        return (part as? Opened._Associated734_BagBound2.Item)!
-                    }
-                    return try Opened.unlisted((param0 as? Opened.Value)!, Bagger__Associated738_Bagging_Bound0_recast_crate_associated_open_projections_Listed(param1, called_closure_0, called_closure_1))
+                    return try Opened.unlisted((param0 as? Opened.Value)!, Bagger__Associated836_Bagging_Bound0_recast_crate_associated_open_projections_Listed(param1, { (part: Any) -> Opened._Associated832_Bag in
+                        return (part as? Opened._Associated832_Bag)!
+                    }, { (part: Any) -> Opened._Associated832_BagBound2.Item in
+                        return (part as? Opened._Associated832_BagBound2.Item)!
+                    }))
                 }
                 return try opened(Self._erasedImpl)
             }
 
             public static var _erasedImpl: any crate.associated_open_projections.Bagged.Type {
-                    return Witness3.__Associated738_Bagging_bound0(Drop_Own0.self, Witness1.self, Witness2.self, Required0.self)
+                    return Witness3.__Associated836_Bagging_bound0(Drop_Own0.self, Witness1.self, Witness2.self, Required0.self)
             }
         }
 
-        public enum Bagger__Associated738_Bagging_Bound0__Associated734_BagBound0<Witness3: Bagger, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+        public enum Bagger__Associated836_Bagging_Bound0__Associated832_BagBound0<Witness3: Bagger, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
             public typealias Value = Any
 
             public static var erased: any RydshiftMirror.DebugWitness.Type {
                     func opened<Opened: crate.associated_open_projections.Bagged>(_ witness: Opened.Type) -> any RydshiftMirror.DebugWitness.Type {
-                        return Opened._Associated734_BagBound0.self
+                        return Opened._Associated832_BagBound0.self
                     }
-                    return opened(Bagger__Associated738_Bagging_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
+                    return opened(Bagger__Associated836_Bagging_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
             }
         }
 
-        public enum Bagger__Associated738_Bagging_Bound0__Associated734_BagBound1<Witness3: Bagger, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: RydshiftMirror.ErasedClone where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+        public enum Bagger__Associated836_Bagging_Bound0__Associated832_BagBound1<Witness3: Bagger, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: RydshiftMirror.ErasedClone where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
             public typealias Value = Any
 
             public static var erased: any RydshiftMirror.CloneWitness.Type {
                     func opened<Opened: crate.associated_open_projections.Bagged>(_ witness: Opened.Type) -> any RydshiftMirror.CloneWitness.Type {
-                        return Opened._Associated734_BagBound1.self
+                        return Opened._Associated832_BagBound1.self
                     }
-                    return opened(Bagger__Associated738_Bagging_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
+                    return opened(Bagger__Associated836_Bagging_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
             }
         }
 
-        public enum Bagger__Associated738_Bagging_Bound0__Associated734_BagBound2<Witness3: Bagger, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: RydshiftMirror.ErasedIntoIterator where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+        public enum Bagger__Associated836_Bagging_Bound0__Associated832_BagBound2<Witness3: Bagger, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: RydshiftMirror.ErasedIntoIterator where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
             public typealias Value = Any
 
             public typealias Item = Any
@@ -419,28 +457,27 @@ extension crate {
 
             public static var erased: any RydshiftMirror.IntoIteratorWitness.Type {
                     func opened<Opened: crate.associated_open_projections.Bagged>(_ witness: Opened.Type) -> any RydshiftMirror.IntoIteratorWitness.Type {
-                        return Opened._Associated734_BagBound2.self
+                        return Opened._Associated832_BagBound2.self
                     }
-                    return opened(Bagger__Associated738_Bagging_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
+                    return opened(Bagger__Associated836_Bagging_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
             }
         }
 
-        public enum Bagger__Associated738_Bagging_Bound0_Bound1<Witness3: Bagger, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+        public enum Bagger__Associated836_Bagging_Bound0_Bound1<Witness3: Bagger, _Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>: RydshiftMirror.ErasedDebug where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
             public typealias Value = Any
 
             public static var erased: any RydshiftMirror.DebugWitness.Type {
                     func opened<Opened: crate.associated_open_projections.Bagged>(_ witness: Opened.Type) -> any RydshiftMirror.DebugWitness.Type {
                         return Opened.Bound1.self
                     }
-                    return opened(Bagger__Associated738_Bagging_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
+                    return opened(Bagger__Associated836_Bagging_Bound0<Witness3, _Own0, Drop_Own0, Witness1, Witness2, Required0>._erasedImpl)
             }
         }
 
-        public static func Bagger__Associated738_Bagging_Bound0_recast_crate_associated_open_projections_Listed<From0, To0, From1, To1>(_ held: crate.associated_open_projections.Listed<From0, From1>, _ part0: @escaping (From0) -> To0, _ part1: @escaping (From1) -> To1) -> crate.associated_open_projections.Listed<To0, To1> {
-            let called_closure_0: (From1) -> To1 = { (part: From1) -> To1 in
+        public static func Bagger__Associated836_Bagging_Bound0_recast_crate_associated_open_projections_Listed<From0, To0, From1, To1>(_ held: crate.associated_open_projections.Listed<From0, From1>, _ part0: @escaping (From0) -> To0, _ part1: @escaping (From1) -> To1) -> crate.associated_open_projections.Listed<To0, To1> {
+            return crate.associated_open_projections.Listed<To0, To1>(items: part0(held.items), first: held.first.map({ (part: From1) -> To1 in
                 return part1(part)
-            }
-            return crate.associated_open_projections.Listed<To0, To1>(items: part0(held.items), first: held.first.map(called_closure_0), tag: held.tag)
+            }), tag: held.tag)
         }
 
         public struct Sack<V> {
@@ -477,15 +514,15 @@ extension crate {
         public enum impl2<V, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Layout0: RydshiftMirror.TableItemsKind, DropV: RydshiftMirror.DropGlue>: crate.associated_open_projections.Bagged where Witness1.Value == V, Witness2.Value == V, DropV.Value == V {
             public typealias Value = crate.associated_open_projections.Sack<V>
 
-            public typealias _Associated734_Bag = RydshiftMirror.Vec<(V, Swift.UInt8)>
+            public typealias _Associated832_Bag = RydshiftMirror.Vec<(V, Swift.UInt8)>
 
-            public typealias _Associated734_BagBound0 = RydshiftMirror.Vec<(V, Swift.UInt8)>.Debug<RydshiftMirror.TupleDebug<Witness1, RydshiftMirror.Integer<Swift.UInt8>.Debug>>
+            public typealias _Associated832_BagBound0 = RydshiftMirror.Vec<(V, Swift.UInt8)>.Debug<RydshiftMirror.TupleDebug<Witness1, RydshiftMirror.Integer<Swift.UInt8>.Debug>>
 
-            public typealias _Associated734_BagBound1 = RydshiftMirror.Vec<(V, Swift.UInt8)>.CloneDropping<RydshiftMirror.DroppingTupleClone<RydshiftMirror.DroppingClone<Witness2, DropV>, RydshiftMirror.DroppingClone<RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.NoGlue<Swift.UInt8>>>, crate.associated_open_projections.drop_glue_0<V, DropV>>
+            public typealias _Associated832_BagBound1 = RydshiftMirror.Vec<(V, Swift.UInt8)>.CloneDropping<RydshiftMirror.DroppingTupleClone<RydshiftMirror.DroppingClone<Witness2, DropV>, RydshiftMirror.DroppingClone<RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.NoGlue<Swift.UInt8>>>, crate.associated_open_projections.drop_glue_0<V, DropV>>
 
-            public typealias _Associated734_BagBound2 = RydshiftMirror.Vec<(V, Swift.UInt8)>.IntoIteratorDropping<crate.associated_open_projections.drop_glue_0<V, DropV>>
+            public typealias _Associated832_BagBound2 = RydshiftMirror.Vec<(V, Swift.UInt8)>.IntoIteratorDropping<crate.associated_open_projections.drop_glue_0<V, DropV>>
 
-            public static func _drop_Associated734_Bag(_ dropped: RydshiftMirror.Vec<(V, Swift.UInt8)>) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated832_Bag(_ dropped: RydshiftMirror.Vec<(V, Swift.UInt8)>) throws(RydshiftMirror.Panic) -> () {
                 try RydshiftMirror.Panics.dropAll(dropped.elements, { (element: (V, Swift.UInt8)) throws(RydshiftMirror.Panic) -> () in
                     try DropV.drop(element.0)
                 })
@@ -493,22 +530,22 @@ extension crate {
 
             public typealias Bound1 = crate.associated_open_projections.impl1<V, Witness1, DropV>
 
-            public static func _drop_Associated734_BagBound2IntoIter(_ dropped: RydshiftMirror.Elements<(V, Swift.UInt8)>) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated832_BagBound2IntoIter(_ dropped: RydshiftMirror.Elements<(V, Swift.UInt8)>) throws(RydshiftMirror.Panic) -> () {
                 try dropped.drop()
             }
 
-            public static func _drop_Associated734_BagBound2Item(_ dropped: (V, Swift.UInt8)) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated832_BagBound2Item(_ dropped: (V, Swift.UInt8)) throws(RydshiftMirror.Panic) -> () {
                 try DropV.drop(dropped.0)
             }
 
             public static func listed(_ this: crate.associated_open_projections.Sack<V>) throws(RydshiftMirror.Panic) -> crate.associated_open_projections.Listed<RydshiftMirror.Vec<(V, Swift.UInt8)>, (V, Swift.UInt8)> {
                 let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<(V, Swift.UInt8)>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<(V, Swift.UInt8)>>>(nil)
-                let operand: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_open_projections.rs", line: (39 as Swift.UInt32), column: (34 as Swift.UInt32))))
-                var operand_1: Swift.Optional<(V, Swift.UInt8)> = .`some`((operand!, this._1))
+                let operand: V = try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_open_projections.rs", line: (39 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                var operand_1: Swift.Optional<(V, Swift.UInt8)> = .`some`((operand, this._1))
                 var value: (V, Swift.UInt8)
                 do throws(RydshiftMirror.Panic) {
-                    let operand_2: Swift.Optional<V> = .`some`(try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_open_projections.rs", line: (39 as Swift.UInt32), column: (60 as Swift.UInt32))))
-                    value = (operand_2!, (9 as Swift.UInt8))
+                    let operand_2: V = try Witness2.clone(this._0, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_open_projections.rs", line: (39 as Swift.UInt32), column: (60 as Swift.UInt32)))
+                    value = (operand_2, (9 as Swift.UInt8))
                 } catch let panic {
                     let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = operand_1 {
@@ -522,11 +559,11 @@ extension crate {
                 let items: RydshiftMirror.Vec<(V, Swift.UInt8)> = RydshiftMirror.Vec<(V, Swift.UInt8)>(elements: [operand_1!, value], growth: RydshiftMirror.VecGrowth(crate.associated_open_projections._Composed0<Layout0, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout0>>.self))
                 var live_items: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let operand_5: Swift.Optional<Swift.Optional<(V, Swift.UInt8)>> = .`some`(try items.elements[...].last.cloned(RydshiftMirror.DroppingTupleClone<RydshiftMirror.DroppingClone<Witness2, DropV>, RydshiftMirror.DroppingClone<RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.NoGlue<Swift.UInt8>>>.self))
+                    let operand_5: Swift.Optional<(V, Swift.UInt8)> = try items.elements[...].last.cloned(RydshiftMirror.DroppingTupleClone<RydshiftMirror.DroppingClone<Witness2, DropV>, RydshiftMirror.DroppingClone<RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.NoGlue<Swift.UInt8>>>.self)
                     live_items = false
-                    let operand_6: Swift.Optional<RydshiftMirror.Vec<(V, Swift.UInt8)>> = .`some`(items)
-                    let value_2 = operand_5!
-                    let value_3 = operand_6!
+                    let operand_6: RydshiftMirror.Vec<(V, Swift.UInt8)> = items
+                    let value_2 = operand_5
+                    let value_3 = operand_6
                     let value_4 = this._1
                     let result: crate.associated_open_projections.Listed<RydshiftMirror.Vec<(V, Swift.UInt8)>, (V, Swift.UInt8)> = crate.associated_open_projections.Listed<RydshiftMirror.Vec<(V, Swift.UInt8)>, (V, Swift.UInt8)>(items: value_3, first: value_2, tag: value_4)
                     if RydshiftMirror.Live.holds(live_items) {
@@ -596,16 +633,16 @@ extension crate {
         public enum impl3: crate.associated_open_projections.Bagger {
             public typealias Value = crate.associated_open_projections.Bagging
 
-            public static func __Associated738_Bagging_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
+            public static func __Associated836_Bagging_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
                 return crate.associated_open_projections.drop_glue_2<_Own0, Drop_Own0>.self
             }
 
-            public static func __Associated738_Bagging_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ required0: Required0.Type) -> any crate.associated_open_projections.Bagged.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
+            public static func __Associated836_Bagging_bound0<_Own0, Drop_Own0: RydshiftMirror.DropGlue, Witness1: RydshiftMirror.DebugWitness, Witness2: RydshiftMirror.CloneWitness, Required0: RydshiftMirror.TableItemsKind>(_ drop_Own0: Drop_Own0.Type, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ required0: Required0.Type) -> any crate.associated_open_projections.Bagged.Type where Drop_Own0.Value == _Own0, Witness1.Value == _Own0, Witness2.Value == _Own0 {
                 return crate.associated_open_projections.impl2<_Own0, Witness1, Witness2, Required0, Drop_Own0>.self
             }
 
-            public static func bagging<V, Witness3: RydshiftMirror.DebugWitness, Witness4: RydshiftMirror.CloneWitness, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: V, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> Any where Witness3.Value == V, Witness4.Value == V, DropV.Value == V {
-                let given: crate.associated_open_projections.Sack<V> = try Self.bagging(param0, param1, witness3, witness4, dropV)
+            @_disfavoredOverload public static func bagging<LentV, LentWitness3: RydshiftMirror.DebugWitness, LentWitness4: RydshiftMirror.CloneWitness, LentDropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: LentV, _ witness3: LentWitness3.Type, _ witness4: LentWitness4.Type, _ dropV: LentDropV.Type) throws(RydshiftMirror.Panic) -> Any where LentWitness3.Value == LentV, LentWitness4.Value == LentV, LentDropV.Value == LentV {
+                let given: crate.associated_open_projections.Sack<LentV> = try Self.bagging(param0, param1, witness3, witness4, dropV)
                 return given
             }
 
@@ -613,8 +650,8 @@ extension crate {
                 var live_value: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_value = false
-                    let operand: Swift.Optional<V> = .`some`(value)
-                    let result: crate.associated_open_projections.Sack<V> = crate.associated_open_projections.Sack<V>(operand!, this._0)
+                    let operand: V = value
+                    let result: crate.associated_open_projections.Sack<V> = crate.associated_open_projections.Sack<V>(operand, this._0)
                     if RydshiftMirror.Live.holds(live_value) {
                         live_value = false
                         try DropV.drop(value)
@@ -636,9 +673,9 @@ extension crate {
             let sack: Any = try Witness1.bagging(bagger, ("s" as Swift.Unicode.Scalar), RydshiftMirror.Char.Debug.self, RydshiftMirror.Copied<Swift.Unicode.Scalar>.self, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>.self)
             var live_sack: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let value: crate.associated_open_projections.Listed<Any, crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound2.Item> = try crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>.listed(sack)
+                let value: crate.associated_open_projections.Listed<Any, crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound2.Item> = try crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>.listed(sack)
                 let items: Any = value.items
-                let first: Swift.Optional<crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound2.Item> = value.first
+                let first: Swift.Optional<crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound2.Item> = value.first
                 let tag: Swift.UInt8 = value.tag
                 var live_items: Swift.Bool = true
                 var live_first: Swift.Bool = true
@@ -648,32 +685,32 @@ extension crate {
                     let args: RydshiftMirror.Tuple1<Any> = RydshiftMirror.Tuple1(items)
                     let value_3: Any = args._0
                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                        return try crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound0.fmt(value_3, formatter)
+                        return try crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound0.fmt(value_3, formatter)
                     }
                     let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                     value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
                     value_1 = try RydshiftMirror.RustString.format(value_2)
                     let shown: RydshiftMirror.RustString = value_1
                     let value_4: Any = sack
-                    let operand: Swift.Optional<Any> = .`some`(try crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound1.clone(items, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_open_projections.rs", line: (70 as Swift.UInt32), column: (22 as Swift.UInt32))))
+                    let operand: Any = try crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound1.clone(items, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_open_projections.rs", line: (70 as Swift.UInt32), column: (22 as Swift.UInt32)))
                     live_first = false
-                    let operand_1: Swift.Optional<Swift.Optional<crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound2.Item>> = .`some`(first)
-                    let again: RydshiftMirror.RustString = try crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>.unlisted(value_4, crate.associated_open_projections.Listed<Any, crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound2.Item>(items: operand!, first: operand_1!, tag: RydshiftMirror.Integer<Swift.UInt8>.wrappingAdd(tag, (1 as Swift.UInt8))))
+                    let operand_1: Swift.Optional<crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound2.Item> = first
+                    let again: RydshiftMirror.RustString = try crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>.unlisted(value_4, crate.associated_open_projections.Listed<Any, crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound2.Item>(items: operand, first: operand_1, tag: RydshiftMirror.Integer<Swift.UInt8>.wrappingAdd(tag, (1 as Swift.UInt8))))
                     let value_5: Any = sack
                     live_items = false
-                    let operand_3: Swift.Optional<Any> = .`some`(items)
-                    let operand_4: Swift.Optional<Swift.Optional<crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound2.Item>> = .`some`(Swift.Optional<crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound2.Item>.none)
-                    let emptied: RydshiftMirror.RustString = try crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>.unlisted(value_5, crate.associated_open_projections.Listed<Any, crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound2.Item>(items: operand_3!, first: operand_4!, tag: tag))
-                    let given: crate.associated_open_projections.Listed<Any, crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound2.Item> = try crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>.listed(sack)
+                    let operand_3: Any = items
+                    let operand_4: Swift.Optional<crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound2.Item> = Swift.Optional<crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound2.Item>.none
+                    let emptied: RydshiftMirror.RustString = try crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>.unlisted(value_5, crate.associated_open_projections.Listed<Any, crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound2.Item>(items: operand_3, first: operand_4, tag: tag))
+                    let given: crate.associated_open_projections.Listed<Any, crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound2.Item> = try crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>.listed(sack)
                     var live_given: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        let called_closure_1: (crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound2.IntoIter) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound2.IntoIter) throws(RydshiftMirror.Panic) -> () in
-                            try crate.associated_open_projections.Bagged__Associated734_BagBound2IntoIter_Glue<crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>>.drop(dropped)
+                        let called_closure_1: (crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound2.IntoIter) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound2.IntoIter) throws(RydshiftMirror.Panic) -> () in
+                            try crate.associated_open_projections.Bagged__Associated832_BagBound2IntoIter_Glue<crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>>.drop(dropped)
                         }
-                        let called_closure_2: (crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound2.Item) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound2.Item) throws(RydshiftMirror.Panic) -> () in
-                            try crate.associated_open_projections.Bagged__Associated734_BagBound2Item_Glue<crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>>.drop(dropped)
+                        let called_closure_2: (crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound2.Item) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound2.Item) throws(RydshiftMirror.Panic) -> () in
+                            try crate.associated_open_projections.Bagged__Associated832_BagBound2Item_Glue<crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>>.drop(dropped)
                         }
-                        let value_6 = RydshiftMirror.SteppedOwning<crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound2.IntoIterBound0>(try crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound2.intoIter(try crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound1.clone(given.items, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_open_projections.rs", line: (80 as Swift.UInt32), column: (29 as Swift.UInt32)))), called_closure_1).dropping(called_closure_2)
+                        let value_6 = RydshiftMirror.SteppedOwning<crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound2.IntoIterBound0>(try crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound2.intoIter(try crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound1.clone(given.items, at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_open_projections.rs", line: (80 as Swift.UInt32), column: (29 as Swift.UInt32)))), called_closure_1).dropping(called_closure_2)
                         let called_closure_3: () throws(RydshiftMirror.Panic) -> Swift.UInt = { () throws(RydshiftMirror.Panic) -> Swift.UInt in
                             return try value_6.count(at: RydshiftMirror.Location(file: "tooling/fixtures/src/associated_open_projections.rs", line: (80 as Swift.UInt32), column: (49 as Swift.UInt32)))
                         }
@@ -685,7 +722,7 @@ extension crate {
                         var value_8: RydshiftMirror.Arguments
                         let value_9: Any = sack
                         live_given = false
-                        let temporary: RydshiftMirror.RustString = try crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>.unlisted(value_9, given)
+                        let temporary: RydshiftMirror.RustString = try crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>.unlisted(value_9, given)
                         let args_2: (RydshiftMirror.RustString, RydshiftMirror.RustString, Swift.UInt8, RydshiftMirror.RustString, RydshiftMirror.RustString, Swift.UInt) = (temporary, shown, tag, again, emptied, count)
                         let value_10: RydshiftMirror.RustString = args_2.1
                         let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -722,27 +759,27 @@ extension crate {
                         let result: RydshiftMirror.RustString = value_7
                         if RydshiftMirror.Live.holds(live_given) {
                             live_given = false
-                            try crate.associated_open_projections.Listed<Any, crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound2.Item>._drop(given, crate.associated_open_projections.Bagged__Associated734_Bag_Glue<crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>>.self, crate.associated_open_projections.Bagged__Associated734_BagBound2Item_Glue<crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>>.self)
+                            try crate.associated_open_projections.Listed<Any, crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound2.Item>._drop(given, crate.associated_open_projections.Bagged__Associated832_Bag_Glue<crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>>.self, crate.associated_open_projections.Bagged__Associated832_BagBound2Item_Glue<crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>>.self)
                         }
                         if RydshiftMirror.Live.holds(live_first) {
                             live_first = false
                             if case .`some`(let payload) = first {
-                                try crate.associated_open_projections.Bagged__Associated734_BagBound2Item_Glue<crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>>.drop(payload)
+                                try crate.associated_open_projections.Bagged__Associated832_BagBound2Item_Glue<crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>>.drop(payload)
                             }
                         }
                         if RydshiftMirror.Live.holds(live_items) {
                             live_items = false
-                            try crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._drop_Associated734_Bag(items)
+                            try crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._drop_Associated832_Bag(items)
                         }
                         if RydshiftMirror.Live.holds(live_sack) {
                             live_sack = false
-                            try crate.associated_open_projections.Bagger__Associated738_Bagging_Glue<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>>.drop(sack)
+                            try crate.associated_open_projections.Bagger__Associated836_Bagging_Glue<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>>.drop(sack)
                         }
                         return result
                     } catch let panic {
                         let called_closure_11: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(live_given) {
-                                try crate.associated_open_projections.Listed<Any, crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated734_BagBound2.Item>._drop(given, crate.associated_open_projections.Bagged__Associated734_Bag_Glue<crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>>.self, crate.associated_open_projections.Bagged__Associated734_BagBound2Item_Glue<crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>>.self)
+                                try crate.associated_open_projections.Listed<Any, crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._Associated832_BagBound2.Item>._drop(given, crate.associated_open_projections.Bagged__Associated832_Bag_Glue<crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>>.self, crate.associated_open_projections.Bagged__Associated832_BagBound2Item_Glue<crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>>.self)
                             }
                         }
                         RydshiftMirror.Panics.unwinding(panic, called_closure_11)
@@ -752,11 +789,11 @@ extension crate {
                     let called_closure_12: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_first) {
                             if case .`some`(let payload) = first {
-                                try crate.associated_open_projections.Bagged__Associated734_BagBound2Item_Glue<crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>>.drop(payload)
+                                try crate.associated_open_projections.Bagged__Associated832_BagBound2Item_Glue<crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>>.drop(payload)
                             }
                         }
                         if RydshiftMirror.Live.holds(live_items) {
-                            try crate.associated_open_projections.Bagger__Associated738_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._drop_Associated734_Bag(items)
+                            try crate.associated_open_projections.Bagger__Associated836_Bagging_Bound0<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>, RydshiftMirror.Char.Debug, RydshiftMirror.Copied<Swift.Unicode.Scalar>, RydshiftMirror.TableItems.Of<crate.associated_open_projections._Layout1>>._drop_Associated832_Bag(items)
                         }
                     }
                     RydshiftMirror.Panics.unwinding(panic_1, called_closure_12)
@@ -765,7 +802,7 @@ extension crate {
             } catch let panic_2 {
                 let called_closure_13: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_sack) {
-                        try crate.associated_open_projections.Bagger__Associated738_Bagging_Glue<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>>.drop(sack)
+                        try crate.associated_open_projections.Bagger__Associated836_Bagging_Glue<Witness1, Swift.Unicode.Scalar, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>>.drop(sack)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic_2, called_closure_13)

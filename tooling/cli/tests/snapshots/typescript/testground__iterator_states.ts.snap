@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, unwrapSome, unwinding, Option, Range, Discriminant, Iter, IterDebug, Location } from "@rydshift/mirror";
+import { I32, U8, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, unwrapSome, unwinding, Option, Range, ref, lent, Discriminant, Iter, IterDebug, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, Peekable, ArrayIter, TextIter, RepeatIter, RepeatNIter, MapIter, FilterIter, FilterMapIter, ZipIter, ChainIter, TakeIter, SkipIter, TakeWhileIter, SkipWhileIter, StepByIter, RevIter, InspectIter, FuseIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/iterator_states.rs", 40, 49);
 const panicSite1 = Location.at("tooling/testground/src/iterator_states.rs", 47, 34);
@@ -139,7 +139,11 @@ export function stepped<
 				{
 					let unwound = false;
 					try {
-						const t: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(iterator, dictionary1));
+						const t: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+							return iterator;
+						}, (value: I) => {
+							iterator = value;
+						})), dictionary1));
 						tmp = t;
 					} catch (thrown) {
 						unwound = true;

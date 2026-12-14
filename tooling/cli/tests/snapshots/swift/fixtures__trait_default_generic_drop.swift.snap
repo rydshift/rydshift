@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -96,6 +96,18 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Placed<ObjectImplWitness: crate.trait_default_generic_drop.Run>: Object_Run {
@@ -109,6 +121,7 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Item = ObjectImplWitness.Item
@@ -119,6 +132,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -133,6 +160,7 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Item = ObjectImplWitness.Item
@@ -143,6 +171,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -178,16 +220,16 @@ extension crate {
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
             do {
-                let operand: Swift.Optional<crate.trait_default_generic_drop.Loud> = .`some`(crate.trait_default_generic_drop.Loud(RydshiftMirror.Str("normal")))
-                try crate.trait_default_generic_drop.impl1<crate.trait_default_generic_drop.Loud, crate.trait_default_generic_drop.drop_glue_0>.run(operand!, false)
+                let operand: crate.trait_default_generic_drop.Loud = crate.trait_default_generic_drop.Loud(RydshiftMirror.Str("normal"))
+                try crate.trait_default_generic_drop.impl1<crate.trait_default_generic_drop.Loud, crate.trait_default_generic_drop.drop_glue_0>.run(operand, false)
             }
             return
         }
 
         public static func panic_case_trait_default_generic_drop() throws(RydshiftMirror.Panic) -> () {
             do {
-                let operand: Swift.Optional<crate.trait_default_generic_drop.Loud> = .`some`(crate.trait_default_generic_drop.Loud(RydshiftMirror.Str("panic")))
-                try crate.trait_default_generic_drop.impl1<crate.trait_default_generic_drop.Loud, crate.trait_default_generic_drop.drop_glue_0>.run(operand!, true)
+                let operand: crate.trait_default_generic_drop.Loud = crate.trait_default_generic_drop.Loud(RydshiftMirror.Str("panic"))
+                try crate.trait_default_generic_drop.impl1<crate.trait_default_generic_drop.Loud, crate.trait_default_generic_drop.drop_glue_0>.run(operand, true)
             }
             return
         }

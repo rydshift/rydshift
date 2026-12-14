@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { I8, U64, Usize, F64, Bool, Str, Fmt, print, Island, Vec, unwinding, Option, assignInPlace } from "@rydshift/mirror";
-import type { OptionType, Arguments, Argument, SliceMut } from "@rydshift/mirror";
+import { I8, U64, Usize, F64, Bool, RustString, Fmt, print, Island, Vec, unwinding, Option, assignInPlace } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, SliceMut, RustStringType } from "@rydshift/mirror";
 import { Spelled, measure, Described } from "./deps/fixtures_islands_handle_dependency-0.1.0-[crate]/index.ts";
 import { impl5, impl10 } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
 import type { Wrapped, Reading } from "./deps/fixtures_islands_dependency-0.1.0-[crate]/index.ts";
@@ -12,10 +12,10 @@ import "./crossed_writers.ts";
 import { island as island2 } from "./deps/fixtures_islands_handle_dependency-0.1.0-[crate]/fixtures_islands_handle_dependency.island.ts";
 import { island } from "./testground_islands.island.ts";
 function dropGlue0(value: Spelled): void {
-	Island.release(island2, "rydshift:lib:fixtures_islands_handle_dependency:drop:37", value);
+	Island.release(island2, "rydshift:lib:fixtures_islands_handle_dependency:drop:52", value);
 }
 function dropGlue1(value: Described): void {
-	Island.release(island2, "rydshift:lib:fixtures_islands_handle_dependency:drop:50", value);
+	Island.release(island2, "rydshift:lib:fixtures_islands_handle_dependency:drop:65", value);
 }
 const islandCodec0 = Island.lazy<Wrapped<number>>(() => {
 	return Island.of<Wrapped<number>>({
@@ -145,20 +145,20 @@ const islandCodec4 = Island.lazy<Reading<Wrapped<number>>>(() => {
 		}
 	});
 });
-const islandCodec5 = Island.lazy<Wrapped<OptionType<string>>>(() => {
-	return Island.of<Wrapped<OptionType<string>>>({
+const islandCodec5 = Island.lazy<Wrapped<OptionType<RustStringType>>>(() => {
+	return Island.of<Wrapped<OptionType<RustStringType>>>({
 		encode: (writer, value2) => {
-			Island.option(Island.string).encode(writer, value2[0]);
+			Island.option(Island.rustString).encode(writer, value2[0]);
 		},
 		decode: (reader) => {
-			return { 0: Island.option(Island.string).decode(reader) };
+			return { 0: Island.option(Island.rustString).decode(reader) };
 		}
 	});
 });
 export function doubled(value: Wrapped<number>): Wrapped<number> {
 	const call = Island.begin();
 	islandCodec0.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1957", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2068", call);
 	const value3 = islandCodec0.decode(answer);
 	Island.finish(answer);
 	return value3;
@@ -166,7 +166,7 @@ export function doubled(value: Wrapped<number>): Wrapped<number> {
 export function widened(reading: Reading<number>): Reading<bigint> {
 	const call = Island.begin();
 	islandCodec1.encode(call, reading);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1958", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2069", call);
 	const value2 = islandCodec2.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -174,15 +174,15 @@ export function widened(reading: Reading<number>): Reading<bigint> {
 export function exact(readings: Reading<Wrapped<number>>[] | SliceMut<Reading<Wrapped<number>>>): Wrapped<number>[] {
 	const call = Island.begin();
 	Island.vec(islandCodec4).encode(call, readings);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1959", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2070", call);
 	const value3 = Island.ownedVec(islandCodec3).decode(answer);
 	Island.finish(answer);
 	return value3;
 }
-export function bumped(value: Wrapped<OptionType<string>>): undefined {
+export function bumped(value: Wrapped<OptionType<RustStringType>>): undefined {
 	const call = Island.begin();
 	islandCodec5.encode(call, value);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1960", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2071", call, (changed) => {
 		assignInPlace(value, islandCodec5.decode(changed));
 	});
 	Island.finish(answer);
@@ -304,12 +304,12 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	let held: Wrapped<OptionType<string>> = { 0: null } satisfies Wrapped<OptionType<string>>;
+	let held: Wrapped<OptionType<RustStringType>> = { 0: null } satisfies Wrapped<OptionType<RustStringType>>;
 	bumped(held);
 	bumped(held);
 	let v7!: Arguments;
-	const args13: [Wrapped<OptionType<string>>] = [held] satisfies [Wrapped<OptionType<string>>];
-	const args14: Argument[] = [Fmt.arg(args13[0], impl5<OptionType<string>>(Option.Debug(Str.Debug)).fmt)] satisfies Argument[];
+	const args13: [Wrapped<OptionType<RustStringType>>] = [held] satisfies [Wrapped<OptionType<RustStringType>>];
+	const args14: Argument[] = [Fmt.arg(args13[0], impl5<OptionType<RustStringType>>(Option.Debug(RustString.Debug)).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
 		fill: " ",
@@ -334,14 +334,14 @@ export function main(): undefined {
 	const spelled: Spelled = Spelled.make(bytes);
 	const tail: Spelled = Spelled.tail(spelled, 3);
 	let v8!: Arguments;
-	const args15: [string, string, number | bigint] = [
+	const args15: [RustStringType, RustStringType, number | bigint] = [
 		Spelled.text(spelled),
 		Spelled.text(tail),
 		measure(tail)
-	] satisfies [string, string, number | bigint];
+	] satisfies [RustStringType, RustStringType, number | bigint];
 	const args16: Argument[] = [
-		Fmt.arg(args15[0], Str.Display.fmt),
-		Fmt.arg(args15[1], Str.Display.fmt),
+		Fmt.arg(args15[0], RustString.Display.fmt),
+		Fmt.arg(args15[1], RustString.Display.fmt),
 		Fmt.arg(args15[2], Usize.Display.fmt)
 	] satisfies Argument[];
 	v8 = Fmt.compose([
@@ -392,8 +392,8 @@ export function main(): undefined {
 		try {
 			Spelled.shout(boxed);
 			let v9!: Arguments;
-			const args17: [string, number | bigint] = [Spelled.text(boxed), measure(boxed)] satisfies [string, number | bigint];
-			const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt), Fmt.arg(args17[1], Usize.Display.fmt)] satisfies Argument[];
+			const args17: [RustStringType, number | bigint] = [Spelled.text(boxed), measure(boxed)] satisfies [RustStringType, number | bigint];
+			const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt), Fmt.arg(args17[1], Usize.Display.fmt)] satisfies Argument[];
 			v9 = Fmt.compose([
 				"",
 				" ",
@@ -427,8 +427,8 @@ export function main(): undefined {
 				let unwound = false;
 				try {
 					let v10!: Arguments;
-					const args19: [string] = [Described.text(described)] satisfies [string];
-					const args20: Argument[] = [Fmt.arg(args19[0], Str.Display.fmt)] satisfies Argument[];
+					const args19: [RustStringType] = [Described.text(described)] satisfies [RustStringType];
+					const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt)] satisfies Argument[];
 					v10 = Fmt.compose(["", "\n"], args20, [{
 						arg: 0,
 						fill: " ",

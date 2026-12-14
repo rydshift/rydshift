@@ -16,7 +16,7 @@ const panicSite4 = Location.at("tooling/fixtures/islands/src/island_modules.rs",
 const panicSite5 = Location.at("tooling/fixtures/islands/src/island_modules.rs", 81, 9);
 const panicSite6 = Location.at("tooling/fixtures/islands/src/island_modules.rs", 88, 5);
 const panicSite7 = Location.at("tooling/fixtures/islands/src/island_modules.rs", 99, 5);
-function fromAMacro(): number {
+export function fromAMacro(): number {
 	return U32.cast({
 		size: 10,
 		align: 2,
@@ -28,10 +28,10 @@ function fromAMacro(): number {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.size, "usize");
 }
-function aroundAFunction(): number {
+export function aroundAFunction(): number {
 	return U32.add(within(), 100, panicSite0);
 }
-function within(): number {
+export function within(): number {
 	return U32.cast({
 		size: 4,
 		align: 4,
@@ -43,13 +43,13 @@ function within(): number {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.size, "usize");
 }
-function aroundAType(scale: number): number {
+export function aroundAType(scale: number): number {
 	return Within.measured({ 0: scale } satisfies Within);
 }
-type Within = {
+export type Within = {
 	0: number;
 };
-const Within = { measured: function(self: Within): number {
+export const Within = { measured: function(self: Within): number {
 	return U32.mul(self[0], U32.cast({
 		size: 2,
 		align: 2,
@@ -61,7 +61,7 @@ const Within = { measured: function(self: Within): number {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.size, "usize"), panicSite1);
 } };
-function aroundAClosure(scale: number): number {
+export function aroundAClosure(scale: number): number {
 	const measure: {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = (): number => {
@@ -90,7 +90,7 @@ export function unchecked(value: number): number {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.size, "usize"), panicSite3);
 }
-function loop(type: number): number {
+export function loop(type: number): number {
 	return U32.add(type, U32.cast({
 		size: 2,
 		align: 2,
@@ -118,7 +118,7 @@ export function exported(value: number, flag: boolean): number {
 		return value;
 	}
 }
-function withTheCConvention(value: number): number {
+export function withTheCConvention(value: number): number {
 	return U32.mul(value, U32.cast({
 		size: 8,
 		align: 8,
@@ -130,7 +130,7 @@ function withTheCConvention(value: number): number {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.align, "usize"), panicSite6);
 }
-function withAttributes(): number {
+export function withAttributes(): number {
 	return U32.cast({
 		size: 8,
 		align: 8,
@@ -142,7 +142,7 @@ function withAttributes(): number {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.size, "usize");
 }
-function constant(value: number): number {
+export function constant(value: number): number {
 	return U32.add(value, U32.cast({
 		size: 4,
 		align: 4,

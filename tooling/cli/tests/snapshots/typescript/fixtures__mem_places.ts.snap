@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Bool, Atomic, AtomicOrdering, Str, RustString, Fmt, print, Vec, Mem, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, ref, Rc, Cell, RefCell, Mutex, RwLock, RwLockReadGuard, PoisonError, Discriminant, BinaryHeap, PeekMut, Future } from "@rydshift/mirror";
+import { I32, U8, U32, Bool, Atomic, AtomicOrdering, Str, RustString, Fmt, print, Vec, Mem, panicLiteral, unwinding, continued, continueUnwinding, ref, fieldRef, Rc, Cell, RefCell, Mutex, RwLock, RwLockReadGuard, PoisonError, Discriminant, BinaryHeap, PeekMut, Future } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, CellType, RefCellType, MutexType, RwLockType, RwLockReadGuardType, PoisonErrorType, FormatterType, FmtErrorType, BinaryHeapType, PeekMutType, RustStringType, FutureType, ContextType, AtomicType, LocationType } from "@rydshift/mirror";
 function dropGlue0(value: RcType<RustStringType>): void {
 	Rc.drop(value);
@@ -18,7 +18,7 @@ function dropGlue2(value: OptionType<PeekMutType<number>>): void {
 function dropGlue3(value: Noisy): void {
 	drop(value);
 }
-type Pair = {
+export type Pair = {
 	left: number;
 	right: number;
 };
@@ -40,7 +40,7 @@ export function clone(self: Pair): Pair {
 export function eq(self: Pair, other: Pair): boolean {
 	return self.left === other.left && self.right === other.right;
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -61,10 +61,10 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function reset(count: Ref<number>): number {
+export function reset(count: Ref<number>): number {
 	return Mem.replace(count, 0);
 }
-function set(text: Ref<RustStringType>, values: number[], boxed: Ref<number>, replacement: number): undefined {
+export function set(text: Ref<RustStringType>, values: number[], boxed: Ref<number>, replacement: number): undefined {
 	const value: RustStringType = RustString.from("set");
 	text.v = value;
 	const value2: number[] = Vec.made([4, 5] satisfies number[], {
@@ -81,22 +81,11 @@ function set(text: Ref<RustStringType>, values: number[], boxed: Ref<number>, re
 	boxed.v = replacement;
 	return;
 }
-function swapEnds(pair: Pair): undefined {
-	const place: Pair = pair;
-	const s: Ref<number> = ref(() => {
-		return place.left;
-	}, (value: number) => {
-		place.left = value;
-	});
-	const place2: Pair = pair;
-	Mem.swap(s, ref(() => {
-		return place2.right;
-	}, (value2: number) => {
-		place2.right = value2;
-	}));
+export function swapEnds(pair: Pair): undefined {
+	Mem.swap(fieldRef(pair, "left"), fieldRef(pair, "right"));
 	return;
 }
-function numbered(value: number): FutureType<number> {
+export function numbered(value: number): FutureType<number> {
 	const value2: number = value;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const value3: number = value2;
@@ -750,7 +739,7 @@ export function main(): undefined {
 								print(v16);
 							}
 							if (!matched) {
-								panicLiteral("internal error: entered unreachable code: no match arm matched");
+								return panicLiteral("internal error: entered unreachable code: no match arm matched");
 							}
 							let lock: RwLockType<RustStringType> = RwLock.new(RustString.from("old lock"));
 							const lockRef: RwLockType<RustStringType> = lock;
@@ -855,7 +844,7 @@ export function main(): undefined {
 								}
 							}
 							if (!matched2) {
-								panicLiteral("internal error: entered unreachable code: no match arm matched");
+								return panicLiteral("internal error: entered unreachable code: no match arm matched");
 							}
 							let atomic: AtomicType<number> = Atomic.new(1, U32);
 							const atomicRef: AtomicType<number> = atomic;
@@ -924,7 +913,7 @@ export function main(): undefined {
 								}
 							}
 							let patternValue3: [OptionType<PeekMutType<number>>, OptionType<PeekMutType<number>>] = [held, s] satisfies [OptionType<PeekMutType<number>>, OptionType<PeekMutType<number>>];
-							if (true && true && patternValue3[0] !== null && (first2 = unwrapSome<PeekMutType<number>>(patternValue3[0]), true) && true && patternValue3[1] !== null && (second2 = unwrapSome<PeekMutType<number>>(patternValue3[1]), live3 = true, true)) {
+							if (true && true && patternValue3[0] !== null && (first2 = patternValue3[0], true) && true && patternValue3[1] !== null && (second2 = patternValue3[1], live3 = true, true)) {
 								{
 									let unwound7 = false;
 									try {

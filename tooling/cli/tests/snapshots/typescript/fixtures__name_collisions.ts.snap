@@ -34,7 +34,7 @@ export function clone(self: Range): Range {
 export function eq(self: Range, other: Range): boolean {
 	return self.low === other.low && self.high === other.high;
 }
-function format(value: number): RustStringType {
+export function format(value: number): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [value] satisfies [number];
@@ -54,7 +54,7 @@ function format(value: number): RustStringType {
 	const rendered: RustStringType = v;
 	return rendered;
 }
-function runtimeNamesAsLocals(input: string): ResultType<number, RustStringType> {
+export function runtimeNamesAsLocals(input: string): ResultType<number, RustStringType> {
 	const ok2: number | bigint = IntegerCrossing.wideHybrid(Str.len(input));
 	const err2: string = "no digits";
 	const some2: OptionType<number | bigint> = some(ok2);
@@ -71,15 +71,15 @@ function runtimeNamesAsLocals(input: string): ResultType<number, RustStringType>
 	const total: number = I32.add(I32.add(parsed, panic, panicSite1), Result.unwrapOr(I32.tryCast(Option.unwrapOr(some2, 0), "usize"), 0), panicSite1);
 	return ok(total);
 }
-function firstUse(): number {
+export function firstUse(): number {
 	return helper();
 }
-function localBesideAnImport(): number {
+export function localBesideAnImport(): number {
 	const helper2: number = 100;
 	const scale: number = 2;
 	return I32.add(I32.add(helper2, helper(), panicSite2), scale2(scale), panicSite2);
 }
-function compilerShapedNames(): number {
+export function compilerShapedNames(): number {
 	const dictionary0_: number = 1;
 	const argument: number = 2;
 	const argument_2: number = I32.add(argument, 3, panicSite3);
@@ -109,45 +109,39 @@ function compilerShapedNames(): number {
 var NCell: {
 	v: number | bigint;
 } | undefined;
-function N(): number | bigint {
+export function N(): number | bigint {
 	if (NCell === void 0) {
 		NCell = { v: 2 };
 	}
 	return NCell.v;
 }
-type Row = {
+export type Row = {
 	cells: number[];
 };
-const Row = {
+export const Row = {
 	filled: function(value: number, N_: number | bigint): Row {
-		const repeat: number = value;
-		return { cells: Array.from({ length: IntegerCrossing.narrowHybrid(N_) }, () => {
-			return repeat;
-		}) } satisfies Row;
+		return { cells: Array<number>(IntegerCrossing.narrowHybrid(N_)).fill(value) } satisfies Row;
 	},
 	width: function(self: Row, N_: number | bigint): number | bigint {
 		return N_;
 	}
 };
-function repeated(value: number, N_: number | bigint): [number[], number | bigint] {
-	const repeat: number = value;
-	return [Array.from({ length: IntegerCrossing.narrowHybrid(N_) }, () => {
-		return repeat;
-	}), Usize.mul(N_, 2, panicSite7)] satisfies [number[], number | bigint];
+export function repeated(value: number, N_: number | bigint): [number[], number | bigint] {
+	return [Array<number>(IntegerCrossing.narrowHybrid(N_)).fill(value), Usize.mul(N_, 2, panicSite7)] satisfies [number[], number | bigint];
 }
-function firstOf<Parameter0>(values: Parameter0[] | SliceMut<Parameter0>, dictionary1: {
+export function firstOf<Parameter0>(values: Parameter0[] | SliceMut<Parameter0>, dictionary1: {
 	readonly clone: (value: Parameter0, at?: LocationType) => Parameter0;
 } & {
 	"cloneFrom"?(target: Parameter0 | Ref<Parameter0>, source: Parameter0, at?: LocationType): undefined;
 }, drop0?: (value: Parameter0) => void): OptionType<Parameter0> {
 	return Option.cloned(Vec.first(values), dictionary1);
 }
-function labels(): number {
+export function labels(): number {
 	let total: number = 0;
-	loop: for (const item of MirrorRange.new<number>(0, 4)) {
-		const row: number = item;
-		loop2: for (const item2 of MirrorRange.new<number>(0, 4)) {
-			const column: number = item2;
+	loop: for (let i = 0; i < 4; i = i + 1) {
+		const row: number = i;
+		loop2: for (let i2 = 0; i2 < 4; i2 = i2 + 1) {
+			const column: number = i2;
 			if (column > row) {
 				continue loop;
 			}

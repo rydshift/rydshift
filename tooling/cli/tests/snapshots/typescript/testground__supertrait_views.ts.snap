@@ -2,16 +2,13 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U16, U32, U64, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Io, Vec, Cmp, err, panicLiteral, unwinding, Option, Result, Unit, ref, deref, FmtError, Discriminant, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
-import type { DynType, DynBound, IoError, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, HasherType, HasherRecord, WriteRecord, IoWriteRecord, IoReadRecord, BufReadRecord, SeekRecord, CursorType, SeekFromType, DefaultHasherType, SortLayout, LocationType } from "@rydshift/mirror";
+import { I32, U8, U16, U32, U64, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Io, Vec, Ptr, Cmp, err, panicLiteral, unwinding, Option, Result, Unit, ref, deref, derefPlace, FmtError, Discriminant, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
+import type { DynType, DynBound, IoError, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, HasherRecord, WriteRecord, IoWriteRecord, IoReadRecord, BufReadRecord, SeekRecord, CursorType, SeekFromType, DefaultHasherType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/supertrait_views.rs", 96, 5);
 const panicSite1 = Location.at("tooling/testground/src/supertrait_views.rs", 152, 5);
 const panicSite2 = Location.at("tooling/testground/src/supertrait_views.rs", 173, 5);
 const panicSite3 = Location.at("tooling/testground/src/supertrait_views.rs", 198, 5);
-function dropGlue0(value: [unknown]): void {
-	Dyn.drop(value[0]);
-}
-function dropGlue1(value: ResultType<undefined, IoError>): void {
+function dropGlue0(value: ResultType<undefined, IoError>): void {
 	if (value.ok) {} else {
 		Io.dropError(value.error);
 	}
@@ -500,7 +497,7 @@ export function formatting(): undefined {
 	};
 	let live = true;
 	{
-		let unwound4 = false;
+		let unwound3 = false;
 		try {
 			live = false;
 			const dyn2 = boxed;
@@ -509,47 +506,25 @@ export function formatting(): undefined {
 				...dyn2.vtable.UpperHex
 			});
 			{
-				let unwound3 = false;
+				let unwound2 = false;
 				try {
-					let args7!: [unknown];
-					let live2 = false;
-					{
-						let unwound = false;
-						try {
-							let v4!: Arguments;
-							args7 = [upper] satisfies [unknown];
-							live2 = true;
-							const args8: Argument[] = [Fmt.arg(args7[0], (Dyn.UpperHex as {
-								"fmt"(value: unknown, formatter: FormatterType): unknown;
-							}).fmt)] satisfies Argument[];
-							v4 = Fmt.compose(["", "\n"], args8, [{
-								arg: 0,
-								fill: " ",
-								align: null,
-								sign: null,
-								alternate: false,
-								zeroPad: false,
-								width: null,
-								precision: null,
-								debugHex: null
-							}]);
-							print(v4);
-						} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								if (live2) {
-									dropGlue0(args7);
-								}
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								if (live2) {
-									dropGlue0(args7);
-								}
-							}
-						}
-					}
+					let v4!: Arguments;
+					const args7: [unknown] = [upper] satisfies [unknown];
+					const args8: Argument[] = [Fmt.arg(args7[0], (Dyn.UpperHex as {
+						"fmt"(value: unknown, formatter: FormatterType): unknown;
+					}).fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["", "\n"], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
 					const vt3 = impl1;
 					const wide: DynType<{} & {
 						readonly Wide: {};
@@ -1003,7 +978,7 @@ export function formatting(): undefined {
 						}
 					};
 					{
-						let unwound2 = false;
+						let unwound = false;
 						try {
 							const dyn3 = pointed;
 							const upcast: unknown = Dyn.viewed(dyn3, {
@@ -1048,40 +1023,40 @@ export function formatting(): undefined {
 							}]);
 							print(v8);
 							return;
-						} catch (thrown2) {
-							unwound2 = true;
-							unwinding(thrown2, () => {
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
 								Dyn.drop(pointer);
 							});
-							throw thrown2;
+							throw thrown;
 						} finally {
-							if (!unwound2) {
+							if (!unwound) {
 								Dyn.drop(pointer);
 							}
 						}
 					}
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						Dyn.drop(upper);
 					});
-					throw thrown3;
+					throw thrown2;
 				} finally {
-					if (!unwound3) {
+					if (!unwound2) {
 						Dyn.drop(upper);
 					}
 				}
 			}
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					Dyn.drop(boxed);
 				}
 			});
-			throw thrown4;
+			throw thrown3;
 		} finally {
-			if (!unwound4) {
+			if (!unwound3) {
 				if (live) {
 					Dyn.drop(boxed);
 				}
@@ -1733,12 +1708,12 @@ export type KeptObjectRecord<Self> = {
 };
 export type BufferRecord<Self> = {
 	readonly AsMut: {
-		"asMut"(value: Self | Ref<Self>): number[] | SliceMut<number>;
+		"asMut"(value: Self | Ref<Self>): (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>;
 	};
 };
 export type BufferObjectRecord<Self> = {
 	readonly AsMut: {
-		"asMut"(value: Self | Ref<Self>): number[] | SliceMut<number>;
+		"asMut"(value: Self | Ref<Self>): (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>;
 	};
 };
 export type SlotRecord<Self> = {
@@ -1761,11 +1736,14 @@ export function bumped<T>(value: T | Ref<T>, dictionary1: {
 }, dictionary2: {
 	"borrow"(value: T): number;
 }, drop0?: (value: T) => void): number {
-	const place: Ref<number> = dictionary1.borrowMut(value);
+	const place: Ref<number> = (dictionary1.borrowMut(value) as unknown) as Ref<number>;
 	place.v = U8.add(place.v, 1, panicSite1);
 	return dictionary2.borrow(deref(value));
 }
 export function views(): undefined {
+	const nameAddress = Ptr.storage(0n);
+	const bytesAddress = Ptr.storage(0n);
+	const byteAddress = Ptr.storage(0n);
 	const name: RustStringType = RustString.from("named");
 	const vt = impl9;
 	const named: DynType<{} & {
@@ -1777,7 +1755,7 @@ export function views(): undefined {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}> = {
+	}> = Ptr.dynPlaced({
 		data: name,
 		layout: {
 			size: 24,
@@ -1803,7 +1781,7 @@ export function views(): undefined {
 			} },
 			[Dyn.PLACED]: true
 		}
-	};
+	}, nameAddress);
 	let v!: Arguments;
 	const args: [string, number | bigint] = [{ asRef: (value: DynType<{} & {
 		readonly Named: {};
@@ -1993,7 +1971,7 @@ export function views(): undefined {
 	const buffer: DynType<{} & {
 		readonly Buffer: {};
 		readonly AsMut: {
-			"asMut"(value: unknown): number[] | SliceMut<number>;
+			"asMut"(value: unknown): (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>;
 		};
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -2026,10 +2004,10 @@ export function views(): undefined {
 		}
 	};
 	let first!: Ref<number>;
-	let patternValue: OptionType<Ref<number>> = Vec.firstMut({ asMut: (value: DynType<{} & {
+	let patternValue: OptionType<Ref<number>> = Vec.firstMut(derefPlace<number[] | SliceMut<number>>(({ asMut: (value: DynType<{} & {
 		readonly Buffer: {};
 		readonly AsMut: {
-			"asMut"(value: unknown): number[] | SliceMut<number>;
+			"asMut"(value: unknown): (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>;
 		};
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -2037,7 +2015,7 @@ export function views(): undefined {
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable.AsMut.asMut(Dyn.place(value));
-	} }.asMut(buffer));
+	} }.asMut(buffer) as unknown) as number[] | SliceMut<number>));
 	if (true && patternValue !== null && (first = patternValue, true)) {
 		first.v = 7;
 	}
@@ -2070,7 +2048,7 @@ export function views(): undefined {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}> = Dyn.lent(ref(() => {
+	}> = Ptr.dynPlaced(Dyn.lent(ref(() => {
 		return byte;
 	}, (value: number) => {
 		byte = value;
@@ -2093,8 +2071,8 @@ export function views(): undefined {
 			return value;
 		} },
 		[Dyn.PLACED]: true
-	});
-	const place: Ref<number> = { borrowMut: (value: DynType<{} & {
+	}), byteAddress);
+	const place: Ref<number> = ({ borrowMut: (value: DynType<{} & {
 		readonly Slot: {};
 		readonly BorrowMut: {
 			"borrowMut"(value: unknown): Ref<number>;
@@ -2108,7 +2086,7 @@ export function views(): undefined {
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable.BorrowMut.borrowMut(Dyn.place(value));
-	} }.borrowMut(slot);
+	} }.borrowMut(slot) as unknown) as Ref<number>;
 	place.v = U8.add(place.v, 2, panicSite2);
 	let v5!: Arguments;
 	const args9: [number] = [bumped<DynType<{} & {
@@ -2230,6 +2208,8 @@ export function pointee<T>(value: T, dictionary1: {
 	return dictionary1.deref(value);
 }
 export function dereferences(): undefined {
+	const heldAddress = Ptr.storage(0n);
+	const lentAddress = Ptr.storage(0n);
 	const held: number = 7;
 	const vt = impl13;
 	const handle: DynType<{} & {
@@ -2243,7 +2223,7 @@ export function dereferences(): undefined {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}> = {
+	}> = Ptr.dynPlaced({
 		data: held,
 		layout: {
 			size: 8,
@@ -2269,7 +2249,7 @@ export function dereferences(): undefined {
 			} },
 			[Dyn.PLACED]: true
 		}
-	};
+	}, heldAddress);
 	let v!: Arguments;
 	const args: [number, number] = [Dyn.objectDeref((value: DynType<{} & {
 		readonly Handle: {};
@@ -2349,7 +2329,7 @@ export function dereferences(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let lent: number = 20;
+	let lent2: number = 20;
 	const vt2 = impl14;
 	const handleMut: DynType<{} & {
 		readonly HandleMut: {};
@@ -2365,10 +2345,10 @@ export function dereferences(): undefined {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}> = Dyn.lent(ref(() => {
-		return lent;
+	}> = Ptr.dynPlaced(Dyn.lent(ref(() => {
+		return lent2;
 	}, (value: number) => {
-		lent = value;
+		lent2 = value;
 	}), {
 		size: 8,
 		align: 8,
@@ -2394,8 +2374,8 @@ export function dereferences(): undefined {
 			return value;
 		} },
 		[Dyn.PLACED]: true
-	});
-	const place: Ref<number> = Dyn.objectDerefMut((value: DynType<{} & {
+	}), lentAddress);
+	const place: Ref<number> = (Dyn.objectDerefMut((value: DynType<{} & {
 		readonly HandleMut: {};
 		readonly DerefMut: {
 			"derefMut"(value: unknown): Ref<number>;
@@ -2411,7 +2391,7 @@ export function dereferences(): undefined {
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable.DerefMut;
-	}).derefMut(handleMut);
+	}).derefMut(handleMut) as unknown) as Ref<number>;
 	place.v = U16.add(place.v, 5, panicSite3);
 	let v2!: Arguments;
 	const args3: [number, number] = [Dyn.objectDeref((value: DynType<{} & {
@@ -2505,7 +2485,7 @@ export function dereferences(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [number] = [lent] satisfies [number];
+	const args5: [number] = [lent2] satisfies [number];
 	const args6: Argument[] = [Fmt.arg(args5[0], U16.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -2560,6 +2540,8 @@ export function emitted<W>(writer: W | Ref<W>, dictionary1: IoWriteRecord<W | Re
 	return dictionary1.flush(writer);
 }
 export function writers(): undefined {
+	const textAddress = Ptr.storage(0n);
+	const bytesAddress = Ptr.storage(0n);
 	let text: RustStringType = RustString.new();
 	const vt = impl15;
 	const sink: DynType<{
@@ -2573,7 +2555,7 @@ export function writers(): undefined {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}> = Dyn.lent(ref(() => {
+	}> = Ptr.dynPlaced(Dyn.lent(ref(() => {
 		return text;
 	}, (value: RustStringType) => {
 		text = value;
@@ -2597,7 +2579,7 @@ export function writers(): undefined {
 		Sink: vt,
 		FmtWrite: RustString.FmtWrite,
 		[Dyn.PLACED]: true
-	});
+	}), textAddress);
 	let v!: Arguments;
 	const s: ResultType<undefined, FmtErrorType> = {
 		writeStr: (writer: DynType<{
@@ -2611,8 +2593,19 @@ export function writers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: string) => {
-			return writer.vtable.FmtWrite.writeStr(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			"count"(arg0: unknown): number | bigint;
+		} & {
+			readonly Sink: {
+				"count"(arg0: unknown): number | bigint;
+			};
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: string) => {
+			return deref(writer).vtable.FmtWrite.writeStr(Dyn.place(deref(writer)), operand);
 		},
 		writeChar: (writer: DynType<{
 			"count"(arg0: unknown): number | bigint;
@@ -2625,8 +2618,19 @@ export function writers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: string) => {
-			return writer.vtable.FmtWrite.writeChar(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			"count"(arg0: unknown): number | bigint;
+		} & {
+			readonly Sink: {
+				"count"(arg0: unknown): number | bigint;
+			};
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: string) => {
+			return deref(writer).vtable.FmtWrite.writeChar(Dyn.place(deref(writer)), operand);
 		},
 		writeFmt: (writer: DynType<{
 			"count"(arg0: unknown): number | bigint;
@@ -2639,8 +2643,19 @@ export function writers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: Arguments) => {
-			return writer.vtable.FmtWrite.writeFmt(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			"count"(arg0: unknown): number | bigint;
+		} & {
+			readonly Sink: {
+				"count"(arg0: unknown): number | bigint;
+			};
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: Arguments) => {
+			return deref(writer).vtable.FmtWrite.writeFmt(Dyn.place(deref(writer)), operand);
 		}
 	}.writeFmt(sink, Fmt.compose(["a1"], [], []));
 	const dyn: DynType<{
@@ -2707,8 +2722,19 @@ export function writers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: string) => {
-			return writer.vtable.FmtWrite.writeStr(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			"count"(arg0: unknown): number | bigint;
+		} & {
+			readonly Sink: {
+				"count"(arg0: unknown): number | bigint;
+			};
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: string) => {
+			return deref(writer).vtable.FmtWrite.writeStr(Dyn.place(deref(writer)), operand);
 		},
 		writeChar: (writer: DynType<{
 			"count"(arg0: unknown): number | bigint;
@@ -2721,8 +2747,19 @@ export function writers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: string) => {
-			return writer.vtable.FmtWrite.writeChar(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			"count"(arg0: unknown): number | bigint;
+		} & {
+			readonly Sink: {
+				"count"(arg0: unknown): number | bigint;
+			};
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: string) => {
+			return deref(writer).vtable.FmtWrite.writeChar(Dyn.place(deref(writer)), operand);
 		},
 		writeFmt: (writer: DynType<{
 			"count"(arg0: unknown): number | bigint;
@@ -2735,8 +2772,19 @@ export function writers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: Arguments) => {
-			return writer.vtable.FmtWrite.writeFmt(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			"count"(arg0: unknown): number | bigint;
+		} & {
+			readonly Sink: {
+				"count"(arg0: unknown): number | bigint;
+			};
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: Arguments) => {
+			return deref(writer).vtable.FmtWrite.writeFmt(Dyn.place(deref(writer)), operand);
 		}
 	}, (value: DynType<{
 		"count"(arg0: unknown): number | bigint;
@@ -2784,8 +2832,14 @@ export function writers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: string) => {
-			return writer.vtable.FmtWrite.writeStr(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: string) => {
+			return deref(writer).vtable.FmtWrite.writeStr(Dyn.place(deref(writer)), operand);
 		},
 		writeChar: (writer: DynType<{
 			readonly FmtWrite: WriteRecord<unknown>;
@@ -2793,8 +2847,14 @@ export function writers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: string) => {
-			return writer.vtable.FmtWrite.writeChar(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: string) => {
+			return deref(writer).vtable.FmtWrite.writeChar(Dyn.place(deref(writer)), operand);
 		},
 		writeFmt: (writer: DynType<{
 			readonly FmtWrite: WriteRecord<unknown>;
@@ -2802,8 +2862,14 @@ export function writers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: Arguments) => {
-			return writer.vtable.FmtWrite.writeFmt(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: Arguments) => {
+			return deref(writer).vtable.FmtWrite.writeFmt(Dyn.place(deref(writer)), operand);
 		}
 	}.writeStr(upcast, "!")] satisfies [ResultType<undefined, FmtErrorType>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
@@ -2889,8 +2955,15 @@ export function writers(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: number[] | SliceMut<number>) => {
-					return writer.vtable.IoWrite.write(Dyn.place(writer), operand);
+				}> | Ref<DynType<{} & {
+					readonly Out: {};
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: number[] | SliceMut<number>) => {
+					return deref(writer).vtable.IoWrite.write(Dyn.place(deref(writer)), operand);
 				},
 				writeAll: (writer: DynType<{} & {
 					readonly Out: {};
@@ -2899,8 +2972,15 @@ export function writers(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: number[] | SliceMut<number>) => {
-					return writer.vtable.IoWrite.writeAll(Dyn.place(writer), operand);
+				}> | Ref<DynType<{} & {
+					readonly Out: {};
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: number[] | SliceMut<number>) => {
+					return deref(writer).vtable.IoWrite.writeAll(Dyn.place(deref(writer)), operand);
 				},
 				writeVectored: (writer: DynType<{} & {
 					readonly Out: {};
@@ -2909,8 +2989,15 @@ export function writers(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
-					return writer.vtable.IoWrite.writeVectored(Dyn.place(writer), operand);
+				}> | Ref<DynType<{} & {
+					readonly Out: {};
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+					return deref(writer).vtable.IoWrite.writeVectored(Dyn.place(deref(writer)), operand);
 				},
 				writeAllVectored: (writer: DynType<{} & {
 					readonly Out: {};
@@ -2919,8 +3006,15 @@ export function writers(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
-					return writer.vtable.IoWrite.writeAllVectored(Dyn.place(writer), operand);
+				}> | Ref<DynType<{} & {
+					readonly Out: {};
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+					return deref(writer).vtable.IoWrite.writeAllVectored(Dyn.place(deref(writer)), operand);
 				},
 				isWriteVectored: (writer: DynType<{} & {
 					readonly Out: {};
@@ -2929,8 +3023,15 @@ export function writers(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>) => {
-					return writer.vtable.IoWrite.isWriteVectored(Dyn.place(writer));
+				}> | Ref<DynType<{} & {
+					readonly Out: {};
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>) => {
+					return deref(writer).vtable.IoWrite.isWriteVectored(Dyn.place(deref(writer)));
 				},
 				writeFmt: (writer: DynType<{} & {
 					readonly Out: {};
@@ -2939,8 +3040,15 @@ export function writers(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: Arguments) => {
-					return writer.vtable.IoWrite.writeFmt(Dyn.place(writer), operand);
+				}> | Ref<DynType<{} & {
+					readonly Out: {};
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: Arguments) => {
+					return deref(writer).vtable.IoWrite.writeFmt(Dyn.place(deref(writer)), operand);
 				},
 				flush: (writer: DynType<{} & {
 					readonly Out: {};
@@ -2949,8 +3057,15 @@ export function writers(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>) => {
-					return writer.vtable.IoWrite.flush(Dyn.place(writer));
+				}> | Ref<DynType<{} & {
+					readonly Out: {};
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>) => {
+					return deref(writer).vtable.IoWrite.flush(Dyn.place(deref(writer)));
 				}
 			}.writeAll(out, [97, 98]);
 			tmp = t;
@@ -2972,14 +3087,14 @@ export function writers(): undefined {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (tmp !== void 0) {
-					dropGlue1(tmp);
+					dropGlue0(tmp);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (tmp !== void 0) {
-					dropGlue1(tmp);
+					dropGlue0(tmp);
 				}
 			}
 		}
@@ -3004,8 +3119,15 @@ export function writers(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: number[] | SliceMut<number>) => {
-					return writer.vtable.IoWrite.write(Dyn.place(writer), operand);
+				}> | Ref<DynType<{} & {
+					readonly Out: {};
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: number[] | SliceMut<number>) => {
+					return deref(writer).vtable.IoWrite.write(Dyn.place(deref(writer)), operand);
 				},
 				writeAll: (writer: DynType<{} & {
 					readonly Out: {};
@@ -3014,8 +3136,15 @@ export function writers(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: number[] | SliceMut<number>) => {
-					return writer.vtable.IoWrite.writeAll(Dyn.place(writer), operand);
+				}> | Ref<DynType<{} & {
+					readonly Out: {};
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: number[] | SliceMut<number>) => {
+					return deref(writer).vtable.IoWrite.writeAll(Dyn.place(deref(writer)), operand);
 				},
 				writeVectored: (writer: DynType<{} & {
 					readonly Out: {};
@@ -3024,8 +3153,15 @@ export function writers(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
-					return writer.vtable.IoWrite.writeVectored(Dyn.place(writer), operand);
+				}> | Ref<DynType<{} & {
+					readonly Out: {};
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+					return deref(writer).vtable.IoWrite.writeVectored(Dyn.place(deref(writer)), operand);
 				},
 				writeAllVectored: (writer: DynType<{} & {
 					readonly Out: {};
@@ -3034,8 +3170,15 @@ export function writers(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
-					return writer.vtable.IoWrite.writeAllVectored(Dyn.place(writer), operand);
+				}> | Ref<DynType<{} & {
+					readonly Out: {};
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+					return deref(writer).vtable.IoWrite.writeAllVectored(Dyn.place(deref(writer)), operand);
 				},
 				isWriteVectored: (writer: DynType<{} & {
 					readonly Out: {};
@@ -3044,8 +3187,15 @@ export function writers(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>) => {
-					return writer.vtable.IoWrite.isWriteVectored(Dyn.place(writer));
+				}> | Ref<DynType<{} & {
+					readonly Out: {};
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>) => {
+					return deref(writer).vtable.IoWrite.isWriteVectored(Dyn.place(deref(writer)));
 				},
 				writeFmt: (writer: DynType<{} & {
 					readonly Out: {};
@@ -3054,8 +3204,15 @@ export function writers(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: Arguments) => {
-					return writer.vtable.IoWrite.writeFmt(Dyn.place(writer), operand);
+				}> | Ref<DynType<{} & {
+					readonly Out: {};
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: Arguments) => {
+					return deref(writer).vtable.IoWrite.writeFmt(Dyn.place(deref(writer)), operand);
 				},
 				flush: (writer: DynType<{} & {
 					readonly Out: {};
@@ -3064,8 +3221,15 @@ export function writers(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>) => {
-					return writer.vtable.IoWrite.flush(Dyn.place(writer));
+				}> | Ref<DynType<{} & {
+					readonly Out: {};
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>) => {
+					return deref(writer).vtable.IoWrite.flush(Dyn.place(deref(writer)));
 				}
 			}, (value: DynType<{} & {
 				readonly Out: {};
@@ -3096,14 +3260,14 @@ export function writers(): undefined {
 			unwound2 = true;
 			unwinding(thrown2, () => {
 				if (tmp2 !== void 0) {
-					dropGlue1(tmp2);
+					dropGlue0(tmp2);
 				}
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
 				if (tmp2 !== void 0) {
-					dropGlue1(tmp2);
+					dropGlue0(tmp2);
 				}
 			}
 		}
@@ -3352,6 +3516,8 @@ export function positioned<S>(stream: S | Ref<S>, dictionary1: SeekRecord<S | Re
 	return v;
 }
 export function readers(): undefined {
+	const cursorAddress = Ptr.storage(0n);
+	const seekableAddress = Ptr.storage(0n);
 	let cursor: CursorType<number[]> = Io.cursorNew(Vec.made(Vec.toVec([
 		111,
 		110,
@@ -3443,8 +3609,18 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return reader.vtable.BufRead.fillBuf(Dyn.place(reader));
+		}> | Ref<DynType<{} & {
+			readonly Lines: {};
+			readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			};
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(reader).vtable.BufRead.fillBuf(Dyn.place(deref(reader)));
 		},
 		consume: (reader: DynType<{} & {
 			readonly Lines: {};
@@ -3456,8 +3632,18 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, amount) => {
-			return reader.vtable.BufRead.consume(Dyn.place(reader), amount);
+		}> | Ref<DynType<{} & {
+			readonly Lines: {};
+			readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			};
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, amount) => {
+			return deref(reader).vtable.BufRead.consume(Dyn.place(deref(reader)), amount);
 		},
 		readUntil: (reader: DynType<{} & {
 			readonly Lines: {};
@@ -3469,8 +3655,18 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, byte, buf) => {
-			return reader.vtable.BufRead.readUntil(Dyn.place(reader), byte, buf);
+		}> | Ref<DynType<{} & {
+			readonly Lines: {};
+			readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			};
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, byte, buf) => {
+			return deref(reader).vtable.BufRead.readUntil(Dyn.place(deref(reader)), byte, buf);
 		},
 		skipUntil: (reader: DynType<{} & {
 			readonly Lines: {};
@@ -3482,8 +3678,18 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, byte) => {
-			return reader.vtable.BufRead.skipUntil(Dyn.place(reader), byte);
+		}> | Ref<DynType<{} & {
+			readonly Lines: {};
+			readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			};
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, byte) => {
+			return deref(reader).vtable.BufRead.skipUntil(Dyn.place(deref(reader)), byte);
 		},
 		readLine: (reader: DynType<{} & {
 			readonly Lines: {};
@@ -3495,8 +3701,18 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, buf) => {
-			return reader.vtable.BufRead.readLine(Dyn.place(reader), buf);
+		}> | Ref<DynType<{} & {
+			readonly Lines: {};
+			readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			};
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, buf) => {
+			return deref(reader).vtable.BufRead.readLine(Dyn.place(deref(reader)), buf);
 		},
 		IoRead: {
 			read: (reader: DynType<{} & {
@@ -3509,8 +3725,18 @@ export function readers(): undefined {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>, buf) => {
-				return reader.vtable.IoRead.read(Dyn.place(reader), buf);
+			}> | Ref<DynType<{} & {
+				readonly Lines: {};
+				readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+					readonly IoRead: IoReadRecord<unknown, number | bigint>;
+				};
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>, buf) => {
+				return deref(reader).vtable.IoRead.read(Dyn.place(deref(reader)), buf);
 			},
 			readExact: (reader: DynType<{} & {
 				readonly Lines: {};
@@ -3522,8 +3748,18 @@ export function readers(): undefined {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>, buf) => {
-				return reader.vtable.IoRead.readExact(Dyn.place(reader), buf);
+			}> | Ref<DynType<{} & {
+				readonly Lines: {};
+				readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+					readonly IoRead: IoReadRecord<unknown, number | bigint>;
+				};
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>, buf) => {
+				return deref(reader).vtable.IoRead.readExact(Dyn.place(deref(reader)), buf);
 			},
 			readToEnd: (reader: DynType<{} & {
 				readonly Lines: {};
@@ -3535,8 +3771,18 @@ export function readers(): undefined {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>, buf) => {
-				return reader.vtable.IoRead.readToEnd(Dyn.place(reader), buf);
+			}> | Ref<DynType<{} & {
+				readonly Lines: {};
+				readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+					readonly IoRead: IoReadRecord<unknown, number | bigint>;
+				};
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>, buf) => {
+				return deref(reader).vtable.IoRead.readToEnd(Dyn.place(deref(reader)), buf);
 			},
 			readToString: (reader: DynType<{} & {
 				readonly Lines: {};
@@ -3548,8 +3794,18 @@ export function readers(): undefined {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>, buf) => {
-				return reader.vtable.IoRead.readToString(Dyn.place(reader), buf);
+			}> | Ref<DynType<{} & {
+				readonly Lines: {};
+				readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+					readonly IoRead: IoReadRecord<unknown, number | bigint>;
+				};
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>, buf) => {
+				return deref(reader).vtable.IoRead.readToString(Dyn.place(deref(reader)), buf);
 			},
 			readVectored: (reader: DynType<{} & {
 				readonly Lines: {};
@@ -3561,8 +3817,18 @@ export function readers(): undefined {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>, buffers) => {
-				return reader.vtable.IoRead.readVectored(Dyn.place(reader), buffers);
+			}> | Ref<DynType<{} & {
+				readonly Lines: {};
+				readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+					readonly IoRead: IoReadRecord<unknown, number | bigint>;
+				};
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>, buffers) => {
+				return deref(reader).vtable.IoRead.readVectored(Dyn.place(deref(reader)), buffers);
 			},
 			isReadVectored: (reader: DynType<{} & {
 				readonly Lines: {};
@@ -3574,8 +3840,18 @@ export function readers(): undefined {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>) => {
-				return reader.vtable.IoRead.isReadVectored(Dyn.place(reader));
+			}> | Ref<DynType<{} & {
+				readonly Lines: {};
+				readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+					readonly IoRead: IoReadRecord<unknown, number | bigint>;
+				};
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>) => {
+				return deref(reader).vtable.IoRead.isReadVectored(Dyn.place(deref(reader)));
 			},
 			readBuf: (reader: DynType<{} & {
 				readonly Lines: {};
@@ -3587,8 +3863,18 @@ export function readers(): undefined {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>, buf, cursor) => {
-				return reader.vtable.IoRead.readBuf(Dyn.place(reader), buf, cursor);
+			}> | Ref<DynType<{} & {
+				readonly Lines: {};
+				readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+					readonly IoRead: IoReadRecord<unknown, number | bigint>;
+				};
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>, buf, cursor) => {
+				return deref(reader).vtable.IoRead.readBuf(Dyn.place(deref(reader)), buf, cursor);
 			}
 		} satisfies IoReadRecord<DynType<{} & {
 			readonly Lines: {};
@@ -3671,8 +3957,18 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, buf) => {
-			return reader.vtable.IoRead.read(Dyn.place(reader), buf);
+		}> | Ref<DynType<{} & {
+			readonly Lines: {};
+			readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			};
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, buf) => {
+			return deref(reader).vtable.IoRead.read(Dyn.place(deref(reader)), buf);
 		},
 		readExact: (reader: DynType<{} & {
 			readonly Lines: {};
@@ -3684,8 +3980,18 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, buf) => {
-			return reader.vtable.IoRead.readExact(Dyn.place(reader), buf);
+		}> | Ref<DynType<{} & {
+			readonly Lines: {};
+			readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			};
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, buf) => {
+			return deref(reader).vtable.IoRead.readExact(Dyn.place(deref(reader)), buf);
 		},
 		readToEnd: (reader: DynType<{} & {
 			readonly Lines: {};
@@ -3697,8 +4003,18 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, buf) => {
-			return reader.vtable.IoRead.readToEnd(Dyn.place(reader), buf);
+		}> | Ref<DynType<{} & {
+			readonly Lines: {};
+			readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			};
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, buf) => {
+			return deref(reader).vtable.IoRead.readToEnd(Dyn.place(deref(reader)), buf);
 		},
 		readToString: (reader: DynType<{} & {
 			readonly Lines: {};
@@ -3710,8 +4026,18 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, buf) => {
-			return reader.vtable.IoRead.readToString(Dyn.place(reader), buf);
+		}> | Ref<DynType<{} & {
+			readonly Lines: {};
+			readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			};
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, buf) => {
+			return deref(reader).vtable.IoRead.readToString(Dyn.place(deref(reader)), buf);
 		},
 		readVectored: (reader: DynType<{} & {
 			readonly Lines: {};
@@ -3723,8 +4049,18 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, buffers) => {
-			return reader.vtable.IoRead.readVectored(Dyn.place(reader), buffers);
+		}> | Ref<DynType<{} & {
+			readonly Lines: {};
+			readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			};
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, buffers) => {
+			return deref(reader).vtable.IoRead.readVectored(Dyn.place(deref(reader)), buffers);
 		},
 		isReadVectored: (reader: DynType<{} & {
 			readonly Lines: {};
@@ -3736,8 +4072,18 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return reader.vtable.IoRead.isReadVectored(Dyn.place(reader));
+		}> | Ref<DynType<{} & {
+			readonly Lines: {};
+			readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			};
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(reader).vtable.IoRead.isReadVectored(Dyn.place(deref(reader)));
 		},
 		readBuf: (reader: DynType<{} & {
 			readonly Lines: {};
@@ -3749,8 +4095,18 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, buf, cursor) => {
-			return reader.vtable.IoRead.readBuf(Dyn.place(reader), buf, cursor);
+		}> | Ref<DynType<{} & {
+			readonly Lines: {};
+			readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			};
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, buf, cursor) => {
+			return deref(reader).vtable.IoRead.readBuf(Dyn.place(deref(reader)), buf, cursor);
 		}
 	} satisfies IoReadRecord<DynType<{} & {
 		readonly Lines: {};
@@ -3801,8 +4157,18 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return reader.vtable.BufRead.fillBuf(Dyn.place(reader));
+		}> | Ref<DynType<{} & {
+			readonly Lines: {};
+			readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			};
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(reader).vtable.BufRead.fillBuf(Dyn.place(deref(reader)));
 		},
 		consume: (reader: DynType<{} & {
 			readonly Lines: {};
@@ -3814,8 +4180,18 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, amount) => {
-			return reader.vtable.BufRead.consume(Dyn.place(reader), amount);
+		}> | Ref<DynType<{} & {
+			readonly Lines: {};
+			readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			};
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, amount) => {
+			return deref(reader).vtable.BufRead.consume(Dyn.place(deref(reader)), amount);
 		},
 		readUntil: (reader: DynType<{} & {
 			readonly Lines: {};
@@ -3827,8 +4203,18 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, byte, buf) => {
-			return reader.vtable.BufRead.readUntil(Dyn.place(reader), byte, buf);
+		}> | Ref<DynType<{} & {
+			readonly Lines: {};
+			readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			};
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, byte, buf) => {
+			return deref(reader).vtable.BufRead.readUntil(Dyn.place(deref(reader)), byte, buf);
 		},
 		skipUntil: (reader: DynType<{} & {
 			readonly Lines: {};
@@ -3840,8 +4226,18 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, byte) => {
-			return reader.vtable.BufRead.skipUntil(Dyn.place(reader), byte);
+		}> | Ref<DynType<{} & {
+			readonly Lines: {};
+			readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			};
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, byte) => {
+			return deref(reader).vtable.BufRead.skipUntil(Dyn.place(deref(reader)), byte);
 		},
 		readLine: (reader: DynType<{} & {
 			readonly Lines: {};
@@ -3853,8 +4249,18 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, buf) => {
-			return reader.vtable.BufRead.readLine(Dyn.place(reader), buf);
+		}> | Ref<DynType<{} & {
+			readonly Lines: {};
+			readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			};
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, buf) => {
+			return deref(reader).vtable.BufRead.readLine(Dyn.place(deref(reader)), buf);
 		},
 		IoRead: {
 			read: (reader: DynType<{} & {
@@ -3867,8 +4273,18 @@ export function readers(): undefined {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>, buf) => {
-				return reader.vtable.IoRead.read(Dyn.place(reader), buf);
+			}> | Ref<DynType<{} & {
+				readonly Lines: {};
+				readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+					readonly IoRead: IoReadRecord<unknown, number | bigint>;
+				};
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>, buf) => {
+				return deref(reader).vtable.IoRead.read(Dyn.place(deref(reader)), buf);
 			},
 			readExact: (reader: DynType<{} & {
 				readonly Lines: {};
@@ -3880,8 +4296,18 @@ export function readers(): undefined {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>, buf) => {
-				return reader.vtable.IoRead.readExact(Dyn.place(reader), buf);
+			}> | Ref<DynType<{} & {
+				readonly Lines: {};
+				readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+					readonly IoRead: IoReadRecord<unknown, number | bigint>;
+				};
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>, buf) => {
+				return deref(reader).vtable.IoRead.readExact(Dyn.place(deref(reader)), buf);
 			},
 			readToEnd: (reader: DynType<{} & {
 				readonly Lines: {};
@@ -3893,8 +4319,18 @@ export function readers(): undefined {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>, buf) => {
-				return reader.vtable.IoRead.readToEnd(Dyn.place(reader), buf);
+			}> | Ref<DynType<{} & {
+				readonly Lines: {};
+				readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+					readonly IoRead: IoReadRecord<unknown, number | bigint>;
+				};
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>, buf) => {
+				return deref(reader).vtable.IoRead.readToEnd(Dyn.place(deref(reader)), buf);
 			},
 			readToString: (reader: DynType<{} & {
 				readonly Lines: {};
@@ -3906,8 +4342,18 @@ export function readers(): undefined {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>, buf) => {
-				return reader.vtable.IoRead.readToString(Dyn.place(reader), buf);
+			}> | Ref<DynType<{} & {
+				readonly Lines: {};
+				readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+					readonly IoRead: IoReadRecord<unknown, number | bigint>;
+				};
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>, buf) => {
+				return deref(reader).vtable.IoRead.readToString(Dyn.place(deref(reader)), buf);
 			},
 			readVectored: (reader: DynType<{} & {
 				readonly Lines: {};
@@ -3919,8 +4365,18 @@ export function readers(): undefined {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>, buffers) => {
-				return reader.vtable.IoRead.readVectored(Dyn.place(reader), buffers);
+			}> | Ref<DynType<{} & {
+				readonly Lines: {};
+				readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+					readonly IoRead: IoReadRecord<unknown, number | bigint>;
+				};
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>, buffers) => {
+				return deref(reader).vtable.IoRead.readVectored(Dyn.place(deref(reader)), buffers);
 			},
 			isReadVectored: (reader: DynType<{} & {
 				readonly Lines: {};
@@ -3932,8 +4388,18 @@ export function readers(): undefined {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>) => {
-				return reader.vtable.IoRead.isReadVectored(Dyn.place(reader));
+			}> | Ref<DynType<{} & {
+				readonly Lines: {};
+				readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+					readonly IoRead: IoReadRecord<unknown, number | bigint>;
+				};
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>) => {
+				return deref(reader).vtable.IoRead.isReadVectored(Dyn.place(deref(reader)));
 			},
 			readBuf: (reader: DynType<{} & {
 				readonly Lines: {};
@@ -3945,8 +4411,18 @@ export function readers(): undefined {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}>, buf, cursor) => {
-				return reader.vtable.IoRead.readBuf(Dyn.place(reader), buf, cursor);
+			}> | Ref<DynType<{} & {
+				readonly Lines: {};
+				readonly BufRead: BufReadRecord<unknown, number | bigint> & {
+					readonly IoRead: IoReadRecord<unknown, number | bigint>;
+				};
+				readonly IoRead: IoReadRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>, buf, cursor) => {
+				return deref(reader).vtable.IoRead.readBuf(Dyn.place(deref(reader)), buf, cursor);
 			}
 		} satisfies IoReadRecord<DynType<{} & {
 			readonly Lines: {};
@@ -4111,8 +4587,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, from) => {
-			return reader.vtable.Seek.seek(Dyn.place(reader), from);
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, from) => {
+			return deref(reader).vtable.Seek.seek(Dyn.place(deref(reader)), from);
 		},
 		rewind: (reader: DynType<{} & {
 			readonly Seeker: {};
@@ -4122,8 +4606,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return reader.vtable.Seek.rewind(Dyn.place(reader));
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(reader).vtable.Seek.rewind(Dyn.place(deref(reader)));
 		},
 		streamPosition: (reader: DynType<{} & {
 			readonly Seeker: {};
@@ -4133,8 +4625,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return reader.vtable.Seek.streamPosition(Dyn.place(reader));
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(reader).vtable.Seek.streamPosition(Dyn.place(deref(reader)));
 		},
 		seekRelative: (reader: DynType<{} & {
 			readonly Seeker: {};
@@ -4144,8 +4644,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, offset) => {
-			return reader.vtable.Seek.seekRelative(Dyn.place(reader), offset);
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, offset) => {
+			return deref(reader).vtable.Seek.seekRelative(Dyn.place(deref(reader)), offset);
 		}
 	} satisfies SeekRecord<DynType<{} & {
 		readonly Seeker: {};
@@ -4209,8 +4717,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, buf) => {
-			return reader.vtable.IoRead.read(Dyn.place(reader), buf);
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, buf) => {
+			return deref(reader).vtable.IoRead.read(Dyn.place(deref(reader)), buf);
 		},
 		readExact: (reader: DynType<{} & {
 			readonly Seeker: {};
@@ -4220,8 +4736,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, buf) => {
-			return reader.vtable.IoRead.readExact(Dyn.place(reader), buf);
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, buf) => {
+			return deref(reader).vtable.IoRead.readExact(Dyn.place(deref(reader)), buf);
 		},
 		readToEnd: (reader: DynType<{} & {
 			readonly Seeker: {};
@@ -4231,8 +4755,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, buf) => {
-			return reader.vtable.IoRead.readToEnd(Dyn.place(reader), buf);
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, buf) => {
+			return deref(reader).vtable.IoRead.readToEnd(Dyn.place(deref(reader)), buf);
 		},
 		readToString: (reader: DynType<{} & {
 			readonly Seeker: {};
@@ -4242,8 +4774,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, buf) => {
-			return reader.vtable.IoRead.readToString(Dyn.place(reader), buf);
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, buf) => {
+			return deref(reader).vtable.IoRead.readToString(Dyn.place(deref(reader)), buf);
 		},
 		readVectored: (reader: DynType<{} & {
 			readonly Seeker: {};
@@ -4253,8 +4793,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, buffers) => {
-			return reader.vtable.IoRead.readVectored(Dyn.place(reader), buffers);
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, buffers) => {
+			return deref(reader).vtable.IoRead.readVectored(Dyn.place(deref(reader)), buffers);
 		},
 		isReadVectored: (reader: DynType<{} & {
 			readonly Seeker: {};
@@ -4264,8 +4812,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return reader.vtable.IoRead.isReadVectored(Dyn.place(reader));
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(reader).vtable.IoRead.isReadVectored(Dyn.place(deref(reader)));
 		},
 		readBuf: (reader: DynType<{} & {
 			readonly Seeker: {};
@@ -4275,8 +4831,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, buf, cursor) => {
-			return reader.vtable.IoRead.readBuf(Dyn.place(reader), buf, cursor);
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, buf, cursor) => {
+			return deref(reader).vtable.IoRead.readBuf(Dyn.place(deref(reader)), buf, cursor);
 		}
 	} satisfies IoReadRecord<DynType<{} & {
 		readonly Seeker: {};
@@ -4328,8 +4892,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, from) => {
-			return reader.vtable.Seek.seek(Dyn.place(reader), from);
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, from) => {
+			return deref(reader).vtable.Seek.seek(Dyn.place(deref(reader)), from);
 		},
 		rewind: (reader: DynType<{} & {
 			readonly Seeker: {};
@@ -4339,8 +4911,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return reader.vtable.Seek.rewind(Dyn.place(reader));
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(reader).vtable.Seek.rewind(Dyn.place(deref(reader)));
 		},
 		streamPosition: (reader: DynType<{} & {
 			readonly Seeker: {};
@@ -4350,8 +4930,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return reader.vtable.Seek.streamPosition(Dyn.place(reader));
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(reader).vtable.Seek.streamPosition(Dyn.place(deref(reader)));
 		},
 		seekRelative: (reader: DynType<{} & {
 			readonly Seeker: {};
@@ -4361,8 +4949,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, offset) => {
-			return reader.vtable.Seek.seekRelative(Dyn.place(reader), offset);
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, offset) => {
+			return deref(reader).vtable.Seek.seekRelative(Dyn.place(deref(reader)), offset);
 		}
 	} satisfies SeekRecord<DynType<{} & {
 		readonly Seeker: {};
@@ -4392,8 +4988,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, from) => {
-			return reader.vtable.Seek.seek(Dyn.place(reader), from);
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, from) => {
+			return deref(reader).vtable.Seek.seek(Dyn.place(deref(reader)), from);
 		},
 		rewind: (reader: DynType<{} & {
 			readonly Seeker: {};
@@ -4403,8 +5007,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return reader.vtable.Seek.rewind(Dyn.place(reader));
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(reader).vtable.Seek.rewind(Dyn.place(deref(reader)));
 		},
 		streamPosition: (reader: DynType<{} & {
 			readonly Seeker: {};
@@ -4414,8 +5026,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return reader.vtable.Seek.streamPosition(Dyn.place(reader));
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(reader).vtable.Seek.streamPosition(Dyn.place(deref(reader)));
 		},
 		seekRelative: (reader: DynType<{} & {
 			readonly Seeker: {};
@@ -4425,8 +5045,16 @@ export function readers(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, offset) => {
-			return reader.vtable.Seek.seekRelative(Dyn.place(reader), offset);
+		}> | Ref<DynType<{} & {
+			readonly Seeker: {};
+			readonly Seek: SeekRecord<unknown, bigint>;
+			readonly IoRead: IoReadRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, offset) => {
+			return deref(reader).vtable.Seek.seekRelative(Dyn.place(deref(reader)), offset);
 		}
 	} satisfies SeekRecord<DynType<{} & {
 		readonly Seeker: {};
@@ -4489,15 +5117,15 @@ export function readers(): undefined {
 	return;
 }
 export type MixerRecord<Self> = {
-	readonly Hasher: HasherRecord<Self>;
+	readonly Hasher: HasherRecord<Self | Ref<Self>, number | bigint>;
 };
 export type MixerObjectRecord<Self> = {
-	readonly Hasher: HasherRecord<Self>;
+	readonly Hasher: HasherRecord<Self | Ref<Self>, number | bigint>;
 };
-export function mixed<H>(hasher: HasherType, drop0?: (value: HasherType) => void): bigint {
-	Hasher.writeU8(hasher, 1);
-	Hasher.write(hasher, [2, 3] satisfies number[]);
-	return Hasher.finish(hasher);
+export function mixed<H>(hasher: H, dictionary1: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: H) => void): bigint {
+	Hasher.writeU8(Hasher.ofHybrid(hasher, dictionary1), 1);
+	Hasher.write(Hasher.ofHybrid(hasher, dictionary1), [2, 3] satisfies number[]);
+	return Hasher.finish(Hasher.ofHybrid(hasher, dictionary1));
 }
 export function reported<T>(value: T, dictionary1: {
 	readonly report: (value: T) => number;
@@ -4505,11 +5133,13 @@ export function reported<T>(value: T, dictionary1: {
 	return Dyn.layoutOfValue(layout0, value).size;
 }
 export function hashers(): undefined {
+	const hasherAddress = Ptr.storage(0n);
+	const plainAddress = Ptr.storage(0n);
 	let hasher: DefaultHasherType = DefaultHasher.new();
 	const vt = impl19;
 	let mixer: DynType<{} & {
 		readonly Mixer: {};
-		readonly Hasher: HasherRecord<unknown>;
+		readonly Hasher: HasherRecord<unknown, number | bigint>;
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
@@ -4532,33 +5162,44 @@ export function hashers(): undefined {
 			Hasher: Hasher.record
 		}
 	};
-	U32.Hash.hash(7, Hasher.dynamicHybrid(mixer));
-	let v!: Arguments;
-	const args: [bigint] = [mixed<DynType<{} & {
+	U32.Hash.hash(7, Hasher.dynamicHybrid(ref(() => {
+		return mixer;
+	}, (value: DynType<{} & {
 		readonly Mixer: {};
-		readonly Hasher: HasherRecord<unknown>;
+		readonly Hasher: HasherRecord<unknown, number | bigint>;
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}>>(Hasher.dynamicHybrid(mixer), (value: HasherType): void => {
-		return ((value: DynType<{} & {
-			readonly Mixer: {};
-			readonly Hasher: HasherRecord<unknown>;
-		} & {
-			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-			readonly [Dyn.COPY_KEY]?: string;
-			readonly [Dyn.PLACED]?: boolean;
-		}>): void => {
-			Dyn.drop(value);
-		})?.(Hasher.original<DynType<{} & {
-			readonly Mixer: {};
-			readonly Hasher: HasherRecord<unknown>;
-		} & {
-			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-			readonly [Dyn.COPY_KEY]?: string;
-			readonly [Dyn.PLACED]?: boolean;
-		}>>(value));
+	}>) => {
+		mixer = value;
+	})));
+	let v!: Arguments;
+	const args: [bigint] = [mixed<DynType<{} & {
+		readonly Mixer: {};
+		readonly Hasher: HasherRecord<unknown, number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>>(mixer, Dyn.objectHasher((value: DynType<{} & {
+		readonly Mixer: {};
+		readonly Hasher: HasherRecord<unknown, number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable.Hasher;
+	}), (value: DynType<{} & {
+		readonly Mixer: {};
+		readonly Hasher: HasherRecord<unknown, number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): void => {
+		Dyn.drop(value);
 	})] satisfies [bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
@@ -4575,8 +5216,8 @@ export function hashers(): undefined {
 	print(v);
 	let plain: DefaultHasherType = DefaultHasher.new();
 	const vt2 = Hasher.record;
-	const object_: DynType<HasherRecord<unknown> & {
-		readonly Hasher: HasherRecord<unknown>;
+	const object_: DynType<HasherRecord<unknown, number | bigint> & {
+		readonly Hasher: HasherRecord<unknown, number | bigint>;
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
@@ -4599,28 +5240,28 @@ export function hashers(): undefined {
 		}
 	};
 	let v2!: Arguments;
-	const args3: [bigint] = [mixed<DynType<HasherRecord<unknown> & {
-		readonly Hasher: HasherRecord<unknown>;
+	const args3: [bigint] = [mixed<DynType<HasherRecord<unknown, number | bigint> & {
+		readonly Hasher: HasherRecord<unknown, number | bigint>;
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}>>(Hasher.dynamicHybrid(object_), (value: HasherType): void => {
-		return ((value: DynType<HasherRecord<unknown> & {
-			readonly Hasher: HasherRecord<unknown>;
-		} & {
-			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-			readonly [Dyn.COPY_KEY]?: string;
-			readonly [Dyn.PLACED]?: boolean;
-		}>): void => {
-			Dyn.drop(value);
-		})?.(Hasher.original<DynType<HasherRecord<unknown> & {
-			readonly Hasher: HasherRecord<unknown>;
-		} & {
-			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-			readonly [Dyn.COPY_KEY]?: string;
-			readonly [Dyn.PLACED]?: boolean;
-		}>>(value));
+	}>>(object_, Dyn.objectHasher((value: DynType<HasherRecord<unknown, number | bigint> & {
+		readonly Hasher: HasherRecord<unknown, number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable;
+	}), (value: DynType<HasherRecord<unknown, number | bigint> & {
+		readonly Hasher: HasherRecord<unknown, number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>): void => {
+		Dyn.drop(value);
 	})] satisfies [bigint];
 	const args4: Argument[] = [Fmt.arg(args3[0], U64.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
@@ -4770,9 +5411,9 @@ export const impl10 = { Borrow: ({ borrow: (value: number) => {
 export const impl11 = { AsMut: ({ asMut: (value: number[]) => {
 	return deref(value);
 } } satisfies {
-	"asMut"(value: number[]): number[] | SliceMut<number>;
+	"asMut"(value: number[]): (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>;
 }) as {
-	"asMut"(value: number[]): number[] | SliceMut<number>;
+	"asMut"(value: number[]): (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>;
 } };
 export const impl12 = { BorrowMut: ({ borrowMut: (value: Ref<number>) => {
 	return value;

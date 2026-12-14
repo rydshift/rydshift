@@ -1730,27 +1730,27 @@ extension crate {
         public protocol Zone {
             associatedtype Value
 
-            associatedtype _Associated2264_Offset
+            associatedtype _Associated2428_Offset
 
-            associatedtype _Associated2264_OffsetBound0: RydshiftMirror.CopyWitness where _Associated2264_OffsetBound0.Value == Self._Associated2264_Offset
+            associatedtype _Associated2428_OffsetBound0: RydshiftMirror.CopyWitness where _Associated2428_OffsetBound0.Value == Self._Associated2428_Offset
 
-            associatedtype _Associated2264_OffsetBound1: RydshiftMirror.CloneWitness where _Associated2264_OffsetBound1.Value == Self._Associated2264_Offset
+            associatedtype _Associated2428_OffsetBound1: RydshiftMirror.CloneWitness where _Associated2428_OffsetBound1.Value == Self._Associated2428_Offset
 
-            associatedtype _Associated2264_OffsetBound2: RydshiftMirror.DebugWitness where _Associated2264_OffsetBound2.Value == Self._Associated2264_Offset
+            associatedtype _Associated2428_OffsetBound2: RydshiftMirror.DebugWitness where _Associated2428_OffsetBound2.Value == Self._Associated2428_Offset
 
-            static func offset(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated2264_Offset
+            static func offset(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated2428_Offset
         }
 
-        public protocol Object_Zone<_Associated2264_Offset>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated2264_Offset
+        public protocol Object_Zone<_Associated2428_Offset>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated2428_Offset
 
-            associatedtype _Associated2264_OffsetBound0: RydshiftMirror.CopyWitness where _Associated2264_OffsetBound0.Value == _Associated2264_Offset
+            associatedtype _Associated2428_OffsetBound0: RydshiftMirror.CopyWitness where _Associated2428_OffsetBound0.Value == _Associated2428_Offset
 
-            associatedtype _Associated2264_OffsetBound1: RydshiftMirror.CloneWitness where _Associated2264_OffsetBound1.Value == _Associated2264_Offset
+            associatedtype _Associated2428_OffsetBound1: RydshiftMirror.CloneWitness where _Associated2428_OffsetBound1.Value == _Associated2428_Offset
 
-            associatedtype _Associated2264_OffsetBound2: RydshiftMirror.DebugWitness where _Associated2264_OffsetBound2.Value == _Associated2264_Offset
+            associatedtype _Associated2428_OffsetBound2: RydshiftMirror.DebugWitness where _Associated2428_OffsetBound2.Value == _Associated2428_Offset
 
-            func Zone_offset() throws(RydshiftMirror.Panic) -> _Associated2264_Offset
+            func testground_copies_Zone_offset() throws(RydshiftMirror.Panic) -> _Associated2428_Offset
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -1771,15 +1771,15 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated2264_Offset = ObjectImplWitness._Associated2264_Offset
+                public typealias _Associated2428_Offset = ObjectImplWitness._Associated2428_Offset
 
-                public typealias _Associated2264_OffsetBound0 = ObjectImplWitness._Associated2264_OffsetBound0
+                public typealias _Associated2428_OffsetBound0 = ObjectImplWitness._Associated2428_OffsetBound0
 
-                public typealias _Associated2264_OffsetBound1 = ObjectImplWitness._Associated2264_OffsetBound1
+                public typealias _Associated2428_OffsetBound1 = ObjectImplWitness._Associated2428_OffsetBound1
 
-                public typealias _Associated2264_OffsetBound2 = ObjectImplWitness._Associated2264_OffsetBound2
+                public typealias _Associated2428_OffsetBound2 = ObjectImplWitness._Associated2428_OffsetBound2
 
-                public func Zone_offset() throws(RydshiftMirror.Panic) -> _Associated2264_Offset {
+                public func testground_copies_Zone_offset() throws(RydshiftMirror.Panic) -> _Associated2428_Offset {
                     return try ObjectImplWitness.offset(self.value.value)
                 }
 
@@ -1789,6 +1789,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -1803,17 +1815,18 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public typealias _Associated2264_Offset = ObjectImplWitness._Associated2264_Offset
+                public typealias _Associated2428_Offset = ObjectImplWitness._Associated2428_Offset
 
-                public typealias _Associated2264_OffsetBound0 = ObjectImplWitness._Associated2264_OffsetBound0
+                public typealias _Associated2428_OffsetBound0 = ObjectImplWitness._Associated2428_OffsetBound0
 
-                public typealias _Associated2264_OffsetBound1 = ObjectImplWitness._Associated2264_OffsetBound1
+                public typealias _Associated2428_OffsetBound1 = ObjectImplWitness._Associated2428_OffsetBound1
 
-                public typealias _Associated2264_OffsetBound2 = ObjectImplWitness._Associated2264_OffsetBound2
+                public typealias _Associated2428_OffsetBound2 = ObjectImplWitness._Associated2428_OffsetBound2
 
-                public func Zone_offset() throws(RydshiftMirror.Panic) -> _Associated2264_Offset {
+                public func testground_copies_Zone_offset() throws(RydshiftMirror.Panic) -> _Associated2428_Offset {
                     return try ObjectImplWitness.offset(self.value.value)
                 }
 
@@ -1823,6 +1836,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -1837,17 +1864,18 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public typealias _Associated2264_Offset = ObjectImplWitness._Associated2264_Offset
+                public typealias _Associated2428_Offset = ObjectImplWitness._Associated2428_Offset
 
-                public typealias _Associated2264_OffsetBound0 = ObjectImplWitness._Associated2264_OffsetBound0
+                public typealias _Associated2428_OffsetBound0 = ObjectImplWitness._Associated2428_OffsetBound0
 
-                public typealias _Associated2264_OffsetBound1 = ObjectImplWitness._Associated2264_OffsetBound1
+                public typealias _Associated2428_OffsetBound1 = ObjectImplWitness._Associated2428_OffsetBound1
 
-                public typealias _Associated2264_OffsetBound2 = ObjectImplWitness._Associated2264_OffsetBound2
+                public typealias _Associated2428_OffsetBound2 = ObjectImplWitness._Associated2428_OffsetBound2
 
-                public func Zone_offset() throws(RydshiftMirror.Panic) -> _Associated2264_Offset {
+                public func testground_copies_Zone_offset() throws(RydshiftMirror.Panic) -> _Associated2428_Offset {
                     return try ObjectImplWitness.offset(self.value)
                 }
 
@@ -1858,21 +1886,35 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0, ObjectAssociatedBound0_0: RydshiftMirror.CopyWitness, ObjectAssociatedBound0_1: RydshiftMirror.CloneWitness, ObjectAssociatedBound0_2: RydshiftMirror.DebugWitness>: crate.copies.Zone where ObjectAssociatedBound0_0.Value == ObjectAssociated0, ObjectAssociatedBound0_1.Value == ObjectAssociated0, ObjectAssociatedBound0_2.Value == ObjectAssociated0 {
                 public typealias Value = any crate.copies.Object_Zone<ObjectAssociated0>
 
-                public typealias _Associated2264_Offset = ObjectAssociated0
+                public typealias _Associated2428_Offset = ObjectAssociated0
 
-                public typealias _Associated2264_OffsetBound0 = ObjectAssociatedBound0_0
+                public typealias _Associated2428_OffsetBound0 = ObjectAssociatedBound0_0
 
-                public typealias _Associated2264_OffsetBound1 = ObjectAssociatedBound0_1
+                public typealias _Associated2428_OffsetBound1 = ObjectAssociatedBound0_1
 
-                public typealias _Associated2264_OffsetBound2 = ObjectAssociatedBound0_2
+                public typealias _Associated2428_OffsetBound2 = ObjectAssociatedBound0_2
 
                 public static func offset(_ param0: any crate.copies.Object_Zone<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> ObjectAssociated0 {
-                    return try param0.Zone_offset()
+                    return try param0.testground_copies_Zone_offset()
                 }
             }
         }
@@ -2017,13 +2059,13 @@ extension crate {
         public enum impl37: crate.copies.Zone {
             public typealias Value = crate.copies.Universal
 
-            public typealias _Associated2264_Offset = crate.copies.Universal
+            public typealias _Associated2428_Offset = crate.copies.Universal
 
-            public typealias _Associated2264_OffsetBound0 = crate.copies.impl27
+            public typealias _Associated2428_OffsetBound0 = crate.copies.impl27
 
-            public typealias _Associated2264_OffsetBound1 = crate.copies.impl26
+            public typealias _Associated2428_OffsetBound1 = crate.copies.impl26
 
-            public typealias _Associated2264_OffsetBound2 = crate.copies.impl28
+            public typealias _Associated2428_OffsetBound2 = crate.copies.impl28
 
             public static func offset(_ this: crate.copies.Universal) throws(RydshiftMirror.Panic) -> crate.copies.Universal {
                 return crate.copies.Universal()
@@ -2033,13 +2075,13 @@ extension crate {
         public enum impl38: crate.copies.Zone {
             public typealias Value = crate.copies.Fixed
 
-            public typealias _Associated2264_Offset = crate.copies.Minutes
+            public typealias _Associated2428_Offset = crate.copies.Minutes
 
-            public typealias _Associated2264_OffsetBound0 = crate.copies.impl31
+            public typealias _Associated2428_OffsetBound0 = crate.copies.impl31
 
-            public typealias _Associated2264_OffsetBound1 = crate.copies.impl30
+            public typealias _Associated2428_OffsetBound1 = crate.copies.impl30
 
-            public typealias _Associated2264_OffsetBound2 = crate.copies.impl32
+            public typealias _Associated2428_OffsetBound2 = crate.copies.impl32
 
             public static func offset(_ this: crate.copies.Fixed) throws(RydshiftMirror.Panic) -> crate.copies.Minutes {
                 return crate.copies.Minutes([this._0, try RydshiftMirror.Integer<Swift.Int16>.mul(this._0, (60 as Swift.Int16), at: RydshiftMirror.Location(file: "tooling/testground/src/copies.rs", line: (357 as Swift.UInt32), column: (26 as Swift.UInt32)))])
@@ -2061,60 +2103,60 @@ extension crate {
             }
         }
 
-        public enum impl39<Z, Witness1: RydshiftMirror.DebugWitness, Witness2: crate.copies.Zone, Witness3: RydshiftMirror.DebugWitness, DropZ: RydshiftMirror.DropGlue>: RydshiftMirror.DebugWitness where Witness1.Value == Z, Witness2.Value == Z, Witness3.Value == Witness2._Associated2264_Offset, DropZ.Value == Z {
-            public typealias Value = crate.copies.Moment<Z, Witness2._Associated2264_Offset>
+        public enum impl39<Z, Witness1: RydshiftMirror.DebugWitness, Witness2: crate.copies.Zone, Witness3: RydshiftMirror.DebugWitness, DropZ: RydshiftMirror.DropGlue>: RydshiftMirror.DebugWitness where Witness1.Value == Z, Witness2.Value == Z, Witness3.Value == Witness2._Associated2428_Offset, DropZ.Value == Z {
+            public typealias Value = crate.copies.Moment<Z, Witness2._Associated2428_Offset>
 
-            public static func fmt(_ this: crate.copies.Moment<Z, Witness2._Associated2264_Offset>, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+            public static func fmt(_ this: crate.copies.Moment<Z, Witness2._Associated2428_Offset>, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
                 let value_1: RydshiftMirror.Formatter = f
                 let value_2: RydshiftMirror.Str = RydshiftMirror.Str("Moment")
                 let value_3: RydshiftMirror.Str = RydshiftMirror.Str("seconds")
                 let value = this
-                let value_5: Swift.Int64 = crate.copies.Moment<Z, Witness2._Associated2264_Offset>(seconds: value.seconds, offset: Witness2._Associated2264_OffsetBound0.copy(value.offset)).seconds
+                let value_5: Swift.Int64 = crate.copies.Moment<Z, Witness2._Associated2428_Offset>(seconds: value.seconds, offset: Witness2._Associated2428_OffsetBound0.copy(value.offset)).seconds
                 let value_6: RydshiftMirror.Str = RydshiftMirror.Str("offset")
                 let value_4 = this
                 let value_7: Swift.Int64 = value_5
-                let value_8: Witness2._Associated2264_Offset = Witness2._Associated2264_OffsetBound0.copy(crate.copies.Moment<Z, Witness2._Associated2264_Offset>(seconds: value_4.seconds, offset: Witness2._Associated2264_OffsetBound0.copy(value_4.offset)).offset)
+                let value_8: Witness2._Associated2428_Offset = Witness2._Associated2428_OffsetBound0.copy(crate.copies.Moment<Z, Witness2._Associated2428_Offset>(seconds: value_4.seconds, offset: Witness2._Associated2428_OffsetBound0.copy(value_4.offset)).offset)
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int64>.Debug.fmt(value_7, formatter)
                 }
                 let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                    return try Witness2._Associated2264_OffsetBound2.fmt(value_8, formatter_1)
+                    return try Witness2._Associated2428_OffsetBound2.fmt(value_8, formatter_1)
                 }
                 return try RydshiftMirror.Formatter.debugStruct(value_1, value_2, [(value_3, RydshiftMirror.DynDebug(called_closure_0)), (value_6, RydshiftMirror.DynDebug(called_closure_1))])
             }
         }
 
         public enum impl40<Z, Witness1: crate.copies.Zone, DropZ: RydshiftMirror.DropGlue>: RydshiftMirror.CloneWitness where Witness1.Value == Z, DropZ.Value == Z {
-            public typealias Value = crate.copies.Moment<Z, Witness1._Associated2264_Offset>
+            public typealias Value = crate.copies.Moment<Z, Witness1._Associated2428_Offset>
 
-            public static func clone(_ this: crate.copies.Moment<Z, Witness1._Associated2264_Offset>, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.copies.Moment<Z, Witness1._Associated2264_Offset> {
+            public static func clone(_ this: crate.copies.Moment<Z, Witness1._Associated2428_Offset>, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.copies.Moment<Z, Witness1._Associated2428_Offset> {
                 return try Self.clone(this)
             }
 
-            public static func _shim_clone(_ this: crate.copies.Moment<Z, Witness1._Associated2264_Offset>) throws(RydshiftMirror.Panic) -> crate.copies.Moment<Z, Witness1._Associated2264_Offset> {
+            public static func _shim_clone(_ this: crate.copies.Moment<Z, Witness1._Associated2428_Offset>) throws(RydshiftMirror.Panic) -> crate.copies.Moment<Z, Witness1._Associated2428_Offset> {
                 return try Self.clone(this)
             }
 
-            public static func clone(_ this: crate.copies.Moment<Z, Witness1._Associated2264_Offset>, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.copies.Moment<Z, Witness1._Associated2264_Offset> {
+            public static func clone(_ this: crate.copies.Moment<Z, Witness1._Associated2428_Offset>, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.copies.Moment<Z, Witness1._Associated2428_Offset> {
                 return try Self.clone(this)
             }
 
-            public static func clone(_ this: crate.copies.Moment<Z, Witness1._Associated2264_Offset>) throws(RydshiftMirror.Panic) -> crate.copies.Moment<Z, Witness1._Associated2264_Offset> {
+            public static func clone(_ this: crate.copies.Moment<Z, Witness1._Associated2428_Offset>) throws(RydshiftMirror.Panic) -> crate.copies.Moment<Z, Witness1._Associated2428_Offset> {
                 let value = this
-                return crate.copies.Moment<Z, Witness1._Associated2264_Offset>(seconds: value.seconds, offset: Witness1._Associated2264_OffsetBound0.copy(value.offset))
+                return crate.copies.Moment<Z, Witness1._Associated2428_Offset>(seconds: value.seconds, offset: Witness1._Associated2428_OffsetBound0.copy(value.offset))
             }
         }
 
-        public enum impl41<Z, Witness1: crate.copies.Zone, Witness2: RydshiftMirror.CopyWitness, Witness3: RydshiftMirror.CloneWitness, DropZ: RydshiftMirror.DropGlue>: RydshiftMirror.CopyWitness where Witness1.Value == Z, Witness2.Value == Witness1._Associated2264_Offset, Witness3.Value == Witness1._Associated2264_Offset, DropZ.Value == Z {
-            public typealias Value = crate.copies.Moment<Z, Witness1._Associated2264_Offset>
+        public enum impl41<Z, Witness1: crate.copies.Zone, Witness2: RydshiftMirror.CopyWitness, Witness3: RydshiftMirror.CloneWitness, DropZ: RydshiftMirror.DropGlue>: RydshiftMirror.CopyWitness where Witness1.Value == Z, Witness2.Value == Witness1._Associated2428_Offset, Witness3.Value == Witness1._Associated2428_Offset, DropZ.Value == Z {
+            public typealias Value = crate.copies.Moment<Z, Witness1._Associated2428_Offset>
 
-            public static func copy(_ value: crate.copies.Moment<Z, Witness1._Associated2264_Offset>) -> crate.copies.Moment<Z, Witness1._Associated2264_Offset> {
-                return crate.copies.Moment<Z, Witness1._Associated2264_Offset>(seconds: value.seconds, offset: Witness1._Associated2264_OffsetBound0.copy(value.offset))
+            public static func copy(_ value: crate.copies.Moment<Z, Witness1._Associated2428_Offset>) -> crate.copies.Moment<Z, Witness1._Associated2428_Offset> {
+                return crate.copies.Moment<Z, Witness1._Associated2428_Offset>(seconds: value.seconds, offset: Witness1._Associated2428_OffsetBound0.copy(value.offset))
             }
         }
 
-        public static func moment<Z, Witness1: crate.copies.Zone, DropZ: RydshiftMirror.DropGlue>(_ zone: Z, _ seconds: Swift.Int64, _ witness1: Witness1.Type, _ dropZ: DropZ.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.copies.Moment<Z, Witness1._Associated2264_Offset>> where Witness1.Value == Z, DropZ.Value == Z {
-            return Swift.Optional<crate.copies.Moment<Z, Witness1._Associated2264_Offset>>.`some`(crate.copies.Moment<Z, Witness1._Associated2264_Offset>(seconds: seconds, offset: try Witness1.offset(zone)))
+        public static func moment<Z, Witness1: crate.copies.Zone, DropZ: RydshiftMirror.DropGlue>(_ zone: Z, _ seconds: Swift.Int64, _ witness1: Witness1.Type, _ dropZ: DropZ.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.copies.Moment<Z, Witness1._Associated2428_Offset>> where Witness1.Value == Z, DropZ.Value == Z {
+            return Swift.Optional<crate.copies.Moment<Z, Witness1._Associated2428_Offset>>.`some`(crate.copies.Moment<Z, Witness1._Associated2428_Offset>(seconds: seconds, offset: try Witness1.offset(zone)))
         }
 
         public static func moments() throws(RydshiftMirror.Panic) -> () {
@@ -2210,7 +2252,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 11217465317959133412, high: 1589225068840209553)
+                return RydshiftMirror.TypeId(low: 3261999572185967283, high: 4843279013062960709)
             }
         }
     }

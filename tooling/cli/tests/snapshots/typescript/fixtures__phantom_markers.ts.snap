@@ -4,14 +4,14 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Fmt, Formatter, print, some, Option } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, FormatterType, FmtErrorType, LocationType } from "@rydshift/mirror";
-type Marker = {};
+export type Marker = {};
 export function fmt(self: Marker, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(f, "Marker");
 }
 export function clone(self: Marker): Marker {
 	return self;
 }
-type Tagged = {
+export type Tagged = {
 	id: number;
 	marker: undefined;
 };

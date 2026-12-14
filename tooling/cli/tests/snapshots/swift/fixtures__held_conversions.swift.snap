@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -103,7 +103,7 @@ extension crate {
                             let value_7: Swift.Int32 = cell.get()
                             temporary = .`some`(try refcell.borrow(at: RydshiftMirror.Location(file: "tooling/fixtures/src/held_conversions.rs", line: (36 as Swift.UInt32), column: (17 as Swift.UInt32))))
                             let value_8: RydshiftMirror.Ref<RydshiftMirror.Vec<Swift.Int32>> = temporary!
-                            let operand: Swift.Optional<RydshiftMirror.RustResult<RydshiftMirror.MutexGuard<Swift.Int32>, RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>>> = .`some`(try lock.lock())
+                            let operand: RydshiftMirror.RustResult<RydshiftMirror.MutexGuard<Swift.Int32>, RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>> = try lock.lock()
                             let called_closure_3: (RydshiftMirror.MutexGuard<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (`guard`: RydshiftMirror.MutexGuard<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                                 var live_guard: Swift.Bool = true
                                 let result: Swift.Int32 = `guard`.value
@@ -113,9 +113,9 @@ extension crate {
                                 }
                                 return result
                             }
-                            temporary_1 = .`some`(try operand!.map(called_closure_3))
+                            temporary_1 = .`some`(try operand.map(called_closure_3))
                             let value_9: RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>> = temporary_1!
-                            let operand_1: Swift.Optional<RydshiftMirror.RustResult<RydshiftMirror.RwLockReadGuard<Swift.Int32>, RydshiftMirror.PoisonError<RydshiftMirror.RwLockReadGuard<Swift.Int32>>>> = .`some`(try read_write.read())
+                            let operand_1: RydshiftMirror.RustResult<RydshiftMirror.RwLockReadGuard<Swift.Int32>, RydshiftMirror.PoisonError<RydshiftMirror.RwLockReadGuard<Swift.Int32>>> = try read_write.read()
                             let called_closure_4: (RydshiftMirror.RwLockReadGuard<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (guard_1: RydshiftMirror.RwLockReadGuard<Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                                 var live_guard_1: Swift.Bool = true
                                 let result_1: Swift.Int32 = guard_1.value
@@ -125,7 +125,7 @@ extension crate {
                                 }
                                 return result_1
                             }
-                            temporary_2 = .`some`(try operand_1!.map(called_closure_4))
+                            temporary_2 = .`some`(try operand_1.map(called_closure_4))
                             let args_2: (Swift.Int32, RydshiftMirror.Ref<RydshiftMirror.Vec<Swift.Int32>>, RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>>, RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.PoisonError<RydshiftMirror.RwLockReadGuard<Swift.Int32>>>, Swift.UInt64) = (value_7, value_8, value_9, temporary_2!, try counter.load(RydshiftMirror.AtomicOrdering.Relaxed))
                             let value_10: Swift.Int32 = args_2.0
                             let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, RustString, Fmt, print, Vec, Mem, unwinding, RangeFrom, ref, RefRecord, deref, RangeFull, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, RustString, Fmt, print, Vec, Mem, unwinding, RangeFrom, ref, RefRecord, deref, derefPlace, RangeFull, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, FormatterType, SliceMut, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/mutable_views.rs", 21, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/mutable_views.rs", 26, 5);
@@ -11,7 +11,7 @@ const panicSite3 = Location.at("tooling/fixtures/src/mutable_views.rs", 66, 21);
 const panicSite4 = Location.at("tooling/fixtures/src/mutable_views.rs", 67, 23);
 const panicSite5 = Location.at("tooling/fixtures/src/mutable_views.rs", 68, 22);
 const panicSite6 = Location.at("tooling/fixtures/src/mutable_views.rs", 69, 27);
-function derefed<
+export function derefed<
 	T,
 	U
 >(value: T, dictionary2: {
@@ -59,7 +59,7 @@ function derefed<
 		}
 	}
 }
-function viewed<T>(value: T, dictionary1: {
+export function viewed<T>(value: T, dictionary1: {
 	"asRef"(value: T): number[] | SliceMut<number>;
 }, drop0?: (value: T) => void): undefined {
 	{
@@ -98,7 +98,7 @@ function viewed<T>(value: T, dictionary1: {
 		}
 	}
 }
-function borrowed<T>(value: T, dictionary1: {
+export function borrowed<T>(value: T, dictionary1: {
 	"borrow"(value: T): number[] | SliceMut<number>;
 }, drop0?: (value: T) => void): undefined {
 	{
@@ -137,23 +137,23 @@ function borrowed<T>(value: T, dictionary1: {
 		}
 	}
 }
-function mutated<T>(value: T, dictionary1: {
-	"asMut"(value: T | Ref<T>): number[] | SliceMut<number>;
+export function mutated<T>(value: T, dictionary1: {
+	"asMut"(value: T | Ref<T>): (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>;
 }, drop0?: (value: T) => void): undefined {
 	{
 		let unwound = false;
 		try {
-			Vec.indexMut(dictionary1.asMut(ref(() => {
+			Vec.setIndex(derefPlace<number[] | SliceMut<number>>((dictionary1.asMut(ref(() => {
 				return value;
 			}, (value2: T) => {
 				value = value2;
-			})), IntegerCrossing.narrowHybrid(0), panicSite0).v = 9;
+			})) as unknown) as number[] | SliceMut<number>), IntegerCrossing.narrowHybrid(0), 9, panicSite0);
 			let v!: Arguments;
-			const args: [number[] | SliceMut<number>] = [dictionary1.asMut(ref(() => {
+			const args: [number[] | SliceMut<number>] = [derefPlace<number[] | SliceMut<number>>((dictionary1.asMut(ref(() => {
 				return value;
 			}, (value3: T) => {
 				value = value3;
-			}))] satisfies [number[] | SliceMut<number>];
+			})) as unknown) as number[] | SliceMut<number>)] satisfies [number[] | SliceMut<number>];
 			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 			v = Fmt.compose(["", "\n"], args2, [{
 				arg: 0,
@@ -185,25 +185,25 @@ function mutated<T>(value: T, dictionary1: {
 		}
 	}
 }
-function borrowedMut<T>(value: T, dictionary1: {
-	"borrowMut"(value: T | Ref<T>): number[] | SliceMut<number>;
+export function borrowedMut<T>(value: T, dictionary1: {
+	"borrowMut"(value: T | Ref<T>): (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>;
 }, dictionary2: {
 	"borrow"(value: T): number[] | SliceMut<number>;
 }, drop0?: (value: T) => void): undefined {
 	{
 		let unwound = false;
 		try {
-			Vec.indexMut(dictionary1.borrowMut(ref(() => {
+			Vec.setIndex(derefPlace<number[] | SliceMut<number>>((dictionary1.borrowMut(ref(() => {
 				return value;
 			}, (value2: T) => {
 				value = value2;
-			})), IntegerCrossing.narrowHybrid(0), panicSite1).v = 7;
+			})) as unknown) as number[] | SliceMut<number>), IntegerCrossing.narrowHybrid(0), 7, panicSite1);
 			let v!: Arguments;
-			const args: [number[] | SliceMut<number>] = [dictionary1.borrowMut(ref(() => {
+			const args: [number[] | SliceMut<number>] = [derefPlace<number[] | SliceMut<number>>((dictionary1.borrowMut(ref(() => {
 				return value;
 			}, (value3: T) => {
 				value = value3;
-			}))] satisfies [number[] | SliceMut<number>];
+			})) as unknown) as number[] | SliceMut<number>)] satisfies [number[] | SliceMut<number>];
 			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 			v = Fmt.compose(["", "\n"], args2, [{
 				arg: 0,
@@ -235,7 +235,7 @@ function borrowedMut<T>(value: T, dictionary1: {
 		}
 	}
 }
-function reset<
+export function reset<
 	T,
 	U
 >(value: T, dictionary2: {
@@ -322,7 +322,7 @@ function reset<
 		}
 	}
 }
-function resetBorrowed<
+export function resetBorrowed<
 	T,
 	U
 >(value: T, dictionary2: {
@@ -411,7 +411,7 @@ function resetBorrowed<
 		}
 	}
 }
-function same<T>(value: T | Ref<T>, dictionary1: {
+export function same<T>(value: T | Ref<T>, dictionary1: {
 	"asMut"(value: T | Ref<T>): T | Ref<T>;
 }, dictionary2: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
@@ -435,7 +435,7 @@ function same<T>(value: T | Ref<T>, dictionary1: {
 	print(v);
 	return;
 }
-function viewedMut<
+export function viewedMut<
 	T,
 	U
 >(value: T, dictionary2: {
@@ -485,7 +485,7 @@ function viewedMut<
 		}
 	}
 }
-function forwarded<
+export function forwarded<
 	T,
 	U
 >(value: T | Ref<T>, dictionary2: {

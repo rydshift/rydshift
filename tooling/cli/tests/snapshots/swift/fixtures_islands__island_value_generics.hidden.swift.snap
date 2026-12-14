@@ -1,0 +1,81 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.island_value_generics {
+    public enum hidden {
+        public struct Setting {
+            public var level: Swift.UInt8
+
+            public init(level: Swift.UInt8) {
+                self.level = level
+            }
+
+            public static func _islandCodec() -> RydshiftMirror.IslandCodec<crate.island_value_generics.hidden.Setting> {
+                func encode(_ value: crate.island_value_generics.hidden.Setting, _ writer: inout RydshiftMirror.IslandWriter) throws(RydshiftMirror.Panic) -> () {
+                    try RydshiftMirror.IslandCodecs.u8.encode(value.level, &writer)
+                }
+                func decode(_ reader: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> crate.island_value_generics.hidden.Setting {
+                    let field0 = try RydshiftMirror.IslandCodecs.u8.decode(&reader)
+                    return crate.island_value_generics.hidden.Setting(level: field0)
+                }
+                return RydshiftMirror.IslandCodec(encode: encode, decode: decode)
+            }
+        }
+
+        public enum impl0: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.island_value_generics.hidden.Setting
+
+            public static func fmt(_ this: crate.island_value_generics.hidden.Setting, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Swift.UInt8 = this.level
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Debug.fmt(value, formatter)
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Setting"), [(RydshiftMirror.Str("level"), RydshiftMirror.DynDebug(called_closure_0))])
+            }
+        }
+
+        public enum impl2: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.island_value_generics.hidden.Setting
+
+            public static func clone(_ this: crate.island_value_generics.hidden.Setting, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.island_value_generics.hidden.Setting {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.island_value_generics.hidden.Setting) throws(RydshiftMirror.Panic) -> crate.island_value_generics.hidden.Setting {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.island_value_generics.hidden.Setting, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.island_value_generics.hidden.Setting {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.island_value_generics.hidden.Setting) throws(RydshiftMirror.Panic) -> crate.island_value_generics.hidden.Setting {
+                return this
+            }
+        }
+
+        public enum impl3: RydshiftMirror.CopyWitness {
+            public typealias Value = crate.island_value_generics.hidden.Setting
+
+            public static func copy(_ value: crate.island_value_generics.hidden.Setting) -> crate.island_value_generics.hidden.Setting {
+                return crate.island_value_generics.hidden.Setting(level: value.level)
+            }
+        }
+
+        public enum impl5: RydshiftMirror.PartialEqWitness {
+            public typealias Value = crate.island_value_generics.hidden.Setting
+
+            public typealias Other = crate.island_value_generics.hidden.Setting
+
+            public static func eq(_ this: crate.island_value_generics.hidden.Setting, _ other: crate.island_value_generics.hidden.Setting, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try Self.eq(this, other)
+            }
+
+            public static func eq(_ this: crate.island_value_generics.hidden.Setting, _ other: crate.island_value_generics.hidden.Setting) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return this.level == other.level
+            }
+        }
+    }
+}

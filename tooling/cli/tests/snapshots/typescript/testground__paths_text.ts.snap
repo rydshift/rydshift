@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { Isize, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, panicLiteral, Option, Result, ref, RefRecord, deref, Ordering, Discriminant, Iter, Location, Cow, Hasher, DefaultHasher, OsStr, Path, PathComponent, PathComponents, StripPrefixError } from "@rydshift/mirror";
+import { Isize, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, panicLiteral, Option, Result, fieldRef, RefRecord, deref, Ordering, Discriminant, Iter, Location, Cow, Hasher, DefaultHasher, OsStr, Path, PathComponent, PathComponents, StripPrefixError } from "@rydshift/mirror";
 import type { PathComponentType, PathComponentsType, StripPrefixErrorType, OptionType, ResultType, Arguments, Argument, Ref, OrderingType, RustStringType, HasherType, DefaultHasherType, CowType, ArrayIter, LocationType } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
 const panicSite0 = Location.at("tooling/testground/src/paths_text.rs", 116, 14);
@@ -692,13 +692,9 @@ export function components(): undefined {
 	if (true && patternValue !== null && (first = { ...patternValue }, true)) {
 		let renamed: PathComponentType = { ...first };
 		let name2!: Ref<number[]>;
-		if (true && renamed.tag === "Normal" && (name2 = ref(() => {
-			return renamed[0];
-		}, (value: number[]) => {
-			return renamed[0] = value;
-		}), true)) {
-			const value2: number[] = OsStr.ofText("z");
-			name2.v = value2;
+		if (true && renamed.tag === "Normal" && (name2 = fieldRef(renamed, 0), true)) {
+			const value: number[] = OsStr.ofText("z");
+			name2.v = value;
 		}
 		let v15!: Arguments;
 		const args25: [PathComponentType, PathComponentType] = [first, renamed] satisfies [PathComponentType, PathComponentType];

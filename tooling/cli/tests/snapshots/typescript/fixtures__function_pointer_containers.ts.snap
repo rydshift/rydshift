@@ -17,13 +17,13 @@ const panicSite8 = Location.at("tooling/fixtures/src/function_pointer_containers
 const panicSite9 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 46, 43);
 const panicSite10 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 47, 13);
 const panicSite11 = Location.at("tooling/fixtures/src/function_pointer_containers.rs", 51, 55);
-function doubled(value: number): number {
+export function doubled(value: number): number {
 	return I32.mul(value, 2, panicSite0);
 }
-function tripled(value: number): number {
+export function tripled(value: number): number {
 	return I32.add(I32.mul(value, 3, panicSite1), 1, panicSite1);
 }
-function equal<T>(left: T, right: T, dictionary1: {
+export function equal<T>(left: T, right: T, dictionary1: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
@@ -69,7 +69,7 @@ function equal<T>(left: T, right: T, dictionary1: {
 		}
 	}
 }
-function first<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function first<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -78,7 +78,7 @@ function first<T>(values: T[] | SliceMut<T>, dictionary1: {
 }): OptionType<T> {
 	return Option.copied(Vec.first(values));
 }
-function returned<F extends {
+export function returned<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, drop0?: (value: F) => void): F {
 	let live = true;
@@ -108,12 +108,12 @@ function returned<F extends {
 		}
 	}
 }
-function applied<F extends {
+export function applied<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
 	return function_(value, panicSite3, Location.stdAt(stdSite0));
 }
-function inVector(): undefined {
+export function inVector(): undefined {
 	const function_: {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = doubled;
@@ -277,7 +277,7 @@ function inVector(): undefined {
 	print(v2);
 	return;
 }
-function inOption(): undefined {
+export function inOption(): undefined {
 	const function_: {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = doubled;
@@ -363,7 +363,7 @@ function inOption(): undefined {
 	print(v);
 	return;
 }
-function throughGenerics(): undefined {
+export function throughGenerics(): undefined {
 	const function_: {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = doubled;
@@ -598,5 +598,5 @@ export function main(): undefined {
 	throughGenerics();
 	return;
 }
-Island.registerValue("[crate]:3283", doubled);
-Island.registerValue("[crate]:3284", tripled);
+Island.registerValue("[crate]:3625", doubled);
+Island.registerValue("[crate]:3626", tripled);

@@ -1,0 +1,11 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { main as main2 } from "./closure_callers/mapped.ts";
+import { main as main3 } from "./closure_callers/relayed.ts";
+export function main(): undefined {
+	main2();
+	main3();
+	return;
+}

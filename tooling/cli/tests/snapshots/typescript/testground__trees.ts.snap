@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, RangeFrom, Ordering, Discriminant, HashMap, BTreeMap, BTreeSet, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, RangeFrom, ref, lent, Ordering, Discriminant, HashMap, BTreeMap, BTreeSet, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, IterType, RangeType, FormatterType, OrderingType, FmtErrorType, BTreeMapType, BTreeSetType, RustStringType, ArrayIter, Remade, LocationType } from "@rydshift/mirror";
 import { impl1 as impl1_2, impl3 as impl3_2, impl4 as impl4_2, impl6 as impl6_2, drop as drop_3, Brittle, drop_2 as drop_2_2 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -1319,7 +1319,11 @@ export function firstOf<
 	{
 		let unwound = false;
 		try {
-			return Iter.next(Iter.fromRecordHybrid(items, dictionary1));
+			return Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: Items) => {
+				items = value;
+			})), dictionary1));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {

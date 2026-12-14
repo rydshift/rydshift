@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, U32, IntegerCrossing, Bool, RustString, Fmt, Formatter, Dyn, print, Vec, Mem, Cmp, some, panicLiteral, unwinding, Option, ref, RefRecord, deref, Ordering, Discriminant, HashMap, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
-import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, SliceMut, FmtErrorType, HashMapType, RustStringType, HasherType, DefaultHasherType, RandomStateType, LocationType } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, IntegerCrossing, Bool, RustString, Fmt, Formatter, Dyn, print, Vec, Mem, Ptr, Cmp, some, panicLiteral, unwinding, Option, ref, RefRecord, deref, lent, Ordering, Discriminant, HashMap, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, SliceMut, FmtErrorType, HashMapType, RustStringType, HasherType, HasherRecord, DefaultHasherType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/inout_objects.rs", 65, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/inout_objects.rs", 92, 9);
 const panicSite2 = Location.at("tooling/fixtures/src/inout_objects.rs", 129, 9);
@@ -27,7 +27,7 @@ function dropGlue0(value: DynType<{
 		Dyn.drop(element);
 	});
 }
-type Shape = {
+export type Shape = {
 	readonly tag: "Dot";
 } | {
 	readonly tag: "Line";
@@ -137,21 +137,21 @@ export function eq(self: Shape, other: Shape): boolean {
 export function assertFieldsAreEq(self: Shape): undefined {
 	return;
 }
-export function hash<__H>(self: Shape, state: HasherType, drop0?: (value: HasherType) => void): undefined {
+export function hash<__H>(self: Shape, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
 	const enum_: Shape = self;
-	Isize.Hash.hash(enum_.tag === "Dot" ? 0 : enum_.tag === "Line" ? 1 : 2, state);
+	Isize.Hash.hash(enum_.tag === "Dot" ? 0 : enum_.tag === "Line" ? 1 : 2, Hasher.ofHybrid(state, dictionary1));
 	let matched: boolean = false;
 	let __self0!: number;
 	if (!matched && true && self.tag === "Line" && (__self0 = self[0], true)) {
 		matched = true;
-		return I32.Hash.hash(__self0, state);
+		return I32.Hash.hash(__self0, Hasher.ofHybrid(state, dictionary1));
 	}
 	let __self0_2!: number;
 	let __self1!: number;
 	if (!matched && true && self.tag === "Rectangle" && (__self0_2 = self.width, true) && (__self1 = self.height, true)) {
 		matched = true;
-		U8.Hash.hash(__self0_2, state);
-		return U8.Hash.hash(__self1, state);
+		U8.Hash.hash(__self0_2, Hasher.ofHybrid(state, dictionary1));
+		return U8.Hash.hash(__self1, Hasher.ofHybrid(state, dictionary1));
 	}
 	if (!matched && true) {
 		matched = true;
@@ -202,14 +202,14 @@ export function cmp(self: Shape, other: Shape): OrderingType {
 export function default_(): Shape {
 	return ({ tag: "Dot" } satisfies Shape) as Shape;
 }
-type Point = {
+export type Point = {
 	x: number;
 	y: number;
 };
 export function fmt2(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
-type Shown = {
+export type Shown = {
 	0: number;
 };
 export function fmt3(self: Shown, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -230,14 +230,14 @@ export function fmt3(self: Shown, f: FormatterType): ResultType<undefined, FmtEr
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-type Holder = {
+export type Holder = {
 	values: number[];
 };
-type Keyed = {
+export type Keyed = {
 	0: number;
 };
-export function hash2<H>(self: Keyed, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	U8.Hash.hash(self[0], state);
+export function hash2<H>(self: Keyed, state: H, dictionary1: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: H) => void): undefined {
+	U8.Hash.hash(self[0], Hasher.ofHybrid(state, dictionary1));
 	return;
 }
 export type GrowRecord<Self> = {
@@ -258,7 +258,7 @@ export type CounterObjectRecord<Self> = {
 	"bump"(arg0: Self | Ref<Self>, arg1: number): undefined;
 	"total"(arg0: Self): number;
 };
-type Tally = {
+export type Tally = {
 	0: number;
 };
 export function bump(self: Tally, by: number): undefined {
@@ -268,11 +268,11 @@ export function bump(self: Tally, by: number): undefined {
 export function total(self: Tally): number {
 	return self[0];
 }
-function pushOne(values: number[]): undefined {
+export function pushOne(values: number[]): undefined {
 	Vec.push(values, 1);
 	return;
 }
-function reset(values: number[]): undefined {
+export function reset(values: number[]): undefined {
 	const value: number[] = Vec.made([7, 8] satisfies number[], {
 		size: 4,
 		align: 4,
@@ -286,24 +286,24 @@ function reset(values: number[]): undefined {
 	Mem.replaceArray(values, value);
 	return;
 }
-function forward(values: number[]): undefined {
+export function forward(values: number[]): undefined {
 	pushOne(values);
 	Vec.push(values, 2);
 	return;
 }
-function shout(text: Ref<RustStringType>): undefined {
+export function shout(text: Ref<RustStringType>): undefined {
 	const string_: Ref<RustStringType> = text;
 	string_.v = RustString.push(string_.v, "!");
 	return;
 }
-function double(values: number[] | SliceMut<number>): undefined {
+export function double(values: number[] | SliceMut<number>): undefined {
 	loop: for (const item of Vec.iterMut(values)) {
 		const value: Ref<number> = item;
 		value.v = I32.mul(value.v, 2, panicSite1);
 	}
 	return;
 }
-function fill(map: HashMapType<number, number[], RandomStateType>, key: number): undefined {
+export function fill(map: HashMapType<number, number[], RandomStateType>, key: number): undefined {
 	Vec.push(HashMap.orDefaultValue(HashMap.entry(map, key), Vec.Default<number>({
 		size: 1,
 		align: 1,
@@ -316,12 +316,12 @@ function fill(map: HashMapType<number, number[], RandomStateType>, key: number):
 	})), key);
 	return;
 }
-function growTwice<G>(grown: G | Ref<G>, dictionary1: GrowRecord<G>, drop0?: (value: G) => void): undefined {
+export function growTwice<G>(grown: G | Ref<G>, dictionary1: GrowRecord<G>, drop0?: (value: G) => void): undefined {
 	dictionary1.grow(grown);
 	dictionary1.grow(grown);
 	return;
 }
-function show<T>(value: T, dictionary1: {
+export function show<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -344,7 +344,7 @@ function show<T>(value: T, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function bumpObject(counter: DynType<{
+export function bumpObject(counter: DynType<{
 	"bump"(arg0: unknown, arg1: number): undefined;
 	"total"(arg0: unknown): number;
 } & {
@@ -374,6 +374,7 @@ function bumpObject(counter: DynType<{
 	return;
 }
 export function main(): undefined {
+	const tallyAddress = Ptr.storage(0n);
 	let values: number[] = Vec.made([0] satisfies number[], {
 		size: 4,
 		align: 4,
@@ -723,7 +724,7 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let hasher: DefaultHasherType = DefaultHasher.new();
-	hash2<DefaultHasherType>({ 0: 3 } satisfies Keyed, hasher);
+	hash2<DefaultHasherType>({ 0: 3 } satisfies Keyed, hasher, Hasher.record);
 	let again: DefaultHasherType = DefaultHasher.new();
 	U8.Hash.hash(3, again);
 	let v9!: Arguments;
@@ -1014,8 +1015,8 @@ export const impl1 = { clone: (arg0: Shape, _at?: LocationType): Shape => {
 export const impl3 = { eq: (arg0: Shape, arg1: Shape, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl5 = { hash: <__H>(arg0: Shape, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl5 = { hash: <__H>(arg0: Shape, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
 export const impl6 = { partialCmp: (arg0: Shape, arg1: Shape, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
@@ -1032,8 +1033,8 @@ export const impl9 = { fmt: (arg0: Point, arg1: FormatterType): ResultType<undef
 export const impl10 = { fmt: (arg0: Shown, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export const impl11 = { hash: <H>(arg0: Keyed, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash2(arg0, arg1, drop0);
+export const impl11 = { hash: <H>(arg0: Keyed, arg1: HasherType): undefined => {
+	return hash2(arg0, lent(arg1), Hasher.record);
 } };
 export const impl12 = { grow: (arg0: number[] | Ref<number[]>): undefined => {
 	return grow(deref(arg0));

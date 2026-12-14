@@ -6,14 +6,14 @@ import { RustString, Fmt, print, unwinding, RefRecord, deref, Location, Waker } 
 import type { Arguments, Argument, Ref, FormatterType, WakerType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_runtime_traits.rs", 8, 11);
 const panicSite1 = Location.at("tooling/fixtures/src/std_runtime_traits.rs", 34, 5);
-function cloned<T>(value: T, dictionary1: {
+export function cloned<T>(value: T, dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.clone(value, panicSite0);
 }
-function copied<T>(value: T, dictionary1: {
+export function copied<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -22,7 +22,7 @@ function copied<T>(value: T, dictionary1: {
 }): T {
 	return dictionary1.clone(value);
 }
-function show<T>(value: T, dictionary1: {
+export function show<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -79,12 +79,12 @@ function show<T>(value: T, dictionary1: {
 		}
 	}
 }
-function showArguments(value: Arguments): undefined {
+export function showArguments(value: Arguments): undefined {
 	show<Arguments>(copied<Arguments>(value, Fmt.Clone, Fmt.Clone), Fmt.Debug, Fmt.Display);
 	show<Arguments>(cloned<Arguments>(value, Fmt.Clone), Fmt.Debug, Fmt.Display);
 	return;
 }
-function showLocation(caller0: LocationType): undefined {
+export function showLocation(caller0: LocationType): undefined {
 	const location: LocationType = caller0;
 	show<LocationType>(copied<LocationType>(location, Location.Clone, RefRecord.cloneShared<LocationType>()), Location.Debug, RustString.unspecialized(Location.Display));
 	show<LocationType>(cloned<LocationType>(location, RefRecord.cloneShared<LocationType>()), Location.Debug, RustString.unspecialized(Location.Display));

@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, U8, U32, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, print, eprint, Vec, some, ok, err, panicArguments, panicLiteral, Option, Result, Tuple, Unit, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, SliceMut, RustStringType, LocationType } from "@rydshift/mirror";
+import { I32, I64, U8, U32, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, Dyn, print, eprint, Vec, some, ok, err, panicArguments, panicLiteral, Option, Result, Tuple, Unit, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, SliceMut, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/basics.rs", 81, 9);
 const panicSite1 = Location.at("tooling/testground/src/basics.rs", 91, 26);
 const panicSite2 = Location.at("tooling/testground/src/basics.rs", 95, 9);
@@ -1290,8 +1290,36 @@ export function checked(first: number, second: number): number {
 	if (!matched && (tmp = patternValue, true)) {
 		matched = true;
 		let v2!: Arguments;
-		const args: [number] = [tmp] satisfies [unknown];
-		const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+		const vt = I32.Debug;
+		const args: [unknown] = [{
+			data: tmp,
+			layout: {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "&i32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt,
+				Debug: vt,
+				[Dyn.PLACED]: true
+			}
+		}] satisfies [unknown];
+		const args2: Argument[] = [Fmt.arg(args[0], (Dyn.Debug as {
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}).fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["[tooling/testground/src/basics.rs:374:19] first * 2 = ", "\n"], args2, [{
 			arg: 0,
 			fill: " ",
@@ -1316,8 +1344,36 @@ export function checked(first: number, second: number): number {
 	if (!matched2 && (tmp2 = doubled, true)) {
 		matched2 = true;
 		let v4!: Arguments;
-		const args3: [number] = [tmp2] satisfies [unknown];
-		const args4: Argument[] = [Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
+		const vt2 = I32.Debug;
+		const args3: [unknown] = [{
+			data: tmp2,
+			layout: {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "&i32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt2,
+				Debug: vt2,
+				[Dyn.PLACED]: true
+			}
+		}] satisfies [unknown];
+		const args4: Argument[] = [Fmt.arg(args3[0], (Dyn.Debug as {
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}).fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["[tooling/testground/src/basics.rs:375:5] doubled = ", "\n"], args4, [{
 			arg: 0,
 			fill: " ",
@@ -1342,8 +1398,36 @@ export function checked(first: number, second: number): number {
 	if (!matched3 && (tmp3 = second, true)) {
 		matched3 = true;
 		let v6!: Arguments;
-		const args5: [number] = [tmp3] satisfies [unknown];
-		const args6: Argument[] = [Fmt.arg(args5[0], I32.Debug.fmt)] satisfies Argument[];
+		const vt3 = I32.Debug;
+		const args5: [unknown] = [{
+			data: tmp3,
+			layout: {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "&i32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt3,
+				Debug: vt3,
+				[Dyn.PLACED]: true
+			}
+		}] satisfies [unknown];
+		const args6: Argument[] = [Fmt.arg(args5[0], (Dyn.Debug as {
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}).fmt)] satisfies Argument[];
 		v6 = Fmt.compose(["[tooling/testground/src/basics.rs:375:5] second = ", "\n"], args6, [{
 			arg: 0,
 			fill: " ",
@@ -1362,9 +1446,7 @@ export function checked(first: number, second: number): number {
 		v5 = panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	[s, v5] satisfies [number, number];
-	if (false) {
-		return panicLiteral("internal error: entered unreachable code", panicSite44);
-	}
+	{}
 	return doubled;
 }
 export function main(): undefined {

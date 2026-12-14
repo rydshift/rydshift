@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -142,12 +142,12 @@ extension crate {
                 let x: Swift.Int32 = parameter
                 return x > (0 as Swift.Int32)
             }
-            let operand: Swift.Optional<RydshiftMirror.FilterIter<Swift.Int32>> = .`some`(RydshiftMirror.Elements(numbers.elements[...], .coercible).filter(called_closure_0))
+            let operand: RydshiftMirror.FilterIter<Swift.Int32> = RydshiftMirror.Elements(numbers.elements[...], .coercible).filter(called_closure_0)
             let called_closure_1: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (parameter_1: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                 let x_1: Swift.Int32 = parameter_1
                 return try RydshiftMirror.Integer<Swift.Int32>.mul(x_1, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/simple_examples.rs", line: (42 as Swift.UInt32), column: (49 as Swift.UInt32)))
             }
-            return try operand!.map(called_closure_1).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            return try operand.map(called_closure_1).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {

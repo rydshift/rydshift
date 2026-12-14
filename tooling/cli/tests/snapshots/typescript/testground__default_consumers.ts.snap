@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Bool, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Unit, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Bool, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, Option, Unit, ref, deref, lent, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, OrderingType, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 import { drop_4 as drop_4_2 } from "./kit.ts";
 import type { Tick } from "./kit.ts";
@@ -529,7 +529,11 @@ export function nthOf<
 	{
 		let unwound2 = false;
 		try {
-			const found: OptionType<Associated0> = Iter.nth(Iter.fromRecordHybrid(items, dictionary1), IntegerCrossing.narrowHybrid(index), dictionary1.Item_drop);
+			const found: OptionType<Associated0> = Iter.nth(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), IntegerCrossing.narrowHybrid(index), dictionary1.Item_drop);
 			let live = true;
 			{
 				let unwound = false;
@@ -1318,7 +1322,12 @@ export function consumed<
 					let v!: Arguments;
 					const t: I = make(panicSite23, Location.stdAt(stdSite1));
 					tmp = t;
-					const args: [boolean] = [Iter.any(Iter.fromRecordHybrid(t, dictionary2), (item: number): boolean => {
+					let borrow: I = t;
+					const args: [boolean] = [Iter.any(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: I) => {
+						borrow = value;
+					})), dictionary2), (item: number): boolean => {
 						return item > 100;
 					})] satisfies [boolean];
 					const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
@@ -1361,7 +1370,12 @@ export function consumed<
 					let v2!: Arguments;
 					const t2: I = make(panicSite24, Location.stdAt(stdSite1));
 					tmp2 = t2;
-					const args3: [boolean] = [Iter.all(Iter.fromRecordHybrid(t2, dictionary2), (item2: number): boolean => {
+					let borrow2: I = t2;
+					const args3: [boolean] = [Iter.all(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow2;
+					}, (value2: I) => {
+						borrow2 = value2;
+					})), dictionary2), (item2: number): boolean => {
 						return item2 < 100;
 					})] satisfies [boolean];
 					const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
@@ -1404,7 +1418,12 @@ export function consumed<
 					let v3!: Arguments;
 					const t3: I = make(panicSite25, Location.stdAt(stdSite1));
 					tmp3 = t3;
-					const args5: [OptionType<number>] = [Iter.find(Iter.fromRecordHybrid(t3, dictionary2), (item3: number): boolean => {
+					let borrow3: I = t3;
+					const args5: [OptionType<number>] = [Iter.find(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow3;
+					}, (value3: I) => {
+						borrow3 = value3;
+					})), dictionary2), (item3: number): boolean => {
 						return item3 === 1;
 					}, dictionary2.Item_drop)] satisfies [OptionType<number>];
 					const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -1447,7 +1466,12 @@ export function consumed<
 					let v4!: Arguments;
 					const t4: I = make(panicSite26, Location.stdAt(stdSite1));
 					tmp4 = t4;
-					const args7: [OptionType<number | bigint>] = [Option.map(Iter.position(Iter.fromRecordHybrid(t4, dictionary2), (item4: number): boolean => {
+					let borrow4: I = t4;
+					const args7: [OptionType<number | bigint>] = [Option.map(Iter.position(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow4;
+					}, (value4: I) => {
+						borrow4 = value4;
+					})), dictionary2), (item4: number): boolean => {
 						return item4 === 1;
 					}), (crossed) => {
 						return IntegerCrossing.wideHybrid(crossed);
@@ -1492,7 +1516,12 @@ export function consumed<
 					let v5!: Arguments;
 					const t5: I = make(panicSite27, Location.stdAt(stdSite1));
 					tmp5 = t5;
-					const args9: [OptionType<number>] = [Iter.findMap(Iter.fromRecordHybrid(t5, dictionary2), (item5: number): OptionType<number> => {
+					let borrow5: I = t5;
+					const args9: [OptionType<number>] = [Iter.findMap(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow5;
+					}, (value5: I) => {
+						borrow5 = value5;
+					})), dictionary2), (item5: number): OptionType<number> => {
 						return U32.checkedSub(item5, 1);
 					})] satisfies [OptionType<number>];
 					const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];

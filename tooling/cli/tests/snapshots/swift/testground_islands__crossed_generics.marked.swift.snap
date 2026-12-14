@@ -14,7 +14,7 @@ extension crate.crossed_generics {
         }
 
         public protocol Object_Marked: RydshiftMirror.DynamicLayout {
-            func Marked_mark() throws(RydshiftMirror.Panic) -> Swift.UInt32
+            func testground_islands_crossed_generics_marked_Marked_mark() throws(RydshiftMirror.Panic) -> Swift.UInt32
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -35,7 +35,7 @@ extension crate.crossed_generics {
                     self.glue = glue
                 }
 
-                public func Marked_mark() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func testground_islands_crossed_generics_marked_Marked_mark() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness._shim_mark(self.value.value)
                 }
 
@@ -45,6 +45,18 @@ extension crate.crossed_generics {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -59,9 +71,10 @@ extension crate.crossed_generics {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Marked_mark() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func testground_islands_crossed_generics_marked_Marked_mark() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness._shim_mark(self.value.value)
                 }
 
@@ -71,6 +84,20 @@ extension crate.crossed_generics {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -85,9 +112,10 @@ extension crate.crossed_generics {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Marked_mark() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func testground_islands_crossed_generics_marked_Marked_mark() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness._shim_mark(self.value)
                 }
 
@@ -97,6 +125,20 @@ extension crate.crossed_generics {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -112,7 +154,7 @@ extension crate.crossed_generics {
                 }
 
                 public static func mark(_ param0: any crate.crossed_generics.marked.Object_Marked) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-                    return try param0.Marked_mark()
+                    return try param0.testground_islands_crossed_generics_marked_Marked_mark()
                 }
             }
         }

@@ -100,8 +100,9 @@ export function visited(step: number): RustStringType {
 	let patternValue: OptionType<VisitMap> = nextKey(step);
 	let matched: boolean = false;
 	let datetime!: Datetime;
-	if (!matched && true && patternValue !== null && true && patternValue.tag === "Datetime" && (datetime = function(): Datetime {
-		const copy4: Datetime = unwrapSome(patternValue)[0];
+	let held!: Datetime;
+	if (!matched && true && patternValue !== null && true && patternValue.tag === "Datetime" && (held = patternValue[0], datetime = function(): Datetime {
+		const copy4: Datetime = held;
 		const copy5: OptionType<Date> = copy4.date;
 		return {
 			date: copy5 === null ? null : function(): OptionType<Date> {
@@ -129,8 +130,9 @@ export function visited(step: number): RustStringType {
 		} satisfies Datetime;
 		let matched2: boolean = false;
 		let date!: Date;
-		if (!matched2 && true && patternValue2.date !== null && (date = function(): Date {
-			const copy11: Date = unwrapSome(patternValue2.date);
+		let held2!: Date;
+		if (!matched2 && true && patternValue2.date !== null && (held2 = patternValue2.date, date = function(): Date {
+			const copy11: Date = held2;
 			return {
 				year: copy11.year,
 				month: copy11.month
@@ -258,8 +260,9 @@ export function nextValue<S extends {
 				try {
 					let date!: Date;
 					let patternValue: OptionType<Date> = Option.take(slot);
-					if (true && patternValue !== null && (date = function(): Date {
-						const copy2: Date = unwrapSome(patternValue);
+					let held!: Date;
+					if (true && patternValue !== null && (held = patternValue, date = function(): Date {
+						const copy2: Date = held;
 						return {
 							year: copy2.year,
 							month: copy2.month

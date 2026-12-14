@@ -1,0 +1,81 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import fixtures_islands_dependency_0_1_0_[crate]
+import fixtures_islands_hosted_dependency_0_1_0_[crate]
+import fixtures_islands_sealed_dependency_0_1_0_[crate]
+
+extension crate.crossed_reexports {
+    public enum kept {
+        public typealias Parcel = fixtures_islands_dependency_0_1_0_[crate].crate.Parcel
+
+        public static func tally(_ value0: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            return try fixtures_islands_dependency_0_1_0_[crate].crate.tally(value0)
+        }
+
+        public static func checksum(_ value0: Swift.ArraySlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt64 {
+            return try fixtures_islands_dependency_0_1_0_[crate].crate.checksum(value0)
+        }
+
+        public static func update(_ value0: fixtures_islands_dependency_0_1_0_[crate].crate.Parcel) throws(RydshiftMirror.Panic) -> fixtures_islands_dependency_0_1_0_[crate].crate.Parcel {
+            return try fixtures_islands_dependency_0_1_0_[crate].crate.update(value0)
+        }
+
+        public static func taken(_ value0: fixtures_islands_hosted_dependency_0_1_0_[crate].crate.Map<RydshiftMirror.RustString, fixtures_islands_sealed_dependency_0_1_0_[crate].crate.Sample>, _ value1: Swift.ArraySlice<RydshiftMirror.Str>) throws(RydshiftMirror.Panic) -> fixtures_islands_hosted_dependency_0_1_0_[crate].crate.Map<RydshiftMirror.RustString, fixtures_islands_sealed_dependency_0_1_0_[crate].crate.Sample> {
+            return try fixtures_islands_dependency_0_1_0_[crate].crate.taken(value0, value1)
+        }
+
+        public static func stamped(_ value0: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.UInt {
+            return try fixtures_islands_dependency_0_1_0_[crate].crate.stamped(value0)
+        }
+
+        public static func label(_ value0: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            return try fixtures_islands_dependency_0_1_0_[crate].crate.label(value0)
+        }
+
+        public typealias Source = fixtures_islands_dependency_0_1_0_[crate].crate.Source
+
+        public typealias Counting = fixtures_islands_dependency_0_1_0_[crate].crate.Counting
+
+        public typealias Sampler = fixtures_islands_dependency_0_1_0_[crate].crate.Sampler
+
+        public typealias Sampled = fixtures_islands_dependency_0_1_0_[crate].crate.Sampled
+
+        public static func sampled<Made, From, Witness2: fixtures_islands_dependency_0_1_0_[crate].crate.Sampled, Witness3: fixtures_islands_dependency_0_1_0_[crate].crate.Source, DropMade: RydshiftMirror.DropGlue, DropFrom: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ value0: RydshiftMirror.MutRef<From>, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ layout0: Layout0.Type, _ dropMade: DropMade.Type, _ dropFrom: DropFrom.Type) throws(RydshiftMirror.Panic) -> Made where Witness2.Value == Made, Witness3.Value == From, DropMade.Value == Made, DropFrom.Value == From {
+            return try fixtures_islands_dependency_0_1_0_[crate].crate.sampled(value0, witness2, witness3, layout0, dropMade, dropFrom)
+        }
+
+        public typealias Turning = fixtures_islands_dependency_0_1_0_[crate].crate.Turning
+
+        public typealias Order = fixtures_islands_dependency_0_1_0_[crate].crate.Order
+
+        public typealias Fair = fixtures_islands_dependency_0_1_0_[crate].crate.Fair
+
+        public typealias Biased = fixtures_islands_dependency_0_1_0_[crate].crate.Biased
+
+        public static func turns<Kind, Witness1: fixtures_islands_dependency_0_1_0_[crate].crate.Order, DropKind: RydshiftMirror.DropGlue>(_ value0: Swift.UInt8, _ witness1: Witness1.Type, _ dropKind: DropKind.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(Swift.UInt32, Swift.UInt8)> where Witness1.Value == Kind, DropKind.Value == Kind {
+            return try fixtures_islands_dependency_0_1_0_[crate].crate.turns(value0, witness1, dropKind)
+        }
+
+        public typealias Width = fixtures_islands_dependency_0_1_0_[crate].crate.Width
+
+        public static func around<Of, Witness1: fixtures_islands_dependency_0_1_0_[crate].crate.Width, DropOf: RydshiftMirror.DropGlue>(_ witness1: Witness1.Type, _ dropOf: DropOf.Type) throws(RydshiftMirror.Panic) -> Swift.Array<Swift.UInt32> where Witness1.Value == Of, DropOf.Value == Of {
+            return try fixtures_islands_dependency_0_1_0_[crate].crate.around(witness1, dropOf)
+        }
+
+        public typealias Receipt = fixtures_islands_dependency_0_1_0_[crate].crate.Receipt
+
+        public typealias Wrapped = fixtures_islands_dependency_0_1_0_[crate].crate.Wrapped
+
+        public typealias Reading = fixtures_islands_dependency_0_1_0_[crate].crate.Reading
+
+        public typealias Direct = fixtures_islands_dependency_0_1_0_[crate].crate.Direct
+
+        public typealias Aside = fixtures_islands_dependency_0_1_0_[crate].crate.Aside
+
+        public typealias Rotating = fixtures_islands_dependency_0_1_0_[crate].crate.Rotating
+
+        public typealias First = fixtures_islands_dependency_0_1_0_[crate].crate.First
+    }
+}

@@ -262,7 +262,7 @@ export function testMultipleOptionMatch(first: OptionType<number>, second: Optio
 	let matched: boolean = false;
 	let a!: number;
 	let b!: number;
-	if (!matched && true && true && patternValue[0] !== null && (a = unwrapSome<number>(patternValue[0]), true) && true && patternValue[1] !== null && (b = unwrapSome<number>(patternValue[1]), true)) {
+	if (!matched && true && true && patternValue[0] !== null && (a = patternValue[0], true) && true && patternValue[1] !== null && (b = patternValue[1], true)) {
 		matched = true;
 		let v!: RustStringType;
 		let v2!: Arguments;
@@ -297,7 +297,7 @@ export function testMultipleOptionMatch(first: OptionType<number>, second: Optio
 		return v;
 	}
 	let a2!: number;
-	if (!matched && true && true && patternValue[0] !== null && (a2 = unwrapSome<number>(patternValue[0]), true) && true && patternValue[1] === null) {
+	if (!matched && true && true && patternValue[0] !== null && (a2 = patternValue[0], true) && true && patternValue[1] === null) {
 		matched = true;
 		let v3!: RustStringType;
 		let v4!: Arguments;
@@ -318,7 +318,7 @@ export function testMultipleOptionMatch(first: OptionType<number>, second: Optio
 		return v3;
 	}
 	let b2!: number;
-	if (!matched && true && true && patternValue[0] === null && true && patternValue[1] !== null && (b2 = unwrapSome<number>(patternValue[1]), true)) {
+	if (!matched && true && true && patternValue[0] === null && true && patternValue[1] !== null && (b2 = patternValue[1], true)) {
 		matched = true;
 		let v5!: RustStringType;
 		let v6!: Arguments;
@@ -455,8 +455,10 @@ export function testOptionTakeLike(maybeValue: Ref<OptionType<number>>): OptionT
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function main(): undefined {
-	loop: for (const item of [some(42), null] satisfies OptionType<number>[]) {
-		const value: OptionType<number> = item;
+	const items: OptionType<number>[] = [some(42), null] satisfies OptionType<number>[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: OptionType<number> = items[i] as OptionType<number>;
 		let v!: Arguments;
 		const args: [RustStringType, OptionType<number>] = [testBasicIfLetSome(value), value] satisfies [RustStringType, OptionType<number>];
 		const args2: Argument[] = [Fmt.arg(args[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -603,8 +605,10 @@ export function main(): undefined {
 		}]);
 		print(v5);
 	}
-	loop2: for (const item2 of [some(RustString.toString("hello", Str.Display)), null] satisfies OptionType<RustStringType>[]) {
-		const value2: OptionType<RustStringType> = item2;
+	const items2: OptionType<RustStringType>[] = [some(RustString.toString("hello", Str.Display)), null] satisfies OptionType<RustStringType>[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const value2: OptionType<RustStringType> = items2[i2] as OptionType<RustStringType>;
 		let v6!: Arguments;
 		const args11: [RustStringType] = [testMatchOptionSimple(value2)] satisfies [RustStringType];
 		const args12: Argument[] = [Fmt.arg(args11[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -621,13 +625,15 @@ export function main(): undefined {
 		}]);
 		print(v6);
 	}
-	loop3: for (const item3 of [
+	const items3: OptionType<number>[] = [
 		some(17),
 		some(18),
 		some(65),
 		null
-	] satisfies OptionType<number>[]) {
-		const value3: OptionType<number> = item3;
+	] satisfies OptionType<number>[];
+	const len3 = items3.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const value3: OptionType<number> = items3[i3] as OptionType<number>;
 		let v7!: Arguments;
 		const args13: [RustStringType, OptionType<number>] = [testMatchOptionWithGuard(value3), value3] satisfies [RustStringType, OptionType<number>];
 		const args14: Argument[] = [Fmt.arg(args13[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args13[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -658,12 +664,14 @@ export function main(): undefined {
 		}]);
 		print(v7);
 	}
-	loop4: for (const item4 of [
+	const items4: OptionType<OptionType<number>>[] = [
 		some(some(10)),
 		some(null),
 		null
-	] satisfies OptionType<OptionType<number>>[]) {
-		const value4: OptionType<OptionType<number>> = item4;
+	] satisfies OptionType<OptionType<number>>[];
+	const len4 = items4.length;
+	loop4: for (let i4 = 0; i4 < len4; i4 = i4 + 1) {
+		const value4: OptionType<OptionType<number>> = items4[i4] as OptionType<OptionType<number>>;
 		let v8!: Arguments;
 		const args15: [RustStringType, OptionType<OptionType<number>>] = [testNestedOption(value4), value4] satisfies [RustStringType, OptionType<OptionType<number>>];
 		const args16: Argument[] = [Fmt.arg(args15[1], Option.Debug(Option.Debug(I32.Debug)).fmt), Fmt.arg(args15[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -769,13 +777,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v13);
-	loop5: for (const item5 of [
+	const items5: [OptionType<number>, OptionType<number>][] = [
 		[some(1), some(2)] satisfies [OptionType<number>, OptionType<number>],
 		[some(1), null] satisfies [OptionType<number>, OptionType<number>],
 		[null, some(2)] satisfies [OptionType<number>, OptionType<number>],
 		[null, null] satisfies [OptionType<number>, OptionType<number>]
-	] satisfies [OptionType<number>, OptionType<number>][]) {
-		const pair: [OptionType<number>, OptionType<number>] = item5;
+	] satisfies [OptionType<number>, OptionType<number>][];
+	const len5 = items5.length;
+	loop5: for (let i5 = 0; i5 < len5; i5 = i5 + 1) {
+		const pair: [OptionType<number>, OptionType<number>] = items5[i5] as [OptionType<number>, OptionType<number>];
 		let v14!: Arguments;
 		const args27: [RustStringType, [OptionType<number>, OptionType<number>]] = [testMultipleOptionMatch(pair[0], pair[1]), pair] satisfies [RustStringType, [OptionType<number>, OptionType<number>]];
 		const args28: Argument[] = [Fmt.arg(args27[1], Tuple.Debug<[OptionType<number>, OptionType<number>]>([Option.Debug(I32.Debug), Option.Debug(I32.Debug)]).fmt), Fmt.arg(args27[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -836,12 +846,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v16);
-	loop6: for (const item6 of [
+	const items6: OptionType<number>[] = [
 		some(2),
 		some(-1),
 		null
-	] satisfies OptionType<number>[]) {
-		const value5: OptionType<number> = item6;
+	] satisfies OptionType<number>[];
+	const len6 = items6.length;
+	loop6: for (let i6 = 0; i6 < len6; i6 = i6 + 1) {
+		const value5: OptionType<number> = items6[i6] as OptionType<number>;
 		let v17!: Arguments;
 		const args33: [OptionType<RustStringType>, OptionType<number>] = [testOptionAndThenLike(value5), value5] satisfies [OptionType<RustStringType>, OptionType<number>];
 		const args34: Argument[] = [Fmt.arg(args33[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args33[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];

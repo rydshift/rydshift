@@ -1,10 +1,12 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./reaching_tool.std-locations.ts";
-import { U32, Fmt, print, Process } from "@rydshift/mirror";
+import { U32, Str, Fmt, print, Process } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { Counter } from "../deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
+import { named } from "./reaching_tool/testground_dependent.ts";
+import { name } from "../reexports_beside/outer.ts";
 function main(): undefined {
 	let counter: Counter = Counter.make();
 	Counter.bump(counter);
@@ -23,6 +25,35 @@ function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
+	let v2!: Arguments;
+	const args3: [string, string] = [named(), name()] satisfies [string, string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" beside ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
 	return;
 }
 Process.run(main);

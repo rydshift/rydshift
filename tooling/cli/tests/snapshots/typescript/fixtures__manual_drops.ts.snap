@@ -1,0 +1,260 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, unwinding, continued, continueUnwinding, ref, deref, Rc, Discriminant } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, RcType, RustStringType } from "@rydshift/mirror";
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue2(value: Ordered): void {
+	let failure!: unknown;
+	try {
+		drop_2(value);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue0(value.kept);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue3(value: RcType<number>): void {
+	Rc.drop(value);
+}
+export type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export type Ordered = {
+	first: Noisy;
+	second: Noisy;
+	kept: Noisy;
+};
+export function drop_2(self: Ordered): undefined {
+	let v!: Arguments;
+	const args: [string] = [self.kept[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["ordering beside ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	dropGlue0(self.second);
+	let v2!: Noisy;
+	v2 = self.first;
+	const first: Noisy = v2;
+	{
+		let unwound = false;
+		try {
+			let v3!: Arguments;
+			const args3: [string] = [first[0]] satisfies [string];
+			const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["took ", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(first);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(first);
+			}
+		}
+	}
+}
+export function release<T>(slot: T | Ref<T>, drop0?: (value: T) => void): undefined {
+	{
+		const dropped = deref(slot);
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+	return;
+}
+export function main(): undefined {
+	let slot: Noisy = { 0: "slot" } satisfies Noisy;
+	print(Fmt.compose(["before\n"], [], []));
+	dropGlue0(slot);
+	print(Fmt.compose(["after\n"], [], []));
+	let vector: Noisy[] = Vec.made([{ 0: "a" } satisfies Noisy, { 0: "b" } satisfies Noisy] satisfies Noisy[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "fixtures::manual_drops::Noisy",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	dropGlue1(vector);
+	const ordered: Ordered = {
+		first: { 0: "first" } satisfies Noisy,
+		second: { 0: "second" } satisfies Noisy,
+		kept: { 0: "kept" } satisfies Noisy
+	} satisfies Ordered;
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			dropGlue2(ordered);
+			let taken: RustStringType = RustString.from("taken");
+			let v!: RustStringType;
+			v = ref(() => {
+				return taken;
+			}, (value: RustStringType) => {
+				taken = value;
+			}).v;
+			const owned: RustStringType = v;
+			let v2!: Arguments;
+			const args: [RustStringType] = [owned] satisfies [RustStringType];
+			const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			let generic: Noisy = { 0: "generic" } satisfies Noisy;
+			release<Noisy>(generic, dropGlue0);
+			const shared: RcType<number> = Rc.new(5);
+			{
+				let unwound = false;
+				try {
+					let extra: RcType<number> = Rc.Clone<number>().clone(shared);
+					let v3!: Arguments;
+					const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number | bigint];
+					const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["counted ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					release<RcType<number>>(extra, dropGlue3);
+					let v4!: Arguments;
+					const args5: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(shared))] satisfies [number | bigint];
+					const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["counted ", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					const never_: Noisy = { 0: "never" } satisfies Noisy;
+					let v5!: Arguments;
+					const args7: [string] = [never_[0]] satisfies [string];
+					const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["kept ", "\n"], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue3(shared);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue3(shared);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue2(ordered);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue2(ordered);
+				}
+			}
+		}
+	}
+}

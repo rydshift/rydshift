@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, Bool, Atomic, AtomicOrdering, Fmt, Closure, print, Island, Vec, some, unwinding, Option, Tuple, Discriminant, HashMap, BTreeMap, BTreeSet, Iter, Layouts, Location, DefaultHasher, BuildHasherDefault } from "@rydshift/mirror";
-import type { OptionType, Arguments, Argument, Ref, OrderingType, HashMapType, BTreeMapType, BTreeSetType, EntryType, BTreeEntryType, HasherType, BuildHasherDefaultType, AtomicType, SortLayout, LocationType } from "@rydshift/mirror";
+import { I32, U8, Usize, Bool, Atomic, AtomicOrdering, Fmt, Closure, print, Island, Vec, some, unwinding, Option, Tuple, lent as mirrorLent, Discriminant, HashMap, BTreeMap, BTreeSet, Iter, Layouts, Location, Hasher, DefaultHasher, BuildHasherDefault } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, OrderingType, HashMapType, BTreeMapType, BTreeSetType, EntryType, BTreeEntryType, HasherType, HasherRecord, BuildHasherDefaultType, AtomicType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/keyed_crossings.rs", 21, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/keyed_crossings.rs", 24, 10);
 const panicSite2 = Location.at("tooling/fixtures/src/keyed_crossings.rs", 84, 9);
@@ -115,7 +115,7 @@ function dropGlue11<F>(value: HashMapType<Keyed<F>, number, BuildHasherDefaultTy
 		dropGlue12(entry[0], drop0);
 	}
 }
-function dropGlue14<F>(value: Keyed<F>, drop0?: (value: F) => void): void {
+function dropGlue13<F>(value: Keyed<F>, drop0?: (value: F) => void): void {
 	{
 		const dropped = value.run;
 		if (drop0 !== void 0) {
@@ -123,28 +123,25 @@ function dropGlue14<F>(value: Keyed<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-function dropGlue13<F>(value: [Keyed<F>, number], drop0?: (value: F) => void): void {
-	dropGlue14(value[0], drop0);
-}
 var CALLSCell: {
 	v: AtomicType<number | bigint>;
 } | undefined;
-function CALLS(): AtomicType<number | bigint> {
+export function CALLS(): AtomicType<number | bigint> {
 	if (CALLSCell === void 0) {
 		CALLSCell = { v: Atomic.new(0, Usize) };
 	}
 	return CALLSCell.v;
 }
-function calls(): number | bigint {
+export function calls(): number | bigint {
 	return Atomic.swap(CALLS(), 0, AtomicOrdering.Relaxed);
 }
-type Fixed = BuildHasherDefaultType;
-function offset(base: number, by: number): {
+export type Fixed = BuildHasherDefaultType;
+export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_188406(base, by);
+	return closureOf$[crate]_202336(base, by);
 }
-type Keyed<F> = {
+export type Keyed<F> = {
 	id: number;
 	run: F;
 };
@@ -165,9 +162,9 @@ export function eq<F>(self: Keyed<F>, other: Keyed<F>, drop0?: (value: F) => voi
 export function hash<
 	F,
 	H
->(self: Keyed<F>, state: HasherType, drop0?: (value: F) => void, drop1?: (value: HasherType) => void): undefined {
+>(self: Keyed<F>, state: H, dictionary2: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: F) => void, drop1?: (value: H) => void): undefined {
 	Atomic.fetchAdd(CALLS(), 1, AtomicOrdering.Relaxed);
-	U8.Hash.hash(self.id, state);
+	U8.Hash.hash(self.id, Hasher.ofHybrid(state, dictionary2));
 	return;
 }
 export function partialCmp<F>(self: Keyed<F>, other: Keyed<F>, drop0?: (value: F) => void): OptionType<OrderingType> {
@@ -177,7 +174,7 @@ export function cmp<F>(self: Keyed<F>, other: Keyed<F>, drop0?: (value: F) => vo
 	Atomic.fetchAdd(CALLS(), 1, AtomicOrdering.Relaxed);
 	return U8.Ord.cmp(self.id, other.id);
 }
-function key(id: number, by: number): Keyed<{
+export function key(id: number, by: number): Keyed<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]> {
 	return {
@@ -187,7 +184,7 @@ function key(id: number, by: number): Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>;
 }
-function hashInsert<F extends {
+export function hashInsert<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: HashMapType<Keyed<F>, number, BuildHasherDefaultType>, key2: Keyed<F>, value: number, drop0?: (value: F) => void): OptionType<number> {
 	let live = true;
@@ -216,7 +213,7 @@ function hashInsert<F extends {
 		}
 	}
 }
-function hashRemove<F extends {
+export function hashRemove<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: HashMapType<Keyed<F>, number, BuildHasherDefaultType>, key2: Keyed<F>, drop0?: (value: F) => void): OptionType<number> {
 	return HashMap.removeBorrowed(map, key2, { borrow: (value: Keyed<F>) => {
@@ -230,7 +227,7 @@ function hashRemove<F extends {
 		dropGlue1(value, drop0);
 	} });
 }
-function hashWritten<F extends {
+export function hashWritten<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: HashMapType<Keyed<F>, number, BuildHasherDefaultType>, drop0?: (value: F) => void): number {
 	let total: number = 0;
@@ -245,7 +242,7 @@ function hashWritten<F extends {
 	}
 	return total;
 }
-function treeInsert<F extends {
+export function treeInsert<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: BTreeMapType<Keyed<F>, number>, key2: Keyed<F>, value: number, drop0?: (value: F) => void): OptionType<number> {
 	let live = true;
@@ -274,7 +271,7 @@ function treeInsert<F extends {
 		}
 	}
 }
-function treeRemove<F extends {
+export function treeRemove<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: BTreeMapType<Keyed<F>, number>, key2: Keyed<F>, drop0?: (value: F) => void): OptionType<number> {
 	return BTreeMap.removeBorrowed(map, key2, { borrow: (value: Keyed<F>) => {
@@ -283,7 +280,7 @@ function treeRemove<F extends {
 		dropGlue3(value, drop0);
 	} });
 }
-function treeWritten<F extends {
+export function treeWritten<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: BTreeMapType<Keyed<F>, number>, drop0?: (value: F) => void): number {
 	return Iter.sum(Iter.map(BTreeMap.iterMut(map), (parameter: [Keyed<F>, Ref<number>]): number => {
@@ -295,7 +292,7 @@ function treeWritten<F extends {
 		return key2.run(panicSite6, Location.stdAt(stdSite0));
 	}), I32);
 }
-function setRemoved<F extends {
+export function setRemoved<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(set: BTreeSetType<Keyed<F>>, key2: Keyed<F>, drop0?: (value: F) => void): boolean {
 	return BTreeSet.removeBorrowed(set, key2, { borrow: (value: Keyed<F>) => {
@@ -304,7 +301,7 @@ function setRemoved<F extends {
 		dropGlue4(value, drop0);
 	});
 }
-function lent(): undefined {
+export function lent(): undefined {
 	let hashed: HashMapType<Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, number, BuildHasherDefaultType> = HashMap.Default<Keyed<{
@@ -558,6 +555,9 @@ function lent(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
+	const record = impl5<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>();
 	let ordered: BTreeMapType<Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, number> = BTreeMap.from([[key(5, 5), 50] satisfies [Keyed<{
@@ -566,9 +566,7 @@ function lent(): undefined {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, number]] satisfies [Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>, number][], impl5<{
-		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(), {
+	}["call"]>, number][], record, {
 		...impl1<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(),
@@ -733,15 +731,17 @@ function lent(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
+	const record2 = impl5<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>();
+	const record3 = impl4<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>();
 	let set: BTreeSetType<Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>> = BTreeSet.from([key(1, 8), key(2, 9)] satisfies Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>[], impl5<{
-		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(), impl4<{
-		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(), {
+	}["call"]>[], record2, record3, {
 		...impl1<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(),
@@ -818,7 +818,7 @@ function lent(): undefined {
 	print(v12);
 	return;
 }
-function hashEntryOf<F extends {
+export function hashEntryOf<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: HashMapType<Keyed<F>, number, BuildHasherDefaultType>, key2: Keyed<F>, drop0?: (value: F) => void): EntryType<Keyed<F>, number> {
 	let live = true;
@@ -847,7 +847,7 @@ function hashEntryOf<F extends {
 		}
 	}
 }
-function treeEntryOf<F extends {
+export function treeEntryOf<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: BTreeMapType<Keyed<F>, number>, key2: Keyed<F>, drop0?: (value: F) => void): BTreeEntryType<Keyed<F>, number> {
 	let live = true;
@@ -876,7 +876,7 @@ function treeEntryOf<F extends {
 		}
 	}
 }
-function hashOrInsert<F extends {
+export function hashOrInsert<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(entry: EntryType<Keyed<F>, number>, value: number, drop0?: (value: F) => void): number {
 	let live = true;
@@ -902,7 +902,7 @@ function hashOrInsert<F extends {
 		}
 	}
 }
-function treeOrInsert<F extends {
+export function treeOrInsert<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(entry: BTreeEntryType<Keyed<F>, number>, value: number, drop0?: (value: F) => void): number {
 	let live = true;
@@ -929,7 +929,7 @@ function treeOrInsert<F extends {
 		}
 	}
 }
-function entries(): undefined {
+export function entries(): undefined {
 	let hashed: HashMapType<Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, number, BuildHasherDefaultType> = HashMap.Default<Keyed<{
@@ -1034,15 +1034,16 @@ function entries(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
+	const record = impl5<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>();
 	let ordered: BTreeMapType<Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, number> = BTreeMap.from([[key(4, 4), 4] satisfies [Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, number]] satisfies [Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>, number][], impl5<{
-		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(), {
+	}["call"]>, number][], record, {
 		...impl1<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>(),
@@ -1143,7 +1144,7 @@ function entries(): undefined {
 	print(v4);
 	return;
 }
-function hashedTotal<F extends {
+export function hashedTotal<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(map: HashMapType<Keyed<F>, number, BuildHasherDefaultType>, drop0?: (value: F) => void): number {
 	{
@@ -1169,7 +1170,7 @@ function hashedTotal<F extends {
 		}
 	}
 }
-function treeMade<F extends {
+export function treeMade<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(first: Keyed<F>, second: Keyed<F>, dictionary2: {
 	readonly clone: (value: F, at?: LocationType) => F;
@@ -1179,38 +1180,15 @@ function treeMade<F extends {
 	let live = true;
 	let live2 = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			{
-				let unwound2 = false;
+				let unwound = false;
 				try {
 					live = false;
-					const held: [Keyed<F>, number] = [first, 1] satisfies [Keyed<F>, number];
-					let s!: [Keyed<F>, number];
-					let live3 = true;
-					{
-						let unwound = false;
-						try {
-							live2 = false;
-							s = [second, 2] satisfies [Keyed<F>, number];
-							live3 = false;
-						} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								if (live3) {
-									dropGlue13(held, drop0);
-								}
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								if (live3) {
-									dropGlue13(held, drop0);
-								}
-							}
-						}
-					}
-					return BTreeMap.from([held, s] satisfies [Keyed<F>, number][], impl5<F>(drop0), {
+					const s: [Keyed<F>, number] = [first, 1] satisfies [Keyed<F>, number];
+					live2 = false;
+					return BTreeMap.from([s, [second, 2] satisfies [Keyed<F>, number]] satisfies [Keyed<F>, number][], impl5<F>(drop0), {
 						...impl1<F>(drop0),
 						isEq: true
 					}, Layouts.tuple([Layouts.structure([{
@@ -1243,42 +1221,42 @@ function treeMade<F extends {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}]), { key: (value: Keyed<F>): void => {
-						dropGlue14(value, drop0);
+						dropGlue13(value, drop0);
 					} });
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						if (live2) {
-							dropGlue14(second, drop0);
+							dropGlue13(second, drop0);
 						}
 					});
-					throw thrown2;
+					throw thrown;
 				} finally {
-					if (!unwound2) {
+					if (!unwound) {
 						if (live2) {
-							dropGlue14(second, drop0);
+							dropGlue13(second, drop0);
 						}
 					}
 				}
 			}
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (live) {
-					dropGlue14(first, drop0);
+					dropGlue13(first, drop0);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				if (live) {
-					dropGlue14(first, drop0);
+					dropGlue13(first, drop0);
 				}
 			}
 		}
 	}
 }
-function moved(): undefined {
+export function moved(): undefined {
 	let hashed: HashMapType<Keyed<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]>, number, BuildHasherDefaultType> = HashMap.Default<Keyed<{
@@ -1491,8 +1469,8 @@ export function impl1<F>(drop0?: (value: F) => void): {
 export function impl3<F>(drop0?: (value: F) => void): {
 	"hash"(value: Keyed<F>, right: HasherType): undefined;
 } {
-	const record3 = { hash: <H>(arg0: Keyed<F>, arg1: HasherType, drop1?: (value: HasherType) => void): undefined => {
-		return hash(arg0, arg1, drop0, drop1);
+	const record3 = { hash: <H>(arg0: Keyed<F>, arg1: HasherType): undefined => {
+		return hash(arg0, mirrorLent(arg1), Hasher.record, drop0);
 	} };
 	return record3;
 }
@@ -1512,16 +1490,16 @@ export function impl5<F>(drop0?: (value: F) => void): {
 	} };
 	return record5;
 }
-const closureOf$[crate]_188406 = (base2: number, by2: number): {
+const closureOf$[crate]_202336 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:188406", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:202336", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:188406", Island.of<[number, number]>({
+Island.registerClosure("[crate]:202336", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -1529,4 +1507,4 @@ Island.registerClosure("[crate]:188406", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_188406);
+}), closureOf$[crate]_202336);

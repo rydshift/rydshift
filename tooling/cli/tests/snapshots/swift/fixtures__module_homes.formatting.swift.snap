@@ -1,0 +1,28 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.module_homes {
+    public enum formatting {
+        public static func formatted(_ hours: Swift.Int8) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            return try crate.module_homes.offsets.OffsetFormat.format(crate.module_homes.offsets.OffsetFormat(hours: hours))
+        }
+    }
+}
+
+extension crate.module_homes.offsets.OffsetFormat {
+    public static func format(_ this: crate.module_homes.offsets.OffsetFormat) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+        var value: RydshiftMirror.RustString
+        var value_1: RydshiftMirror.Arguments
+        let args: RydshiftMirror.Tuple1<Swift.Int8> = RydshiftMirror.Tuple1(this.hours)
+        let value_2: Swift.Int8 = args._0
+        let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+            return try RydshiftMirror.Integer<Swift.Int8>.Display.fmt(value_2, formatter)
+        }
+        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+        value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: true, signMinus: false, alternate: false, zeroPad: true, debugHex: nil, width: .literal((3 as Swift.Int)), precision: nil)), RydshiftMirror.Piece.literal(":00")], args_1)
+        value = try RydshiftMirror.RustString.format(value_1)
+        return value
+    }
+}

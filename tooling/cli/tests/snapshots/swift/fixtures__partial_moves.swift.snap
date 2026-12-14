@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -188,8 +188,8 @@ extension crate {
         }
 
         public static func field_move() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.partial_moves.Noisy> = .`some`(crate.partial_moves.Noisy(RydshiftMirror.Str("left")))
-            let pair: crate.partial_moves.Pair = crate.partial_moves.Pair(left: operand!, right: crate.partial_moves.Noisy(RydshiftMirror.Str("right")))
+            let operand: crate.partial_moves.Noisy = crate.partial_moves.Noisy(RydshiftMirror.Str("left"))
+            let pair: crate.partial_moves.Pair = crate.partial_moves.Pair(left: operand, right: crate.partial_moves.Noisy(RydshiftMirror.Str("right")))
             var holds_part: Swift.Bool = true
             var live_pair: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -235,8 +235,8 @@ extension crate {
         }
 
         public static func conditional_field_move(_ flag: Swift.Bool) throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.partial_moves.Noisy> = .`some`(crate.partial_moves.Noisy(RydshiftMirror.Str("cond-left")))
-            let pair: crate.partial_moves.Pair = crate.partial_moves.Pair(left: operand!, right: crate.partial_moves.Noisy(RydshiftMirror.Str("cond-right")))
+            let operand: crate.partial_moves.Noisy = crate.partial_moves.Noisy(RydshiftMirror.Str("cond-left"))
+            let pair: crate.partial_moves.Pair = crate.partial_moves.Pair(left: operand, right: crate.partial_moves.Noisy(RydshiftMirror.Str("cond-right")))
             var holds_part: Swift.Bool = true
             var live_pair: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -298,9 +298,9 @@ extension crate {
         }
 
         public static func nested_move() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.partial_moves.Noisy> = .`some`(crate.partial_moves.Noisy(RydshiftMirror.Str("n-left")))
-            let operand_2: Swift.Optional<crate.partial_moves.Pair> = .`some`(crate.partial_moves.Pair(left: operand!, right: crate.partial_moves.Noisy(RydshiftMirror.Str("n-right"))))
-            let nested: crate.partial_moves.Nested = crate.partial_moves.Nested(pair: operand_2!, extra: crate.partial_moves.Noisy(RydshiftMirror.Str("n-extra")))
+            let operand: crate.partial_moves.Noisy = crate.partial_moves.Noisy(RydshiftMirror.Str("n-left"))
+            let operand_2: crate.partial_moves.Pair = crate.partial_moves.Pair(left: operand, right: crate.partial_moves.Noisy(RydshiftMirror.Str("n-right")))
+            let nested: crate.partial_moves.Nested = crate.partial_moves.Nested(pair: operand_2, extra: crate.partial_moves.Noisy(RydshiftMirror.Str("n-extra")))
             var holds_part: Swift.Bool = true
             var live_nested: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -399,9 +399,9 @@ extension crate {
         }
 
         public static func tuple_move() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.partial_moves.Noisy> = .`some`(crate.partial_moves.Noisy(RydshiftMirror.Str("t0")))
-            let operand_1: Swift.Optional<crate.partial_moves.Noisy> = .`some`(crate.partial_moves.Noisy(RydshiftMirror.Str("t1")))
-            let tuple: (crate.partial_moves.Noisy, crate.partial_moves.Noisy, crate.partial_moves.Noisy) = (operand!, operand_1!, crate.partial_moves.Noisy(RydshiftMirror.Str("t2")))
+            let operand: crate.partial_moves.Noisy = crate.partial_moves.Noisy(RydshiftMirror.Str("t0"))
+            let operand_1: crate.partial_moves.Noisy = crate.partial_moves.Noisy(RydshiftMirror.Str("t1"))
+            let tuple: (crate.partial_moves.Noisy, crate.partial_moves.Noisy, crate.partial_moves.Noisy) = (operand, operand_1, crate.partial_moves.Noisy(RydshiftMirror.Str("t2")))
             var holds_part: Swift.Bool = true
             var live_tuple: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -497,8 +497,8 @@ extension crate {
         }
 
         public static func pattern_partial() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.partial_moves.Noisy> = .`some`(crate.partial_moves.Noisy(RydshiftMirror.Str("p-left")))
-            let pair: crate.partial_moves.Pair = crate.partial_moves.Pair(left: operand!, right: crate.partial_moves.Noisy(RydshiftMirror.Str("p-right")))
+            let operand: crate.partial_moves.Noisy = crate.partial_moves.Noisy(RydshiftMirror.Str("p-left"))
+            let pair: crate.partial_moves.Pair = crate.partial_moves.Pair(left: operand, right: crate.partial_moves.Noisy(RydshiftMirror.Str("p-right")))
             var holds_part: Swift.Bool = true
             var live_pair: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -571,8 +571,8 @@ extension crate {
         }
 
         public static func pattern_whole() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.partial_moves.Noisy> = .`some`(crate.partial_moves.Noisy(RydshiftMirror.Str("w-left")))
-            let pair: crate.partial_moves.Pair = crate.partial_moves.Pair(left: operand!, right: crate.partial_moves.Noisy(RydshiftMirror.Str("w-right")))
+            let operand: crate.partial_moves.Noisy = crate.partial_moves.Noisy(RydshiftMirror.Str("w-left"))
+            let pair: crate.partial_moves.Pair = crate.partial_moves.Pair(left: operand, right: crate.partial_moves.Noisy(RydshiftMirror.Str("w-right")))
             var holds_part: Swift.Bool = true
             var holds_part_1: Swift.Bool = true
             var live_pair: Swift.Bool = true
@@ -995,8 +995,8 @@ extension crate {
         }
 
         public static func reassign_field() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.partial_moves.Noisy> = .`some`(crate.partial_moves.Noisy(RydshiftMirror.Str("r-left")))
-            var pair: crate.partial_moves.Pair = crate.partial_moves.Pair(left: operand!, right: crate.partial_moves.Noisy(RydshiftMirror.Str("r-right")))
+            let operand: crate.partial_moves.Noisy = crate.partial_moves.Noisy(RydshiftMirror.Str("r-left"))
+            var pair: crate.partial_moves.Pair = crate.partial_moves.Pair(left: operand, right: crate.partial_moves.Noisy(RydshiftMirror.Str("r-right")))
             var holds_part: Swift.Bool = true
             var live_pair: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -1068,8 +1068,8 @@ extension crate {
             try crate.partial_moves.match_result(RydshiftMirror.RustResult<crate.partial_moves.Noisy, crate.partial_moves.Noisy>.ok(crate.partial_moves.Noisy(RydshiftMirror.Str("ok"))))
             try crate.partial_moves.match_result(RydshiftMirror.RustResult<crate.partial_moves.Noisy, crate.partial_moves.Noisy>.err(crate.partial_moves.Noisy(RydshiftMirror.Str("err"))))
             do {
-                let operand_7: Swift.Optional<crate.partial_moves.Noisy> = .`some`(crate.partial_moves.Noisy(RydshiftMirror.Str("e0")))
-                try crate.partial_moves.match_enum(crate.partial_moves.Slot.Full(operand_7!, crate.partial_moves.Noisy(RydshiftMirror.Str("e1"))))
+                let operand_7: crate.partial_moves.Noisy = crate.partial_moves.Noisy(RydshiftMirror.Str("e0"))
+                try crate.partial_moves.match_enum(crate.partial_moves.Slot.Full(operand_7, crate.partial_moves.Noisy(RydshiftMirror.Str("e1"))))
             }
             try crate.partial_moves.match_enum(crate.partial_moves.Slot.Empty)
             try crate.partial_moves.if_let(Swift.Optional<crate.partial_moves.Noisy>.`some`(crate.partial_moves.Noisy(RydshiftMirror.Str("iflet"))))
@@ -1079,8 +1079,8 @@ extension crate {
         }
 
         public static func panic_case_aggregate_partial_move() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.partial_moves.Noisy> = .`some`(crate.partial_moves.Noisy(RydshiftMirror.Str("panic-left")))
-            let pair: crate.partial_moves.Pair = crate.partial_moves.Pair(left: operand!, right: crate.partial_moves.Noisy(RydshiftMirror.Str("panic-right")))
+            let operand: crate.partial_moves.Noisy = crate.partial_moves.Noisy(RydshiftMirror.Str("panic-left"))
+            let pair: crate.partial_moves.Pair = crate.partial_moves.Pair(left: operand, right: crate.partial_moves.Noisy(RydshiftMirror.Str("panic-right")))
             var holds_part: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let value: crate.partial_moves.Pair = pair

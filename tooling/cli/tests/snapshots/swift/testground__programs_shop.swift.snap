@@ -442,17 +442,17 @@ extension crate {
         }
 
         public protocol Object_Account: RydshiftMirror.DynamicLayout {
-            func Account_ledger() throws(RydshiftMirror.Panic) -> crate.programs_shop.Ledger
+            func testground_programs_shop_Account_ledger() throws(RydshiftMirror.Panic) -> crate.programs_shop.Ledger
 
-            func Account_ledger_mut() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.programs_shop.Ledger>
+            func testground_programs_shop_Account_ledger_mut() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.programs_shop.Ledger>
 
-            func Account_kind() throws(RydshiftMirror.Panic) -> RydshiftMirror.Str
+            func testground_programs_shop_Account_kind() throws(RydshiftMirror.Panic) -> RydshiftMirror.Str
 
-            func Account_deposit(_ param0: Swift.Int64, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError>
+            func testground_programs_shop_Account_deposit(_ param0: Swift.Int64, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError>
 
-            func Account_withdraw(_ param0: Swift.Int64, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError>
+            func testground_programs_shop_Account_withdraw(_ param0: Swift.Int64, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError>
 
-            func Account_summary() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_programs_shop_Account_summary() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -473,11 +473,11 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func Account_ledger() throws(RydshiftMirror.Panic) -> crate.programs_shop.Ledger {
+                public func testground_programs_shop_Account_ledger() throws(RydshiftMirror.Panic) -> crate.programs_shop.Ledger {
                     return try ObjectImplWitness.ledger(self.value.value)
                 }
 
-                public func Account_ledger_mut() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.programs_shop.Ledger> {
+                public func testground_programs_shop_Account_ledger_mut() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.programs_shop.Ledger> {
                     return try ObjectImplWitness.ledger_mut(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
                         return self.value.value
                     }, set: { (newValue: ObjectImplWitness.Value) -> () in
@@ -485,11 +485,11 @@ extension crate {
                     }))
                 }
 
-                public func Account_kind() throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
+                public func testground_programs_shop_Account_kind() throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
                     return try ObjectImplWitness.kind(self.value.value)
                 }
 
-                public func Account_deposit(_ param0: Swift.Int64, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError> {
+                public func testground_programs_shop_Account_deposit(_ param0: Swift.Int64, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError> {
                     return try ObjectImplWitness.deposit(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
                         return self.value.value
                     }, set: { (newValue: ObjectImplWitness.Value) -> () in
@@ -497,7 +497,7 @@ extension crate {
                     }), param0, param1)
                 }
 
-                public func Account_withdraw(_ param0: Swift.Int64, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError> {
+                public func testground_programs_shop_Account_withdraw(_ param0: Swift.Int64, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError> {
                     return try ObjectImplWitness.withdraw(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
                         return self.value.value
                     }, set: { (newValue: ObjectImplWitness.Value) -> () in
@@ -505,7 +505,7 @@ extension crate {
                     }), param0, param1)
                 }
 
-                public func Account_summary() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_programs_shop_Account_summary() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.summary(self.value.value)
                 }
 
@@ -515,6 +515,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -529,29 +541,30 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Account_ledger() throws(RydshiftMirror.Panic) -> crate.programs_shop.Ledger {
+                public func testground_programs_shop_Account_ledger() throws(RydshiftMirror.Panic) -> crate.programs_shop.Ledger {
                     return try ObjectImplWitness.ledger(self.value.value)
                 }
 
-                public func Account_ledger_mut() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.programs_shop.Ledger> {
+                public func testground_programs_shop_Account_ledger_mut() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.programs_shop.Ledger> {
                     return try ObjectImplWitness.ledger_mut(self.value)
                 }
 
-                public func Account_kind() throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
+                public func testground_programs_shop_Account_kind() throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
                     return try ObjectImplWitness.kind(self.value.value)
                 }
 
-                public func Account_deposit(_ param0: Swift.Int64, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError> {
+                public func testground_programs_shop_Account_deposit(_ param0: Swift.Int64, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError> {
                     return try ObjectImplWitness.deposit(self.value, param0, param1)
                 }
 
-                public func Account_withdraw(_ param0: Swift.Int64, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError> {
+                public func testground_programs_shop_Account_withdraw(_ param0: Swift.Int64, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError> {
                     return try ObjectImplWitness.withdraw(self.value, param0, param1)
                 }
 
-                public func Account_summary() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_programs_shop_Account_summary() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.summary(self.value.value)
                 }
 
@@ -561,6 +574,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -575,29 +602,30 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Account_ledger() throws(RydshiftMirror.Panic) -> crate.programs_shop.Ledger {
+                public func testground_programs_shop_Account_ledger() throws(RydshiftMirror.Panic) -> crate.programs_shop.Ledger {
                     return try ObjectImplWitness.ledger(self.value)
                 }
 
-                public func Account_ledger_mut() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.programs_shop.Ledger> {
+                public func testground_programs_shop_Account_ledger_mut() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.programs_shop.Ledger> {
                     Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
                 }
 
-                public func Account_kind() throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
+                public func testground_programs_shop_Account_kind() throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
                     return try ObjectImplWitness.kind(self.value)
                 }
 
-                public func Account_deposit(_ param0: Swift.Int64, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError> {
+                public func testground_programs_shop_Account_deposit(_ param0: Swift.Int64, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError> {
                     Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
                 }
 
-                public func Account_withdraw(_ param0: Swift.Int64, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError> {
+                public func testground_programs_shop_Account_withdraw(_ param0: Swift.Int64, _ param1: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError> {
                     Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
                 }
 
-                public func Account_summary() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_programs_shop_Account_summary() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.summary(self.value)
                 }
 
@@ -608,33 +636,47 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness: crate.programs_shop.Account {
                 public typealias Value = any crate.programs_shop.Object_Account
 
                 public static func ledger(_ param0: any crate.programs_shop.Object_Account) throws(RydshiftMirror.Panic) -> crate.programs_shop.Ledger {
-                    return try param0.Account_ledger()
+                    return try param0.testground_programs_shop_Account_ledger()
                 }
 
                 public static func ledger_mut(_ param0: RydshiftMirror.MutRef<any crate.programs_shop.Object_Account>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.programs_shop.Ledger> {
-                    return try param0.value.Account_ledger_mut()
+                    return try param0.value.testground_programs_shop_Account_ledger_mut()
                 }
 
                 public static func kind(_ param0: any crate.programs_shop.Object_Account) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
-                    return try param0.Account_kind()
+                    return try param0.testground_programs_shop_Account_kind()
                 }
 
                 public static func deposit(_ param0: RydshiftMirror.MutRef<any crate.programs_shop.Object_Account>, _ param1: Swift.Int64, _ param2: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError> {
-                    return try param0.value.Account_deposit(param1, param2)
+                    return try param0.value.testground_programs_shop_Account_deposit(param1, param2)
                 }
 
                 public static func withdraw(_ param0: RydshiftMirror.MutRef<any crate.programs_shop.Object_Account>, _ param1: Swift.Int64, _ param2: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), crate.programs_shop.BankError> {
-                    return try param0.value.Account_withdraw(param1, param2)
+                    return try param0.value.testground_programs_shop_Account_withdraw(param1, param2)
                 }
 
                 public static func summary(_ param0: any crate.programs_shop.Object_Account) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Account_summary()
+                    return try param0.testground_programs_shop_Account_summary()
                 }
 
                 public static func _dropValue(_ dropped: any crate.programs_shop.Object_Account) throws(RydshiftMirror.Panic) -> () {
@@ -826,11 +868,11 @@ extension crate {
             var live_accounts: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let called_closure_3: (any crate.programs_shop.Object_Account) throws(RydshiftMirror.Panic) -> Swift.Bool = { (account: any crate.programs_shop.Object_Account) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                    return (try account.Account_ledger()).balance > (0 as Swift.Int64)
+                    return (try account.testground_programs_shop_Account_ledger()).balance > (0 as Swift.Int64)
                 }
                 let operand_4: (RydshiftMirror.Str, RydshiftMirror.Owning<any crate.programs_shop.Object_Account, Swift.Bool>) = (RydshiftMirror.Str("positive"), RydshiftMirror.Owning(called_closure_3, drop: nil))
                 let called_closure_4: (any crate.programs_shop.Object_Account) throws(RydshiftMirror.Panic) -> Swift.Bool = { (account_1: any crate.programs_shop.Object_Account) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                    return (try account_1.Account_ledger()).balance >= (50000 as Swift.Int64)
+                    return (try account_1.testground_programs_shop_Account_ledger()).balance >= (50000 as Swift.Int64)
                 }
                 let rules: Swift.Array<(RydshiftMirror.Str, RydshiftMirror.Owning<any crate.programs_shop.Object_Account, Swift.Bool>)> = [operand_4, (RydshiftMirror.Str("cushion"), RydshiftMirror.Owning(called_closure_4, drop: nil))]
                 var live_rules: Swift.Bool = true
@@ -861,7 +903,7 @@ extension crate {
                         let results: RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Bool)> = try value_17.map(value_16).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
                         do {
                             var value_18: RydshiftMirror.Arguments
-                            let temporary_1: RydshiftMirror.RustString = try account_2.value.Account_summary()
+                            let temporary_1: RydshiftMirror.RustString = try account_2.value.testground_programs_shop_Account_summary()
                             let args_2: (RydshiftMirror.RustString, RydshiftMirror.Vec<(RydshiftMirror.Str, Swift.Bool)>) = (temporary_1, results)
                             let value_19: RydshiftMirror.RustString = args_2.0
                             let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -876,7 +918,7 @@ extension crate {
                             value_18 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                             try RydshiftMirror.Io.print(value_18)
                         }
-                        block_1: for entry: crate.programs_shop.Entry in (try account_2.value.Account_ledger()).entries.elements {
+                        block_1: for entry: crate.programs_shop.Entry in (try account_2.value.testground_programs_shop_Account_ledger()).entries.elements {
                             let value_22: crate.programs_shop.Entry = entry
                             block_2: do {
                                 block_3: do {
@@ -936,7 +978,7 @@ extension crate {
                     do {
                         var value_35: RydshiftMirror.Arguments
                         let called_closure_12: (RydshiftMirror.Box<any crate.programs_shop.Object_Account>) throws(RydshiftMirror.Panic) -> Swift.Int64 = { (account_4: RydshiftMirror.Box<any crate.programs_shop.Object_Account>) throws(RydshiftMirror.Panic) -> Swift.Int64 in
-                            return (try account_4.value.Account_ledger()).balance
+                            return (try account_4.value.testground_programs_shop_Account_ledger()).balance
                         }
                         let operand_8: RydshiftMirror.MapIter<RydshiftMirror.Box<any crate.programs_shop.Object_Account>, Swift.Int64> = RydshiftMirror.Elements(accounts.elements[...], .coercible).map(called_closure_12)
                         let called_closure_13: (Swift.Int64) throws(RydshiftMirror.Panic) -> Swift.Bool = { (balance: Swift.Int64) throws(RydshiftMirror.Panic) -> Swift.Bool in
@@ -1862,7 +1904,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17056052843937946737, high: 224495680844559073)
+                return RydshiftMirror.TypeId(low: 15270641746742371312, high: 12439992547737545549)
             }
         }
 
@@ -1888,7 +1930,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 1099073108797210035, high: 13428570300872395890)
+                return RydshiftMirror.TypeId(low: 4507559731238805585, high: 15980693952378035964)
             }
         }
 
@@ -1914,7 +1956,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 4032499428703753643, high: 3806508895816477329)
+                return RydshiftMirror.TypeId(low: 13042527321083884697, high: 3031597950855035020)
             }
         }
 
@@ -1940,7 +1982,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 1044034439513381829, high: 9406636610556152755)
+                return RydshiftMirror.TypeId(low: 8068780293170296606, high: 16443227603042454678)
             }
         }
 
@@ -1966,7 +2008,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9751745659460229872, high: 2328445020844516127)
+                return RydshiftMirror.TypeId(low: 13563678436472721368, high: 17145245596943532150)
             }
         }
 
@@ -1992,7 +2034,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 11064561275360405562, high: 15939668111221476614)
+                return RydshiftMirror.TypeId(low: 13729467816123727736, high: 15585381453235445058)
             }
         }
 
@@ -2018,7 +2060,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 7268089467358660039, high: 1106836843401311)
+                return RydshiftMirror.TypeId(low: 6651494886301418413, high: 1258263150801685656)
             }
         }
     }

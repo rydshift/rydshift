@@ -51,7 +51,7 @@ extension crate.crossed_types {
             try crate.crossed_types.shapes.Circle._islandCodec().encode(circle, &writer)
             try RydshiftMirror.IslandCodecs.u32.encode(by, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1558()
+                rydshift_lib_testground_islands_island_2506()
             })
             let value: crate.crossed_types.shapes.Circle = try crate.crossed_types.shapes.Circle._islandCodec().decode(&reader)
             try reader.finish()
@@ -62,7 +62,7 @@ extension crate.crossed_types {
             var writer = RydshiftMirror.Island.begin()
             try crate.crossed_types.shapes.Circle._islandCodec().encode(circle, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1559()
+                rydshift_lib_testground_islands_island_2507()
             })
             let value: Swift.UInt32 = try RydshiftMirror.IslandCodecs.u32.decode(&reader)
             try reader.finish()

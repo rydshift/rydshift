@@ -15,7 +15,7 @@ export type NamedRecord<Self> = {
 export type NamedObjectRecord<Self> = {
 	"name"(arg0: Self, caller0?: LocationType): RustStringType;
 };
-type Loud = {
+export type Loud = {
 	0: string;
 };
 export function name(self: Loud): RustStringType {
@@ -39,7 +39,7 @@ export function drop(self: Loud): undefined {
 	print(v);
 	return;
 }
-function unsafeCells(): undefined {
+export function unsafeCells(): undefined {
 	let cell2: number = 41;
 	const place: Ref<number> = ref(() => {
 		return cell2;

@@ -7,7 +7,7 @@ import type { Arguments, Argument } from "@rydshift/mirror";
 import "./island_errors.ts";
 import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -29,5 +29,5 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 export function main(): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:2055");
+	Island.call(island, "rydshift:lib:fixtures_islands:island:2948");
 }

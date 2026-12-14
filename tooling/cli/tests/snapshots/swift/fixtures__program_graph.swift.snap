@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -321,13 +321,11 @@ extension crate.program_graph.Graph {
         do {
             let value = visited
             let value_1 = try RydshiftMirror.Bounds.checked(start, value.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (34 as Swift.UInt32), column: (16 as Swift.UInt32)))
-            let called_closure_0: () -> Swift.Bool = { () -> Swift.Bool in
+            let value_2 = RydshiftMirror.MutRef(get: { () -> Swift.Bool in
                 return value.elements[value_1]
-            }
-            let called_closure_1: (Swift.Bool) -> () = { (written: Swift.Bool) -> () in
+            }, set: { (written: Swift.Bool) -> () in
                 value.elements[value_1] = written
-            }
-            let value_2 = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+            })
             value_2.value = true
         }
         block: while true {
@@ -349,13 +347,11 @@ extension crate.program_graph.Graph {
                             do {
                                 let value_8 = visited
                                 let value_9 = try RydshiftMirror.Bounds.checked(neighbor, value_8.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (39 as Swift.UInt32), column: (28 as Swift.UInt32)))
-                                let called_closure_2: () -> Swift.Bool = { () -> Swift.Bool in
+                                let value_10 = RydshiftMirror.MutRef(get: { () -> Swift.Bool in
                                     return value_8.elements[value_9]
-                                }
-                                let called_closure_3: (Swift.Bool) -> () = { (written_1: Swift.Bool) -> () in
+                                }, set: { (written_1: Swift.Bool) -> () in
                                     value_8.elements[value_9] = written_1
-                                }
-                                let value_10 = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3)
+                                })
                                 value_10.value = true
                             }
                             try queue.pushBack(neighbor)
@@ -387,13 +383,11 @@ extension crate.program_graph.Graph {
                 do {
                     let value = incoming
                     let value_1 = try RydshiftMirror.Bounds.checked(neighbor, value.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (69 as Swift.UInt32), column: (25 as Swift.UInt32)))
-                    let called_closure_0: () -> Swift.Int32 = { () -> Swift.Int32 in
+                    let value_2 = RydshiftMirror.MutRef(get: { () -> Swift.Int32 in
                         return value.elements[value_1]
-                    }
-                    let called_closure_1: (Swift.Int32) -> () = { (written: Swift.Int32) -> () in
+                    }, set: { (written: Swift.Int32) -> () in
                         value.elements[value_1] = written
-                    }
-                    let value_2 = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+                    })
                     value_2.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_2.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (69 as Swift.UInt32), column: (17 as Swift.UInt32)))
                 }
             }
@@ -410,10 +404,10 @@ extension crate.program_graph.Graph {
                     }
                 }
             } catch let panic {
-                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     try value_3.drop()
                 }
-                RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                 throw panic
             }
             try value_3.drop()
@@ -435,13 +429,11 @@ extension crate.program_graph.Graph {
                         do {
                             let value_7 = incoming
                             let value_8 = try RydshiftMirror.Bounds.checked(neighbor_1, value_7.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (82 as Swift.UInt32), column: (25 as Swift.UInt32)))
-                            let called_closure_3: () -> Swift.Int32 = { () -> Swift.Int32 in
+                            let value_9 = RydshiftMirror.MutRef(get: { () -> Swift.Int32 in
                                 return value_7.elements[value_8]
-                            }
-                            let called_closure_4: (Swift.Int32) -> () = { (written_1: Swift.Int32) -> () in
+                            }, set: { (written_1: Swift.Int32) -> () in
                                 value_7.elements[value_8] = written_1
-                            }
-                            let value_9 = RydshiftMirror.MutRef(get: called_closure_3, set: called_closure_4)
+                            })
                             value_9.value = try RydshiftMirror.Integer<Swift.Int32>.sub(value_9.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (82 as Swift.UInt32), column: (17 as Swift.UInt32)))
                         }
                         let value_10 = incoming
@@ -465,13 +457,11 @@ extension crate.program_graph.Graph {
             let value: Swift.Optional<Swift.UInt64> = Swift.Optional<Swift.UInt64>.`some`((0 as Swift.UInt64))
             let value_1 = distances
             let value_2 = try RydshiftMirror.Bounds.checked(start, value_1.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (94 as Swift.UInt32), column: (18 as Swift.UInt32)))
-            let called_closure_0: () -> Swift.Optional<Swift.UInt64> = { () -> Swift.Optional<Swift.UInt64> in
+            let value_3 = RydshiftMirror.MutRef(get: { () -> Swift.Optional<Swift.UInt64> in
                 return value_1.elements[value_2]
-            }
-            let called_closure_1: (Swift.Optional<Swift.UInt64>) -> () = { (written: Swift.Optional<Swift.UInt64>) -> () in
+            }, set: { (written: Swift.Optional<Swift.UInt64>) -> () in
                 value_1.elements[value_2] = written
-            }
-            let value_3 = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+            })
             value_3.value = value
         }
         try queue.push(RydshiftMirror.Reverse<(Swift.UInt64, Swift.UInt)>(((0 as Swift.UInt64), start)))
@@ -487,10 +477,10 @@ extension crate.program_graph.Graph {
                     do {
                         let value_5 = distances
                         let value_6 = try RydshiftMirror.Bounds.checked(node, value_5.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (97 as Swift.UInt32), column: (25 as Swift.UInt32)))
-                        let called_closure_2: (Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.Bool = { (known: Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                        let called_closure_0: (Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.Bool = { (known: Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.Bool in
                             return distance > known
                         }
-                        if try value_5.elements[value_6].isSomeAnd(called_closure_2) {
+                        if try value_5.elements[value_6].isSomeAnd(called_closure_0) {
                             continue block
                         }
                     }
@@ -502,21 +492,19 @@ extension crate.program_graph.Graph {
                         let candidate: Swift.UInt64 = try RydshiftMirror.Integer<Swift.UInt64>.add(distance, weight, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (101 as Swift.UInt32), column: (33 as Swift.UInt32)))
                         let value_9 = distances
                         let value_10 = try RydshiftMirror.Bounds.checked(neighbor, value_9.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (102 as Swift.UInt32), column: (29 as Swift.UInt32)))
-                        let called_closure_3: (Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.Bool = { (known_1: Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                        let called_closure_1: (Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.Bool = { (known_1: Swift.UInt64) throws(RydshiftMirror.Panic) -> Swift.Bool in
                             return candidate < known_1
                         }
-                        if try value_9.elements[value_10].isNoneOr(called_closure_3) {
+                        if try value_9.elements[value_10].isNoneOr(called_closure_1) {
                             do {
                                 let value_11: Swift.Optional<Swift.UInt64> = Swift.Optional<Swift.UInt64>.`some`(candidate)
                                 let value_12 = distances
                                 let value_13 = try RydshiftMirror.Bounds.checked(neighbor, value_12.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (103 as Swift.UInt32), column: (30 as Swift.UInt32)))
-                                let called_closure_4: () -> Swift.Optional<Swift.UInt64> = { () -> Swift.Optional<Swift.UInt64> in
+                                let value_14 = RydshiftMirror.MutRef(get: { () -> Swift.Optional<Swift.UInt64> in
                                     return value_12.elements[value_13]
-                                }
-                                let called_closure_5: (Swift.Optional<Swift.UInt64>) -> () = { (written_1: Swift.Optional<Swift.UInt64>) -> () in
+                                }, set: { (written_1: Swift.Optional<Swift.UInt64>) -> () in
                                     value_12.elements[value_13] = written_1
-                                }
-                                let value_14 = RydshiftMirror.MutRef(get: called_closure_4, set: called_closure_5)
+                                })
                                 value_14.value = value_11
                             }
                             try queue.push(RydshiftMirror.Reverse<(Swift.UInt64, Swift.UInt)>((candidate, neighbor)))
@@ -541,13 +529,11 @@ extension crate.program_graph.UnionFind {
         defer {
             this_place = this_held
         }
-        let called_closure_0: () -> crate.program_graph.UnionFind = { () -> crate.program_graph.UnionFind in
+        let this: RydshiftMirror.MutRef<crate.program_graph.UnionFind> = RydshiftMirror.MutRef(get: { () -> crate.program_graph.UnionFind in
             return this_held
-        }
-        let called_closure_1: (crate.program_graph.UnionFind) -> () = { (written: crate.program_graph.UnionFind) -> () in
+        }, set: { (written: crate.program_graph.UnionFind) -> () in
             this_held = written
-        }
-        let this: RydshiftMirror.MutRef<crate.program_graph.UnionFind> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+        })
         do {
             let value = this.value.parent
             let value_1 = try RydshiftMirror.Bounds.checked(node, value.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (129 as Swift.UInt32), column: (23 as Swift.UInt32)))
@@ -559,13 +545,11 @@ extension crate.program_graph.UnionFind {
                     let value_5: Swift.UInt = try crate.program_graph.UnionFind.find(&value_4.value, value_2.elements[value_3])
                     let value_6 = this.value.parent
                     let value_7 = try RydshiftMirror.Bounds.checked(node, value_6.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (130 as Swift.UInt32), column: (24 as Swift.UInt32)))
-                    let called_closure_2: () -> Swift.UInt = { () -> Swift.UInt in
+                    let value_8 = RydshiftMirror.MutRef(get: { () -> Swift.UInt in
                         return value_6.elements[value_7]
-                    }
-                    let called_closure_3: (Swift.UInt) -> () = { (written_1: Swift.UInt) -> () in
+                    }, set: { (written_1: Swift.UInt) -> () in
                         value_6.elements[value_7] = written_1
-                    }
-                    let value_8 = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3)
+                    })
                     value_8.value = value_5
                 }
             }
@@ -580,13 +564,11 @@ extension crate.program_graph.UnionFind {
         defer {
             this_place = this_held
         }
-        let called_closure_0: () -> crate.program_graph.UnionFind = { () -> crate.program_graph.UnionFind in
+        let this: RydshiftMirror.MutRef<crate.program_graph.UnionFind> = RydshiftMirror.MutRef(get: { () -> crate.program_graph.UnionFind in
             return this_held
-        }
-        let called_closure_1: (crate.program_graph.UnionFind) -> () = { (written: crate.program_graph.UnionFind) -> () in
+        }, set: { (written: crate.program_graph.UnionFind) -> () in
             this_held = written
-        }
-        let this: RydshiftMirror.MutRef<crate.program_graph.UnionFind> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+        })
         let value = this
         var left_root: Swift.UInt = try crate.program_graph.UnionFind.find(&value.value, left)
         let value_1 = this
@@ -602,20 +584,16 @@ extension crate.program_graph.UnionFind {
             let value_5 = try RydshiftMirror.Bounds.checked(right_root, value_4.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (141 as Swift.UInt32), column: (44 as Swift.UInt32)))
             if value_6 < value_4.elements[value_5] {
                 do {
-                    let called_closure_2: () -> Swift.UInt = { () -> Swift.UInt in
+                    let value_7 = RydshiftMirror.MutRef(get: { () -> Swift.UInt in
                         return left_root
-                    }
-                    let called_closure_3: (Swift.UInt) -> () = { (written_1: Swift.UInt) -> () in
+                    }, set: { (written_1: Swift.UInt) -> () in
                         left_root = written_1
-                    }
-                    let value_7 = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3)
-                    let called_closure_4: () -> Swift.UInt = { () -> Swift.UInt in
+                    })
+                    let value_8 = RydshiftMirror.MutRef(get: { () -> Swift.UInt in
                         return right_root
-                    }
-                    let called_closure_5: (Swift.UInt) -> () = { (written_2: Swift.UInt) -> () in
+                    }, set: { (written_2: Swift.UInt) -> () in
                         right_root = written_2
-                    }
-                    let value_8 = RydshiftMirror.MutRef(get: called_closure_4, set: called_closure_5)
+                    })
                     RydshiftMirror.Memory.swap(&value_7.value, &value_8.value)
                 }
             }
@@ -624,13 +602,11 @@ extension crate.program_graph.UnionFind {
             let value_9: Swift.UInt = left_root
             let value_10 = this.value.parent
             let value_11 = try RydshiftMirror.Bounds.checked(right_root, value_10.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (144 as Swift.UInt32), column: (20 as Swift.UInt32)))
-            let called_closure_6: () -> Swift.UInt = { () -> Swift.UInt in
+            let value_12 = RydshiftMirror.MutRef(get: { () -> Swift.UInt in
                 return value_10.elements[value_11]
-            }
-            let called_closure_7: (Swift.UInt) -> () = { (written_3: Swift.UInt) -> () in
+            }, set: { (written_3: Swift.UInt) -> () in
                 value_10.elements[value_11] = written_3
-            }
-            let value_12 = RydshiftMirror.MutRef(get: called_closure_6, set: called_closure_7)
+            })
             value_12.value = value_9
         }
         do {
@@ -639,13 +615,11 @@ extension crate.program_graph.UnionFind {
             let value_15 = value_13.elements[value_14]
             let value_16 = this.value.size
             let value_17 = try RydshiftMirror.Bounds.checked(left_root, value_16.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (145 as Swift.UInt32), column: (18 as Swift.UInt32)))
-            let called_closure_8: () -> Swift.UInt = { () -> Swift.UInt in
+            let value_18 = RydshiftMirror.MutRef(get: { () -> Swift.UInt in
                 return value_16.elements[value_17]
-            }
-            let called_closure_9: (Swift.UInt) -> () = { (written_4: Swift.UInt) -> () in
+            }, set: { (written_4: Swift.UInt) -> () in
                 value_16.elements[value_17] = written_4
-            }
-            let value_18 = RydshiftMirror.MutRef(get: called_closure_8, set: called_closure_9)
+            })
             value_18.value = try RydshiftMirror.Integer<Swift.UInt>.add(value_18.value, value_15, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (145 as Swift.UInt32), column: (9 as Swift.UInt32)))
         }
         do {
@@ -660,14 +634,14 @@ extension crate.program_graph.UnionFind {
         do {
             let value = (0 as Swift.UInt)
             let value_1 = this.parent.len
-            var next: Swift.Optional<Swift.UInt> = RydshiftMirror.Integer<Swift.UInt>.rangeStart(value, value_1)
-            block: while let node: Swift.UInt = next {
-                next = RydshiftMirror.Integer<Swift.UInt>.rangeNext(node, value_1)
-                let root: Swift.UInt = try crate.program_graph.UnionFind.find(&this, node)
-                do {
-                    let value_2 = groups
-                    let value_3 = try RydshiftMirror.Bounds.checked(root, value_2.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (154 as Swift.UInt32), column: (19 as Swift.UInt32)))
-                    try value_2.elements[value_3].push(node)
+            if value < value_1 {
+                block: for node: Swift.UInt in value ..< value_1 {
+                    let root: Swift.UInt = try crate.program_graph.UnionFind.find(&this, node)
+                    do {
+                        let value_2 = groups
+                        let value_3 = try RydshiftMirror.Bounds.checked(root, value_2.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_graph.rs", line: (154 as Swift.UInt32), column: (19 as Swift.UInt32)))
+                        try value_2.elements[value_3].push(node)
+                    }
                 }
             }
         }

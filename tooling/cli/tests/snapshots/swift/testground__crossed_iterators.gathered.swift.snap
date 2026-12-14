@@ -16,7 +16,7 @@ extension crate.crossed_iterators {
         public protocol Object_Takes<G>: RydshiftMirror.DynamicLayout {
             associatedtype G
 
-            func Takes_took(_ param0: G) throws(RydshiftMirror.Panic) -> Swift.Int32
+            func testground_crossed_iterators_gathered_Takes_took(_ param0: G) throws(RydshiftMirror.Panic) -> Swift.Int32
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -39,7 +39,7 @@ extension crate.crossed_iterators {
 
                 public typealias G = ObjectImplWitness.G
 
-                public func Takes_took(_ param0: G) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_iterators_gathered_Takes_took(_ param0: G) throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.took(self.value.value, param0)
                 }
 
@@ -49,6 +49,18 @@ extension crate.crossed_iterators {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -63,11 +75,12 @@ extension crate.crossed_iterators {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias G = ObjectImplWitness.G
 
-                public func Takes_took(_ param0: G) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_iterators_gathered_Takes_took(_ param0: G) throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.took(self.value.value, param0)
                 }
 
@@ -77,6 +90,20 @@ extension crate.crossed_iterators {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -91,11 +118,12 @@ extension crate.crossed_iterators {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias G = ObjectImplWitness.G
 
-                public func Takes_took(_ param0: G) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_iterators_gathered_Takes_took(_ param0: G) throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.took(self.value, param0)
                 }
 
@@ -106,6 +134,20 @@ extension crate.crossed_iterators {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0>: crate.crossed_iterators.gathered.Takes {
@@ -114,7 +156,7 @@ extension crate.crossed_iterators {
                 public typealias G = ObjectAssociated0
 
                 public static func took(_ param0: any crate.crossed_iterators.gathered.Object_Takes<ObjectAssociated0>, _ param1: ObjectAssociated0) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                    return try param0.Takes_took(param1)
+                    return try param0.testground_crossed_iterators_gathered_Takes_took(param1)
                 }
             }
         }
@@ -258,11 +300,11 @@ extension crate.crossed_iterators {
 
             associatedtype E
 
-            func Collects_many<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E>
+            func testground_crossed_iterators_gathered_Collects_many<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E>
 
-            func Collects_maybe<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: Swift.Optional<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == Swift.Optional<E>
+            func testground_crossed_iterators_gathered_Collects_maybe<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: Swift.Optional<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == Swift.Optional<E>
 
-            func Collects_tagged<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: (E, Swift.UInt8), _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == (E, Swift.UInt8)
+            func testground_crossed_iterators_gathered_Collects_tagged<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: (E, Swift.UInt8), _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == (E, Swift.UInt8)
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -287,15 +329,15 @@ extension crate.crossed_iterators {
 
                 public typealias E = ObjectImplWitness.E
 
-                public func Collects_many<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
+                public func testground_crossed_iterators_gathered_Collects_many<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
                     return try ObjectImplWitness.many(self.value.value, param1, param2, witness4)
                 }
 
-                public func Collects_maybe<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: Swift.Optional<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == Swift.Optional<E> {
+                public func testground_crossed_iterators_gathered_Collects_maybe<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: Swift.Optional<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == Swift.Optional<E> {
                     return try ObjectImplWitness.maybe(self.value.value, param1, param2, witness4)
                 }
 
-                public func Collects_tagged<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: (E, Swift.UInt8), _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == (E, Swift.UInt8) {
+                public func testground_crossed_iterators_gathered_Collects_tagged<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: (E, Swift.UInt8), _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == (E, Swift.UInt8) {
                     return try ObjectImplWitness.tagged(self.value.value, param1, param2, witness4)
                 }
 
@@ -305,6 +347,18 @@ extension crate.crossed_iterators {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -319,21 +373,22 @@ extension crate.crossed_iterators {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias T = ObjectImplWitness.T
 
                 public typealias E = ObjectImplWitness.E
 
-                public func Collects_many<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
+                public func testground_crossed_iterators_gathered_Collects_many<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
                     return try ObjectImplWitness.many(self.value.value, param1, param2, witness4)
                 }
 
-                public func Collects_maybe<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: Swift.Optional<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == Swift.Optional<E> {
+                public func testground_crossed_iterators_gathered_Collects_maybe<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: Swift.Optional<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == Swift.Optional<E> {
                     return try ObjectImplWitness.maybe(self.value.value, param1, param2, witness4)
                 }
 
-                public func Collects_tagged<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: (E, Swift.UInt8), _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == (E, Swift.UInt8) {
+                public func testground_crossed_iterators_gathered_Collects_tagged<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: (E, Swift.UInt8), _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == (E, Swift.UInt8) {
                     return try ObjectImplWitness.tagged(self.value.value, param1, param2, witness4)
                 }
 
@@ -343,6 +398,20 @@ extension crate.crossed_iterators {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -357,21 +426,22 @@ extension crate.crossed_iterators {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias T = ObjectImplWitness.T
 
                 public typealias E = ObjectImplWitness.E
 
-                public func Collects_many<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
+                public func testground_crossed_iterators_gathered_Collects_many<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
                     return try ObjectImplWitness.many(self.value, param1, param2, witness4)
                 }
 
-                public func Collects_maybe<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: Swift.Optional<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == Swift.Optional<E> {
+                public func testground_crossed_iterators_gathered_Collects_maybe<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: Swift.Optional<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == Swift.Optional<E> {
                     return try ObjectImplWitness.maybe(self.value, param1, param2, witness4)
                 }
 
-                public func Collects_tagged<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: (E, Swift.UInt8), _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == (E, Swift.UInt8) {
+                public func testground_crossed_iterators_gathered_Collects_tagged<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: (E, Swift.UInt8), _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == (E, Swift.UInt8) {
                     return try ObjectImplWitness.tagged(self.value, param1, param2, witness4)
                 }
 
@@ -381,6 +451,20 @@ extension crate.crossed_iterators {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -392,15 +476,15 @@ extension crate.crossed_iterators {
                 public typealias E = ObjectAssociated1
 
                 public static func many<Witness4: crate.crossed_iterators.gathered.Takes>(_ param0: Value, _ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
-                    return try param0.Collects_many(param1, param2, witness4)
+                    return try param0.testground_crossed_iterators_gathered_Collects_many(param1, param2, witness4)
                 }
 
                 public static func maybe<Witness4: crate.crossed_iterators.gathered.Takes>(_ param0: Value, _ param1: T, _ param2: Swift.Optional<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == Swift.Optional<E> {
-                    return try param0.Collects_maybe(param1, param2, witness4)
+                    return try param0.testground_crossed_iterators_gathered_Collects_maybe(param1, param2, witness4)
                 }
 
                 public static func tagged<Witness4: crate.crossed_iterators.gathered.Takes>(_ param0: Value, _ param1: T, _ param2: (E, Swift.UInt8), _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == (E, Swift.UInt8) {
-                    return try param0.Collects_tagged(param1, param2, witness4)
+                    return try param0.testground_crossed_iterators_gathered_Collects_tagged(param1, param2, witness4)
                 }
             }
         }
@@ -529,6 +613,18 @@ extension crate.crossed_iterators {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Placed<ObjectImplWitness: crate.crossed_iterators.gathered.Collected>: Object_Collected {
@@ -542,6 +638,7 @@ extension crate.crossed_iterators {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias E = ObjectImplWitness.E
@@ -552,6 +649,20 @@ extension crate.crossed_iterators {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -566,6 +677,7 @@ extension crate.crossed_iterators {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias E = ObjectImplWitness.E
@@ -576,6 +688,20 @@ extension crate.crossed_iterators {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -656,8 +782,8 @@ extension crate.crossed_iterators {
                                     }
                                     let value_9 = RydshiftMirror.Owning(called_closure_0, drop: nil)
                                     let called_closure_1: (RydshiftMirror.Owning<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Swift.Int32>) -> (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted: RydshiftMirror.Owning<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, Swift.Int32>) -> (RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                                        return { (argument: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                                            return try adapted.call(argument)
+                                        return { (argument_1: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                                            return try adapted.call(argument_1)
                                         }
                                     }
                                     provided = try Witness2.map(operand_9, value_9.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.Int32>.self, RydshiftMirror.Location(file: "tooling/testground/src/crossed_iterators/gathered.rs", line: (92 as Swift.UInt32), column: (15 as Swift.UInt32)))
@@ -1419,9 +1545,9 @@ extension crate.crossed_iterators {
         }
 
         public enum drop_glue_0<F, DropF: RydshiftMirror.DropGlue>: RydshiftMirror.DropGlue where DropF.Value == F {
-            public typealias Value = RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>
+            public typealias Value = RydshiftMirror.Elements<F>
 
-            public static func drop(_ value: RydshiftMirror.Elements<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) throws(RydshiftMirror.Panic) -> () {
+            public static func drop(_ value: RydshiftMirror.Elements<F>) throws(RydshiftMirror.Panic) -> () {
                 try value.drop()
             }
         }
@@ -1450,21 +1576,21 @@ extension crate.crossed_iterators {
             public typealias E = Seen_E
 
             public static func collector(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.crossed_iterators.gathered.Object_Collects<Value, E>> {
-                return RydshiftMirror.Box((crate.crossed_iterators.gathered._CrossedObject0<Value, E, Impl.Value, Impl.E, Slot0_Generic_0, Slot0_Generic_1, Slot0_Generic_2>(original: (try Impl.collector(RydshiftMirror.CrossedViews.taken(param0, Source.self, as: Impl.Value.self))).value, Collects_many_param1: { (part: Value) -> Impl.Value in
+                return RydshiftMirror.Box((crate.crossed_iterators.gathered._CrossedObject0<Value, E, Impl.Value, Impl.E, Slot0_Generic_0, Slot0_Generic_1, Slot0_Generic_2>(original: (try Impl.collector(RydshiftMirror.CrossedViews.taken(param0, Source.self, as: Impl.Value.self))).value, testground_crossed_iterators_gathered_Collects_many_param1: { (part: Value) -> Impl.Value in
                     return RydshiftMirror.CrossedViews.taken(part, Source.self, as: Impl.Value.self)
-                }, Collects_many_param2: { (part: RydshiftMirror.Vec<E>) -> RydshiftMirror.Vec<Impl.E> in
+                }, testground_crossed_iterators_gathered_Collects_many_param2: { (part: RydshiftMirror.Vec<E>) -> RydshiftMirror.Vec<Impl.E> in
                     return part.crossed({ (part: E) -> Impl.E in
                         return RydshiftMirror.CrossedViews.converted(part, via: Caller_E.self, as: Impl.E.self)
                     })
-                }, Collects_maybe_param1: { (part: Value) -> Impl.Value in
+                }, testground_crossed_iterators_gathered_Collects_maybe_param1: { (part: Value) -> Impl.Value in
                     return RydshiftMirror.CrossedViews.taken(part, Source.self, as: Impl.Value.self)
-                }, Collects_maybe_param2: { (part: Swift.Optional<E>) -> Swift.Optional<Impl.E> in
+                }, testground_crossed_iterators_gathered_Collects_maybe_param2: { (part: Swift.Optional<E>) -> Swift.Optional<Impl.E> in
                     return part.map({ (part: E) -> Impl.E in
                         return RydshiftMirror.CrossedViews.converted(part, via: Caller_E.self, as: Impl.E.self)
                     })
-                }, Collects_tagged_param1: { (part: Value) -> Impl.Value in
+                }, testground_crossed_iterators_gathered_Collects_tagged_param1: { (part: Value) -> Impl.Value in
                     return RydshiftMirror.CrossedViews.taken(part, Source.self, as: Impl.Value.self)
-                }, Collects_tagged_param2: { (part: (E, Swift.UInt8)) -> (Impl.E, Swift.UInt8) in
+                }, testground_crossed_iterators_gathered_Collects_tagged_param2: { (part: (E, Swift.UInt8)) -> (Impl.E, Swift.UInt8) in
                     return { (whole: (E, Swift.UInt8)) -> (Impl.E, Swift.UInt8) in
                         return (RydshiftMirror.CrossedViews.converted(whole.0, via: Caller_E.self, as: Impl.E.self), whole.1)
                     }(part)
@@ -1482,7 +1608,7 @@ extension crate.crossed_iterators {
             }
         }
 
-        public struct _CrossedObject0<T, E, Original_T, Original_E, Original_Collects_many_Witness4: crate.crossed_iterators.gathered.Takes, Original_Collects_maybe_Witness4: crate.crossed_iterators.gathered.Takes, Original_Collects_tagged_Witness4: crate.crossed_iterators.gathered.Takes>: crate.crossed_iterators.gathered.Object_Collects, RydshiftMirror.CrossedConformer where Original_Collects_many_Witness4.Value == Original_T, Original_Collects_many_Witness4.G == RydshiftMirror.Vec<Original_E>, Original_Collects_maybe_Witness4.Value == Original_T, Original_Collects_maybe_Witness4.G == Swift.Optional<Original_E>, Original_Collects_tagged_Witness4.Value == Original_T, Original_Collects_tagged_Witness4.G == (Original_E, Swift.UInt8) {
+        public struct _CrossedObject0<T, E, Original_T, Original_E, Original_testground_crossed_iterators_gathered_Collects_many_Witness4: crate.crossed_iterators.gathered.Takes, Original_testground_crossed_iterators_gathered_Collects_maybe_Witness4: crate.crossed_iterators.gathered.Takes, Original_testground_crossed_iterators_gathered_Collects_tagged_Witness4: crate.crossed_iterators.gathered.Takes>: crate.crossed_iterators.gathered.Object_Collects, RydshiftMirror.CrossedConformer where Original_testground_crossed_iterators_gathered_Collects_many_Witness4.Value == Original_T, Original_testground_crossed_iterators_gathered_Collects_many_Witness4.G == RydshiftMirror.Vec<Original_E>, Original_testground_crossed_iterators_gathered_Collects_maybe_Witness4.Value == Original_T, Original_testground_crossed_iterators_gathered_Collects_maybe_Witness4.G == Swift.Optional<Original_E>, Original_testground_crossed_iterators_gathered_Collects_tagged_Witness4.Value == Original_T, Original_testground_crossed_iterators_gathered_Collects_tagged_Witness4.G == (Original_E, Swift.UInt8) {
             public var original: any crate.crossed_iterators.gathered.Object_Collects<Original_T, Original_E>
 
             public var crossedOriginal: Any {
@@ -1491,28 +1617,40 @@ extension crate.crossed_iterators {
                 }
             }
 
-            public var Collects_many_param1: (T) throws(RydshiftMirror.Panic) -> Original_T
-
-            public var Collects_many_param2: (RydshiftMirror.Vec<E>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Original_E>
-
-            public var Collects_maybe_param1: (T) throws(RydshiftMirror.Panic) -> Original_T
-
-            public var Collects_maybe_param2: (Swift.Optional<E>) throws(RydshiftMirror.Panic) -> Swift.Optional<Original_E>
-
-            public var Collects_tagged_param1: (T) throws(RydshiftMirror.Panic) -> Original_T
-
-            public var Collects_tagged_param2: ((E, Swift.UInt8)) throws(RydshiftMirror.Panic) -> (Original_E, Swift.UInt8)
-
-            public func Collects_many<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
-                return try self.original.Collects_many(try self.Collects_many_param1(param1), try self.Collects_many_param2(param2), Original_Collects_many_Witness4.self)
+            public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                get {
+                    return RydshiftMirror.RawPointers.placeAddress(ofObject: self.original)
+                }
             }
 
-            public func Collects_maybe<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: Swift.Optional<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == Swift.Optional<E> {
-                return try self.original.Collects_maybe(try self.Collects_maybe_param1(param1), try self.Collects_maybe_param2(param2), Original_Collects_maybe_Witness4.self)
+            public var rustVtable: Swift.UInt {
+                get {
+                    return RydshiftMirror.RawPointers.vtable(ofObject: self.original)
+                }
             }
 
-            public func Collects_tagged<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: (E, Swift.UInt8), _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == (E, Swift.UInt8) {
-                return try self.original.Collects_tagged(try self.Collects_tagged_param1(param1), try self.Collects_tagged_param2(param2), Original_Collects_tagged_Witness4.self)
+            public var testground_crossed_iterators_gathered_Collects_many_param1: (T) throws(RydshiftMirror.Panic) -> Original_T
+
+            public var testground_crossed_iterators_gathered_Collects_many_param2: (RydshiftMirror.Vec<E>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Original_E>
+
+            public var testground_crossed_iterators_gathered_Collects_maybe_param1: (T) throws(RydshiftMirror.Panic) -> Original_T
+
+            public var testground_crossed_iterators_gathered_Collects_maybe_param2: (Swift.Optional<E>) throws(RydshiftMirror.Panic) -> Swift.Optional<Original_E>
+
+            public var testground_crossed_iterators_gathered_Collects_tagged_param1: (T) throws(RydshiftMirror.Panic) -> Original_T
+
+            public var testground_crossed_iterators_gathered_Collects_tagged_param2: ((E, Swift.UInt8)) throws(RydshiftMirror.Panic) -> (Original_E, Swift.UInt8)
+
+            public func testground_crossed_iterators_gathered_Collects_many<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: RydshiftMirror.Vec<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == RydshiftMirror.Vec<E> {
+                return try self.original.testground_crossed_iterators_gathered_Collects_many(try self.testground_crossed_iterators_gathered_Collects_many_param1(param1), try self.testground_crossed_iterators_gathered_Collects_many_param2(param2), Original_testground_crossed_iterators_gathered_Collects_many_Witness4.self)
+            }
+
+            public func testground_crossed_iterators_gathered_Collects_maybe<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: Swift.Optional<E>, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == Swift.Optional<E> {
+                return try self.original.testground_crossed_iterators_gathered_Collects_maybe(try self.testground_crossed_iterators_gathered_Collects_maybe_param1(param1), try self.testground_crossed_iterators_gathered_Collects_maybe_param2(param2), Original_testground_crossed_iterators_gathered_Collects_maybe_Witness4.self)
+            }
+
+            public func testground_crossed_iterators_gathered_Collects_tagged<Witness4: crate.crossed_iterators.gathered.Takes>(_ param1: T, _ param2: (E, Swift.UInt8), _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where Witness4.Value == T, Witness4.G == (E, Swift.UInt8) {
+                return try self.original.testground_crossed_iterators_gathered_Collects_tagged(try self.testground_crossed_iterators_gathered_Collects_tagged_param1(param1), try self.testground_crossed_iterators_gathered_Collects_tagged_param2(param2), Original_testground_crossed_iterators_gathered_Collects_tagged_Witness4.self)
             }
 
             public func drop() throws(RydshiftMirror.Panic) -> () {
@@ -1546,7 +1684,7 @@ extension crate.crossed_iterators {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 15729856231902827664, high: 1275399282154160315)
+                return RydshiftMirror.TypeId(low: 3594445118811077582, high: 12758118145885035668)
             }
         }
 
@@ -1572,7 +1710,7 @@ extension crate.crossed_iterators {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 6338425899882490975, high: 7613116299698267559)
+                return RydshiftMirror.TypeId(low: 1079539038950078418, high: 2403093597483657207)
             }
         }
     }

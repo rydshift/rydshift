@@ -7,22 +7,19 @@ import RydshiftIsland_fixtures_islands
 extension crate {
     public enum island_bytes {
         public static func sum(_ bytes: Swift.ArraySlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
-                let called_closure_0: (Swift.Optional<Swift.UnsafePointer<Swift.UInt8>>, Swift.UInt) -> Swift.UInt32 = { (start: Swift.Optional<Swift.UnsafePointer<Swift.UInt8>>, length: Swift.UInt) -> Swift.UInt32 in
-                    return rydshift_lib_fixtures_islands_island_1029(start, length)
-                }
-                return RydshiftMirror.Island.lendSlice(bytes, called_closure_0)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt32 in
+                return RydshiftMirror.Island.lendSlice(bytes, { (start: Swift.Optional<Swift.UnsafePointer<Swift.UInt8>>, length: Swift.UInt) -> Swift.UInt32 in
+                    return rydshift_lib_fixtures_islands_island_1725(start, length)
+                })
+            })
         }
 
         public static func reversed(_ bytes: RydshiftMirror.Vec<Swift.UInt8>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt8> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u8).encode(bytes, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1030()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1726()
+            })
             let value: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u8).decode(&reader)
             try reader.finish()
             return value
@@ -32,32 +29,28 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.u32.encode(length, &writer)
             try RydshiftMirror.IslandCodecs.u8.encode(seed, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1031()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1727()
+            })
             let value: RydshiftMirror.Vec<Swift.UInt8> = try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u8).decode(&reader)
             try reader.finish()
             return value
         }
 
         public static func checksum(_ bytes: Swift.ArraySlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt64 {
-            let called_closure_0: () -> Swift.UInt64 = { () -> Swift.UInt64 in
-                let called_closure_0: (Swift.Optional<Swift.UnsafePointer<Swift.UInt8>>, Swift.UInt) -> Swift.UInt64 = { (start: Swift.Optional<Swift.UnsafePointer<Swift.UInt8>>, length: Swift.UInt) -> Swift.UInt64 in
-                    return rydshift_lib_fixtures_islands_island_1032(start, length)
-                }
-                return RydshiftMirror.Island.lendSlice(bytes, called_closure_0)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt64 in
+                return RydshiftMirror.Island.lendSlice(bytes, { (start: Swift.Optional<Swift.UnsafePointer<Swift.UInt8>>, length: Swift.UInt) -> Swift.UInt64 in
+                    return rydshift_lib_fixtures_islands_island_1728(start, length)
+                })
+            })
         }
 
         public static func doubled(_ numbers: Swift.ArraySlice<Swift.UInt32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt32> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.slice(RydshiftMirror.IslandCodecs.u32).encode(numbers, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1033()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1729()
+            })
             let value: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u32).decode(&reader)
             try reader.finish()
             return value
@@ -66,10 +59,9 @@ extension crate {
         public static func reversed_numbers(_ numbers: RydshiftMirror.Vec<Swift.UInt32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt32> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u32).encode(numbers, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1034()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1730()
+            })
             let value: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u32).decode(&reader)
             try reader.finish()
             return value
@@ -78,10 +70,9 @@ extension crate {
         public static func widest(_ numbers: RydshiftMirror.Vec<Swift.Int64>) throws(RydshiftMirror.Panic) -> Swift.Int64 {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.i64).encode(numbers, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1035()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1731()
+            })
             let value: Swift.Int64 = try RydshiftMirror.IslandCodecs.i64.decode(&reader)
             try reader.finish()
             return value
@@ -90,10 +81,9 @@ extension crate {
         public static func lengths(_ words: Swift.ArraySlice<RydshiftMirror.RustString>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt32> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.slice(RydshiftMirror.IslandCodecs.string).encode(words, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1036()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1732()
+            })
             let value: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u32).decode(&reader)
             try reader.finish()
             return value
@@ -102,10 +92,9 @@ extension crate {
         public static func words(_ text: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.RustString> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.text.encode(text, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1037()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1733()
+            })
             let value: RydshiftMirror.Vec<RydshiftMirror.RustString> = try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.string).decode(&reader)
             try reader.finish()
             return value
@@ -114,10 +103,9 @@ extension crate {
         public static func flattened(_ rows: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt16>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt16> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u16)).encode(rows, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1038()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1734()
+            })
             let value: RydshiftMirror.Vec<Swift.UInt16> = try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u16).decode(&reader)
             try reader.finish()
             return value
@@ -127,32 +115,28 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.slice(RydshiftMirror.IslandCodecs.u16).encode(numbers, &writer)
             try RydshiftMirror.IslandCodecs.u32.encode(size, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1039()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1735()
+            })
             let value: RydshiftMirror.Vec<RydshiftMirror.Vec<Swift.UInt16>> = try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u16)).decode(&reader)
             try reader.finish()
             return value
         }
 
         public static func count_true(_ flags: Swift.ArraySlice<Swift.Bool>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
-                let called_closure_0: (Swift.Optional<Swift.UnsafePointer<Swift.Bool>>, Swift.UInt) -> Swift.UInt32 = { (start: Swift.Optional<Swift.UnsafePointer<Swift.Bool>>, length: Swift.UInt) -> Swift.UInt32 in
-                    return rydshift_lib_fixtures_islands_island_1040(start, length)
-                }
-                return RydshiftMirror.Island.lendSlice(flags, called_closure_0)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt32 in
+                return RydshiftMirror.Island.lendSlice(flags, { (start: Swift.Optional<Swift.UnsafePointer<Swift.Bool>>, length: Swift.UInt) -> Swift.UInt32 in
+                    return rydshift_lib_fixtures_islands_island_1736(start, length)
+                })
+            })
         }
 
         public static func letters(_ text: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Unicode.Scalar> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.text.encode(text, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1041()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1737()
+            })
             let value: RydshiftMirror.Vec<Swift.Unicode.Scalar> = try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.char).decode(&reader)
             try reader.finish()
             return value
@@ -161,10 +145,9 @@ extension crate {
         public static func halves(_ numbers: RydshiftMirror.Vec<Swift.Double>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Double> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.f64).encode(numbers, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1042()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1738()
+            })
             let value: RydshiftMirror.Vec<Swift.Double> = try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.f64).decode(&reader)
             try reader.finish()
             return value
@@ -173,10 +156,9 @@ extension crate {
         public static func owned_borrow(_ numbers: RydshiftMirror.Vec<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u8).encode(numbers, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1043()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1739()
+            })
             let value: Swift.UInt32 = try RydshiftMirror.IslandCodecs.u32.decode(&reader)
             try reader.finish()
             return value

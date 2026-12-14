@@ -94,7 +94,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	loop: for (const item of [
+	const items: string[] = [
 		"3.4028236e38",
 		"3.4028235e38",
 		"1e-46",
@@ -106,8 +106,10 @@ export function main(): undefined {
 		" 1",
 		"+.5",
 		"5."
-	] satisfies string[]) {
-		const text: string = item;
+	] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const text: string = items[i] as string;
 		let v4!: Arguments;
 		const args7: [ResultType<number, ParseFloatErrorType>, string] = [F32.fromStr(text), text] satisfies [ResultType<number, ParseFloatErrorType>, string];
 		const args8: Argument[] = [Fmt.arg(args7[1], Str.Debug.fmt), Fmt.arg(args7[0], Result.Debug(F32.Debug, ParseFloatError.Debug).fmt)] satisfies Argument[];

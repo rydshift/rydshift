@@ -2,111 +2,115 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Cmp, some, ok, err, proceed, stop, Tries, unwrapSome, panicArguments, panicLiteral, unwinding, Option, Result, Unit, ref, deref, Never, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, unfilled, fill, print, Vec, Cmp, some, ok, err, proceed, stop, Tries, unwrapSome, panicArguments, panicLiteral, unwinding, Option, Result, Unit, ref, deref, lent, Never, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, ControlFlow, TryRecord, ResidualRecord, Ref, FormatterType, OrderingType, FmtErrorType, RustStringType, ArrayIter, MapIter, ChainIter, MapWhileIter, LocationType } from "@rydshift/mirror";
-const panicSite0 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 45, 50);
-const panicSite1 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 56, 39);
-const panicSite2 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 68, 34);
-const panicSite3 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 73, 20);
+const panicSite0 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 33, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 38, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 45, 50);
+const panicSite3 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 56, 39);
+const panicSite4 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 68, 34);
+const panicSite5 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 73, 20);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
-const panicSite4 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 93, 9);
-const panicSite5 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 101, 38);
-const panicSite6 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 135, 34);
-const panicSite7 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 147, 31);
-const panicSite8 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 159, 48);
-const panicSite9 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 166, 41);
-const panicSite10 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 185, 23);
-const panicSite11 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 186, 9);
-const panicSite12 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 194, 9);
-const panicSite13 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 223, 27);
-const panicSite14 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 241, 16);
-const panicSite15 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 264, 27);
-const panicSite16 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 297, 13);
-const panicSite17 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 305, 11);
-const panicSite18 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 315, 18);
-const panicSite19 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 316, 20);
-const panicSite20 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 357, 19);
-const panicSite21 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 376, 11);
-const panicSite22 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 381, 35);
-const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite23 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 381, 42);
-const panicSite24 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 381, 49);
-const panicSite25 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 381, 56);
-const panicSite26 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 382, 24);
-const panicSite27 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 382, 31);
-const panicSite28 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 383, 28);
-const panicSite29 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 383, 35);
-const panicSite30 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 384, 26);
-const stdSite2 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3749, 14);
-const panicSite31 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 384, 33);
-const panicSite32 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 385, 34);
-const stdSite3 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3834, 14);
-const panicSite33 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 385, 41);
-const panicSite34 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 386, 23);
-const stdSite4 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3905, 14);
-const panicSite35 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 386, 30);
-const panicSite36 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 387, 33);
-const stdSite5 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3334, 46);
-const panicSite37 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 387, 40);
-const panicSite38 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 388, 30);
-const stdSite6 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 4075, 14);
-const panicSite39 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 388, 37);
-const panicSite40 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 389, 30);
-const panicSite41 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 389, 37);
-const panicSite42 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 390, 46);
-const panicSite43 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 390, 53);
-const panicSite44 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 394, 9);
-const panicSite45 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 396, 18);
-const panicSite46 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 411, 9);
-const panicSite47 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 413, 43);
-const panicSite48 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 423, 9);
-const panicSite49 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 425, 45);
-const panicSite50 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 429, 16);
-const panicSite51 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 433, 23);
-const panicSite52 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 433, 30);
-const panicSite53 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 439, 23);
-const panicSite54 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 439, 30);
-const panicSite55 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 451, 9);
-const panicSite56 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 453, 36);
-const panicSite57 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 457, 16);
-const panicSite58 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 461, 18);
-const panicSite59 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 465, 35);
-const panicSite60 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 469, 18);
-const panicSite61 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 473, 35);
-const panicSite62 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 492, 34);
-const panicSite63 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 500, 31);
-const panicSite64 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 501, 28);
-const stdSite7 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3959, 15);
-const panicSite65 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 571, 11);
-const panicSite66 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 575, 11);
-const panicSite67 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 596, 26);
-const panicSite68 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 597, 23);
-const panicSite69 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 597, 30);
-const panicSite70 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 600, 9);
-const stdSite8 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3981, 14);
-const panicSite71 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 600, 16);
-const panicSite72 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 601, 9);
-const stdSite9 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 4003, 23);
-const panicSite73 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 601, 16);
-const panicSite74 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 602, 9);
-const stdSite10 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 4025, 14);
-const panicSite75 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 602, 16);
-const panicSite76 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 603, 9);
-const stdSite11 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 4047, 23);
-const panicSite77 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 603, 16);
-const panicSite78 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 605, 34);
-const panicSite79 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 605, 41);
-const panicSite80 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 606, 26);
-const panicSite81 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 606, 33);
-const panicSite82 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 607, 23);
-const panicSite83 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 607, 30);
-const panicSite84 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 608, 30);
-const panicSite85 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 608, 37);
-const panicSite86 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 612, 11);
-const panicSite87 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 520, 5);
-const panicSite88 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 529, 5);
-const panicSite89 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 542, 5);
-const panicSite90 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 557, 5);
+const panicSite6 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 84, 9);
+const panicSite7 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 93, 9);
+const panicSite8 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 101, 38);
+const panicSite9 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 135, 34);
+const panicSite10 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 147, 31);
+const panicSite11 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 159, 48);
+const panicSite12 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 166, 41);
+const panicSite13 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 185, 23);
+const panicSite14 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 186, 9);
+const panicSite15 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 194, 9);
+const panicSite16 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 223, 27);
+const panicSite17 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 241, 16);
+const panicSite18 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 264, 27);
+const stdSite1 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
+const panicSite19 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 297, 13);
+const panicSite20 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 305, 11);
+const panicSite21 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 315, 18);
+const panicSite22 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 316, 20);
+const panicSite23 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 357, 19);
+const panicSite24 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 376, 11);
+const panicSite25 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 381, 35);
+const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite26 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 381, 42);
+const panicSite27 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 381, 49);
+const panicSite28 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 381, 56);
+const panicSite29 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 382, 24);
+const panicSite30 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 382, 31);
+const panicSite31 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 383, 28);
+const panicSite32 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 383, 35);
+const panicSite33 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 384, 26);
+const stdSite3 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3749, 14);
+const panicSite34 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 384, 33);
+const panicSite35 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 385, 34);
+const stdSite4 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3834, 14);
+const panicSite36 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 385, 41);
+const panicSite37 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 386, 23);
+const stdSite5 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3905, 14);
+const panicSite38 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 386, 30);
+const panicSite39 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 387, 33);
+const stdSite6 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3334, 46);
+const panicSite40 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 387, 40);
+const panicSite41 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 388, 30);
+const stdSite7 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 4075, 14);
+const panicSite42 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 388, 37);
+const panicSite43 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 389, 30);
+const panicSite44 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 389, 37);
+const panicSite45 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 390, 46);
+const panicSite46 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 390, 53);
+const panicSite47 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 394, 9);
+const panicSite48 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 396, 18);
+const panicSite49 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 411, 9);
+const panicSite50 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 413, 43);
+const panicSite51 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 423, 9);
+const panicSite52 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 425, 45);
+const panicSite53 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 429, 16);
+const panicSite54 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 433, 23);
+const panicSite55 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 433, 30);
+const panicSite56 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 439, 23);
+const panicSite57 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 439, 30);
+const panicSite58 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 451, 9);
+const panicSite59 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 453, 36);
+const panicSite60 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 457, 16);
+const panicSite61 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 461, 18);
+const panicSite62 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 465, 35);
+const panicSite63 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 469, 18);
+const panicSite64 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 473, 35);
+const panicSite65 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 492, 34);
+const panicSite66 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 500, 31);
+const panicSite67 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 501, 28);
+const stdSite8 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3959, 15);
+const panicSite68 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 571, 11);
+const panicSite69 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 575, 11);
+const panicSite70 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 596, 26);
+const panicSite71 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 597, 23);
+const panicSite72 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 597, 30);
+const panicSite73 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 600, 9);
+const stdSite9 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3981, 14);
+const panicSite74 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 600, 16);
+const panicSite75 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 601, 9);
+const stdSite10 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 4003, 23);
+const panicSite76 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 601, 16);
+const panicSite77 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 602, 9);
+const stdSite11 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 4025, 14);
+const panicSite78 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 602, 16);
+const panicSite79 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 603, 9);
+const stdSite12 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 4047, 23);
+const panicSite80 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 603, 16);
+const panicSite81 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 605, 34);
+const panicSite82 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 605, 41);
+const panicSite83 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 606, 26);
+const panicSite84 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 606, 33);
+const panicSite85 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 607, 23);
+const panicSite86 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 607, 30);
+const panicSite87 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 608, 30);
+const panicSite88 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 608, 37);
+const panicSite89 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 612, 11);
+const panicSite90 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 520, 5);
+const panicSite91 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 529, 5);
+const panicSite92 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 542, 5);
+const panicSite93 = Location.at("tooling/fixtures/src/iterator_bound_overrides.rs", 557, 5);
 function dropGlue0<
 	I,
 	Associated0
@@ -227,7 +231,7 @@ export function sum<S>(self: Countdown, dictionary1: {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): S;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): S;
 }, drop0?: (value: S) => void): S {
 	print(Fmt.compose(["own sum\n"], [], []));
 	return dictionary1.sum<ArrayIter<number>>(Iter.once(self[0]), {
@@ -243,7 +247,7 @@ export function sum<S>(self: Countdown, dictionary1: {
 				});
 			});
 		}
-	});
+	}, panicSite0);
 }
 export function product<P>(self: Countdown, dictionary1: {
 	"product"<Taken>(iterator: Taken, takenRecord: {
@@ -266,7 +270,7 @@ export function product<P>(self: Countdown, dictionary1: {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): P;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): P;
 }, drop0?: (value: P) => void): P {
 	print(Fmt.compose(["own product\n"], [], []));
 	return dictionary1.product<ArrayIter<number>>(Iter.once(2), {
@@ -282,7 +286,7 @@ export function product<P>(self: Countdown, dictionary1: {
 				});
 			});
 		}
-	});
+	}, panicSite1);
 }
 export function cmp<
 	I,
@@ -321,7 +325,7 @@ export function cmp<
 		try {
 			let v!: Arguments;
 			live = false;
-			const args: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(dictionary1.intoIter(other), dictionary1.intoIter_0, dictionary1.IntoIter_drop), dictionary1.intoIter_0.Item_drop, panicSite0))] satisfies [number | bigint];
+			const args: [number | bigint] = [IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(dictionary1.intoIter(other), dictionary1.intoIter_0, dictionary1.IntoIter_drop), dictionary1.intoIter_0.Item_drop, panicSite2))] satisfies [number | bigint];
 			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["own cmp ", "\n"], args2, [{
 				arg: 0,
@@ -408,7 +412,12 @@ export function partialCmp<
 					live = false;
 					const t: Associated0 = dictionary1.intoIter(other);
 					tmp = t;
-					v = Iter.next(Iter.fromRecordHybrid(t, dictionary1.intoIter_0));
+					let borrow: Associated0 = t;
+					v = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: Associated0) => {
+						borrow = value;
+					})), dictionary1.intoIter_0));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -463,7 +472,7 @@ export function partialCmp<
 								{
 									let unwound2 = false;
 									try {
-										return dictionary2.partialCmp(self2, first2, panicSite1);
+										return dictionary2.partialCmp(self2, first2, panicSite3);
 									} catch (thrown2) {
 										unwound2 = true;
 										unwinding(thrown2, () => {
@@ -585,7 +594,12 @@ export function eq<
 					live = false;
 					const t: Associated0 = dictionary1.intoIter(other);
 					tmp = t;
-					const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(t, dictionary1.intoIter_0));
+					let borrow: Associated0 = t;
+					const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: Associated0) => {
+						borrow = value;
+					})), dictionary1.intoIter_0));
 					let s!: {
 						"call"(arg0: Associated1, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"];
@@ -601,7 +615,7 @@ export function eq<
 										return {
 											...dictionary2,
 											isEq: true
-										}.eq(self2, first, panicSite2);
+										}.eq(self2, first, panicSite4);
 									} catch (thrown) {
 										unwound = true;
 										unwinding(thrown, () => {
@@ -701,7 +715,7 @@ export function maxByKey<
 				return f;
 			}, (value: F) => {
 				f = value;
-			}))(self[0], panicSite3, Location.stdAt(stdSite0));
+			}))(self[0], panicSite5, Location.stdAt(stdSite0));
 			{
 				let unwound = false;
 				try {
@@ -772,7 +786,7 @@ export function collect<B>(self: Countdown, dictionary1: {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): B;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): B;
 }, drop0?: (value: B) => void): B {
 	print(Fmt.compose(["own collect\n"], [], []));
 	return dictionary1.fromIter(Iter.once(9), {
@@ -793,7 +807,7 @@ export function collect<B>(self: Countdown, dictionary1: {
 				});
 			}
 		}
-	});
+	}, panicSite6);
 }
 export function tryForEach<
 	F extends {
@@ -823,7 +837,7 @@ export function tryForEach<
 				return f;
 			}, (value: F) => {
 				f = value;
-			}))(self[0], panicSite4, Location.stdAt(stdSite0));
+			}))(self[0], panicSite7, Location.stdAt(stdSite0));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -877,9 +891,9 @@ export function partition<
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined;
-	"extendOne"?(value: B | Ref<B>, item: number): undefined;
-	"extendReserve"?(value: B | Ref<B>, additional: number | bigint): undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: B | Ref<B>, item: number, at?: LocationType): undefined;
+	"extendReserve"?(value: B | Ref<B>, additional: number | bigint, at?: LocationType): undefined;
 }, drop0?: (value: B) => void, drop1?: (value: F) => void): [B, B] {
 	{
 		let unwound2 = false;
@@ -889,7 +903,7 @@ export function partition<
 				return f;
 			}, (value: F) => {
 				f = value;
-			}))(self[0], panicSite5, Location.stdAt(stdSite0))] satisfies [boolean];
+			}))(self[0], panicSite8, Location.stdAt(stdSite0))] satisfies [boolean];
 			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["own partition ", "\n"], args2, [{
 				arg: 0,
@@ -1031,7 +1045,12 @@ export function eqBy<
 							live = false;
 							const t: Associated0 = dictionary2.intoIter(other);
 							tmp = t;
-							const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(t, dictionary2.intoIter_0));
+							let borrow: Associated0 = t;
+							const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+								return borrow;
+							}, (value: Associated0) => {
+								borrow = value;
+							})), dictionary2.intoIter_0));
 							let s2!: {
 								"call"(arg0: Associated1, caller0?: LocationType, traitCaller?: LocationType): boolean;
 							}["call"];
@@ -1049,9 +1068,9 @@ export function eqBy<
 												live2 = false;
 												return deref(ref(() => {
 													return eq3;
-												}, (value: F) => {
-													eq3 = value;
-												}))(s, first, panicSite6, Location.stdAt(stdSite0));
+												}, (value2: F) => {
+													eq3 = value2;
+												}))(s, first, panicSite9, Location.stdAt(stdSite0));
 											} catch (thrown) {
 												unwound = true;
 												unwinding(thrown, () => {
@@ -1198,7 +1217,12 @@ export function partialCmpBy<
 							live = false;
 							const t: Associated0 = dictionary2.intoIter(other);
 							tmp = t;
-							const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(t, dictionary2.intoIter_0));
+							let borrow: Associated0 = t;
+							const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+								return borrow;
+							}, (value: Associated0) => {
+								borrow = value;
+							})), dictionary2.intoIter_0));
 							let s2!: {
 								"call"(arg0: Associated1, caller0?: LocationType, traitCaller?: LocationType): OptionType<OrderingType>;
 							}["call"];
@@ -1216,9 +1240,9 @@ export function partialCmpBy<
 												live2 = false;
 												return deref(ref(() => {
 													return partialCmp2;
-												}, (value: F) => {
-													partialCmp2 = value;
-												}))(s, first, panicSite7, Location.stdAt(stdSite0));
+												}, (value2: F) => {
+													partialCmp2 = value2;
+												}))(s, first, panicSite10, Location.stdAt(stdSite0));
 											} catch (thrown) {
 												unwound = true;
 												unwinding(thrown, () => {
@@ -1365,7 +1389,12 @@ export function cmpBy<
 							live = false;
 							const t: Associated0 = dictionary2.intoIter(other);
 							tmp = t;
-							const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(t, dictionary2.intoIter_0));
+							let borrow: Associated0 = t;
+							const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+								return borrow;
+							}, (value: Associated0) => {
+								borrow = value;
+							})), dictionary2.intoIter_0));
 							let s3!: OrderingType;
 							let s4!: {
 								"call"(arg0: Associated1, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
@@ -1386,9 +1415,9 @@ export function cmpBy<
 												live2 = false;
 												return deref(ref(() => {
 													return cmp2;
-												}, (value: F) => {
-													cmp2 = value;
-												}))(s, first, panicSite8, Location.stdAt(stdSite0));
+												}, (value2: F) => {
+													cmp2 = value2;
+												}))(s, first, panicSite11, Location.stdAt(stdSite0));
 											} catch (thrown) {
 												unwound = true;
 												unwinding(thrown, () => {
@@ -1496,7 +1525,7 @@ export function isSortedBy<F extends {
 				return compare;
 			}, (value: F) => {
 				compare = value;
-			}))(1, 2, panicSite9, Location.stdAt(stdSite0))] satisfies [boolean];
+			}))(1, 2, panicSite12, Location.stdAt(stdSite0))] satisfies [boolean];
 			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["own is_sorted_by ", "\n"], args2, [{
 				arg: 0,
@@ -1553,7 +1582,7 @@ export function map<
 				return f;
 			}, (value: F) => {
 				f = value;
-			}))(self[0], panicSite10, Location.stdAt(stdSite0));
+			}))(self[0], panicSite13, Location.stdAt(stdSite0));
 			{
 				let unwound = false;
 				try {
@@ -1571,7 +1600,7 @@ export function map<
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite11);
+					return panicArguments(v, panicSite14);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -1659,7 +1688,7 @@ export function chain<
 				precision: null,
 				debugHex: null
 			}]);
-			panicArguments(v, panicSite12);
+			return panicArguments(v, panicSite15);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -1724,7 +1753,7 @@ export function tryFold<
 										return f;
 									}, (value: F) => {
 										f = value;
-									}))(accumulated, item, panicSite13, Location.stdAt(stdSite0));
+									}))(accumulated, item, panicSite16, Location.stdAt(stdSite0));
 									if (try_.tag === "Break") {
 										return stop(try_[0]);
 									}
@@ -1820,7 +1849,7 @@ export function tryFind<
 						return f;
 					}, (value: Parameter1) => {
 						f = value;
-					}))(item, panicSite14, Location.stdAt(stdSite0));
+					}))(item, panicSite17, Location.stdAt(stdSite0));
 					if (try_.tag === "Break") {
 						return stop(try_[0]);
 					}
@@ -1874,7 +1903,7 @@ export function tryReduce<
 						return f;
 					}, (value: Parameter1) => {
 						f = value;
-					}))(accumulated, item, panicSite15, Location.stdAt(stdSite0));
+					}))(accumulated, item, panicSite18, Location.stdAt(stdSite0));
 					if (try_.tag === "Break") {
 						return stop(try_[0]);
 					}
@@ -1947,7 +1976,7 @@ export function tryCollect<
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): B;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): B;
 }, drop0?: (value: B) => void): OptionType<B> {
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
@@ -1988,13 +2017,13 @@ export function tryCollect<
 				});
 			}
 		}
-	});
+	}, Location.stdAt(stdSite1));
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			if (stopped) {
-				return Tries.fromResidualOption<B>().fromResidual(null, panicSite16);
+				return Tries.fromResidualOption<B>().fromResidual(null, panicSite19);
 			} else {
 				live = false;
 				return Tries.tryOption<B>().fromOutput(made);
@@ -2020,7 +2049,7 @@ export function tryCollect<
 		}
 	}
 }
-function gathered<I>(items: I, dictionary1: {
+export function gathered<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<OptionType<number>>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -2049,7 +2078,11 @@ function gathered<I>(items: I, dictionary1: {
 			let provided!: OptionType<number[]>;
 			const own = Reflect.get(impl, "tryCollect");
 			if (own !== void 0) {
-				provided = own(items, Tries.tryOption<number>(), Tries.residualOption<number[]>(), { fromIter: <
+				provided = own(lent(ref(() => {
+					return items;
+				}, (value2: I) => {
+					items = value2;
+				})), Tries.tryOption<number>(), Tries.residualOption<number[]>(), { fromIter: <
 					Taken,
 					Made
 				>(iterator: Taken, takenRecord: {
@@ -2077,7 +2110,7 @@ function gathered<I>(items: I, dictionary1: {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): number[] => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 					return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
 						size: 4,
 						align: 4,
@@ -2088,9 +2121,13 @@ function gathered<I>(items: I, dictionary1: {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
-				} }, panicSite17);
+				} }, panicSite20);
 			} else {
-				provided = Iter.collectOptionVec(Iter.byRef(Iter.fromRecordHybrid(items, dictionary1)), void 0, {
+				provided = Iter.collectOptionVec(Iter.byRef(Iter.fromRecordHybrid(lent(ref(() => {
+					return items;
+				}, (value: I) => {
+					items = value;
+				})), dictionary1)), void 0, {
 					size: 4,
 					align: 4,
 					copy: true,
@@ -2119,7 +2156,7 @@ function gathered<I>(items: I, dictionary1: {
 		}
 	}
 }
-function folded<I>(items: I, dictionary1: {
+export function folded<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -2144,8 +2181,12 @@ function folded<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.tryFoldOption(Iter.fromRecordHybrid(items, dictionary1), 0, (sum2: number, value: number): OptionType<number> => {
-				return U32.checkedAdd(sum2, value);
+			return Iter.tryFoldOption(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), 0, (sum2: number, value2: number): OptionType<number> => {
+				return U32.checkedAdd(sum2, value2);
 			});
 		} catch (thrown) {
 			unwound = true;
@@ -2164,7 +2205,7 @@ function folded<I>(items: I, dictionary1: {
 		}
 	}
 }
-function doubled<
+export function doubled<
 	R,
 	Associated0 = unknown
 >(value: R, dictionary1: TryRecord<R, number, Associated0>, drop0?: (value: R) => void): R {
@@ -2179,7 +2220,7 @@ function doubled<
 			let residual!: Associated0;
 			if (!matched && true && !patternValue.ok && (residual = patternValue.error, true)) {
 				matched = true;
-				return dictionary1.fromResidual(residual, panicSite18);
+				return dictionary1.fromResidual(residual, panicSite21);
 			}
 			let val!: number;
 			if (!matched && true && patternValue.ok && (val = patternValue.value, true)) {
@@ -2190,7 +2231,7 @@ function doubled<
 				v = panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			const output: number = v;
-			return dictionary1.fromOutput(U32.mul(output, 2, panicSite19));
+			return dictionary1.fromOutput(U32.mul(output, 2, panicSite22));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -2262,7 +2303,7 @@ export function branch(self: Outcome): ResultType<number, Failure> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function outcomes(first: Outcome): Outcome {
+export function outcomes(first: Outcome): Outcome {
 	let v!: number;
 	let patternValue: ResultType<number, Failure> = branch(first);
 	let matched: boolean = false;
@@ -2302,8 +2343,11 @@ function outcomes(first: Outcome): Outcome {
 	const twice: number = v2;
 	return ({
 		tag: "Done",
-		0: U32.add(taken, twice, panicSite20)
+		0: U32.add(taken, twice, panicSite23)
 	} satisfies Outcome) as Outcome;
+}
+export interface LargestTypes {
+	readonly A0: unknown;
 }
 export type LargestRecord<
 	Self,
@@ -2397,7 +2441,7 @@ export function largest(self: Countdown): OptionType<number> {
 	print(v);
 	return some(self[0]);
 }
-function largestOf<L>(items: L, dictionary1: {
+export function largestOf<L>(items: L, dictionary1: {
 	"largest"(arg0: L, dictionary3: {
 		readonly cmp: (left: number, right: number) => OrderingType;
 	}, dictionary4: {
@@ -2439,7 +2483,7 @@ function largestOf<L>(items: L, dictionary1: {
 			return dictionary1.largest(items, U32.Ord, U32.PartialOrd, {
 				...U32.PartialEq,
 				isEq: true
-			}, panicSite21);
+			}, panicSite24);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -2461,7 +2505,7 @@ function largestOf<L>(items: L, dictionary1: {
 		}
 	}
 }
-function through<
+export function through<
 	I,
 	Parameter1 extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): I;
@@ -2489,31 +2533,31 @@ function through<
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, drop0?: (value: I) => void, drop1?: (value: Parameter1) => void): undefined {
 	{
-		let unwound17 = false;
+		let unwound12 = false;
 		try {
 			let v!: Arguments;
 			const impl = dictionary2;
 			let provided!: OptionType<number>;
 			const own = Reflect.get(impl, "max");
 			if (own !== void 0) {
-				provided = own(make(panicSite22, Location.stdAt(stdSite1)), U32.Ord, U32.PartialOrd, {
+				provided = own(make(panicSite25, Location.stdAt(stdSite2)), U32.Ord, U32.PartialOrd, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite23);
+				}, panicSite26);
 			} else {
-				provided = Iter.max(Iter.fromRecordHybrid(make(panicSite22, Location.stdAt(stdSite1)), dictionary2, drop0), U32.Ord, U32.PartialOrd, dictionary2.Item_drop);
+				provided = Iter.max(Iter.fromRecordHybrid(make(panicSite25, Location.stdAt(stdSite2)), dictionary2, drop0), U32.Ord, U32.PartialOrd, dictionary2.Item_drop);
 			}
 			const s: OptionType<number> = provided;
 			const impl13 = dictionary2;
 			let provided2!: OptionType<number>;
 			const own2 = Reflect.get(impl13, "min");
 			if (own2 !== void 0) {
-				provided2 = own2(make(panicSite24, Location.stdAt(stdSite1)), U32.Ord, U32.PartialOrd, {
+				provided2 = own2(make(panicSite27, Location.stdAt(stdSite2)), U32.Ord, U32.PartialOrd, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite25);
+				}, panicSite28);
 			} else {
-				provided2 = Iter.min(Iter.fromRecordHybrid(make(panicSite24, Location.stdAt(stdSite1)), dictionary2, drop0), U32.Ord, U32.PartialOrd, dictionary2.Item_drop);
+				provided2 = Iter.min(Iter.fromRecordHybrid(make(panicSite27, Location.stdAt(stdSite2)), dictionary2, drop0), U32.Ord, U32.PartialOrd, dictionary2.Item_drop);
 			}
 			const args: [OptionType<number>, OptionType<number>] = [s, provided2] satisfies [OptionType<number>, OptionType<number>];
 			const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -2548,7 +2592,7 @@ function through<
 			let provided3!: number;
 			const own3 = Reflect.get(impl14, "sum");
 			if (own3 !== void 0) {
-				provided3 = own3(make(panicSite26, Location.stdAt(stdSite1)), { sum: <Taken>(iterator: Taken, takenRecord: {
+				provided3 = own3(make(panicSite29, Location.stdAt(stdSite2)), { sum: <Taken>(iterator: Taken, takenRecord: {
 					readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<number>;
 					readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 					readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
@@ -2568,11 +2612,11 @@ function through<
 					"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 					"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): number => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): number => {
 					return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), U32);
-				} }, panicSite27);
+				} }, panicSite30);
 			} else {
-				provided3 = Iter.sum(Iter.fromRecordHybrid(make(panicSite26, Location.stdAt(stdSite1)), dictionary2, drop0), U32);
+				provided3 = Iter.sum(Iter.fromRecordHybrid(make(panicSite29, Location.stdAt(stdSite2)), dictionary2, drop0), U32);
 			}
 			const args3: [number] = [provided3] satisfies [number];
 			const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
@@ -2593,7 +2637,7 @@ function through<
 			let provided4!: number;
 			const own4 = Reflect.get(impl15, "product");
 			if (own4 !== void 0) {
-				provided4 = own4(make(panicSite28, Location.stdAt(stdSite1)), { product: <Taken>(iterator: Taken, takenRecord: {
+				provided4 = own4(make(panicSite31, Location.stdAt(stdSite2)), { product: <Taken>(iterator: Taken, takenRecord: {
 					readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<number>;
 					readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 					readonly count?: ((iterator: Taken, caller0?: LocationType) => number | bigint) | undefined;
@@ -2613,11 +2657,11 @@ function through<
 					"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 					"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): number => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): number => {
 					return Iter.product(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), U32);
-				} }, panicSite29);
+				} }, panicSite32);
 			} else {
-				provided4 = Iter.product(Iter.fromRecordHybrid(make(panicSite28, Location.stdAt(stdSite1)), dictionary2, drop0), U32);
+				provided4 = Iter.product(Iter.fromRecordHybrid(make(panicSite31, Location.stdAt(stdSite2)), dictionary2, drop0), U32);
 			}
 			const args5: [number] = [provided4] satisfies [number];
 			const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
@@ -2638,7 +2682,7 @@ function through<
 			let provided5!: OrderingType;
 			const own6 = Reflect.get(impl16, "cmp");
 			if (own6 !== void 0) {
-				const held3: I = make(panicSite30, Location.stdAt(stdSite1));
+				const held3: I = make(panicSite33, Location.stdAt(stdSite2));
 				let s4!: number[];
 				let live3 = true;
 				{
@@ -2696,11 +2740,11 @@ function through<
 				}, U32.Ord, U32.PartialOrd, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite31);
+				}, panicSite34);
 			} else {
 				const own5 = Reflect.get(impl16, "cmpBy");
 				if (own5 !== void 0) {
-					const held2: I = make(panicSite30, Location.stdAt(stdSite1));
+					const held2: I = make(panicSite33, Location.stdAt(stdSite2));
 					let s3!: number[];
 					let live2 = true;
 					{
@@ -2758,9 +2802,9 @@ function through<
 								});
 							}
 						}
-					}, Location.stdAt(stdSite2));
+					}, Location.stdAt(stdSite3));
 				} else {
-					const held: I = make(panicSite30, Location.stdAt(stdSite1));
+					const held: I = make(panicSite33, Location.stdAt(stdSite2));
 					let s2!: number[];
 					let live = true;
 					{
@@ -2819,7 +2863,7 @@ function through<
 			let provided6!: OptionType<OrderingType>;
 			const own8 = Reflect.get(impl17, "partialCmp");
 			if (own8 !== void 0) {
-				const held6: I = make(panicSite32, Location.stdAt(stdSite1));
+				const held6: I = make(panicSite35, Location.stdAt(stdSite2));
 				let s7!: number[];
 				let live6 = true;
 				{
@@ -2877,11 +2921,11 @@ function through<
 				}, U32.PartialOrd, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite33);
+				}, panicSite36);
 			} else {
 				const own7 = Reflect.get(impl17, "partialCmpBy");
 				if (own7 !== void 0) {
-					const held5: I = make(panicSite32, Location.stdAt(stdSite1));
+					const held5: I = make(panicSite35, Location.stdAt(stdSite2));
 					let s6!: number[];
 					let live5 = true;
 					{
@@ -2939,9 +2983,9 @@ function through<
 								});
 							}
 						}
-					}, Location.stdAt(stdSite3));
+					}, Location.stdAt(stdSite4));
 				} else {
-					const held4: I = make(panicSite32, Location.stdAt(stdSite1));
+					const held4: I = make(panicSite35, Location.stdAt(stdSite2));
 					let s5!: number[];
 					let live4 = true;
 					{
@@ -3000,7 +3044,7 @@ function through<
 			let provided7!: boolean;
 			const own10 = Reflect.get(impl18, "eq");
 			if (own10 !== void 0) {
-				const held9: I = make(panicSite34, Location.stdAt(stdSite1));
+				const held9: I = make(panicSite37, Location.stdAt(stdSite2));
 				let s10!: number[];
 				let live9 = true;
 				{
@@ -3058,11 +3102,11 @@ function through<
 				}, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite35);
+				}, panicSite38);
 			} else {
 				const own9 = Reflect.get(impl18, "eqBy");
 				if (own9 !== void 0) {
-					const held8: I = make(panicSite34, Location.stdAt(stdSite1));
+					const held8: I = make(panicSite37, Location.stdAt(stdSite2));
 					let s9!: number[];
 					let live8 = true;
 					{
@@ -3123,9 +3167,9 @@ function through<
 								});
 							}
 						}
-					}, Location.stdAt(stdSite4));
+					}, Location.stdAt(stdSite5));
 				} else {
-					const held7: I = make(panicSite34, Location.stdAt(stdSite1));
+					const held7: I = make(panicSite37, Location.stdAt(stdSite2));
 					let s8!: number[];
 					let live7 = true;
 					{
@@ -3187,116 +3231,26 @@ function through<
 			let provided8!: OptionType<number>;
 			const own12 = Reflect.get(impl19, "maxByKey");
 			if (own12 !== void 0) {
-				const held12: I = make(panicSite36, Location.stdAt(stdSite1));
-				let s13!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live12 = true;
-				{
-					let unwound12 = false;
-					try {
-						s13 = (value3: number): number => {
-							return value3;
-						};
-						live12 = false;
-					} catch (thrown12) {
-						unwound12 = true;
-						unwinding(thrown12, () => {
-							if (live12) {
-								if (drop0 !== void 0) {
-									drop0(held12);
-								}
-							}
-						});
-						throw thrown12;
-					} finally {
-						if (!unwound12) {
-							if (live12) {
-								if (drop0 !== void 0) {
-									drop0(held12);
-								}
-							}
-						}
-					}
-				}
-				provided8 = own12(held12, s13, U32.Ord, U32.PartialOrd, {
+				provided8 = own12(make(panicSite39, Location.stdAt(stdSite2)), (value3: number): number => {
+					return value3;
+				}, U32.Ord, U32.PartialOrd, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite37);
+				}, panicSite40);
 			} else {
 				const own11 = Reflect.get(impl19, "map");
 				if (own11 !== void 0) {
-					const held11: I = make(panicSite36, Location.stdAt(stdSite1));
-					let s12!: {
-						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-					}["call"];
-					let live11 = true;
-					{
-						let unwound11 = false;
-						try {
-							s12 = (value2: number): number => {
-								return value2;
-							};
-							live11 = false;
-						} catch (thrown11) {
-							unwound11 = true;
-							unwinding(thrown11, () => {
-								if (live11) {
-									if (drop0 !== void 0) {
-										drop0(held11);
-									}
-								}
-							});
-							throw thrown11;
-						} finally {
-							if (!unwound11) {
-								if (live11) {
-									if (drop0 !== void 0) {
-										drop0(held11);
-									}
-								}
-							}
-						}
-					}
-					const key = s12;
-					own11(held11, (item: never) => {
+					const key = (value2: number): number => {
+						return value2;
+					};
+					own11(make(panicSite39, Location.stdAt(stdSite2)), (item: never) => {
 						return [key(item), item];
-					}, Location.stdAt(stdSite5));
+					}, Location.stdAt(stdSite6));
 					throw new TypeError("an impl's own map gave back a Map");
 				} else {
-					const held10: I = make(panicSite36, Location.stdAt(stdSite1));
-					let s11!: {
-						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-					}["call"];
-					let live10 = true;
-					{
-						let unwound10 = false;
-						try {
-							s11 = (value: number): number => {
-								return value;
-							};
-							live10 = false;
-						} catch (thrown10) {
-							unwound10 = true;
-							unwinding(thrown10, () => {
-								if (live10) {
-									if (drop0 !== void 0) {
-										drop0(held10);
-									}
-								}
-							});
-							throw thrown10;
-						} finally {
-							if (!unwound10) {
-								if (live10) {
-									if (drop0 !== void 0) {
-										drop0(held10);
-									}
-								}
-							}
-						}
-					}
-					provided8 = Iter.maxByKey(Iter.fromRecordHybrid(held10, dictionary2, drop0), s11, U32.Ord, U32.PartialOrd, dictionary2.Item_drop);
+					provided8 = Iter.maxByKey(Iter.fromRecordHybrid(make(panicSite39, Location.stdAt(stdSite2)), dictionary2, drop0), (value: number): number => {
+						return value;
+					}, U32.Ord, U32.PartialOrd, dictionary2.Item_drop);
 				}
 			}
 			const args13: [OptionType<number>] = [provided8] satisfies [OptionType<number>];
@@ -3318,19 +3272,19 @@ function through<
 			let provided9!: boolean;
 			const own14 = Reflect.get(impl20, "isSorted");
 			if (own14 !== void 0) {
-				provided9 = own14(make(panicSite38, Location.stdAt(stdSite1)), U32.PartialOrd, {
+				provided9 = own14(make(panicSite41, Location.stdAt(stdSite2)), U32.PartialOrd, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite39);
+				}, panicSite42);
 			} else {
 				const own13 = Reflect.get(impl20, "isSortedBy");
 				if (own13 !== void 0) {
 					const compared4 = U32.PartialOrd;
-					provided9 = own13(make(panicSite38, Location.stdAt(stdSite1)), (left: never, right: never) => {
+					provided9 = own13(make(panicSite41, Location.stdAt(stdSite2)), (left: never, right: never) => {
 						return Cmp.le(compared4, deref(left), deref(right));
-					}, Location.stdAt(stdSite6));
+					}, Location.stdAt(stdSite7));
 				} else {
-					provided9 = Iter.isSorted(Iter.fromRecordHybrid(make(panicSite38, Location.stdAt(stdSite1)), dictionary2, drop0), U32.PartialOrd, dictionary2.Item_drop);
+					provided9 = Iter.isSorted(Iter.fromRecordHybrid(make(panicSite41, Location.stdAt(stdSite2)), dictionary2, drop0), U32.PartialOrd, dictionary2.Item_drop);
 				}
 			}
 			const args15: [boolean] = [provided9] satisfies [boolean];
@@ -3352,7 +3306,7 @@ function through<
 			let provided10!: number[];
 			const own15 = Reflect.get(impl21, "collect");
 			if (own15 !== void 0) {
-				provided10 = own15(make(panicSite40, Location.stdAt(stdSite1)), { fromIter: <
+				provided10 = own15(make(panicSite43, Location.stdAt(stdSite2)), { fromIter: <
 					Taken,
 					Made
 				>(iterator: Taken, takenRecord: {
@@ -3380,7 +3334,7 @@ function through<
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): number[] => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 					return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
 						size: 4,
 						align: 4,
@@ -3391,9 +3345,9 @@ function through<
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
-				} }, panicSite41);
+				} }, panicSite44);
 			} else {
-				provided10 = Iter.collectVec(Iter.fromRecordHybrid(make(panicSite40, Location.stdAt(stdSite1)), dictionary2, drop0), dictionary2.Item_drop, {
+				provided10 = Iter.collectVec(Iter.fromRecordHybrid(make(panicSite43, Location.stdAt(stdSite2)), dictionary2, drop0), dictionary2.Item_drop, {
 					size: 4,
 					align: 4,
 					copy: true,
@@ -3422,39 +3376,9 @@ function through<
 			let provided11!: [number[], number[]];
 			const own16 = Reflect.get(impl22, "partition");
 			if (own16 !== void 0) {
-				const held14: I = make(panicSite42, Location.stdAt(stdSite1));
-				let s15!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
-				}["call"];
-				let live14 = true;
-				{
-					let unwound14 = false;
-					try {
-						s15 = (value5: number): boolean => {
-							return value5 > 1;
-						};
-						live14 = false;
-					} catch (thrown14) {
-						unwound14 = true;
-						unwinding(thrown14, () => {
-							if (live14) {
-								if (drop0 !== void 0) {
-									drop0(held14);
-								}
-							}
-						});
-						throw thrown14;
-					} finally {
-						if (!unwound14) {
-							if (live14) {
-								if (drop0 !== void 0) {
-									drop0(held14);
-								}
-							}
-						}
-					}
-				}
-				provided11 = own16(held14, s15, Vec.Default<number>({
+				provided11 = own16(make(panicSite45, Location.stdAt(stdSite2)), (value5: number): boolean => {
+					return value5 > 1;
+				}, Vec.Default<number>({
 					size: 4,
 					align: 4,
 					copy: true,
@@ -3492,47 +3416,17 @@ function through<
 						};
 						readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 						readonly Item_drop?: ((value: number) => void) | undefined;
-					}, dropTaken?: (value: Taken) => void): undefined => {
+					}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 						Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 					},
 					extendReserve: (value: number[], additional: number | bigint) => {
 						return Vec.extendReserve(deref(value), additional);
 					}
-				}, panicSite43);
+				}, panicSite46);
 			} else {
-				const held13: I = make(panicSite42, Location.stdAt(stdSite1));
-				let s14!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
-				}["call"];
-				let live13 = true;
-				{
-					let unwound13 = false;
-					try {
-						s14 = (value4: number): boolean => {
-							return value4 > 1;
-						};
-						live13 = false;
-					} catch (thrown13) {
-						unwound13 = true;
-						unwinding(thrown13, () => {
-							if (live13) {
-								if (drop0 !== void 0) {
-									drop0(held13);
-								}
-							}
-						});
-						throw thrown13;
-					} finally {
-						if (!unwound13) {
-							if (live13) {
-								if (drop0 !== void 0) {
-									drop0(held13);
-								}
-							}
-						}
-					}
-				}
-				provided11 = Iter.partition(Iter.fromRecordHybrid(held13, dictionary2, drop0), s14, dictionary2.Item_drop, {
+				provided11 = Iter.partition(Iter.fromRecordHybrid(make(panicSite45, Location.stdAt(stdSite2)), dictionary2, drop0), (value4: number): boolean => {
+					return value4 > 1;
+				}, dictionary2.Item_drop, {
 					size: 4,
 					align: 4,
 					copy: true,
@@ -3578,13 +3472,18 @@ function through<
 			print(v10);
 			let tmp!: I | undefined;
 			{
-				let unwound15 = false;
+				let unwound10 = false;
 				try {
 					let v11!: Arguments;
-					const t: I = make(panicSite44, Location.stdAt(stdSite1));
+					const t: I = make(panicSite47, Location.stdAt(stdSite2));
 					tmp = t;
-					const args21: [OptionType<undefined>] = [Iter.tryForEachOption(Iter.fromRecordHybrid(t, dictionary2), (value6: number): OptionType<undefined> => {
-						return value6 > 1 ? some(void 0) : null;
+					let borrow: I = t;
+					const args21: [OptionType<undefined>] = [Iter.tryForEachOption(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value6: I) => {
+						borrow = value6;
+					})), dictionary2), (value7: number): OptionType<undefined> => {
+						return value7 > 1 ? some(void 0) : null;
 					})] satisfies [OptionType<undefined>];
 					const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(Unit.Debug).fmt)] satisfies Argument[];
 					v11 = Fmt.compose(["try_for_each ", "\n"], args22, [{
@@ -3599,18 +3498,18 @@ function through<
 						debugHex: null
 					}]);
 					print(v11);
-				} catch (thrown15) {
-					unwound15 = true;
-					unwinding(thrown15, () => {
+				} catch (thrown10) {
+					unwound10 = true;
+					unwinding(thrown10, () => {
 						if (tmp !== void 0) {
 							if (drop0 !== void 0) {
 								drop0(tmp);
 							}
 						}
 					});
-					throw thrown15;
+					throw thrown10;
 				} finally {
-					if (!unwound15) {
+					if (!unwound10) {
 						if (tmp !== void 0) {
 							if (drop0 !== void 0) {
 								drop0(tmp);
@@ -3622,29 +3521,34 @@ function through<
 			let v12!: ResultType<undefined, number>;
 			let tmp2!: I | undefined;
 			{
-				let unwound16 = false;
+				let unwound11 = false;
 				try {
-					const t2: I = make(panicSite45, Location.stdAt(stdSite1));
+					const t2: I = make(panicSite48, Location.stdAt(stdSite2));
 					tmp2 = t2;
-					v12 = Iter.tryForEachResult(Iter.fromRecordHybrid(t2, dictionary2), (value7: number): ResultType<undefined, number> => {
-						if (value7 > 1) {
+					let borrow2: I = t2;
+					v12 = Iter.tryForEachResult(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow2;
+					}, (value8: I) => {
+						borrow2 = value8;
+					})), dictionary2), (value9: number): ResultType<undefined, number> => {
+						if (value9 > 1) {
 							return ok(void 0);
 						} else {
-							return err(value7);
+							return err(value9);
 						}
 					});
-				} catch (thrown16) {
-					unwound16 = true;
-					unwinding(thrown16, () => {
+				} catch (thrown11) {
+					unwound11 = true;
+					unwinding(thrown11, () => {
 						if (tmp2 !== void 0) {
 							if (drop0 !== void 0) {
 								drop0(tmp2);
 							}
 						}
 					});
-					throw thrown16;
+					throw thrown11;
 				} finally {
-					if (!unwound16) {
+					if (!unwound11) {
 						if (tmp2 !== void 0) {
 							if (drop0 !== void 0) {
 								drop0(tmp2);
@@ -3670,16 +3574,16 @@ function through<
 			}]);
 			print(v13);
 			return;
-		} catch (thrown17) {
-			unwound17 = true;
-			unwinding(thrown17, () => {
+		} catch (thrown12) {
+			unwound12 = true;
+			unwinding(thrown12, () => {
 				if (drop1 !== void 0) {
 					drop1(make);
 				}
 			});
-			throw thrown17;
+			throw thrown12;
 		} finally {
-			if (!unwound17) {
+			if (!unwound12) {
 				if (drop1 !== void 0) {
 					drop1(make);
 				}
@@ -3687,7 +3591,7 @@ function through<
 		}
 	}
 }
-function shortCircuits<
+export function shortCircuits<
 	I,
 	Parameter1 extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): I;
@@ -3715,17 +3619,22 @@ function shortCircuits<
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, drop0?: (value: I) => void, drop1?: (value: Parameter1) => void): undefined {
 	{
-		let unwound11 = false;
+		let unwound7 = false;
 		try {
 			let tmp!: I | undefined;
 			{
 				let unwound = false;
 				try {
 					let v!: Arguments;
-					const t: I = make(panicSite46, Location.stdAt(stdSite1));
+					const t: I = make(panicSite49, Location.stdAt(stdSite2));
 					tmp = t;
-					const args: [OptionType<OptionType<number>>] = [Iter.tryFindOption(Iter.fromRecordHybrid(t, dictionary2), (value: number): OptionType<boolean> => {
-						return value < 9 ? some(value === 2) : null;
+					let borrow: I = t;
+					const args: [OptionType<OptionType<number>>] = [Iter.tryFindOption(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: I) => {
+						borrow = value;
+					})), dictionary2), (value2: number): OptionType<boolean> => {
+						return value2 < 9 ? some(value2 === 2) : null;
 					})] satisfies [OptionType<OptionType<number>>];
 					const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Option.Debug(U32.Debug)).fmt)] satisfies Argument[];
 					v = Fmt.compose(["try_find ", "\n"], args2, [{
@@ -3765,13 +3674,18 @@ function shortCircuits<
 			{
 				let unwound2 = false;
 				try {
-					const t2: I = make(panicSite47, Location.stdAt(stdSite1));
+					const t2: I = make(panicSite50, Location.stdAt(stdSite2));
 					tmp2 = t2;
-					v2 = Iter.tryFindResult(Iter.fromRecordHybrid(t2, dictionary2), (value2: number): ResultType<boolean, number> => {
-						if (value2 === 3) {
-							return err(value2);
+					let borrow2: I = t2;
+					v2 = Iter.tryFindResult(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow2;
+					}, (value3: I) => {
+						borrow2 = value3;
+					})), dictionary2), (value4: number): ResultType<boolean, number> => {
+						if (value4 === 3) {
+							return err(value4);
 						} else {
-							return ok(value2 === 1);
+							return ok(value4 === 1);
 						}
 					});
 				} catch (thrown2) {
@@ -3815,9 +3729,14 @@ function shortCircuits<
 				let unwound3 = false;
 				try {
 					let v4!: Arguments;
-					const t3: I = make(panicSite48, Location.stdAt(stdSite1));
+					const t3: I = make(panicSite51, Location.stdAt(stdSite2));
 					tmp3 = t3;
-					const args5: [OptionType<OptionType<number>>] = [Iter.tryReduceOption(Iter.fromRecordHybrid(t3, dictionary2), (left: number, right: number): OptionType<number> => {
+					let borrow3: I = t3;
+					const args5: [OptionType<OptionType<number>>] = [Iter.tryReduceOption(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow3;
+					}, (value5: I) => {
+						borrow3 = value5;
+					})), dictionary2), (left: number, right: number): OptionType<number> => {
 						return U32.checkedAdd(left, right);
 					})] satisfies [OptionType<OptionType<number>>];
 					const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Option.Debug(U32.Debug)).fmt)] satisfies Argument[];
@@ -3858,13 +3777,18 @@ function shortCircuits<
 			{
 				let unwound4 = false;
 				try {
-					const t4: I = make(panicSite49, Location.stdAt(stdSite1));
+					const t4: I = make(panicSite52, Location.stdAt(stdSite2));
 					tmp4 = t4;
-					v5 = Iter.tryReduceResult(Iter.fromRecordHybrid(t4, dictionary2), (left2: number, right2: number): ResultType<number, number> => {
+					let borrow4: I = t4;
+					v5 = Iter.tryReduceResult(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow4;
+					}, (value6: I) => {
+						borrow4 = value6;
+					})), dictionary2), (left2: number, right2: number): ResultType<number, number> => {
 						if (right2 === 2) {
 							return err(left2);
 						} else {
-							return ok(U32.add(left2, right2, panicSite50));
+							return ok(U32.add(left2, right2, panicSite53));
 						}
 					});
 				} catch (thrown4) {
@@ -3907,77 +3831,17 @@ function shortCircuits<
 			let provided!: MapIter<number, OptionType<number>>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
-				const held2: I = make(panicSite51, Location.stdAt(stdSite1));
-				let s2!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound6 = false;
-					try {
-						s2 = (value4: number): OptionType<number> => {
-							return value4 !== 2 ? some(value4) : null;
-						};
-						live2 = false;
-					} catch (thrown6) {
-						unwound6 = true;
-						unwinding(thrown6, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown6;
-					} finally {
-						if (!unwound6) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held2, s2, panicSite52);
+				provided = own(make(panicSite54, Location.stdAt(stdSite2)), (value8: number): OptionType<number> => {
+					return value8 !== 2 ? some(value8) : null;
+				}, panicSite55);
 			} else {
-				const held: I = make(panicSite51, Location.stdAt(stdSite1));
-				let s!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
-				}["call"];
-				let live = true;
-				{
-					let unwound5 = false;
-					try {
-						s = (value3: number): OptionType<number> => {
-							return value3 !== 2 ? some(value3) : null;
-						};
-						live = false;
-					} catch (thrown5) {
-						unwound5 = true;
-						unwinding(thrown5, () => {
-							if (live) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						});
-						throw thrown5;
-					} finally {
-						if (!unwound5) {
-							if (live) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held, dictionary2, drop0), s);
+				provided = Iter.map(Iter.fromRecordHybrid(make(panicSite54, Location.stdAt(stdSite2)), dictionary2, drop0), (value7: number): OptionType<number> => {
+					return value7 !== 2 ? some(value7) : null;
+				});
 			}
 			let options: MapIter<number, OptionType<number>> = provided;
 			{
-				let unwound10 = false;
+				let unwound6 = false;
 				try {
 					let v7!: Arguments;
 					const args9: [OptionType<number[]>, OptionType<OptionType<number>>] = [Iter.collectOptionVec(Iter.byRef(options), void 0, {
@@ -4021,85 +3885,25 @@ function shortCircuits<
 					let provided2!: MapIter<number, ResultType<number, number>>;
 					const own2 = Reflect.get(impl13, "map");
 					if (own2 !== void 0) {
-						const held4: I = make(panicSite53, Location.stdAt(stdSite1));
-						let s4!: {
-							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, number>;
-						}["call"];
-						let live4 = true;
-						{
-							let unwound8 = false;
-							try {
-								s4 = (value6: number): ResultType<number, number> => {
-									if (value6 === 2) {
-										return err(value6);
-									} else {
-										return ok(value6);
-									}
-								};
-								live4 = false;
-							} catch (thrown8) {
-								unwound8 = true;
-								unwinding(thrown8, () => {
-									if (live4) {
-										if (drop0 !== void 0) {
-											drop0(held4);
-										}
-									}
-								});
-								throw thrown8;
-							} finally {
-								if (!unwound8) {
-									if (live4) {
-										if (drop0 !== void 0) {
-											drop0(held4);
-										}
-									}
-								}
+						provided2 = own2(make(panicSite56, Location.stdAt(stdSite2)), (value10: number): ResultType<number, number> => {
+							if (value10 === 2) {
+								return err(value10);
+							} else {
+								return ok(value10);
 							}
-						}
-						provided2 = own2(held4, s4, panicSite54);
+						}, panicSite57);
 					} else {
-						const held3: I = make(panicSite53, Location.stdAt(stdSite1));
-						let s3!: {
-							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, number>;
-						}["call"];
-						let live3 = true;
-						{
-							let unwound7 = false;
-							try {
-								s3 = (value5: number): ResultType<number, number> => {
-									if (value5 === 2) {
-										return err(value5);
-									} else {
-										return ok(value5);
-									}
-								};
-								live3 = false;
-							} catch (thrown7) {
-								unwound7 = true;
-								unwinding(thrown7, () => {
-									if (live3) {
-										if (drop0 !== void 0) {
-											drop0(held3);
-										}
-									}
-								});
-								throw thrown7;
-							} finally {
-								if (!unwound7) {
-									if (live3) {
-										if (drop0 !== void 0) {
-											drop0(held3);
-										}
-									}
-								}
+						provided2 = Iter.map(Iter.fromRecordHybrid(make(panicSite56, Location.stdAt(stdSite2)), dictionary2, drop0), (value9: number): ResultType<number, number> => {
+							if (value9 === 2) {
+								return err(value9);
+							} else {
+								return ok(value9);
 							}
-						}
-						provided2 = Iter.map(Iter.fromRecordHybrid(held3, dictionary2, drop0), s3);
+						});
 					}
 					let results: MapIter<number, ResultType<number, number>> = provided2;
 					{
-						let unwound9 = false;
+						let unwound5 = false;
 						try {
 							let v8!: Arguments;
 							const args11: [ResultType<number[], number>, OptionType<ResultType<number, number>>] = [Iter.collectResultVec(Iter.byRef(results), void 0, {
@@ -4140,40 +3944,40 @@ function shortCircuits<
 							}]);
 							print(v8);
 							return;
-						} catch (thrown9) {
-							unwound9 = true;
-							unwinding(thrown9, () => {
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
 								Iter.drop(results);
 							});
-							throw thrown9;
+							throw thrown5;
 						} finally {
-							if (!unwound9) {
+							if (!unwound5) {
 								Iter.drop(results);
 							}
 						}
 					}
-				} catch (thrown10) {
-					unwound10 = true;
-					unwinding(thrown10, () => {
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
 						Iter.drop(options);
 					});
-					throw thrown10;
+					throw thrown6;
 				} finally {
-					if (!unwound10) {
+					if (!unwound6) {
 						Iter.drop(options);
 					}
 				}
 			}
-		} catch (thrown11) {
-			unwound11 = true;
-			unwinding(thrown11, () => {
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
 				if (drop1 !== void 0) {
 					drop1(make);
 				}
 			});
-			throw thrown11;
+			throw thrown7;
 		} finally {
-			if (!unwound11) {
+			if (!unwound7) {
 				if (drop1 !== void 0) {
 					drop1(make);
 				}
@@ -4181,7 +3985,7 @@ function shortCircuits<
 		}
 	}
 }
-function fromTheBack<
+export function fromTheBack<
 	I,
 	Parameter1 extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): I;
@@ -4218,13 +4022,18 @@ function fromTheBack<
 				let unwound = false;
 				try {
 					let v!: Arguments;
-					const t: I = make(panicSite55, Location.stdAt(stdSite1));
+					const t: I = make(panicSite58, Location.stdAt(stdSite2));
 					tmp = t;
-					const args: [OptionType<number>] = [Iter.tryRfoldOption(Iter.fromRecordHybrid(t, {
+					let borrow: I = t;
+					const args: [OptionType<number>] = [Iter.tryRfoldOption(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: I) => {
+						borrow = value;
+					})), {
 						...dictionary3,
 						...dictionary2
-					}), 0, (sum2: number, value: number): OptionType<number> => {
-						return U32.checkedAdd(sum2, value);
+					}), 0, (sum2: number, value2: number): OptionType<number> => {
+						return U32.checkedAdd(sum2, value2);
 					})] satisfies [OptionType<number>];
 					const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v = Fmt.compose(["try_rfold ", "\n"], args2, [{
@@ -4264,16 +4073,21 @@ function fromTheBack<
 			{
 				let unwound2 = false;
 				try {
-					const t2: I = make(panicSite56, Location.stdAt(stdSite1));
+					const t2: I = make(panicSite59, Location.stdAt(stdSite2));
 					tmp2 = t2;
-					v2 = Iter.tryRfoldResult(Iter.fromRecordHybrid(t2, {
+					let borrow2: I = t2;
+					v2 = Iter.tryRfoldResult(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow2;
+					}, (value3: I) => {
+						borrow2 = value3;
+					})), {
 						...dictionary3,
 						...dictionary2
-					}), 0, (sum3: number, value2: number): ResultType<number, number> => {
-						if (value2 === 2) {
+					}), 0, (sum3: number, value4: number): ResultType<number, number> => {
+						if (value4 === 2) {
 							return err(sum3);
 						} else {
-							return ok(U32.add(sum3, value2, panicSite57));
+							return ok(U32.add(sum3, value4, panicSite60));
 						}
 					});
 				} catch (thrown2) {
@@ -4317,16 +4131,21 @@ function fromTheBack<
 			{
 				let unwound3 = false;
 				try {
-					const t3: I = make(panicSite58, Location.stdAt(stdSite1));
+					const t3: I = make(panicSite61, Location.stdAt(stdSite2));
 					tmp3 = t3;
-					v4 = Iter.tryRfoldResult(Iter.fromRecordHybrid(t3, {
+					let borrow3: I = t3;
+					v4 = Iter.tryRfoldResult(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow3;
+					}, (value5: I) => {
+						borrow3 = value5;
+					})), {
 						...dictionary3,
 						...dictionary2
-					}), 0, (sum4: number, value3: number): ResultType<number, number> => {
-						if (value3 === 1) {
+					}), 0, (sum4: number, value6: number): ResultType<number, number> => {
+						if (value6 === 1) {
 							return err(sum4);
 						} else {
-							return ok(U32.add(sum4, value3, panicSite59));
+							return ok(U32.add(sum4, value6, panicSite62));
 						}
 					});
 				} catch (thrown3) {
@@ -4370,16 +4189,21 @@ function fromTheBack<
 			{
 				let unwound4 = false;
 				try {
-					const t4: I = make(panicSite60, Location.stdAt(stdSite1));
+					const t4: I = make(panicSite63, Location.stdAt(stdSite2));
 					tmp4 = t4;
-					v6 = Iter.tryFoldResult(Iter.fromRecordHybrid(t4, {
+					let borrow4: I = t4;
+					v6 = Iter.tryFoldResult(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow4;
+					}, (value7: I) => {
+						borrow4 = value7;
+					})), {
 						...dictionary3,
 						...dictionary2
-					}), 0, (sum5: number, value4: number): ResultType<number, number> => {
-						if (value4 === 3) {
+					}), 0, (sum5: number, value8: number): ResultType<number, number> => {
+						if (value8 === 3) {
 							return err(sum5);
 						} else {
-							return ok(U32.add(sum5, value4, panicSite61));
+							return ok(U32.add(sum5, value8, panicSite64));
 						}
 					});
 				} catch (thrown4) {
@@ -4470,7 +4294,7 @@ export function rfind<P extends {
 				return predicate;
 			}, (value: P) => {
 				predicate = value;
-			}))(self[0], panicSite62, Location.stdAt(stdSite0))] satisfies [boolean];
+			}))(self[0], panicSite65, Location.stdAt(stdSite0))] satisfies [boolean];
 			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["own rfind ", "\n"], args2, [{
 				arg: 0,
@@ -4502,7 +4326,7 @@ export function rfind<P extends {
 		}
 	}
 }
-function reachedBack<
+export function reachedBack<
 	I,
 	Parameter1 extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): I;
@@ -4539,9 +4363,14 @@ function reachedBack<
 				let unwound = false;
 				try {
 					let v!: Arguments;
-					const t: I = make(panicSite63, Location.stdAt(stdSite1));
+					const t: I = make(panicSite66, Location.stdAt(stdSite2));
 					tmp = t;
-					const args: [OptionType<number>] = [Iter.nthBack(Iter.fromRecordHybrid(t, {
+					let borrow: I = t;
+					const args: [OptionType<number>] = [Iter.nthBack(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: I) => {
+						borrow = value;
+					})), {
 						...dictionary3,
 						...dictionary2
 					}), IntegerCrossing.narrowHybrid(1), dictionary3.Item_drop)] satisfies [OptionType<number>];
@@ -4583,13 +4412,18 @@ function reachedBack<
 				let unwound2 = false;
 				try {
 					let v2!: Arguments;
-					const t2: I = make(panicSite64, Location.stdAt(stdSite1));
+					const t2: I = make(panicSite67, Location.stdAt(stdSite2));
 					tmp2 = t2;
-					const args3: [OptionType<number>] = [Iter.rfind(Iter.fromRecordHybrid(t2, {
+					let borrow2: I = t2;
+					const args3: [OptionType<number>] = [Iter.rfind(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow2;
+					}, (value2: I) => {
+						borrow2 = value2;
+					})), {
 						...dictionary3,
 						...dictionary2
-					}), (value: number): boolean => {
-						return value > 1;
+					}), (value3: number): boolean => {
+						return value3 > 1;
 					}, dictionary3.Item_drop)] satisfies [OptionType<number>];
 					const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v2 = Fmt.compose(["rfind ", "\n"], args4, [{
@@ -4661,8 +4495,7 @@ export function advanceBy2(self: Tracked, n: number | bigint, caller0: LocationT
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, caller0);
-	return Never.unreachable();
+	return panicArguments(v, caller0);
 }
 export function eq2<
 	I,
@@ -4704,7 +4537,7 @@ export function eq2<
 	{
 		let unwound = false;
 		try {
-			panicArguments(Fmt.compose(["compared"], [], []), caller0);
+			return panicArguments(Fmt.compose(["compared"], [], []), caller0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -4732,7 +4565,7 @@ export function map2<
 	{
 		let unwound = false;
 		try {
-			panicArguments(Fmt.compose(["mapped"], [], []), caller0);
+			return panicArguments(Fmt.compose(["mapped"], [], []), caller0);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -4769,10 +4602,9 @@ export function advanceBackBy2(self: Tracked, n: number | bigint, caller0: Locat
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, caller0);
-	return Never.unreachable();
+	return panicArguments(v, caller0);
 }
-function advanced<
+export function advanced<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
@@ -4800,7 +4632,11 @@ function advanced<
 	{
 		let unwound = false;
 		try {
-			return Iter.nth(Iter.fromRecordHybrid(items, dictionary1), IntegerCrossing.narrowHybrid(1), dictionary1.Item_drop);
+			return Iter.nth(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), IntegerCrossing.narrowHybrid(1), dictionary1.Item_drop);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -4818,7 +4654,7 @@ function advanced<
 		}
 	}
 }
-function advancedBack<
+export function advancedBack<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
@@ -4848,7 +4684,11 @@ function advancedBack<
 	{
 		let unwound = false;
 		try {
-			return Iter.nthBack(Iter.fromRecordHybrid(items, {
+			return Iter.nthBack(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), {
 				...dictionary2,
 				...dictionary1
 			}), IntegerCrossing.narrowHybrid(1), dictionary2.Item_drop);
@@ -4869,7 +4709,7 @@ function advancedBack<
 		}
 	}
 }
-function unequal<I>(items: I, dictionary1: {
+export function unequal<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -4893,42 +4733,14 @@ function unequal<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): boolean {
 	let live = true;
 	{
-		let unwound5 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary1;
 			let provided!: boolean;
 			const own3 = Reflect.get(impl, "ne");
 			if (own3 !== void 0) {
 				live = false;
-				const held4: I = items;
-				let s4!: number[];
-				let live5 = true;
-				{
-					let unwound4 = false;
-					try {
-						s4 = [1] satisfies number[];
-						live5 = false;
-					} catch (thrown4) {
-						unwound4 = true;
-						unwinding(thrown4, () => {
-							if (live5) {
-								if (drop0 !== void 0) {
-									drop0(held4);
-								}
-							}
-						});
-						throw thrown4;
-					} finally {
-						if (!unwound4) {
-							if (live5) {
-								if (drop0 !== void 0) {
-									drop0(held4);
-								}
-							}
-						}
-					}
-				}
-				provided = own3(held4, s4, {
+				provided = own3(items, [1] satisfies number[], {
 					intoIter: (value: number[]) => {
 						return Vec.intoIter<number>(value, void 0, "positional");
 					},
@@ -4949,40 +4761,12 @@ function unequal<I>(items: I, dictionary1: {
 				}, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite65);
+				}, panicSite68);
 			} else {
 				const own2 = Reflect.get(impl, "eq");
 				if (own2 !== void 0) {
 					live = false;
-					const held3: I = items;
-					let s3!: number[];
-					let live4 = true;
-					{
-						let unwound3 = false;
-						try {
-							s3 = [1] satisfies number[];
-							live4 = false;
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
-								if (live4) {
-									if (drop0 !== void 0) {
-										drop0(held3);
-									}
-								}
-							});
-							throw thrown3;
-						} finally {
-							if (!unwound3) {
-								if (live4) {
-									if (drop0 !== void 0) {
-										drop0(held3);
-									}
-								}
-							}
-						}
-					}
-					provided = !own2(held3, s3, {
+					provided = !own2(items, [1] satisfies number[], {
 						intoIter: (value: number[]) => {
 							return Vec.intoIter<number>(value, void 0, "positional");
 						},
@@ -5003,44 +4787,16 @@ function unequal<I>(items: I, dictionary1: {
 					}, {
 						...U32.PartialEq,
 						isEq: true
-					}, Location.stdAt(stdSite7));
+					}, Location.stdAt(stdSite8));
 				} else {
 					const own = Reflect.get(impl, "eqBy");
 					if (own !== void 0) {
 						live = false;
-						const held2: I = items;
-						let s2!: number[];
-						let live3 = true;
-						{
-							let unwound2 = false;
-							try {
-								s2 = [1] satisfies number[];
-								live3 = false;
-							} catch (thrown2) {
-								unwound2 = true;
-								unwinding(thrown2, () => {
-									if (live3) {
-										if (drop0 !== void 0) {
-											drop0(held2);
-										}
-									}
-								});
-								throw thrown2;
-							} finally {
-								if (!unwound2) {
-									if (live3) {
-										if (drop0 !== void 0) {
-											drop0(held2);
-										}
-									}
-								}
-							}
-						}
 						const compared = {
 							...U32.PartialEq,
 							isEq: true
 						};
-						provided = !own(held2, s2, (left: never, right: never) => {
+						provided = !own(items, [1] satisfies number[], (left: never, right: never) => {
 							return compared.eq(left, right);
 						}, {
 							intoIter: (value: number[]) => {
@@ -5060,38 +4816,10 @@ function unequal<I>(items: I, dictionary1: {
 									});
 								}
 							}
-						}, Location.stdAt(stdSite4));
+						}, Location.stdAt(stdSite5));
 					} else {
 						live = false;
-						const held: I = items;
-						let s!: number[];
-						let live2 = true;
-						{
-							let unwound = false;
-							try {
-								s = [1] satisfies number[];
-								live2 = false;
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (live2) {
-										if (drop0 !== void 0) {
-											drop0(held);
-										}
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (live2) {
-										if (drop0 !== void 0) {
-											drop0(held);
-										}
-									}
-								}
-							}
-						}
-						provided = Iter.ne(Iter.fromRecordHybrid(held, dictionary1, drop0), s, {
+						provided = Iter.ne(Iter.fromRecordHybrid(items, dictionary1, drop0), [1] satisfies number[], {
 							...U32.PartialEq,
 							isEq: true
 						}, dictionary1.Item_drop);
@@ -5099,18 +4827,18 @@ function unequal<I>(items: I, dictionary1: {
 				}
 			}
 			return provided;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown5;
+			throw thrown;
 		} finally {
-			if (!unwound5) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -5120,7 +4848,7 @@ function unequal<I>(items: I, dictionary1: {
 		}
 	}
 }
-function keyed<I>(items: I, dictionary1: {
+export function keyed<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -5144,140 +4872,50 @@ function keyed<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): OptionType<number> {
 	let live = true;
 	{
-		let unwound4 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary1;
 			let provided!: OptionType<number>;
 			const own2 = Reflect.get(impl, "maxByKey");
 			if (own2 !== void 0) {
 				live = false;
-				const held3: I = items;
-				let s3!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live4 = true;
-				{
-					let unwound3 = false;
-					try {
-						s3 = (value3: number): number => {
-							return value3;
-						};
-						live4 = false;
-					} catch (thrown3) {
-						unwound3 = true;
-						unwinding(thrown3, () => {
-							if (live4) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						});
-						throw thrown3;
-					} finally {
-						if (!unwound3) {
-							if (live4) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						}
-					}
-				}
-				provided = own2(held3, s3, U32.Ord, U32.PartialOrd, {
+				provided = own2(items, (value3: number): number => {
+					return value3;
+				}, U32.Ord, U32.PartialOrd, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite66);
+				}, panicSite69);
 			} else {
 				const own = Reflect.get(impl, "map");
 				if (own !== void 0) {
 					live = false;
-					const held2: I = items;
-					let s2!: {
-						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-					}["call"];
-					let live3 = true;
-					{
-						let unwound2 = false;
-						try {
-							s2 = (value2: number): number => {
-								return value2;
-							};
-							live3 = false;
-						} catch (thrown2) {
-							unwound2 = true;
-							unwinding(thrown2, () => {
-								if (live3) {
-									if (drop0 !== void 0) {
-										drop0(held2);
-									}
-								}
-							});
-							throw thrown2;
-						} finally {
-							if (!unwound2) {
-								if (live3) {
-									if (drop0 !== void 0) {
-										drop0(held2);
-									}
-								}
-							}
-						}
-					}
-					const key = s2;
-					own(held2, (item: never) => {
+					const key = (value2: number): number => {
+						return value2;
+					};
+					own(items, (item: never) => {
 						return [key(item), item];
-					}, Location.stdAt(stdSite5));
+					}, Location.stdAt(stdSite6));
 					throw new TypeError("an impl's own map gave back a Map");
 				} else {
 					live = false;
-					const held: I = items;
-					let s!: {
-						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-					}["call"];
-					let live2 = true;
-					{
-						let unwound = false;
-						try {
-							s = (value: number): number => {
-								return value;
-							};
-							live2 = false;
-						} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								if (live2) {
-									if (drop0 !== void 0) {
-										drop0(held);
-									}
-								}
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								if (live2) {
-									if (drop0 !== void 0) {
-										drop0(held);
-									}
-								}
-							}
-						}
-					}
-					provided = Iter.maxByKey(Iter.fromRecordHybrid(held, dictionary1, drop0), s, U32.Ord, U32.PartialOrd, dictionary1.Item_drop);
+					provided = Iter.maxByKey(Iter.fromRecordHybrid(items, dictionary1, drop0), (value: number): number => {
+						return value;
+					}, U32.Ord, U32.PartialOrd, dictionary1.Item_drop);
 				}
 			}
 			return provided;
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown4;
+			throw thrown;
 		} finally {
-			if (!unwound4) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -5303,7 +4941,7 @@ export function panicCaseTrackedMapThroughMaxByKey(): undefined {
 	const _largest: OptionType<number> = keyed<Tracked>({} satisfies Tracked, impl11);
 	return;
 }
-function reached<
+export function reached<
 	I,
 	Parameter1 extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): I;
@@ -5338,9 +4976,14 @@ function reached<
 				let unwound = false;
 				try {
 					let v!: Arguments;
-					const t: I = make(panicSite67, Location.stdAt(stdSite1));
+					const t: I = make(panicSite70, Location.stdAt(stdSite2));
 					tmp = t;
-					const args: [OptionType<number>] = [Iter.nth(Iter.fromRecordHybrid(t, dictionary2), IntegerCrossing.narrowHybrid(1), dictionary2.Item_drop)] satisfies [OptionType<number>];
+					let borrow: I = t;
+					const args: [OptionType<number>] = [Iter.nth(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: I) => {
+						borrow = value;
+					})), dictionary2), IntegerCrossing.narrowHybrid(1), dictionary2.Item_drop)] satisfies [OptionType<number>];
 					const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v = Fmt.compose(["nth ", "\n"], args2, [{
 						arg: 0,
@@ -5379,7 +5022,7 @@ function reached<
 			let provided!: boolean;
 			const own3 = Reflect.get(impl, "ne");
 			if (own3 !== void 0) {
-				const held4: I = make(panicSite68, Location.stdAt(stdSite1));
+				const held4: I = make(panicSite71, Location.stdAt(stdSite2));
 				let s4!: number[];
 				let live4 = true;
 				{
@@ -5437,11 +5080,11 @@ function reached<
 				}, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite69);
+				}, panicSite72);
 			} else {
 				const own2 = Reflect.get(impl, "eq");
 				if (own2 !== void 0) {
-					const held3: I = make(panicSite68, Location.stdAt(stdSite1));
+					const held3: I = make(panicSite71, Location.stdAt(stdSite2));
 					let s3!: number[];
 					let live3 = true;
 					{
@@ -5499,11 +5142,11 @@ function reached<
 					}, {
 						...U32.PartialEq,
 						isEq: true
-					}, Location.stdAt(stdSite7));
+					}, Location.stdAt(stdSite8));
 				} else {
 					const own = Reflect.get(impl, "eqBy");
 					if (own !== void 0) {
-						const held2: I = make(panicSite68, Location.stdAt(stdSite1));
+						const held2: I = make(panicSite71, Location.stdAt(stdSite2));
 						let s2!: number[];
 						let live2 = true;
 						{
@@ -5564,9 +5207,9 @@ function reached<
 									});
 								}
 							}
-						}, Location.stdAt(stdSite4));
+						}, Location.stdAt(stdSite5));
 					} else {
-						const held: I = make(panicSite68, Location.stdAt(stdSite1));
+						const held: I = make(panicSite71, Location.stdAt(stdSite2));
 						let s!: number[];
 						let live = true;
 						{
@@ -5629,7 +5272,7 @@ function reached<
 			let provided2!: boolean;
 			const own6 = Reflect.get(impl13, "lt");
 			if (own6 !== void 0) {
-				const held8: I = make(panicSite70, Location.stdAt(stdSite1));
+				const held8: I = make(panicSite73, Location.stdAt(stdSite2));
 				let s8!: number[];
 				let live8 = true;
 				{
@@ -5687,11 +5330,11 @@ function reached<
 				}, U32.PartialOrd, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite71);
+				}, panicSite74);
 			} else {
 				const own5 = Reflect.get(impl13, "partialCmp");
 				if (own5 !== void 0) {
-					const held7: I = make(panicSite70, Location.stdAt(stdSite1));
+					const held7: I = make(panicSite73, Location.stdAt(stdSite2));
 					let s7!: number[];
 					let live7 = true;
 					{
@@ -5749,12 +5392,12 @@ function reached<
 					}, U32.PartialOrd, {
 						...U32.PartialEq,
 						isEq: true
-					}, Location.stdAt(stdSite8));
+					}, Location.stdAt(stdSite9));
 					provided2 = ordering2 === "Less";
 				} else {
 					const own4 = Reflect.get(impl13, "partialCmpBy");
 					if (own4 !== void 0) {
-						const held6: I = make(panicSite70, Location.stdAt(stdSite1));
+						const held6: I = make(panicSite73, Location.stdAt(stdSite2));
 						let s6!: number[];
 						let live6 = true;
 						{
@@ -5812,10 +5455,10 @@ function reached<
 									});
 								}
 							}
-						}, Location.stdAt(stdSite3));
+						}, Location.stdAt(stdSite4));
 						provided2 = ordering === "Less";
 					} else {
-						const held5: I = make(panicSite70, Location.stdAt(stdSite1));
+						const held5: I = make(panicSite73, Location.stdAt(stdSite2));
 						let s5!: number[];
 						let live5 = true;
 						{
@@ -5861,7 +5504,7 @@ function reached<
 			let provided3!: boolean;
 			const own9 = Reflect.get(impl14, "le");
 			if (own9 !== void 0) {
-				const held12: I = make(panicSite72, Location.stdAt(stdSite1));
+				const held12: I = make(panicSite75, Location.stdAt(stdSite2));
 				let s12!: number[];
 				let live12 = true;
 				{
@@ -5919,11 +5562,11 @@ function reached<
 				}, U32.PartialOrd, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite73);
+				}, panicSite76);
 			} else {
 				const own8 = Reflect.get(impl14, "partialCmp");
 				if (own8 !== void 0) {
-					const held11: I = make(panicSite72, Location.stdAt(stdSite1));
+					const held11: I = make(panicSite75, Location.stdAt(stdSite2));
 					let s11!: number[];
 					let live11 = true;
 					{
@@ -5981,12 +5624,12 @@ function reached<
 					}, U32.PartialOrd, {
 						...U32.PartialEq,
 						isEq: true
-					}, Location.stdAt(stdSite9));
+					}, Location.stdAt(stdSite10));
 					provided3 = ordering4 === "Less" || ordering4 === "Equal";
 				} else {
 					const own7 = Reflect.get(impl14, "partialCmpBy");
 					if (own7 !== void 0) {
-						const held10: I = make(panicSite72, Location.stdAt(stdSite1));
+						const held10: I = make(panicSite75, Location.stdAt(stdSite2));
 						let s10!: number[];
 						let live10 = true;
 						{
@@ -6044,10 +5687,10 @@ function reached<
 									});
 								}
 							}
-						}, Location.stdAt(stdSite3));
+						}, Location.stdAt(stdSite4));
 						provided3 = ordering3 === "Less" || ordering3 === "Equal";
 					} else {
-						const held9: I = make(panicSite72, Location.stdAt(stdSite1));
+						const held9: I = make(panicSite75, Location.stdAt(stdSite2));
 						let s9!: number[];
 						let live9 = true;
 						{
@@ -6094,7 +5737,7 @@ function reached<
 			let provided4!: boolean;
 			const own12 = Reflect.get(impl15, "gt");
 			if (own12 !== void 0) {
-				const held16: I = make(panicSite74, Location.stdAt(stdSite1));
+				const held16: I = make(panicSite77, Location.stdAt(stdSite2));
 				let s17!: number[];
 				let live16 = true;
 				{
@@ -6152,11 +5795,11 @@ function reached<
 				}, U32.PartialOrd, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite75);
+				}, panicSite78);
 			} else {
 				const own11 = Reflect.get(impl15, "partialCmp");
 				if (own11 !== void 0) {
-					const held15: I = make(panicSite74, Location.stdAt(stdSite1));
+					const held15: I = make(panicSite77, Location.stdAt(stdSite2));
 					let s16!: number[];
 					let live15 = true;
 					{
@@ -6214,12 +5857,12 @@ function reached<
 					}, U32.PartialOrd, {
 						...U32.PartialEq,
 						isEq: true
-					}, Location.stdAt(stdSite10));
+					}, Location.stdAt(stdSite11));
 					provided4 = ordering6 === "Greater";
 				} else {
 					const own10 = Reflect.get(impl15, "partialCmpBy");
 					if (own10 !== void 0) {
-						const held14: I = make(panicSite74, Location.stdAt(stdSite1));
+						const held14: I = make(panicSite77, Location.stdAt(stdSite2));
 						let s15!: number[];
 						let live14 = true;
 						{
@@ -6277,10 +5920,10 @@ function reached<
 									});
 								}
 							}
-						}, Location.stdAt(stdSite3));
+						}, Location.stdAt(stdSite4));
 						provided4 = ordering5 === "Greater";
 					} else {
-						const held13: I = make(panicSite74, Location.stdAt(stdSite1));
+						const held13: I = make(panicSite77, Location.stdAt(stdSite2));
 						let s14!: number[];
 						let live13 = true;
 						{
@@ -6328,7 +5971,7 @@ function reached<
 			let provided5!: boolean;
 			const own15 = Reflect.get(impl16, "ge");
 			if (own15 !== void 0) {
-				const held20: I = make(panicSite76, Location.stdAt(stdSite1));
+				const held20: I = make(panicSite79, Location.stdAt(stdSite2));
 				let s23!: number[];
 				let live20 = true;
 				{
@@ -6386,11 +6029,11 @@ function reached<
 				}, U32.PartialOrd, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite77);
+				}, panicSite80);
 			} else {
 				const own14 = Reflect.get(impl16, "partialCmp");
 				if (own14 !== void 0) {
-					const held19: I = make(panicSite76, Location.stdAt(stdSite1));
+					const held19: I = make(panicSite79, Location.stdAt(stdSite2));
 					let s22!: number[];
 					let live19 = true;
 					{
@@ -6448,12 +6091,12 @@ function reached<
 					}, U32.PartialOrd, {
 						...U32.PartialEq,
 						isEq: true
-					}, Location.stdAt(stdSite11));
+					}, Location.stdAt(stdSite12));
 					provided5 = ordering8 === "Greater" || ordering8 === "Equal";
 				} else {
 					const own13 = Reflect.get(impl16, "partialCmpBy");
 					if (own13 !== void 0) {
-						const held18: I = make(panicSite76, Location.stdAt(stdSite1));
+						const held18: I = make(panicSite79, Location.stdAt(stdSite2));
 						let s21!: number[];
 						let live18 = true;
 						{
@@ -6511,10 +6154,10 @@ function reached<
 									});
 								}
 							}
-						}, Location.stdAt(stdSite3));
+						}, Location.stdAt(stdSite4));
 						provided5 = ordering7 === "Greater" || ordering7 === "Equal";
 					} else {
-						const held17: I = make(panicSite76, Location.stdAt(stdSite1));
+						const held17: I = make(panicSite79, Location.stdAt(stdSite2));
 						let s20!: number[];
 						let live17 = true;
 						{
@@ -6625,7 +6268,7 @@ function reached<
 			let provided6!: OptionType<OrderingType>;
 			const own17 = Reflect.get(impl17, "partialCmp");
 			if (own17 !== void 0) {
-				const held23: I = make(panicSite78, Location.stdAt(stdSite1));
+				const held23: I = make(panicSite81, Location.stdAt(stdSite2));
 				let s29!: number[];
 				let live23 = true;
 				{
@@ -6683,11 +6326,11 @@ function reached<
 				}, U32.PartialOrd, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite79);
+				}, panicSite82);
 			} else {
 				const own16 = Reflect.get(impl17, "partialCmpBy");
 				if (own16 !== void 0) {
-					const held22: I = make(panicSite78, Location.stdAt(stdSite1));
+					const held22: I = make(panicSite81, Location.stdAt(stdSite2));
 					let s28!: number[];
 					let live22 = true;
 					{
@@ -6745,9 +6388,9 @@ function reached<
 								});
 							}
 						}
-					}, Location.stdAt(stdSite3));
+					}, Location.stdAt(stdSite4));
 				} else {
-					const held21: I = make(panicSite78, Location.stdAt(stdSite1));
+					const held21: I = make(panicSite81, Location.stdAt(stdSite2));
 					let s27!: number[];
 					let live21 = true;
 					{
@@ -6806,7 +6449,7 @@ function reached<
 			let provided7!: OrderingType;
 			const own19 = Reflect.get(impl18, "cmp");
 			if (own19 !== void 0) {
-				const held26: I = make(panicSite80, Location.stdAt(stdSite1));
+				const held26: I = make(panicSite83, Location.stdAt(stdSite2));
 				let s32!: number[];
 				let live26 = true;
 				{
@@ -6864,11 +6507,11 @@ function reached<
 				}, U32.Ord, U32.PartialOrd, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite81);
+				}, panicSite84);
 			} else {
 				const own18 = Reflect.get(impl18, "cmpBy");
 				if (own18 !== void 0) {
-					const held25: I = make(panicSite80, Location.stdAt(stdSite1));
+					const held25: I = make(panicSite83, Location.stdAt(stdSite2));
 					let s31!: number[];
 					let live25 = true;
 					{
@@ -6926,9 +6569,9 @@ function reached<
 								});
 							}
 						}
-					}, Location.stdAt(stdSite2));
+					}, Location.stdAt(stdSite3));
 				} else {
-					const held24: I = make(panicSite80, Location.stdAt(stdSite1));
+					const held24: I = make(panicSite83, Location.stdAt(stdSite2));
 					let s30!: number[];
 					let live24 = true;
 					{
@@ -6987,7 +6630,7 @@ function reached<
 			let provided8!: boolean;
 			const own21 = Reflect.get(impl19, "eq");
 			if (own21 !== void 0) {
-				const held29: I = make(panicSite82, Location.stdAt(stdSite1));
+				const held29: I = make(panicSite85, Location.stdAt(stdSite2));
 				let s35!: number[];
 				let live29 = true;
 				{
@@ -7045,11 +6688,11 @@ function reached<
 				}, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite83);
+				}, panicSite86);
 			} else {
 				const own20 = Reflect.get(impl19, "eqBy");
 				if (own20 !== void 0) {
-					const held28: I = make(panicSite82, Location.stdAt(stdSite1));
+					const held28: I = make(panicSite85, Location.stdAt(stdSite2));
 					let s34!: number[];
 					let live28 = true;
 					{
@@ -7110,9 +6753,9 @@ function reached<
 								});
 							}
 						}
-					}, Location.stdAt(stdSite4));
+					}, Location.stdAt(stdSite5));
 				} else {
-					const held27: I = make(panicSite82, Location.stdAt(stdSite1));
+					const held27: I = make(panicSite85, Location.stdAt(stdSite2));
 					let s33!: number[];
 					let live27 = true;
 					{
@@ -7174,19 +6817,19 @@ function reached<
 			let provided9!: boolean;
 			const own23 = Reflect.get(impl20, "isSorted");
 			if (own23 !== void 0) {
-				provided9 = own23(make(panicSite84, Location.stdAt(stdSite1)), U32.PartialOrd, {
+				provided9 = own23(make(panicSite87, Location.stdAt(stdSite2)), U32.PartialOrd, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite85);
+				}, panicSite88);
 			} else {
 				const own22 = Reflect.get(impl20, "isSortedBy");
 				if (own22 !== void 0) {
 					const compared9 = U32.PartialOrd;
-					provided9 = own22(make(panicSite84, Location.stdAt(stdSite1)), (left: never, right: never) => {
+					provided9 = own22(make(panicSite87, Location.stdAt(stdSite2)), (left: never, right: never) => {
 						return Cmp.le(compared9, deref(left), deref(right));
-					}, Location.stdAt(stdSite6));
+					}, Location.stdAt(stdSite7));
 				} else {
-					provided9 = Iter.isSorted(Iter.fromRecordHybrid(make(panicSite84, Location.stdAt(stdSite1)), dictionary2, drop0), U32.PartialOrd, dictionary2.Item_drop);
+					provided9 = Iter.isSorted(Iter.fromRecordHybrid(make(panicSite87, Location.stdAt(stdSite2)), dictionary2, drop0), U32.PartialOrd, dictionary2.Item_drop);
 				}
 			}
 			const args13: [boolean] = [provided9] satisfies [boolean];
@@ -7221,7 +6864,7 @@ function reached<
 		}
 	}
 }
-function largestByKey<I>(items: I, dictionary1: {
+export function largestByKey<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -7245,140 +6888,50 @@ function largestByKey<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): OptionType<number> {
 	let live = true;
 	{
-		let unwound4 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary1;
 			let provided!: OptionType<number>;
 			const own2 = Reflect.get(impl, "maxByKey");
 			if (own2 !== void 0) {
 				live = false;
-				const held3: I = items;
-				let s3!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live4 = true;
-				{
-					let unwound3 = false;
-					try {
-						s3 = (value3: number): number => {
-							return value3;
-						};
-						live4 = false;
-					} catch (thrown3) {
-						unwound3 = true;
-						unwinding(thrown3, () => {
-							if (live4) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						});
-						throw thrown3;
-					} finally {
-						if (!unwound3) {
-							if (live4) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						}
-					}
-				}
-				provided = own2(held3, s3, U32.Ord, U32.PartialOrd, {
+				provided = own2(items, (value3: number): number => {
+					return value3;
+				}, U32.Ord, U32.PartialOrd, {
 					...U32.PartialEq,
 					isEq: true
-				}, panicSite86);
+				}, panicSite89);
 			} else {
 				const own = Reflect.get(impl, "map");
 				if (own !== void 0) {
 					live = false;
-					const held2: I = items;
-					let s2!: {
-						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-					}["call"];
-					let live3 = true;
-					{
-						let unwound2 = false;
-						try {
-							s2 = (value2: number): number => {
-								return value2;
-							};
-							live3 = false;
-						} catch (thrown2) {
-							unwound2 = true;
-							unwinding(thrown2, () => {
-								if (live3) {
-									if (drop0 !== void 0) {
-										drop0(held2);
-									}
-								}
-							});
-							throw thrown2;
-						} finally {
-							if (!unwound2) {
-								if (live3) {
-									if (drop0 !== void 0) {
-										drop0(held2);
-									}
-								}
-							}
-						}
-					}
-					const key = s2;
-					own(held2, (item: never) => {
+					const key = (value2: number): number => {
+						return value2;
+					};
+					own(items, (item: never) => {
 						return [key(item), item];
-					}, Location.stdAt(stdSite5));
+					}, Location.stdAt(stdSite6));
 					throw new TypeError("an impl's own map gave back a Map");
 				} else {
 					live = false;
-					const held: I = items;
-					let s!: {
-						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-					}["call"];
-					let live2 = true;
-					{
-						let unwound = false;
-						try {
-							s = (value: number): number => {
-								return value;
-							};
-							live2 = false;
-						} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								if (live2) {
-									if (drop0 !== void 0) {
-										drop0(held);
-									}
-								}
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								if (live2) {
-									if (drop0 !== void 0) {
-										drop0(held);
-									}
-								}
-							}
-						}
-					}
-					provided = Iter.maxByKey(Iter.fromRecordHybrid(held, dictionary1, drop0), s, U32.Ord, U32.PartialOrd, dictionary1.Item_drop);
+					provided = Iter.maxByKey(Iter.fromRecordHybrid(items, dictionary1, drop0), (value: number): number => {
+						return value;
+					}, U32.Ord, U32.PartialOrd, dictionary1.Item_drop);
 				}
 			}
 			return provided;
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown4;
+			throw thrown;
 		} finally {
-			if (!unwound4) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -7772,7 +7325,7 @@ export function main(): undefined {
 	]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [OptionType<number>] = [largestOf<Countdown>({ 0: 6 } satisfies Countdown, impl9(impl0))] satisfies [OptionType<number>];
+	const args13: [OptionType<number>] = [largestOf<Countdown>({ 0: 6 } satisfies Countdown, impl9)] satisfies [OptionType<number>];
 	const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
@@ -7835,6 +7388,7 @@ export function panicCaseOwnMapThroughABound(): undefined {
 	print(v);
 	return;
 }
+export const impl6: ResidualRecord<number, Outcome, Failure> = unfilled();
 export const impl0 = {
 	next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 		return next(deref(arg0));
@@ -7884,7 +7438,7 @@ export const impl0 = {
 			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): S;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): S;
 	}, caller0?: LocationType, drop0?: (value: S) => void): S => {
 		return sum(arg0, dictionary2, drop0);
 	},
@@ -7909,7 +7463,7 @@ export const impl0 = {
 			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): P;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): P;
 	}, caller0?: LocationType, drop0?: (value: P) => void): P => {
 		return product(arg0, dictionary2, drop0);
 	},
@@ -8091,7 +7645,7 @@ export const impl0 = {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): B;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): B;
 	}, caller0?: LocationType, drop0?: (value: B) => void): B => {
 		return collect(arg0, dictionary1, drop0);
 	},
@@ -8139,9 +7693,9 @@ export const impl0 = {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined;
-		"extendOne"?(value: B | Ref<B>, item: number): undefined;
-		"extendReserve"?(value: B | Ref<B>, additional: number | bigint): undefined;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+		"extendOne"?(value: B | Ref<B>, item: number, at?: LocationType): undefined;
+		"extendReserve"?(value: B | Ref<B>, additional: number | bigint, at?: LocationType): undefined;
 	}, caller0?: LocationType, drop0?: (value: B) => void, drop1?: (value: F) => void): [B, B] => {
 		return partition(arg0, arg1, dictionary3, dictionary4, drop0, drop1);
 	}
@@ -8388,7 +7942,7 @@ export const impl4 = {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): B;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): B;
 	}, caller0?: LocationType, drop0?: (value: B) => void): OptionType<B> => {
 		return tryCollect(deref(arg0), dictionary3, dictionary4, drop0);
 	}
@@ -8415,85 +7969,28 @@ export const impl8 = ({
 }) as TryRecord<Outcome, number, Failure> & {
 	readonly residual_0: ResidualRecord<number, Outcome, Failure>;
 };
-export const impl6 = ({ get tryType_0(): TryRecord<Outcome, number, Failure> {
+fill(impl6, ({ get tryType_0(): TryRecord<Outcome, number, Failure> {
 	return impl8;
 } } satisfies ResidualRecord<number, Outcome, Failure> & {
 	readonly tryType_0: TryRecord<Outcome, number, Failure>;
 }) as ResidualRecord<number, Outcome, Failure> & {
 	readonly tryType_0: TryRecord<Outcome, number, Failure>;
-};
-export function impl9(supertrait0: {
-	readonly next: (iterator: Countdown, caller0?: LocationType) => OptionType<number>;
-	readonly sizeHint?: ((iterator: Countdown, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-	readonly count?: ((iterator: Countdown, caller0?: LocationType) => number | bigint) | undefined;
-	readonly last?: ((iterator: Countdown, caller0?: LocationType) => OptionType<number>) | undefined;
-	readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-	"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-	"any"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-	"all"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-	"find"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"rfind"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"position"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"rposition"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"forEach"?(iterator: Countdown, value: unknown, caller0?: LocationType): undefined;
-	"reduce"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"maxBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"minBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: LocationType): OptionType<number>;
-	"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-} & {
-	readonly Item_drop?: ((value: number) => void) | undefined;
-}): {
-	"largest"(arg0: Countdown, dictionary3: {
+});
+export const impl9 = {
+	largest: (arg0: Countdown, dictionary0: {
 		readonly cmp: (left: number, right: number) => OrderingType;
-	}, dictionary4: {
+	}, dictionary1: {
 		readonly partialCmp: (left: number, right: number, at?: LocationType) => OptionType<OrderingType>;
-	}, dictionary5: {
+	}, dictionary2: {
 		readonly eq: (left: number, right: number, at?: LocationType) => boolean;
 	} & {
 		readonly isEq?: boolean | undefined;
 		"assertReceiverIsTotalEq"?(value: number): undefined;
-	}, caller0?: LocationType): OptionType<number>;
-	readonly Iterator: {
-		readonly next: (iterator: Countdown, caller0?: LocationType) => OptionType<number>;
-		readonly sizeHint?: ((iterator: Countdown, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Countdown, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: Countdown, caller0?: LocationType) => OptionType<number>) | undefined;
-		readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-		"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-		"any"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"rfind"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"position"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: Countdown, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"maxBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"minBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: LocationType): OptionType<number>;
-		"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-	} & {
-		readonly Item_drop?: ((value: number) => void) | undefined;
-	};
-} {
-	const record = {
-		largest: (arg0: Countdown, dictionary0: {
-			readonly cmp: (left: number, right: number) => OrderingType;
-		}, dictionary1: {
-			readonly partialCmp: (left: number, right: number, at?: LocationType) => OptionType<OrderingType>;
-		}, dictionary2: {
-			readonly eq: (left: number, right: number, at?: LocationType) => boolean;
-		} & {
-			readonly isEq?: boolean | undefined;
-			"assertReceiverIsTotalEq"?(value: number): undefined;
-		}, caller0?: LocationType): OptionType<number> => {
-			return largest(arg0);
-		},
-		Iterator: supertrait0
-	};
-	return record;
-}
+	}, caller0?: LocationType): OptionType<number> => {
+		return largest(arg0);
+	},
+	Iterator: impl0
+};
 export const impl10 = {
 	nextBack: (arg0: Reached | Ref<Reached>): OptionType<number> => {
 		return nextBack(deref(arg0));
@@ -8512,7 +8009,7 @@ export const impl11 = {
 		return next6(deref(arg0));
 	},
 	advanceBy: (arg0: Tracked | Ref<Tracked>, arg1: number | bigint, caller0?: LocationType): ResultType<undefined, number | bigint> => {
-		return advanceBy2(deref(arg0), arg1, caller0 ?? panicSite87);
+		return advanceBy2(deref(arg0), arg1, caller0 ?? panicSite90);
 	},
 	eq: <
 		I,
@@ -8551,7 +8048,7 @@ export const impl11 = {
 		readonly isEq?: boolean | undefined;
 		"assertReceiverIsTotalEq"?(value: number): undefined;
 	}, caller0?: LocationType, drop0?: (value: I) => void): boolean => {
-		return eq2(arg0, arg1, dictionary1, dictionary2, caller0 ?? panicSite88, drop0);
+		return eq2(arg0, arg1, dictionary1, dictionary2, caller0 ?? panicSite91, drop0);
 	},
 	map: <
 		B,
@@ -8559,7 +8056,7 @@ export const impl11 = {
 			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): B;
 		}["call"]
 	>(arg0: Tracked, arg1: F, caller0?: LocationType, drop0?: (value: B) => void, drop1?: (value: F) => void): MapIter<number, B> => {
-		return map2(arg0, arg1, caller0 ?? panicSite89, drop0, drop1);
+		return map2(arg0, arg1, caller0 ?? panicSite92, drop0, drop1);
 	}
 };
 export const impl12 = {
@@ -8567,6 +8064,6 @@ export const impl12 = {
 		return nextBack2(deref(arg0));
 	},
 	advanceBackBy: (arg0: Tracked | Ref<Tracked>, arg1: number | bigint, caller0?: LocationType): ResultType<undefined, number | bigint> => {
-		return advanceBackBy2(deref(arg0), arg1, caller0 ?? panicSite90);
+		return advanceBackBy2(deref(arg0), arg1, caller0 ?? panicSite93);
 	}
 };

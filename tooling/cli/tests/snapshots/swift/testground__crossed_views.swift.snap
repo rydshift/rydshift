@@ -31,17 +31,17 @@ extension crate {
         public protocol Object_Viewing<F>: RydshiftMirror.DynamicLayout {
             associatedtype F
 
-            func Viewing_label() throws(RydshiftMirror.Panic) -> Swift.Int32
+            func testground_crossed_views_Viewing_label() throws(RydshiftMirror.Panic) -> Swift.Int32
 
             func Display_fmt(_ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult
 
-            func Viewing_viewedBound1() -> RydshiftMirror.DynAsRef<F>
+            func testground_crossed_views_Viewing_viewedBound1() -> RydshiftMirror.DynAsRef<F>
 
-            func Viewing_viewedErasedBound1() -> RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>
+            func testground_crossed_views_Viewing_viewedErasedBound1() -> RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>
 
-            func Viewing_viewedBound2() -> RydshiftMirror.DynPartialEq<F>
+            func testground_crossed_views_Viewing_viewedBound2() -> RydshiftMirror.DynPartialEq<F>
 
-            func Viewing_viewedErasedBound2() -> RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>
+            func testground_crossed_views_Viewing_viewedErasedBound2() -> RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -64,7 +64,7 @@ extension crate {
 
                 public typealias F = RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>
 
-                public func Viewing_label() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_views_Viewing_label() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.label(self.value.value)
                 }
 
@@ -72,19 +72,19 @@ extension crate {
                     return try ObjectImplWitness.Bound3.fmt(self.value.value, formatter)
                 }
 
-                public func Viewing_viewedBound1() -> RydshiftMirror.DynAsRef<F> {
+                public func testground_crossed_views_Viewing_viewedBound1() -> RydshiftMirror.DynAsRef<F> {
                     return RydshiftMirror.DynAsRef(self.value.value, ObjectImplWitness.Bound1.self, self.glue, self.layout)
                 }
 
-                public func Viewing_viewedErasedBound1() -> RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
+                public func testground_crossed_views_Viewing_viewedErasedBound1() -> RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
                     return RydshiftMirror.DynAsRef(self.value.value, ObjectImplWitness.Bound1.self, self.glue, self.layout)
                 }
 
-                public func Viewing_viewedBound2() -> RydshiftMirror.DynPartialEq<F> {
+                public func testground_crossed_views_Viewing_viewedBound2() -> RydshiftMirror.DynPartialEq<F> {
                     return RydshiftMirror.DynPartialEq(self.value.value, ObjectImplWitness.Bound2.self, self.glue, self.layout)
                 }
 
-                public func Viewing_viewedErasedBound2() -> RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
+                public func testground_crossed_views_Viewing_viewedErasedBound2() -> RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
                     return RydshiftMirror.DynPartialEq(self.value.value, ObjectImplWitness.Bound2.self, self.glue, self.layout)
                 }
 
@@ -94,6 +94,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -108,11 +120,12 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias F = RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>
 
-                public func Viewing_label() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_views_Viewing_label() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.label(self.value.value)
                 }
 
@@ -120,19 +133,19 @@ extension crate {
                     return try ObjectImplWitness.Bound3.fmt(self.value.value, formatter)
                 }
 
-                public func Viewing_viewedBound1() -> RydshiftMirror.DynAsRef<F> {
+                public func testground_crossed_views_Viewing_viewedBound1() -> RydshiftMirror.DynAsRef<F> {
                     return RydshiftMirror.DynAsRef(self.value.value, ObjectImplWitness.Bound1.self, self.glue, self.layout)
                 }
 
-                public func Viewing_viewedErasedBound1() -> RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
+                public func testground_crossed_views_Viewing_viewedErasedBound1() -> RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
                     return RydshiftMirror.DynAsRef(self.value.value, ObjectImplWitness.Bound1.self, self.glue, self.layout)
                 }
 
-                public func Viewing_viewedBound2() -> RydshiftMirror.DynPartialEq<F> {
+                public func testground_crossed_views_Viewing_viewedBound2() -> RydshiftMirror.DynPartialEq<F> {
                     return RydshiftMirror.DynPartialEq(self.value.value, ObjectImplWitness.Bound2.self, self.glue, self.layout)
                 }
 
-                public func Viewing_viewedErasedBound2() -> RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
+                public func testground_crossed_views_Viewing_viewedErasedBound2() -> RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
                     return RydshiftMirror.DynPartialEq(self.value.value, ObjectImplWitness.Bound2.self, self.glue, self.layout)
                 }
 
@@ -142,6 +155,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -156,11 +183,12 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias F = RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>
 
-                public func Viewing_label() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_views_Viewing_label() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.label(self.value)
                 }
 
@@ -168,19 +196,19 @@ extension crate {
                     return try ObjectImplWitness.Bound3.fmt(self.value, formatter)
                 }
 
-                public func Viewing_viewedBound1() -> RydshiftMirror.DynAsRef<F> {
+                public func testground_crossed_views_Viewing_viewedBound1() -> RydshiftMirror.DynAsRef<F> {
                     return RydshiftMirror.DynAsRef(self.value, ObjectImplWitness.Bound1.self, self.glue, self.layout)
                 }
 
-                public func Viewing_viewedErasedBound1() -> RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
+                public func testground_crossed_views_Viewing_viewedErasedBound1() -> RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
                     return RydshiftMirror.DynAsRef(self.value, ObjectImplWitness.Bound1.self, self.glue, self.layout)
                 }
 
-                public func Viewing_viewedBound2() -> RydshiftMirror.DynPartialEq<F> {
+                public func testground_crossed_views_Viewing_viewedBound2() -> RydshiftMirror.DynPartialEq<F> {
                     return RydshiftMirror.DynPartialEq(self.value, ObjectImplWitness.Bound2.self, self.glue, self.layout)
                 }
 
-                public func Viewing_viewedErasedBound2() -> RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
+                public func testground_crossed_views_Viewing_viewedErasedBound2() -> RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
                     return RydshiftMirror.DynPartialEq(self.value, ObjectImplWitness.Bound2.self, self.glue, self.layout)
                 }
 
@@ -191,6 +219,20 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0>: crate.crossed_views.Viewing {
@@ -198,14 +240,14 @@ extension crate {
 
                 public typealias F = RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>
 
-                public typealias Bound1 = RydshiftMirror.ViewedAsRef<View_Viewing_ErasedBound1<ObjectAssociated0>, RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.AsRef>
+                public typealias Bound1 = RydshiftMirror.ViewedAsRef<View_testground_crossed_views_Viewing_ErasedBound1<ObjectAssociated0>, RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.AsRef>
 
-                public typealias Bound2 = RydshiftMirror.ViewedPartialEq<View_Viewing_ErasedBound2<ObjectAssociated0>, RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.PartialEq>
+                public typealias Bound2 = RydshiftMirror.ViewedPartialEq<View_testground_crossed_views_Viewing_ErasedBound2<ObjectAssociated0>, RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.PartialEq>
 
                 public typealias Bound3 = Display<ObjectAssociated0>
 
                 public static func label(_ param0: any crate.crossed_views.Object_Viewing<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                    return try param0.Viewing_label()
+                    return try param0.testground_crossed_views_Viewing_label()
                 }
             }
 
@@ -217,43 +259,43 @@ extension crate {
                 }
             }
 
-            public enum View_Viewing_Bound1<F>: RydshiftMirror.ObjectView {
+            public enum View_testground_crossed_views_Viewing_Bound1<F>: RydshiftMirror.ObjectView {
                 public typealias Value = any crate.crossed_views.Object_Viewing<F>
 
                 public typealias ViewedObject = RydshiftMirror.DynAsRef<F>
 
                 public static func view(_ object: any crate.crossed_views.Object_Viewing<F>) -> RydshiftMirror.DynAsRef<F> {
-                    return object.Viewing_viewedBound1()
+                    return object.testground_crossed_views_Viewing_viewedBound1()
                 }
             }
 
-            public enum View_Viewing_ErasedBound1<F>: RydshiftMirror.ObjectView {
+            public enum View_testground_crossed_views_Viewing_ErasedBound1<F>: RydshiftMirror.ObjectView {
                 public typealias Value = any crate.crossed_views.Object_Viewing<F>
 
                 public typealias ViewedObject = RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>
 
                 public static func view(_ object: any crate.crossed_views.Object_Viewing<F>) -> RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
-                    return object.Viewing_viewedErasedBound1()
+                    return object.testground_crossed_views_Viewing_viewedErasedBound1()
                 }
             }
 
-            public enum View_Viewing_Bound2<F>: RydshiftMirror.ObjectView {
+            public enum View_testground_crossed_views_Viewing_Bound2<F>: RydshiftMirror.ObjectView {
                 public typealias Value = any crate.crossed_views.Object_Viewing<F>
 
                 public typealias ViewedObject = RydshiftMirror.DynPartialEq<F>
 
                 public static func view(_ object: any crate.crossed_views.Object_Viewing<F>) -> RydshiftMirror.DynPartialEq<F> {
-                    return object.Viewing_viewedBound2()
+                    return object.testground_crossed_views_Viewing_viewedBound2()
                 }
             }
 
-            public enum View_Viewing_ErasedBound2<F>: RydshiftMirror.ObjectView {
+            public enum View_testground_crossed_views_Viewing_ErasedBound2<F>: RydshiftMirror.ObjectView {
                 public typealias Value = any crate.crossed_views.Object_Viewing<F>
 
                 public typealias ViewedObject = RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>
 
                 public static func view(_ object: any crate.crossed_views.Object_Viewing<F>) -> RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
-                    return object.Viewing_viewedErasedBound2()
+                    return object.testground_crossed_views_Viewing_viewedErasedBound2()
                 }
             }
         }
@@ -331,10 +373,10 @@ extension crate {
         }
 
         public static func viewed(_ object: any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, _ other: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-            let held: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = try RydshiftMirror.ViewedAsRef<crate.crossed_views.Dyn_Viewing.View_Viewing_Bound1<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.AsRef>.asRef(object)
+            let held: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32> = try RydshiftMirror.ViewedAsRef<crate.crossed_views.Dyn_Viewing.View_testground_crossed_views_Viewing_Bound1<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.AsRef>.asRef(object)
             var value: RydshiftMirror.RustString
             var value_1: RydshiftMirror.Arguments
-            let args: (Swift.Int32, Swift.Bool, Swift.Int32, any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) = (try held.call(RydshiftMirror.Location(file: "tooling/testground/src/crossed_views.rs", line: (44 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), try RydshiftMirror.Referred<any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.ViewedPartialEq<crate.crossed_views.Dyn_Viewing.View_Viewing_Bound2<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.PartialEq>>.eq(object, other, at: RydshiftMirror.Location(file: "tooling/testground/src/crossed_views.rs", line: (44 as Swift.UInt32), column: (42 as Swift.UInt32))), try crate.crossed_views.Dyn_Viewing.Witness<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.label(object), object)
+            let args: (Swift.Int32, Swift.Bool, Swift.Int32, any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) = (try held.call(RydshiftMirror.Location(file: "tooling/testground/src/crossed_views.rs", line: (44 as Swift.UInt32), column: (34 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall), try RydshiftMirror.Referred<any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.ViewedPartialEq<crate.crossed_views.Dyn_Viewing.View_testground_crossed_views_Viewing_Bound2<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.PartialEq>>.eq(object, other, at: RydshiftMirror.Location(file: "tooling/testground/src/crossed_views.rs", line: (44 as Swift.UInt32), column: (42 as Swift.UInt32))), try crate.crossed_views.Dyn_Viewing.Witness<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.label(object), object)
             let value_2: any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = args.3
             let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                 return try RydshiftMirror.Unspecialized<crate.crossed_views.Dyn_Viewing.Display<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>.fmt(value_2, formatter)
@@ -365,7 +407,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 var live_other: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let result: Swift.Bool = try RydshiftMirror.ViewedPartialEq<crate.crossed_views.Dyn_Viewing.View_Viewing_Bound2<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.PartialEq>.eq(object.value, other, at: RydshiftMirror.Location(file: "tooling/testground/src/crossed_views.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    let result: Swift.Bool = try RydshiftMirror.ViewedPartialEq<crate.crossed_views.Dyn_Viewing.View_testground_crossed_views_Viewing_Bound2<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>.PartialEq>.eq(object.value, other, at: RydshiftMirror.Location(file: "tooling/testground/src/crossed_views.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     if RydshiftMirror.Live.holds(live_other) {
                         live_other = false
                         try other.drop()
@@ -404,6 +446,7 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
+            let holderAddress = RydshiftMirror.RawPointers.storage(0)
             let base: Swift.Int32 = (7 as Swift.Int32)
             let holder: crate.crossed_views.Holder<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crate.crossed_views.Holder<() throws(RydshiftMirror.Panic) -> Swift.Int32>(try crate.crossed_views.offset(base, (1 as Swift.Int32)), (3 as Swift.Int32))
             do {
@@ -464,7 +507,7 @@ extension crate {
                         let crossed_6: RydshiftMirror.DynPartialEq<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_4.crossed(called_closure_0, called_closure_1)
                         return crossed_6
                     }
-                    return (crate.crossed_views._CrossedObject0<() throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>(original: object, Viewing_viewedBound1_output: called_closure_0, Viewing_viewedBound2_output: called_closure_1) as any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32>)
+                    return (crate.crossed_views._CrossedObject0<() throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>(original: object, testground_crossed_views_Viewing_viewedBound1_output: called_closure_0, testground_crossed_views_Viewing_viewedBound2_output: called_closure_1) as any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32>)
                 }
                 let called_closure_2: (any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { (object_1: any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
                     let called_closure_0: (RydshiftMirror.DynAsRef<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { (crossing_7: RydshiftMirror.DynAsRef<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
@@ -509,14 +552,14 @@ extension crate {
                         let crossed_12: RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = crossing_10.crossed(called_closure_0, called_closure_1)
                         return crossed_12
                     }
-                    return (crate.crossed_views._CrossedObject0<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, () throws(RydshiftMirror.Panic) -> Swift.Int32>(original: object_1, Viewing_viewedBound1_output: called_closure_0, Viewing_viewedBound2_output: called_closure_1) as any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>)
+                    return (crate.crossed_views._CrossedObject0<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, () throws(RydshiftMirror.Panic) -> Swift.Int32>(original: object_1, testground_crossed_views_Viewing_viewedBound1_output: called_closure_0, testground_crossed_views_Viewing_viewedBound2_output: called_closure_1) as any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>)
                 }
                 let called_closure_3: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_5: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     return { (caller_5: RydshiftMirror.Location, trait_caller_5: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                         return try adapted_5.call()
                     }
                 }
-                let temporary: RydshiftMirror.RustString = try crate.crossed_views.viewed(RydshiftMirror.CrossedObject.made(RydshiftMirror.CrossedObject.made((crate.crossed_views.Dyn_Viewing.Lent<crate.crossed_views.impl3>(crate.crossed_views.Holder<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>(field, field_1), crate.crossed_views._Layout0.rust, value_2) as any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_1), called_closure_2), value_12.adapted(called_closure_3))
+                let temporary: RydshiftMirror.RustString = try crate.crossed_views.viewed(RydshiftMirror.CrossedObject.made(RydshiftMirror.CrossedObject.made((crate.crossed_views.Dyn_Viewing.Lent<crate.crossed_views.impl3>(crate.crossed_views.Holder<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>(field, field_1), crate.crossed_views._Layout0.rust, value_2).placed(at: holderAddress) as any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_1), called_closure_2), value_12.adapted(called_closure_3))
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
                 let value_13: RydshiftMirror.RustString = args._0
                 let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -584,7 +627,7 @@ extension crate {
                         let crossed_19: RydshiftMirror.DynPartialEq<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_17.crossed(called_closure_0, called_closure_1)
                         return crossed_19
                     }
-                    return (crate.crossed_views._CrossedObject0<() throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>(original: object_2, Viewing_viewedBound1_output: called_closure_0, Viewing_viewedBound2_output: called_closure_1) as any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32>)
+                    return (crate.crossed_views._CrossedObject0<() throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>(original: object_2, testground_crossed_views_Viewing_viewedBound1_output: called_closure_0, testground_crossed_views_Viewing_viewedBound2_output: called_closure_1) as any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32>)
                 }
                 let called_closure_7: (any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { (object_3: any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
                     let called_closure_0: (RydshiftMirror.DynAsRef<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = { (crossing_20: RydshiftMirror.DynAsRef<() throws(RydshiftMirror.Panic) -> Swift.Int32>) -> RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
@@ -629,14 +672,14 @@ extension crate {
                         let crossed_25: RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = crossing_23.crossed(called_closure_0, called_closure_1)
                         return crossed_25
                     }
-                    return (crate.crossed_views._CrossedObject0<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, () throws(RydshiftMirror.Panic) -> Swift.Int32>(original: object_3, Viewing_viewedBound1_output: called_closure_0, Viewing_viewedBound2_output: called_closure_1) as any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>)
+                    return (crate.crossed_views._CrossedObject0<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, () throws(RydshiftMirror.Panic) -> Swift.Int32>(original: object_3, testground_crossed_views_Viewing_viewedBound1_output: called_closure_0, testground_crossed_views_Viewing_viewedBound2_output: called_closure_1) as any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>)
                 }
                 let called_closure_8: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_11: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     return { (caller_11: RydshiftMirror.Location, trait_caller_11: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                         return try adapted_11.call()
                     }
                 }
-                let temporary_1: RydshiftMirror.RustString = try crate.crossed_views.viewed(RydshiftMirror.CrossedObject.made(RydshiftMirror.CrossedObject.made((crate.crossed_views.Dyn_Viewing.Lent<crate.crossed_views.impl3>(crate.crossed_views.Holder<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>(field_2, field_3), crate.crossed_views._Layout0.rust, value_16) as any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_6), called_closure_7), value_26.adapted(called_closure_8))
+                let temporary_1: RydshiftMirror.RustString = try crate.crossed_views.viewed(RydshiftMirror.CrossedObject.made(RydshiftMirror.CrossedObject.made((crate.crossed_views.Dyn_Viewing.Lent<crate.crossed_views.impl3>(crate.crossed_views.Holder<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>(field_2, field_3), crate.crossed_views._Layout0.rust, value_16).placed(at: holderAddress) as any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_6), called_closure_7), value_26.adapted(called_closure_8))
                 let args_2: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_1)
                 let value_27: RydshiftMirror.RustString = args_2._0
                 let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -694,7 +737,7 @@ extension crate {
                         let crossed_33: RydshiftMirror.DynPartialEq<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_31.crossed(called_closure_0, called_closure_1)
                         return crossed_33
                     }
-                    return (crate.crossed_views._CrossedObject0<() throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>(original: object_4, Viewing_viewedBound1_output: called_closure_0, Viewing_viewedBound2_output: called_closure_1) as any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32>)
+                    return (crate.crossed_views._CrossedObject0<() throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>(original: object_4, testground_crossed_views_Viewing_viewedBound1_output: called_closure_0, testground_crossed_views_Viewing_viewedBound2_output: called_closure_1) as any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32>)
                 }
                 var operand: Swift.Optional<RydshiftMirror.Box<any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32>>> = .`some`(RydshiftMirror.Box<any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32>>(RydshiftMirror.CrossedObject.made((crate.crossed_views.Dyn_Viewing.Placed<crate.crossed_views.impl3>(RydshiftMirror.MutRef(get: { () -> crate.crossed_views.Holder<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> in
                     let crossing_26: crate.crossed_views.Holder<() throws(RydshiftMirror.Panic) -> Swift.Int32> = value_29.value
@@ -773,7 +816,7 @@ extension crate {
                         let crossed_39: RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> = crossing_37.crossed(called_closure_0, called_closure_1)
                         return crossed_39
                     }
-                    return (crate.crossed_views._CrossedObject0<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, () throws(RydshiftMirror.Panic) -> Swift.Int32>(original: object_5, Viewing_viewedBound1_output: called_closure_0, Viewing_viewedBound2_output: called_closure_1) as any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>)
+                    return (crate.crossed_views._CrossedObject0<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, () throws(RydshiftMirror.Panic) -> Swift.Int32>(original: object_5, testground_crossed_views_Viewing_viewedBound1_output: called_closure_0, testground_crossed_views_Viewing_viewedBound2_output: called_closure_1) as any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>)
                 }
                 let called_closure_13: (RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted_17: RydshiftMirror.Owning<Swift.Int32>) -> (RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     return { (caller_17: RydshiftMirror.Location, trait_caller_17: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
@@ -928,18 +971,18 @@ extension crate {
                     let crossed_53: RydshiftMirror.DynPartialEq<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_51.crossed(called_closure_0, called_closure_1)
                     return crossed_53
                 }
-                return (crate.crossed_views._CrossedObject0<() throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>(original: object_6, Viewing_viewedBound1_output: called_closure_0, Viewing_viewedBound2_output: called_closure_1) as any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32>)
+                return (crate.crossed_views._CrossedObject0<() throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>(original: object_6, testground_crossed_views_Viewing_viewedBound1_output: called_closure_0, testground_crossed_views_Viewing_viewedBound2_output: called_closure_1) as any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32>)
             }
-            let object_7: any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.CrossedObject.made((crate.crossed_views.Dyn_Viewing.Lent<crate.crossed_views.impl3>(crate.crossed_views.Holder<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>(field_10, field_11), crate.crossed_views._Layout0.rust, value_60) as any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_25)
-            let view: RydshiftMirror.DynAsRef<() throws(RydshiftMirror.Panic) -> Swift.Int32> = object_7.Viewing_viewedBound1()
+            let object_7: any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32> = RydshiftMirror.CrossedObject.made((crate.crossed_views.Dyn_Viewing.Lent<crate.crossed_views.impl3>(crate.crossed_views.Holder<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>(field_10, field_11), crate.crossed_views._Layout0.rust, value_60).placed(at: holderAddress) as any crate.crossed_views.Object_Viewing<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_25)
+            let view: RydshiftMirror.DynAsRef<() throws(RydshiftMirror.Panic) -> Swift.Int32> = object_7.testground_crossed_views_Viewing_viewedBound1()
             do {
                 var value_66: RydshiftMirror.Arguments
-                let value_67 = try RydshiftMirror.ViewedAsRef<crate.crossed_views.Dyn_Viewing.View_Viewing_Bound1<() throws(RydshiftMirror.Panic) -> Swift.Int32>, RydshiftMirror.DynAsRef<() throws(RydshiftMirror.Panic) -> Swift.Int32>.AsRef>.asRef(object_7)
+                let value_67 = try RydshiftMirror.ViewedAsRef<crate.crossed_views.Dyn_Viewing.View_testground_crossed_views_Viewing_Bound1<() throws(RydshiftMirror.Panic) -> Swift.Int32>, RydshiftMirror.DynAsRef<() throws(RydshiftMirror.Panic) -> Swift.Int32>.AsRef>.asRef(object_7)
                 let value_69: Swift.Int32 = try value_67()
-                let value_70: Swift.Bool = try RydshiftMirror.Referred<any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.ViewedPartialEq<crate.crossed_views.Dyn_Viewing.View_Viewing_Bound2<() throws(RydshiftMirror.Panic) -> Swift.Int32>, RydshiftMirror.DynPartialEq<() throws(RydshiftMirror.Panic) -> Swift.Int32>.PartialEq>>.eq(object_7, try crate.crossed_views.offset(base, (2 as Swift.Int32)), at: RydshiftMirror.Location(file: "tooling/testground/src/crossed_views.rs", line: (78 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                let value_70: Swift.Bool = try RydshiftMirror.Referred<any crate.crossed_views.Object_Viewing<() throws(RydshiftMirror.Panic) -> Swift.Int32>, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.ViewedPartialEq<crate.crossed_views.Dyn_Viewing.View_testground_crossed_views_Viewing_Bound2<() throws(RydshiftMirror.Panic) -> Swift.Int32>, RydshiftMirror.DynPartialEq<() throws(RydshiftMirror.Panic) -> Swift.Int32>.PartialEq>>.eq(object_7, try crate.crossed_views.offset(base, (2 as Swift.Int32)), at: RydshiftMirror.Location(file: "tooling/testground/src/crossed_views.rs", line: (78 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 let value_68 = try RydshiftMirror.DynAsRef<() throws(RydshiftMirror.Panic) -> Swift.Int32>.AsRef.asRef(view)
                 let value_72: Swift.Int32 = try value_68()
-                let value_71 = try crate.crossed_views.through(object_7, RydshiftMirror.ViewedAsRef<crate.crossed_views.Dyn_Viewing.View_Viewing_Bound1<() throws(RydshiftMirror.Panic) -> Swift.Int32>, RydshiftMirror.DynAsRef<() throws(RydshiftMirror.Panic) -> Swift.Int32>.AsRef>.self, RydshiftMirror.NoGlue<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, crate.crossed_views.drop_glue_0.self)
+                let value_71 = try crate.crossed_views.through(object_7, RydshiftMirror.ViewedAsRef<crate.crossed_views.Dyn_Viewing.View_testground_crossed_views_Viewing_Bound1<() throws(RydshiftMirror.Panic) -> Swift.Int32>, RydshiftMirror.DynAsRef<() throws(RydshiftMirror.Panic) -> Swift.Int32>.AsRef>.self, RydshiftMirror.NoGlue<() throws(RydshiftMirror.Panic) -> Swift.Int32>.self, crate.crossed_views.drop_glue_0.self)
                 let args_8: (Swift.Int32, Swift.Bool, Swift.Int32, Swift.Int32) = (value_69, value_70, value_72, try value_71())
                 let value_73: Swift.Int32 = args_8.0
                 let called_closure_26: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -984,32 +1027,44 @@ extension crate {
                 }
             }
 
-            public var Viewing_viewedBound1_output: (RydshiftMirror.DynAsRef<Original_F>) -> RydshiftMirror.DynAsRef<F>
+            public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                get {
+                    return RydshiftMirror.RawPointers.placeAddress(ofObject: self.original)
+                }
+            }
 
-            public var Viewing_viewedBound2_output: (RydshiftMirror.DynPartialEq<Original_F>) -> RydshiftMirror.DynPartialEq<F>
+            public var rustVtable: Swift.UInt {
+                get {
+                    return RydshiftMirror.RawPointers.vtable(ofObject: self.original)
+                }
+            }
 
-            public func Viewing_label() throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                return try self.original.Viewing_label()
+            public var testground_crossed_views_Viewing_viewedBound1_output: (RydshiftMirror.DynAsRef<Original_F>) -> RydshiftMirror.DynAsRef<F>
+
+            public var testground_crossed_views_Viewing_viewedBound2_output: (RydshiftMirror.DynPartialEq<Original_F>) -> RydshiftMirror.DynPartialEq<F>
+
+            public func testground_crossed_views_Viewing_label() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                return try self.original.testground_crossed_views_Viewing_label()
             }
 
             public func Display_fmt(_ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult {
                 return try self.original.Display_fmt(formatter)
             }
 
-            public func Viewing_viewedBound1() -> RydshiftMirror.DynAsRef<F> {
-                return self.Viewing_viewedBound1_output(self.original.Viewing_viewedBound1())
+            public func testground_crossed_views_Viewing_viewedBound1() -> RydshiftMirror.DynAsRef<F> {
+                return self.testground_crossed_views_Viewing_viewedBound1_output(self.original.testground_crossed_views_Viewing_viewedBound1())
             }
 
-            public func Viewing_viewedErasedBound1() -> RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
-                return self.original.Viewing_viewedErasedBound1()
+            public func testground_crossed_views_Viewing_viewedErasedBound1() -> RydshiftMirror.DynAsRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
+                return self.original.testground_crossed_views_Viewing_viewedErasedBound1()
             }
 
-            public func Viewing_viewedBound2() -> RydshiftMirror.DynPartialEq<F> {
-                return self.Viewing_viewedBound2_output(self.original.Viewing_viewedBound2())
+            public func testground_crossed_views_Viewing_viewedBound2() -> RydshiftMirror.DynPartialEq<F> {
+                return self.testground_crossed_views_Viewing_viewedBound2_output(self.original.testground_crossed_views_Viewing_viewedBound2())
             }
 
-            public func Viewing_viewedErasedBound2() -> RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
-                return self.original.Viewing_viewedErasedBound2()
+            public func testground_crossed_views_Viewing_viewedErasedBound2() -> RydshiftMirror.DynPartialEq<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>> {
+                return self.original.testground_crossed_views_Viewing_viewedErasedBound2()
             }
 
             public func drop() throws(RydshiftMirror.Panic) -> () {
@@ -1043,7 +1098,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 1669032532273690030, high: 15298521949915207103)
+                return RydshiftMirror.TypeId(low: 5751264510635891134, high: 17395028450176612601)
             }
         }
     }

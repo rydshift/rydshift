@@ -38,7 +38,7 @@ function dropGlue1(value: ResultType<undefined, DynType<{
 var STARTEDCell: {
 	v: OnceType;
 } | undefined;
-function STARTED(): OnceType {
+export function STARTED(): OnceType {
 	if (STARTEDCell === void 0) {
 		STARTEDCell = { v: Once.new() };
 	}
@@ -47,13 +47,13 @@ function STARTED(): OnceType {
 var INITIALCell: {
 	v: OnceType;
 } | undefined;
-function INITIAL(): OnceType {
+export function INITIAL(): OnceType {
 	if (INITIALCell === void 0) {
 		INITIALCell = { v: Once.new() };
 	}
 	return INITIALCell.v;
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -74,7 +74,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function start(by: string): undefined {
+export function start(by: string): undefined {
 	Once.callOnce(STARTED(), (): undefined => {
 		let v!: Arguments;
 		const args: [string] = [by] satisfies [string];
@@ -95,7 +95,7 @@ function start(by: string): undefined {
 	}, panicSite0);
 	return;
 }
-function runsOnce(): undefined {
+export function runsOnce(): undefined {
 	start("first");
 	start("second");
 	let v!: Arguments;
@@ -333,7 +333,7 @@ function runsOnce(): undefined {
 		}
 	}
 }
-function told(state: OnceStateType): undefined {
+export function told(state: OnceStateType): undefined {
 	let v!: Arguments;
 	const args: [boolean, OnceStateType] = [OnceState.isPoisoned(state), state] satisfies [boolean, OnceStateType];
 	const args2: Argument[] = [Fmt.arg(args[1], OnceState.Debug.fmt), Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
@@ -365,7 +365,7 @@ function told(state: OnceStateType): undefined {
 	print(v);
 	return;
 }
-function poisoning(): undefined {
+export function poisoning(): undefined {
 	const once: OnceType = Once.new();
 	const caught: ResultType<undefined, DynType<{
 		readonly typeId: string;
@@ -379,7 +379,7 @@ function poisoning(): undefined {
 		readonly [Dyn.PLACED]?: boolean;
 	}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): undefined => {
 		Once.callOnce(once, (): never => {
-			panicArguments(Fmt.compose(["in the closure"], [], []), panicSite4);
+			return panicArguments(Fmt.compose(["in the closure"], [], []), panicSite4);
 		}, panicSite5);
 		return;
 	})[0], {
@@ -585,7 +585,7 @@ function poisoning(): undefined {
 					}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): undefined => {
 						Once.callOnceForce(forced, (state: OnceStateType): never => {
 							told(state);
-							panicArguments(Fmt.compose(["in the forced closure"], [], []), panicSite7);
+							return panicArguments(Fmt.compose(["in the forced closure"], [], []), panicSite7);
 						});
 						return;
 					})[0], {
@@ -700,7 +700,7 @@ export function panicCaseCallOncePoisoned(): undefined {
 		readonly [Dyn.PLACED]?: boolean;
 	}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): undefined => {
 		Once.callOnce(once, (): never => {
-			panicArguments(Fmt.compose(["first"], [], []), panicSite8);
+			return panicArguments(Fmt.compose(["first"], [], []), panicSite8);
 		}, panicSite9);
 		return;
 	})[0], {
@@ -821,7 +821,7 @@ export function panicCaseWaitPoisoned(): undefined {
 		readonly [Dyn.PLACED]?: boolean;
 	}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): undefined => {
 		Once.callOnce(once, (): never => {
-			panicArguments(Fmt.compose(["first"], [], []), panicSite11);
+			return panicArguments(Fmt.compose(["first"], [], []), panicSite11);
 		}, panicSite12);
 		return;
 	})[0], {

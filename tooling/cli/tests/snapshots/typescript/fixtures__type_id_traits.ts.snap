@@ -37,20 +37,20 @@ export type Marker = {};
 export type Wrapped<T> = {
 	0: T;
 };
-function identityOf<T>(_value: T, dictionary1: {
+export function identityOf<T>(_value: T, dictionary1: {
 	readonly typeId: string;
 	readonly typeIdOf?: ((value: T) => string) | undefined;
 }, drop0?: (value: T) => void): string {
 	return dictionary1.typeId;
 }
-function hashed<T>(value: T, dictionary1: {
+export function hashed<T>(value: T, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
 	let hasher: DefaultHasherType = DefaultHasher.new();
 	dictionary1.hash(value, hasher);
 	return Hasher.finish(hasher);
 }
-function least<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function least<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -70,7 +70,7 @@ function least<T>(values: T[] | SliceMut<T>, dictionary1: {
 		return dictionary4.clone(value);
 	}), dictionary1, dictionary2);
 }
-function vectorIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
+export function vectorIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
 	return Layouts.identityOf(Layouts.identified(Layouts.laid({
 		size: 24,
 		align: 8,
@@ -86,10 +86,10 @@ function vectorIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): str
 		">"
 	]), "[identity]", [layout0]));
 }
-function bareIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
+export function bareIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
 	return Layouts.identityOf(layout0);
 }
-function nestedIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
+export function nestedIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
 	return vectorIdentity<OptionType<T>>(Layouts.identified(Layouts.enumeration([[], [layout0]], [0n, 1n], {
 		repr: {},
 		hidesNiche: false,
@@ -105,7 +105,7 @@ function nestedIdentity<T>(layout0: SortLayout, drop0?: (value: T) => void): str
 		dropGlue0(value, drop0);
 	});
 }
-function pairIdentity<
+export function pairIdentity<
 	T,
 	U
 >(layout0: SortLayout, layout1: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): string {
@@ -122,7 +122,7 @@ function pairIdentity<
 		]
 	})]), "[identity]", [layout0, layout1]));
 }
-function holdsBoxed<T>(value: DynType<{
+export function holdsBoxed<T>(value: DynType<{
 	readonly typeId: string;
 } & {
 	readonly Any: {
@@ -160,7 +160,7 @@ function holdsBoxed<T>(value: DynType<{
 	]), "[identity]", [layout0]));
 	return Option.isSome(Dyn.holds<T>(object_.data, object_.vtable, identity) ? some(object_.data) : null);
 }
-function generic(): undefined {
+export function generic(): undefined {
 	let v!: Arguments;
 	const args: [boolean, boolean, boolean, boolean, boolean] = [
 		{
@@ -488,8 +488,9 @@ export function main(): undefined {
 		"[identity]",
 		"[identity]"
 	] satisfies string[];
-	loop: for (const item of identities) {
-		const identity: string = item;
+	const len = identities.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const identity: string = identities[i] as string;
 		let v!: Arguments;
 		const args: [bigint, string] = [hashed<string>(identity, TypeId.Hash), identity] satisfies [bigint, string];
 		const args2: Argument[] = [Fmt.arg(args[1], TypeId.Debug.fmt), Fmt.arg(args[0], U64.Display.fmt)] satisfies Argument[];
@@ -588,8 +589,9 @@ export function main(): undefined {
 		"[identity]",
 		"[identity]"
 	] satisfies string[];
-	loop2: for (const item2 of own) {
-		const identity2: string = item2;
+	const len2 = own.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const identity2: string = own[i2] as string;
 		let v4!: Arguments;
 		let v5!: RustStringType;
 		let v6!: Arguments;
@@ -690,8 +692,9 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	loop3: for (const item3 of sorted) {
-		const identity3: string = item3;
+	const len3 = sorted.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const identity3: string = sorted[i3] as string;
 		let v7!: Arguments;
 		const args11: [string] = [identity3] satisfies [string];
 		const args12: Argument[] = [Fmt.arg(args11[0], TypeId.Debug.fmt)] satisfies Argument[];
@@ -708,8 +711,8 @@ export function main(): undefined {
 		}]);
 		print(v7);
 	}
-	loop4: for (const item4 of Vec.windows(identities, IntegerCrossing.narrowHybrid(2), panicSite1)) {
-		const pair: string[] | SliceMut<string> = item4;
+	loop4: for (const item of Vec.windows(identities, IntegerCrossing.narrowHybrid(2), panicSite1)) {
+		const pair: string[] | SliceMut<string> = item;
 		let first!: string;
 		let second!: string;
 		if (true && pair.length === 2 && (first = Vec.index(pair, 0), true) && (second = Vec.index(pair, 1), true)) {
@@ -803,8 +806,8 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashSetType<string, RandomStateType>;
-	loop5: for (const item5 of Iter.chain(Vec.iter(identities), identities, void 0, "coercible")) {
-		const identity4: string = item5;
+	loop5: for (const item2 of Iter.chain(Vec.iter(identities), identities, void 0, "coercible")) {
+		const identity4: string = item2;
 		HashSet.insert(seen, identity4);
 	}
 	let v11!: Arguments;
@@ -833,7 +836,7 @@ export function main(): undefined {
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>> = Result.err(Unwind.catchUnwind((): never => {
-		panicArguments(Fmt.compose(["plain"], [], []), panicSite2);
+		return panicArguments(Fmt.compose(["plain"], [], []), panicSite2);
 	}, {
 		literal: "[identity]",
 		formatted: "[identity]",
@@ -885,7 +888,7 @@ export function main(): undefined {
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>> = Result.err(Unwind.catchUnwind((): never => {
-				panicArguments(Fmt.compose(["formatted 3"], [], []), panicSite3);
+				return panicArguments(Fmt.compose(["formatted 3"], [], []), panicSite3);
 			}, {
 				literal: "[identity]",
 				formatted: "[identity]",
@@ -1003,7 +1006,7 @@ export function main(): undefined {
 					{
 						let unwound2 = false;
 						try {
-							loop6: for (const item6 of iterator) {
+							loop6: for (const item3 of iterator) {
 								const payload: DynType<{
 									readonly typeId: string;
 								} & {
@@ -1014,7 +1017,7 @@ export function main(): undefined {
 									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
-								}> = item6;
+								}> = item3;
 								{
 									let unwound = false;
 									try {

@@ -1,0 +1,253 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../testground.std-locations.ts";
+import { Usize, IntegerCrossing, Dyn, Vec, unwinding, Option, Iter, Layouts, Location } from "@rydshift/mirror";
+import type { DynType, OptionType, ErasedIteratorRecord, Ref, BTreeMapType, VecDequeType, SortLayout, ArrayIter, MapIter, ZipIter, SkipIter, FuseIter, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/lent_objects/elements.rs", 65, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite1 = Location.at("tooling/testground/src/lent_objects/elements.rs", 66, 9);
+const panicSite2 = Location.at("tooling/testground/src/lent_objects/elements.rs", 74, 5);
+export function reversed<Value>(values: Value[], layout0: SortLayout | undefined, drop0?: (value: Value) => void): VecDequeType<Value | Ref<Value>> {
+	return Iter.collectVecDeque(Iter.rev<Value | Ref<Value>>(Vec.iterMut(values)), Layouts.laid({
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		}
+	}, false, true, true, ["&mut ", layout0]));
+}
+export function keyed<Value>(values: Value[], layout0: SortLayout, drop0?: (value: Value) => void): BTreeMapType<number | bigint, Value | Ref<Value>> {
+	return Iter.collectBTreeMap(IntegerCrossing.iterator(Iter.enumerate<Value | Ref<Value>>(Vec.iterMut(values)), (crossed) => {
+		return IntegerCrossing.pair(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}, IntegerCrossing.same);
+	}), Usize.Ord, {
+		...Usize.PartialEq,
+		isEq: true
+	}, Layouts.laid({
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		}
+	}, false, true, true, [
+		"(usize, &mut ",
+		layout0,
+		")"
+	]));
+}
+export function each<Value>(values: Value[], drop0?: (value: Value) => void): ArrayIter<Value | Ref<Value>> {
+	return Vec.iterMut(values);
+}
+export function skipping<Value>(values: Value[], drop0?: (value: Value) => void): SkipIter<Value | Ref<Value>> {
+	return Iter.skip<Value | Ref<Value>>(Vec.iterMut(values), IntegerCrossing.narrowHybrid(1));
+}
+export function counted<Value>(values: Value[], drop0?: (value: Value) => void): MapIter<[number, Value | Ref<Value>], [number | bigint, Value | Ref<Value>]> {
+	return IntegerCrossing.iterator(Iter.enumerate<Value | Ref<Value>>(Vec.iterMut(values)), (crossed) => {
+		return IntegerCrossing.pair(crossed, (crossed2) => {
+			return IntegerCrossing.wideHybrid(crossed2);
+		}, IntegerCrossing.same);
+	});
+}
+export function paired<Value>(values: Value[], others: Value[], drop0?: (value: Value) => void): ZipIter<Value | Ref<Value>, Value | Ref<Value>> {
+	return Iter.zip<Value | Ref<Value>, Value | Ref<Value>>(Vec.iterMut(values), Vec.iterMut(others));
+}
+export function chained<Value>(values: Value[], others: Value[], drop0?: (value: Value) => void): FuseIter<Value | Ref<Value>> {
+	return Iter.fuseFused<Value | Ref<Value>>(Iter.peekable<Value | Ref<Value>>(Iter.take<Value | Ref<Value>>(Iter.stepBy<Value | Ref<Value>>(Iter.chain<Value | Ref<Value>>(Vec.iterMut(values), Vec.iterMut(others)), IntegerCrossing.narrowHybrid(2)), IntegerCrossing.narrowHybrid(3))));
+}
+export function boxed<Value>(values: Value[], layout0: SortLayout, drop0?: (value: Value) => void): DynType<ErasedIteratorRecord<Value | Ref<Value>, number | bigint> & {
+	readonly Iterator: ErasedIteratorRecord<Value | Ref<Value>, number | bigint>;
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}> {
+	let v!: DynType<ErasedIteratorRecord<Value | Ref<Value>, number | bigint> & {
+		readonly Iterator: ErasedIteratorRecord<Value | Ref<Value>, number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	const vt = {
+		next: (iterator: ArrayIter<Value | Ref<Value>>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<Value | Ref<Value>>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	};
+	v = {
+		data: Vec.iterMut(values),
+		layout: Layouts.laid({
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			}
+		}, false, true, true, [
+			"core::slice::iter::IterMut<'_, ",
+			layout0,
+			">"
+		]),
+		vtable: {
+			...vt,
+			Iterator: vt
+		}
+	};
+	return v;
+}
+export function stepped<
+	Value,
+	Parameter2,
+	Parameter3 extends {
+		"call"(arg0: Value | Ref<Value>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]
+>(values: Parameter2, change: Parameter3, dictionary3: {
+	readonly next: (iterator: Parameter2, caller0?: LocationType) => OptionType<Value | Ref<Value>>;
+	readonly sizeHint?: ((iterator: Parameter2, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Parameter2, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: Parameter2, caller0?: LocationType) => OptionType<Value | Ref<Value>>) | undefined;
+	readonly nth?: ((iterator: Parameter2, index: number | bigint, caller0?: LocationType) => OptionType<Value | Ref<Value>>) | undefined;
+	"fold"?<Folded>(iterator: Parameter2, initial: Folded, folder: (accumulated: Folded, value: Value | Ref<Value>) => Folded): Folded;
+	"any"?(iterator: Parameter2, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: Parameter2, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: Parameter2, value: unknown, caller0?: LocationType): OptionType<Value | Ref<Value>>;
+	"rfind"?(iterator: Parameter2, value: unknown, caller0?: LocationType): OptionType<Value | Ref<Value>>;
+	"position"?(iterator: Parameter2, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: Parameter2, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: Parameter2, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: Parameter2, value: unknown, caller0?: LocationType): OptionType<Value | Ref<Value>>;
+	"maxBy"?(iterator: Parameter2, value: unknown, caller0?: LocationType): OptionType<Value | Ref<Value>>;
+	"minBy"?(iterator: Parameter2, value: unknown, caller0?: LocationType): OptionType<Value | Ref<Value>>;
+	"nthBack"?(iterator: Parameter2, index: number | bigint, caller0?: LocationType): OptionType<Value | Ref<Value>>;
+	"findMap"?<Mapped>(iterator: Parameter2, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: Value | Ref<Value>) => void) | undefined;
+}, drop0?: (value: Value) => void, drop1?: (value: Parameter2) => void, drop2?: (value: Parameter3) => void): number | bigint {
+	let live = true;
+	{
+		let unwound3 = false;
+		try {
+			{
+				let unwound2 = false;
+				try {
+					let count: number | bigint = 0;
+					live = false;
+					const iterator: Parameter2 = values;
+					{
+						let unwound = false;
+						try {
+							loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary3)) {
+								const value: Value | Ref<Value> = item;
+								change(value, panicSite0, Location.stdAt(stdSite0));
+								count = Usize.add(count, 1, panicSite1);
+							}
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (drop1 !== void 0) {
+									drop1(iterator);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (drop1 !== void 0) {
+									drop1(iterator);
+								}
+							}
+						}
+					}
+					return count;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (drop2 !== void 0) {
+							drop2(change);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (drop2 !== void 0) {
+							drop2(change);
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(values);
+					}
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(values);
+					}
+				}
+			}
+		}
+	}
+}
+export function lent<
+	Value,
+	Parameter1 extends {
+		"call"(arg0: (Value | Ref<Value>)[] | Ref<(Value | Ref<Value>)[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]
+>(values: Value[], read: Parameter1, layout0: SortLayout | undefined, drop0?: (value: Value) => void, drop1?: (value: Parameter1) => void): number | bigint {
+	{
+		let unwound = false;
+		try {
+			let held: (Value | Ref<Value>)[] = Iter.collectVec(Vec.iterMut(values), void 0, Layouts.laid({
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				}
+			}, false, true, true, ["&mut ", layout0]));
+			read(held, panicSite2, Location.stdAt(stdSite0));
+			return IntegerCrossing.wideHybrid(Vec.len(held));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop1 !== void 0) {
+					drop1(read);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop1 !== void 0) {
+					drop1(read);
+				}
+			}
+		}
+	}
+}

@@ -5,7 +5,7 @@ import RydshiftMirror
 
 extension crate {
     public enum locations {
-        public static func one() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+        public static func one() -> Swift.UInt8 {
             return (1 as Swift.UInt8)
         }
 
@@ -29,7 +29,7 @@ extension crate {
         public static func panic_case_assign_add_overflow() throws(RydshiftMirror.Panic) -> () {
             var value: Swift.UInt8 = (255 as Swift.UInt8)
             do {
-                let value_1 = try crate.locations.one()
+                let value_1 = crate.locations.one()
                 value = try RydshiftMirror.Integer<Swift.UInt8>.add(value, value_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (34 as Swift.UInt32), column: (5 as Swift.UInt32)))
             }
             do {
@@ -51,7 +51,7 @@ extension crate {
             do {
                 var value: RydshiftMirror.Arguments
                 let value_1 = values
-                let value_2 = try RydshiftMirror.Bounds.checked(Swift.UInt(try crate.locations.one()), value_1.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (40 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                let value_2 = try RydshiftMirror.Bounds.checked(Swift.UInt(crate.locations.one()), value_1.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (40 as Swift.UInt32), column: (20 as Swift.UInt32)))
                 let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(value_1[value_2])
                 let value_3: Swift.UInt8 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -114,7 +114,7 @@ extension crate {
             let closure: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                 return try crate.locations.tracked_leaf(RydshiftMirror.Location(file: "tooling/fixtures/src/locations.rs", line: (60 as Swift.UInt32), column: (1 as Swift.UInt32)))
             }
-            let called: RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> ()> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(10590504734859861292), index: 5716 })", []), closure)
+            let called: RydshiftMirror.FnPointer<() throws(RydshiftMirror.Panic) -> ()> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(9774284034735247716), index: 6140 })", []), closure)
             do {
                 let value = called.function
                 try value()
@@ -138,7 +138,7 @@ extension crate {
         }
 
         public protocol Object_TrackedValueMethod: RydshiftMirror.DynamicLayout {
-            func TrackedValueMethod_tracked_value(_ param0: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> ()
+            func fixtures_locations_TrackedValueMethod_tracked_value(_ param0: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> ()
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -159,7 +159,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func TrackedValueMethod_tracked_value(_ param0: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                public func fixtures_locations_TrackedValueMethod_tracked_value(_ param0: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness.tracked_value(self.value.value, param0)
                 }
 
@@ -169,6 +169,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -183,9 +195,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func TrackedValueMethod_tracked_value(_ param0: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                public func fixtures_locations_TrackedValueMethod_tracked_value(_ param0: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness.tracked_value(self.value.value, param0)
                 }
 
@@ -195,6 +208,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -209,9 +236,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func TrackedValueMethod_tracked_value(_ param0: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                public func fixtures_locations_TrackedValueMethod_tracked_value(_ param0: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness.tracked_value(self.value, param0)
                 }
 
@@ -222,13 +250,27 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness: crate.locations.TrackedValueMethod {
                 public typealias Value = any crate.locations.Object_TrackedValueMethod
 
                 public static func tracked_value(_ param0: any crate.locations.Object_TrackedValueMethod, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
-                    return try param0.TrackedValueMethod_tracked_value(caller)
+                    return try param0.fixtures_locations_TrackedValueMethod_tracked_value(caller)
                 }
             }
         }
@@ -315,13 +357,11 @@ extension crate {
                     return RydshiftMirror.Poll<()>.ready(())
                 } else {
                     do {
-                        let called_closure_0: () -> RydshiftMirror.MutRef<crate.locations.YieldOnce> = { () -> RydshiftMirror.MutRef<crate.locations.YieldOnce> in
+                        let value = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<crate.locations.YieldOnce> in
                             return this_1
-                        }
-                        let called_closure_1: (RydshiftMirror.MutRef<crate.locations.YieldOnce>) -> () = { (written: RydshiftMirror.MutRef<crate.locations.YieldOnce>) -> () in
+                        }, set: { (written: RydshiftMirror.MutRef<crate.locations.YieldOnce>) -> () in
                             this_1 = written
-                        }
-                        let value = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1).value
+                        }).value
                         value.value._0 = true
                     }
                     return RydshiftMirror.Poll<()>.pending
@@ -379,7 +419,7 @@ extension crate {
         }
 
         public protocol Object_TrackedImplMethod: RydshiftMirror.DynamicLayout {
-            func TrackedImplMethod_call() throws(RydshiftMirror.Panic) -> ()
+            func fixtures_locations_TrackedImplMethod_call() throws(RydshiftMirror.Panic) -> ()
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -400,7 +440,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func TrackedImplMethod_call() throws(RydshiftMirror.Panic) -> () {
+                public func fixtures_locations_TrackedImplMethod_call() throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness._shim_call(self.value.value)
                 }
 
@@ -410,6 +450,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -424,9 +476,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func TrackedImplMethod_call() throws(RydshiftMirror.Panic) -> () {
+                public func fixtures_locations_TrackedImplMethod_call() throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness._shim_call(self.value.value)
                 }
 
@@ -436,6 +489,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -450,9 +517,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func TrackedImplMethod_call() throws(RydshiftMirror.Panic) -> () {
+                public func fixtures_locations_TrackedImplMethod_call() throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness._shim_call(self.value)
                 }
 
@@ -462,6 +530,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -477,7 +559,7 @@ extension crate {
                 }
 
                 public static func call(_ param0: any crate.locations.Object_TrackedImplMethod) throws(RydshiftMirror.Panic) -> () {
-                    return try param0.TrackedImplMethod_call()
+                    return try param0.fixtures_locations_TrackedImplMethod_call()
                 }
             }
         }
@@ -519,7 +601,7 @@ extension crate {
             let value_1 = { () throws(RydshiftMirror.Panic) -> () in
             }
             let value_2: any crate.locations.Object_TrackedImplMethod = (crate.locations.Dyn_TrackedImplMethod.Lent<crate.locations.impl2>(value, crate.locations._Layout0.rust, value_1) as any crate.locations.Object_TrackedImplMethod)
-            try value_2.TrackedImplMethod_call()
+            try value_2.fixtures_locations_TrackedImplMethod_call()
             return
         }
 
@@ -741,8 +823,8 @@ extension crate {
         }
 
         public static func panic_case_repeat_last_through_skip() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<RydshiftMirror.Repeat<Swift.UInt8>> = .`some`(RydshiftMirror.Iter<Swift.UInt8>.`repeat`((1 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Clone.self))
-            let value = operand!.skip((2 as Swift.UInt))
+            let operand: RydshiftMirror.Repeat<Swift.UInt8> = RydshiftMirror.Iter<Swift.UInt8>.`repeat`((1 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Clone.self)
+            let value = operand.skip((2 as Swift.UInt))
             let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> in
                 return try value.last()
             }
@@ -784,8 +866,8 @@ extension crate {
         }
 
         public static func panic_case_repeat_last_second_of_chain() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<RydshiftMirror.Elements<Swift.UInt8>> = .`some`(RydshiftMirror.Iter<Swift.UInt8>.once((1 as Swift.UInt8)))
-            let value = operand!.chain(RydshiftMirror.Iter<Swift.UInt8>.`repeat`((2 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Clone.self))
+            let operand: RydshiftMirror.Elements<Swift.UInt8> = RydshiftMirror.Iter<Swift.UInt8>.once((1 as Swift.UInt8))
+            let value = operand.chain(RydshiftMirror.Iter<Swift.UInt8>.`repeat`((2 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.Clone.self))
             let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt8> in
                 return try value.last()
             }
@@ -946,7 +1028,7 @@ extension crate {
         }
 
         public static func panic_case_sum_overflow() throws(RydshiftMirror.Panic) -> () {
-            let value = RydshiftMirror.Elements([(255 as Swift.UInt8), try crate.locations.one()], .positional)
+            let value = RydshiftMirror.Elements([(255 as Swift.UInt8), crate.locations.one()], .positional)
             let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.UInt8 = { () throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                 return try value.accumulate((0 as Swift.UInt8), RydshiftMirror.Integer<Swift.UInt8>.sumAdd)
             }
@@ -995,7 +1077,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 16977626945509262929, high: 10888811360335482434)
+                return RydshiftMirror.TypeId(low: 2331128686517850275, high: 4728103017232236124)
             }
         }
 

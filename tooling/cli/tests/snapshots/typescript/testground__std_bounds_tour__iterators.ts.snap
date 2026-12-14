@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, some, unwinding, Option, Result, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, some, unwinding, Option, Result, Tuple, ref, deref, lent, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 10, 24);
 const panicSite1 = Location.at("tooling/testground/src/std_bounds_tour/iterators.rs", 10, 12);
@@ -47,11 +47,19 @@ export function ends<I>(values: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			const back: OptionType<number> = Iter.nextBack(Iter.fromRecordHybrid(values, {
+			const back: OptionType<number> = Iter.nextBack(Iter.fromRecordHybrid(lent(ref(() => {
+				return values;
+			}, (value: I) => {
+				values = value;
+			})), {
 				...dictionary2,
 				...dictionary1
 			}));
-			return [Iter.next(Iter.fromRecordHybrid(values, {
+			return [Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return values;
+			}, (value2: I) => {
+				values = value2;
+			})), {
 				...dictionary2,
 				...dictionary1
 			})), back] satisfies [OptionType<number>, OptionType<number>];

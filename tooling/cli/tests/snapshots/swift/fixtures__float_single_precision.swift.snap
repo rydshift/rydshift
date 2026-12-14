@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -73,12 +73,12 @@ extension crate {
             do {
                 let value_24 = (0 as Swift.Int32)
                 let value_25 = (10 as Swift.Int32)
-                var next: Swift.Optional<Swift.Int32> = RydshiftMirror.Integer<Swift.Int32>.rangeStart(value_24, value_25)
-                block: while let ignored: Swift.Int32 = next {
-                    next = RydshiftMirror.Integer<Swift.Int32>.rangeNext(ignored, value_25)
-                    do {
-                        let value_26 = tenth
-                        total = total + value_26
+                if value_24 < value_25 {
+                    block: for _ in value_24 ..< value_25 {
+                        do {
+                            let value_26 = tenth
+                            total = total + value_26
+                        }
                     }
                 }
             }

@@ -21,7 +21,7 @@ const panicSite12 = Location.at("tooling/testground/src/programs_shop.rs", 484, 
 function dropGlue1(value: [string, {
 	"call"(arg0: DynType<{
 		"ledger"(arg0: unknown): Ledger;
-		"ledgerMut"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 		"kind"(arg0: unknown): string;
 		"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -29,7 +29,7 @@ function dropGlue1(value: [string, {
 	} & {
 		readonly Account: {
 			"ledger"(arg0: unknown): Ledger;
-			"ledgerMut"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 			"kind"(arg0: unknown): string;
 			"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -46,7 +46,7 @@ function dropGlue1(value: [string, {
 function dropGlue0(value: [string, {
 	"call"(arg0: DynType<{
 		"ledger"(arg0: unknown): Ledger;
-		"ledgerMut"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 		"kind"(arg0: unknown): string;
 		"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -54,7 +54,7 @@ function dropGlue0(value: [string, {
 	} & {
 		readonly Account: {
 			"ledger"(arg0: unknown): Ledger;
-			"ledgerMut"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 			"kind"(arg0: unknown): string;
 			"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -547,7 +547,7 @@ export function money(cents: bigint): RustStringType {
 export type Rule = [string, {
 	"call"(arg0: DynType<{
 		"ledger"(arg0: unknown): Ledger;
-		"ledgerMut"(arg0: unknown): Ledger;
+		"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 		"kind"(arg0: unknown): string;
 		"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 		"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -555,7 +555,7 @@ export type Rule = [string, {
 	} & {
 		readonly Account: {
 			"ledger"(arg0: unknown): Ledger;
-			"ledgerMut"(arg0: unknown): Ledger;
+			"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 			"kind"(arg0: unknown): string;
 			"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 			"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -806,7 +806,7 @@ export function bank(): ResultType<undefined, BankError> {
 			const rules: [string, {
 				"call"(arg0: DynType<{
 					"ledger"(arg0: unknown): Ledger;
-					"ledgerMut"(arg0: unknown): Ledger;
+					"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 					"kind"(arg0: unknown): string;
 					"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 					"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -814,7 +814,7 @@ export function bank(): ResultType<undefined, BankError> {
 				} & {
 					readonly Account: {
 						"ledger"(arg0: unknown): Ledger;
-						"ledgerMut"(arg0: unknown): Ledger;
+						"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 						"kind"(arg0: unknown): string;
 						"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -871,7 +871,7 @@ export function bank(): ResultType<undefined, BankError> {
 			}] satisfies [string, {
 				"call"(arg0: DynType<{
 					"ledger"(arg0: unknown): Ledger;
-					"ledgerMut"(arg0: unknown): Ledger;
+					"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 					"kind"(arg0: unknown): string;
 					"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 					"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -879,7 +879,7 @@ export function bank(): ResultType<undefined, BankError> {
 				} & {
 					readonly Account: {
 						"ledger"(arg0: unknown): Ledger;
-						"ledgerMut"(arg0: unknown): Ledger;
+						"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 						"kind"(arg0: unknown): string;
 						"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -936,7 +936,7 @@ export function bank(): ResultType<undefined, BankError> {
 			}] satisfies [string, {
 				"call"(arg0: DynType<{
 					"ledger"(arg0: unknown): Ledger;
-					"ledgerMut"(arg0: unknown): Ledger;
+					"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 					"kind"(arg0: unknown): string;
 					"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 					"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -944,7 +944,7 @@ export function bank(): ResultType<undefined, BankError> {
 				} & {
 					readonly Account: {
 						"ledger"(arg0: unknown): Ledger;
-						"ledgerMut"(arg0: unknown): Ledger;
+						"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 						"kind"(arg0: unknown): string;
 						"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -958,7 +958,7 @@ export function bank(): ResultType<undefined, BankError> {
 			}["call"]]] satisfies [string, {
 				"call"(arg0: DynType<{
 					"ledger"(arg0: unknown): Ledger;
-					"ledgerMut"(arg0: unknown): Ledger;
+					"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 					"kind"(arg0: unknown): string;
 					"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 					"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -966,7 +966,7 @@ export function bank(): ResultType<undefined, BankError> {
 				} & {
 					readonly Account: {
 						"ledger"(arg0: unknown): Ledger;
-						"ledgerMut"(arg0: unknown): Ledger;
+						"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 						"kind"(arg0: unknown): string;
 						"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 						"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -1027,7 +1027,7 @@ export function bank(): ResultType<undefined, BankError> {
 						const s3: ArrayIter<[string, {
 							"call"(arg0: DynType<{
 								"ledger"(arg0: unknown): Ledger;
-								"ledgerMut"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 								"kind"(arg0: unknown): string;
 								"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -1035,7 +1035,7 @@ export function bank(): ResultType<undefined, BankError> {
 							} & {
 								readonly Account: {
 									"ledger"(arg0: unknown): Ledger;
-									"ledgerMut"(arg0: unknown): Ledger;
+									"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 									"kind"(arg0: unknown): string;
 									"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 									"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -1071,7 +1071,7 @@ export function bank(): ResultType<undefined, BankError> {
 						const results: [string, boolean][] = Iter.collectVec(Iter.map(s3, (parameter: [string, {
 							"call"(arg0: DynType<{
 								"ledger"(arg0: unknown): Ledger;
-								"ledgerMut"(arg0: unknown): Ledger;
+								"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 								"kind"(arg0: unknown): string;
 								"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 								"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -1079,7 +1079,7 @@ export function bank(): ResultType<undefined, BankError> {
 							} & {
 								readonly Account: {
 									"ledger"(arg0: unknown): Ledger;
-									"ledgerMut"(arg0: unknown): Ledger;
+									"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 									"kind"(arg0: unknown): string;
 									"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 									"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -1095,7 +1095,7 @@ export function bank(): ResultType<undefined, BankError> {
 							let check!: {
 								"call"(arg0: DynType<{
 									"ledger"(arg0: unknown): Ledger;
-									"ledgerMut"(arg0: unknown): Ledger;
+									"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 									"kind"(arg0: unknown): string;
 									"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 									"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -1103,7 +1103,7 @@ export function bank(): ResultType<undefined, BankError> {
 								} & {
 									readonly Account: {
 										"ledger"(arg0: unknown): Ledger;
-										"ledgerMut"(arg0: unknown): Ledger;
+										"ledgerMut"(arg0: unknown): Ledger | Ref<Ledger>;
 										"kind"(arg0: unknown): string;
 										"deposit"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
 										"withdraw"(arg0: unknown, arg1: bigint, arg2: string): ResultType<undefined, BankError>;
@@ -1987,7 +1987,7 @@ export function place(inventory: Inventory, source2: string): ResultType<bigint,
 		return err(try_.error);
 	}
 	const lines: [RustStringType, number][] = try_.value;
-	const try_2: ResultType<Receipt, AppError> = Result.mapErr(Inventory.order(inventory, lines), pointed$[crate]_247435);
+	const try_2: ResultType<Receipt, AppError> = Result.mapErr(Inventory.order(inventory, lines), pointed$[crate]_268594);
 	const vt = impl16;
 	if (!try_2.ok) {
 		return err({ from: (value: AppError) => {
@@ -2098,7 +2098,7 @@ export function shop(): undefined {
 			try {
 				let v2!: Arguments;
 				const args3: [ResultType<bigint, RustStringType>, OptionType<RustStringType>, string] = [
-					Result.mapErr(Result.asRef(placed), pointed$[crate]_247554),
+					Result.mapErr(Result.asRef(placed), pointed$[crate]_268713),
 					Option.map(Option.andThen(Result.err(Result.asRef(placed)), (error2: DynType<ErrorVtable>): OptionType<DynType<ErrorVtable>> => {
 						return {
 							source: (value: DynType<ErrorVtable>) => {
@@ -2111,7 +2111,7 @@ export function shop(): undefined {
 								return value.vtable.Error.cause(value.data);
 							}
 						}.source(error2);
-					}), pointed$[crate]_247573),
+					}), pointed$[crate]_268732),
 					source2
 				] satisfies [ResultType<bigint, RustStringType>, OptionType<RustStringType>, string];
 				const args4: Argument[] = [
@@ -2563,25 +2563,25 @@ export const impl17 = { from: (arg0: InventoryError, _at?: LocationType): AppErr
 export const impl18 = { default: (): Inventory => {
 	return default_();
 } };
-const pointed$[crate]_247435: {
+const pointed$[crate]_268594: {
 	"call"(arg0: InventoryError, caller0?: LocationType, traitCaller?: LocationType): AppError;
 }["call"] = (argument0_: InventoryError): AppError => {
 	return from(argument0_);
 };
-Island.registerValue("[crate]:247435", pointed$[crate]_247435);
-const pointed$[crate]_247554: {
+Island.registerValue("[crate]:268594", pointed$[crate]_268594);
+const pointed$[crate]_268713: {
 	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_, Dyn.Display as {
 		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:247554", pointed$[crate]_247554);
-const pointed$[crate]_247573: {
+Island.registerValue("[crate]:268713", pointed$[crate]_268713);
+const pointed$[crate]_268732: {
 	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_2: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_2, Dyn.Display as {
 		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:247573", pointed$[crate]_247573);
+Island.registerValue("[crate]:268732", pointed$[crate]_268732);

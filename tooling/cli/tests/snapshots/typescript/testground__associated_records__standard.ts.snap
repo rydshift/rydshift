@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { U8, U16, U32, U64, Bool, RustString, Fmt, Closure, print, Cmp, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, ref, RefRecord, deref, Ordering, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
-import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, TypeLambda, Applied, FmtErrorType, RustStringType, HasherType, DefaultHasherType, Remade, LocationType } from "@rydshift/mirror";
+import { U8, U16, U32, U64, Bool, RustString, Fmt, Closure, print, Cmp, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, ref, RefRecord, deref, lent, Ordering, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
+import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, TypeLambda, Applied, FmtErrorType, RustStringType, HasherType, HasherRecord, DefaultHasherType, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/associated_records/standard.rs", 38, 10);
 const panicSite1 = Location.at("tooling/testground/src/associated_records/standard.rs", 38, 25);
 const panicSite2 = Location.at("tooling/testground/src/associated_records/standard.rs", 38, 64);
@@ -442,11 +442,11 @@ export function cmp<V>(self: Pair<V>, other: Pair<V>, dictionary1: {
 export function hash<
 	V,
 	__H
->(self: Pair<V>, state: HasherType, dictionary1: {
+>(self: Pair<V>, state: __H, dictionary1: {
 	"hash"(value: V, right: HasherType): undefined;
-}, drop0?: (value: V) => void, drop1?: (value: HasherType) => void): undefined {
-	dictionary1.hash(self[0], state);
-	return U8.Hash.hash(self[1], state);
+}, dictionary3: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: V) => void, drop1?: (value: __H) => void): undefined {
+	dictionary1.hash(self[0], Hasher.ofHybrid(state, dictionary3));
+	return U8.Hash.hash(self[1], Hasher.ofHybrid(state, dictionary3));
 }
 export function default_<V>(dictionary1: {
 	readonly default: () => V;
@@ -2061,8 +2061,8 @@ export function impl5<V>(dictionary1: {
 }, drop0?: (value: V) => void): {
 	"hash"(value: Pair<V>, right: HasherType): undefined;
 } {
-	const record4 = { hash: <__H>(arg0: Pair<V>, arg1: HasherType, drop1?: (value: HasherType) => void): undefined => {
-		return hash(arg0, arg1, dictionary1, drop0, drop1);
+	const record4 = { hash: <__H>(arg0: Pair<V>, arg1: HasherType): undefined => {
+		return hash(arg0, lent(arg1), dictionary1, Hasher.record, drop0);
 	} };
 	return record4;
 }

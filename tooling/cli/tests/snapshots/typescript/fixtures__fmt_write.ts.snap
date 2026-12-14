@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Atomic, AtomicOrdering, Char, Str, RustString, Fmt, Formatter, DebugList, Dyn, print, Vec, some, ok, err, unwinding, Option, Result, Unit, ref, deref, FmtError, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, DebugListType, FmtErrorType, RustStringType, WriteRecord, AtomicType, ArrayIter, FlatMapIter } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, WriteRecord, AtomicType, ArrayIter, FlatMapIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/fmt_write.rs", 31, 39);
 const panicSite1 = Location.at("tooling/fixtures/src/fmt_write.rs", 31, 32);
 const panicSite2 = Location.at("tooling/fixtures/src/fmt_write.rs", 32, 39);
@@ -14,13 +14,13 @@ function dropGlue0(value: Entry): void {
 var ENTRY_DROPSCell: {
 	v: AtomicType<number | bigint>;
 } | undefined;
-function ENTRY_DROPS(): AtomicType<number | bigint> {
+export function ENTRY_DROPS(): AtomicType<number | bigint> {
 	if (ENTRY_DROPSCell === void 0) {
 		ENTRY_DROPSCell = { v: Atomic.new(0, Usize) };
 	}
 	return ENTRY_DROPSCell.v;
 }
-type Entry = {
+export type Entry = {
 	0: string;
 };
 export function fmt(self: Entry, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -30,7 +30,7 @@ export function drop(self: Entry): undefined {
 	Atomic.fetchAdd(ENTRY_DROPS(), 1, AtomicOrdering.Relaxed);
 	return;
 }
-function writeHundreds<Parameter0>(sink: Parameter0 | Ref<Parameter0>, number_: number, dictionary1: WriteRecord<Parameter0 | Ref<Parameter0>>, drop0?: (value: Parameter0) => void): ResultType<undefined, FmtErrorType> {
+export function writeHundreds<Parameter0>(sink: Parameter0 | Ref<Parameter0>, number_: number, dictionary1: WriteRecord<Parameter0 | Ref<Parameter0>>, drop0?: (value: Parameter0) => void): ResultType<undefined, FmtErrorType> {
 	if (number_ >= 100) {
 		return err(FmtError.error());
 	}
@@ -41,7 +41,7 @@ function writeHundreds<Parameter0>(sink: Parameter0 | Ref<Parameter0>, number_: 
 	try_.value;
 	return dictionary1.writeChar(sink, Char.fromU8(U8.add(48, U8.rem(number_, 10, panicSite2), panicSite3)));
 }
-type Clock = {
+export type Clock = {
 	0: number;
 	1: number;
 };
@@ -63,36 +63,11 @@ export function fmt2(self: Clock, formatter: FormatterType): ResultType<undefine
 	try_3.value;
 	return writeHundreds<FormatterType>(formatter, self[1], Formatter.FmtWrite);
 }
-type OwnedEntries = {};
+export type OwnedEntries = {};
 export function fmt3(self: OwnedEntries, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
-	const s2: DebugListType = Formatter.debugList(formatter);
-	const held: Entry = { 0: "first" } satisfies Entry;
-	let s!: Entry;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: "second" } satisfies Entry;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
-	return DebugList.finish(DebugList.entries(s2, Iter.from([held, s] satisfies Entry[], dropGlue0), impl0, dropGlue0));
+	return DebugList.finish(DebugList.entries(Formatter.debugList(formatter), Iter.from([{ 0: "first" } satisfies Entry, { 0: "second" } satisfies Entry] satisfies Entry[], dropGlue0), impl0, dropGlue0));
 }
-type Pieces = {
+export type Pieces = {
 	written: RustStringType[];
 	failAfter: OptionType<number | bigint>;
 };
@@ -177,7 +152,7 @@ export function writeChar(self: Pieces, character: string): ResultType<undefined
 	Vec.push(s, v);
 	return ok(void 0);
 }
-function emit<Writer>(sink: Writer | Ref<Writer>, dictionary1: WriteRecord<Writer | Ref<Writer>>, drop0?: (value: Writer) => void): ResultType<undefined, FmtErrorType> {
+export function emit<Writer>(sink: Writer | Ref<Writer>, dictionary1: WriteRecord<Writer | Ref<Writer>>, drop0?: (value: Writer) => void): ResultType<undefined, FmtErrorType> {
 	const try_: ResultType<undefined, FmtErrorType> = dictionary1.writeStr(sink, "generic ");
 	if (!try_.ok) {
 		return err(try_.error);
@@ -205,7 +180,7 @@ function emit<Writer>(sink: Writer | Ref<Writer>, dictionary1: WriteRecord<Write
 	}]);
 	return dictionary1.writeFmt(s, v);
 }
-function throughReference<Writer>(sink: Writer | Ref<Writer>, dictionary1: WriteRecord<Writer | Ref<Writer>>, drop0?: (value: Writer) => void): ResultType<undefined, FmtErrorType> {
+export function throughReference<Writer>(sink: Writer | Ref<Writer>, dictionary1: WriteRecord<Writer | Ref<Writer>>, drop0?: (value: Writer) => void): ResultType<undefined, FmtErrorType> {
 	const try_: ResultType<undefined, FmtErrorType> = dictionary1.writeStr(ref(() => {
 		return sink;
 	}, (value: Writer | Ref<Writer>) => {
@@ -690,8 +665,14 @@ export function main(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: string) => {
-					return writer.vtable.FmtWrite.writeStr(Dyn.place(writer), operand);
+				}> | Ref<DynType<{
+					readonly FmtWrite: WriteRecord<unknown>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: string) => {
+					return deref(writer).vtable.FmtWrite.writeStr(Dyn.place(deref(writer)), operand);
 				},
 				writeChar: (writer: DynType<{
 					readonly FmtWrite: WriteRecord<unknown>;
@@ -699,8 +680,14 @@ export function main(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: string) => {
-					return writer.vtable.FmtWrite.writeChar(Dyn.place(writer), operand);
+				}> | Ref<DynType<{
+					readonly FmtWrite: WriteRecord<unknown>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: string) => {
+					return deref(writer).vtable.FmtWrite.writeChar(Dyn.place(deref(writer)), operand);
 				},
 				writeFmt: (writer: DynType<{
 					readonly FmtWrite: WriteRecord<unknown>;
@@ -708,8 +695,14 @@ export function main(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: Arguments) => {
-					return writer.vtable.FmtWrite.writeFmt(Dyn.place(writer), operand);
+				}> | Ref<DynType<{
+					readonly FmtWrite: WriteRecord<unknown>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: Arguments) => {
+					return deref(writer).vtable.FmtWrite.writeFmt(Dyn.place(deref(writer)), operand);
 				}
 			}, (value: DynType<{
 				readonly FmtWrite: WriteRecord<unknown>;

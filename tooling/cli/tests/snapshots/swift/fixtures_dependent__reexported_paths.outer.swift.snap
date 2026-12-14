@@ -1,0 +1,12 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.reexported_paths {
+    public enum outer {
+        public static func name() throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
+            return RydshiftMirror.Str("outer")
+        }
+    }
+}

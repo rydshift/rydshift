@@ -95,7 +95,7 @@ function dropGlue4(value: DynType<ErasedIteratorRecord<number, number | bigint> 
 function dropGlue5(value: RcType<RefCellType<Countdown>>): void {
 	Rc.drop(value);
 }
-type Countdown = {
+export type Countdown = {
 	0: number;
 };
 export function next(self: Countdown): OptionType<number> {

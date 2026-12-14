@@ -10,7 +10,7 @@ const panicSite2 = Location.at("tooling/fixtures/src/range_bounds.rs", 113, 30);
 const panicSite3 = Location.at("tooling/fixtures/src/range_bounds.rs", 116, 17);
 const panicSite4 = Location.at("tooling/fixtures/src/range_bounds.rs", 154, 22);
 const panicSite5 = Location.at("tooling/fixtures/src/range_bounds.rs", 158, 22);
-function described(bound: BoundType<number>): RustStringType {
+export function described(bound: BoundType<number>): RustStringType {
 	let matched: boolean = false;
 	let value!: number;
 	if (!matched && true && bound.tag === "Included" && (value = bound[0], true)) {
@@ -60,10 +60,10 @@ function described(bound: BoundType<number>): RustStringType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function ends<R>(range: R, dictionary1: RangeBoundsRecord<R, number>, drop0?: (value: R) => void): [RustStringType, RustStringType] {
+export function ends<R>(range: R, dictionary1: RangeBoundsRecord<R, number>, drop0?: (value: R) => void): [RustStringType, RustStringType] {
 	return [described(dictionary1.startBound(range)), described(dictionary1.endBound(range))] satisfies [RustStringType, RustStringType];
 }
-function holds<R>(range: R, value: number, dictionary1: RangeBoundsRecord<R, number>, drop0?: (value: R) => void): boolean {
+export function holds<R>(range: R, value: number, dictionary1: RangeBoundsRecord<R, number>, drop0?: (value: R) => void): boolean {
 	{
 		let unwound = false;
 		try {
@@ -91,7 +91,7 @@ function holds<R>(range: R, value: number, dictionary1: RangeBoundsRecord<R, num
 		}
 	}
 }
-function holdsIndex<R>(range: R, value: number | bigint, dictionary1: RangeBoundsRecord<R, number | bigint>, drop0?: (value: R) => void): boolean {
+export function holdsIndex<R>(range: R, value: number | bigint, dictionary1: RangeBoundsRecord<R, number | bigint>, drop0?: (value: R) => void): boolean {
 	{
 		let unwound = false;
 		try {
@@ -119,7 +119,7 @@ function holdsIndex<R>(range: R, value: number | bigint, dictionary1: RangeBound
 		}
 	}
 }
-function drained<R>(values2: number[], range: R, dictionary1: RangeBoundsRecord<R, number | bigint>, drop0?: (value: R) => void): [number[], number[]] {
+export function drained<R>(values2: number[], range: R, dictionary1: RangeBoundsRecord<R, number | bigint>, drop0?: (value: R) => void): [number[], number[]] {
 	let live = true;
 	{
 		let unwound = false;
@@ -168,7 +168,7 @@ function drained<R>(values2: number[], range: R, dictionary1: RangeBoundsRecord<
 		}
 	}
 }
-type UpTo = {
+export type UpTo = {
 	0: number | bigint;
 };
 export function startBound(self: UpTo): BoundType<number | bigint> {
@@ -198,7 +198,7 @@ export function contains<Item>(self: UpTo, _item: Item, dictionary1: {
 }, drop0?: (value: Item) => void): boolean {
 	return false;
 }
-function values(): number[] {
+export function values(): number[] {
 	return Vec.made([
 		10,
 		20,
@@ -1049,7 +1049,7 @@ export function main(): undefined {
 	print(v20);
 	return;
 }
-type UpToKey = {
+export type UpToKey = {
 	0: number;
 };
 export function startBound2(self: UpToKey): BoundType<number> {

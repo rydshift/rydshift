@@ -21,8 +21,10 @@ export function main(): undefined {
 		22250738585072014e-324,
 		123456789.12345679
 	] satisfies number[];
-	loop: for (const item of values.slice()) {
-		const value: number = item;
+	const items: number[] = values.slice();
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: number = items[i] as number;
 		let v!: Arguments;
 		const args: [number] = [value] satisfies [number];
 		const args2: Argument[] = [
@@ -96,12 +98,14 @@ export function main(): undefined {
 		]);
 		print(v);
 	}
-	loop2: for (const item2 of [
+	const items2: number[] = [
 		Number.NaN,
 		Number.POSITIVE_INFINITY,
 		-Infinity
-	] satisfies number[]) {
-		const value2: number = item2;
+	] satisfies number[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const value2: number = items2[i2] as number;
 		let v2!: Arguments;
 		const args3: [number] = [value2] satisfies [number];
 		const args4: Argument[] = [Fmt.arg(args3[0], F64.Display.fmt), Fmt.arg(args3[0], F64.Debug.fmt)] satisfies Argument[];
@@ -167,8 +171,10 @@ export function main(): undefined {
 		34028234663852886e22,
 		34028234663852886e22
 	] satisfies number[];
-	loop3: for (const item3 of singles.slice()) {
-		const value3: number = item3;
+	const items3: number[] = singles.slice();
+	const len3 = items3.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const value3: number = items3[i3] as number;
 		let v3!: Arguments;
 		const args5: [number] = [value3] satisfies [number];
 		const args6: Argument[] = [
@@ -616,7 +622,7 @@ export function main(): undefined {
 	let v13!: Arguments;
 	const args25: [ResultType<number, ParseFloatErrorType>, ResultType<boolean, ParseFloatErrorType>, boolean] = [
 		F64.fromStr("inf"),
-		Result.map(F64.fromStr("NaN"), pointed$[crate]_105737),
+		Result.map(F64.fromStr("NaN"), pointed$[crate]_117444),
 		Result.isErr(F64.fromStr("1_0"))
 	] satisfies [ResultType<number, ParseFloatErrorType>, ResultType<boolean, ParseFloatErrorType>, boolean];
 	const args26: Argument[] = [
@@ -667,9 +673,9 @@ export function main(): undefined {
 	print(v13);
 	return;
 }
-const pointed$[crate]_105737: {
+const pointed$[crate]_117444: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: number): boolean => {
 	return F64.isNan(argument0_);
 };
-Island.registerValue("[crate]:105737", pointed$[crate]_105737);
+Island.registerValue("[crate]:117444", pointed$[crate]_117444);

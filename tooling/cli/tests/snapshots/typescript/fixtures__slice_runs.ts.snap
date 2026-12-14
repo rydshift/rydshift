@@ -19,7 +19,7 @@ const panicSite11 = Location.at("tooling/fixtures/src/slice_runs.rs", 75, 44);
 const panicSite12 = Location.at("tooling/fixtures/src/slice_runs.rs", 99, 15);
 const panicSite13 = Location.at("tooling/fixtures/src/slice_runs.rs", 114, 20);
 const panicSite14 = Location.at("tooling/fixtures/src/slice_runs.rs", 120, 20);
-function chunked(): undefined {
+export function chunked(): undefined {
 	const values: number[] = [
 		1,
 		2,
@@ -188,7 +188,7 @@ function chunked(): undefined {
 	const slice2: number[] = changed;
 	loop2: for (const item2 of Vec.rchunksExactMut(Vec.sliceMut(slice2, 0, Vec.len(slice2)), IntegerCrossing.narrowHybrid(2), panicSite5)) {
 		const chunk2: number[] | SliceMut<number> = item2;
-		Vec.indexMut(chunk2, IntegerCrossing.narrowHybrid(0), panicSite6).v = 0;
+		Vec.setIndex(chunk2, IntegerCrossing.narrowHybrid(0), 0, panicSite6);
 	}
 	let v6!: Arguments;
 	const args11: [number[]] = [changed] satisfies [number[]];
@@ -207,7 +207,7 @@ function chunked(): undefined {
 	print(v6);
 	return;
 }
-function split(): undefined {
+export function split(): undefined {
 	const values: number[] = [
 		1,
 		0,
@@ -554,7 +554,7 @@ function split(): undefined {
 	print(v12);
 	return;
 }
-function joined(): undefined {
+export function joined(): undefined {
 	const values: number[] = [
 		1,
 		1,
@@ -706,7 +706,7 @@ function joined(): undefined {
 	print(v4);
 	return;
 }
-function arrays(): undefined {
+export function arrays(): undefined {
 	const values: number[] = [
 		1,
 		2,

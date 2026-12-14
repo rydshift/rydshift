@@ -279,8 +279,8 @@ extension crate.associated_records {
                 return crate.associated_records.opened.drop_glue_1<_Own0, Drop_Own0>.self
             }
 
-            public static func lines<V, Witness3: RydshiftMirror.CopyWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DebugWitness>(_ param0: Value, _ param1: RydshiftMirror.Vec<V>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> Any where Witness3.Value == V, Witness4.Value == V, Witness5.Value == V {
-                let given: crate.associated_records.opened.Numbered<V> = try Self.lines(param0, param1, witness3, witness4, witness5)
+            @_disfavoredOverload public static func lines<LentV, LentWitness3: RydshiftMirror.CopyWitness, LentWitness4: RydshiftMirror.CloneWitness, LentWitness5: RydshiftMirror.DebugWitness>(_ param0: Value, _ param1: RydshiftMirror.Vec<LentV>, _ witness3: LentWitness3.Type, _ witness4: LentWitness4.Type, _ witness5: LentWitness5.Type) throws(RydshiftMirror.Panic) -> Any where LentWitness3.Value == LentV, LentWitness4.Value == LentV, LentWitness5.Value == LentV {
+                let given: crate.associated_records.opened.Numbered<LentV> = try Self.lines(param0, param1, witness3, witness4, witness5)
                 return given
             }
 
@@ -290,8 +290,8 @@ extension crate.associated_records {
                 return crate.associated_records.opened.Numbered<V>(values: value_1, front: (0 as Swift.UInt), back: value)
             }
 
-            public static func shown<V, Witness3: RydshiftMirror.CopyWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DebugWitness>(_ param0: Value, _ param1: Any, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == V, Witness4.Value == V, Witness5.Value == V {
-                return try Self.shown(param0, (param1 as? crate.associated_records.opened.Line<V>)!, witness3, witness4, witness5)
+            @_disfavoredOverload public static func shown<LentV, LentWitness3: RydshiftMirror.CopyWitness, LentWitness4: RydshiftMirror.CloneWitness, LentWitness5: RydshiftMirror.DebugWitness>(_ param0: Value, _ param1: Any, _ witness3: LentWitness3.Type, _ witness4: LentWitness4.Type, _ witness5: LentWitness5.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where LentWitness3.Value == LentV, LentWitness4.Value == LentV, LentWitness5.Value == LentV {
+                return try Self.shown(param0, (param1 as? crate.associated_records.opened.Line<LentV>)!, witness3, witness4, witness5)
             }
 
             public static func shown<V, Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.DebugWitness>(_ this: crate.associated_records.opened.Owned, _ item: crate.associated_records.opened.Line<V>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == V, Witness2.Value == V, Witness3.Value == V {
@@ -350,8 +350,8 @@ extension crate.associated_records {
                 return crate.associated_records.opened.drop_glue_3<_Own0, Drop_Own0>.self
             }
 
-            public static func lines<V, Witness3: RydshiftMirror.CopyWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DebugWitness>(_ param0: Value, _ param1: RydshiftMirror.Vec<V>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> Any where Witness3.Value == V, Witness4.Value == V, Witness5.Value == V {
-                let given: RydshiftMirror.EnumerateIter<V> = try Self.lines(param0, param1, witness3, witness4, witness5)
+            @_disfavoredOverload public static func lines<LentV, LentWitness3: RydshiftMirror.CopyWitness, LentWitness4: RydshiftMirror.CloneWitness, LentWitness5: RydshiftMirror.DebugWitness>(_ param0: Value, _ param1: RydshiftMirror.Vec<LentV>, _ witness3: LentWitness3.Type, _ witness4: LentWitness4.Type, _ witness5: LentWitness5.Type) throws(RydshiftMirror.Panic) -> Any where LentWitness3.Value == LentV, LentWitness4.Value == LentV, LentWitness5.Value == LentV {
+                let given: RydshiftMirror.EnumerateIter<LentV> = try Self.lines(param0, param1, witness3, witness4, witness5)
                 return given
             }
 
@@ -359,8 +359,8 @@ extension crate.associated_records {
                 return values.intoIter(.sequential).enumerate()
             }
 
-            public static func shown<V, Witness3: RydshiftMirror.CopyWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DebugWitness>(_ param0: Value, _ param1: Any, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == V, Witness4.Value == V, Witness5.Value == V {
-                return try Self.shown(param0, (param1 as? (Swift.UInt, V))!, witness3, witness4, witness5)
+            @_disfavoredOverload public static func shown<LentV, LentWitness3: RydshiftMirror.CopyWitness, LentWitness4: RydshiftMirror.CloneWitness, LentWitness5: RydshiftMirror.DebugWitness>(_ param0: Value, _ param1: Any, _ witness3: LentWitness3.Type, _ witness4: LentWitness4.Type, _ witness5: LentWitness5.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where LentWitness3.Value == LentV, LentWitness4.Value == LentV, LentWitness5.Value == LentV {
+                return try Self.shown(param0, (param1 as? (Swift.UInt, LentV))!, witness3, witness4, witness5)
             }
 
             public static func shown<V, Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.DebugWitness>(_ this: crate.associated_records.opened.Library, _ item: (Swift.UInt, V), _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == V, Witness2.Value == V, Witness3.Value == V {
@@ -660,8 +660,8 @@ extension crate.associated_records {
                             }
                             let value_17 = RydshiftMirror.Owning(value_15, drop: nil)
                             let called_closure_20: (RydshiftMirror.Owning<Any, Swift.Bool>) -> (Any, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool = { (adapted: RydshiftMirror.Owning<Any, Swift.Bool>) -> (Any, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                                return { (argument: Any, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                                    return try adapted.call(argument)
+                                return { (argument_1: Any, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                                    return try adapted.call(argument_1)
                                 }
                             }
                             provided_2 = try crate.associated_records.opened.Lines__Associated770_Of_Bound1<Witness1, Swift.UInt8, RydshiftMirror.NoGlue<Swift.UInt8>, RydshiftMirror.Integer<Swift.UInt8>.Copy, RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.Integer<Swift.UInt8>.Debug>.rposition(value_16, value_17.adapted(called_closure_20), crate.associated_records.opened.Lines__Associated770_Of_Bound2<Witness1, Swift.UInt8, RydshiftMirror.NoGlue<Swift.UInt8>, RydshiftMirror.Integer<Swift.UInt8>.Copy, RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.Integer<Swift.UInt8>.Debug>.self, crate.associated_records.opened.Lines__Associated770_Of_Bound1<Witness1, Swift.UInt8, RydshiftMirror.NoGlue<Swift.UInt8>, RydshiftMirror.Integer<Swift.UInt8>.Copy, RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.Integer<Swift.UInt8>.Debug>.self, crate.associated_records.opened.Lines__Associated770_Of_Bound0<Witness1, Swift.UInt8, RydshiftMirror.NoGlue<Swift.UInt8>, RydshiftMirror.Integer<Swift.UInt8>.Copy, RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.Integer<Swift.UInt8>.Debug>.self, RydshiftMirror.Location(file: "tooling/testground/src/associated_records/opened.rs", line: (153 as Swift.UInt32), column: (10 as Swift.UInt32)))
@@ -741,8 +741,8 @@ extension crate.associated_records {
                         }
                         let value_23 = RydshiftMirror.Owning(value_22, drop: nil)
                         let called_closure_24: (RydshiftMirror.Owning<Any, RydshiftMirror.RustString>) -> (Any, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (adapted_2: RydshiftMirror.Owning<Any, RydshiftMirror.RustString>) -> (Any, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
-                            return { (argument_2: Any, caller_2: RydshiftMirror.Location, trait_caller_2: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
-                                return try adapted_2.call(argument_2)
+                            return { (argument_5: Any, caller_2: RydshiftMirror.Location, trait_caller_2: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                                return try adapted_2.call(argument_5)
                             }
                         }
                         provided_3 = try crate.associated_records.opened.Lines__Associated770_Of_Bound1<Witness1, Swift.UInt8, RydshiftMirror.NoGlue<Swift.UInt8>, RydshiftMirror.Integer<Swift.UInt8>.Copy, RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.Integer<Swift.UInt8>.Debug>.maxByKey(operand_13, value_23.adapted(called_closure_24), RydshiftMirror.RustString.Ord.self, RydshiftMirror.RustString.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self, RydshiftMirror.Location(file: "tooling/testground/src/associated_records/opened.rs", line: (156 as Swift.UInt32), column: (10 as Swift.UInt32)))
@@ -755,8 +755,8 @@ extension crate.associated_records {
                             }
                             let value_21 = RydshiftMirror.Owning(value_20, drop: nil)
                             let called_closure_25: (RydshiftMirror.Owning<Any, RydshiftMirror.RustString>) -> (Any, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (adapted_1: RydshiftMirror.Owning<Any, RydshiftMirror.RustString>) -> (Any, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
-                                return { (argument_1: Any, caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
-                                    return try adapted_1.call(argument_1)
+                                return { (argument_3: Any, caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                                    return try adapted_1.call(argument_3)
                                 }
                             }
                             try crate.associated_records.opened.Lines__Associated770_Of_Bound1<Witness1, Swift.UInt8, RydshiftMirror.NoGlue<Swift.UInt8>, RydshiftMirror.Integer<Swift.UInt8>.Copy, RydshiftMirror.Integer<Swift.UInt8>.Clone, RydshiftMirror.Integer<Swift.UInt8>.Debug>.mapKeyed(operand_12, value_21.adapted(called_closure_25), RydshiftMirror.RustString.Ord.self, RydshiftMirror.RustString.PartialOrd.self, RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.self, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self, crate.associated_records.opened.drop_glue_5<Any, crate.associated_records.opened.Lines__Associated770_Of_Bound0Item_Glue<Witness1, Swift.UInt8, RydshiftMirror.NoGlue<Swift.UInt8>>>.self, RydshiftMirror.StdLocations.current.iterators.iteratorMaxByKeyMap)
@@ -1022,7 +1022,7 @@ extension crate.associated_records {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 13922074901554668509, high: 7167960680971523504)
+                return RydshiftMirror.TypeId(low: 5791272557644407018, high: 2097054683049922981)
             }
         }
 

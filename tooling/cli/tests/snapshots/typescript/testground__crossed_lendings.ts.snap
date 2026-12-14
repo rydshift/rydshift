@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, RustString, Fmt, Formatter, Dyn, Closure, print, Island, Vec, Mem, some, unwinding, Option, Result, Tuple, ref, deref, Rc, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, LinkedList, BinaryHeap, PeekMut, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, Ref, RcType, RcValue, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, LinkedListType, BinaryHeapType, PeekMutType, RustStringType, EntryType, BTreeEntryType, HasherType, RandomStateType, ArrayIter, LocationType } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, RustString, Fmt, Formatter, Dyn, Closure, print, Island, Vec, Mem, Ptr, some, unwinding, Option, Result, Tuple, ref, deref, derefPlace, lent, Rc, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, LinkedList, BinaryHeap, PeekMut, Iter, Location, Hasher, RandomState } from "@rydshift/mirror";
+import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, Ref, RcType, RcValue, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, LinkedListType, BinaryHeapType, PeekMutType, RustStringType, EntryType, BTreeEntryType, HasherType, HasherRecord, RandomStateType, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/crossed_lendings.rs", 21, 13);
 const panicSite1 = Location.at("tooling/testground/src/crossed_lendings.rs", 46, 16);
 const panicSite2 = Location.at("tooling/testground/src/crossed_lendings.rs", 58, 9);
@@ -136,12 +136,12 @@ function dropGlue5<F>(value: Keyed<F>, drop0?: (value: F) => void): void {
 export function step(by: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_82716(by);
+	return closureOf$[crate]_85728(by);
 }
 export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_82727(base, by);
+	return closureOf$[crate]_85739(base, by);
 }
 export type NamedRecord<Self> = {
 	"name"(arg0: Self): RustStringType;
@@ -1419,6 +1419,9 @@ export function written2<F extends {
 	}
 }
 export function objects(): undefined {
+	const stepsAddress = Ptr.storage(0n);
+	const stepsAddress2 = Ptr.storage(0n);
+	const iteratedAddress = Ptr.storage(0n);
 	let v!: Arguments;
 	const vt = impl3<{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -2205,8 +2208,8 @@ export function eq<F>(self: Keyed<F>, other: Keyed<F>, drop0?: (value: F) => voi
 export function hash<
 	F,
 	H
->(self: Keyed<F>, state: HasherType, drop0?: (value: F) => void, drop1?: (value: HasherType) => void): undefined {
-	U8.Hash.hash(self.id, state);
+>(self: Keyed<F>, state: H, dictionary2: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: F) => void, drop1?: (value: H) => void): undefined {
+	U8.Hash.hash(self.id, Hasher.ofHybrid(state, dictionary2));
 	return;
 }
 export function partialCmp<F>(self: Keyed<F>, other: Keyed<F>, drop0?: (value: F) => void): OptionType<OrderingType> {
@@ -3090,7 +3093,11 @@ export function givenBack(): undefined {
 					debugHex: null
 				}]);
 				print(v6);
-				PeekMut.place(top).v.id = 1;
+				derefPlace<Keyed<{
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>>((PeekMut.place(top).v as unknown) as Keyed<{
+					"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>).id = 1;
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -3453,8 +3460,8 @@ export function impl10<F>(drop0?: (value: F) => void): {
 export function impl12<F>(drop0?: (value: F) => void): {
 	"hash"(value: Keyed<F>, right: HasherType): undefined;
 } {
-	const record12 = { hash: <H>(arg0: Keyed<F>, arg1: HasherType, drop1?: (value: HasherType) => void): undefined => {
-		return hash(arg0, arg1, drop0, drop1);
+	const record12 = { hash: <H>(arg0: Keyed<F>, arg1: HasherType): undefined => {
+		return hash(arg0, lent(arg1), Hasher.record, drop0);
 	} };
 	return record12;
 }
@@ -3474,32 +3481,32 @@ export function impl14<F>(drop0?: (value: F) => void): {
 	} };
 	return record14;
 }
-const closureOf$[crate]_82716 = (by2: number): {
+const closureOf$[crate]_85728 = (by2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const by3: number = by2;
-	return Island.closureMade("[crate]:82716", [by2], (value: number): number => {
+	return Island.closureMade("[crate]:85728", [by2], (value: number): number => {
 		return U8.wrappingAdd(value, by3);
 	});
 };
-Island.registerClosure("[crate]:82716", Island.of<[number]>({
+Island.registerClosure("[crate]:85728", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_82716);
-const closureOf$[crate]_82727 = (base2: number, by2: number): {
+}), closureOf$[crate]_85728);
+const closureOf$[crate]_85739 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:82727", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:85739", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:82727", Island.of<[number, number]>({
+Island.registerClosure("[crate]:85739", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -3507,4 +3514,4 @@ Island.registerClosure("[crate]:82727", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_82727);
+}), closureOf$[crate]_85739);

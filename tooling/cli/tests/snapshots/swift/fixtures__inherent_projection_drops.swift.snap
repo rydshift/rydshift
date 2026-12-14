@@ -82,27 +82,27 @@ extension crate {
         public protocol Source {
             associatedtype Value
 
-            associatedtype _Associated4339_Out
+            associatedtype _Associated4725_Out
 
-            static func _drop_Associated4339_Out(_ param0: _Associated4339_Out) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated4725_Out(_ param0: _Associated4725_Out) throws(RydshiftMirror.Panic) -> ()
 
-            static func _shim_out(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> Swift.Optional<Self._Associated4339_Out>
+            static func _shim_out(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> Swift.Optional<Self._Associated4725_Out>
 
-            static func out(_ param0: RydshiftMirror.MutRef<Value>, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<Self._Associated4339_Out>
+            static func out(_ param0: RydshiftMirror.MutRef<Value>, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<Self._Associated4725_Out>
         }
 
-        public enum Source__Associated4339_Out_Glue<Witness: Source>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated4339_Out
+        public enum Source__Associated4725_Out_Glue<Witness: Source>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated4725_Out
 
-            public static func drop(_ value: Witness._Associated4339_Out) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated4339_Out(value)
+            public static func drop(_ value: Witness._Associated4725_Out) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated4725_Out(value)
             }
         }
 
-        public protocol Object_Source<_Associated4339_Out>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated4339_Out
+        public protocol Object_Source<_Associated4725_Out>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated4725_Out
 
-            func Source_out() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated4339_Out>
+            func fixtures_inherent_projection_drops_Source_out() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated4725_Out>
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -123,9 +123,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated4339_Out = ObjectImplWitness._Associated4339_Out
+                public typealias _Associated4725_Out = ObjectImplWitness._Associated4725_Out
 
-                public func Source_out() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated4339_Out> {
+                public func fixtures_inherent_projection_drops_Source_out() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated4725_Out> {
                     return try ObjectImplWitness._shim_out(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
                         return self.value.value
                     }, set: { (newValue: ObjectImplWitness.Value) -> () in
@@ -140,6 +140,18 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Placed<ObjectImplWitness: crate.inherent_projection_drops.Source>: Object_Source {
@@ -153,11 +165,12 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public typealias _Associated4339_Out = ObjectImplWitness._Associated4339_Out
+                public typealias _Associated4725_Out = ObjectImplWitness._Associated4725_Out
 
-                public func Source_out() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated4339_Out> {
+                public func fixtures_inherent_projection_drops_Source_out() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated4725_Out> {
                     return try ObjectImplWitness._shim_out(self.value)
                 }
 
@@ -167,6 +180,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -181,11 +208,12 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public typealias _Associated4339_Out = ObjectImplWitness._Associated4339_Out
+                public typealias _Associated4725_Out = ObjectImplWitness._Associated4725_Out
 
-                public func Source_out() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated4339_Out> {
+                public func fixtures_inherent_projection_drops_Source_out() throws(RydshiftMirror.Panic) -> Swift.Optional<_Associated4725_Out> {
                     Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
                 }
 
@@ -196,14 +224,28 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.inherent_projection_drops.Source where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.inherent_projection_drops.Object_Source<ObjectAssociated0>
 
-                public typealias _Associated4339_Out = ObjectAssociated0
+                public typealias _Associated4725_Out = ObjectAssociated0
 
-                public static func _drop_Associated4339_Out(_ param0: _Associated4339_Out) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated4725_Out(_ param0: _Associated4725_Out) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
@@ -216,7 +258,7 @@ extension crate {
                 }
 
                 public static func out(_ param0: RydshiftMirror.MutRef<any crate.inherent_projection_drops.Object_Source<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> Swift.Optional<ObjectAssociated0> {
-                    return try param0.value.Source_out()
+                    return try param0.value.fixtures_inherent_projection_drops_Source_out()
                 }
             }
         }
@@ -232,9 +274,9 @@ extension crate {
         public enum impl4: crate.inherent_projection_drops.Source {
             public typealias Value = crate.inherent_projection_drops.Counter
 
-            public typealias _Associated4339_Out = crate.inherent_projection_drops.Noisy
+            public typealias _Associated4725_Out = crate.inherent_projection_drops.Noisy
 
-            public static func _drop_Associated4339_Out(_ dropped: crate.inherent_projection_drops.Noisy) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated4725_Out(_ dropped: crate.inherent_projection_drops.Noisy) throws(RydshiftMirror.Panic) -> () {
                 try crate.inherent_projection_drops.Noisy._drop(dropped)
             }
 
@@ -298,13 +340,13 @@ extension crate {
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
             let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.inherent_projection_drops.Noisy>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.inherent_projection_drops.Noisy>>>(nil)
-            let operand: Swift.Optional<crate.inherent_projection_drops.Noisy> = .`some`(crate.inherent_projection_drops.Noisy((1 as Swift.UInt8)))
-            let operand_1: Swift.Optional<crate.inherent_projection_drops.Noisy> = .`some`(crate.inherent_projection_drops.Noisy((2 as Swift.UInt8)))
+            let operand: crate.inherent_projection_drops.Noisy = crate.inherent_projection_drops.Noisy((1 as Swift.UInt8))
+            let operand_1: crate.inherent_projection_drops.Noisy = crate.inherent_projection_drops.Noisy((2 as Swift.UInt8))
             let called_closure_0: (crate.inherent_projection_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.inherent_projection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.inherent_projection_drops.Noisy._drop(dropped)
             }
-            let operand_4: Swift.Optional<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>> = .`some`(RydshiftMirror.Vec<crate.inherent_projection_drops.Noisy>(elements: [operand!, operand_1!, crate.inherent_projection_drops.Noisy((3 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))).intoIter(.sequential).dropping(called_closure_0))
-            var holder: crate.inherent_projection_drops.Holder<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>, crate.inherent_projection_drops.Noisy> = crate.inherent_projection_drops.Holder<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>, crate.inherent_projection_drops.Noisy>(source: operand_4!, item: Swift.Optional<crate.inherent_projection_drops.Noisy>.none)
+            let operand_4: RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy> = RydshiftMirror.Vec<crate.inherent_projection_drops.Noisy>(elements: [operand, operand_1, crate.inherent_projection_drops.Noisy((3 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))).intoIter(.sequential).dropping(called_closure_0)
+            var holder: crate.inherent_projection_drops.Holder<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>, crate.inherent_projection_drops.Noisy> = crate.inherent_projection_drops.Holder<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>, crate.inherent_projection_drops.Noisy>(source: operand_4, item: Swift.Optional<crate.inherent_projection_drops.Noisy>.none)
             var live_holder: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 try crate.inherent_projection_drops.Holder.step(&holder, RydshiftMirror.IteratingAs<crate.inherent_projection_drops.Noisy, RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>>.self, crate.inherent_projection_drops.drop_glue_0.self, crate.inherent_projection_drops.drop_glue_1.self)
@@ -326,31 +368,29 @@ extension crate {
                         try RydshiftMirror.Io.print(value_1)
                     }
                     do {
-                        let called_closure_2: () -> crate.inherent_projection_drops.Holder<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>, crate.inherent_projection_drops.Noisy> = { () -> crate.inherent_projection_drops.Holder<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>, crate.inherent_projection_drops.Noisy> in
+                        let value_3 = RydshiftMirror.MutRef(get: { () -> crate.inherent_projection_drops.Holder<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>, crate.inherent_projection_drops.Noisy> in
                             return holder
-                        }
-                        let called_closure_3: (crate.inherent_projection_drops.Holder<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>, crate.inherent_projection_drops.Noisy>) -> () = { (written: crate.inherent_projection_drops.Holder<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>, crate.inherent_projection_drops.Noisy>) -> () in
+                        }, set: { (written: crate.inherent_projection_drops.Holder<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>, crate.inherent_projection_drops.Noisy>) -> () in
                             holder = written
-                        }
-                        let value_3 = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3)
+                        })
                         try crate.inherent_projection_drops.cleared(&value_3.value, RydshiftMirror.IteratingAs<crate.inherent_projection_drops.Noisy, RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>>.self, crate.inherent_projection_drops.drop_glue_0.self, crate.inherent_projection_drops.drop_glue_1.self)
                     }
                     let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.inherent_projection_drops.Noisy>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.inherent_projection_drops.Noisy>>>(nil)
-                    let operand_7: Swift.Optional<crate.inherent_projection_drops.Noisy> = .`some`(crate.inherent_projection_drops.Noisy((4 as Swift.UInt8)))
-                    let called_closure_4: (crate.inherent_projection_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.inherent_projection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                    let operand_7: crate.inherent_projection_drops.Noisy = crate.inherent_projection_drops.Noisy((4 as Swift.UInt8))
+                    let called_closure_2: (crate.inherent_projection_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.inherent_projection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                         try crate.inherent_projection_drops.Noisy._drop(dropped)
                     }
-                    var bare: crate.inherent_projection_drops.Bare<RydshiftMirror.Vec<crate.inherent_projection_drops.Noisy>, RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>> = crate.inherent_projection_drops.Bare<RydshiftMirror.Vec<crate.inherent_projection_drops.Noisy>, RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>>(iter: Swift.Optional<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>>.`some`(RydshiftMirror.Vec<crate.inherent_projection_drops.Noisy>(elements: [operand_7!, crate.inherent_projection_drops.Noisy((5 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))).intoIter(.sequential).dropping(called_closure_4)))
+                    var bare: crate.inherent_projection_drops.Bare<RydshiftMirror.Vec<crate.inherent_projection_drops.Noisy>, RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>> = crate.inherent_projection_drops.Bare<RydshiftMirror.Vec<crate.inherent_projection_drops.Noisy>, RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>>(iter: Swift.Optional<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>>.`some`(RydshiftMirror.Vec<crate.inherent_projection_drops.Noisy>(elements: [operand_7, crate.inherent_projection_drops.Noisy((5 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))).intoIter(.sequential).dropping(called_closure_2)))
                     var live_bare: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         try crate.inherent_projection_drops.Bare.reset(&bare, RydshiftMirror.Vec<crate.inherent_projection_drops.Noisy>.IntoIteratorDropping<crate.inherent_projection_drops.drop_glue_1>.self, crate.inherent_projection_drops.drop_glue_2.self, RydshiftMirror.IntoIteratorGlue<RydshiftMirror.Vec<crate.inherent_projection_drops.Noisy>.IntoIteratorDropping<crate.inherent_projection_drops.drop_glue_1>>.self, crate.inherent_projection_drops.drop_glue_1.self)
                         let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.inherent_projection_drops.Noisy>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.inherent_projection_drops.Noisy>>>(nil)
-                        let operand_12: Swift.Optional<crate.inherent_projection_drops.Noisy> = .`some`(crate.inherent_projection_drops.Noisy((6 as Swift.UInt8)))
-                        let called_closure_5: (crate.inherent_projection_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.inherent_projection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
+                        let operand_12: crate.inherent_projection_drops.Noisy = crate.inherent_projection_drops.Noisy((6 as Swift.UInt8))
+                        let called_closure_3: (crate.inherent_projection_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.inherent_projection_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                             try crate.inherent_projection_drops.Noisy._drop(dropped)
                         }
-                        let operand_15: Swift.Optional<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>> = .`some`(RydshiftMirror.Vec<crate.inherent_projection_drops.Noisy>(elements: [operand_12!, crate.inherent_projection_drops.Noisy((7 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))).intoIter(.sequential).dropping(called_closure_5))
-                        var drained: crate.inherent_projection_drops.Holder<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>, crate.inherent_projection_drops.Noisy> = crate.inherent_projection_drops.Holder<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>, crate.inherent_projection_drops.Noisy>(source: operand_15!, item: Swift.Optional<crate.inherent_projection_drops.Noisy>.none)
+                        let operand_15: RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy> = RydshiftMirror.Vec<crate.inherent_projection_drops.Noisy>(elements: [operand_12, crate.inherent_projection_drops.Noisy((7 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))).intoIter(.sequential).dropping(called_closure_3)
+                        var drained: crate.inherent_projection_drops.Holder<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>, crate.inherent_projection_drops.Noisy> = crate.inherent_projection_drops.Holder<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>, crate.inherent_projection_drops.Noisy>(source: operand_15, item: Swift.Optional<crate.inherent_projection_drops.Noisy>.none)
                         var live_drained: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             try crate.inherent_projection_drops.Holder.step(&drained, RydshiftMirror.IteratingAs<crate.inherent_projection_drops.Noisy, RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>>.self, crate.inherent_projection_drops.drop_glue_0.self, crate.inherent_projection_drops.drop_glue_1.self)
@@ -387,50 +427,50 @@ extension crate {
                                 }
                                 return
                             } catch let panic {
-                                let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     if RydshiftMirror.Live.holds(live_pulled) {
                                         try crate.inherent_projection_drops.Pulled<crate.inherent_projection_drops.Counter, crate.inherent_projection_drops.Noisy>._drop(pulled, RydshiftMirror.NoGlue<crate.inherent_projection_drops.Counter>.self, crate.inherent_projection_drops.drop_glue_1.self)
                                     }
                                 }
-                                RydshiftMirror.Panics.unwinding(panic, called_closure_6)
+                                RydshiftMirror.Panics.unwinding(panic, called_closure_4)
                                 throw panic
                             }
                         } catch let panic_1 {
-                            let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 if RydshiftMirror.Live.holds(live_drained) {
                                     try crate.inherent_projection_drops.Holder<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>, crate.inherent_projection_drops.Noisy>._drop(drained, crate.inherent_projection_drops.drop_glue_0.self, crate.inherent_projection_drops.drop_glue_1.self)
                                 }
                             }
-                            RydshiftMirror.Panics.unwinding(panic_1, called_closure_7)
+                            RydshiftMirror.Panics.unwinding(panic_1, called_closure_5)
                             throw panic_1
                         }
                     } catch let panic_2 {
-                        let called_closure_8: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(live_bare) {
                                 try crate.inherent_projection_drops.Bare<RydshiftMirror.Vec<crate.inherent_projection_drops.Noisy>, RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>>._drop(bare, crate.inherent_projection_drops.drop_glue_2.self, crate.inherent_projection_drops.drop_glue_0.self)
                             }
                         }
-                        RydshiftMirror.Panics.unwinding(panic_2, called_closure_8)
+                        RydshiftMirror.Panics.unwinding(panic_2, called_closure_6)
                         throw panic_2
                     }
                 } catch let panic_3 {
-                    let called_closure_9: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_old) {
                             if case .`some`(let payload) = old {
                                 try crate.inherent_projection_drops.Noisy._drop(payload)
                             }
                         }
                     }
-                    RydshiftMirror.Panics.unwinding(panic_3, called_closure_9)
+                    RydshiftMirror.Panics.unwinding(panic_3, called_closure_7)
                     throw panic_3
                 }
             } catch let panic_4 {
-                let called_closure_10: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_8: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_holder) {
                         try crate.inherent_projection_drops.Holder<RydshiftMirror.Elements<crate.inherent_projection_drops.Noisy>, crate.inherent_projection_drops.Noisy>._drop(holder, crate.inherent_projection_drops.drop_glue_0.self, crate.inherent_projection_drops.drop_glue_1.self)
                     }
                 }
-                RydshiftMirror.Panics.unwinding(panic_4, called_closure_10)
+                RydshiftMirror.Panics.unwinding(panic_4, called_closure_8)
                 throw panic_4
             }
         }
@@ -484,7 +524,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 8980561906807410200, high: 3535944720065771398)
+                return RydshiftMirror.TypeId(low: 4949493288560451972, high: 4515929060631647339)
             }
         }
     }
@@ -496,22 +536,18 @@ extension crate.inherent_projection_drops.Holder {
         defer {
             this_place = this_held
         }
-        let called_closure_0: () -> crate.inherent_projection_drops.Holder<I, _Projected0> = { () -> crate.inherent_projection_drops.Holder<I, _Projected0> in
+        let this: RydshiftMirror.MutRef<crate.inherent_projection_drops.Holder<I, _Projected0>> = RydshiftMirror.MutRef(get: { () -> crate.inherent_projection_drops.Holder<I, _Projected0> in
             return this_held
-        }
-        let called_closure_1: (crate.inherent_projection_drops.Holder<I, _Projected0>) -> () = { (written: crate.inherent_projection_drops.Holder<I, _Projected0>) -> () in
+        }, set: { (written: crate.inherent_projection_drops.Holder<I, _Projected0>) -> () in
             this_held = written
-        }
-        let this: RydshiftMirror.MutRef<crate.inherent_projection_drops.Holder<I, _Projected0>> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+        })
         do {
             let value = this
-            let called_closure_2: () -> I = { () -> I in
+            let value_1: Swift.Optional<_Projected0> = try Witness1.next(RydshiftMirror.MutRef(get: { () -> I in
                 return value.value.source
-            }
-            let called_closure_3: (I) -> () = { (written_1: I) -> () in
+            }, set: { (written_1: I) -> () in
                 value.value.source = written_1
-            }
-            let value_1: Swift.Optional<_Projected0> = try Witness1.next(RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3))
+            }))
             let value_2 = this
             do throws(RydshiftMirror.Panic) {
                 if case .`some`(let payload) = value_2.value.item {
@@ -547,23 +583,19 @@ extension crate.inherent_projection_drops.Holder {
         defer {
             this_place = this_held
         }
-        let called_closure_0: () -> crate.inherent_projection_drops.Holder<I, _Projected0> = { () -> crate.inherent_projection_drops.Holder<I, _Projected0> in
+        let this: RydshiftMirror.MutRef<crate.inherent_projection_drops.Holder<I, _Projected0>> = RydshiftMirror.MutRef(get: { () -> crate.inherent_projection_drops.Holder<I, _Projected0> in
             return this_held
-        }
-        let called_closure_1: (crate.inherent_projection_drops.Holder<I, _Projected0>) -> () = { (written: crate.inherent_projection_drops.Holder<I, _Projected0>) -> () in
+        }, set: { (written: crate.inherent_projection_drops.Holder<I, _Projected0>) -> () in
             this_held = written
-        }
-        let this: RydshiftMirror.MutRef<crate.inherent_projection_drops.Holder<I, _Projected0>> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+        })
         var live_replacement: Swift.Bool = true
         do throws(RydshiftMirror.Panic) {
             let value = this
-            let called_closure_2: () -> Swift.Optional<_Projected0> = { () -> Swift.Optional<_Projected0> in
+            let value_1: RydshiftMirror.MutRef<Swift.Optional<_Projected0>> = RydshiftMirror.MutRef(get: { () -> Swift.Optional<_Projected0> in
                 return value.value.item
-            }
-            let called_closure_3: (Swift.Optional<_Projected0>) -> () = { (written_1: Swift.Optional<_Projected0>) -> () in
+            }, set: { (written_1: Swift.Optional<_Projected0>) -> () in
                 value.value.item = written_1
-            }
-            let value_1: RydshiftMirror.MutRef<Swift.Optional<_Projected0>> = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3)
+            })
             live_replacement = false
             let result: Swift.Optional<_Projected0> = value_1.replace(replacement)
             if RydshiftMirror.Live.holds(live_replacement) {
@@ -572,12 +604,12 @@ extension crate.inherent_projection_drops.Holder {
             }
             return result
         } catch let panic {
-            let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+            let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                 if RydshiftMirror.Live.holds(live_replacement) {
                     try DropItem1.drop(replacement)
                 }
             }
-            RydshiftMirror.Panics.unwinding(panic, called_closure_4)
+            RydshiftMirror.Panics.unwinding(panic, called_closure_0)
             throw panic
         }
     }
@@ -633,31 +665,27 @@ extension crate.inherent_projection_drops.Holder {
 }
 
 extension crate.inherent_projection_drops.Pulled {
-    public static func pull<Witness1: crate.inherent_projection_drops.Source, DropS: RydshiftMirror.DropGlue>(_ this_place: inout crate.inherent_projection_drops.Pulled<S, _Projected0>, _ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == S, Witness1._Associated4339_Out == _Projected0, DropS.Value == S {
+    public static func pull<Witness1: crate.inherent_projection_drops.Source, DropS: RydshiftMirror.DropGlue>(_ this_place: inout crate.inherent_projection_drops.Pulled<S, _Projected0>, _ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == S, Witness1._Associated4725_Out == _Projected0, DropS.Value == S {
         var this_held: crate.inherent_projection_drops.Pulled<S, _Projected0> = this_place
         defer {
             this_place = this_held
         }
-        let called_closure_0: () -> crate.inherent_projection_drops.Pulled<S, _Projected0> = { () -> crate.inherent_projection_drops.Pulled<S, _Projected0> in
+        let this: RydshiftMirror.MutRef<crate.inherent_projection_drops.Pulled<S, _Projected0>> = RydshiftMirror.MutRef(get: { () -> crate.inherent_projection_drops.Pulled<S, _Projected0> in
             return this_held
-        }
-        let called_closure_1: (crate.inherent_projection_drops.Pulled<S, _Projected0>) -> () = { (written: crate.inherent_projection_drops.Pulled<S, _Projected0>) -> () in
+        }, set: { (written: crate.inherent_projection_drops.Pulled<S, _Projected0>) -> () in
             this_held = written
-        }
-        let this: RydshiftMirror.MutRef<crate.inherent_projection_drops.Pulled<S, _Projected0>> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+        })
         do {
             let value = this
-            let called_closure_2: () -> S = { () -> S in
+            let value_1: Swift.Optional<_Projected0> = try Witness1.out(RydshiftMirror.MutRef(get: { () -> S in
                 return value.value.source
-            }
-            let called_closure_3: (S) -> () = { (written_1: S) -> () in
+            }, set: { (written_1: S) -> () in
                 value.value.source = written_1
-            }
-            let value_1: Swift.Optional<_Projected0> = try Witness1.out(RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3), RydshiftMirror.Location(file: "tooling/fixtures/src/inherent_projection_drops.rs", line: (72 as Swift.UInt32), column: (33 as Swift.UInt32)))
+            }), RydshiftMirror.Location(file: "tooling/fixtures/src/inherent_projection_drops.rs", line: (72 as Swift.UInt32), column: (33 as Swift.UInt32)))
             let value_2 = this
             do throws(RydshiftMirror.Panic) {
                 if case .`some`(let payload) = value_2.value.last {
-                    try Witness1._drop_Associated4339_Out(payload)
+                    try Witness1._drop_Associated4725_Out(payload)
                 }
             } catch let panic {
                 value_2.value.last = value_1

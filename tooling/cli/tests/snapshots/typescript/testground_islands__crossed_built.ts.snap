@@ -2,16 +2,16 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { Fmt, print, Island, unwinding, Location } from "@rydshift/mirror";
-import type { FormatterType, Handle, LocationType } from "@rydshift/mirror";
+import { RustString, Fmt, print, Island, unwinding, Location } from "@rydshift/mirror";
+import type { FormatterType, RustStringType, Handle, LocationType } from "@rydshift/mirror";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
-const panicSite0 = Location.at("tooling/testground/islands/src/crossed_built.rs", 21, 31);
+const panicSite0 = Location.at("tooling/testground/islands/src/crossed_built.rs", 22, 31);
 export type Failure = Handle;
 export const Failure = {
 	message: function<Parameter0>(text: Parameter0, dictionary1: {
-		readonly into: (value: Parameter0, at?: LocationType) => string;
+		readonly into: (value: Parameter0, at?: LocationType) => RustStringType;
 	}, drop0?: (value: Parameter0) => void): Failure {
 		let live = true;
 		{
@@ -46,10 +46,10 @@ export const Failure = {
 		{
 			let unwound = false;
 			try {
-				let v!: string;
+				let v!: RustStringType;
 				print(Fmt.compose(["detail first\n"], [], []));
-				v = Fmt.display(detail, dictionary1.fmt);
-				const s: string = v;
+				v = RustString.toString(detail, dictionary1);
+				const s: RustStringType = v;
 				let v2!: number;
 				print(Fmt.compose(["code second\n"], [], []));
 				v2 = code;
@@ -93,39 +93,39 @@ export const Failure = {
 			}
 		}
 	},
-	describe: function(self: Failure): string {
+	describe: function(self: Failure): RustStringType {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1691", call);
-		const value = Island.string.decode(answer);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1722", call);
+		const value = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value;
 	}
 };
-export function failureMessage(field0: string): Failure {
+export function failureMessage(field0: RustStringType): Failure {
 	const call = Island.begin();
-	Island.string.encode(call, field0);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2939", call);
+	Island.rustString.encode(call, field0);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:3168", call);
 	const value = Island.handle.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export function failureCoded(field0: string, field1: number): Failure {
+export function failureCoded(field0: RustStringType, field1: number): Failure {
 	const call = Island.begin();
-	Island.string.encode(call, field0);
+	Island.rustString.encode(call, field0);
 	Island.u32.encode(call, field1);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2940", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:3169", call);
 	const value = Island.handle.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function failureMissing(): Failure {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2941", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:3170", call);
 	const value = Island.handle.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function main(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:1693");
+	Island.call(island, "rydshift:lib:testground_islands:island:1724");
 }

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Closure, print, Island, Vec, Mem, some, unwinding, Option, Result, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Closure, print, Island, Vec, Mem, some, unwinding, Option, Result, derefPlace, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, FormatterType, FmtErrorType, RustStringType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/function_values.rs", 41, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
@@ -16,22 +16,22 @@ function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 function dropGlue1(value: Noisy): void {
 	drop(value);
 }
-function dropGlue2(value: Noisy[]): void {
-	Vec.dropEach(value, (element) => {
-		dropGlue1(element);
-	});
-}
-function dropGlue3(value: OptionType<Noisy>): void {
+function dropGlue2(value: OptionType<Noisy>): void {
 	if (value !== null) {
 		dropGlue1(value);
 	}
 }
-function dropGlue4(value: OptionType<Noisy>[]): void {
+function dropGlue3(value: OptionType<Noisy>[]): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue3(element);
+		dropGlue2(element);
 	});
 }
-type Noisy = {
+function dropGlue4(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue1(element);
+	});
+}
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -52,7 +52,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Point = {
+export type Point = {
 	x: number;
 	y: number;
 };
@@ -122,8 +122,8 @@ export function replace<
 		}
 	}
 }
-type Replacer = {};
-function replace2<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): undefined {
+export type Replacer = {};
+export function replace2<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
@@ -155,16 +155,16 @@ function replace2<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): un
 		}
 	}
 }
-function increment(value: number): number {
+export function increment(value: number): number {
 	return I32.add(value, 1, panicSite0);
 }
-function applyReplacement(function_: {
-	"call"(arg0: number[], arg1: number[], caller0?: LocationType, traitCaller?: LocationType): undefined;
+export function applyReplacement(function_: {
+	"call"(arg0: number[] | Ref<number[]>, arg1: number[], caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"], values: number[], replacement: number[]): number[] {
 	function_(values, replacement);
 	return values;
 }
-function apply<
+export function apply<
 	T,
 	U,
 	Parameter2 extends {
@@ -220,15 +220,15 @@ function apply<
 		}
 	}
 }
-function make<T>(function_: {
+export function make<T>(function_: {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): T;
 }["call"], drop0?: (value: T) => void): T {
 	return function_();
 }
-function boxedOne(): number {
+export function boxedOne(): number {
 	return 1;
 }
-function boxedTwo(): number {
+export function boxedTwo(): number {
 	return 2;
 }
 export function main(): undefined {
@@ -257,7 +257,7 @@ export function main(): undefined {
 		" beta ",
 		"gamma"
 	] satisfies string[];
-	const owned: RustStringType[] = Iter.collectVec(Iter.mapTracked(Iter.copied(Vec.iter(words)), pointed$[crate]_115953), void 0, {
+	const owned: RustStringType[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), pointed$[crate]_127661), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -288,7 +288,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const from2: RustStringType[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), pointed$[crate]_115987), void 0, {
+	const from2: RustStringType[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), pointed$[crate]_127695), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -319,7 +319,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const trimmed: string[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), pointed$[crate]_116021), void 0, {
+	const trimmed: string[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), pointed$[crate]_127729), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -336,7 +336,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
-	const args7: [(number | bigint)[], string[]] = [Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), pointed$[crate]_116033), void 0, {
+	const args7: [(number | bigint)[], string[]] = [Iter.collectVec(Iter.map(Iter.copied(Vec.iter(words)), pointed$[crate]_127741), void 0, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -406,7 +406,7 @@ export function main(): undefined {
 		})
 	] satisfies number[][];
 	let v6!: Arguments;
-	const args9: [(number | bigint)[]] = [Iter.collectVec(Iter.map(Vec.iter(lists), pointed$[crate]_116086), void 0, {
+	const args9: [(number | bigint)[]] = [Iter.collectVec(Iter.map(Vec.iter(lists), pointed$[crate]_127794), void 0, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -430,7 +430,7 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args11: [boolean[]] = [Iter.collectVec(Iter.map(Vec.iter(lists), pointed$[crate]_116118), void 0, {
+	const args11: [boolean[]] = [Iter.collectVec(Iter.map(Vec.iter(lists), pointed$[crate]_127826), void 0, {
 		size: 1,
 		align: 1,
 		niche: {
@@ -459,7 +459,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	const cloned: RustStringType[] = Iter.collectVec(Iter.map(Vec.iter(owned), pointed$[crate]_116152), void 0, {
+	const cloned: RustStringType[] = Iter.collectVec(Iter.map(Vec.iter(owned), pointed$[crate]_127860), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -476,7 +476,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v8!: Arguments;
-	const args13: [string[], RustStringType[]] = [Iter.collectVec(Iter.map(Vec.iter(owned), pointed$[crate]_116165), void 0, {
+	const args13: [string[], RustStringType[]] = [Iter.collectVec(Iter.map(Vec.iter(owned), pointed$[crate]_127873), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -526,7 +526,7 @@ export function main(): undefined {
 		0
 	] satisfies number[];
 	let v9!: Arguments;
-	const args15: [number[]] = [Iter.collectVec(Iter.map(Iter.copied(Vec.iter(numbers)), pointed$[crate]_116212), void 0, {
+	const args15: [number[]] = [Iter.collectVec(Iter.map(Iter.copied(Vec.iter(numbers)), pointed$[crate]_127920), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -550,7 +550,7 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let v10!: Arguments;
-	const args17: [number[]] = [Iter.collectVec(Iter.map(Iter.copied(Vec.iter(numbers)), pointed$[crate]_116245), void 0, {
+	const args17: [number[]] = [Iter.collectVec(Iter.map(Iter.copied(Vec.iter(numbers)), pointed$[crate]_127953), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -574,7 +574,7 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
-	const args19: [RustStringType[]] = [Iter.collectVec(Iter.map(Vec.iter(numbers), pointed$[crate]_116277), void 0, {
+	const args19: [RustStringType[]] = [Iter.collectVec(Iter.map(Vec.iter(numbers), pointed$[crate]_127985), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -604,7 +604,7 @@ export function main(): undefined {
 	}]);
 	print(v11);
 	let v12!: Arguments;
-	const args21: [number] = [Iter.fold(Iter.copied(Vec.iter(numbers)), -2147483648, pointed$[crate]_116312)] satisfies [number];
+	const args21: [number] = [Iter.fold(Iter.copied(Vec.iter(numbers)), -2147483648, pointed$[crate]_128020)] satisfies [number];
 	const args22: Argument[] = [Fmt.arg(args21[0], I32.Display.fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["", "\n"], args22, [{
 		arg: 0,
@@ -619,7 +619,7 @@ export function main(): undefined {
 	}]);
 	print(v12);
 	let v13!: Arguments;
-	const args23: [OptionType<number>] = [Iter.reduce(Iter.copied(Vec.iter(numbers)), pointed$[crate]_116344)] satisfies [OptionType<number>];
+	const args23: [OptionType<number>] = [Iter.reduce(Iter.copied(Vec.iter(numbers)), pointed$[crate]_128052)] satisfies [OptionType<number>];
 	const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
 	v13 = Fmt.compose(["", "\n"], args24, [{
 		arg: 0,
@@ -639,7 +639,7 @@ export function main(): undefined {
 		255
 	] satisfies number[];
 	let v14!: Arguments;
-	const args25: [number[]] = [Iter.collectVec(Iter.map(Iter.copied(Vec.iter(bytes)), pointed$[crate]_116381), void 0, {
+	const args25: [number[]] = [Iter.collectVec(Iter.map(Iter.copied(Vec.iter(bytes)), pointed$[crate]_128089), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -666,7 +666,7 @@ export function main(): undefined {
 		"4",
 		"x",
 		"-9"
-	] satisfies string[], void 0, "positional"), pointed$[crate]_116418), void 0, {
+	] satisfies string[], void 0, "positional"), pointed$[crate]_128126), void 0, {
 		size: 8,
 		align: 4,
 		niche: {
@@ -704,7 +704,7 @@ export function main(): undefined {
 	}]);
 	print(v15);
 	let v16!: Arguments;
-	const args29: [boolean] = [Iter.all(Str.chars("letters"), pointed$[crate]_116452)] satisfies [boolean];
+	const args29: [boolean] = [Iter.all(Str.chars("letters"), pointed$[crate]_128160)] satisfies [boolean];
 	const args30: Argument[] = [Fmt.arg(args29[0], Bool.Display.fmt)] satisfies Argument[];
 	v16 = Fmt.compose(["", "\n"], args30, [{
 		arg: 0,
@@ -745,7 +745,7 @@ export function main(): undefined {
 		}], Isize.Debug, Isize.Hash)
 	});
 	let v17!: Arguments;
-	const args31: [boolean[]] = [Iter.collectVec(Iter.map(Vec.iter(options), pointed$[crate]_116494), void 0, {
+	const args31: [boolean[]] = [Iter.collectVec(Iter.map(Vec.iter(options), pointed$[crate]_128202), void 0, {
 		size: 1,
 		align: 1,
 		niche: {
@@ -777,7 +777,7 @@ export function main(): undefined {
 	let v18!: Arguments;
 	const args33: [number[]] = [apply<OptionType<number>, number, {
 		"call"(arg0: OptionType<number>, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(options, pointed$[crate]_116523, {
+	}["call"]>(options, pointed$[crate]_128231, {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -811,7 +811,7 @@ export function main(): undefined {
 		name: "(i32, i32)",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), pointed$[crate]_116560, {
+	}), pointed$[crate]_128268, {
 		size: 8,
 		align: 4,
 		copy: false,
@@ -836,8 +836,8 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v19);
-	const empty: number[] = make<number[]>(pointed$[crate]_116588);
-	const point: Point = make<Point>(pointed$[crate]_116594);
+	const empty: number[] = make<number[]>(pointed$[crate]_128296);
+	const point: Point = make<Point>(pointed$[crate]_128302);
 	let v20!: Arguments;
 	const args37: [number[], Point] = [empty, point] satisfies [number[], Point];
 	const args38: Argument[] = [Fmt.arg(args37[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args37[1], impl2.fmt)] satisfies Argument[];
@@ -869,7 +869,7 @@ export function main(): undefined {
 	print(v20);
 	const default_2: {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-	}["call"] = pointed$[crate]_116629;
+	}["call"] = pointed$[crate]_128337;
 	let v21!: Arguments;
 	const args39: [RustStringType] = [default_2()] satisfies [RustStringType];
 	const args40: Argument[] = [Fmt.arg(args39[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -928,7 +928,7 @@ export function main(): undefined {
 	const captured: Noisy = { 0: "boxed closure" } satisfies Noisy;
 	let live = true;
 	{
-		let unwound10 = false;
+		let unwound8 = false;
 		try {
 			live = false;
 			const captured2: Noisy = captured;
@@ -946,7 +946,7 @@ export function main(): undefined {
 			});
 			let live2 = true;
 			{
-				let unwound9 = false;
+				let unwound7 = false;
 				try {
 					live2 = false;
 					const movedClosure: {
@@ -954,7 +954,7 @@ export function main(): undefined {
 					}["call"] = boxedClosure;
 					let live3 = true;
 					{
-						let unwound8 = false;
+						let unwound6 = false;
 						try {
 							live3 = false;
 							const once: {
@@ -977,32 +977,7 @@ export function main(): undefined {
 								}
 							}
 							print(Fmt.compose(["closure moved\n"], [], []));
-							const s2: unknown = Vec.new() satisfies unknown;
-							const held: Noisy = { 0: "first" } satisfies Noisy;
-							let s!: Noisy;
-							let live4 = true;
-							{
-								let unwound2 = false;
-								try {
-									s = { 0: "second" } satisfies Noisy;
-									live4 = false;
-								} catch (thrown2) {
-									unwound2 = true;
-									unwinding(thrown2, () => {
-										if (live4) {
-											dropGlue1(held);
-										}
-									});
-									throw thrown2;
-								} finally {
-									if (!unwound2) {
-										if (live4) {
-											dropGlue1(held);
-										}
-									}
-								}
-							}
-							const noisy: Noisy[] = Vec.made([held, s] satisfies Noisy[], {
+							const noisy: Noisy[] = Vec.made([{ 0: "first" } satisfies Noisy, { 0: "second" } satisfies Noisy] satisfies Noisy[], {
 								size: 16,
 								align: 8,
 								niche: {
@@ -1018,13 +993,15 @@ export function main(): undefined {
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
-							let live5 = true;
+							let live4 = true;
 							{
-								let unwound7 = false;
+								let unwound5 = false;
 								try {
-									live5 = false;
-									Iter.forEach(Vec.intoIter<Noisy>(noisy, dropGlue1), pointed$[crate]_116751);
-									const held2: Noisy[] = Vec.made([{ 0: "third" } satisfies Noisy] satisfies Noisy[], {
+									live4 = false;
+									Iter.forEach(Vec.intoIter<Noisy>(noisy, dropGlue1), pointed$[crate]_128459);
+									const kept: OptionType<Noisy>[] = apply<Noisy, OptionType<Noisy>, {
+										"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): OptionType<Noisy>;
+									}["call"]>(Vec.made([{ 0: "third" } satisfies Noisy] satisfies Noisy[], {
 										size: 16,
 										align: 8,
 										niche: {
@@ -1039,58 +1016,30 @@ export function main(): undefined {
 										name: "fixtures::function_values::Noisy",
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-									});
-									let s3!: {
-										"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): OptionType<Noisy>;
-									}["call"];
-									let live8 = true;
-									{
-										let unwound5 = false;
-										try {
-											s3 = (value10: Noisy): OptionType<Noisy> => {
-												let live7 = true;
-												{
-													let unwound4 = false;
-													try {
-														live7 = false;
-														return some(value10);
-													} catch (thrown4) {
-														unwound4 = true;
-														unwinding(thrown4, () => {
-															if (live7) {
-																dropGlue1(value10);
-															}
-														});
-														throw thrown4;
-													} finally {
-														if (!unwound4) {
-															if (live7) {
-																dropGlue1(value10);
-															}
-														}
+									}), (value10: Noisy): OptionType<Noisy> => {
+										let live6 = true;
+										{
+											let unwound3 = false;
+											try {
+												live6 = false;
+												return some(value10);
+											} catch (thrown3) {
+												unwound3 = true;
+												unwinding(thrown3, () => {
+													if (live6) {
+														dropGlue1(value10);
 													}
-												}
-											};
-											live8 = false;
-										} catch (thrown5) {
-											unwound5 = true;
-											unwinding(thrown5, () => {
-												if (live8) {
-													dropGlue2(held2);
-												}
-											});
-											throw thrown5;
-										} finally {
-											if (!unwound5) {
-												if (live8) {
-													dropGlue2(held2);
+												});
+												throw thrown3;
+											} finally {
+												if (!unwound3) {
+													if (live6) {
+														dropGlue1(value10);
+													}
 												}
 											}
 										}
-									}
-									const kept: OptionType<Noisy>[] = apply<Noisy, OptionType<Noisy>, {
-										"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): OptionType<Noisy>;
-									}["call"]>(held2, s3, {
+									}, {
 										size: 16,
 										align: 8,
 										copy: false,
@@ -1105,9 +1054,9 @@ export function main(): undefined {
 											name: "Some",
 											value: 1
 										}], Isize.Debug, Isize.Hash)
-									}, dropGlue1, dropGlue3);
+									}, dropGlue1, dropGlue2);
 									{
-										let unwound6 = false;
+										let unwound4 = false;
 										try {
 											let v24!: Arguments;
 											const args45: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(kept))] satisfies [number | bigint];
@@ -1125,7 +1074,7 @@ export function main(): undefined {
 											}]);
 											print(v24);
 											let v25!: Arguments;
-											const args47: [number[]] = [applyReplacement(pointed$[crate]_116789, Vec.made([1, 2] satisfies number[], {
+											const args47: [number[]] = [applyReplacement(pointed$[crate]_128497, Vec.made([1, 2] satisfies number[], {
 												size: 4,
 												align: 4,
 												copy: true,
@@ -1158,7 +1107,7 @@ export function main(): undefined {
 											}]);
 											print(v25);
 											let v26!: Arguments;
-											const args49: [number[]] = [applyReplacement(pointed$[crate]_116826, Vec.made([5, 6] satisfies number[], {
+											const args49: [number[]] = [applyReplacement(pointed$[crate]_128534, Vec.made([5, 6] satisfies number[], {
 												size: 4,
 												align: 4,
 												copy: true,
@@ -1191,76 +1140,76 @@ export function main(): undefined {
 											}]);
 											print(v26);
 											return;
-										} catch (thrown6) {
-											unwound6 = true;
-											unwinding(thrown6, () => {
-												dropGlue4(kept);
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
+												dropGlue3(kept);
 											});
-											throw thrown6;
+											throw thrown4;
 										} finally {
-											if (!unwound6) {
-												dropGlue4(kept);
+											if (!unwound4) {
+												dropGlue3(kept);
 											}
 										}
 									}
-								} catch (thrown7) {
-									unwound7 = true;
-									unwinding(thrown7, () => {
-										if (live5) {
-											dropGlue2(noisy);
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										if (live4) {
+											dropGlue4(noisy);
 										}
 									});
-									throw thrown7;
+									throw thrown5;
 								} finally {
-									if (!unwound7) {
-										if (live5) {
-											dropGlue2(noisy);
+									if (!unwound5) {
+										if (live4) {
+											dropGlue4(noisy);
 										}
 									}
 								}
 							}
-						} catch (thrown8) {
-							unwound8 = true;
-							unwinding(thrown8, () => {
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
 								if (live3) {
 									Closure.drop(movedClosure);
 								}
 							});
-							throw thrown8;
+							throw thrown6;
 						} finally {
-							if (!unwound8) {
+							if (!unwound6) {
 								if (live3) {
 									Closure.drop(movedClosure);
 								}
 							}
 						}
 					}
-				} catch (thrown9) {
-					unwound9 = true;
-					unwinding(thrown9, () => {
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
 						if (live2) {
 							Closure.drop(boxedClosure);
 						}
 					});
-					throw thrown9;
+					throw thrown7;
 				} finally {
-					if (!unwound9) {
+					if (!unwound7) {
 						if (live2) {
 							Closure.drop(boxedClosure);
 						}
 					}
 				}
 			}
-		} catch (thrown10) {
-			unwound10 = true;
-			unwinding(thrown10, () => {
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
 				if (live) {
 					dropGlue1(captured);
 				}
 			});
-			throw thrown10;
+			throw thrown8;
 		} finally {
-			if (!unwound10) {
+			if (!unwound8) {
 				if (live) {
 					dropGlue1(captured);
 				}
@@ -1290,7 +1239,7 @@ export function panicCaseUnwrap(): undefined {
 		let unwound3 = false;
 		try {
 			live = false;
-			const values: Noisy[] = Iter.collectVec(Iter.mapTracked(Vec.intoIter<OptionType<Noisy>>(options, dropGlue3), pointed$[crate]_116878), dropGlue1, {
+			const values: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter<OptionType<Noisy>>(options, dropGlue2), pointed$[crate]_128586), dropGlue1, {
 				size: 16,
 				align: 8,
 				niche: {
@@ -1328,12 +1277,12 @@ export function panicCaseUnwrap(): undefined {
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
-						dropGlue2(values);
+						dropGlue4(values);
 					});
 					throw thrown2;
 				} finally {
 					if (!unwound2) {
-						dropGlue2(values);
+						dropGlue4(values);
 					}
 				}
 			}
@@ -1341,14 +1290,14 @@ export function panicCaseUnwrap(): undefined {
 			unwound3 = true;
 			unwinding(thrown3, () => {
 				if (live) {
-					dropGlue4(options);
+					dropGlue3(options);
 				}
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
 				if (live) {
-					dropGlue4(options);
+					dropGlue3(options);
 				}
 			}
 		}
@@ -1372,124 +1321,124 @@ export const impl6 = { from: (arg0: [number, number], _at?: LocationType): Point
 export const impl7 = { replace: <T>(arg0: T | Ref<T>, arg1: T, drop0?: (value: T) => void): undefined => {
 	return replace<Replacer, T>(arg0, arg1, impl7, void 0, drop0);
 } };
-Island.registerValue("[crate]:3313", increment);
-Island.registerValue("[crate]:3317", boxedOne);
-Island.registerValue("[crate]:3318", boxedTwo);
-const pointed$[crate]_115953: {
+Island.registerValue("[crate]:3655", increment);
+Island.registerValue("[crate]:3659", boxedOne);
+Island.registerValue("[crate]:3660", boxedTwo);
+const pointed$[crate]_127661: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-}["call"] = (argument0_: string, caller0: LocationType, traitCaller: LocationType): RustStringType => {
+}["call"] = (argument0_: string): RustStringType => {
 	return RustString.from(argument0_);
 };
-Island.registerValue("[crate]:115953", pointed$[crate]_115953);
-const pointed$[crate]_115987: {
+Island.registerValue("[crate]:127661", pointed$[crate]_127661);
+const pointed$[crate]_127695: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_2: string): RustStringType => {
 	return RustString.from(argument0_2);
 };
-Island.registerValue("[crate]:115987", pointed$[crate]_115987);
-const pointed$[crate]_116021: {
+Island.registerValue("[crate]:127695", pointed$[crate]_127695);
+const pointed$[crate]_127729: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_3: string): string => {
 	return Str.trim(argument0_3);
 };
-Island.registerValue("[crate]:116021", pointed$[crate]_116021);
-const pointed$[crate]_116033: {
+Island.registerValue("[crate]:127729", pointed$[crate]_127729);
+const pointed$[crate]_127741: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0_4: string): number | bigint => {
 	return IntegerCrossing.wideHybrid(Str.len(argument0_4));
 };
-Island.registerValue("[crate]:116033", pointed$[crate]_116033);
-const pointed$[crate]_116086: {
+Island.registerValue("[crate]:127741", pointed$[crate]_127741);
+const pointed$[crate]_127794: {
 	"call"(arg0: number[], caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0_5: number[]): number | bigint => {
 	return IntegerCrossing.wideHybrid(Vec.len(argument0_5));
 };
-Island.registerValue("[crate]:116086", pointed$[crate]_116086);
-const pointed$[crate]_116118: {
+Island.registerValue("[crate]:127794", pointed$[crate]_127794);
+const pointed$[crate]_127826: {
 	"call"(arg0: number[], caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_6: number[]): boolean => {
 	return Vec.isEmpty(argument0_6);
 };
-Island.registerValue("[crate]:116118", pointed$[crate]_116118);
-const pointed$[crate]_116152: {
+Island.registerValue("[crate]:127826", pointed$[crate]_127826);
+const pointed$[crate]_127860: {
 	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_7: RustStringType): RustStringType => {
 	return RustString.Clone.clone(argument0_7);
 };
-Island.registerValue("[crate]:116152", pointed$[crate]_116152);
-const pointed$[crate]_116165: {
+Island.registerValue("[crate]:127860", pointed$[crate]_127860);
+const pointed$[crate]_127873: {
 	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_8: RustStringType): string => {
 	return argument0_8.text;
 };
-Island.registerValue("[crate]:116165", pointed$[crate]_116165);
-const pointed$[crate]_116212: {
+Island.registerValue("[crate]:127873", pointed$[crate]_127873);
+const pointed$[crate]_127920: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_9: number): number => {
 	return I32.abs(argument0_9);
 };
-Island.registerValue("[crate]:116212", pointed$[crate]_116212);
-const pointed$[crate]_116245: {
+Island.registerValue("[crate]:127920", pointed$[crate]_127920);
+const pointed$[crate]_127953: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_10: number): number => {
 	return I32.wrappingNeg(argument0_10);
 };
-Island.registerValue("[crate]:116245", pointed$[crate]_116245);
-const pointed$[crate]_116277: {
+Island.registerValue("[crate]:127953", pointed$[crate]_127953);
+const pointed$[crate]_127985: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_11: number): RustStringType => {
 	return RustString.toString(argument0_11, I32.Display);
 };
-Island.registerValue("[crate]:116277", pointed$[crate]_116277);
-const pointed$[crate]_116312: {
+Island.registerValue("[crate]:127985", pointed$[crate]_127985);
+const pointed$[crate]_128020: {
 	"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_12: number, argument1_: number): number => {
 	return I32.max(argument0_12, argument1_);
 };
-Island.registerValue("[crate]:116312", pointed$[crate]_116312);
-const pointed$[crate]_116344: {
+Island.registerValue("[crate]:128020", pointed$[crate]_128020);
+const pointed$[crate]_128052: {
 	"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_13: number, argument1_2: number): number => {
 	return I32.min(argument0_13, argument1_2);
 };
-Island.registerValue("[crate]:116344", pointed$[crate]_116344);
-const pointed$[crate]_116381: {
+Island.registerValue("[crate]:128052", pointed$[crate]_128052);
+const pointed$[crate]_128089: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_14: number): number => {
 	return U32.cast(argument0_14, "u8");
 };
-Island.registerValue("[crate]:116381", pointed$[crate]_116381);
-const pointed$[crate]_116418: {
+Island.registerValue("[crate]:128089", pointed$[crate]_128089);
+const pointed$[crate]_128126: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ResultType<number, ParseIntErrorType>;
 }["call"] = (argument0_15: string): ResultType<number, ParseIntErrorType> => {
 	return I32.fromStr(argument0_15);
 };
-Island.registerValue("[crate]:116418", pointed$[crate]_116418);
-const pointed$[crate]_116452: {
+Island.registerValue("[crate]:128126", pointed$[crate]_128126);
+const pointed$[crate]_128160: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_16: string): boolean => {
 	return Char.isAlphabetic(argument0_16);
 };
-Island.registerValue("[crate]:116452", pointed$[crate]_116452);
-const pointed$[crate]_116494: {
+Island.registerValue("[crate]:128160", pointed$[crate]_128160);
+const pointed$[crate]_128202: {
 	"call"(arg0: OptionType<number>, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_17: OptionType<number>): boolean => {
 	return Option.isSome(argument0_17);
 };
-Island.registerValue("[crate]:116494", pointed$[crate]_116494);
-const pointed$[crate]_116523: {
+Island.registerValue("[crate]:128202", pointed$[crate]_128202);
+const pointed$[crate]_128231: {
 	"call"(arg0: OptionType<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_18: OptionType<number>): number => {
 	return Option.unwrapOr(argument0_18, 0);
 };
-Island.registerValue("[crate]:116523", pointed$[crate]_116523);
-const pointed$[crate]_116560: {
+Island.registerValue("[crate]:128231", pointed$[crate]_128231);
+const pointed$[crate]_128268: {
 	"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): Point;
 }["call"] = (argument0_19: [number, number]): Point => {
 	return from(argument0_19);
 };
-Island.registerValue("[crate]:116560", pointed$[crate]_116560);
-const pointed$[crate]_116587: {
+Island.registerValue("[crate]:128268", pointed$[crate]_128268);
+const pointed$[crate]_128295: {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number[];
 }["call"] = (): number[] => {
 	return Vec.Default<number>({
@@ -1503,74 +1452,82 @@ const pointed$[crate]_116587: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}).default() satisfies number[];
 };
-Island.registerValue("[crate]:116587", pointed$[crate]_116587);
-const pointed$[crate]_116588: {
+Island.registerValue("[crate]:128295", pointed$[crate]_128295);
+const pointed$[crate]_128296: {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number[];
-}["call"] = pointed$[crate]_116587;
-Island.registerValue("[crate]:116588", pointed$[crate]_116588);
-const pointed$[crate]_116593: {
+}["call"] = pointed$[crate]_128295;
+Island.registerValue("[crate]:128296", pointed$[crate]_128296);
+const pointed$[crate]_128301: {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): Point;
 }["call"] = (): Point => {
 	return impl3.default();
 };
-Island.registerValue("[crate]:116593", pointed$[crate]_116593);
-const pointed$[crate]_116594: {
+Island.registerValue("[crate]:128301", pointed$[crate]_128301);
+const pointed$[crate]_128302: {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): Point;
-}["call"] = pointed$[crate]_116593;
-Island.registerValue("[crate]:116594", pointed$[crate]_116594);
-const pointed$[crate]_116628: {
+}["call"] = pointed$[crate]_128301;
+Island.registerValue("[crate]:128302", pointed$[crate]_128302);
+const pointed$[crate]_128336: {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (): RustStringType => {
 	return RustString.Default.default();
 };
-Island.registerValue("[crate]:116628", pointed$[crate]_116628);
-const pointed$[crate]_116629: {
+Island.registerValue("[crate]:128336", pointed$[crate]_128336);
+const pointed$[crate]_128337: {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-}["call"] = pointed$[crate]_116628;
-Island.registerValue("[crate]:116629", pointed$[crate]_116629);
-const pointed$[crate]_116751: {
+}["call"] = pointed$[crate]_128336;
+Island.registerValue("[crate]:128337", pointed$[crate]_128337);
+const pointed$[crate]_128459: {
 	"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] = (argument0_20: Noisy): undefined => {
-	let live6 = true;
+	let live5 = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
-			live6 = false;
+			live5 = false;
 			dropGlue1(argument0_20);
 			return;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
-				if (live6) {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live5) {
 					dropGlue1(argument0_20);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
-				if (live6) {
+			if (!unwound2) {
+				if (live5) {
 					dropGlue1(argument0_20);
 				}
 			}
 		}
 	}
 };
-Island.registerValue("[crate]:116751", pointed$[crate]_116751);
-const pointed$[crate]_116789: {
-	"call"(arg0: number[], arg1: number[], caller0?: LocationType, traitCaller?: LocationType): undefined;
-}["call"] = (argument0: number[], argument1: number[]): undefined => {
+Island.registerValue("[crate]:128459", pointed$[crate]_128459);
+const pointed$[crate]_128497: {
+	"call"(arg0: number[] | Ref<number[]>, arg1: number[], caller0?: LocationType, traitCaller?: LocationType): undefined;
+}["call"] = Closure.adapted((argument0: number[], argument1: number[]): undefined => {
 	return replace2<number[]>(argument0, argument1);
-};
-Island.registerValue("[crate]:116789", pointed$[crate]_116789);
-const pointed$[crate]_116826: {
-	"call"(arg0: number[], arg1: number[], caller0?: LocationType, traitCaller?: LocationType): undefined;
-}["call"] = (argument0: number[], argument1: number[]): undefined => {
+}, (function_) => {
+	return (argument0: number[] | Ref<number[]>, argument1: number[]): undefined => {
+		return function_(derefPlace<number[]>((argument0 as unknown) as number[]), argument1);
+	};
+});
+Island.registerValue("[crate]:128497", pointed$[crate]_128497);
+const pointed$[crate]_128534: {
+	"call"(arg0: number[] | Ref<number[]>, arg1: number[], caller0?: LocationType, traitCaller?: LocationType): undefined;
+}["call"] = Closure.adapted((argument0: number[], argument1: number[]): undefined => {
 	return impl7.replace(argument0, argument1);
-};
-Island.registerValue("[crate]:116826", pointed$[crate]_116826);
-const pointed$[crate]_116878: {
+}, (function_2) => {
+	return (argument0: number[] | Ref<number[]>, argument1: number[]): undefined => {
+		return function_2(derefPlace<number[]>((argument0 as unknown) as number[]), argument1);
+	};
+});
+Island.registerValue("[crate]:128534", pointed$[crate]_128534);
+const pointed$[crate]_128586: {
 	"call"(arg0: OptionType<Noisy>, caller0?: LocationType, traitCaller?: LocationType): Noisy;
-}["call"] = (argument0_: OptionType<Noisy>, caller0: LocationType, traitCaller: LocationType): Noisy => {
+}["call"] = (argument0_: OptionType<Noisy>): Noisy => {
 	let live2 = true;
 	{
 		let unwound = false;
@@ -1581,17 +1538,17 @@ const pointed$[crate]_116878: {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live2) {
-					dropGlue3(argument0_);
+					dropGlue2(argument0_);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live2) {
-					dropGlue3(argument0_);
+					dropGlue2(argument0_);
 				}
 			}
 		}
 	}
 };
-Island.registerValue("[crate]:116878", pointed$[crate]_116878);
+Island.registerValue("[crate]:128586", pointed$[crate]_128586);

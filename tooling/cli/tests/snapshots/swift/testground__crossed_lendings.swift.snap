@@ -29,7 +29,7 @@ extension crate {
         }
 
         public protocol Object_Named: RydshiftMirror.DynamicLayout {
-            func Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_crossed_lendings_Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -50,7 +50,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_crossed_lendings_Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.name(self.value.value)
                 }
 
@@ -60,6 +60,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -74,9 +86,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_crossed_lendings_Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.name(self.value.value)
                 }
 
@@ -86,6 +99,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -100,9 +127,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_crossed_lendings_Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.name(self.value)
                 }
 
@@ -113,13 +141,27 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness: crate.crossed_lendings.Named {
                 public typealias Value = any crate.crossed_lendings.Object_Named
 
                 public static func name(_ param0: any crate.crossed_lendings.Object_Named) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Named_name()
+                    return try param0.testground_crossed_lendings_Named_name()
                 }
             }
         }
@@ -135,7 +177,7 @@ extension crate {
         public protocol Object_Source<F>: RydshiftMirror.DynamicLayout {
             associatedtype F
 
-            func Source_source() throws(RydshiftMirror.Panic) -> F
+            func testground_crossed_lendings_Source_source() throws(RydshiftMirror.Panic) -> F
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -158,7 +200,7 @@ extension crate {
 
                 public typealias F = ObjectImplWitness.F
 
-                public func Source_source() throws(RydshiftMirror.Panic) -> F {
+                public func testground_crossed_lendings_Source_source() throws(RydshiftMirror.Panic) -> F {
                     return try ObjectImplWitness.source(self.value.value)
                 }
 
@@ -168,6 +210,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -182,11 +236,12 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias F = ObjectImplWitness.F
 
-                public func Source_source() throws(RydshiftMirror.Panic) -> F {
+                public func testground_crossed_lendings_Source_source() throws(RydshiftMirror.Panic) -> F {
                     return try ObjectImplWitness.source(self.value.value)
                 }
 
@@ -196,6 +251,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -210,11 +279,12 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias F = ObjectImplWitness.F
 
-                public func Source_source() throws(RydshiftMirror.Panic) -> F {
+                public func testground_crossed_lendings_Source_source() throws(RydshiftMirror.Panic) -> F {
                     return try ObjectImplWitness.source(self.value)
                 }
 
@@ -225,6 +295,20 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0>: crate.crossed_lendings.Source {
@@ -233,7 +317,7 @@ extension crate {
                 public typealias F = ObjectAssociated0
 
                 public static func source(_ param0: any crate.crossed_lendings.Object_Source<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> ObjectAssociated0 {
-                    return try param0.Source_source()
+                    return try param0.testground_crossed_lendings_Source_source()
                 }
             }
         }
@@ -255,7 +339,7 @@ extension crate {
         public protocol Object_Runner<F>: crate.crossed_lendings.Object_Named, crate.crossed_lendings.Object_Source, RydshiftMirror.DynamicLayout {
             associatedtype F
 
-            func Runner_run(_ param0: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8
+            func testground_crossed_lendings_Runner_run(_ param0: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8
 
             func Display_fmt(_ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult
 
@@ -284,7 +368,7 @@ extension crate {
 
                 public typealias Bound2 = ObjectImplWitness.Bound2
 
-                public func Runner_run(_ param0: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                public func testground_crossed_lendings_Runner_run(_ param0: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
                     return try ObjectImplWitness.run(self.value.value, param0)
                 }
 
@@ -292,11 +376,11 @@ extension crate {
                     return try ObjectImplWitness.Bound3.fmt(self.value.value, formatter)
                 }
 
-                public func Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_crossed_lendings_Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.Bound1.name(self.value.value)
                 }
 
-                public func Source_source() throws(RydshiftMirror.Panic) -> F {
+                public func testground_crossed_lendings_Source_source() throws(RydshiftMirror.Panic) -> F {
                     return try ObjectImplWitness.Bound2.source(self.value.value)
                 }
 
@@ -306,6 +390,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -320,6 +416,7 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias F = RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>
@@ -328,7 +425,7 @@ extension crate {
 
                 public typealias Bound2 = ObjectImplWitness.Bound2
 
-                public func Runner_run(_ param0: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                public func testground_crossed_lendings_Runner_run(_ param0: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
                     return try ObjectImplWitness.run(self.value.value, param0)
                 }
 
@@ -336,11 +433,11 @@ extension crate {
                     return try ObjectImplWitness.Bound3.fmt(self.value.value, formatter)
                 }
 
-                public func Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_crossed_lendings_Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.Bound1.name(self.value.value)
                 }
 
-                public func Source_source() throws(RydshiftMirror.Panic) -> F {
+                public func testground_crossed_lendings_Source_source() throws(RydshiftMirror.Panic) -> F {
                     return try ObjectImplWitness.Bound2.source(self.value.value)
                 }
 
@@ -350,6 +447,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -364,6 +475,7 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias F = RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>
@@ -372,7 +484,7 @@ extension crate {
 
                 public typealias Bound2 = ObjectImplWitness.Bound2
 
-                public func Runner_run(_ param0: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                public func testground_crossed_lendings_Runner_run(_ param0: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
                     return try ObjectImplWitness.run(self.value, param0)
                 }
 
@@ -380,11 +492,11 @@ extension crate {
                     return try ObjectImplWitness.Bound3.fmt(self.value, formatter)
                 }
 
-                public func Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_crossed_lendings_Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.Bound1.name(self.value)
                 }
 
-                public func Source_source() throws(RydshiftMirror.Panic) -> F {
+                public func testground_crossed_lendings_Source_source() throws(RydshiftMirror.Panic) -> F {
                     return try ObjectImplWitness.Bound2.source(self.value)
                 }
 
@@ -394,6 +506,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -409,7 +535,7 @@ extension crate {
                 public typealias Bound3 = Display<ObjectAssociated0>
 
                 public static func run(_ param0: any crate.crossed_lendings.Object_Runner<ObjectAssociated0>, _ param1: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
-                    return try param0.Runner_run(param1)
+                    return try param0.testground_crossed_lendings_Runner_run(param1)
                 }
             }
 
@@ -419,7 +545,7 @@ extension crate {
                 public typealias F = RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>
 
                 public static func source(_ param0: any crate.crossed_lendings.Object_Runner<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> {
-                    return RydshiftMirror.ErasedForms.same(try param0.Source_source(), as: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>.self)
+                    return RydshiftMirror.ErasedForms.same(try param0.testground_crossed_lendings_Source_source(), as: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>.self)
                 }
             }
 
@@ -427,7 +553,7 @@ extension crate {
                 public typealias Value = any crate.crossed_lendings.Object_Runner<ObjectAssociated0>
 
                 public static func name(_ param0: any crate.crossed_lendings.Object_Runner<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Named_name()
+                    return try param0.testground_crossed_lendings_Named_name()
                 }
             }
 
@@ -522,12 +648,12 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 var live_function: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let made: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = try runner.value.Source_source()
+                    let made: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = try runner.value.testground_crossed_lendings_Source_source()
                     var live_made: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         var value: RydshiftMirror.RustString
                         var value_1: RydshiftMirror.Arguments
-                        let temporary: RydshiftMirror.RustString = try runner.value.Named_name()
+                        let temporary: RydshiftMirror.RustString = try runner.value.testground_crossed_lendings_Named_name()
                         let value_2: RydshiftMirror.RustString = temporary
                         let value_3: Swift.UInt8 = try crate.crossed_lendings.Dyn_Runner.Witness<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>.run(runner.value, function)
                         let operand: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = made
@@ -612,7 +738,7 @@ extension crate {
 
             associatedtype Item
 
-            func Stepper_label() throws(RydshiftMirror.Panic) -> Swift.Int32
+            func testground_crossed_lendings_Stepper_label() throws(RydshiftMirror.Panic) -> Swift.Int32
 
             func borrowedIterator() -> RydshiftMirror.Iter<Item>
 
@@ -643,7 +769,7 @@ extension crate {
 
                 public typealias Item = ObjectImplWitness.Bound1.Item
 
-                public func Stepper_label() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_lendings_Stepper_label() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.label(self.value.value)
                 }
 
@@ -677,6 +803,18 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Placed<ObjectImplWitness: crate.crossed_lendings.Stepper>: Object_Stepper {
@@ -690,13 +828,14 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias F = RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>
 
                 public typealias Item = ObjectImplWitness.Bound1.Item
 
-                public func Stepper_label() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_lendings_Stepper_label() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.label(self.value.value)
                 }
 
@@ -719,6 +858,20 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Lent<ObjectImplWitness: crate.crossed_lendings.Stepper>: Object_Stepper {
@@ -732,13 +885,14 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias F = RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>
 
                 public typealias Item = ObjectImplWitness.Bound1.Item
 
-                public func Stepper_label() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_lendings_Stepper_label() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.label(self.value)
                 }
 
@@ -761,6 +915,20 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0>: crate.crossed_lendings.Stepper {
@@ -777,7 +945,7 @@ extension crate {
                 public typealias Bound1 = RydshiftMirror.IteratingObject<RydshiftMirror.FormedItemsView<IteratorView<ObjectAssociated0, ObjectAssociated0>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>>
 
                 public static func label(_ param0: any crate.crossed_lendings.Object_Stepper<ObjectAssociated0, ObjectAssociated0>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                    return try param0.Stepper_label()
+                    return try param0.testground_crossed_lendings_Stepper_label()
                 }
             }
 
@@ -900,7 +1068,7 @@ extension crate {
 
             associatedtype Item
 
-            func Loose_weight() throws(RydshiftMirror.Panic) -> Swift.Int32
+            func testground_crossed_lendings_Loose_weight() throws(RydshiftMirror.Panic) -> Swift.Int32
 
             func borrowedIterator() -> RydshiftMirror.Iter<Item>
 
@@ -931,7 +1099,7 @@ extension crate {
 
                 public typealias Item = ObjectImplWitness.Bound1.Item
 
-                public func Loose_weight() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_lendings_Loose_weight() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.weight(self.value.value)
                 }
 
@@ -965,6 +1133,18 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Placed<ObjectImplWitness: crate.crossed_lendings.Loose>: Object_Loose {
@@ -978,13 +1158,14 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias F = RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>
 
                 public typealias Item = ObjectImplWitness.Bound1.Item
 
-                public func Loose_weight() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_lendings_Loose_weight() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.weight(self.value.value)
                 }
 
@@ -1007,6 +1188,20 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Lent<ObjectImplWitness: crate.crossed_lendings.Loose>: Object_Loose {
@@ -1020,13 +1215,14 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias F = RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>
 
                 public typealias Item = ObjectImplWitness.Bound1.Item
 
-                public func Loose_weight() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_lendings_Loose_weight() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.weight(self.value)
                 }
 
@@ -1049,6 +1245,20 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0, ObjectAssociated1, ObjectAssociatedDrop1: RydshiftMirror.DropGlue>: crate.crossed_lendings.Loose where ObjectAssociatedDrop1.Value == ObjectAssociated1 {
@@ -1065,7 +1275,7 @@ extension crate {
                 public typealias Bound1 = RydshiftMirror.IteratingObject<IteratorView<ObjectAssociated0, ObjectAssociated1>>
 
                 public static func weight(_ param0: any crate.crossed_lendings.Object_Loose<ObjectAssociated0, ObjectAssociated1>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                    return try param0.Loose_weight()
+                    return try param0.testground_crossed_lendings_Loose_weight()
                 }
             }
 
@@ -1156,13 +1366,13 @@ extension crate {
         public protocol Object_Receivers<F>: RydshiftMirror.DynamicLayout {
             associatedtype F
 
-            func Receivers_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>, _ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32
+            func testground_crossed_lendings_Receivers_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>, _ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32
 
-            func Receivers_boxed(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32
+            func testground_crossed_lendings_Receivers_boxed(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32
 
-            func Receivers_pinned(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32
+            func testground_crossed_lendings_Receivers_pinned(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32
 
-            func Receivers_written(_ param0: RydshiftMirror.MutRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, _ param1: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, _ param2: inout Swift.UInt8) throws(RydshiftMirror.Panic) -> ()
+            func testground_crossed_lendings_Receivers_written(_ param0: RydshiftMirror.MutRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, _ param1: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, _ param2: inout Swift.UInt8) throws(RydshiftMirror.Panic) -> ()
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -1185,15 +1395,15 @@ extension crate {
 
                 public typealias F = RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>
 
-                public func Receivers_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>, _ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_lendings_Receivers_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>, _ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.shared(RydshiftMirror.Rc<ObjectImplWitness.Value>.handedOn(self.value.value, from: counted), param0)
                 }
 
-                public func Receivers_boxed(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_lendings_Receivers_boxed(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.boxed(self.value, param0)
                 }
 
-                public func Receivers_pinned(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_lendings_Receivers_pinned(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.pinned(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
                         return self.value.value
                     }, set: { (newValue: ObjectImplWitness.Value) -> () in
@@ -1201,7 +1411,7 @@ extension crate {
                     }), param0)
                 }
 
-                public func Receivers_written(_ param0: RydshiftMirror.MutRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, _ param1: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, _ param2: inout Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
+                public func testground_crossed_lendings_Receivers_written(_ param0: RydshiftMirror.MutRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, _ param1: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, _ param2: inout Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness.written(self.value.value, param0, param1, &param2)
                 }
 
@@ -1211,6 +1421,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -1225,23 +1447,24 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias F = RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>
 
-                public func Receivers_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>, _ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_lendings_Receivers_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>, _ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.shared(RydshiftMirror.Rc<ObjectImplWitness.Value>.handedOn(self.value.value, from: counted), param0)
                 }
 
-                public func Receivers_boxed(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_lendings_Receivers_boxed(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.boxed(RydshiftMirror.Box(self.value.value), param0)
                 }
 
-                public func Receivers_pinned(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_lendings_Receivers_pinned(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.pinned(self.value, param0)
                 }
 
-                public func Receivers_written(_ param0: RydshiftMirror.MutRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, _ param1: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, _ param2: inout Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
+                public func testground_crossed_lendings_Receivers_written(_ param0: RydshiftMirror.MutRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, _ param1: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, _ param2: inout Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness.written(self.value.value, param0, param1, &param2)
                 }
 
@@ -1251,6 +1474,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -1265,23 +1502,24 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias F = RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>
 
-                public func Receivers_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>, _ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_lendings_Receivers_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>, _ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.shared(RydshiftMirror.Rc<ObjectImplWitness.Value>.handedOn(self.value, from: counted), param0)
                 }
 
-                public func Receivers_boxed(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_lendings_Receivers_boxed(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
                 }
 
-                public func Receivers_pinned(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_crossed_lendings_Receivers_pinned(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
                 }
 
-                public func Receivers_written(_ param0: RydshiftMirror.MutRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, _ param1: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, _ param2: inout Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
+                public func testground_crossed_lendings_Receivers_written(_ param0: RydshiftMirror.MutRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, _ param1: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, _ param2: inout Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness.written(self.value, param0, param1, &param2)
                 }
 
@@ -1292,6 +1530,20 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0>: crate.crossed_lendings.Receivers {
@@ -1300,19 +1552,19 @@ extension crate {
                 public typealias F = RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>
 
                 public static func shared(_ param0: RydshiftMirror.Rc<any crate.crossed_lendings.Object_Receivers<ObjectAssociated0>>, _ param1: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                    return try param0.value.Receivers_shared(param0, param1)
+                    return try param0.value.testground_crossed_lendings_Receivers_shared(param0, param1)
                 }
 
                 public static func boxed(_ param0: RydshiftMirror.Box<any crate.crossed_lendings.Object_Receivers<ObjectAssociated0>>, _ param1: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                    return try param0.value.Receivers_boxed(param1)
+                    return try param0.value.testground_crossed_lendings_Receivers_boxed(param1)
                 }
 
                 public static func pinned(_ param0: RydshiftMirror.MutRef<any crate.crossed_lendings.Object_Receivers<ObjectAssociated0>>, _ param1: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                    return try param0.value.Receivers_pinned(param1)
+                    return try param0.value.testground_crossed_lendings_Receivers_pinned(param1)
                 }
 
                 public static func written(_ param0: any crate.crossed_lendings.Object_Receivers<ObjectAssociated0>, _ param1: RydshiftMirror.MutRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, _ param2: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, _ param3: inout Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
-                    return try param0.Receivers_written(param1, param2, &param3)
+                    return try param0.testground_crossed_lendings_Receivers_written(param1, param2, &param3)
                 }
             }
         }
@@ -1579,6 +1831,9 @@ extension crate {
         }
 
         public static func objects() throws(RydshiftMirror.Panic) -> () {
+            let stepsAddress = RydshiftMirror.RawPointers.storage(0)
+            let stepsAddress_1 = RydshiftMirror.RawPointers.storage(0)
+            let _ = RydshiftMirror.RawPointers.storage(0)
             do {
                 var value: RydshiftMirror.Arguments
                 let value_1: RydshiftMirror.Box<crate.crossed_lendings.Machine<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>> = RydshiftMirror.Box<crate.crossed_lendings.Machine<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>>(crate.crossed_lendings.Machine<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>((3 as Swift.UInt8), try crate.crossed_lendings.step((1 as Swift.UInt8))))
@@ -1587,20 +1842,20 @@ extension crate {
                 let called_closure_0: (any crate.crossed_lendings.Object_Runner<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>) -> any crate.crossed_lendings.Object_Runner<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> = { (object: any crate.crossed_lendings.Object_Runner<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>) -> any crate.crossed_lendings.Object_Runner<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> in
                     let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (crossing_2: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                         let value_5 = crossing_2
-                        let crossed_2: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_2: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return try value_5.call(argument_2, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        let crossed_2: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_3: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try value_5.call(argument_3, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
                         }
                         return crossed_2
                     }
-                    return (crate.crossed_lendings._CrossedObject0<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8, RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>(original: object, Source_source_output: called_closure_0) as any crate.crossed_lendings.Object_Runner<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>)
+                    return (crate.crossed_lendings._CrossedObject0<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8, RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>(original: object, testground_crossed_lendings_Source_source_output: called_closure_0) as any crate.crossed_lendings.Object_Runner<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>)
                 }
                 var operand: Swift.Optional<RydshiftMirror.Box<any crate.crossed_lendings.Object_Runner<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>>> = .`some`(RydshiftMirror.Box<any crate.crossed_lendings.Object_Runner<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>>(RydshiftMirror.CrossedObject.made((crate.crossed_lendings.Dyn_Runner.Placed<crate.crossed_lendings.impl3<RydshiftMirror.OwningClone<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>>(RydshiftMirror.MutRef(get: { () -> crate.crossed_lendings.Machine<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> in
                     let crossing: crate.crossed_lendings.Machine<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> = value_1.value
                     let field: Swift.UInt8 = crossing._0
                     let value_3 = RydshiftMirror.Owning(crossing._1, drop: nil)
                     let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return { (argument: Swift.UInt8, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return try adapted.call(argument)
+                        return { (argument_1: Swift.UInt8, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try adapted.call(argument_1)
                         }
                     }
                     let field_1: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = value_3.adapted(called_closure_0)
@@ -1609,8 +1864,8 @@ extension crate {
                     let crossing_1: crate.crossed_lendings.Machine<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = written
                     let field_2: Swift.UInt8 = crossing_1._0
                     let value_4 = crossing_1._1
-                    let field_3: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_1: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return try value_4.call(argument_1, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                    let field_3: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_2: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                        return try value_4.call(argument_2, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
                     }
                     value_1.value = crate.crossed_lendings.Machine<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>(field_2, field_3)
                 }), crate.crossed_lendings._Layout0.rust, value_2) as any crate.crossed_lendings.Object_Runner<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>), called_closure_0)))
@@ -1632,18 +1887,18 @@ extension crate {
                     let called_closure_0: (@escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = { (crossing_3: @escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> in
                         let value_7 = RydshiftMirror.Owning(crossing_3, drop: nil)
                         let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_1: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return { (argument_3: Swift.UInt8, caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                return try adapted_1.call(argument_3)
+                            return { (argument_5: Swift.UInt8, caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                return try adapted_1.call(argument_5)
                             }
                         }
                         let crossed_3: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = value_7.adapted(called_closure_0)
                         return crossed_3
                     }
-                    return (crate.crossed_lendings._CrossedObject0<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>(original: object_1, Source_source_output: called_closure_0) as any crate.crossed_lendings.Object_Runner<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>)
+                    return (crate.crossed_lendings._CrossedObject0<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>(original: object_1, testground_crossed_lendings_Source_source_output: called_closure_0) as any crate.crossed_lendings.Object_Runner<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>)
                 }
                 let called_closure_3: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_2: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                    return { (argument_4: Swift.UInt8, caller_2: RydshiftMirror.Location, trait_caller_2: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return try adapted_2.call(argument_4)
+                    return { (argument_7: Swift.UInt8, caller_2: RydshiftMirror.Location, trait_caller_2: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                        return try adapted_2.call(argument_7)
                     }
                 }
                 let temporary: RydshiftMirror.RustString = try crate.crossed_lendings.run_named(RydshiftMirror.Box(RydshiftMirror.CrossedObject.made(operand!.value, called_closure_2)), value_8.adapted(called_closure_3))
@@ -1735,7 +1990,7 @@ extension crate {
                         let field_6: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_7._0.crossed(called_closure_0, called_closure_1)
                         let field_7: Swift.Int32 = crossing_7._1
                         value_11.value = crate.crossed_lendings.Steps<() throws(RydshiftMirror.Panic) -> Swift.Int32>(field_6, field_7)
-                    }), crate.crossed_lendings._Layout1.rust, value_12) as any crate.crossed_lendings.Object_Stepper<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_7)
+                    }), crate.crossed_lendings._Layout1.rust, value_12).placed(at: stepsAddress) as any crate.crossed_lendings.Object_Stepper<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_7)
                     let called_closure_8: () -> any crate.crossed_lendings.Object_Stepper<() throws(RydshiftMirror.Panic) -> Swift.Int32, () throws(RydshiftMirror.Panic) -> Swift.Int32> = { () -> any crate.crossed_lendings.Object_Stepper<() throws(RydshiftMirror.Panic) -> Swift.Int32, () throws(RydshiftMirror.Panic) -> Swift.Int32> in
                         return value_19
                     }
@@ -1867,7 +2122,7 @@ extension crate {
                         let field_10: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_19._0.crossed(called_closure_0, called_closure_1)
                         let field_11: Swift.Int32 = crossing_19._1
                         value_25.value = crate.crossed_lendings.Steps<() throws(RydshiftMirror.Panic) -> Swift.Int32>(field_10, field_11)
-                    }), crate.crossed_lendings._Layout1.rust, value_26) as any crate.crossed_lendings.Object_Stepper<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_13)
+                    }), crate.crossed_lendings._Layout1.rust, value_26).placed(at: stepsAddress) as any crate.crossed_lendings.Object_Stepper<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_13)
                     let called_closure_14: () -> any crate.crossed_lendings.Object_Stepper<() throws(RydshiftMirror.Panic) -> Swift.Int32, () throws(RydshiftMirror.Panic) -> Swift.Int32> = { () -> any crate.crossed_lendings.Object_Stepper<() throws(RydshiftMirror.Panic) -> Swift.Int32, () throws(RydshiftMirror.Panic) -> Swift.Int32> in
                         return value_33
                     }
@@ -2018,7 +2273,7 @@ extension crate {
                             let field_14: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_31._0.crossed(called_closure_0, called_closure_1)
                             let field_15: Swift.Int32 = crossing_31._1
                             value_44.value = crate.crossed_lendings.Steps<() throws(RydshiftMirror.Panic) -> Swift.Int32>(field_14, field_15)
-                        }), crate.crossed_lendings._Layout1.rust, value_45) as any crate.crossed_lendings.Object_Loose<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_21)
+                        }), crate.crossed_lendings._Layout1.rust, value_45).placed(at: stepsAddress_1) as any crate.crossed_lendings.Object_Loose<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_21)
                         let called_closure_22: () -> any crate.crossed_lendings.Object_Loose<() throws(RydshiftMirror.Panic) -> Swift.Int32, () throws(RydshiftMirror.Panic) -> Swift.Int32> = { () -> any crate.crossed_lendings.Object_Loose<() throws(RydshiftMirror.Panic) -> Swift.Int32, () throws(RydshiftMirror.Panic) -> Swift.Int32> in
                             return value_52
                         }
@@ -2150,7 +2405,7 @@ extension crate {
                             let field_18: RydshiftMirror.Elements<() throws(RydshiftMirror.Panic) -> Swift.Int32> = crossing_43._0.crossed(called_closure_0, called_closure_1)
                             let field_19: Swift.Int32 = crossing_43._1
                             value_58.value = crate.crossed_lendings.Steps<() throws(RydshiftMirror.Panic) -> Swift.Int32>(field_18, field_19)
-                        }), crate.crossed_lendings._Layout1.rust, value_59) as any crate.crossed_lendings.Object_Loose<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_27)
+                        }), crate.crossed_lendings._Layout1.rust, value_59).placed(at: stepsAddress_1) as any crate.crossed_lendings.Object_Loose<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_27)
                         let called_closure_28: () -> any crate.crossed_lendings.Object_Loose<() throws(RydshiftMirror.Panic) -> Swift.Int32, () throws(RydshiftMirror.Panic) -> Swift.Int32> = { () -> any crate.crossed_lendings.Object_Loose<() throws(RydshiftMirror.Panic) -> Swift.Int32, () throws(RydshiftMirror.Panic) -> Swift.Int32> in
                             return value_66
                         }
@@ -2294,7 +2549,7 @@ extension crate {
                                     return crossed_59
                                 }
                                 value_79.value = written_9.crossed(called_closure_0, called_closure_1)
-                            }), crate.crossed_lendings._Layout2.rust, value_78) as any crate.crossed_lendings.Object_Loose<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_35)
+                            }), crate.crossed_lendings._Layout2.rust, value_78).placed(at: RydshiftMirror.PlaceAddress(value_77)) as any crate.crossed_lendings.Object_Loose<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_35)
                             let called_closure_36: () -> any crate.crossed_lendings.Object_Loose<() throws(RydshiftMirror.Panic) -> Swift.Int32, () throws(RydshiftMirror.Panic) -> Swift.Int32> = { () -> any crate.crossed_lendings.Object_Loose<() throws(RydshiftMirror.Panic) -> Swift.Int32, () throws(RydshiftMirror.Panic) -> Swift.Int32> in
                                 return value_86
                             }
@@ -2374,7 +2629,7 @@ extension crate {
                                 let called_closure_0: (any crate.crossed_lendings.Object_Receivers<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> any crate.crossed_lendings.Object_Receivers<() throws(RydshiftMirror.Panic) -> Swift.Int32> = { (object_17: any crate.crossed_lendings.Object_Receivers<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>) -> any crate.crossed_lendings.Object_Receivers<() throws(RydshiftMirror.Panic) -> Swift.Int32> in
                                     return (crate.crossed_lendings._CrossedObject3<() throws(RydshiftMirror.Panic) -> Swift.Int32, RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>(original: object_17) as any crate.crossed_lendings.Object_Receivers<() throws(RydshiftMirror.Panic) -> Swift.Int32>)
                                 }
-                                return RydshiftMirror.CrossedObject.made((crate.crossed_lendings.Dyn_Receivers.Placed<crate.crossed_lendings.impl8>(place, crate.crossed_lendings._Layout3.rust, value_96) as any crate.crossed_lendings.Object_Receivers<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_0)
+                                return RydshiftMirror.CrossedObject.made((crate.crossed_lendings.Dyn_Receivers.Placed<crate.crossed_lendings.impl8>(place, crate.crossed_lendings._Layout3.rust, value_96).placed(at: place.placeAddress) as any crate.crossed_lendings.Object_Receivers<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>), called_closure_0)
                             }
                             var operand_3: Swift.Optional<RydshiftMirror.Rc<any crate.crossed_lendings.Object_Receivers<() throws(RydshiftMirror.Panic) -> Swift.Int32>>> = .`some`(RydshiftMirror.Rc<crate.crossed_lendings.Holder>(crate.crossed_lendings.Holder((4 as Swift.Int32))).unsized(called_closure_41))
                             var value_97: () throws(RydshiftMirror.Panic) -> Swift.Int32
@@ -3747,22 +4002,34 @@ extension crate {
                 }
             }
 
-            public var Source_source_output: (Original_F) throws(RydshiftMirror.Panic) -> F
+            public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                get {
+                    return RydshiftMirror.RawPointers.placeAddress(ofObject: self.original)
+                }
+            }
 
-            public func Runner_run(_ param0: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
-                return try self.original.Runner_run(param0)
+            public var rustVtable: Swift.UInt {
+                get {
+                    return RydshiftMirror.RawPointers.vtable(ofObject: self.original)
+                }
+            }
+
+            public var testground_crossed_lendings_Source_source_output: (Original_F) throws(RydshiftMirror.Panic) -> F
+
+            public func testground_crossed_lendings_Runner_run(_ param0: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                return try self.original.testground_crossed_lendings_Runner_run(param0)
             }
 
             public func Display_fmt(_ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult {
                 return try self.original.Display_fmt(formatter)
             }
 
-            public func Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                return try self.original.Named_name()
+            public func testground_crossed_lendings_Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                return try self.original.testground_crossed_lendings_Named_name()
             }
 
-            public func Source_source() throws(RydshiftMirror.Panic) -> F {
-                return try self.Source_source_output(try self.original.Source_source())
+            public func testground_crossed_lendings_Source_source() throws(RydshiftMirror.Panic) -> F {
+                return try self.testground_crossed_lendings_Source_source_output(try self.original.testground_crossed_lendings_Source_source())
             }
 
             public func drop() throws(RydshiftMirror.Panic) -> () {
@@ -3783,12 +4050,24 @@ extension crate {
                 }
             }
 
+            public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                get {
+                    return RydshiftMirror.RawPointers.placeAddress(ofObject: self.original)
+                }
+            }
+
+            public var rustVtable: Swift.UInt {
+                get {
+                    return RydshiftMirror.RawPointers.vtable(ofObject: self.original)
+                }
+            }
+
             public var item_toward: (Original_Item) -> Item
 
             public var item_back: (Item) -> Original_Item
 
-            public func Stepper_label() throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                return try self.original.Stepper_label()
+            public func testground_crossed_lendings_Stepper_label() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                return try self.original.testground_crossed_lendings_Stepper_label()
             }
 
             public func borrowedIterator() -> RydshiftMirror.Iter<Item> {
@@ -3821,12 +4100,24 @@ extension crate {
                 }
             }
 
+            public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                get {
+                    return RydshiftMirror.RawPointers.placeAddress(ofObject: self.original)
+                }
+            }
+
+            public var rustVtable: Swift.UInt {
+                get {
+                    return RydshiftMirror.RawPointers.vtable(ofObject: self.original)
+                }
+            }
+
             public var item_toward: (Original_Item) -> Item
 
             public var item_back: (Item) -> Original_Item
 
-            public func Loose_weight() throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                return try self.original.Loose_weight()
+            public func testground_crossed_lendings_Loose_weight() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                return try self.original.testground_crossed_lendings_Loose_weight()
             }
 
             public func borrowedIterator() -> RydshiftMirror.Iter<Item> {
@@ -3859,20 +4150,32 @@ extension crate {
                 }
             }
 
-            public func Receivers_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>, _ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                return try self.original.Receivers_shared(counted, param0)
+            public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                get {
+                    return RydshiftMirror.RawPointers.placeAddress(ofObject: self.original)
+                }
             }
 
-            public func Receivers_boxed(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                return try self.original.Receivers_boxed(param0)
+            public var rustVtable: Swift.UInt {
+                get {
+                    return RydshiftMirror.RawPointers.vtable(ofObject: self.original)
+                }
             }
 
-            public func Receivers_pinned(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                return try self.original.Receivers_pinned(param0)
+            public func testground_crossed_lendings_Receivers_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>, _ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                return try self.original.testground_crossed_lendings_Receivers_shared(counted, param0)
             }
 
-            public func Receivers_written(_ param0: RydshiftMirror.MutRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, _ param1: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, _ param2: inout Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
-                return try self.original.Receivers_written(param0, param1, &param2)
+            public func testground_crossed_lendings_Receivers_boxed(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                return try self.original.testground_crossed_lendings_Receivers_boxed(param0)
+            }
+
+            public func testground_crossed_lendings_Receivers_pinned(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                return try self.original.testground_crossed_lendings_Receivers_pinned(param0)
+            }
+
+            public func testground_crossed_lendings_Receivers_written(_ param0: RydshiftMirror.MutRef<RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>>, _ param1: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, Swift.Int32>, _ param2: inout Swift.UInt8) throws(RydshiftMirror.Panic) -> () {
+                return try self.original.testground_crossed_lendings_Receivers_written(param0, param1, &param2)
             }
 
             public func drop() throws(RydshiftMirror.Panic) -> () {
@@ -3906,7 +4209,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 14314809209074625066, high: 12920026386537006081)
+                return RydshiftMirror.TypeId(low: 13268317458940528968, high: 16236263753514276963)
             }
         }
 
@@ -3932,7 +4235,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 2858980488711247436, high: 9784886451301271391)
+                return RydshiftMirror.TypeId(low: 12257382196230457875, high: 9720864430839852087)
             }
         }
 
@@ -3958,7 +4261,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9563055988833694157, high: 15573847489272492531)
+                return RydshiftMirror.TypeId(low: 528209585224468516, high: 4667595576072437651)
             }
         }
 
@@ -3984,7 +4287,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 2631216930834446136, high: 8412062898139544753)
+                return RydshiftMirror.TypeId(low: 4767985350090232467, high: 4790518945775004919)
             }
         }
     }

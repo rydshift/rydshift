@@ -665,8 +665,14 @@ export function writers(): undefined {
 						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}>, operand: string) => {
-						return writer.vtable.FmtWrite.writeStr(Dyn.place(writer), operand);
+					}> | Ref<DynType<{
+						readonly FmtWrite: WriteRecord<unknown>;
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>>, operand: string) => {
+						return deref(writer).vtable.FmtWrite.writeStr(Dyn.place(deref(writer)), operand);
 					},
 					writeChar: (writer: DynType<{
 						readonly FmtWrite: WriteRecord<unknown>;
@@ -674,8 +680,14 @@ export function writers(): undefined {
 						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}>, operand: string) => {
-						return writer.vtable.FmtWrite.writeChar(Dyn.place(writer), operand);
+					}> | Ref<DynType<{
+						readonly FmtWrite: WriteRecord<unknown>;
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>>, operand: string) => {
+						return deref(writer).vtable.FmtWrite.writeChar(Dyn.place(deref(writer)), operand);
 					},
 					writeFmt: (writer: DynType<{
 						readonly FmtWrite: WriteRecord<unknown>;
@@ -683,8 +695,14 @@ export function writers(): undefined {
 						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}>, operand: Arguments) => {
-						return writer.vtable.FmtWrite.writeFmt(Dyn.place(writer), operand);
+					}> | Ref<DynType<{
+						readonly FmtWrite: WriteRecord<unknown>;
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>>, operand: Arguments) => {
+						return deref(writer).vtable.FmtWrite.writeFmt(Dyn.place(deref(writer)), operand);
 					}
 				}, (value: DynType<{
 					readonly FmtWrite: WriteRecord<unknown>;

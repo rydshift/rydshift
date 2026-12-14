@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, some, ok, err, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, RefRecord, ParseIntError, TryFromIntError, Ordering, Discriminant, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, TryFromIntErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashSetType, RustStringType, HasherType, DefaultHasherType, RandomStateType, LocationType } from "@rydshift/mirror";
+import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, RefRecord, lent, ParseIntError, TryFromIntError, Ordering, Discriminant, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, TryFromIntErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashSetType, RustStringType, HasherType, HasherRecord, DefaultHasherType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/non_zero.rs", 27, 11);
 const panicSite1 = Location.at("tooling/fixtures/src/non_zero.rs", 31, 19);
 const panicSite2 = Location.at("tooling/fixtures/src/non_zero.rs", 35, 11);
@@ -119,7 +119,7 @@ function dropGlue1<
 		}
 	}
 }
-type Ticket = {
+export type Ticket = {
 	id: number;
 	seat: number;
 };
@@ -159,11 +159,11 @@ export function cmp(self: Ticket, other: Ticket): OrderingType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function hash<__H>(self: Ticket, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	U32.Hash.hash(self.id, state);
-	return U8.Hash.hash(self.seat, state);
+export function hash<__H>(self: Ticket, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	U32.Hash.hash(self.id, Hasher.ofHybrid(state, dictionary1));
+	return U8.Hash.hash(self.seat, Hasher.ofHybrid(state, dictionary1));
 }
-function largest<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function largest<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -183,7 +183,7 @@ function largest<T>(values: T[] | SliceMut<T>, dictionary1: {
 		return dictionary4.clone(value);
 	}), dictionary1, dictionary2);
 }
-function shown<T>(value: T, dictionary1: {
+export function shown<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): RustStringType {
 	{
@@ -223,14 +223,14 @@ function shown<T>(value: T, dictionary1: {
 		}
 	}
 }
-function cloned<T>(value: T, dictionary1: {
+export function cloned<T>(value: T, dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.clone(value, panicSite0);
 }
-function convertedBy<T>(value: number, dictionary1: {
+export function convertedBy<T>(value: number, dictionary1: {
 	readonly from: (value: number, at?: LocationType) => T;
 }, dictionary2: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
@@ -279,7 +279,7 @@ function convertedBy<T>(value: number, dictionary1: {
 	}
 	return v;
 }
-function intoWide<T>(value: T, dictionary1: {
+export function intoWide<T>(value: T, dictionary1: {
 	readonly into: (value: T, at?: LocationType) => number;
 }, drop0?: (value: T) => void): number {
 	let live = true;
@@ -309,7 +309,7 @@ function intoWide<T>(value: T, dictionary1: {
 		}
 	}
 }
-function checkedBy<
+export function checkedBy<
 	T,
 	Associated0 = unknown
 >(value: number, dictionary1: {
@@ -363,7 +363,7 @@ function checkedBy<
 	}
 	return v;
 }
-function narrowedBy<
+export function narrowedBy<
 	T,
 	Associated0 = unknown
 >(value: number, dictionary1: {
@@ -417,7 +417,7 @@ function narrowedBy<
 	}
 	return v;
 }
-function parsedBy<
+export function parsedBy<
 	T,
 	Associated0 = unknown
 >(text: string, dictionary1: {
@@ -459,14 +459,14 @@ function parsedBy<
 	}
 	return v;
 }
-function hashed<T>(value: T, dictionary1: {
+export function hashed<T>(value: T, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
 	let hasher: DefaultHasherType = DefaultHasher.new();
 	dictionary1.hash(value, hasher);
 	return Hasher.finish(hasher);
 }
-function made(): undefined {
+export function made(): undefined {
 	let v!: Arguments;
 	const args: [OptionType<number>, OptionType<number>] = [((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
@@ -698,7 +698,7 @@ function made(): undefined {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function formatted(): undefined {
+export function formatted(): undefined {
 	const five: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(5), panicSite6);
@@ -1069,7 +1069,7 @@ function formatted(): undefined {
 	print(v5);
 	return;
 }
-function methods(): undefined {
+export function methods(): undefined {
 	const five: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(5), panicSite10);
@@ -1728,7 +1728,7 @@ function methods(): undefined {
 	print(v10);
 	return;
 }
-function compared(): undefined {
+export function compared(): undefined {
 	const five: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(5), panicSite25);
@@ -2126,7 +2126,7 @@ function compared(): undefined {
 	print(v7);
 	return;
 }
-function hashes(): undefined {
+export function hashes(): undefined {
 	const five: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(5), panicSite37);
@@ -2164,14 +2164,16 @@ function hashes(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashSetType<number, RandomStateType>;
-	loop: for (const item of [
+	const items: number[] = [
 		3,
 		5,
 		3,
 		9,
 		5
-	] satisfies number[]) {
-		const value: number = item;
+	] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: number = items[i] as number;
 		HashSet.insert(seen, Option.unwrap(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
 		})(value), panicSite38));
@@ -2280,7 +2282,7 @@ function hashes(): undefined {
 	print(v2);
 	return;
 }
-function options(): undefined {
+export function options(): undefined {
 	const maybe: OptionType<number> = ((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(3);
@@ -2289,13 +2291,13 @@ function options(): undefined {
 	})(0);
 	let v!: Arguments;
 	const copy: OptionType<number> = maybe;
-	const s: number = Option.mapOr(copy === null ? null : some(unwrapSome(copy) as number), 0, (value: number): number => {
+	const s: number = Option.mapOr(copy === null ? null : copy as number, 0, (value: number): number => {
 		return value;
 	});
 	const copy2: OptionType<number> = none;
 	const args: [number, number, OptionType<number>, OptionType<number>] = [
 		s,
-		Option.mapOr(copy2 === null ? null : some(unwrapSome(copy2) as number), 0, (value2: number): number => {
+		Option.mapOr(copy2 === null ? null : copy2 as number, 0, (value2: number): number => {
 			return value2;
 		}),
 		maybe,
@@ -2462,7 +2464,7 @@ function options(): undefined {
 	print(v4);
 	return;
 }
-function bounds(): undefined {
+export function bounds(): undefined {
 	let v!: Arguments;
 	const args: [number, number, number, number] = [
 		1,
@@ -2664,7 +2666,7 @@ function bounds(): undefined {
 	print(v3);
 	return;
 }
-function absolute(): undefined {
+export function absolute(): undefined {
 	const negative: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(-42), panicSite42);
@@ -2845,7 +2847,7 @@ function absolute(): undefined {
 	print(v3);
 	return;
 }
-function quotients(): undefined {
+export function quotients(): undefined {
 	const three: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(3), panicSite45);
@@ -3125,7 +3127,7 @@ function quotients(): undefined {
 	print(v5);
 	return;
 }
-function ored(): undefined {
+export function ored(): undefined {
 	const four: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(4), panicSite55);
@@ -3134,9 +3136,9 @@ function ored(): undefined {
 	})(1), panicSite56);
 	let v!: Arguments;
 	const args: [number, number, number] = [
-		U8.bitOr(four, one),
-		U8.bitOr(four, 2),
-		U8.bitOr(8, four)
+		four | one,
+		four | 2,
+		8 | four
 	] satisfies [number, number, number];
 	const args2: Argument[] = [
 		Fmt.arg(args[0], RustString.unspecialized(U8.Display).fmt),
@@ -3187,14 +3189,14 @@ function ored(): undefined {
 	let flags: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(16), panicSite57);
-	flags = U32.bitOr(flags, Option.unwrap(((value: number): OptionType<number> => {
+	flags = (flags | Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
-	})(1), panicSite58));
-	flags = U32.bitOr(flags, 6);
+	})(1), panicSite58)) >>> 0;
+	flags = (flags | 6) >>> 0;
 	let v2!: Arguments;
-	const args3: [number, number] = [I8.bitOr(Option.unwrap(((value: number): OptionType<number> => {
+	const args3: [number, number] = [Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
-	})(-128), panicSite59), 1), flags] satisfies [number, number];
+	})(-128), panicSite59) | 1, flags] satisfies [number, number];
 	const args4: Argument[] = [Fmt.arg(args3[1], RustString.unspecialized(U32.Display).fmt), Fmt.arg(args3[0], I8.Debug.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -3224,7 +3226,7 @@ function ored(): undefined {
 	print(v2);
 	return;
 }
-function widths(): undefined {
+export function widths(): undefined {
 	const small: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(200), panicSite60);
@@ -3387,7 +3389,7 @@ function widths(): undefined {
 		return;
 	}
 }
-function parsed(): undefined {
+export function parsed(): undefined {
 	let v!: Arguments;
 	const args: [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>] = [ParseIntError.refusingZero(U8.FromStr).fromStr("42"), ParseIntError.refusingZero(U8.FromStr).fromStr("0")] satisfies [ResultType<number, ParseIntErrorType>, ResultType<number, ParseIntErrorType>];
 	const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(U8.Debug, ParseIntError.Debug).fmt), Fmt.arg(args[1], Result.Debug(U8.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
@@ -3608,7 +3610,7 @@ function parsed(): undefined {
 	print(v6);
 	return;
 }
-function handed(): undefined {
+export function handed(): undefined {
 	const small: number = Option.unwrap(((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(200), panicSite65);
@@ -3996,6 +3998,6 @@ export const impl7 = { partialCmp: (arg0: Ticket, arg1: Ticket, _at?: LocationTy
 export const impl8 = { cmp: (arg0: Ticket, arg1: Ticket): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl9 = { hash: <__H>(arg0: Ticket, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl9 = { hash: <__H>(arg0: Ticket, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };

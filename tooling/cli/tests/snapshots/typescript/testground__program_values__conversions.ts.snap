@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { U8, U32, IntegerCrossing, RustString, Fmt, Closure, print, Vec, unwrapSome, unwinding, Option, Result, Tuple, ref, deref as mirrorDeref, ParseIntError, Discriminant, Iter, Location, Waker, Context, Poll } from "@rydshift/mirror";
+import { U8, U32, IntegerCrossing, RustString, Fmt, Closure, print, Vec, unwrapSome, unwinding, Option, Result, Tuple, ref, deref as mirrorDeref, lent, ParseIntError, Discriminant, Iter, Location, Waker, Context, Poll } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, FormatterType, FmtErrorType, RustStringType, ContextType, PollType, ArrayIter, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, call as call4 } from "../program_values.ts";
 import { impl3 as impl3_2, call as call3 } from "./bounded.ts";
@@ -380,8 +380,8 @@ export function borrowedAndConverted<F extends {
 	{
 		let unwound2 = false;
 		try {
-			const lent: F = dictionary2.borrow(function_);
-			const first: number = lent(1, panicSite6, Location.stdAt(stdSite0));
+			const lent2: F = dictionary2.borrow(function_);
+			const first: number = lent2(1, panicSite6, Location.stdAt(stdSite0));
 			live = false;
 			const converted: F = dictionary3.into(function_, panicSite7);
 			{
@@ -1045,7 +1045,11 @@ export function stepped<F extends {
 			});
 			loop: while (true) {
 				let next2!: F;
-				let patternValue: OptionType<F> = Iter.next(Iter.fromRecordHybrid(function_, dictionary2));
+				let patternValue: OptionType<F> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+					return function_;
+				}, (value: F) => {
+					function_ = value;
+				})), dictionary2));
 				if (true && patternValue !== null && (next2 = unwrapSome<F>(patternValue), true)) {
 					{
 						let unwound = false;

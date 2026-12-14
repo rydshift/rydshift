@@ -9,7 +9,7 @@ import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
 const panicSite0 = Location.at("tooling/fixtures/islands/src/island_rows.rs", 67, 21);
 function dropGlue0(value: Tag): void {
-	Island.release(island, "rydshift:lib:fixtures_islands:drop:1815", value);
+	Island.release(island, "rydshift:lib:fixtures_islands:drop:2639", value);
 }
 function dropGlue1(value: Tag[]): void {
 	Vec.dropEach(value, (element) => {
@@ -21,7 +21,7 @@ export const Tag = {
 	make: function(name: string): Tag {
 		const call = Island.begin();
 		Island.text.encode(call, name);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1817", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2641", call);
 		const value = Island.handle.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -29,7 +29,7 @@ export const Tag = {
 	name: function(self: Tag): RustStringType {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1818", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2642", call);
 		const value = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -38,7 +38,7 @@ export const Tag = {
 export function markAll(tags: HandleElements): number | bigint {
 	const call = Island.begin();
 	Island.handleElements.encode(call, tags);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1821", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2645", call);
 	const value = Island.usize.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -46,7 +46,7 @@ export function markAll(tags: HandleElements): number | bigint {
 export function described(tags: HandleElements): RustStringType[] {
 	const call = Island.begin();
 	Island.handleElements.encode(call, tags);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1822", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2646", call);
 	const value = Island.ownedVec(Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -56,10 +56,10 @@ export function rest(tags: Tag[] | SliceMut<Tag>): Tag[] | SliceMut<Tag> {
 		return IntegerCrossing.narrowHybrid(crossed);
 	})), []);
 }
-function seenTwice(names: string[] | SliceMut<string>): [number | bigint, RustStringType[]] {
+export function seenTwice(names: string[] | SliceMut<string>): [number | bigint, RustStringType[]] {
 	const call = Island.begin();
 	Island.vec(Island.text).encode(call, names);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1824", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2648", call);
 	const value = Island.of<[number | bigint, RustStringType[]]>({
 		encode: (writer, value2) => {
 			Island.usize.encode(writer, value2[0]);
@@ -72,7 +72,7 @@ function seenTwice(names: string[] | SliceMut<string>): [number | bigint, RustSt
 	Island.finish(answer);
 	return value;
 }
-function reordered(): RustStringType[] {
+export function reordered(): RustStringType[] {
 	const s4: unknown = Vec.new() satisfies unknown;
 	const held2: Tag = Tag.make("b");
 	let s2!: Tag;

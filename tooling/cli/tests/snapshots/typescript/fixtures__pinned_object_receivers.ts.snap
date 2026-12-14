@@ -20,7 +20,7 @@ export type StepObjectRecord<Self> = {
 	"peek"(arg0: Self): number;
 	"finish"(arg0: Self): number;
 };
-type Counter = {
+export type Counter = {
 	0: number;
 };
 export function drop(self: Counter): undefined {

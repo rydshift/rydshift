@@ -2,14 +2,14 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Str, Fmt, print, Island, Vec, unwinding, Option, Tuple, RangeFrom, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, SliceMut, Handle, HandleElements } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, RustString, Fmt, print, Island, Vec, unwinding, Option, Tuple, RangeFrom, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, SliceMut, RustStringType, Handle, HandleElements } from "@rydshift/mirror";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
 const panicSite0 = Location.at("tooling/testground/islands/src/crossed_rows.rs", 68, 21);
 function dropGlue0(value: Tag): void {
-	Island.release(island, "rydshift:lib:testground_islands:drop:1981", value);
+	Island.release(island, "rydshift:lib:testground_islands:drop:2118", value);
 }
 function dropGlue1(value: Tag[]): void {
 	Vec.dropEach(value, (element) => {
@@ -21,16 +21,16 @@ export const Tag = {
 	make: function(name: string): Tag {
 		const call = Island.begin();
 		Island.text.encode(call, name);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1983", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2120", call);
 		const value = Island.handle.decode(answer);
 		Island.finish(answer);
 		return value;
 	},
-	name: function(self: Tag): string {
+	name: function(self: Tag): RustStringType {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1984", call);
-		const value = Island.string.decode(answer);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2121", call);
+		const value = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value;
 	}
@@ -38,16 +38,16 @@ export const Tag = {
 export function markAll(tags: HandleElements): number | bigint {
 	const call = Island.begin();
 	Island.handleElements.encode(call, tags);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1987", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2124", call);
 	const value = Island.usize.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export function described(tags: HandleElements): string[] {
+export function described(tags: HandleElements): RustStringType[] {
 	const call = Island.begin();
 	Island.handleElements.encode(call, tags);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1988", call);
-	const value = Island.ownedVec(Island.string).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2125", call);
+	const value = Island.ownedVec(Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
 }
@@ -56,23 +56,23 @@ export function rest(tags: Tag[] | SliceMut<Tag>): Tag[] | SliceMut<Tag> {
 		return IntegerCrossing.narrowHybrid(crossed);
 	})), []);
 }
-export function seenTwice(names: string[] | SliceMut<string>): [number | bigint, string[]] {
+export function seenTwice(names: string[] | SliceMut<string>): [number | bigint, RustStringType[]] {
 	const call = Island.begin();
 	Island.vec(Island.text).encode(call, names);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1990", call);
-	const value = Island.of<[number | bigint, string[]]>({
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2127", call);
+	const value = Island.of<[number | bigint, RustStringType[]]>({
 		encode: (writer, value2) => {
 			Island.usize.encode(writer, value2[0]);
-			Island.ownedVec(Island.string).encode(writer, value2[1]);
+			Island.ownedVec(Island.rustString).encode(writer, value2[1]);
 		},
 		decode: (reader) => {
-			return [Island.usize.decode(reader), Island.ownedVec(Island.string).decode(reader)];
+			return [Island.usize.decode(reader), Island.ownedVec(Island.rustString).decode(reader)];
 		}
 	}).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export function reordered(): string[] {
+export function reordered(): RustStringType[] {
 	const s4: unknown = Vec.new() satisfies unknown;
 	const held2: Tag = Tag.make("b");
 	let s2!: Tag;
@@ -152,7 +152,7 @@ export function reordered(): string[] {
 			{
 				let unwound3 = false;
 				try {
-					let names: string[] = Iter.collectVec(Iter.map(Vec.iter(row), Tag.name), void 0, {
+					let names: RustStringType[] = Iter.collectVec(Iter.map(Vec.iter(row), Tag.name), void 0, {
 						size: 24,
 						align: 8,
 						niche: {
@@ -197,12 +197,12 @@ export function reordered(): string[] {
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [[number | bigint, string[]]] = [seenTwice([
+	const args: [[number | bigint, RustStringType[]]] = [seenTwice([
 		"x",
 		"y",
 		"z"
-	] satisfies string[])] satisfies [[number | bigint, string[]]];
-	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number | bigint, string[]]>([Usize.Debug, Vec.Debug(Str.Debug)]).fmt)] satisfies Argument[];
+	] satisfies string[])] satisfies [[number | bigint, RustStringType[]]];
+	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number | bigint, RustStringType[]]>([Usize.Debug, Vec.Debug(RustString.Debug)]).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -216,8 +216,8 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [[number | bigint, string[]]] = [seenTwice([] satisfies string[])] satisfies [[number | bigint, string[]]];
-	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number | bigint, string[]]>([Usize.Debug, Vec.Debug(Str.Debug)]).fmt)] satisfies Argument[];
+	const args3: [[number | bigint, RustStringType[]]] = [seenTwice([] satisfies string[])] satisfies [[number | bigint, RustStringType[]]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number | bigint, RustStringType[]]>([Usize.Debug, Vec.Debug(RustString.Debug)]).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -231,8 +231,8 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [string[]] = [reordered()] satisfies [string[]];
-	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args5: [RustStringType[]] = [reordered()] satisfies [RustStringType[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
 		fill: " ",

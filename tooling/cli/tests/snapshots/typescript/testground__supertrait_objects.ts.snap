@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, Usize, IntegerCrossing, RustString, Fmt, Dyn, print, unwinding, continued, continueUnwinding, Tuple, deref, Rc, Discriminant } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, RustString, Fmt, Dyn, print, Ptr, unwinding, continued, continueUnwinding, Tuple, deref, Rc, Discriminant } from "@rydshift/mirror";
 import type { DynType, DynBound, Arguments, Argument, RcType, FormatterType, RustStringType } from "@rydshift/mirror";
 function dropGlue0<Second>(value: [Second, Second], drop0?: (value: Second) => void): void {
 	let failure!: unknown;
@@ -581,6 +581,7 @@ export function top<Given>(given: Given, dictionary1: DynBound<Given, TopObjectR
 	return;
 }
 export function main(): undefined {
+	const valueAddress = Ptr.storage(0n);
 	const value: Value = { 0: 3 } satisfies Value;
 	{
 		let unwound5 = false;

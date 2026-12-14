@@ -22,7 +22,7 @@ const islandCodec0 = Island.lazy<Meter>(() => {
 export function area(self: Meter): number {
 	const call = Island.begin();
 	islandCodec0.encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1636", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2410", call);
 	const value2 = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value2;

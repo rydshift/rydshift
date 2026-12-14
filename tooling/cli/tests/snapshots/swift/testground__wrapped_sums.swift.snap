@@ -52,7 +52,7 @@ extension crate {
         public enum impl2: RydshiftMirror.SumWitness {
             public typealias Value = crate.wrapped_sums.Money
 
-            public typealias A = crate.wrapped_sums.Money
+            public typealias Item = crate.wrapped_sums.Money
 
             public static func sum<I, Witness1: RydshiftMirror.IteratorWitness>(_ iter: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.wrapped_sums.Money where Witness1.Value == I, Witness1.Item == crate.wrapped_sums.Money {
                 return try Self.sum(iter, witness1)
@@ -87,8 +87,8 @@ extension crate {
                         }
                         let value = RydshiftMirror.Owning(called_closure_0, drop: nil)
                         let called_closure_1: (RydshiftMirror.Owning<crate.wrapped_sums.Money, Swift.Int64>) -> (crate.wrapped_sums.Money, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int64 = { (adapted: RydshiftMirror.Owning<crate.wrapped_sums.Money, Swift.Int64>) -> (crate.wrapped_sums.Money, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int64 in
-                            return { (argument: crate.wrapped_sums.Money, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int64 in
-                                return try adapted.call(argument)
+                            return { (argument_1: crate.wrapped_sums.Money, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int64 in
+                                return try adapted.call(argument_1)
                             }
                         }
                         provided = try Witness1.map(operand_1, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.Int64>.self, RydshiftMirror.Location(file: "tooling/testground/src/wrapped_sums.rs", line: (25 as Swift.UInt32), column: (20 as Swift.UInt32)))
@@ -150,7 +150,7 @@ extension crate {
         public enum impl3: RydshiftMirror.SumWitness {
             public typealias Value = crate.wrapped_sums.Money
 
-            public typealias A = crate.wrapped_sums.Money
+            public typealias Item = crate.wrapped_sums.Money
 
             public static func sum<I, Witness1: RydshiftMirror.IteratorWitness>(_ iter: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.wrapped_sums.Money where Witness1.Value == I, Witness1.Item == crate.wrapped_sums.Money {
                 return try Self.sum(iter, witness1)
@@ -169,8 +169,8 @@ extension crate {
                         }
                         let value = RydshiftMirror.Owning(called_closure_0, drop: nil)
                         let called_closure_1: (RydshiftMirror.Owning<crate.wrapped_sums.Money, Swift.Int64>) -> (crate.wrapped_sums.Money, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int64 = { (adapted: RydshiftMirror.Owning<crate.wrapped_sums.Money, Swift.Int64>) -> (crate.wrapped_sums.Money, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int64 in
-                            return { (argument: crate.wrapped_sums.Money, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int64 in
-                                return try adapted.call(argument)
+                            return { (argument_1: crate.wrapped_sums.Money, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int64 in
+                                return try adapted.call(argument_1)
                             }
                         }
                         provided = try Witness1.map(operand_1, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.Int64>.self, RydshiftMirror.Location(file: "tooling/testground/src/wrapped_sums.rs", line: (32 as Swift.UInt32), column: (20 as Swift.UInt32)))
@@ -213,7 +213,7 @@ extension crate {
         public enum impl4: RydshiftMirror.ProductWitness {
             public typealias Value = crate.wrapped_sums.Money
 
-            public typealias A = crate.wrapped_sums.Money
+            public typealias Item = crate.wrapped_sums.Money
 
             public static func product<I, Witness1: RydshiftMirror.IteratorWitness>(_ iter: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.wrapped_sums.Money where Witness1.Value == I, Witness1.Item == crate.wrapped_sums.Money {
                 return try Self.product(iter, witness1)
@@ -248,8 +248,8 @@ extension crate {
                         }
                         let value = RydshiftMirror.Owning(called_closure_0, drop: nil)
                         let called_closure_1: (RydshiftMirror.Owning<crate.wrapped_sums.Money, Swift.Int64>) -> (crate.wrapped_sums.Money, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int64 = { (adapted: RydshiftMirror.Owning<crate.wrapped_sums.Money, Swift.Int64>) -> (crate.wrapped_sums.Money, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int64 in
-                            return { (argument: crate.wrapped_sums.Money, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int64 in
-                                return try adapted.call(argument)
+                            return { (argument_1: crate.wrapped_sums.Money, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int64 in
+                                return try adapted.call(argument_1)
                             }
                         }
                         provided = try Witness1.map(operand_1, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.Int64>.self, RydshiftMirror.Location(file: "tooling/testground/src/wrapped_sums.rs", line: (39 as Swift.UInt32), column: (20 as Swift.UInt32)))
@@ -318,7 +318,7 @@ extension crate {
             return try RydshiftMirror.Elements(names, .coercible).map(called_closure_0).dropping(called_closure_1).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
         }
 
-        public static func summed<T, Witness1: RydshiftMirror.SumWitness, DropT: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<Swift.Optional<T>>, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<T> where Witness1.Value == T, Witness1.A == T, DropT.Value == T {
+        public static func summed<T, Witness1: RydshiftMirror.SumWitness, DropT: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<Swift.Optional<T>>, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<T> where Witness1.Value == T, Witness1.Item == T, DropT.Value == T {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_values = false

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, I32, I64, Isize, U8, U16, U32, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, print, IpAddr, Ipv4Addr, Vec, Mem, Cmp, some, unwinding, Option, Tuple, Unit, ref, RefRecord, deref, Rc, Duration, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, IterDebug, Layouts, Location, Cow, RandomState, OsStr, Path } from "@rydshift/mirror";
+import { I8, I32, I64, Isize, U8, U16, U32, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, print, IpAddr, Ipv4Addr, Vec, Mem, Cmp, some, unwinding, Option, Tuple, Unit, ref, RefRecord, deref, derefPlace, lent, Rc, Duration, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, IterDebug, Layouts, Location, Cow, RandomState, OsStr, Path } from "@rydshift/mirror";
 import type { IpAddrType, Ipv4AddrType, OptionType, Arguments, Argument, Ref, RcType, DurationType, FormatterType, OrderingType, SliceMut, BTreeMapType, BTreeSetType, VecDequeType, RustStringType, HasherType, CowType, SortLayout, ArrayIter, RevIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/bounded_std_values.rs", 56, 21);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
@@ -176,17 +176,17 @@ export function defaults(): undefined {
 		}
 	]);
 	print(v2);
-	const lent: number[] | SliceMut<number> = made<number[] | SliceMut<number>>({ default: () => {
+	const lent2: number[] | SliceMut<number> = derefPlace<number[] | SliceMut<number>>(made<number[] | SliceMut<number>>({ default: () => {
 		return [];
-	} });
+	} }));
 	const lentText: Ref<string> = made<Ref<string>>({ default: () => {
 		return RefRecord.defaultStr();
 	} });
 	let v3!: Arguments;
 	const args5: [number | bigint, boolean, number[] | SliceMut<number>, Ref<string>] = [
-		IntegerCrossing.wideHybrid(Vec.len(lent)),
+		IntegerCrossing.wideHybrid(Vec.len(lent2)),
 		Str.isEmpty(lentText.v),
-		lent,
+		lent2,
 		lentText
 	] satisfies [number | bigint, boolean, number[] | SliceMut<number>, Ref<string>];
 	const args6: Argument[] = [
@@ -1821,11 +1821,11 @@ export function shouted<T>(value: T, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			const string_: Ref<string> = dictionary1.borrowMut(ref(() => {
+			const string_: Ref<string> = (dictionary1.borrowMut(ref(() => {
 				return value;
 			}, (value2: T) => {
 				value = value2;
-			}));
+			})) as unknown) as Ref<string>;
 			string_.v = Str.toAsciiUppercase(string_.v);
 			return RustString.from(dictionary2.borrow(value));
 		} catch (thrown) {
@@ -2085,8 +2085,8 @@ export function writtenObjects(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v4!: Arguments;
-	const args7: [RustStringType] = [cleared<VecDequeType<number>, VecDequeType<number>>(deque, { borrowMut: (value: VecDequeType<number>) => {
-		return deref(value);
+	const args7: [RustStringType] = [cleared<VecDequeType<number>, VecDequeType<number>>(deque, { borrowMut: (value: Ref<VecDequeType<number>>) => {
+		return value.v;
 	} }, { borrow: (value: VecDequeType<number>) => {
 		return value;
 	} }, VecDeque.Debug(I32.Debug), VecDeque.Default<number>({
@@ -2754,9 +2754,21 @@ export function fusedTwice<I>(items: I, dictionary2: {
 		let unwound = false;
 		try {
 			return Vec.made([
-				Iter.next(Iter.fromRecordHybrid(items, dictionary2)),
-				Iter.next(Iter.fromRecordHybrid(items, dictionary2)),
-				Iter.next(Iter.fromRecordHybrid(items, dictionary2))
+				Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+					return items;
+				}, (value: I) => {
+					items = value;
+				})), dictionary2)),
+				Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+					return items;
+				}, (value2: I) => {
+					items = value2;
+				})), dictionary2)),
+				Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+					return items;
+				}, (value3: I) => {
+					items = value3;
+				})), dictionary2))
 			] satisfies OptionType<number>[], {
 				size: 2,
 				align: 1,

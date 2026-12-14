@@ -5,7 +5,7 @@ import RydshiftMirror
 
 extension crate.std_bounds_tour {
     public enum iterators {
-        public static func ends<I, Witness1: RydshiftMirror.DoubleEndedIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ values: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> (Swift.Optional<Swift.Int32>, Swift.Optional<Swift.Int32>) where Witness1.Value == I, Witness1.Bound0.Item == Swift.Int32, Witness1.Bound0 == Witness2, Witness2.Value == I, Witness2.Item == Swift.Int32, DropI.Value == I {
+        public static func ends<I, Witness1: RydshiftMirror.DoubleEndedIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ values: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> (Swift.Optional<Swift.Int32>, Swift.Optional<Swift.Int32>) where Witness1.Value == I, Witness1.Bound0.Item == Swift.Int32, Witness2.Value == I, Witness2.Item == Swift.Int32, Witness1.Bound0 == Witness2, DropI.Value == I {
             var values_1: I = values
             var live_values_1: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -35,7 +35,7 @@ extension crate.std_bounds_tour {
             }
         }
 
-        public static func backwards<I, Witness1: RydshiftMirror.DoubleEndedIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ values: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Int32> where Witness1.Value == I, Witness1.Bound0.Item == Swift.Int32, Witness1.Bound0 == Witness2, Witness2.Value == I, Witness2.Item == Swift.Int32, DropI.Value == I {
+        public static func backwards<I, Witness1: RydshiftMirror.DoubleEndedIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ values: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.Int32> where Witness1.Value == I, Witness1.Bound0.Item == Swift.Int32, Witness2.Value == I, Witness2.Item == Swift.Int32, Witness1.Bound0 == Witness2, DropI.Value == I {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let provided: RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>
@@ -47,8 +47,8 @@ extension crate.std_bounds_tour {
                     }
                     let value_2 = RydshiftMirror.Owning(called_closure_0, drop: nil)
                     let called_closure_1: (RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> (Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted: RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> (Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                        return { (argument: Swift.Int32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                            return try adapted.call(argument)
+                        return { (argument_1: Swift.Int32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                            return try adapted.call(argument_1)
                         }
                     }
                     provided = try Witness2.map(operand_1, value_2.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.Int32>.self, RydshiftMirror.Location(file: "tooling/testground/src/std_bounds_tour/iterators.rs", line: (10 as Swift.UInt32), column: (12 as Swift.UInt32)))
@@ -80,7 +80,7 @@ extension crate.std_bounds_tour {
             }
         }
 
-        public static func counted<I, Witness1: RydshiftMirror.ExactSizeIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ values: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness1.Value == I, Witness1.Bound0.Item == Swift.Int32, Witness1.Bound0 == Witness2, Witness2.Value == I, Witness2.Item == Swift.Int32, DropI.Value == I {
+        public static func counted<I, Witness1: RydshiftMirror.ExactSizeIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ values: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness1.Value == I, Witness1.Bound0.Item == Swift.Int32, Witness2.Value == I, Witness2.Item == Swift.Int32, Witness1.Bound0 == Witness2, DropI.Value == I {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let called_closure_0: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
@@ -103,7 +103,7 @@ extension crate.std_bounds_tour {
             }
         }
 
-        public static func find_five<I, Witness1: RydshiftMirror.DoubleEndedIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, Witness3: RydshiftMirror.ExactSizeIteratorWitness, DropI: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.MutRef<I>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> where Witness1.Value == I, Witness1.Bound0.Item == Swift.Int32, Witness1.Bound0 == Witness2, Witness2.Value == I, Witness2.Item == Swift.Int32, Witness3.Value == I, Witness3.Bound0.Item == Swift.Int32, Witness3.Bound0 == Witness2, DropI.Value == I {
+        public static func find_five<I, Witness1: RydshiftMirror.DoubleEndedIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, Witness3: RydshiftMirror.ExactSizeIteratorWitness, DropI: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.MutRef<I>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> where Witness1.Value == I, Witness1.Bound0.Item == Swift.Int32, Witness2.Value == I, Witness2.Item == Swift.Int32, Witness3.Value == I, Witness3.Bound0.Item == Swift.Int32, Witness1.Bound0 == Witness2, Witness3.Bound0 == Witness2, DropI.Value == I {
             let called_closure_0: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool = { (value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 return value == (5 as Swift.Int32)
             }
@@ -198,15 +198,15 @@ extension crate.std_bounds_tour {
             public typealias Bound0 = crate.std_bounds_tour.iterators.impl0
         }
 
-        public static func summed_into<S, Witness1: RydshiftMirror.SumWitness, DropS: RydshiftMirror.DropGlue>(_ values: Swift.ArraySlice<Swift.Int32>, _ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> S where Witness1.Value == S, Witness1.A == Swift.Int32, DropS.Value == S {
+        public static func summed_into<S, Witness1: RydshiftMirror.SumWitness, DropS: RydshiftMirror.DropGlue>(_ values: Swift.ArraySlice<Swift.Int32>, _ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> S where Witness1.Value == S, Witness1.Item == Swift.Int32, DropS.Value == S {
             return try Witness1.sum(RydshiftMirror.Elements(values, .coercible).copied(), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.CopiedIter<Swift.Int32>>.self, at: RydshiftMirror.StdLocations.current.iterators.sumSum)
         }
 
-        public static func multiplied<S, Witness1: RydshiftMirror.ProductWitness, DropS: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<Swift.Int32>, _ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> S where Witness1.Value == S, Witness1.A == Swift.Int32, DropS.Value == S {
+        public static func multiplied<S, Witness1: RydshiftMirror.ProductWitness, DropS: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<Swift.Int32>, _ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> S where Witness1.Value == S, Witness1.Item == Swift.Int32, DropS.Value == S {
             return try Witness1.product(values.intoIter(.positional), RydshiftMirror.IteratingAs<Swift.Int32, RydshiftMirror.Elements<Swift.Int32>>.self, at: RydshiftMirror.StdLocations.current.iterators.productProduct)
         }
 
-        public static func filled<T, Witness1: RydshiftMirror.ExtendWitness, DropT: RydshiftMirror.DropGlue>(_ target: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, Witness1.A == Swift.Int32, DropT.Value == T {
+        public static func filled<T, Witness1: RydshiftMirror.ExtendWitness, DropT: RydshiftMirror.DropGlue>(_ target: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, Witness1.Item == Swift.Int32, DropT.Value == T {
             var target_1: T = target
             var live_target_1: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -276,7 +276,7 @@ extension crate.std_bounds_tour {
         public enum impl5: RydshiftMirror.SumWitness {
             public typealias Value = crate.std_bounds_tour.iterators.Ledger
 
-            public typealias A = Swift.Int32
+            public typealias Item = Swift.Int32
 
             public static func sum<I, Witness1: RydshiftMirror.IteratorWitness>(_ values: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.std_bounds_tour.iterators.Ledger where Witness1.Value == I, Witness1.Item == Swift.Int32 {
                 return try Self.sum(values, witness1)
@@ -335,7 +335,7 @@ extension crate.std_bounds_tour {
         public enum impl6: RydshiftMirror.ExtendWitness {
             public typealias Value = crate.std_bounds_tour.iterators.Ledger
 
-            public typealias A = Swift.Int32
+            public typealias Item = Swift.Int32
 
             public static func extend<T, Witness1: RydshiftMirror.IntoIteratorWitness>(_ this: inout crate.std_bounds_tour.iterators.Ledger, _ values: T, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, Witness1.Item == Swift.Int32 {
                 return try Self.extend(&this, values, witness1)

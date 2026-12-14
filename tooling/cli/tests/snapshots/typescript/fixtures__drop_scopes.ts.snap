@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Bool, Str, Fmt, print, ok, err, unwinding, continued, continueUnwinding, Result, Range, Location } from "@rydshift/mirror";
+import { I32, Bool, Str, Fmt, print, ok, err, unwinding, continued, continueUnwinding, Result, Location } from "@rydshift/mirror";
 import type { ResultType, Arguments, Argument, ParseIntErrorType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/drop_scopes.rs", 53, 9);
 function dropGlue0(value: Noisy): void {
@@ -40,7 +40,7 @@ function dropGlue2(value: Pair): void {
 		throw continueUnwinding(failure2);
 	}
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -61,11 +61,11 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Pair = {
+export type Pair = {
 	first: Noisy;
 	second: Noisy;
 };
-type Tagged = {
+export type Tagged = {
 	label: string;
 	inner: Noisy;
 };
@@ -87,7 +87,7 @@ export function drop_2(self: Tagged): undefined {
 	print(v);
 	return;
 }
-function early(flag: boolean): number {
+export function early(flag: boolean): number {
 	const guard: Noisy = { 0: "guard" } satisfies Noisy;
 	{
 		let unwound2 = false;
@@ -155,10 +155,11 @@ function early(flag: boolean): number {
 		}
 	}
 }
-function looped(limit: number): number {
+export function looped(limit: number): number {
 	let total: number = 0;
-	loop: for (const item of Range.new<number>(0, limit)) {
-		const index: number = item;
+	const end: number = limit;
+	loop: for (let i = 0; i < end; i = i + 1) {
+		const index: number = i;
 		const each: Noisy = { 0: "each" } satisfies Noisy;
 		{
 			let unwound = false;
@@ -200,7 +201,7 @@ function looped(limit: number): number {
 	}
 	return total;
 }
-function fallible(input: string): ResultType<number, ParseIntErrorType> {
+export function fallible(input: string): ResultType<number, ParseIntErrorType> {
 	const guard: Noisy = { 0: "fallible" } satisfies Noisy;
 	{
 		let unwound = false;
@@ -253,7 +254,7 @@ function fallible(input: string): ResultType<number, ParseIntErrorType> {
 		}
 	}
 }
-function shadowed(): undefined {
+export function shadowed(): undefined {
 	const value: Noisy = { 0: "first binding" } satisfies Noisy;
 	{
 		let unwound2 = false;
@@ -321,7 +322,7 @@ function shadowed(): undefined {
 export function main(): undefined {
 	const outer: Noisy = { 0: "outer" } satisfies Noisy;
 	{
-		let unwound6 = false;
+		let unwound5 = false;
 		try {
 			const inner: Noisy = { 0: "inner" } satisfies Noisy;
 			{
@@ -384,43 +385,19 @@ export function main(): undefined {
 					}
 				}
 			}
-			const held: Noisy = { 0: "first field" } satisfies Noisy;
-			let s!: Noisy;
-			let live = true;
-			{
-				let unwound3 = false;
-				try {
-					s = { 0: "second field" } satisfies Noisy;
-					live = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live) {
-							dropGlue0(held);
-						}
-					});
-					throw thrown3;
-				} finally {
-					if (!unwound3) {
-						if (live) {
-							dropGlue0(held);
-						}
-					}
-				}
-			}
 			const pair: Pair = {
-				first: held,
-				second: s
+				first: { 0: "first field" } satisfies Noisy,
+				second: { 0: "second field" } satisfies Noisy
 			} satisfies Pair;
 			{
-				let unwound5 = false;
+				let unwound4 = false;
 				try {
 					const tagged: Tagged = {
 						label: "tag",
 						inner: { 0: "inside tagged" } satisfies Noisy
 					} satisfies Tagged;
 					{
-						let unwound4 = false;
+						let unwound3 = false;
 						try {
 							let v2!: Arguments;
 							const args3: [string, string, string] = [
@@ -565,38 +542,38 @@ export function main(): undefined {
 							}]);
 							print(v7);
 							return;
-						} catch (thrown4) {
-							unwound4 = true;
-							unwinding(thrown4, () => {
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
 								dropGlue1(tagged);
 							});
-							throw thrown4;
+							throw thrown3;
 						} finally {
-							if (!unwound4) {
+							if (!unwound3) {
 								dropGlue1(tagged);
 							}
 						}
 					}
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
 						dropGlue2(pair);
 					});
-					throw thrown5;
+					throw thrown4;
 				} finally {
-					if (!unwound5) {
+					if (!unwound4) {
 						dropGlue2(pair);
 					}
 				}
 			}
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				dropGlue0(outer);
 			});
-			throw thrown6;
+			throw thrown5;
 		} finally {
-			if (!unwound6) {
+			if (!unwound5) {
 				dropGlue0(outer);
 			}
 		}

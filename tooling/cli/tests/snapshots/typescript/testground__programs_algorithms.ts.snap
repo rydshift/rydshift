@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, U64, U128, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Closure, print, Island, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, Ordering, Discriminant, BTreeMap, RangeTo, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, U64, U128, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Closure, print, Island, Vec, Mem, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, RangeFrom, ref, fieldRef, RefRecord, Ordering, Discriminant, BTreeMap, RangeTo, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, OrderingType, SliceMut, BTreeMapType, RustStringType, ToLowercaseType, SortLayout, RepeatNIter, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/programs_algorithms.rs", 17, 13);
 const panicSite1 = Location.at("tooling/testground/src/programs_algorithms.rs", 39, 22);
@@ -150,15 +150,7 @@ export function runLength(text: string): [[string, number | bigint][], RustStrin
 		let last!: Ref<string>;
 		let count!: Ref<number | bigint>;
 		let patternValue: OptionType<Ref<[string, number | bigint]>> = Vec.lastMut(encoded);
-		if (true && patternValue !== null && true && (last = ref(() => {
-			return unwrapSome(patternValue).v[0];
-		}, (value2: string) => {
-			return unwrapSome(patternValue).v[0] = value2;
-		}), true) && (count = ref(() => {
-			return unwrapSome(patternValue).v[1];
-		}, (value3: number | bigint) => {
-			return unwrapSome(patternValue).v[1] = value3;
-		}), true) && {
+		if (true && patternValue !== null && true && (last = fieldRef(patternValue.v, 0), true) && (count = fieldRef(patternValue.v, 1), true) && {
 			...Char.PartialEq,
 			isEq: true
 		}.eq(last.v, character)) {
@@ -201,7 +193,7 @@ export function caesar(text: string, amount: number): RustStringType {
 	}));
 }
 export function normalized(text: string): string[] {
-	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercaseType, string>(Str.chars(text), pointed$[crate]_235877, "keeps"), (character: string): boolean => {
+	return Iter.collectVec(Iter.filter(Iter.flatMap<string, ToLowercaseType, string>(Str.chars(text), pointed$[crate]_257036, "keeps"), (character: string): boolean => {
 		return Char.isAlphanumeric(character);
 	}), void 0, {
 		size: 4,
@@ -1590,9 +1582,9 @@ export function panicCaseInvalidBase(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_235877: {
+const pointed$[crate]_257036: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): ToLowercaseType;
 }["call"] = (argument0_: string): ToLowercaseType => {
 	return Char.toLowercase(argument0_);
 };
-Island.registerValue("[crate]:235877", pointed$[crate]_235877);
+Island.registerValue("[crate]:257036", pointed$[crate]_257036);

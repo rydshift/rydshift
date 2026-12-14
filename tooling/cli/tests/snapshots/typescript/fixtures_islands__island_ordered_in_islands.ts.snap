@@ -1,0 +1,83 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { Fmt, Island, Location } from "@rydshift/mirror";
+import type { ResultType, Ref, FormatterType, FmtErrorType, LocationType } from "@rydshift/mirror";
+import "./island_errors.ts";
+import "./island_writers.ts";
+import { island } from "./fixtures_islands.island.ts";
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_ordered_in_islands.rs", 14, 10);
+export type Placed<T> = {
+	place: T;
+};
+export function clone<T>(self: Placed<T>, dictionary1: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}, drop0?: (value: T) => void): Placed<T> {
+	return { place: dictionary1.clone(self.place, panicSite0) } satisfies Placed<T>;
+}
+export function fmt<T>(self: Placed<T>, f: FormatterType, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Placed", ["place"], [self.place], [dictionary1]);
+}
+export type Counting<Value> = {
+	from: number;
+	made: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Value;
+	}["call"];
+};
+export function main(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:2536");
+}
+export function impl0<T>(dictionary1: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}, drop0?: (value: T) => void): {
+	readonly clone: (value: Placed<T>, at?: LocationType) => Placed<T>;
+} & {
+	"cloneFrom"?(target: Placed<T>, source: Placed<T>, at?: LocationType): undefined;
+} {
+	const record = { clone: (arg0: Placed<T>, _at?: LocationType): Placed<T> => {
+		return clone<T>(arg0, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl1<T>(dictionary1: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}, dictionary2: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}): {
+	readonly clone: (value: Placed<T>, at?: LocationType) => Placed<T>;
+} & {
+	"cloneFrom"?(target: Placed<T>, source: Placed<T>, at?: LocationType): undefined;
+} {
+	const record2 = { clone: (value: Placed<T>): Placed<T> => {
+		const copy: Placed<T> = value;
+		return { place: dictionary1.clone(copy.place) } satisfies Placed<T>;
+	} };
+	return record2;
+}
+export function impl2<T>(dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): {
+	"fmt"(value: Placed<T>, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record3 = { fmt: (arg0: Placed<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+		return fmt<T>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record3;
+}

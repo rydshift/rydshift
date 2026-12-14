@@ -24,16 +24,7 @@ export type MadeRecord<Self> = {
 		readonly from: (value: boolean, at?: LocationType) => Self;
 	};
 };
-export type MadeObjectRecord<Self> = {
-	"twice"(arg0: number): Self;
-	readonly From: {
-		readonly from: (value: number, at?: LocationType) => Self;
-	};
-	readonly From_1: {
-		readonly from: (value: boolean, at?: LocationType) => Self;
-	};
-};
-type Count = {
+export type Count = {
 	0: number;
 };
 export function fmt(self: Count, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -49,16 +40,20 @@ export function from2(value: boolean): Count {
 	const c: boolean = value;
 	let v3!: number;
 	if (c) {
-		v3 = 100;
+		let v!: number;
+		v = 100;
+		v3 = v;
 	} else {
-		v3 = 200;
+		let v2!: number;
+		v2 = 200;
+		v3 = v2;
 	}
 	return { 0: v3 } satisfies Count;
 }
 export function twice(value: number): Count {
 	return { 0: U32.mul(U32.cast(value, "u8"), 2, panicSite0) } satisfies Count;
 }
-function make<Value>(value: number, dictionary1: MadeRecord<Value>, drop0?: (value: Value) => void): [Value, Value, Value] {
+export function make<Value>(value: number, dictionary1: MadeRecord<Value>, drop0?: (value: Value) => void): [Value, Value, Value] {
 	const held2: Value = dictionary1.From.from(value, panicSite1);
 	let s2!: Value;
 	let s3!: Value;
@@ -136,20 +131,7 @@ export type GivenRecord<Self> = {
 		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
 	};
 };
-export type GivenObjectRecord<Self> = {
-	readonly Into: {
-		readonly into: (value: Self, at?: LocationType) => number;
-	};
-	readonly Into_1: {
-		readonly into: (value: Self, at?: LocationType) => boolean;
-	};
-	readonly Clone: {
-		readonly clone: (value: Self, at?: LocationType) => Self;
-	} & {
-		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
-	};
-};
-type Small = {
+export type Small = {
 	0: number;
 };
 export function clone2(self: Small): Small {
@@ -161,7 +143,7 @@ export function from3(value: Small): number {
 export function from4(value: Small): boolean {
 	return value[0] > 3;
 }
-function give<Value>(value: Value, dictionary1: GivenRecord<Value>, drop0?: (value: Value) => void): [number, boolean] {
+export function give<Value>(value: Value, dictionary1: GivenRecord<Value>, drop0?: (value: Value) => void): [number, boolean] {
 	let live = true;
 	{
 		let unwound = false;
@@ -190,6 +172,7 @@ function give<Value>(value: Value, dictionary1: GivenRecord<Value>, drop0?: (val
 		}
 	}
 }
+export interface TriedTypes {}
 export type TriedRecord<Self> = {
 	readonly TryFrom: {
 		readonly tryFrom: (value: number, at?: LocationType) => ResultType<Self, RustStringType>;
@@ -201,18 +184,7 @@ export type TriedRecord<Self> = {
 		readonly tryInto: (value: Self, at?: LocationType) => ResultType<number, boolean>;
 	};
 };
-export type TriedObjectRecord<Self> = {
-	readonly TryFrom: {
-		readonly tryFrom: (value: number, at?: LocationType) => ResultType<Self, RustStringType>;
-	};
-	readonly TryFrom_1: {
-		readonly tryFrom: (value: boolean, at?: LocationType) => ResultType<Self, number>;
-	};
-	readonly TryInto: {
-		readonly tryInto: (value: Self, at?: LocationType) => ResultType<number, boolean>;
-	};
-};
-type Checked = {
+export type Checked = {
 	0: number;
 };
 export function tryFrom(value: number): ResultType<Checked, RustStringType> {
@@ -252,7 +224,7 @@ export function tryFrom3(value: Checked): ResultType<number, boolean> {
 		return ok(-1);
 	}
 }
-function attempt<Value>(number_: number, flag: boolean, dictionary1: TriedRecord<Value>, drop0?: (value: Value) => void): undefined {
+export function attempt<Value>(number_: number, flag: boolean, dictionary1: TriedRecord<Value>, drop0?: (value: Value) => void): undefined {
 	let patternValue: ResultType<Value, RustStringType> = dictionary1.TryFrom.tryFrom(number_, panicSite6);
 	let matched: boolean = false;
 	let made!: Value;
@@ -319,7 +291,7 @@ function attempt<Value>(number_: number, flag: boolean, dictionary1: TriedRecord
 		print(v2);
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let patternValue2: ResultType<Value, number> = dictionary1.TryFrom_1.tryFrom(flag, panicSite8);
 	let matched2: boolean = false;
@@ -394,7 +366,7 @@ export function run(): undefined {
 	let first!: Count;
 	let flagged!: Count;
 	let doubled!: Count;
-	const patternValue = make<Count>(4, impl4(impl2, impl3));
+	const patternValue = make<Count>(4, impl4);
 	true && (first = patternValue[0], true) && (flagged = patternValue[1], true) && (doubled = patternValue[2], true);
 	let v!: Arguments;
 	const args: [number, Count, Count] = [
@@ -449,11 +421,7 @@ export function run(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [[number, boolean]] = [give<Small>({ 0: 4 } satisfies Small, impl8({ into: (value: Small, at?: LocationType) => {
-		return impl6.from(value, at);
-	} }, { into: (value: Small, at?: LocationType) => {
-		return impl7.from(value, at);
-	} }, impl5))] satisfies [[number, boolean]];
+	const args3: [[number, boolean]] = [give<Small>({ 0: 4 } satisfies Small, impl8)] satisfies [[number, boolean]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number, boolean]>([U8.Debug, Bool.Debug]).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -467,12 +435,8 @@ export function run(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	attempt<Checked>(3, true, impl12(impl9, impl10, { tryInto: (value: Checked) => {
-		return impl11.tryFrom(value, Location.stdAt(stdSite0));
-	} }));
-	attempt<Checked>(8, false, impl12(impl9, impl10, { tryInto: (value: Checked) => {
-		return impl11.tryFrom(value, Location.stdAt(stdSite0));
-	} }));
+	attempt<Checked>(3, true, impl12);
+	attempt<Checked>(8, false, impl12);
 	return;
 }
 export const impl0 = { fmt: (arg0: Count, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
@@ -487,28 +451,13 @@ export const impl2 = { from: (arg0: number, _at?: LocationType): Count => {
 export const impl3 = { from: (arg0: boolean, _at?: LocationType): Count => {
 	return from2(arg0);
 } };
-export function impl4(supertrait0: {
-	readonly from: (value: number, at?: LocationType) => Count;
-}, supertrait1: {
-	readonly from: (value: boolean, at?: LocationType) => Count;
-}): {
-	"twice"(arg0: number): Count;
-	readonly From: {
-		readonly from: (value: number, at?: LocationType) => Count;
-	};
-	readonly From_1: {
-		readonly from: (value: boolean, at?: LocationType) => Count;
-	};
-} {
-	const record = {
-		twice: (arg0: number): Count => {
-			return twice(arg0);
-		},
-		From: supertrait0,
-		From_1: supertrait1
-	};
-	return record;
-}
+export const impl4 = {
+	twice: (arg0: number): Count => {
+		return twice(arg0);
+	},
+	From: impl2,
+	From_1: impl3
+};
 export const impl5 = { clone: (arg0: Small, _at?: LocationType): Small => {
 	return clone2(arg0);
 } };
@@ -518,34 +467,23 @@ export const impl6 = { from: (arg0: Small, _at?: LocationType): number => {
 export const impl7 = { from: (arg0: Small, _at?: LocationType): boolean => {
 	return from4(arg0);
 } };
-export function impl8(supertrait0: {
-	readonly into: (value: Small, at?: LocationType) => number;
-}, supertrait1: {
-	readonly into: (value: Small, at?: LocationType) => boolean;
-}, supertrait2: {
-	readonly clone: (value: Small, at?: LocationType) => Small;
-} & {
-	"cloneFrom"?(target: Small, source: Small, at?: LocationType): undefined;
-}): {
-	readonly Into: {
+export const impl8 = {
+	Into: ({ into: (value: Small, at?: LocationType) => {
+		return impl6.from(value, at);
+	} } satisfies {
 		readonly into: (value: Small, at?: LocationType) => number;
-	};
-	readonly Into_1: {
+	}) as {
+		readonly into: (value: Small, at?: LocationType) => number;
+	},
+	Into_1: ({ into: (value: Small, at?: LocationType) => {
+		return impl7.from(value, at);
+	} } satisfies {
 		readonly into: (value: Small, at?: LocationType) => boolean;
-	};
-	readonly Clone: {
-		readonly clone: (value: Small, at?: LocationType) => Small;
-	} & {
-		"cloneFrom"?(target: Small, source: Small, at?: LocationType): undefined;
-	};
-} {
-	const record2 = {
-		Into: supertrait0,
-		Into_1: supertrait1,
-		Clone: supertrait2
-	};
-	return record2;
-}
+	}) as {
+		readonly into: (value: Small, at?: LocationType) => boolean;
+	},
+	Clone: impl5
+};
 export const impl9 = { tryFrom: (arg0: number, _at?: LocationType): ResultType<Checked, RustStringType> => {
 	return tryFrom(arg0);
 } };
@@ -555,27 +493,14 @@ export const impl10 = { tryFrom: (arg0: boolean, _at?: LocationType): ResultType
 export const impl11 = { tryFrom: (arg0: Checked, _at?: LocationType): ResultType<number, boolean> => {
 	return tryFrom3(arg0);
 } };
-export function impl12(supertrait0: {
-	readonly tryFrom: (value: number, at?: LocationType) => ResultType<Checked, RustStringType>;
-}, supertrait1: {
-	readonly tryFrom: (value: boolean, at?: LocationType) => ResultType<Checked, number>;
-}, supertrait2: {
-	readonly tryInto: (value: Checked, at?: LocationType) => ResultType<number, boolean>;
-}): {
-	readonly TryFrom: {
-		readonly tryFrom: (value: number, at?: LocationType) => ResultType<Checked, RustStringType>;
-	};
-	readonly TryFrom_1: {
-		readonly tryFrom: (value: boolean, at?: LocationType) => ResultType<Checked, number>;
-	};
-	readonly TryInto: {
+export const impl12 = {
+	TryFrom: impl9,
+	TryFrom_1: impl10,
+	TryInto: ({ tryInto: (value: Checked) => {
+		return impl11.tryFrom(value, Location.stdAt(stdSite0));
+	} } satisfies {
 		readonly tryInto: (value: Checked, at?: LocationType) => ResultType<number, boolean>;
-	};
-} {
-	const record3 = {
-		TryFrom: supertrait0,
-		TryFrom_1: supertrait1,
-		TryInto: supertrait2
-	};
-	return record3;
-}
+	}) as {
+		readonly tryInto: (value: Checked, at?: LocationType) => ResultType<number, boolean>;
+	}
+};

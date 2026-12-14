@@ -4,25 +4,26 @@ source: tooling/cli/tests/generated.rs
 import "./testground_dependent.std-locations.ts";
 import { I32, Isize, U8, U32, U64, Usize, IntegerCrossing, F64, Bool, Char, Str, Fmt, Dyn, Closure, format, print, Island, Vec, Cmp, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, Range, RangeFrom, ref, RefRecord, deref, TypeId, Discriminant, BTreeSet, Iter, Layouts, Location, Future } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, SliceMut, FmtErrorType, BTreeSetType, FutureType, ContextType, PollType, SortLayout, ArrayIter, TextIter, MapIter, LocationType } from "@rydshift/mirror";
-import { Either } from "./deps/either-1.19.0-[crate]/index.ts";
-import { encodedLen } from "./deps/base16ct-1.0.0-[crate]/index.ts";
 import { Either as Either2 } from "./deps/either-2.0.0-[crate]/index.ts";
+import { encodedLen } from "./deps/base16ct-1.0.0-[crate]/index.ts";
 import { GREETING, drop, shout, untrackedNameOf, largest, ranked, byKey, Peeking, impl2 as impl2_3, next, doubledFuture, checkedDivide, Counter, built, widened, total } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
+import { raised } from "./deps/fixtures_dependency_base-0.1.0-[crate]/raising.ts";
 import { Shape, impl1 as impl1_2 } from "./deps/fixtures_dependency_base-0.1.0-[crate]/shapes.ts";
 import { impl3 as impl3_2, impl4 as impl4_2, impl6 as impl6_2, eq as eq2, impl8 as impl8_2, impl9 as impl9_2, add, impl12, from, next as next2 } from "./deps/fixtures_dependency_base-0.1.0-[crate]/values.ts";
-import { encodedLen as encodedLen2 } from "./deps/base16ct-1.0.0-[crate]/index.ts";
 import { impl0 as impl0_2, describe as describe4, describeAll, loudPair, callbackPairIdentity, borrowedCallbackPairIdentity, functionPairIdentity, closurePairIdentity, coroutinePairIdentity, opaquePairIdentity, impl1 as impl1_3, impl2 as impl2_2, boxedNamed, baseGreeting, impl0_2 as impl0_2_2, processIdsAgree, indirectProcessIdsAgree } from "./deps/fixtures_dependency-0.1.0-[crate]/index.ts";
+import { Either } from "./deps/either-1.19.0-[crate]/index.ts";
+import { encodedLen as encodedLen2 } from "./deps/base16ct-1.0.0-[crate]/index.ts";
 import type { Loud } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
 import type { Point, Countdown } from "./deps/fixtures_dependency_base-0.1.0-[crate]/values.ts";
 import type { Named, Tagged, Reading } from "./deps/fixtures_dependency-0.1.0-[crate]/index.ts";
-const panicSite0 = Location.at("tooling/testground/dependent/src/reached.rs", 99, 18);
+const panicSite0 = Location.at("tooling/testground/dependent/src/reached.rs", 100, 18);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-const panicSite1 = Location.at("tooling/testground/dependent/src/reached.rs", 200, 35);
-const panicSite2 = Location.at("tooling/testground/dependent/src/reached.rs", 212, 22);
-const panicSite3 = Location.at("tooling/testground/dependent/src/reached.rs", 273, 50);
-const panicSite4 = Location.at("tooling/testground/dependent/src/reached.rs", 285, 40);
-const panicSite5 = Location.at("tooling/testground/dependent/src/reached.rs", 294, 25);
-const panicSite6 = Location.at("tooling/testground/dependent/src/reached.rs", 74, 5);
+const panicSite1 = Location.at("tooling/testground/dependent/src/reached.rs", 201, 35);
+const panicSite2 = Location.at("tooling/testground/dependent/src/reached.rs", 213, 22);
+const panicSite3 = Location.at("tooling/testground/dependent/src/reached.rs", 275, 50);
+const panicSite4 = Location.at("tooling/testground/dependent/src/reached.rs", 287, 40);
+const panicSite5 = Location.at("tooling/testground/dependent/src/reached.rs", 296, 25);
+const panicSite6 = Location.at("tooling/testground/dependent/src/reached.rs", 75, 5);
 function dropGlue0<T>(value: [T, string], drop0?: (value: T) => void): void {
 	{
 		const dropped = value[0];
@@ -1264,7 +1265,7 @@ export function crates(): undefined {
 				debugHex: null
 			}]);
 			print(v7);
-			const louds: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([4, 5] satisfies number[], void 0, "positional"), pointed$[crate]_896), dropGlue10, {
+			const louds: Loud[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([4, 5] satisfies number[], void 0, "positional"), pointed$[crate]_1011), dropGlue10, {
 				size: 1,
 				align: 1,
 				copy: false,
@@ -1295,7 +1296,7 @@ export function crates(): undefined {
 					print(v8);
 					live = false;
 					dropGlue11(louds);
-					const readings: Reading[] = Iter.collectVec(Iter.chain(Iter.map(Vec.intoIter<number>([3, -1] satisfies number[], void 0, "positional"), pointed$[crate]_930), [({ tag: "Missing" } satisfies Reading) as Reading] satisfies Reading[]), void 0, {
+					const readings: Reading[] = Iter.collectVec(Iter.chain(Iter.map(Vec.intoIter<number>([3, -1] satisfies number[], void 0, "positional"), pointed$[crate]_1045), [({ tag: "Missing" } satisfies Reading) as Reading] satisfies Reading[]), void 0, {
 						size: 4,
 						align: 2,
 						niche: {
@@ -1753,7 +1754,7 @@ export function forms(): undefined {
 		}),
 		Iter.sum(Iter.map(Iter.fromRecordHybrid({ 0: 4 } satisfies Countdown, { next: (iterator: Countdown) => {
 			return next2(iterator);
-		} }), pointed$[crate]_1274), U32),
+		} }), pointed$[crate]_1389), U32),
 		Iter.last(Iter.fromRecordHybrid({ 0: 2 } satisfies Countdown, { next: (iterator: Countdown) => {
 			return next2(iterator);
 		} }), void 0, panicSite2)
@@ -1804,6 +1805,53 @@ export function forms(): undefined {
 		}
 	]);
 	print(v6);
+	let v7!: Arguments;
+	const args13: [number, number] = [raised<number>(7, U8.Clone, U8.Clone, U8.Mul, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), raised<number>(1.5, F64.Clone, F64.Clone, F64.Mul, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "f64",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number, number];
+	const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt), Fmt.arg(args13[1], F64.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"raised ",
+		" ",
+		"\n"
+	], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
 	const s8: unknown = Vec.new() satisfies unknown;
 	const held2: DynType<{
 		"describe"(arg0: unknown, caller0?: LocationType): string;
@@ -2023,7 +2071,7 @@ export function forms(): undefined {
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}>;
-				let v7!: Arguments;
+				let v8!: Arguments;
 				const dyn: DynType<{
 					"describe"(arg0: unknown, caller0?: LocationType): string;
 					"shout"(arg0: unknown, caller0?: LocationType): string;
@@ -2051,13 +2099,13 @@ export function forms(): undefined {
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
 				}> = deref(item);
-				const args13: [string, string] = [s9, dyn2.vtable.shout(dyn2.data, void 0)] satisfies [string, string];
-				const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt), Fmt.arg(args13[1], Str.Display.fmt)] satisfies Argument[];
-				v7 = Fmt.compose([
+				const args15: [string, string] = [s9, dyn2.vtable.shout(dyn2.data, void 0)] satisfies [string, string];
+				const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt), Fmt.arg(args15[1], Str.Display.fmt)] satisfies Argument[];
+				v8 = Fmt.compose([
 					"",
 					" / ",
 					"\n"
-				], args14, [{
+				], args16, [{
 					arg: 0,
 					fill: " ",
 					align: null,
@@ -2078,10 +2126,10 @@ export function forms(): undefined {
 					precision: null,
 					debugHex: null
 				}]);
-				print(v7);
+				print(v8);
 			}
-			let v8!: Arguments;
-			const args15: [number | bigint, number | bigint] = [encodedLen([
+			let v9!: Arguments;
+			const args17: [number | bigint, number | bigint] = [encodedLen([
 				114,
 				117,
 				115,
@@ -2092,12 +2140,12 @@ export function forms(): undefined {
 				115,
 				116
 			])] satisfies [number | bigint, number | bigint];
-			const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt), Fmt.arg(args15[1], Usize.Display.fmt)] satisfies Argument[];
-			v8 = Fmt.compose([
+			const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt), Fmt.arg(args17[1], Usize.Display.fmt)] satisfies Argument[];
+			v9 = Fmt.compose([
 				"",
 				" ",
 				"\n"
-			], args16, [{
+			], args18, [{
 				arg: 0,
 				fill: " ",
 				align: null,
@@ -2118,7 +2166,7 @@ export function forms(): undefined {
 				precision: null,
 				debugHex: null
 			}]);
-			print(v8);
+			print(v9);
 			return;
 		} catch (thrown3) {
 			unwound3 = true;
@@ -2843,7 +2891,7 @@ export function layouts(): undefined {
 							"fig",
 							"pear",
 							"apple"
-						] satisfies string[], pointed$[crate]_1774), Str.Ord, Str.PartialOrd, {
+						] satisfies string[], pointed$[crate]_1920), Str.Ord, Str.PartialOrd, {
 							...Str.PartialEq,
 							isEq: true
 						}, Str.Clone, Str.Debug, {
@@ -3157,13 +3205,13 @@ export const impl8 = { cmp: (arg0: Shown, arg1: Shown): OrderingType => {
 export const impl9 = { untrackedName: (arg0: Tracked, caller0?: LocationType): number => {
 	return untrackedName(arg0, caller0 ?? panicSite6);
 } };
-const pointed$[crate]_896: {
+const pointed$[crate]_1011: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:896", pointed$[crate]_896);
-const pointed$[crate]_930: {
+Island.registerValue("[crate]:1011", pointed$[crate]_1011);
+const pointed$[crate]_1045: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Reading;
 }["call"] = (argument0: number) => {
 	return {
@@ -3171,16 +3219,16 @@ const pointed$[crate]_930: {
 		0: argument0
 	};
 };
-Island.registerValue("[crate]:930", pointed$[crate]_930);
-const pointed$[crate]_1274: {
+Island.registerValue("[crate]:1045", pointed$[crate]_1045);
+const pointed$[crate]_1389: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_: number): number => {
 	return U32.cast(argument0_, "u8");
 };
-Island.registerValue("[crate]:1274", pointed$[crate]_1274);
-const pointed$[crate]_1774: {
+Island.registerValue("[crate]:1389", pointed$[crate]_1389);
+const pointed$[crate]_1920: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_: string): string => {
 	return argument0_;
 };
-Island.registerValue("[crate]:1774", pointed$[crate]_1774);
+Island.registerValue("[crate]:1920", pointed$[crate]_1920);

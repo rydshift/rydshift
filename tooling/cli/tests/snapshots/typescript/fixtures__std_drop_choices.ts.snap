@@ -14,12 +14,12 @@ function dropGlue0(value: Noisy): void {
 function dropGlue1(value: Held): void {
 	drop_2(value);
 }
-type Noisy = {
+export type Noisy = {
 	name: string;
 	rank: number;
 	panic: boolean;
 };
-const Noisy = {
+export const Noisy = {
 	quiet: function(name: string, rank: number): Noisy {
 		return {
 			name,
@@ -81,7 +81,7 @@ export function drop(self: Noisy): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite0);
+		return panicArguments(v2, panicSite0);
 	}
 }
 export function eq(self: Noisy, other: Noisy): boolean {
@@ -149,11 +149,11 @@ export function cmp(self: Noisy, other: Noisy): OrderingType {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite1);
+		return panicArguments(v2, panicSite1);
 	}
 	return U8.Ord.cmp(self.rank, other.rank);
 }
-type Held = {
+export type Held = {
 	0: string;
 };
 export function drop_2(self: Held): undefined {
@@ -174,7 +174,7 @@ export function drop_2(self: Held): undefined {
 	print(v);
 	return;
 }
-function plain(): undefined {
+export function plain(): undefined {
 	const held: Noisy = Noisy.quiet("max low", 1);
 	let s!: Noisy;
 	let live = true;
@@ -750,11 +750,11 @@ function plain(): undefined {
 		}
 	}
 }
-function byClosures(): undefined {
+export function byClosures(): undefined {
 	const held: Held = { 0: "max_by" } satisfies Held;
 	let live = true;
 	{
-		let unwound23 = false;
+		let unwound22 = false;
 		try {
 			const held4: Noisy = Noisy.quiet("max_by low", 1);
 			let s2!: Noisy;
@@ -841,7 +841,7 @@ function byClosures(): undefined {
 			}
 			const larger: Noisy = v;
 			{
-				let unwound22 = false;
+				let unwound21 = false;
 				try {
 					let v2!: Arguments;
 					const args: [string] = [larger.name] satisfies [string];
@@ -861,7 +861,7 @@ function byClosures(): undefined {
 					const held5: Held = { 0: "min_by" } satisfies Held;
 					let live4 = true;
 					{
-						let unwound21 = false;
+						let unwound20 = false;
 						try {
 							const held8: Noisy = Noisy.quiet("min_by low", 1);
 							let s5!: Noisy;
@@ -948,7 +948,7 @@ function byClosures(): undefined {
 							}
 							const smaller: Noisy = v3;
 							{
-								let unwound20 = false;
+								let unwound19 = false;
 								try {
 									let v4!: Arguments;
 									const args3: [string] = [smaller.name] satisfies [string];
@@ -968,7 +968,7 @@ function byClosures(): undefined {
 									const held9: Held = { 0: "max_by_key" } satisfies Held;
 									let live7 = true;
 									{
-										let unwound19 = false;
+										let unwound18 = false;
 										try {
 											const held12: Noisy = Noisy.quiet("max_by_key low", 1);
 											let s8!: Noisy;
@@ -1055,7 +1055,7 @@ function byClosures(): undefined {
 											}
 											const larger2: Noisy = v5;
 											{
-												let unwound18 = false;
+												let unwound17 = false;
 												try {
 													let v6!: Arguments;
 													const args5: [string] = [larger2.name] satisfies [string];
@@ -1075,7 +1075,7 @@ function byClosures(): undefined {
 													const held13: Held = { 0: "min_by_key" } satisfies Held;
 													let live10 = true;
 													{
-														let unwound17 = false;
+														let unwound16 = false;
 														try {
 															const held16: Noisy = Noisy.quiet("min_by_key low", 1);
 															let s11!: Noisy;
@@ -1162,7 +1162,7 @@ function byClosures(): undefined {
 															}
 															const smaller2: Noisy = v7;
 															{
-																let unwound16 = false;
+																let unwound15 = false;
 																try {
 																	let v8!: Arguments;
 																	const args7: [string] = [smaller2.name] satisfies [string];
@@ -1179,72 +1179,50 @@ function byClosures(): undefined {
 																		debugHex: null
 																	}]);
 																	print(v8);
-																	const held18: Noisy = Noisy.quiet("keyed by value low", 1);
-																	let s14!: Noisy;
-																	let s15!: {
+																	const held17: Noisy = Noisy.quiet("keyed by value low", 1);
+																	let s13!: Noisy;
+																	let s14!: {
 																		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 																	}["call"];
-																	let live14 = true;
+																	let live13 = true;
 																	{
-																		let unwound14 = false;
+																		let unwound13 = false;
 																		try {
-																			const held17: Noisy = Noisy.quiet("keyed by value high", 2);
-																			let s13!: {
-																				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): Noisy;
-																			}["call"];
-																			let live13 = true;
-																			{
-																				let unwound13 = false;
-																				try {
-																					s13 = (value3: Noisy): Noisy => {
-																						const c: boolean = value3.rank === 1;
-																						let v11!: string;
-																						if (c) {
-																							v11 = "key one";
-																						} else {
-																							v11 = "key two";
-																						}
-																						return Noisy.quiet(v11, value3.rank);
-																					};
-																					live13 = false;
-																				} catch (thrown13) {
-																					unwound13 = true;
-																					unwinding(thrown13, () => {
-																						if (live13) {
-																							dropGlue0(held17);
-																						}
-																					});
-																					throw thrown13;
-																				} finally {
-																					if (!unwound13) {
-																						if (live13) {
-																							dropGlue0(held17);
-																						}
-																					}
+																			s13 = Noisy.quiet("keyed by value high", 2);
+																			s14 = (value3: Noisy): Noisy => {
+																				const c: boolean = value3.rank === 1;
+																				let v11!: string;
+																				if (c) {
+																					let v9!: string;
+																					v9 = "key one";
+																					v11 = v9;
+																				} else {
+																					let v10!: string;
+																					v10 = "key two";
+																					v11 = v10;
 																				}
-																			}
-																			s14 = held17;
-																			s15 = s13;
-																			live14 = false;
-																		} catch (thrown14) {
-																			unwound14 = true;
-																			unwinding(thrown14, () => {
-																				if (live14) {
-																					dropGlue0(held18);
+																				return Noisy.quiet(v11, value3.rank);
+																			};
+																			live13 = false;
+																		} catch (thrown13) {
+																			unwound13 = true;
+																			unwinding(thrown13, () => {
+																				if (live13) {
+																					dropGlue0(held17);
 																				}
 																			});
-																			throw thrown14;
+																			throw thrown13;
 																		} finally {
-																			if (!unwound14) {
-																				if (live14) {
-																					dropGlue0(held18);
+																			if (!unwound13) {
+																				if (live13) {
+																					dropGlue0(held17);
 																				}
 																			}
 																		}
 																	}
-																	const larger3: Noisy = Cmp.maxByKey(held18, s14, s15, impl5, dropGlue0, dropGlue0);
+																	const larger3: Noisy = Cmp.maxByKey(held17, s13, s14, impl5, dropGlue0, dropGlue0);
 																	{
-																		let unwound15 = false;
+																		let unwound14 = false;
 																		try {
 																			let v12!: Arguments;
 																			const args9: [string] = [larger3.name] satisfies [string];
@@ -1262,124 +1240,124 @@ function byClosures(): undefined {
 																			}]);
 																			print(v12);
 																			return;
-																		} catch (thrown15) {
-																			unwound15 = true;
-																			unwinding(thrown15, () => {
+																		} catch (thrown14) {
+																			unwound14 = true;
+																			unwinding(thrown14, () => {
 																				dropGlue0(larger3);
 																			});
-																			throw thrown15;
+																			throw thrown14;
 																		} finally {
-																			if (!unwound15) {
+																			if (!unwound14) {
 																				dropGlue0(larger3);
 																			}
 																		}
 																	}
-																} catch (thrown16) {
-																	unwound16 = true;
-																	unwinding(thrown16, () => {
+																} catch (thrown15) {
+																	unwound15 = true;
+																	unwinding(thrown15, () => {
 																		dropGlue0(smaller2);
 																	});
-																	throw thrown16;
+																	throw thrown15;
 																} finally {
-																	if (!unwound16) {
+																	if (!unwound15) {
 																		dropGlue0(smaller2);
 																	}
 																}
 															}
-														} catch (thrown17) {
-															unwound17 = true;
-															unwinding(thrown17, () => {
+														} catch (thrown16) {
+															unwound16 = true;
+															unwinding(thrown16, () => {
 																if (live10) {
 																	dropGlue1(held13);
 																}
 															});
-															throw thrown17;
+															throw thrown16;
 														} finally {
-															if (!unwound17) {
+															if (!unwound16) {
 																if (live10) {
 																	dropGlue1(held13);
 																}
 															}
 														}
 													}
-												} catch (thrown18) {
-													unwound18 = true;
-													unwinding(thrown18, () => {
+												} catch (thrown17) {
+													unwound17 = true;
+													unwinding(thrown17, () => {
 														dropGlue0(larger2);
 													});
-													throw thrown18;
+													throw thrown17;
 												} finally {
-													if (!unwound18) {
+													if (!unwound17) {
 														dropGlue0(larger2);
 													}
 												}
 											}
-										} catch (thrown19) {
-											unwound19 = true;
-											unwinding(thrown19, () => {
+										} catch (thrown18) {
+											unwound18 = true;
+											unwinding(thrown18, () => {
 												if (live7) {
 													dropGlue1(held9);
 												}
 											});
-											throw thrown19;
+											throw thrown18;
 										} finally {
-											if (!unwound19) {
+											if (!unwound18) {
 												if (live7) {
 													dropGlue1(held9);
 												}
 											}
 										}
 									}
-								} catch (thrown20) {
-									unwound20 = true;
-									unwinding(thrown20, () => {
+								} catch (thrown19) {
+									unwound19 = true;
+									unwinding(thrown19, () => {
 										dropGlue0(smaller);
 									});
-									throw thrown20;
+									throw thrown19;
 								} finally {
-									if (!unwound20) {
+									if (!unwound19) {
 										dropGlue0(smaller);
 									}
 								}
 							}
-						} catch (thrown21) {
-							unwound21 = true;
-							unwinding(thrown21, () => {
+						} catch (thrown20) {
+							unwound20 = true;
+							unwinding(thrown20, () => {
 								if (live4) {
 									dropGlue1(held5);
 								}
 							});
-							throw thrown21;
+							throw thrown20;
 						} finally {
-							if (!unwound21) {
+							if (!unwound20) {
 								if (live4) {
 									dropGlue1(held5);
 								}
 							}
 						}
 					}
-				} catch (thrown22) {
-					unwound22 = true;
-					unwinding(thrown22, () => {
+				} catch (thrown21) {
+					unwound21 = true;
+					unwinding(thrown21, () => {
 						dropGlue0(larger);
 					});
-					throw thrown22;
+					throw thrown21;
 				} finally {
-					if (!unwound22) {
+					if (!unwound21) {
 						dropGlue0(larger);
 					}
 				}
 			}
-		} catch (thrown23) {
-			unwound23 = true;
-			unwinding(thrown23, () => {
+		} catch (thrown22) {
+			unwound22 = true;
+			unwinding(thrown22, () => {
 				if (live) {
 					dropGlue1(held);
 				}
 			});
-			throw thrown23;
+			throw thrown22;
 		} finally {
-			if (!unwound23) {
+			if (!unwound22) {
 				if (live) {
 					dropGlue1(held);
 				}
@@ -1798,7 +1776,7 @@ export function panicCaseMaxByClosurePanics(): undefined {
 							const held2: Held = held;
 							let owned = true;
 							s = Closure.owning((_: Noisy, _2: Noisy): OrderingType => {
-								panicArguments(Fmt.compose(["max_by compare panics"], [], []), panicSite2);
+								return panicArguments(Fmt.compose(["max_by compare panics"], [], []), panicSite2);
 							}, (): void => {
 								if (owned) {
 									dropGlue1(held2);
@@ -1922,7 +1900,7 @@ export function panicCaseMinByKeyKeyPanics(): undefined {
 							let owned = true;
 							s = Closure.owning((value: Noisy): number => {
 								if (value.rank === 2) {
-									panicArguments(Fmt.compose(["min_by_key key panics"], [], []), panicSite3);
+									return panicArguments(Fmt.compose(["min_by_key key panics"], [], []), panicSite3);
 								}
 								return value.rank;
 							}, (): void => {

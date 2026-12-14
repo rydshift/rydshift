@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { I32, U8, U16, Usize, IntegerCrossing, Char, Str, RustString, Fmt, print, Vec, some, unwrapSome, unwinding, Option, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U16, Usize, IntegerCrossing, Char, Str, RustString, Fmt, print, Vec, some, unwrapSome, unwinding, Option, ref, deref, lent, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, TypeLambda, Applied, FmtErrorType, RustStringType, SortLayout, ArrayIter, MapIter, RevIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/associated_records/opened.rs", 135, 35);
 const panicSite1 = Location.at("tooling/testground/src/associated_records/opened.rs", 136, 53);
@@ -375,7 +375,11 @@ export function walked<
 	{
 		let unwound3 = false;
 		try {
-			const s: OptionType<Applied<Associated0, [number]>> = Iter.next(Iter.fromRecordHybrid(lines3, {
+			const s: OptionType<Applied<Associated0, [number]>> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return lines3;
+			}, (value: Applied<Associated1, [number]>) => {
+				lines3 = value;
+			})), {
 				...dictionary1.of_1(U8.Clone, U8.Clone, U8.Debug),
 				...dictionary1.of_0(U8.Clone, U8.Clone, U8.Debug),
 				...dictionary1.of_2(U8.Clone, U8.Clone, U8.Debug)
@@ -384,7 +388,11 @@ export function walked<
 			const first: OptionType<RustStringType> = Option.map(s, (item: Applied<Associated0, [number]>): RustStringType => {
 				return dictionary1.shown(source2, item, U8.Clone, U8.Clone, U8.Debug);
 			});
-			const s2: OptionType<Applied<Associated0, [number]>> = Iter.nextBack(Iter.fromRecordHybrid(lines3, {
+			const s2: OptionType<Applied<Associated0, [number]>> = Iter.nextBack(Iter.fromRecordHybrid(lent(ref(() => {
+				return lines3;
+			}, (value2: Applied<Associated1, [number]>) => {
+				lines3 = value2;
+			})), {
 				...dictionary1.of_1(U8.Clone, U8.Clone, U8.Debug),
 				...dictionary1.of_0(U8.Clone, U8.Clone, U8.Debug),
 				...dictionary1.of_2(U8.Clone, U8.Clone, U8.Debug)
@@ -398,7 +406,11 @@ export function walked<
 				...dictionary1.of_0(U8.Clone, U8.Clone, U8.Debug),
 				...dictionary1.of_2(U8.Clone, U8.Clone, U8.Debug)
 			})));
-			const s3: OptionType<Applied<Associated0, [number]>> = Iter.nth(Iter.fromRecordHybrid(lines3, {
+			const s3: OptionType<Applied<Associated0, [number]>> = Iter.nth(Iter.fromRecordHybrid(lent(ref(() => {
+				return lines3;
+			}, (value3: Applied<Associated1, [number]>) => {
+				lines3 = value3;
+			})), {
 				...dictionary1.of_1(U8.Clone, U8.Clone, U8.Debug),
 				...dictionary1.of_0(U8.Clone, U8.Clone, U8.Debug),
 				...dictionary1.of_2(U8.Clone, U8.Clone, U8.Debug)
@@ -644,7 +656,12 @@ export function walked<
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}), U8.Clone, U8.Clone, U8.Debug);
 					tmp = t;
-					const s10: Applied<Associated1, [number]> = t;
+					let borrow: Applied<Associated1, [number]> = t;
+					const s10: Applied<Associated1, [number]> = lent(ref(() => {
+						return borrow;
+					}, (value4: Applied<Associated1, [number]>) => {
+						borrow = value4;
+					}));
 					const source9: S = source;
 					v = Option.map(Iter.rposition(Iter.fromRecordHybrid(s10, {
 						...dictionary1.of_1(U8.Clone, U8.Clone, U8.Debug),

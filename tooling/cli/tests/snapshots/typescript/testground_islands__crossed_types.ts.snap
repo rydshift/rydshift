@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { I32, I128, Isize, U8, U16, U32, U64, F32, F64, Bool, Char, Str, Fmt, Formatter, print, Island, Vec, some, panicLiteral, Option, Tuple, RefRecord, Discriminant, Location } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, FormatterType, SliceMut, FmtErrorType, LocationType } from "@rydshift/mirror";
+import { I32, I128, Isize, U8, U16, U32, U64, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, print, Island, Vec, some, panicLiteral, Option, Tuple, RefRecord, Discriminant, Location } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 import { Circle, impl0 as impl0_2, grown as grown2, radius } from "./crossed_types/shapes.ts";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
@@ -32,7 +32,7 @@ const islandCodec1 = Island.lazy<Shape>(() => {
 				Island.f32.encode(writer, value.height);
 			} else {
 				Island.writeVariant(writer, 3);
-				Island.string.encode(writer, value[0]);
+				Island.rustString.encode(writer, value[0]);
 				islandCodec0.encode(writer, value[1]);
 			}
 		},
@@ -57,7 +57,7 @@ const islandCodec1 = Island.lazy<Shape>(() => {
 				(reader5) => {
 					return {
 						tag: "Label",
-						0: Island.string.decode(reader5),
+						0: Island.rustString.decode(reader5),
 						1: islandCodec0.decode(reader5)
 					};
 				}
@@ -117,16 +117,16 @@ const islandCodec5 = Island.lazy<Point>(() => {
 const islandCodec6 = Island.lazy<Label>(() => {
 	return Island.of<Label>({
 		encode: (writer, value) => {
-			Island.string.encode(writer, value.text);
+			Island.rustString.encode(writer, value.text);
 			islandCodec5.encode(writer, value.at);
-			Island.ownedVec(Island.string).encode(writer, value.tags);
+			Island.ownedVec(Island.rustString).encode(writer, value.tags);
 			Island.option(Island.f64).encode(writer, value.weight);
 		},
 		decode: (reader) => {
 			return {
-				text: Island.string.decode(reader),
+				text: Island.rustString.decode(reader),
 				at: islandCodec5.decode(reader),
-				tags: Island.ownedVec(Island.string).decode(reader),
+				tags: Island.ownedVec(Island.rustString).decode(reader),
 				weight: Island.option(Island.f64).decode(reader)
 			};
 		}
@@ -192,12 +192,12 @@ const islandCodec10 = Island.lazy<Chain>(() => {
 	return Island.recursive<Chain>((own) => {
 		return Island.of<Chain>({
 			encode: (writer, value2) => {
-				Island.string.encode(writer, value2.label);
+				Island.rustString.encode(writer, value2.label);
 				Island.option(own).encode(writer, value2.next);
 			},
 			decode: (reader) => {
 				return {
-					label: Island.string.decode(reader),
+					label: Island.rustString.decode(reader),
 					next: Island.option(own).decode(reader)
 				};
 			}
@@ -278,7 +278,7 @@ export type Shape = {
 	height: number;
 } | {
 	readonly tag: "Label";
-	0: string;
+	0: RustStringType;
 	1: Direction;
 };
 export function clone2(self: Shape): Shape {
@@ -305,13 +305,13 @@ export function clone2(self: Shape): Shape {
 			height: F32.Clone.clone(__self1)
 		} satisfies Shape) as Shape;
 	}
-	let __self0_3!: string;
+	let __self0_3!: RustStringType;
 	let __self1_2!: Direction;
 	if (!matched && true && self.tag === "Label" && (__self0_3 = self[0], true) && (__self1_2 = self[1], true)) {
 		matched = true;
 		return ({
 			tag: "Label",
-			0: Str.Clone.clone(__self0_3),
+			0: RustString.Clone.clone(__self0_3),
 			1: impl1.clone(__self1_2)
 		} satisfies Shape) as Shape;
 	}
@@ -334,11 +334,11 @@ export function fmt2(self: Shape, f: FormatterType): ResultType<undefined, FmtEr
 		matched = true;
 		return Fmt.debugStructFieldsFinish(f, "Rectangle", ["width", "height"], [__self0_2, __self1], [F32.Debug, F32.Debug]);
 	}
-	let __self0_3!: string;
+	let __self0_3!: RustStringType;
 	let __self1_2!: Direction;
 	if (!matched && true && self.tag === "Label" && (__self0_3 = self[0], true) && (__self1_2 = self[1], true)) {
 		matched = true;
-		return Fmt.debugTupleFieldsFinish(f, "Label", [__self0_3, __self1_2], [Str.Debug, impl3]);
+		return Fmt.debugTupleFieldsFinish(f, "Label", [__self0_3, __self1_2], [RustString.Debug, impl3]);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
@@ -354,9 +354,9 @@ export function eq2(self: Shape, other: Shape): boolean {
 	let __self1!: number;
 	let __arg10_2!: number;
 	let __arg11!: number;
-	let __self0_3!: string;
+	let __self0_3!: RustStringType;
 	let __self1_2!: Direction;
-	let __arg10_3!: string;
+	let __arg10_3!: RustStringType;
 	let __arg11_2!: Direction;
 	if (b) {
 		let patternValue: [Shape, Shape] = [self, other] satisfies [Shape, Shape];
@@ -391,7 +391,7 @@ export function eq2(self: Shape, other: Shape): boolean {
 			matched = true;
 			v = {
 				...RefRecord.sharedPartialEq({
-					...Str.PartialEq,
+					...RustString.PartialEq,
 					isEq: true
 				}),
 				isEq: true
@@ -468,7 +468,7 @@ export function fmt5(self: Sign, f: FormatterType): ResultType<undefined, FmtErr
 export function turned(direction: Direction): Direction {
 	const call = Island.begin();
 	islandCodec0.encode(call, direction);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2243", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2440", call);
 	const value = islandCodec0.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -476,7 +476,7 @@ export function turned(direction: Direction): Direction {
 export function opposite(direction: Direction): Direction {
 	const call = Island.begin();
 	islandCodec0.encode(call, direction);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2244", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2441", call);
 	const value = islandCodec0.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -484,7 +484,7 @@ export function opposite(direction: Direction): Direction {
 export function heading(degrees: number): OptionType<Direction> {
 	const call = Island.begin();
 	Island.u16.encode(call, degrees);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2245", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2442", call);
 	const value = Island.option(islandCodec0).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -492,7 +492,7 @@ export function heading(degrees: number): OptionType<Direction> {
 export function area(shape: Shape): number {
 	const call = Island.begin();
 	islandCodec1.encode(call, shape);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2246", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2443", call);
 	const value2 = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -501,14 +501,14 @@ export function scaled(shape: Shape, factor: number): Shape {
 	const call = Island.begin();
 	islandCodec1.encode(call, shape);
 	Island.f32.encode(call, factor);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2247", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2444", call);
 	const value = islandCodec1.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function everyShape(): Shape[] {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2248", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2445", call);
 	const value = Island.ownedVec(islandCodec1).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -516,7 +516,7 @@ export function everyShape(): Shape[] {
 export function bumped(only: Only): Only {
 	const call = Island.begin();
 	islandCodec2.encode(call, only);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2249", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2446", call);
 	const value2 = islandCodec2.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -524,7 +524,7 @@ export function bumped(only: Only): Only {
 export function raised(level: Level): [Level, number] {
 	const call = Island.begin();
 	islandCodec3.encode(call, level);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2250", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2447", call);
 	const value = Island.of<[Level, number]>({
 		encode: (writer, value2) => {
 			islandCodec3.encode(writer, value2[0]);
@@ -541,16 +541,16 @@ export function posted(facing: Direction, text: string): Sign {
 	const call = Island.begin();
 	islandCodec0.encode(call, facing);
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2251", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2448", call);
 	const value = islandCodec4.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export function read(sign: Sign): string {
+export function read(sign: Sign): RustStringType {
 	const call = Island.begin();
 	islandCodec4.encode(call, sign);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2252", call);
-	const value = Island.string.decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2449", call);
+	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
 }
@@ -571,16 +571,16 @@ export function eq3(self: Point, other: Point): boolean {
 	return self.x === other.x && self.y === other.y;
 }
 export type Label = {
-	text: string;
+	text: RustStringType;
 	at: Point;
-	tags: string[];
+	tags: RustStringType[];
 	weight: OptionType<number>;
 };
 export function clone4(self: Label): Label {
 	return {
-		text: Str.Clone.clone(self.text),
+		text: RustString.Clone.clone(self.text),
 		at: impl13.clone(self.at),
-		tags: Vec.Clone(Str.Clone, void 0, Location.stdAt(stdSite0)).clone(self.tags),
+		tags: Vec.Clone(RustString.Clone, void 0, Location.stdAt(stdSite0)).clone(self.tags),
 		weight: Option.Clone(F64.Clone).clone(self.weight)
 	} satisfies Label;
 }
@@ -596,9 +596,9 @@ export function fmt7(self: Label, f: FormatterType): ResultType<undefined, FmtEr
 		self.tags,
 		self.weight
 	], [
-		Str.Debug,
+		RustString.Debug,
 		impl14,
-		Vec.Debug(Str.Debug),
+		Vec.Debug(RustString.Debug),
 		Option.Debug(F64.Debug)
 	]);
 }
@@ -649,7 +649,7 @@ export function moved(point: Point, byX: number, byY: number): Point {
 	islandCodec5.encode(call, point);
 	Island.i32.encode(call, byX);
 	Island.i32.encode(call, byY);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2279", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2476", call);
 	const value2 = islandCodec5.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -658,7 +658,7 @@ export function distance(from: Point, to: Point): number {
 	const call = Island.begin();
 	islandCodec5.encode(call, from);
 	islandCodec5.encode(call, to);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2280", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2477", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -667,7 +667,7 @@ export function tagged(label: Label, tag: string): Label {
 	const call = Island.begin();
 	islandCodec6.encode(call, label);
 	Island.text.encode(call, tag);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2281", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2478", call);
 	const value2 = islandCodec6.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -676,7 +676,7 @@ export function flipped(pair: Pair, marker: Marker): [Pair, Marker] {
 	const call = Island.begin();
 	islandCodec7.encode(call, pair);
 	islandCodec8.encode(call, marker);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2282", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2479", call);
 	const value3 = Island.of<[Pair, Marker]>({
 		encode: (writer3, value4) => {
 			islandCodec7.encode(writer3, value4[0]);
@@ -692,7 +692,7 @@ export function flipped(pair: Pair, marker: Marker): [Pair, Marker] {
 export function wide(low: bigint): Wide {
 	const call = Island.begin();
 	Island.u64.encode(call, low);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2283", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2480", call);
 	const value = islandCodec9.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -700,7 +700,7 @@ export function wide(low: bigint): Wide {
 export function corners(points: Point[] | SliceMut<Point>): OptionType<[Point, Point]> {
 	const call = Island.begin();
 	Island.vec(islandCodec5).encode(call, points);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2284", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2481", call);
 	const value = Island.option(Island.of<[Point, Point]>({
 		encode: (writer, value2) => {
 			islandCodec5.encode(writer, value2[0]);
@@ -716,7 +716,7 @@ export function corners(points: Point[] | SliceMut<Point>): OptionType<[Point, P
 export function path(steps: number): Point[] {
 	const call = Island.begin();
 	Island.u8.encode(call, steps);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2285", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2482", call);
 	const value = Island.ownedVec(islandCodec5).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -878,13 +878,13 @@ export function enums(): undefined {
 			}]);
 			print(v4);
 		}
-		let text!: string;
+		let text!: RustStringType;
 		let direction2!: Direction;
 		if (!matched && true && twice.tag === "Label" && (text = twice[0], true) && (direction2 = twice[1], true)) {
 			matched = true;
 			let v5!: Arguments;
-			const args9: [string, Direction] = [text, direction2] satisfies [string, Direction];
-			const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt), Fmt.arg(args9[1], impl3.fmt)] satisfies Argument[];
+			const args9: [RustStringType, Direction] = [text, direction2] satisfies [RustStringType, Direction];
+			const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt), Fmt.arg(args9[1], impl3.fmt)] satisfies Argument[];
 			v5 = Fmt.compose([
 				"",
 				" facing ",
@@ -980,16 +980,16 @@ export function enums(): undefined {
 	]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [[Level, number], string, Direction, Shape, Level[]] = [
+	const args13: [[Level, number], RustStringType, Direction, Shape, Level[]] = [
 		raised(level),
 		read(sign),
 		sign.facing,
 		sign.shape,
 		sign.levels
-	] satisfies [[Level, number], string, Direction, Shape, Level[]];
+	] satisfies [[Level, number], RustStringType, Direction, Shape, Level[]];
 	const args14: Argument[] = [
 		Fmt.arg(args13[0], Tuple.Debug<[Level, number]>([impl11, U8.Debug]).fmt),
-		Fmt.arg(args13[1], Str.Display.fmt),
+		Fmt.arg(args13[1], RustString.Display.fmt),
 		Fmt.arg(args13[2], impl3.fmt),
 		Fmt.arg(args13[3], impl7.fmt),
 		Fmt.arg(args13[4], Vec.Debug(impl11).fmt)
@@ -1103,9 +1103,9 @@ export function structs(): undefined {
 	} satisfies Point, 0, 0);
 	const there: Point = moved(impl13.clone(start), 3, -4);
 	const label: Label = {
-		text: "café",
+		text: RustString.from("café"),
 		at: impl13.clone(there),
-		tags: Vec.made(["one"] satisfies string[], {
+		tags: Vec.made([RustString.from("one")] satisfies RustStringType[], {
 			size: 24,
 			align: 8,
 			niche: {
@@ -1125,7 +1125,7 @@ export function structs(): undefined {
 	} satisfies Label;
 	const again: Label = tagged(impl17.clone(label), "two");
 	let v!: Arguments;
-	const args: [number, string, number, Point, Point, Label, Label] = [
+	const args: [number, RustStringType, number, Point, Point, Label, Label] = [
 		distance(start, there),
 		label.text,
 		label.at.x,
@@ -1133,14 +1133,14 @@ export function structs(): undefined {
 		there,
 		again,
 		label
-	] satisfies [number, string, number, Point, Point, Label, Label];
+	] satisfies [number, RustStringType, number, Point, Point, Label, Label];
 	const args2: Argument[] = [
 		Fmt.arg(args[3], impl14.fmt),
 		Fmt.arg(args[4], impl14.fmt),
 		Fmt.arg(args[0], U32.Display.fmt),
 		Fmt.arg(args[5], impl18.fmt),
 		Fmt.arg(args[6], impl18.fmt),
-		Fmt.arg(args[1], Str.Display.fmt),
+		Fmt.arg(args[1], RustString.Display.fmt),
 		Fmt.arg(args[2], I32.Display.fmt)
 	] satisfies Argument[];
 	v = Fmt.compose([
@@ -1233,7 +1233,7 @@ export function structs(): undefined {
 	]);
 	print(v);
 	const bare: Label = tagged({
-		text: "",
+		text: RustString.new(),
 		at: impl13.clone(start),
 		tags: Vec.made(Vec.new(), {
 			size: 24,
@@ -1250,7 +1250,7 @@ export function structs(): undefined {
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}) satisfies string[],
+		}) satisfies RustStringType[],
 		weight: null
 	} satisfies Label, "");
 	let pair!: Pair;
@@ -1259,8 +1259,9 @@ export function structs(): undefined {
 		0: 255,
 		1: true
 	} satisfies Pair, {} satisfies Marker);
-	true && (pair = function(): Pair {
-		const copy2: Pair = patternValue[0];
+	let held!: Pair;
+	true && (held = patternValue[0], pair = function(): Pair {
+		const copy2: Pair = held;
 		return {
 			0: copy2[0],
 			1: copy2[1]
@@ -1528,15 +1529,15 @@ export function structs(): undefined {
 	return;
 }
 export type Chain = {
-	label: string;
+	label: RustStringType;
 	next: OptionType<Chain>;
 };
 export function fmt11(self: Chain, f: FormatterType): ResultType<undefined, FmtErrorType> {
-	return Fmt.debugStructFieldsFinish(f, "Chain", ["label", "next"], [self.label, self.next], [Str.Debug, Option.Debug(impl25)]);
+	return Fmt.debugStructFieldsFinish(f, "Chain", ["label", "next"], [self.label, self.next], [RustString.Debug, Option.Debug(impl25)]);
 }
 export function clone6(self: Chain): Chain {
 	return {
-		label: Str.Clone.clone(self.label),
+		label: RustString.Clone.clone(self.label),
 		next: Option.Clone({ clone: (value: Chain) => {
 			return impl26.clone(value, Location.stdAt(stdSite1));
 		} }).clone(self.next)
@@ -1563,10 +1564,10 @@ export function fmt12(self: Tree, f: FormatterType): ResultType<undefined, FmtEr
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function chained(labels: string[] | SliceMut<string>): OptionType<Chain> {
+export function chained(labels: RustStringType[] | SliceMut<RustStringType>): OptionType<Chain> {
 	const call = Island.begin();
-	Island.vec(Island.string).encode(call, labels);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2296", call);
+	Island.vec(Island.rustString).encode(call, labels);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2493", call);
 	const value = Island.option(islandCodec10).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -1574,7 +1575,7 @@ export function chained(labels: string[] | SliceMut<string>): OptionType<Chain> 
 export function chainLength(chain: Chain): number {
 	const call = Island.begin();
 	islandCodec10.encode(call, chain);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2297", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2494", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -1582,7 +1583,7 @@ export function chainLength(chain: Chain): number {
 export function grown(depth: number): Tree {
 	const call = Island.begin();
 	Island.u8.encode(call, depth);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2298", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2495", call);
 	const value = islandCodec11.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -1590,17 +1591,17 @@ export function grown(depth: number): Tree {
 export function total(tree: Tree): bigint {
 	const call = Island.begin();
 	islandCodec11.encode(call, tree);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2299", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2496", call);
 	const value = Island.u64.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function holdingThemselves(): undefined {
-	const labels: string[] = Vec.made([
-		"a",
-		"b",
-		"c"
-	] satisfies string[], {
+	const labels: RustStringType[] = Vec.made([
+		RustString.from("a"),
+		RustString.from("b"),
+		RustString.from("c")
+	] satisfies RustStringType[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -1619,7 +1620,7 @@ export function holdingThemselves(): undefined {
 	const chain: OptionType<Chain> = chained(labels);
 	let v!: Arguments;
 	const args: [OptionType<string>, OptionType<Chain>] = [Option.map(Option.asRef(chain), (first: Chain): string => {
-		return first.label;
+		return first.label.text;
 	}), chain] satisfies [OptionType<string>, OptionType<Chain>];
 	const args2: Argument[] = [Fmt.arg(args[1], Option.Debug(impl25).fmt), Fmt.arg(args[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
@@ -1649,7 +1650,7 @@ export function holdingThemselves(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [OptionType<number>, OptionType<number>] = [Option.map(Option.asRef(chain), chainLength), Option.map(Option.asRef(chained([] satisfies string[])), chainLength)] satisfies [OptionType<number>, OptionType<number>];
+	const args3: [OptionType<number>, OptionType<number>] = [Option.map(Option.asRef(chain), chainLength), Option.map(Option.asRef(chained([] satisfies RustStringType[])), chainLength)] satisfies [OptionType<number>, OptionType<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args3[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"chain length: ",

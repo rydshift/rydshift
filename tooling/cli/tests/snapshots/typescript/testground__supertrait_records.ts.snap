@@ -609,7 +609,7 @@ export function from3(value: Count): number {
 	return value[0];
 }
 export function tryFrom(value: string): ResultType<Count, RustStringType> {
-	return Option.okOrElse(Option.map(Char.toDigit(value, 10), pointed$[crate]_284201), (): RustStringType => {
+	return Option.okOrElse(Option.map(Char.toDigit(value, 10), pointed$[crate]_309668), (): RustStringType => {
 		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [string] = [value] satisfies [string];
@@ -3520,9 +3520,9 @@ export const impl42 = {
 	conv: impl40,
 	conv_1: impl41
 };
-const pointed$[crate]_284201: {
+const pointed$[crate]_309668: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Count;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:284201", pointed$[crate]_284201);
+Island.registerValue("[crate]:309668", pointed$[crate]_309668);

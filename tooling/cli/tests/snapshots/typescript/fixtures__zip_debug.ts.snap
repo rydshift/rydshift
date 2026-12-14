@@ -5,7 +5,7 @@ import "./fixtures.std-locations.ts";
 import { U8, IntegerCrossing, RustString, Fmt, print, Vec, some, Option, deref, Iter, IterDebug, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, ArrayIter, ZipIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/zip_debug.rs", 20, 9);
-type Steps = {
+export type Steps = {
 	next: number;
 	end: number;
 };
@@ -20,7 +20,7 @@ export function next(self: Steps): OptionType<number> {
 	self.next = U8.add(self.next, 1, panicSite0);
 	return some(value);
 }
-function written<
+export function written<
 	Left,
 	Right,
 	Associated0 = unknown,

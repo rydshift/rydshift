@@ -44,7 +44,7 @@ extension crate {
         }
 
         public protocol Object_drop_glue: RydshiftMirror.DynamicLayout {
-            func drop_glue_get() throws(RydshiftMirror.Panic) -> Swift.UInt8
+            func fixtures_drop_wrappers_drop_glue_get() throws(RydshiftMirror.Panic) -> Swift.UInt8
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -65,7 +65,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func drop_glue_get() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                public func fixtures_drop_wrappers_drop_glue_get() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
                     return try ObjectImplWitness.get(self.value.value)
                 }
 
@@ -75,6 +75,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -89,9 +101,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func drop_glue_get() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                public func fixtures_drop_wrappers_drop_glue_get() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
                     return try ObjectImplWitness.get(self.value.value)
                 }
 
@@ -101,6 +114,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -115,9 +142,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func drop_glue_get() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                public func fixtures_drop_wrappers_drop_glue_get() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
                     return try ObjectImplWitness.get(self.value)
                 }
 
@@ -128,13 +156,27 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness: crate.drop_wrappers.drop_glue {
                 public typealias Value = any crate.drop_wrappers.Object_drop_glue
 
                 public static func get(_ param0: any crate.drop_wrappers.Object_drop_glue) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
-                    return try param0.drop_glue_get()
+                    return try param0.fixtures_drop_wrappers_drop_glue_get()
                 }
             }
         }
@@ -236,7 +278,7 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     do {
                         var value_8: RydshiftMirror.Arguments
-                        let args_4: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try boxed.value.drop_glue_get())
+                        let args_4: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try boxed.value.fixtures_drop_wrappers_drop_glue_get())
                         let value_9: Swift.UInt8 = args_4._0
                         let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_9, formatter_2)
@@ -302,7 +344,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 345539881062809689, high: 1374344838748589091)
+                return RydshiftMirror.TypeId(low: 5504756860385109826, high: 11451342768619327632)
             }
         }
     }

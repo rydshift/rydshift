@@ -19,7 +19,7 @@ function dropGlue1<T>(value: ResultType<T, number>, drop0?: (value: T) => void):
 function dropGlue0<T>(value: Outcome<T>, drop0?: (value: T) => void): void {
 	dropGlue1(value[0], drop0);
 }
-type Outcome<T> = {
+export type Outcome<T> = {
 	0: ResultType<T, number>;
 };
 export function fromOutput<T>(output: T, drop0?: (value: T) => void): Outcome<T> {
@@ -143,7 +143,7 @@ export function fromResidual<T>(residual: ResultType<never, number>, drop0?: (va
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function addOne(value: Outcome<number>): Outcome<number> {
+export function addOne(value: Outcome<number>): Outcome<number> {
 	let v!: number;
 	let patternValue: ResultType<number, ResultType<never, number>> = branch<number>(value);
 	let matched: boolean = false;
@@ -162,7 +162,7 @@ function addOne(value: Outcome<number>): Outcome<number> {
 	}
 	return fromOutput<number>(I32.add(v, 1, panicSite0));
 }
-function show(value: Outcome<number>): undefined {
+export function show(value: Outcome<number>): undefined {
 	let matched: boolean = false;
 	let value2!: number;
 	if (!matched && true && value[0].ok && (value2 = value[0].value, true)) {
@@ -206,7 +206,7 @@ function show(value: Outcome<number>): undefined {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function incrementFlow(value: ResultType<number, number>): ResultType<number, number> {
+export function incrementFlow(value: ResultType<number, number>): ResultType<number, number> {
 	const try_: ResultType<number, number> = { ...value };
 	if (!try_.ok) {
 		return err(try_.error);
@@ -214,7 +214,7 @@ function incrementFlow(value: ResultType<number, number>): ResultType<number, nu
 	const inner: number = try_.value;
 	return ok(U8.add(inner, 1, panicSite1));
 }
-function showFlow(value: ResultType<number, number>): undefined {
+export function showFlow(value: ResultType<number, number>): undefined {
 	let matched: boolean = false;
 	let value2!: number;
 	if (!matched && true && value.ok && (value2 = value.value, true)) {

@@ -4,7 +4,7 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Bool, Fmt, print, IpAddr, Ipv4Addr, Ipv6Addr, some, panicLiteral, Option } from "@rydshift/mirror";
 import type { IpAddrType, Ipv4AddrType, OptionType, Arguments, Argument } from "@rydshift/mirror";
-function version(address: IpAddrType): number {
+export function version(address: IpAddrType): number {
 	let matched: boolean = false;
 	if (!matched && true && address.tag === "V4" && true) {
 		matched = true;
@@ -16,7 +16,7 @@ function version(address: IpAddrType): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function fourOf(address: IpAddrType): OptionType<Ipv4AddrType> {
+export function fourOf(address: IpAddrType): OptionType<Ipv4AddrType> {
 	let four!: Ipv4AddrType;
 	if (true && address.tag === "V4" && (four = address[0], true)) {
 		return some(four);

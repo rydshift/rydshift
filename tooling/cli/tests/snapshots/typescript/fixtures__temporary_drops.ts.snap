@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Usize, IntegerCrossing, Str, Fmt, print, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Range, Never, Location } from "@rydshift/mirror";
+import { Usize, IntegerCrossing, Str, Fmt, print, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Range, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/temporary_drops.rs", 52, 34);
 const panicSite1 = Location.at("tooling/fixtures/src/temporary_drops.rs", 79, 17);
@@ -29,10 +29,10 @@ function dropGlue1(value: [Noisy, Noisy]): void {
 		throw continueUnwinding(failure);
 	}
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
-const Noisy = {
+export const Noisy = {
 	name: function(self: Noisy): string {
 		return self[0];
 	},
@@ -95,7 +95,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function make(name: string): Noisy {
+export function make(name: string): Noisy {
 	let v!: Arguments;
 	const args: [string] = [name] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -113,7 +113,7 @@ function make(name: string): Noisy {
 	print(v);
 	return { 0: name } satisfies Noisy;
 }
-function tail(): number | bigint {
+export function tail(): number | bigint {
 	const local: Noisy = { 0: "local" } satisfies Noisy;
 	{
 		let unwound2 = false;
@@ -169,63 +169,65 @@ function tail(): number | bigint {
 		}
 	}
 }
-function early(flag: boolean): number | bigint {
+export function early(flag: boolean): number | bigint {
 	const c: boolean = flag;
 	let v2!: number | bigint;
 	if (c) {
-		let tmp3!: Noisy | undefined;
+		let tmp!: Noisy | undefined;
 		{
-			let unwound3 = false;
+			let unwound = false;
 			try {
-				const t3: Noisy = make("returned");
-				tmp3 = t3;
-				return IntegerCrossing.wideHybrid(Str.len(Noisy.name(t3)));
-			} catch (thrown3) {
-				unwound3 = true;
-				unwinding(thrown3, () => {
-					if (tmp3 !== void 0) {
-						dropGlue0(tmp3);
+				const t: Noisy = make("returned");
+				tmp = t;
+				return IntegerCrossing.wideHybrid(Str.len(Noisy.name(t)));
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (tmp !== void 0) {
+						dropGlue0(tmp);
 					}
 				});
-				throw thrown3;
+				throw thrown;
 			} finally {
-				if (!unwound3) {
-					if (tmp3 !== void 0) {
-						dropGlue0(tmp3);
+				if (!unwound) {
+					if (tmp !== void 0) {
+						dropGlue0(tmp);
 					}
 				}
 			}
 		}
 	} else {
-		let tmp4!: Noisy | undefined;
+		let v!: number | bigint;
+		let tmp2!: Noisy | undefined;
 		{
-			let unwound4 = false;
+			let unwound2 = false;
 			try {
-				const t4: Noisy = make("else");
-				tmp4 = t4;
-				v2 = IntegerCrossing.wideHybrid(Str.len(Noisy.name(t4)));
-			} catch (thrown4) {
-				unwound4 = true;
-				unwinding(thrown4, () => {
-					if (tmp4 !== void 0) {
-						dropGlue0(tmp4);
+				const t2: Noisy = make("else");
+				tmp2 = t2;
+				v = IntegerCrossing.wideHybrid(Str.len(Noisy.name(t2)));
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					if (tmp2 !== void 0) {
+						dropGlue0(tmp2);
 					}
 				});
-				throw thrown4;
+				throw thrown2;
 			} finally {
-				if (!unwound4) {
-					if (tmp4 !== void 0) {
-						dropGlue0(tmp4);
+				if (!unwound2) {
+					if (tmp2 !== void 0) {
+						dropGlue0(tmp2);
 					}
 				}
 			}
 		}
+		v2 = v;
 	}
 	const length: number | bigint = v2;
 	print(Fmt.compose(["early continues\n"], [], []));
 	return length;
 }
-function inLoop(): undefined {
+export function inLoop(): undefined {
 	loop: for (const item of Range.new<number | bigint>(0, 3)) {
 		const round: number | bigint = item;
 		let v!: boolean;
@@ -291,7 +293,7 @@ function inLoop(): undefined {
 	}
 	return;
 }
-function ifLet(present: boolean): undefined {
+export function ifLet(present: boolean): undefined {
 	let else_ = false;
 	let tmp!: Noisy | undefined;
 	{
@@ -342,7 +344,7 @@ function ifLet(present: boolean): undefined {
 	print(Fmt.compose(["after if let\n"], [], []));
 	return;
 }
-function extended(): undefined {
+export function extended(): undefined {
 	let tmp!: Noisy | undefined;
 	{
 		let unwound2 = false;
@@ -413,7 +415,7 @@ function extended(): undefined {
 		}
 	}
 }
-function nestedCalls(): undefined {
+export function nestedCalls(): undefined {
 	let v!: number | bigint;
 	let tmp!: Noisy | undefined;
 	let tmp2!: Noisy | undefined;
@@ -575,7 +577,7 @@ function nestedCalls(): undefined {
 	}
 	return;
 }
-function conditionChain(limit: number | bigint): undefined {
+export function conditionChain(limit: number | bigint): undefined {
 	let v!: boolean;
 	let tmp!: Noisy | undefined;
 	{
@@ -714,62 +716,21 @@ function conditionChain(limit: number | bigint): undefined {
 		}
 	}
 }
-function destructuredTemporary(): undefined {
+export function destructuredTemporary(): undefined {
 	let v!: [Noisy, Noisy];
 	let temporary!: [Noisy, Noisy];
-	let live2 = false;
+	let live = false;
 	let moved = false;
 	{
-		let unwound2 = false;
-		try {
-			const held: Noisy = { 0: "temporary first" } satisfies Noisy;
-			let s!: Noisy;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: "temporary second" } satisfies Noisy;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue0(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue0(held);
-						}
-					}
-				}
+		temporary = [{ 0: "temporary first" } satisfies Noisy, { 0: "temporary second" } satisfies Noisy] satisfies [Noisy, Noisy];
+		live = true;
+		moved = true;
+		v = temporary;
+		if (live) {
+			if (!moved) {
+				dropGlue0(temporary[0]);
 			}
-			temporary = [held, s] satisfies [Noisy, Noisy];
-			live2 = true;
-			moved = true;
-			v = temporary;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					if (!moved) {
-						dropGlue0(temporary[0]);
-					}
-					dropGlue0(temporary[1]);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					if (!moved) {
-						dropGlue0(temporary[0]);
-					}
-					dropGlue0(temporary[1]);
-				}
-			}
+			dropGlue0(temporary[1]);
 		}
 	}
 	moved = true;
@@ -777,7 +738,7 @@ function destructuredTemporary(): undefined {
 	const patternValue = v;
 	true && (first = patternValue[0], true) && true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			let v2!: Arguments;
 			const args: [string] = [first[0]] satisfies [string];
@@ -795,23 +756,22 @@ function destructuredTemporary(): undefined {
 			}]);
 			print(v2);
 			return;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				dropGlue0(first);
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				dropGlue0(first);
 			}
 		}
 	}
 }
-function boom(): number | bigint {
+export function boom(): number | bigint {
 	print(Fmt.compose(["boom\n"], [], []));
-	panicArguments(Fmt.compose(["boom"], [], []), panicSite4);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["boom"], [], []), panicSite4);
 }
 export function main(): undefined {
 	let v!: Arguments;

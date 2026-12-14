@@ -17,14 +17,14 @@ const panicSite9 = Location.at("tooling/fixtures/src/mutable_option_patterns.rs"
 const panicSite10 = Location.at("tooling/fixtures/src/mutable_option_patterns.rs", 59, 13);
 const panicSite11 = Location.at("tooling/fixtures/src/mutable_option_patterns.rs", 60, 13);
 const panicSite12 = Location.at("tooling/fixtures/src/mutable_option_patterns.rs", 68, 9);
-type Point = {
+export type Point = {
 	across: number;
 	down: number;
 };
 export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["across", "down"], [self.across, self.down], [I32.Debug, I32.Debug]);
 }
-type Shape = {
+export type Shape = {
 	readonly tag: "Dot";
 	0: Point;
 } | {
@@ -47,24 +47,16 @@ export function fmt2(self: Shape, f: FormatterType): ResultType<undefined, FmtEr
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function bumpTuple(held: Ref<OptionType<[number, number]>>): undefined {
+export function bumpTuple(held: Ref<OptionType<[number, number]>>): undefined {
 	let left!: Ref<number>;
 	let right!: Ref<number>;
-	if (true && held.v !== null && true && (left = ref(() => {
-		return unwrapSome<[number, number]>(held.v)[0];
-	}, (value: number) => {
-		return unwrapSome<[number, number]>(held.v)[0] = value;
-	}), true) && (right = ref(() => {
-		return unwrapSome<[number, number]>(held.v)[1];
-	}, (value2: number) => {
-		return unwrapSome<[number, number]>(held.v)[1] = value2;
-	}), true)) {
+	if (true && held.v !== null && true && (left = fieldRef(held.v, 0), true) && (right = fieldRef(held.v, 1), true)) {
 		left.v = I32.add(left.v, 1, panicSite0);
 		right.v = I32.mul(right.v, 2, panicSite1);
 		return;
 	}
 }
-function bumpStruct(held: Ref<OptionType<Point>>): undefined {
+export function bumpStruct(held: Ref<OptionType<Point>>): undefined {
 	let across!: Ref<number>;
 	let down!: Ref<number>;
 	if (true && held.v !== null && true && (across = fieldRef(held.v, "across"), true) && (down = fieldRef(held.v, "down"), true)) {
@@ -73,31 +65,19 @@ function bumpStruct(held: Ref<OptionType<Point>>): undefined {
 		return;
 	}
 }
-function bumpArray(held: Ref<OptionType<number[]>>): undefined {
+export function bumpArray(held: Ref<OptionType<number[]>>): undefined {
 	let first!: Ref<number>;
 	let last!: Ref<number>;
-	if (true && held.v !== null && true && held.v.length >= 2 && (first = ref(() => {
-		return Vec.index(unwrapSome<number[]>(held.v), 0);
-	}, (value: number) => {
-		return Vec.setIndex(unwrapSome<number[]>(held.v), 0, value);
-	}), true) && (last = ref(() => {
-		return Vec.index(unwrapSome<number[]>(held.v), unwrapSome<number[]>(held.v).length - 1);
-	}, (value2: number) => {
-		return Vec.setIndex(unwrapSome<number[]>(held.v), unwrapSome<number[]>(held.v).length - 1, value2);
-	}), true)) {
+	if (true && held.v !== null && true && held.v.length >= 2 && (first = Vec.indexMutUnchecked(held.v, 0), true) && (last = Vec.indexMutUnchecked(held.v, held.v.length - 1), true)) {
 		first.v = I32.add(first.v, 100, panicSite4);
 		last.v = I32.add(last.v, 200, panicSite5);
 		return;
 	}
 }
-function bumpNested(held: Ref<OptionType<OptionType<number>>>): string {
+export function bumpNested(held: Ref<OptionType<OptionType<number>>>): string {
 	let matched: boolean = false;
 	let inner!: Ref<number>;
-	if (!matched && true && held.v !== null && true && unwrapSome<OptionType<number>>(held.v) !== null && (inner = ref(() => {
-		return unwrapSome<number>(unwrapSome<OptionType<number>>(held.v));
-	}, (value: number) => {
-		return held.v = some(some(value));
-	}), true)) {
+	if (!matched && true && held.v !== null && true && unwrapSome<OptionType<number>>(held.v) !== null && (inner = Option.payloadRef<number>(Option.payloadRef<OptionType<number>>(held)), true)) {
 		matched = true;
 		inner.v = I32.add(inner.v, 1, panicSite6);
 		return "inner";
@@ -112,24 +92,16 @@ function bumpNested(held: Ref<OptionType<OptionType<number>>>): string {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function bumpMixed(held: Ref<OptionType<[number, OptionType<number>]>>): undefined {
+export function bumpMixed(held: Ref<OptionType<[number, OptionType<number>]>>): undefined {
 	let count!: Ref<number>;
 	let inner!: Ref<number>;
-	if (true && held.v !== null && true && (count = ref(() => {
-		return unwrapSome<[number, OptionType<number>]>(held.v)[0];
-	}, (value: number) => {
-		return unwrapSome<[number, OptionType<number>]>(held.v)[0] = value;
-	}), true) && true && held.v[1] !== null && (inner = ref(() => {
-		return unwrapSome<number>(unwrapSome<[number, OptionType<number>]>(held.v)[1]);
-	}, (value2: number) => {
-		return unwrapSome<[number, OptionType<number>]>(held.v)[1] = some(value2);
-	}), true)) {
+	if (true && held.v !== null && true && (count = fieldRef(held.v, 0), true) && true && held.v[1] !== null && (inner = Option.payloadRef<number>(fieldRef(held.v, 1)), true)) {
 		count.v = I32.add(count.v, 1, panicSite7);
 		inner.v = I32.add(inner.v, count.v, panicSite8);
 		return;
 	}
 }
-function bumpShape(held: Ref<OptionType<Shape>>): undefined {
+export function bumpShape(held: Ref<OptionType<Shape>>): undefined {
 	let matched: boolean = false;
 	let point!: Point;
 	if (!matched && true && held.v !== null && true && held.v.tag === "Dot" && (point = held.v[0], true)) {
@@ -151,17 +123,13 @@ function bumpShape(held: Ref<OptionType<Shape>>): undefined {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function bumpWhole(held: Ref<OptionType<[number, number]>>): undefined {
+export function bumpWhole(held: Ref<OptionType<[number, number]>>): undefined {
 	let pair!: Ref<[number, number]>;
-	if (true && held.v !== null && (pair = ref(() => {
-		return unwrapSome<[number, number]>(held.v);
-	}, (value: [number, number]) => {
-		return held.v = some(value);
-	}), true)) {
+	if (true && held.v !== null && (pair = Option.payloadRef<[number, number]>(held), true)) {
 		const place: [number, number] = pair.v;
 		place[0] = I32.add(place[0], 1, panicSite12);
-		const value2: [number, number] = [pair.v[1], pair.v[0]] satisfies [number, number];
-		pair.v = value2;
+		const value: [number, number] = [pair.v[1], pair.v[0]] satisfies [number, number];
+		pair.v = value;
 		return;
 	}
 }

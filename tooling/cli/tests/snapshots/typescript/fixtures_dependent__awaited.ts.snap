@@ -1,27 +1,27 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_dependent.std-locations.ts";
 import { U32, Fmt, print, panicLiteral, ref, deref, Location, Future } from "@rydshift/mirror";
-import type { Arguments, Argument, Ref, Context, Poll } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, FutureType, ContextType, PollType, LocationType } from "@rydshift/mirror";
 import { doubledFuture } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
 const panicSite0 = Location.at("tooling/fixtures/dependent/src/awaited.rs", 6, 40);
-export function mainFuture(): Future<undefined> {
-	return Future.fromCoroutine(function* (_taskContext: Context): Generator<undefined, undefined, Context> {
+export function mainFuture(): FutureType<undefined> {
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		let v!: Arguments;
 		let v2!: number;
-		let patternValue: Future<number> = doubledFuture(21);
+		let patternValue: FutureType<number> = doubledFuture(21);
 		let matched: boolean = false;
-		let __awaitee!: Future<number>;
+		let __awaitee!: FutureType<number>;
 		if (!matched && (__awaitee = patternValue, true)) {
 			matched = true;
-			let polled!: Poll<number>;
+			let polled!: PollType<number>;
 			while (true) {
-				polled = { poll: (value: Future<number> | Ref<Future<number>>, right: Context, at?: Location) => {
+				polled = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 					return Future.Future.poll(value, deref(right), at);
 				} }.poll(ref(() => {
 					return __awaitee;
-				}, (value: Future<number>) => {
+				}, (value: FutureType<number>) => {
 					__awaitee = value;
 				}), _taskContext, panicSite0);
 				if (polled.tag !== "Pending") {

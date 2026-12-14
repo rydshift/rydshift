@@ -5,14 +5,12 @@ import "./fixtures_islands.std-locations.ts";
 import { Usize, RustString, Fmt, print, Island, unwinding } from "@rydshift/mirror";
 import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
 import { Spelled, measure, Described } from "./deps/fixtures_islands_handle_dependency-0.1.0-[crate]/index.ts";
-import "./island_errors.ts";
-import "./island_writers.ts";
-import { island } from "./fixtures_islands.island.ts";
+import { island } from "./deps/fixtures_islands_handle_dependency-0.1.0-[crate]/fixtures_islands_handle_dependency.island.ts";
 function dropGlue0(value: Spelled): void {
-	Island.release(island, "rydshift:lib:fixtures_islands_handle_dependency:drop:37", value);
+	Island.release(island, "rydshift:lib:fixtures_islands_handle_dependency:drop:52", value);
 }
 function dropGlue1(value: Described): void {
-	Island.release(island, "rydshift:lib:fixtures_islands_handle_dependency:drop:50", value);
+	Island.release(island, "rydshift:lib:fixtures_islands_handle_dependency:drop:65", value);
 }
 export function main(): undefined {
 	const bytes: number[] = [

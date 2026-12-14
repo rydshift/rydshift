@@ -20,7 +20,7 @@ function dropGlue2(value: ResultType<undefined, IoError>): void {
 		Io.dropError(value.error);
 	}
 }
-function output(): ResultType<undefined, IoError> {
+export function output(): ResultType<undefined, IoError> {
 	let out: undefined = void 0;
 	const try_: ResultType<number | bigint, IoError> = Result.map(Io.StdoutWrite.write(ref(() => {
 		return out;
@@ -216,7 +216,7 @@ function output(): ResultType<undefined, IoError> {
 	try_7.value;
 	return ok(void 0);
 }
-function input(): ResultType<undefined, IoError> {
+export function input(): ResultType<undefined, IoError> {
 	let line: RustStringType = RustString.new();
 	const try_: ResultType<number | bigint, IoError> = Result.map(Io.stdinReadLine(void 0, ref(() => {
 		return line;
@@ -268,7 +268,7 @@ function input(): ResultType<undefined, IoError> {
 				return locked;
 			}, (value2: undefined) => {
 				locked = value2;
-			})), pointed$[crate]_297035);
+			})), pointed$[crate]_328834);
 			tmp = t;
 			const args3: [ResultType<number | bigint, IoError>] = [t] satisfies [ResultType<number | bigint, IoError>];
 			const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Usize.Debug, Io.Debug).fmt)] satisfies Argument[];
@@ -621,9 +621,9 @@ export function main(): undefined {
 	}
 	return;
 }
-const pointed$[crate]_297035: {
+const pointed$[crate]_328834: {
 	"call"(arg0: number[] | SliceMut<number>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0_: number[] | SliceMut<number>): number | bigint => {
 	return IntegerCrossing.wideHybrid(Vec.len(argument0_));
 };
-Island.registerValue("[crate]:297035", pointed$[crate]_297035);
+Island.registerValue("[crate]:328834", pointed$[crate]_328834);

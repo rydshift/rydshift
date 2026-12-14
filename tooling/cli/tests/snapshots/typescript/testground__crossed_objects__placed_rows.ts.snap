@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Fmt, Dyn, print, Island, Vec, unwrapSome, panicLiteral, unwinding, deref, Discriminant, VecDeque, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Fmt, Dyn, print, Island, Vec, Ptr, unwrapSome, panicLiteral, unwinding, deref, Discriminant, VecDeque, Iter, Location } from "@rydshift/mirror";
 import type { DynType, OptionType, Arguments, Argument, SliceMut, VecDequeType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/crossed_objects/placed_rows.rs", 30, 20);
 const panicSite1 = Location.at("tooling/testground/src/crossed_objects/placed_rows.rs", 31, 14);
@@ -34,7 +34,7 @@ function dropGlue1<F>(value: F[][], drop0?: (value: F) => void): void {
 export function step(by: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_86450(by);
+	return closureOf$[crate]_89549(by);
 }
 export type ShelverRecord<
 	Self,
@@ -442,6 +442,7 @@ export function madeShelver<F extends {
 	return v;
 }
 export function placedRows(): undefined {
+	const plainAddress = Ptr.storage(0n);
 	const plain: Plain = { 0: 2 } satisfies Plain;
 	let v!: Arguments;
 	const vt = impl0<{
@@ -897,19 +898,19 @@ export function impl0<F extends {
 	};
 	return record;
 }
-const closureOf$[crate]_86450 = (by2: number): {
+const closureOf$[crate]_89549 = (by2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const by3: number = by2;
-	return Island.closureMade("[crate]:86450", [by2], (value: number): number => {
+	return Island.closureMade("[crate]:89549", [by2], (value: number): number => {
 		return U8.wrappingAdd(value, by3);
 	});
 };
-Island.registerClosure("[crate]:86450", Island.of<[number]>({
+Island.registerClosure("[crate]:89549", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_86450);
+}), closureOf$[crate]_89549);

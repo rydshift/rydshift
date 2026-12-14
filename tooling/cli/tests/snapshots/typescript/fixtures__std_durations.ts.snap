@@ -403,12 +403,14 @@ export function main(): undefined {
 	}]);
 	print(v9);
 	let total: DurationType = Duration.ZERO;
-	loop: for (const item of [
+	const items: DurationType[] = [
 		half,
 		half,
 		tiny
-	] satisfies DurationType[]) {
-		const step: DurationType = item;
+	] satisfies DurationType[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const step: DurationType = items[i] as DurationType;
 		const target: Ref<DurationType> = ref(() => {
 			return total;
 		}, (value: DurationType) => {

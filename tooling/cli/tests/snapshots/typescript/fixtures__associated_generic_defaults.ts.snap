@@ -2,15 +2,45 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U16, U32, Usize, Char, Fmt, print, Tuple, Discriminant, Layouts, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, TypeLambda, SortLayout, LocationType } from "@rydshift/mirror";
+import { U8, U16, U32, Usize, Char, Fmt, print, continued, continueUnwinding, Tuple, Discriminant, Layouts, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, TypeLambda, Applied, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/associated_generic_defaults.rs", 27, 12);
+function dropGlue0<
+	Left,
+	Other
+>(value: [Left, Other], drop0?: (value: Left) => void, drop1?: (value: Other) => void): void {
+	let failure!: unknown;
+	try {
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped2 = value[1];
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
 export type PairingRecord<
 	Self,
 	Tag,
 	Associated0 extends TypeLambda
 > = {
 	"pairLayout"<Value>(arg0: Self, required0: SortLayout, caller0?: LocationType, drop2?: (value: Value) => void): number | bigint;
+	readonly Pair_drop?: (<Other>(drop0?: (value: Other) => void) => ((value: Applied<Associated0, [Other]>) => void) | undefined) | undefined;
 };
 export type Triple<
 	Left,
@@ -29,14 +59,14 @@ export function pairLayout<
 >(self: Triple<Left, Middle, Other>, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Left) => void, drop1?: (value: Middle) => void, drop2?: (value: Other) => void, drop3?: (value: Value) => void): number | bigint {
 	return Layouts.tuple([layout0, layout1]).size;
 }
-function pairSize<
+export function pairSize<
 	Paired,
 	Tag,
 	Associated0 extends TypeLambda = TypeLambda
 >(dictionary2: PairingRecord<Paired, Tag, Associated0>, layout0: SortLayout, drop0?: (value: Paired) => void, drop1?: (value: Tag) => void): number | bigint {
 	return layout0.size;
 }
-function layoutThrough<
+export function layoutThrough<
 	Paired,
 	Tag,
 	Associated0 extends TypeLambda = TypeLambda
@@ -213,9 +243,17 @@ export function impl0<
 	Other
 >(layout0: SortLayout, drop0?: (value: Left) => void, drop1?: (value: Middle) => void, drop2?: (value: Other) => void): {
 	"pairLayout"<Value>(arg0: Triple<Left, Middle, Other>, required0: SortLayout, caller0?: LocationType, drop2?: (value: Value) => void): number | bigint;
+	readonly Pair_drop?: (<Other>(drop0?: (value: Other) => void) => ((value: [Left, Other]) => void) | undefined) | undefined;
 } {
-	const record = { pairLayout: <Value>(arg0: Triple<Left, Middle, Other>, required0: SortLayout, caller0?: LocationType, drop3?: (value: Value) => void): number | bigint => {
-		return pairLayout(arg0, layout0, required0, drop0, drop1, drop2, drop3);
-	} };
+	const record = {
+		pairLayout: <Value>(arg0: Triple<Left, Middle, Other>, required0: SortLayout, caller0?: LocationType, drop3?: (value: Value) => void): number | bigint => {
+			return pairLayout(arg0, layout0, required0, drop0, drop1, drop2, drop3);
+		},
+		Pair_drop: <Other>(drop?: (value: Other) => void): ((value: [Left, Other]) => void) | undefined => {
+			return (value: [Left, Other]): void => {
+				dropGlue0(value, drop0, drop);
+			};
+		}
+	};
 	return record;
 }

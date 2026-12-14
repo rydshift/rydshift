@@ -20,14 +20,7 @@ const panicSite10 = Location.at("tooling/fixtures/src/library_api.rs", 133, 40);
 function dropGlue0(value: PoisonErrorType<MutexGuardType<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-function dropGlue1(value: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>>): void {
-	if (value.ok) {
-		MutexGuard.drop(value.value);
-	} else {
-		dropGlue0(value.error);
-	}
-}
-function dropGlue2(value: Logger): void {
+function dropGlue1(value: Logger): void {
 	drop(value);
 }
 var LIMITCell: {
@@ -238,7 +231,7 @@ export function area(self: Shape): number {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function totalArea<T>(items: T[] | SliceMut<T>, dictionary1: AreaRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): number {
-	return Iter.sum(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:192634:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return Iter.sum(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:206559:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.area(argument0, Location.stdAt(stdSite0));
 		};
@@ -298,73 +291,50 @@ export function VISITS(): MutexType<number> {
 	return VISITSCell.v;
 }
 export function visit(): number {
-	const held: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(VISITS());
-	let s!: {
-		"call"(arg0: PoisonErrorType<MutexGuardType<number>>, caller0?: LocationType, traitCaller?: LocationType): MutexGuardType<number>;
-	}["call"];
-	let live2 = true;
+	let visits: MutexGuardType<number> = Result.unwrapOrElse(Mutex.lock(VISITS()), (poisoned: PoisonErrorType<MutexGuardType<number>>): MutexGuardType<number> => {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				live = false;
+				return PoisonError.intoInner(poisoned);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						dropGlue0(poisoned);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						dropGlue0(poisoned);
+					}
+				}
+			}
+		}
+	}, panicSite4);
 	{
 		let unwound2 = false;
 		try {
-			s = (poisoned: PoisonErrorType<MutexGuardType<number>>): MutexGuardType<number> => {
-				let live = true;
-				{
-					let unwound = false;
-					try {
-						live = false;
-						return PoisonError.intoInner(poisoned);
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live) {
-								dropGlue0(poisoned);
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live) {
-								dropGlue0(poisoned);
-							}
-						}
-					}
-				}
-			};
-			live2 = false;
+			visits.v = U32.add(visits.v, 1, panicSite5);
+			return visits.v;
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue1(held);
-				}
+				MutexGuard.drop(visits);
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
-				if (live2) {
-					dropGlue1(held);
-				}
-			}
-		}
-	}
-	let visits: MutexGuardType<number> = Result.unwrapOrElse(held, s, panicSite4);
-	{
-		let unwound3 = false;
-		try {
-			visits.v = U32.add(visits.v, 1, panicSite5);
-			return visits.v;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
-				MutexGuard.drop(visits);
-			});
-			throw thrown3;
-		} finally {
-			if (!unwound3) {
 				MutexGuard.drop(visits);
 			}
 		}
 	}
+}
+export interface ProducerTypes {
+	readonly A0: unknown;
 }
 export type ProducerRecord<
 	Self,
@@ -384,7 +354,7 @@ export function produceAll<
 	T,
 	Associated0 = unknown
 >(items: T[] | SliceMut<T>, dictionary1: ProducerRecord<T, Associated0>, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): Associated0[] {
-	return Iter.collectVec(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:192731:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:206656:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.produce(argument0, Location.stdAt(stdSite0));
 		};
@@ -604,12 +574,12 @@ export function main(): undefined {
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue2(_logger);
+				dropGlue1(_logger);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue2(_logger);
+				dropGlue1(_logger);
 			}
 		}
 	}
@@ -661,14 +631,14 @@ export const impl14 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<num
 	return next(deref(arg0));
 } };
 (function<T>(items: T[] | SliceMut<T>, dictionary1: AreaRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:192634:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:206559:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.area(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
 		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]];
-})(void 0 as never, impl12, {
+})<Shape>(void 0 as never, impl12, {
 	size: 8,
 	align: 4,
 	niche: {
@@ -697,8 +667,8 @@ export const impl14 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<num
 		}
 	], Isize.Debug, Isize.Hash)
 });
-Island.registerMaker("values:[crate]:5639", function<T>(items: T[] | SliceMut<T>, dictionary1: AreaRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:192634:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+Island.registerMaker("values:[crate]:6063", function<T>(items: T[] | SliceMut<T>, dictionary1: AreaRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("[crate]:206559:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.area(argument0, Location.stdAt(stdSite0));
 		};
@@ -706,11 +676,11 @@ Island.registerMaker("values:[crate]:5639", function<T>(items: T[] | SliceMut<T>
 		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]];
 } as never);
-Island.registerMaker("values:[crate]:5650", function<
+Island.registerMaker("values:[crate]:6074", function<
 	T,
 	Associated0 = unknown
 >(items: T[] | SliceMut<T>, dictionary1: ProducerRecord<T, Associated0>, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:192731:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+	return [(Island.instanceValue("[crate]:206656:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.produce(argument0, Location.stdAt(stdSite0));
 		};

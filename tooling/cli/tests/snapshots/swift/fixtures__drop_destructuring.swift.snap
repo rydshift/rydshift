@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -2847,20 +2847,20 @@ extension crate {
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("nothing bound\n")))
             do {
                 let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.drop_destructuring.Noisy>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.drop_destructuring.Noisy>>>(nil)
-                let operand_2: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy((20 as Swift.UInt8)))
-                try crate.drop_destructuring.nothing_bound(RydshiftMirror.Vec<crate.drop_destructuring.Noisy>(elements: [operand_2!, crate.drop_destructuring.Noisy((21 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
+                let operand_2: crate.drop_destructuring.Noisy = crate.drop_destructuring.Noisy((20 as Swift.UInt8))
+                try crate.drop_destructuring.nothing_bound(RydshiftMirror.Vec<crate.drop_destructuring.Noisy>(elements: [operand_2, crate.drop_destructuring.Noisy((21 as Swift.UInt8))], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
             }
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("until\n")))
             do {
-                let operand_6: Swift.Optional<RydshiftMirror.Vec<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)>> = .`some`(try crate.drop_destructuring.pairs((30 as Swift.UInt8)))
-                try crate.drop_destructuring.until(operand_6!, (32 as Swift.UInt8))
+                let operand_6: RydshiftMirror.Vec<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)> = try crate.drop_destructuring.pairs((30 as Swift.UInt8))
+                try crate.drop_destructuring.until(operand_6, (32 as Swift.UInt8))
             }
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("structs\n")))
             do {
-                let operand_7: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy((40 as Swift.UInt8)))
-                let operand_9: Swift.Optional<crate.drop_destructuring.Pair> = .`some`(crate.drop_destructuring.Pair(left: operand_7!, right: crate.drop_destructuring.Noisy((41 as Swift.UInt8))))
-                let operand_10: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy((42 as Swift.UInt8)))
-                try crate.drop_destructuring.structs([operand_9!, crate.drop_destructuring.Pair(left: operand_10!, right: crate.drop_destructuring.Noisy((43 as Swift.UInt8)))])
+                let operand_7: crate.drop_destructuring.Noisy = crate.drop_destructuring.Noisy((40 as Swift.UInt8))
+                let operand_9: crate.drop_destructuring.Pair = crate.drop_destructuring.Pair(left: operand_7, right: crate.drop_destructuring.Noisy((41 as Swift.UInt8)))
+                let operand_10: crate.drop_destructuring.Noisy = crate.drop_destructuring.Noisy((42 as Swift.UInt8))
+                try crate.drop_destructuring.structs([operand_9, crate.drop_destructuring.Pair(left: operand_10, right: crate.drop_destructuring.Noisy((43 as Swift.UInt8)))])
             }
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("moved on\n")))
             let kept: RydshiftMirror.Vec<crate.drop_destructuring.Noisy> = try crate.drop_destructuring.moved_on(try crate.drop_destructuring.pairs((50 as Swift.UInt8)))
@@ -2887,15 +2887,15 @@ extension crate {
                 }
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("parameters\n")))
                 do {
-                    let operand_15: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy((0 as Swift.UInt8)))
-                    let operand_17: Swift.Optional<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)> = .`some`((operand_15!, crate.drop_destructuring.Noisy((1 as Swift.UInt8))))
-                    let operand_18: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy((2 as Swift.UInt8)))
-                    try crate.drop_destructuring.parameters(operand_17!, (operand_18!, crate.drop_destructuring.Noisy((3 as Swift.UInt8))))
+                    let operand_15: crate.drop_destructuring.Noisy = crate.drop_destructuring.Noisy((0 as Swift.UInt8))
+                    let operand_17: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy) = (operand_15, crate.drop_destructuring.Noisy((1 as Swift.UInt8)))
+                    let operand_18: crate.drop_destructuring.Noisy = crate.drop_destructuring.Noisy((2 as Swift.UInt8))
+                    try crate.drop_destructuring.parameters(operand_17, (operand_18, crate.drop_destructuring.Noisy((3 as Swift.UInt8))))
                 }
                 do {
                     var value_6: RydshiftMirror.Arguments
-                    let operand_21: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy((60 as Swift.UInt8)))
-                    let args_4: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.drop_destructuring.parameter((operand_21!, crate.drop_destructuring.Noisy((61 as Swift.UInt8)))))
+                    let operand_21: crate.drop_destructuring.Noisy = crate.drop_destructuring.Noisy((60 as Swift.UInt8))
+                    let args_4: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.drop_destructuring.parameter((operand_21, crate.drop_destructuring.Noisy((61 as Swift.UInt8)))))
                     let value_7: Swift.UInt8 = args_4._0
                     let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_7, formatter_2)
@@ -2904,15 +2904,15 @@ extension crate {
                     value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("parameter "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                     try RydshiftMirror.Io.print(value_6)
                 }
-                let operand_24: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy((70 as Swift.UInt8)))
-                let pair: crate.drop_destructuring.Pair = crate.drop_destructuring.Pair(left: operand_24!, right: crate.drop_destructuring.Noisy((71 as Swift.UInt8)))
+                let operand_24: crate.drop_destructuring.Noisy = crate.drop_destructuring.Noisy((70 as Swift.UInt8))
+                let pair: crate.drop_destructuring.Pair = crate.drop_destructuring.Pair(left: operand_24, right: crate.drop_destructuring.Noisy((71 as Swift.UInt8)))
                 var live_pair: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
                         var value_8: RydshiftMirror.Arguments
                         live_pair = false
-                        let operand_26: Swift.Optional<crate.drop_destructuring.Pair> = .`some`(pair)
-                        let args_6: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.drop_destructuring.struct_parameter(operand_26!, crate.drop_destructuring.Noisy((72 as Swift.UInt8))))
+                        let operand_26: crate.drop_destructuring.Pair = pair
+                        let args_6: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.drop_destructuring.struct_parameter(operand_26, crate.drop_destructuring.Noisy((72 as Swift.UInt8))))
                         let value_9: Swift.UInt8 = args_6._0
                         let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_9, formatter_3)
@@ -2921,8 +2921,8 @@ extension crate {
                         value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("returned "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                         try RydshiftMirror.Io.print(value_8)
                     }
-                    let operand_28: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy((73 as Swift.UInt8)))
-                    let pair_1: crate.drop_destructuring.Pair = crate.drop_destructuring.Pair(left: operand_28!, right: crate.drop_destructuring.Noisy((74 as Swift.UInt8)))
+                    let operand_28: crate.drop_destructuring.Noisy = crate.drop_destructuring.Noisy((73 as Swift.UInt8))
+                    let pair_1: crate.drop_destructuring.Pair = crate.drop_destructuring.Pair(left: operand_28, right: crate.drop_destructuring.Noisy((74 as Swift.UInt8)))
                     var live_pair_1: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {
@@ -3029,17 +3029,17 @@ extension crate {
                         }
                         do {
                             let value_16: ((crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy), crate.drop_destructuring.Noisy) throws(RydshiftMirror.Panic) -> () = closure
-                            let operand_31: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy((80 as Swift.UInt8)))
-                            let operand_33: Swift.Optional<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)> = .`some`((operand_31!, crate.drop_destructuring.Noisy((81 as Swift.UInt8))))
-                            try value_16(operand_33!, crate.drop_destructuring.Noisy((82 as Swift.UInt8)))
+                            let operand_31: crate.drop_destructuring.Noisy = crate.drop_destructuring.Noisy((80 as Swift.UInt8))
+                            let operand_33: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy) = (operand_31, crate.drop_destructuring.Noisy((81 as Swift.UInt8)))
+                            try value_16(operand_33, crate.drop_destructuring.Noisy((82 as Swift.UInt8)))
                         }
                         try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("method\n")))
                         do {
                             var value_17: RydshiftMirror.Arguments
                             let value_18: crate.drop_destructuring.Tally = crate.drop_destructuring.Tally((1 as Swift.UInt8))
-                            let operand_35: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy((83 as Swift.UInt8)))
-                            let operand_37: Swift.Optional<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)> = .`some`((operand_35!, crate.drop_destructuring.Noisy((84 as Swift.UInt8))))
-                            let args_12: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.drop_destructuring.Tally.method(value_18, operand_37!, crate.drop_destructuring.Noisy((85 as Swift.UInt8))))
+                            let operand_35: crate.drop_destructuring.Noisy = crate.drop_destructuring.Noisy((83 as Swift.UInt8))
+                            let operand_37: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy) = (operand_35, crate.drop_destructuring.Noisy((84 as Swift.UInt8)))
+                            let args_12: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.drop_destructuring.Tally.method(value_18, operand_37, crate.drop_destructuring.Noisy((85 as Swift.UInt8))))
                             let value_19: Swift.UInt8 = args_12._0
                             let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                 return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_19, formatter_7)
@@ -3048,16 +3048,16 @@ extension crate {
                             value_17 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("returned "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
                             try RydshiftMirror.Io.print(value_17)
                         }
-                        let operand_39: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy((86 as Swift.UInt8)))
-                        let pair_2: crate.drop_destructuring.Pair = crate.drop_destructuring.Pair(left: operand_39!, right: crate.drop_destructuring.Noisy((87 as Swift.UInt8)))
+                        let operand_39: crate.drop_destructuring.Noisy = crate.drop_destructuring.Noisy((86 as Swift.UInt8))
+                        let pair_2: crate.drop_destructuring.Pair = crate.drop_destructuring.Pair(left: operand_39, right: crate.drop_destructuring.Noisy((87 as Swift.UInt8)))
                         var live_pair_2: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             do {
                                 var value_20: RydshiftMirror.Arguments
                                 live_pair_2 = false
-                                let operand_41: Swift.Optional<crate.drop_destructuring.Pair> = .`some`(pair_2)
-                                let operand_42: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy((88 as Swift.UInt8)))
-                                let args_14: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.drop_destructuring.Tally.associated(operand_41!, (operand_42!, crate.drop_destructuring.Noisy((89 as Swift.UInt8)))))
+                                let operand_41: crate.drop_destructuring.Pair = pair_2
+                                let operand_42: crate.drop_destructuring.Noisy = crate.drop_destructuring.Noisy((88 as Swift.UInt8))
+                                let args_14: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.drop_destructuring.Tally.associated(operand_41, (operand_42, crate.drop_destructuring.Noisy((89 as Swift.UInt8)))))
                                 let value_21: Swift.UInt8 = args_14._0
                                 let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                     return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_21, formatter_8)
@@ -3067,7 +3067,7 @@ extension crate {
                                 try RydshiftMirror.Io.print(value_20)
                             }
                             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("adapter closure\n")))
-                            let operand_45: Swift.Optional<RydshiftMirror.Elements<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)>> = .`some`((try crate.drop_destructuring.pairs((130 as Swift.UInt8))).intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
+                            let operand_45: RydshiftMirror.Elements<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)> = (try crate.drop_destructuring.pairs((130 as Swift.UInt8))).intoIter(.sequential).dropping({ (dropped: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> () in
                                 do throws(RydshiftMirror.Panic) {
                                     try crate.drop_destructuring.Noisy._drop(dropped.0)
                                 } catch let dropping {
@@ -3078,11 +3078,11 @@ extension crate {
                                     throw dropping
                                 }
                                 try crate.drop_destructuring.Noisy._drop(dropped.1)
-                            }))
+                            })
                             let called_closure_8: (crate.drop_destructuring.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.drop_destructuring.Noisy) throws(RydshiftMirror.Panic) -> () in
                                 try crate.drop_destructuring.Noisy._drop(dropped)
                             }
-                            let lefts: RydshiftMirror.Vec<crate.drop_destructuring.Noisy> = try operand_45!.map({ (parameter_1: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> crate.drop_destructuring.Noisy in
+                            let lefts: RydshiftMirror.Vec<crate.drop_destructuring.Noisy> = try operand_45.map({ (parameter_1: (crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)) throws(RydshiftMirror.Panic) -> crate.drop_destructuring.Noisy in
                                 let left_1: crate.drop_destructuring.Noisy = parameter_1.0
                                 var holds_part_1: Swift.Bool = true
                                 var live_parameter_1: Swift.Bool = true
@@ -3171,14 +3171,14 @@ extension crate {
                                 try crate.drop_destructuring.whole_at(try crate.drop_destructuring.pairs((160 as Swift.UInt8)))
                                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("continued\n")))
                                 do {
-                                    let operand_49: Swift.Optional<RydshiftMirror.Vec<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)>> = .`some`(try crate.drop_destructuring.pairs((170 as Swift.UInt8)))
-                                    try crate.drop_destructuring.continued(operand_49!, (172 as Swift.UInt8))
+                                    let operand_49: RydshiftMirror.Vec<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)> = try crate.drop_destructuring.pairs((170 as Swift.UInt8))
+                                    try crate.drop_destructuring.continued(operand_49, (172 as Swift.UInt8))
                                 }
                                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("returned\n")))
                                 do {
                                     var value_25: RydshiftMirror.Arguments
-                                    let operand_50: Swift.Optional<RydshiftMirror.Vec<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)>> = .`some`(try crate.drop_destructuring.pairs((180 as Swift.UInt8)))
-                                    let args_18: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.drop_destructuring.returned(operand_50!, (182 as Swift.UInt8)))
+                                    let operand_50: RydshiftMirror.Vec<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)> = try crate.drop_destructuring.pairs((180 as Swift.UInt8))
+                                    let args_18: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.drop_destructuring.returned(operand_50, (182 as Swift.UInt8)))
                                     let value_26: Swift.UInt8 = args_18._0
                                     let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                         return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_26, formatter_10)
@@ -3190,8 +3190,8 @@ extension crate {
                                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("questioned\n")))
                                 do {
                                     var value_27: RydshiftMirror.Arguments
-                                    let operand_51: Swift.Optional<RydshiftMirror.Vec<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)>> = .`some`(try crate.drop_destructuring.pairs((190 as Swift.UInt8)))
-                                    let args_20: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt8>> = RydshiftMirror.Tuple1(try crate.drop_destructuring.questioned(operand_51!, (191 as Swift.UInt8)))
+                                    let operand_51: RydshiftMirror.Vec<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)> = try crate.drop_destructuring.pairs((190 as Swift.UInt8))
+                                    let args_20: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt8>> = RydshiftMirror.Tuple1(try crate.drop_destructuring.questioned(operand_51, (191 as Swift.UInt8)))
                                     let value_28: Swift.Optional<Swift.UInt8> = args_20._0
                                     let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                         return try RydshiftMirror.Option<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.fmt(value_28, formatter_11)
@@ -3202,8 +3202,8 @@ extension crate {
                                 }
                                 do {
                                     var value_29: RydshiftMirror.Arguments
-                                    let operand_52: Swift.Optional<RydshiftMirror.Vec<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)>> = .`some`(try crate.drop_destructuring.pairs((200 as Swift.UInt8)))
-                                    let args_22: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt8>> = RydshiftMirror.Tuple1(try crate.drop_destructuring.questioned(operand_52!, (200 as Swift.UInt8)))
+                                    let operand_52: RydshiftMirror.Vec<(crate.drop_destructuring.Noisy, crate.drop_destructuring.Noisy)> = try crate.drop_destructuring.pairs((200 as Swift.UInt8))
+                                    let args_22: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt8>> = RydshiftMirror.Tuple1(try crate.drop_destructuring.questioned(operand_52, (200 as Swift.UInt8)))
                                     let value_30: Swift.Optional<Swift.UInt8> = args_22._0
                                     let called_closure_13: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                         return try RydshiftMirror.Option<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>.fmt(value_30, formatter_12)
@@ -3298,8 +3298,8 @@ extension crate {
         public static func panic_case_body_panics_after_destructuring() throws(RydshiftMirror.Panic) -> () {
             do {
                 var value: RydshiftMirror.Arguments
-                let operand: Swift.Optional<crate.drop_destructuring.Noisy> = .`some`(crate.drop_destructuring.Noisy((1 as Swift.UInt8)))
-                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.drop_destructuring.checked((5 as Swift.UInt), (operand!, crate.drop_destructuring.Noisy((2 as Swift.UInt8)))))
+                let operand: crate.drop_destructuring.Noisy = crate.drop_destructuring.Noisy((1 as Swift.UInt8))
+                let args: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.drop_destructuring.checked((5 as Swift.UInt), (operand, crate.drop_destructuring.Noisy((2 as Swift.UInt8)))))
                 let value_1: Swift.UInt8 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_1, formatter)

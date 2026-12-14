@@ -1,0 +1,847 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U32, Fmt, print, Mem, unwinding, continued, continueUnwinding, ref, deref, derefPlace, asRef, Location } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/borrowed_wrappers.rs", 71, 10);
+const panicSite1 = Location.at("tooling/fixtures/src/borrowed_wrappers.rs", 100, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/borrowed_wrappers.rs", 112, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/borrowed_wrappers.rs", 113, 5);
+function dropGlue0(value: Loud): void {
+	drop(value);
+}
+export type Held = {
+	0: number;
+};
+export function fmt(self: Held, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Held", [self[0]], [U32.Debug]);
+}
+export function default_(): Held {
+	return { 0: U32.Default.default() } satisfies Held;
+}
+export function clone(self: Held): Held {
+	return { 0: U32.Clone.clone(self[0]) } satisfies Held;
+}
+export type Loud = {
+	0: number;
+};
+export function fmt2(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [U8.Debug]);
+}
+export function drop(self: Loud): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function default_2(): Loud {
+	return { 0: 0 } satisfies Loud;
+}
+export function reset<T>(slot: T | Ref<T>, dictionary1: {
+	readonly default: () => T;
+}, drop0?: (value: T) => void): undefined {
+	const value: T = dictionary1.default();
+	const old: T = Mem.replaceThrough(slot, value);
+	if (drop0 !== void 0) {
+		drop0(old);
+	}
+	return;
+}
+export function whole<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			const old: T = Mem.replaceThrough(slot, value);
+			if (drop0 !== void 0) {
+				drop0(old);
+			}
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function through<T>(slot: T | Ref<T>, dictionary1: {
+	readonly default: () => T;
+}, drop0?: (value: T) => void): undefined {
+	reset<T>(slot, dictionary1, drop0);
+	return;
+}
+export function lent<T>(slot: T | Ref<T>, drop0?: (value: T) => void): T | Ref<T> {
+	let v!: T | Ref<T>;
+	v = slot;
+	return v;
+}
+export function inner<T>(slot: T | Ref<T>, drop0?: (value: T) => void): T | Ref<T> {
+	let v!: T | Ref<T>;
+	v = slot;
+	return v;
+}
+export function emptied<T>(slot: T | Ref<T>, dictionary1: {
+	readonly default: () => T;
+}, drop0?: (value: T) => void): T {
+	return Mem.replaceThrough(slot, dictionary1.default());
+}
+export function exchanged<T>(left: T | Ref<T>, right: T | Ref<T>, drop0?: (value: T) => void): undefined {
+	Mem.swapThrough(left, right);
+	Mem.swapThrough(left, right);
+	Mem.swapThrough(left, right);
+	return;
+}
+export function nested<T>(slot: T | Ref<T>, value: T, dictionary1: {
+	readonly default: () => T;
+}, drop0?: (value: T) => void): T {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			const s: T | Ref<T> = slot;
+			live = false;
+			const old: T = Mem.replaceThrough(s, value);
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					{}
+					live2 = false;
+					return old;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(old);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(old);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function kept<T>(slot: T | Ref<T>, dictionary1: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}, drop0?: (value: T) => void): T {
+	const held: T | Ref<T> = slot;
+	return dictionary1.clone(deref(held), panicSite0);
+}
+export function replaced<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): T {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: T | Ref<T> = slot;
+			live = false;
+			return Mem.replaceThrough(s, value);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function stored<T>(slot: T | Ref<T>, value: T, drop0?: (value: T) => void): undefined {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			const old: T = Mem.replaceThrough(slot, value);
+			if (drop0 !== void 0) {
+				drop0(old);
+			}
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function freed<T>(slot: T | Ref<T>, drop0?: (value: T) => void): undefined {
+	{
+		const dropped2 = deref(slot);
+		if (drop0 !== void 0) {
+			drop0(dropped2);
+		}
+	}
+	return;
+}
+export function structs(): undefined {
+	let held: Held = { 0: 4 } satisfies Held;
+	reset<Held>(held, impl1);
+	let v!: Arguments;
+	const args: [Held] = [held] satisfies [Held];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	whole<Held>(held, { 0: 7 } satisfies Held);
+	let v2!: Arguments;
+	const args3: [Held] = [held] satisfies [Held];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl0.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	through<Held>(held, impl1);
+	let v3!: Arguments;
+	const args5: [Held] = [held] satisfies [Held];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl0.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	derefPlace<Held>((lent<Held>(held) as unknown) as Held)[0] = 9;
+	let v4!: Arguments;
+	const args7: [Held] = [held] satisfies [Held];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl0.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	Mem.replaceObject(derefPlace<Held>((lent<Held>(held) as unknown) as Held), { 0: 11 } satisfies Held);
+	let v5!: Arguments;
+	const args9: [Held] = [held] satisfies [Held];
+	const args10: Argument[] = [Fmt.arg(args9[0], impl0.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const place: Held = derefPlace<Held>((inner<Held>(held) as unknown) as Held);
+	place[0] = U32.add(place[0], 1, panicSite1);
+	let v6!: Arguments;
+	const args11: [Held] = [held] satisfies [Held];
+	const args12: Argument[] = [Fmt.arg(args11[0], impl0.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let slot: Held = { 0: 3 } satisfies Held;
+	let v7!: Arguments;
+	const args13: [Held] = [kept<Held>(slot, impl2)] satisfies [Held];
+	const args14: Argument[] = [Fmt.arg(args13[0], impl0.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [Held, Held] = [replaced<Held>(slot, { 0: 8 } satisfies Held), slot] satisfies [Held, Held];
+	const args16: Argument[] = [Fmt.arg(args15[0], impl0.fmt), Fmt.arg(args15[1], impl0.fmt)] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	return;
+}
+export function numbers(): undefined {
+	let number_: number = 5;
+	reset<number>(ref(() => {
+		return number_;
+	}, (value: number) => {
+		number_ = value;
+	}), U32.Default);
+	let v!: Arguments;
+	const args: [number] = [number_] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	whole<number>(ref(() => {
+		return number_;
+	}, (value2: number) => {
+		number_ = value2;
+	}), 6);
+	const place: Ref<number> = asRef(inner<number>(ref(() => {
+		return number_;
+	}, (value3: number) => {
+		number_ = value3;
+	})));
+	place.v = U32.add(place.v, 1, panicSite2);
+	asRef(lent<number>(ref(() => {
+		return number_;
+	}, (value5: number) => {
+		number_ = value5;
+	}))).v = U32.add(asRef(lent<number>(ref(() => {
+		return number_;
+	}, (value4: number) => {
+		number_ = value4;
+	}))).v, 1, panicSite3);
+	let v2!: Arguments;
+	const args3: [number] = [number_] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let far: number = 3;
+	let v3!: Arguments;
+	const args5: [number, number] = [nested<number>(ref(() => {
+		return far;
+	}, (value6: number) => {
+		far = value6;
+	}), 4, U8.Default), far] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt), Fmt.arg(args5[1], U8.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let left!: number;
+	let right!: number;
+	const patternValue = [1, 2] satisfies [number, number];
+	true && (left = patternValue[0], true) && (right = patternValue[1], true);
+	exchanged<number>(ref(() => {
+		return left;
+	}, (value7: number) => {
+		left = value7;
+	}), ref(() => {
+		return right;
+	}, (value8: number) => {
+		right = value8;
+	}));
+	let v4!: Arguments;
+	const args7: [number, number, number] = [
+		emptied<number>(ref(() => {
+			return left;
+		}, (value9: number) => {
+			left = value9;
+		}), U8.Default),
+		left,
+		right
+	] satisfies [number, number, number];
+	const args8: Argument[] = [
+		Fmt.arg(args7[1], U8.Display.fmt),
+		Fmt.arg(args7[2], U8.Display.fmt),
+		Fmt.arg(args7[0], U8.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let count: number = 3;
+	let v5!: Arguments;
+	const args9: [number, number] = [kept<number>(ref(() => {
+		return count;
+	}, (value10: number) => {
+		count = value10;
+	}), U32.Clone), replaced<number>(ref(() => {
+		return count;
+	}, (value11: number) => {
+		count = value11;
+	}), 4)] satisfies [number, number];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt), Fmt.arg(args9[1], U32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	stored<number>(ref(() => {
+		return count;
+	}, (value12: number) => {
+		count = value12;
+	}), 5);
+	let v6!: Arguments;
+	const args11: [number] = [count] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+export function dropped(): undefined {
+	let loud: Loud = { 0: 1 } satisfies Loud;
+	stored<Loud>(loud, { 0: 2 } satisfies Loud, dropGlue0);
+	let v!: Arguments;
+	const args: [number] = [loud[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["stored ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	freed<Loud>(loud, dropGlue0);
+	let deep: Loud = { 0: 3 } satisfies Loud;
+	{
+		let unwound4 = false;
+		try {
+			let tmp!: Loud | undefined;
+			{
+				let unwound = false;
+				try {
+					let v2!: Arguments;
+					const t: Loud = nested<Loud>(deep, { 0: 4 } satisfies Loud, impl5, dropGlue0);
+					tmp = t;
+					const args3: [Loud, Loud] = [t, deep] satisfies [Loud, Loud];
+					const args4: Argument[] = [Fmt.arg(args3[0], impl3.fmt), Fmt.arg(args3[1], impl3.fmt)] satisfies Argument[];
+					v2 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							dropGlue0(tmp);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							dropGlue0(tmp);
+						}
+					}
+				}
+			}
+			let one!: Loud;
+			let two!: Loud;
+			const patternValue = [{ 0: 5 } satisfies Loud, { 0: 6 } satisfies Loud] satisfies [Loud, Loud];
+			true && (one = patternValue[0], true) && (two = patternValue[1], true);
+			{
+				let unwound3 = false;
+				try {
+					exchanged<Loud>(one, two, dropGlue0);
+					let v3!: Arguments;
+					const args5: [Loud, Loud] = [one, two] satisfies [Loud, Loud];
+					const args6: Argument[] = [Fmt.arg(args5[0], impl3.fmt), Fmt.arg(args5[1], impl3.fmt)] satisfies Argument[];
+					v3 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					let tmp2!: Loud | undefined;
+					{
+						let unwound2 = false;
+						try {
+							let v4!: Arguments;
+							const t2: Loud = emptied<Loud>(one, impl5, dropGlue0);
+							tmp2 = t2;
+							const args7: [Loud] = [t2] satisfies [Loud];
+							const args8: Argument[] = [Fmt.arg(args7[0], impl3.fmt)] satisfies Argument[];
+							v4 = Fmt.compose(["", "\n"], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v4);
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (tmp2 !== void 0) {
+									dropGlue0(tmp2);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (tmp2 !== void 0) {
+									dropGlue0(tmp2);
+								}
+							}
+						}
+					}
+					reset<Loud>(two, impl5, dropGlue0);
+					whole<Loud>(two, { 0: 9 } satisfies Loud, dropGlue0);
+					print(Fmt.compose(["end\n"], [], []));
+					return;
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						let failure!: unknown;
+						try {
+							dropGlue0(two);
+						} catch (error) {
+							failure = continued(failure, error);
+						}
+						try {
+							dropGlue0(one);
+						} catch (error2) {
+							failure = continued(failure, error2);
+						}
+						if (failure !== void 0) {
+							throw continueUnwinding(failure);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						let failure!: unknown;
+						try {
+							dropGlue0(two);
+						} catch (error) {
+							failure = continued(failure, error);
+						}
+						try {
+							dropGlue0(one);
+						} catch (error2) {
+							failure = continued(failure, error2);
+						}
+						if (failure !== void 0) {
+							throw continueUnwinding(failure);
+						}
+					}
+				}
+			}
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				dropGlue0(deep);
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				dropGlue0(deep);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	structs();
+	numbers();
+	dropped();
+	return;
+}
+export const impl0 = { fmt: (arg0: Held, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { default: (): Held => {
+	return default_();
+} };
+export const impl2 = { clone: (arg0: Held, _at?: LocationType): Held => {
+	return clone(arg0);
+} };
+export const impl3 = { fmt: (arg0: Loud, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt2(arg0, arg1);
+} };
+export const impl5 = { default: (): Loud => {
+	return default_2();
+} };

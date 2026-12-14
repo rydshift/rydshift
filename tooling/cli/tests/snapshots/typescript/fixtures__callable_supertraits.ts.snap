@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Str, RustString, Fmt, Dyn, Closure, print, unwinding, Tuple, ref, deref, Discriminant, Location } from "@rydshift/mirror";
+import { U8, Str, RustString, Fmt, Dyn, Closure, print, Ptr, unwinding, Tuple, ref, deref, Discriminant, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, Arguments, Argument, Ref, RustStringType, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/callable_supertraits.rs", 36, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
@@ -37,17 +37,18 @@ export type LayerRecord<Self> = {
 export type LayerObjectRecord<Self> = {
 	readonly op: DynBound<Self, OpObjectRecord<Self>, OpRecord<Self>>;
 };
-function applied<F extends {
+export function applied<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, value: number, drop0?: (value: F) => void): number {
 	return function_(value, panicSite0, Location.stdAt(stdSite0));
 }
-function counted<F extends {
+export function counted<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F | Ref<F>, drop0?: (value: F) => void): number {
 	return U8.add(deref(function_)(1, panicSite1, Location.stdAt(stdSite1)), deref(function_)(2, panicSite2, Location.stdAt(stdSite1)), panicSite1);
 }
 export function main(): undefined {
+	const addingAddress = Ptr.storage(0n);
 	const offset: number = 3;
 	const offset2: number = offset;
 	const vt = impl0<{
@@ -229,7 +230,7 @@ export function main(): undefined {
 						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"]>> = {
 						data: (value3: number): number => {
-							return U8.bitXor(value3, 1);
+							return value3 ^ 1;
 						},
 						layout: {
 							size: 0,
@@ -311,7 +312,7 @@ export function main(): undefined {
 						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"] | Ref<{
 						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-					}["call"]>> = Dyn.lent(ref(() => {
+					}["call"]>> = Ptr.dynPlaced(Dyn.lent(ref(() => {
 						return adding;
 					}, (value5: {
 						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -336,7 +337,7 @@ export function main(): undefined {
 						...vt4,
 						Counter: vt4,
 						[Dyn.PLACED]: true
-					});
+					}), addingAddress);
 					let v6!: Arguments;
 					const args11: [number] = [deref(counter.data)(5, Location.stdAt(stdSite1), Location.stdAt(stdSite1))] satisfies [number];
 					const args12: Argument[] = [Fmt.arg(args11[0], U8.Display.fmt)] satisfies Argument[];

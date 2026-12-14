@@ -4,7 +4,7 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { RustString, Fmt, Formatter, print, ok, err, panicLiteral, Result, Unit, ref, FmtError } from "@rydshift/mirror";
 import type { ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType } from "@rydshift/mirror";
-type Failing = {};
+export type Failing = {};
 export function fmt(self: Failing, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const try_: ResultType<undefined, FmtErrorType> = Formatter.writeStr(f, "partial");
 	if (!try_.ok) {
@@ -13,7 +13,7 @@ export function fmt(self: Failing, f: FormatterType): ResultType<undefined, FmtE
 	try_.value;
 	return err(FmtError.error());
 }
-function failed(fails: boolean): ResultType<undefined, FmtErrorType> {
+export function failed(fails: boolean): ResultType<undefined, FmtErrorType> {
 	if (fails) {
 		return err(FmtError.error());
 	} else {

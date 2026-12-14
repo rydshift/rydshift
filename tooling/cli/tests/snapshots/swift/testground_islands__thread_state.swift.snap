@@ -6,7 +6,7 @@ import RydshiftIsland_testground_islands
 
 extension crate {
     public enum thread_state {
-        public struct Noisy {
+        public struct Noisy: RydshiftMirror.IslandPlaced {
             public var _handle: RydshiftMirror.IslandHandle
 
             public init(_handle: RydshiftMirror.IslandHandle) {
@@ -14,7 +14,7 @@ extension crate {
             }
         }
 
-        public struct Early {
+        public struct Early: RydshiftMirror.IslandPlaced {
             public var _handle: RydshiftMirror.IslandHandle
 
             public init(_handle: RydshiftMirror.IslandHandle) {
@@ -41,7 +41,7 @@ extension crate {
             }
         }
 
-        public struct Late {
+        public struct Late: RydshiftMirror.IslandPlaced {
             public var _handle: RydshiftMirror.IslandHandle
 
             public init(_handle: RydshiftMirror.IslandHandle) {
@@ -51,13 +51,13 @@ extension crate {
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
             try RydshiftMirror.Island.call(crate._islandEntries, { () -> () in
-                rydshift_lib_testground_islands_island_2169()
+                rydshift_lib_testground_islands_island_3166()
             })
         }
 
         public static func panic_case_after_a_local() throws(RydshiftMirror.Panic) -> () {
             try RydshiftMirror.Island.call(crate._islandEntries, { () -> () in
-                rydshift_lib_testground_islands_island_2170()
+                rydshift_lib_testground_islands_island_3167()
             })
         }
     }

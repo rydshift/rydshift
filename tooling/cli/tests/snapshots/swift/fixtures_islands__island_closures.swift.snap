@@ -1,0 +1,459 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import RydshiftIsland_fixtures_islands
+
+extension crate {
+    public enum island_closures {
+        public struct Loud {
+            public var _0: RydshiftMirror.Str
+
+            public init(_ _0: RydshiftMirror.Str) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.island_closures.impl0.drop(&place)
+            }
+        }
+
+        public enum impl0 {
+            public typealias Value = crate.island_closures.Loud
+
+            public static func drop(_ this: inout crate.island_closures.Loud) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: RydshiftMirror.Str = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("dropped "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public static func applied(_ step: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, _ start: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            let proxies = RydshiftMirror.Island.proxies()
+            let called_closure_0: (RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>) throws(RydshiftMirror.Panic) -> () in
+                try dropped.drop()
+            }
+            let held = RydshiftMirror.Island.proxySlot(proxies, RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>.self, called_closure_0)
+            let forwarded = { (argument0: RydshiftMirror.MutRef<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>, argument1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                return try argument0.value.call(argument1, RydshiftMirror.Location(file: "tooling/fixtures/islands/src/island_closures.rs", line: (35 as Swift.UInt32), column: (1 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+            }
+            let method: RydshiftMirror.ProxyMethod = { (receiver: Swift.UInt64, call: RydshiftMirror.ProxyCall) throws(RydshiftMirror.Panic) -> () in
+                let argument0_1 = RydshiftMirror.Island.proxyChanged(held, receiver)
+                let argument1_1 = try RydshiftMirror.IslandCodecs.u32.decode(&call.input)
+                try call.input.finish()
+                try RydshiftMirror.IslandCodecs.u32.encode(try forwarded(argument0_1, argument1_1), &call.output)
+            }
+            let forwarded_1 = { (argument0_2: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, argument1_2: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                var live_argument0_2: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    live_argument0_2 = false
+                    live_argument0_2 = false
+                    let operand: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> = argument0_2
+                    let value = operand
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return try value.call(argument1_2, RydshiftMirror.Location(file: "tooling/fixtures/islands/src/island_closures.rs", line: (35 as Swift.UInt32), column: (1 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
+                    }
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        try value.drop()
+                    }
+                    let result: Swift.UInt32 = try RydshiftMirror.Panics.withCleanup(called_closure_0, called_closure_1)
+                    if RydshiftMirror.Live.holds(live_argument0_2) {
+                        live_argument0_2 = false
+                        try argument0_2.drop()
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_argument0_2) {
+                            try argument0_2.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                    throw panic
+                }
+            }
+            let method_1: RydshiftMirror.ProxyMethod = { (receiver_1: Swift.UInt64, call_1: RydshiftMirror.ProxyCall) throws(RydshiftMirror.Panic) -> () in
+                let argument0_3 = RydshiftMirror.Island.proxyMoved(held, receiver_1)
+                let argument1_3 = try RydshiftMirror.IslandCodecs.u32.decode(&call_1.input)
+                try call_1.input.finish()
+                try RydshiftMirror.IslandCodecs.u32.encode(try forwarded_1(argument0_3, argument1_3), &call_1.output)
+            }
+            RydshiftMirror.Island.proxyMethods(proxies, [method, method_1])
+            defer {
+                RydshiftMirror.Island.proxiesEnd(proxies)
+            }
+            var writer = RydshiftMirror.Island.begin()
+            RydshiftMirror.Island.proxyTypes(proxies, &writer)
+            RydshiftMirror.Island.proxyOwned(held, &writer, step)
+            try RydshiftMirror.IslandCodecs.u32.encode(start, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1748()
+            })
+            let value_1: Swift.UInt32 = try RydshiftMirror.IslandCodecs.u32.decode(&reader)
+            try reader.finish()
+            return value_1
+        }
+
+        public protocol Visitor {
+            associatedtype Value
+
+            static func _shim_visit<Items, Witness3: RydshiftMirror.IteratorWitness, DropItems: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: Items, _ witness3: Witness3.Type, _ required0: Required0.Type, _ dropItems: DropItems.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == Items, Witness3.Item == Swift.UInt32, DropItems.Value == Items
+
+            static func visit<Items, Witness3: RydshiftMirror.IteratorWitness, DropItems: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: Items, _ witness3: Witness3.Type, _ required0: Required0.Type, _ dropItems: DropItems.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == Items, Witness3.Item == Swift.UInt32, DropItems.Value == Items
+        }
+
+        public protocol Object_Visitor: RydshiftMirror.DynamicLayout {
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Visitor {
+            public struct Boxed<ObjectImplWitness: crate.island_closures.Visitor>: Object_Visitor {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.island_closures.Visitor>: Object_Visitor {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                    self.placeAddress = nil
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.island_closures.Visitor>: Object_Visitor {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                    self.placeAddress = nil
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public enum Witness: crate.island_closures.Visitor {
+                public typealias Value = any crate.island_closures.Object_Visitor
+
+                public static func visit<Items, Witness3: RydshiftMirror.IteratorWitness, DropItems: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: Items, _ witness3: Witness3.Type, _ required0: Required0.Type, _ dropItems: DropItems.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == Items, Witness3.Item == Swift.UInt32, DropItems.Value == Items {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+
+                public static func _shim_visit<Items, Witness3: RydshiftMirror.IteratorWitness, DropItems: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: RydshiftMirror.MutRef<Value>, _ param1: Items, _ witness3: Witness3.Type, _ required0: Required0.Type, _ dropItems: DropItems.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == Items, Witness3.Item == Swift.UInt32, DropItems.Value == Items {
+                    Swift.fatalError("a Self: Sized method called through a trait object's witness")
+                }
+            }
+        }
+
+        public struct Finder {
+            public var over: Swift.UInt32
+
+            public init(over: Swift.UInt32) {
+                self.over = over
+            }
+        }
+
+        public struct Shelf {
+            public var items: RydshiftMirror.Elements<crate.island_closures.Loud>
+
+            public init(items: RydshiftMirror.Elements<crate.island_closures.Loud>) {
+                self.items = items
+            }
+        }
+
+        public protocol Named {
+            associatedtype Value
+
+            static func _shim_name(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+
+            static func name(_ param0: Value, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+        }
+
+        public protocol Object_Named: RydshiftMirror.DynamicLayout {
+            func fixtures_islands_island_closures_Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Named {
+            public struct Boxed<ObjectImplWitness: crate.island_closures.Named>: Object_Named {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func fixtures_islands_island_closures_Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try ObjectImplWitness._shim_name(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.island_closures.Named>: Object_Named {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                    self.placeAddress = nil
+                }
+
+                public func fixtures_islands_island_closures_Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try ObjectImplWitness._shim_name(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.island_closures.Named>: Object_Named {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                    self.placeAddress = nil
+                }
+
+                public func fixtures_islands_island_closures_Named_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try ObjectImplWitness._shim_name(self.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public enum Witness: crate.island_closures.Named {
+                public typealias Value = any crate.island_closures.Object_Named
+
+                public static func name(_ param0: any crate.island_closures.Object_Named, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try Self.name(param0)
+                }
+
+                public static func _shim_name(_ param0: any crate.island_closures.Object_Named) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try Self.name(param0)
+                }
+
+                public static func name(_ param0: any crate.island_closures.Object_Named) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                    return try param0.fixtures_islands_island_closures_Named_name()
+                }
+            }
+        }
+
+        public struct Roll {
+            public var items: RydshiftMirror.Elements<crate.island_closures.Loud>
+
+            public init(items: RydshiftMirror.Elements<crate.island_closures.Loud>) {
+                self.items = items
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                try value.items.drop()
+            }
+        }
+
+        public struct Maybes {
+            public var items: RydshiftMirror.Elements<Swift.Optional<crate.island_closures.Loud>>
+
+            public init(items: RydshiftMirror.Elements<Swift.Optional<crate.island_closures.Loud>>) {
+                self.items = items
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                try value.items.drop()
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Island.call(crate._islandEntries, { () -> () in
+                rydshift_lib_fixtures_islands_island_1783()
+            })
+        }
+
+        public static func panic_case_program_panics_in_a_proxied_closure() throws(RydshiftMirror.Panic) -> () {
+            do {
+                let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.checkedMul(value, (4294967295 as Swift.UInt32)).expect(RydshiftMirror.Str("the step overflows"), at: RydshiftMirror.Location(file: "tooling/fixtures/islands/src/island_closures.rs", line: (267 as Swift.UInt32), column: (45 as Swift.UInt32)))
+                }
+                let value_1 = RydshiftMirror.Owning(called_closure_0, drop: nil)
+                let called_closure_1: (RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (adapted: RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                    return { (argument_1: Swift.UInt32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return try adapted.call(argument_1)
+                    }
+                }
+                _ = try crate.island_closures.applied(value_1.adapted(called_closure_1), (2 as Swift.UInt32))
+            }
+            return
+        }
+    }
+}

@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, IntegerCrossing, Bool, Str, Fmt, Dyn, print, Island, some, panicArguments, panicLiteral, unwinding, RefRecord, deref, Ordering, Discriminant, Reverse, Iter, Location } from "@rydshift/mirror";
-import type { DynType, OptionType, ResultType, Arguments, Argument, RangeType, FormatterType, OrderingType, FmtErrorType, ReverseType, HasherType, LocationType } from "@rydshift/mirror";
+import { U8, U32, IntegerCrossing, Bool, Str, Fmt, Dyn, print, Island, some, panicArguments, panicLiteral, unwinding, RefRecord, deref, lent, Ordering, Discriminant, Reverse, Iter, Location, Hasher } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, RangeType, Ref, FormatterType, OrderingType, FmtErrorType, ReverseType, HasherType, HasherRecord, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/kit.rs", 77, 13);
 const panicSite1 = Location.at("tooling/testground/src/kit.rs", 132, 13);
 const panicSite2 = Location.at("tooling/testground/src/kit.rs", 135, 16);
@@ -69,8 +69,8 @@ export function fmt(self: Loud, f: FormatterType): ResultType<undefined, FmtErro
 export function assertFieldsAreEq(self: Loud): undefined {
 	return;
 }
-export function hash<__H>(self: Loud, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	return Str.Hash.hash(self[0], state);
+export function hash<__H>(self: Loud, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	return Str.Hash.hash(self[0], Hasher.ofHybrid(state, dictionary1));
 }
 export function cmp(self: Loud, other: Loud): OrderingType {
 	return Str.Ord.cmp(self[0], other[0]);
@@ -147,9 +147,9 @@ export function fmt2(self: Brittle, f: FormatterType): ResultType<undefined, Fmt
 export function assertFieldsAreEq2(self: Brittle): undefined {
 	return;
 }
-export function hash2<__H>(self: Brittle, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	Str.Hash.hash(self.name, state);
-	return Bool.Hash.hash(self.panics, state);
+export function hash2<__H>(self: Brittle, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	Str.Hash.hash(self.name, Hasher.ofHybrid(state, dictionary1));
+	return Bool.Hash.hash(self.panics, Hasher.ofHybrid(state, dictionary1));
 }
 export function cmp2(self: Brittle, other: Brittle): OrderingType {
 	let patternValue: OrderingType = Str.Ord.cmp(self.name, other.name);
@@ -253,8 +253,8 @@ export function fmt3(self: Cloned, f: FormatterType): ResultType<undefined, FmtE
 export function assertFieldsAreEq3(self: Cloned): undefined {
 	return;
 }
-export function hash3<__H>(self: Cloned, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	return U32.Hash.hash(self[0], state);
+export function hash3<__H>(self: Cloned, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	return U32.Hash.hash(self[0], Hasher.ofHybrid(state, dictionary1));
 }
 export function cmp3(self: Cloned, other: Cloned): OrderingType {
 	return U32.Ord.cmp(self[0], other[0]);
@@ -334,8 +334,8 @@ export function fmt4(self: Tick, f: FormatterType): ResultType<undefined, FmtErr
 export function assertFieldsAreEq4(self: Tick): undefined {
 	return;
 }
-export function hash4<__H>(self: Tick, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	return U8.Hash.hash(self[0], state);
+export function hash4<__H>(self: Tick, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	return U8.Hash.hash(self[0], Hasher.ofHybrid(state, dictionary1));
 }
 export function cmp4(self: Tick, other: Tick): OrderingType {
 	return U8.Ord.cmp(self[0], other[0]);
@@ -365,7 +365,7 @@ export function drop_4(self: Tick): undefined {
 	return;
 }
 export function ticks(range: RangeType<number>): Tick[] {
-	return Iter.collectVec(Iter.map(range, pointed$[crate]_173497), dropGlue0, {
+	return Iter.collectVec(Iter.map(range, pointed$[crate]_180376), dropGlue0, {
 		size: 1,
 		align: 1,
 		copy: false,
@@ -618,8 +618,8 @@ export const impl1 = { fmt: (arg0: Loud, arg1: FormatterType): ResultType<undefi
 export const impl6 = { eq: (arg0: Loud, arg1: Loud, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl3 = { hash: <__H>(arg0: Loud, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl3 = { hash: <__H>(arg0: Loud, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
 export const impl7 = { partialCmp: (arg0: Loud, arg1: Loud, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
@@ -633,8 +633,8 @@ export const impl10 = { fmt: (arg0: Brittle, arg1: FormatterType): ResultType<un
 export const impl15 = { eq: (arg0: Brittle, arg1: Brittle, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl12 = { hash: <__H>(arg0: Brittle, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash2(arg0, arg1, drop0);
+export const impl12 = { hash: <__H>(arg0: Brittle, arg1: HasherType): undefined => {
+	return hash2(arg0, lent(arg1), Hasher.record);
 } };
 export const impl16 = { partialCmp: (arg0: Brittle, arg1: Brittle, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp2(arg0, arg1);
@@ -654,8 +654,8 @@ export const impl21 = { fmt: (arg0: Cloned, arg1: FormatterType): ResultType<und
 export const impl26 = { eq: (arg0: Cloned, arg1: Cloned, _at?: LocationType): boolean => {
 	return eq3(arg0, arg1);
 } };
-export const impl23 = { hash: <__H>(arg0: Cloned, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash3(arg0, arg1, drop0);
+export const impl23 = { hash: <__H>(arg0: Cloned, arg1: HasherType): undefined => {
+	return hash3(arg0, lent(arg1), Hasher.record);
 } };
 export const impl27 = { partialCmp: (arg0: Cloned, arg1: Cloned, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp3(arg0, arg1);
@@ -672,8 +672,8 @@ export const impl30 = { fmt: (arg0: Tick, arg1: FormatterType): ResultType<undef
 export const impl35 = { eq: (arg0: Tick, arg1: Tick, _at?: LocationType): boolean => {
 	return eq4(arg0, arg1);
 } };
-export const impl32 = { hash: <__H>(arg0: Tick, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash4(arg0, arg1, drop0);
+export const impl32 = { hash: <__H>(arg0: Tick, arg1: HasherType): undefined => {
+	return hash4(arg0, lent(arg1), Hasher.record);
 } };
 export const impl36 = { partialCmp: (arg0: Tick, arg1: Tick, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp4(arg0, arg1);
@@ -684,9 +684,9 @@ export const impl33 = { cmp: (arg0: Tick, arg1: Tick): OrderingType => {
 export const impl38 = { get: (arg0: Loud, caller0?: LocationType): string => {
 	return get(arg0);
 } };
-const pointed$[crate]_173497: {
+const pointed$[crate]_180376: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tick;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:173497", pointed$[crate]_173497);
+Island.registerValue("[crate]:180376", pointed$[crate]_180376);

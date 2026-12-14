@@ -43,11 +43,11 @@ const islandCodec2 = Island.lazy<Circle>(() => {
 		}
 	});
 });
-type Counter = {
+export type Counter = {
 	count: number;
 	step: number;
 };
-const Counter = {
+export const Counter = {
 	make: function(step: number): Counter {
 		return {
 			count: 0,
@@ -57,7 +57,7 @@ const Counter = {
 	startingAt: function(count: number): Counter {
 		const call = Island.begin();
 		Island.u32.encode(call, count);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1599", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2364", call);
 		const value = islandCodec0.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -77,7 +77,7 @@ const Counter = {
 	peek: function(self: Counter): number {
 		const call = Island.begin();
 		islandCodec0.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1601", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2366", call);
 		const value = Island.u32.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -86,7 +86,7 @@ const Counter = {
 		const call = Island.begin();
 		islandCodec0.encode(call, self);
 		Island.u32.encode(call, times);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1602", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2367", call);
 		const value = islandCodec0.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -95,7 +95,7 @@ const Counter = {
 		const call = Island.begin();
 		islandCodec0.encode(call, self);
 		islandCodec0.encode(call, other);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1603", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2368", call);
 		const value = Island.bool.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -104,7 +104,7 @@ const Counter = {
 		const call = Island.begin();
 		islandCodec0.encode(call, self);
 		Island.u32.encode(call, type);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1604", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2369", call);
 		const value = Island.bool.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -197,13 +197,13 @@ export function described<Self>(self: Self, dictionary1: DynBound<Self, ShapeObj
 	v = RustString.format(v2);
 	return v;
 }
-type Square = {
+export type Square = {
 	0: number;
 };
 export function fmt2(self: Square, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Square", [self[0]], [F64.Debug]);
 }
-type Circle = {
+export type Circle = {
 	radius: number;
 };
 export function fmt3(self: Circle, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -212,7 +212,7 @@ export function fmt3(self: Circle, f: FormatterType): ResultType<undefined, FmtE
 export function area(self: Square): number {
 	const call = Island.begin();
 	islandCodec1.encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1618", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2383", call);
 	const value2 = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -221,7 +221,7 @@ export function name(self: Square): RustStringType {
 	return RustString.from("square");
 }
 export function sides(): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1620"));
+	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2385"));
 }
 export function area2(self: Circle): number {
 	return self.radius * self.radius * 3;
@@ -229,7 +229,7 @@ export function area2(self: Circle): number {
 export function name2(self: Circle): RustStringType {
 	const call = Island.begin();
 	islandCodec2.encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1623", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2388", call);
 	const value2 = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -237,7 +237,7 @@ export function name2(self: Circle): RustStringType {
 export function sides2(): number {
 	return 0;
 }
-function measured<Measured>(shape: Measured, dictionary1: ShapeRecord<Measured>, drop0?: (value: Measured) => void): RustStringType {
+export function measured<Measured>(shape: Measured, dictionary1: ShapeRecord<Measured>, drop0?: (value: Measured) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [RustStringType, number] = [dictionary1.described(shape), dictionary1.sides()] satisfies [RustStringType, number];
@@ -270,27 +270,24 @@ function measured<Measured>(shape: Measured, dictionary1: ShapeRecord<Measured>,
 	v = RustString.format(v2);
 	return v;
 }
+export type DescribedRecord<Self> = {};
+export type UsageRecord<Self> = {
+	readonly described: DescribedRecord<Self>;
+};
+export type Options = {};
+export function islandUsage(): RustStringType {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2399", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
 export function main(): undefined {
-	const counter: Counter = Counter.make(3);
 	let v!: Arguments;
-	const args: [Counter, number] = [counter, Counter.peek(counter)] satisfies [Counter, number];
-	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
-	v = Fmt.compose([
-		"new: ",
-		" peek ",
-		"\n"
-	], args2, [{
+	const args: [RustStringType] = [islandUsage()] satisfies [RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
 		fill: " ",
 		align: null,
 		sign: null,
@@ -301,13 +298,13 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const later: Counter = Counter.advanced(impl1.clone(counter), 4);
+	const counter: Counter = Counter.make(3);
 	let v2!: Arguments;
-	const args3: [Counter, Counter] = [later, counter] satisfies [Counter, Counter];
-	const args4: Argument[] = [Fmt.arg(args3[0], impl0.fmt), Fmt.arg(args3[1], impl0.fmt)] satisfies Argument[];
+	const args3: [Counter, number] = [counter, Counter.peek(counter)] satisfies [Counter, number];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl0.fmt), Fmt.arg(args3[1], U32.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
-		"advanced: ",
-		" and the first is ",
+		"new: ",
+		" peek ",
 		"\n"
 	], args4, [{
 		arg: 0,
@@ -331,12 +328,13 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
+	const later: Counter = Counter.advanced(impl1.clone(counter), 4);
 	let v3!: Arguments;
-	const args5: [boolean, boolean] = [Counter.aheadOf(later, counter), Counter.aheadOf(counter, later)] satisfies [boolean, boolean];
-	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
+	const args5: [Counter, Counter] = [later, counter] satisfies [Counter, Counter];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl0.fmt), Fmt.arg(args5[1], impl0.fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
-		"ahead: ",
-		" ",
+		"advanced: ",
+		" and the first is ",
 		"\n"
 	], args6, [{
 		arg: 0,
@@ -361,10 +359,10 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [boolean, boolean] = [Counter.match(later, 12), Counter.match(later, 13)] satisfies [boolean, boolean];
+	const args7: [boolean, boolean] = [Counter.aheadOf(later, counter), Counter.aheadOf(counter, later)] satisfies [boolean, boolean];
 	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
-		"match: ",
+		"ahead: ",
 		" ",
 		"\n"
 	], args8, [{
@@ -390,10 +388,24 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustStringType] = [Counter.summary(later)] satisfies [RustStringType];
-	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
-	v5 = Fmt.compose(["summary: ", "\n"], args10, [{
+	const args9: [boolean, boolean] = [Counter.match(later, 12), Counter.match(later, 13)] satisfies [boolean, boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt), Fmt.arg(args9[1], Bool.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"match: ",
+		" ",
+		"\n"
+	], args10, [{
 		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
 		fill: " ",
 		align: null,
 		sign: null,
@@ -405,9 +417,9 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [Counter] = [Counter.startingAt(40)] satisfies [Counter];
-	const args12: Argument[] = [Fmt.arg(args11[0], impl0.fmt)] satisfies Argument[];
-	v6 = Fmt.compose(["starting at: ", "\n"], args12, [{
+	const args11: [RustStringType] = [Counter.summary(later)] satisfies [RustStringType];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["summary: ", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -420,9 +432,9 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [number] = [Counter.width()] satisfies [number];
-	const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt)] satisfies Argument[];
-	v7 = Fmt.compose(["width: ", "\n"], args14, [{
+	const args13: [Counter] = [Counter.startingAt(40)] satisfies [Counter];
+	const args14: Argument[] = [Fmt.arg(args13[0], impl0.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["starting at: ", "\n"], args14, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -435,9 +447,9 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [RustStringType] = [measured<Square>({ 0: 1.5 } satisfies Square, impl5)] satisfies [RustStringType];
-	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
-	v8 = Fmt.compose(["square: ", "\n"], args16, [{
+	const args15: [number] = [Counter.width()] satisfies [number];
+	const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["width: ", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -450,9 +462,9 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [RustStringType] = [measured<Circle>({ radius: 2 } satisfies Circle, impl6)] satisfies [RustStringType];
+	const args17: [RustStringType] = [measured<Square>({ 0: 1.5 } satisfies Square, impl5)] satisfies [RustStringType];
 	const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt)] satisfies Argument[];
-	v9 = Fmt.compose(["circle: ", "\n"], args18, [{
+	v9 = Fmt.compose(["square: ", "\n"], args18, [{
 		arg: 0,
 		fill: " ",
 		align: null,
@@ -464,24 +476,39 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
-	const meter: Meter = { reading: 21n } satisfies Meter;
 	let v10!: Arguments;
-	const args19: [bigint, bigint, RustStringType] = [
+	const args19: [RustStringType] = [measured<Circle>({ radius: 2 } satisfies Circle, impl6)] satisfies [RustStringType];
+	const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["circle: ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const meter: Meter = { reading: 21n } satisfies Meter;
+	let v11!: Arguments;
+	const args21: [bigint, bigint, RustStringType] = [
 		Meter.doubled(meter),
 		Meter.halved(meter),
 		measured<Meter>(meter, impl1_2)
 	] satisfies [bigint, bigint, RustStringType];
-	const args20: Argument[] = [
-		Fmt.arg(args19[0], I64.Display.fmt),
-		Fmt.arg(args19[1], I64.Display.fmt),
-		Fmt.arg(args19[2], RustString.Display.fmt)
+	const args22: Argument[] = [
+		Fmt.arg(args21[0], I64.Display.fmt),
+		Fmt.arg(args21[1], I64.Display.fmt),
+		Fmt.arg(args21[2], RustString.Display.fmt)
 	] satisfies Argument[];
-	v10 = Fmt.compose([
+	v11 = Fmt.compose([
 		"meter: ",
 		" ",
 		" ",
 		"\n"
-	], args20, [
+	], args22, [
 		{
 			arg: 0,
 			fill: " ",
@@ -516,7 +543,7 @@ export function main(): undefined {
 			debugHex: null
 		}
 	]);
-	print(v10);
+	print(v11);
 	const vt = impl5;
 	const s: DynType<{
 		"area"(arg0: unknown): number;
@@ -601,7 +628,25 @@ export function main(): undefined {
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>[];
-	loop: for (const item of shapes.slice()) {
+	const items: DynType<{
+		"area"(arg0: unknown): number;
+		"name"(arg0: unknown): RustStringType;
+		"sides"(): number;
+		"described"(arg0: unknown): RustStringType;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): RustStringType;
+			"sides"(): number;
+			"described"(arg0: unknown): RustStringType;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>[] = shapes.slice();
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
 		const shape: DynType<{
 			"area"(arg0: unknown): number;
 			"name"(arg0: unknown): RustStringType;
@@ -618,8 +663,24 @@ export function main(): undefined {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}> = item;
-		let v11!: Arguments;
+		}> = items[i] as DynType<{
+			"area"(arg0: unknown): number;
+			"name"(arg0: unknown): RustStringType;
+			"sides"(): number;
+			"described"(arg0: unknown): RustStringType;
+		} & {
+			readonly Shape: {
+				"area"(arg0: unknown): number;
+				"name"(arg0: unknown): RustStringType;
+				"sides"(): number;
+				"described"(arg0: unknown): RustStringType;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>;
+		let v12!: Arguments;
 		const dyn: DynType<{
 			"area"(arg0: unknown): number;
 			"name"(arg0: unknown): RustStringType;
@@ -655,13 +716,13 @@ export function main(): undefined {
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}> = deref(shape);
-		const args21: [RustStringType, number] = [s2, dyn2.vtable.area(dyn2.data)] satisfies [RustStringType, number];
-		const args22: Argument[] = [Fmt.arg(args21[0], RustString.Display.fmt), Fmt.arg(args21[1], F64.Display.fmt)] satisfies Argument[];
-		v11 = Fmt.compose([
+		const args23: [RustStringType, number] = [s2, dyn2.vtable.area(dyn2.data)] satisfies [RustStringType, number];
+		const args24: Argument[] = [Fmt.arg(args23[0], RustString.Display.fmt), Fmt.arg(args23[1], F64.Display.fmt)] satisfies Argument[];
+		v12 = Fmt.compose([
 			"through an object: ",
 			" ",
 			"\n"
-		], args22, [{
+		], args24, [{
 			arg: 0,
 			fill: " ",
 			align: null,
@@ -682,7 +743,7 @@ export function main(): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		print(v11);
+		print(v12);
 	}
 	return;
 }

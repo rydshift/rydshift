@@ -11,7 +11,7 @@ const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 166, 5
 const panicSite2 = Location.at("tooling/fixtures/src/track_caller_closures.rs", 35, 5);
 const panicSite3 = Location.at("tooling/fixtures/src/track_caller_closures.rs", 37, 5);
 const panicSite4 = Location.at("tooling/fixtures/src/track_caller_closures.rs", 39, 5);
-function throughFn<F extends {
+export function throughFn<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(function_: F, drop0?: (value: F) => void): undefined {
 	{
@@ -36,7 +36,7 @@ function throughFn<F extends {
 		}
 	}
 }
-function throughFnMut<F extends {
+export function throughFnMut<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(function_: F, drop0?: (value: F) => void): undefined {
 	{
@@ -65,15 +65,15 @@ function throughFnMut<F extends {
 		}
 	}
 }
-function answered(): {
+export function answered(): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] {
-	return closureOf$[crate]_340018();
+	return closureOf$[crate]_371819();
 }
-type Holder<F> = {
+export type Holder<F> = {
 	held: F;
 };
-type Held<F> = {
+export type Held<F> = {
 	readonly tag: "Function";
 	0: F;
 };
@@ -164,17 +164,17 @@ export function panicCaseTrackCallerMap(): undefined {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = (value: number, caller0: LocationType, traitCaller: LocationType): number => {
 		if (value === 1) {
-			panicArguments(Fmt.compose(["tracked map"], [], []), caller0);
+			return panicArguments(Fmt.compose(["tracked map"], [], []), caller0);
 		}
 		return value;
 	};
 	const _value: OptionType<number> = Iter.next(Iter.mapTracked(Vec.intoIter<number>([1] satisfies number[], void 0, "positional"), tracked));
 	return;
 }
-const closureOf$[crate]_340018 = (): {
+const closureOf$[crate]_371819 = (): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"] => {
-	return Island.closureMade("[crate]:340018", [], (value: number, caller0: LocationType, traitCaller: LocationType): undefined => {
+	return Island.closureMade("[crate]:371819", [], (value: number, caller0: LocationType, traitCaller: LocationType): undefined => {
 		let v!: Arguments;
 		const args: [LocationType, number] = [caller0, value] satisfies [LocationType, number];
 		const args2: Argument[] = [Fmt.arg(args[1], U8.Display.fmt), Fmt.arg(args[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
@@ -207,9 +207,9 @@ const closureOf$[crate]_340018 = (): {
 		return;
 	});
 };
-Island.registerClosure("[crate]:340018", Island.of<[]>({
+Island.registerClosure("[crate]:371819", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_340018);
+}), closureOf$[crate]_371819);

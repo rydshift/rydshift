@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, U64, Usize, IntegerCrossing, Bool, Fmt, Closure, print, Island, Vec, unwinding, continued, continueUnwinding, Option, Tuple, Range, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, RangeType, FormatterType, FmtErrorType, HashMapType, HashSetType, HasherType, RandomStateType, HashDrain, Remade, LocationType } from "@rydshift/mirror";
+import { U8, U32, U64, Usize, IntegerCrossing, Bool, Fmt, Closure, print, Island, Vec, unwinding, continued, continueUnwinding, Option, Tuple, Range, lent, Discriminant, HashMap, HashSet, Iter, Location, Hasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RangeType, Ref, FormatterType, FmtErrorType, HashMapType, HashSetType, HasherType, HasherRecord, RandomStateType, HashDrain, Remade, LocationType } from "@rydshift/mirror";
 import { reset, panicAfter, hashed, impl17, impl19, drop_3, counted, tagged, drop_4, measured } from "./hash_tables.ts";
 import type { Counted, Value } from "./hash_tables.ts";
 const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
@@ -68,9 +68,9 @@ export function assertFieldsAreEq(self: Tiny): undefined {
 export function eq(self: Tiny, other: Tiny): boolean {
 	return self[0] === other[0];
 }
-export function hash<H>(self: Tiny, state: HasherType, drop0?: (value: HasherType) => void): undefined {
+export function hash<H>(self: Tiny, state: H, dictionary1: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: H) => void): undefined {
 	hashed();
-	U8.Hash.hash(self[0], state);
+	U8.Hash.hash(self[0], Hasher.ofHybrid(state, dictionary1));
 	return;
 }
 export function growth(): undefined {
@@ -529,7 +529,7 @@ export function growth(): undefined {
 			measured<{
 				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("small entries", (): undefined => {
-				const tiny: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 40), pointed$[crate]_289727), impl4, {
+				const tiny: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 40), pointed$[crate]_315195), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -562,7 +562,7 @@ export function growth(): undefined {
 			measured<{
 				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]>("sets", (): undefined => {
-				const left: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(20, 30), pointed$[crate]_289764), impl4, {
+				const left: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(20, 30), pointed$[crate]_315232), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -575,7 +575,7 @@ export function growth(): undefined {
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
-				const right: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 60), pointed$[crate]_289771), impl4, {
+				const right: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(0, 60), pointed$[crate]_315239), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -588,7 +588,7 @@ export function growth(): undefined {
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				}, HashMap.WIDE);
-				const apart: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(100, 110), pointed$[crate]_289778), impl4, {
+				const apart: HashSetType<Tiny, RandomStateType> = Iter.collectHashSet(Iter.map(Range.new<number>(100, 110), pointed$[crate]_315246), impl4, {
 					...impl3,
 					isEq: true
 				}, RandomState.Default, RandomState.BuildHasher, {
@@ -1093,30 +1093,30 @@ export const impl0 = { fmt: (arg0: Tiny, arg1: FormatterType): ResultType<undefi
 export const impl3 = { eq: (arg0: Tiny, arg1: Tiny, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { hash: <H>(arg0: Tiny, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl4 = { hash: <H>(arg0: Tiny, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
-const pointed$[crate]_289727: {
+const pointed$[crate]_315195: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:289727", pointed$[crate]_289727);
-const pointed$[crate]_289764: {
+Island.registerValue("[crate]:315195", pointed$[crate]_315195);
+const pointed$[crate]_315232: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:289764", pointed$[crate]_289764);
-const pointed$[crate]_289771: {
+Island.registerValue("[crate]:315232", pointed$[crate]_315232);
+const pointed$[crate]_315239: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:289771", pointed$[crate]_289771);
-const pointed$[crate]_289778: {
+Island.registerValue("[crate]:315239", pointed$[crate]_315239);
+const pointed$[crate]_315246: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Tiny;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:289778", pointed$[crate]_289778);
+Island.registerValue("[crate]:315246", pointed$[crate]_315246);

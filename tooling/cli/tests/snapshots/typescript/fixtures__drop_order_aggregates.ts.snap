@@ -4,21 +4,21 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Str, RustString, Fmt, print, Vec, panicLiteral, unwinding, continued, continueUnwinding, Discriminant } from "@rydshift/mirror";
 import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
-function dropGlue0(value: Noisy): void {
+function dropGlue1(value: Noisy): void {
 	drop(value);
 }
-function dropGlue1(value: Holder): void {
+function dropGlue0(value: Holder): void {
 	let failure2!: unknown;
 	try {
 		if (value.tag === "Two") {
 			let failure!: unknown;
 			try {
-				dropGlue0(value[0]);
+				dropGlue1(value[0]);
 			} catch (error) {
 				failure = continued(failure, error);
 			}
 			try {
-				dropGlue0(value[1]);
+				dropGlue1(value[1]);
 			} catch (error2) {
 				failure = continued(failure, error2);
 			}
@@ -31,7 +31,7 @@ function dropGlue1(value: Holder): void {
 	}
 	try {
 		if (value.tag === "Named") {
-			dropGlue0(value.only);
+			dropGlue1(value.only);
 		}
 	} catch (error4) {
 		failure2 = continued(failure2, error4);
@@ -42,23 +42,23 @@ function dropGlue1(value: Holder): void {
 }
 function dropGlue2(value: Noisy[]): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue0(element);
+		dropGlue1(element);
 	});
 }
 function dropGlue3(value: Noisy[]): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue0(element);
+		dropGlue1(element);
 	});
 }
 function dropGlue4(value: [Noisy, Noisy]): void {
 	let failure3!: unknown;
 	try {
-		dropGlue0(value[0]);
+		dropGlue1(value[0]);
 	} catch (error5) {
 		failure3 = continued(failure3, error5);
 	}
 	try {
-		dropGlue0(value[1]);
+		dropGlue1(value[1]);
 	} catch (error6) {
 		failure3 = continued(failure3, error6);
 	}
@@ -69,12 +69,12 @@ function dropGlue4(value: [Noisy, Noisy]): void {
 function dropGlue5(value: Pair): void {
 	let failure4!: unknown;
 	try {
-		dropGlue0(value.left);
+		dropGlue1(value.left);
 	} catch (error7) {
 		failure4 = continued(failure4, error7);
 	}
 	try {
-		dropGlue0(value.right);
+		dropGlue1(value.right);
 	} catch (error8) {
 		failure4 = continued(failure4, error8);
 	}
@@ -82,7 +82,7 @@ function dropGlue5(value: Pair): void {
 		throw continueUnwinding(failure4);
 	}
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -103,11 +103,11 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Pair = {
+export type Pair = {
 	left: Noisy;
 	right: Noisy;
 };
-type Holder = {
+export type Holder = {
 	readonly tag: "Two";
 	0: Noisy;
 	1: Noisy;
@@ -115,7 +115,7 @@ type Holder = {
 	readonly tag: "Named";
 	only: Noisy;
 };
-const Holder = { names: function(self: Holder): RustStringType {
+export const Holder = { names: function(self: Holder): RustStringType {
 	let matched: boolean = false;
 	let first!: Noisy;
 	let second!: Noisy;
@@ -163,42 +163,18 @@ const Holder = { names: function(self: Holder): RustStringType {
 export function main(): undefined {
 	const _first: Noisy = { 0: "local first" } satisfies Noisy;
 	{
-		let unwound12 = false;
+		let unwound8 = false;
 		try {
 			const _second: Noisy = { 0: "local second" } satisfies Noisy;
 			{
-				let unwound11 = false;
+				let unwound7 = false;
 				try {
-					const held: Noisy = { 0: "pair left" } satisfies Noisy;
-					let s!: Noisy;
-					let live = true;
-					{
-						let unwound = false;
-						try {
-							s = { 0: "pair right" } satisfies Noisy;
-							live = false;
-						} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								if (live) {
-									dropGlue0(held);
-								}
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								if (live) {
-									dropGlue0(held);
-								}
-							}
-						}
-					}
 					const pair: Pair = {
-						left: held,
-						right: s
+						left: { 0: "pair left" } satisfies Noisy,
+						right: { 0: "pair right" } satisfies Noisy
 					} satisfies Pair;
 					{
-						let unwound10 = false;
+						let unwound6 = false;
 						try {
 							let v!: Arguments;
 							const args: [string, string] = [pair.left[0], pair.right[0]] satisfies [string, string];
@@ -229,61 +205,13 @@ export function main(): undefined {
 								debugHex: null
 							}]);
 							print(v);
-							const held2: Noisy = { 0: "tuple 0" } satisfies Noisy;
-							let s2!: Noisy;
-							let live2 = true;
+							const _tuple: [Noisy, Noisy] = [{ 0: "tuple 0" } satisfies Noisy, { 0: "tuple 1" } satisfies Noisy] satisfies [Noisy, Noisy];
 							{
-								let unwound2 = false;
+								let unwound5 = false;
 								try {
-									s2 = { 0: "tuple 1" } satisfies Noisy;
-									live2 = false;
-								} catch (thrown2) {
-									unwound2 = true;
-									unwinding(thrown2, () => {
-										if (live2) {
-											dropGlue0(held2);
-										}
-									});
-									throw thrown2;
-								} finally {
-									if (!unwound2) {
-										if (live2) {
-											dropGlue0(held2);
-										}
-									}
-								}
-							}
-							const _tuple: [Noisy, Noisy] = [held2, s2] satisfies [Noisy, Noisy];
-							{
-								let unwound9 = false;
-								try {
-									const held3: Noisy = { 0: "array 0" } satisfies Noisy;
-									let s3!: Noisy;
-									let live3 = true;
+									const _array: Noisy[] = [{ 0: "array 0" } satisfies Noisy, { 0: "array 1" } satisfies Noisy] satisfies Noisy[];
 									{
-										let unwound3 = false;
-										try {
-											s3 = { 0: "array 1" } satisfies Noisy;
-											live3 = false;
-										} catch (thrown3) {
-											unwound3 = true;
-											unwinding(thrown3, () => {
-												if (live3) {
-													dropGlue0(held3);
-												}
-											});
-											throw thrown3;
-										} finally {
-											if (!unwound3) {
-												if (live3) {
-													dropGlue0(held3);
-												}
-											}
-										}
-									}
-									const _array: Noisy[] = [held3, s3] satisfies Noisy[];
-									{
-										let unwound8 = false;
+										let unwound4 = false;
 										try {
 											let vector: Noisy[] = Vec.made([{ 0: "vec 0" } satisfies Noisy] satisfies Noisy[], {
 												size: 16,
@@ -302,47 +230,23 @@ export function main(): undefined {
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											});
 											{
-												let unwound7 = false;
+												let unwound3 = false;
 												try {
 													Vec.push(vector, { 0: "vec 1" } satisfies Noisy);
-													const held4: Noisy = { 0: "variant 0" } satisfies Noisy;
-													let s4!: Noisy;
-													let live4 = true;
-													{
-														let unwound4 = false;
-														try {
-															s4 = { 0: "variant 1" } satisfies Noisy;
-															live4 = false;
-														} catch (thrown4) {
-															unwound4 = true;
-															unwinding(thrown4, () => {
-																if (live4) {
-																	dropGlue0(held4);
-																}
-															});
-															throw thrown4;
-														} finally {
-															if (!unwound4) {
-																if (live4) {
-																	dropGlue0(held4);
-																}
-															}
-														}
-													}
 													const two: Holder = ({
 														tag: "Two",
-														0: held4,
-														1: s4
+														0: { 0: "variant 0" } satisfies Noisy,
+														1: { 0: "variant 1" } satisfies Noisy
 													} satisfies Holder) as Holder;
 													{
-														let unwound6 = false;
+														let unwound2 = false;
 														try {
 															const named: Holder = ({
 																tag: "Named",
 																only: { 0: "variant named" } satisfies Noisy
 															} satisfies Holder) as Holder;
 															{
-																let unwound5 = false;
+																let unwound = false;
 																try {
 																	let v2!: Arguments;
 																	const args3: [RustStringType, RustStringType] = [Holder.names(two), Holder.names(named)] satisfies [RustStringType, RustStringType];
@@ -374,105 +278,105 @@ export function main(): undefined {
 																	}]);
 																	print(v2);
 																	print(Fmt.compose(["leaving the block\n"], [], []));
-																} catch (thrown5) {
-																	unwound5 = true;
-																	unwinding(thrown5, () => {
-																		dropGlue1(named);
+																} catch (thrown) {
+																	unwound = true;
+																	unwinding(thrown, () => {
+																		dropGlue0(named);
 																	});
-																	throw thrown5;
+																	throw thrown;
 																} finally {
-																	if (!unwound5) {
-																		dropGlue1(named);
+																	if (!unwound) {
+																		dropGlue0(named);
 																	}
 																}
 															}
-														} catch (thrown6) {
-															unwound6 = true;
-															unwinding(thrown6, () => {
-																dropGlue1(two);
+														} catch (thrown2) {
+															unwound2 = true;
+															unwinding(thrown2, () => {
+																dropGlue0(two);
 															});
-															throw thrown6;
+															throw thrown2;
 														} finally {
-															if (!unwound6) {
-																dropGlue1(two);
+															if (!unwound2) {
+																dropGlue0(two);
 															}
 														}
 													}
-												} catch (thrown7) {
-													unwound7 = true;
-													unwinding(thrown7, () => {
+												} catch (thrown3) {
+													unwound3 = true;
+													unwinding(thrown3, () => {
 														dropGlue2(vector);
 													});
-													throw thrown7;
+													throw thrown3;
 												} finally {
-													if (!unwound7) {
+													if (!unwound3) {
 														dropGlue2(vector);
 													}
 												}
 											}
-										} catch (thrown8) {
-											unwound8 = true;
-											unwinding(thrown8, () => {
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
 												dropGlue3(_array);
 											});
-											throw thrown8;
+											throw thrown4;
 										} finally {
-											if (!unwound8) {
+											if (!unwound4) {
 												dropGlue3(_array);
 											}
 										}
 									}
-								} catch (thrown9) {
-									unwound9 = true;
-									unwinding(thrown9, () => {
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
 										dropGlue4(_tuple);
 									});
-									throw thrown9;
+									throw thrown5;
 								} finally {
-									if (!unwound9) {
+									if (!unwound5) {
 										dropGlue4(_tuple);
 									}
 								}
 							}
-						} catch (thrown10) {
-							unwound10 = true;
-							unwinding(thrown10, () => {
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
 								dropGlue5(pair);
 							});
-							throw thrown10;
+							throw thrown6;
 						} finally {
-							if (!unwound10) {
+							if (!unwound6) {
 								dropGlue5(pair);
 							}
 						}
 					}
-				} catch (thrown11) {
-					unwound11 = true;
-					unwinding(thrown11, () => {
-						dropGlue0(_second);
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						dropGlue1(_second);
 					});
-					throw thrown11;
+					throw thrown7;
 				} finally {
-					if (!unwound11) {
-						dropGlue0(_second);
+					if (!unwound7) {
+						dropGlue1(_second);
 					}
 				}
 			}
-		} catch (thrown12) {
-			unwound12 = true;
-			unwinding(thrown12, () => {
-				dropGlue0(_first);
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				dropGlue1(_first);
 			});
-			throw thrown12;
+			throw thrown8;
 		} finally {
-			if (!unwound12) {
-				dropGlue0(_first);
+			if (!unwound8) {
+				dropGlue1(_first);
 			}
 		}
 	}
 	let slot: Noisy = { 0: "old slot" } satisfies Noisy;
 	{
-		let unwound15 = false;
+		let unwound10 = false;
 		try {
 			let v3!: Arguments;
 			const args5: [string] = [slot[0]] satisfies [string];
@@ -491,7 +395,7 @@ export function main(): undefined {
 			print(v3);
 			const old: Noisy = slot;
 			slot = { 0: "new slot" } satisfies Noisy;
-			dropGlue0(old);
+			dropGlue1(old);
 			let v4!: Arguments;
 			const args7: [string] = [slot[0]] satisfies [string];
 			const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
@@ -507,41 +411,16 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v4);
-			const held5: Noisy = { 0: "old left" } satisfies Noisy;
-			let s5!: Noisy;
-			let live5 = true;
-			{
-				let unwound13 = false;
-				try {
-					s5 = { 0: "kept right" } satisfies Noisy;
-					live5 = false;
-				} catch (thrown13) {
-					unwound13 = true;
-					unwinding(thrown13, () => {
-						if (live5) {
-							dropGlue0(held5);
-						}
-					});
-					throw thrown13;
-				} finally {
-					if (!unwound13) {
-						if (live5) {
-							dropGlue0(held5);
-						}
-					}
-				}
-			}
 			let pair2: Pair = {
-				left: held5,
-				right: s5
+				left: { 0: "old left" } satisfies Noisy,
+				right: { 0: "kept right" } satisfies Noisy
 			} satisfies Pair;
 			{
-				let unwound14 = false;
+				let unwound9 = false;
 				try {
-					const value: Noisy = { 0: "new left" } satisfies Noisy;
 					const old2: Noisy = pair2.left;
-					pair2.left = value;
-					dropGlue0(old2);
+					pair2.left = { 0: "new left" } satisfies Noisy;
+					dropGlue1(old2);
 					let v5!: Arguments;
 					const args9: [string, string] = [pair2.left[0], pair2.right[0]] satisfies [string, string];
 					const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt), Fmt.arg(args9[1], Str.Display.fmt)] satisfies Argument[];
@@ -573,27 +452,27 @@ export function main(): undefined {
 					print(v5);
 					print(Fmt.compose(["end of main\n"], [], []));
 					return;
-				} catch (thrown14) {
-					unwound14 = true;
-					unwinding(thrown14, () => {
+				} catch (thrown9) {
+					unwound9 = true;
+					unwinding(thrown9, () => {
 						dropGlue5(pair2);
 					});
-					throw thrown14;
+					throw thrown9;
 				} finally {
-					if (!unwound14) {
+					if (!unwound9) {
 						dropGlue5(pair2);
 					}
 				}
 			}
-		} catch (thrown15) {
-			unwound15 = true;
-			unwinding(thrown15, () => {
-				dropGlue0(slot);
+		} catch (thrown10) {
+			unwound10 = true;
+			unwinding(thrown10, () => {
+				dropGlue1(slot);
 			});
-			throw thrown15;
+			throw thrown10;
 		} finally {
-			if (!unwound15) {
-				dropGlue0(slot);
+			if (!unwound10) {
+				dropGlue1(slot);
 			}
 		}
 	}

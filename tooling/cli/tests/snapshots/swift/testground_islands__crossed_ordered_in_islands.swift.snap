@@ -1,0 +1,88 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import RydshiftIsland_testground_islands
+
+extension crate {
+    public enum crossed_ordered_in_islands {
+        public struct Placed<T> {
+            public var place: T
+
+            public init(place: T) {
+                self.place = place
+            }
+
+            public static func _drop<DropT: RydshiftMirror.DropGlue>(_ value: Self, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> () where DropT.Value == T {
+                try DropT.drop(value.place)
+            }
+        }
+
+        public enum impl0<T, Witness1: RydshiftMirror.CloneWitness, DropT: RydshiftMirror.DropGlue>: RydshiftMirror.CloneWitness where Witness1.Value == T, DropT.Value == T {
+            public typealias Value = crate.crossed_ordered_in_islands.Placed<T>
+
+            public static func cloneFrom(_ value: inout crate.crossed_ordered_in_islands.Placed<T>, _ source: crate.crossed_ordered_in_islands.Placed<T>, at location: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+                let made = try `Self`.clone(source, at: location)
+                let held = value
+                value = made
+                let dropping = { (dropped: crate.crossed_ordered_in_islands.Placed<T>) throws(RydshiftMirror.Panic) -> () in
+                    try crate.crossed_ordered_in_islands.Placed<T>._drop(dropped, DropT.self)
+                }
+                try dropping(held)
+            }
+
+            public static func clone(_ this: crate.crossed_ordered_in_islands.Placed<T>, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.crossed_ordered_in_islands.Placed<T> {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.crossed_ordered_in_islands.Placed<T>) throws(RydshiftMirror.Panic) -> crate.crossed_ordered_in_islands.Placed<T> {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.crossed_ordered_in_islands.Placed<T>, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.crossed_ordered_in_islands.Placed<T> {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.crossed_ordered_in_islands.Placed<T>) throws(RydshiftMirror.Panic) -> crate.crossed_ordered_in_islands.Placed<T> {
+                return crate.crossed_ordered_in_islands.Placed<T>(place: try Witness1.clone(this.place, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_ordered_in_islands.rs", line: (15 as Swift.UInt32), column: (10 as Swift.UInt32))))
+            }
+        }
+
+        public enum impl1<T, Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness>: RydshiftMirror.CopyWitness where Witness1.Value == T, Witness2.Value == T {
+            public typealias Value = crate.crossed_ordered_in_islands.Placed<T>
+
+            public static func copy(_ value: crate.crossed_ordered_in_islands.Placed<T>) -> crate.crossed_ordered_in_islands.Placed<T> {
+                return crate.crossed_ordered_in_islands.Placed<T>(place: Witness1.copy(value.place))
+            }
+        }
+
+        public enum impl2<T, Witness1: RydshiftMirror.DebugWitness, DropT: RydshiftMirror.DropGlue>: RydshiftMirror.DebugWitness where Witness1.Value == T, DropT.Value == T {
+            public typealias Value = crate.crossed_ordered_in_islands.Placed<T>
+
+            public static func fmt(_ this: crate.crossed_ordered_in_islands.Placed<T>, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: T = this.place
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try Witness1.fmt(value, formatter)
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Placed"), [(RydshiftMirror.Str("place"), RydshiftMirror.DynDebug(called_closure_0))])
+            }
+        }
+
+        public struct Counting<Value_0> {
+            public var from: Swift.UInt32
+
+            public var made: RydshiftMirror.FnPointer<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Value_0>
+
+            public init(from: Swift.UInt32, made: RydshiftMirror.FnPointer<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Value_0>) {
+                self.from = from
+                self.made = made
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Island.call(crate._islandEntries, { () -> () in
+                rydshift_lib_testground_islands_island_2101()
+            })
+        }
+    }
+}

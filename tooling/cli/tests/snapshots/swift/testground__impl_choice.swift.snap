@@ -189,7 +189,7 @@ extension crate {
         }
 
         public protocol Object_Describe: RydshiftMirror.DynamicLayout {
-            func Describe_text() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_impl_choice_Describe_text() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -210,7 +210,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func Describe_text() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_impl_choice_Describe_text() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.text(self.value.value)
                 }
 
@@ -220,6 +220,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -234,9 +246,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Describe_text() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_impl_choice_Describe_text() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.text(self.value.value)
                 }
 
@@ -246,6 +259,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -260,9 +287,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Describe_text() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_impl_choice_Describe_text() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.text(self.value)
                 }
 
@@ -273,13 +301,27 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness: crate.impl_choice.Describe {
                 public typealias Value = any crate.impl_choice.Object_Describe
 
                 public static func text(_ param0: any crate.impl_choice.Object_Describe) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Describe_text()
+                    return try param0.testground_impl_choice_Describe_text()
                 }
             }
         }
@@ -526,25 +568,25 @@ extension crate {
         public protocol Container {
             associatedtype Value
 
-            associatedtype _Associated4402_Item
+            associatedtype _Associated4818_Item
 
-            static func _drop_Associated4402_Item(_ param0: _Associated4402_Item) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated4818_Item(_ param0: _Associated4818_Item) throws(RydshiftMirror.Panic) -> ()
 
-            static func first(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated4402_Item
+            static func first(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated4818_Item
         }
 
-        public enum Container__Associated4402_Item_Glue<Witness: Container>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated4402_Item
+        public enum Container__Associated4818_Item_Glue<Witness: Container>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated4818_Item
 
-            public static func drop(_ value: Witness._Associated4402_Item) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated4402_Item(value)
+            public static func drop(_ value: Witness._Associated4818_Item) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated4818_Item(value)
             }
         }
 
-        public protocol Object_Container<_Associated4402_Item>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated4402_Item
+        public protocol Object_Container<_Associated4818_Item>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated4818_Item
 
-            func Container_first() throws(RydshiftMirror.Panic) -> _Associated4402_Item
+            func testground_impl_choice_Container_first() throws(RydshiftMirror.Panic) -> _Associated4818_Item
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -565,9 +607,9 @@ extension crate {
                     self.glue = glue
                 }
 
-                public typealias _Associated4402_Item = ObjectImplWitness._Associated4402_Item
+                public typealias _Associated4818_Item = ObjectImplWitness._Associated4818_Item
 
-                public func Container_first() throws(RydshiftMirror.Panic) -> _Associated4402_Item {
+                public func testground_impl_choice_Container_first() throws(RydshiftMirror.Panic) -> _Associated4818_Item {
                     return try ObjectImplWitness.first(self.value.value)
                 }
 
@@ -577,6 +619,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -591,11 +645,12 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public typealias _Associated4402_Item = ObjectImplWitness._Associated4402_Item
+                public typealias _Associated4818_Item = ObjectImplWitness._Associated4818_Item
 
-                public func Container_first() throws(RydshiftMirror.Panic) -> _Associated4402_Item {
+                public func testground_impl_choice_Container_first() throws(RydshiftMirror.Panic) -> _Associated4818_Item {
                     return try ObjectImplWitness.first(self.value.value)
                 }
 
@@ -605,6 +660,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -619,11 +688,12 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public typealias _Associated4402_Item = ObjectImplWitness._Associated4402_Item
+                public typealias _Associated4818_Item = ObjectImplWitness._Associated4818_Item
 
-                public func Container_first() throws(RydshiftMirror.Panic) -> _Associated4402_Item {
+                public func testground_impl_choice_Container_first() throws(RydshiftMirror.Panic) -> _Associated4818_Item {
                     return try ObjectImplWitness.first(self.value)
                 }
 
@@ -634,19 +704,33 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.impl_choice.Container where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.impl_choice.Object_Container<ObjectAssociated0>
 
-                public typealias _Associated4402_Item = ObjectAssociated0
+                public typealias _Associated4818_Item = ObjectAssociated0
 
-                public static func _drop_Associated4402_Item(_ param0: _Associated4402_Item) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated4818_Item(_ param0: _Associated4818_Item) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
                 public static func first(_ param0: any crate.impl_choice.Object_Container<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> ObjectAssociated0 {
-                    return try param0.Container_first()
+                    return try param0.testground_impl_choice_Container_first()
                 }
             }
         }
@@ -665,9 +749,9 @@ extension crate {
         public enum impl16: crate.impl_choice.Container {
             public typealias Value = crate.impl_choice.Pair
 
-            public typealias _Associated4402_Item = Swift.Int32
+            public typealias _Associated4818_Item = Swift.Int32
 
-            public static func _drop_Associated4402_Item(_ dropped: Swift.Int32) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated4818_Item(_ dropped: Swift.Int32) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func first(_ this: crate.impl_choice.Pair) throws(RydshiftMirror.Panic) -> Swift.Int32 {
@@ -678,9 +762,9 @@ extension crate {
         public enum impl17: crate.impl_choice.Container {
             public typealias Value = crate.impl_choice.Wrapper<RydshiftMirror.Str>
 
-            public typealias _Associated4402_Item = RydshiftMirror.RustString
+            public typealias _Associated4818_Item = RydshiftMirror.RustString
 
-            public static func _drop_Associated4402_Item(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated4818_Item(_ dropped: RydshiftMirror.RustString) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func first(_ this: crate.impl_choice.Wrapper<RydshiftMirror.Str>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
@@ -688,16 +772,16 @@ extension crate {
             }
         }
 
-        public static func first_twice<C, Witness1: crate.impl_choice.Container, DropC: RydshiftMirror.DropGlue>(_ container: C, _ witness1: Witness1.Type, _ dropC: DropC.Type) throws(RydshiftMirror.Panic) -> (Witness1._Associated4402_Item, Witness1._Associated4402_Item) where Witness1.Value == C, DropC.Value == C {
-            var operand: Swift.Optional<Witness1._Associated4402_Item> = .`some`(try Witness1.first(container))
-            var value: Witness1._Associated4402_Item
+        public static func first_twice<C, Witness1: crate.impl_choice.Container, DropC: RydshiftMirror.DropGlue>(_ container: C, _ witness1: Witness1.Type, _ dropC: DropC.Type) throws(RydshiftMirror.Panic) -> (Witness1._Associated4818_Item, Witness1._Associated4818_Item) where Witness1.Value == C, DropC.Value == C {
+            var operand: Swift.Optional<Witness1._Associated4818_Item> = .`some`(try Witness1.first(container))
+            var value: Witness1._Associated4818_Item
             do throws(RydshiftMirror.Panic) {
                 value = try Witness1.first(container)
             } catch let panic {
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if case .`some`(let dropped) = operand {
                         operand = nil
-                        try Witness1._drop_Associated4402_Item(dropped)
+                        try Witness1._drop_Associated4818_Item(dropped)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic, called_closure_0)
@@ -740,9 +824,9 @@ extension crate {
         }
 
         public protocol Object_Weight: RydshiftMirror.DynamicLayout {
-            func Weight_weight() throws(RydshiftMirror.Panic) -> Swift.Int32
+            func testground_impl_choice_Weight_weight() throws(RydshiftMirror.Panic) -> Swift.Int32
 
-            func Weight_doubled() throws(RydshiftMirror.Panic) -> Swift.Int32
+            func testground_impl_choice_Weight_doubled() throws(RydshiftMirror.Panic) -> Swift.Int32
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -763,11 +847,11 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func Weight_weight() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_impl_choice_Weight_weight() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.weight(self.value.value)
                 }
 
-                public func Weight_doubled() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_impl_choice_Weight_doubled() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.doubled(self.value.value)
                 }
 
@@ -777,6 +861,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -791,13 +887,14 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Weight_weight() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_impl_choice_Weight_weight() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.weight(self.value.value)
                 }
 
-                public func Weight_doubled() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_impl_choice_Weight_doubled() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.doubled(self.value.value)
                 }
 
@@ -807,6 +904,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -821,13 +932,14 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Weight_weight() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_impl_choice_Weight_weight() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.weight(self.value)
                 }
 
-                public func Weight_doubled() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func testground_impl_choice_Weight_doubled() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.doubled(self.value)
                 }
 
@@ -838,17 +950,31 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness: crate.impl_choice.Weight {
                 public typealias Value = any crate.impl_choice.Object_Weight
 
                 public static func weight(_ param0: any crate.impl_choice.Object_Weight) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                    return try param0.Weight_weight()
+                    return try param0.testground_impl_choice_Weight_weight()
                 }
 
                 public static func doubled(_ param0: any crate.impl_choice.Object_Weight) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                    return try param0.Weight_doubled()
+                    return try param0.testground_impl_choice_Weight_doubled()
                 }
 
                 public static func _dropValue(_ dropped: any crate.impl_choice.Object_Weight) throws(RydshiftMirror.Panic) -> () {
@@ -1013,7 +1139,7 @@ extension crate {
         public protocol Object_Render<Target>: RydshiftMirror.DynamicLayout {
             associatedtype Target
 
-            func Render_render() throws(RydshiftMirror.Panic) -> Target
+            func testground_impl_choice_Render_render() throws(RydshiftMirror.Panic) -> Target
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -1036,7 +1162,7 @@ extension crate {
 
                 public typealias Target = ObjectImplWitness.Target
 
-                public func Render_render() throws(RydshiftMirror.Panic) -> Target {
+                public func testground_impl_choice_Render_render() throws(RydshiftMirror.Panic) -> Target {
                     return try ObjectImplWitness.render(self.value.value)
                 }
 
@@ -1046,6 +1172,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -1060,11 +1198,12 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Target = ObjectImplWitness.Target
 
-                public func Render_render() throws(RydshiftMirror.Panic) -> Target {
+                public func testground_impl_choice_Render_render() throws(RydshiftMirror.Panic) -> Target {
                     return try ObjectImplWitness.render(self.value.value)
                 }
 
@@ -1074,6 +1213,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -1088,11 +1241,12 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Target = ObjectImplWitness.Target
 
-                public func Render_render() throws(RydshiftMirror.Panic) -> Target {
+                public func testground_impl_choice_Render_render() throws(RydshiftMirror.Panic) -> Target {
                     return try ObjectImplWitness.render(self.value)
                 }
 
@@ -1103,6 +1257,20 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0>: crate.impl_choice.Render {
@@ -1111,7 +1279,7 @@ extension crate {
                 public typealias Target = ObjectAssociated0
 
                 public static func render(_ param0: any crate.impl_choice.Object_Render<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> ObjectAssociated0 {
-                    return try param0.Render_render()
+                    return try param0.testground_impl_choice_Render_render()
                 }
             }
         }
@@ -1630,7 +1798,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 12540269438202692203, high: 5607383650674268642)
+                return RydshiftMirror.TypeId(low: 12855816314958882742, high: 15668454680504724933)
             }
         }
 
@@ -1656,7 +1824,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 11076359780399155211, high: 1626888639425429941)
+                return RydshiftMirror.TypeId(low: 14863719405973790051, high: 13755454831379477474)
             }
         }
 
@@ -1682,7 +1850,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 10456949522746926980, high: 12191568330187392617)
+                return RydshiftMirror.TypeId(low: 5859076958931099394, high: 5061017978718409640)
             }
         }
     }

@@ -127,9 +127,9 @@ extension crate.associated_records {
         public protocol Object_Refiller<P>: RydshiftMirror.DynamicLayout {
             associatedtype P
 
-            func Refiller_refill<Witness3: RydshiftMirror.CloneWitness>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P
+            func testground_associated_records_mutated_Refiller_refill<Witness3: RydshiftMirror.CloneWitness>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P
 
-            func Refiller_swapped(_ param0: RydshiftMirror.MutRef<P>, _ param1: RydshiftMirror.MutRef<P>) throws(RydshiftMirror.Panic) -> ()
+            func testground_associated_records_mutated_Refiller_swapped(_ param0: RydshiftMirror.MutRef<P>, _ param1: RydshiftMirror.MutRef<P>) throws(RydshiftMirror.Panic) -> ()
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -152,11 +152,11 @@ extension crate.associated_records {
 
                 public typealias P = ObjectImplWitness.P
 
-                public func Refiller_refill<Witness3: RydshiftMirror.CloneWitness>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P {
+                public func testground_associated_records_mutated_Refiller_refill<Witness3: RydshiftMirror.CloneWitness>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P {
                     return try ObjectImplWitness.refill(self.value.value, param1, param2, witness3)
                 }
 
-                public func Refiller_swapped(_ param0: RydshiftMirror.MutRef<P>, _ param1: RydshiftMirror.MutRef<P>) throws(RydshiftMirror.Panic) -> () {
+                public func testground_associated_records_mutated_Refiller_swapped(_ param0: RydshiftMirror.MutRef<P>, _ param1: RydshiftMirror.MutRef<P>) throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness.swapped(self.value.value, param0, param1)
                 }
 
@@ -166,6 +166,18 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -180,15 +192,16 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias P = ObjectImplWitness.P
 
-                public func Refiller_refill<Witness3: RydshiftMirror.CloneWitness>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P {
+                public func testground_associated_records_mutated_Refiller_refill<Witness3: RydshiftMirror.CloneWitness>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P {
                     return try ObjectImplWitness.refill(self.value.value, param1, param2, witness3)
                 }
 
-                public func Refiller_swapped(_ param0: RydshiftMirror.MutRef<P>, _ param1: RydshiftMirror.MutRef<P>) throws(RydshiftMirror.Panic) -> () {
+                public func testground_associated_records_mutated_Refiller_swapped(_ param0: RydshiftMirror.MutRef<P>, _ param1: RydshiftMirror.MutRef<P>) throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness.swapped(self.value.value, param0, param1)
                 }
 
@@ -198,6 +211,20 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -212,15 +239,16 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias P = ObjectImplWitness.P
 
-                public func Refiller_refill<Witness3: RydshiftMirror.CloneWitness>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P {
+                public func testground_associated_records_mutated_Refiller_refill<Witness3: RydshiftMirror.CloneWitness>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P {
                     return try ObjectImplWitness.refill(self.value, param1, param2, witness3)
                 }
 
-                public func Refiller_swapped(_ param0: RydshiftMirror.MutRef<P>, _ param1: RydshiftMirror.MutRef<P>) throws(RydshiftMirror.Panic) -> () {
+                public func testground_associated_records_mutated_Refiller_swapped(_ param0: RydshiftMirror.MutRef<P>, _ param1: RydshiftMirror.MutRef<P>) throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness.swapped(self.value, param0, param1)
                 }
 
@@ -231,6 +259,20 @@ extension crate.associated_records {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0>: crate.associated_records.mutated.Refiller {
@@ -239,11 +281,11 @@ extension crate.associated_records {
                 public typealias P = ObjectAssociated0
 
                 public static func refill<Witness3: RydshiftMirror.CloneWitness>(_ param0: Value, _ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P {
-                    return try param0.Refiller_refill(param1, param2, witness3)
+                    return try param0.testground_associated_records_mutated_Refiller_refill(param1, param2, witness3)
                 }
 
                 public static func swapped(_ param0: any crate.associated_records.mutated.Object_Refiller<ObjectAssociated0>, _ param1: RydshiftMirror.MutRef<ObjectAssociated0>, _ param2: RydshiftMirror.MutRef<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> () {
-                    return try param0.Refiller_swapped(param1, param2)
+                    return try param0.testground_associated_records_mutated_Refiller_swapped(param1, param2)
                 }
             }
         }
@@ -322,15 +364,15 @@ extension crate.associated_records {
 
             associatedtype _Associated664_PartBound1: RydshiftMirror.CloneWitness where _Associated664_PartBound1.Value == _Associated664_Part
 
-            func Mutated_part() throws(RydshiftMirror.Panic) -> _Associated664_Part
+            func testground_associated_records_mutated_Mutated_part() throws(RydshiftMirror.Panic) -> _Associated664_Part
 
-            func Mutated_fill(_ param0: inout crate.associated_records.mutated.Bag<_Associated664_Part>, _ param1: Swift.Bool) throws(RydshiftMirror.Panic) -> ()
+            func testground_associated_records_mutated_Mutated_fill(_ param0: inout crate.associated_records.mutated.Bag<_Associated664_Part>, _ param1: Swift.Bool) throws(RydshiftMirror.Panic) -> ()
 
-            func Mutated_emptied(_ param0: inout crate.associated_records.mutated.Bag<_Associated664_Part>) throws(RydshiftMirror.Panic) -> ()
+            func testground_associated_records_mutated_Mutated_emptied(_ param0: inout crate.associated_records.mutated.Bag<_Associated664_Part>) throws(RydshiftMirror.Panic) -> ()
 
-            func Mutated_refilled(_ param0: any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<_Associated664_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_associated_records_mutated_Mutated_refilled(_ param0: any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<_Associated664_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            func Mutated_refiller() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<_Associated664_Part>>>
+            func testground_associated_records_mutated_Mutated_refiller() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<_Associated664_Part>>>
 
             func Debug_fmt(_ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult
 
@@ -359,23 +401,23 @@ extension crate.associated_records {
 
                 public typealias _Associated664_PartBound1 = ObjectImplWitness._Associated664_PartBound1
 
-                public func Mutated_part() throws(RydshiftMirror.Panic) -> _Associated664_Part {
+                public func testground_associated_records_mutated_Mutated_part() throws(RydshiftMirror.Panic) -> _Associated664_Part {
                     return try ObjectImplWitness.part(self.value.value)
                 }
 
-                public func Mutated_fill(_ param0: inout crate.associated_records.mutated.Bag<_Associated664_Part>, _ param1: Swift.Bool) throws(RydshiftMirror.Panic) -> () {
+                public func testground_associated_records_mutated_Mutated_fill(_ param0: inout crate.associated_records.mutated.Bag<_Associated664_Part>, _ param1: Swift.Bool) throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness.fill(self.value.value, &param0, param1)
                 }
 
-                public func Mutated_emptied(_ param0: inout crate.associated_records.mutated.Bag<_Associated664_Part>) throws(RydshiftMirror.Panic) -> () {
+                public func testground_associated_records_mutated_Mutated_emptied(_ param0: inout crate.associated_records.mutated.Bag<_Associated664_Part>) throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness.emptied(self.value.value, &param0)
                 }
 
-                public func Mutated_refilled(_ param0: any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<_Associated664_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_mutated_Mutated_refilled(_ param0: any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<_Associated664_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.refilled(self.value.value, param0)
                 }
 
-                public func Mutated_refiller() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<_Associated664_Part>>> {
+                public func testground_associated_records_mutated_Mutated_refiller() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<_Associated664_Part>>> {
                     return try ObjectImplWitness.refiller(self.value.value)
                 }
 
@@ -389,6 +431,18 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -403,6 +457,7 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias _Associated664_Part = ObjectImplWitness._Associated664_Part
@@ -411,23 +466,23 @@ extension crate.associated_records {
 
                 public typealias _Associated664_PartBound1 = ObjectImplWitness._Associated664_PartBound1
 
-                public func Mutated_part() throws(RydshiftMirror.Panic) -> _Associated664_Part {
+                public func testground_associated_records_mutated_Mutated_part() throws(RydshiftMirror.Panic) -> _Associated664_Part {
                     return try ObjectImplWitness.part(self.value.value)
                 }
 
-                public func Mutated_fill(_ param0: inout crate.associated_records.mutated.Bag<_Associated664_Part>, _ param1: Swift.Bool) throws(RydshiftMirror.Panic) -> () {
+                public func testground_associated_records_mutated_Mutated_fill(_ param0: inout crate.associated_records.mutated.Bag<_Associated664_Part>, _ param1: Swift.Bool) throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness.fill(self.value.value, &param0, param1)
                 }
 
-                public func Mutated_emptied(_ param0: inout crate.associated_records.mutated.Bag<_Associated664_Part>) throws(RydshiftMirror.Panic) -> () {
+                public func testground_associated_records_mutated_Mutated_emptied(_ param0: inout crate.associated_records.mutated.Bag<_Associated664_Part>) throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness.emptied(self.value.value, &param0)
                 }
 
-                public func Mutated_refilled(_ param0: any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<_Associated664_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_mutated_Mutated_refilled(_ param0: any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<_Associated664_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.refilled(self.value.value, param0)
                 }
 
-                public func Mutated_refiller() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<_Associated664_Part>>> {
+                public func testground_associated_records_mutated_Mutated_refiller() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<_Associated664_Part>>> {
                     return try ObjectImplWitness.refiller(self.value.value)
                 }
 
@@ -442,6 +497,20 @@ extension crate.associated_records {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Lent<ObjectImplWitness: crate.associated_records.mutated.Mutated>: Object_Mutated {
@@ -455,6 +524,7 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias _Associated664_Part = ObjectImplWitness._Associated664_Part
@@ -463,23 +533,23 @@ extension crate.associated_records {
 
                 public typealias _Associated664_PartBound1 = ObjectImplWitness._Associated664_PartBound1
 
-                public func Mutated_part() throws(RydshiftMirror.Panic) -> _Associated664_Part {
+                public func testground_associated_records_mutated_Mutated_part() throws(RydshiftMirror.Panic) -> _Associated664_Part {
                     return try ObjectImplWitness.part(self.value)
                 }
 
-                public func Mutated_fill(_ param0: inout crate.associated_records.mutated.Bag<_Associated664_Part>, _ param1: Swift.Bool) throws(RydshiftMirror.Panic) -> () {
+                public func testground_associated_records_mutated_Mutated_fill(_ param0: inout crate.associated_records.mutated.Bag<_Associated664_Part>, _ param1: Swift.Bool) throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness.fill(self.value, &param0, param1)
                 }
 
-                public func Mutated_emptied(_ param0: inout crate.associated_records.mutated.Bag<_Associated664_Part>) throws(RydshiftMirror.Panic) -> () {
+                public func testground_associated_records_mutated_Mutated_emptied(_ param0: inout crate.associated_records.mutated.Bag<_Associated664_Part>) throws(RydshiftMirror.Panic) -> () {
                     return try ObjectImplWitness.emptied(self.value, &param0)
                 }
 
-                public func Mutated_refilled(_ param0: any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<_Associated664_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_mutated_Mutated_refilled(_ param0: any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<_Associated664_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.refilled(self.value, param0)
                 }
 
-                public func Mutated_refiller() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<_Associated664_Part>>> {
+                public func testground_associated_records_mutated_Mutated_refiller() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<_Associated664_Part>>> {
                     return try ObjectImplWitness.refiller(self.value)
                 }
 
@@ -493,6 +563,20 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -512,23 +596,23 @@ extension crate.associated_records {
                 public typealias Bound1 = Debug<ObjectAssociated0>
 
                 public static func part(_ param0: any crate.associated_records.mutated.Object_Mutated<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> ObjectAssociated0 {
-                    return try param0.Mutated_part()
+                    return try param0.testground_associated_records_mutated_Mutated_part()
                 }
 
                 public static func fill(_ param0: any crate.associated_records.mutated.Object_Mutated<ObjectAssociated0>, _ param1: inout crate.associated_records.mutated.Bag<ObjectAssociated0>, _ param2: Swift.Bool) throws(RydshiftMirror.Panic) -> () {
-                    return try param0.Mutated_fill(&param1, param2)
+                    return try param0.testground_associated_records_mutated_Mutated_fill(&param1, param2)
                 }
 
                 public static func emptied(_ param0: any crate.associated_records.mutated.Object_Mutated<ObjectAssociated0>, _ param1: inout crate.associated_records.mutated.Bag<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> () {
-                    return try param0.Mutated_emptied(&param1)
+                    return try param0.testground_associated_records_mutated_Mutated_emptied(&param1)
                 }
 
                 public static func refilled(_ param0: any crate.associated_records.mutated.Object_Mutated<ObjectAssociated0>, _ param1: any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Mutated_refilled(param1)
+                    return try param0.testground_associated_records_mutated_Mutated_refilled(param1)
                 }
 
                 public static func refiller(_ param0: any crate.associated_records.mutated.Object_Mutated<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.mutated.Object_Refiller<RydshiftMirror.Vec<ObjectAssociated0>>> {
-                    return try param0.Mutated_refiller()
+                    return try param0.testground_associated_records_mutated_Mutated_refiller()
                 }
             }
 
@@ -620,27 +704,27 @@ extension crate.associated_records {
                             return part
                         })
                     }
-                    return try Opened.refilled((param0 as? Opened.Value)!, (crate.associated_records.mutated._CrossedObject0<RydshiftMirror.Vec<Opened._Associated664_Part>, RydshiftMirror.Vec<Any>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Opened._Associated664_Part, Any>>>(original: param1, Refiller_refill_in1: { (part: RydshiftMirror.Vec<Opened._Associated664_Part>) -> RydshiftMirror.Vec<Any> in
+                    return try Opened.refilled((param0 as? Opened.Value)!, (crate.associated_records.mutated._CrossedObject0<RydshiftMirror.Vec<Opened._Associated664_Part>, RydshiftMirror.Vec<Any>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Opened._Associated664_Part, Any>>>(original: param1, testground_associated_records_mutated_Refiller_refill_in1: { (part: RydshiftMirror.Vec<Opened._Associated664_Part>) -> RydshiftMirror.Vec<Any> in
                         return part.crossed({ (part: Opened._Associated664_Part) -> Any in
                             return part
                         })
-                    }, Refiller_refill_back1: { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated664_Part> in
+                    }, testground_associated_records_mutated_Refiller_refill_back1: { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated664_Part> in
                         return part.crossed({ (part: Any) -> Opened._Associated664_Part in
                             return (part as? Opened._Associated664_Part)!
                         })
-                    }, Refiller_refill_param2: called_closure_0, Refiller_swapped_in0: { (part: RydshiftMirror.Vec<Opened._Associated664_Part>) -> RydshiftMirror.Vec<Any> in
+                    }, testground_associated_records_mutated_Refiller_refill_param2: called_closure_0, testground_associated_records_mutated_Refiller_swapped_in0: { (part: RydshiftMirror.Vec<Opened._Associated664_Part>) -> RydshiftMirror.Vec<Any> in
                         return part.crossed({ (part: Opened._Associated664_Part) -> Any in
                             return part
                         })
-                    }, Refiller_swapped_back0: { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated664_Part> in
+                    }, testground_associated_records_mutated_Refiller_swapped_back0: { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated664_Part> in
                         return part.crossed({ (part: Any) -> Opened._Associated664_Part in
                             return (part as? Opened._Associated664_Part)!
                         })
-                    }, Refiller_swapped_in1: { (part: RydshiftMirror.Vec<Opened._Associated664_Part>) -> RydshiftMirror.Vec<Any> in
+                    }, testground_associated_records_mutated_Refiller_swapped_in1: { (part: RydshiftMirror.Vec<Opened._Associated664_Part>) -> RydshiftMirror.Vec<Any> in
                         return part.crossed({ (part: Opened._Associated664_Part) -> Any in
                             return part
                         })
-                    }, Refiller_swapped_back1: { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated664_Part> in
+                    }, testground_associated_records_mutated_Refiller_swapped_back1: { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated664_Part> in
                         return part.crossed({ (part: Any) -> Opened._Associated664_Part in
                             return (part as? Opened._Associated664_Part)!
                         })
@@ -658,27 +742,27 @@ extension crate.associated_records {
                                 return (part as? Opened._Associated664_Part)!
                             })
                         }
-                        return (crate.associated_records.mutated._CrossedObject0<RydshiftMirror.Vec<Any>, RydshiftMirror.Vec<Opened._Associated664_Part>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Any, Opened._Associated664_Part>>>(original: part, Refiller_refill_in1: { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated664_Part> in
+                        return (crate.associated_records.mutated._CrossedObject0<RydshiftMirror.Vec<Any>, RydshiftMirror.Vec<Opened._Associated664_Part>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Any, Opened._Associated664_Part>>>(original: part, testground_associated_records_mutated_Refiller_refill_in1: { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated664_Part> in
                             return part.crossed({ (part: Any) -> Opened._Associated664_Part in
                                 return (part as? Opened._Associated664_Part)!
                             })
-                        }, Refiller_refill_back1: { (part: RydshiftMirror.Vec<Opened._Associated664_Part>) -> RydshiftMirror.Vec<Any> in
+                        }, testground_associated_records_mutated_Refiller_refill_back1: { (part: RydshiftMirror.Vec<Opened._Associated664_Part>) -> RydshiftMirror.Vec<Any> in
                             return part.crossed({ (part: Opened._Associated664_Part) -> Any in
                                 return part
                             })
-                        }, Refiller_refill_param2: called_closure_0, Refiller_swapped_in0: { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated664_Part> in
+                        }, testground_associated_records_mutated_Refiller_refill_param2: called_closure_0, testground_associated_records_mutated_Refiller_swapped_in0: { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated664_Part> in
                             return part.crossed({ (part: Any) -> Opened._Associated664_Part in
                                 return (part as? Opened._Associated664_Part)!
                             })
-                        }, Refiller_swapped_back0: { (part: RydshiftMirror.Vec<Opened._Associated664_Part>) -> RydshiftMirror.Vec<Any> in
+                        }, testground_associated_records_mutated_Refiller_swapped_back0: { (part: RydshiftMirror.Vec<Opened._Associated664_Part>) -> RydshiftMirror.Vec<Any> in
                             return part.crossed({ (part: Opened._Associated664_Part) -> Any in
                                 return part
                             })
-                        }, Refiller_swapped_in1: { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated664_Part> in
+                        }, testground_associated_records_mutated_Refiller_swapped_in1: { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated664_Part> in
                             return part.crossed({ (part: Any) -> Opened._Associated664_Part in
                                 return (part as? Opened._Associated664_Part)!
                             })
-                        }, Refiller_swapped_back1: { (part: RydshiftMirror.Vec<Opened._Associated664_Part>) -> RydshiftMirror.Vec<Any> in
+                        }, testground_associated_records_mutated_Refiller_swapped_back1: { (part: RydshiftMirror.Vec<Opened._Associated664_Part>) -> RydshiftMirror.Vec<Any> in
                             return part.crossed({ (part: Opened._Associated664_Part) -> Any in
                                 return part
                             })
@@ -900,7 +984,7 @@ extension crate.associated_records {
                         do {
                             let value_5 = target
                             let value_6 = other
-                            try refiller.Refiller_swapped(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Vec<(V, Swift.UInt8)> in
+                            try refiller.testground_associated_records_mutated_Refiller_swapped(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Vec<(V, Swift.UInt8)> in
                                 return value_5
                             }, set: { (written_1: RydshiftMirror.Vec<(V, Swift.UInt8)>) -> () in
                                 let _ = value_5.replace(with: written_1)
@@ -996,8 +1080,8 @@ extension crate.associated_records {
                 return crate.associated_records.mutated.impl5<_Own0, Witness1, Witness2, Witness3, Required0, Drop_Own0>.self
             }
 
-            public static func hold<V, Witness3: RydshiftMirror.DebugWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DefaultWitness, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: V, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> Any where Witness3.Value == V, Witness4.Value == V, Witness5.Value == V, DropV.Value == V {
-                let given: crate.associated_records.mutated.Holder<V> = try Self.hold(param0, param1, witness3, witness4, witness5, dropV)
+            @_disfavoredOverload public static func hold<LentV, LentWitness3: RydshiftMirror.DebugWitness, LentWitness4: RydshiftMirror.CloneWitness, LentWitness5: RydshiftMirror.DefaultWitness, LentDropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: LentV, _ witness3: LentWitness3.Type, _ witness4: LentWitness4.Type, _ witness5: LentWitness5.Type, _ dropV: LentDropV.Type) throws(RydshiftMirror.Panic) -> Any where LentWitness3.Value == LentV, LentWitness4.Value == LentV, LentWitness5.Value == LentV, LentDropV.Value == LentV {
+                let given: crate.associated_records.mutated.Holder<LentV> = try Self.hold(param0, param1, witness3, witness4, witness5, dropV)
                 return given
             }
 
@@ -1158,7 +1242,7 @@ extension crate.associated_records {
                                     do {
                                         let value_18 = target
                                         let value_19 = source
-                                        try refiller.value.Refiller_swapped(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Vec<Any> in
+                                        try refiller.value.testground_associated_records_mutated_Refiller_swapped(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Vec<Any> in
                                             return value_18
                                         }, set: { (written_4: RydshiftMirror.Vec<Any>) -> () in
                                             let _ = value_18.replace(with: written_4)
@@ -1367,42 +1451,54 @@ extension crate.associated_records {
                 }
             }
 
-            public var Refiller_refill_in1: (P) -> Original_P
-
-            public var Refiller_refill_back1: (Original_P) -> P
-
-            public var Refiller_refill_param2: (P) throws(RydshiftMirror.Panic) -> Original_P
-
-            public var Refiller_swapped_in0: (P) -> Original_P
-
-            public var Refiller_swapped_back0: (Original_P) -> P
-
-            public var Refiller_swapped_in1: (P) -> Original_P
-
-            public var Refiller_swapped_back1: (Original_P) -> P
-
-            public func Refiller_refill<Witness3: RydshiftMirror.CloneWitness>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P {
-                var inner1: Original_P = self.Refiller_refill_in1(param1.value)
-                defer {
-                    param1.value = self.Refiller_refill_back1(inner1)
+            public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                get {
+                    return RydshiftMirror.RawPointers.placeAddress(ofObject: self.original)
                 }
-                return try self.original.Refiller_refill(RydshiftMirror.MutRef(get: { () -> Original_P in
+            }
+
+            public var rustVtable: Swift.UInt {
+                get {
+                    return RydshiftMirror.RawPointers.vtable(ofObject: self.original)
+                }
+            }
+
+            public var testground_associated_records_mutated_Refiller_refill_in1: (P) -> Original_P
+
+            public var testground_associated_records_mutated_Refiller_refill_back1: (Original_P) -> P
+
+            public var testground_associated_records_mutated_Refiller_refill_param2: (P) throws(RydshiftMirror.Panic) -> Original_P
+
+            public var testground_associated_records_mutated_Refiller_swapped_in0: (P) -> Original_P
+
+            public var testground_associated_records_mutated_Refiller_swapped_back0: (Original_P) -> P
+
+            public var testground_associated_records_mutated_Refiller_swapped_in1: (P) -> Original_P
+
+            public var testground_associated_records_mutated_Refiller_swapped_back1: (Original_P) -> P
+
+            public func testground_associated_records_mutated_Refiller_refill<Witness3: RydshiftMirror.CloneWitness>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P {
+                var inner1: Original_P = self.testground_associated_records_mutated_Refiller_refill_in1(param1.value)
+                defer {
+                    param1.value = self.testground_associated_records_mutated_Refiller_refill_back1(inner1)
+                }
+                return try self.original.testground_associated_records_mutated_Refiller_refill(RydshiftMirror.MutRef(get: { () -> Original_P in
                     return inner1
                 }, set: { (written: Original_P) -> () in
                     inner1 = written
-                }), try self.Refiller_refill_param2(param2), RydshiftMirror.RecastingClone<Witness3, Recaster_P>.self)
+                }), try self.testground_associated_records_mutated_Refiller_refill_param2(param2), RydshiftMirror.RecastingClone<Witness3, Recaster_P>.self)
             }
 
-            public func Refiller_swapped(_ param0: RydshiftMirror.MutRef<P>, _ param1: RydshiftMirror.MutRef<P>) throws(RydshiftMirror.Panic) -> () {
-                var inner0: Original_P = self.Refiller_swapped_in0(param0.value)
+            public func testground_associated_records_mutated_Refiller_swapped(_ param0: RydshiftMirror.MutRef<P>, _ param1: RydshiftMirror.MutRef<P>) throws(RydshiftMirror.Panic) -> () {
+                var inner0: Original_P = self.testground_associated_records_mutated_Refiller_swapped_in0(param0.value)
                 defer {
-                    param0.value = self.Refiller_swapped_back0(inner0)
+                    param0.value = self.testground_associated_records_mutated_Refiller_swapped_back0(inner0)
                 }
-                var inner1: Original_P = self.Refiller_swapped_in1(param1.value)
+                var inner1: Original_P = self.testground_associated_records_mutated_Refiller_swapped_in1(param1.value)
                 defer {
-                    param1.value = self.Refiller_swapped_back1(inner1)
+                    param1.value = self.testground_associated_records_mutated_Refiller_swapped_back1(inner1)
                 }
-                return try self.original.Refiller_swapped(RydshiftMirror.MutRef(get: { () -> Original_P in
+                return try self.original.testground_associated_records_mutated_Refiller_swapped(RydshiftMirror.MutRef(get: { () -> Original_P in
                     return inner0
                 }, set: { (written: Original_P) -> () in
                     inner0 = written
@@ -1470,7 +1566,7 @@ extension crate.associated_records {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 644465730607717192, high: 1052079529342275760)
+                return RydshiftMirror.TypeId(low: 2931379846686260800, high: 10939073476234144780)
             }
         }
 

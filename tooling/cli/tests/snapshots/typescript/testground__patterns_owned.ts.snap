@@ -1558,7 +1558,7 @@ export function arrays(): undefined {
 																let matched2: boolean = false;
 																let kept2!: Tick;
 																let alternative: number = -1;
-																if (!matched2 && (false || true && true && pair2[0] !== null && (kept2 = unwrapSome<Tick>(pair2[0]), true) && true && (alternative = 0, true) || true && true && pair2[0] === null && true && pair2[1] !== null && (kept2 = unwrapSome<Tick>(pair2[1]), true) && (alternative = 1, true))) {
+																if (!matched2 && (false || true && true && pair2[0] !== null && (kept2 = pair2[0], true) && true && (alternative = 0, true) || true && true && pair2[0] === null && true && pair2[1] !== null && (kept2 = pair2[1], true) && (alternative = 1, true))) {
 																	{
 																		let unwound6 = false;
 																		try {
@@ -1610,14 +1610,14 @@ export function arrays(): undefined {
 																	{
 																		if (pair2[0] !== null) {
 																			if (!moved11) {
-																				dropGlue0(unwrapSome<Tick>(pair2[0]));
+																				dropGlue0(pair2[0]);
 																			}
 																		} else {
 																			dropGlue9(pair2[0]);
 																		}
 																		if (pair2[1] !== null) {
 																			if (!moved12) {
-																				dropGlue0(unwrapSome<Tick>(pair2[1]));
+																				dropGlue0(pair2[1]);
 																			}
 																		} else {
 																			dropGlue9(pair2[1]);
@@ -1630,14 +1630,14 @@ export function arrays(): undefined {
 																	{
 																		if (pair2[0] !== null) {
 																			if (!moved11) {
-																				dropGlue0(unwrapSome<Tick>(pair2[0]));
+																				dropGlue0(pair2[0]);
 																			}
 																		} else {
 																			dropGlue9(pair2[0]);
 																		}
 																		if (pair2[1] !== null) {
 																			if (!moved12) {
-																				dropGlue0(unwrapSome<Tick>(pair2[1]));
+																				dropGlue0(pair2[1]);
 																			}
 																		} else {
 																			dropGlue9(pair2[1]);
@@ -1695,7 +1695,7 @@ export function arrays(): undefined {
 												try {
 													let first3!: Tick;
 													let alternative2: number = -1;
-													if (false || true && true && nested[0] !== null && (first3 = unwrapSome<Tick>(nested[0]), true) && true && true && nested[1][0] !== null && true && true && (alternative2 = 0, true) || true && true && nested[0] === null && true && true && nested[1][0] !== null && (first3 = unwrapSome<Tick>(nested[1][0]), true) && true && (alternative2 = 1, true)) {
+													if (false || true && true && nested[0] !== null && (first3 = nested[0], true) && true && true && nested[1][0] !== null && true && true && (alternative2 = 0, true) || true && true && nested[0] === null && true && true && nested[1][0] !== null && (first3 = nested[1][0], true) && true && (alternative2 = 1, true)) {
 														{
 															let unwound10 = false;
 															try {
@@ -1741,14 +1741,14 @@ export function arrays(): undefined {
 														{
 															if (nested[0] !== null) {
 																if (!moved13) {
-																	dropGlue0(unwrapSome<Tick>(nested[0]));
+																	dropGlue0(nested[0]);
 																}
 															} else {
 																dropGlue9(nested[0]);
 															}
 															if (nested[1][0] !== null) {
 																if (!moved14) {
-																	dropGlue0(unwrapSome<Tick>(nested[1][0]));
+																	dropGlue0(nested[1][0]);
 																}
 															} else {
 																dropGlue9(nested[1][0]);
@@ -1762,14 +1762,14 @@ export function arrays(): undefined {
 														{
 															if (nested[0] !== null) {
 																if (!moved13) {
-																	dropGlue0(unwrapSome<Tick>(nested[0]));
+																	dropGlue0(nested[0]);
 																}
 															} else {
 																dropGlue9(nested[0]);
 															}
 															if (nested[1][0] !== null) {
 																if (!moved14) {
-																	dropGlue0(unwrapSome<Tick>(nested[1][0]));
+																	dropGlue0(nested[1][0]);
 																}
 															} else {
 																dropGlue9(nested[1][0]);

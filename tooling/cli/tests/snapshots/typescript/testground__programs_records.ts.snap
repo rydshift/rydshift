@@ -673,8 +673,9 @@ export function describe(event: Event): RustStringType {
 	let amount!: Cents;
 	let number_!: RustStringType;
 	let holder!: RustStringType;
-	if (!matched && true && event.tag === "Paid" && (amount = function(): Cents {
-		const copy2: Cents = event.amount;
+	let held!: Cents;
+	if (!matched && true && event.tag === "Paid" && (held = event.amount, amount = function(): Cents {
+		const copy2: Cents = held;
 		return { 0: copy2[0] } satisfies Cents;
 	}(), true) && true && event.method.tag === "Card" && (number_ = event.method.number_, true) && (holder = event.method.holder, true)) {
 		matched = true;
@@ -735,8 +736,9 @@ export function describe(event: Event): RustStringType {
 	}
 	let amount2!: Cents;
 	let wallet!: RustStringType;
-	if (!matched && true && event.tag === "Paid" && (amount2 = function(): Cents {
-		const copy4: Cents = event.amount;
+	let held2!: Cents;
+	if (!matched && true && event.tag === "Paid" && (held2 = event.amount, amount2 = function(): Cents {
+		const copy4: Cents = held2;
 		return { 0: copy4[0] } satisfies Cents;
 	}(), true) && true && event.method.tag === "Wallet" && (wallet = event.method[0], true)) {
 		matched = true;

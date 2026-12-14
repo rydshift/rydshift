@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -252,7 +252,7 @@ extension crate {
             }
         }
 
-        public enum impl8<T, Witness1: crate.copy_not_clone.Cell>: RydshiftMirror.CloneWitness where Witness1.Value == T {
+        public enum impl8<T, Witness1: crate.copy_not_clone.Cell, Witness2: RydshiftMirror.CloneWitness>: RydshiftMirror.CloneWitness where Witness1.Value == T, Witness2.Value == T {
             public typealias Value = crate.copy_not_clone.Holder<T>
 
             public static func clone(_ this: crate.copy_not_clone.Holder<T>, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.copy_not_clone.Holder<T> {
@@ -274,7 +274,7 @@ extension crate {
             }
         }
 
-        public enum impl9<T, Witness1: crate.copy_not_clone.Cell>: RydshiftMirror.CopyWitness where Witness1.Value == T {
+        public enum impl9<T, Witness1: crate.copy_not_clone.Cell, Witness2: RydshiftMirror.CloneWitness>: RydshiftMirror.CopyWitness where Witness1.Value == T, Witness2.Value == T {
             public typealias Value = crate.copy_not_clone.Holder<T>
 
             public static func copy(_ value: crate.copy_not_clone.Holder<T>) -> crate.copy_not_clone.Holder<T> {
@@ -312,16 +312,16 @@ extension crate {
             return (Witness1.copy(value), try crate.copy_not_clone.duplicate(Witness1.copy(value), Witness2.self, RydshiftMirror.NoGlue<T>.self))
         }
 
-        public static func through_cell<T, Witness1: crate.copy_not_clone.Cell>(_ value: T, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> (T, T, (T, T)) where Witness1.Value == T {
+        public static func through_cell<T, Witness1: crate.copy_not_clone.Cell, Witness2: RydshiftMirror.CloneWitness>(_ value: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> (T, T, (T, T)) where Witness1.Value == T, Witness2.Value == T {
             let pair: (T, T) = (Witness1.Bound1.copy(value), try Witness1.bump(Witness1.Bound1.copy(value)))
             let value_3: T = Witness1.Bound1.copy(value)
-            let value_4: T = try crate.copy_not_clone.duplicate(Witness1.Bound1.copy(value), Witness1.Bound2.self, RydshiftMirror.NoGlue<T>.self)
+            let value_4: T = try crate.copy_not_clone.duplicate(Witness1.Bound1.copy(value), Witness2.self, RydshiftMirror.NoGlue<T>.self)
             let value_1 = pair
             let value_2 = (Witness1.Bound1.copy(value_1.0), Witness1.Bound1.copy(value_1.1))
-            return (value_3, value_4, try crate.copy_not_clone.duplicate((Witness1.Bound1.copy(value_2.0), Witness1.Bound1.copy(value_2.1)), RydshiftMirror.TupleClone<Witness1.Bound2, Witness1.Bound2>.self, RydshiftMirror.NoGlue<(T, T)>.self))
+            return (value_3, value_4, try crate.copy_not_clone.duplicate((Witness1.Bound1.copy(value_2.0), Witness1.Bound1.copy(value_2.1)), RydshiftMirror.TupleClone<Witness2, Witness2>.self, RydshiftMirror.NoGlue<(T, T)>.self))
         }
 
-        public static func through_wrapper<T, Witness1: crate.copy_not_clone.Cell>(_ wrapper: crate.copy_not_clone.Wrapper<T>, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> (crate.copy_not_clone.Wrapper<T>, crate.copy_not_clone.Wrapper<T>) where Witness1.Value == T {
+        public static func through_wrapper<T, Witness1: crate.copy_not_clone.Cell, Witness2: RydshiftMirror.CloneWitness>(_ wrapper: crate.copy_not_clone.Wrapper<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> (crate.copy_not_clone.Wrapper<T>, crate.copy_not_clone.Wrapper<T>) where Witness1.Value == T, Witness2.Value == T {
             let value = wrapper
             let called_closure_0: (T) throws(RydshiftMirror.Panic) -> T = { (copying: T) throws(RydshiftMirror.Panic) -> T in
                 return Witness1.Bound1.copy(copying)
@@ -331,7 +331,7 @@ extension crate {
             let called_closure_1: (T) throws(RydshiftMirror.Panic) -> T = { (copying_1: T) throws(RydshiftMirror.Panic) -> T in
                 return Witness1.Bound1.copy(copying_1)
             }
-            return (value_2, try crate.copy_not_clone.duplicate(crate.copy_not_clone.Wrapper<T>(Witness1.Bound1.copy(value_1._0), try value_1._1.map(called_closure_1)), crate.copy_not_clone.impl4<T, Witness1.Bound2, RydshiftMirror.NoGlue<T>>.self, RydshiftMirror.NoGlue<crate.copy_not_clone.Wrapper<T>>.self))
+            return (value_2, try crate.copy_not_clone.duplicate(crate.copy_not_clone.Wrapper<T>(Witness1.Bound1.copy(value_1._0), try value_1._1.map(called_closure_1)), crate.copy_not_clone.impl4<T, Witness2, RydshiftMirror.NoGlue<T>>.self, RydshiftMirror.NoGlue<crate.copy_not_clone.Wrapper<T>>.self))
         }
 
         public static func through_option<T, Witness1: RydshiftMirror.CopyWitness, Witness2: RydshiftMirror.CloneWitness>(_ value: Swift.Optional<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> (Swift.Optional<T>, Swift.Optional<T>) where Witness1.Value == T, Witness2.Value == T {
@@ -344,12 +344,12 @@ extension crate {
             return (try value.map(called_closure_0), try crate.copy_not_clone.duplicate(try value.map(called_closure_1), RydshiftMirror.Option<T>.Clone<Witness2>.self, RydshiftMirror.NoGlue<Swift.Optional<T>>.self))
         }
 
-        public static func pair_copied<T, Witness1: crate.copy_not_clone.Cell>(_ pair: (T, T), _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> (T, T) where Witness1.Value == T {
+        public static func pair_copied<T, Witness1: crate.copy_not_clone.Cell, Witness2: RydshiftMirror.CloneWitness>(_ pair: (T, T), _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> (T, T) where Witness1.Value == T, Witness2.Value == T {
             let value = pair
             return (Witness1.Bound1.copy(value.0), Witness1.Bound1.copy(value.1))
         }
 
-        public static func holder_twice<T, Witness1: crate.copy_not_clone.Cell>(_ holder: crate.copy_not_clone.Holder<T>, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> Swift.Array<crate.copy_not_clone.Holder<T>> where Witness1.Value == T {
+        public static func holder_twice<T, Witness1: crate.copy_not_clone.Cell, Witness2: RydshiftMirror.CloneWitness>(_ holder: crate.copy_not_clone.Holder<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> Swift.Array<crate.copy_not_clone.Holder<T>> where Witness1.Value == T, Witness2.Value == T {
             let value = holder
             let value_1 = value._1
             var changed: crate.copy_not_clone.Holder<T> = crate.copy_not_clone.Holder<T>(Witness1.Bound1.copy(value._0), (Witness1.Bound1.copy(value_1.0), value_1.1))
@@ -421,7 +421,7 @@ extension crate {
             }
             do {
                 var value_12: RydshiftMirror.Arguments
-                let args_6: RydshiftMirror.Tuple1<(crate.copy_not_clone.Tally<Swift.Int32>, crate.copy_not_clone.Tally<Swift.Int32>, (crate.copy_not_clone.Tally<Swift.Int32>, crate.copy_not_clone.Tally<Swift.Int32>))> = RydshiftMirror.Tuple1(try crate.copy_not_clone.through_cell(tally, crate.copy_not_clone.impl3.self))
+                let args_6: RydshiftMirror.Tuple1<(crate.copy_not_clone.Tally<Swift.Int32>, crate.copy_not_clone.Tally<Swift.Int32>, (crate.copy_not_clone.Tally<Swift.Int32>, crate.copy_not_clone.Tally<Swift.Int32>))> = RydshiftMirror.Tuple1(try crate.copy_not_clone.through_cell(tally, crate.copy_not_clone.impl3.self, crate.copy_not_clone.impl1<Swift.Int32, RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.NoGlue<Swift.Int32>>.self))
                 let value_13: (crate.copy_not_clone.Tally<Swift.Int32>, crate.copy_not_clone.Tally<Swift.Int32>, (crate.copy_not_clone.Tally<Swift.Int32>, crate.copy_not_clone.Tally<Swift.Int32>)) = args_6._0
                 let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.TupleDebug<crate.copy_not_clone.impl0<Swift.Int32, RydshiftMirror.Integer<Swift.Int32>.Debug, RydshiftMirror.NoGlue<Swift.Int32>>, crate.copy_not_clone.impl0<Swift.Int32, RydshiftMirror.Integer<Swift.Int32>.Debug, RydshiftMirror.NoGlue<Swift.Int32>>, RydshiftMirror.TupleDebug<crate.copy_not_clone.impl0<Swift.Int32, RydshiftMirror.Integer<Swift.Int32>.Debug, RydshiftMirror.NoGlue<Swift.Int32>>, crate.copy_not_clone.impl0<Swift.Int32, RydshiftMirror.Integer<Swift.Int32>.Debug, RydshiftMirror.NoGlue<Swift.Int32>>>>.fmt(value_13, formatter_6)
@@ -432,7 +432,7 @@ extension crate {
             }
             do {
                 var value_14: RydshiftMirror.Arguments
-                let args_8: RydshiftMirror.Tuple1<(crate.copy_not_clone.Wrapper<crate.copy_not_clone.Tally<Swift.Int32>>, crate.copy_not_clone.Wrapper<crate.copy_not_clone.Tally<Swift.Int32>>)> = RydshiftMirror.Tuple1(try crate.copy_not_clone.through_wrapper(crate.copy_not_clone.Wrapper<crate.copy_not_clone.Tally<Swift.Int32>>(crate.copy_not_clone.Tally<Swift.Int32>((2 as Swift.Int32), (2 as Swift.Int32)), [crate.copy_not_clone.Tally<Swift.Int32>((3 as Swift.Int32), (3 as Swift.Int32)), crate.copy_not_clone.Tally<Swift.Int32>((4 as Swift.Int32), (4 as Swift.Int32))]), crate.copy_not_clone.impl3.self))
+                let args_8: RydshiftMirror.Tuple1<(crate.copy_not_clone.Wrapper<crate.copy_not_clone.Tally<Swift.Int32>>, crate.copy_not_clone.Wrapper<crate.copy_not_clone.Tally<Swift.Int32>>)> = RydshiftMirror.Tuple1(try crate.copy_not_clone.through_wrapper(crate.copy_not_clone.Wrapper<crate.copy_not_clone.Tally<Swift.Int32>>(crate.copy_not_clone.Tally<Swift.Int32>((2 as Swift.Int32), (2 as Swift.Int32)), [crate.copy_not_clone.Tally<Swift.Int32>((3 as Swift.Int32), (3 as Swift.Int32)), crate.copy_not_clone.Tally<Swift.Int32>((4 as Swift.Int32), (4 as Swift.Int32))]), crate.copy_not_clone.impl3.self, crate.copy_not_clone.impl1<Swift.Int32, RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.NoGlue<Swift.Int32>>.self))
                 let value_15: (crate.copy_not_clone.Wrapper<crate.copy_not_clone.Tally<Swift.Int32>>, crate.copy_not_clone.Wrapper<crate.copy_not_clone.Tally<Swift.Int32>>) = args_8._0
                 let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.TupleDebug<crate.copy_not_clone.impl6<crate.copy_not_clone.Tally<Swift.Int32>, crate.copy_not_clone.impl0<Swift.Int32, RydshiftMirror.Integer<Swift.Int32>.Debug, RydshiftMirror.NoGlue<Swift.Int32>>, RydshiftMirror.NoGlue<crate.copy_not_clone.Tally<Swift.Int32>>>, crate.copy_not_clone.impl6<crate.copy_not_clone.Tally<Swift.Int32>, crate.copy_not_clone.impl0<Swift.Int32, RydshiftMirror.Integer<Swift.Int32>.Debug, RydshiftMirror.NoGlue<Swift.Int32>>, RydshiftMirror.NoGlue<crate.copy_not_clone.Tally<Swift.Int32>>>>.fmt(value_15, formatter_7)
@@ -476,7 +476,7 @@ extension crate {
             }
             do {
                 var value_22: RydshiftMirror.Arguments
-                let args_16: RydshiftMirror.Tuple1<(crate.copy_not_clone.Tally<Swift.Int32>, crate.copy_not_clone.Tally<Swift.Int32>)> = RydshiftMirror.Tuple1(try crate.copy_not_clone.pair_copied((crate.copy_not_clone.Tally<Swift.Int32>((10 as Swift.Int32), (10 as Swift.Int32)), crate.copy_not_clone.Tally<Swift.Int32>((11 as Swift.Int32), (11 as Swift.Int32))), crate.copy_not_clone.impl3.self))
+                let args_16: RydshiftMirror.Tuple1<(crate.copy_not_clone.Tally<Swift.Int32>, crate.copy_not_clone.Tally<Swift.Int32>)> = RydshiftMirror.Tuple1(try crate.copy_not_clone.pair_copied((crate.copy_not_clone.Tally<Swift.Int32>((10 as Swift.Int32), (10 as Swift.Int32)), crate.copy_not_clone.Tally<Swift.Int32>((11 as Swift.Int32), (11 as Swift.Int32))), crate.copy_not_clone.impl3.self, crate.copy_not_clone.impl1<Swift.Int32, RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.NoGlue<Swift.Int32>>.self))
                 let value_23: (crate.copy_not_clone.Tally<Swift.Int32>, crate.copy_not_clone.Tally<Swift.Int32>) = args_16._0
                 let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.TupleDebug<crate.copy_not_clone.impl0<Swift.Int32, RydshiftMirror.Integer<Swift.Int32>.Debug, RydshiftMirror.NoGlue<Swift.Int32>>, crate.copy_not_clone.impl0<Swift.Int32, RydshiftMirror.Integer<Swift.Int32>.Debug, RydshiftMirror.NoGlue<Swift.Int32>>>.fmt(value_23, formatter_11)
@@ -487,7 +487,7 @@ extension crate {
             }
             do {
                 var value_24: RydshiftMirror.Arguments
-                let args_18: RydshiftMirror.Tuple1<Swift.Array<crate.copy_not_clone.Holder<crate.copy_not_clone.Tally<Swift.Int32>>>> = RydshiftMirror.Tuple1(try crate.copy_not_clone.holder_twice(crate.copy_not_clone.Holder<crate.copy_not_clone.Tally<Swift.Int32>>(crate.copy_not_clone.Tally<Swift.Int32>((12 as Swift.Int32), (12 as Swift.Int32)), (crate.copy_not_clone.Tally<Swift.Int32>((13 as Swift.Int32), (13 as Swift.Int32)), (14 as Swift.Int32))), crate.copy_not_clone.impl3.self))
+                let args_18: RydshiftMirror.Tuple1<Swift.Array<crate.copy_not_clone.Holder<crate.copy_not_clone.Tally<Swift.Int32>>>> = RydshiftMirror.Tuple1(try crate.copy_not_clone.holder_twice(crate.copy_not_clone.Holder<crate.copy_not_clone.Tally<Swift.Int32>>(crate.copy_not_clone.Tally<Swift.Int32>((12 as Swift.Int32), (12 as Swift.Int32)), (crate.copy_not_clone.Tally<Swift.Int32>((13 as Swift.Int32), (13 as Swift.Int32)), (14 as Swift.Int32))), crate.copy_not_clone.impl3.self, crate.copy_not_clone.impl1<Swift.Int32, RydshiftMirror.Integer<Swift.Int32>.Clone, RydshiftMirror.NoGlue<Swift.Int32>>.self))
                 let value_25: Swift.Array<crate.copy_not_clone.Holder<crate.copy_not_clone.Tally<Swift.Int32>>> = args_18._0
                 let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Arrays<crate.copy_not_clone.Holder<crate.copy_not_clone.Tally<Swift.Int32>>>.Debug<crate.copy_not_clone.impl7<crate.copy_not_clone.Tally<Swift.Int32>, crate.copy_not_clone.impl0<Swift.Int32, RydshiftMirror.Integer<Swift.Int32>.Debug, RydshiftMirror.NoGlue<Swift.Int32>>, RydshiftMirror.NoGlue<crate.copy_not_clone.Tally<Swift.Int32>>>>.fmt(value_25, formatter_12)

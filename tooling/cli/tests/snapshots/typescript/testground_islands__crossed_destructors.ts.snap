@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Formatter, print, Island, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, assignInPlace, Discriminant, Iter } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, FormatterType, SliceMut, FmtErrorType } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Bool, RustString, Fmt, Formatter, print, Island, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, assignInPlace, Discriminant, Iter } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, SliceMut, FmtErrorType, RustStringType } from "@rydshift/mirror";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
@@ -62,12 +62,12 @@ function dropGlue4(value: Pair): void {
 const islandCodec0 = Island.lazy<Noisy>(() => {
 	return Island.of<Noisy>({
 		encode: (writer, value) => {
-			Island.string.encode(writer, value.name);
+			Island.rustString.encode(writer, value.name);
 			Island.u32.encode(writer, value.touched);
 		},
 		decode: (reader) => {
 			return {
-				name: Island.string.decode(reader),
+				name: Island.rustString.decode(reader),
 				touched: Island.u32.decode(reader)
 			};
 		}
@@ -110,22 +110,22 @@ const islandCodec2 = Island.lazy<Held>(() => {
 	});
 });
 export type Noisy = {
-	name: string;
+	name: RustStringType;
 	touched: number;
 };
 export const Noisy = { make: function(name: string): Noisy {
 	return {
-		name,
+		name: RustString.from(name),
 		touched: 0
 	} satisfies Noisy;
 } };
 export function fmt(self: Noisy, f: FormatterType): ResultType<undefined, FmtErrorType> {
-	return Fmt.debugStructFieldsFinish(f, "Noisy", ["name", "touched"], [self.name, self.touched], [Str.Debug, U32.Debug]);
+	return Fmt.debugStructFieldsFinish(f, "Noisy", ["name", "touched"], [self.name, self.touched], [RustString.Debug, U32.Debug]);
 }
 export function drop(self: Noisy): undefined {
 	let v!: Arguments;
-	const args: [string, number] = [self.name, self.touched] satisfies [string, number];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	const args: [RustStringType, number] = [self.name, self.touched] satisfies [RustStringType, number];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"dropping ",
 		" touched ",
@@ -163,8 +163,8 @@ export function fmt2(self: Pair, f: FormatterType): ResultType<undefined, FmtErr
 }
 export function drop_2(self: Pair): undefined {
 	let v!: Arguments;
-	const args: [string, string] = [self.first.name, self.second.name] satisfies [string, string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustStringType, RustStringType] = [self.first.name, self.second.name] satisfies [RustStringType, RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"dropping the pair of ",
 		" and ",
@@ -223,8 +223,8 @@ export function drop_3(self: Held): undefined {
 	if (!matched && true && self.tag === "One" && (noisy = self[0], true)) {
 		matched = true;
 		let v!: Arguments;
-		const args: [string] = [noisy.name] satisfies [string];
-		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+		const args: [RustStringType] = [noisy.name] satisfies [RustStringType];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 		v = Fmt.compose(["dropping what holds ", "\n"], args2, [{
 			arg: 0,
 			fill: " ",
@@ -244,23 +244,23 @@ export function drop_3(self: Held): undefined {
 export function consumed(noisy: Noisy): number | bigint {
 	const call = Island.begin();
 	islandCodec0.encode(call, noisy);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1750", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1781", call);
 	const value2 = Island.usize.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-export function read(noisy: Noisy): string {
+export function read(noisy: Noisy): RustStringType {
 	const call = Island.begin();
 	islandCodec0.encode(call, noisy);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1751", call);
-	const value = Island.string.decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1782", call);
+	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function touched(noisy: Noisy): undefined {
 	const call = Island.begin();
 	islandCodec0.encode(call, noisy);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1752", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1783", call, (changed) => {
 		assignInPlace(noisy, islandCodec0.decode(changed));
 	});
 	Island.finish(answer);
@@ -269,7 +269,7 @@ export function replaced(noisy: Noisy, name: string): undefined {
 	const call = Island.begin();
 	islandCodec0.encode(call, noisy);
 	Island.text.encode(call, name);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1753", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1784", call, (changed) => {
 		assignInPlace(noisy, islandCodec0.decode(changed));
 	});
 	Island.finish(answer);
@@ -277,7 +277,7 @@ export function replaced(noisy: Noisy, name: string): undefined {
 export function made(name: string): Noisy {
 	const call = Island.begin();
 	Island.text.encode(call, name);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1754", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1785", call);
 	const value = islandCodec0.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -285,7 +285,7 @@ export function made(name: string): Noisy {
 export function passed(noisy: Noisy): Noisy {
 	const call = Island.begin();
 	islandCodec0.encode(call, noisy);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1755", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1786", call);
 	const value = islandCodec0.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -294,7 +294,7 @@ export function paired(first: string, second: string): Pair {
 	const call = Island.begin();
 	Island.text.encode(call, first);
 	Island.text.encode(call, second);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1756", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1787", call);
 	const value = islandCodec1.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -302,13 +302,13 @@ export function paired(first: string, second: string): Pair {
 export function split(pair: Pair): undefined {
 	const call = Island.begin();
 	islandCodec1.encode(call, pair);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1757", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1788", call);
 	Island.finish(answer);
 }
 export function counted(all: Noisy[] | SliceMut<Noisy>): number {
 	const call = Island.begin();
 	Island.vec(islandCodec0).encode(call, all);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1758", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1789", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -316,7 +316,7 @@ export function counted(all: Noisy[] | SliceMut<Noisy>): number {
 export function kept(all: Noisy[]): Noisy[] {
 	const call = Island.begin();
 	Island.ownedVec(islandCodec0).encode(call, all);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1759", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1790", call);
 	const value = Island.ownedVec(islandCodec0).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -324,7 +324,7 @@ export function kept(all: Noisy[]): Noisy[] {
 export function holds(held: Held): boolean {
 	const call = Island.begin();
 	islandCodec2.encode(call, held);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1760", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1791", call);
 	const value2 = Island.bool.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -332,7 +332,7 @@ export function holds(held: Held): boolean {
 export function emptied(held: Held): Held {
 	const call = Island.begin();
 	islandCodec2.encode(call, held);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1761", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1792", call);
 	const value = islandCodec2.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -340,7 +340,7 @@ export function emptied(held: Held): Held {
 export function maybe(name: OptionType<string>): OptionType<Noisy> {
 	const call = Island.begin();
 	Island.option(Island.text).encode(call, name);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1762", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1793", call);
 	const value = Island.option(islandCodec0).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -361,14 +361,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let lent: Noisy = Noisy.make("lent");
+	let lent2: Noisy = Noisy.make("lent");
 	let live = true;
 	{
 		let unwound12 = false;
 		try {
 			let v2!: Arguments;
-			const args3: [string] = [read(lent)] satisfies [string];
-			const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+			const args3: [RustStringType] = [read(lent2)] satisfies [RustStringType];
+			const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["read: ", "\n"], args4, [{
 				arg: 0,
 				fill: " ",
@@ -381,11 +381,11 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v2);
-			touched(lent);
-			touched(lent);
+			touched(lent2);
+			touched(lent2);
 			let v3!: Arguments;
-			const args5: [string] = [read(lent)] satisfies [string];
-			const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+			const args5: [RustStringType] = [read(lent2)] satisfies [RustStringType];
+			const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["read: ", "\n"], args6, [{
 				arg: 0,
 				fill: " ",
@@ -398,10 +398,10 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v3);
-			replaced(lent, "replacement");
+			replaced(lent2, "replacement");
 			let v4!: Arguments;
-			const args7: [string] = [read(lent)] satisfies [string];
-			const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+			const args7: [RustStringType] = [read(lent2)] satisfies [RustStringType];
+			const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["read: ", "\n"], args8, [{
 				arg: 0,
 				fill: " ",
@@ -415,7 +415,7 @@ export function main(): undefined {
 			}]);
 			print(v4);
 			live = false;
-			dropGlue0(lent);
+			dropGlue0(lent2);
 			print(Fmt.compose(["the program dropped the lent one\n"], [], []));
 			const back: Noisy = made("made");
 			let live2 = true;
@@ -444,8 +444,8 @@ export function main(): undefined {
 						let unwound10 = false;
 						try {
 							let v6!: Arguments;
-							const args11: [string] = [back2.name] satisfies [string];
-							const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+							const args11: [RustStringType] = [back2.name] satisfies [RustStringType];
+							const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 							v6 = Fmt.compose(["passed back: ", "\n"], args12, [{
 								arg: 0,
 								fill: " ",
@@ -466,8 +466,8 @@ export function main(): undefined {
 								let unwound9 = false;
 								try {
 									let v7!: Arguments;
-									const args13: [string, string] = [pair.first.name, pair.second.name] satisfies [string, string];
-									const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt), Fmt.arg(args13[1], Str.Display.fmt)] satisfies Argument[];
+									const args13: [RustStringType, RustStringType] = [pair.first.name, pair.second.name] satisfies [RustStringType, RustStringType];
+									const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt), Fmt.arg(args13[1], RustString.Display.fmt)] satisfies Argument[];
 									v7 = Fmt.compose([
 										"paired: ",
 										" ",
@@ -599,7 +599,7 @@ export function main(): undefined {
 												let unwound7 = false;
 												try {
 													let v9!: Arguments;
-													const args17: [string[]] = [Iter.collectVec(Iter.map(Vec.iter(all2), (noisy: Noisy): string => {
+													const args17: [RustStringType[]] = [Iter.collectVec(Iter.map(Vec.iter(all2), (noisy: Noisy): RustStringType => {
 														return noisy.name;
 													}), void 0, {
 														size: 8,
@@ -616,8 +616,8 @@ export function main(): undefined {
 														name: "&alloc::string::String",
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-													})] satisfies [string[]];
-													const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+													})] satisfies [RustStringType[]];
+													const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 													v9 = Fmt.compose(["kept: ", "\n"], args18, [{
 														arg: 0,
 														fill: " ",
@@ -865,14 +865,14 @@ export function main(): undefined {
 			unwound12 = true;
 			unwinding(thrown12, () => {
 				if (live) {
-					dropGlue0(lent);
+					dropGlue0(lent2);
 				}
 			});
 			throw thrown12;
 		} finally {
 			if (!unwound12) {
 				if (live) {
-					dropGlue0(lent);
+					dropGlue0(lent2);
 				}
 			}
 		}

@@ -1,0 +1,45 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./null_reference.std-locations.ts";
+import { Bool, Fmt, print, Process, Ptr, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/bin/null_reference.rs", 18, 39);
+export type Marker = {};
+export function clone(self: Marker): Marker {
+	return self;
+}
+function main(): undefined {
+	const none: Marker | null = null;
+	let v!: Marker;
+	v = (none as Marker | null)!;
+	const _read: Marker = v;
+	print(Fmt.compose(["read nothing\n"], [], []));
+	let v2!: Marker;
+	v2 = Ptr.referenced<Marker>(none, panicSite0);
+	const reference: Marker = v2;
+	const referenceReferent = Ptr.placeAddress(none);
+	let v3!: Arguments;
+	const args: [boolean] = [Ptr.eq(reference, reference)] satisfies [boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["never ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+const impl1 = { clone: (arg0: Marker, _at?: LocationType): Marker => {
+	return clone(arg0);
+} };
+const impl2 = { clone: (value: Marker): Marker => {
+	return value;
+} };
+Process.run(main);

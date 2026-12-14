@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -300,7 +300,7 @@ extension crate {
                     let failure: crate.poll_values.Failure = value_54.readyValue.errValue
                     do {
                         var value_55: RydshiftMirror.Arguments
-                        let args_16: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(try crate.poll_values.Failure.code(failure))
+                        let args_16: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(crate.poll_values.Failure.code(failure))
                         let value_56: Swift.UInt8 = args_16._0
                         let called_closure_30: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_22: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_56, formatter_22)
@@ -349,7 +349,7 @@ extension crate {
 }
 
 extension crate.poll_values.Failure {
-    public static func code(_ this: crate.poll_values.Failure) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+    public static func code(_ this: crate.poll_values.Failure) -> Swift.UInt8 {
         return this._0
     }
 }

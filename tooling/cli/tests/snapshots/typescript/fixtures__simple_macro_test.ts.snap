@@ -1,20 +1,19 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Fmt, print, eprint, panicArguments, panicLiteral, Unit, Never, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import { I32, U8, Fmt, Dyn, print, eprint, panicArguments, panicLiteral, Unit, Discriminant, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, FormatterType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/simple_macro_test.rs", 2, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/simple_macro_test.rs", 6, 5);
 const panicSite2 = Location.at("tooling/fixtures/src/simple_macro_test.rs", 11, 10);
 const panicSite3 = Location.at("tooling/fixtures/src/simple_macro_test.rs", 15, 5);
 export function panicCasePanicMacro(): undefined {
-	panicArguments(Fmt.compose(["This is a panic message"], [], []), panicSite0);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["This is a panic message"], [], []), panicSite0);
 }
 export function testAssert(): undefined {
 	if (!true) {
-		panicLiteral("assertion failed: std::hint::black_box(true)", panicSite1);
+		return panicLiteral("assertion failed: std::hint::black_box(true)", panicSite1);
 	}
 	return;
 }
@@ -26,8 +25,36 @@ export function testDbg(): number {
 	if (!matched && (tmp = patternValue, true)) {
 		matched = true;
 		let v!: Arguments;
-		const args: [number] = [tmp] satisfies [unknown];
-		const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+		const vt = I32.Debug;
+		const args: [unknown] = [{
+			data: tmp,
+			layout: {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "&i32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt,
+				Debug: vt,
+				[Dyn.PLACED]: true
+			}
+		}] satisfies [unknown];
+		const args2: Argument[] = [Fmt.arg(args[0], (Dyn.Debug as {
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}).fmt)] satisfies Argument[];
 		v = Fmt.compose(["[tooling/fixtures/src/simple_macro_test.rs:11:5] x * 2 = ", "\n"], args2, [{
 			arg: 0,
 			fill: " ",
@@ -45,8 +72,7 @@ export function testDbg(): number {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function panicCaseUnreachableMacro(): undefined {
-	panicLiteral("internal error: entered unreachable code", panicSite3);
-	return Never.unreachable();
+	return panicLiteral("internal error: entered unreachable code", panicSite3);
 }
 export function main(): undefined {
 	testAssert();

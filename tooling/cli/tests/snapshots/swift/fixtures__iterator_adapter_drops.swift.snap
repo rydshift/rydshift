@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -207,14 +207,14 @@ extension crate {
             let called_closure_1: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let operand: Swift.Optional<RydshiftMirror.MapIter<Swift.UInt8, crate.iterator_adapter_drops.Noisy>> = .`some`(RydshiftMirror.RustRange<Swift.UInt8>((30 as Swift.UInt8), (34 as Swift.UInt8)).map(called_closure_0).dropping(called_closure_1))
+            let operand: RydshiftMirror.MapIter<Swift.UInt8, crate.iterator_adapter_drops.Noisy> = RydshiftMirror.RustRange<Swift.UInt8>((30 as Swift.UInt8), (34 as Swift.UInt8)).map(called_closure_0).dropping(called_closure_1)
             let called_closure_2: (Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.iterator_adapter_drops.Noisy = { (field0_1: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.iterator_adapter_drops.Noisy in
                 return crate.iterator_adapter_drops.Noisy(field0_1)
             }
             let called_closure_3: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let value = (try operand!.zip(RydshiftMirror.RustRange<Swift.UInt8>((40 as Swift.UInt8), (42 as Swift.UInt8)).map(called_closure_2).dropping(called_closure_3))).dropping({ (dropped: (crate.iterator_adapter_drops.Noisy, crate.iterator_adapter_drops.Noisy)) throws(RydshiftMirror.Panic) -> () in
+            let value = (try operand.zip(RydshiftMirror.RustRange<Swift.UInt8>((40 as Swift.UInt8), (42 as Swift.UInt8)).map(called_closure_2).dropping(called_closure_3))).dropping({ (dropped: (crate.iterator_adapter_drops.Noisy, crate.iterator_adapter_drops.Noisy)) throws(RydshiftMirror.Panic) -> () in
                 do throws(RydshiftMirror.Panic) {
                     try crate.iterator_adapter_drops.Noisy._drop(dropped.0)
                 } catch let dropping {
@@ -765,15 +765,15 @@ extension crate {
             let called_closure_1: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let operand: Swift.Optional<RydshiftMirror.MapIter<Swift.UInt8, crate.iterator_adapter_drops.Noisy>> = .`some`(RydshiftMirror.RustRange<Swift.UInt8>((130 as Swift.UInt8), (137 as Swift.UInt8)).map(called_closure_0).dropping(called_closure_1))
+            let operand: RydshiftMirror.MapIter<Swift.UInt8, crate.iterator_adapter_drops.Noisy> = RydshiftMirror.RustRange<Swift.UInt8>((130 as Swift.UInt8), (137 as Swift.UInt8)).map(called_closure_0).dropping(called_closure_1)
             let called_closure_2: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let operand_1: Swift.Optional<RydshiftMirror.SkipIter<crate.iterator_adapter_drops.Noisy>> = .`some`(operand!.skip((2 as Swift.UInt)).dropping(called_closure_2))
+            let operand_1: RydshiftMirror.SkipIter<crate.iterator_adapter_drops.Noisy> = operand.skip((2 as Swift.UInt)).dropping(called_closure_2)
             let called_closure_3: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let value = operand_1!.take((3 as Swift.UInt)).dropping(called_closure_3).enumerate().dropping({ (dropped: (Swift.UInt, crate.iterator_adapter_drops.Noisy)) throws(RydshiftMirror.Panic) -> () in
+            let value = operand_1.take((3 as Swift.UInt)).dropping(called_closure_3).enumerate().dropping({ (dropped: (Swift.UInt, crate.iterator_adapter_drops.Noisy)) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped.1)
             })
             do throws(RydshiftMirror.Panic) {
@@ -982,11 +982,11 @@ extension crate {
             let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy>> = .`some`((try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((160 as Swift.UInt8), (167 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
+            let operand: RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((160 as Swift.UInt8), (167 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
             let called_closure_1: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let value = (try operand!.stepBy((2 as Swift.UInt))).dropping(called_closure_1)
+            let value = (try operand.stepBy((2 as Swift.UInt))).dropping(called_closure_1)
             do throws(RydshiftMirror.Panic) {
                 block: while let noisy: crate.iterator_adapter_drops.Noisy = try value.next() {
                     var live_noisy: Swift.Bool = true
@@ -1114,7 +1114,7 @@ extension crate {
             let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy>> = .`some`((try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((180 as Swift.UInt8), (183 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
+            let operand: RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((180 as Swift.UInt8), (183 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
             let called_closure_1: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (noisy: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 do {
                     var value: RydshiftMirror.Arguments
@@ -1135,7 +1135,7 @@ extension crate {
             let called_closure_3: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let value_2 = operand!.inspect(called_closure_1).dropping(called_closure_2).fuseFused().dropping(called_closure_3)
+            let value_2 = operand.inspect(called_closure_1).dropping(called_closure_2).fuseFused().dropping(called_closure_3)
             do throws(RydshiftMirror.Panic) {
                 block: while let noisy_1: crate.iterator_adapter_drops.Noisy = try value_2.next() {
                     var live_noisy_1: Swift.Bool = true
@@ -1187,14 +1187,14 @@ extension crate {
                 let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.iterator_adapter_drops.Noisy._drop(dropped)
                 }
-                let operand: Swift.Optional<RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy>> = .`some`((try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((190 as Swift.UInt8), (195 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
+                let operand: RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((190 as Swift.UInt8), (195 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
                 let called_closure_1: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool = { (noisy: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
                     return noisy._0 < (192 as Swift.UInt8)
                 }
                 let called_closure_2: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.iterator_adapter_drops.Noisy._drop(dropped)
                 }
-                let value = operand!.takeWhile(called_closure_1).dropping(called_closure_2)
+                let value = operand.takeWhile(called_closure_1).dropping(called_closure_2)
                 do throws(RydshiftMirror.Panic) {
                     block: while let noisy_1: crate.iterator_adapter_drops.Noisy = try value.next() {
                         do throws(RydshiftMirror.Panic) {
@@ -1235,14 +1235,14 @@ extension crate {
             let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy>> = .`some`((try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((200 as Swift.UInt8), (206 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
+            let operand: RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((200 as Swift.UInt8), (206 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
             let called_closure_1: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool = { (noisy: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 return noisy._0 < (202 as Swift.UInt8)
             }
             let called_closure_2: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let value = operand!.skipWhile(called_closure_1).dropping(called_closure_2)
+            let value = operand.skipWhile(called_closure_1).dropping(called_closure_2)
             do throws(RydshiftMirror.Panic) {
                 block: while let noisy_1: crate.iterator_adapter_drops.Noisy = try value.next() {
                     var live_noisy_1: Swift.Bool = true
@@ -1305,7 +1305,7 @@ extension crate {
                 let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.iterator_adapter_drops.Noisy._drop(dropped)
                 }
-                let operand: Swift.Optional<RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy>> = .`some`((try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((210 as Swift.UInt8), (215 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
+                let operand: RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((210 as Swift.UInt8), (215 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
                 let called_closure_1: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.iterator_adapter_drops.Noisy> = { (noisy: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.iterator_adapter_drops.Noisy> in
                     var live_noisy: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
@@ -1334,7 +1334,7 @@ extension crate {
                 let called_closure_2: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.iterator_adapter_drops.Noisy._drop(dropped)
                 }
-                let value_2 = operand!.mapWhile(called_closure_1).dropping(called_closure_2)
+                let value_2 = operand.mapWhile(called_closure_1).dropping(called_closure_2)
                 do throws(RydshiftMirror.Panic) {
                     block: while let noisy_1: crate.iterator_adapter_drops.Noisy = try value_2.next() {
                         do throws(RydshiftMirror.Panic) {
@@ -1704,11 +1704,11 @@ extension crate {
                         }
                         try value_3.drop()
                     }
-                    let operand_1: Swift.Optional<RydshiftMirror.Elements<(Swift.UInt8, Swift.UInt8)>> = .`some`(RydshiftMirror.Elements([((1 as Swift.UInt8), (1 as Swift.UInt8)), ((2 as Swift.UInt8), (2 as Swift.UInt8)), ((1 as Swift.UInt8), (3 as Swift.UInt8))], .positional))
+                    let operand_1: RydshiftMirror.Elements<(Swift.UInt8, Swift.UInt8)> = RydshiftMirror.Elements([((1 as Swift.UInt8), (1 as Swift.UInt8)), ((2 as Swift.UInt8), (2 as Swift.UInt8)), ((1 as Swift.UInt8), (3 as Swift.UInt8))], .positional)
                     let called_closure_11: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                         try crate.iterator_adapter_drops.Noisy._drop(dropped)
                     }
-                    let duplicated: RydshiftMirror.BTreeMap<Swift.UInt8, crate.iterator_adapter_drops.Noisy> = try RydshiftMirror.BTreeMap<Swift.UInt8, crate.iterator_adapter_drops.Noisy>.gathered(operand_1!.map({ (parameter: (Swift.UInt8, Swift.UInt8)) throws(RydshiftMirror.Panic) -> (Swift.UInt8, crate.iterator_adapter_drops.Noisy) in
+                    let duplicated: RydshiftMirror.BTreeMap<Swift.UInt8, crate.iterator_adapter_drops.Noisy> = try RydshiftMirror.BTreeMap<Swift.UInt8, crate.iterator_adapter_drops.Noisy>.gathered(operand_1.map({ (parameter: (Swift.UInt8, Swift.UInt8)) throws(RydshiftMirror.Panic) -> (Swift.UInt8, crate.iterator_adapter_drops.Noisy) in
                         let key_2: Swift.UInt8 = parameter.0
                         let value_6: Swift.UInt8 = parameter.1
                         return (key_2, crate.iterator_adapter_drops.Noisy(value_6))
@@ -1733,14 +1733,14 @@ extension crate {
                             let value_9: RydshiftMirror.BTreeMap<Swift.UInt8, crate.iterator_adapter_drops.Noisy> = duplicated
                             try value_9.drop()
                         }
-                        let operand_3: Swift.Optional<RydshiftMirror.Elements<(Swift.UInt8, Swift.UInt8)>> = .`some`(RydshiftMirror.Elements([((1 as Swift.UInt8), (4 as Swift.UInt8)), ((1 as Swift.UInt8), (5 as Swift.UInt8))], .positional))
+                        let operand_3: RydshiftMirror.Elements<(Swift.UInt8, Swift.UInt8)> = RydshiftMirror.Elements([((1 as Swift.UInt8), (4 as Swift.UInt8)), ((1 as Swift.UInt8), (5 as Swift.UInt8))], .positional)
                         let called_closure_13: () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
                             return try RydshiftMirror.RandomState.Default.`default`()
                         }
                         let called_closure_14: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                             try crate.iterator_adapter_drops.Noisy._drop(dropped)
                         }
-                        let hashed: RydshiftMirror.HashMap<Swift.UInt8, crate.iterator_adapter_drops.Noisy, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<Swift.UInt8, crate.iterator_adapter_drops.Noisy, RydshiftMirror.RandomState>.gathered(operand_3!.map({ (parameter_1: (Swift.UInt8, Swift.UInt8)) throws(RydshiftMirror.Panic) -> (Swift.UInt8, crate.iterator_adapter_drops.Noisy) in
+                        let hashed: RydshiftMirror.HashMap<Swift.UInt8, crate.iterator_adapter_drops.Noisy, RydshiftMirror.RandomState> = try RydshiftMirror.HashMap<Swift.UInt8, crate.iterator_adapter_drops.Noisy, RydshiftMirror.RandomState>.gathered(operand_3.map({ (parameter_1: (Swift.UInt8, Swift.UInt8)) throws(RydshiftMirror.Panic) -> (Swift.UInt8, crate.iterator_adapter_drops.Noisy) in
                             let key_3: Swift.UInt8 = parameter_1.0
                             let value_10: Swift.UInt8 = parameter_1.1
                             return (key_3, crate.iterator_adapter_drops.Noisy(value_10))
@@ -2044,7 +2044,7 @@ extension crate {
             let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy>> = .`some`((try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((0 as Swift.UInt8), (4 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
+            let operand: RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((0 as Swift.UInt8), (4 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
             let called_closure_1: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> (Swift.UInt8, crate.iterator_adapter_drops.Noisy) = { (noisy: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> (Swift.UInt8, crate.iterator_adapter_drops.Noisy) in
                 var live_noisy: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
@@ -2079,7 +2079,7 @@ extension crate {
                     throw panic
                 }
             }
-            let mapped: RydshiftMirror.MapIter<crate.iterator_adapter_drops.Noisy, (Swift.UInt8, crate.iterator_adapter_drops.Noisy)> = operand!.map(called_closure_1).dropping({ (dropped: (Swift.UInt8, crate.iterator_adapter_drops.Noisy)) throws(RydshiftMirror.Panic) -> () in
+            let mapped: RydshiftMirror.MapIter<crate.iterator_adapter_drops.Noisy, (Swift.UInt8, crate.iterator_adapter_drops.Noisy)> = operand.map(called_closure_1).dropping({ (dropped: (Swift.UInt8, crate.iterator_adapter_drops.Noisy)) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped.1)
             })
             var live_mapped: Swift.Bool = true
@@ -2159,7 +2159,7 @@ extension crate {
             let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy>> = .`some`((try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((10 as Swift.UInt8), (14 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
+            let operand: RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((10 as Swift.UInt8), (14 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
             let called_closure_1: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool = { (noisy: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 let decided: Swift.Bool = noisy._0 != (12 as Swift.UInt8)
                 if !decided {
@@ -2180,7 +2180,7 @@ extension crate {
             let called_closure_2: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let value_2 = operand!.filter(called_closure_1).dropping(called_closure_2)
+            let value_2 = operand.filter(called_closure_1).dropping(called_closure_2)
             do throws(RydshiftMirror.Panic) {
                 block: while let noisy_1: crate.iterator_adapter_drops.Noisy = try value_2.next() {
                     do throws(RydshiftMirror.Panic) {
@@ -2219,7 +2219,7 @@ extension crate {
             let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy>> = .`some`((try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((20 as Swift.UInt8), (24 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
+            let operand: RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((20 as Swift.UInt8), (24 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
             let called_closure_1: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool = { (noisy: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 let decided: Swift.Bool = noisy._0 != (21 as Swift.UInt8)
                 if !decided {
@@ -2240,7 +2240,7 @@ extension crate {
             let called_closure_2: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let value_2 = operand!.takeWhile(called_closure_1).dropping(called_closure_2)
+            let value_2 = operand.takeWhile(called_closure_1).dropping(called_closure_2)
             do throws(RydshiftMirror.Panic) {
                 block: while let noisy_1: crate.iterator_adapter_drops.Noisy = try value_2.next() {
                     do throws(RydshiftMirror.Panic) {
@@ -2279,7 +2279,7 @@ extension crate {
             let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy>> = .`some`((try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((30 as Swift.UInt8), (34 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
+            let operand: RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((30 as Swift.UInt8), (34 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
             let called_closure_1: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool = { (noisy: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 let decided: Swift.Bool = noisy._0 != (31 as Swift.UInt8)
                 if !decided {
@@ -2300,7 +2300,7 @@ extension crate {
             let called_closure_2: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let value_2 = operand!.skipWhile(called_closure_1).dropping(called_closure_2)
+            let value_2 = operand.skipWhile(called_closure_1).dropping(called_closure_2)
             do throws(RydshiftMirror.Panic) {
                 block: while let noisy_1: crate.iterator_adapter_drops.Noisy = try value_2.next() {
                     do throws(RydshiftMirror.Panic) {
@@ -2339,7 +2339,7 @@ extension crate {
             let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy>> = .`some`((try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((40 as Swift.UInt8), (44 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
+            let operand: RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((40 as Swift.UInt8), (44 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
             let called_closure_1: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (noisy: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 if noisy._0 == (41 as Swift.UInt8) {
                     do {
@@ -2360,7 +2360,7 @@ extension crate {
             let called_closure_2: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let value_2 = operand!.inspect(called_closure_1).dropping(called_closure_2)
+            let value_2 = operand.inspect(called_closure_1).dropping(called_closure_2)
             do throws(RydshiftMirror.Panic) {
                 block: while let noisy_1: crate.iterator_adapter_drops.Noisy = try value_2.next() {
                     do throws(RydshiftMirror.Panic) {
@@ -2473,8 +2473,8 @@ extension crate {
                 let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                     try crate.iterator_adapter_drops.Noisy._drop(dropped)
                 }
-                let operand: Swift.Optional<RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy>> = .`some`((try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((60 as Swift.UInt8), (64 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
-                let value_2 = operand!
+                let operand: RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((60 as Swift.UInt8), (64 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
+                let value_2 = operand
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (noisy: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                         var live_noisy: Swift.Bool = true
@@ -2522,8 +2522,8 @@ extension crate {
             let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy>> = .`some`((try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((70 as Swift.UInt8), (74 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
-            let value_2 = operand!
+            let operand: RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((70 as Swift.UInt8), (74 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
+            let value_2 = operand
             let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.UInt8 = { () throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                 let called_closure_0: (Swift.UInt8, crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (total: Swift.UInt8, noisy: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                     var live_noisy: Swift.Bool = true
@@ -2581,8 +2581,8 @@ extension crate {
             let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy>> = .`some`((try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((80 as Swift.UInt8), (84 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
-            let value_4 = operand!
+            let operand: RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((80 as Swift.UInt8), (84 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
+            let value_4 = operand
             let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.iterator_adapter_drops.Noisy> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.iterator_adapter_drops.Noisy> in
                 let called_closure_0: (crate.iterator_adapter_drops.Noisy, crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering = { (left: crate.iterator_adapter_drops.Noisy, right: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering in
                     if right._0 == (82 as Swift.UInt8) {
@@ -2648,8 +2648,8 @@ extension crate {
             let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy>> = .`some`((try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((90 as Swift.UInt8), (94 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
-            let value_2 = operand!
+            let operand: RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((90 as Swift.UInt8), (94 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
+            let value_2 = operand
             let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.iterator_adapter_drops.Noisy> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.iterator_adapter_drops.Noisy> in
                 let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (noisy: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                     if noisy._0 == (92 as Swift.UInt8) {
@@ -2710,8 +2710,8 @@ extension crate {
             let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.iterator_adapter_drops.Noisy._drop(dropped)
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy>> = .`some`((try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((100 as Swift.UInt8), (105 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0))
-            let value_2 = operand!
+            let operand: RydshiftMirror.Elements<crate.iterator_adapter_drops.Noisy> = (try crate.iterator_adapter_drops.noisy(RydshiftMirror.RustRange<Swift.UInt8>((100 as Swift.UInt8), (105 as Swift.UInt8)))).intoIter(.sequential).dropping(called_closure_0)
+            let value_2 = operand
             let called_closure_1: () throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<crate.iterator_adapter_drops.Noisy>, RydshiftMirror.Vec<crate.iterator_adapter_drops.Noisy>) = { () throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<crate.iterator_adapter_drops.Noisy>, RydshiftMirror.Vec<crate.iterator_adapter_drops.Noisy>) in
                 let called_closure_0: (crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool = { (noisy: crate.iterator_adapter_drops.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
                     if noisy._0 == (103 as Swift.UInt8) {

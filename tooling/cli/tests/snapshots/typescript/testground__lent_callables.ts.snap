@@ -1,0 +1,1174 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, U32, Usize, IntegerCrossing, Fmt, Closure, print, Island, Vec, Mem, unwinding, ref, cell, fieldRef, deref, assignThrough, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, SliceMut, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/lent_callables.rs", 17, 9);
+const panicSite1 = Location.at("tooling/testground/src/lent_callables.rs", 18, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
+const panicSite2 = Location.at("tooling/testground/src/lent_callables.rs", 18, 26);
+const panicSite3 = Location.at("tooling/testground/src/lent_callables.rs", 28, 9);
+const panicSite4 = Location.at("tooling/testground/src/lent_callables.rs", 41, 5);
+const panicSite5 = Location.at("tooling/testground/src/lent_callables.rs", 46, 5);
+const panicSite6 = Location.at("tooling/testground/src/lent_callables.rs", 46, 15);
+const panicSite7 = Location.at("tooling/testground/src/lent_callables.rs", 50, 5);
+const panicSite8 = Location.at("tooling/testground/src/lent_callables.rs", 55, 32);
+const panicSite9 = Location.at("tooling/testground/src/lent_callables.rs", 55, 41);
+const panicSite10 = Location.at("tooling/testground/src/lent_callables.rs", 63, 5);
+const panicSite11 = Location.at("tooling/testground/src/lent_callables.rs", 67, 5);
+const panicSite12 = Location.at("tooling/testground/src/lent_callables.rs", 73, 9);
+const panicSite13 = Location.at("tooling/testground/src/lent_callables.rs", 100, 71);
+function dropGlue0<F>(value: Called<F>, drop0?: (value: F) => void): void {
+	{
+		const dropped = value.call;
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function dropGlue1<F>(value: F[], drop0?: (value: F) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+export type Called<F> = {
+	call: F;
+	times: number;
+};
+export const Called = {
+	make: function<F extends {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>(call: F, drop0?: (value: F) => void): Called<F> {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				live = false;
+				return {
+					call,
+					times: 0
+				} satisfies Called<F>;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(call);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(call);
+						}
+					}
+				}
+			}
+		}
+	},
+	twice: function<F extends {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>(self: Called<F>, drop0?: (value: F) => void): number {
+		self.times = U32.add(self.times, 2, panicSite0);
+		return U32.add(deref(fieldRef(self, "call"))(1, panicSite1, Location.stdAt(stdSite0)), deref(fieldRef(self, "call"))(2, panicSite2, Location.stdAt(stdSite0)), panicSite1);
+	},
+	relayed: function<F extends {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>(self: Called<F>, drop0?: (value: F) => void): number {
+		const given: Called<F | Ref<F>> = (((Called.make as unknown) as (handed0: unknown) => unknown)(Closure.borrowed(fieldRef(self, "call"))) as unknown) as Called<F | Ref<F>>;
+		given.call = ((Closure.heldBy(given.call) as F | Ref<F>) as unknown) as F | Ref<F>;
+		let inner: Called<F | Ref<F>> = given as Called<F | Ref<F>>;
+		const lent2: Called<F | Ref<F>> = inner;
+		lent2.call = (Closure.borrowed(lent2.call) as unknown) as F | Ref<F>;
+		let given2!: number;
+		{
+			let unwound = false;
+			try {
+				given2 = (((Called.twice as unknown) as (handed0: unknown) => unknown)(lent2) as unknown) as number;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					lent2.call = ((Closure.heldBy(lent2.call) as F | Ref<F>) as unknown) as F | Ref<F>;
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					lent2.call = ((Closure.heldBy(lent2.call) as F | Ref<F>) as unknown) as F | Ref<F>;
+				}
+			}
+		}
+		const first: number = given2;
+		let deeper: Called<Ref<F | Ref<F>>> = {
+			call: fieldRef(inner, "call"),
+			times: 5
+		} satisfies Called<Ref<F | Ref<F>>>;
+		const s: number = first;
+		const lent3: Called<Ref<F | Ref<F>>> = deeper;
+		lent3.call = (Closure.borrowed(lent3.call) as unknown) as Ref<F | Ref<F>>;
+		let given3!: number;
+		{
+			let unwound2 = false;
+			try {
+				given3 = (((Called.twice as unknown) as (handed0: unknown) => unknown)(lent3) as unknown) as number;
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					lent3.call = ((Closure.heldBy(lent3.call) as Ref<F | Ref<F>>) as unknown) as Ref<F | Ref<F>>;
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					lent3.call = ((Closure.heldBy(lent3.call) as Ref<F | Ref<F>>) as unknown) as Ref<F | Ref<F>>;
+				}
+			}
+		}
+		return U32.add(U32.add(s, given3, panicSite3), deeper.times, panicSite3);
+	},
+	mapped: function<F extends {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>(self: Called<F>, items: number[] | SliceMut<number>, drop0?: (value: F) => void): number[] {
+		return Iter.collectVec(Iter.map(Iter.copied(Vec.iter(items)), self.call), void 0, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u32",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	},
+	finish: function<F extends {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>(self: Called<F>, drop0?: (value: F) => void): [number, F] {
+		let moved = false;
+		{
+			let unwound = false;
+			try {
+				const s: number = Called.twice<F>(self, drop0);
+				moved = true;
+				return [s, self.call] satisfies [number, F];
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (!moved) {
+						{
+							const dropped2 = self.call;
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (!moved) {
+						{
+							const dropped2 = self.call;
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+};
+export function givenBack<F extends {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(call: F, drop0?: (value: F) => void): F {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			deref(ref(() => {
+				return call;
+			}, (value: F) => {
+				call = value;
+			}))(10, panicSite4, Location.stdAt(stdSite0));
+			live = false;
+			return call;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(call);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(call);
+					}
+				}
+			}
+		}
+	}
+}
+export function called<F extends {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(call: F, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return U32.add(deref(ref(() => {
+				return call;
+			}, (value: F) => {
+				call = value;
+			}))(3, panicSite5, Location.stdAt(stdSite0)), deref(ref(() => {
+				return call;
+			}, (value2: F) => {
+				call = value2;
+			}))(4, panicSite6, Location.stdAt(stdSite0)), panicSite5);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(call);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(call);
+				}
+			}
+		}
+	}
+}
+export function lent<F extends {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(call: F | Ref<F>, drop0?: (value: F) => void): number {
+	return U32.add(U32.add(deref(call)(5, panicSite7, Location.stdAt(stdSite0)), called<F>(deref(call)), panicSite7), called<F>(deref(call)), panicSite7);
+}
+export function kept<F extends {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(call: F, into: F[], drop0?: (value: F) => void): number | bigint {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: F[] = into;
+			live = false;
+			Vec.push(s, call);
+			return IntegerCrossing.wideHybrid(Iter.count(Iter.map<F | Ref<F>, number>(Vec.iterMut(into), (call2: F | Ref<F>): number => {
+				return deref(call2)(7, panicSite8, Location.stdAt(stdSite0));
+			}), void 0, panicSite9));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(call);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(call);
+					}
+				}
+			}
+		}
+	}
+}
+export function every<F extends {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(calls: F[], layout0: SortLayout, drop0?: (value: F) => void): number[] {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			const held: ArrayIter<F> = Vec.intoIter<F>(calls, drop0);
+			let s!: {
+				"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"];
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = (Island.instanceValue("[crate]:185064:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+						return (argument0: F): number => {
+							return called<F>(argument0, drop0);
+						};
+					}) as unknown) as {
+						"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
+					}["call"];
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							Iter.drop(held);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							Iter.drop(held);
+						}
+					}
+				}
+			}
+			return Iter.collectVec(Iter.map(held, s), void 0, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					dropGlue1(calls, drop0);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					dropGlue1(calls, drop0);
+				}
+			}
+		}
+	}
+}
+export function doubled(value: number): number {
+	return U32.mul(value, 2, panicSite10);
+}
+export function tripled(value: number): number {
+	return U32.mul(value, 3, panicSite11);
+}
+export function main(): undefined {
+	let total: number = 0;
+	let add: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = (value: number): number => {
+		total = U32.add(total, value, panicSite12);
+		return total;
+	};
+	const given: Called<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>> = (((Called.make as unknown) as (handed0: unknown) => unknown)(Closure.borrowed(ref(() => {
+		return add;
+	}, (value2: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]) => {
+		add = value2;
+	}))) as unknown) as Called<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>;
+	given.call = ((Closure.heldBy(given.call) as Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>) as unknown) as Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>;
+	let held: Called<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>> = given as Called<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>;
+	let v!: Arguments;
+	const lent2: Called<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>> = held;
+	lent2.call = (Closure.borrowed(lent2.call) as unknown) as Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>;
+	let given2!: number;
+	{
+		let unwound = false;
+		try {
+			given2 = (((Called.twice as unknown) as (handed0: unknown) => unknown)(lent2) as unknown) as number;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				lent2.call = ((Closure.heldBy(lent2.call) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>) as unknown) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>;
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				lent2.call = ((Closure.heldBy(lent2.call) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>) as unknown) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>;
+			}
+		}
+	}
+	const s: number = given2;
+	const lent3: Called<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>> = held;
+	lent3.call = (Closure.borrowed(lent3.call) as unknown) as Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>;
+	let given3!: number;
+	{
+		let unwound2 = false;
+		try {
+			given3 = (((Called.relayed as unknown) as (handed0: unknown) => unknown)(lent3) as unknown) as number;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				lent3.call = ((Closure.heldBy(lent3.call) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>) as unknown) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>;
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				lent3.call = ((Closure.heldBy(lent3.call) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>) as unknown) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>;
+			}
+		}
+	}
+	const args: [number, number, number] = [
+		s,
+		given3,
+		held.times
+	] satisfies [number, number, number];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], U32.Display.fmt),
+		Fmt.arg(args[1], U32.Display.fmt),
+		Fmt.arg(args[2], U32.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const lent4: Called<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>> = held;
+	lent4.call = (Closure.borrowed(lent4.call) as unknown) as Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>;
+	let given4!: number[];
+	{
+		let unwound3 = false;
+		try {
+			given4 = (((Called.mapped as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent4, [1, 2] satisfies number[]) as unknown) as number[];
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				lent4.call = ((Closure.heldBy(lent4.call) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>) as unknown) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>;
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				lent4.call = ((Closure.heldBy(lent4.call) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>) as unknown) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>;
+			}
+		}
+	}
+	const args3: [number[]] = [given4] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const moved: Called<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>> = held;
+	moved.call = (Closure.borrowed(moved.call) as unknown) as Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>;
+	const given5: [number, Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>] = (((Called.finish as unknown) as (handed0: unknown) => unknown)(moved) as unknown) as [number, Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>];
+	let last!: number;
+	let back!: Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>;
+	const patternValue = [given5[0], Closure.heldBy(given5[1]) as Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>] as [number, Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>];
+	true && (last = patternValue[0], true) && (back = patternValue[1], true);
+	let v3!: Arguments;
+	const args5: [number, number] = [back.v(100), last] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[1], U32.Display.fmt), Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number] = [(Closure.heldBy((((givenBack as unknown) as (handed0: unknown) => unknown)(Closure.borrowed(ref(() => {
+		return add;
+	}, (value3: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]) => {
+		add = value3;
+	}))) as unknown) as Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>) as Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>).v(1)] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const lent5: Ref<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>> = cell(ref(() => {
+		return add;
+	}, (value4: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]) => {
+		add = value4;
+	}));
+	const args9: [number] = [(((lent as unknown) as (handed0: unknown) => unknown)(ref(() => {
+		return ((current: Ref<{
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"]>) => {
+			return Closure.borrowed(current);
+		})(deref(lent5));
+	}, (written) => {
+		return assignThrough(lent5, Closure.heldBy(written));
+	})) as unknown) as number] satisfies [number];
+	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [number] = [lent<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>(ref(() => {
+		return add;
+	}, (value5: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]) => {
+		add = value5;
+	}))] satisfies [number];
+	const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let calls: Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>[] = Vec.made(Vec.new(), {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "&mut testground::lent_callables::main::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>[];
+	let v7!: Arguments;
+	const lent6: Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>[] = calls;
+	Closure.mapInPlace(lent6, (element: Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>) => {
+		return Closure.borrowed(element);
+	});
+	let given6!: number | bigint;
+	{
+		let unwound4 = false;
+		try {
+			given6 = (((kept as unknown) as (handed0: unknown, handed1: unknown) => unknown)(Closure.borrowed(ref(() => {
+				return add;
+			}, (value6: {
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]) => {
+				add = value6;
+			})), lent6) as unknown) as number | bigint;
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				Closure.mapInPlace(lent6, (element2) => {
+					return Closure.heldBy(element2) as Ref<{
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+					}["call"]>;
+				});
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				Closure.mapInPlace(lent6, (element2) => {
+					return Closure.heldBy(element2) as Ref<{
+						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+					}["call"]>;
+				});
+			}
+		}
+	}
+	const args13: [number | bigint] = [given6] satisfies [number | bigint];
+	const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let call!: Ref<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>;
+	let patternValue2: OptionType<Ref<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>> = Vec.firstMut(calls);
+	if (true && patternValue2 !== null && (call = patternValue2, true)) {
+		let v8!: Arguments;
+		const args15: [number] = [call.v.v(1)] satisfies [number];
+		const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
+		v8 = Fmt.compose(["", "\n"], args16, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v8);
+	}
+	let v9!: Arguments;
+	const args17: [number[]] = [(((every as unknown) as (handed0: unknown, handed1: unknown) => unknown)(Closure.callablesOf(calls, (element3: Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>) => {
+		return Closure.borrowed(element3);
+	}), {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "&mut testground::lent_callables::main::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) as unknown) as number[]] satisfies [number[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [number] = [total] satisfies [number];
+	const args20: Argument[] = [Fmt.arg(args19[0], U32.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let place: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = doubled;
+	const given7: Called<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>> = (((Called.make as unknown) as (handed0: unknown) => unknown)(Closure.borrowed(ref(() => {
+		return place;
+	}, (value7: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]) => {
+		place = value7;
+	}))) as unknown) as Called<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>;
+	given7.call = ((Closure.heldBy(given7.call) as Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>) as unknown) as Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>;
+	let held2: Called<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>> = given7 as Called<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>;
+	let v11!: Arguments;
+	const lent7: Called<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>> = held2;
+	lent7.call = (Closure.borrowed(lent7.call) as unknown) as Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>;
+	let given8!: number;
+	{
+		let unwound5 = false;
+		try {
+			given8 = (((Called.twice as unknown) as (handed0: unknown) => unknown)(lent7) as unknown) as number;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				lent7.call = ((Closure.heldBy(lent7.call) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>) as unknown) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>;
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				lent7.call = ((Closure.heldBy(lent7.call) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>) as unknown) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>;
+			}
+		}
+	}
+	const args21: [number] = [given8] satisfies [number];
+	const args22: Argument[] = [Fmt.arg(args21[0], U32.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	held2.call.v = tripled;
+	let v12!: Arguments;
+	const lent8: Called<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>> = held2;
+	lent8.call = (Closure.borrowed(lent8.call) as unknown) as Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>;
+	let given9!: number;
+	{
+		let unwound6 = false;
+		try {
+			given9 = (((Called.twice as unknown) as (handed0: unknown) => unknown)(lent8) as unknown) as number;
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				lent8.call = ((Closure.heldBy(lent8.call) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>) as unknown) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>;
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				lent8.call = ((Closure.heldBy(lent8.call) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>) as unknown) as Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>;
+			}
+		}
+	}
+	const args23: [number] = [given9] satisfies [number];
+	const args24: Argument[] = [Fmt.arg(args23[0], U32.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	const old: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = Mem.replace(ref(() => {
+		return place;
+	}, (value8: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]) => {
+		place = value8;
+	}), doubled);
+	let v13!: Arguments;
+	const args25: [number, number] = [old(5), place(5)] satisfies [number, number];
+	const args26: Argument[] = [Fmt.arg(args25[0], U32.Display.fmt), Fmt.arg(args25[1], U32.Display.fmt)] satisfies Argument[];
+	v13 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	let boxed: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = (value9: number): number => {
+		return U32.add(value9, 1, panicSite13);
+	};
+	{
+		let unwound9 = false;
+		try {
+			let held3: Called<Ref<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>> = {
+				call: ref(() => {
+					return boxed;
+				}, (value10: {
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]) => {
+					boxed = value10;
+				}),
+				times: 0
+			} satisfies Called<Ref<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>>;
+			let v14!: Arguments;
+			const lent9: Called<Ref<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>> = held3;
+			lent9.call = (Closure.borrowed(lent9.call) as unknown) as Ref<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>;
+			let given10!: number;
+			{
+				let unwound7 = false;
+				try {
+					given10 = (((Called.twice as unknown) as (handed0: unknown) => unknown)(lent9) as unknown) as number;
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						lent9.call = ((Closure.heldBy(lent9.call) as Ref<{
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+						}["call"]>) as unknown) as Ref<{
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+						}["call"]>;
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						lent9.call = ((Closure.heldBy(lent9.call) as Ref<{
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+						}["call"]>) as unknown) as Ref<{
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+						}["call"]>;
+					}
+				}
+			}
+			const s2: number = given10;
+			const lent10: Called<Ref<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>> = held3;
+			lent10.call = (Closure.borrowed(lent10.call) as unknown) as Ref<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>;
+			let given11!: number;
+			{
+				let unwound8 = false;
+				try {
+					given11 = (((Called.relayed as unknown) as (handed0: unknown) => unknown)(lent10) as unknown) as number;
+				} catch (thrown8) {
+					unwound8 = true;
+					unwinding(thrown8, () => {
+						lent10.call = ((Closure.heldBy(lent10.call) as Ref<{
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+						}["call"]>) as unknown) as Ref<{
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+						}["call"]>;
+					});
+					throw thrown8;
+				} finally {
+					if (!unwound8) {
+						lent10.call = ((Closure.heldBy(lent10.call) as Ref<{
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+						}["call"]>) as unknown) as Ref<{
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+						}["call"]>;
+					}
+				}
+			}
+			const args27: [number, number] = [s2, given11] satisfies [number, number];
+			const args28: Argument[] = [Fmt.arg(args27[0], U32.Display.fmt), Fmt.arg(args27[1], U32.Display.fmt)] satisfies Argument[];
+			v14 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args28, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v14);
+			let v15!: Arguments;
+			const args29: [number] = [ref(() => {
+				return boxed;
+			}, (value11: {
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]) => {
+				boxed = value11;
+			}).v(1, Location.stdAt(stdSite0), Location.stdAt(stdSite0))] satisfies [number];
+			const args30: Argument[] = [Fmt.arg(args29[0], U32.Display.fmt)] satisfies Argument[];
+			v15 = Fmt.compose(["", "\n"], args30, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v15);
+			return;
+		} catch (thrown9) {
+			unwound9 = true;
+			unwinding(thrown9, () => {
+				Closure.drop(boxed);
+			});
+			throw thrown9;
+		} finally {
+			if (!unwound9) {
+				Closure.drop(boxed);
+			}
+		}
+	}
+}
+Island.registerValue("[crate]:5668", doubled);
+Island.registerValue("[crate]:5669", tripled);
+(function<F extends {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(calls: F[], layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	return [(Island.instanceValue("[crate]:185064:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: F): number => {
+			return called<F>(argument0, drop0);
+		};
+	}) as unknown) as {
+		"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]];
+})<{
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(void 0 as never, {
+	size: 8,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 1n,
+		end: 18446744073709551615n
+	},
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "&mut testground::lent_callables::main::{{closure}}",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:[crate]:5667", function<F extends {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(calls: F[], layout0: SortLayout, drop0?: (value: F) => void): unknown {
+	return [(Island.instanceValue("[crate]:185064:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: F): number => {
+			return called<F>(argument0, drop0);
+		};
+	}) as unknown) as {
+		"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]];
+} as never);

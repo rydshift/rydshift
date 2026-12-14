@@ -12,7 +12,7 @@ extension crate.associated_records {
         }
 
         public protocol Object_Counted: RydshiftMirror.DynamicLayout {
-            func Counted_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_associated_records_contained_Counted_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -33,7 +33,7 @@ extension crate.associated_records {
                     self.glue = glue
                 }
 
-                public func Counted_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Counted_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.counted(self.value.value)
                 }
 
@@ -43,6 +43,18 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -57,9 +69,10 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Counted_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Counted_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.counted(self.value.value)
                 }
 
@@ -69,6 +82,20 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -83,9 +110,10 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Counted_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Counted_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.counted(self.value)
                 }
 
@@ -96,13 +124,27 @@ extension crate.associated_records {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness: crate.associated_records.contained.Counted {
                 public typealias Value = any crate.associated_records.contained.Object_Counted
 
                 public static func counted(_ param0: any crate.associated_records.contained.Object_Counted) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Counted_counted()
+                    return try param0.testground_associated_records_contained_Counted_counted()
                 }
             }
         }
@@ -305,15 +347,15 @@ extension crate.associated_records {
         public protocol Object_Viewer<P>: RydshiftMirror.DynamicLayout {
             associatedtype P
 
-            func Viewer_view(_ param0: P) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_associated_records_contained_Viewer_view(_ param0: P) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            func Viewer_copies<Witness3: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> (P, P) where Witness3.Value == P
+            func testground_associated_records_contained_Viewer_copies<Witness3: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> (P, P) where Witness3.Value == P
 
-            func Viewer_blank<Witness3: RydshiftMirror.DefaultWitness, Witness4: RydshiftMirror.DebugWitness>(_ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P
+            func testground_associated_records_contained_Viewer_blank<Witness3: RydshiftMirror.DefaultWitness, Witness4: RydshiftMirror.DebugWitness>(_ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P
 
-            func Viewer_counted<Witness3: crate.associated_records.contained.Counted>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P
+            func testground_associated_records_contained_Viewer_counted<Witness3: crate.associated_records.contained.Counted>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P
 
-            func Viewer_same<Witness3: RydshiftMirror.PartialEqWitness>(_ param1: P, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness3.Value == P, Witness3.Other == P
+            func testground_associated_records_contained_Viewer_same<Witness3: RydshiftMirror.PartialEqWitness>(_ param1: P, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness3.Value == P, Witness3.Other == P
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -336,23 +378,23 @@ extension crate.associated_records {
 
                 public typealias P = ObjectImplWitness.P
 
-                public func Viewer_view(_ param0: P) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Viewer_view(_ param0: P) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.view(self.value.value, param0)
                 }
 
-                public func Viewer_copies<Witness3: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> (P, P) where Witness3.Value == P {
+                public func testground_associated_records_contained_Viewer_copies<Witness3: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> (P, P) where Witness3.Value == P {
                     return try ObjectImplWitness.copies(self.value.value, param1, witness3)
                 }
 
-                public func Viewer_blank<Witness3: RydshiftMirror.DefaultWitness, Witness4: RydshiftMirror.DebugWitness>(_ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
+                public func testground_associated_records_contained_Viewer_blank<Witness3: RydshiftMirror.DefaultWitness, Witness4: RydshiftMirror.DebugWitness>(_ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
                     return try ObjectImplWitness.blank(self.value.value, witness3, witness4)
                 }
 
-                public func Viewer_counted<Witness3: crate.associated_records.contained.Counted>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P {
+                public func testground_associated_records_contained_Viewer_counted<Witness3: crate.associated_records.contained.Counted>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P {
                     return try ObjectImplWitness.counted(self.value.value, param1, witness3)
                 }
 
-                public func Viewer_same<Witness3: RydshiftMirror.PartialEqWitness>(_ param1: P, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness3.Value == P, Witness3.Other == P {
+                public func testground_associated_records_contained_Viewer_same<Witness3: RydshiftMirror.PartialEqWitness>(_ param1: P, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness3.Value == P, Witness3.Other == P {
                     return try ObjectImplWitness.same(self.value.value, param1, param2, witness3)
                 }
 
@@ -362,6 +404,18 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -376,27 +430,28 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias P = ObjectImplWitness.P
 
-                public func Viewer_view(_ param0: P) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Viewer_view(_ param0: P) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.view(self.value.value, param0)
                 }
 
-                public func Viewer_copies<Witness3: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> (P, P) where Witness3.Value == P {
+                public func testground_associated_records_contained_Viewer_copies<Witness3: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> (P, P) where Witness3.Value == P {
                     return try ObjectImplWitness.copies(self.value.value, param1, witness3)
                 }
 
-                public func Viewer_blank<Witness3: RydshiftMirror.DefaultWitness, Witness4: RydshiftMirror.DebugWitness>(_ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
+                public func testground_associated_records_contained_Viewer_blank<Witness3: RydshiftMirror.DefaultWitness, Witness4: RydshiftMirror.DebugWitness>(_ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
                     return try ObjectImplWitness.blank(self.value.value, witness3, witness4)
                 }
 
-                public func Viewer_counted<Witness3: crate.associated_records.contained.Counted>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P {
+                public func testground_associated_records_contained_Viewer_counted<Witness3: crate.associated_records.contained.Counted>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P {
                     return try ObjectImplWitness.counted(self.value.value, param1, witness3)
                 }
 
-                public func Viewer_same<Witness3: RydshiftMirror.PartialEqWitness>(_ param1: P, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness3.Value == P, Witness3.Other == P {
+                public func testground_associated_records_contained_Viewer_same<Witness3: RydshiftMirror.PartialEqWitness>(_ param1: P, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness3.Value == P, Witness3.Other == P {
                     return try ObjectImplWitness.same(self.value.value, param1, param2, witness3)
                 }
 
@@ -406,6 +461,20 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -420,27 +489,28 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias P = ObjectImplWitness.P
 
-                public func Viewer_view(_ param0: P) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Viewer_view(_ param0: P) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.view(self.value, param0)
                 }
 
-                public func Viewer_copies<Witness3: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> (P, P) where Witness3.Value == P {
+                public func testground_associated_records_contained_Viewer_copies<Witness3: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> (P, P) where Witness3.Value == P {
                     return try ObjectImplWitness.copies(self.value, param1, witness3)
                 }
 
-                public func Viewer_blank<Witness3: RydshiftMirror.DefaultWitness, Witness4: RydshiftMirror.DebugWitness>(_ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
+                public func testground_associated_records_contained_Viewer_blank<Witness3: RydshiftMirror.DefaultWitness, Witness4: RydshiftMirror.DebugWitness>(_ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
                     return try ObjectImplWitness.blank(self.value, witness3, witness4)
                 }
 
-                public func Viewer_counted<Witness3: crate.associated_records.contained.Counted>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P {
+                public func testground_associated_records_contained_Viewer_counted<Witness3: crate.associated_records.contained.Counted>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P {
                     return try ObjectImplWitness.counted(self.value, param1, witness3)
                 }
 
-                public func Viewer_same<Witness3: RydshiftMirror.PartialEqWitness>(_ param1: P, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness3.Value == P, Witness3.Other == P {
+                public func testground_associated_records_contained_Viewer_same<Witness3: RydshiftMirror.PartialEqWitness>(_ param1: P, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness3.Value == P, Witness3.Other == P {
                     return try ObjectImplWitness.same(self.value, param1, param2, witness3)
                 }
 
@@ -451,6 +521,20 @@ extension crate.associated_records {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0>: crate.associated_records.contained.Viewer {
@@ -459,23 +543,23 @@ extension crate.associated_records {
                 public typealias P = ObjectAssociated0
 
                 public static func view(_ param0: any crate.associated_records.contained.Object_Viewer<ObjectAssociated0>, _ param1: ObjectAssociated0) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Viewer_view(param1)
+                    return try param0.testground_associated_records_contained_Viewer_view(param1)
                 }
 
                 public static func copies<Witness3: RydshiftMirror.CloneWitness>(_ param0: Value, _ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> (P, P) where Witness3.Value == P {
-                    return try param0.Viewer_copies(param1, witness3)
+                    return try param0.testground_associated_records_contained_Viewer_copies(param1, witness3)
                 }
 
                 public static func blank<Witness3: RydshiftMirror.DefaultWitness, Witness4: RydshiftMirror.DebugWitness>(_ param0: Value, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
-                    return try param0.Viewer_blank(witness3, witness4)
+                    return try param0.testground_associated_records_contained_Viewer_blank(witness3, witness4)
                 }
 
                 public static func counted<Witness3: crate.associated_records.contained.Counted>(_ param0: Value, _ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P {
-                    return try param0.Viewer_counted(param1, witness3)
+                    return try param0.testground_associated_records_contained_Viewer_counted(param1, witness3)
                 }
 
                 public static func same<Witness3: RydshiftMirror.PartialEqWitness>(_ param0: Value, _ param1: P, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness3.Value == P, Witness3.Other == P {
-                    return try param0.Viewer_same(param1, param2, witness3)
+                    return try param0.testground_associated_records_contained_Viewer_same(param1, param2, witness3)
                 }
             }
         }
@@ -790,25 +874,25 @@ extension crate.associated_records {
 
             associatedtype _Associated357_PartBound3: RydshiftMirror.DefaultWitness where _Associated357_PartBound3.Value == _Associated357_Part
 
-            func Contained_part() throws(RydshiftMirror.Panic) -> _Associated357_Part
+            func testground_associated_records_contained_Contained_part() throws(RydshiftMirror.Panic) -> _Associated357_Part
 
-            func Contained_listed(_ param0: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_associated_records_contained_Contained_listed(_ param0: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            func Contained_maybe(_ param0: any crate.associated_records.contained.Object_Viewer<Swift.Optional<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_associated_records_contained_Contained_maybe(_ param0: any crate.associated_records.contained.Object_Viewer<Swift.Optional<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            func Contained_boxed(_ param0: RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Box<_Associated357_Part>>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_associated_records_contained_Contained_boxed(_ param0: RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Box<_Associated357_Part>>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            func Contained_paired(_ param0: any crate.associated_records.contained.Object_Viewer<Swift.Array<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_associated_records_contained_Contained_paired(_ param0: any crate.associated_records.contained.Object_Viewer<Swift.Array<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            func Contained_resulted(_ param0: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.RustResult<_Associated357_Part, Swift.UInt8>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_associated_records_contained_Contained_resulted(_ param0: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.RustResult<_Associated357_Part, Swift.UInt8>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            func Contained_wrapped(_ param0: any crate.associated_records.contained.Object_Viewer<crate.associated_records.contained.Wrapped<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_associated_records_contained_Contained_wrapped(_ param0: any crate.associated_records.contained.Object_Viewer<crate.associated_records.contained.Wrapped<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            func Contained_lister() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<_Associated357_Part>>>
+            func testground_associated_records_contained_Contained_lister() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<_Associated357_Part>>>
 
-            func Contained_viewing(_ param0: crate.associated_records.contained.Viewing<_Associated357_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_associated_records_contained_Contained_viewing(_ param0: crate.associated_records.contained.Viewing<_Associated357_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            func Contained_made() throws(RydshiftMirror.Panic) -> crate.associated_records.contained.Viewing<_Associated357_Part>
+            func testground_associated_records_contained_Contained_made() throws(RydshiftMirror.Panic) -> crate.associated_records.contained.Viewing<_Associated357_Part>
 
             func Debug_fmt(_ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult
 
@@ -841,43 +925,43 @@ extension crate.associated_records {
 
                 public typealias _Associated357_PartBound3 = ObjectImplWitness._Associated357_PartBound3
 
-                public func Contained_part() throws(RydshiftMirror.Panic) -> _Associated357_Part {
+                public func testground_associated_records_contained_Contained_part() throws(RydshiftMirror.Panic) -> _Associated357_Part {
                     return try ObjectImplWitness.part(self.value.value)
                 }
 
-                public func Contained_listed(_ param0: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_listed(_ param0: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.listed(self.value.value, param0)
                 }
 
-                public func Contained_maybe(_ param0: any crate.associated_records.contained.Object_Viewer<Swift.Optional<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_maybe(_ param0: any crate.associated_records.contained.Object_Viewer<Swift.Optional<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.maybe(self.value.value, param0)
                 }
 
-                public func Contained_boxed(_ param0: RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Box<_Associated357_Part>>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_boxed(_ param0: RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Box<_Associated357_Part>>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.boxed(self.value.value, param0)
                 }
 
-                public func Contained_paired(_ param0: any crate.associated_records.contained.Object_Viewer<Swift.Array<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_paired(_ param0: any crate.associated_records.contained.Object_Viewer<Swift.Array<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.paired(self.value.value, param0)
                 }
 
-                public func Contained_resulted(_ param0: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.RustResult<_Associated357_Part, Swift.UInt8>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_resulted(_ param0: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.RustResult<_Associated357_Part, Swift.UInt8>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.resulted(self.value.value, param0)
                 }
 
-                public func Contained_wrapped(_ param0: any crate.associated_records.contained.Object_Viewer<crate.associated_records.contained.Wrapped<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_wrapped(_ param0: any crate.associated_records.contained.Object_Viewer<crate.associated_records.contained.Wrapped<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.wrapped(self.value.value, param0)
                 }
 
-                public func Contained_lister() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<_Associated357_Part>>> {
+                public func testground_associated_records_contained_Contained_lister() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<_Associated357_Part>>> {
                     return try ObjectImplWitness.lister(self.value.value)
                 }
 
-                public func Contained_viewing(_ param0: crate.associated_records.contained.Viewing<_Associated357_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_viewing(_ param0: crate.associated_records.contained.Viewing<_Associated357_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.viewing(self.value.value, param0)
                 }
 
-                public func Contained_made() throws(RydshiftMirror.Panic) -> crate.associated_records.contained.Viewing<_Associated357_Part> {
+                public func testground_associated_records_contained_Contained_made() throws(RydshiftMirror.Panic) -> crate.associated_records.contained.Viewing<_Associated357_Part> {
                     return try ObjectImplWitness.made(self.value.value)
                 }
 
@@ -891,6 +975,18 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -905,6 +1001,7 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias _Associated357_Part = ObjectImplWitness._Associated357_Part
@@ -917,43 +1014,43 @@ extension crate.associated_records {
 
                 public typealias _Associated357_PartBound3 = ObjectImplWitness._Associated357_PartBound3
 
-                public func Contained_part() throws(RydshiftMirror.Panic) -> _Associated357_Part {
+                public func testground_associated_records_contained_Contained_part() throws(RydshiftMirror.Panic) -> _Associated357_Part {
                     return try ObjectImplWitness.part(self.value.value)
                 }
 
-                public func Contained_listed(_ param0: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_listed(_ param0: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.listed(self.value.value, param0)
                 }
 
-                public func Contained_maybe(_ param0: any crate.associated_records.contained.Object_Viewer<Swift.Optional<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_maybe(_ param0: any crate.associated_records.contained.Object_Viewer<Swift.Optional<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.maybe(self.value.value, param0)
                 }
 
-                public func Contained_boxed(_ param0: RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Box<_Associated357_Part>>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_boxed(_ param0: RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Box<_Associated357_Part>>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.boxed(self.value.value, param0)
                 }
 
-                public func Contained_paired(_ param0: any crate.associated_records.contained.Object_Viewer<Swift.Array<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_paired(_ param0: any crate.associated_records.contained.Object_Viewer<Swift.Array<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.paired(self.value.value, param0)
                 }
 
-                public func Contained_resulted(_ param0: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.RustResult<_Associated357_Part, Swift.UInt8>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_resulted(_ param0: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.RustResult<_Associated357_Part, Swift.UInt8>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.resulted(self.value.value, param0)
                 }
 
-                public func Contained_wrapped(_ param0: any crate.associated_records.contained.Object_Viewer<crate.associated_records.contained.Wrapped<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_wrapped(_ param0: any crate.associated_records.contained.Object_Viewer<crate.associated_records.contained.Wrapped<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.wrapped(self.value.value, param0)
                 }
 
-                public func Contained_lister() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<_Associated357_Part>>> {
+                public func testground_associated_records_contained_Contained_lister() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<_Associated357_Part>>> {
                     return try ObjectImplWitness.lister(self.value.value)
                 }
 
-                public func Contained_viewing(_ param0: crate.associated_records.contained.Viewing<_Associated357_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_viewing(_ param0: crate.associated_records.contained.Viewing<_Associated357_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.viewing(self.value.value, param0)
                 }
 
-                public func Contained_made() throws(RydshiftMirror.Panic) -> crate.associated_records.contained.Viewing<_Associated357_Part> {
+                public func testground_associated_records_contained_Contained_made() throws(RydshiftMirror.Panic) -> crate.associated_records.contained.Viewing<_Associated357_Part> {
                     return try ObjectImplWitness.made(self.value.value)
                 }
 
@@ -968,6 +1065,20 @@ extension crate.associated_records {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Lent<ObjectImplWitness: crate.associated_records.contained.Contained>: Object_Contained {
@@ -981,6 +1092,7 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias _Associated357_Part = ObjectImplWitness._Associated357_Part
@@ -993,43 +1105,43 @@ extension crate.associated_records {
 
                 public typealias _Associated357_PartBound3 = ObjectImplWitness._Associated357_PartBound3
 
-                public func Contained_part() throws(RydshiftMirror.Panic) -> _Associated357_Part {
+                public func testground_associated_records_contained_Contained_part() throws(RydshiftMirror.Panic) -> _Associated357_Part {
                     return try ObjectImplWitness.part(self.value)
                 }
 
-                public func Contained_listed(_ param0: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_listed(_ param0: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.listed(self.value, param0)
                 }
 
-                public func Contained_maybe(_ param0: any crate.associated_records.contained.Object_Viewer<Swift.Optional<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_maybe(_ param0: any crate.associated_records.contained.Object_Viewer<Swift.Optional<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.maybe(self.value, param0)
                 }
 
-                public func Contained_boxed(_ param0: RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Box<_Associated357_Part>>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_boxed(_ param0: RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Box<_Associated357_Part>>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.boxed(self.value, param0)
                 }
 
-                public func Contained_paired(_ param0: any crate.associated_records.contained.Object_Viewer<Swift.Array<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_paired(_ param0: any crate.associated_records.contained.Object_Viewer<Swift.Array<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.paired(self.value, param0)
                 }
 
-                public func Contained_resulted(_ param0: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.RustResult<_Associated357_Part, Swift.UInt8>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_resulted(_ param0: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.RustResult<_Associated357_Part, Swift.UInt8>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.resulted(self.value, param0)
                 }
 
-                public func Contained_wrapped(_ param0: any crate.associated_records.contained.Object_Viewer<crate.associated_records.contained.Wrapped<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_wrapped(_ param0: any crate.associated_records.contained.Object_Viewer<crate.associated_records.contained.Wrapped<_Associated357_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.wrapped(self.value, param0)
                 }
 
-                public func Contained_lister() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<_Associated357_Part>>> {
+                public func testground_associated_records_contained_Contained_lister() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<_Associated357_Part>>> {
                     return try ObjectImplWitness.lister(self.value)
                 }
 
-                public func Contained_viewing(_ param0: crate.associated_records.contained.Viewing<_Associated357_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_contained_Contained_viewing(_ param0: crate.associated_records.contained.Viewing<_Associated357_Part>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.viewing(self.value, param0)
                 }
 
-                public func Contained_made() throws(RydshiftMirror.Panic) -> crate.associated_records.contained.Viewing<_Associated357_Part> {
+                public func testground_associated_records_contained_Contained_made() throws(RydshiftMirror.Panic) -> crate.associated_records.contained.Viewing<_Associated357_Part> {
                     return try ObjectImplWitness.made(self.value)
                 }
 
@@ -1043,6 +1155,20 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -1066,43 +1192,43 @@ extension crate.associated_records {
                 public typealias Bound1 = Debug<ObjectAssociated0>
 
                 public static func part(_ param0: any crate.associated_records.contained.Object_Contained<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> ObjectAssociated0 {
-                    return try param0.Contained_part()
+                    return try param0.testground_associated_records_contained_Contained_part()
                 }
 
                 public static func listed(_ param0: any crate.associated_records.contained.Object_Contained<ObjectAssociated0>, _ param1: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Contained_listed(param1)
+                    return try param0.testground_associated_records_contained_Contained_listed(param1)
                 }
 
                 public static func maybe(_ param0: any crate.associated_records.contained.Object_Contained<ObjectAssociated0>, _ param1: any crate.associated_records.contained.Object_Viewer<Swift.Optional<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Contained_maybe(param1)
+                    return try param0.testground_associated_records_contained_Contained_maybe(param1)
                 }
 
                 public static func boxed(_ param0: any crate.associated_records.contained.Object_Contained<ObjectAssociated0>, _ param1: RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Box<ObjectAssociated0>>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Contained_boxed(param1)
+                    return try param0.testground_associated_records_contained_Contained_boxed(param1)
                 }
 
                 public static func paired(_ param0: any crate.associated_records.contained.Object_Contained<ObjectAssociated0>, _ param1: any crate.associated_records.contained.Object_Viewer<Swift.Array<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Contained_paired(param1)
+                    return try param0.testground_associated_records_contained_Contained_paired(param1)
                 }
 
                 public static func resulted(_ param0: any crate.associated_records.contained.Object_Contained<ObjectAssociated0>, _ param1: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.RustResult<ObjectAssociated0, Swift.UInt8>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Contained_resulted(param1)
+                    return try param0.testground_associated_records_contained_Contained_resulted(param1)
                 }
 
                 public static func wrapped(_ param0: any crate.associated_records.contained.Object_Contained<ObjectAssociated0>, _ param1: any crate.associated_records.contained.Object_Viewer<crate.associated_records.contained.Wrapped<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Contained_wrapped(param1)
+                    return try param0.testground_associated_records_contained_Contained_wrapped(param1)
                 }
 
                 public static func lister(_ param0: any crate.associated_records.contained.Object_Contained<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<ObjectAssociated0>>> {
-                    return try param0.Contained_lister()
+                    return try param0.testground_associated_records_contained_Contained_lister()
                 }
 
                 public static func viewing(_ param0: any crate.associated_records.contained.Object_Contained<ObjectAssociated0>, _ param1: crate.associated_records.contained.Viewing<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Contained_viewing(param1)
+                    return try param0.testground_associated_records_contained_Contained_viewing(param1)
                 }
 
                 public static func made(_ param0: any crate.associated_records.contained.Object_Contained<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> crate.associated_records.contained.Viewing<ObjectAssociated0> {
-                    return try param0.Contained_made()
+                    return try param0.testground_associated_records_contained_Contained_made()
                 }
             }
 
@@ -1188,13 +1314,13 @@ extension crate.associated_records {
                             return part
                         })
                     }
-                    return try Opened.listed((param0 as? Opened.Value)!, (crate.associated_records.contained._CrossedObject0<RydshiftMirror.Vec<Opened._Associated357_Part>, RydshiftMirror.Vec<Any>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Opened._Associated357_Part, Any>>>(original: param1, Viewer_view_param0: called_closure_0, Viewer_copies_param1: called_closure_1, Viewer_copies_output: { (part: (RydshiftMirror.Vec<Any>, RydshiftMirror.Vec<Any>)) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<Opened._Associated357_Part>, RydshiftMirror.Vec<Opened._Associated357_Part>) in
+                    return try Opened.listed((param0 as? Opened.Value)!, (crate.associated_records.contained._CrossedObject0<RydshiftMirror.Vec<Opened._Associated357_Part>, RydshiftMirror.Vec<Any>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Opened._Associated357_Part, Any>>>(original: param1, testground_associated_records_contained_Viewer_view_param0: called_closure_0, testground_associated_records_contained_Viewer_copies_param1: called_closure_1, testground_associated_records_contained_Viewer_copies_output: { (part: (RydshiftMirror.Vec<Any>, RydshiftMirror.Vec<Any>)) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<Opened._Associated357_Part>, RydshiftMirror.Vec<Opened._Associated357_Part>) in
                         return (part.0.crossed({ (part: Any) -> Opened._Associated357_Part in
                             return (part as? Opened._Associated357_Part)!
                         }), part.1.crossed({ (part: Any) -> Opened._Associated357_Part in
                             return (part as? Opened._Associated357_Part)!
                         }))
-                    }, Viewer_counted_param1: called_closure_2, Viewer_same_param1: called_closure_3, Viewer_same_param2: called_closure_4) as any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<Opened._Associated357_Part>>))
+                    }, testground_associated_records_contained_Viewer_counted_param1: called_closure_2, testground_associated_records_contained_Viewer_same_param1: called_closure_3, testground_associated_records_contained_Viewer_same_param2: called_closure_4) as any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<Opened._Associated357_Part>>))
                 }
                 return try opened(Self._erasedImpl)
             }
@@ -1226,13 +1352,13 @@ extension crate.associated_records {
                             return part
                         })
                     }
-                    return try Opened.maybe((param0 as? Opened.Value)!, (crate.associated_records.contained._CrossedObject0<Swift.Optional<Opened._Associated357_Part>, Swift.Optional<Any>, RydshiftMirror.CastRecaster<Swift.Optional<Opened._Associated357_Part>, Swift.Optional<Any>>>(original: param1, Viewer_view_param0: called_closure_0, Viewer_copies_param1: called_closure_1, Viewer_copies_output: { (part: (Swift.Optional<Any>, Swift.Optional<Any>)) throws(RydshiftMirror.Panic) -> (Swift.Optional<Opened._Associated357_Part>, Swift.Optional<Opened._Associated357_Part>) in
+                    return try Opened.maybe((param0 as? Opened.Value)!, (crate.associated_records.contained._CrossedObject0<Swift.Optional<Opened._Associated357_Part>, Swift.Optional<Any>, RydshiftMirror.CastRecaster<Swift.Optional<Opened._Associated357_Part>, Swift.Optional<Any>>>(original: param1, testground_associated_records_contained_Viewer_view_param0: called_closure_0, testground_associated_records_contained_Viewer_copies_param1: called_closure_1, testground_associated_records_contained_Viewer_copies_output: { (part: (Swift.Optional<Any>, Swift.Optional<Any>)) throws(RydshiftMirror.Panic) -> (Swift.Optional<Opened._Associated357_Part>, Swift.Optional<Opened._Associated357_Part>) in
                         return (part.0.map({ (part: Any) -> Opened._Associated357_Part in
                             return (part as? Opened._Associated357_Part)!
                         }), part.1.map({ (part: Any) -> Opened._Associated357_Part in
                             return (part as? Opened._Associated357_Part)!
                         }))
-                    }, Viewer_counted_param1: called_closure_2, Viewer_same_param1: called_closure_3, Viewer_same_param2: called_closure_4) as any crate.associated_records.contained.Object_Viewer<Swift.Optional<Opened._Associated357_Part>>))
+                    }, testground_associated_records_contained_Viewer_counted_param1: called_closure_2, testground_associated_records_contained_Viewer_same_param1: called_closure_3, testground_associated_records_contained_Viewer_same_param2: called_closure_4) as any crate.associated_records.contained.Object_Viewer<Swift.Optional<Opened._Associated357_Part>>))
                 }
                 return try opened(Self._erasedImpl)
             }
@@ -1265,13 +1391,13 @@ extension crate.associated_records {
                                 return part
                             })
                         }
-                        return (crate.associated_records.contained._CrossedObject0<RydshiftMirror.Box<Opened._Associated357_Part>, RydshiftMirror.Box<Any>, RydshiftMirror.BoxRecaster<RydshiftMirror.CastRecaster<Opened._Associated357_Part, Any>>>(original: part, Viewer_view_param0: called_closure_0, Viewer_copies_param1: called_closure_1, Viewer_copies_output: { (part: (RydshiftMirror.Box<Any>, RydshiftMirror.Box<Any>)) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Box<Opened._Associated357_Part>, RydshiftMirror.Box<Opened._Associated357_Part>) in
+                        return (crate.associated_records.contained._CrossedObject0<RydshiftMirror.Box<Opened._Associated357_Part>, RydshiftMirror.Box<Any>, RydshiftMirror.BoxRecaster<RydshiftMirror.CastRecaster<Opened._Associated357_Part, Any>>>(original: part, testground_associated_records_contained_Viewer_view_param0: called_closure_0, testground_associated_records_contained_Viewer_copies_param1: called_closure_1, testground_associated_records_contained_Viewer_copies_output: { (part: (RydshiftMirror.Box<Any>, RydshiftMirror.Box<Any>)) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Box<Opened._Associated357_Part>, RydshiftMirror.Box<Opened._Associated357_Part>) in
                             return (part.0.crossed({ (part: Any) -> Opened._Associated357_Part in
                                 return (part as? Opened._Associated357_Part)!
                             }), part.1.crossed({ (part: Any) -> Opened._Associated357_Part in
                                 return (part as? Opened._Associated357_Part)!
                             }))
-                        }, Viewer_counted_param1: called_closure_2, Viewer_same_param1: called_closure_3, Viewer_same_param2: called_closure_4) as any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Box<Opened._Associated357_Part>>)
+                        }, testground_associated_records_contained_Viewer_counted_param1: called_closure_2, testground_associated_records_contained_Viewer_same_param1: called_closure_3, testground_associated_records_contained_Viewer_same_param2: called_closure_4) as any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Box<Opened._Associated357_Part>>)
                     }))
                 }
                 return try opened(Self._erasedImpl)
@@ -1304,13 +1430,13 @@ extension crate.associated_records {
                             return part
                         })
                     }
-                    return try Opened.paired((param0 as? Opened.Value)!, (crate.associated_records.contained._CrossedObject0<Swift.Array<Opened._Associated357_Part>, Swift.Array<Any>, RydshiftMirror.CastRecaster<Swift.Array<Opened._Associated357_Part>, Swift.Array<Any>>>(original: param1, Viewer_view_param0: called_closure_0, Viewer_copies_param1: called_closure_1, Viewer_copies_output: { (part: (Swift.Array<Any>, Swift.Array<Any>)) throws(RydshiftMirror.Panic) -> (Swift.Array<Opened._Associated357_Part>, Swift.Array<Opened._Associated357_Part>) in
+                    return try Opened.paired((param0 as? Opened.Value)!, (crate.associated_records.contained._CrossedObject0<Swift.Array<Opened._Associated357_Part>, Swift.Array<Any>, RydshiftMirror.CastRecaster<Swift.Array<Opened._Associated357_Part>, Swift.Array<Any>>>(original: param1, testground_associated_records_contained_Viewer_view_param0: called_closure_0, testground_associated_records_contained_Viewer_copies_param1: called_closure_1, testground_associated_records_contained_Viewer_copies_output: { (part: (Swift.Array<Any>, Swift.Array<Any>)) throws(RydshiftMirror.Panic) -> (Swift.Array<Opened._Associated357_Part>, Swift.Array<Opened._Associated357_Part>) in
                         return (part.0.map({ (part: Any) -> Opened._Associated357_Part in
                             return (part as? Opened._Associated357_Part)!
                         }), part.1.map({ (part: Any) -> Opened._Associated357_Part in
                             return (part as? Opened._Associated357_Part)!
                         }))
-                    }, Viewer_counted_param1: called_closure_2, Viewer_same_param1: called_closure_3, Viewer_same_param2: called_closure_4) as any crate.associated_records.contained.Object_Viewer<Swift.Array<Opened._Associated357_Part>>))
+                    }, testground_associated_records_contained_Viewer_counted_param1: called_closure_2, testground_associated_records_contained_Viewer_same_param1: called_closure_3, testground_associated_records_contained_Viewer_same_param2: called_closure_4) as any crate.associated_records.contained.Object_Viewer<Swift.Array<Opened._Associated357_Part>>))
                 }
                 return try opened(Self._erasedImpl)
             }
@@ -1342,13 +1468,13 @@ extension crate.associated_records {
                             return part
                         })
                     }
-                    return try Opened.resulted((param0 as? Opened.Value)!, (crate.associated_records.contained._CrossedObject0<RydshiftMirror.RustResult<Opened._Associated357_Part, Swift.UInt8>, RydshiftMirror.RustResult<Any, Swift.UInt8>, RydshiftMirror.ResultRecaster<RydshiftMirror.CastRecaster<Opened._Associated357_Part, Any>, RydshiftMirror.SameRecaster<Swift.UInt8>>>(original: param1, Viewer_view_param0: called_closure_0, Viewer_copies_param1: called_closure_1, Viewer_copies_output: { (part: (RydshiftMirror.RustResult<Any, Swift.UInt8>, RydshiftMirror.RustResult<Any, Swift.UInt8>)) throws(RydshiftMirror.Panic) -> (RydshiftMirror.RustResult<Opened._Associated357_Part, Swift.UInt8>, RydshiftMirror.RustResult<Opened._Associated357_Part, Swift.UInt8>) in
+                    return try Opened.resulted((param0 as? Opened.Value)!, (crate.associated_records.contained._CrossedObject0<RydshiftMirror.RustResult<Opened._Associated357_Part, Swift.UInt8>, RydshiftMirror.RustResult<Any, Swift.UInt8>, RydshiftMirror.ResultRecaster<RydshiftMirror.CastRecaster<Opened._Associated357_Part, Any>, RydshiftMirror.SameRecaster<Swift.UInt8>>>(original: param1, testground_associated_records_contained_Viewer_view_param0: called_closure_0, testground_associated_records_contained_Viewer_copies_param1: called_closure_1, testground_associated_records_contained_Viewer_copies_output: { (part: (RydshiftMirror.RustResult<Any, Swift.UInt8>, RydshiftMirror.RustResult<Any, Swift.UInt8>)) throws(RydshiftMirror.Panic) -> (RydshiftMirror.RustResult<Opened._Associated357_Part, Swift.UInt8>, RydshiftMirror.RustResult<Opened._Associated357_Part, Swift.UInt8>) in
                         return (part.0.map({ (part: Any) -> Opened._Associated357_Part in
                             return (part as? Opened._Associated357_Part)!
                         }), part.1.map({ (part: Any) -> Opened._Associated357_Part in
                             return (part as? Opened._Associated357_Part)!
                         }))
-                    }, Viewer_counted_param1: called_closure_2, Viewer_same_param1: called_closure_3, Viewer_same_param2: called_closure_4) as any crate.associated_records.contained.Object_Viewer<RydshiftMirror.RustResult<Opened._Associated357_Part, Swift.UInt8>>))
+                    }, testground_associated_records_contained_Viewer_counted_param1: called_closure_2, testground_associated_records_contained_Viewer_same_param1: called_closure_3, testground_associated_records_contained_Viewer_same_param2: called_closure_4) as any crate.associated_records.contained.Object_Viewer<RydshiftMirror.RustResult<Opened._Associated357_Part, Swift.UInt8>>))
                 }
                 return try opened(Self._erasedImpl)
             }
@@ -1380,13 +1506,13 @@ extension crate.associated_records {
                             return part
                         })
                     }
-                    return try Opened.wrapped((param0 as? Opened.Value)!, (crate.associated_records.contained._CrossedObject0<crate.associated_records.contained.Wrapped<Opened._Associated357_Part>, crate.associated_records.contained.Wrapped<Any>, Container__Associated369_Held_Bound0_Recaster_crate_associated_records_contained_Wrapped<RydshiftMirror.CastRecaster<Opened._Associated357_Part, Any>>>(original: param1, Viewer_view_param0: called_closure_0, Viewer_copies_param1: called_closure_1, Viewer_copies_output: { (part: (crate.associated_records.contained.Wrapped<Any>, crate.associated_records.contained.Wrapped<Any>)) throws(RydshiftMirror.Panic) -> (crate.associated_records.contained.Wrapped<Opened._Associated357_Part>, crate.associated_records.contained.Wrapped<Opened._Associated357_Part>) in
+                    return try Opened.wrapped((param0 as? Opened.Value)!, (crate.associated_records.contained._CrossedObject0<crate.associated_records.contained.Wrapped<Opened._Associated357_Part>, crate.associated_records.contained.Wrapped<Any>, Container__Associated369_Held_Bound0_Recaster_crate_associated_records_contained_Wrapped<RydshiftMirror.CastRecaster<Opened._Associated357_Part, Any>>>(original: param1, testground_associated_records_contained_Viewer_view_param0: called_closure_0, testground_associated_records_contained_Viewer_copies_param1: called_closure_1, testground_associated_records_contained_Viewer_copies_output: { (part: (crate.associated_records.contained.Wrapped<Any>, crate.associated_records.contained.Wrapped<Any>)) throws(RydshiftMirror.Panic) -> (crate.associated_records.contained.Wrapped<Opened._Associated357_Part>, crate.associated_records.contained.Wrapped<Opened._Associated357_Part>) in
                         return (Container__Associated369_Held_Bound0_recast_crate_associated_records_contained_Wrapped(part.0, { (part: Any) -> Opened._Associated357_Part in
                             return (part as? Opened._Associated357_Part)!
                         }), Container__Associated369_Held_Bound0_recast_crate_associated_records_contained_Wrapped(part.1, { (part: Any) -> Opened._Associated357_Part in
                             return (part as? Opened._Associated357_Part)!
                         }))
-                    }, Viewer_counted_param1: called_closure_2, Viewer_same_param1: called_closure_3, Viewer_same_param2: called_closure_4) as any crate.associated_records.contained.Object_Viewer<crate.associated_records.contained.Wrapped<Opened._Associated357_Part>>))
+                    }, testground_associated_records_contained_Viewer_counted_param1: called_closure_2, testground_associated_records_contained_Viewer_same_param1: called_closure_3, testground_associated_records_contained_Viewer_same_param2: called_closure_4) as any crate.associated_records.contained.Object_Viewer<crate.associated_records.contained.Wrapped<Opened._Associated357_Part>>))
                 }
                 return try opened(Self._erasedImpl)
             }
@@ -1420,13 +1546,13 @@ extension crate.associated_records {
                                 return (part as? Opened._Associated357_Part)!
                             })
                         }
-                        return (crate.associated_records.contained._CrossedObject0<RydshiftMirror.Vec<Any>, RydshiftMirror.Vec<Opened._Associated357_Part>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Any, Opened._Associated357_Part>>>(original: part, Viewer_view_param0: called_closure_0, Viewer_copies_param1: called_closure_1, Viewer_copies_output: { (part: (RydshiftMirror.Vec<Opened._Associated357_Part>, RydshiftMirror.Vec<Opened._Associated357_Part>)) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<Any>, RydshiftMirror.Vec<Any>) in
+                        return (crate.associated_records.contained._CrossedObject0<RydshiftMirror.Vec<Any>, RydshiftMirror.Vec<Opened._Associated357_Part>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Any, Opened._Associated357_Part>>>(original: part, testground_associated_records_contained_Viewer_view_param0: called_closure_0, testground_associated_records_contained_Viewer_copies_param1: called_closure_1, testground_associated_records_contained_Viewer_copies_output: { (part: (RydshiftMirror.Vec<Opened._Associated357_Part>, RydshiftMirror.Vec<Opened._Associated357_Part>)) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Vec<Any>, RydshiftMirror.Vec<Any>) in
                             return (part.0.crossed({ (part: Opened._Associated357_Part) -> Any in
                                 return part
                             }), part.1.crossed({ (part: Opened._Associated357_Part) -> Any in
                                 return part
                             }))
-                        }, Viewer_counted_param1: called_closure_2, Viewer_same_param1: called_closure_3, Viewer_same_param2: called_closure_4) as any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<Any>>)
+                        }, testground_associated_records_contained_Viewer_counted_param1: called_closure_2, testground_associated_records_contained_Viewer_same_param1: called_closure_3, testground_associated_records_contained_Viewer_same_param2: called_closure_4) as any crate.associated_records.contained.Object_Viewer<RydshiftMirror.Vec<Any>>)
                     })
                 }
                 return try opened(Self._erasedImpl)
@@ -1572,9 +1698,9 @@ extension crate.associated_records {
                 let called_closure_4: (To0) throws(RydshiftMirror.Panic) -> From0 = { (part: To0) throws(RydshiftMirror.Panic) -> From0 in
                     return Recaster0.back(part)
                 }
-                return (crate.associated_records.contained._CrossedObject0<To0, From0, RydshiftMirror.InverseRecaster<Recaster0>>(original: part, Viewer_view_param0: called_closure_0, Viewer_copies_param1: called_closure_1, Viewer_copies_output: { (part: (From0, From0)) throws(RydshiftMirror.Panic) -> (To0, To0) in
+                return (crate.associated_records.contained._CrossedObject0<To0, From0, RydshiftMirror.InverseRecaster<Recaster0>>(original: part, testground_associated_records_contained_Viewer_view_param0: called_closure_0, testground_associated_records_contained_Viewer_copies_param1: called_closure_1, testground_associated_records_contained_Viewer_copies_output: { (part: (From0, From0)) throws(RydshiftMirror.Panic) -> (To0, To0) in
                     return (part0(part.0), part0(part.1))
-                }, Viewer_counted_param1: called_closure_2, Viewer_same_param1: called_closure_3, Viewer_same_param2: called_closure_4) as any crate.associated_records.contained.Object_Viewer<To0>)
+                }, testground_associated_records_contained_Viewer_counted_param1: called_closure_2, testground_associated_records_contained_Viewer_same_param1: called_closure_3, testground_associated_records_contained_Viewer_same_param2: called_closure_4) as any crate.associated_records.contained.Object_Viewer<To0>)
             }), part: part0(held.part))
         }
 
@@ -1661,7 +1787,7 @@ extension crate.associated_records {
                     do throws(RydshiftMirror.Panic) {
                         var value_3: RydshiftMirror.RustString
                         var value_4: RydshiftMirror.Arguments
-                        let temporary: RydshiftMirror.RustString = try viewer.Viewer_view(left)
+                        let temporary: RydshiftMirror.RustString = try viewer.testground_associated_records_contained_Viewer_view(left)
                         let value_5: RydshiftMirror.RustString = temporary
                         let temporary_1: RydshiftMirror.RustString = try crate.associated_records.contained.Dyn_Viewer.Witness<RydshiftMirror.Vec<(V, Swift.UInt8)>>.blank(viewer, RydshiftMirror.Vec<(V, Swift.UInt8)>.Default<RydshiftMirror.TableItems.Of<crate.associated_records.contained._Composed0<Layout0, crate.associated_records.contained._Layout0>>>.self, RydshiftMirror.Vec<(V, Swift.UInt8)>.Debug<RydshiftMirror.TupleDebug<Witness1, RydshiftMirror.Integer<Swift.UInt8>.Debug>>.self)
                         let value_6: RydshiftMirror.RustString = temporary_1
@@ -1780,7 +1906,7 @@ extension crate.associated_records {
                     var temporary_3: Swift.Optional<Swift.Optional<(V, Swift.UInt8)>> = nil
                     do throws(RydshiftMirror.Panic) {
                         var value_3: RydshiftMirror.Arguments
-                        let temporary_1: RydshiftMirror.RustString = try viewer.Viewer_view(left)
+                        let temporary_1: RydshiftMirror.RustString = try viewer.testground_associated_records_contained_Viewer_view(left)
                         let value_4: RydshiftMirror.RustString = temporary_1
                         let temporary_2: RydshiftMirror.RustString = try crate.associated_records.contained.Dyn_Viewer.Witness<Swift.Optional<(V, Swift.UInt8)>>.blank(viewer, RydshiftMirror.Option<(V, Swift.UInt8)>.Default.self, RydshiftMirror.Option<(V, Swift.UInt8)>.Debug<RydshiftMirror.TupleDebug<Witness1, RydshiftMirror.Integer<Swift.UInt8>.Debug>>.self)
                         let value_6: RydshiftMirror.RustString = temporary_2
@@ -1893,7 +2019,7 @@ extension crate.associated_records {
                         }
                         var value_2: RydshiftMirror.RustString
                         var value_3: RydshiftMirror.Arguments
-                        let temporary_1: RydshiftMirror.RustString = try viewer.value.Viewer_view(left)
+                        let temporary_1: RydshiftMirror.RustString = try viewer.value.testground_associated_records_contained_Viewer_view(left)
                         let value_4: RydshiftMirror.RustString = temporary_1
                         let temporary_2: RydshiftMirror.RustString = try crate.associated_records.contained.Dyn_Viewer.Witness<RydshiftMirror.Box<(V, Swift.UInt8)>>.blank(viewer.value, RydshiftMirror.Box<(V, Swift.UInt8)>.Default<RydshiftMirror.TupleDefault<Witness4, RydshiftMirror.Integer<Swift.UInt8>.Default>>.self, RydshiftMirror.Box<(V, Swift.UInt8)>.Debug<RydshiftMirror.TupleDebug<Witness1, RydshiftMirror.Integer<Swift.UInt8>.Debug>>.self)
                         let args: (RydshiftMirror.RustString, RydshiftMirror.RustString, Swift.Bool) = (value_4, temporary_2, try crate.associated_records.contained.Dyn_Viewer.Witness<RydshiftMirror.Box<(V, Swift.UInt8)>>.same(viewer.value, left, right, RydshiftMirror.Box<(V, Swift.UInt8)>.PartialEq<RydshiftMirror.TuplePartialEq<Witness3, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>>>.self))
@@ -2002,7 +2128,7 @@ extension crate.associated_records {
                     }
                     var value_3: RydshiftMirror.RustString
                     var value_4: RydshiftMirror.Arguments
-                    let temporary_1: RydshiftMirror.RustString = try viewer.Viewer_view(right)
+                    let temporary_1: RydshiftMirror.RustString = try viewer.testground_associated_records_contained_Viewer_view(right)
                     let value_5: RydshiftMirror.RustString = temporary_1
                     let temporary_2: RydshiftMirror.RustString = try crate.associated_records.contained.Dyn_Viewer.Witness<Swift.Array<(V, Swift.UInt8)>>.blank(viewer, RydshiftMirror.Arrays<(V, Swift.UInt8)>.Default<RydshiftMirror.TupleDefault<Witness4, RydshiftMirror.Integer<Swift.UInt8>.Default>, crate.associated_records.contained.drop_glue_0<V, DropV>, crate.associated_records.contained.const_value_0>.self, RydshiftMirror.Arrays<(V, Swift.UInt8)>.Debug<RydshiftMirror.TupleDebug<Witness1, RydshiftMirror.Integer<Swift.UInt8>.Debug>>.self)
                     let args: (RydshiftMirror.RustString, RydshiftMirror.RustString, Swift.Bool) = (value_5, temporary_2, try crate.associated_records.contained.Dyn_Viewer.Witness<Swift.Array<(V, Swift.UInt8)>>.same(viewer, left, right, RydshiftMirror.Arrays<(V, Swift.UInt8)>.PartialEq<RydshiftMirror.TuplePartialEq<Witness3, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt8>.PartialEq>>>.self))
@@ -2149,11 +2275,11 @@ extension crate.associated_records {
                     var temporary_5: Swift.Optional<RydshiftMirror.RustResult<(V, Swift.UInt8), Swift.UInt8>> = nil
                     do throws(RydshiftMirror.Panic) {
                         var value_3: RydshiftMirror.Arguments
-                        let temporary_2: RydshiftMirror.RustString = try viewer.Viewer_view(left)
+                        let temporary_2: RydshiftMirror.RustString = try viewer.testground_associated_records_contained_Viewer_view(left)
                         let value_5: RydshiftMirror.RustString = temporary_2
                         let value_4: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.RustResult<(V, Swift.UInt8), Swift.UInt8>> = viewer
                         temporary_3 = .`some`(RydshiftMirror.RustResult<(V, Swift.UInt8), Swift.UInt8>.err(this._1))
-                        let temporary_4: RydshiftMirror.RustString = try value_4.Viewer_view(temporary_3!)
+                        let temporary_4: RydshiftMirror.RustString = try value_4.testground_associated_records_contained_Viewer_view(temporary_3!)
                         let value_8: RydshiftMirror.RustString = temporary_4
                         let value_6: any crate.associated_records.contained.Object_Viewer<RydshiftMirror.RustResult<(V, Swift.UInt8), Swift.UInt8>> = viewer
                         let value_7: RydshiftMirror.RustResult<(V, Swift.UInt8), Swift.UInt8> = left
@@ -2273,7 +2399,7 @@ extension crate.associated_records {
                     }
                     var value_2: RydshiftMirror.RustString
                     var value_3: RydshiftMirror.Arguments
-                    let temporary_1: RydshiftMirror.RustString = try viewer.Viewer_view(left)
+                    let temporary_1: RydshiftMirror.RustString = try viewer.testground_associated_records_contained_Viewer_view(left)
                     let value_4: RydshiftMirror.RustString = temporary_1
                     let temporary_2: RydshiftMirror.RustString = try crate.associated_records.contained.Dyn_Viewer.Witness<crate.associated_records.contained.Wrapped<(V, Swift.UInt8)>>.blank(viewer, crate.associated_records.contained.impl6<(V, Swift.UInt8), RydshiftMirror.TupleDefault<Witness4, RydshiftMirror.Integer<Swift.UInt8>.Default>, crate.associated_records.contained.drop_glue_0<V, DropV>>.self, crate.associated_records.contained.impl2<(V, Swift.UInt8), RydshiftMirror.TupleDebug<Witness1, RydshiftMirror.Integer<Swift.UInt8>.Debug>, crate.associated_records.contained.drop_glue_0<V, DropV>>.self)
                     let value_5: RydshiftMirror.RustString = temporary_2
@@ -2388,7 +2514,7 @@ extension crate.associated_records {
                         var temporary_3: Swift.Optional<(V, Swift.UInt8)> = nil
                         do throws(RydshiftMirror.Panic) {
                             var value_2: RydshiftMirror.Arguments
-                            let temporary_1: RydshiftMirror.RustString = try viewing.viewer.value.Viewer_view(left)
+                            let temporary_1: RydshiftMirror.RustString = try viewing.viewer.value.testground_associated_records_contained_Viewer_view(left)
                             let value_3: RydshiftMirror.RustString = temporary_1
                             let temporary_2: RydshiftMirror.RustString = try crate.associated_records.contained.Dyn_Viewer.Witness<(V, Swift.UInt8)>.blank(viewing.viewer.value, RydshiftMirror.TupleDefault<Witness4, RydshiftMirror.Integer<Swift.UInt8>.Default>.self, RydshiftMirror.TupleDebug<Witness1, RydshiftMirror.Integer<Swift.UInt8>.Debug>.self)
                             let value_6: RydshiftMirror.RustString = temporary_2
@@ -2498,8 +2624,8 @@ extension crate.associated_records {
                 return crate.associated_records.contained.impl11<_Own0, Witness1, Witness2, Witness3, Witness4, Required0, Drop_Own0>.self
             }
 
-            public static func hold<V, Witness3: RydshiftMirror.DebugWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.PartialEqWitness, Witness6: RydshiftMirror.DefaultWitness, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: V, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> Any where Witness3.Value == V, Witness4.Value == V, Witness5.Value == V, Witness5.Other == V, Witness6.Value == V, DropV.Value == V {
-                let given: crate.associated_records.contained.Holder<V> = try Self.hold(param0, param1, witness3, witness4, witness5, witness6, dropV)
+            @_disfavoredOverload public static func hold<LentV, LentWitness3: RydshiftMirror.DebugWitness, LentWitness4: RydshiftMirror.CloneWitness, LentWitness5: RydshiftMirror.PartialEqWitness, LentWitness6: RydshiftMirror.DefaultWitness, LentDropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: LentV, _ witness3: LentWitness3.Type, _ witness4: LentWitness4.Type, _ witness5: LentWitness5.Type, _ witness6: LentWitness6.Type, _ dropV: LentDropV.Type) throws(RydshiftMirror.Panic) -> Any where LentWitness3.Value == LentV, LentWitness4.Value == LentV, LentWitness5.Value == LentV, LentWitness5.Other == LentV, LentWitness6.Value == LentV, LentDropV.Value == LentV {
+                let given: crate.associated_records.contained.Holder<LentV> = try Self.hold(param0, param1, witness3, witness4, witness5, witness6, dropV)
                 return given
             }
 
@@ -2714,14 +2840,14 @@ extension crate.associated_records {
                                     }
                                     var value_8: RydshiftMirror.RustString
                                     var value_9: RydshiftMirror.Arguments
-                                    let temporary_1: RydshiftMirror.RustString = try lister.value.Viewer_view(left)
+                                    let temporary_1: RydshiftMirror.RustString = try lister.value.testground_associated_records_contained_Viewer_view(left)
                                     let value_10: RydshiftMirror.RustString = temporary_1
                                     let temporary_2: RydshiftMirror.RustString = try crate.associated_records.contained.Dyn_Viewer.Witness<RydshiftMirror.Vec<Any>>.blank(lister.value, RydshiftMirror.Vec<Any>.Default<Layout0>.self, RydshiftMirror.Vec<Any>.Debug<crate.associated_records.contained.Container__Associated369_Held_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>, RydshiftMirror.Integer<Swift.UInt16>.Default, crate.associated_records.contained._Layout4>._Associated357_PartBound0>.self)
                                     let value_11: RydshiftMirror.RustString = temporary_2
                                     let temporary_3: RydshiftMirror.RustString = try crate.associated_records.contained.Dyn_Viewer.Witness<RydshiftMirror.Vec<Any>>.counted(lister.value, right, crate.associated_records.contained.impl0<Any, crate.associated_records.contained.Container__Associated369_Held_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>, RydshiftMirror.Integer<Swift.UInt16>.Default, crate.associated_records.contained._Layout4>._Associated357_PartBound0, crate.associated_records.contained.Contained__Associated357_Part_Glue<crate.associated_records.contained.Container__Associated369_Held_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>, RydshiftMirror.Integer<Swift.UInt16>.Default, crate.associated_records.contained._Layout4>>>.self)
                                     let value_12: RydshiftMirror.RustString = temporary_3
                                     let value_13: Swift.Bool = try crate.associated_records.contained.Dyn_Viewer.Witness<RydshiftMirror.Vec<Any>>.same(lister.value, left, right, RydshiftMirror.Vec<Any>.PartialEq<crate.associated_records.contained.Container__Associated369_Held_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>, RydshiftMirror.Integer<Swift.UInt16>.Default, crate.associated_records.contained._Layout4>._Associated357_PartBound2>.self)
-                                    let temporary_4: RydshiftMirror.RustString = try made.viewer.value.Viewer_view(copied)
+                                    let temporary_4: RydshiftMirror.RustString = try made.viewer.value.testground_associated_records_contained_Viewer_view(copied)
                                     let args: (RydshiftMirror.RustString, RydshiftMirror.RustString, RydshiftMirror.RustString, Swift.Bool, RydshiftMirror.RustString, Swift.Bool, RydshiftMirror.RustString) = (value_10, value_11, value_12, value_13, temporary_4, try crate.associated_records.contained.Dyn_Viewer.Witness<Any>.same(made.viewer.value, copied, made.part, crate.associated_records.contained.Container__Associated369_Held_Bound0<Witness1, Swift.UInt16, RydshiftMirror.NoGlue<Swift.UInt16>, RydshiftMirror.Integer<Swift.UInt16>.Debug, RydshiftMirror.Integer<Swift.UInt16>.Clone, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt16>.PartialEq>, RydshiftMirror.Integer<Swift.UInt16>.Default, crate.associated_records.contained._Layout4>._Associated357_PartBound2.self), viewed)
                                     let value_14: RydshiftMirror.RustString = args.0
                                     let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -2996,36 +3122,48 @@ extension crate.associated_records {
                 }
             }
 
-            public var Viewer_view_param0: (P) throws(RydshiftMirror.Panic) -> Original_P
-
-            public var Viewer_copies_param1: (P) throws(RydshiftMirror.Panic) -> Original_P
-
-            public var Viewer_copies_output: ((Original_P, Original_P)) throws(RydshiftMirror.Panic) -> (P, P)
-
-            public var Viewer_counted_param1: (P) throws(RydshiftMirror.Panic) -> Original_P
-
-            public var Viewer_same_param1: (P) throws(RydshiftMirror.Panic) -> Original_P
-
-            public var Viewer_same_param2: (P) throws(RydshiftMirror.Panic) -> Original_P
-
-            public func Viewer_view(_ param0: P) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                return try self.original.Viewer_view(try self.Viewer_view_param0(param0))
+            public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                get {
+                    return RydshiftMirror.RawPointers.placeAddress(ofObject: self.original)
+                }
             }
 
-            public func Viewer_copies<Witness3: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> (P, P) where Witness3.Value == P {
-                return try self.Viewer_copies_output(try self.original.Viewer_copies(try self.Viewer_copies_param1(param1), RydshiftMirror.RecastingClone<Witness3, Recaster_P>.self))
+            public var rustVtable: Swift.UInt {
+                get {
+                    return RydshiftMirror.RawPointers.vtable(ofObject: self.original)
+                }
             }
 
-            public func Viewer_blank<Witness3: RydshiftMirror.DefaultWitness, Witness4: RydshiftMirror.DebugWitness>(_ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
-                return try self.original.Viewer_blank(RydshiftMirror.RecastingDefault<Witness3, Recaster_P>.self, RydshiftMirror.RecastingDebug<Witness4, Recaster_P>.self)
+            public var testground_associated_records_contained_Viewer_view_param0: (P) throws(RydshiftMirror.Panic) -> Original_P
+
+            public var testground_associated_records_contained_Viewer_copies_param1: (P) throws(RydshiftMirror.Panic) -> Original_P
+
+            public var testground_associated_records_contained_Viewer_copies_output: ((Original_P, Original_P)) throws(RydshiftMirror.Panic) -> (P, P)
+
+            public var testground_associated_records_contained_Viewer_counted_param1: (P) throws(RydshiftMirror.Panic) -> Original_P
+
+            public var testground_associated_records_contained_Viewer_same_param1: (P) throws(RydshiftMirror.Panic) -> Original_P
+
+            public var testground_associated_records_contained_Viewer_same_param2: (P) throws(RydshiftMirror.Panic) -> Original_P
+
+            public func testground_associated_records_contained_Viewer_view(_ param0: P) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                return try self.original.testground_associated_records_contained_Viewer_view(try self.testground_associated_records_contained_Viewer_view_param0(param0))
             }
 
-            public func Viewer_counted<Witness3: crate.associated_records.contained.Counted>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P {
-                return try self.original.Viewer_counted(try self.Viewer_counted_param1(param1), _CrossedRecast335_Viewer_counted_Witness3<Witness3, Recaster_P>.self)
+            public func testground_associated_records_contained_Viewer_copies<Witness3: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> (P, P) where Witness3.Value == P {
+                return try self.testground_associated_records_contained_Viewer_copies_output(try self.original.testground_associated_records_contained_Viewer_copies(try self.testground_associated_records_contained_Viewer_copies_param1(param1), RydshiftMirror.RecastingClone<Witness3, Recaster_P>.self))
             }
 
-            public func Viewer_same<Witness3: RydshiftMirror.PartialEqWitness>(_ param1: P, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness3.Value == P, Witness3.Other == P {
-                return try self.original.Viewer_same(try self.Viewer_same_param1(param1), try self.Viewer_same_param2(param2), RydshiftMirror.RecastingPartialEq<Witness3, Recaster_P, Recaster_P>.self)
+            public func testground_associated_records_contained_Viewer_blank<Witness3: RydshiftMirror.DefaultWitness, Witness4: RydshiftMirror.DebugWitness>(_ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
+                return try self.original.testground_associated_records_contained_Viewer_blank(RydshiftMirror.RecastingDefault<Witness3, Recaster_P>.self, RydshiftMirror.RecastingDebug<Witness4, Recaster_P>.self)
+            }
+
+            public func testground_associated_records_contained_Viewer_counted<Witness3: crate.associated_records.contained.Counted>(_ param1: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P {
+                return try self.original.testground_associated_records_contained_Viewer_counted(try self.testground_associated_records_contained_Viewer_counted_param1(param1), _CrossedRecast335_testground_associated_records_contained_Viewer_counted_Witness3<Witness3, Recaster_P>.self)
+            }
+
+            public func testground_associated_records_contained_Viewer_same<Witness3: RydshiftMirror.PartialEqWitness>(_ param1: P, _ param2: P, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness3.Value == P, Witness3.Other == P {
+                return try self.original.testground_associated_records_contained_Viewer_same(try self.testground_associated_records_contained_Viewer_same_param1(param1), try self.testground_associated_records_contained_Viewer_same_param2(param2), RydshiftMirror.RecastingPartialEq<Witness3, Recaster_P, Recaster_P>.self)
             }
 
             public func drop() throws(RydshiftMirror.Panic) -> () {
@@ -3037,7 +3175,7 @@ extension crate.associated_records {
             }
         }
 
-        public enum _CrossedRecast335_Viewer_counted_Witness3<Handed: crate.associated_records.contained.Counted, Through_Value: RydshiftMirror.Recaster>: crate.associated_records.contained.Counted where Through_Value.Held == Handed.Value {
+        public enum _CrossedRecast335_testground_associated_records_contained_Viewer_counted_Witness3<Handed: crate.associated_records.contained.Counted, Through_Value: RydshiftMirror.Recaster>: crate.associated_records.contained.Counted where Through_Value.Held == Handed.Value {
             public typealias Value = Through_Value.Target
 
             public static func counted(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
@@ -3100,7 +3238,7 @@ extension crate.associated_records {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9073809683392860093, high: 3283138201552095162)
+                return RydshiftMirror.TypeId(low: 17370025230415113750, high: 17510111489595080277)
             }
         }
 
@@ -3152,7 +3290,7 @@ extension crate.associated_records {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 4299503675731074270, high: 17877721836307555858)
+                return RydshiftMirror.TypeId(low: 9268100251384103473, high: 17473936486537364344)
             }
         }
 

@@ -16,7 +16,7 @@ const panicSite8 = Location.at("tooling/fixtures/src/string_splices.rs", 128, 10
 const panicSite9 = Location.at("tooling/fixtures/src/string_splices.rs", 134, 10);
 const panicSite10 = Location.at("tooling/fixtures/src/string_splices.rs", 144, 10);
 const panicSite11 = Location.at("tooling/fixtures/src/string_splices.rs", 150, 10);
-function shown<T>(value: T, dictionary1: {
+export function shown<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -38,14 +38,14 @@ function shown<T>(value: T, dictionary1: {
 	print(v);
 	return;
 }
-function hashed<T>(value: T, dictionary1: {
+export function hashed<T>(value: T, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
 	let hasher: DefaultHasherType = DefaultHasher.new();
 	dictionary1.hash(value, hasher);
 	return Hasher.finish(hasher);
 }
-function largest<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function largest<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -65,7 +65,7 @@ function largest<T>(values: T[] | SliceMut<T>, dictionary1: {
 		return dictionary4.clone(value);
 	}), dictionary1, dictionary2);
 }
-function bytesWithoutCase(): undefined {
+export function bytesWithoutCase(): undefined {
 	const pairs: [number[] | SliceMut<number>, number[] | SliceMut<number>][] = [
 		[[
 			67,
@@ -133,11 +133,15 @@ function bytesWithoutCase(): undefined {
 			91
 		]] satisfies [number[] | SliceMut<number>, number[] | SliceMut<number>]
 	] satisfies [number[] | SliceMut<number>, number[] | SliceMut<number>][];
-	loop: for (const item of pairs.slice()) {
-		const item2: [number[] | SliceMut<number>, number[] | SliceMut<number>] = item;
+	const items: [number[] | SliceMut<number>, number[] | SliceMut<number>][] = pairs.map((element: [number[] | SliceMut<number>, number[] | SliceMut<number>]): [number[] | SliceMut<number>, number[] | SliceMut<number>] => {
+		return [element[0], element[1]] as [number[] | SliceMut<number>, number[] | SliceMut<number>];
+	});
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const item: [number[] | SliceMut<number>, number[] | SliceMut<number>] = items[i] as [number[] | SliceMut<number>, number[] | SliceMut<number>];
 		let left!: number[] | SliceMut<number>;
 		let right!: number[] | SliceMut<number>;
-		const patternValue = item2;
+		const patternValue = item;
 		true && (left = patternValue[0], true) && (right = patternValue[1], true);
 		let v!: Arguments;
 		const args: [number[] | SliceMut<number>, number[] | SliceMut<number>, boolean] = [
@@ -194,7 +198,7 @@ function bytesWithoutCase(): undefined {
 	}
 	return;
 }
-function boxed(): undefined {
+export function boxed(): undefined {
 	let text: RustStringType = RustString.withCapacity(32);
 	const string_: Ref<RustStringType> = ref(() => {
 		return text;
@@ -287,7 +291,7 @@ function boxed(): undefined {
 	print(v2);
 	return;
 }
-function spliced(): undefined {
+export function spliced(): undefined {
 	let text: RustStringType = RustString.from("α is alpha, β is beta");
 	let v!: Arguments;
 	const args: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(RustString.len(text)), IntegerCrossing.wideHybrid(RustString.capacity(text))] satisfies [number | bigint, number | bigint];
@@ -742,7 +746,7 @@ function spliced(): undefined {
 	print(v8);
 	return;
 }
-function kinds(): undefined {
+export function kinds(): undefined {
 	let listed: ErrorKind[] = Vec.made([
 		"Other",
 		"NotFound",
@@ -1433,12 +1437,14 @@ function kinds(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	loop: for (const item of [
+	const items: ErrorKind[] = [
 		"NotFound",
 		"Other",
 		"Unsupported"
-	] satisfies ErrorKind[]) {
-		const kind: ErrorKind = item;
+	] satisfies ErrorKind[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const kind: ErrorKind = items[i] as ErrorKind;
 		let v5!: Arguments;
 		const args9: [bigint, ErrorKind] = [hashed<ErrorKind>(kind, Io.ErrorKindHash), kind] satisfies [bigint, ErrorKind];
 		const args10: Argument[] = [Fmt.arg(args9[1], Io.ErrorKindDebug.fmt), Fmt.arg(args9[0], U64.Display.fmt)] satisfies Argument[];
@@ -1476,8 +1482,10 @@ function kinds(): undefined {
 		F64.classify(Number.POSITIVE_INFINITY),
 		F64.classify(2.5)
 	] satisfies string[];
-	loop2: for (const item2 of categories.slice()) {
-		const category: string = item2;
+	const items2: string[] = categories.slice();
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const category: string = items2[i2] as string;
 		let v6!: Arguments;
 		const args11: [boolean, string] = [{
 			...Str.PartialEq,

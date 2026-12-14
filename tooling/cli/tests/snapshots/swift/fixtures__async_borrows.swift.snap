@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -24,13 +24,11 @@ extension crate {
                     return RydshiftMirror.Poll<()>.ready(())
                 }
                 do {
-                    let called_closure_0: () -> RydshiftMirror.MutRef<crate.async_borrows.Yield> = { () -> RydshiftMirror.MutRef<crate.async_borrows.Yield> in
+                    let value = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<crate.async_borrows.Yield> in
                         return this_1
-                    }
-                    let called_closure_1: (RydshiftMirror.MutRef<crate.async_borrows.Yield>) -> () = { (written: RydshiftMirror.MutRef<crate.async_borrows.Yield>) -> () in
+                    }, set: { (written: RydshiftMirror.MutRef<crate.async_borrows.Yield>) -> () in
                         this_1 = written
-                    }
-                    let value = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1).value
+                    }).value
                     value.value._0 = true
                 }
                 context.waker.wake()
@@ -95,13 +93,11 @@ extension crate {
                 var value: RydshiftMirror.MutRef<F>
                 live_future = false
                 var pinned: F = future
-                let called_closure_0: () -> F = { () -> F in
+                value = RydshiftMirror.MutRef(get: { () -> F in
                     return pinned
-                }
-                let called_closure_1: (F) -> () = { (written: F) -> () in
+                }, set: { (written: F) -> () in
                     pinned = written
-                }
-                value = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+                })
                 var future_1: RydshiftMirror.MutRef<F> = value
                 var live_pinned: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
@@ -109,13 +105,11 @@ extension crate {
                     block: while true {
                         block_1: do {
                             block_2: do {
-                                let called_closure_2: () -> RydshiftMirror.MutRef<F> = { () -> RydshiftMirror.MutRef<F> in
+                                let value_1: RydshiftMirror.Poll<Witness1.Output> = try Witness1.pollInPlace(&RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<F> in
                                     return future_1
-                                }
-                                let called_closure_3: (RydshiftMirror.MutRef<F>) -> () = { (written_1: RydshiftMirror.MutRef<F>) -> () in
+                                }, set: { (written_1: RydshiftMirror.MutRef<F>) -> () in
                                     future_1 = written_1
-                                }
-                                let value_1: RydshiftMirror.Poll<Witness1.Output> = try Witness1.pollInPlace(&RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3).value.value, context, at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_borrows.rs", line: (45 as Swift.UInt32), column: (53 as Swift.UInt32)))
+                                }).value.value, context, at: RydshiftMirror.Location(file: "tooling/fixtures/src/async_borrows.rs", line: (45 as Swift.UInt32), column: (53 as Swift.UInt32)))
                                 if !value_1.isReady {
                                     break block_2
                                 }
@@ -140,33 +134,33 @@ extension crate {
                                         return result
                                     }
                                 } catch let panic {
-                                    let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                         if RydshiftMirror.Live.holds(live_value_2) {
                                             try DropOutput1.drop(value_2)
                                         }
                                     }
-                                    RydshiftMirror.Panics.unwinding(panic, called_closure_4)
+                                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                                     throw panic
                                 }
                             }
                         }
                     }
                 } catch let panic_1 {
-                    let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_pinned) {
                             try DropF.drop(pinned)
                         }
                     }
-                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_5)
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
                     throw panic_1
                 }
             } catch let panic_2 {
-                let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_future) {
                         try DropF.drop(future)
                     }
                 }
-                RydshiftMirror.Panics.unwinding(panic_2, called_closure_6)
+                RydshiftMirror.Panics.unwinding(panic_2, called_closure_2)
                 throw panic_2
             }
         }
@@ -1350,13 +1344,11 @@ extension crate {
 
             private func part() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 var value: Swift.Int32 = (17 as Swift.Int32)
-                let called_closure_0: () -> Swift.Int32 = { () -> Swift.Int32 in
+                self.borrowed = RydshiftMirror.MutRef(get: { () -> Swift.Int32 in
                     return value
-                }
-                let called_closure_1: (Swift.Int32) -> () = { (written: Swift.Int32) -> () in
+                }, set: { (written: Swift.Int32) -> () in
                     value = written
-                }
-                self.borrowed = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+                })
                 self.inner = RydshiftMirror.Place(crate.async_borrows.Noisy(RydshiftMirror.Str("suspended inner")))
                 self.live_inner = RydshiftMirror.Place(true)
                 let ended_8: RydshiftMirror.StepEnd<()>
@@ -1646,13 +1638,11 @@ extension crate {
 
             private func part() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 var value: Swift.Int32 = (23 as Swift.Int32)
-                let called_closure_0: () -> Swift.Int32 = { () -> Swift.Int32 in
+                self.borrowed = RydshiftMirror.MutRef(get: { () -> Swift.Int32 in
                     return value
-                }
-                let called_closure_1: (Swift.Int32) -> () = { (written: Swift.Int32) -> () in
+                }, set: { (written: Swift.Int32) -> () in
                     value = written
-                }
-                self.borrowed = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+                })
                 self.inner = RydshiftMirror.Place(crate.async_borrows.Noisy(RydshiftMirror.Str("panic inner")))
                 let ended_8: RydshiftMirror.StepEnd<()>
                 do throws(RydshiftMirror.Panic) {

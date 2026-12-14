@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, IntegerCrossing, RustString, Fmt, Dyn, print, unwinding, continued, continueUnwinding, Tuple, deref, Rc, Discriminant } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, RustString, Fmt, Dyn, print, Ptr, unwinding, continued, continueUnwinding, Tuple, deref, Rc, Discriminant } from "@rydshift/mirror";
 import type { DynType, DynBound, Arguments, Argument, RcType, FormatterType, RustStringType } from "@rydshift/mirror";
 function dropGlue0<Second>(value: [Second, Second], drop0?: (value: Second) => void): void {
 	let failure!: unknown;
@@ -350,7 +350,7 @@ export function pair<
 	}
 	return [held, s] satisfies [First, Second];
 }
-type Value = {
+export type Value = {
 	0: number;
 };
 export function conv(self: Value): number {
@@ -393,7 +393,7 @@ export function drop(self: Value): undefined {
 	print(v);
 	return;
 }
-function conv3<
+export function conv3<
 	Made,
 	Given
 >(given: Given, dictionary2: {
@@ -403,7 +403,7 @@ function conv3<
 }, dictionary3: DynBound<Given, ConvObjectRecord<Given, Made>, ConvRecord<Given, Made>>, drop0?: (value: Made) => void, drop1?: (value: Given) => void): [Made, Made] {
 	return dictionary3.twice(given);
 }
-function pair2<
+export function pair2<
 	First,
 	Second
 >(given: DynType<{
@@ -743,7 +743,7 @@ function pair2<
 	}
 	return;
 }
-function top<Given>(given: Given, dictionary1: DynBound<Given, TopObjectRecord<Given>, TopRecord<Given>>, drop0?: (value: Given) => void): undefined {
+export function top<Given>(given: Given, dictionary1: DynBound<Given, TopObjectRecord<Given>, TopRecord<Given>>, drop0?: (value: Given) => void): undefined {
 	let v!: Arguments;
 	const args: [RustStringType, [number, number], [RustStringType, RustStringType]] = [
 		dictionary1.all(given),
@@ -799,12 +799,13 @@ function top<Given>(given: Given, dictionary1: DynBound<Given, TopObjectRecord<G
 	return;
 }
 export function main(): undefined {
+	const valueAddress = Ptr.storage(0n);
 	const value: Value = { 0: 3 } satisfies Value;
 	{
 		let unwound5 = false;
 		try {
-			top<Value>(value, impl4(impl2(impl0), impl3(impl1)), dropGlue3);
-			const vt = impl4(impl2(impl0), impl3(impl1));
+			top<Value>(value, impl4, dropGlue3);
+			const vt = impl4;
 			top<DynType<{
 				"all"(arg0: unknown): RustStringType;
 			} & {
@@ -844,9 +845,9 @@ export function main(): undefined {
 				vtable: {
 					...vt,
 					Top: vt,
-					Left: impl2(impl0),
+					Left: impl2,
 					Conv: impl0,
-					Right: impl3(impl1),
+					Right: impl3,
 					Conv$4: impl1
 				}
 			}, {
@@ -1074,7 +1075,7 @@ export function main(): undefined {
 			}>): void => {
 				Dyn.drop(value);
 			});
-			const vt2 = impl5(impl0, impl1);
+			const vt2 = impl5;
 			pair2<number, RustStringType>({
 				data: value,
 				layout: {
@@ -1094,7 +1095,7 @@ export function main(): undefined {
 					Conv$2: impl1
 				}
 			}, U8.Debug, RustString.Debug);
-			const vt3 = impl6(impl0, impl0);
+			const vt3 = impl6;
 			pair2<number, number>({
 				data: value,
 				layout: {
@@ -1114,7 +1115,7 @@ export function main(): undefined {
 					Conv$2: impl0
 				}
 			}, U8.Debug, U8.Debug);
-			const vt4 = impl4(impl2(impl0), impl3(impl1));
+			const vt4 = impl4;
 			const boxed: DynType<{
 				"all"(arg0: unknown): RustStringType;
 			} & {
@@ -1154,9 +1155,9 @@ export function main(): undefined {
 				vtable: {
 					...vt4,
 					Top: vt4,
-					Left: impl2(impl0),
+					Left: impl2,
 					Conv: impl0,
-					Right: impl3(impl1),
+					Right: impl3,
 					Conv$4: impl1,
 					[Dyn.DROP_GLUE]: dropGlue3
 				}
@@ -1166,7 +1167,7 @@ export function main(): undefined {
 				let unwound4 = false;
 				try {
 					const dyn = boxed;
-					const lent: DynType<{
+					const lent2: DynType<{
 						"conv"(arg0: unknown): RustStringType;
 						"twice"(arg0: unknown): [RustStringType, RustStringType];
 					} & {
@@ -1196,7 +1197,7 @@ export function main(): undefined {
 						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
-					}> = deref(lent);
+					}> = deref(lent2);
 					const args: [RustStringType] = [dyn2.vtable.conv(dyn2.data)] satisfies [RustStringType];
 					const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 					v = Fmt.compose(["", "\n"], args2, [{
@@ -1264,7 +1265,7 @@ export function main(): undefined {
 								debugHex: null
 							}]);
 							print(v2);
-							const vt5 = impl5(impl0, impl1);
+							const vt5 = impl5;
 							const shared: DynType<{
 								"pair"(arg0: unknown): [number, RustStringType];
 							} & {
@@ -1511,129 +1512,36 @@ export const impl1 = {
 		return twice<Value, RustStringType>(arg0, RustString.Debug, impl1, dropGlue3);
 	}
 };
-export function impl2(supertrait0: {
-	"conv"(arg0: Value): number;
-	"twice"(arg0: Value): [number, number];
-}): {
-	"left"(arg0: Value): number;
-	readonly conv: {
-		"conv"(arg0: Value): number;
-		"twice"(arg0: Value): [number, number];
-	};
-} {
-	const record = {
-		left: (arg0: Value): number => {
-			return left<Value>(arg0, supertrait0, record, dropGlue3);
-		},
-		conv: supertrait0
-	};
-	return record;
-}
-export function impl3(supertrait0: {
-	"conv"(arg0: Value): RustStringType;
-	"twice"(arg0: Value): [RustStringType, RustStringType];
-}): {
-	"right"(arg0: Value): RustStringType;
-	readonly conv: {
-		"conv"(arg0: Value): RustStringType;
-		"twice"(arg0: Value): [RustStringType, RustStringType];
-	};
-} {
-	const record2 = {
-		right: (arg0: Value): RustStringType => {
-			return right<Value>(arg0, supertrait0, record2, dropGlue3);
-		},
-		conv: supertrait0
-	};
-	return record2;
-}
-export function impl4(supertrait0: {
-	"left"(arg0: Value): number;
-	readonly conv: {
-		"conv"(arg0: Value): number;
-		"twice"(arg0: Value): [number, number];
-	};
-}, supertrait1: {
-	"right"(arg0: Value): RustStringType;
-	readonly conv: {
-		"conv"(arg0: Value): RustStringType;
-		"twice"(arg0: Value): [RustStringType, RustStringType];
-	};
-}): {
-	"all"(arg0: Value): RustStringType;
-	readonly left: {
-		"left"(arg0: Value): number;
-		readonly conv: {
-			"conv"(arg0: Value): number;
-			"twice"(arg0: Value): [number, number];
-		};
-	};
-	readonly right: {
-		"right"(arg0: Value): RustStringType;
-		readonly conv: {
-			"conv"(arg0: Value): RustStringType;
-			"twice"(arg0: Value): [RustStringType, RustStringType];
-		};
-	};
-} {
-	const record3 = {
-		all: (arg0: Value): RustStringType => {
-			return all<Value>(arg0, supertrait0, supertrait1, record3, dropGlue3);
-		},
-		left: supertrait0,
-		right: supertrait1
-	};
-	return record3;
-}
-export function impl5(supertrait0: {
-	"conv"(arg0: Value): number;
-	"twice"(arg0: Value): [number, number];
-}, supertrait1: {
-	"conv"(arg0: Value): RustStringType;
-	"twice"(arg0: Value): [RustStringType, RustStringType];
-}): {
-	"pair"(arg0: Value): [number, RustStringType];
-	readonly conv: {
-		"conv"(arg0: Value): number;
-		"twice"(arg0: Value): [number, number];
-	};
-	readonly conv_1: {
-		"conv"(arg0: Value): RustStringType;
-		"twice"(arg0: Value): [RustStringType, RustStringType];
-	};
-} {
-	const record4 = {
-		pair: (arg0: Value): [number, RustStringType] => {
-			return pair<Value, number, RustStringType>(arg0, supertrait0, supertrait1, U8.Debug, RustString.Debug, record4, dropGlue3);
-		},
-		conv: supertrait0,
-		conv_1: supertrait1
-	};
-	return record4;
-}
-export function impl6(supertrait0: {
-	"conv"(arg0: Value): number;
-	"twice"(arg0: Value): [number, number];
-}, supertrait1: {
-	"conv"(arg0: Value): number;
-	"twice"(arg0: Value): [number, number];
-}): {
-	"pair"(arg0: Value): [number, number];
-	readonly conv: {
-		"conv"(arg0: Value): number;
-		"twice"(arg0: Value): [number, number];
-	};
-	readonly conv_1: {
-		"conv"(arg0: Value): number;
-		"twice"(arg0: Value): [number, number];
-	};
-} {
-	const record5 = {
-		pair: (arg0: Value): [number, number] => {
-			return pair<Value, number, number>(arg0, supertrait0, supertrait1, U8.Debug, U8.Debug, record5, dropGlue3);
-		},
-		conv: supertrait0,
-		conv_1: supertrait1
-	};
-	return record5;
-}
+export const impl2 = {
+	left: (arg0: Value): number => {
+		return left<Value>(arg0, impl0, impl2, dropGlue3);
+	},
+	conv: impl0
+};
+export const impl3 = {
+	right: (arg0: Value): RustStringType => {
+		return right<Value>(arg0, impl1, impl3, dropGlue3);
+	},
+	conv: impl1
+};
+export const impl4 = {
+	all: (arg0: Value): RustStringType => {
+		return all<Value>(arg0, impl2, impl3, impl4, dropGlue3);
+	},
+	left: impl2,
+	right: impl3
+};
+export const impl5 = {
+	pair: (arg0: Value): [number, RustStringType] => {
+		return pair<Value, number, RustStringType>(arg0, impl0, impl1, U8.Debug, RustString.Debug, impl5, dropGlue3);
+	},
+	conv: impl0,
+	conv_1: impl1
+};
+export const impl6 = {
+	pair: (arg0: Value): [number, number] => {
+		return pair<Value, number, number>(arg0, impl0, impl0, U8.Debug, U8.Debug, impl6, dropGlue3);
+	},
+	conv: impl0,
+	conv_1: impl0
+};

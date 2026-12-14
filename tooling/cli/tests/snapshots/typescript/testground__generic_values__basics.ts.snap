@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { I32, Isize, U8, U32, U64, U128, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Cmp, some, panicLiteral, unwinding, Tuple, RangeFrom, deref, Duration, Ordering, Discriminant, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, U64, U128, Usize, IntegerCrossing, F64, Bool, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Ptr, Cmp, some, panicLiteral, unwinding, Tuple, RangeFrom, deref, Duration, Ordering, Discriminant, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, Ref, DurationType, FormatterType, OrderingType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/generic_values/basics.rs", 21, 14);
 const panicSite1 = Location.at("tooling/testground/src/generic_values/basics.rs", 27, 9);
@@ -636,7 +636,7 @@ export function partialCmp3(self: Priority, other: Priority): OptionType<Orderin
 export function makeAdder(amount: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_126878(amount);
+	return closureOf$[crate]_132457(amount);
 }
 export function moreBasics(): undefined {
 	let v!: Arguments;
@@ -1196,6 +1196,7 @@ export function moreBasics(): undefined {
 	}
 }
 export function basics(): undefined {
+	const scalarAddress = Ptr.storage(0n);
 	const scalar: Scalar = { 0: 7 } satisfies Scalar;
 	const fromA: Destination = impl13.from({ 0: 1 } satisfies SourceA, panicSite16);
 	const fromB: Destination = impl14.from({ 0: 2 } satisfies SourceB, panicSite17);
@@ -1796,19 +1797,19 @@ export const impl35 = { partialCmp: (arg0: Priority, arg1: Priority, _at?: Locat
 export const impl32 = { cmp: (arg0: Priority, arg1: Priority): OrderingType => {
 	return cmp2(arg0, arg1);
 } };
-const closureOf$[crate]_126878 = (amount2: number): {
+const closureOf$[crate]_132457 = (amount2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const amount3: number = amount2;
-	return Island.closureMade("[crate]:126878", [amount2], (value2: number): number => {
+	return Island.closureMade("[crate]:132457", [amount2], (value2: number): number => {
 		return I32.add(value2, amount3, panicSite12);
 	});
 };
-Island.registerClosure("[crate]:126878", Island.of<[number]>({
+Island.registerClosure("[crate]:132457", Island.of<[number]>({
 	encode: (writer, value3) => {
 		Island.i32.encode(writer, value3[0]);
 	},
 	decode: (reader) => {
 		return [Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_126878);
+}), closureOf$[crate]_132457);

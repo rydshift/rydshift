@@ -1,0 +1,2832 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { I32, I64, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, print, Island, Vec, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Range, RangeFrom, assignInPlace, Discriminant, HashMap, BTreeMap, AssertUnwindSafe, Unwind, Iter, Location } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, HashMapType, BTreeMapType, RustStringType, RandomStateType, Handle, LocationType } from "@rydshift/mirror";
+import { Map_ } from "./deps/fixtures_islands_hosted_dependency-0.1.0-[crate]/index.ts";
+import { Wrapped } from "./deps/fixtures_islands_sealed_dependency-0.1.0-[crate]/index.ts";
+import type { Group } from "./deps/fixtures_islands_hosted_dependency-0.1.0-[crate]/index.ts";
+import "./island_errors.ts";
+import "./island_writers.ts";
+import { island } from "./fixtures_islands.island.ts";
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_held_handles.rs", 89, 10);
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_held_handles.rs", 353, 47);
+const panicSite2 = Location.at("tooling/fixtures/islands/src/island_held_handles.rs", 394, 50);
+const panicSite3 = Location.at("tooling/fixtures/islands/src/island_held_handles.rs", 396, 47);
+const panicSite4 = Location.at("tooling/fixtures/islands/src/island_held_handles.rs", 401, 26);
+const panicSite5 = Location.at("tooling/fixtures/islands/src/island_held_handles.rs", 402, 31);
+const panicSite6 = Location.at("tooling/fixtures/islands/src/island_held_handles.rs", 406, 24);
+function dropGlue1(value: Cell): void {
+	Island.release(island, "rydshift:lib:fixtures_islands:drop:2193", value);
+}
+function dropGlue0(value: Numbered<Cell>): void {
+	dropGlue1(value.value);
+}
+function dropGlue2(value: OptionType<Numbered<Cell>>): void {
+	if (value !== null) {
+		dropGlue0(value);
+	}
+}
+function dropGlue3(value: [OptionType<Numbered<Cell>>, number | bigint]): void {
+	dropGlue2(value[0]);
+}
+function dropGlue4(value: Choice<Numbered<Cell>, Cell>): void {
+	let failure3!: unknown;
+	try {
+		if (value.tag === "Left") {
+			dropGlue0(value[0]);
+		}
+	} catch (error5) {
+		failure3 = continued(failure3, error5);
+	}
+	try {
+		if (value.tag === "Both") {
+			let failure2!: unknown;
+			try {
+				dropGlue0(value.left);
+			} catch (error3) {
+				failure2 = continued(failure2, error3);
+			}
+			try {
+				dropGlue1(value.right);
+			} catch (error4) {
+				failure2 = continued(failure2, error4);
+			}
+			if (failure2 !== void 0) {
+				throw continueUnwinding(failure2);
+			}
+		}
+	} catch (error6) {
+		failure3 = continued(failure3, error6);
+	}
+	if (failure3 !== void 0) {
+		throw continueUnwinding(failure3);
+	}
+}
+function dropGlue6(value: OptionType<Cell>): void {
+	if (value !== null) {
+		dropGlue1(value);
+	}
+}
+function dropGlue5(value: Beside<OptionType<Cell>>): void {
+	let failure4!: unknown;
+	try {
+		dropGlue1(value.cell);
+	} catch (error7) {
+		failure4 = continued(failure4, error7);
+	}
+	try {
+		dropGlue6(value.other);
+	} catch (error8) {
+		failure4 = continued(failure4, error8);
+	}
+	if (failure4 !== void 0) {
+		throw continueUnwinding(failure4);
+	}
+}
+function dropGlue8(value: Noisy<Cell>): void {
+	let failure!: unknown;
+	try {
+		drop(value, dropGlue1);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue1(value.held);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue7(value: OptionType<Noisy<Cell>>): void {
+	if (value !== null) {
+		dropGlue8(value);
+	}
+}
+function dropGlue10(value: [number, Numbered<Cell>]): void {
+	dropGlue0(value[1]);
+}
+function dropGlue9(value: [number, Numbered<Cell>][]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue10(element);
+	});
+}
+function dropGlue11(value: BTreeMapType<RustStringType, Numbered<Cell>>): void {
+	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
+		dropGlue0(entry[1]);
+	});
+}
+function dropGlue13(value: Cell[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue1(element);
+	});
+}
+function dropGlue12(value: Numbered<Cell[]>): void {
+	dropGlue13(value.value);
+}
+function dropGlue14(value: Choice<Cell, Cell>): void {
+	let failure2!: unknown;
+	try {
+		if (value.tag === "Left") {
+			dropGlue1(value[0]);
+		}
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		if (value.tag === "Both") {
+			let failure!: unknown;
+			try {
+				dropGlue1(value.left);
+			} catch (error) {
+				failure = continued(failure, error);
+			}
+			try {
+				dropGlue1(value.right);
+			} catch (error2) {
+				failure = continued(failure, error2);
+			}
+			if (failure !== void 0) {
+				throw continueUnwinding(failure);
+			}
+		}
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+function dropGlue15(value: ResultType<OptionType<Cell>, DynType<{
+	readonly typeId: string;
+} & {
+	readonly Any: {
+		readonly typeId: string;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>>): void {
+	if (value.ok) {
+		dropGlue6(value.value);
+	} else {
+		Dyn.drop(value.error);
+	}
+}
+function dropGlue16(value: Numbered<Cell>[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element);
+	});
+}
+function dropGlue18(value: Borrowed): void {
+	Island.release(island, "rydshift:lib:fixtures_islands:drop:2207", value);
+}
+function dropGlue17(value: Read<number>): void {
+	dropGlue18(value.text);
+}
+function dropGlue19(value: Numbered<Borrowed>): void {
+	dropGlue18(value.value);
+}
+function dropGlue22(value: BTreeMapType<number, Cell>): void {
+	Vec.dropEach(BTreeMap.dropOrder(value), (entry) => {
+		dropGlue1(entry[1]);
+	});
+}
+function dropGlue21(value: Map_<number, Cell>): void {
+	dropGlue22(value.entries);
+}
+function dropGlue20(value: Map_<number, Cell>[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue21(element);
+	});
+}
+function dropGlue23(value: Group<Cell>): void {
+	let failure!: unknown;
+	try {
+		if (value.tag === "One") {
+			dropGlue21(value[0]);
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		if (value.tag === "Many") {
+			dropGlue20(value[0]);
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	try {
+		if (value.tag === "Nested") {
+			dropGlue23(value[0]);
+		}
+	} catch (error3) {
+		failure = continued(failure, error3);
+	}
+	try {
+		if (value.tag === "Held") {
+			dropGlue1(value[0]);
+		}
+	} catch (error4) {
+		failure = continued(failure, error4);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue24(value: Wrapped<Numbered<Cell>>): void {
+	dropGlue0(value.value);
+}
+const islandCodec0 = Island.lazy<Numbered<Cell>>(() => {
+	return Island.of<Numbered<Cell>>({
+		encode: (writer, value2) => {
+			Island.u8.encode(writer, value2.number_);
+			Island.handle.encode(writer, value2.value);
+		},
+		decode: (reader) => {
+			return {
+				number_: Island.u8.decode(reader),
+				value: Island.handle.decode(reader)
+			};
+		}
+	});
+});
+const islandCodec1 = Island.lazy<Choice<Cell, Numbered<Cell>>>(() => {
+	return Island.of<Choice<Cell, Numbered<Cell>>>({
+		encode: (writer, value) => {
+			if (value.tag === "Left") {
+				Island.writeVariant(writer, 0);
+				Island.handle.encode(writer, value[0]);
+			} else if (value.tag === "Both") {
+				Island.writeVariant(writer, 1);
+				Island.handle.encode(writer, value.left);
+				islandCodec0.encode(writer, value.right);
+			} else {
+				Island.writeVariant(writer, 2);
+			}
+		},
+		decode: (reader) => {
+			return Island.variant<Choice<Cell, Numbered<Cell>>>(reader, [
+				(reader2) => {
+					return {
+						tag: "Left",
+						0: Island.handle.decode(reader2)
+					};
+				},
+				(reader3) => {
+					return {
+						tag: "Both",
+						left: Island.handle.decode(reader3),
+						right: islandCodec0.decode(reader3)
+					};
+				},
+				(reader4) => {
+					return { tag: "Neither" };
+				}
+			]);
+		}
+	});
+});
+const islandCodec2 = Island.lazy<Choice<Numbered<Cell>, Cell>>(() => {
+	return Island.of<Choice<Numbered<Cell>, Cell>>({
+		encode: (writer2, value3) => {
+			if (value3.tag === "Left") {
+				Island.writeVariant(writer2, 0);
+				islandCodec0.encode(writer2, value3[0]);
+			} else if (value3.tag === "Both") {
+				Island.writeVariant(writer2, 1);
+				islandCodec0.encode(writer2, value3.left);
+				Island.handle.encode(writer2, value3.right);
+			} else {
+				Island.writeVariant(writer2, 2);
+			}
+		},
+		decode: (reader5) => {
+			return Island.variant<Choice<Numbered<Cell>, Cell>>(reader5, [
+				(reader6) => {
+					return {
+						tag: "Left",
+						0: islandCodec0.decode(reader6)
+					};
+				},
+				(reader7) => {
+					return {
+						tag: "Both",
+						left: islandCodec0.decode(reader7),
+						right: Island.handle.decode(reader7)
+					};
+				},
+				(reader8) => {
+					return { tag: "Neither" };
+				}
+			]);
+		}
+	});
+});
+const islandCodec3 = Island.lazy<Beside<number[]>>(() => {
+	return Island.of<Beside<number[]>>({
+		encode: (writer, value) => {
+			Island.handle.encode(writer, value.cell);
+			Island.ownedVec(Island.u16).encode(writer, value.other);
+		},
+		decode: (reader) => {
+			return {
+				cell: Island.handle.decode(reader),
+				other: Island.ownedVec(Island.u16).decode(reader)
+			};
+		}
+	});
+});
+const islandCodec4 = Island.lazy<Beside<OptionType<Cell>>>(() => {
+	return Island.of<Beside<OptionType<Cell>>>({
+		encode: (writer2, value3) => {
+			Island.handle.encode(writer2, value3.cell);
+			Island.option(Island.handle).encode(writer2, value3.other);
+		},
+		decode: (reader2) => {
+			return {
+				cell: Island.handle.decode(reader2),
+				other: Island.option(Island.handle).decode(reader2)
+			};
+		}
+	});
+});
+const islandCodec5 = Island.lazy<Noisy<Cell>>(() => {
+	return Island.of<Noisy<Cell>>({
+		encode: (writer, value) => {
+			Island.rustString.encode(writer, value.name);
+			Island.handle.encode(writer, value.held);
+		},
+		decode: (reader) => {
+			return {
+				name: Island.rustString.decode(reader),
+				held: Island.handle.decode(reader)
+			};
+		}
+	});
+});
+const islandCodec6 = Island.lazy<Numbered<Cell>>(() => {
+	return Island.of<Numbered<Cell>>({
+		encode: (writer2, value2) => {
+			Island.u8.encode(writer2, value2.number_);
+			Island.handle.encode(writer2, value2.value);
+		},
+		decode: (reader2) => {
+			return {
+				number_: Island.u8.decode(reader2),
+				value: Island.handle.decode(reader2)
+			};
+		}
+	});
+});
+const islandCodec7 = Island.lazy<Numbered<Numbered<Cell>>>(() => {
+	return Island.of<Numbered<Numbered<Cell>>>({
+		encode: (writer, value) => {
+			Island.u8.encode(writer, value.number_);
+			islandCodec6.encode(writer, value.value);
+		},
+		decode: (reader) => {
+			return {
+				number_: Island.u8.decode(reader),
+				value: islandCodec6.decode(reader)
+			};
+		}
+	});
+});
+const islandCodec8 = Island.lazy<Numbered<Cell[]>>(() => {
+	return Island.of<Numbered<Cell[]>>({
+		encode: (writer3, value4) => {
+			Island.u8.encode(writer3, value4.number_);
+			Island.array(Island.handle, 1).encode(writer3, value4.value);
+		},
+		decode: (reader3) => {
+			return {
+				number_: Island.u8.decode(reader3),
+				value: Island.array(Island.handle, 1).decode(reader3)
+			};
+		}
+	});
+});
+const islandCodec9 = Island.lazy<Choice<Cell, Cell>>(() => {
+	return Island.of<Choice<Cell, Cell>>({
+		encode: (writer, value) => {
+			if (value.tag === "Left") {
+				Island.writeVariant(writer, 0);
+				Island.handle.encode(writer, value[0]);
+			} else if (value.tag === "Both") {
+				Island.writeVariant(writer, 1);
+				Island.handle.encode(writer, value.left);
+				Island.handle.encode(writer, value.right);
+			} else {
+				Island.writeVariant(writer, 2);
+			}
+		},
+		decode: (reader) => {
+			return Island.variant<Choice<Cell, Cell>>(reader, [
+				(reader2) => {
+					return {
+						tag: "Left",
+						0: Island.handle.decode(reader2)
+					};
+				},
+				(reader3) => {
+					return {
+						tag: "Both",
+						left: Island.handle.decode(reader3),
+						right: Island.handle.decode(reader3)
+					};
+				},
+				(reader4) => {
+					return { tag: "Neither" };
+				}
+			]);
+		}
+	});
+});
+const islandCodec10 = Island.lazy<Numbered<Borrowed>>(() => {
+	return Island.of<Numbered<Borrowed>>({
+		encode: (writer, value2) => {
+			Island.u8.encode(writer, value2.number_);
+			Island.handle.encode(writer, value2.value);
+		},
+		decode: (reader) => {
+			return {
+				number_: Island.u8.decode(reader),
+				value: Island.handle.decode(reader)
+			};
+		}
+	});
+});
+const islandCodec11 = Island.lazy<Read<number>>(() => {
+	return Island.of<Read<number>>({
+		encode: (writer, value2) => {
+			Island.handle.encode(writer, value2.text);
+			Island.u8.encode(writer, value2.other);
+		},
+		decode: (reader) => {
+			return {
+				text: Island.handle.decode(reader),
+				other: Island.u8.decode(reader)
+			};
+		}
+	});
+});
+const islandCodec12 = Island.lazy<Wrapped<Cell>>(() => {
+	return Island.of<Wrapped<Cell>>({
+		encode: (writer, value) => {
+			Island.handle.encode(writer, value.value);
+			Island.u8.encode(writer, value.mark);
+		},
+		decode: (reader) => {
+			return {
+				value: Island.handle.decode(reader),
+				mark: Island.u8.decode(reader)
+			};
+		}
+	});
+});
+const islandCodec13 = Island.lazy<Wrapped<Numbered<Cell>>>(() => {
+	return Island.of<Wrapped<Numbered<Cell>>>({
+		encode: (writer2, value3) => {
+			islandCodec0.encode(writer2, value3.value);
+			Island.u8.encode(writer2, value3.mark);
+		},
+		decode: (reader2) => {
+			return {
+				value: islandCodec0.decode(reader2),
+				mark: Island.u8.decode(reader2)
+			};
+		}
+	});
+});
+const islandCodec14 = Island.lazy<Map_<number, Cell>>(() => {
+	return Island.of<Map_<number, Cell>>({
+		encode: (writer, value) => {
+			Island.btreeMap(Island.u8, Island.handle, U8.Ord).encode(writer, value.entries);
+		},
+		decode: (reader) => {
+			return { entries: Island.btreeMap(Island.u8, Island.handle, U8.Ord).decode(reader) };
+		}
+	});
+});
+const islandCodec15 = Island.lazy<Group<Cell>>(() => {
+	return Island.recursive<Group<Cell>>((own2) => {
+		return Island.of<Group<Cell>>({
+			encode: (writer2, value3) => {
+				if (value3.tag === "One") {
+					Island.writeVariant(writer2, 0);
+					islandCodec14.encode(writer2, value3[0]);
+				} else if (value3.tag === "Many") {
+					Island.writeVariant(writer2, 1);
+					Island.ownedVec(islandCodec14).encode(writer2, value3[0]);
+				} else if (value3.tag === "Nested") {
+					Island.writeVariant(writer2, 2);
+					own2.encode(writer2, value3[0]);
+				} else {
+					Island.writeVariant(writer2, 3);
+					Island.handle.encode(writer2, value3[0]);
+				}
+			},
+			decode: (reader2) => {
+				return Island.variant<Group<Cell>>(reader2, [
+					(reader3) => {
+						return {
+							tag: "One",
+							0: islandCodec14.decode(reader3)
+						};
+					},
+					(reader4) => {
+						return {
+							tag: "Many",
+							0: Island.ownedVec(islandCodec14).decode(reader4)
+						};
+					},
+					(reader5) => {
+						return {
+							tag: "Nested",
+							0: own2.decode(reader5)
+						};
+					},
+					(reader6) => {
+						return {
+							tag: "Held",
+							0: Island.handle.decode(reader6)
+						};
+					}
+				]);
+			}
+		});
+	});
+});
+export type Cell = Handle;
+export const Cell = {
+	make: function(label2: string, value: bigint): Cell {
+		const call = Island.begin();
+		Island.text.encode(call, label2);
+		Island.i64.encode(call, value);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2195", call);
+		const value2 = Island.handle.decode(answer);
+		Island.finish(answer);
+		return value2;
+	},
+	get: function(self: Cell): bigint {
+		const call = Island.begin();
+		Island.handle.encode(call, self);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2196", call);
+		const value = Island.i64.decode(answer);
+		Island.finish(answer);
+		return value;
+	},
+	label: function(self: Cell): RustStringType {
+		const call = Island.begin();
+		Island.handle.encode(call, self);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2197", call);
+		const value = Island.rustString.decode(answer);
+		Island.finish(answer);
+		return value;
+	}
+};
+export type Start = Handle;
+export const Start = { is: function(self: Start, other: Start): boolean {
+	const call = Island.begin();
+	Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:2200").encode(call, self);
+	Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:2200").encode(call, other);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2206", call);
+	const value = Island.bool.decode(answer);
+	Island.finish(answer);
+	return value;
+} };
+export function clone(self: Start): Start {
+	return Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2200", "rydshift:lib:fixtures_islands:drop:2200", self);
+}
+export type Borrowed = Handle;
+export const Borrowed = {
+	of: function(text: string): Borrowed {
+		const call = Island.begin();
+		Island.text.encode(call, text);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2209", call);
+		const value = Island.handle.decode(answer);
+		Island.finish(answer);
+		return value;
+	},
+	text: function(self: Borrowed): RustStringType {
+		const call = Island.begin();
+		Island.handle.encode(call, self);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2210", call);
+		const value = Island.rustString.decode(answer);
+		Island.finish(answer);
+		return value;
+	}
+};
+export type Numbered<T> = {
+	number_: number;
+	value: T;
+};
+export function clone2<T>(self: Numbered<T>, dictionary1: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}, drop0?: (value: T) => void): Numbered<T> {
+	return {
+		number_: U8.Clone.clone(self.number_),
+		value: dictionary1.clone(self.value, panicSite0)
+	} satisfies Numbered<T>;
+}
+export type Choice<
+	L,
+	R
+> = {
+	readonly tag: "Left";
+	0: L;
+} | {
+	readonly tag: "Both";
+	left: L;
+	right: R;
+} | {
+	readonly tag: "Neither";
+};
+export type Beside<T> = {
+	cell: Cell;
+	other: T;
+};
+export type Read<T> = {
+	text: Borrowed;
+	other: T;
+};
+export type Noisy<T> = {
+	name: RustStringType;
+	held: T;
+};
+export function drop<T>(self: Noisy<T>, drop0?: (value: T) => void): undefined {
+	let v!: Arguments;
+	const args: [RustStringType] = [self.name] satisfies [RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop noisy ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function numbered(number_: number, label2: string): Numbered<Cell> {
+	const call = Island.begin();
+	Island.u8.encode(call, number_);
+	Island.text.encode(call, label2);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2221", call);
+	const value = islandCodec0.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function label(cell2: Numbered<Cell>): RustStringType {
+	const call = Island.begin();
+	islandCodec0.encode(call, cell2);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2222", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function first(cells: Numbered<Cell>[]): [OptionType<Numbered<Cell>>, number | bigint] {
+	const call = Island.begin();
+	Island.ownedVec(islandCodec0).encode(call, cells);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2223", call);
+	const value = Island.of<[OptionType<Numbered<Cell>>, number | bigint]>({
+		encode: (writer, value2) => {
+			Island.option(islandCodec0).encode(writer, value2[0]);
+			Island.usize.encode(writer, value2[1]);
+		},
+		decode: (reader) => {
+			return [Island.option(islandCodec0).decode(reader), Island.usize.decode(reader)];
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function choose(choice: Choice<Cell, Numbered<Cell>>): Choice<Numbered<Cell>, Cell> {
+	const call = Island.begin();
+	islandCodec1.encode(call, choice);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2224", call);
+	const value2 = islandCodec2.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function beside(beside2: Beside<number[]>): Beside<OptionType<Cell>> {
+	const call = Island.begin();
+	islandCodec3.encode(call, beside2);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2225", call);
+	const value2 = islandCodec4.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function kept(noisy: Noisy<Cell>, keep: boolean): OptionType<Noisy<Cell>> {
+	const call = Island.begin();
+	islandCodec5.encode(call, noisy);
+	Island.bool.encode(call, keep);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2226", call);
+	const value2 = Island.option(islandCodec5).decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function nested(cell2: Numbered<Numbered<Cell>>): Numbered<Cell[]> {
+	const call = Island.begin();
+	islandCodec7.encode(call, cell2);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2227", call);
+	const value3 = islandCodec8.decode(answer);
+	Island.finish(answer);
+	return value3;
+}
+export function gathered(cells: BTreeMapType<RustStringType, Numbered<Cell>>): HashMapType<number, Numbered<Cell>, RandomStateType> {
+	const call = Island.begin();
+	Island.btreeMap(Island.rustString, islandCodec0, RustString.Ord).encode(call, cells);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2228", call);
+	const value = Island.hashMap(Island.u8, islandCodec0, U8.Hash, U8.PartialEq, HashMap.WIDE).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function change(cell2: Numbered<Cell>, value: Cell): Cell {
+	const call = Island.begin();
+	islandCodec0.encode(call, cell2);
+	Island.handle.encode(call, value);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:2229", call, (changed2) => {
+		assignInPlace(cell2, islandCodec0.decode(changed2));
+	});
+	const value2 = Island.handle.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function raise(cells: Numbered<Cell>[], panics: boolean): OptionType<Cell> {
+	const call = Island.begin();
+	Island.ownedVec(islandCodec0).encode(call, cells);
+	Island.bool.encode(call, panics);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:2230", call, (changed2) => {
+		Vec.adopt(cells, Island.ownedVec(islandCodec0).decode(changed2));
+	});
+	const value = Island.option(Island.handle).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function turn(choice: Choice<Cell, Cell>): undefined {
+	const call = Island.begin();
+	islandCodec9.encode(call, choice);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:2231", call, (changed2) => {
+		assignInPlace(choice, islandCodec9.decode(changed2));
+	});
+	Island.finish(answer);
+}
+export function started(text: string): Numbered<Start> {
+	const call = Island.begin();
+	Island.text.encode(call, text);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2232", call);
+	const value = Island.of<Numbered<Start>>({
+		encode: (writer, value2) => {
+			Island.u8.encode(writer, value2.number_);
+			Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:2200").encode(writer, value2.value);
+		},
+		decode: (reader) => {
+			return {
+				number_: Island.u8.decode(reader),
+				value: Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:2200").decode(reader)
+			};
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function matching(starts: Numbered<Start>[], start: Numbered<Start>): number | bigint {
+	const call = Island.begin();
+	Island.ownedVec(Island.of<Numbered<Start>>({
+		encode: (writer, value) => {
+			Island.u8.encode(writer, value.number_);
+			Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:2200").encode(writer, value.value);
+		},
+		decode: (reader) => {
+			return {
+				number_: Island.u8.decode(reader),
+				value: Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:2200").decode(reader)
+			};
+		}
+	})).encode(call, starts);
+	Island.of<Numbered<Start>>({
+		encode: (writer2, value2) => {
+			Island.u8.encode(writer2, value2.number_);
+			Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:2200").encode(writer2, value2.value);
+		},
+		decode: (reader2) => {
+			return {
+				number_: Island.u8.decode(reader2),
+				value: Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:2200").decode(reader2)
+			};
+		}
+	}).encode(call, start);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2233", call);
+	const value3 = Island.usize.decode(answer);
+	Island.finish(answer);
+	return value3;
+}
+export function read(text: string, number_: number): Numbered<Borrowed> {
+	const call = Island.begin();
+	Island.text.encode(call, text);
+	Island.u8.encode(call, number_);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2234", call);
+	const value = islandCodec10.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function readBeside(text: string, number_: number): Read<number> {
+	const call = Island.begin();
+	Island.text.encode(call, text);
+	Island.u8.encode(call, number_);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2235", call);
+	const value = islandCodec11.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function reread(read2: Numbered<Borrowed>, text: string): undefined {
+	const call = Island.begin();
+	islandCodec10.encode(call, read2);
+	Island.text.encode(call, text);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:2236", call, (changed2) => {
+		assignInPlace(read2, islandCodec10.decode(changed2));
+	});
+	Island.finish(answer);
+}
+export function unwrapped(wrapped: Wrapped<Cell>): Wrapped<Numbered<Cell>> {
+	const call = Island.begin();
+	islandCodec12.encode(call, wrapped);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2237", call);
+	const value2 = islandCodec13.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function added(map: Map_<number, Cell>, key: number): Group<Cell> {
+	const call = Island.begin();
+	islandCodec14.encode(call, map);
+	Island.u8.encode(call, key);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2238", call);
+	const value2 = islandCodec15.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function described(cell2: Cell): RustStringType {
+	let v!: RustStringType;
+	let v2!: Arguments;
+	const args: [RustStringType, bigint] = [Cell.label(cell2), Cell.get(cell2)] satisfies [RustStringType, bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], I64.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		"=",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+export function describedChoice(choice: Choice<Cell, Cell>): RustStringType {
+	let matched: boolean = false;
+	let left!: Cell;
+	if (!matched && true && choice.tag === "Left" && (left = choice[0], true)) {
+		matched = true;
+		let v!: RustStringType;
+		let v2!: Arguments;
+		const args: [RustStringType] = [described(left)] satisfies [RustStringType];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["left ", ""], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = RustString.format(v2);
+		return v;
+	}
+	let left2!: Cell;
+	let right!: Cell;
+	if (!matched && true && choice.tag === "Both" && (left2 = choice.left, true) && (right = choice.right, true)) {
+		matched = true;
+		let v3!: RustStringType;
+		let v4!: Arguments;
+		const args3: [RustStringType, RustStringType] = [described(left2), described(right)] satisfies [RustStringType, RustStringType];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
+		v4 = Fmt.compose([
+			"both ",
+			" ",
+			""
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v3 = RustString.format(v4);
+		return v3;
+	}
+	if (!matched && true && choice.tag === "Neither") {
+		matched = true;
+		return RustString.from("neither");
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function moved(): undefined {
+	const one: Numbered<Cell> = numbered(1, "one");
+	let live = true;
+	{
+		let unwound12 = false;
+		try {
+			let v!: Arguments;
+			const args: [number, RustStringType] = [one.number_, described(one.value)] satisfies [number, RustStringType];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			let v2!: Arguments;
+			live = false;
+			const args3: [RustStringType] = [label(one)] satisfies [RustStringType];
+			const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			const s4: unknown = Vec.new() satisfies unknown;
+			const held2: Numbered<Cell> = numbered(2, "two");
+			let s2!: Numbered<Cell>;
+			let s3!: Numbered<Cell>;
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					const held: Numbered<Cell> = numbered(3, "three");
+					let s!: Numbered<Cell>;
+					let live2 = true;
+					{
+						let unwound = false;
+						try {
+							s = numbered(4, "four");
+							live2 = false;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (live2) {
+									dropGlue0(held);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (live2) {
+									dropGlue0(held);
+								}
+							}
+						}
+					}
+					s2 = held;
+					s3 = s;
+					live3 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							dropGlue0(held2);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							dropGlue0(held2);
+						}
+					}
+				}
+			}
+			let head!: OptionType<Numbered<Cell>>;
+			let live4 = false;
+			let rest!: number | bigint;
+			const patternValue = first(Vec.made([
+				held2,
+				s2,
+				s3
+			] satisfies Numbered<Cell>[], {
+				size: 40,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				dropFree: false,
+				name: "fixtures_islands::island_held_handles::Numbered<fixtures_islands::island_held_handles::Cell>",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}));
+			true && (head = patternValue[0], live4 = true, true) && (rest = patternValue[1], true);
+			{
+				let unwound11 = false;
+				try {
+					let v3!: Arguments;
+					const args5: [OptionType<number>, number | bigint] = [Option.map(Option.asRef(head), (head2: Numbered<Cell>): number => {
+						return head2.number_;
+					}), rest] satisfies [OptionType<number>, number | bigint];
+					const args6: Argument[] = [Fmt.arg(args5[1], Usize.Display.fmt), Fmt.arg(args5[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+					v3 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					live4 = false;
+					dropGlue2(head);
+					let tmp!: [OptionType<Numbered<Cell>>, number | bigint] | undefined;
+					{
+						let unwound3 = false;
+						try {
+							let v4!: Arguments;
+							const t: [OptionType<Numbered<Cell>>, number | bigint] = first(Vec.made(Vec.new(), {
+								size: 40,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 0n,
+									end: 9223372036854775807n
+								},
+								copy: false,
+								freeze: true,
+								dropFree: false,
+								name: "fixtures_islands::island_held_handles::Numbered<fixtures_islands::island_held_handles::Cell>",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}) satisfies Numbered<Cell>[]);
+							tmp = t;
+							const args7: [boolean] = [Option.isNone(t[0])] satisfies [boolean];
+							const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt)] satisfies Argument[];
+							v4 = Fmt.compose(["", "\n"], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v4);
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (tmp !== void 0) {
+									dropGlue3(tmp);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (tmp !== void 0) {
+									dropGlue3(tmp);
+								}
+							}
+						}
+					}
+					let temporary!: Choice<Numbered<Cell>, Cell>;
+					let live6 = false;
+					let moved2 = false;
+					let moved3 = false;
+					{
+						let unwound6 = false;
+						try {
+							const held3: Cell = Cell.make("left", 5n);
+							let s5!: Numbered<Cell>;
+							let live5 = true;
+							{
+								let unwound4 = false;
+								try {
+									s5 = numbered(6, "right");
+									live5 = false;
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (live5) {
+											dropGlue1(held3);
+										}
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										if (live5) {
+											dropGlue1(held3);
+										}
+									}
+								}
+							}
+							temporary = choose(({
+								tag: "Both",
+								left: held3,
+								right: s5
+							} satisfies Choice<Cell, Numbered<Cell>>) as Choice<Cell, Numbered<Cell>>);
+							live6 = true;
+							let patternValue2: Choice<Numbered<Cell>, Cell> = temporary;
+							let matched: boolean = false;
+							let left!: Numbered<Cell>;
+							let right!: Cell;
+							if (!matched && true && patternValue2.tag === "Both" && (left = patternValue2.left, true) && (right = patternValue2.right, true)) {
+								{
+									let unwound5 = false;
+									try {
+										matched = true;
+										moved2 = true;
+										moved3 = true;
+										let v5!: Arguments;
+										const args9: [number, RustStringType, RustStringType] = [
+											left.number_,
+											described(left.value),
+											described(right)
+										] satisfies [number, RustStringType, RustStringType];
+										const args10: Argument[] = [
+											Fmt.arg(args9[0], U8.Display.fmt),
+											Fmt.arg(args9[1], RustString.Display.fmt),
+											Fmt.arg(args9[2], RustString.Display.fmt)
+										] satisfies Argument[];
+										v5 = Fmt.compose([
+											"",
+											" ",
+											" ",
+											"\n"
+										], args10, [
+											{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											},
+											{
+												arg: 1,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											},
+											{
+												arg: 2,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}
+										]);
+										print(v5);
+									} catch (thrown5) {
+										unwound5 = true;
+										unwinding(thrown5, () => {
+											let failure!: unknown;
+											try {
+												dropGlue1(right);
+											} catch (error) {
+												failure = continued(failure, error);
+											}
+											try {
+												dropGlue0(left);
+											} catch (error2) {
+												failure = continued(failure, error2);
+											}
+											if (failure !== void 0) {
+												throw continueUnwinding(failure);
+											}
+										});
+										throw thrown5;
+									} finally {
+										if (!unwound5) {
+											let failure!: unknown;
+											try {
+												dropGlue1(right);
+											} catch (error) {
+												failure = continued(failure, error);
+											}
+											try {
+												dropGlue0(left);
+											} catch (error2) {
+												failure = continued(failure, error2);
+											}
+											if (failure !== void 0) {
+												throw continueUnwinding(failure);
+											}
+										}
+									}
+								}
+							}
+							if (!matched && (false || true && patternValue2.tag === "Left" && true || true && patternValue2.tag === "Neither")) {
+								matched = true;
+								print(Fmt.compose(["wrong side\n"], [], []));
+							}
+							if (!matched) {
+								return panicLiteral("internal error: entered unreachable code: no match arm matched");
+							}
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								if (live6) {
+									if (temporary.tag === "Both") {
+										if (!moved2) {
+											dropGlue0(temporary.left);
+										}
+										if (!moved3) {
+											dropGlue1(temporary.right);
+										}
+									} else {
+										dropGlue4(temporary);
+									}
+								}
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								if (live6) {
+									if (temporary.tag === "Both") {
+										if (!moved2) {
+											dropGlue0(temporary.left);
+										}
+										if (!moved3) {
+											dropGlue1(temporary.right);
+										}
+									} else {
+										dropGlue4(temporary);
+									}
+								}
+							}
+						}
+					}
+					let tmp2!: Choice<Numbered<Cell>, Cell> | undefined;
+					{
+						let unwound7 = false;
+						try {
+							let v6!: Arguments;
+							let v7!: boolean;
+							const t2: Choice<Numbered<Cell>, Cell> = choose(({
+								tag: "Left",
+								0: Cell.make("alone", 7n)
+							} satisfies Choice<Cell, Numbered<Cell>>) as Choice<Cell, Numbered<Cell>>);
+							tmp2 = t2;
+							let patternValue3: Choice<Numbered<Cell>, Cell> = t2;
+							let matched2: boolean = false;
+							if (!matched2 && true && patternValue3.tag === "Left" && true && patternValue3[0].number_ === 1) {
+								matched2 = true;
+								v7 = true;
+							}
+							if (!matched2 && true) {
+								matched2 = true;
+								v7 = false;
+							}
+							if (!matched2) {
+								v7 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+							}
+							const args11: [boolean] = [v7] satisfies [boolean];
+							const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt)] satisfies Argument[];
+							v6 = Fmt.compose(["", "\n"], args12, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v6);
+						} catch (thrown7) {
+							unwound7 = true;
+							unwinding(thrown7, () => {
+								if (tmp2 !== void 0) {
+									dropGlue4(tmp2);
+								}
+							});
+							throw thrown7;
+						} finally {
+							if (!unwound7) {
+								if (tmp2 !== void 0) {
+									dropGlue4(tmp2);
+								}
+							}
+						}
+					}
+					let tmp3!: Choice<Numbered<Cell>, Cell> | undefined;
+					{
+						let unwound8 = false;
+						try {
+							let v8!: Arguments;
+							let v9!: boolean;
+							const t3: Choice<Numbered<Cell>, Cell> = choose(({ tag: "Neither" } satisfies Choice<Cell, Numbered<Cell>>) as Choice<Cell, Numbered<Cell>>);
+							tmp3 = t3;
+							let patternValue4: Choice<Numbered<Cell>, Cell> = t3;
+							let matched3: boolean = false;
+							if (!matched3 && true && patternValue4.tag === "Neither") {
+								matched3 = true;
+								v9 = true;
+							}
+							if (!matched3 && true) {
+								matched3 = true;
+								v9 = false;
+							}
+							if (!matched3) {
+								v9 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+							}
+							const args13: [boolean] = [v9] satisfies [boolean];
+							const args14: Argument[] = [Fmt.arg(args13[0], Bool.Display.fmt)] satisfies Argument[];
+							v8 = Fmt.compose(["", "\n"], args14, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v8);
+						} catch (thrown8) {
+							unwound8 = true;
+							unwinding(thrown8, () => {
+								if (tmp3 !== void 0) {
+									dropGlue4(tmp3);
+								}
+							});
+							throw thrown8;
+						} finally {
+							if (!unwound8) {
+								if (tmp3 !== void 0) {
+									dropGlue4(tmp3);
+								}
+							}
+						}
+					}
+					const held4: Cell = Cell.make("cell", 8n);
+					let s6!: number[];
+					let live7 = true;
+					{
+						let unwound9 = false;
+						try {
+							s6 = Vec.made([
+								1,
+								2,
+								3
+							] satisfies number[], {
+								size: 2,
+								align: 2,
+								copy: true,
+								freeze: true,
+								dropFree: true,
+								name: "u16",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+							live7 = false;
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
+								if (live7) {
+									dropGlue1(held4);
+								}
+							});
+							throw thrown9;
+						} finally {
+							if (!unwound9) {
+								if (live7) {
+									dropGlue1(held4);
+								}
+							}
+						}
+					}
+					const both: Beside<OptionType<Cell>> = beside({
+						cell: held4,
+						other: s6
+					} satisfies Beside<number[]>);
+					{
+						let unwound10 = false;
+						try {
+							let v10!: Arguments;
+							const args15: [RustStringType, OptionType<RustStringType>] = [described(both.cell), Option.map(Option.asRef(both.other), described)] satisfies [RustStringType, OptionType<RustStringType>];
+							const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt), Fmt.arg(args15[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+							v10 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args16, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v10);
+							return;
+						} catch (thrown10) {
+							unwound10 = true;
+							unwinding(thrown10, () => {
+								dropGlue5(both);
+							});
+							throw thrown10;
+						} finally {
+							if (!unwound10) {
+								dropGlue5(both);
+							}
+						}
+					}
+				} catch (thrown11) {
+					unwound11 = true;
+					unwinding(thrown11, () => {
+						if (live4) {
+							dropGlue2(head);
+						}
+					});
+					throw thrown11;
+				} finally {
+					if (!unwound11) {
+						if (live4) {
+							dropGlue2(head);
+						}
+					}
+				}
+			}
+		} catch (thrown12) {
+			unwound12 = true;
+			unwinding(thrown12, () => {
+				if (live) {
+					dropGlue0(one);
+				}
+			});
+			throw thrown12;
+		} finally {
+			if (!unwound12) {
+				if (live) {
+					dropGlue0(one);
+				}
+			}
+		}
+	}
+}
+export function heldDeeper(): undefined {
+	const noisy: {
+		"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): Noisy<Cell>;
+	}["call"] = (name: string): Noisy<Cell> => {
+		return {
+			name: RustString.from(name),
+			held: Cell.make(name, 9n)
+		} satisfies Noisy<Cell>;
+	};
+	let tmp!: OptionType<Noisy<Cell>> | undefined;
+	{
+		let unwound = false;
+		try {
+			let v!: Arguments;
+			const t: OptionType<Noisy<Cell>> = kept(noisy("gone"), false);
+			tmp = t;
+			const args: [boolean] = [Option.isNone(t)] satisfies [boolean];
+			const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					dropGlue7(tmp);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					dropGlue7(tmp);
+				}
+			}
+		}
+	}
+	const noisy2: OptionType<Noisy<Cell>> = kept(noisy("stays"), true);
+	let live = true;
+	{
+		let unwound7 = false;
+		try {
+			let v2!: Arguments;
+			const args3: [OptionType<RustStringType>] = [Option.map(Option.asRef(noisy2), (noisy3: Noisy<Cell>): RustStringType => {
+				return described(noisy3.held);
+			})] satisfies [OptionType<RustStringType>];
+			const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			live = false;
+			dropGlue7(noisy2);
+			const cell2: Numbered<Cell[]> = nested({
+				number_: 10,
+				value: {
+					number_: 20,
+					value: Cell.make("deep", 30n)
+				} satisfies Numbered<Cell>
+			} satisfies Numbered<Numbered<Cell>>);
+			{
+				let unwound6 = false;
+				try {
+					let v3!: Arguments;
+					const args5: [number, RustStringType] = [cell2.number_, described(Vec.index(cell2.value, IntegerCrossing.narrowHybrid(0), panicSite1))] satisfies [number, RustStringType];
+					const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt), Fmt.arg(args5[1], RustString.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					let cells: BTreeMapType<RustStringType, Numbered<Cell>> = BTreeMap.new(RustString.Ord) satisfies BTreeMapType<RustStringType, Numbered<Cell>>;
+					let live2 = true;
+					{
+						let unwound5 = false;
+						try {
+							let tmp2!: OptionType<Numbered<Cell>> | undefined;
+							{
+								let unwound2 = false;
+								try {
+									const t2: OptionType<Numbered<Cell>> = BTreeMap.insert(cells, RustString.from("b"), numbered(11, "eleven"), { value: dropGlue0 });
+									tmp2 = t2;
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										if (tmp2 !== void 0) {
+											dropGlue2(tmp2);
+										}
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										if (tmp2 !== void 0) {
+											dropGlue2(tmp2);
+										}
+									}
+								}
+							}
+							let tmp3!: OptionType<Numbered<Cell>> | undefined;
+							{
+								let unwound3 = false;
+								try {
+									const t3: OptionType<Numbered<Cell>> = BTreeMap.insert(cells, RustString.from("a"), numbered(12, "twelve"), { value: dropGlue0 });
+									tmp3 = t3;
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										if (tmp3 !== void 0) {
+											dropGlue2(tmp3);
+										}
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										if (tmp3 !== void 0) {
+											dropGlue2(tmp3);
+										}
+									}
+								}
+							}
+							live2 = false;
+							let gathered2: [number, Numbered<Cell>][] = Iter.collectVec(HashMap.intoIter(gathered(cells), void 0, { value: dropGlue0 }), void 0, {
+								size: 48,
+								align: 8,
+								niche: {
+									offset: 8,
+									bytes: 8,
+									start: 0n,
+									end: 9223372036854775807n
+								},
+								copy: false,
+								freeze: true,
+								dropFree: false,
+								name: "(u8, fixtures_islands::island_held_handles::Numbered<fixtures_islands::island_held_handles::Cell>)",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+							{
+								let unwound4 = false;
+								try {
+									Vec.sortByKey(gathered2, (parameter: [number, Numbered<Cell>]): number => {
+										let number_!: number;
+										const patternValue = parameter;
+										true && (number_ = patternValue[0], true) && true;
+										return number_;
+									}, U8.PartialOrd, {
+										size: 48,
+										align: 8,
+										niche: {
+											offset: 8,
+											bytes: 8,
+											start: 0n,
+											end: 9223372036854775807n
+										},
+										copy: false,
+										freeze: true,
+										dropFree: false,
+										name: "(u8, fixtures_islands::island_held_handles::Numbered<fixtures_islands::island_held_handles::Cell>)",
+										identity: "[identity]",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									});
+									const len = gathered2.length;
+									loop: for (let i = 0; i < len; i = i + 1) {
+										const item: [number, Numbered<Cell>] = gathered2[i] as [number, Numbered<Cell>];
+										let number_2!: number;
+										let cell3!: Numbered<Cell>;
+										const patternValue2 = item;
+										true && (number_2 = patternValue2[0], true) && (cell3 = patternValue2[1], true);
+										let v4!: Arguments;
+										const args7: [RustStringType, number] = [described(cell3.value), number_2] satisfies [RustStringType, number];
+										const args8: Argument[] = [Fmt.arg(args7[1], RustString.unspecialized(U8.Display).fmt), Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
+										v4 = Fmt.compose([
+											"",
+											" ",
+											"\n"
+										], args8, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}, {
+											arg: 1,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v4);
+									}
+									return;
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										dropGlue9(gathered2);
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										dropGlue9(gathered2);
+									}
+								}
+							}
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								if (live2) {
+									dropGlue11(cells);
+								}
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								if (live2) {
+									dropGlue11(cells);
+								}
+							}
+						}
+					}
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						dropGlue12(cell2);
+					});
+					throw thrown6;
+				} finally {
+					if (!unwound6) {
+						dropGlue12(cell2);
+					}
+				}
+			}
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				if (live) {
+					dropGlue7(noisy2);
+				}
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				if (live) {
+					dropGlue7(noisy2);
+				}
+			}
+		}
+	}
+}
+export function changed(): undefined {
+	let cell2: Numbered<Cell> = numbered(1, "before");
+	{
+		let unwound8 = false;
+		try {
+			const before: Cell = change(cell2, Cell.make("after", 2n));
+			{
+				let unwound7 = false;
+				try {
+					let v!: Arguments;
+					const args: [RustStringType, number, RustStringType] = [
+						described(before),
+						cell2.number_,
+						described(cell2.value)
+					] satisfies [RustStringType, number, RustStringType];
+					const args2: Argument[] = [
+						Fmt.arg(args[0], RustString.Display.fmt),
+						Fmt.arg(args[1], U8.Display.fmt),
+						Fmt.arg(args[2], RustString.Display.fmt)
+					] satisfies Argument[];
+					v = Fmt.compose([
+						"",
+						" ",
+						" ",
+						"\n"
+					], args2, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v);
+					const s4: unknown = Vec.new() satisfies unknown;
+					const held2: Numbered<Cell> = numbered(3, "x");
+					let s2!: Numbered<Cell>;
+					let s3!: Numbered<Cell>;
+					let live2 = true;
+					{
+						let unwound2 = false;
+						try {
+							const held: Numbered<Cell> = numbered(4, "y");
+							let s!: Numbered<Cell>;
+							let live = true;
+							{
+								let unwound = false;
+								try {
+									s = numbered(5, "z");
+									live = false;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live) {
+											dropGlue0(held);
+										}
+									});
+									throw thrown;
+								} finally {
+									if (!unwound) {
+										if (live) {
+											dropGlue0(held);
+										}
+									}
+								}
+							}
+							s2 = held;
+							s3 = s;
+							live2 = false;
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (live2) {
+									dropGlue0(held2);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (live2) {
+									dropGlue0(held2);
+								}
+							}
+						}
+					}
+					let cells: Numbered<Cell>[] = Vec.made([
+						held2,
+						s2,
+						s3
+					] satisfies Numbered<Cell>[], {
+						size: 40,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 0n,
+							end: 9223372036854775807n
+						},
+						copy: false,
+						freeze: true,
+						dropFree: false,
+						name: "fixtures_islands::island_held_handles::Numbered<fixtures_islands::island_held_handles::Cell>",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					{
+						let unwound6 = false;
+						try {
+							let tmp!: OptionType<Cell> | undefined;
+							{
+								let unwound3 = false;
+								try {
+									let v2!: Arguments;
+									const t: OptionType<Cell> = raise(cells, false);
+									tmp = t;
+									const args3: [OptionType<RustStringType>] = [Option.map(Option.asRef(t), described)] satisfies [OptionType<RustStringType>];
+									const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+									v2 = Fmt.compose(["", "\n"], args4, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v2);
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										if (tmp !== void 0) {
+											dropGlue6(tmp);
+										}
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										if (tmp !== void 0) {
+											dropGlue6(tmp);
+										}
+									}
+								}
+							}
+							const caught: ResultType<OptionType<Cell>, DynType<{
+								readonly typeId: string;
+							} & {
+								readonly Any: {
+									readonly typeId: string;
+								};
+							} & {
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): OptionType<Cell> => {
+								return raise(cells, true);
+							})[0], {
+								literal: "[identity]",
+								formatted: "[identity]",
+								literalLayout: {
+									size: 16,
+									align: 8,
+									niche: {
+										offset: 0,
+										bytes: 8,
+										start: 1n,
+										end: 18446744073709551615n
+									},
+									copy: true,
+									freeze: true,
+									dropFree: true,
+									name: "&str",
+									identity: "[identity]",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
+								formattedLayout: {
+									size: 24,
+									align: 8,
+									niche: {
+										offset: 0,
+										bytes: 8,
+										start: 0n,
+										end: 9223372036854775807n
+									},
+									copy: false,
+									freeze: true,
+									dropFree: false,
+									name: "alloc::string::String",
+									identity: "[identity]",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								}
+							});
+							{
+								let unwound5 = false;
+								try {
+									let v3!: Arguments;
+									const args5: [boolean, number | bigint] = [Result.isErr(caught), IntegerCrossing.wideHybrid(Vec.len(cells))] satisfies [boolean, number | bigint];
+									const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Usize.Display.fmt)] satisfies Argument[];
+									v3 = Fmt.compose([
+										"",
+										" ",
+										"\n"
+									], args6, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v3);
+									const len = cells.length;
+									loop: for (let i = 0; i < len; i = i + 1) {
+										const cell3: Numbered<Cell> = cells[i] as Numbered<Cell>;
+										let v4!: Arguments;
+										const args7: [number, RustStringType] = [cell3.number_, described(cell3.value)] satisfies [number, RustStringType];
+										const args8: Argument[] = [Fmt.arg(args7[0], U8.Display.fmt), Fmt.arg(args7[1], RustString.Display.fmt)] satisfies Argument[];
+										v4 = Fmt.compose([
+											"",
+											" ",
+											"\n"
+										], args8, [{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}, {
+											arg: 1,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}]);
+										print(v4);
+									}
+									let choice: Choice<Cell, Cell> = ({
+										tag: "Left",
+										0: Cell.make("choice", 6n)
+									} satisfies Choice<Cell, Cell>) as Choice<Cell, Cell>;
+									{
+										let unwound4 = false;
+										try {
+											turn(choice);
+											let v5!: Arguments;
+											const args9: [RustStringType] = [describedChoice(choice)] satisfies [RustStringType];
+											const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
+											v5 = Fmt.compose(["", "\n"], args10, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v5);
+											turn(choice);
+											let v6!: Arguments;
+											const args11: [RustStringType] = [describedChoice(choice)] satisfies [RustStringType];
+											const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
+											v6 = Fmt.compose(["", "\n"], args12, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v6);
+											return;
+										} catch (thrown4) {
+											unwound4 = true;
+											unwinding(thrown4, () => {
+												dropGlue14(choice);
+											});
+											throw thrown4;
+										} finally {
+											if (!unwound4) {
+												dropGlue14(choice);
+											}
+										}
+									}
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										dropGlue15(caught);
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										dropGlue15(caught);
+									}
+								}
+							}
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								dropGlue16(cells);
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								dropGlue16(cells);
+							}
+						}
+					}
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						dropGlue1(before);
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						dropGlue1(before);
+					}
+				}
+			}
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				dropGlue0(cell2);
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				dropGlue0(cell2);
+			}
+		}
+	}
+}
+export function copied(): undefined {
+	const text: RustStringType = RustString.from("ab");
+	const start: Numbered<Start> = started(text.text);
+	const copy: Numbered<Start> = start;
+	const again: Numbered<Start> = {
+		number_: copy.number_,
+		value: Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2200", "rydshift:lib:fixtures_islands:drop:2200", copy.value)
+	} satisfies Numbered<Start>;
+	let v!: Arguments;
+	const s2: unknown = Vec.new() satisfies unknown;
+	const copy2: Numbered<Start> = start;
+	const s: Numbered<Start> = {
+		number_: copy2.number_,
+		value: Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2200", "rydshift:lib:fixtures_islands:drop:2200", copy2.value)
+	} satisfies Numbered<Start>;
+	const copy3: Numbered<Start> = again;
+	const s3: Numbered<Start>[] = Vec.made([
+		s,
+		{
+			number_: copy3.number_,
+			value: Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2200", "rydshift:lib:fixtures_islands:drop:2200", copy3.value)
+		} satisfies Numbered<Start>,
+		started(Str.sliceRange(text.text, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite2))
+	] satisfies Numbered<Start>[], {
+		size: 16,
+		align: 8,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures_islands::island_held_handles::Numbered<fixtures_islands::island_held_handles::Start>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const copy4: Numbered<Start> = start;
+	const args: [number | bigint] = [matching(s3, {
+		number_: copy4.number_,
+		value: Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2200", "rydshift:lib:fixtures_islands:drop:2200", copy4.value)
+	} satisfies Numbered<Start>)] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const s4: Numbered<Start>[] = Vec.made([started(Str.sliceRange(text.text, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite3))] satisfies Numbered<Start>[], {
+		size: 16,
+		align: 8,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures_islands::island_held_handles::Numbered<fixtures_islands::island_held_handles::Start>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const copy5: Numbered<Start> = again;
+	const args3: [number | bigint] = [matching(s4, {
+		number_: copy5.number_,
+		value: Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2200", "rydshift:lib:fixtures_islands:drop:2200", copy5.value)
+	} satisfies Numbered<Start>)] satisfies [number | bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	return;
+}
+export function borrowed(): undefined {
+	const texts: RustStringType[] = [RustString.repeat("one", IntegerCrossing.narrowHybrid(2)), RustString.repeat("two", IntegerCrossing.narrowHybrid(2))] satisfies RustStringType[];
+	let read2: Numbered<Borrowed> = read(Vec.index(texts, IntegerCrossing.narrowHybrid(0), panicSite4).text, 1);
+	{
+		let unwound2 = false;
+		try {
+			const beside2: Read<number> = readBeside(Vec.index(texts, IntegerCrossing.narrowHybrid(1), panicSite5).text, 2);
+			{
+				let unwound = false;
+				try {
+					const noise: RustStringType[] = Iter.collectVec(Iter.map(Range.new<number>(0, 40), (index: number): RustStringType => {
+						return RustString.repeat(RustString.toString(index, I32.Display).text, IntegerCrossing.narrowHybrid(2));
+					}), void 0, {
+						size: 24,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 0n,
+							end: 9223372036854775807n
+						},
+						copy: false,
+						freeze: true,
+						dropFree: false,
+						name: "alloc::string::String",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					let v!: Arguments;
+					const args: [number, RustStringType, number | bigint] = [
+						read2.number_,
+						Borrowed.text(read2.value),
+						IntegerCrossing.wideHybrid(Vec.len(noise))
+					] satisfies [number, RustStringType, number | bigint];
+					const args2: Argument[] = [
+						Fmt.arg(args[0], U8.Display.fmt),
+						Fmt.arg(args[1], RustString.Display.fmt),
+						Fmt.arg(args[2], Usize.Display.fmt)
+					] satisfies Argument[];
+					v = Fmt.compose([
+						"",
+						" ",
+						" ",
+						"\n"
+					], args2, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v);
+					let v2!: Arguments;
+					const args3: [number, RustStringType] = [beside2.other, Borrowed.text(beside2.text)] satisfies [number, RustStringType];
+					const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					reread(read2, Vec.index(texts, IntegerCrossing.narrowHybrid(1), panicSite6).text);
+					const noise2: RustStringType[] = Iter.collectVec(Iter.map(Range.new<number>(0, 40), (index2: number): RustStringType => {
+						return RustString.repeat(RustString.toString(index2, I32.Display).text, IntegerCrossing.narrowHybrid(2));
+					}), void 0, {
+						size: 24,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 0n,
+							end: 9223372036854775807n
+						},
+						copy: false,
+						freeze: true,
+						dropFree: false,
+						name: "alloc::string::String",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					let v3!: Arguments;
+					const args5: [number, RustStringType, number | bigint] = [
+						read2.number_,
+						Borrowed.text(read2.value),
+						IntegerCrossing.wideHybrid(Vec.len(noise2))
+					] satisfies [number, RustStringType, number | bigint];
+					const args6: Argument[] = [
+						Fmt.arg(args5[0], U8.Display.fmt),
+						Fmt.arg(args5[1], RustString.Display.fmt),
+						Fmt.arg(args5[2], Usize.Display.fmt)
+					] satisfies Argument[];
+					v3 = Fmt.compose([
+						"",
+						" ",
+						" ",
+						"\n"
+					], args6, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v3);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						dropGlue17(beside2);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						dropGlue17(beside2);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue19(read2);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue19(read2);
+			}
+		}
+	}
+}
+export function linked(): undefined {
+	const wrapped: Wrapped<Numbered<Cell>> = unwrapped(Wrapped.make<Cell>(Cell.make("wrapped", 1n), dropGlue1));
+	{
+		let unwound6 = false;
+		try {
+			let v!: Arguments;
+			const args: [number, RustStringType] = [wrapped.value.number_, described(wrapped.value.value)] satisfies [number, RustStringType];
+			const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			let map: Map_<number, Cell> = Map_.make<number, Cell>(U8.Ord, U8.PartialOrd, {
+				...U8.PartialEq,
+				isEq: true
+			}, void 0, dropGlue1);
+			let live = true;
+			{
+				let unwound5 = false;
+				try {
+					let tmp!: OptionType<Cell> | undefined;
+					{
+						let unwound = false;
+						try {
+							const t: OptionType<Cell> = Map_.insert<number, Cell>(map, 1, Cell.make("mapped", 2n), U8.Ord, U8.PartialOrd, {
+								...U8.PartialEq,
+								isEq: true
+							}, void 0, dropGlue1);
+							tmp = t;
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (tmp !== void 0) {
+									dropGlue6(tmp);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (tmp !== void 0) {
+									dropGlue6(tmp);
+								}
+							}
+						}
+					}
+					let temporary!: Group<Cell>;
+					let live2 = false;
+					let moved2 = false;
+					{
+						let unwound4 = false;
+						try {
+							live = false;
+							temporary = added(map, 3);
+							live2 = true;
+							let patternValue: Group<Cell> = temporary;
+							let matched: boolean = false;
+							let group!: Group<Cell>;
+							let moved3 = false;
+							if (!matched && true && patternValue.tag === "Nested" && (group = patternValue[0], true)) {
+								{
+									let unwound3 = false;
+									try {
+										matched = true;
+										moved2 = true;
+										let patternValue2: Group<Cell> = group;
+										let matched2: boolean = false;
+										let maps!: Map_<number, Cell>[];
+										if (!matched2 && true && patternValue2.tag === "Many" && (maps = patternValue2[0], true)) {
+											{
+												let unwound2 = false;
+												try {
+													matched2 = true;
+													moved3 = true;
+													let v2!: Arguments;
+													const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(maps))] satisfies [number | bigint];
+													const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+													v2 = Fmt.compose(["", "\n"], args4, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v2);
+													return;
+												} catch (thrown2) {
+													unwound2 = true;
+													unwinding(thrown2, () => {
+														dropGlue20(maps);
+													});
+													throw thrown2;
+												} finally {
+													if (!unwound2) {
+														dropGlue20(maps);
+													}
+												}
+											}
+										}
+										if (!matched2 && (false || true && patternValue2.tag === "One" && true || true && patternValue2.tag === "Nested" && true || true && patternValue2.tag === "Held" && true)) {
+											matched2 = true;
+											print(Fmt.compose(["wrong group\n"], [], []));
+											return;
+										}
+										return panicLiteral("internal error: entered unreachable code: no match arm matched");
+									} catch (thrown3) {
+										unwound3 = true;
+										unwinding(thrown3, () => {
+											if (group.tag === "Many") {
+												if (!moved3) {
+													dropGlue20(group[0]);
+												}
+											} else {
+												dropGlue23(group);
+											}
+										});
+										throw thrown3;
+									} finally {
+										if (!unwound3) {
+											if (group.tag === "Many") {
+												if (!moved3) {
+													dropGlue20(group[0]);
+												}
+											} else {
+												dropGlue23(group);
+											}
+										}
+									}
+								}
+							}
+							if (!matched && (false || true && patternValue.tag === "One" && true || true && patternValue.tag === "Many" && true || true && patternValue.tag === "Held" && true)) {
+								matched = true;
+								print(Fmt.compose(["wrong group\n"], [], []));
+								return;
+							}
+							return panicLiteral("internal error: entered unreachable code: no match arm matched");
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								if (live2) {
+									if (temporary.tag === "Nested") {
+										if (!moved2) {
+											dropGlue23(temporary[0]);
+										}
+									} else {
+										dropGlue23(temporary);
+									}
+								}
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								if (live2) {
+									if (temporary.tag === "Nested") {
+										if (!moved2) {
+											dropGlue23(temporary[0]);
+										}
+									} else {
+										dropGlue23(temporary);
+									}
+								}
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						if (live) {
+							dropGlue21(map);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						if (live) {
+							dropGlue21(map);
+						}
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				dropGlue24(wrapped);
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				dropGlue24(wrapped);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	moved();
+	heldDeeper();
+	changed();
+	copied();
+	borrowed();
+	linked();
+	return;
+}
+export const impl3 = { clone: (arg0: Start, _at?: LocationType): Start => {
+	return clone(arg0);
+} };
+export const impl4 = { clone: (value: Start): Start => {
+	return Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2200", "rydshift:lib:fixtures_islands:drop:2200", value);
+} };
+export function impl7<T>(dictionary1: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}, drop0?: (value: T) => void): {
+	readonly clone: (value: Numbered<T>, at?: LocationType) => Numbered<T>;
+} & {
+	"cloneFrom"?(target: Numbered<T>, source: Numbered<T>, at?: LocationType): undefined;
+} {
+	const record = { clone: (arg0: Numbered<T>, _at?: LocationType): Numbered<T> => {
+		return clone2<T>(arg0, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl8<T>(dictionary1: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}, dictionary2: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}): {
+	readonly clone: (value: Numbered<T>, at?: LocationType) => Numbered<T>;
+} & {
+	"cloneFrom"?(target: Numbered<T>, source: Numbered<T>, at?: LocationType): undefined;
+} {
+	const record2 = { clone: (value: Numbered<T>): Numbered<T> => {
+		const copy: Numbered<T> = value;
+		return {
+			number_: copy.number_,
+			value: dictionary1.clone(copy.value)
+		} satisfies Numbered<T>;
+	} };
+	return record2;
+}

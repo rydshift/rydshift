@@ -23,7 +23,7 @@ export function clone(self: Point): Point {
 export function eq(self: Point, other: Point): boolean {
 	return self.x === other.x && self.y === other.y;
 }
-function duplicate<T>(value: T, dictionary1: {
+export function duplicate<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -32,7 +32,7 @@ function duplicate<T>(value: T, dictionary1: {
 }): [T, T] {
 	return [dictionary1.clone(value), dictionary1.clone(value)] satisfies [T, T];
 }
-function fill<T>(value: T, count: number | bigint, dictionary1: {
+export function fill<T>(value: T, count: number | bigint, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -46,7 +46,7 @@ function fill<T>(value: T, count: number | bigint, dictionary1: {
 	}
 	return items;
 }
-function swapPair<T>(pair: Ref<[T, T]>, dictionary1: {
+export function swapPair<T>(pair: Ref<[T, T]>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -60,11 +60,11 @@ function swapPair<T>(pair: Ref<[T, T]>, dictionary1: {
 	pair.v = value;
 	return;
 }
-type Holder<T> = {
+export type Holder<T> = {
 	current: T;
 	previous: T;
 };
-const Holder = {
+export const Holder = {
 	make: function<T>(value: T, dictionary1: {
 		readonly clone: (value: T) => T;
 	}, dictionary2: {
@@ -98,14 +98,16 @@ export function main(): undefined {
 		x: 1,
 		y: 2
 	} satisfies Point, impl3, impl2);
-	true && (left = function(): Point {
-		const copy2: Point = patternValue[0];
+	let held!: Point;
+	let held2!: Point;
+	true && (held = patternValue[0], left = function(): Point {
+		const copy2: Point = held;
 		return {
 			x: copy2.x,
 			y: copy2.y
 		} satisfies Point;
-	}(), true) && (right = function(): Point {
-		const copy4: Point = patternValue[1];
+	}(), true) && (held2 = patternValue[1], right = function(): Point {
+		const copy4: Point = held2;
 		return {
 			x: copy4.x,
 			y: copy4.y
@@ -475,7 +477,7 @@ export function main(): undefined {
 			y: copy12.y
 		} satisfies Point;
 	}), true);
-	Vec.indexMut(first, IntegerCrossing.narrowHybrid(0), panicSite1).v.x = 50;
+	Vec.index(first, IntegerCrossing.narrowHybrid(0), panicSite1).x = 50;
 	let v9!: Arguments;
 	const args17: [Point[], Point[]] = [first, second] satisfies [Point[], Point[]];
 	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(impl0).fmt), Fmt.arg(args17[1], Vec.Debug(impl0).fmt)] satisfies Argument[];
@@ -621,7 +623,7 @@ export function eq2(self: Shape, other: Shape): boolean {
 	}
 	return b;
 }
-function both<T>(items: T[], dictionary1: {
+export function both<T>(items: T[], dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;

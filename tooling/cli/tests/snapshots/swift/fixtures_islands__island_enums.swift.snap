@@ -726,10 +726,9 @@ extension crate {
         public static func turned(_ direction: crate.island_enums.Direction) throws(RydshiftMirror.Panic) -> crate.island_enums.Direction {
             var writer = RydshiftMirror.Island.begin()
             try crate.island_enums.Direction._islandCodec().encode(direction, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1128()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1872()
+            })
             let value: crate.island_enums.Direction = try crate.island_enums.Direction._islandCodec().decode(&reader)
             try reader.finish()
             return value
@@ -738,10 +737,9 @@ extension crate {
         public static func opposite(_ direction: crate.island_enums.Direction) throws(RydshiftMirror.Panic) -> crate.island_enums.Direction {
             var writer = RydshiftMirror.Island.begin()
             try crate.island_enums.Direction._islandCodec().encode(direction, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1129()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1873()
+            })
             let value: crate.island_enums.Direction = try crate.island_enums.Direction._islandCodec().decode(&reader)
             try reader.finish()
             return value
@@ -750,10 +748,9 @@ extension crate {
         public static func heading(_ degrees: Swift.UInt16) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.island_enums.Direction> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.u16.encode(degrees, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1130()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1874()
+            })
             let value: Swift.Optional<crate.island_enums.Direction> = try RydshiftMirror.IslandCodecs.option(crate.island_enums.Direction._islandCodec()).decode(&reader)
             try reader.finish()
             return value
@@ -762,10 +759,9 @@ extension crate {
         public static func area(_ shape: crate.island_enums.Shape) throws(RydshiftMirror.Panic) -> Swift.Double {
             var writer = RydshiftMirror.Island.begin()
             try crate.island_enums.Shape._islandCodec().encode(shape, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1131()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1875()
+            })
             let value: Swift.Double = try RydshiftMirror.IslandCodecs.f64.decode(&reader)
             try reader.finish()
             return value
@@ -775,10 +771,9 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try crate.island_enums.Shape._islandCodec().encode(shape, &writer)
             try RydshiftMirror.IslandCodecs.f32.encode(factor, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1132()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1876()
+            })
             let value: crate.island_enums.Shape = try crate.island_enums.Shape._islandCodec().decode(&reader)
             try reader.finish()
             return value
@@ -786,10 +781,9 @@ extension crate {
 
         public static func every_shape() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<crate.island_enums.Shape> {
             let writer = RydshiftMirror.Island.begin()
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1133()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1877()
+            })
             let value: RydshiftMirror.Vec<crate.island_enums.Shape> = try RydshiftMirror.IslandCodecs.vec(crate.island_enums.Shape._islandCodec()).decode(&reader)
             try reader.finish()
             return value
@@ -798,10 +792,9 @@ extension crate {
         public static func bumped(_ only: crate.island_enums.Only) throws(RydshiftMirror.Panic) -> crate.island_enums.Only {
             var writer = RydshiftMirror.Island.begin()
             try crate.island_enums.Only._islandCodec().encode(only, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1134()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1878()
+            })
             let value: crate.island_enums.Only = try crate.island_enums.Only._islandCodec().decode(&reader)
             try reader.finish()
             return value
@@ -810,10 +803,9 @@ extension crate {
         public static func raised(_ level: crate.island_enums.Level) throws(RydshiftMirror.Panic) -> crate.island_enums.Level {
             var writer = RydshiftMirror.Island.begin()
             try crate.island_enums.Level._islandCodec().encode(level, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1135()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1879()
+            })
             let value: crate.island_enums.Level = try crate.island_enums.Level._islandCodec().decode(&reader)
             try reader.finish()
             return value
@@ -822,10 +814,9 @@ extension crate {
         public static func number_of(_ level: crate.island_enums.Level) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
             var writer = RydshiftMirror.Island.begin()
             try crate.island_enums.Level._islandCodec().encode(level, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1136()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1880()
+            })
             let value: Swift.UInt8 = try RydshiftMirror.IslandCodecs.u8.decode(&reader)
             try reader.finish()
             return value
@@ -835,10 +826,9 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try crate.island_enums.Direction._islandCodec().encode(facing, &writer)
             try RydshiftMirror.IslandCodecs.text.encode(text, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1137()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1881()
+            })
             let value: crate.island_enums.Sign = try crate.island_enums.Sign._islandCodec().decode(&reader)
             try reader.finish()
             return value
@@ -847,10 +837,9 @@ extension crate {
         public static func read(_ sign: crate.island_enums.Sign) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
             var writer = RydshiftMirror.Island.begin()
             try crate.island_enums.Sign._islandCodec().encode(sign, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1138()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_1882()
+            })
             let value: RydshiftMirror.RustString = try RydshiftMirror.IslandCodecs.string.decode(&reader)
             try reader.finish()
             return value

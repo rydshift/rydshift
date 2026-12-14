@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -174,52 +174,52 @@ extension crate {
             do {
                 let value = (0 as Swift.Int32)
                 let value_1 = limit
-                var next: Swift.Optional<Swift.Int32> = RydshiftMirror.Integer<Swift.Int32>.rangeStart(value, value_1)
-                block: while let index: Swift.Int32 = next {
-                    next = RydshiftMirror.Integer<Swift.Int32>.rangeNext(index, value_1)
-                    let each: crate.drop_scopes.Noisy = crate.drop_scopes.Noisy(RydshiftMirror.Str("each"))
-                    var live_each: Swift.Bool = true
-                    do throws(RydshiftMirror.Panic) {
-                        if index == (2 as Swift.Int32) {
-                            do {
-                                var value_2: RydshiftMirror.Arguments
-                                let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(each._0)
-                                let value_3: RydshiftMirror.Str = args._0
-                                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                                    return try RydshiftMirror.Str.Display.fmt(value_3, formatter)
+                if value < value_1 {
+                    block: for index: Swift.Int32 in value ..< value_1 {
+                        let each: crate.drop_scopes.Noisy = crate.drop_scopes.Noisy(RydshiftMirror.Str("each"))
+                        var live_each: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            if index == (2 as Swift.Int32) {
+                                do {
+                                    var value_2: RydshiftMirror.Arguments
+                                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(each._0)
+                                    let value_3: RydshiftMirror.Str = args._0
+                                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        return try RydshiftMirror.Str.Display.fmt(value_3, formatter)
+                                    }
+                                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                                    value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("break past "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                                    try RydshiftMirror.Io.print(value_2)
                                 }
-                                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
-                                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("break past "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
-                                try RydshiftMirror.Io.print(value_2)
+                                if RydshiftMirror.Live.holds(live_each) {
+                                    live_each = false
+                                    try crate.drop_scopes.Noisy._drop(each)
+                                }
+                                break block
                             }
-                            if RydshiftMirror.Live.holds(live_each) {
-                                live_each = false
-                                try crate.drop_scopes.Noisy._drop(each)
+                            if index == (0 as Swift.Int32) {
+                                if RydshiftMirror.Live.holds(live_each) {
+                                    live_each = false
+                                    try crate.drop_scopes.Noisy._drop(each)
+                                }
+                                continue block
                             }
-                            break block
-                        }
-                        if index == (0 as Swift.Int32) {
-                            if RydshiftMirror.Live.holds(live_each) {
-                                live_each = false
-                                try crate.drop_scopes.Noisy._drop(each)
+                            do {
+                                let value_4 = index
+                                total = try RydshiftMirror.Integer<Swift.Int32>.add(total, value_4, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_scopes.rs", line: (53 as Swift.UInt32), column: (9 as Swift.UInt32)))
                             }
-                            continue block
-                        }
-                        do {
-                            let value_4 = index
-                            total = try RydshiftMirror.Integer<Swift.Int32>.add(total, value_4, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_scopes.rs", line: (53 as Swift.UInt32), column: (9 as Swift.UInt32)))
-                        }
-                    } catch let panic {
-                        let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
-                            if RydshiftMirror.Live.holds(live_each) {
-                                try crate.drop_scopes.Noisy._drop(each)
+                        } catch let panic {
+                            let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_each) {
+                                    try crate.drop_scopes.Noisy._drop(each)
+                                }
                             }
+                            RydshiftMirror.Panics.unwinding(panic, called_closure_1)
+                            throw panic
                         }
-                        RydshiftMirror.Panics.unwinding(panic, called_closure_1)
-                        throw panic
-                    }
-                    if RydshiftMirror.Live.holds(live_each) {
-                        try crate.drop_scopes.Noisy._drop(each)
+                        if RydshiftMirror.Live.holds(live_each) {
+                            try crate.drop_scopes.Noisy._drop(each)
+                        }
                     }
                 }
             }
@@ -372,8 +372,8 @@ extension crate {
                     }
                     try crate.drop_scopes.Noisy._drop(inner)
                 }
-                let operand: Swift.Optional<crate.drop_scopes.Noisy> = .`some`(crate.drop_scopes.Noisy(RydshiftMirror.Str("first field")))
-                let pair: crate.drop_scopes.Pair = crate.drop_scopes.Pair(first: operand!, second: crate.drop_scopes.Noisy(RydshiftMirror.Str("second field")))
+                let operand: crate.drop_scopes.Noisy = crate.drop_scopes.Noisy(RydshiftMirror.Str("first field"))
+                let pair: crate.drop_scopes.Pair = crate.drop_scopes.Pair(first: operand, second: crate.drop_scopes.Noisy(RydshiftMirror.Str("second field")))
                 var live_pair: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     let tagged: crate.drop_scopes.Tagged = crate.drop_scopes.Tagged(label: RydshiftMirror.Str("tag"), inner: crate.drop_scopes.Noisy(RydshiftMirror.Str("inside tagged")))

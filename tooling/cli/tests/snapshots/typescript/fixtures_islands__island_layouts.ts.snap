@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { Isize, U8, U32, U64, Usize, IntegerCrossing, Str, Fmt, print, Vec, panicLiteral, Result, Range, Discriminant, RangeTo, Layouts, Location } from "@rydshift/mirror";
+import { Isize, U8, U32, U64, Usize, IntegerCrossing, Str, Fmt, print, Vec, panicLiteral, Result, Discriminant, RangeTo, Layouts, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SliceMut, RustLayout } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/islands/src/island_layouts.rs", 99, 24);
 const panicSite1 = Location.at("tooling/fixtures/islands/src/island_layouts.rs", 107, 17);
@@ -14,22 +14,22 @@ const panicSite6 = Location.at("tooling/fixtures/islands/src/island_layouts.rs",
 const panicSite7 = Location.at("tooling/fixtures/islands/src/island_layouts.rs", 115, 5);
 const panicSite8 = Location.at("tooling/fixtures/islands/src/island_layouts.rs", 151, 18);
 const panicSite9 = Location.at("tooling/fixtures/islands/src/island_layouts.rs", 159, 5);
-type Record = {
+export type Record = {
 	tag: number;
 	count: number;
 	total: bigint;
 	flag: boolean;
 };
-type Reordered = {
+export type Reordered = {
 	first: number;
 	second: bigint;
 	third: number;
 };
-type Nested = {
+export type Nested = {
 	lead: number;
 	record: Record;
 };
-type Shape = {
+export type Shape = {
 	readonly tag: "Empty";
 } | {
 	readonly tag: "Circle";
@@ -39,7 +39,7 @@ type Shape = {
 	width: number;
 	height: number;
 };
-function size(kind: number): number {
+export function size(kind: number): number {
 	let v!: number | bigint;
 	let matched: boolean = false;
 	if (!matched && kind === 0) {
@@ -429,7 +429,7 @@ function size(kind: number): number {
 	const bytes: number | bigint = v;
 	return U32.cast(bytes, "usize");
 }
-function alignment(kind: number): number {
+export function alignment(kind: number): number {
 	let v!: number | bigint;
 	let matched: boolean = false;
 	if (!matched && kind === 0) {
@@ -635,7 +635,7 @@ function alignment(kind: number): number {
 	const bytes: number | bigint = v;
 	return U32.cast(bytes, "usize");
 }
-function field(index: number): number {
+export function field(index: number): number {
 	let v!: number | bigint;
 	let matched: boolean = false;
 	if (!matched && index === 0) {
@@ -676,11 +676,8 @@ function field(index: number): number {
 	const bytes: number | bigint = v;
 	return U32.cast(bytes, "usize");
 }
-function ofValues(count: number): number {
-	const repeat: number = 7;
-	const numbers: number[] = Array.from({ length: 9 }, () => {
-		return repeat;
-	});
+export function ofValues(count: number): number {
+	const numbers: number[] = Array<number>(9).fill(7);
 	const part: number[] | SliceMut<number> = Vec.indexRange(numbers, IntegerCrossing.narrowRangeHybrid(RangeTo.new(Usize.min(Usize.cast(count, "u8"), 9))), panicSite0);
 	const text: string = "café";
 	const record: Record = {
@@ -759,7 +756,7 @@ function ofValues(count: number): number {
 	}.align, panicSite2);
 	return U32.cast(Usize.add(Usize.mul(sizes, 100, panicSite3), alignments, panicSite4), "usize");
 }
-function asALayout(elements: number): number {
+export function asALayout(elements: number): number {
 	const one: RustLayout = Layouts.queriedLayout({
 		size: 24,
 		align: 8,
@@ -790,7 +787,7 @@ function asALayout(elements: number): number {
 	});
 	return U32.cast(Usize.add(Usize.add(Usize.mul(one.size, 1e4, panicSite5), Usize.mul(one.align, 1e3, panicSite6), panicSite5), several, panicSite7), "usize");
 }
-function held(): number {
+export function held(): number {
 	const reordered: Reordered = {
 		first: 1,
 		second: 2n,
@@ -818,8 +815,9 @@ function held(): number {
 		} satisfies Shape) as Shape
 	] satisfies Shape[];
 	let area: number = 0;
-	loop: for (const item of shapes) {
-		const shape: Shape = item;
+	const len = shapes.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const shape: Shape = shapes[i] as Shape;
 		let v!: number;
 		let matched: boolean = false;
 		if (!matched && true && shape.tag === "Empty") {
@@ -856,8 +854,8 @@ function held(): number {
 	}.size, "usize"), panicSite9), U32.cast(area, "f64"), panicSite9);
 }
 export function main(): undefined {
-	loop: for (const item of Range.new<number>(0, 23)) {
-		const kind: number = item;
+	loop: for (let i = 0; i < 23; i = i + 1) {
+		const kind: number = i;
 		let v!: Arguments;
 		const args: [number, number] = [kind, size(kind)] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -888,8 +886,8 @@ export function main(): undefined {
 		}]);
 		print(v);
 	}
-	loop2: for (const item2 of Range.new<number>(0, 13)) {
-		const kind2: number = item2;
+	loop2: for (let i2 = 0; i2 < 13; i2 = i2 + 1) {
+		const kind2: number = i2;
 		let v2!: Arguments;
 		const args3: [number, number] = [kind2, alignment(kind2)] satisfies [number, number];
 		const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt), Fmt.arg(args3[1], U32.Display.fmt)] satisfies Argument[];
@@ -920,8 +918,8 @@ export function main(): undefined {
 		}]);
 		print(v2);
 	}
-	loop3: for (const item3 of Range.new<number>(0, 8)) {
-		const index: number = item3;
+	loop3: for (let i3 = 0; i3 < 8; i3 = i3 + 1) {
+		const index: number = i3;
 		let v3!: Arguments;
 		const args5: [number, number] = [index, field(index)] satisfies [number, number];
 		const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt), Fmt.arg(args5[1], U32.Display.fmt)] satisfies Argument[];

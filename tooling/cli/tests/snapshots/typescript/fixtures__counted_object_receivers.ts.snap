@@ -59,7 +59,7 @@ export type ShapeObjectRecord<Self> = {
 	"consume"(arg0: RcValue<Self>): number;
 	"shared"(arg0: RcValue<Self>): RustStringType;
 };
-type Square = {
+export type Square = {
 	side: number;
 };
 export function drop(self: Square): undefined {
@@ -164,7 +164,7 @@ export function shared(self: RcType<Square>): RustStringType {
 		}
 	}
 }
-function through<T>(shape: RcValue<T>, dictionary1: DynBound<T, ShapeObjectRecord<T>, ShapeRecord<T>>, drop0?: (value: T) => void): number {
+export function through<T>(shape: RcValue<T>, dictionary1: DynBound<T, ShapeObjectRecord<T>, ShapeRecord<T>>, drop0?: (value: T) => void): number {
 	let live = true;
 	{
 		let unwound = false;

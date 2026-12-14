@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -55,18 +55,18 @@ extension crate.issue_cross_module_impl {
 }
 
 extension crate.issue_cross_module_impl.shapes.Meter {
-    public static func new(_ reading: Swift.Int64) throws(RydshiftMirror.Panic) -> crate.issue_cross_module_impl.shapes.Meter {
+    public static func new(_ reading: Swift.Int64) -> crate.issue_cross_module_impl.shapes.Meter {
         return crate.issue_cross_module_impl.shapes.Meter(reading: reading, calls: (0 as Swift.UInt32))
     }
 
-    public static func calls(_ this: crate.issue_cross_module_impl.shapes.Meter) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+    public static func calls(_ this: crate.issue_cross_module_impl.shapes.Meter) -> Swift.UInt32 {
         return this.calls
     }
 
     public static func summary(_ this: crate.issue_cross_module_impl.shapes.Meter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
         var value: RydshiftMirror.RustString
         var value_1: RydshiftMirror.Arguments
-        let args: (Swift.Int64, Swift.UInt32) = (try crate.issue_cross_module_impl.shapes.Meter.scaled(this), try crate.issue_cross_module_impl.shapes.Meter.calls(this))
+        let args: (Swift.Int64, Swift.UInt32) = (try crate.issue_cross_module_impl.shapes.Meter.scaled(this), crate.issue_cross_module_impl.shapes.Meter.calls(this))
         let value_2: Swift.Int64 = args.0
         let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
             return try RydshiftMirror.Integer<Swift.Int64>.Display.fmt(value_2, formatter)

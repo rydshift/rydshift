@@ -855,22 +855,22 @@ extension crate {
         public protocol TimeZone {
             associatedtype Value
 
-            associatedtype _Associated3391_Offset
+            associatedtype _Associated3644_Offset
 
-            associatedtype _Associated3391_OffsetBound0: crate.fields_and_names.Offset where _Associated3391_OffsetBound0.Value == Self._Associated3391_Offset
+            associatedtype _Associated3644_OffsetBound0: crate.fields_and_names.Offset where _Associated3644_OffsetBound0.Value == Self._Associated3644_Offset
 
             associatedtype Bound1: RydshiftMirror.CloneWitness where Bound1.Value == Value
 
-            static func _drop_Associated3391_Offset(_ param0: _Associated3391_Offset) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated3644_Offset(_ param0: _Associated3644_Offset) throws(RydshiftMirror.Panic) -> ()
 
-            static func offset(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated3391_Offset
+            static func offset(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated3644_Offset
         }
 
-        public enum TimeZone__Associated3391_Offset_Glue<Witness: TimeZone>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated3391_Offset
+        public enum TimeZone__Associated3644_Offset_Glue<Witness: TimeZone>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated3644_Offset
 
-            public static func drop(_ value: Witness._Associated3391_Offset) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated3391_Offset(value)
+            public static func drop(_ value: Witness._Associated3644_Offset) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated3644_Offset(value)
             }
         }
 
@@ -937,11 +937,11 @@ extension crate {
         public enum impl15: crate.fields_and_names.TimeZone {
             public typealias Value = crate.fields_and_names.FixedOffset
 
-            public typealias _Associated3391_Offset = crate.fields_and_names.FixedOffset
+            public typealias _Associated3644_Offset = crate.fields_and_names.FixedOffset
 
-            public typealias _Associated3391_OffsetBound0 = crate.fields_and_names.impl14
+            public typealias _Associated3644_OffsetBound0 = crate.fields_and_names.impl14
 
-            public static func _drop_Associated3391_Offset(_ dropped: crate.fields_and_names.FixedOffset) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated3644_Offset(_ dropped: crate.fields_and_names.FixedOffset) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound1 = crate.fields_and_names.impl11
@@ -966,52 +966,52 @@ extension crate {
             }
         }
 
-        public enum impl16<Tz, Witness1: RydshiftMirror.CloneWitness, Witness2: crate.fields_and_names.TimeZone, Witness3: RydshiftMirror.CloneWitness, DropTz: RydshiftMirror.DropGlue>: RydshiftMirror.CloneWitness where Witness1.Value == Tz, Witness2.Value == Tz, Witness3.Value == Witness2._Associated3391_Offset, DropTz.Value == Tz {
-            public typealias Value = crate.fields_and_names.DateTime<Tz, Witness2._Associated3391_Offset>
+        public enum impl16<Tz, Witness1: RydshiftMirror.CloneWitness, Witness2: crate.fields_and_names.TimeZone, Witness3: RydshiftMirror.CloneWitness, DropTz: RydshiftMirror.DropGlue>: RydshiftMirror.CloneWitness where Witness1.Value == Tz, Witness2.Value == Tz, Witness3.Value == Witness2._Associated3644_Offset, DropTz.Value == Tz {
+            public typealias Value = crate.fields_and_names.DateTime<Tz, Witness2._Associated3644_Offset>
 
-            public static func cloneFrom(_ value: inout crate.fields_and_names.DateTime<Tz, Witness2._Associated3391_Offset>, _ source: crate.fields_and_names.DateTime<Tz, Witness2._Associated3391_Offset>, at location: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
+            public static func cloneFrom(_ value: inout crate.fields_and_names.DateTime<Tz, Witness2._Associated3644_Offset>, _ source: crate.fields_and_names.DateTime<Tz, Witness2._Associated3644_Offset>, at location: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () {
                 let made = try `Self`.clone(source, at: location)
                 let held = value
                 value = made
-                let dropping = { (dropped: crate.fields_and_names.DateTime<Tz, Witness2._Associated3391_Offset>) throws(RydshiftMirror.Panic) -> () in
-                    try crate.fields_and_names.DateTime<Tz, Witness2._Associated3391_Offset>._drop(dropped, DropTz.self, crate.fields_and_names.TimeZone__Associated3391_Offset_Glue<Witness2>.self)
+                let dropping = { (dropped: crate.fields_and_names.DateTime<Tz, Witness2._Associated3644_Offset>) throws(RydshiftMirror.Panic) -> () in
+                    try crate.fields_and_names.DateTime<Tz, Witness2._Associated3644_Offset>._drop(dropped, DropTz.self, crate.fields_and_names.TimeZone__Associated3644_Offset_Glue<Witness2>.self)
                 }
                 try dropping(held)
             }
 
-            public static func clone(_ this: crate.fields_and_names.DateTime<Tz, Witness2._Associated3391_Offset>, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.fields_and_names.DateTime<Tz, Witness2._Associated3391_Offset> {
+            public static func clone(_ this: crate.fields_and_names.DateTime<Tz, Witness2._Associated3644_Offset>, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.fields_and_names.DateTime<Tz, Witness2._Associated3644_Offset> {
                 return try Self.clone(this)
             }
 
-            public static func _shim_clone(_ this: crate.fields_and_names.DateTime<Tz, Witness2._Associated3391_Offset>) throws(RydshiftMirror.Panic) -> crate.fields_and_names.DateTime<Tz, Witness2._Associated3391_Offset> {
+            public static func _shim_clone(_ this: crate.fields_and_names.DateTime<Tz, Witness2._Associated3644_Offset>) throws(RydshiftMirror.Panic) -> crate.fields_and_names.DateTime<Tz, Witness2._Associated3644_Offset> {
                 return try Self.clone(this)
             }
 
-            public static func clone(_ this: crate.fields_and_names.DateTime<Tz, Witness2._Associated3391_Offset>, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.fields_and_names.DateTime<Tz, Witness2._Associated3391_Offset> {
+            public static func clone(_ this: crate.fields_and_names.DateTime<Tz, Witness2._Associated3644_Offset>, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.fields_and_names.DateTime<Tz, Witness2._Associated3644_Offset> {
                 return try Self.clone(this)
             }
 
-            public static func clone(_ this: crate.fields_and_names.DateTime<Tz, Witness2._Associated3391_Offset>) throws(RydshiftMirror.Panic) -> crate.fields_and_names.DateTime<Tz, Witness2._Associated3391_Offset> {
-                return crate.fields_and_names.DateTime<Tz, Witness2._Associated3391_Offset>(at: try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(this.at, at: RydshiftMirror.Location(file: "tooling/testground/src/fields_and_names.rs", line: (213 as Swift.UInt32), column: (10 as Swift.UInt32))), offset: try Witness2._Associated3391_OffsetBound0.Bound1.clone(this.offset, at: RydshiftMirror.Location(file: "tooling/testground/src/fields_and_names.rs", line: (213 as Swift.UInt32), column: (10 as Swift.UInt32))))
+            public static func clone(_ this: crate.fields_and_names.DateTime<Tz, Witness2._Associated3644_Offset>) throws(RydshiftMirror.Panic) -> crate.fields_and_names.DateTime<Tz, Witness2._Associated3644_Offset> {
+                return crate.fields_and_names.DateTime<Tz, Witness2._Associated3644_Offset>(at: try RydshiftMirror.Integer<Swift.Int64>.Clone.clone(this.at, at: RydshiftMirror.Location(file: "tooling/testground/src/fields_and_names.rs", line: (213 as Swift.UInt32), column: (10 as Swift.UInt32))), offset: try Witness2._Associated3644_OffsetBound0.Bound1.clone(this.offset, at: RydshiftMirror.Location(file: "tooling/testground/src/fields_and_names.rs", line: (213 as Swift.UInt32), column: (10 as Swift.UInt32))))
             }
         }
 
-        public static func local<Tz, Witness1: crate.fields_and_names.TimeZone, DropTz: RydshiftMirror.DropGlue>(_ time: crate.fields_and_names.DateTime<Tz, Witness1._Associated3391_Offset>, _ witness1: Witness1.Type, _ dropTz: DropTz.Type) throws(RydshiftMirror.Panic) -> (Swift.Int64, crate.fields_and_names.DateTime<Tz, Witness1._Associated3391_Offset>) where Witness1.Value == Tz, DropTz.Value == Tz {
-            let copy: crate.fields_and_names.DateTime<Tz, Witness1._Associated3391_Offset> = try crate.fields_and_names.impl16<Tz, Witness1.Bound1, Witness1, Witness1._Associated3391_OffsetBound0.Bound1, DropTz>.clone(time, at: RydshiftMirror.Location(file: "tooling/testground/src/fields_and_names.rs", line: (221 as Swift.UInt32), column: (21 as Swift.UInt32)))
+        public static func local<Tz, Witness1: crate.fields_and_names.TimeZone, DropTz: RydshiftMirror.DropGlue>(_ time: crate.fields_and_names.DateTime<Tz, Witness1._Associated3644_Offset>, _ witness1: Witness1.Type, _ dropTz: DropTz.Type) throws(RydshiftMirror.Panic) -> (Swift.Int64, crate.fields_and_names.DateTime<Tz, Witness1._Associated3644_Offset>) where Witness1.Value == Tz, DropTz.Value == Tz {
+            let copy: crate.fields_and_names.DateTime<Tz, Witness1._Associated3644_Offset> = try crate.fields_and_names.impl16<Tz, Witness1.Bound1, Witness1, Witness1._Associated3644_OffsetBound0.Bound1, DropTz>.clone(time, at: RydshiftMirror.Location(file: "tooling/testground/src/fields_and_names.rs", line: (221 as Swift.UInt32), column: (21 as Swift.UInt32)))
             var live_copy: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let value: Swift.Int64 = try RydshiftMirror.Integer<Swift.Int64>.add(copy.at, Swift.Int64(try Witness1._Associated3391_OffsetBound0.seconds(copy.offset)), at: RydshiftMirror.Location(file: "tooling/testground/src/fields_and_names.rs", line: (222 as Swift.UInt32), column: (6 as Swift.UInt32)))
+                let value: Swift.Int64 = try RydshiftMirror.Integer<Swift.Int64>.add(copy.at, Swift.Int64(try Witness1._Associated3644_OffsetBound0.seconds(copy.offset)), at: RydshiftMirror.Location(file: "tooling/testground/src/fields_and_names.rs", line: (222 as Swift.UInt32), column: (6 as Swift.UInt32)))
                 live_copy = false
-                let result: (Swift.Int64, crate.fields_and_names.DateTime<Tz, Witness1._Associated3391_Offset>) = (value, copy)
+                let result: (Swift.Int64, crate.fields_and_names.DateTime<Tz, Witness1._Associated3644_Offset>) = (value, copy)
                 if RydshiftMirror.Live.holds(live_copy) {
                     live_copy = false
-                    try crate.fields_and_names.DateTime<Tz, Witness1._Associated3391_Offset>._drop(copy, DropTz.self, crate.fields_and_names.TimeZone__Associated3391_Offset_Glue<Witness1>.self)
+                    try crate.fields_and_names.DateTime<Tz, Witness1._Associated3644_Offset>._drop(copy, DropTz.self, crate.fields_and_names.TimeZone__Associated3644_Offset_Glue<Witness1>.self)
                 }
                 return result
             } catch let panic {
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_copy) {
-                        try crate.fields_and_names.DateTime<Tz, Witness1._Associated3391_Offset>._drop(copy, DropTz.self, crate.fields_and_names.TimeZone__Associated3391_Offset_Glue<Witness1>.self)
+                        try crate.fields_and_names.DateTime<Tz, Witness1._Associated3644_Offset>._drop(copy, DropTz.self, crate.fields_and_names.TimeZone__Associated3644_Offset_Glue<Witness1>.self)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic, called_closure_0)
@@ -1959,7 +1959,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 12113389793125857508, high: 1985585336899336799)
+                return RydshiftMirror.TypeId(low: 14563163873969840378, high: 9360530028599023436)
             }
         }
 

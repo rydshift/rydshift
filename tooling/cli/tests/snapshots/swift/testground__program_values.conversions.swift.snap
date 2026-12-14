@@ -134,6 +134,18 @@ extension crate.program_values {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Placed<ObjectImplWitness: crate.program_values.conversions.Combined>: Object_Combined {
@@ -147,6 +159,7 @@ extension crate.program_values {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Other = ObjectImplWitness.Other
@@ -157,6 +170,20 @@ extension crate.program_values {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -171,6 +198,7 @@ extension crate.program_values {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Other = ObjectImplWitness.Other
@@ -181,6 +209,20 @@ extension crate.program_values {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -361,7 +403,7 @@ extension crate.program_values {
         public enum impl3: RydshiftMirror.SumWitness {
             public typealias Value = crate.program_values.Adder
 
-            public typealias A = crate.program_values.Adder
+            public typealias Item = crate.program_values.Adder
 
             public static func sum<I, Witness1: RydshiftMirror.IteratorWitness>(_ items: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.program_values.Adder where Witness1.Value == I, Witness1.Item == crate.program_values.Adder {
                 return try Self.sum(items, witness1)
@@ -407,7 +449,7 @@ extension crate.program_values {
         public enum impl4: RydshiftMirror.FromIteratorWitness {
             public typealias Value = crate.program_values.Adder
 
-            public typealias A = crate.program_values.Adder
+            public typealias Item = crate.program_values.Adder
 
             public static func fromIter<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ items: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.program_values.Adder where Witness1.Value == I, Witness1.Item == crate.program_values.Adder {
                 return try Self.fromIter(items, witness1)
@@ -442,7 +484,7 @@ extension crate.program_values {
             }
         }
 
-        public static func summed<Witness2: RydshiftMirror.SumWitness>(_ items: RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness2.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, Witness2.A == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
+        public static func summed<Witness2: RydshiftMirror.SumWitness>(_ items: RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness2.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, Witness2.Item == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
             var live_items: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 var temporary: Swift.Optional<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>> = nil
@@ -489,7 +531,7 @@ extension crate.program_values {
             }
         }
 
-        public static func gathered<Witness2: RydshiftMirror.FromIteratorWitness>(_ items: RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness2.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, Witness2.A == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
+        public static func gathered<Witness2: RydshiftMirror.FromIteratorWitness>(_ items: RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness2.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, Witness2.Item == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
             var live_items: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 var temporary: Swift.Optional<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>> = nil
@@ -767,6 +809,18 @@ extension crate.program_values {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Placed<ObjectImplWitness: crate.program_values.conversions.Maybe>: Object_Maybe {
@@ -780,6 +834,7 @@ extension crate.program_values {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
@@ -788,6 +843,20 @@ extension crate.program_values {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -802,6 +871,7 @@ extension crate.program_values {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
@@ -810,6 +880,20 @@ extension crate.program_values {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -831,9 +915,9 @@ extension crate.program_values {
 
             public static func maybe(_ this: crate.program_values.Adder, _ keep: Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.program_values.Adder> {
                 let value_1: Swift.Bool = keep
-                let `self`: crate.program_values.Adder = this
+                let this_1: crate.program_values.Adder = this
                 let value = { () throws(RydshiftMirror.Panic) -> crate.program_values.Adder in
-                    return crate.program_values.Adder(step: RydshiftMirror.Integer<Swift.UInt32>.saturatingAdd(`self`.step, (1 as Swift.UInt32)), calls: (0 as Swift.UInt32))
+                    return crate.program_values.Adder(step: RydshiftMirror.Integer<Swift.UInt32>.saturatingAdd(this_1.step, (1 as Swift.UInt32)), calls: (0 as Swift.UInt32))
                 }
                 return try value_1.then(value)
             }

@@ -117,8 +117,9 @@ export function processUserData(userList: UserProfile[]): RustStringType[] {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies RustStringType[];
-	loop: for (const item of userList) {
-		const currentUser: UserProfile = item;
+	const len = userList.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const currentUser: UserProfile = userList[i] as UserProfile;
 		const fullName: RustStringType = UserProfile.getFullName(currentUser);
 		const loyaltyPoints: number = UserProfile.calculateLoyaltyPoints(currentUser, 100);
 		let v!: RustStringType;

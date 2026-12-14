@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, ok, err, unwrapSome, Option, Result, Tuple, Range, ParseIntError, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, ok, err, unwrapSome, Option, Result, Tuple, ParseIntError, Discriminant, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, ParseIntErrorType, SliceMut, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/issue_control_flow.rs", 3, 12);
 const panicSite1 = Location.at("tooling/fixtures/src/issue_control_flow.rs", 13, 9);
@@ -32,7 +32,7 @@ const panicSite24 = Location.at("tooling/fixtures/src/issue_control_flow.rs", 16
 const panicSite25 = Location.at("tooling/fixtures/src/issue_control_flow.rs", 187, 8);
 const panicSite26 = Location.at("tooling/fixtures/src/issue_control_flow.rs", 191, 8);
 const panicSite27 = Location.at("tooling/fixtures/src/issue_control_flow.rs", 206, 8);
-function firstEven(values: number[] | SliceMut<number>): number {
+export function firstEven(values: number[] | SliceMut<number>): number {
 	loop: for (const item of values) {
 		const value: number = item;
 		if (I32.rem(value, 2, panicSite0) === 0) {
@@ -41,7 +41,7 @@ function firstEven(values: number[] | SliceMut<number>): number {
 	}
 	return -1;
 }
-function earlyReturnWhile(limit: number): number {
+export function earlyReturnWhile(limit: number): number {
 	let value: number = 0;
 	loop: while (true) {
 		if (value < limit) {
@@ -55,7 +55,7 @@ function earlyReturnWhile(limit: number): number {
 	}
 	return -1;
 }
-function earlyReturnLoop(value: number): number {
+export function earlyReturnLoop(value: number): number {
 	let current: number = 0;
 	loop: while (true) {
 		if (current === value) {
@@ -64,7 +64,7 @@ function earlyReturnLoop(value: number): number {
 		current = I32.add(current, 1, panicSite4);
 	}
 }
-function forControls(): number[] {
+export function forControls(): number[] {
 	let values: number[] = Vec.made(Vec.new(), {
 		size: 4,
 		align: 4,
@@ -75,8 +75,8 @@ function forControls(): number[] {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
-	loop: for (const item of Range.new<number>(0, 10)) {
-		const value: number = item;
+	loop: for (let i = 0; i < 10; i = i + 1) {
+		const value: number = i;
 		if (value < 2) {
 			continue loop;
 		}
@@ -87,7 +87,7 @@ function forControls(): number[] {
 	}
 	return values;
 }
-function loopControls(): [number[], number] {
+export function loopControls(): [number[], number] {
 	let values: number[] = Vec.made(Vec.new(), {
 		size: 4,
 		align: 4,
@@ -114,7 +114,7 @@ function loopControls(): [number[], number] {
 	const stopped: number = v;
 	return [values, stopped] satisfies [number[], number];
 }
-function whileControls(limit: number): [number, number] {
+export function whileControls(limit: number): [number, number] {
 	let index: number = 0;
 	let oddCount: number = 0;
 	loop: while (true) {
@@ -133,7 +133,7 @@ function whileControls(limit: number): [number, number] {
 	}
 	return [index, oddCount] satisfies [number, number];
 }
-function loopValue(): number {
+export function loopValue(): number {
 	let index: number = 0;
 	loop: while (true) {
 		index = I32.add(index, 1, panicSite10);
@@ -143,7 +143,7 @@ function loopValue(): number {
 		}
 	}
 }
-function labeledFor(stop2: number): [number, number][] {
+export function labeledFor(stop2: number): [number, number][] {
 	let seen: [number, number][] = Vec.made(Vec.new(), {
 		size: 8,
 		align: 4,
@@ -154,10 +154,10 @@ function labeledFor(stop2: number): [number, number][] {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies [number, number][];
-	loop: for (const item of Range.new<number>(0, 5)) {
-		const row: number = item;
-		loop2: for (const item2 of Range.new<number>(0, 5)) {
-			const column: number = item2;
+	loop: for (let i = 0; i < 5; i = i + 1) {
+		const row: number = i;
+		loop2: for (let i2 = 0; i2 < 5; i2 = i2 + 1) {
+			const column: number = i2;
 			if (I32.add(I32.mul(row, 10, panicSite12), column, panicSite12) === stop2) {
 				break loop;
 			}
@@ -166,7 +166,7 @@ function labeledFor(stop2: number): [number, number][] {
 	}
 	return seen;
 }
-function labeledWhile(stop2: number): [number, number][] {
+export function labeledWhile(stop2: number): [number, number][] {
 	let seen: [number, number][] = Vec.made(Vec.new(), {
 		size: 8,
 		align: 4,
@@ -199,7 +199,7 @@ function labeledWhile(stop2: number): [number, number][] {
 	}
 	return seen;
 }
-function labeledLoop(stop2: number): [number, number][] {
+export function labeledLoop(stop2: number): [number, number][] {
 	let seen: [number, number][] = Vec.made(Vec.new(), {
 		size: 8,
 		align: 4,
@@ -227,7 +227,7 @@ function labeledLoop(stop2: number): [number, number][] {
 	}
 	return seen;
 }
-function labeledContinue(): [number, number][] {
+export function labeledContinue(): [number, number][] {
 	let seen: [number, number][] = Vec.made(Vec.new(), {
 		size: 8,
 		align: 4,
@@ -238,10 +238,10 @@ function labeledContinue(): [number, number][] {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies [number, number][];
-	loop: for (const item of Range.new<number>(0, 4)) {
-		const row: number = item;
-		loop2: for (const item2 of Range.new<number>(0, 4)) {
-			const column: number = item2;
+	loop: for (let i = 0; i < 4; i = i + 1) {
+		const row: number = i;
+		loop2: for (let i2 = 0; i2 < 4; i2 = i2 + 1) {
+			const column: number = i2;
 			if (column === 2) {
 				continue loop;
 			}
@@ -250,7 +250,7 @@ function labeledContinue(): [number, number][] {
 	}
 	return seen;
 }
-function blockExpression(value: number): number {
+export function blockExpression(value: number): number {
 	let v!: number;
 	const doubled: number = I32.mul(value, 2, panicSite19);
 	if (doubled > 5) {
@@ -261,7 +261,7 @@ function blockExpression(value: number): number {
 	const computed: number = v;
 	return I32.add(computed, 10, panicSite22);
 }
-function optionLet(left: OptionType<number>, right: OptionType<number>): OptionType<number> {
+export function optionLet(left: OptionType<number>, right: OptionType<number>): OptionType<number> {
 	const try_: OptionType<number> = left;
 	if (try_ === null) {
 		return null;
@@ -274,21 +274,21 @@ function optionLet(left: OptionType<number>, right: OptionType<number>): OptionT
 	const right2: number = unwrapSome<number>(try_2);
 	return some(I32.add(left2, right2, panicSite23));
 }
-function optionNested(value: OptionType<number>): OptionType<number> {
+export function optionNested(value: OptionType<number>): OptionType<number> {
 	const try_: OptionType<number> = value;
 	if (try_ === null) {
 		return null;
 	}
 	return some(I32.add(unwrapSome<number>(try_), 1, panicSite24));
 }
-function optionMethod(value: OptionType<RustStringType>): OptionType<number | bigint> {
+export function optionMethod(value: OptionType<RustStringType>): OptionType<number | bigint> {
 	const try_: OptionType<RustStringType> = value;
 	if (try_ === null) {
 		return null;
 	}
 	return some(IntegerCrossing.wideHybrid(Str.len(Str.trim(unwrapSome<RustStringType>(try_).text))));
 }
-function optionStatement(value: OptionType<undefined>): OptionType<string> {
+export function optionStatement(value: OptionType<undefined>): OptionType<string> {
 	const try_: OptionType<undefined> = value;
 	if (try_ === null) {
 		return null;
@@ -296,12 +296,12 @@ function optionStatement(value: OptionType<undefined>): OptionType<string> {
 	unwrapSome<undefined>(try_);
 	return some("continued");
 }
-function parseNumber(source: string): ResultType<number, RustStringType> {
+export function parseNumber(source: string): ResultType<number, RustStringType> {
 	return Result.mapErr(I32.fromStr(source), (error: ParseIntErrorType): RustStringType => {
 		return RustString.toString(error, ParseIntError.Display);
 	});
 }
-function resultLet(source: string): ResultType<number, RustStringType> {
+export function resultLet(source: string): ResultType<number, RustStringType> {
 	const try_: ResultType<number, RustStringType> = parseNumber(source);
 	if (!try_.ok) {
 		return err(try_.error);
@@ -309,21 +309,21 @@ function resultLet(source: string): ResultType<number, RustStringType> {
 	const value: number = try_.value;
 	return ok(I32.mul(value, 2, panicSite25));
 }
-function resultNested(source: string): ResultType<number, RustStringType> {
+export function resultNested(source: string): ResultType<number, RustStringType> {
 	const try_: ResultType<number, RustStringType> = parseNumber(source);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	return ok(I32.add(try_.value, 1, panicSite26));
 }
-function resultMethod(source: string): ResultType<RustStringType, RustStringType> {
+export function resultMethod(source: string): ResultType<RustStringType, RustStringType> {
 	const try_: ResultType<number, RustStringType> = parseNumber(source);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	return ok(RustString.toString(try_.value, I32.Display));
 }
-function resultStatement(source: string): ResultType<string, RustStringType> {
+export function resultStatement(source: string): ResultType<string, RustStringType> {
 	const try_: ResultType<number, RustStringType> = parseNumber(source);
 	if (!try_.ok) {
 		return err(try_.error);
@@ -331,7 +331,7 @@ function resultStatement(source: string): ResultType<string, RustStringType> {
 	try_.value;
 	return ok("continued");
 }
-function twoMapped(left: string, right: string): ResultType<number, RustStringType> {
+export function twoMapped(left: string, right: string): ResultType<number, RustStringType> {
 	const try_: ResultType<number, RustStringType> = Result.mapErr(I32.fromStr(left), (_: ParseIntErrorType): RustStringType => {
 		return RustString.toString("left", Str.Display);
 	});
@@ -583,12 +583,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v15);
-	loop: for (const item of [
+	const items: [OptionType<number>, OptionType<number>][] = [
 		[some(1), some(2)] satisfies [OptionType<number>, OptionType<number>],
 		[null, some(2)] satisfies [OptionType<number>, OptionType<number>],
 		[some(1), null] satisfies [OptionType<number>, OptionType<number>]
-	] satisfies [OptionType<number>, OptionType<number>][]) {
-		const pair: [OptionType<number>, OptionType<number>] = item;
+	] satisfies [OptionType<number>, OptionType<number>][];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const pair: [OptionType<number>, OptionType<number>] = items[i] as [OptionType<number>, OptionType<number>];
 		let v16!: Arguments;
 		const args31: [OptionType<number>, [OptionType<number>, OptionType<number>]] = [optionLet(pair[0], pair[1]), pair] satisfies [OptionType<number>, [OptionType<number>, OptionType<number>]];
 		const args32: Argument[] = [Fmt.arg(args31[1], Tuple.Debug<[OptionType<number>, OptionType<number>]>([Option.Debug(I32.Debug), Option.Debug(I32.Debug)]).fmt), Fmt.arg(args31[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -709,14 +711,16 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v22);
-	loop2: for (const item2 of [
+	const items2: string[] = [
 		"12",
 		"",
 		" 12 ",
 		"1e3",
 		"12.5"
-	] satisfies string[]) {
-		const source: string = item2;
+	] satisfies string[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const source: string = items2[i2] as string;
 		let v23!: Arguments;
 		const args45: [ResultType<number, RustStringType>, string] = [resultLet(source), source] satisfies [ResultType<number, RustStringType>, string];
 		const args46: Argument[] = [Fmt.arg(args45[1], Str.Debug.fmt), Fmt.arg(args45[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
@@ -834,12 +838,14 @@ export function main(): undefined {
 		}]);
 		print(v26);
 	}
-	loop3: for (const item3 of [
+	const items3: [string, string][] = [
 		["2", "3"] satisfies [string, string],
 		["bad", "3"] satisfies [string, string],
 		["2", "bad"] satisfies [string, string]
-	] satisfies [string, string][]) {
-		const pair2: [string, string] = item3;
+	] satisfies [string, string][];
+	const len3 = items3.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const pair2: [string, string] = items3[i3] as [string, string];
 		let v27!: Arguments;
 		const args53: [ResultType<number, RustStringType>, [string, string]] = [twoMapped(pair2[0], pair2[1]), pair2] satisfies [ResultType<number, RustStringType>, [string, string]];
 		const args54: Argument[] = [Fmt.arg(args53[1], Tuple.Debug<[string, string]>([Str.Debug, Str.Debug]).fmt), Fmt.arg(args53[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];

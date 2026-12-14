@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, U8, U16, U32, U64, IntegerCrossing, F64, Bool, Ascii, Str, RustString, Fmt, Formatter, Dyn, Closure, knot, unfilled, fill, print, Island, Vec, some, ok, err, unwrapSome, unwinding, continued, continueUnwinding, Option, Result, Tuple, ParseFloatError, Discriminant, BTreeSet, RangeTo, Iter, Layouts, Location, Hasher, DefaultHasher, Browser } from "@rydshift/mirror";
-import type { DynType, DynBound, ErrorVtable, OptionType, ResultType, Arguments, Argument, Ref, ParseFloatErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, BTreeSetType, RustStringType, HasherType, DefaultHasherType, SortLayout, Remade, Glue, LocationType } from "@rydshift/mirror";
+import { I32, I64, U8, U16, U32, U64, IntegerCrossing, F64, Bool, Ascii, Str, RustString, Fmt, Formatter, Dyn, Closure, knot, unfilled, fill, print, Island, Vec, some, ok, err, unwrapSome, unwinding, continued, continueUnwinding, Option, Result, Tuple, lent, ParseFloatError, Discriminant, BTreeSet, RangeTo, Iter, Layouts, Location, Hasher, DefaultHasher, Browser } from "@rydshift/mirror";
+import type { DynType, DynBound, ErrorVtable, OptionType, ResultType, Arguments, Argument, Ref, ParseFloatErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, BTreeSetType, RustStringType, HasherType, HasherRecord, DefaultHasherType, SortLayout, Remade, Glue, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, impl1 as impl1_2 } from "./bounded_records/private.ts";
 import type { SealedRecord, SealedObjectRecord } from "./bounded_records/private.ts";
 const panicSite0 = Location.at("tooling/testground/src/bounded_records.rs", 125, 10);
@@ -482,11 +482,11 @@ export function assertFieldsAreEq<T>(self: Tagged<T>, dictionary2: {
 export function hash<
 	T,
 	H
->(self: Tagged<T>, state: HasherType, dictionary1: {
+>(self: Tagged<T>, state: H, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
-}, drop0?: (value: T) => void, drop1?: (value: HasherType) => void): undefined {
-	U8.Hash.hash(self.tag, state);
-	dictionary1.hash(self.value, state);
+}, dictionary3: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: T) => void, drop1?: (value: H) => void): undefined {
+	U8.Hash.hash(self.tag, Hasher.ofHybrid(state, dictionary3));
+	dictionary1.hash(self.value, Hasher.ofHybrid(state, dictionary3));
 	return;
 }
 export type Stamp = {
@@ -501,8 +501,8 @@ export function eq2(self: Stamp, other: Stamp): boolean {
 export function assertFieldsAreEq2(self: Stamp): undefined {
 	return;
 }
-export function hash2<__H>(self: Stamp, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	return hash<number, __H>(self[0], state, U8.Hash, void 0, drop0);
+export function hash2<__H>(self: Stamp, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	return hash<number, __H>(self[0], state, U8.Hash, dictionary1, void 0, drop0);
 }
 export function digest<T>(value: T, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
@@ -714,7 +714,7 @@ export function parsedDoubled<
 	{
 		let unwound = false;
 		try {
-			s = (Island.instanceValue("[crate]:36209:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			s = (Island.instanceValue("[crate]:36981:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 				return (argument0: P): P => {
 					return dictionary1.doubled(argument0);
 				};
@@ -1822,13 +1822,13 @@ export function main(): undefined {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]>, number, number, {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(skip, 3, pointed$[crate]_37041, impl18<{
+	}["call"]>(skip, 3, pointed$[crate]_37813, impl18<{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]>()), mapParsed<Skip<{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]>, number, number, {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(skip, 1, pointed$[crate]_37050, impl18<{
+	}["call"]>(skip, 1, pointed$[crate]_37822, impl18<{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]>())] satisfies [OptionType<number>, OptionType<number>];
 	const args30: Argument[] = [Fmt.arg(args29[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args29[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -1971,16 +1971,16 @@ export function impl13<T>(dictionary1: {
 }, drop0?: (value: T) => void): {
 	"hash"(value: Tagged<T>, right: HasherType): undefined;
 } {
-	const record2 = { hash: <H>(arg0: Tagged<T>, arg1: HasherType, drop1?: (value: HasherType) => void): undefined => {
-		return hash(arg0, arg1, dictionary1, drop0, drop1);
+	const record2 = { hash: <H>(arg0: Tagged<T>, arg1: HasherType): undefined => {
+		return hash(arg0, lent(arg1), dictionary1, Hasher.record, drop0);
 	} };
 	return record2;
 }
 export const impl15 = { eq: (arg0: Stamp, arg1: Stamp, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl17 = { hash: <__H>(arg0: Stamp, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash2(arg0, arg1, drop0);
+export const impl17 = { hash: <__H>(arg0: Stamp, arg1: HasherType): undefined => {
+	return hash2(arg0, lent(arg1), Hasher.record);
 } };
 export function impl18<G extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
@@ -2130,7 +2130,7 @@ fill(impl30, {
 } & {
 	"cloneFrom"?(target: P | Ref<P>, source: P, at?: LocationType): undefined;
 }, layout0: SortLayout): unknown {
-	return [(Island.instanceValue("[crate]:36209:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:36981:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: P): P => {
 			return dictionary1.doubled(argument0);
 		};
@@ -2155,7 +2155,7 @@ Island.registerMaker("values:[crate]:1374", function<
 } & {
 	"cloneFrom"?(target: P | Ref<P>, source: P, at?: LocationType): undefined;
 }, layout0: SortLayout): unknown {
-	return [(Island.instanceValue("[crate]:36209:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:36981:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: P): P => {
 			return dictionary1.doubled(argument0);
 		};
@@ -2163,15 +2163,15 @@ Island.registerMaker("values:[crate]:1374", function<
 		"call"(arg0: P, caller0?: LocationType, traitCaller?: LocationType): P;
 	}["call"]];
 } as never);
-const pointed$[crate]_37041: {
+const pointed$[crate]_37813: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_: number): number => {
 	return U32.cast(argument0_, "u8");
 };
-Island.registerValue("[crate]:37041", pointed$[crate]_37041);
-const pointed$[crate]_37050: {
+Island.registerValue("[crate]:37813", pointed$[crate]_37813);
+const pointed$[crate]_37822: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_2: number): number => {
 	return U32.cast(argument0_2, "u8");
 };
-Island.registerValue("[crate]:37050", pointed$[crate]_37050);
+Island.registerValue("[crate]:37822", pointed$[crate]_37822);

@@ -1,0 +1,981 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, U64, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, unwinding, continued, continueUnwinding, Result, Tuple, Discriminant, Layouts, Location } from "@rydshift/mirror";
+import type { DynBound, Arguments, Argument, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/unread_requirements.rs", 75, 25);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/unread_requirements.rs", 86, 10);
+const panicSite2 = Location.at("tooling/fixtures/src/unread_requirements.rs", 86, 21);
+const panicSite3 = Location.at("tooling/fixtures/src/unread_requirements.rs", 108, 17);
+const panicSite4 = Location.at("tooling/fixtures/src/unread_requirements.rs", 128, 44);
+function dropGlue0<
+	C,
+	F
+>(value: MapConsume<C, F>, drop0?: (value: C) => void, drop1?: (value: F) => void): void {
+	let failure!: unknown;
+	try {
+		{
+			const dropped = value.inner;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped2 = value.map;
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue1<
+	S,
+	F
+>(value: Mapped<S, F>, drop0?: (value: S) => void, drop1?: (value: F) => void): void {
+	let failure2!: unknown;
+	try {
+		{
+			const dropped3 = value.base;
+			if (drop0 !== void 0) {
+				drop0(dropped3);
+			}
+		}
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		{
+			const dropped4 = value.map;
+			if (drop1 !== void 0) {
+				drop1(dropped4);
+			}
+		}
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+function dropGlue2<
+	C,
+	F
+>(value: MapConsume<C, F>, drop0?: (value: C) => void, drop1?: (value: F) => void): void {
+	let failure!: unknown;
+	try {
+		{
+			const dropped = value.inner;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped2 = value.map;
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+export interface ConsumeTypes {
+	readonly A0: unknown;
+}
+export type ConsumeRecord<
+	Self,
+	T,
+	Associated0
+> = {
+	"take"(arg0: Self, arg1: T): Associated0;
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+};
+export type ConsumeObjectRecord<
+	Self,
+	T,
+	Associated0
+> = {
+	"take"(arg0: Self, arg1: T): Associated0;
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+};
+export interface SourceTypes {
+	readonly A0: unknown;
+}
+export type SourceRecord<
+	Self,
+	Associated0
+> = {
+	"drive"<
+		C,
+		Associated1 = unknown
+	>(arg0: Self, arg1: C, dictionary3: ConsumeRecord<C, Associated0, Associated1>, required0: SortLayout, required1: SortLayout, required2: SortLayout, drop1?: (value: C) => void): Associated1;
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+};
+export type Numbers = {
+	0: bigint;
+};
+export type Words = {
+	0: string;
+};
+export function drive<
+	C,
+	Associated0 = unknown
+>(self: Numbers, consumer: C, dictionary1: {
+	"take"(arg0: C, arg1: bigint): Associated0;
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: C) => void): Associated0 {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			let v!: Arguments;
+			const args: [string, number | bigint] = [layout0.name, layout0.size] satisfies [string, number | bigint];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"numbers into ",
+				" of ",
+				" bytes\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			live = false;
+			const held: C = consumer;
+			let s!: bigint;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = self[0];
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					}
+				}
+			}
+			return dictionary1.take(held, s);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(consumer);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(consumer);
+					}
+				}
+			}
+		}
+	}
+}
+export function drive2<
+	C,
+	Associated0 = unknown
+>(self: Words, consumer: C, dictionary1: {
+	"take"(arg0: C, arg1: string): Associated0;
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, drop0?: (value: C) => void): Associated0 {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			let v!: Arguments;
+			const args: [string, number | bigint] = [layout0.name, layout0.size] satisfies [string, number | bigint];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"words into ",
+				" of ",
+				" bytes\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			live = false;
+			const held: C = consumer;
+			let s!: string;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					s = self[0];
+					live2 = false;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held);
+							}
+						}
+					}
+				}
+			}
+			return dictionary1.take(held, s);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(consumer);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(consumer);
+					}
+				}
+			}
+		}
+	}
+}
+export type Mapped<
+	S,
+	F
+> = {
+	base: S;
+	map: F;
+};
+export function drive3<
+	S,
+	F extends {
+		"call"(arg0: Associated1, caller0?: LocationType, traitCaller?: LocationType): R;
+	}["call"],
+	R,
+	C,
+	Associated0 = unknown,
+	Associated1 = unknown
+>(self: Mapped<S, F>, consumer: C, dictionary2: SourceRecord<S, Associated1>, dictionary6: ConsumeRecord<C, R, Associated0>, layout0: SortLayout, layout1: SortLayout, layout2: SortLayout, layout3: SortLayout, drop0?: (value: S) => void, drop1?: (value: F) => void, drop2?: (value: R) => void, drop3?: (value: C) => void): Associated0 {
+	let moved = false;
+	let moved2 = false;
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					moved = true;
+					const s2: S = self.base;
+					live = false;
+					const s: C = consumer;
+					moved2 = true;
+					return dictionary2.drive(s2, {
+						inner: s,
+						map: self.map
+					} satisfies MapConsume<C, F>, impl3<Associated1, R, C, F, Associated0>(dictionary6, dictionary2.Item_drop, drop2, drop3, drop1), layout0, layout1, Layouts.identified(Layouts.structure([layout2, layout3], false, {
+						repr: {},
+						hidesNiche: false,
+						copy: false,
+						freeze: [layout2, layout3],
+						dropFree: [layout2, layout3],
+						name: [
+							"fixtures::unread_requirements::MapConsume<",
+							layout2,
+							", ",
+							layout3,
+							">"
+						]
+					}), "[identity]", [layout2, layout3]), (value: MapConsume<C, F>): void => {
+						dropGlue0(value, drop3, drop1);
+					});
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							if (drop3 !== void 0) {
+								drop3(consumer);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							if (drop3 !== void 0) {
+								drop3(consumer);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				{
+					if (!moved) {
+						{
+							const dropped5 = self.base;
+							if (drop0 !== void 0) {
+								drop0(dropped5);
+							}
+						}
+					}
+					if (!moved2) {
+						{
+							const dropped6 = self.map;
+							if (drop1 !== void 0) {
+								drop1(dropped6);
+							}
+						}
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				{
+					if (!moved) {
+						{
+							const dropped5 = self.base;
+							if (drop0 !== void 0) {
+								drop0(dropped5);
+							}
+						}
+					}
+					if (!moved2) {
+						{
+							const dropped6 = self.map;
+							if (drop1 !== void 0) {
+								drop1(dropped6);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+export type MapConsume<
+	C,
+	F
+> = {
+	inner: C;
+	map: F;
+};
+export function take<
+	T,
+	R,
+	C,
+	F extends {
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): R;
+	}["call"],
+	Associated0 = unknown
+>(self: MapConsume<C, F>, value: T, dictionary3: ConsumeRecord<C, R, Associated0>, drop0?: (value: T) => void, drop1?: (value: R) => void, drop2?: (value: C) => void, drop3?: (value: F) => void): Associated0 {
+	let moved = false;
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					moved = true;
+					const s: C = self.inner;
+					live = false;
+					return dictionary3.take(s, self.map(value, panicSite0, Location.stdAt(stdSite0)));
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(value);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(value);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				{
+					if (!moved) {
+						{
+							const dropped3 = self.inner;
+							if (drop2 !== void 0) {
+								drop2(dropped3);
+							}
+						}
+					}
+					{
+						const dropped4 = self.map;
+						if (drop3 !== void 0) {
+							drop3(dropped4);
+						}
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				{
+					if (!moved) {
+						{
+							const dropped3 = self.inner;
+							if (drop2 !== void 0) {
+								drop2(dropped3);
+							}
+						}
+					}
+					{
+						const dropped4 = self.map;
+						if (drop3 !== void 0) {
+							drop3(dropped4);
+						}
+					}
+				}
+			}
+		}
+	}
+}
+export type Doubled = {};
+export function take2(self: Doubled, value: bigint): [bigint, boolean] {
+	return [U64.mul(value, 2n, panicSite1), U64.rem(value, 2n, panicSite2) === 0n] satisfies [bigint, boolean];
+}
+export type Shouted = {};
+export function take3(self: Shouted, value: string): RustStringType {
+	return RustString.toUppercase(value);
+}
+export type Measured = {};
+export function take4(self: Measured, value: number | bigint): (number | bigint)[] {
+	return [value, Usize.mul(value, value, panicSite3)] satisfies (number | bigint)[];
+}
+export function through<
+	S,
+	C,
+	Associated0 = unknown,
+	Associated1 = unknown
+>(source: S, consumer: C, dictionary2: SourceRecord<S, Associated1>, dictionary3: ConsumeRecord<C, Associated1, Associated0>, layout0: SortLayout, layout1: SortLayout, layout2: SortLayout, drop0?: (value: S) => void, drop1?: (value: C) => void): Associated0 {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const s: S = source;
+					live2 = false;
+					return dictionary2.drive(s, consumer, dictionary3, layout0, layout1, layout2, drop1);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(consumer);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop1 !== void 0) {
+								drop1(consumer);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(source);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(source);
+					}
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [[bigint, boolean]] = [drive<Doubled, [bigint, boolean]>({ 0: 7n } satisfies Numbers, {} satisfies Doubled, impl4, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "(u64, bool)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[bigint, boolean]];
+	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[bigint, boolean]>([U64.Debug, Bool.Debug]).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [RustStringType] = [drive2<Shouted, RustStringType>({ 0: "loud" } satisfies Words, {} satisfies Shouted, impl5, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [RustStringType];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Debug.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [[bigint, boolean]] = [through<Numbers, Doubled, [bigint, boolean], bigint>({ 0: 4n } satisfies Numbers, {} satisfies Doubled, impl0, impl4, Layouts.unread, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "(u64, bool)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::unread_requirements::Doubled",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[bigint, boolean]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[bigint, boolean]>([U64.Debug, Bool.Debug]).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [RustStringType] = [through<Words, Shouted, RustStringType, string>({ 0: "quiet" } satisfies Words, {} satisfies Shouted, impl1, impl5, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, Layouts.unread, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::unread_requirements::Shouted",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [RustStringType];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Debug.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const lengths: Mapped<Words, {
+		"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+	}["call"]> = {
+		base: { 0: "layout" } satisfies Words,
+		map: (word: string): number | bigint => {
+			return IntegerCrossing.wideHybrid(Str.len(word));
+		}
+	} satisfies Mapped<Words, {
+		"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+	}["call"]>;
+	let v5!: Arguments;
+	const args9: [(number | bigint)[]] = [drive3<Words, {
+		"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+	}["call"], number | bigint, Measured, (number | bigint)[], string>(lengths, {} satisfies Measured, impl1, impl6, {
+		size: 16,
+		align: 8,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "[usize; 2]",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, Layouts.unread, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::unread_requirements::Measured",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::unread_requirements::main::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [(number | bigint)[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const halves: Mapped<Numbers, {
+		"call"(arg0: bigint, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+	}["call"]> = {
+		base: { 0: 10n } satisfies Numbers,
+		map: (number_: bigint): number | bigint => {
+			return Result.unwrapOr(Usize.tryCast(U64.div(number_, 2n, panicSite4), "u64"), 18446744073709551615n);
+		}
+	} satisfies Mapped<Numbers, {
+		"call"(arg0: bigint, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+	}["call"]>;
+	let v6!: Arguments;
+	const args11: [(number | bigint)[]] = [through<Mapped<Numbers, {
+		"call"(arg0: bigint, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+	}["call"]>, Measured, (number | bigint)[], number | bigint>(halves, {} satisfies Measured, impl2<Numbers, {
+		"call"(arg0: bigint, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+	}["call"], number | bigint, bigint>(impl0, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::unread_requirements::main::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), impl6, Layouts.unread, Layouts.unread, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::unread_requirements::Measured",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [(number | bigint)[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Usize.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const nested: Mapped<Mapped<Words, {
+		"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+	}["call"]>, {
+		"call"(arg0: number | bigint, caller0?: LocationType, traitCaller?: LocationType): bigint;
+	}["call"]> = {
+		base: {
+			base: { 0: "deep" } satisfies Words,
+			map: (word2: string): number | bigint => {
+				return IntegerCrossing.wideHybrid(Str.len(word2));
+			}
+		} satisfies Mapped<Words, {
+			"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+		}["call"]>,
+		map: (length: number | bigint): bigint => {
+			return Result.unwrapOr(U64.tryCast(length, "usize"), 18446744073709551615n);
+		}
+	} satisfies Mapped<Mapped<Words, {
+		"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+	}["call"]>, {
+		"call"(arg0: number | bigint, caller0?: LocationType, traitCaller?: LocationType): bigint;
+	}["call"]>;
+	let v7!: Arguments;
+	const args13: [[bigint, boolean]] = [drive3<Mapped<Words, {
+		"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+	}["call"]>, {
+		"call"(arg0: number | bigint, caller0?: LocationType, traitCaller?: LocationType): bigint;
+	}["call"], bigint, Doubled, [bigint, boolean], number | bigint>(nested, {} satisfies Doubled, impl2<Words, {
+		"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+	}["call"], number | bigint, string>(impl1, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::unread_requirements::main::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), impl4, Layouts.unread, Layouts.unread, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::unread_requirements::Doubled",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::unread_requirements::main::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [[bigint, boolean]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Tuple.Debug<[bigint, boolean]>([U64.Debug, Bool.Debug]).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}
+export const impl0 = { drive: <
+	C,
+	Associated0 = unknown
+>(arg0: Numbers, arg1: C, dictionary1: {
+	"take"(arg0: C, arg1: bigint): Associated0;
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+}, required0: SortLayout, required1: SortLayout, required2: SortLayout, drop0?: (value: C) => void): Associated0 => {
+	return drive(arg0, arg1, dictionary1, required1, drop0);
+} };
+export const impl1 = { drive: <
+	C,
+	Associated0 = unknown
+>(arg0: Words, arg1: C, dictionary1: {
+	"take"(arg0: C, arg1: string): Associated0;
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+}, required0: SortLayout, required1: SortLayout, required2: SortLayout, drop0?: (value: C) => void): Associated0 => {
+	return drive2(arg0, arg1, dictionary1, required0, drop0);
+} };
+export function impl2<
+	S,
+	F extends {
+		"call"(arg0: Associated0, caller0?: LocationType, traitCaller?: LocationType): R;
+	}["call"],
+	R,
+	Associated0 = unknown
+>(dictionary2: SourceRecord<S, Associated0>, layout0: SortLayout, drop0?: (value: S) => void, drop1?: (value: F) => void, drop2?: (value: R) => void): {
+	"drive"<
+		C,
+		Associated1 = unknown
+	>(arg0: Mapped<S, F>, arg1: C, dictionary3: ConsumeRecord<C, R, Associated1>, required0: SortLayout, required1: SortLayout, required2: SortLayout, drop1?: (value: C) => void): Associated1;
+	readonly Item_drop?: ((value: R) => void) | undefined;
+} {
+	const record = {
+		drive: <
+			C,
+			Associated1 = unknown
+		>(arg0: Mapped<S, F>, arg1: C, dictionary6: ConsumeRecord<C, R, Associated1>, required0: SortLayout, required1: SortLayout, required2: SortLayout, drop3?: (value: C) => void): Associated1 => {
+			return drive3(arg0, arg1, dictionary2, dictionary6, Layouts.tabled("[identity]", [required2, layout0]), Layouts.tabled("[identity]", [required2, layout0]), required2, layout0, drop0, drop1, drop2, drop3);
+		},
+		Item_drop: drop2
+	};
+	return record;
+}
+export function impl3<
+	T,
+	R,
+	C,
+	F extends {
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): R;
+	}["call"],
+	Associated0 = unknown
+>(dictionary3: ConsumeRecord<C, R, Associated0>, drop0?: (value: T) => void, drop1?: (value: R) => void, drop2?: (value: C) => void, drop3?: (value: F) => void): {
+	"take"(arg0: MapConsume<C, F>, arg1: T): Associated0;
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+} {
+	const record2 = {
+		take: (arg0: MapConsume<C, F>, arg1: T): Associated0 => {
+			return take(arg0, arg1, dictionary3, drop0, drop1, drop2, drop3);
+		},
+		Out_drop: dictionary3.Out_drop
+	};
+	return record2;
+}
+export const impl4 = { take: (arg0: Doubled, arg1: bigint): [bigint, boolean] => {
+	return take2(arg0, arg1);
+} };
+export const impl5 = { take: (arg0: Shouted, arg1: string): RustStringType => {
+	return take3(arg0, arg1);
+} };
+export const impl6 = { take: (arg0: Measured, arg1: number | bigint): (number | bigint)[] => {
+	return take4(arg0, arg1);
+} };

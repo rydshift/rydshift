@@ -2,9 +2,12 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, unwinding, Option, ref, deref, Discriminant, Iter } from "@rydshift/mirror";
+import { I32, U8, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, Cmp, unwinding, Option, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, RustStringType, CowType, ArrayIter, FilterIter, LocationType } from "@rydshift/mirror";
-function extendedBy<
+const panicSite0 = Location.at("tooling/fixtures/src/string_extend.rs", 11, 10);
+const panicSite1 = Location.at("tooling/fixtures/src/string_extend.rs", 19, 12);
+const panicSite2 = Location.at("tooling/fixtures/src/string_extend.rs", 51, 10);
+export function extendedBy<
 	I,
 	Associated0 = unknown,
 	Associated1 = unknown
@@ -64,9 +67,9 @@ function extendedBy<
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: Associated1) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined;
-	"extendOne"?(value: Ref<RustStringType>, item: Associated1): undefined;
-	"extendReserve"?(value: Ref<RustStringType>, additional: number | bigint): undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: Ref<RustStringType>, item: Associated1, at?: LocationType): undefined;
+	"extendReserve"?(value: Ref<RustStringType>, additional: number | bigint, at?: LocationType): undefined;
 }, drop0?: (value: I) => void): RustStringType {
 	let live = true;
 	{
@@ -78,7 +81,7 @@ function extendedBy<
 				text = value;
 			});
 			live = false;
-			dictionary2.extend(s, items, dictionary1, drop0);
+			dictionary2.extend(s, items, dictionary1, panicSite0, drop0);
 			return text;
 		} catch (thrown) {
 			unwound = true;
@@ -101,7 +104,7 @@ function extendedBy<
 		}
 	}
 }
-function extendedTuple<
+export function extendedTuple<
 	C,
 	I,
 	Associated0 = unknown
@@ -134,9 +137,9 @@ function extendedTuple<
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: [number, string]) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined;
-	"extendOne"?(value: C | Ref<C>, item: [number, string]): undefined;
-	"extendReserve"?(value: C | Ref<C>, additional: number | bigint): undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: C | Ref<C>, item: [number, string], at?: LocationType): undefined;
+	"extendReserve"?(value: C | Ref<C>, additional: number | bigint, at?: LocationType): undefined;
 }, dictionary3: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -179,7 +182,7 @@ function extendedTuple<
 						target = value;
 					});
 					live2 = false;
-					dictionary2.extend(s, items, dictionary3, drop1);
+					dictionary2.extend(s, items, dictionary3, panicSite1, drop1);
 					live = false;
 					return target;
 				} catch (thrown) {
@@ -360,7 +363,7 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: string) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			const extended8: Ref<RustStringType> = value;
 			RustString.extendChars(extended8, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 		},
@@ -447,7 +450,7 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: string) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		const extended9: Ref<RustStringType> = value;
 		RustString.extendStrs(extended9, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 	} })] satisfies [RustStringType];
@@ -521,7 +524,7 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: CowType<string, RustStringType>) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		const extended10: Ref<RustStringType> = value;
 		RustString.extendCows(extended10, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 	} })] satisfies [RustStringType];
@@ -577,7 +580,7 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: [number, string]) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			Iter.extendTuple(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), value, [{
 				extend: <
 					Taken,
@@ -607,7 +610,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -642,7 +645,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended11: Ref<RustStringType> = value;
 					RustString.extendChars(extended11, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -681,7 +684,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -716,7 +719,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended12: Ref<RustStringType> = value;
 					RustString.extendChars(extended12, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -755,7 +758,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -790,7 +793,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended13: Ref<RustStringType> = value;
 					RustString.extendChars(extended13, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -825,7 +828,7 @@ export function main(): undefined {
 				});
 			}
 		}
-	});
+	}, panicSite2);
 	let v6!: Arguments;
 	const args11: [number[], RustStringType] = [pair[0], pair[1]] satisfies [number[], RustStringType];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args11[1], RustString.Display.fmt)] satisfies Argument[];
@@ -893,7 +896,7 @@ export function main(): undefined {
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: [number, string]) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined => {
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 			Iter.extendTuple(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), value, [{
 				extend: <
 					Taken,
@@ -923,7 +926,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -958,7 +961,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended14: Ref<RustStringType> = value;
 					RustString.extendChars(extended14, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -997,7 +1000,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -1032,7 +1035,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended15: Ref<RustStringType> = value;
 					RustString.extendChars(extended15, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
@@ -1071,7 +1074,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},
 				extendReserve: (value: number[], additional: number | bigint) => {
@@ -1106,7 +1109,7 @@ export function main(): undefined {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: string) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): undefined => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 					const extended16: Ref<RustStringType> = value;
 					RustString.extendChars(extended16, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 				},

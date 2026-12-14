@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, Closure, print, Vec, Mem, some, err, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, fieldRef, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, Closure, print, Vec, Mem, Ptr, some, err, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, fieldRef, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument, RcType, WeakType, RefCellType, BorrowRefType, BorrowRefMutType, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_3, made } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -1473,6 +1473,7 @@ export function counts(): undefined {
 	}
 }
 export function objects(): undefined {
+	const borrowedAddress = Ptr.storage(0n);
 	const first: DynType<{
 		"area"(arg0: unknown): number;
 		"name"(arg0: unknown): string;

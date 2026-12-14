@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
 import { U32, Str, Fmt, print, Island, unwinding, Option, ref, deref, Location } from "@rydshift/mirror";
-import type { OptionType, Arguments, Argument, Ref, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, RustStringType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
@@ -116,7 +116,7 @@ export function steppedOn<Step extends {
 		Island.proxyTypes(proxies, call);
 		Island.proxyOwned(held, call, step);
 		Island.u32.encode(call, start);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1697", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1728", call);
 		const value2 = Island.u32.decode(answer);
 		Island.finish(answer);
 		return value2;
@@ -146,7 +146,7 @@ export type VisitorRecord<Self> = {
 		"findMap"?<Mapped>(iterator: Items, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 	} & {
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, required0: SortLayout, caller0?: LocationType, drop1?: (value: Items) => void): string;
+	}, required0: SortLayout, caller0?: LocationType, drop1?: (value: Items) => void): RustStringType;
 };
 export type Finder = {
 	over: number;
@@ -155,10 +155,10 @@ export type Shelf = {
 	items: ArrayIter<Loud>;
 };
 export type NamedRecord<Self> = {
-	"name"(arg0: Self, caller0?: LocationType): string;
+	"name"(arg0: Self, caller0?: LocationType): RustStringType;
 };
 export type NamedObjectRecord<Self> = {
-	"name"(arg0: Self, caller0?: LocationType): string;
+	"name"(arg0: Self, caller0?: LocationType): RustStringType;
 };
 export type Roll = {
 	items: ArrayIter<Loud>;
@@ -167,7 +167,7 @@ export type Maybes = {
 	items: ArrayIter<OptionType<Loud>>;
 };
 export function main(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:1731");
+	Island.call(island, "rydshift:lib:testground_islands:island:1762");
 }
 export function panicCaseProgramPanicsInAProxiedClosure(): undefined {
 	steppedOn<{

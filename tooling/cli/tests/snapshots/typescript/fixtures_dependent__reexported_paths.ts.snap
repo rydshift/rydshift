@@ -1,0 +1,10 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures_dependent.std-locations.ts";
+export { GREETING, largest, ranked } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
+export type { DescribeRecord, DescribeObjectRecord } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
+export type { Countdown as Counting } from "./deps/fixtures_dependency_base-0.1.0-[crate]/values.ts";
+export type { PlannedRecord, PlannedTypes } from "./deps/fixtures_dependency-0.1.0-[crate]/planned.ts";
+export { main, mainFuture, panicCaseReexported, EMPTY, LIMIT, SEEN, TITLE, Tally, WRITTEN, awaited, awaitedFuture, located, named, replaced, sorted } from "./reexported_paths/declared.ts";
+export type { Level, NamedRecord, NamedTypes, Pair, Same, SpokenRecord, SpokenObjectRecord } from "./reexported_paths/declared.ts";

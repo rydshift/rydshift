@@ -23,7 +23,7 @@ function dropGlue0(value: ResultType<number, DynType<{
 var COUNTEDCell: {
 	v: LazyLockType<number[]>;
 } | undefined;
-function COUNTED(): LazyLockType<number[]> {
+export function COUNTED(): LazyLockType<number[]> {
 	if (COUNTEDCell === void 0) {
 		COUNTEDCell = { v: LazyLock.new((): number[] => {
 			print(Fmt.compose(["made the static\n"], [], []));
@@ -48,20 +48,20 @@ function COUNTED(): LazyLockType<number[]> {
 var SET_ONCECell: {
 	v: OnceLockType<RustStringType>;
 } | undefined;
-function SET_ONCE(): OnceLockType<RustStringType> {
+export function SET_ONCE(): OnceLockType<RustStringType> {
 	if (SET_ONCECell === void 0) {
 		SET_ONCECell = { v: OnceLock.new() satisfies OnceLockType<RustStringType> };
 	}
 	return SET_ONCECell.v;
 }
-function length<T>(held: T, dictionary1: {
+export function length<T>(held: T, dictionary1: {
 	"deref"(value: T): number[];
 } & {
 	readonly Target_drop?: ((value: number[]) => void) | undefined;
 }, drop0?: (value: T) => void): number | bigint {
 	return IntegerCrossing.wideHybrid(Vec.len(dictionary1.deref(held)));
 }
-function onceCells(): undefined {
+export function onceCells(): undefined {
 	const cell2: OnceCellType<number> = OnceCell.new() satisfies OnceCellType<number>;
 	let v!: Arguments;
 	const args: [OptionType<number>, OnceCellType<number>] = [OnceCell.get(cell2), cell2] satisfies [OptionType<number>, OnceCellType<number>];
@@ -311,7 +311,7 @@ function onceCells(): undefined {
 	print(v10);
 	return;
 }
-function lazyCells(): undefined {
+export function lazyCells(): undefined {
 	const lazy: LazyCellType<number[]> = LazyCell.new((): number[] => {
 		print(Fmt.compose(["made the cell\n"], [], []));
 		return Vec.made([4, 5] satisfies number[], {
@@ -517,7 +517,7 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseLazyCellPoisoned(): undefined {
-	const lazy: LazyCellType<number> = LazyCell.new(pointed$[crate]_190580);
+	const lazy: LazyCellType<number> = LazyCell.new(pointed$[crate]_204504);
 	const first: ResultType<number, DynType<{
 		readonly typeId: string;
 	} & {
@@ -636,9 +636,9 @@ export function panicCaseOnceCellReentrantInit(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_190580: {
+const pointed$[crate]_204504: {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (): never => {
-	panicArguments(Fmt.compose(["no value"], [], []), panicSite0);
+	return panicArguments(Fmt.compose(["no value"], [], []), panicSite0);
 };
-Island.registerValue("[crate]:190580", pointed$[crate]_190580);
+Island.registerValue("[crate]:204504", pointed$[crate]_204504);

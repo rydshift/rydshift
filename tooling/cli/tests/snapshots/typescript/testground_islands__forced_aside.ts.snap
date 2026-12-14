@@ -26,7 +26,7 @@ const islandCodec0 = Island.lazy<Accumulator>(() => {
 export function checksum(bytes: number[] | SliceMut<number>): number {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2477", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2696", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -46,7 +46,7 @@ export const Accumulator = {
 		const call = Island.begin();
 		islandCodec0.encode(call, self);
 		Island.u32.encode(call, value);
-		const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2481", call, (changed) => {
+		const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2700", call, (changed) => {
 			assignInPlace(self, islandCodec0.decode(changed));
 		});
 		const value3 = Island.u64.decode(answer);

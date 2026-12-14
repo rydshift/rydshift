@@ -2,10 +2,10 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, Cmp, some, panicLiteral, Option, Tuple, RangeFrom, RefRecord, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, RustStringType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Formatter, print, Vec, Cmp, some, panicLiteral, Option, Tuple, RangeFrom, RefRecord, lent, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, Iter, Location, Hasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, RustStringType, HasherType, HasherRecord, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/collection_keys.rs", 72, 9);
-type Suit = "Clubs" | "Hearts";
+export type Suit = "Clubs" | "Hearts";
 export function fmt(self: Suit, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const s: FormatterType = f;
 	let v!: string;
@@ -32,9 +32,9 @@ export function eq(self: Suit, other: Suit): boolean {
 	const enum_2: Suit = other;
 	return s === (enum_2 === "Clubs" ? 0 : 1);
 }
-export function hash<__H>(self: Suit, state: HasherType, drop0?: (value: HasherType) => void): undefined {
+export function hash<__H>(self: Suit, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
 	const enum_: Suit = self;
-	return Isize.Hash.hash(enum_ === "Clubs" ? 0 : 1, state);
+	return Isize.Hash.hash(enum_ === "Clubs" ? 0 : 1, Hasher.ofHybrid(state, dictionary1));
 }
 export function partialCmp(self: Suit, other: Suit): OptionType<OrderingType> {
 	return some(cmp(self, other));
@@ -45,7 +45,7 @@ export function cmp(self: Suit, other: Suit): OrderingType {
 	const enum_2: Suit = other;
 	return Isize.Ord.cmp(s, enum_2 === "Clubs" ? 0 : 1);
 }
-type Card = {
+export type Card = {
 	suit: Suit;
 	rank: number;
 };
@@ -64,9 +64,9 @@ export function eq2(self: Card, other: Card): boolean {
 export function assertFieldsAreEq(self: Card): undefined {
 	return;
 }
-export function hash2<__H>(self: Card, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	impl7.hash(self.suit, state);
-	return U8.Hash.hash(self.rank, state);
+export function hash2<__H>(self: Card, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	impl7.hash(self.suit, Hasher.ofHybrid(state, dictionary1));
+	return U8.Hash.hash(self.rank, Hasher.ofHybrid(state, dictionary1));
 }
 export function partialCmp2(self: Card, other: Card): OptionType<OrderingType> {
 	return some(cmp2(self, other));
@@ -476,8 +476,8 @@ export const impl3 = { clone: (value: Suit): Suit => {
 export const impl5 = { eq: (arg0: Suit, arg1: Suit, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl7 = { hash: <__H>(arg0: Suit, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl7 = { hash: <__H>(arg0: Suit, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
 export const impl8 = { partialCmp: (arg0: Suit, arg1: Suit, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);
@@ -494,8 +494,8 @@ export const impl11 = { clone: (arg0: Card, _at?: LocationType): Card => {
 export const impl13 = { eq: (arg0: Card, arg1: Card, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export const impl15 = { hash: <__H>(arg0: Card, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash2(arg0, arg1, drop0);
+export const impl15 = { hash: <__H>(arg0: Card, arg1: HasherType): undefined => {
+	return hash2(arg0, lent(arg1), Hasher.record);
 } };
 export const impl16 = { partialCmp: (arg0: Card, arg1: Card, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp2(arg0, arg1);

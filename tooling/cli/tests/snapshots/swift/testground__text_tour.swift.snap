@@ -5,7 +5,7 @@ import RydshiftMirror
 
 extension crate {
     public enum text_tour {
-        public static func extended_by<I, Witness1: RydshiftMirror.IntoIteratorWitness, Witness2: RydshiftMirror.ExtendWitness, DropI: RydshiftMirror.DropGlue, DropIntoIter1: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ text: RydshiftMirror.RustString, _ items: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == I, Witness2.Value == RydshiftMirror.RustString, Witness2.A == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
+        public static func extended_by<I, Witness1: RydshiftMirror.IntoIteratorWitness, Witness2: RydshiftMirror.ExtendWitness, DropI: RydshiftMirror.DropGlue, DropIntoIter1: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ text: RydshiftMirror.RustString, _ items: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == I, Witness2.Value == RydshiftMirror.RustString, Witness2.Item == Witness1.Item, DropI.Value == I, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
             var live_items: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -30,7 +30,7 @@ extension crate {
             }
         }
 
-        public static func extended_tuple<C, I, Witness2: RydshiftMirror.ExtendWitness, Witness3: RydshiftMirror.IntoIteratorWitness, DropC: RydshiftMirror.DropGlue, DropI: RydshiftMirror.DropGlue, DropIntoIter3: RydshiftMirror.DropGlue>(_ target: C, _ items: I, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropC: DropC.Type, _ dropI: DropI.Type, _ dropIntoIter3: DropIntoIter3.Type) throws(RydshiftMirror.Panic) -> C where Witness2.Value == C, Witness2.A == (Swift.Int32, Swift.Unicode.Scalar), Witness3.Value == I, Witness3.Item == (Swift.Int32, Swift.Unicode.Scalar), DropC.Value == C, DropI.Value == I, DropIntoIter3.Value == Witness3.IntoIter {
+        public static func extended_tuple<C, I, Witness2: RydshiftMirror.ExtendWitness, Witness3: RydshiftMirror.IntoIteratorWitness, DropC: RydshiftMirror.DropGlue, DropI: RydshiftMirror.DropGlue, DropIntoIter3: RydshiftMirror.DropGlue>(_ target: C, _ items: I, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropC: DropC.Type, _ dropI: DropI.Type, _ dropIntoIter3: DropIntoIter3.Type) throws(RydshiftMirror.Panic) -> C where Witness2.Value == C, Witness2.Item == (Swift.Int32, Swift.Unicode.Scalar), Witness3.Value == I, Witness3.Item == (Swift.Int32, Swift.Unicode.Scalar), DropC.Value == C, DropI.Value == I, DropIntoIter3.Value == Witness3.IntoIter {
             var target_1: C = target
             var live_target_1: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {

@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U64, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Io, BufReader, BufWriter, LineWriter, IntoInnerError, WriterPanicked, Vec, ok, err, panicArguments, unwinding, Result, Unit, Range, ref, deref, Never, RangeFull, Discriminant, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
-import type { ErrorKind, IoError, ReadCursor, BufReaderType, BufWriterType, LineWriterType, IntoInnerErrorType, WriterPanickedType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, CursorType, SeekFromType, CowType, LocationType } from "@rydshift/mirror";
+import { U8, U64, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Io, BufReader, BufWriter, LineWriter, IntoInnerError, WriterPanicked, Vec, ok, err, panicArguments, unwinding, Result, Unit, Range, ref, deref, RangeFull, Discriminant, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
+import type { ErrorKind, IoError, ReadCursor, BufReaderType, BufWriterType, LineWriterType, IntoInnerErrorType, WriterPanickedType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, CursorType, SeekFromType, CowType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/buffered_io.rs", 17, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/buffered_io.rs", 18, 45);
 const panicSite2 = Location.at("tooling/fixtures/src/buffered_io.rs", 19, 15);
@@ -39,65 +39,50 @@ function dropGlue0(value: BufWriterType<Recorder>): void {
 function dropGlue1(value: IntoInnerErrorType<BufWriterType<Recorder>>): void {
 	dropGlue0(value.writer);
 }
-function dropGlue2(value: ResultType<Recorder, IntoInnerErrorType<BufWriterType<Recorder>>>): void {
-	if (value.ok) {} else {
-		dropGlue1(value.error);
-	}
-}
-function dropGlue3(value: BufWriterType<CursorType<number[]>>): void {
+function dropGlue2(value: BufWriterType<CursorType<number[]>>): void {
 	BufWriter.flushOnDrop(value);
 }
-function dropGlue4(value: IntoInnerErrorType<BufWriterType<CursorType<number[]>>>): void {
-	dropGlue3(value.writer);
+function dropGlue3(value: IntoInnerErrorType<BufWriterType<CursorType<number[]>>>): void {
+	dropGlue2(value.writer);
 }
-function dropGlue5(value: ResultType<CursorType<number[]>, IntoInnerErrorType<BufWriterType<CursorType<number[]>>>>): void {
-	if (value.ok) {} else {
-		dropGlue4(value.error);
-	}
-}
-function dropGlue6(value: BufWriterType<number[]>): void {
+function dropGlue4(value: BufWriterType<number[]>): void {
 	BufWriter.flushOnDrop(value);
 }
-function dropGlue7(value: LineWriterType<Recorder>): void {
+function dropGlue5(value: LineWriterType<Recorder>): void {
 	LineWriter.flushOnDrop(value);
 }
-function dropGlue8(value: BufWriterType<Failing>): void {
+function dropGlue6(value: BufWriterType<Failing>): void {
 	BufWriter.flushOnDrop(value);
 }
-function dropGlue11(value: Loud): void {
+function dropGlue9(value: Loud): void {
 	drop(value);
 }
-function dropGlue10(value: Noted): void {
-	dropGlue11(value._loud);
+function dropGlue8(value: Noted): void {
+	dropGlue9(value._loud);
 }
-function dropGlue9(value: BufWriterType<Noted>): void {
+function dropGlue7(value: BufWriterType<Noted>): void {
 	BufWriter.flushOnDrop(value);
-	dropGlue10(value.inner);
+	dropGlue8(value.inner);
 }
-function dropGlue12(value: LineWriterType<Noted>): void {
+function dropGlue10(value: LineWriterType<Noted>): void {
 	LineWriter.flushOnDrop(value);
-	dropGlue10(value.inner.inner);
+	dropGlue8(value.inner.inner);
 }
-function dropGlue13(value: ResultType<Failing, IoError>): void {
-	if (value.ok) {} else {
-		Io.dropError(value.error);
-	}
+function dropGlue11(value: IntoInnerErrorType<BufWriterType<number[]>>): void {
+	dropGlue4(value.writer);
 }
-function dropGlue14(value: IntoInnerErrorType<BufWriterType<number[]>>): void {
+function dropGlue12(value: IntoInnerErrorType<BufWriterType<Failing>>): void {
 	dropGlue6(value.writer);
 }
-function dropGlue15(value: IntoInnerErrorType<BufWriterType<Failing>>): void {
-	dropGlue8(value.writer);
-}
-function dropGlue16(value: ResultType<bigint, IoError>): void {
+function dropGlue13(value: ResultType<bigint, IoError>): void {
 	if (value.ok) {} else {
 		Io.dropError(value.error);
 	}
 }
-function dropGlue17(value: BufWriterType<Panicking>): void {
+function dropGlue14(value: BufWriterType<Panicking>): void {
 	BufWriter.flushOnDrop(value);
 }
-type Chunked = {
+export type Chunked = {
 	data: number[];
 	position: number | bigint;
 	reads: number | bigint;
@@ -109,7 +94,7 @@ export function read(self: Chunked, buffer: number[] | SliceMut<number>): Result
 	self.position = Usize.add(self.position, count, panicSite6);
 	return ok(count);
 }
-type Recorder = {
+export type Recorder = {
 	writes: RustStringType[];
 };
 export function write(self: Recorder, buffer: number[] | SliceMut<number>): ResultType<number | bigint, IoError> {
@@ -127,7 +112,7 @@ export function flush(self: Recorder): ResultType<undefined, IoError> {
 	Vec.push(self.writes, RustString.from("<flush>"));
 	return ok(void 0);
 }
-function readers(): ResultType<undefined, IoError> {
+export function readers(): ResultType<undefined, IoError> {
 	let reader: BufReaderType<Chunked> = BufReader.withCapacity(IntegerCrossing.narrowHybrid(4), {
 		data: Vec.made(Vec.toVec([
 			97,
@@ -358,10 +343,7 @@ function readers(): ResultType<undefined, IoError> {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})));
-	const repeat: number = 0;
-	let two: number[] = Array.from({ length: 2 }, () => {
-		return repeat;
-	});
+	let two: number[] = Array<number>(2).fill(0);
 	const s: BufReaderType<CursorType<number[]>> = reader3;
 	const slice: number[] = two;
 	const try_4: ResultType<undefined, IoError> = BufReader.Read(Io.cursorRead({ asRef: (value: number[]) => {
@@ -530,7 +512,7 @@ function readers(): ResultType<undefined, IoError> {
 	print(v9);
 	return ok(void 0);
 }
-function writers(): ResultType<undefined, IoError> {
+export function writers(): ResultType<undefined, IoError> {
 	let writer: BufWriterType<Recorder> = BufWriter.withCapacity(IntegerCrossing.narrowHybrid(5), { writes: Vec.made(Vec.new(), {
 		size: 24,
 		align: 8,
@@ -549,7 +531,7 @@ function writers(): ResultType<undefined, IoError> {
 	}) satisfies RustStringType[] } satisfies Recorder, impl1, Io.heldReach);
 	let live = true;
 	{
-		let unwound9 = false;
+		let unwound7 = false;
 		try {
 			const try_: ResultType<undefined, IoError> = BufWriter.Write.writeAll(writer, [97, 98]);
 			if (!try_.ok) {
@@ -671,56 +653,30 @@ function writers(): ResultType<undefined, IoError> {
 			}
 			try_5.value;
 			live = false;
-			const held: ResultType<Recorder, IntoInnerErrorType<BufWriterType<Recorder>>> = BufWriter.intoInner(writer);
-			let s!: {
-				"call"(arg0: IntoInnerErrorType<BufWriterType<Recorder>>, caller0?: LocationType, traitCaller?: LocationType): IoError;
-			}["call"];
-			let live3 = true;
-			{
-				let unwound2 = false;
-				try {
-					s = (error: IntoInnerErrorType<BufWriterType<Recorder>>): IoError => {
-						let live2 = true;
-						{
-							let unwound = false;
-							try {
-								live2 = false;
-								return IntoInnerError.intoError(error, dropGlue0);
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (live2) {
-										dropGlue1(error);
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (live2) {
-										dropGlue1(error);
-									}
-								}
+			const try_6: ResultType<Recorder, IoError> = Result.mapErr(BufWriter.intoInner(writer), (error: IntoInnerErrorType<BufWriterType<Recorder>>): IoError => {
+				let live2 = true;
+				{
+					let unwound = false;
+					try {
+						live2 = false;
+						return IntoInnerError.intoError(error, dropGlue0);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (live2) {
+								dropGlue1(error);
 							}
-						}
-					};
-					live3 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live3) {
-							dropGlue2(held);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live3) {
-							dropGlue2(held);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (live2) {
+								dropGlue1(error);
+							}
 						}
 					}
 				}
-			}
-			const try_6: ResultType<Recorder, IoError> = Result.mapErr(held, s);
+			});
 			if (!try_6.ok) {
 				return err(try_6.error);
 			}
@@ -757,7 +713,7 @@ function writers(): ResultType<undefined, IoError> {
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}) satisfies RustStringType[] } satisfies Recorder, impl1, Io.heldReach);
 			{
-				let unwound8 = false;
+				let unwound6 = false;
 				try {
 					const try_7: ResultType<undefined, IoError> = LineWriter.Write.writeAll(lines, [
 						112,
@@ -853,9 +809,9 @@ function writers(): ResultType<undefined, IoError> {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}) satisfies number[], Io.VecWrite, Io.heldReach);
-					let live4 = true;
+					let live3 = true;
 					{
-						let unwound7 = false;
+						let unwound5 = false;
 						try {
 							const try_11: ResultType<undefined, IoError> = BufWriter.Write.writeAll(dropped, [
 								104,
@@ -867,7 +823,7 @@ function writers(): ResultType<undefined, IoError> {
 								return err(try_11.error);
 							}
 							try_11.value;
-							live4 = false;
+							live3 = false;
 							let inner!: number[];
 							let buffered!: ResultType<number[], WriterPanickedType>;
 							const patternValue = BufWriter.intoParts(dropped);
@@ -911,9 +867,9 @@ function writers(): ResultType<undefined, IoError> {
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}) satisfies number[]), Io.CursorVecWrite, Io.heldReach);
-							let live5 = true;
+							let live4 = true;
 							{
-								let unwound6 = false;
+								let unwound4 = false;
 								try {
 									const try_12: ResultType<undefined, IoError> = BufWriter.Write.writeAll(buffered2, [
 										104,
@@ -926,14 +882,14 @@ function writers(): ResultType<undefined, IoError> {
 										return err(try_12.error);
 									}
 									try_12.value;
-									const s2: BufWriterType<CursorType<number[]>> = buffered2;
+									const s: BufWriterType<CursorType<number[]>> = buffered2;
 									const variant: SeekFromType<bigint> = {
 										tag: "Start",
 										0: 1n
 									};
 									const try_13: ResultType<bigint, IoError> = BufWriter.Seek(Io.cursorSeek({ asRef: (value: number[]) => {
 										return value;
-									} }), Io.heldReach).seek(s2, variant);
+									} }), Io.heldReach).seek(s, variant);
 									if (!try_13.ok) {
 										return err(try_13.error);
 									}
@@ -944,57 +900,31 @@ function writers(): ResultType<undefined, IoError> {
 									}
 									try_14.value;
 									let v9!: Arguments;
-									live5 = false;
-									const held2: ResultType<CursorType<number[]>, IntoInnerErrorType<BufWriterType<CursorType<number[]>>>> = BufWriter.intoInner(buffered2);
-									let s3!: {
-										"call"(arg0: IntoInnerErrorType<BufWriterType<CursorType<number[]>>>, caller0?: LocationType, traitCaller?: LocationType): IoError;
-									}["call"];
-									let live7 = true;
-									{
-										let unwound4 = false;
-										try {
-											s3 = (error2: IntoInnerErrorType<BufWriterType<CursorType<number[]>>>): IoError => {
-												let live6 = true;
-												{
-													let unwound3 = false;
-													try {
-														live6 = false;
-														return IntoInnerError.intoError(error2, dropGlue3);
-													} catch (thrown3) {
-														unwound3 = true;
-														unwinding(thrown3, () => {
-															if (live6) {
-																dropGlue4(error2);
-															}
-														});
-														throw thrown3;
-													} finally {
-														if (!unwound3) {
-															if (live6) {
-																dropGlue4(error2);
-															}
-														}
+									live4 = false;
+									const try_15: ResultType<CursorType<number[]>, IoError> = Result.mapErr(BufWriter.intoInner(buffered2), (error2: IntoInnerErrorType<BufWriterType<CursorType<number[]>>>): IoError => {
+										let live5 = true;
+										{
+											let unwound2 = false;
+											try {
+												live5 = false;
+												return IntoInnerError.intoError(error2, dropGlue2);
+											} catch (thrown2) {
+												unwound2 = true;
+												unwinding(thrown2, () => {
+													if (live5) {
+														dropGlue3(error2);
 													}
-												}
-											};
-											live7 = false;
-										} catch (thrown4) {
-											unwound4 = true;
-											unwinding(thrown4, () => {
-												if (live7) {
-													dropGlue5(held2);
-												}
-											});
-											throw thrown4;
-										} finally {
-											if (!unwound4) {
-												if (live7) {
-													dropGlue5(held2);
+												});
+												throw thrown2;
+											} finally {
+												if (!unwound2) {
+													if (live5) {
+														dropGlue3(error2);
+													}
 												}
 											}
 										}
-									}
-									const try_15: ResultType<CursorType<number[]>, IoError> = Result.mapErr(held2, s3);
+									});
 									if (!try_15.ok) {
 										return err(try_15.error);
 									}
@@ -1014,7 +944,7 @@ function writers(): ResultType<undefined, IoError> {
 									print(v9);
 									let tmp!: BufWriterType<number[]> | undefined;
 									{
-										let unwound5 = false;
+										let unwound3 = false;
 										try {
 											let v10!: Arguments;
 											const t: BufWriterType<number[]> = BufWriter.new(Vec.made(Vec.new(), {
@@ -1042,77 +972,77 @@ function writers(): ResultType<undefined, IoError> {
 												debugHex: null
 											}]);
 											print(v10);
-										} catch (thrown5) {
-											unwound5 = true;
-											unwinding(thrown5, () => {
+										} catch (thrown3) {
+											unwound3 = true;
+											unwinding(thrown3, () => {
 												if (tmp !== void 0) {
-													dropGlue6(tmp);
+													dropGlue4(tmp);
 												}
 											});
-											throw thrown5;
+											throw thrown3;
 										} finally {
-											if (!unwound5) {
+											if (!unwound3) {
 												if (tmp !== void 0) {
-													dropGlue6(tmp);
+													dropGlue4(tmp);
 												}
 											}
 										}
 									}
 									return ok(void 0);
-								} catch (thrown6) {
-									unwound6 = true;
-									unwinding(thrown6, () => {
-										if (live5) {
-											dropGlue3(buffered2);
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (live4) {
+											dropGlue2(buffered2);
 										}
 									});
-									throw thrown6;
+									throw thrown4;
 								} finally {
-									if (!unwound6) {
-										if (live5) {
-											dropGlue3(buffered2);
+									if (!unwound4) {
+										if (live4) {
+											dropGlue2(buffered2);
 										}
 									}
 								}
 							}
-						} catch (thrown7) {
-							unwound7 = true;
-							unwinding(thrown7, () => {
-								if (live4) {
-									dropGlue6(dropped);
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								if (live3) {
+									dropGlue4(dropped);
 								}
 							});
-							throw thrown7;
+							throw thrown5;
 						} finally {
-							if (!unwound7) {
-								if (live4) {
-									dropGlue6(dropped);
+							if (!unwound5) {
+								if (live3) {
+									dropGlue4(dropped);
 								}
 							}
 						}
 					}
-				} catch (thrown8) {
-					unwound8 = true;
-					unwinding(thrown8, () => {
-						dropGlue7(lines);
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						dropGlue5(lines);
 					});
-					throw thrown8;
+					throw thrown6;
 				} finally {
-					if (!unwound8) {
-						dropGlue7(lines);
+					if (!unwound6) {
+						dropGlue5(lines);
 					}
 				}
 			}
-		} catch (thrown9) {
-			unwound9 = true;
-			unwinding(thrown9, () => {
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
 				if (live) {
 					dropGlue0(writer);
 				}
 			});
-			throw thrown9;
+			throw thrown7;
 		} finally {
-			if (!unwound9) {
+			if (!unwound7) {
 				if (live) {
 					dropGlue0(writer);
 				}
@@ -1120,7 +1050,7 @@ function writers(): ResultType<undefined, IoError> {
 		}
 	}
 }
-type Failing = {
+export type Failing = {
 	accepted: number | bigint;
 };
 export function fmt(self: Failing, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -1154,7 +1084,7 @@ export function write2(self: Failing, buffer: number[] | SliceMut<number>): Resu
 export function flush2(self: Failing): ResultType<undefined, IoError> {
 	return ok(void 0);
 }
-type Loud = {
+export type Loud = {
 	0: string;
 };
 export function fmt2(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -1178,7 +1108,7 @@ export function drop(self: Loud): undefined {
 	print(v);
 	return;
 }
-type Noted = {
+export type Noted = {
 	bytes: number[];
 	_loud: Loud;
 };
@@ -1214,7 +1144,7 @@ export function write3(self: Noted, buffer: number[] | SliceMut<number>): Result
 export function flush3(self: Noted): ResultType<undefined, IoError> {
 	return ok(void 0);
 }
-function converted(writer: BufWriterType<Failing>): ResultType<Failing, IoError> {
+export function converted(writer: BufWriterType<Failing>): ResultType<Failing, IoError> {
 	let live = true;
 	{
 		let unwound = false;
@@ -1223,7 +1153,7 @@ function converted(writer: BufWriterType<Failing>): ResultType<Failing, IoError>
 			const try_: ResultType<Failing, IntoInnerErrorType<BufWriterType<Failing>>> = BufWriter.intoInner(writer);
 			if (!try_.ok) {
 				return err({ from: (value: IntoInnerErrorType<BufWriterType<Failing>>) => {
-					return IntoInnerError.intoError(value, dropGlue8);
+					return IntoInnerError.intoError(value, dropGlue6);
 				} }.from(try_.error));
 			}
 			return ok(try_.value);
@@ -1231,20 +1161,20 @@ function converted(writer: BufWriterType<Failing>): ResultType<Failing, IoError>
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue8(writer);
+					dropGlue6(writer);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue8(writer);
+					dropGlue6(writer);
 				}
 			}
 		}
 	}
 }
-function dropping(): undefined {
+export function dropping(): undefined {
 	let writer: BufWriterType<Noted> = BufWriter.new({
 		bytes: Vec.made(Vec.new(), {
 			size: 1,
@@ -1307,12 +1237,12 @@ function dropping(): undefined {
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
-				dropGlue9(writer);
+				dropGlue7(writer);
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
-				dropGlue9(writer);
+				dropGlue7(writer);
 			}
 		}
 	}
@@ -1379,19 +1309,19 @@ function dropping(): undefined {
 		} catch (thrown4) {
 			unwound4 = true;
 			unwinding(thrown4, () => {
-				dropGlue12(lines);
+				dropGlue10(lines);
 			});
 			throw thrown4;
 		} finally {
 			if (!unwound4) {
-				dropGlue12(lines);
+				dropGlue10(lines);
 			}
 		}
 	}
 	let writer2: BufWriterType<Failing> = BufWriter.withCapacity(IntegerCrossing.narrowHybrid(8), { accepted: 3 } satisfies Failing, impl3, Io.heldReach);
 	let live = true;
 	{
-		let unwound19 = false;
+		let unwound18 = false;
 		try {
 			const operand3: ResultType<undefined, IoError> = BufWriter.Write.writeAll(writer2, [
 				97,
@@ -1426,7 +1356,7 @@ function dropping(): undefined {
 			const error: IntoInnerErrorType<BufWriterType<Failing>> = Result.unwrapErr(BufWriter.intoInner(writer2), impl2, panicSite11);
 			let live2 = true;
 			{
-				let unwound18 = false;
+				let unwound17 = false;
 				try {
 					let v5!: Arguments;
 					const args3: [ErrorKind, IntoInnerErrorType<BufWriterType<Failing>>] = [Io.kind(IntoInnerError.error(error)), error] satisfies [ErrorKind, IntoInnerErrorType<BufWriterType<Failing>>];
@@ -1483,14 +1413,14 @@ function dropping(): undefined {
 							unwound6 = true;
 							unwinding(thrown6, () => {
 								if (tmp !== void 0) {
-									dropGlue8(tmp);
+									dropGlue6(tmp);
 								}
 							});
 							throw thrown6;
 						} finally {
 							if (!unwound6) {
 								if (tmp !== void 0) {
-									dropGlue8(tmp);
+									dropGlue6(tmp);
 								}
 							}
 						}
@@ -1498,7 +1428,7 @@ function dropping(): undefined {
 					let writer3: BufWriterType<Failing> = BufWriter.withCapacity(IntegerCrossing.narrowHybrid(8), { accepted: 0 } satisfies Failing, impl3, Io.heldReach);
 					let live3 = true;
 					{
-						let unwound17 = false;
+						let unwound16 = false;
 						try {
 							const operand4: ResultType<undefined, IoError> = BufWriter.Write.writeAll(writer3, [
 								97,
@@ -1527,37 +1457,11 @@ function dropping(): undefined {
 								}
 							}
 							live3 = false;
-							const held: ResultType<Failing, IoError> = converted(writer3);
-							let s!: {
-								"call"(arg0: Failing, caller0?: LocationType, traitCaller?: LocationType): undefined;
-							}["call"];
-							let live4 = true;
+							const failed: IoError = Result.unwrapErr(Result.map(converted(writer3), (_: Failing): undefined => {
+								return;
+							}), Unit.Debug, panicSite13);
 							{
-								let unwound8 = false;
-								try {
-									s = (_: Failing): undefined => {
-										return;
-									};
-									live4 = false;
-								} catch (thrown8) {
-									unwound8 = true;
-									unwinding(thrown8, () => {
-										if (live4) {
-											dropGlue13(held);
-										}
-									});
-									throw thrown8;
-								} finally {
-									if (!unwound8) {
-										if (live4) {
-											dropGlue13(held);
-										}
-									}
-								}
-							}
-							const failed: IoError = Result.unwrapErr(Result.map(held, s), Unit.Debug, panicSite13);
-							{
-								let unwound16 = false;
+								let unwound15 = false;
 								try {
 									let v8!: Arguments;
 									const args7: [ErrorKind, IoError] = [Io.kind(failed), failed] satisfies [ErrorKind, IoError];
@@ -1598,9 +1502,9 @@ function dropping(): undefined {
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}) satisfies number[], Io.VecWrite, Io.heldReach);
-									let live5 = true;
+									let live4 = true;
 									{
-										let unwound15 = false;
+										let unwound14 = false;
 										try {
 											const operand5: ResultType<undefined, IoError> = BufWriter.Write.writeAll(writer4, [
 												120,
@@ -1609,19 +1513,19 @@ function dropping(): undefined {
 											]);
 											let v9!: undefined;
 											{
-												let unwound9 = false;
+												let unwound8 = false;
 												try {
 													v9 = Result.unwrap(operand5, Io.Debug, panicSite14);
-												} catch (thrown9) {
-													unwound9 = true;
-													unwinding(thrown9, () => {
+												} catch (thrown8) {
+													unwound8 = true;
+													unwinding(thrown8, () => {
 														if (!operand5.ok) {
 															Io.dropError(operand5.error);
 														}
 													});
-													throw thrown9;
+													throw thrown8;
 												} finally {
-													if (!unwound9) {
+													if (!unwound8) {
 														if (!operand5.ok) {
 															Io.dropError(operand5.error);
 														}
@@ -1645,25 +1549,25 @@ function dropping(): undefined {
 											}]);
 											print(v10);
 											let v11!: Arguments;
-											live5 = false;
+											live4 = false;
 											const operand6: ResultType<number[], IntoInnerErrorType<BufWriterType<number[]>>> = BufWriter.intoInner(writer4);
 											let v12!: number[];
 											{
-												let unwound10 = false;
+												let unwound9 = false;
 												try {
 													v12 = Result.unwrap(operand6, IntoInnerError.Debug(BufWriter.Debug(Vec.Debug(U8.Debug))), panicSite15);
-												} catch (thrown10) {
-													unwound10 = true;
-													unwinding(thrown10, () => {
+												} catch (thrown9) {
+													unwound9 = true;
+													unwinding(thrown9, () => {
 														if (!operand6.ok) {
-															dropGlue14(operand6.error);
+															dropGlue11(operand6.error);
 														}
 													});
-													throw thrown10;
+													throw thrown9;
 												} finally {
-													if (!unwound10) {
+													if (!unwound9) {
 														if (!operand6.ok) {
-															dropGlue14(operand6.error);
+															dropGlue11(operand6.error);
 														}
 													}
 												}
@@ -1692,28 +1596,25 @@ function dropping(): undefined {
 												103,
 												104
 											], RangeFull.new(), panicSite16));
-											const repeat: number = 0;
-											let one: number[] = Array.from({ length: 1 }, () => {
-												return repeat;
-											});
-											const s2: BufReaderType<number[] | SliceMut<number>> = reader;
+											let one: number[] = Array<number>(1).fill(0);
+											const s: BufReaderType<number[] | SliceMut<number>> = reader;
 											const slice: number[] = one;
-											const operand7: ResultType<undefined, IoError> = BufReader.Read(Io.SliceRead, Io.placedReach).readExact(s2, Vec.sliceMut(slice, 0, Vec.len(slice)));
+											const operand7: ResultType<undefined, IoError> = BufReader.Read(Io.SliceRead, Io.placedReach).readExact(s, Vec.sliceMut(slice, 0, Vec.len(slice)));
 											let v13!: undefined;
 											{
-												let unwound11 = false;
+												let unwound10 = false;
 												try {
 													v13 = Result.unwrap(operand7, Io.Debug, panicSite17);
-												} catch (thrown11) {
-													unwound11 = true;
-													unwinding(thrown11, () => {
+												} catch (thrown10) {
+													unwound10 = true;
+													unwinding(thrown10, () => {
 														if (!operand7.ok) {
 															Io.dropError(operand7.error);
 														}
 													});
-													throw thrown11;
+													throw thrown10;
 												} finally {
-													if (!unwound11) {
+													if (!unwound10) {
 														if (!operand7.ok) {
 															Io.dropError(operand7.error);
 														}
@@ -1764,19 +1665,19 @@ function dropping(): undefined {
 											});
 											let v15!: number | bigint;
 											{
-												let unwound12 = false;
+												let unwound11 = false;
 												try {
 													v15 = Result.unwrap(operand8, Io.Debug, panicSite18);
-												} catch (thrown12) {
-													unwound12 = true;
-													unwinding(thrown12, () => {
+												} catch (thrown11) {
+													unwound11 = true;
+													unwinding(thrown11, () => {
 														if (!operand8.ok) {
 															Io.dropError(operand8.error);
 														}
 													});
-													throw thrown12;
+													throw thrown11;
 												} finally {
-													if (!unwound12) {
+													if (!unwound11) {
 														if (!operand8.ok) {
 															Io.dropError(operand8.error);
 														}
@@ -1831,24 +1732,24 @@ function dropping(): undefined {
 												56,
 												57
 											], RangeFull.new(), panicSite19));
-											const s3: BufReaderType<number[] | SliceMut<number>> = reader2;
+											const s2: BufReaderType<number[] | SliceMut<number>> = reader2;
 											const slice2: number[] = one;
-											const operand9: ResultType<undefined, IoError> = BufReader.Read(Io.SliceRead, Io.placedReach).readExact(s3, Vec.sliceMut(slice2, 0, Vec.len(slice2)));
+											const operand9: ResultType<undefined, IoError> = BufReader.Read(Io.SliceRead, Io.placedReach).readExact(s2, Vec.sliceMut(slice2, 0, Vec.len(slice2)));
 											let v17!: undefined;
 											{
-												let unwound13 = false;
+												let unwound12 = false;
 												try {
 													v17 = Result.unwrap(operand9, Io.Debug, panicSite20);
-												} catch (thrown13) {
-													unwound13 = true;
-													unwinding(thrown13, () => {
+												} catch (thrown12) {
+													unwound12 = true;
+													unwinding(thrown12, () => {
 														if (!operand9.ok) {
 															Io.dropError(operand9.error);
 														}
 													});
-													throw thrown13;
+													throw thrown12;
 												} finally {
-													if (!unwound13) {
+													if (!unwound12) {
 														if (!operand9.ok) {
 															Io.dropError(operand9.error);
 														}
@@ -1870,19 +1771,19 @@ function dropping(): undefined {
 											});
 											let v18!: number | bigint;
 											{
-												let unwound14 = false;
+												let unwound13 = false;
 												try {
 													v18 = Result.unwrap(operand10, Io.Debug, panicSite21);
-												} catch (thrown14) {
-													unwound14 = true;
-													unwinding(thrown14, () => {
+												} catch (thrown13) {
+													unwound13 = true;
+													unwinding(thrown13, () => {
 														if (!operand10.ok) {
 															Io.dropError(operand10.error);
 														}
 													});
-													throw thrown14;
+													throw thrown13;
 												} finally {
-													if (!unwound14) {
+													if (!unwound13) {
 														if (!operand10.ok) {
 															Io.dropError(operand10.error);
 														}
@@ -1919,78 +1820,78 @@ function dropping(): undefined {
 											}]);
 											print(v19);
 											return;
-										} catch (thrown15) {
-											unwound15 = true;
-											unwinding(thrown15, () => {
-												if (live5) {
-													dropGlue6(writer4);
+										} catch (thrown14) {
+											unwound14 = true;
+											unwinding(thrown14, () => {
+												if (live4) {
+													dropGlue4(writer4);
 												}
 											});
-											throw thrown15;
+											throw thrown14;
 										} finally {
-											if (!unwound15) {
-												if (live5) {
-													dropGlue6(writer4);
+											if (!unwound14) {
+												if (live4) {
+													dropGlue4(writer4);
 												}
 											}
 										}
 									}
-								} catch (thrown16) {
-									unwound16 = true;
-									unwinding(thrown16, () => {
+								} catch (thrown15) {
+									unwound15 = true;
+									unwinding(thrown15, () => {
 										Io.dropError(failed);
 									});
-									throw thrown16;
+									throw thrown15;
 								} finally {
-									if (!unwound16) {
+									if (!unwound15) {
 										Io.dropError(failed);
 									}
 								}
 							}
-						} catch (thrown17) {
-							unwound17 = true;
-							unwinding(thrown17, () => {
+						} catch (thrown16) {
+							unwound16 = true;
+							unwinding(thrown16, () => {
 								if (live3) {
-									dropGlue8(writer3);
+									dropGlue6(writer3);
 								}
 							});
-							throw thrown17;
+							throw thrown16;
 						} finally {
-							if (!unwound17) {
+							if (!unwound16) {
 								if (live3) {
-									dropGlue8(writer3);
+									dropGlue6(writer3);
 								}
 							}
 						}
 					}
-				} catch (thrown18) {
-					unwound18 = true;
-					unwinding(thrown18, () => {
+				} catch (thrown17) {
+					unwound17 = true;
+					unwinding(thrown17, () => {
 						if (live2) {
-							dropGlue15(error);
+							dropGlue12(error);
 						}
 					});
-					throw thrown18;
+					throw thrown17;
 				} finally {
-					if (!unwound18) {
+					if (!unwound17) {
 						if (live2) {
-							dropGlue15(error);
+							dropGlue12(error);
 						}
 					}
 				}
 			}
-		} catch (thrown19) {
-			unwound19 = true;
-			unwinding(thrown19, () => {
+		} catch (thrown18) {
+			unwound18 = true;
+			unwinding(thrown18, () => {
 				if (live) {
-					dropGlue8(writer2);
+					dropGlue6(writer2);
 				}
 			});
-			throw thrown19;
+			throw thrown18;
 		} finally {
-			if (!unwound19) {
+			if (!unwound18) {
 				if (live) {
-					dropGlue8(writer2);
+					dropGlue6(writer2);
 				}
 			}
 		}
@@ -2044,7 +1945,7 @@ export function main(): undefined {
 	dropping();
 	return;
 }
-type Lying = {
+export type Lying = {
 	reads: number | bigint;
 };
 export function read2(self: Lying, buffer: number[] | SliceMut<number>): ResultType<number | bigint, IoError> {
@@ -2057,10 +1958,7 @@ export function seek(self: Lying, _: SeekFromType<bigint>): ResultType<bigint, I
 }
 export function panicCaseStreamPositionBeforeBuffer(): undefined {
 	let reader: BufReaderType<Lying> = BufReader.withCapacity(IntegerCrossing.narrowHybrid(4), { reads: 0 } satisfies Lying);
-	const repeat: number = 0;
-	let one: number[] = Array.from({ length: 1 }, () => {
-		return repeat;
-	});
+	let one: number[] = Array<number>(1).fill(0);
 	const s: BufReaderType<Lying> = reader;
 	const slice: number[] = one;
 	const operand: ResultType<undefined, IoError> = BufReader.Read(impl8, Io.heldReach).readExact(s, Vec.sliceMut(slice, 0, Vec.len(slice)));
@@ -2123,20 +2021,19 @@ export function panicCaseStreamPositionBeforeBuffer(): undefined {
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
-				dropGlue16(position);
+				dropGlue13(position);
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
-				dropGlue16(position);
+				dropGlue13(position);
 			}
 		}
 	}
 }
-type Panicking = {};
+export type Panicking = {};
 export function write4(self: Panicking, _: number[] | SliceMut<number>): ResultType<number | bigint, IoError> {
-	panicArguments(Fmt.compose(["the writer panicked"], [], []), panicSite26);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["the writer panicked"], [], []), panicSite26);
 }
 export function flush4(self: Panicking): ResultType<undefined, IoError> {
 	return ok(void 0);
@@ -2214,12 +2111,12 @@ export function panicCaseWriterPanicsInFlush(): undefined {
 		} catch (thrown3) {
 			unwound3 = true;
 			unwinding(thrown3, () => {
-				dropGlue17(writer);
+				dropGlue14(writer);
 			});
 			throw thrown3;
 		} finally {
 			if (!unwound3) {
-				dropGlue17(writer);
+				dropGlue14(writer);
 			}
 		}
 	}

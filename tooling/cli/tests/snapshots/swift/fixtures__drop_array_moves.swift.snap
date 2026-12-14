@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -38,8 +38,8 @@ extension crate {
         }
 
         public static func whole() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.drop_array_moves.Noisy> = .`some`(crate.drop_array_moves.Noisy((1 as Swift.UInt8)))
-            let array: Swift.Array<crate.drop_array_moves.Noisy> = [operand!, crate.drop_array_moves.Noisy((2 as Swift.UInt8))]
+            let operand: crate.drop_array_moves.Noisy = crate.drop_array_moves.Noisy((1 as Swift.UInt8))
+            let array: Swift.Array<crate.drop_array_moves.Noisy> = [operand, crate.drop_array_moves.Noisy((2 as Swift.UInt8))]
             var holds_part: Swift.Bool = true
             var holds_part_1: Swift.Bool = true
             var live_array: Swift.Bool = true
@@ -135,9 +135,9 @@ extension crate {
         }
 
         public static func front() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.drop_array_moves.Noisy> = .`some`(crate.drop_array_moves.Noisy((3 as Swift.UInt8)))
-            let operand_1: Swift.Optional<crate.drop_array_moves.Noisy> = .`some`(crate.drop_array_moves.Noisy((4 as Swift.UInt8)))
-            let array: Swift.Array<crate.drop_array_moves.Noisy> = [operand!, operand_1!, crate.drop_array_moves.Noisy((5 as Swift.UInt8))]
+            let operand: crate.drop_array_moves.Noisy = crate.drop_array_moves.Noisy((3 as Swift.UInt8))
+            let operand_1: crate.drop_array_moves.Noisy = crate.drop_array_moves.Noisy((4 as Swift.UInt8))
+            let array: Swift.Array<crate.drop_array_moves.Noisy> = [operand, operand_1, crate.drop_array_moves.Noisy((5 as Swift.UInt8))]
             var holds_part: Swift.Bool = true
             var live_array: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -237,9 +237,9 @@ extension crate {
         }
 
         public static func back() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.drop_array_moves.Noisy> = .`some`(crate.drop_array_moves.Noisy((6 as Swift.UInt8)))
-            let operand_1: Swift.Optional<crate.drop_array_moves.Noisy> = .`some`(crate.drop_array_moves.Noisy((7 as Swift.UInt8)))
-            let array: Swift.Array<crate.drop_array_moves.Noisy> = [operand!, operand_1!, crate.drop_array_moves.Noisy((8 as Swift.UInt8))]
+            let operand: crate.drop_array_moves.Noisy = crate.drop_array_moves.Noisy((6 as Swift.UInt8))
+            let operand_1: crate.drop_array_moves.Noisy = crate.drop_array_moves.Noisy((7 as Swift.UInt8))
+            let array: Swift.Array<crate.drop_array_moves.Noisy> = [operand, operand_1, crate.drop_array_moves.Noisy((8 as Swift.UInt8))]
             var holds_part: Swift.Bool = true
             var live_array: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -331,10 +331,10 @@ extension crate {
         }
 
         public static func rest() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.drop_array_moves.Noisy> = .`some`(crate.drop_array_moves.Noisy((9 as Swift.UInt8)))
-            let operand_1: Swift.Optional<crate.drop_array_moves.Noisy> = .`some`(crate.drop_array_moves.Noisy((10 as Swift.UInt8)))
-            let operand_2: Swift.Optional<crate.drop_array_moves.Noisy> = .`some`(crate.drop_array_moves.Noisy((11 as Swift.UInt8)))
-            let array: Swift.Array<crate.drop_array_moves.Noisy> = [operand!, operand_1!, operand_2!, crate.drop_array_moves.Noisy((12 as Swift.UInt8))]
+            let operand: crate.drop_array_moves.Noisy = crate.drop_array_moves.Noisy((9 as Swift.UInt8))
+            let operand_1: crate.drop_array_moves.Noisy = crate.drop_array_moves.Noisy((10 as Swift.UInt8))
+            let operand_2: crate.drop_array_moves.Noisy = crate.drop_array_moves.Noisy((11 as Swift.UInt8))
+            let array: Swift.Array<crate.drop_array_moves.Noisy> = [operand, operand_1, operand_2, crate.drop_array_moves.Noisy((12 as Swift.UInt8))]
             var holds_part: Swift.Bool = true
             var holds_part_1: Swift.Bool = true
             var holds_part_2: Swift.Bool = true
@@ -524,10 +524,10 @@ extension crate {
         }
 
         public static func nested() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.drop_array_moves.Noisy> = .`some`(crate.drop_array_moves.Noisy((13 as Swift.UInt8)))
-            let operand_2: Swift.Optional<(crate.drop_array_moves.Noisy, crate.drop_array_moves.Noisy)> = .`some`((operand!, crate.drop_array_moves.Noisy((14 as Swift.UInt8))))
-            let operand_3: Swift.Optional<crate.drop_array_moves.Noisy> = .`some`(crate.drop_array_moves.Noisy((15 as Swift.UInt8)))
-            let array: Swift.Array<(crate.drop_array_moves.Noisy, crate.drop_array_moves.Noisy)> = [operand_2!, (operand_3!, crate.drop_array_moves.Noisy((16 as Swift.UInt8)))]
+            let operand: crate.drop_array_moves.Noisy = crate.drop_array_moves.Noisy((13 as Swift.UInt8))
+            let operand_2: (crate.drop_array_moves.Noisy, crate.drop_array_moves.Noisy) = (operand, crate.drop_array_moves.Noisy((14 as Swift.UInt8)))
+            let operand_3: crate.drop_array_moves.Noisy = crate.drop_array_moves.Noisy((15 as Swift.UInt8))
+            let array: Swift.Array<(crate.drop_array_moves.Noisy, crate.drop_array_moves.Noisy)> = [operand_2, (operand_3, crate.drop_array_moves.Noisy((16 as Swift.UInt8)))]
             var holds_part: Swift.Bool = true
             var live_array: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -796,9 +796,9 @@ extension crate {
             try crate.drop_array_moves.rest()
             try crate.drop_array_moves.nested()
             do {
-                let operand: Swift.Optional<crate.drop_array_moves.Noisy> = .`some`(crate.drop_array_moves.Noisy((17 as Swift.UInt8)))
-                let operand_1: Swift.Optional<crate.drop_array_moves.Noisy> = .`some`(crate.drop_array_moves.Noisy((18 as Swift.UInt8)))
-                try crate.drop_array_moves.matched([operand!, operand_1!, crate.drop_array_moves.Noisy((19 as Swift.UInt8))])
+                let operand: crate.drop_array_moves.Noisy = crate.drop_array_moves.Noisy((17 as Swift.UInt8))
+                let operand_1: crate.drop_array_moves.Noisy = crate.drop_array_moves.Noisy((18 as Swift.UInt8))
+                try crate.drop_array_moves.matched([operand, operand_1, crate.drop_array_moves.Noisy((19 as Swift.UInt8))])
             }
             try crate.drop_array_moves.alternatives()
             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("end of main\n")))
@@ -806,9 +806,9 @@ extension crate {
         }
 
         public static func panic_case_array_partial_move() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.drop_array_moves.Noisy> = .`some`(crate.drop_array_moves.Noisy((26 as Swift.UInt8)))
-            let operand_1: Swift.Optional<crate.drop_array_moves.Noisy> = .`some`(crate.drop_array_moves.Noisy((27 as Swift.UInt8)))
-            let array: Swift.Array<crate.drop_array_moves.Noisy> = [operand!, operand_1!, crate.drop_array_moves.Noisy((28 as Swift.UInt8))]
+            let operand: crate.drop_array_moves.Noisy = crate.drop_array_moves.Noisy((26 as Swift.UInt8))
+            let operand_1: crate.drop_array_moves.Noisy = crate.drop_array_moves.Noisy((27 as Swift.UInt8))
+            let array: Swift.Array<crate.drop_array_moves.Noisy> = [operand, operand_1, crate.drop_array_moves.Noisy((28 as Swift.UInt8))]
             var holds_part: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let value: Swift.Array<crate.drop_array_moves.Noisy> = array
@@ -985,20 +985,20 @@ extension crate {
 
         public static func alternatives() throws(RydshiftMirror.Panic) -> () {
             do {
-                let operand_1: Swift.Optional<Swift.Optional<crate.drop_array_moves.Noisy>> = .`some`(Swift.Optional<crate.drop_array_moves.Noisy>.`some`(crate.drop_array_moves.Noisy((20 as Swift.UInt8))))
-                try crate.drop_array_moves.either((operand_1!, Swift.Optional<crate.drop_array_moves.Noisy>.`some`(crate.drop_array_moves.Noisy((21 as Swift.UInt8)))))
+                let operand_1: Swift.Optional<crate.drop_array_moves.Noisy> = Swift.Optional<crate.drop_array_moves.Noisy>.`some`(crate.drop_array_moves.Noisy((20 as Swift.UInt8)))
+                try crate.drop_array_moves.either((operand_1, Swift.Optional<crate.drop_array_moves.Noisy>.`some`(crate.drop_array_moves.Noisy((21 as Swift.UInt8)))))
             }
             do {
-                let operand_5: Swift.Optional<Swift.Optional<crate.drop_array_moves.Noisy>> = .`some`(Swift.Optional<crate.drop_array_moves.Noisy>.none)
-                try crate.drop_array_moves.either((operand_5!, Swift.Optional<crate.drop_array_moves.Noisy>.`some`(crate.drop_array_moves.Noisy((22 as Swift.UInt8)))))
+                let operand_5: Swift.Optional<crate.drop_array_moves.Noisy> = Swift.Optional<crate.drop_array_moves.Noisy>.none
+                try crate.drop_array_moves.either((operand_5, Swift.Optional<crate.drop_array_moves.Noisy>.`some`(crate.drop_array_moves.Noisy((22 as Swift.UInt8)))))
             }
             do {
-                let operand_9: Swift.Optional<Swift.Optional<crate.drop_array_moves.Noisy>> = .`some`(Swift.Optional<crate.drop_array_moves.Noisy>.none)
-                try crate.drop_array_moves.either((operand_9!, Swift.Optional<crate.drop_array_moves.Noisy>.none))
+                let operand_9: Swift.Optional<crate.drop_array_moves.Noisy> = Swift.Optional<crate.drop_array_moves.Noisy>.none
+                try crate.drop_array_moves.either((operand_9, Swift.Optional<crate.drop_array_moves.Noisy>.none))
             }
-            let operand_13: Swift.Optional<Swift.Optional<crate.drop_array_moves.Noisy>> = .`some`(Swift.Optional<crate.drop_array_moves.Noisy>.`some`(crate.drop_array_moves.Noisy((23 as Swift.UInt8))))
-            let operand_15: Swift.Optional<Swift.Optional<crate.drop_array_moves.Noisy>> = .`some`(Swift.Optional<crate.drop_array_moves.Noisy>.`some`(crate.drop_array_moves.Noisy((24 as Swift.UInt8))))
-            let nested: (Swift.Optional<crate.drop_array_moves.Noisy>, (Swift.Optional<crate.drop_array_moves.Noisy>, crate.drop_array_moves.Noisy)) = (operand_13!, (operand_15!, crate.drop_array_moves.Noisy((25 as Swift.UInt8))))
+            let operand_13: Swift.Optional<crate.drop_array_moves.Noisy> = Swift.Optional<crate.drop_array_moves.Noisy>.`some`(crate.drop_array_moves.Noisy((23 as Swift.UInt8)))
+            let operand_15: Swift.Optional<crate.drop_array_moves.Noisy> = Swift.Optional<crate.drop_array_moves.Noisy>.`some`(crate.drop_array_moves.Noisy((24 as Swift.UInt8)))
+            let nested: (Swift.Optional<crate.drop_array_moves.Noisy>, (Swift.Optional<crate.drop_array_moves.Noisy>, crate.drop_array_moves.Noisy)) = (operand_13, (operand_15, crate.drop_array_moves.Noisy((25 as Swift.UInt8))))
             var holds_part: Swift.Bool = true
             var holds_part_1: Swift.Bool = true
             var live_nested: Swift.Bool = true

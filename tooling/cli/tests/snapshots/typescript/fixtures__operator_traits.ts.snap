@@ -34,7 +34,7 @@ const panicSite26 = Location.at("tooling/fixtures/src/operator_traits.rs", 160, 
 const panicSite27 = Location.at("tooling/fixtures/src/operator_traits.rs", 160, 18);
 const panicSite28 = Location.at("tooling/fixtures/src/operator_traits.rs", 164, 5);
 const panicSite29 = Location.at("tooling/fixtures/src/operator_traits.rs", 168, 5);
-type Vector = {
+export type Vector = {
 	x: number;
 	y: number;
 };
@@ -102,7 +102,7 @@ export function divAssign(self: Vector, scale: number): undefined {
 	self.y = I32.div(self.y, scale, panicSite17);
 	return;
 }
-type Flags = {
+export type Flags = {
 	0: number;
 };
 export function clone2(self: Flags): Flags {
@@ -116,16 +116,16 @@ export function eq2(self: Flags, other: Flags): boolean {
 	return self[0] === other[0];
 }
 export function bitand(self: Flags, other: Flags): Flags {
-	return { 0: U8.bitAnd(self[0], other[0]) } satisfies Flags;
+	return { 0: self[0] & other[0] } satisfies Flags;
 }
 export function bitor(self: Flags, other: Flags): Flags {
-	return { 0: U8.bitOr(self[0], other[0]) } satisfies Flags;
+	return { 0: self[0] | other[0] } satisfies Flags;
 }
 export function bitxor(self: Flags, other: Flags): Flags {
-	return { 0: U8.bitXor(self[0], other[0]) } satisfies Flags;
+	return { 0: self[0] ^ other[0] } satisfies Flags;
 }
 export function not(self: Flags): Flags {
-	return { 0: U8.not(self[0]) } satisfies Flags;
+	return { 0: ~self[0] & 255 } satisfies Flags;
 }
 export function shl(self: Flags, amount: number): Flags {
 	return { 0: U8.shl(self[0], amount, panicSite18) } satisfies Flags;
@@ -135,10 +135,10 @@ export function shr(self: Flags, amount: number): Flags {
 }
 export function bitxorAssign(self: Flags, other: Flags): undefined {
 	const value: number = other[0];
-	self[0] = U8.bitXor(self[0], value);
+	self[0] = self[0] ^ value;
 	return;
 }
-function difference<T>(left: T, right: T, dictionary1: {
+export function difference<T>(left: T, right: T, dictionary1: {
 	readonly sub: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -196,7 +196,7 @@ function difference<T>(left: T, right: T, dictionary1: {
 		}
 	}
 }
-function quotient<T>(left: T, right: T, dictionary1: {
+export function quotient<T>(left: T, right: T, dictionary1: {
 	readonly div: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -213,7 +213,7 @@ function quotient<T>(left: T, right: T, dictionary1: {
 }): [T, T] {
 	return [dictionary1.div(dictionary3.clone(left), dictionary3.clone(right), panicSite21), dictionary2.rem(dictionary3.clone(left), dictionary3.clone(right), panicSite22)] satisfies [T, T];
 }
-function masked<T>(left: T, right: T, dictionary1: {
+export function masked<T>(left: T, right: T, dictionary1: {
 	readonly bitand: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -238,7 +238,7 @@ function masked<T>(left: T, right: T, dictionary1: {
 		dictionary3.bitxor(dictionary4.clone(left), dictionary4.clone(right), panicSite25)
 	] satisfies [T, T, T];
 }
-function shifted<T>(value: T, dictionary1: {
+export function shifted<T>(value: T, dictionary1: {
 	readonly shl: (left: T, right: number, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -255,7 +255,7 @@ function shifted<T>(value: T, dictionary1: {
 }): [T, T] {
 	return [dictionary1.shl(dictionary3.clone(value), 2, panicSite26), dictionary2.shr(dictionary3.clone(value), 1, panicSite27)] satisfies [T, T];
 }
-function inverted<T>(value: T, dictionary1: {
+export function inverted<T>(value: T, dictionary1: {
 	readonly not: (value: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -287,7 +287,7 @@ function inverted<T>(value: T, dictionary1: {
 		}
 	}
 }
-function negated<T>(value: T, dictionary1: {
+export function negated<T>(value: T, dictionary1: {
 	readonly neg: (value: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -319,7 +319,7 @@ function negated<T>(value: T, dictionary1: {
 		}
 	}
 }
-function accumulate<T>(start: T, step: T, dictionary1: {
+export function accumulate<T>(start: T, step: T, dictionary1: {
 	"addAssign"(left: T | Ref<T>, right: T, at?: LocationType): undefined;
 }, dictionary2: {
 	"subAssign"(left: T | Ref<T>, right: T, at?: LocationType): undefined;

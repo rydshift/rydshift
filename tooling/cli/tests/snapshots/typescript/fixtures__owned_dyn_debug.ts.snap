@@ -35,7 +35,7 @@ function dropGlue2(value: DynType<unknown, RcType<Wrapped<unknown>>>): void {
 function dropGlue4(value: RcType<Wrapped<number>>): void {
 	Rc.drop(value);
 }
-type Wrapped<Value> = {
+export type Wrapped<Value> = {
 	0: Value;
 };
 export function main(): undefined {

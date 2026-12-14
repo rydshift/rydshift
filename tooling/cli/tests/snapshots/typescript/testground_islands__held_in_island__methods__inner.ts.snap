@@ -23,7 +23,7 @@ export const Meter = {
 	doubled: function(self: Meter): bigint {
 		const call = Island.begin();
 		islandCodec0.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2658", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2878", call);
 		const value2 = Island.i64.decode(answer);
 		Island.finish(answer);
 		return value2;
@@ -31,7 +31,7 @@ export const Meter = {
 	halved: function(self: Meter): bigint {
 		const call = Island.begin();
 		islandCodec0.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2660", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2880", call);
 		const value = Island.i64.decode(answer);
 		Island.finish(answer);
 		return value;

@@ -7,24 +7,21 @@ import RydshiftIsland_fixtures_islands
 extension crate {
     public enum island_scalars {
         public static func flip(_ flag: Swift.Bool) throws(RydshiftMirror.Panic) -> Swift.Bool {
-            let called_closure_0: () -> Swift.Bool = { () -> Swift.Bool in
-                return rydshift_lib_fixtures_islands_island_1787(flag)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.Bool in
+                return rydshift_lib_fixtures_islands_island_2651(flag)
+            })
         }
 
         public static func scalar_of(_ letter: Swift.Unicode.Scalar) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
-                return rydshift_lib_fixtures_islands_island_1788(letter.value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt32 in
+                return rydshift_lib_fixtures_islands_island_2652(letter.value)
+            })
         }
 
         public static func letter_of(_ scalar: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar {
-            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
-                return rydshift_lib_fixtures_islands_island_1789(scalar)
-            }
-            let given = try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            let given = try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt32 in
+                return rydshift_lib_fixtures_islands_island_2653(scalar)
+            })
             if case .`some`(let scalar_1) = Swift.Unicode.Scalar(given) {
                 return scalar_1
             }
@@ -32,10 +29,9 @@ extension crate {
         }
 
         public static func next_letter(_ letter: Swift.Unicode.Scalar) throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar {
-            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
-                return rydshift_lib_fixtures_islands_island_1790(letter.value)
-            }
-            let given = try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            let given = try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt32 in
+                return rydshift_lib_fixtures_islands_island_2654(letter.value)
+            })
             if case .`some`(let scalar) = Swift.Unicode.Scalar(given) {
                 return scalar
             }
@@ -43,173 +39,171 @@ extension crate {
         }
 
         public static func bump_i8(_ value: Swift.Int8) throws(RydshiftMirror.Panic) -> Swift.Int8 {
-            let called_closure_0: () -> Swift.Int8 = { () -> Swift.Int8 in
-                return rydshift_lib_fixtures_islands_island_1791(value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.Int8 in
+                return rydshift_lib_fixtures_islands_island_2655(value)
+            })
         }
 
         public static func bump_u8(_ value: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
-            let called_closure_0: () -> Swift.UInt8 = { () -> Swift.UInt8 in
-                return rydshift_lib_fixtures_islands_island_1792(value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt8 in
+                return rydshift_lib_fixtures_islands_island_2656(value)
+            })
         }
 
         public static func bump_i16(_ value: Swift.Int16) throws(RydshiftMirror.Panic) -> Swift.Int16 {
-            let called_closure_0: () -> Swift.Int16 = { () -> Swift.Int16 in
-                return rydshift_lib_fixtures_islands_island_1793(value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.Int16 in
+                return rydshift_lib_fixtures_islands_island_2657(value)
+            })
         }
 
         public static func bump_u16(_ value: Swift.UInt16) throws(RydshiftMirror.Panic) -> Swift.UInt16 {
-            let called_closure_0: () -> Swift.UInt16 = { () -> Swift.UInt16 in
-                return rydshift_lib_fixtures_islands_island_1794(value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt16 in
+                return rydshift_lib_fixtures_islands_island_2658(value)
+            })
         }
 
         public static func bump_i32(_ value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            let called_closure_0: () -> Swift.Int32 = { () -> Swift.Int32 in
-                return rydshift_lib_fixtures_islands_island_1795(value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.Int32 in
+                return rydshift_lib_fixtures_islands_island_2659(value)
+            })
         }
 
         public static func bump_u32(_ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
-                return rydshift_lib_fixtures_islands_island_1796(value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt32 in
+                return rydshift_lib_fixtures_islands_island_2660(value)
+            })
         }
 
         public static func is_large(_ value: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.Bool {
-            let called_closure_0: () -> Swift.Bool = { () -> Swift.Bool in
-                return rydshift_lib_fixtures_islands_island_1797(value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.Bool in
+                return rydshift_lib_fixtures_islands_island_2661(value)
+            })
         }
 
         public static func is_negative(_ value: Swift.Int8) throws(RydshiftMirror.Panic) -> Swift.Bool {
-            let called_closure_0: () -> Swift.Bool = { () -> Swift.Bool in
-                return rydshift_lib_fixtures_islands_island_1798(value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.Bool in
+                return rydshift_lib_fixtures_islands_island_2662(value)
+            })
         }
 
         public static func is_far(_ value: Swift.UInt16) throws(RydshiftMirror.Panic) -> Swift.Bool {
-            let called_closure_0: () -> Swift.Bool = { () -> Swift.Bool in
-                return rydshift_lib_fixtures_islands_island_1799(value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.Bool in
+                return rydshift_lib_fixtures_islands_island_2663(value)
+            })
         }
 
         public static func widen(_ value: Swift.Int8) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            let called_closure_0: () -> Swift.Int32 = { () -> Swift.Int32 in
-                return rydshift_lib_fixtures_islands_island_1800(value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.Int32 in
+                return rydshift_lib_fixtures_islands_island_2664(value)
+            })
         }
 
         public static func widen_unsigned(_ value: Swift.UInt16) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
-                return rydshift_lib_fixtures_islands_island_1801(value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt32 in
+                return rydshift_lib_fixtures_islands_island_2665(value)
+            })
         }
 
         public static func low_byte(_ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
-            let called_closure_0: () -> Swift.UInt8 = { () -> Swift.UInt8 in
-                return rydshift_lib_fixtures_islands_island_1802(value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt8 in
+                return rydshift_lib_fixtures_islands_island_2666(value)
+            })
         }
 
         public static func low_signed_byte(_ value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int8 {
-            let called_closure_0: () -> Swift.Int8 = { () -> Swift.Int8 in
-                return rydshift_lib_fixtures_islands_island_1803(value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.Int8 in
+                return rydshift_lib_fixtures_islands_island_2667(value)
+            })
         }
 
         public static func low_half(_ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt16 {
-            let called_closure_0: () -> Swift.UInt16 = { () -> Swift.UInt16 in
-                return rydshift_lib_fixtures_islands_island_1804(value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt16 in
+                return rydshift_lib_fixtures_islands_island_2668(value)
+            })
         }
 
         public static func low_signed_half(_ value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int16 {
-            let called_closure_0: () -> Swift.Int16 = { () -> Swift.Int16 in
-                return rydshift_lib_fixtures_islands_island_1805(value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.Int16 in
+                return rydshift_lib_fixtures_islands_island_2669(value)
+            })
         }
 
         public static func high_bit() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
-                return rydshift_lib_fixtures_islands_island_1806()
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt32 in
+                return rydshift_lib_fixtures_islands_island_2670()
+            })
         }
 
         public static func all_bits() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
-                return rydshift_lib_fixtures_islands_island_1807()
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt32 in
+                return rydshift_lib_fixtures_islands_island_2671()
+            })
         }
 
         public static func lowest() throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            let called_closure_0: () -> Swift.Int32 = { () -> Swift.Int32 in
-                return rydshift_lib_fixtures_islands_island_1808()
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.Int32 in
+                return rydshift_lib_fixtures_islands_island_2672()
+            })
         }
 
         public static func nothing() throws(RydshiftMirror.Panic) -> () {
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1809()
-            }
-            try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            try RydshiftMirror.Island.call(crate._islandEntries, { () -> () in
+                rydshift_lib_fixtures_islands_island_2673()
+            })
         }
 
         public static func blend_narrow(_ flag: Swift.Bool, _ letter: Swift.Unicode.Scalar, _ small: Swift.Int8, _ byte: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
-                return rydshift_lib_fixtures_islands_island_1810(flag, letter.value, small, byte)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt32 in
+                return rydshift_lib_fixtures_islands_island_2674(flag, letter.value, small, byte)
+            })
         }
 
         public static func blend_wide(_ short: Swift.Int16, _ half: Swift.UInt16, _ whole: Swift.Int32, _ word: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
-                return rydshift_lib_fixtures_islands_island_1811(short, half, whole, word)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt32 in
+                return rydshift_lib_fixtures_islands_island_2675(short, half, whole, word)
+            })
         }
 
         public static func second_of_two(_ argument0: Swift.UInt32, _ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
-                return rydshift_lib_fixtures_islands_island_1812(argument0, value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt32 in
+                return rydshift_lib_fixtures_islands_island_2676(argument0, value)
+            })
         }
 
         public static func rebound(_ value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
-                return rydshift_lib_fixtures_islands_island_1813(value)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt32 in
+                return rydshift_lib_fixtures_islands_island_2677(value)
+            })
+        }
+
+        public static func exit_of(_ status: Swift.UInt8) throws(RydshiftMirror.Panic) -> RydshiftMirror.ExitCode {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.u8.encode(status, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_2678()
+            })
+            let value: RydshiftMirror.ExitCode = try RydshiftMirror.IslandCodecs.exitCode.decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func same_exit(_ code: RydshiftMirror.ExitCode) throws(RydshiftMirror.Panic) -> RydshiftMirror.ExitCode {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.exitCode.encode(code, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_2679()
+            })
+            let value: RydshiftMirror.ExitCode = try RydshiftMirror.IslandCodecs.exitCode.decode(&reader)
+            try reader.finish()
+            return value
         }
 
         public static func halved(_ value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Int32> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.i32.encode(value, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1814()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_2680()
+            })
             let value_1: Swift.Optional<Swift.Int32> = try RydshiftMirror.IslandCodecs.option(RydshiftMirror.IslandCodecs.i32).decode(&reader)
             try reader.finish()
             return value_1
@@ -527,6 +521,32 @@ extension crate {
                     value_81 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("halved "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(": "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_29)
                     try RydshiftMirror.Io.print(value_81)
                 }
+            }
+            do {
+                var value_86: RydshiftMirror.Arguments
+                let args_30: (RydshiftMirror.ExitCode, RydshiftMirror.ExitCode, Swift.Bool, Swift.Bool) = (try crate.island_scalars.exit_of((3 as Swift.UInt8)), try crate.island_scalars.same_exit(RydshiftMirror.ExitCode.FAILURE), try RydshiftMirror.ExitCode.PartialEq.eq(try crate.island_scalars.same_exit(try crate.island_scalars.exit_of((255 as Swift.UInt8))), RydshiftMirror.ExitCode.from((255 as Swift.UInt8)), at: RydshiftMirror.Location(file: "tooling/fixtures/islands/src/island_scalars.rs", line: (254 as Swift.UInt32), column: (9 as Swift.UInt32))), try RydshiftMirror.ExitCode.PartialEq.eq(try crate.island_scalars.same_exit(RydshiftMirror.ExitCode.SUCCESS), try crate.island_scalars.exit_of((1 as Swift.UInt8)), at: RydshiftMirror.Location(file: "tooling/fixtures/islands/src/island_scalars.rs", line: (255 as Swift.UInt32), column: (9 as Swift.UInt32))))
+                let value_87: RydshiftMirror.ExitCode = args_30.0
+                let called_closure_40: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_39: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.ExitCode.Debug.fmt(value_87, formatter_39)
+                }
+                let value_89: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_40)
+                let value_88: RydshiftMirror.ExitCode = args_30.1
+                let called_closure_41: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_40: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.ExitCode.Debug.fmt(value_88, formatter_40)
+                }
+                let value_91: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_41)
+                let value_90: Swift.Bool = args_30.2
+                let called_closure_42: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_41: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_90, formatter_41)
+                }
+                let value_93: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_42)
+                let value_92: Swift.Bool = args_30.3
+                let called_closure_43: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_42: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Boolean.Display.fmt(value_92, formatter_42)
+                }
+                let args_31: Swift.Array<RydshiftMirror.Argument> = [value_89, value_91, value_93, RydshiftMirror.Argument(called_closure_43)]
+                value_86 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("exit codes: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_31)
+                try RydshiftMirror.Io.print(value_86)
             }
             return
         }

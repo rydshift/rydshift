@@ -18,10 +18,10 @@ const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 function dropGlue0(value: RcType<Greeter>): void {
 	Rc.drop(value);
 }
-type Greeter = {
+export type Greeter = {
 	prefix: RustStringType;
 };
-const Greeter = { greetPerson: function(self: Greeter, name: string): RustStringType {
+export const Greeter = { greetPerson: function(self: Greeter, name: string): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [RustStringType, string] = [self.prefix, name] satisfies [RustStringType, string];
@@ -57,7 +57,7 @@ const Greeter = { greetPerson: function(self: Greeter, name: string): RustString
 export function fmt(self: Greeter, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Greeter", ["prefix"], [self.prefix], [RustString.Debug]);
 }
-function doubleSlice(values: number[] | SliceMut<number>): number[] {
+export function doubleSlice(values: number[] | SliceMut<number>): number[] {
 	return Iter.collectVec(Iter.map(Vec.iter(values), (value: number): number => {
 		return I32.mul(value, 2, panicSite0);
 	}), void 0, {

@@ -4,6 +4,7 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Isize, U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, panicLiteral, unwinding, Option, Unit, Range, Rc, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, RcType, SliceMut, RustStringType, CowType, ArrayIter, LocationType } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
 const panicSite0 = Location.at("tooling/fixtures/src/gathered_wrappers.rs", 21, 56);
 function dropGlue0<A>(value: A[], drop0?: (value: A) => void): void {
 	Vec.dropEach(value, (element) => {
@@ -18,7 +19,7 @@ function dropGlue1(value: RcType<number[]>): void {
 function dropGlue2(value: RcType<string[]>): void {
 	Rc.drop(value);
 }
-function gathered<
+export function gathered<
 	C,
 	A
 >(items: A[], dictionary2: {
@@ -50,7 +51,7 @@ function gathered<
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: A) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): C;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): C;
 }, drop0?: (value: C) => void, drop1?: (value: A) => void): C {
 	let live = true;
 	{
@@ -80,7 +81,7 @@ function gathered<
 					Iter.drop(value);
 				},
 				Item_drop: drop1
-			}, (value: ArrayIter<A>): void => {
+			}, Location.stdAt(stdSite0), (value: ArrayIter<A>): void => {
 				Iter.drop(value);
 			});
 		} catch (thrown) {
@@ -401,7 +402,7 @@ export function main(): undefined {
 						};
 						readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 						readonly Item_drop?: ((value: number) => void) | undefined;
-					}, dropTaken?: (value: Taken) => void): RcType<number[]> => {
+					}, at?: LocationType, dropTaken?: (value: Taken) => void): RcType<number[]> => {
 						return Rc.new(Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
 							size: 1,
 							align: 1,
@@ -453,7 +454,7 @@ export function main(): undefined {
 								};
 								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 								readonly Item_drop?: ((value: number) => void) | undefined;
-							}, dropTaken?: (value: Taken) => void): number[] => {
+							}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 								return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
 									size: 1,
 									align: 1,
@@ -508,7 +509,7 @@ export function main(): undefined {
 								};
 								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 								readonly Item_drop?: ((value: string) => void) | undefined;
-							}, dropTaken?: (value: Taken) => void): string => {
+							}, at?: LocationType, dropTaken?: (value: Taken) => void): string => {
 								return RustString.collectChars(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop)).text;
 							} });
 							const genericCow: CowType<string, RustStringType> = gathered<CowType<string, RustStringType>, RustStringType>(Vec.made([RustString.from("h")] satisfies RustStringType[], {
@@ -554,7 +555,7 @@ export function main(): undefined {
 								};
 								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 								readonly Item_drop?: ((value: RustStringType) => void) | undefined;
-							}, dropTaken?: (value: Taken) => void): CowType<string, RustStringType> => {
+							}, at?: LocationType, dropTaken?: (value: Taken) => void): CowType<string, RustStringType> => {
 								return {
 									tag: "Owned",
 									0: RustString.collectStrings(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop))
@@ -597,7 +598,7 @@ export function main(): undefined {
 								};
 								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 								readonly Item_drop?: ((value: number) => void) | undefined;
-							}, dropTaken?: (value: Taken) => void): CowType<number[] | SliceMut<number>, number[]> => {
+							}, at?: LocationType, dropTaken?: (value: Taken) => void): CowType<number[] | SliceMut<number>, number[]> => {
 								return {
 									tag: "Owned",
 									0: Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
@@ -649,7 +650,7 @@ export function main(): undefined {
 								};
 								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 								readonly Item_drop?: ((value: undefined) => void) | undefined;
-							}, dropTaken?: (value: Taken) => void): undefined => {
+							}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 								return Iter.collectUnit(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 							} });
 							const s3: unknown = Vec.new() satisfies unknown;
@@ -711,7 +712,7 @@ export function main(): undefined {
 								};
 								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 								readonly Item_drop?: ((value: CowType<string, RustStringType>) => void) | undefined;
-							}, dropTaken?: (value: Taken) => void): RustStringType => {
+							}, at?: LocationType, dropTaken?: (value: Taken) => void): RustStringType => {
 								return RustString.collectCows(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 							} });
 							const direct: RustStringType = RustString.collectBoxes(Vec.intoIter<string>(Vec.made(["l", "m"] satisfies string[], {

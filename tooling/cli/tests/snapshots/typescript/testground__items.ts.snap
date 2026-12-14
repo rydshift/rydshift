@@ -1338,11 +1338,7 @@ export function nestedOptions(): undefined {
 	}, (value: OptionType<OptionType<number>>) => {
 		copy = value;
 	});
-	if (true && patternValue.v !== null && (inner = ref(() => {
-		return unwrapSome<OptionType<number>>(patternValue.v);
-	}, (value2: OptionType<number>) => {
-		return patternValue.v = some(value2);
-	}), true)) {
+	if (true && patternValue.v !== null && (inner = Option.payloadRef<OptionType<number>>(patternValue), true)) {
 		inner.v = null;
 	}
 	let v!: Arguments;
@@ -1378,14 +1374,10 @@ export function nestedOptions(): undefined {
 	let number_!: Ref<number>;
 	let patternValue2: Ref<OptionType<OptionType<number>>> = ref(() => {
 		return other;
-	}, (value3: OptionType<OptionType<number>>) => {
-		other = value3;
+	}, (value2: OptionType<OptionType<number>>) => {
+		other = value2;
 	});
-	if (true && patternValue2.v !== null && true && unwrapSome<OptionType<number>>(patternValue2.v) !== null && (number_ = ref(() => {
-		return unwrapSome(unwrapSome<OptionType<number>>(patternValue2.v));
-	}, (value4: number) => {
-		return patternValue2.v = some(some(value4));
-	}), true)) {
+	if (true && patternValue2.v !== null && true && unwrapSome<OptionType<number>>(patternValue2.v) !== null && (number_ = Option.payloadRef<number>(Option.payloadRef<OptionType<number>>(patternValue2)), true)) {
 		number_.v = I32.add(number_.v, 1, panicSite16);
 	}
 	let v2!: Arguments;

@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Island, Vec, some, ok, err, panicArguments, unwinding, Option, Result, RefRecord, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, IterType, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, HasherType, RandomStateType, ArrayIter, RepeatIter, RepeatNIter, MapIter, TakeIter, LocationType } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Island, Vec, some, ok, err, panicArguments, unwinding, Option, Result, RefRecord, lent, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location, Hasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, IterType, Ref, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, HasherType, HasherRecord, RandomStateType, ArrayIter, RepeatIter, RepeatNIter, MapIter, TakeIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_drop_sequences.rs", 37, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/std_drop_sequences.rs", 89, 76);
 const panicSite2 = Location.at("tooling/fixtures/src/std_drop_sequences.rs", 91, 70);
@@ -128,11 +128,11 @@ function dropGlue22(value: OptionType<Noisy>[]): void {
 		dropGlue2(element);
 	});
 }
-type Noisy = {
+export type Noisy = {
 	name: string;
 	panic: boolean;
 };
-const Noisy = {
+export const Noisy = {
 	quiet: function(name: string): Noisy {
 		return {
 			name,
@@ -201,7 +201,7 @@ export function drop(self: Noisy): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite0);
+		return panicArguments(v2, panicSite0);
 	}
 }
 export function eq(self: Noisy, other: Noisy): boolean {
@@ -219,11 +219,11 @@ export function partialCmp(self: Noisy, other: Noisy): OptionType<OrderingType> 
 export function cmp(self: Noisy, other: Noisy): OrderingType {
 	return Str.Ord.cmp(self.name, other.name);
 }
-export function hash<H>(self: Noisy, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	Str.Hash.hash(self.name, state);
+export function hash<H>(self: Noisy, state: H, dictionary1: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: H) => void): undefined {
+	Str.Hash.hash(self.name, Hasher.ofHybrid(state, dictionary1));
 	return;
 }
-function repeats(): undefined {
+export function repeats(): undefined {
 	const held: RepeatIter<Noisy> = Iter.repeat(Noisy.quiet("repeated"), impl2, dropGlue0);
 	let s!: number;
 	let live = true;
@@ -764,7 +764,7 @@ function repeats(): undefined {
 		}
 	}
 }
-function iterators(): undefined {
+export function iterators(): undefined {
 	const s4: unknown = Vec.new() satisfies unknown;
 	const held2: Noisy = Noisy.quiet("vec first");
 	let s2!: Noisy;
@@ -1176,7 +1176,7 @@ function iterators(): undefined {
 		}
 	}
 }
-function items(stopAt: number | bigint): MapIter<[number | bigint, string], OptionType<Noisy>> {
+export function items(stopAt: number | bigint): MapIter<[number | bigint, string], OptionType<Noisy>> {
 	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>([
 		"gathered first",
 		"gathered second",
@@ -1185,9 +1185,9 @@ function items(stopAt: number | bigint): MapIter<[number | bigint, string], Opti
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	}), closureOf$[crate]_314439(stopAt));
+	}), closureOf$[crate]_346238(stopAt));
 }
-function results(stopAt: number | bigint): MapIter<[number | bigint, string], ResultType<Noisy, Noisy>> {
+export function results(stopAt: number | bigint): MapIter<[number | bigint, string], ResultType<Noisy, Noisy>> {
 	return Iter.map(IntegerCrossing.iterator(Iter.enumerate(Vec.intoIter<string>([
 		"gathered first",
 		"gathered second",
@@ -1196,16 +1196,16 @@ function results(stopAt: number | bigint): MapIter<[number | bigint, string], Re
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
 		}, IntegerCrossing.same);
-	}), closureOf$[crate]_314471(stopAt));
+	}), closureOf$[crate]_346270(stopAt));
 }
-function keyed(stopAt: number): MapIter<[number, string], OptionType<[number, Noisy]>> {
+export function keyed(stopAt: number): MapIter<[number, string], OptionType<[number, Noisy]>> {
 	return Iter.map(Vec.intoIter<[number, string]>([
 		[0, "gathered first"] satisfies [number, string],
 		[1, "gathered second"] satisfies [number, string],
 		[2, "never reached"] satisfies [number, string]
-	] satisfies [number, string][], void 0, "positional"), closureOf$[crate]_314512(stopAt));
+	] satisfies [number, string][], void 0, "positional"), closureOf$[crate]_346311(stopAt));
 }
-function collections(): undefined {
+export function collections(): undefined {
 	const stopped: OptionType<VecDequeType<Noisy>> = Iter.collectOptionVecDeque(items(2), {
 		size: 24,
 		align: 8,
@@ -1443,7 +1443,7 @@ function collections(): undefined {
 														let unwound5 = false;
 														try {
 															let v7!: Arguments;
-															const args13: [number | bigint] = [Option.mapOr(Option.asRef(full), 0, pointed$[crate]_314713)] satisfies [number | bigint];
+															const args13: [number | bigint] = [Option.mapOr(Option.asRef(full), 0, pointed$[crate]_346512)] satisfies [number | bigint];
 															const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];
 															v7 = Fmt.compose(["deque gathered ", "\n"], args14, [{
 																arg: 0,
@@ -1597,7 +1597,7 @@ function collections(): undefined {
 																						let unwound = false;
 																						try {
 																							let v11!: Arguments;
-																							const args21: [number | bigint] = [Result.mapOr(Result.asRef(full2), 0, pointed$[crate]_314839)] satisfies [number | bigint];
+																							const args21: [number | bigint] = [Result.mapOr(Result.asRef(full2), 0, pointed$[crate]_346638)] satisfies [number | bigint];
 																							const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt)] satisfies Argument[];
 																							v11 = Fmt.compose(["heap result gathered ", "\n"], args22, [{
 																								arg: 0,
@@ -2197,7 +2197,7 @@ export function panicCaseResultCollectIteratorPanics(): undefined {
 			}),
 			isEq: true
 		}.eq(name, "panicking item")) {
-			panicArguments(Fmt.compose(["the iterator panics"], [], []), panicSite3);
+			return panicArguments(Fmt.compose(["the iterator panics"], [], []), panicSite3);
 		}
 		return ok(Noisy.quiet(name));
 	});
@@ -2292,14 +2292,14 @@ export const impl6 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: LocationType
 export const impl7 = { cmp: (arg0: Noisy, arg1: Noisy): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl8 = { hash: <H>(arg0: Noisy, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl8 = { hash: <H>(arg0: Noisy, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
-const closureOf$[crate]_314439 = (stopAt2: number | bigint): {
+const closureOf$[crate]_346238 = (stopAt2: number | bigint): {
 	"call"(arg0: [number | bigint, string], caller0?: LocationType, traitCaller?: LocationType): OptionType<Noisy>;
 }["call"] => {
 	const stopAt3: number | bigint = stopAt2;
-	return Island.closureMade("[crate]:314439", [stopAt2], (parameter: [number | bigint, string]): OptionType<Noisy> => {
+	return Island.closureMade("[crate]:346238", [stopAt2], (parameter: [number | bigint, string]): OptionType<Noisy> => {
 		let index!: number | bigint;
 		let name!: string;
 		const patternValue = parameter;
@@ -2311,19 +2311,19 @@ const closureOf$[crate]_314439 = (stopAt2: number | bigint): {
 		});
 	});
 };
-Island.registerClosure("[crate]:314439", Island.of<[number | bigint]>({
+Island.registerClosure("[crate]:346238", Island.of<[number | bigint]>({
 	encode: (writer, value) => {
 		Island.usize.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.usize.decode(reader)];
 	}
-}), closureOf$[crate]_314439);
-const closureOf$[crate]_314471 = (stopAt2: number | bigint): {
+}), closureOf$[crate]_346238);
+const closureOf$[crate]_346270 = (stopAt2: number | bigint): {
 	"call"(arg0: [number | bigint, string], caller0?: LocationType, traitCaller?: LocationType): ResultType<Noisy, Noisy>;
 }["call"] => {
 	const stopAt3: number | bigint = stopAt2;
-	return Island.closureMade("[crate]:314471", [stopAt2], (parameter: [number | bigint, string]): ResultType<Noisy, Noisy> => {
+	return Island.closureMade("[crate]:346270", [stopAt2], (parameter: [number | bigint, string]): ResultType<Noisy, Noisy> => {
 		let index!: number | bigint;
 		let name!: string;
 		const patternValue = parameter;
@@ -2335,19 +2335,19 @@ const closureOf$[crate]_314471 = (stopAt2: number | bigint): {
 		}
 	});
 };
-Island.registerClosure("[crate]:314471", Island.of<[number | bigint]>({
+Island.registerClosure("[crate]:346270", Island.of<[number | bigint]>({
 	encode: (writer, value) => {
 		Island.usize.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.usize.decode(reader)];
 	}
-}), closureOf$[crate]_314471);
-const closureOf$[crate]_314512 = (stopAt2: number): {
+}), closureOf$[crate]_346270);
+const closureOf$[crate]_346311 = (stopAt2: number): {
 	"call"(arg0: [number, string], caller0?: LocationType, traitCaller?: LocationType): OptionType<[number, Noisy]>;
 }["call"] => {
 	const stopAt3: number = stopAt2;
-	return Island.closureMade("[crate]:314512", [stopAt2], (parameter: [number, string]): OptionType<[number, Noisy]> => {
+	return Island.closureMade("[crate]:346311", [stopAt2], (parameter: [number, string]): OptionType<[number, Noisy]> => {
 		let index!: number;
 		let name!: string;
 		const patternValue = parameter;
@@ -2359,23 +2359,23 @@ const closureOf$[crate]_314512 = (stopAt2: number): {
 		});
 	});
 };
-Island.registerClosure("[crate]:314512", Island.of<[number]>({
+Island.registerClosure("[crate]:346311", Island.of<[number]>({
 	encode: (writer, value) => {
 		Island.u8.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_314512);
-const pointed$[crate]_314713: {
+}), closureOf$[crate]_346311);
+const pointed$[crate]_346512: {
 	"call"(arg0: VecDequeType<Noisy>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0_: VecDequeType<Noisy>): number | bigint => {
 	return IntegerCrossing.wideHybrid(VecDeque.len(argument0_));
 };
-Island.registerValue("[crate]:314713", pointed$[crate]_314713);
-const pointed$[crate]_314839: {
+Island.registerValue("[crate]:346512", pointed$[crate]_346512);
+const pointed$[crate]_346638: {
 	"call"(arg0: BinaryHeapType<Noisy>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0_2: BinaryHeapType<Noisy>): number | bigint => {
 	return IntegerCrossing.wideHybrid(BinaryHeap.len(argument0_2));
 };
-Island.registerValue("[crate]:314839", pointed$[crate]_314839);
+Island.registerValue("[crate]:346638", pointed$[crate]_346638);

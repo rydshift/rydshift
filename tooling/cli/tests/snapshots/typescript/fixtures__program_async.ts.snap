@@ -73,7 +73,7 @@ function dropGlue3(value: DynType<{
 		Dyn.drop(element);
 	});
 }
-type BoxFuture<T> = DynType<{
+export type BoxFuture<T> = DynType<{
 	"poll"(value: unknown, right: ContextType): PollType<T>;
 } & {
 	readonly Future: {
@@ -84,12 +84,12 @@ type BoxFuture<T> = DynType<{
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>;
-type Countdown = {
+export type Countdown = {
 	name: string;
 	remaining: number | bigint;
 	value: number;
 };
-const Countdown = { make: function(name: string, remaining: number | bigint, value: number): Countdown {
+export const Countdown = { make: function(name: string, remaining: number | bigint, value: number): Countdown {
 	return {
 		name,
 		remaining,
@@ -139,7 +139,7 @@ export function poll(self: Countdown, context: ContextType): PollType<RustString
 		return { tag: "Pending" };
 	}
 }
-type YieldNow = {
+export type YieldNow = {
 	yielded: boolean;
 };
 export function default_(): YieldNow {
@@ -158,7 +158,7 @@ export function poll2(self: YieldNow, context: ContextType): PollType<undefined>
 		return { tag: "Pending" };
 	}
 }
-function yieldNow(): FutureType<undefined> {
+export function yieldNow(): FutureType<undefined> {
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		let patternValue: YieldNow = impl2.default();
 		let matched: boolean = false;
@@ -176,12 +176,12 @@ function yieldNow(): FutureType<undefined> {
 			polled[0];
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		return;
 	});
 }
-function doubled(value: number): FutureType<number> {
+export function doubled(value: number): FutureType<number> {
 	const value2: number = value;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const value3: number = value2;
@@ -207,12 +207,12 @@ function doubled(value: number): FutureType<number> {
 			polled[0];
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		return I32.mul(value3, 2, panicSite2);
 	});
 }
-function pipeline(value: number): FutureType<RustStringType> {
+export function pipeline(value: number): FutureType<RustStringType> {
 	const value2: number = value;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, RustStringType, ContextType> {
 		const value3: number = value2;
@@ -264,7 +264,7 @@ function pipeline(value: number): FutureType<RustStringType> {
 			polled2[0];
 		}
 		if (!matched2) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		let v2!: number;
 		let patternValue3: FutureType<number> = doubled(I32.add(first, 1, panicSite5));
@@ -311,7 +311,7 @@ function pipeline(value: number): FutureType<RustStringType> {
 		return v3;
 	});
 }
-function join<
+export function join<
 	A,
 	B,
 	Associated0 = unknown,
@@ -642,7 +642,7 @@ function join<
 		}
 	}
 }
-function runAll<T>(futures: DynType<{
+export function runAll<T>(futures: DynType<{
 	"poll"(value: unknown, right: ContextType): PollType<T>;
 } & {
 	readonly Future: {
@@ -752,14 +752,14 @@ function runAll<T>(futures: DynType<{
 										index = Usize.add(index, 1, panicSite11);
 									}
 									if (!matched) {
-										panicLiteral("internal error: entered unreachable code: no match arm matched");
+										return panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
 								} else {
 									break loop2;
 								}
 							}
 							if (!(madeProgress || !Vec.isEmpty(futures))) {
-								panicArguments(Fmt.compose(["executor stalled"], [], []), panicSite12);
+								return panicArguments(Fmt.compose(["executor stalled"], [], []), panicSite12);
 							}
 						} else {
 							break loop;
@@ -1137,7 +1137,7 @@ export function main(): undefined {
 								polled[0];
 							}
 							if (!matched) {
-								panicLiteral("internal error: entered unreachable code: no match arm matched");
+								return panicLiteral("internal error: entered unreachable code: no match arm matched");
 							}
 							return RustString.from("block:done");
 						}),
@@ -1200,7 +1200,7 @@ export function main(): undefined {
 										polled2[0];
 									}
 									if (!matched2) {
-										panicLiteral("internal error: entered unreachable code: no match arm matched");
+										return panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
 									let v2!: RustStringType;
 									let v3!: Arguments;
@@ -1362,7 +1362,7 @@ export function main(): undefined {
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = {
-						data: join(doubled(4), doubled(7), { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
+						data: join<FutureType<number>, FutureType<number>, number, number>(doubled(4), doubled(7), { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, deref(right), at);
 						} }, { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 							return Future.Future.poll(value, deref(right), at);
@@ -1639,11 +1639,11 @@ export function panicCaseAsyncAssertion(): undefined {
 			isEq: true
 		}.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["async result mismatch"], [], [])), Vec.Debug(RustString.Debug), Vec.Debug(Str.Debug), panicSite15);
+			return Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["async result mismatch"], [], [])), Vec.Debug(RustString.Debug), Vec.Debug(Str.Debug), panicSite15);
 		}
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return;
 }

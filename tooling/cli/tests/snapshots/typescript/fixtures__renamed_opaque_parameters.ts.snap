@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Fmt, print, Vec, panicLiteral, unwinding, continued, continueUnwinding, Option, ref, deref, Discriminant, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, RustString, Fmt, print, Vec, panicLiteral, unwinding, continued, continueUnwinding, Option, ref, deref, Discriminant, Iter, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, FormatterType, SliceMut, TypeLambda, Applied, FutureType, ContextType, PollType, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/renamed_opaque_parameters.rs", 15, 53);
 const panicSite1 = Location.at("tooling/fixtures/src/renamed_opaque_parameters.rs", 34, 49);
@@ -176,8 +176,6 @@ export type AccessorRecord<
 		readonly Item_drop?: ((value: [Associated0, T]) => void) | undefined;
 	}, dictionary5: {
 		"deref"(value: T): Associated0[] | SliceMut<Associated0>;
-	} & {
-		readonly Target_drop?: ((value: Associated0[] | SliceMut<Associated0>) => void) | undefined;
 	}, drop1?: (value: I) => void, drop2?: (value: T) => void): Applied<Associated2, [I, T]>;
 	readonly id_0: {
 		readonly clone: (value: Associated0, at?: LocationType) => Associated0;
@@ -225,8 +223,6 @@ export type AccessorRecord<
 		readonly Item_drop?: ((value: [Associated0, T]) => void) | undefined;
 	}, dictionary3: {
 		"deref"(value: T): Associated0[] | SliceMut<Associated0>;
-	} & {
-		readonly Target_drop?: ((value: Associated0[] | SliceMut<Associated0>) => void) | undefined;
 	}) => {
 		readonly poll: (value: Applied<Associated2, [I, T]> | (Applied<Associated2, [I, T]> | Ref<Applied<Associated2, [I, T]>>), right: ContextType, at?: LocationType) => PollType<number | bigint>;
 	} & {
@@ -269,8 +265,6 @@ export function setBulk<
 	readonly Item_drop?: ((value: [Associated0, T]) => void) | undefined;
 }, dictionary5: {
 	"deref"(value: T): Associated0[] | SliceMut<Associated0>;
-} & {
-	readonly Target_drop?: ((value: Associated0[] | SliceMut<Associated0>) => void) | undefined;
 }, drop0?: (value: Self) => void, drop1?: (value: I) => void, drop2?: (value: T) => void): FutureType<number | bigint> {
 	let live = true;
 	{
@@ -584,8 +578,6 @@ export function setBulk2<
 	readonly Item_drop?: ((value: [Associated0, U]) => void) | undefined;
 }, dictionary5: {
 	"deref"(value: U): Associated0[] | SliceMut<Associated0>;
-} & {
-	readonly Target_drop?: ((value: Associated0[] | SliceMut<Associated0>) => void) | undefined;
 }, drop0?: (value: A) => void, drop1?: (value: I) => void, drop2?: (value: U) => void): Applied<Associated2, [I, U]> {
 	let live = true;
 	{
@@ -771,7 +763,7 @@ export function main(): undefined {
 		true && (id = patternValue[0], true) && (neighbors = patternValue[1], true);
 		let v3!: Arguments;
 		const args5: [number, number[]] = [id, neighbors] satisfies [number, number[]];
-		const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+		const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(U32.Display).fmt), Fmt.arg(args5[1], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
 		v3 = Fmt.compose([
 			"",
 			" -> ",
@@ -837,8 +829,6 @@ export const impl0 = {
 		readonly Item_drop?: ((value: [number, T]) => void) | undefined;
 	}, dictionary3: {
 		"deref"(value: T): number[] | SliceMut<number>;
-	} & {
-		readonly Target_drop?: ((value: number[] | SliceMut<number>) => void) | undefined;
 	}, drop0?: (value: I) => void, drop1?: (value: T) => void): FutureType<number | bigint> => {
 		return setBulk<Graph, I, T, number, FutureType<undefined>, impl0___rydshift_set_bulk_0>(arg0, arg1, impl0, dictionary2, dictionary3, void 0, drop0, drop1);
 	},
@@ -890,8 +880,6 @@ export const impl0 = {
 		readonly Item_drop?: ((value: [number, T]) => void) | undefined;
 	}, dictionary3: {
 		"deref"(value: T): number[] | SliceMut<number>;
-	} & {
-		readonly Target_drop?: ((value: number[] | SliceMut<number>) => void) | undefined;
 	}): {
 		readonly poll: (value: FutureType<number | bigint> | Ref<FutureType<number | bigint>>, right: ContextType, at?: LocationType) => PollType<number | bigint>;
 	} & {
@@ -944,8 +932,6 @@ export function impl1<
 		readonly Item_drop?: ((value: [Associated2, T_]) => void) | undefined;
 	}, dictionary5: {
 		"deref"(value: T_): Associated2[] | SliceMut<Associated2>;
-	} & {
-		readonly Target_drop?: ((value: Associated2[] | SliceMut<Associated2>) => void) | undefined;
 	}, drop1?: (value: I_) => void, drop2?: (value: T_) => void): Applied<Associated4, [I_, T_]>;
 	readonly id_0: {
 		readonly clone: (value: Associated2, at?: LocationType) => Associated2;
@@ -993,8 +979,6 @@ export function impl1<
 		readonly Item_drop?: ((value: [Associated2, T]) => void) | undefined;
 	}, dictionary3: {
 		"deref"(value: T): Associated2[] | SliceMut<Associated2>;
-	} & {
-		readonly Target_drop?: ((value: Associated2[] | SliceMut<Associated2>) => void) | undefined;
 	}) => {
 		readonly poll: (value: Applied<Associated4, [I, T]> | (Applied<Associated4, [I, T]> | Ref<Applied<Associated4, [I, T]>>), right: ContextType, at?: LocationType) => PollType<number | bigint>;
 	} & {
@@ -1037,8 +1021,6 @@ export function impl1<
 			readonly Item_drop?: ((value: [Associated2, U]) => void) | undefined;
 		}, dictionary5: {
 			"deref"(value: U): Associated2[] | SliceMut<Associated2>;
-		} & {
-			readonly Target_drop?: ((value: Associated2[] | SliceMut<Associated2>) => void) | undefined;
 		}, drop1?: (value: I) => void, drop2?: (value: U) => void): Applied<Associated4, [I, U]> => {
 			return setBulk2(deref(arg0), arg1, dictionary1, dictionary4, dictionary5, drop0, drop1, drop2);
 		},
@@ -1080,8 +1062,6 @@ export function impl1<
 			readonly Item_drop?: ((value: [Associated2, T]) => void) | undefined;
 		}, dictionary5: {
 			"deref"(value: T): Associated2[] | SliceMut<Associated2>;
-		} & {
-			readonly Target_drop?: ((value: Associated2[] | SliceMut<Associated2>) => void) | undefined;
 		}): {
 			readonly poll: (value: Applied<Associated4, [I, T]> | (Applied<Associated4, [I, T]> | Ref<Applied<Associated4, [I, T]>>), right: ContextType, at?: LocationType) => PollType<number | bigint>;
 		} & {

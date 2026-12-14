@@ -1,0 +1,834 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, U32, IntegerCrossing, Bool, RustString, Fmt, print, Island, Vec, unwinding, Option, Tuple, ref, deref, lent, Discriminant, BTreeSet, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, OrderingType, SliceMut, BTreeSetType, RustStringType, SortLayout, ArrayIter, MapIter, BTreeSetDifference, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/fused_iterator_impl_bound.rs", 47, 35);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/fused_iterator_impl_bound.rs", 53, 23);
+export type Members<T> = {
+	inner: ArrayIter<T>;
+};
+export function next<T>(self: Members<T>, drop0?: (value: T) => void): OptionType<T> {
+	return Iter.next(self.inner);
+}
+export type Missing<T> = {
+	inner: BTreeSetDifference<T>;
+};
+export function next2<T>(self: Missing<T>, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
+}, drop0?: (value: T) => void): OptionType<T> {
+	return Iter.next(self.inner);
+}
+export function drained<I>(iterator: I, dictionary2: {
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, drop0?: (value: I) => void): [number[], OptionType<number>] {
+	{
+		let unwound = false;
+		try {
+			const impl = dictionary2;
+			let provided!: I;
+			const own = Reflect.get(impl, "byRef");
+			if (own !== void 0) {
+				provided = own(lent(ref(() => {
+					return iterator;
+				}, (value2: I) => {
+					iterator = value2;
+				})), panicSite0);
+			} else {
+				provided = lent(ref(() => {
+					return iterator;
+				}, (value: I) => {
+					iterator = value;
+				}));
+			}
+			const seen: number[] = Iter.collectVec(Iter.byRef(Iter.fromRecordHybrid(provided, dictionary2)), dictionary2.Item_drop, {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			return [seen, Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return iterator;
+			}, (value3: I) => {
+				iterator = value3;
+			})), dictionary2))] satisfies [number[], OptionType<number>];
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(iterator);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(iterator);
+				}
+			}
+		}
+	}
+}
+export function names<
+	S,
+	Parameter1,
+	Associated0 = unknown
+>(names2: Parameter1, dictionary2: {
+	readonly into: (value: S, at?: LocationType) => RustStringType;
+}, dictionary3: {
+	readonly intoIter: (value: Parameter1) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<S>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<S>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<S>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: S) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<S>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<S>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<S>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<S>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<S>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<S>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		readonly Item_drop?: ((value: S) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: S) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: S) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: S) => void, drop1?: (value: Parameter1) => void): RustStringType[] {
+	let live = true;
+	{
+		let unwound5 = false;
+		try {
+			const impl = dictionary3.intoIter_0;
+			let provided!: MapIter<S, RustStringType>;
+			const own = Reflect.get(impl, "map");
+			if (own !== void 0) {
+				live = false;
+				const held2: Associated0 = dictionary3.intoIter(names2);
+				let s2!: {
+					"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+				}["call"];
+				let live5 = true;
+				{
+					let unwound4 = false;
+					try {
+						s2 = (Island.instanceValue("[crate]:128701:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+							return (argument0_2: S): RustStringType => {
+								let live4 = true;
+								{
+									let unwound3 = false;
+									try {
+										live4 = false;
+										return dictionary2.into(argument0_2, Location.stdAt(stdSite0));
+									} catch (thrown3) {
+										unwound3 = true;
+										unwinding(thrown3, () => {
+											if (live4) {
+												if (drop0 !== void 0) {
+													drop0(argument0_2);
+												}
+											}
+										});
+										throw thrown3;
+									} finally {
+										if (!unwound3) {
+											if (live4) {
+												if (drop0 !== void 0) {
+													drop0(argument0_2);
+												}
+											}
+										}
+									}
+								}
+							};
+						}) as unknown) as {
+							"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+						}["call"];
+						live5 = false;
+					} catch (thrown4) {
+						unwound4 = true;
+						unwinding(thrown4, () => {
+							if (live5) {
+								if (dictionary3.IntoIter_drop !== void 0) {
+									dictionary3.IntoIter_drop(held2);
+								}
+							}
+						});
+						throw thrown4;
+					} finally {
+						if (!unwound4) {
+							if (live5) {
+								if (dictionary3.IntoIter_drop !== void 0) {
+									dictionary3.IntoIter_drop(held2);
+								}
+							}
+						}
+					}
+				}
+				provided = own(held2, s2, panicSite1);
+			} else {
+				live = false;
+				const held: Associated0 = dictionary3.intoIter(names2);
+				let s!: {
+					"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+				}["call"];
+				let live3 = true;
+				{
+					let unwound2 = false;
+					try {
+						s = (Island.instanceValue("[crate]:128701:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+							return (argument0_: S): RustStringType => {
+								let live2 = true;
+								{
+									let unwound = false;
+									try {
+										live2 = false;
+										return dictionary2.into(argument0_, Location.stdAt(stdSite0));
+									} catch (thrown) {
+										unwound = true;
+										unwinding(thrown, () => {
+											if (live2) {
+												if (drop0 !== void 0) {
+													drop0(argument0_);
+												}
+											}
+										});
+										throw thrown;
+									} finally {
+										if (!unwound) {
+											if (live2) {
+												if (drop0 !== void 0) {
+													drop0(argument0_);
+												}
+											}
+										}
+									}
+								}
+							};
+						}) as unknown) as {
+							"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+						}["call"];
+						live3 = false;
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (live3) {
+								if (dictionary3.IntoIter_drop !== void 0) {
+									dictionary3.IntoIter_drop(held);
+								}
+							}
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (live3) {
+								if (dictionary3.IntoIter_drop !== void 0) {
+									dictionary3.IntoIter_drop(held);
+								}
+							}
+						}
+					}
+				}
+				provided = Iter.map(Iter.fromRecordHybrid(held, dictionary3.intoIter_0, dictionary3.IntoIter_drop), s);
+			}
+			return Iter.collectVec(provided, void 0, {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				dropFree: false,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(names2);
+					}
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live) {
+					if (drop1 !== void 0) {
+						drop1(names2);
+					}
+				}
+			}
+		}
+	}
+}
+export function firsts<T>(items: T[] | SliceMut<T>, dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
+}, drop0?: (value: T) => void): boolean[] {
+	let seen: BTreeSetType<T> = BTreeSet.new(dictionary1) satisfies BTreeSetType<T>;
+	return Iter.collectVec(Iter.map(Vec.iter(items), (item: T): boolean => {
+		return BTreeSet.insert(seen, item);
+	}), void 0, {
+		size: 1,
+		align: 1,
+		niche: {
+			offset: 0,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "bool",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+export function main(): undefined {
+	const set: BTreeSetType<number> = BTreeSet.from([
+		3,
+		1,
+		2
+	] satisfies number[], U32.Ord, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const members: Members<number> = { inner: BTreeSet.iter(set) } satisfies Members<number>;
+	let v!: Arguments;
+	const record = impl0<number>();
+	const args: [[number[], OptionType<number>]] = [drained<MapIter<number, number>>(Iter.copied(Iter.fromRecordHybrid(members, { next: (iterator: Members<number>) => {
+		return Iter.own(record.next)(iterator);
+	} })), {
+		next: (iterator: MapIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<number, number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	})] satisfies [[number[], OptionType<number>]];
+	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number[], OptionType<number>]>([Vec.Debug(U32.Debug), Option.Debug(U32.Debug)]).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const others: BTreeSetType<number> = BTreeSet.from([2] satisfies number[], U32.Ord, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v2!: Arguments;
+	const record2 = impl2<number>(U32.Ord, U32.PartialOrd, {
+		...U32.PartialEq,
+		isEq: true
+	});
+	const args3: [[number[], OptionType<number>]] = [drained<MapIter<number, number>>(Iter.copied(Iter.fromRecordHybrid({ inner: BTreeSet.difference(set, others) } satisfies Missing<number>, { next: (iterator: Missing<number>) => {
+		return Iter.own(record2.next)(iterator);
+	} })), {
+		next: (iterator: MapIter<number, number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: MapIter<number, number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
+		}
+	})] satisfies [[number[], OptionType<number>]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number[], OptionType<number>]>([Vec.Debug(U32.Debug), Option.Debug(U32.Debug)]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [RustStringType[], boolean[]] = [names(["a", "b"] satisfies string[], { into: (value: string, at?: LocationType) => {
+		return RustString.from(value);
+	} }, {
+		intoIter: (value: string[]) => {
+			return Vec.intoIter<string>(value, void 0, "positional");
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<string>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<string>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+					return IntegerCrossing.wideHybrid(crossed7);
+				}, (crossed8) => {
+					return Option.map(crossed8, (crossed9) => {
+						return IntegerCrossing.wideHybrid(crossed9);
+					});
+				});
+			}
+		}
+	}, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "&str",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "[&str; 2]",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), firsts<number>([
+		2,
+		1,
+		2
+	] satisfies number[], I32.Ord, I32.PartialOrd, {
+		...I32.PartialEq,
+		isEq: true
+	})] satisfies [RustStringType[], boolean[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(RustString.Debug).fmt), Fmt.arg(args5[1], Vec.Debug(Bool.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export function impl0<T>(drop0?: (value: T) => void): {
+	readonly next: (iterator: Members<T>, caller0?: LocationType) => OptionType<T>;
+	readonly sizeHint?: ((iterator: Members<T>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Members<T>, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: Members<T>, caller0?: LocationType) => OptionType<T>) | undefined;
+	readonly nth?: ((iterator: Members<T>, index: number | bigint, caller0?: LocationType) => OptionType<T>) | undefined;
+	"fold"?<Folded>(iterator: Members<T>, initial: Folded, folder: (accumulated: Folded, value: T) => Folded): Folded;
+	"any"?(iterator: Members<T>, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: Members<T>, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: Members<T>, value: unknown, caller0?: LocationType): OptionType<T>;
+	"rfind"?(iterator: Members<T>, value: unknown, caller0?: LocationType): OptionType<T>;
+	"position"?(iterator: Members<T>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: Members<T>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: Members<T>, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: Members<T>, value: unknown, caller0?: LocationType): OptionType<T>;
+	"maxBy"?(iterator: Members<T>, value: unknown, caller0?: LocationType): OptionType<T>;
+	"minBy"?(iterator: Members<T>, value: unknown, caller0?: LocationType): OptionType<T>;
+	"nthBack"?(iterator: Members<T>, index: number | bigint, caller0?: LocationType): OptionType<T>;
+	"findMap"?<Mapped>(iterator: Members<T>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: T) => void) | undefined;
+} {
+	const record3 = { next: (arg0: Members<T> | Ref<Members<T>>): OptionType<T> => {
+		return next<T>(deref(arg0), drop0);
+	} };
+	return record3;
+}
+export function impl2<T>(dictionary1: {
+	readonly cmp: (left: T, right: T) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: T): undefined;
+}, drop0?: (value: T) => void): {
+	readonly next: (iterator: Missing<T>, caller0?: LocationType) => OptionType<T>;
+	readonly sizeHint?: ((iterator: Missing<T>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Missing<T>, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: Missing<T>, caller0?: LocationType) => OptionType<T>) | undefined;
+	readonly nth?: ((iterator: Missing<T>, index: number | bigint, caller0?: LocationType) => OptionType<T>) | undefined;
+	"fold"?<Folded>(iterator: Missing<T>, initial: Folded, folder: (accumulated: Folded, value: T) => Folded): Folded;
+	"any"?(iterator: Missing<T>, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: Missing<T>, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: Missing<T>, value: unknown, caller0?: LocationType): OptionType<T>;
+	"rfind"?(iterator: Missing<T>, value: unknown, caller0?: LocationType): OptionType<T>;
+	"position"?(iterator: Missing<T>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: Missing<T>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: Missing<T>, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: Missing<T>, value: unknown, caller0?: LocationType): OptionType<T>;
+	"maxBy"?(iterator: Missing<T>, value: unknown, caller0?: LocationType): OptionType<T>;
+	"minBy"?(iterator: Missing<T>, value: unknown, caller0?: LocationType): OptionType<T>;
+	"nthBack"?(iterator: Missing<T>, index: number | bigint, caller0?: LocationType): OptionType<T>;
+	"findMap"?<Mapped>(iterator: Missing<T>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: T) => void) | undefined;
+} {
+	const record4 = { next: (arg0: Missing<T> | Ref<Missing<T>>): OptionType<T> => {
+		return next2<T>(deref(arg0), dictionary1, dictionary2, dictionary3, drop0);
+	} };
+	return record4;
+}
+(function<
+	S,
+	Parameter1,
+	Associated0 = unknown
+>(names2: Parameter1, dictionary2: {
+	readonly into: (value: S, at?: LocationType) => RustStringType;
+}, dictionary3: {
+	readonly intoIter: (value: Parameter1) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<S>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<S>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<S>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: S) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<S>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<S>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<S>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<S>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<S>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<S>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		readonly Item_drop?: ((value: S) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: S) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: S) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: S) => void, drop1?: (value: Parameter1) => void): unknown {
+	return [(Island.instanceValue("[crate]:128701:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0_: S): RustStringType => {
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					live = false;
+					return dictionary2.into(argument0_, Location.stdAt(stdSite0));
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(argument0_);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(argument0_);
+							}
+						}
+					}
+				}
+			}
+		};
+	}) as unknown) as {
+		"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"], (Island.instanceValue("[crate]:128701:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0_2: S): RustStringType => {
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					live2 = false;
+					return dictionary2.into(argument0_2, Location.stdAt(stdSite0));
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(argument0_2);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(argument0_2);
+							}
+						}
+					}
+				}
+			}
+		};
+	}) as unknown) as {
+		"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"]];
+})(void 0 as never, { into: (value: string, at?: LocationType) => {
+	return RustString.from(value);
+} }, {
+	intoIter: (value: string[]) => {
+		return Vec.intoIter<string>(value, void 0, "positional");
+	},
+	intoIter_0: {
+		next: (iterator: ArrayIter<string>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<string>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	}
+}, {
+	size: 16,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 1n,
+		end: 18446744073709551615n
+	},
+	copy: true,
+	freeze: true,
+	dropFree: true,
+	name: "&str",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+}, {
+	size: 32,
+	align: 8,
+	niche: {
+		offset: 0,
+		bytes: 8,
+		start: 1n,
+		end: 18446744073709551615n
+	},
+	copy: true,
+	freeze: true,
+	dropFree: true,
+	name: "[&str; 2]",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:[crate]:3676", function<
+	S,
+	Parameter1,
+	Associated0 = unknown
+>(names2: Parameter1, dictionary2: {
+	readonly into: (value: S, at?: LocationType) => RustStringType;
+}, dictionary3: {
+	readonly intoIter: (value: Parameter1) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<S>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<S>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<S>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: S) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<S>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<S>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<S>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<S>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<S>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<S>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		readonly Item_drop?: ((value: S) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: S) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: S) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: S) => void, drop1?: (value: Parameter1) => void): unknown {
+	return [(Island.instanceValue("[crate]:128701:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0_: S): RustStringType => {
+			let live = true;
+			{
+				let unwound = false;
+				try {
+					live = false;
+					return dictionary2.into(argument0_, Location.stdAt(stdSite0));
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(argument0_);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(argument0_);
+							}
+						}
+					}
+				}
+			}
+		};
+	}) as unknown) as {
+		"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"], (Island.instanceValue("[crate]:128701:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0_2: S): RustStringType => {
+			let live2 = true;
+			{
+				let unwound2 = false;
+				try {
+					live2 = false;
+					return dictionary2.into(argument0_2, Location.stdAt(stdSite0));
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(argument0_2);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(argument0_2);
+							}
+						}
+					}
+				}
+			}
+		};
+	}) as unknown) as {
+		"call"(arg0: S, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"]];
+} as never);

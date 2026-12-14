@@ -8,7 +8,7 @@ const panicSite0 = Location.at("tooling/fixtures/src/iterator_try_fold.rs", 15, 
 const panicSite1 = Location.at("tooling/fixtures/src/iterator_try_fold.rs", 77, 27);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
 const panicSite2 = Location.at("tooling/fixtures/src/iterator_try_fold.rs", 95, 60);
-type Values = {
+export type Values = {
 	0: number;
 };
 export function next(self: Values): OptionType<number> {
@@ -192,7 +192,7 @@ export function main(): undefined {
 	fromTheBack();
 	return;
 }
-type Ends = {
+export type Ends = {
 	front: number;
 	back: number;
 };
@@ -380,7 +380,7 @@ export function tryRfold<
 		}
 	}
 }
-function fromTheBack(): undefined {
+export function fromTheBack(): undefined {
 	let v!: Arguments;
 	const args: [number] = [rfold<number, {
 		"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;

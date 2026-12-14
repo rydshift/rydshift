@@ -4,8 +4,8 @@ source: tooling/cli/tests/generated.rs
 import "./testground_dependent.std-locations.ts";
 import { U8, Str, Fmt, print, Vec, some, unwinding, continued, continueUnwinding, Option, Discriminant, Iter } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument } from "@rydshift/mirror";
-import { LIMIT } from "./deps/fixtures_dependency_constant-0.1.0-[crate]/index.ts";
 import { Report, drop } from "./deps/fixtures_dependency-0.1.0-[crate]/index.ts";
+import { LIMIT } from "./deps/fixtures_dependency_constant-0.1.0-[crate]/index.ts";
 import type { ReportInner } from "./deps/fixtures_dependency-0.1.0-[crate]/index.ts";
 function dropGlue1(value: ReportInner): void {
 	drop(value);

@@ -1826,6 +1826,7 @@ extension crate {
         }
 
         public static func objects() throws(RydshiftMirror.Panic) -> () {
+            let _ = RydshiftMirror.RawPointers.storage(0)
             let base: Swift.Int32 = (40 as Swift.Int32)
             do {
                 var value: RydshiftMirror.Arguments
@@ -2109,7 +2110,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17125550091345692212, high: 4657038121872050849)
+                return RydshiftMirror.TypeId(low: 8600107636676026391, high: 14766138180505544816)
             }
         }
 

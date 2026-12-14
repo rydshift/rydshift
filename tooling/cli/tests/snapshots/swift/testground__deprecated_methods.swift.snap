@@ -1,0 +1,751 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum deprecated_methods {
+        public struct Inner {
+            public init() {
+            }
+        }
+
+        public enum impl0: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.deprecated_methods.Inner
+
+            public static func fmt(_ this: crate.deprecated_methods.Inner, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                return try f.writeStr(RydshiftMirror.Str("Inner"))
+            }
+        }
+
+        public enum impl1: RydshiftMirror.DisplayWitness {
+            public typealias Value = crate.deprecated_methods.Inner
+
+            public static func fmt(_ this: crate.deprecated_methods.Inner, _ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                return try formatter.writeStr(RydshiftMirror.Str("inner"))
+            }
+        }
+
+        public enum impl2: RydshiftMirror.ErrorWitness {
+            public typealias Value = crate.deprecated_methods.Inner
+
+            public typealias Bound0 = crate.deprecated_methods.impl0
+
+            public typealias Bound1 = crate.deprecated_methods.impl1
+        }
+
+        public struct Sourced {
+            public var _0: crate.deprecated_methods.Inner
+
+            public init(_ _0: crate.deprecated_methods.Inner) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl3: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.deprecated_methods.Sourced
+
+            public static func fmt(_ this: crate.deprecated_methods.Sourced, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: crate.deprecated_methods.Inner = this._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.deprecated_methods.impl0.fmt(value, formatter)
+                }
+                return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Sourced"), [RydshiftMirror.DynDebug(called_closure_0)])
+            }
+        }
+
+        public enum impl4: RydshiftMirror.DisplayWitness {
+            public typealias Value = crate.deprecated_methods.Sourced
+
+            public static func fmt(_ this: crate.deprecated_methods.Sourced, _ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                return try formatter.writeStr(RydshiftMirror.Str("sourced"))
+            }
+        }
+
+        public enum impl5: RydshiftMirror.ErrorWitness {
+            public typealias Value = crate.deprecated_methods.Sourced
+
+            public typealias Bound0 = crate.deprecated_methods.impl3
+
+            public typealias Bound1 = crate.deprecated_methods.impl4
+
+            public static func source(_ this: crate.deprecated_methods.Sourced) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> {
+                let value: crate.deprecated_methods.Inner = this._0
+                let value_1 = { () throws(RydshiftMirror.Panic) -> () in
+                }
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.deprecated_methods.impl1.fmt(value, formatter)
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.deprecated_methods.impl0.fmt(value, formatter_1)
+                }
+                let called_closure_2: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
+                    return (nil as Swift.Optional<RydshiftMirror.DynError>)
+                }
+                let called_closure_3: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
+                    return RydshiftMirror.DynError.deprecatedDescription
+                }
+                let called_closure_4: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
+                    return (nil as Swift.Optional<RydshiftMirror.DynError>)
+                }
+                return Swift.Optional<RydshiftMirror.DynError>.`some`(RydshiftMirror.DynError(called_closure_0, called_closure_1, called_closure_2, called_closure_3, called_closure_4, value_1, crate.deprecated_methods._Layout0.rust, RydshiftMirror.DynError.Held(crate.deprecated_methods._Layout0.id(), shared: value)))
+            }
+        }
+
+        public struct Legacy {
+            public var _0: crate.deprecated_methods.Inner
+
+            public init(_ _0: crate.deprecated_methods.Inner) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl6: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.deprecated_methods.Legacy
+
+            public static func fmt(_ this: crate.deprecated_methods.Legacy, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: crate.deprecated_methods.Inner = this._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.deprecated_methods.impl0.fmt(value, formatter)
+                }
+                return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Legacy"), [RydshiftMirror.DynDebug(called_closure_0)])
+            }
+        }
+
+        public enum impl7: RydshiftMirror.DisplayWitness {
+            public typealias Value = crate.deprecated_methods.Legacy
+
+            public static func fmt(_ this: crate.deprecated_methods.Legacy, _ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                return try formatter.writeStr(RydshiftMirror.Str("legacy"))
+            }
+        }
+
+        public enum impl8: RydshiftMirror.ErrorWitness {
+            public typealias Value = crate.deprecated_methods.Legacy
+
+            public typealias Bound0 = crate.deprecated_methods.impl6
+
+            public typealias Bound1 = crate.deprecated_methods.impl7
+
+            public static func description(_ this: crate.deprecated_methods.Legacy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("a legacy error")
+            }
+
+            public static func cause(_ this: crate.deprecated_methods.Legacy) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> {
+                try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("legacy gives its cause\n")))
+                let value: crate.deprecated_methods.Inner = this._0
+                let value_1 = { () throws(RydshiftMirror.Panic) -> () in
+                }
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.deprecated_methods.impl1.fmt(value, formatter)
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.deprecated_methods.impl0.fmt(value, formatter_1)
+                }
+                let called_closure_2: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
+                    return (nil as Swift.Optional<RydshiftMirror.DynError>)
+                }
+                let called_closure_3: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
+                    return RydshiftMirror.DynError.deprecatedDescription
+                }
+                let called_closure_4: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
+                    return (nil as Swift.Optional<RydshiftMirror.DynError>)
+                }
+                return Swift.Optional<RydshiftMirror.DynError>.`some`(RydshiftMirror.DynError(called_closure_0, called_closure_1, called_closure_2, called_closure_3, called_closure_4, value_1, crate.deprecated_methods._Layout0.rust, RydshiftMirror.DynError.Held(crate.deprecated_methods._Layout0.id(), shared: value)))
+            }
+        }
+
+        public static func described<E, Witness1: RydshiftMirror.ErrorWitness, Witness2: RydshiftMirror.DisplayWitness, Witness3: RydshiftMirror.DebugWitness, DropE: RydshiftMirror.DropGlue>(_ label: RydshiftMirror.Str, _ error: E, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropE: DropE.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == E, Witness2.Value == E, Witness3.Value == E, Witness1.Bound0 == Witness3, Witness1.Bound1 == Witness2, DropE.Value == E {
+            do {
+                var value: RydshiftMirror.Arguments
+                let value_1: RydshiftMirror.Str = try Witness1.description(error)
+                let called_closure_0: (RydshiftMirror.DynError) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (argument0: RydshiftMirror.DynError) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                    return try RydshiftMirror.RustString.displayed(argument0, RydshiftMirror.DynError.Display.self)
+                }
+                let temporary: Swift.Optional<RydshiftMirror.RustString> = try (try Witness1.cause(error)).map(called_closure_0)
+                let value_2: Swift.Optional<RydshiftMirror.RustString> = temporary
+                let called_closure_1: (RydshiftMirror.DynError) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (argument0_1: RydshiftMirror.DynError) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                    return try RydshiftMirror.RustString.displayed(argument0_1, RydshiftMirror.DynError.Display.self)
+                }
+                let temporary_1: Swift.Optional<RydshiftMirror.RustString> = try (try Witness1.source(error)).map(called_closure_1)
+                let args: (RydshiftMirror.Str, Swift.Optional<RydshiftMirror.RustString>, Swift.Optional<RydshiftMirror.RustString>, RydshiftMirror.Str) = (value_1, value_2, temporary_1, label)
+                let value_3: RydshiftMirror.Str = args.3
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Display.fmt(value_3, formatter)
+                }
+                let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
+                let value_4: RydshiftMirror.Str = args.0
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Display.fmt(value_4, formatter_1)
+                }
+                let value_7: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_3)
+                let value_6: Swift.Optional<RydshiftMirror.RustString> = args.1
+                let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>.fmt(value_6, formatter_2)
+                }
+                let value_9: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_4)
+                let value_8: Swift.Optional<RydshiftMirror.RustString> = args.2
+                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>.fmt(value_8, formatter_3)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_5, value_7, value_9, RydshiftMirror.Argument(called_closure_5)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(": "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" / "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" / "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            return
+        }
+
+        public static func errors() throws(RydshiftMirror.Panic) -> () {
+            try crate.deprecated_methods.described(RydshiftMirror.Str("inner"), crate.deprecated_methods.Inner(), crate.deprecated_methods.impl2.self, crate.deprecated_methods.impl1.self, crate.deprecated_methods.impl0.self, RydshiftMirror.NoGlue<crate.deprecated_methods.Inner>.self)
+            do {
+                let value: RydshiftMirror.Str = RydshiftMirror.Str("sourced")
+                let temporary: RydshiftMirror.Box<crate.deprecated_methods.Sourced> = RydshiftMirror.Box<crate.deprecated_methods.Sourced>(crate.deprecated_methods.Sourced(crate.deprecated_methods.Inner()))
+                try crate.deprecated_methods.described(value, temporary, RydshiftMirror.Box<crate.deprecated_methods.Sourced>.Error<crate.deprecated_methods.impl5>.self, RydshiftMirror.Box<crate.deprecated_methods.Sourced>.Display<crate.deprecated_methods.impl4>.self, RydshiftMirror.Box<crate.deprecated_methods.Sourced>.Debug<crate.deprecated_methods.impl3>.self, RydshiftMirror.NoGlue<RydshiftMirror.Box<crate.deprecated_methods.Sourced>>.self)
+            }
+            try crate.deprecated_methods.described(RydshiftMirror.Str("legacy"), crate.deprecated_methods.Legacy(crate.deprecated_methods.Inner()), RydshiftMirror.SharedError<crate.deprecated_methods.impl8>.self, RydshiftMirror.Unspecialized<crate.deprecated_methods.impl7>.self, crate.deprecated_methods.impl6.self, RydshiftMirror.NoGlue<crate.deprecated_methods.Legacy>.self)
+            let value_1: RydshiftMirror.Box<crate.deprecated_methods.Legacy> = RydshiftMirror.Box<crate.deprecated_methods.Legacy>(crate.deprecated_methods.Legacy(crate.deprecated_methods.Inner()))
+            let value_2 = { () throws(RydshiftMirror.Panic) -> () in
+            }
+            let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try crate.deprecated_methods.impl7.fmt(value_1.value, formatter)
+            }
+            let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try crate.deprecated_methods.impl6.fmt(value_1.value, formatter_1)
+            }
+            let called_closure_2: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
+                return (nil as Swift.Optional<RydshiftMirror.DynError>)
+            }
+            let called_closure_3: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
+                return try crate.deprecated_methods.impl8.description(value_1.value)
+            }
+            let called_closure_4: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
+                return try crate.deprecated_methods.impl8.cause(value_1.value)
+            }
+            let object: RydshiftMirror.Box<RydshiftMirror.DynError> = RydshiftMirror.Box<RydshiftMirror.DynError>(RydshiftMirror.DynError(called_closure_0, called_closure_1, called_closure_2, called_closure_3, called_closure_4, value_2, crate.deprecated_methods._Layout1.rust, RydshiftMirror.DynError.Held(crate.deprecated_methods._Layout1.id(), place: RydshiftMirror.MutRef(get: { () -> crate.deprecated_methods.Legacy in
+                return value_1.value
+            }, set: { (written: crate.deprecated_methods.Legacy) -> () in
+                value_1.value = written
+            }))))
+            var live_object: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                try crate.deprecated_methods.described(RydshiftMirror.Str("object"), object.value, RydshiftMirror.DynError.Error.self, RydshiftMirror.DynError.Display.self, RydshiftMirror.DynError.Debug.self, crate.deprecated_methods.drop_glue_0.self)
+                do {
+                    var temporary_1: Swift.Optional<RydshiftMirror.IoError> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        let value_5: RydshiftMirror.Str = RydshiftMirror.Str("io")
+                        let value_3: RydshiftMirror.Box<crate.deprecated_methods.Legacy> = RydshiftMirror.Box<crate.deprecated_methods.Legacy>(crate.deprecated_methods.Legacy(crate.deprecated_methods.Inner()))
+                        let value_4 = { () throws(RydshiftMirror.Panic) -> () in
+                        }
+                        let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try crate.deprecated_methods.impl7.fmt(value_3.value, formatter_2)
+                        }
+                        let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try crate.deprecated_methods.impl6.fmt(value_3.value, formatter_3)
+                        }
+                        let called_closure_7: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
+                            return (nil as Swift.Optional<RydshiftMirror.DynError>)
+                        }
+                        let called_closure_8: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
+                            return try crate.deprecated_methods.impl8.description(value_3.value)
+                        }
+                        let called_closure_9: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
+                            return try crate.deprecated_methods.impl8.cause(value_3.value)
+                        }
+                        temporary_1 = .`some`(RydshiftMirror.IoError.other(RydshiftMirror.Box<RydshiftMirror.DynError>(RydshiftMirror.DynError(called_closure_5, called_closure_6, called_closure_7, called_closure_8, called_closure_9, value_4, crate.deprecated_methods._Layout1.rust, RydshiftMirror.DynError.Held(crate.deprecated_methods._Layout1.id(), place: RydshiftMirror.MutRef(get: { () -> crate.deprecated_methods.Legacy in
+                            return value_3.value
+                        }, set: { (written_1: crate.deprecated_methods.Legacy) -> () in
+                            value_3.value = written_1
+                        }))))))
+                        try crate.deprecated_methods.described(value_5, temporary_1!, RydshiftMirror.IoError.Error.self, RydshiftMirror.IoError.Display.self, RydshiftMirror.IoError.Debug.self, crate.deprecated_methods.drop_glue_1.self)
+                    } catch let panic {
+                        let called_closure_10: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped) = temporary_1 {
+                                temporary_1 = nil
+                                try dropped.drop()
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic, called_closure_10)
+                        throw panic
+                    }
+                    if case .`some`(let dropped) = temporary_1 {
+                        temporary_1 = nil
+                        try dropped.drop()
+                    }
+                }
+                do {
+                    var temporary_2: Swift.Optional<RydshiftMirror.IoError> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        let value_8: RydshiftMirror.Str = RydshiftMirror.Str("io sourced")
+                        let value_6: RydshiftMirror.Box<crate.deprecated_methods.Sourced> = RydshiftMirror.Box<crate.deprecated_methods.Sourced>(crate.deprecated_methods.Sourced(crate.deprecated_methods.Inner()))
+                        let value_7 = { () throws(RydshiftMirror.Panic) -> () in
+                        }
+                        let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try crate.deprecated_methods.impl4.fmt(value_6.value, formatter_4)
+                        }
+                        let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try crate.deprecated_methods.impl3.fmt(value_6.value, formatter_5)
+                        }
+                        let called_closure_13: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
+                            return try crate.deprecated_methods.impl5.source(value_6.value)
+                        }
+                        let called_closure_14: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
+                            return RydshiftMirror.DynError.deprecatedDescription
+                        }
+                        let called_closure_15: () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.DynError> in
+                            return try crate.deprecated_methods.impl5.source(value_6.value)
+                        }
+                        temporary_2 = .`some`(RydshiftMirror.IoError.other(RydshiftMirror.Box<RydshiftMirror.DynError>(RydshiftMirror.DynError(called_closure_11, called_closure_12, called_closure_13, called_closure_14, called_closure_15, value_7, crate.deprecated_methods._Layout2.rust, RydshiftMirror.DynError.Held(crate.deprecated_methods._Layout2.id(), place: RydshiftMirror.MutRef(get: { () -> crate.deprecated_methods.Sourced in
+                            return value_6.value
+                        }, set: { (written_2: crate.deprecated_methods.Sourced) -> () in
+                            value_6.value = written_2
+                        }))))))
+                        try crate.deprecated_methods.described(value_8, temporary_2!, RydshiftMirror.IoError.Error.self, RydshiftMirror.IoError.Display.self, RydshiftMirror.IoError.Debug.self, crate.deprecated_methods.drop_glue_1.self)
+                    } catch let panic_1 {
+                        let called_closure_16: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_1) = temporary_2 {
+                                temporary_2 = nil
+                                try dropped_1.drop()
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_1, called_closure_16)
+                        throw panic_1
+                    }
+                    if case .`some`(let dropped_1) = temporary_2 {
+                        temporary_2 = nil
+                        try dropped_1.drop()
+                    }
+                }
+                do {
+                    var temporary_3: Swift.Optional<RydshiftMirror.IoError> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        let value_9: RydshiftMirror.Str = RydshiftMirror.Str("io kind")
+                        temporary_3 = .`some`(RydshiftMirror.IoError.fromKind(("PermissionDenied" as Swift.String)))
+                        try crate.deprecated_methods.described(value_9, temporary_3!, RydshiftMirror.IoError.Error.self, RydshiftMirror.IoError.Display.self, RydshiftMirror.IoError.Debug.self, crate.deprecated_methods.drop_glue_1.self)
+                    } catch let panic_2 {
+                        let called_closure_17: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_2) = temporary_3 {
+                                temporary_3 = nil
+                                try dropped_2.drop()
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_2, called_closure_17)
+                        throw panic_2
+                    }
+                    if case .`some`(let dropped_2) = temporary_3 {
+                        temporary_3 = nil
+                        try dropped_2.drop()
+                    }
+                }
+                let mutex: RydshiftMirror.Mutex<Swift.Int32> = RydshiftMirror.Mutex<Swift.Int32>((1 as Swift.Int32))
+                do {
+                    let _held: RydshiftMirror.RustResult<RydshiftMirror.MutexGuard<Swift.Int32>, RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>> = try mutex.lock()
+                    do throws(RydshiftMirror.Panic) {
+                        block: do {
+                            block_1: do {
+                                let value_10: RydshiftMirror.RustResult<RydshiftMirror.MutexGuard<Swift.Int32>, RydshiftMirror.TryLockError<RydshiftMirror.MutexGuard<Swift.Int32>>> = mutex.tryLock()
+                                if !(!value_10.isOk) {
+                                    break block_1
+                                }
+                                let error: RydshiftMirror.TryLockError<RydshiftMirror.MutexGuard<Swift.Int32>> = value_10.errValue
+                                do throws(RydshiftMirror.Panic) {
+                                    try crate.deprecated_methods.described(RydshiftMirror.Str("blocked"), error, RydshiftMirror.TryLockError<RydshiftMirror.MutexGuard<Swift.Int32>>.Error<crate.deprecated_methods._Layout3>.self, RydshiftMirror.TryLockError<RydshiftMirror.MutexGuard<Swift.Int32>>.Display.self, RydshiftMirror.TryLockError<RydshiftMirror.MutexGuard<Swift.Int32>>.Debug.self, crate.deprecated_methods.drop_glue_2.self)
+                                } catch let panic_3 {
+                                    let called_closure_18: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                        if case .poisoned(let poisoned) = error {
+                                            poisoned.intoInner().drop()
+                                        }
+                                    }
+                                    RydshiftMirror.Panics.unwinding(panic_3, called_closure_18)
+                                    throw panic_3
+                                }
+                                if case .poisoned(let poisoned) = error {
+                                    poisoned.intoInner().drop()
+                                }
+                                break block
+                            }
+                        }
+                    } catch let panic_4 {
+                        let called_closure_19: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if case .ok(let payload) = _held {
+                                payload.drop()
+                            }
+                            if case .err(let payload) = _held {
+                                payload.intoInner().drop()
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_4, called_closure_19)
+                        throw panic_4
+                    }
+                    if case .ok(let payload) = _held {
+                        payload.drop()
+                    }
+                    if case .err(let payload) = _held {
+                        payload.intoInner().drop()
+                    }
+                }
+                let hook: RydshiftMirror.Owning<RydshiftMirror.PanicHookInfo, ()> = try RydshiftMirror.Panics.takeHook()
+                var live_hook: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let called_closure_20: (RydshiftMirror.PanicHookInfo) throws(RydshiftMirror.Panic) -> () = { (ignored: RydshiftMirror.PanicHookInfo) throws(RydshiftMirror.Panic) -> () in
+                        return
+                    }
+                    try RydshiftMirror.Panics.setHook(RydshiftMirror.Owning(called_closure_20, drop: nil))
+                    let called_closure_21: () throws(RydshiftMirror.Panic) -> Swift.Never = { () throws(RydshiftMirror.Panic) -> Swift.Never in
+                        let _guard: RydshiftMirror.RustResult<RydshiftMirror.MutexGuard<Swift.Int32>, RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>> = try mutex.lock()
+                        do throws(RydshiftMirror.Panic) {
+                            try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("poisoned")), at: RydshiftMirror.Location(file: "tooling/testground/src/deprecated_methods.rs", line: (90 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        } catch let panic_5 {
+                            let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                if case .ok(let payload) = _guard {
+                                    payload.drop()
+                                }
+                                if case .err(let payload) = _guard {
+                                    payload.intoInner().drop()
+                                }
+                            }
+                            RydshiftMirror.Panics.unwinding(panic_5, called_closure_0)
+                            throw panic_5
+                        }
+                    }
+                    let unwound: RydshiftMirror.RustResult<Swift.Never, RydshiftMirror.Box<RydshiftMirror.DynAny>> = RydshiftMirror.Panics.catchUnwind(called_closure_21)
+                    var live_unwound: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        live_hook = false
+                        try RydshiftMirror.Panics.setHook(hook)
+                        do {
+                            var value_11: RydshiftMirror.Arguments
+                            let args: RydshiftMirror.Tuple1<Swift.Bool> = RydshiftMirror.Tuple1(unwound.isErr)
+                            let value_12: Swift.Bool = args._0
+                            let called_closure_22: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Boolean.Display.fmt(value_12, formatter_6)
+                            }
+                            let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_22)]
+                            value_11 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("unwound "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                            try RydshiftMirror.Io.print(value_11)
+                        }
+                        block_2: do {
+                            block_3: do {
+                                let value_13: RydshiftMirror.RustResult<RydshiftMirror.MutexGuard<Swift.Int32>, RydshiftMirror.TryLockError<RydshiftMirror.MutexGuard<Swift.Int32>>> = mutex.tryLock()
+                                if !((!value_13.isOk) && value_13.errValue.isPoisoned) {
+                                    break block_3
+                                }
+                                let error_1: RydshiftMirror.TryLockError<RydshiftMirror.MutexGuard<Swift.Int32>> = value_13.errValue
+                                var live_error_1: Swift.Bool = true
+                                do throws(RydshiftMirror.Panic) {
+                                    try crate.deprecated_methods.described(RydshiftMirror.Str("poisoned"), error_1, RydshiftMirror.TryLockError<RydshiftMirror.MutexGuard<Swift.Int32>>.Error<crate.deprecated_methods._Layout3>.self, RydshiftMirror.TryLockError<RydshiftMirror.MutexGuard<Swift.Int32>>.Display.self, RydshiftMirror.TryLockError<RydshiftMirror.MutexGuard<Swift.Int32>>.Debug.self, crate.deprecated_methods.drop_glue_2.self)
+                                    if RydshiftMirror.Live.holds(live_error_1) {
+                                        live_error_1 = false
+                                        if case .poisoned(let poisoned) = error_1 {
+                                            poisoned.intoInner().drop()
+                                        }
+                                    }
+                                    if RydshiftMirror.Live.holds(live_unwound) {
+                                        live_unwound = false
+                                        if case .err(let payload) = unwound {
+                                            try payload.value.drop()
+                                        }
+                                    }
+                                    if RydshiftMirror.Live.holds(live_hook) {
+                                        live_hook = false
+                                        try hook.drop()
+                                    }
+                                    if RydshiftMirror.Live.holds(live_object) {
+                                        live_object = false
+                                        try object.value.drop()
+                                    }
+                                    return
+                                } catch let panic_6 {
+                                    let called_closure_23: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                        if RydshiftMirror.Live.holds(live_error_1) {
+                                            if case .poisoned(let poisoned) = error_1 {
+                                                poisoned.intoInner().drop()
+                                            }
+                                        }
+                                    }
+                                    RydshiftMirror.Panics.unwinding(panic_6, called_closure_23)
+                                    throw panic_6
+                                }
+                            }
+                            if RydshiftMirror.Live.holds(live_unwound) {
+                                live_unwound = false
+                                if case .err(let payload) = unwound {
+                                    try payload.value.drop()
+                                }
+                            }
+                            if RydshiftMirror.Live.holds(live_hook) {
+                                live_hook = false
+                                try hook.drop()
+                            }
+                            if RydshiftMirror.Live.holds(live_object) {
+                                live_object = false
+                                try object.value.drop()
+                            }
+                            return
+                        }
+                    } catch let panic_7 {
+                        let called_closure_24: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_unwound) {
+                                if case .err(let payload) = unwound {
+                                    try payload.value.drop()
+                                }
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_7, called_closure_24)
+                        throw panic_7
+                    }
+                } catch let panic_8 {
+                    let called_closure_25: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_hook) {
+                            try hook.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_8, called_closure_25)
+                    throw panic_8
+                }
+            } catch let panic_9 {
+                let called_closure_26: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_object) {
+                        try object.value.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_9, called_closure_26)
+                throw panic_9
+            }
+        }
+
+        public struct Asserting {
+            public var _0: Swift.Int8
+
+            public init(_ _0: Swift.Int8) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl10: RydshiftMirror.PartialEqWitness {
+            public typealias Value = crate.deprecated_methods.Asserting
+
+            public typealias Other = crate.deprecated_methods.Asserting
+
+            public static func eq(_ this: crate.deprecated_methods.Asserting, _ other: crate.deprecated_methods.Asserting, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try Self.eq(this, other)
+            }
+
+            public static func eq(_ this: crate.deprecated_methods.Asserting, _ other: crate.deprecated_methods.Asserting) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return this._0 == other._0
+            }
+        }
+
+        public enum impl11: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.deprecated_methods.Asserting
+
+            public static func fmt(_ this: crate.deprecated_methods.Asserting, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Swift.Int8 = this._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int8>.Debug.fmt(value, formatter)
+                }
+                return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Asserting"), [RydshiftMirror.DynDebug(called_closure_0)])
+            }
+        }
+
+        public enum impl12: RydshiftMirror.EqWitness {
+            public typealias Value = crate.deprecated_methods.Asserting
+
+            public static func assertReceiverIsTotalEq(_ this: crate.deprecated_methods.Asserting) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.Int8> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: Swift.Int8 = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.Int8>.Display.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("asserting "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public enum impl13: RydshiftMirror.PartialOrdWitness {
+            public typealias Value = crate.deprecated_methods.Asserting
+
+            public typealias Other = crate.deprecated_methods.Asserting
+
+            public static func partialCmp(_ this: crate.deprecated_methods.Asserting, _ other: crate.deprecated_methods.Asserting, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
+                return try Self.partialCmp(this, other)
+            }
+
+            public static func partialCmp(_ this: crate.deprecated_methods.Asserting, _ other: crate.deprecated_methods.Asserting) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.Ordering> {
+                return Swift.Optional<RydshiftMirror.Ordering>.`some`(try crate.deprecated_methods.impl14.cmp(this, other))
+            }
+        }
+
+        public enum impl14: RydshiftMirror.OrdWitness {
+            public typealias Value = crate.deprecated_methods.Asserting
+
+            public typealias Comparing = crate.deprecated_methods.impl13
+
+            public static func cmp(_ this: crate.deprecated_methods.Asserting, _ other: crate.deprecated_methods.Asserting) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ordering {
+                return try RydshiftMirror.Integer<Swift.Int8>.Ord.cmp(this._0, other._0)
+            }
+        }
+
+        public static func asserted<T, Witness2: RydshiftMirror.PartialEqWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness2: Witness2.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> () where Witness2.Value == T, Witness2.Other == T, DropT.Value == T {
+            try RydshiftMirror.EqPartialEq<Witness2>.assertReceiverIsTotalEq(value)
+            return
+        }
+
+        public static func ordered<T, Witness1: RydshiftMirror.OrdWitness, Witness2: RydshiftMirror.PartialOrdWitness, Witness3: RydshiftMirror.PartialEqWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, Witness2.Value == T, Witness2.Other == T, Witness3.Value == T, Witness3.Other == T, DropT.Value == T {
+            try RydshiftMirror.EqPartialEq<Witness3>.assertReceiverIsTotalEq(value)
+            try crate.deprecated_methods.asserted(value, RydshiftMirror.EqPartialEq<Witness3>.self, DropT.self)
+            return
+        }
+
+        public static func assertions() throws(RydshiftMirror.Panic) -> () {
+            try crate.deprecated_methods.impl12.assertReceiverIsTotalEq(crate.deprecated_methods.Asserting((1 as Swift.Int8)))
+            try crate.deprecated_methods.asserted(crate.deprecated_methods.Asserting((2 as Swift.Int8)), RydshiftMirror.AssertedPartialEq<crate.deprecated_methods.impl10, crate.deprecated_methods.impl12>.self, RydshiftMirror.NoGlue<crate.deprecated_methods.Asserting>.self)
+            try crate.deprecated_methods.ordered(crate.deprecated_methods.Asserting((3 as Swift.Int8)), crate.deprecated_methods.impl14.self, crate.deprecated_methods.impl13.self, RydshiftMirror.AssertedPartialEq<crate.deprecated_methods.impl10, crate.deprecated_methods.impl12>.self, RydshiftMirror.NoGlue<crate.deprecated_methods.Asserting>.self)
+            try crate.deprecated_methods.asserted(crate.deprecated_methods.Asserting((4 as Swift.Int8)), RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<crate.deprecated_methods.Asserting, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.AssertedPartialEq<crate.deprecated_methods.impl10, crate.deprecated_methods.impl12>>>.self, RydshiftMirror.NoGlue<crate.deprecated_methods.Asserting>.self)
+            try crate.deprecated_methods.asserted([crate.deprecated_methods.Asserting((5 as Swift.Int8))], RydshiftMirror.EqPartialEq<RydshiftMirror.Arrays<crate.deprecated_methods.Asserting>.PartialEq<RydshiftMirror.AssertedPartialEq<crate.deprecated_methods.impl10, crate.deprecated_methods.impl12>>>.self, RydshiftMirror.NoGlue<Swift.Array<crate.deprecated_methods.Asserting>>.self)
+            try crate.deprecated_methods.asserted(("c" as Swift.Unicode.Scalar), RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<Swift.Unicode.Scalar>>.self, RydshiftMirror.NoGlue<Swift.Unicode.Scalar>.self)
+            try RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>.assertReceiverIsTotalEq(RydshiftMirror.Str("text"))
+            return
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try crate.deprecated_methods.errors()
+            try crate.deprecated_methods.assertions()
+            return
+        }
+
+        public enum drop_glue_0: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.DynError
+
+            public static func drop(_ value: RydshiftMirror.DynError) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_1: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.IoError
+
+            public static func drop(_ value: RydshiftMirror.IoError) throws(RydshiftMirror.Panic) -> () {
+                try value.drop()
+            }
+        }
+
+        public enum drop_glue_2: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.TryLockError<RydshiftMirror.MutexGuard<Swift.Int32>>
+
+            public static func drop(_ value: RydshiftMirror.TryLockError<RydshiftMirror.MutexGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () {
+                if case .poisoned(let poisoned) = value {
+                    poisoned.intoInner().drop()
+                }
+            }
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (0 as Swift.Int), align: (1 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("testground::deprecated_methods::Inner")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 828610595757309252, high: 5538238835561733369)
+            }
+        }
+
+        public enum _Layout1: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (0 as Swift.Int), align: (1 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("testground::deprecated_methods::Legacy")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 8075312603335856122, high: 5616715390893149604)
+            }
+        }
+
+        public enum _Layout2: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (0 as Swift.Int), align: (1 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("testground::deprecated_methods::Sourced")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 16121106923022237896, high: 17654814718417050895)
+            }
+        }
+
+        public enum _Layout3: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (8 as Swift.Int), bytes: (1 as Swift.Int), start: (0 as Swift.UInt128), end: (1 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("std::sync::poison::PoisonError<std::sync::poison::mutex::MutexGuard<'_, i32>>")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 17556712250972023781, high: 15399387738511008340)
+            }
+        }
+    }
+}

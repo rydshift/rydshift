@@ -67,7 +67,7 @@ function dropGlue11(value: Reader): void {
 function dropGlue12(value: LoudWitness): void {
 	drop_4(value);
 }
-function tryLockKind<T>(error: TryLockErrorType<T>, drop0?: (value: T) => void): string {
+export function tryLockKind<T>(error: TryLockErrorType<T>, drop0?: (value: T) => void): string {
 	let matched: boolean = false;
 	let poisoned!: PoisonErrorType<T>;
 	if (!matched && true && error.tag === "Poisoned" && (poisoned = error[0], true)) {
@@ -81,7 +81,7 @@ function tryLockKind<T>(error: TryLockErrorType<T>, drop0?: (value: T) => void):
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Witness = {
+export type Witness = {
 	0: MutexType<number>;
 };
 export function drop(self: Witness): undefined {
@@ -199,7 +199,7 @@ export function drop(self: Witness): undefined {
 		}
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let patternValue2: ResultType<MutexGuardType<number>, TryLockErrorType<MutexGuardType<number>>> = Mutex.tryLock(self[0]);
 	let matched2: boolean = false;
@@ -311,7 +311,7 @@ export function drop(self: Witness): undefined {
 		}
 	}
 	if (!matched2) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let v6!: Arguments;
 	const args11: [MutexType<number>] = [self[0]] satisfies [MutexType<number>];
@@ -330,7 +330,7 @@ export function drop(self: Witness): undefined {
 	print(v6);
 	return;
 }
-type Locker = {
+export type Locker = {
 	0: MutexType<number>;
 };
 export function drop_2(self: Locker): undefined {
@@ -411,7 +411,7 @@ export function drop_2(self: Locker): undefined {
 		}
 	}
 }
-type Reader = {
+export type Reader = {
 	0: RwLockType<number>;
 };
 export function drop_3(self: Reader): undefined {
@@ -532,12 +532,11 @@ export function drop_3(self: Reader): undefined {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Loud = {};
+export type Loud = {};
 export function fmt(self: Loud, _formatter: FormatterType): ResultType<undefined, FmtErrorType> {
-	panicArguments(Fmt.compose(["loud"], [], []), panicSite1);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["loud"], [], []), panicSite1);
 }
-type LoudWitness = {
+export type LoudWitness = {
 	0: MutexType<Loud>;
 };
 export function drop_4(self: LoudWitness): undefined {
@@ -748,7 +747,7 @@ export function main(): undefined {
 						}
 					}
 					if (!matched) {
-						panicLiteral("internal error: entered unreachable code: no match arm matched");
+						return panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
 				} catch (thrown3) {
 					unwound3 = true;
@@ -961,7 +960,7 @@ export function panicCaseMutexPoisonedWhileUnwinding(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					panicArguments(Fmt.compose(["boom"], [], []), panicSite6);
+					return panicArguments(Fmt.compose(["boom"], [], []), panicSite6);
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
@@ -998,7 +997,7 @@ export function panicCaseGuardTakenWhileUnwinding(): undefined {
 			{
 				let unwound = false;
 				try {
-					panicArguments(Fmt.compose(["boom"], [], []), panicSite7);
+					return panicArguments(Fmt.compose(["boom"], [], []), panicSite7);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -1057,7 +1056,7 @@ export function panicCaseRwlockPoisonedByWriter(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					panicArguments(Fmt.compose(["boom"], [], []), panicSite9);
+					return panicArguments(Fmt.compose(["boom"], [], []), panicSite9);
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {
@@ -1116,7 +1115,7 @@ export function panicCaseRwlockNeverPoisonedByReader(): undefined {
 			{
 				let unwound2 = false;
 				try {
-					panicArguments(Fmt.compose(["boom"], [], []), panicSite11);
+					return panicArguments(Fmt.compose(["boom"], [], []), panicSite11);
 				} catch (thrown2) {
 					unwound2 = true;
 					unwinding(thrown2, () => {

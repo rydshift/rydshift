@@ -54,7 +54,7 @@ export function grown(circle: Circle, by: number): Circle {
 	const call = Island.begin();
 	islandCodec1.encode(call, circle);
 	Island.u32.encode(call, by);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2028", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2866", call);
 	const value3 = islandCodec1.decode(answer);
 	Island.finish(answer);
 	return value3;
@@ -62,7 +62,7 @@ export function grown(circle: Circle, by: number): Circle {
 export function radius(circle: Circle): number {
 	const call = Island.begin();
 	islandCodec1.encode(call, circle);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2029", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2867", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;

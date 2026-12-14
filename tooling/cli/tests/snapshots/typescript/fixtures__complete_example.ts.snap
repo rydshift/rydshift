@@ -787,13 +787,15 @@ export function main(): undefined {
 		print(v20);
 		UserAccount.recordLoginActivity(userAccount, RustString.toString("2024-01-01T12:00:00Z", Str.Display));
 		print(Fmt.compose(["User setup completed successfully!\n"], [], []));
-		loop: for (const item of [
+		const items: AccountType[] = [
 			("BasicUser" satisfies AccountType) as AccountType,
 			("PremiumUser" satisfies AccountType) as AccountType,
 			("BusinessUser" satisfies AccountType) as AccountType,
 			("AdminUser" satisfies AccountType) as AccountType
-		] satisfies AccountType[]) {
-			const accountType: AccountType = item;
+		] satisfies AccountType[];
+		const len = items.length;
+		loop: for (let i = 0; i < len; i = i + 1) {
+			const accountType: AccountType = items[i] as AccountType;
 			userAccount.accountType = accountType;
 			let v21!: Arguments;
 			const args41: [number] = [UserAccount.calculateLoyaltyRewardPoints(userAccount, 100)] satisfies [number];
@@ -832,7 +834,7 @@ export function main(): undefined {
 		print(v22);
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const invalidRegistration: UserRegistrationData = {
 		preferredUsername: RustString.toString("ab", Str.Display),
@@ -877,8 +879,9 @@ export function main(): undefined {
 			walletId: RustString.toString("wallet", Str.Display)
 		} satisfies PaymentMethod) as PaymentMethod
 	] satisfies PaymentMethod[];
-	loop2: for (const item2 of paymentMethods) {
-		const method: PaymentMethod = item2;
+	const len2 = paymentMethods.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const method: PaymentMethod = paymentMethods[i2] as PaymentMethod;
 		let v24!: RustStringType;
 		let matched2: boolean = false;
 		let cardNumber!: RustStringType;
@@ -1057,13 +1060,15 @@ export function main(): undefined {
 		}]);
 		print(v31);
 	}
-	loop3: for (const item3 of [
+	const items2: SubscriptionStatus[] = [
 		("ActiveSubscription" satisfies SubscriptionStatus) as SubscriptionStatus,
 		("ExpiredSubscription" satisfies SubscriptionStatus) as SubscriptionStatus,
 		("CancelledSubscription" satisfies SubscriptionStatus) as SubscriptionStatus,
 		("PendingPayment" satisfies SubscriptionStatus) as SubscriptionStatus
-	] satisfies SubscriptionStatus[]) {
-		const status: SubscriptionStatus = item3;
+	] satisfies SubscriptionStatus[];
+	const len3 = items2.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const status: SubscriptionStatus = items2[i3] as SubscriptionStatus;
 		let v32!: string;
 		let matched3: boolean = false;
 		if (!matched3 && status === "ActiveSubscription") {
@@ -1126,8 +1131,9 @@ export function main(): undefined {
 			alertMessage: RustString.toString("new device", Str.Display)
 		} satisfies NotificationEvent) as NotificationEvent
 	] satisfies NotificationEvent[];
-	loop4: for (const item4 of events) {
-		const event: NotificationEvent = item4;
+	const len4 = events.length;
+	loop4: for (let i4 = 0; i4 < len4; i4 = i4 + 1) {
+		const event: NotificationEvent = events[i4] as NotificationEvent;
 		let v34!: RustStringType;
 		let matched4: boolean = false;
 		let userId!: number;

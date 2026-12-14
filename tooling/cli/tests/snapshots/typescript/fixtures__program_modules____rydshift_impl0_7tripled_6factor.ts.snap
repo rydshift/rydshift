@@ -1,0 +1,13 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../fixtures.std-locations.ts";
+var TIMESCell: {
+	v: number;
+} | undefined;
+export function TIMES(): number {
+	if (TIMESCell === void 0) {
+		TIMESCell = { v: 3 };
+	}
+	return TIMESCell.v;
+}

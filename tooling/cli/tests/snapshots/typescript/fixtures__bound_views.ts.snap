@@ -12,7 +12,7 @@ function dropGlue0(value: RcType<string>): void {
 function dropGlue1(value: RcType<string>): void {
 	Rc.drop(value);
 }
-function shown<
+export function shown<
 	D,
 	Associated0 = unknown
 >(value: D, dictionary1: {
@@ -61,17 +61,17 @@ function shown<
 		}
 	}
 }
-function asBytesLen<T>(value: T, dictionary1: {
+export function asBytesLen<T>(value: T, dictionary1: {
 	"asRef"(value: T): number[] | SliceMut<number>;
 }, drop0?: (value: T) => void): number | bigint {
 	return IntegerCrossing.wideHybrid(Vec.len(dictionary1.asRef(value)));
 }
-function asStrLen<T>(value: T, dictionary1: {
+export function asStrLen<T>(value: T, dictionary1: {
 	"asRef"(value: T): string;
 }, drop0?: (value: T) => void): number | bigint {
 	return IntegerCrossing.wideHybrid(Str.len(dictionary1.asRef(value)));
 }
-function upper<T>(value: T, dictionary1: {
+export function upper<T>(value: T, dictionary1: {
 	"borrow"(value: T): string;
 }, drop0?: (value: T) => void): RustStringType {
 	{

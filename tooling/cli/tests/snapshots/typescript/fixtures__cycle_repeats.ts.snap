@@ -5,13 +5,13 @@ import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Char, Str, RustString, Fmt, print, Vec, Option, Tuple, Range, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, FormatterType, FmtErrorType, RustStringType, CycleIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/cycle_repeats.rs", 35, 10);
-type Player = {
+export type Player = {
 	name: RustStringType;
 };
 export function fmt(self: Player, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Player", ["name"], [self.name], [RustString.Debug]);
 }
-type Point = {
+export type Point = {
 	x: number;
 };
 export function fmt2(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {

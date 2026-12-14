@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I32, I64, Isize, U8, U16, U32, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, print, IpAddr, Ipv4Addr, Vec, Mem, Cmp, some, unwinding, Option, Tuple, Unit, ref, RefRecord, deref, Rc, Duration, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, IterDebug, Layouts, Location, Cow, RandomState, OsStr, Path } from "@rydshift/mirror";
+import { I8, I32, I64, Isize, U8, U16, U32, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, print, IpAddr, Ipv4Addr, Vec, Mem, Cmp, some, unwinding, Option, Tuple, Unit, ref, RefRecord, deref, derefPlace, lent, Rc, Duration, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, Iter, IterDebug, Layouts, Location, Cow, RandomState, OsStr, Path } from "@rydshift/mirror";
 import type { IpAddrType, Ipv4AddrType, OptionType, Arguments, Argument, Ref, RcType, DurationType, FormatterType, OrderingType, SliceMut, BTreeMapType, BTreeSetType, VecDequeType, RustStringType, HasherType, CowType, SortLayout, ArrayIter, RevIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/bound_std_values.rs", 54, 21);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
@@ -18,12 +18,12 @@ const panicSite9 = Location.at("tooling/fixtures/src/bound_std_values.rs", 253, 
 function dropGlue0(value: RcType<string>): void {
 	Rc.drop(value);
 }
-function made<T>(dictionary1: {
+export function made<T>(dictionary1: {
 	readonly default: () => T;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.default();
 }
-function defaults(): undefined {
+export function defaults(): undefined {
 	const pair: [number, RustStringType] = made<[number, RustStringType]>(Tuple.Default<[number, RustStringType]>([U8.Default, RustString.Default]));
 	const triple: [boolean, string, OptionType<number>] = made<[boolean, string, OptionType<number>]>(Tuple.Default<[boolean, string, OptionType<number>]>([
 		Bool.Default,
@@ -176,17 +176,17 @@ function defaults(): undefined {
 		}
 	]);
 	print(v2);
-	const lent: number[] | SliceMut<number> = made<number[] | SliceMut<number>>({ default: () => {
+	const lent2: number[] | SliceMut<number> = derefPlace<number[] | SliceMut<number>>(made<number[] | SliceMut<number>>({ default: () => {
 		return [];
-	} });
+	} }));
 	const lentText: Ref<string> = made<Ref<string>>({ default: () => {
 		return RefRecord.defaultStr();
 	} });
 	let v3!: Arguments;
 	const args5: [number | bigint, boolean, number[] | SliceMut<number>, Ref<string>] = [
-		IntegerCrossing.wideHybrid(Vec.len(lent)),
+		IntegerCrossing.wideHybrid(Vec.len(lent2)),
 		Str.isEmpty(lentText.v),
-		lent,
+		lent2,
 		lentText
 	] satisfies [number | bigint, boolean, number[] | SliceMut<number>, Ref<string>];
 	const args6: Argument[] = [
@@ -366,7 +366,7 @@ function defaults(): undefined {
 	print(v5);
 	return;
 }
-function madeFrom<
+export function madeFrom<
 	A,
 	B
 >(value: A, dictionary2: {
@@ -445,7 +445,7 @@ function madeFrom<
 		}
 	}
 }
-function conversions(): undefined {
+export function conversions(): undefined {
 	let v!: Arguments;
 	const args: [RustStringType] = [madeFrom<string, RustStringType>("x", { from: (value: string) => {
 		return RustString.fromChar(value);
@@ -830,7 +830,7 @@ function conversions(): undefined {
 	print(v19);
 	return;
 }
-function summed<
+export function summed<
 	T,
 	U,
 	Associated0 = unknown
@@ -892,7 +892,7 @@ function summed<
 		}
 	}
 }
-function product<
+export function product<
 	T,
 	U,
 	Associated0 = unknown
@@ -954,7 +954,7 @@ function product<
 		}
 	}
 }
-function quotient<
+export function quotient<
 	T,
 	U,
 	Associated0 = unknown
@@ -1016,7 +1016,7 @@ function quotient<
 		}
 	}
 }
-function remainder<
+export function remainder<
 	T,
 	U,
 	Associated0 = unknown
@@ -1078,7 +1078,7 @@ function remainder<
 		}
 	}
 }
-function shifted<
+export function shifted<
 	T,
 	U,
 	Associated0 = unknown
@@ -1140,7 +1140,7 @@ function shifted<
 		}
 	}
 }
-function masked<
+export function masked<
 	T,
 	U,
 	Associated0 = unknown
@@ -1202,7 +1202,7 @@ function masked<
 		}
 	}
 }
-function joined<
+export function joined<
 	T,
 	U,
 	Associated0 = unknown
@@ -1264,7 +1264,7 @@ function joined<
 		}
 	}
 }
-function inverted<
+export function inverted<
 	T,
 	Associated0 = unknown
 >(value: T, dictionary1: {
@@ -1299,7 +1299,7 @@ function inverted<
 		}
 	}
 }
-function reduced<
+export function reduced<
 	T,
 	U
 >(value: T, other: U, dictionary2: {
@@ -1363,7 +1363,7 @@ function reduced<
 		}
 	}
 }
-function operators(): undefined {
+export function operators(): undefined {
 	let v!: Arguments;
 	const args: [DurationType, DurationType] = [product<DurationType, number, DurationType>(Duration.fromMillis(1500n), 3, Duration.Mul), product<number, DurationType, DurationType>(2, Duration.fromSecs(4n), Duration.ScalarMul)] satisfies [DurationType, DurationType];
 	const args2: Argument[] = [Fmt.arg(args[0], Duration.Debug.fmt), Fmt.arg(args[1], Duration.Debug.fmt)] satisfies Argument[];
@@ -1675,7 +1675,7 @@ function operators(): undefined {
 	print(v10);
 	return;
 }
-function borrowed<
+export function borrowed<
 	T,
 	U
 >(value: T, dictionary2: {
@@ -1722,7 +1722,7 @@ function borrowed<
 		}
 	}
 }
-function cleared<
+export function cleared<
 	T,
 	U
 >(value: T, dictionary2: {
@@ -1813,7 +1813,7 @@ function cleared<
 		}
 	}
 }
-function shouted<T>(value: T, dictionary1: {
+export function shouted<T>(value: T, dictionary1: {
 	"borrowMut"(value: T | Ref<T>): Ref<string>;
 }, dictionary2: {
 	"borrow"(value: T): string;
@@ -1821,11 +1821,11 @@ function shouted<T>(value: T, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			const string_: Ref<string> = dictionary1.borrowMut(ref(() => {
+			const string_: Ref<string> = (dictionary1.borrowMut(ref(() => {
 				return value;
 			}, (value2: T) => {
 				value = value2;
-			}));
+			})) as unknown) as Ref<string>;
 			string_.v = Str.toAsciiUppercase(string_.v);
 			return RustString.from(dictionary2.borrow(value));
 		} catch (thrown) {
@@ -1845,7 +1845,7 @@ function shouted<T>(value: T, dictionary1: {
 		}
 	}
 }
-function exchanged<
+export function exchanged<
 	T,
 	U
 >(value: T, other: U, dictionary2: {
@@ -1904,7 +1904,7 @@ function exchanged<
 		}
 	}
 }
-function swappedIn<
+export function swappedIn<
 	T,
 	U
 >(value: T, other: U | Ref<U>, dictionary2: {
@@ -1936,7 +1936,7 @@ function swappedIn<
 		}
 	}
 }
-function writtenObjects(): undefined {
+export function writtenObjects(): undefined {
 	let items: ArrayIter<number> = Vec.intoIter<number>(Vec.made([
 		1,
 		2,
@@ -2085,8 +2085,8 @@ function writtenObjects(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v4!: Arguments;
-	const args7: [RustStringType] = [cleared<VecDequeType<number>, VecDequeType<number>>(deque, { borrowMut: (value: VecDequeType<number>) => {
-		return deref(value);
+	const args7: [RustStringType] = [cleared<VecDequeType<number>, VecDequeType<number>>(deque, { borrowMut: (value: Ref<VecDequeType<number>>) => {
+		return value.v;
 	} }, { borrow: (value: VecDequeType<number>) => {
 		return value;
 	} }, VecDeque.Debug(I32.Debug), VecDeque.Default<number>({
@@ -2220,7 +2220,7 @@ function writtenObjects(): undefined {
 	print(v7);
 	return;
 }
-function views(): undefined {
+export function views(): undefined {
 	let pair: number[] = [1, 2] satisfies number[];
 	let v!: Arguments;
 	const args: [RustStringType] = [borrowed<number[], number[]>(pair, { borrow: (value: number[]) => {
@@ -2429,7 +2429,7 @@ function views(): undefined {
 	writtenObjects();
 	return;
 }
-function same<T>(first: T, second: T, dictionary2: {
+export function same<T>(first: T, second: T, dictionary2: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
@@ -2449,7 +2449,7 @@ function same<T>(first: T, second: T, dictionary2: {
 		isEq: true
 	}, first, second)] satisfies [boolean, boolean];
 }
-function ordered<T>(first: T, second: T, dictionary1: {
+export function ordered<T>(first: T, second: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -2472,7 +2472,7 @@ function ordered<T>(first: T, second: T, dictionary1: {
 		dictionary1.cmp(first, second)
 	] satisfies [boolean, boolean, boolean, OrderingType];
 }
-function largest<T>(items: T[] | SliceMut<T>, dictionary1: {
+export function largest<T>(items: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -2492,7 +2492,7 @@ function largest<T>(items: T[] | SliceMut<T>, dictionary1: {
 		return dictionary4.clone(value);
 	}), dictionary1, dictionary2);
 }
-function distinct<T>(items: T[] | SliceMut<T>, dictionary2: {
+export function distinct<T>(items: T[] | SliceMut<T>, dictionary2: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
@@ -2517,7 +2517,7 @@ function distinct<T>(items: T[] | SliceMut<T>, dictionary2: {
 		}
 	}, true, true, true, ["&", layout0]), HashMap.WIDE)));
 }
-function hinted<
+export function hinted<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
@@ -2579,7 +2579,7 @@ function hinted<
 		}
 	}
 }
-function takenBack<I>(items: I, dictionary1: {
+export function takenBack<I>(items: I, dictionary1: {
 	"nextBack"(iterator: I): OptionType<number>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
@@ -2675,7 +2675,7 @@ function takenBack<I>(items: I, dictionary1: {
 		}
 	}
 }
-function fusedTwice<I>(items: I, dictionary2: {
+export function fusedTwice<I>(items: I, dictionary2: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -2701,9 +2701,21 @@ function fusedTwice<I>(items: I, dictionary2: {
 		let unwound = false;
 		try {
 			return Vec.made([
-				Iter.next(Iter.fromRecordHybrid(items, dictionary2)),
-				Iter.next(Iter.fromRecordHybrid(items, dictionary2)),
-				Iter.next(Iter.fromRecordHybrid(items, dictionary2))
+				Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+					return items;
+				}, (value: I) => {
+					items = value;
+				})), dictionary2)),
+				Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+					return items;
+				}, (value2: I) => {
+					items = value2;
+				})), dictionary2)),
+				Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+					return items;
+				}, (value3: I) => {
+					items = value3;
+				})), dictionary2))
 			] satisfies OptionType<number>[], {
 				size: 2,
 				align: 1,
@@ -2743,7 +2755,7 @@ function fusedTwice<I>(items: I, dictionary2: {
 		}
 	}
 }
-function supertraits(): undefined {
+export function supertraits(): undefined {
 	let v!: Arguments;
 	const args: [[boolean, boolean], [boolean, boolean]] = [same<string>("a", "a", {
 		...Char.PartialEq,

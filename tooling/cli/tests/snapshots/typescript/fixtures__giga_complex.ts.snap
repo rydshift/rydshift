@@ -18,7 +18,7 @@ const panicSite10 = Location.at("tooling/fixtures/src/giga_complex.rs", 177, 62)
 function dropGlue0(value: PoisonErrorType<MutexGuardType<number>>): void {
 	MutexGuard.drop(PoisonError.intoInner(value));
 }
-type Vector2 = {
+export type Vector2 = {
 	x: number;
 	y: number;
 };
@@ -38,7 +38,7 @@ export function add(self: Vector2, other: Vector2): Vector2 {
 		y: I32.add(self.y, other.y, panicSite1)
 	} satisfies Vector2;
 }
-function level1(): undefined {
+export function level1(): undefined {
 	const v1: Vector2 = {
 		x: 1,
 		y: 2
@@ -74,16 +74,16 @@ function level1(): undefined {
 	print(v);
 	return;
 }
-type SmartBox<T> = {
+export type SmartBox<T> = {
 	value: T;
 };
 export function deref<T>(self: SmartBox<T>, drop0?: (value: T) => void): T {
 	return self.value;
 }
-type User = {
+export type User = {
 	name: RustStringType;
 };
-const User = { sayHello: function(self: User): undefined {
+export const User = { sayHello: function(self: User): undefined {
 	let v!: Arguments;
 	const args: [RustStringType] = [self.name] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
@@ -101,7 +101,7 @@ const User = { sayHello: function(self: User): undefined {
 	print(v);
 	return;
 } };
-function level2(): undefined {
+export function level2(): undefined {
 	const myBox: SmartBox<User> = { value: { name: RustString.toString("Rust", Str.Display) } satisfies User } satisfies SmartBox<User>;
 	User.sayHello(deref<User>(myBox));
 	return;
@@ -147,13 +147,13 @@ export function panicCaseRefcellDoubleBorrow(): undefined {
 var GLOBAL_LOCKCell: {
 	v: MutexType<number>;
 } | undefined;
-function GLOBAL_LOCK(): MutexType<number> {
+export function GLOBAL_LOCK(): MutexType<number> {
 	if (GLOBAL_LOCKCell === void 0) {
 		GLOBAL_LOCKCell = { v: Mutex.new(0) };
 	}
 	return GLOBAL_LOCKCell.v;
 }
-function dangerousFunction(): undefined {
+export function dangerousFunction(): undefined {
 	const operand: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(GLOBAL_LOCK());
 	let v!: MutexGuardType<number>;
 	{
@@ -194,7 +194,7 @@ function dangerousFunction(): undefined {
 		}
 	}
 }
-function level4(): undefined {
+export function level4(): undefined {
 	dangerousFunction();
 	const operand: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(GLOBAL_LOCK());
 	let v!: MutexGuardType<number>;
@@ -236,7 +236,7 @@ function level4(): undefined {
 		}
 	}
 }
-function level5(): undefined {
+export function level5(): undefined {
 	const x: string = "5";
 	const x2: number = Result.unwrap(I32.fromStr(x), ParseIntError.Debug, panicSite8);
 	const x3: number = I32.add(x2, 5, panicSite9);

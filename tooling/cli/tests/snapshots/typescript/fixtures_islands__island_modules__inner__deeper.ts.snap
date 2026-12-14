@@ -16,7 +16,7 @@ export function width(): number {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}.size, "usize");
 }
-function hidden(): number {
+export function hidden(): number {
 	return U32.cast({
 		size: 4,
 		align: 4,

@@ -23,7 +23,7 @@ function dropGlue0(value: Loud): void {
 var PANIC_ONCell: {
 	v: number;
 } | undefined;
-function PANIC_ON(): {
+export function PANIC_ON(): {
 	v: number;
 } {
 	if (PANIC_ONCell === void 0) {
@@ -31,7 +31,7 @@ function PANIC_ON(): {
 	}
 	return PANIC_ONCell;
 }
-type Loud = {
+export type Loud = {
 	0: number;
 };
 export function fmt(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -56,7 +56,7 @@ export function clone(self: Loud): Loud {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite0);
+		return panicArguments(v2, panicSite0);
 	}
 	let v3!: Arguments;
 	const args3: [number] = [self[0]] satisfies [number];
@@ -93,7 +93,7 @@ export function drop(self: Loud): undefined {
 	print(v);
 	return;
 }
-function twice<F extends {
+export function twice<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(call: F, dictionary2: {
 	readonly clone: (value: F, at?: LocationType) => F;
@@ -158,7 +158,7 @@ function twice<F extends {
 		}
 	}
 }
-function duplicate<F>(call: F, dictionary1: {
+export function duplicate<F>(call: F, dictionary1: {
 	readonly clone: (value: F, at?: LocationType) => F;
 } & {
 	"cloneFrom"?(target: F | Ref<F>, source: F, at?: LocationType): undefined;
@@ -434,7 +434,7 @@ export function main(): undefined {
 	const loud: Loud = { 0: 3 } satisfies Loud;
 	let live = true;
 	{
-		let unwound5 = false;
+		let unwound3 = false;
 		try {
 			live = false;
 			const make4 = (loud2: Loud): Remade<{
@@ -460,7 +460,7 @@ export function main(): undefined {
 			}["call"]> = make4(loud);
 			let live2 = true;
 			{
-				let unwound4 = false;
+				let unwound2 = false;
 				try {
 					const copy2: Remade<{
 						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -475,7 +475,7 @@ export function main(): undefined {
 					});
 					let live3 = true;
 					{
-						let unwound3 = false;
+						let unwound = false;
 						try {
 							let v8!: Arguments;
 							const args11: [number, number] = [held(), copy2()] satisfies [number, number];
@@ -513,20 +513,8 @@ export function main(): undefined {
 							Closure.drop(closure);
 							let v9!: undefined;
 							{
-								let unwound = false;
-								try {
-									v9 = void 0;
-								} catch (thrown) {
-									unwound = true;
-									unwinding(thrown, () => {
-										Closure.drop(closure);
-									});
-									throw thrown;
-								} finally {
-									if (!unwound) {
-										Closure.drop(closure);
-									}
-								}
+								v9 = void 0;
+								Closure.drop(closure);
 							}
 							print(Fmt.compose(["first dropped\n"], [], []));
 							live3 = false;
@@ -536,20 +524,8 @@ export function main(): undefined {
 							Closure.drop(closure2);
 							let v10!: undefined;
 							{
-								let unwound2 = false;
-								try {
-									v10 = void 0;
-								} catch (thrown2) {
-									unwound2 = true;
-									unwinding(thrown2, () => {
-										Closure.drop(closure2);
-									});
-									throw thrown2;
-								} finally {
-									if (!unwound2) {
-										Closure.drop(closure2);
-									}
-								}
+								v10 = void 0;
+								Closure.drop(closure2);
 							}
 							const shared: number = 5;
 							const reads: {
@@ -594,48 +570,48 @@ export function main(): undefined {
 							}]);
 							print(v11);
 							return;
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
 								if (live3) {
 									Closure.drop(copy2);
 								}
 							});
-							throw thrown3;
+							throw thrown;
 						} finally {
-							if (!unwound3) {
+							if (!unwound) {
 								if (live3) {
 									Closure.drop(copy2);
 								}
 							}
 						}
 					}
-				} catch (thrown4) {
-					unwound4 = true;
-					unwinding(thrown4, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						if (live2) {
 							Closure.drop(held);
 						}
 					});
-					throw thrown4;
+					throw thrown2;
 				} finally {
-					if (!unwound4) {
+					if (!unwound2) {
 						if (live2) {
 							Closure.drop(held);
 						}
 					}
 				}
 			}
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					dropGlue0(loud);
 				}
 			});
-			throw thrown5;
+			throw thrown3;
 		} finally {
-			if (!unwound5) {
+			if (!unwound3) {
 				if (live) {
 					dropGlue0(loud);
 				}

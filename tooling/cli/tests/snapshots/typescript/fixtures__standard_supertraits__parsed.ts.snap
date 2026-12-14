@@ -3,28 +3,14 @@ source: tooling/cli/tests/generated.rs
 ---
 import "../fixtures.std-locations.ts";
 import { U8, U32, IntegerCrossing, Str, RustString, Fmt, print, Island, ok, err, unwinding, Result, TryFromIntError, Location } from "@rydshift/mirror";
-import type { DynBound, ResultType, Arguments, Argument, TryFromIntErrorType, RustStringType, LocationType } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, TryFromIntErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 122, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 157, 13);
 const panicSite2 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 162, 9);
 const panicSite3 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 167, 12);
 const panicSite4 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 175, 15);
+export interface BuiltTypes {}
 export type BuiltRecord<Self> = {
-	"value"(arg0: Self): number;
-	"three"(): Self;
-	readonly FromStr: {
-		readonly fromStr: (value: string) => ResultType<Self, RustStringType>;
-	} & {
-		readonly Err_drop?: ((value: RustStringType) => void) | undefined;
-	};
-	readonly Default: {
-		readonly default: () => Self;
-	};
-	readonly From: {
-		readonly from: (value: number, at?: LocationType) => Self;
-	};
-};
-export type BuiltObjectRecord<Self> = {
 	"value"(arg0: Self): number;
 	"three"(): Self;
 	readonly FromStr: {
@@ -47,10 +33,10 @@ export function three<Self>(dictionary1: {
 	readonly default: () => Self;
 }, dictionary3: {
 	readonly from: (value: number, at?: LocationType) => Self;
-}, dictionary4: DynBound<Self, BuiltObjectRecord<Self>, BuiltRecord<Self>>, drop0?: (value: Self) => void): Self {
+}, dictionary4: BuiltRecord<Self>, drop0?: (value: Self) => void): Self {
 	return dictionary3.from(3, panicSite0);
 }
-type Count = {
+export type Count = {
 	0: number;
 };
 export function default_(): Count {
@@ -60,7 +46,7 @@ export function from(value2: number): Count {
 	return { 0: U32.cast(value2, "u8") } satisfies Count;
 }
 export function fromStr(text: string): ResultType<Count, RustStringType> {
-	return Result.mapErr(Result.map(U8.tryCast(IntegerCrossing.wideHybrid(Str.len(text)), "usize"), pointed$[crate]_298262), (error: TryFromIntErrorType): RustStringType => {
+	return Result.mapErr(Result.map(U8.tryCast(IntegerCrossing.wideHybrid(Str.len(text)), "usize"), pointed$[crate]_330061), (error: TryFromIntErrorType): RustStringType => {
 		return RustString.toString(error, TryFromIntError.Display);
 	});
 }
@@ -68,12 +54,6 @@ export function value(self: Count): number {
 	return self[0];
 }
 export type WrappedRecord<Self> = {
-	"wrapped"(arg0: Self): number;
-	readonly From: {
-		readonly from: (value: number, at?: LocationType) => Self;
-	};
-};
-export type WrappedObjectRecord<Self> = {
 	"wrapped"(arg0: Self): number;
 	readonly From: {
 		readonly from: (value: number, at?: LocationType) => Self;
@@ -109,7 +89,7 @@ export function wrapped<Value>(self: Value, dictionary1: BuiltRecord<Value>, dro
 		}
 	}
 }
-function wrap<Value>(dictionary1: WrappedRecord<Value>, drop0?: (value: Value) => void): number {
+export function wrap<Value>(dictionary1: WrappedRecord<Value>, drop0?: (value: Value) => void): number {
 	let tmp!: Value | undefined;
 	{
 		let unwound = false;
@@ -138,7 +118,7 @@ function wrap<Value>(dictionary1: WrappedRecord<Value>, drop0?: (value: Value) =
 		}
 	}
 }
-function parse<Value>(text: string, dictionary1: BuiltRecord<Value>, drop0?: (value: Value) => void): ResultType<number, RustStringType> {
+export function parse<Value>(text: string, dictionary1: BuiltRecord<Value>, drop0?: (value: Value) => void): ResultType<number, RustStringType> {
 	const try_: ResultType<Value, RustStringType> = dictionary1.FromStr.fromStr(text);
 	if (!try_.ok) {
 		return err(try_.error);
@@ -200,15 +180,7 @@ export type FromGivenRecord<
 		readonly from: (value: Given, at?: LocationType) => Self;
 	};
 };
-export type FromGivenObjectRecord<
-	Self,
-	Given
-> = {
-	readonly From: {
-		readonly from: (value: Given, at?: LocationType) => Self;
-	};
-};
-function made<
+export function made<
 	Given,
 	Value
 >(given: Given, dictionary2: FromGivenRecord<Value, Given>, drop0?: (value: Given) => void, drop1?: (value: Value) => void): Value {
@@ -241,7 +213,7 @@ function made<
 }
 export function run(): undefined {
 	let v!: Arguments;
-	const args: [number, number] = [wrap<Count>(impl4(impl3(impl2, impl0, impl1), impl1)), made<number, number>(7, impl5<number, number>({ from: (value: number) => {
+	const args: [number, number] = [wrap<Count>(impl4<Count, RustStringType>(impl3, impl1)), made<number, number>(7, impl5<number, number>({ from: (value: number) => {
 		return U32.cast(value, "u8");
 	} }, { from: (value: number) => {
 		return U32.cast(value, "u8");
@@ -274,7 +246,7 @@ export function run(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [ResultType<number, RustStringType>, RustStringType] = [parse<Count>("four", impl3(impl2, impl0, impl1)), made<string, RustStringType>("text", impl5<string, RustStringType>({ from: (value: string) => {
+	const args3: [ResultType<number, RustStringType>, RustStringType] = [parse<Count>("four", impl3), made<string, RustStringType>("text", impl5<string, RustStringType>({ from: (value: string) => {
 		return RustString.from(value);
 	} }, { from: (value: string) => {
 		return RustString.from(value);
@@ -317,55 +289,30 @@ export const impl1 = { from: (arg0: number, _at?: LocationType): Count => {
 export const impl2 = { fromStr: (arg0: string): ResultType<Count, RustStringType> => {
 	return fromStr(arg0);
 } };
-export function impl3(supertrait0: {
-	readonly fromStr: (value: string) => ResultType<Count, RustStringType>;
-} & {
-	readonly Err_drop?: ((value: RustStringType) => void) | undefined;
-}, supertrait1: {
-	readonly default: () => Count;
-}, supertrait2: {
-	readonly from: (value: number, at?: LocationType) => Count;
-}): {
-	"value"(arg0: Count): number;
-	"three"(): Count;
-	readonly FromStr: {
-		readonly fromStr: (value: string) => ResultType<Count, RustStringType>;
-	} & {
-		readonly Err_drop?: ((value: RustStringType) => void) | undefined;
-	};
-	readonly Default: {
-		readonly default: () => Count;
-	};
-	readonly From: {
-		readonly from: (value: number, at?: LocationType) => Count;
-	};
-} {
-	const record = {
-		value: (arg0: Count): number => {
-			return value(arg0);
-		},
-		three: (): Count => {
-			return three<Count>(supertrait0, supertrait1, supertrait2, record);
-		},
-		FromStr: supertrait0,
-		Default: supertrait1,
-		From: supertrait2
-	};
-	return record;
-}
+export const impl3 = {
+	value: (arg0: Count): number => {
+		return value(arg0);
+	},
+	three: (): Count => {
+		return three<Count>(impl2, impl0, impl1, impl3);
+	},
+	FromStr: impl2,
+	Default: impl0,
+	From: impl1
+};
 export function impl4<
 	Value,
 	Associated0 = unknown
 >(dictionary1: BuiltRecord<Value>, supertrait0: {
 	readonly from: (value: number, at?: LocationType) => Value;
 }, drop0?: (value: Value) => void): WrappedRecord<Value> {
-	const record2 = {
+	const record = {
 		wrapped: (arg0: Value): number => {
 			return wrapped(arg0, dictionary1, drop0);
 		},
 		From: supertrait0
 	};
-	return record2;
+	return record;
 }
 export function impl5<
 	Given,
@@ -375,12 +322,12 @@ export function impl5<
 }, supertrait0: {
 	readonly from: (value: Given, at?: LocationType) => Value;
 }, drop0?: (value: Given) => void, drop1?: (value: Value) => void): FromGivenRecord<Value, Given> {
-	const record3 = { From: supertrait0 };
-	return record3;
+	const record2 = { From: supertrait0 };
+	return record2;
 }
-const pointed$[crate]_298262: {
+const pointed$[crate]_330061: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Count;
 }["call"] = (argument0_: number): Count => {
 	return from(argument0_);
 };
-Island.registerValue("[crate]:298262", pointed$[crate]_298262);
+Island.registerValue("[crate]:330061", pointed$[crate]_330061);

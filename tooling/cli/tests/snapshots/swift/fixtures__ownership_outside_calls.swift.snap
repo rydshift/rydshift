@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -62,8 +62,8 @@ extension crate {
         }
 
         public static func boxed_array_as_slice() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.ownership_outside_calls.Loud> = .`some`(crate.ownership_outside_calls.Loud(RydshiftMirror.Str("boxed first")))
-            let boxed: RydshiftMirror.Box<Swift.ArraySlice<crate.ownership_outside_calls.Loud>> = RydshiftMirror.Box<Swift.ArraySlice<crate.ownership_outside_calls.Loud>>(RydshiftMirror.Box<Swift.Array<crate.ownership_outside_calls.Loud>>([operand!, crate.ownership_outside_calls.Loud(RydshiftMirror.Str("boxed second"))]).value[...])
+            let operand: crate.ownership_outside_calls.Loud = crate.ownership_outside_calls.Loud(RydshiftMirror.Str("boxed first"))
+            let boxed: RydshiftMirror.Box<Swift.ArraySlice<crate.ownership_outside_calls.Loud>> = RydshiftMirror.Box<Swift.ArraySlice<crate.ownership_outside_calls.Loud>>(RydshiftMirror.Box<Swift.Array<crate.ownership_outside_calls.Loud>>([operand, crate.ownership_outside_calls.Loud(RydshiftMirror.Str("boxed second"))]).value[...])
             var live_boxed: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -104,8 +104,8 @@ extension crate {
             var holds_part: Swift.Bool = true
             var live_temporary: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let operand: Swift.Optional<crate.ownership_outside_calls.Loud> = .`some`(crate.ownership_outside_calls.Loud(RydshiftMirror.Str("tuple moved")))
-                temporary = .`some`((operand!, crate.ownership_outside_calls.Loud(RydshiftMirror.Str("tuple borrowed"))))
+                let operand: crate.ownership_outside_calls.Loud = crate.ownership_outside_calls.Loud(RydshiftMirror.Str("tuple moved"))
+                temporary = .`some`((operand, crate.ownership_outside_calls.Loud(RydshiftMirror.Str("tuple borrowed"))))
                 let value: (crate.ownership_outside_calls.Loud, crate.ownership_outside_calls.Loud) = temporary!
                 let tuple_moved: crate.ownership_outside_calls.Loud = value.0
                 let tuple_borrowed: crate.ownership_outside_calls.Loud = value.1
@@ -122,8 +122,8 @@ extension crate {
                     var holds_part_1: Swift.Bool = true
                     var live_temporary_1: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        let operand_2: Swift.Optional<crate.ownership_outside_calls.Loud> = .`some`(crate.ownership_outside_calls.Loud(RydshiftMirror.Str("struct moved")))
-                        temporary_1 = .`some`(crate.ownership_outside_calls.Pair(operand_2!, crate.ownership_outside_calls.Loud(RydshiftMirror.Str("struct borrowed"))))
+                        let operand_2: crate.ownership_outside_calls.Loud = crate.ownership_outside_calls.Loud(RydshiftMirror.Str("struct moved"))
+                        temporary_1 = .`some`(crate.ownership_outside_calls.Pair(operand_2, crate.ownership_outside_calls.Loud(RydshiftMirror.Str("struct borrowed"))))
                         let value_2: crate.ownership_outside_calls.Pair = temporary_1!
                         let struct_moved: crate.ownership_outside_calls.Loud = value_2._0
                         let struct_borrowed: crate.ownership_outside_calls.Loud = value_2._1
@@ -140,8 +140,8 @@ extension crate {
                             var holds_part_2: Swift.Bool = true
                             var live_temporary_2: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
-                                let operand_4: Swift.Optional<crate.ownership_outside_calls.Loud> = .`some`(crate.ownership_outside_calls.Loud(RydshiftMirror.Str("array moved")))
-                                temporary_2 = .`some`([operand_4!, crate.ownership_outside_calls.Loud(RydshiftMirror.Str("array borrowed"))])
+                                let operand_4: crate.ownership_outside_calls.Loud = crate.ownership_outside_calls.Loud(RydshiftMirror.Str("array moved"))
+                                temporary_2 = .`some`([operand_4, crate.ownership_outside_calls.Loud(RydshiftMirror.Str("array borrowed"))])
                                 let value_4: Swift.Array<crate.ownership_outside_calls.Loud> = temporary_2!
                                 let array_moved: crate.ownership_outside_calls.Loud = value_4[(0 as Swift.Int)]
                                 let array_borrowed: crate.ownership_outside_calls.Loud = value_4[(1 as Swift.Int)]
@@ -374,22 +374,20 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     var value: RydshiftMirror.MutRef<crate.ownership_outside_calls.Loud>
                     pinned = .`some`(crate.ownership_outside_calls.Loud(RydshiftMirror.Str("super let")))
-                    let called_closure_0: () -> crate.ownership_outside_calls.Loud = { () -> crate.ownership_outside_calls.Loud in
+                    value = RydshiftMirror.MutRef(get: { () -> crate.ownership_outside_calls.Loud in
                         return pinned!
-                    }
-                    let called_closure_1: (crate.ownership_outside_calls.Loud) -> () = { (written: crate.ownership_outside_calls.Loud) -> () in
+                    }, set: { (written: crate.ownership_outside_calls.Loud) -> () in
                         pinned! = written
-                    }
-                    value = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+                    })
                     try crate.ownership_outside_calls.read_pinned(value)
                 } catch let panic {
-                    let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = pinned {
                             pinned = nil
                             try crate.ownership_outside_calls.Loud._drop(dropped)
                         }
                     }
-                    RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                     throw panic
                 }
                 if case .`some`(let dropped) = pinned {
@@ -423,22 +421,20 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     var value: RydshiftMirror.MutRef<crate.ownership_outside_calls.Loud>
                     pinned = .`some`(crate.ownership_outside_calls.Loud(RydshiftMirror.Str("super let panic")))
-                    let called_closure_0: () -> crate.ownership_outside_calls.Loud = { () -> crate.ownership_outside_calls.Loud in
+                    value = RydshiftMirror.MutRef(get: { () -> crate.ownership_outside_calls.Loud in
                         return pinned!
-                    }
-                    let called_closure_1: (crate.ownership_outside_calls.Loud) -> () = { (written: crate.ownership_outside_calls.Loud) -> () in
+                    }, set: { (written: crate.ownership_outside_calls.Loud) -> () in
                         pinned! = written
-                    }
-                    value = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+                    })
                     try crate.ownership_outside_calls.panic_pinned(value)
                 } catch let panic {
-                    let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = pinned {
                             pinned = nil
                             try crate.ownership_outside_calls.Loud._drop(dropped)
                         }
                     }
-                    RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                     throw panic
                 }
                 if case .`some`(let dropped) = pinned {

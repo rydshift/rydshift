@@ -5,7 +5,7 @@ import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, panicLiteral, Option, ParseIntError, Utf8Error, FromUtf8Error, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, ParseIntErrorType, Utf8ErrorType, FromUtf8ErrorType, SliceMut, RustStringType, CowType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/text_utf8_conversion.rs", 37, 64);
-function describe(bytes: number[] | SliceMut<number>): undefined {
+export function describe(bytes: number[] | SliceMut<number>): undefined {
 	let patternValue: ResultType<string, Utf8ErrorType> = Str.fromUtf8Str(bytes);
 	let matched: boolean = false;
 	let text!: string;
@@ -203,8 +203,10 @@ export function main(): undefined {
 		] satisfies number[],
 		[192, 175] satisfies number[]
 	] satisfies (number[] | SliceMut<number>)[];
-	loop: for (const item of cases.slice()) {
-		const bytes: number[] | SliceMut<number> = item;
+	const items: (number[] | SliceMut<number>)[] = cases.slice();
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const bytes: number[] | SliceMut<number> = items[i] as number[] | SliceMut<number>;
 		describe(bytes);
 	}
 	const owned: ResultType<RustStringType, FromUtf8ErrorType> = RustString.fromUtf8(Vec.made([
@@ -277,7 +279,7 @@ export function main(): undefined {
 		print(v2);
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let patternValue: ResultType<RustStringType, FromUtf8ErrorType> = RustString.fromUtf8(Vec.made([
 		111,
@@ -379,7 +381,7 @@ export function main(): undefined {
 		print(v6);
 	}
 	if (!matched2) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const lossy: CowType<string, RustStringType> = RustString.fromUtf8Lossy([
 		97,

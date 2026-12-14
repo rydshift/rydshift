@@ -68,8 +68,9 @@ export function processListItems(inputList: RustStringType[]): RustStringType[] 
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies RustStringType[];
-	loop: for (const item of inputList) {
-		const currentItem: RustStringType = item;
+	const len = inputList.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const currentItem: RustStringType = inputList[i] as RustStringType;
 		const trimmedItem: RustStringType = RustString.toString(Str.trim(currentItem.text), Str.Display);
 		if (!RustString.isEmpty(trimmedItem)) {
 			Vec.push(processedItems, trimmedItem);
@@ -156,13 +157,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	loop: for (const item of [
+	const items: string[] = [
 		"user@example.com",
 		"userexample.com",
 		"user@examplecom",
 		""
-	] satisfies string[]) {
-		const email: string = item;
+	] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const email: string = items[i] as string;
 		let v6!: Arguments;
 		const args11: [boolean, string] = [validateEmailFormat(RustString.toString(email, Str.Display)), email] satisfies [boolean, string];
 		const args12: Argument[] = [Fmt.arg(args11[1], Str.Debug.fmt), Fmt.arg(args11[0], Bool.Debug.fmt)] satisfies Argument[];

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -392,11 +392,11 @@ extension crate {
                 var temporary_6: Swift.Optional<crate.discarded_parts.Noisy> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_16: RydshiftMirror.Arguments
-                    let operand_6: Swift.Optional<RydshiftMirror.RustResult<crate.discarded_parts.Noisy, crate.discarded_parts.Noisy>> = .`some`(try crate.discarded_parts.ok(RydshiftMirror.Str("g")))
+                    let operand_6: RydshiftMirror.RustResult<crate.discarded_parts.Noisy, crate.discarded_parts.Noisy> = try crate.discarded_parts.ok(RydshiftMirror.Str("g"))
                     let called_closure_14: (crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> () in
                         try crate.discarded_parts.Noisy._drop(dropped)
                     }
-                    temporary_6 = .`some`(try operand_6!.expect(RydshiftMirror.Str("is ok"), crate.discarded_parts.impl0.self, called_closure_14, at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_parts.rs", line: (76 as Swift.UInt32), column: (35 as Swift.UInt32))))
+                    temporary_6 = .`some`(try operand_6.expect(RydshiftMirror.Str("is ok"), crate.discarded_parts.impl0.self, called_closure_14, at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_parts.rs", line: (76 as Swift.UInt32), column: (35 as Swift.UInt32))))
                     let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(temporary_6!._0)
                     let value_17: RydshiftMirror.Str = args_12._0
                     let called_closure_15: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -424,8 +424,8 @@ extension crate {
                 var temporary_7: Swift.Optional<crate.discarded_parts.Noisy> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_18: RydshiftMirror.Arguments
-                    let operand_7: Swift.Optional<RydshiftMirror.RustResult<crate.discarded_parts.Noisy, crate.discarded_parts.Noisy>> = .`some`(try crate.discarded_parts.ok(RydshiftMirror.Str("h")))
-                    let value_19 = operand_7!
+                    let operand_7: RydshiftMirror.RustResult<crate.discarded_parts.Noisy, crate.discarded_parts.Noisy> = try crate.discarded_parts.ok(RydshiftMirror.Str("h"))
+                    let value_19 = operand_7
                     let value_20 = crate.discarded_parts.Noisy(RydshiftMirror.Str("h-fallback"))
                     if case .ok = value_19 {
                         try crate.discarded_parts.Noisy._drop(value_20)
@@ -461,8 +461,8 @@ extension crate {
                 var temporary_8: Swift.Optional<crate.discarded_parts.Noisy> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_22: RydshiftMirror.Arguments
-                    let operand_9: Swift.Optional<RydshiftMirror.RustResult<crate.discarded_parts.Noisy, crate.discarded_parts.Noisy>> = .`some`(try crate.discarded_parts.err(RydshiftMirror.Str("i")))
-                    let value_23 = operand_9!
+                    let operand_9: RydshiftMirror.RustResult<crate.discarded_parts.Noisy, crate.discarded_parts.Noisy> = try crate.discarded_parts.err(RydshiftMirror.Str("i"))
+                    let value_23 = operand_9
                     let value_24 = crate.discarded_parts.Noisy(RydshiftMirror.Str("i-fallback"))
                     if case .ok = value_23 {
                         try crate.discarded_parts.Noisy._drop(value_24)
@@ -519,7 +519,7 @@ extension crate {
                         try crate.discarded_parts.Noisy._drop(payload)
                     }
                 }
-                let operand_13: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = .`some`(value_28.or(value_29))
+                let operand_13: Swift.Optional<crate.discarded_parts.Noisy> = value_28.or(value_29)
                 let called_closure_22: (crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str = { (kept: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
                     var live_kept: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
@@ -539,7 +539,7 @@ extension crate {
                         throw panic_10
                     }
                 }
-                let args_18: RydshiftMirror.Tuple1<Swift.Optional<RydshiftMirror.Str>> = RydshiftMirror.Tuple1(try operand_13!.map(called_closure_22))
+                let args_18: RydshiftMirror.Tuple1<Swift.Optional<RydshiftMirror.Str>> = RydshiftMirror.Tuple1(try operand_13.map(called_closure_22))
                 let value_30: Swift.Optional<RydshiftMirror.Str> = args_18._0
                 let called_closure_23: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_30, formatter_9)
@@ -573,7 +573,7 @@ extension crate {
                         try crate.discarded_parts.Noisy._drop(payload)
                     }
                 }
-                let operand_16: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = .`some`(value_33.or(value_34))
+                let operand_16: Swift.Optional<crate.discarded_parts.Noisy> = value_33.or(value_34)
                 let called_closure_25: (crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str = { (kept_1: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str in
                     var live_kept_1: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
@@ -593,7 +593,7 @@ extension crate {
                         throw panic_12
                     }
                 }
-                let args_20: RydshiftMirror.Tuple1<Swift.Optional<RydshiftMirror.Str>> = RydshiftMirror.Tuple1(try operand_16!.map(called_closure_25))
+                let args_20: RydshiftMirror.Tuple1<Swift.Optional<RydshiftMirror.Str>> = RydshiftMirror.Tuple1(try operand_16.map(called_closure_25))
                 let value_35: Swift.Optional<RydshiftMirror.Str> = args_20._0
                 let called_closure_26: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_35, formatter_10)
@@ -606,8 +606,8 @@ extension crate {
                 var temporary_9: Swift.Optional<crate.discarded_parts.Noisy> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_36: RydshiftMirror.Arguments
-                    let operand_17: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = .`some`(try crate.discarded_parts.`some`(RydshiftMirror.Str("l")))
-                    let value_37 = operand_17!
+                    let operand_17: Swift.Optional<crate.discarded_parts.Noisy> = try crate.discarded_parts.`some`(RydshiftMirror.Str("l"))
+                    let value_37 = operand_17
                     let value_38 = crate.discarded_parts.Noisy(RydshiftMirror.Str("l-fallback"))
                     if case .`some` = value_37 {
                         try crate.discarded_parts.Noisy._drop(value_38)
@@ -640,8 +640,8 @@ extension crate {
                 var temporary_10: Swift.Optional<crate.discarded_parts.Noisy> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_40: RydshiftMirror.Arguments
-                    let operand_19: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = .`some`(try crate.discarded_parts.none())
-                    let value_41 = operand_19!
+                    let operand_19: Swift.Optional<crate.discarded_parts.Noisy> = try crate.discarded_parts.none()
+                    let value_41 = operand_19
                     let value_42 = crate.discarded_parts.Noisy(RydshiftMirror.Str("m-fallback"))
                     if case .`some` = value_41 {
                         try crate.discarded_parts.Noisy._drop(value_42)
@@ -674,8 +674,8 @@ extension crate {
                 var temporary_11: Swift.Optional<RydshiftMirror.RustResult<crate.discarded_parts.Noisy, crate.discarded_parts.Noisy>> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_44: RydshiftMirror.Arguments
-                    let operand_21: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = .`some`(try crate.discarded_parts.`some`(RydshiftMirror.Str("n")))
-                    let value_45 = operand_21!
+                    let operand_21: Swift.Optional<crate.discarded_parts.Noisy> = try crate.discarded_parts.`some`(RydshiftMirror.Str("n"))
+                    let value_45 = operand_21
                     let value_46 = crate.discarded_parts.Noisy(RydshiftMirror.Str("n-error"))
                     if case .`some` = value_45 {
                         try crate.discarded_parts.Noisy._drop(value_46)
@@ -718,8 +718,8 @@ extension crate {
                 var temporary_12: Swift.Optional<RydshiftMirror.RustResult<crate.discarded_parts.Noisy, crate.discarded_parts.Noisy>> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_48: RydshiftMirror.Arguments
-                    let operand_23: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = .`some`(try crate.discarded_parts.none())
-                    let value_49 = operand_23!
+                    let operand_23: Swift.Optional<crate.discarded_parts.Noisy> = try crate.discarded_parts.none()
+                    let value_49 = operand_23
                     let value_50 = crate.discarded_parts.Noisy(RydshiftMirror.Str("o-error"))
                     if case .`some` = value_49 {
                         try crate.discarded_parts.Noisy._drop(value_50)
@@ -758,10 +758,10 @@ extension crate {
                     }
                 }
             }
-            let operand_25: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = .`some`(try crate.discarded_parts.`some`(RydshiftMirror.Str("p")))
-            let operand_26: Swift.Optional<crate.discarded_parts.Noisy> = .`some`(crate.discarded_parts.Noisy(RydshiftMirror.Str("p-fallback")))
-            let value_54 = operand_25!
-            let value_55 = operand_26!
+            let operand_25: Swift.Optional<crate.discarded_parts.Noisy> = try crate.discarded_parts.`some`(RydshiftMirror.Str("p"))
+            let operand_26: crate.discarded_parts.Noisy = crate.discarded_parts.Noisy(RydshiftMirror.Str("p-fallback"))
+            let value_54 = operand_25
+            let value_55 = operand_26
             let value_56 = { (inner: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> crate.discarded_parts.Noisy in
                 var live_inner: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
@@ -829,8 +829,8 @@ extension crate {
                     var temporary_13: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = nil
                     do throws(RydshiftMirror.Panic) {
                         var value_60: RydshiftMirror.Arguments
-                        let operand_27: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = .`some`(try crate.discarded_parts.`some`(RydshiftMirror.Str("q")))
-                        let value_61 = operand_27!
+                        let operand_27: Swift.Optional<crate.discarded_parts.Noisy> = try crate.discarded_parts.`some`(RydshiftMirror.Str("q"))
+                        let value_61 = operand_27
                         let value_62 = { (inner_1: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
                             return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(inner_1._0, RydshiftMirror.Str("q"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_parts.rs", line: (105 as Swift.UInt32), column: (34 as Swift.UInt32)))
                         }
@@ -883,8 +883,8 @@ extension crate {
                     var temporary_14: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = nil
                     do throws(RydshiftMirror.Panic) {
                         var value_64: RydshiftMirror.Arguments
-                        let operand_28: Swift.Optional<Swift.Optional<crate.discarded_parts.Noisy>> = .`some`(try crate.discarded_parts.`some`(RydshiftMirror.Str("r")))
-                        let value_65 = operand_28!
+                        let operand_28: Swift.Optional<crate.discarded_parts.Noisy> = try crate.discarded_parts.`some`(RydshiftMirror.Str("r"))
+                        let value_65 = operand_28
                         let value_66 = { (inner_2: crate.discarded_parts.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
                             return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(inner_2._0, RydshiftMirror.Str("x"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/discarded_parts.rs", line: (109 as Swift.UInt32), column: (34 as Swift.UInt32)))
                         }
@@ -1374,8 +1374,8 @@ extension crate {
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_value = false
-                let operand_1: Swift.Optional<Swift.Optional<crate.discarded_parts.MaybePanics>> = .`some`(value)
-                let value_1 = operand_1!
+                let operand_1: Swift.Optional<crate.discarded_parts.MaybePanics> = value
+                let value_1 = operand_1
                 let value_2 = { (ignored: crate.discarded_parts.MaybePanics) throws(RydshiftMirror.Panic) -> Swift.Bool in
                     return false
                 }
@@ -1494,9 +1494,9 @@ extension crate {
                 var live_right: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_left = false
-                    let operand_2: Swift.Optional<Swift.Optional<crate.discarded_parts.MaybePanics>> = .`some`(left)
+                    let operand_2: Swift.Optional<crate.discarded_parts.MaybePanics> = left
                     live_right = false
-                    let value = operand_2!
+                    let value = operand_2
                     let value_1 = right
                     if case .`some`(let first) = value {
                         if case .`some`(let second) = value_1 {
@@ -1574,9 +1574,9 @@ extension crate {
                     RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                     throw panic
                 }
-                let operand_2: Swift.Optional<crate.discarded_parts.MaybePanics> = .`some`(value)
+                let operand_2: crate.discarded_parts.MaybePanics = value
                 let value_4 = operand_1!
-                let value_5 = operand_2!
+                let value_5 = operand_2
                 let value_6 = { (input: crate.discarded_parts.MaybePanics) throws(RydshiftMirror.Panic) -> crate.discarded_parts.MaybePanics in
                     var live_input: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {

@@ -34,8 +34,8 @@ extension crate {
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_value = false
-                let operand: Swift.Optional<Swift.Optional<T>> = .`some`(value)
-                let result: T = try operand!.expect(RydshiftMirror.Str("a value"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_options.rs", line: (8 as Swift.UInt32), column: (11 as Swift.UInt32)))
+                let operand: Swift.Optional<T> = value
+                let result: T = try operand.expect(RydshiftMirror.Str("a value"), at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_options.rs", line: (8 as Swift.UInt32), column: (11 as Swift.UInt32)))
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     if case .`some`(let payload) = value {
@@ -62,9 +62,9 @@ extension crate {
                 var live_fallback: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_value = false
-                    let operand: Swift.Optional<Swift.Optional<T>> = .`some`(value)
+                    let operand: Swift.Optional<T> = value
                     live_fallback = false
-                    let value_1 = operand!
+                    let value_1 = operand
                     let value_2 = fallback
                     if case .`some` = value_1 {
                         try DropT.drop(value_2)
@@ -107,12 +107,12 @@ extension crate {
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_value = false
-                let operand: Swift.Optional<Swift.Optional<T>> = .`some`(value)
+                let operand: Swift.Optional<T> = value
                 let fallback_1: T = fallback
                 let value_1 = { () throws(RydshiftMirror.Panic) -> T in
                     return try Witness1.clone(fallback_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/generic_options.rs", line: (16 as Swift.UInt32), column: (38 as Swift.UInt32)))
                 }
-                let result: T = try operand!.unwrapOrElse(value_1)
+                let result: T = try operand.unwrapOrElse(value_1)
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     if case .`some`(let payload) = value {
@@ -314,7 +314,7 @@ extension crate {
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_value = false
-                let operand: Swift.Optional<Swift.Optional<Swift.Optional<T>>> = .`some`(value)
+                let operand: Swift.Optional<Swift.Optional<T>> = value
                 let called_closure_0: (Swift.Optional<T>) throws(RydshiftMirror.Panic) -> Swift.Bool = { (inner: Swift.Optional<T>) throws(RydshiftMirror.Panic) -> Swift.Bool in
                     var live_inner: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
@@ -338,7 +338,7 @@ extension crate {
                         throw panic
                     }
                 }
-                let result_1: Swift.Bool = try operand!.isSomeAnd(called_closure_0)
+                let result_1: Swift.Bool = try operand.isSomeAnd(called_closure_0)
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     if case .`some`(let payload) = value {
@@ -398,9 +398,9 @@ extension crate {
                 var live_right: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_left = false
-                    let operand: Swift.Optional<Swift.Optional<Left>> = .`some`(left)
+                    let operand: Swift.Optional<Left> = left
                     live_right = false
-                    let value = operand!
+                    let value = operand
                     let value_1 = right
                     if case .none = value_1 {
                         if case .`some`(let payload) = value {
@@ -454,8 +454,8 @@ extension crate {
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_value = false
-                let operand: Swift.Optional<Swift.Optional<T>> = .`some`(value)
-                let result: RydshiftMirror.RustResult<T, RydshiftMirror.RustString> = operand!.okOr(RydshiftMirror.RustString(message))
+                let operand: Swift.Optional<T> = value
+                let result: RydshiftMirror.RustResult<T, RydshiftMirror.RustString> = operand.okOr(RydshiftMirror.RustString(message))
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     if case .`some`(let payload) = value {
@@ -480,7 +480,7 @@ extension crate {
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_value = false
-                let operand: Swift.Optional<Swift.Optional<RydshiftMirror.Vec<T>>> = .`some`(value)
+                let operand: Swift.Optional<RydshiftMirror.Vec<T>> = value
                 let value_1: Swift.UInt = fallback
                 let called_closure_0: (RydshiftMirror.Vec<T>) throws(RydshiftMirror.Panic) -> Swift.UInt = { (items: RydshiftMirror.Vec<T>) throws(RydshiftMirror.Panic) -> Swift.UInt in
                     var live_items: Swift.Bool = true
@@ -507,7 +507,7 @@ extension crate {
                         throw panic
                     }
                 }
-                let result_1: Swift.UInt = try operand!.mapOr(value_1, called_closure_0)
+                let result_1: Swift.UInt = try operand.mapOr(value_1, called_closure_0)
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
                     if case .`some`(let payload) = value {

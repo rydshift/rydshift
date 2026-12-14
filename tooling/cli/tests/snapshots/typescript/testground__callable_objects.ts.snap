@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, Str, RustString, Fmt, Dyn, Closure, print, unwinding, Tuple, ref, deref, Discriminant, Location } from "@rydshift/mirror";
+import { U8, Str, RustString, Fmt, Dyn, Closure, print, Ptr, unwinding, Tuple, ref, deref, Discriminant, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, Arguments, Argument, Ref, RustStringType, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/callable_objects.rs", 37, 5);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
@@ -48,6 +48,7 @@ export function counted<F extends {
 	return U8.add(deref(function_)(1, panicSite1, Location.stdAt(stdSite1)), deref(function_)(2, panicSite2, Location.stdAt(stdSite1)), panicSite1);
 }
 export function main(): undefined {
+	const addingAddress = Ptr.storage(0n);
 	const offset: number = 3;
 	const offset2: number = offset;
 	const vt = impl0<{
@@ -311,7 +312,7 @@ export function main(): undefined {
 						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 					}["call"] | Ref<{
 						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-					}["call"]>> = Dyn.lent(ref(() => {
+					}["call"]>> = Ptr.dynPlaced(Dyn.lent(ref(() => {
 						return adding;
 					}, (value5: {
 						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -336,7 +337,7 @@ export function main(): undefined {
 						...vt4,
 						Counter: vt4,
 						[Dyn.PLACED]: true
-					});
+					}), addingAddress);
 					let v6!: Arguments;
 					const args11: [number] = [deref(counter.data)(5, Location.stdAt(stdSite1), Location.stdAt(stdSite1))] satisfies [number];
 					const args12: Argument[] = [Fmt.arg(args11[0], U8.Display.fmt)] satisfies Argument[];

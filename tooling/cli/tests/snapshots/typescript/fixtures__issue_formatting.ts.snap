@@ -11,14 +11,14 @@ const panicSite3 = Location.at("tooling/fixtures/src/issue_formatting.rs", 104, 
 const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 const panicSite4 = Location.at("tooling/fixtures/src/issue_formatting.rs", 115, 5);
 const panicSite5 = Location.at("tooling/fixtures/src/issue_formatting.rs", 116, 5);
-type Child = {
+export type Child = {
 	name: RustStringType;
 	values: number[];
 };
 export function fmt(self: Child, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Child", ["name", "values"], [self.name, self.values], [RustString.Debug, Vec.Debug(I32.Debug)]);
 }
-type State = {
+export type State = {
 	readonly tag: "Ready";
 } | {
 	readonly tag: "Working";
@@ -45,7 +45,7 @@ export function fmt2(self: State, f: FormatterType): ResultType<undefined, FmtEr
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Nested = {
+export type Nested = {
 	child: Child;
 	states: State[];
 	labels: BTreeMapType<RustStringType, number>;
@@ -69,13 +69,13 @@ export function fmt3(self: Nested, f: FormatterType): ResultType<undefined, FmtE
 		Tuple.Debug<[number, OptionType<RustStringType>]>([I32.Debug, Option.Debug(RustString.Debug)])
 	]);
 }
-type Padded = {
+export type Padded = {
 	0: string;
 };
 export function fmt4(self: Padded, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.pad(formatter, self[0]);
 }
-type Flags = {};
+export type Flags = {};
 export function fmt5(self: Flags, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	const s: FormatterType = formatter;
 	let v!: Arguments;
@@ -120,11 +120,11 @@ export function panicCaseAssertEqMessage(): undefined {
 		matched = true;
 		if (!(leftVal === rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["custom equality message: 17"], [], [])), I32.Debug, I32.Debug, panicSite0);
+			return Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["custom equality message: 17"], [], [])), I32.Debug, I32.Debug, panicSite0);
 		}
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return;
 }
@@ -138,11 +138,11 @@ export function panicCaseAssertNeMessage(): undefined {
 		matched = true;
 		if (leftVal === rightVal) {
 			const kind: "Eq" | "Ne" | "Match" = "Ne";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["custom inequality message: same"], [], [])), I32.Debug, I32.Debug, panicSite1);
+			return Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["custom inequality message: same"], [], [])), I32.Debug, I32.Debug, panicSite1);
 		}
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return;
 }
@@ -501,8 +501,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v25);
-	loop: for (const item of nested.states) {
-		const state: State = item;
+	const items: State[] = nested.states;
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const state: State = items[i] as State;
 		let matched: boolean = false;
 		if (!matched && true && state.tag === "Ready") {
 			matched = true;
@@ -547,7 +549,7 @@ export function main(): undefined {
 			print(v27);
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let v28!: Arguments;
@@ -827,11 +829,11 @@ export function main(): undefined {
 			isEq: true
 		}.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["successful custom equality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug), panicSite4);
+			return Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["successful custom equality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug), panicSite4);
 		}
 	}
 	if (!matched2) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let patternValue2: [number[], number[]] = [Vec.made([1, 2] satisfies number[], {
 		size: 4,
@@ -865,11 +867,11 @@ export function main(): undefined {
 			isEq: true
 		}.eq(leftVal2, rightVal2)) {
 			const kind2: "Eq" | "Ne" | "Match" = "Ne";
-			Fmt.assertFailed(kind2, leftVal2, rightVal2, some(Fmt.compose(["successful custom inequality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug), panicSite5);
+			return Fmt.assertFailed(kind2, leftVal2, rightVal2, some(Fmt.compose(["successful custom inequality"], [], [])), Vec.Debug(I32.Debug), Vec.Debug(I32.Debug), panicSite5);
 		}
 	}
 	if (!matched3) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	print(Fmt.compose(["assertions passed\n"], [], []));
 	return;

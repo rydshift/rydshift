@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Vec, Mem, Tuple, Range, ref, RefRecord, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Vec, Mem, Tuple, ref, fieldRef, RefRecord, Discriminant, Location } from "@rydshift/mirror";
 import type { ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/value_semantics.rs", 20, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/value_semantics.rs", 32, 21);
@@ -102,12 +102,7 @@ export function bumpedPlaces(): [number, Point, number[]] {
 	}, (value: number) => {
 		local = value;
 	}));
-	const place: Point = point;
-	bump(ref(() => {
-		return place.horizontal;
-	}, (value2: number) => {
-		place.horizontal = value2;
-	}));
+	bump(fieldRef(point, "horizontal"));
 	bump(Vec.indexMut(values, 1, panicSite1));
 	const s: number = local;
 	const copy: Point = point;
@@ -188,12 +183,7 @@ export function swaps(): [number, number, Point] {
 		horizontal: 3,
 		vertical: 4
 	} satisfies Point;
-	const place: Point = point;
-	const old: number = Mem.replace(ref(() => {
-		return place.horizontal;
-	}, (value3: number) => {
-		place.horizontal = value3;
-	}), 9);
+	const old: number = Mem.replace(fieldRef(point, "horizontal"), 9);
 	const s: number = left;
 	const s2: number = I32.add(right, old, panicSite3);
 	const copy: Point = point;
@@ -211,12 +201,7 @@ export function takes(): [Holder, RustStringType, number[]] {
 		text: RustString.toString("held", Str.Display),
 		value: 7
 	} satisfies Holder;
-	const place: Holder = holder;
-	const text: RustStringType = Mem.replace(ref(() => {
-		return place.text;
-	}, (value: RustStringType) => {
-		place.text = value;
-	}), RustString.new());
+	const text: RustStringType = Mem.replace(fieldRef(holder, "text"), RustString.new());
 	let values: number[] = Vec.made([4, 5] satisfies number[], {
 		size: 4,
 		align: 4,
@@ -263,24 +248,8 @@ export function memoryPlaces(): [RustStringType, RustStringType, Point, RustStri
 		horizontal: 1,
 		vertical: 2
 	} satisfies Point;
-	const place: Point = point;
-	const s: Ref<number> = ref(() => {
-		return place.horizontal;
-	}, (value3: number) => {
-		place.horizontal = value3;
-	});
-	const place2: Point = point;
-	Mem.swap(s, ref(() => {
-		return place2.vertical;
-	}, (value4: number) => {
-		place2.vertical = value4;
-	}));
-	const place3: Point = point;
-	const _oldField: number = Mem.replace(ref(() => {
-		return place3.horizontal;
-	}, (value5: number) => {
-		place3.horizontal = value5;
-	}), 8);
+	Mem.swap(fieldRef(point, "horizontal"), fieldRef(point, "vertical"));
+	const _oldField: number = Mem.replace(fieldRef(point, "horizontal"), 8);
 	let values: RustStringType[] = Vec.made([RustString.toString("left", Str.Display), RustString.toString("right", Str.Display)] satisfies RustStringType[], {
 		size: 24,
 		align: 8,
@@ -304,12 +273,12 @@ export function memoryPlaces(): [RustStringType, RustStringType, Point, RustStri
 	Mem.swap(Vec.indexMut(leftValues, IntegerCrossing.narrowHybrid(0), panicSite8), Vec.indexMut(rightValues, IntegerCrossing.narrowHybrid(0), panicSite9));
 	const takenElement: RustStringType = Mem.replace(Vec.indexMut(values, 1, panicSite10), RustString.new());
 	Vec.push(values, takenElement);
-	const s2: RustStringType = takenLocal;
-	const s3: RustStringType = replacedLocal;
+	const s: RustStringType = takenLocal;
+	const s2: RustStringType = replacedLocal;
 	const copy: Point = point;
 	return [
+		s,
 		s2,
-		s3,
 		{
 			horizontal: copy.horizontal,
 			vertical: copy.vertical
@@ -432,12 +401,13 @@ export function nestedMutation(): number[][] {
 	return values;
 }
 export function replaceStruct(target: Record, replacement: Record): undefined {
-	Mem.replaceObject(target, replacement);
+	target.name = replacement.name;
+	target.score = replacement.score;
 	return;
 }
 export function main(): undefined {
-	loop: for (const item of Range.new<number>(0, 3)) {
-		const _iteration: number = item;
+	loop: for (let i = 0; i < 3; i = i + 1) {
+		const _iteration: number = i;
 		let v!: Arguments;
 		const args: [[number, Point, number[]]] = [bumpedPlaces()] satisfies [[number, Point, number[]]];
 		const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number, Point, number[]]>([
@@ -473,12 +443,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	loop2: for (const item2 of [
+	const items: number[] = [
 		0,
 		4,
 		-2
-	] satisfies number[]) {
-		const score: number = item2;
+	] satisfies number[];
+	const len = items.length;
+	loop2: for (let i2 = 0; i2 < len; i2 = i2 + 1) {
+		const score: number = items[i2] as number;
 		let v3!: Arguments;
 		const args5: [Record, number] = [consumeRecord({
 			name: RustString.toString("item", Str.Display),
@@ -654,7 +626,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	loop3: for (const item3 of [
+	const items2: number[][] = [
 		Vec.made(Vec.new(), {
 			size: 4,
 			align: 4,
@@ -689,8 +661,10 @@ export function main(): undefined {
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		})
-	] satisfies number[][]) {
-		const values: number[] = item3;
+	] satisfies number[][];
+	const len2 = items2.length;
+	loop3: for (let i3 = 0; i3 < len2; i3 = i3 + 1) {
+		const values: number[] = items2[i3] as number[];
 		let v11!: Arguments;
 		const args21: [number[], number[]] = [mutateAll(Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0)).clone(values)), values] satisfies [number[], number[]];
 		const args22: Argument[] = [Fmt.arg(args21[1], Vec.Debug(I32.Debug).fmt), Fmt.arg(args21[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -721,12 +695,14 @@ export function main(): undefined {
 		}]);
 		print(v11);
 	}
-	loop4: for (const item4 of [
+	const items3: string[] = [
 		"",
 		"start",
 		"é"
-	] satisfies string[]) {
-		const seed: string = item4;
+	] satisfies string[];
+	const len3 = items3.length;
+	loop4: for (let i4 = 0; i4 < len3; i4 = i4 + 1) {
+		const seed: string = items3[i4] as string;
 		let v12!: Arguments;
 		const args23: [RustStringType, string] = [builtString(seed), seed] satisfies [RustStringType, string];
 		const args24: Argument[] = [Fmt.arg(args23[1], Str.Debug.fmt), Fmt.arg(args23[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -830,18 +806,7 @@ export function main(): undefined {
 	}]);
 	print(v16);
 	let locals: [RustStringType, RustStringType] = [RustString.from("left"), RustString.from("right")] satisfies [RustStringType, RustStringType];
-	const place: [RustStringType, RustStringType] = locals;
-	const s: Ref<RustStringType> = ref(() => {
-		return place[0];
-	}, (value: RustStringType) => {
-		place[0] = value;
-	});
-	const place2: [RustStringType, RustStringType] = locals;
-	Mem.swap(s, ref(() => {
-		return place2[1];
-	}, (value2: RustStringType) => {
-		place2[1] = value2;
-	}));
+	Mem.swap(fieldRef(locals, 0), fieldRef(locals, 1));
 	let v17!: Arguments;
 	const args33: [[RustStringType, RustStringType]] = [locals] satisfies [[RustStringType, RustStringType]];
 	const args34: Argument[] = [Fmt.arg(args33[0], Tuple.Debug<[RustStringType, RustStringType]>([RustString.Debug, RustString.Debug]).fmt)] satisfies Argument[];
@@ -857,16 +822,16 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v17);
-	loop5: for (const item5 of Range.new<number>(0, 20)) {
-		const value3: number = item5;
-		let current: number = value3;
+	loop5: for (let i5 = 0; i5 < 20; i5 = i5 + 1) {
+		const value: number = i5;
+		let current: number = value;
 		bump(ref(() => {
 			return current;
-		}, (value4: number) => {
-			current = value4;
+		}, (value2: number) => {
+			current = value2;
 		}));
 		let v18!: Arguments;
-		const args35: [number, number] = [value3, current] satisfies [number, number];
+		const args35: [number, number] = [value, current] satisfies [number, number];
 		const args36: Argument[] = [Fmt.arg(args35[0], I32.Display.fmt), Fmt.arg(args35[1], I32.Display.fmt)] satisfies Argument[];
 		v18 = Fmt.compose([
 			"bump(",

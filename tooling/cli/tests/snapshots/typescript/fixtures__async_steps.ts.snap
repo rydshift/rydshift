@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Bool, Str, Fmt, print, some, panicLiteral, unwinding, Range, ref, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
+import { U32, Bool, Str, Fmt, print, some, panicLiteral, unwinding, ref, deref, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, FutureType, ContextType, PollType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/async_steps.rs", 43, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/async_steps.rs", 54, 35);
@@ -20,7 +20,7 @@ const panicSite12 = Location.at("tooling/fixtures/src/async_steps.rs", 89, 34);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -41,7 +41,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Yield = {
+export type Yield = {
 	0: boolean;
 };
 export function poll(self: Yield, context: ContextType): PollType<undefined> {
@@ -56,7 +56,7 @@ export function poll(self: Yield, context: ContextType): PollType<undefined> {
 	Waker.wake(deref(deref(context).waker));
 	return { tag: "Pending" };
 }
-function suspended(name: string): FutureType<number> {
+export function suspended(name: string): FutureType<number> {
 	const name2: string = name;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const name3: string = name2;
@@ -95,7 +95,7 @@ function suspended(name: string): FutureType<number> {
 					polled[0];
 				}
 				if (!matched2) {
-					panicLiteral("internal error: entered unreachable code: no match arm matched");
+					return panicLiteral("internal error: entered unreachable code: no match arm matched");
 				}
 				let v2!: Arguments;
 				const args3: [string] = [held[0]] satisfies [string];
@@ -127,7 +127,7 @@ function suspended(name: string): FutureType<number> {
 		}
 	});
 }
-function add(left: number, right: number): FutureType<number> {
+export function add(left: number, right: number): FutureType<number> {
 	const left2: number = left;
 	const right2: number = right;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
@@ -152,7 +152,7 @@ function add(left: number, right: number): FutureType<number> {
 		}
 	});
 }
-function sumTo(limit: number): FutureType<number> {
+export function sumTo(limit: number): FutureType<number> {
 	const limit2: number = limit;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const limit3: number = limit2;
@@ -209,7 +209,7 @@ function sumTo(limit: number): FutureType<number> {
 		}
 	});
 }
-function chosen(flag: boolean): FutureType<string> {
+export function chosen(flag: boolean): FutureType<string> {
 	const flag2: boolean = flag;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, string, ContextType> {
 		const flag3: boolean = flag2;
@@ -220,41 +220,43 @@ function chosen(flag: boolean): FutureType<string> {
 				const c: boolean = flag3;
 				let v3!: string;
 				if (c) {
-					let patternValue2: FutureType<number> = add(1, 2);
-					let matched3: boolean = false;
-					let __awaitee2!: FutureType<number>;
-					if (!matched3 && (__awaitee2 = patternValue2, true)) {
-						matched3 = true;
-						let polled2!: PollType<number>;
+					let v!: string;
+					let patternValue: FutureType<number> = add(1, 2);
+					let matched2: boolean = false;
+					let __awaitee!: FutureType<number>;
+					if (!matched2 && (__awaitee = patternValue, true)) {
+						matched2 = true;
+						let polled!: PollType<number>;
 						while (true) {
-							polled2 = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
+							polled = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 								return Future.Future.poll(value, deref(right), at);
 							} }.poll(ref(() => {
-								return __awaitee2;
-							}, (value2: FutureType<number>) => {
-								__awaitee2 = value2;
+								return __awaitee;
+							}, (value: FutureType<number>) => {
+								__awaitee = value;
 							}), _taskContext, panicSite3);
-							if (polled2.tag !== "Pending") {
+							if (polled.tag !== "Pending") {
 								break;
 							}
 							_taskContext = yield void 0;
 						}
-						polled2[0];
+						polled[0];
 					}
-					if (!matched3) {
-						panicLiteral("internal error: entered unreachable code: no match arm matched");
+					if (!matched2) {
+						return panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
-					v3 = "yes";
+					v = "yes";
+					v3 = v;
 				} else {
-					let v4!: string;
-					v4 = "no";
-					v3 = v4;
+					let v2!: string;
+					v2 = "no";
+					v3 = v2;
 				}
 				const name: string = v3;
-				let v5!: Arguments;
+				let v4!: Arguments;
 				const args: [string, string] = [held[0], name] satisfies [string, string];
 				const args2: Argument[] = [Fmt.arg(args[1], Str.Display.fmt), Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
-				v5 = Fmt.compose([
+				v4 = Fmt.compose([
 					"chose ",
 					" holding ",
 					"\n"
@@ -279,7 +281,7 @@ function chosen(flag: boolean): FutureType<string> {
 					precision: null,
 					debugHex: null
 				}]);
-				print(v5);
+				print(v4);
 				return name;
 			} catch (thrown) {
 				unwound = true;
@@ -295,7 +297,7 @@ function chosen(flag: boolean): FutureType<string> {
 		}
 	});
 }
-function matched(value: OptionType<number>): FutureType<number> {
+export function matched(value: OptionType<number>): FutureType<number> {
 	const value2: OptionType<number> = value;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const value3: OptionType<number> = value2;
@@ -580,8 +582,8 @@ export function mainFuture(): FutureType<undefined> {
 			debugHex: null
 		}]);
 		print(v6);
-		loop: for (const item of Range.new<number>(0, 3)) {
-			const limit: number = item;
+		loop: for (let i = 0; i < 3; i = i + 1) {
+			const limit: number = i;
 			let v9!: Arguments;
 			let v10!: number;
 			let patternValue6: FutureType<number> = sumTo(limit);

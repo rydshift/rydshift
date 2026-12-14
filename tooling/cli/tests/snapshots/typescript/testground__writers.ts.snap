@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, U64, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Dyn, print, Io, Vec, ok, err, unwinding, Option, Result, Unit, RangeFrom, ref, deref, FmtError, Discriminant, VecDeque, BinaryHeap, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
+import { I32, U8, U32, U64, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Dyn, print, Io, Vec, Ptr, ok, err, unwinding, Option, Result, Unit, RangeFrom, ref, deref, derefPlace, FmtError, Discriminant, VecDeque, BinaryHeap, RangeTo, Iter, Location, Cow } from "@rydshift/mirror";
 import type { DynType, ErrorKind, IoError, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, VecDequeType, BinaryHeapType, RustStringType, IoWriteRecord, CowType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/writers.rs", 21, 9);
 const panicSite1 = Location.at("tooling/testground/src/writers.rs", 79, 12);
@@ -227,8 +227,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: number[] | SliceMut<number>) => {
-			return writer.vtable.IoWrite.write(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: number[] | SliceMut<number>) => {
+			return deref(writer).vtable.IoWrite.write(Dyn.place(deref(writer)), operand);
 		},
 		writeAll: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -236,8 +242,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: number[] | SliceMut<number>) => {
-			return writer.vtable.IoWrite.writeAll(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: number[] | SliceMut<number>) => {
+			return deref(writer).vtable.IoWrite.writeAll(Dyn.place(deref(writer)), operand);
 		},
 		writeVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -245,8 +257,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
-			return writer.vtable.IoWrite.writeVectored(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+			return deref(writer).vtable.IoWrite.writeVectored(Dyn.place(deref(writer)), operand);
 		},
 		writeAllVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -254,8 +272,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
-			return writer.vtable.IoWrite.writeAllVectored(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+			return deref(writer).vtable.IoWrite.writeAllVectored(Dyn.place(deref(writer)), operand);
 		},
 		isWriteVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -263,8 +287,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return writer.vtable.IoWrite.isWriteVectored(Dyn.place(writer));
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(writer).vtable.IoWrite.isWriteVectored(Dyn.place(deref(writer)));
 		},
 		writeFmt: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -272,8 +302,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: Arguments) => {
-			return writer.vtable.IoWrite.writeFmt(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: Arguments) => {
+			return deref(writer).vtable.IoWrite.writeFmt(Dyn.place(deref(writer)), operand);
 		},
 		flush: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -281,8 +317,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return writer.vtable.IoWrite.flush(Dyn.place(writer));
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(writer).vtable.IoWrite.flush(Dyn.place(deref(writer)));
 		}
 	}.writeFmt(out, Fmt.compose(["object 1\n"], [], []));
 	if (!try_.ok) {
@@ -296,8 +338,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: number[] | SliceMut<number>) => {
-			return writer.vtable.IoWrite.write(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: number[] | SliceMut<number>) => {
+			return deref(writer).vtable.IoWrite.write(Dyn.place(deref(writer)), operand);
 		},
 		writeAll: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -305,8 +353,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: number[] | SliceMut<number>) => {
-			return writer.vtable.IoWrite.writeAll(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: number[] | SliceMut<number>) => {
+			return deref(writer).vtable.IoWrite.writeAll(Dyn.place(deref(writer)), operand);
 		},
 		writeVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -314,8 +368,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
-			return writer.vtable.IoWrite.writeVectored(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+			return deref(writer).vtable.IoWrite.writeVectored(Dyn.place(deref(writer)), operand);
 		},
 		writeAllVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -323,8 +383,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
-			return writer.vtable.IoWrite.writeAllVectored(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+			return deref(writer).vtable.IoWrite.writeAllVectored(Dyn.place(deref(writer)), operand);
 		},
 		isWriteVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -332,8 +398,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return writer.vtable.IoWrite.isWriteVectored(Dyn.place(writer));
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(writer).vtable.IoWrite.isWriteVectored(Dyn.place(deref(writer)));
 		},
 		writeFmt: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -341,8 +413,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: Arguments) => {
-			return writer.vtable.IoWrite.writeFmt(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: Arguments) => {
+			return deref(writer).vtable.IoWrite.writeFmt(Dyn.place(deref(writer)), operand);
 		},
 		flush: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -350,8 +428,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return writer.vtable.IoWrite.flush(Dyn.place(writer));
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(writer).vtable.IoWrite.flush(Dyn.place(deref(writer)));
 		}
 	}.write(out, [
 		97,
@@ -390,8 +474,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: number[] | SliceMut<number>) => {
-			return writer.vtable.IoWrite.write(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: number[] | SliceMut<number>) => {
+			return deref(writer).vtable.IoWrite.write(Dyn.place(deref(writer)), operand);
 		},
 		writeAll: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -399,8 +489,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: number[] | SliceMut<number>) => {
-			return writer.vtable.IoWrite.writeAll(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: number[] | SliceMut<number>) => {
+			return deref(writer).vtable.IoWrite.writeAll(Dyn.place(deref(writer)), operand);
 		},
 		writeVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -408,8 +504,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
-			return writer.vtable.IoWrite.writeVectored(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+			return deref(writer).vtable.IoWrite.writeVectored(Dyn.place(deref(writer)), operand);
 		},
 		writeAllVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -417,8 +519,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
-			return writer.vtable.IoWrite.writeAllVectored(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+			return deref(writer).vtable.IoWrite.writeAllVectored(Dyn.place(deref(writer)), operand);
 		},
 		isWriteVectored: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -426,8 +534,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return writer.vtable.IoWrite.isWriteVectored(Dyn.place(writer));
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(writer).vtable.IoWrite.isWriteVectored(Dyn.place(deref(writer)));
 		},
 		writeFmt: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -435,8 +549,14 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>, operand: Arguments) => {
-			return writer.vtable.IoWrite.writeFmt(Dyn.place(writer), operand);
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: Arguments) => {
+			return deref(writer).vtable.IoWrite.writeFmt(Dyn.place(deref(writer)), operand);
 		},
 		flush: (writer: DynType<{
 			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -444,12 +564,20 @@ export function throughObject(out: DynType<{
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
-		}>) => {
-			return writer.vtable.IoWrite.flush(Dyn.place(writer));
+		}> | Ref<DynType<{
+			readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>) => {
+			return deref(writer).vtable.IoWrite.flush(Dyn.place(deref(writer)));
 		}
 	}.writeFmt(s, v);
 }
 export function writers(): ResultType<undefined, IoError> {
+	const partialAddress = Ptr.storage(0n);
+	const boxedAddress = Ptr.storage(0n);
 	let partial: Partial = {
 		bytes: Vec.made(Vec.new(), {
 			size: 1,
@@ -903,7 +1031,7 @@ export function writers(): ResultType<undefined, IoError> {
 		}
 	};
 	{
-		let unwound8 = false;
+		let unwound10 = false;
 		try {
 			const vt2 = {
 				write: (writer: DynType<{
@@ -912,8 +1040,14 @@ export function writers(): ResultType<undefined, IoError> {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: number[] | SliceMut<number>) => {
-					return writer.vtable.IoWrite.write(Dyn.place(writer), operand);
+				}> | Ref<DynType<{
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: number[] | SliceMut<number>) => {
+					return deref(writer).vtable.IoWrite.write(Dyn.place(deref(writer)), operand);
 				},
 				writeAll: (writer: DynType<{
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -921,8 +1055,14 @@ export function writers(): ResultType<undefined, IoError> {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: number[] | SliceMut<number>) => {
-					return writer.vtable.IoWrite.writeAll(Dyn.place(writer), operand);
+				}> | Ref<DynType<{
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: number[] | SliceMut<number>) => {
+					return deref(writer).vtable.IoWrite.writeAll(Dyn.place(deref(writer)), operand);
 				},
 				writeVectored: (writer: DynType<{
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -930,8 +1070,14 @@ export function writers(): ResultType<undefined, IoError> {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
-					return writer.vtable.IoWrite.writeVectored(Dyn.place(writer), operand);
+				}> | Ref<DynType<{
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+					return deref(writer).vtable.IoWrite.writeVectored(Dyn.place(deref(writer)), operand);
 				},
 				writeAllVectored: (writer: DynType<{
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -939,8 +1085,14 @@ export function writers(): ResultType<undefined, IoError> {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
-					return writer.vtable.IoWrite.writeAllVectored(Dyn.place(writer), operand);
+				}> | Ref<DynType<{
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: (number[] | SliceMut<number>)[] | SliceMut<number[] | SliceMut<number>>) => {
+					return deref(writer).vtable.IoWrite.writeAllVectored(Dyn.place(deref(writer)), operand);
 				},
 				isWriteVectored: (writer: DynType<{
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -948,8 +1100,14 @@ export function writers(): ResultType<undefined, IoError> {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>) => {
-					return writer.vtable.IoWrite.isWriteVectored(Dyn.place(writer));
+				}> | Ref<DynType<{
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>) => {
+					return deref(writer).vtable.IoWrite.isWriteVectored(Dyn.place(deref(writer)));
 				},
 				writeFmt: (writer: DynType<{
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -957,8 +1115,14 @@ export function writers(): ResultType<undefined, IoError> {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>, operand: Arguments) => {
-					return writer.vtable.IoWrite.writeFmt(Dyn.place(writer), operand);
+				}> | Ref<DynType<{
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>, operand: Arguments) => {
+					return deref(writer).vtable.IoWrite.writeFmt(Dyn.place(deref(writer)), operand);
 				},
 				flush: (writer: DynType<{
 					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
@@ -966,8 +1130,14 @@ export function writers(): ResultType<undefined, IoError> {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}>) => {
-					return writer.vtable.IoWrite.flush(Dyn.place(writer));
+				}> | Ref<DynType<{
+					readonly IoWrite: IoWriteRecord<unknown, number | bigint>;
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>>) => {
+					return deref(writer).vtable.IoWrite.flush(Dyn.place(deref(writer)));
 				}
 			};
 			const try_11: ResultType<undefined, IoError> = throughObject({
@@ -1132,11 +1302,33 @@ export function writers(): ResultType<undefined, IoError> {
 			const slice: number[] = storage;
 			let slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
 			let v11!: Arguments;
-			const args21: [number | bigint, number | bigint] = [fill<number[] | SliceMut<number>>(ref(() => {
+			const lent2: Ref<number[] | SliceMut<number>> = ref(() => {
 				return slice2;
 			}, (value6: number[] | SliceMut<number>) => {
 				slice2 = value6;
-			}), Io.SliceWrite), IntegerCrossing.wideHybrid(Vec.len(slice2))] satisfies [number | bigint, number | bigint];
+			});
+			let given!: number | bigint;
+			{
+				let unwound4 = false;
+				try {
+					given = fill<number[] | SliceMut<number>>(lent2, Io.SliceWrite);
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						{
+							lent2.v = derefPlace<number[] | SliceMut<number>>(lent2.v);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						{
+							lent2.v = derefPlace<number[] | SliceMut<number>>(lent2.v);
+						}
+					}
+				}
+			}
+			const args21: [number | bigint, number | bigint] = [given, IntegerCrossing.wideHybrid(Vec.len(slice2))] satisfies [number | bigint, number | bigint];
 			const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt), Fmt.arg(args21[1], Usize.Display.fmt)] satisfies Argument[];
 			v11 = Fmt.compose([
 				"",
@@ -1175,17 +1367,17 @@ export function writers(): ResultType<undefined, IoError> {
 				122
 			]), (error3: IoError): ErrorKind => {
 				{
-					let unwound4 = false;
+					let unwound5 = false;
 					try {
 						return Io.kind(error3);
-					} catch (thrown4) {
-						unwound4 = true;
-						unwinding(thrown4, () => {
+					} catch (thrown5) {
+						unwound5 = true;
+						unwinding(thrown5, () => {
 							Io.dropError(error3);
 						});
-						throw thrown4;
+						throw thrown5;
 					} finally {
-						if (!unwound4) {
+						if (!unwound5) {
 							Io.dropError(error3);
 						}
 					}
@@ -1220,19 +1412,19 @@ export function writers(): ResultType<undefined, IoError> {
 			});
 			let v14!: OptionType<number | bigint>;
 			{
-				let unwound5 = false;
+				let unwound6 = false;
 				try {
 					v14 = Result.ok(operand);
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
 						if (!operand.ok) {
 							Io.dropError(operand.error);
 						}
 					});
-					throw thrown5;
+					throw thrown6;
 				} finally {
-					if (!unwound5) {
+					if (!unwound6) {
 						if (!operand.ok) {
 							Io.dropError(operand.error);
 						}
@@ -1291,7 +1483,7 @@ export function writers(): ResultType<undefined, IoError> {
 				cursor = value9;
 			}), Fmt.compose(["12"], [], []));
 			{
-				let unwound7 = false;
+				let unwound9 = false;
 				try {
 					let v16!: Arguments;
 					const args29: [number | bigint, ResultType<undefined, IoError>, number[]] = [
@@ -1364,32 +1556,55 @@ export function writers(): ResultType<undefined, IoError> {
 					}));
 					let v18!: OptionType<undefined>;
 					{
-						let unwound6 = false;
+						let unwound7 = false;
 						try {
 							v18 = Result.ok(operand2);
-						} catch (thrown6) {
-							unwound6 = true;
-							unwinding(thrown6, () => {
+						} catch (thrown7) {
+							unwound7 = true;
+							unwinding(thrown7, () => {
 								if (!operand2.ok) {
 									Io.dropError(operand2.error);
 								}
 							});
-							throw thrown6;
+							throw thrown7;
 						} finally {
-							if (!unwound6) {
+							if (!unwound7) {
 								if (!operand2.ok) {
 									Io.dropError(operand2.error);
 								}
 							}
 						}
 					}
+					const s3: OptionType<undefined> = v18;
+					const lent3: Ref<number[] | SliceMut<number>> = ref(() => {
+						return window;
+					}, (value11: number[] | SliceMut<number>) => {
+						window = value11;
+					});
+					let given2!: number | bigint;
+					{
+						let unwound8 = false;
+						try {
+							given2 = fill<number[] | SliceMut<number>>(lent3, Io.SliceWrite);
+						} catch (thrown8) {
+							unwound8 = true;
+							unwinding(thrown8, () => {
+								{
+									lent3.v = derefPlace<number[] | SliceMut<number>>(lent3.v);
+								}
+							});
+							throw thrown8;
+						} finally {
+							if (!unwound8) {
+								{
+									lent3.v = derefPlace<number[] | SliceMut<number>>(lent3.v);
+								}
+							}
+						}
+					}
 					const args31: [OptionType<undefined>, number | bigint, number[]] = [
-						v18,
-						fill<number[] | SliceMut<number>>(ref(() => {
-							return window;
-						}, (value11: number[] | SliceMut<number>) => {
-							window = value11;
-						}), Io.SliceWrite),
+						s3,
+						given2,
 						vector
 					] satisfies [OptionType<undefined>, number | bigint, number[]];
 					const args32: Argument[] = [
@@ -1439,26 +1654,26 @@ export function writers(): ResultType<undefined, IoError> {
 					]);
 					print(v17);
 					return ok(void 0);
-				} catch (thrown7) {
-					unwound7 = true;
-					unwinding(thrown7, () => {
+				} catch (thrown9) {
+					unwound9 = true;
+					unwinding(thrown9, () => {
 						dropGlue0(written);
 					});
-					throw thrown7;
+					throw thrown9;
 				} finally {
-					if (!unwound7) {
+					if (!unwound9) {
 						dropGlue0(written);
 					}
 				}
 			}
-		} catch (thrown8) {
-			unwound8 = true;
-			unwinding(thrown8, () => {
+		} catch (thrown10) {
+			unwound10 = true;
+			unwinding(thrown10, () => {
 				Dyn.drop(boxed);
 			});
-			throw thrown8;
+			throw thrown10;
 		} finally {
-			if (!unwound8) {
+			if (!unwound10) {
 				Dyn.drop(boxed);
 			}
 		}

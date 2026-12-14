@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, I16, I32, Isize, U8, U16, U32, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, Rc, Cell, RefCell, Ordering, RangeFull, Discriminant, Reverse, Iter, Layouts, Location } from "@rydshift/mirror";
+import { I8, I16, I32, Isize, U8, U16, U32, Usize, IntegerCrossing, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Ptr, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, RefRecord, Rc, Cell, RefCell, Ordering, RangeFull, Discriminant, Reverse, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, RcType, CellType, RefCellType, FormatterType, OrderingType, SliceMut, FmtErrorType, RustStringType, ReverseType, SortLayout, LocationType } from "@rydshift/mirror";
 import { floatOrder } from "./comparisons/float_order.ts";
 const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
@@ -660,7 +660,7 @@ export function optionOrder(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [OptionType<number | bigint>] = [Option.map(Cmp.max(below2, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), pointed$[crate]_69972)] satisfies [OptionType<number | bigint>];
+	const args11: [OptionType<number | bigint>] = [Option.map(Cmp.max(below2, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), pointed$[crate]_72861)] satisfies [OptionType<number | bigint>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["option max = ", "\n"], args12, [{
 		arg: 0,
@@ -3415,6 +3415,8 @@ export type Event = {
 	5: Celsius;
 };
 export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const __self5Address = Ptr.storage(0n);
+	const __self5Address2 = Ptr.storage(0n);
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Quiet") {
 		matched = true;
@@ -3559,7 +3561,7 @@ export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtE
 			s13,
 			s14,
 			s15,
-			{
+			Ptr.dynPlaced({
 				data: __self5,
 				layout: {
 					size: 8,
@@ -3582,7 +3584,7 @@ export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtE
 					Debug: vt6,
 					[Dyn.PLACED]: true
 				}
-			}
+			}, __self5Address)
 		] satisfies unknown[];
 		return Formatter.debugStructFieldsFinish(f, "Storm", names, values);
 	}
@@ -3706,7 +3708,7 @@ export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtE
 			s28,
 			s29,
 			s30,
-			{
+			Ptr.dynPlaced({
 				data: __self5_2,
 				layout: {
 					size: 8,
@@ -3729,7 +3731,7 @@ export function fmt11(self: Event, f: FormatterType): ResultType<undefined, FmtE
 					Debug: vt12,
 					[Dyn.PLACED]: true
 				}
-			}
+			}, __self5Address2)
 		] satisfies unknown[];
 		return Formatter.debugTupleFieldsFinish(f, "Front", values2);
 	}
@@ -4239,9 +4241,9 @@ export function impl43<T>(dictionary1: {
 	} };
 	return record;
 }
-const pointed$[crate]_69972: {
+const pointed$[crate]_72861: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0_: string): number | bigint => {
 	return IntegerCrossing.wideHybrid(Str.len(argument0_));
 };
-Island.registerValue("[crate]:69972", pointed$[crate]_69972);
+Island.registerValue("[crate]:72861", pointed$[crate]_72861);

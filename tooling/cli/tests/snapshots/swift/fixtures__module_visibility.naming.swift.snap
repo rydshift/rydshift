@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -23,7 +23,7 @@ extension crate.module_visibility {
 }
 
 extension crate.module_visibility.naming.Counter {
-    public static func new(_ step: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.module_visibility.naming.Counter {
+    public static func new(_ step: Swift.UInt32) -> crate.module_visibility.naming.Counter {
         return crate.module_visibility.naming.Counter(value: (0 as Swift.UInt32), step: step)
     }
 

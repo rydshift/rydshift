@@ -3,15 +3,19 @@ source: tooling/cli/tests/generated.rs
 ---
 import "../fixtures.std-locations.ts";
 import { U32, IntegerCrossing, Fmt, print, Vec, unwinding, Option, Tuple, ref, deref, Iter, Location } from "@rydshift/mirror";
-import type { DynBound, OptionType, Arguments, Argument, Ref, ArrayIter, LocationType } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 363, 19);
 const panicSite1 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 376, 17);
 const panicSite2 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 404, 25);
-const panicSite3 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 406, 16);
-const panicSite4 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 406, 24);
-const panicSite5 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 406, 48);
-const panicSite6 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 410, 9);
-const panicSite7 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 410, 30);
+const panicSite3 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 405, 15);
+const panicSite4 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 406, 16);
+const panicSite5 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 406, 24);
+const panicSite6 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 406, 48);
+const panicSite7 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 410, 9);
+const panicSite8 = Location.at("tooling/fixtures/src/standard_supertraits.rs", 410, 30);
+export interface SourceTypes {
+	readonly A0: unknown;
+}
 export type SourceRecord<
 	Self,
 	Associated0
@@ -54,9 +58,9 @@ export type SourceRecord<
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined;
-		"extendOne"?(value: Associated0 | Ref<Associated0>, item: number): undefined;
-		"extendReserve"?(value: Associated0 | Ref<Associated0>, additional: number | bigint): undefined;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+		"extendOne"?(value: Associated0 | Ref<Associated0>, item: number, at?: LocationType): undefined;
+		"extendReserve"?(value: Associated0 | Ref<Associated0>, additional: number | bigint, at?: LocationType): undefined;
 	};
 	readonly Made_drop?: ((value: Associated0) => void) | undefined;
 };
@@ -102,13 +106,13 @@ export type SourceObjectRecord<
 			};
 			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 			readonly Item_drop?: ((value: number) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): undefined;
-		"extendOne"?(value: Associated0 | Ref<Associated0>, item: number): undefined;
-		"extendReserve"?(value: Associated0 | Ref<Associated0>, additional: number | bigint): undefined;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+		"extendOne"?(value: Associated0 | Ref<Associated0>, item: number, at?: LocationType): undefined;
+		"extendReserve"?(value: Associated0 | Ref<Associated0>, additional: number | bigint, at?: LocationType): undefined;
 	};
 	readonly Made_drop?: ((value: Associated0) => void) | undefined;
 };
-type Count = {
+export type Count = {
 	0: number;
 };
 export function from(value: number): Count {
@@ -203,7 +207,7 @@ export function extend<
 		}
 	}
 }
-type Counts = {};
+export type Counts = {};
 export type MiddleRecord<Self> = {
 	readonly From: {
 		readonly from: (value: number, at?: LocationType) => Self;
@@ -212,35 +216,27 @@ export type MiddleRecord<Self> = {
 		readonly into: (value: Self, at?: LocationType) => number;
 	};
 };
-export type MiddleObjectRecord<Self> = {
-	readonly From: {
-		readonly from: (value: number, at?: LocationType) => Self;
-	};
-	readonly Into: {
-		readonly into: (value: Self, at?: LocationType) => number;
-	};
-};
 export type TopRecord<Self> = {
-	readonly middle: DynBound<Self, MiddleObjectRecord<Self>, MiddleRecord<Self>>;
+	readonly middle: MiddleRecord<Self>;
 };
-export type TopObjectRecord<Self> = {
-	readonly middle: DynBound<Self, MiddleObjectRecord<Self>, MiddleRecord<Self>>;
-};
+export interface HoldsTypes {
+	readonly A0: unknown;
+}
 export type HoldsRecord<
 	Self,
 	Associated0
 > = {
-	readonly held_0: DynBound<Associated0, TopObjectRecord<Associated0>, TopRecord<Associated0>>;
+	readonly held_0: TopRecord<Associated0>;
 	readonly Held_drop?: ((value: Associated0) => void) | undefined;
 };
 export type HoldsObjectRecord<
 	Self,
 	Associated0
 > = {
-	readonly held_0: DynBound<Associated0, TopObjectRecord<Associated0>, TopRecord<Associated0>>;
+	readonly held_0: TopRecord<Associated0>;
 	readonly Held_drop?: ((value: Associated0) => void) | undefined;
 };
-function made<
+export function made<
 	Value,
 	Associated0 = unknown
 >(dictionary1: SourceRecord<Value, Associated0>, drop0?: (value: Value) => void): [number, number] {
@@ -271,9 +267,9 @@ function made<
 						});
 					}
 				}
-			});
+			}, panicSite3);
 			live = false;
-			return [dictionary1.made_2.into(first, panicSite3), dictionary1.made_2.into(dictionary1.made_1.from(true, panicSite4), panicSite5)] satisfies [number, number];
+			return [dictionary1.made_2.into(first, panicSite4), dictionary1.made_2.into(dictionary1.made_1.from(true, panicSite5), panicSite6)] satisfies [number, number];
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -295,11 +291,11 @@ function made<
 		}
 	}
 }
-function deep<
+export function deep<
 	Value,
 	Associated0 = unknown
 >(dictionary1: HoldsRecord<Value, Associated0>, drop0?: (value: Value) => void): number {
-	return dictionary1.held_0.middle.Into.into(dictionary1.held_0.middle.From.from(8, panicSite6), panicSite7);
+	return dictionary1.held_0.middle.Into.into(dictionary1.held_0.middle.From.from(8, panicSite7), panicSite8);
 }
 export function run(): undefined {
 	let v!: Arguments;
@@ -372,7 +368,7 @@ export const impl3 = { extend: <
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: Items) => void): undefined => {
+}, caller0?: LocationType, drop0?: (value: Items) => void): undefined => {
 	return extend(deref(arg0), arg1, dictionary1, drop0);
 } };
 export const impl4 = {
@@ -387,85 +383,15 @@ export const impl4 = {
 	},
 	made_3: impl3
 };
-export function impl5(supertrait0: {
-	readonly from: (value: number, at?: LocationType) => Count;
-}, supertrait1: {
-	readonly into: (value: Count, at?: LocationType) => number;
-}): {
-	readonly From: {
-		readonly from: (value: number, at?: LocationType) => Count;
-	};
-	readonly Into: {
-		readonly into: (value: Count, at?: LocationType) => number;
-	};
-} {
-	const record = {
-		From: supertrait0,
-		Into: supertrait1
-	};
-	return record;
-}
-export function impl6(supertrait0: {
-	readonly From: {
-		readonly from: (value: number, at?: LocationType) => Count;
-	};
-	readonly Into: {
-		readonly into: (value: Count, at?: LocationType) => number;
-	};
-}): {
-	readonly middle: {
-		readonly From: {
-			readonly from: (value: number, at?: LocationType) => Count;
-		};
-		readonly Into: {
-			readonly into: (value: Count, at?: LocationType) => number;
-		};
-	};
-} {
-	const record2 = { middle: supertrait0 };
-	return record2;
-}
-export const impl7 = { held_0: ({
-	...impl6(impl5(impl0, { into: (value: Count, at?: LocationType) => {
+export const impl5 = {
+	From: impl0,
+	Into: ({ into: (value: Count, at?: LocationType) => {
 		return impl2.from(value, at);
-	} })),
-	middle: impl5(impl0, { into: (value: Count, at?: LocationType) => {
-		return impl2.from(value, at);
-	} })
-} satisfies {
-	readonly middle: {
-		readonly From: {
-			readonly from: (value: number, at?: LocationType) => Count;
-		};
-		readonly Into: {
-			readonly into: (value: Count, at?: LocationType) => number;
-		};
-	};
-} & {
-	readonly middle: {
-		readonly From: {
-			readonly from: (value: number, at?: LocationType) => Count;
-		};
-		readonly Into: {
-			readonly into: (value: Count, at?: LocationType) => number;
-		};
-	};
-}) as {
-	readonly middle: {
-		readonly From: {
-			readonly from: (value: number, at?: LocationType) => Count;
-		};
-		readonly Into: {
-			readonly into: (value: Count, at?: LocationType) => number;
-		};
-	};
-} & {
-	readonly middle: {
-		readonly From: {
-			readonly from: (value: number, at?: LocationType) => Count;
-		};
-		readonly Into: {
-			readonly into: (value: Count, at?: LocationType) => number;
-		};
-	};
-} };
+	} } satisfies {
+		readonly into: (value: Count, at?: LocationType) => number;
+	}) as {
+		readonly into: (value: Count, at?: LocationType) => number;
+	}
+};
+export const impl6 = { middle: impl5 };
+export const impl7 = { held_0: impl6 };

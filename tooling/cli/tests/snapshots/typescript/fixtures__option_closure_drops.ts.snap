@@ -20,7 +20,7 @@ const panicSite12 = Location.at("tooling/fixtures/src/option_closure_drops.rs", 
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -41,22 +41,22 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function name(noisy: Noisy): string {
+export function name(noisy: Noisy): string {
 	return noisy[0];
 }
-function some(value: number): OptionType<number> {
+export function some(value: number): OptionType<number> {
 	return mirrorSome(value);
 }
-function none(): OptionType<number> {
+export function none(): OptionType<number> {
 	return null;
 }
-function ok(value: number): ResultType<number, string> {
+export function ok(value: number): ResultType<number, string> {
 	return mirrorOk(value);
 }
-function err(error: string): ResultType<number, string> {
+export function err(error: string): ResultType<number, string> {
 	return mirrorErr(error);
 }
-function kept(noisy: Noisy, value: number): number {
+export function kept(noisy: Noisy, value: number): number {
 	let live = true;
 	{
 		let unwound = false;
@@ -97,7 +97,7 @@ function kept(noisy: Noisy, value: number): number {
 		}
 	}
 }
-function options(): undefined {
+export function options(): undefined {
 	const held: Noisy = { 0: "map called" } satisfies Noisy;
 	let live = true;
 	{
@@ -1065,7 +1065,7 @@ function options(): undefined {
 		}
 	}
 }
-function eitherClosure(): undefined {
+export function eitherClosure(): undefined {
 	const default_: Noisy = { 0: "default" } satisfies Noisy;
 	let live = true;
 	{
@@ -1388,7 +1388,7 @@ function eitherClosure(): undefined {
 		}
 	}
 }
-function results(): undefined {
+export function results(): undefined {
 	const held: Noisy = { 0: "result map" } satisfies Noisy;
 	let live = true;
 	{
@@ -1904,7 +1904,7 @@ export function panicCaseMapPanics(): undefined {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v, panicSite11);
+					return panicArguments(v, panicSite11);
 				}
 				return value;
 			}, (): void => {
@@ -1998,7 +1998,7 @@ export function panicCaseUncalledClosureThenPanic(): undefined {
 										precision: null,
 										debugHex: null
 									}]);
-									panicArguments(v, panicSite12);
+									return panicArguments(v, panicSite12);
 								}
 								return value;
 							}, (): void => {

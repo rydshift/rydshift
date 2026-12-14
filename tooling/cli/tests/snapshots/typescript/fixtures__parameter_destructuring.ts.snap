@@ -869,7 +869,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	loop: for (const item of [
+	const items: Color[] = [
 		({ tag: "Red" } satisfies Color) as Color,
 		({ tag: "Green" } satisfies Color) as Color,
 		({ tag: "Blue" } satisfies Color) as Color,
@@ -883,8 +883,10 @@ export function main(): undefined {
 			tag: "Named",
 			name: RustString.toString("blue", Str.Display)
 		} satisfies Color) as Color
-	] satisfies Color[]) {
-		const color: Color = item;
+	] satisfies Color[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const color: Color = items[i] as Color;
 		let v7!: Arguments;
 		const args13: [number] = [testTupleStructParams(color)] satisfies [number];
 		const args14: Argument[] = [Fmt.arg(args13[0], U8.Debug.fmt)] satisfies Argument[];
@@ -901,8 +903,10 @@ export function main(): undefined {
 		}]);
 		print(v7);
 	}
-	loop2: for (const item2 of [some(RustString.toString("ada@example.com", Str.Display)), null] satisfies OptionType<RustStringType>[]) {
-		const email: OptionType<RustStringType> = item2;
+	const items2: OptionType<RustStringType>[] = [some(RustString.toString("ada@example.com", Str.Display)), null] satisfies OptionType<RustStringType>[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const email: OptionType<RustStringType> = items2[i2] as OptionType<RustStringType>;
 		const user: User = {
 			name: RustString.toString("Ada", Str.Display),
 			age: 30,

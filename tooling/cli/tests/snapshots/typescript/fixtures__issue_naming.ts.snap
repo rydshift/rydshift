@@ -16,10 +16,10 @@ const panicSite8 = Location.at("tooling/fixtures/src/issue_naming.rs", 51, 17);
 const panicSite9 = Location.at("tooling/fixtures/src/issue_naming.rs", 53, 21);
 const panicSite10 = Location.at("tooling/fixtures/src/issue_naming.rs", 56, 17);
 const panicSite11 = Location.at("tooling/fixtures/src/issue_naming.rs", 70, 48);
-type Accumulator = {
+export type Accumulator = {
 	total: number;
 };
-const Accumulator = {
+export const Accumulator = {
 	addValue: function(self: Accumulator, value: number): undefined {
 		self.total = I32.add(self.total, value, panicSite0);
 		return;
@@ -35,20 +35,24 @@ const Accumulator = {
 export function fmt(self: Accumulator, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Accumulator", ["total"], [self.total], [I32.Debug]);
 }
-function make(value: number): number {
+export function make(value: number): number {
 	return I32.add(value, 1, panicSite1);
 }
-function new_(value: number): number {
+export function new_(value: number): number {
 	return I32.mul(value, 2, panicSite2);
 }
-function precedence(c: boolean, option: OptionType<number>, a: number, b: boolean): undefined {
+export function precedence(c: boolean, option: OptionType<number>, a: number, b: boolean): undefined {
 	let v!: Arguments;
 	const c2: boolean = c;
 	let v4!: number;
 	if (c2) {
-		v4 = 1;
+		let v2!: number;
+		v2 = 1;
+		v4 = v2;
 	} else {
-		v4 = 2;
+		let v3!: number;
+		v3 = 2;
+		v4 = v3;
 	}
 	const args: [number] = [I32.add(v4, 1, panicSite3)] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
@@ -201,7 +205,7 @@ function precedence(c: boolean, option: OptionType<number>, a: number, b: boolea
 	print(v11);
 	return;
 }
-function shadowing(): [number, number, number] {
+export function shadowing(): [number, number, number] {
 	const value: number = 1;
 	const value2: number = I32.add(value, 2, panicSite8);
 	const value3: number = I32.mul(value2, 3, panicSite9);

@@ -14,7 +14,7 @@ const panicSite4 = Location.at("tooling/fixtures/src/callable_bound_steps.rs", 2
 const panicSite5 = Location.at("tooling/fixtures/src/callable_bound_steps.rs", 31, 30);
 const panicSite6 = Location.at("tooling/fixtures/src/callable_bound_steps.rs", 32, 35);
 const panicSite7 = Location.at("tooling/fixtures/src/callable_bound_steps.rs", 37, 13);
-function callMut<G extends {
+export function callMut<G extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: G, drop0?: (value: G) => void): number {
 	{
@@ -46,7 +46,7 @@ function callMut<G extends {
 		}
 	}
 }
-function callOnce<H extends {
+export function callOnce<H extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: H, drop0?: (value: H) => void): number {
 	let live = true;
@@ -98,7 +98,7 @@ function callOnce<H extends {
 		}
 	}
 }
-function shared<F extends {
+export function shared<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, drop0?: (value: F) => void): number {
 	let live = true;
@@ -131,7 +131,7 @@ function shared<F extends {
 		}
 	}
 }
-function sharedOnce<F extends {
+export function sharedOnce<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, drop0?: (value: F) => void): number {
 	let live = true;
@@ -161,7 +161,7 @@ function sharedOnce<F extends {
 		}
 	}
 }
-function mutable<F extends {
+export function mutable<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, drop0?: (value: F) => void): number {
 	let live = true;

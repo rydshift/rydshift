@@ -404,7 +404,7 @@ export function main(): undefined {
 	print(v10);
 	return;
 }
-function integerExponents(): undefined {
+export function integerExponents(): undefined {
 	let v!: Arguments;
 	const args: [number, number, bigint, bigint] = [
 		0,
@@ -638,7 +638,7 @@ function integerExponents(): undefined {
 	print(v4);
 	return;
 }
-function exponents<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function exponents<T>(values: T[] | SliceMut<T>, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): RustStringType {
 	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (value: T): RustStringType => {
@@ -678,7 +678,7 @@ function exponents<T>(values: T[] | SliceMut<T>, dictionary1: {
 		return value.text;
 	} });
 }
-function hexes<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function hexes<T>(values: T[] | SliceMut<T>, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): RustStringType {
 	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (value: T): RustStringType => {

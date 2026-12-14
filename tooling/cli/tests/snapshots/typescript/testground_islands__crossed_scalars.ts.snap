@@ -23,143 +23,143 @@ const islandCodec0 = Island.lazy<Span>(() => {
 	});
 });
 export function bumpI8(value: number): number {
-	return Island.i8.lift(Island.call(island, "rydshift:lib:testground_islands:island:1993", Island.i8.lower(value)));
+	return Island.i8.lift(Island.call(island, "rydshift:lib:testground_islands:island:2130", Island.i8.lower(value)));
 }
 export function bumpU8(value: number): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:1994", Island.u8.lower(value)));
+	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:2131", Island.u8.lower(value)));
 }
 export function bumpI16(value: number): number {
-	return Island.i16.lift(Island.call(island, "rydshift:lib:testground_islands:island:1995", Island.i16.lower(value)));
+	return Island.i16.lift(Island.call(island, "rydshift:lib:testground_islands:island:2132", Island.i16.lower(value)));
 }
 export function bumpU16(value: number): number {
-	return Island.u16.lift(Island.call(island, "rydshift:lib:testground_islands:island:1996", Island.u16.lower(value)));
+	return Island.u16.lift(Island.call(island, "rydshift:lib:testground_islands:island:2133", Island.u16.lower(value)));
 }
 export function bumpI32(value: number): number {
-	return Island.i32.lift(Island.call(island, "rydshift:lib:testground_islands:island:1997", Island.i32.lower(value)));
+	return Island.i32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2134", Island.i32.lower(value)));
 }
 export function bumpU32(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:1998", Island.u32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2135", Island.u32.lower(value)));
 }
 export function bumpI64(value: bigint): bigint {
-	return Island.i64.lift(Island.call(island, "rydshift:lib:testground_islands:island:1999", Island.i64.lower(value)));
+	return Island.i64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2136", Island.i64.lower(value)));
 }
 export function bumpU64(value: bigint): bigint {
-	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2000", Island.u64.lower(value)));
+	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2137", Island.u64.lower(value)));
 }
 export function bumpIsize(value: number | bigint): number | bigint {
-	return Island.isize.lift(Island.call(island, "rydshift:lib:testground_islands:island:2001", Island.isize.lower(value)));
+	return Island.isize.lift(Island.call(island, "rydshift:lib:testground_islands:island:2138", Island.isize.lower(value)));
 }
 export function bumpUsize(value: number | bigint): number | bigint {
-	return Island.usize.lift(Island.call(island, "rydshift:lib:testground_islands:island:2002", Island.usize.lower(value)));
+	return Island.usize.lift(Island.call(island, "rydshift:lib:testground_islands:island:2139", Island.usize.lower(value)));
 }
 export function lowByte(value: bigint): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:2003", Island.u64.lower(value)));
+	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:2140", Island.u64.lower(value)));
 }
 export function lowSignedByte(value: number): number {
-	return Island.i8.lift(Island.call(island, "rydshift:lib:testground_islands:island:2004", Island.i32.lower(value)));
+	return Island.i8.lift(Island.call(island, "rydshift:lib:testground_islands:island:2141", Island.i32.lower(value)));
 }
 export function lowHalf(value: number): number {
-	return Island.u16.lift(Island.call(island, "rydshift:lib:testground_islands:island:2005", Island.u32.lower(value)));
+	return Island.u16.lift(Island.call(island, "rydshift:lib:testground_islands:island:2142", Island.u32.lower(value)));
 }
 export function lowSignedHalf(value: bigint): number {
-	return Island.i16.lift(Island.call(island, "rydshift:lib:testground_islands:island:2006", Island.i64.lower(value)));
+	return Island.i16.lift(Island.call(island, "rydshift:lib:testground_islands:island:2143", Island.i64.lower(value)));
 }
 export function widened(value: number): bigint {
-	return Island.i64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2007", Island.i8.lower(value)));
+	return Island.i64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2144", Island.i8.lower(value)));
 }
 export function widenedUnsigned(value: number): bigint {
-	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2008", Island.u16.lower(value)));
+	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2145", Island.u16.lower(value)));
 }
 export function asSigned(value: bigint): bigint {
-	return Island.i64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2009", Island.u64.lower(value)));
+	return Island.i64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2146", Island.u64.lower(value)));
 }
 export function asUnsigned(value: bigint): bigint {
-	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2010", Island.i64.lower(value)));
+	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2147", Island.i64.lower(value)));
 }
 export function narrowed(value: number): number {
-	return Island.f32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2011", Island.f64.lower(value)));
+	return Island.f32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2148", Island.f64.lower(value)));
 }
 export function widenedSingle(value: number): number {
-	return Island.f64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2012", Island.f32.lower(value)));
+	return Island.f64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2149", Island.f32.lower(value)));
 }
 export function truncated(value: number): number {
-	return Island.i32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2013", Island.f64.lower(value)));
+	return Island.i32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2150", Island.f64.lower(value)));
 }
 export function truncatedWide(value: number): bigint {
-	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2014", Island.f64.lower(value)));
+	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2151", Island.f64.lower(value)));
 }
 export function fromInteger(value: bigint): number {
-	return Island.f64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2015", Island.i64.lower(value)));
+	return Island.f64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2152", Island.i64.lower(value)));
 }
 export function flip(flag: boolean): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:testground_islands:island:2016", Island.bool.lower(flag)));
+	return Island.bool.lift(Island.call(island, "rydshift:lib:testground_islands:island:2153", Island.bool.lower(flag)));
 }
 export function isNegative(value: bigint): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:testground_islands:island:2017", Island.i64.lower(value)));
+	return Island.bool.lift(Island.call(island, "rydshift:lib:testground_islands:island:2154", Island.i64.lower(value)));
 }
 export function scalarOf(letter: string): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2018", Island.char.lower(letter)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2155", Island.char.lower(letter)));
 }
 export function nextLetter(letter: string): string {
-	return Island.char.lift(Island.call(island, "rydshift:lib:testground_islands:island:2019", Island.char.lower(letter)));
+	return Island.char.lift(Island.call(island, "rydshift:lib:testground_islands:island:2156", Island.char.lower(letter)));
 }
 export function letterOf(scalar: number): string {
-	return Island.char.lift(Island.call(island, "rydshift:lib:testground_islands:island:2020", Island.u32.lower(scalar)));
+	return Island.char.lift(Island.call(island, "rydshift:lib:testground_islands:island:2157", Island.u32.lower(scalar)));
 }
 export function join(high: number, low: number): bigint {
-	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2021", Island.u32.lower(high), Island.u32.lower(low)));
+	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2158", Island.u32.lower(high), Island.u32.lower(low)));
 }
 export function blendNarrow(flag: boolean, letter: string, small: number, byte: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2022", Island.bool.lower(flag), Island.char.lower(letter), Island.i8.lower(small), Island.u8.lower(byte)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2159", Island.bool.lower(flag), Island.char.lower(letter), Island.i8.lower(small), Island.u8.lower(byte)));
 }
 export function blendWide(short: number, half: number, whole: number, word: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2023", Island.i16.lower(short), Island.u16.lower(half), Island.i32.lower(whole), Island.u32.lower(word)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2160", Island.i16.lower(short), Island.u16.lower(half), Island.i32.lower(whole), Island.u32.lower(word)));
 }
 export function sum(first: bigint, second: number, third: bigint, fourth: number): bigint {
-	return Island.i64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2024", Island.i64.lower(first), Island.u8.lower(second), Island.u64.lower(third), Island.i32.lower(fourth)));
+	return Island.i64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2161", Island.i64.lower(first), Island.u8.lower(second), Island.u64.lower(third), Island.i32.lower(fourth)));
 }
 export function largest(): bigint {
-	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2025"));
+	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2162"));
 }
 export function lowest(): number {
-	return Island.i32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2026"));
+	return Island.i32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2163"));
 }
 export function nothing(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:2027");
+	Island.call(island, "rydshift:lib:testground_islands:island:2164");
 }
 export function rebound(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2028", Island.u32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2165", Island.u32.lower(value)));
 }
 export function bitsOf(value: number): bigint {
-	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2029", Island.f64.lower(value)));
+	return Island.u64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2166", Island.f64.lower(value)));
 }
 export function fromBits(bits: bigint): number {
-	return Island.f64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2030", Island.u64.lower(bits)));
+	return Island.f64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2167", Island.u64.lower(bits)));
 }
 export function singleBitsOf(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2031", Island.f32.lower(value)));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2168", Island.f32.lower(value)));
 }
 export function singleFromBits(bits: number): number {
-	return Island.f32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2032", Island.u32.lower(bits)));
+	return Island.f32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2169", Island.u32.lower(bits)));
 }
 export function halve(value: number): number {
-	return Island.f64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2033", Island.f64.lower(value)));
+	return Island.f64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2170", Island.f64.lower(value)));
 }
 export function root(value: number): number {
-	return Island.f64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2034", Island.f64.lower(value)));
+	return Island.f64.lift(Island.call(island, "rydshift:lib:testground_islands:island:2171", Island.f64.lower(value)));
 }
 export function isNan(value: number): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:testground_islands:island:2035", Island.f32.lower(value)));
+	return Island.bool.lift(Island.call(island, "rydshift:lib:testground_islands:island:2172", Island.f32.lower(value)));
 }
 export function addSingles(left: number, right: number): number {
-	return Island.f32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2036", Island.f32.lower(left), Island.f32.lower(right)));
+	return Island.f32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2173", Island.f32.lower(left), Island.f32.lower(right)));
 }
 export function multiplySingles(left: number, right: number): number {
-	return Island.f32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2037", Island.f32.lower(left), Island.f32.lower(right)));
+	return Island.f32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2174", Island.f32.lower(left), Island.f32.lower(right)));
 }
 export function pointerWidths(): [number | bigint, number | bigint] {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2038", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2175", call);
 	const value = Island.of<[number | bigint, number | bigint]>({
 		encode: (writer, value2) => {
 			Island.usize.encode(writer, value2[0]);
@@ -183,7 +183,7 @@ export function totalSizes(sizes: [number, number | bigint][]): bigint {
 			return [Island.u8.decode(reader), Island.usize.decode(reader)];
 		}
 	})).encode(call, sizes);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2039", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2176", call);
 	const value2 = Island.u64.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -195,7 +195,7 @@ export type Span = {
 export function spanEnd(span: Span): number | bigint {
 	const call = Island.begin();
 	islandCodec0.encode(call, span);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2041", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2178", call);
 	const value2 = Island.isize.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -203,7 +203,7 @@ export function spanEnd(span: Span): number | bigint {
 export function halves(value: number | bigint): (number | bigint)[] {
 	const call = Island.begin();
 	Island.usize.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2042", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2179", call);
 	const value2 = Island.ownedVec(Island.usize).decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -211,7 +211,7 @@ export function halves(value: number | bigint): (number | bigint)[] {
 export function exitOf(status: number): number {
 	const call = Island.begin();
 	Island.u8.encode(call, status);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2043", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2180", call);
 	const value = Island.i32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -219,7 +219,7 @@ export function exitOf(status: number): number {
 export function sameExit(code: number): number {
 	const call = Island.begin();
 	Island.i32.encode(call, code);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2044", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2181", call);
 	const value = Island.i32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -227,7 +227,7 @@ export function sameExit(code: number): number {
 export function halved(value: number): OptionType<number> {
 	const call = Island.begin();
 	Island.i32.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2045", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2182", call);
 	const value2 = Island.option(Island.i32).decode(answer);
 	Island.finish(answer);
 	return value2;

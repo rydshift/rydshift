@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Bool, Fmt, Closure, print, Vec, Mem, Cmp, some, ok, err, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Bool, Fmt, Closure, print, Vec, Mem, Cmp, some, ok, err, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, ref, deref, lent, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, SortLayout, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/program_values/nested.rs", 98, 65);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
@@ -849,7 +849,11 @@ export function hopped<F extends {
 	{
 		let unwound3 = false;
 		try {
-			const reached: OptionType<number> = Option.map(Iter.nth(Iter.fromRecordHybrid(function_, dictionary2), IntegerCrossing.narrowHybrid(1), dictionary2.Item_drop), (hop: F): number => {
+			const reached: OptionType<number> = Option.map(Iter.nth(Iter.fromRecordHybrid(lent(ref(() => {
+				return function_;
+			}, (value: F) => {
+				function_ = value;
+			})), dictionary2), IntegerCrossing.narrowHybrid(1), dictionary2.Item_drop), (hop: F): number => {
 				{
 					let unwound = false;
 					try {

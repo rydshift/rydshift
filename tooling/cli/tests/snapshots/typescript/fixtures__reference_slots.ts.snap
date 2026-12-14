@@ -1,0 +1,253 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, IntegerCrossing, Fmt, print, Vec, Mem, ref, fieldRef, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/reference_slots.rs", 21, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/reference_slots.rs", 29, 9);
+const panicSite2 = Location.at("tooling/fixtures/src/reference_slots.rs", 31, 9);
+const panicSite3 = Location.at("tooling/fixtures/src/reference_slots.rs", 35, 9);
+const panicSite4 = Location.at("tooling/fixtures/src/reference_slots.rs", 36, 9);
+const panicSite5 = Location.at("tooling/fixtures/src/reference_slots.rs", 52, 14);
+const panicSite6 = Location.at("tooling/fixtures/src/reference_slots.rs", 54, 13);
+const panicSite7 = Location.at("tooling/fixtures/src/reference_slots.rs", 61, 13);
+export type Counter = {
+	count: number;
+};
+export function fmt(self: Counter, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Counter", ["count"], [self.count], [I32.Debug]);
+}
+export function advance(slot: Ref<Counter>, next: Counter): undefined {
+	slot.v = next;
+	return;
+}
+export type Cursor = {
+	at: Counter;
+};
+export function main(): undefined {
+	let first: Counter = { count: 1 } satisfies Counter;
+	let second: Counter = { count: 2 } satisfies Counter;
+	let held: Counter = first;
+	advance(ref(() => {
+		return held;
+	}, (value: Counter) => {
+		held = value;
+	}), second);
+	held.count = I32.add(held.count, 10, panicSite0);
+	let v!: Arguments;
+	const args: [Counter, Counter] = [first, second] satisfies [Counter, Counter];
+	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt), Fmt.arg(args[1], impl0.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let third: Counter = { count: 3 } satisfies Counter;
+	let cursor: Cursor = { at: first } satisfies Cursor;
+	const slot: Ref<Counter> = fieldRef(cursor, "at");
+	slot.v = third;
+	const place: Counter = cursor.at;
+	place.count = I32.add(place.count, 100, panicSite1);
+	advance(fieldRef(cursor, "at"), second);
+	const place2: Counter = cursor.at;
+	place2.count = I32.add(place2.count, 1e3, panicSite2);
+	let fourth: Counter = { count: 4 } satisfies Counter;
+	let spare: Counter = fourth;
+	const old: Counter = Mem.replace(ref(() => {
+		return spare;
+	}, (value2: Counter) => {
+		spare = value2;
+	}), cursor.at);
+	old.count = I32.add(old.count, 5, panicSite3);
+	spare.count = I32.add(spare.count, 7, panicSite4);
+	let v2!: Arguments;
+	const args3: [Counter, Counter, Counter] = [
+		first,
+		second,
+		third
+	] satisfies [Counter, Counter, Counter];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], impl0.fmt),
+		Fmt.arg(args3[1], impl0.fmt),
+		Fmt.arg(args3[2], impl0.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let one: Counter = { count: 1 } satisfies Counter;
+	let two: Counter = { count: 2 } satisfies Counter;
+	let left: Counter = one;
+	let right: Counter = two;
+	Mem.swap(ref(() => {
+		return left;
+	}, (value3: Counter) => {
+		left = value3;
+	}), ref(() => {
+		return right;
+	}, (value4: Counter) => {
+		right = value4;
+	}));
+	left.count = 50;
+	Mem.swapObjects(left, right);
+	let v3!: Arguments;
+	const args5: [Counter, Counter] = [one, two] satisfies [Counter, Counter];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl0.fmt), Fmt.arg(args5[1], impl0.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let list: Counter[] = Vec.made([{ count: 1 } satisfies Counter, { count: 2 } satisfies Counter] satisfies Counter[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::reference_slots::Counter",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let refs: Counter[] = Iter.collectVec(Vec.iterMutObjects(list), void 0, {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "&mut fixtures::reference_slots::Counter",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.swap(refs, IntegerCrossing.narrowHybrid(0), IntegerCrossing.narrowHybrid(1), panicSite5);
+	loop: for (const item of Vec.iterMut(refs)) {
+		const item2: Ref<Counter> = item;
+		const place3: Counter = item2.v;
+		place3.count = I32.add(place3.count, 1, panicSite6);
+	}
+	const spare2: Counter = one;
+	loop2: for (const item3 of Iter.take(Vec.iterMut(refs), IntegerCrossing.narrowHybrid(1))) {
+		const item4: Ref<Counter> = item3;
+		item4.v = spare2;
+		break loop2;
+	}
+	Vec.indexMut(refs, 0, panicSite7).v.count = 77;
+	let v4!: Arguments;
+	const args7: [Counter[], Counter] = [list, one] satisfies [Counter[], Counter];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(impl0).fmt), Fmt.arg(args7[1], impl0.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
+export const impl0 = { fmt: (arg0: Counter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };

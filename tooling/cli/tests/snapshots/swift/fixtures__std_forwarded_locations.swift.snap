@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -313,10 +313,9 @@ extension crate {
                     let cloned: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                     return make(cloned)
                 }
-                let called_closure_2: () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> = { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> in
+                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, crate.std_forwarded_locations.Tracked> in
                     return make(capture_1)
-                }
-                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                })
             }
             value = make(capture)
             let called_closure_0: (crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () in
@@ -340,10 +339,9 @@ extension crate {
                             let cloned_1: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_3, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                             return make_1(cloned_1)
                         }
-                        let called_closure_2: () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> = { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> in
+                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> in
                             return make_1(capture_3)
-                        }
-                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                        })
                     }
                     value_3 = make_1(capture_2)
                     let called_closure_1: (crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () in
@@ -367,10 +365,9 @@ extension crate {
                                     let cloned_2: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_5, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                     return make_2(cloned_2)
                                 }
-                                let called_closure_2: () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> = { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> in
+                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> in
                                     return make_2(capture_5)
-                                }
-                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                })
                             }
                             value_5 = make_2(capture_4)
                             let called_closure_2: (crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () in
@@ -394,10 +391,9 @@ extension crate {
                                             let cloned_3: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_7, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                             return make_3(cloned_3)
                                         }
-                                        let called_closure_2: () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> = { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> in
+                                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> in
                                             return make_3(capture_7)
-                                        }
-                                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                        })
                                     }
                                     value_8 = make_3(capture_6)
                                     let called_closure_3: (crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () in
@@ -421,10 +417,9 @@ extension crate {
                                                     let cloned_4: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_9, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                                     return make_4(cloned_4)
                                                 }
-                                                let called_closure_2: () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> = { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> in
+                                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Bool> in
                                                     return make_4(capture_9)
-                                                }
-                                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                                })
                                             }
                                             value_10 = make_4(capture_8)
                                             let called_closure_4: (crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () in
@@ -448,10 +443,9 @@ extension crate {
                                                             let cloned_5: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_11, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                                             return make_5(cloned_5)
                                                         }
-                                                        let called_closure_2: () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> = { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> in
+                                                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> in
                                                             return make_5(capture_11)
-                                                        }
-                                                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                                        })
                                                     }
                                                     value_12 = make_5(capture_10)
                                                     let called_closure_5: (crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () in
@@ -476,10 +470,9 @@ extension crate {
                                                                     let cloned_6: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_13, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                                                     return make_6(cloned_6)
                                                                 }
-                                                                let called_closure_2: () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.std_forwarded_locations.Tracked>, crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> = { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.std_forwarded_locations.Tracked>, crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> in
+                                                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<RydshiftMirror.MutRef<crate.std_forwarded_locations.Tracked>, crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> in
                                                                     return make_6(capture_13)
-                                                                }
-                                                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                                                })
                                                             }
                                                             value_15 = make_6(capture_12)
                                                             let called_closure_6: (crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () in
@@ -503,10 +496,9 @@ extension crate {
                                                                             let cloned_7: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_15, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                                                             return make_7(cloned_7)
                                                                         }
-                                                                        let called_closure_2: () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, ()> = { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, ()> in
+                                                                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, ()> in
                                                                             return make_7(capture_15)
-                                                                        }
-                                                                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                                                        })
                                                                     }
                                                                     value_19 = make_7(capture_14)
                                                                     let called_closure_7: (crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.std_forwarded_locations.Values) throws(RydshiftMirror.Panic) -> () in
@@ -530,10 +522,9 @@ extension crate {
                                                                                     let cloned_8: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_17, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                                                                     return make_8(cloned_8)
                                                                                 }
-                                                                                let called_closure_2: () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> = { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> in
+                                                                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<crate.std_forwarded_locations.Tracked, Swift.Optional<crate.std_forwarded_locations.Tracked>> in
                                                                                     return make_8(capture_17)
-                                                                                }
-                                                                                return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                                                                })
                                                                             }
                                                                             value_21 = make_8(capture_16)
                                                                             let successors: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.Successors<crate.std_forwarded_locations.Tracked>(value_22, value_21)
@@ -554,10 +545,9 @@ extension crate {
                                                                                             let cloned_9: crate.std_forwarded_locations.Tracked = try crate.std_forwarded_locations.impl0.clone(capture_19, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
                                                                                             return make_9(cloned_9)
                                                                                         }
-                                                                                        let called_closure_2: () -> RydshiftMirror.Owning<Swift.Optional<crate.std_forwarded_locations.Tracked>> = { () -> RydshiftMirror.Owning<Swift.Optional<crate.std_forwarded_locations.Tracked>> in
+                                                                                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<Swift.Optional<crate.std_forwarded_locations.Tracked>> in
                                                                                             return make_9(capture_19)
-                                                                                        }
-                                                                                        return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: called_closure_2)
+                                                                                        })
                                                                                     }
                                                                                     value_23 = make_9(capture_18)
                                                                                     let from_fn: RydshiftMirror.Iter<crate.std_forwarded_locations.Tracked> = RydshiftMirror.FromFn<crate.std_forwarded_locations.Tracked>(value_23)

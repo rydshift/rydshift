@@ -138,8 +138,8 @@ extension crate {
             return
         }
 
-        public static func through_keyed<T, Witness1: crate.eq_assertions.Keyed, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, DropT.Value == T {
-            try crate.eq_assertions.through_eq(value, RydshiftMirror.EqPartialEq<Witness1.Bound2>.self, DropT.self)
+        public static func through_keyed<T, Witness1: crate.eq_assertions.Keyed, Witness2: RydshiftMirror.PartialEqWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == T, Witness2.Value == T, Witness2.Other == T, DropT.Value == T {
+            try crate.eq_assertions.through_eq(value, RydshiftMirror.EqPartialEq<Witness2>.self, DropT.self)
             return
         }
 
@@ -159,7 +159,7 @@ extension crate {
             try crate.eq_assertions.impl3.assertReceiverIsTotalEq(try crate.eq_assertions.made())
             try crate.eq_assertions.through_eq(crate.eq_assertions.Loud((2 as Swift.UInt8)), RydshiftMirror.AssertedPartialEq<crate.eq_assertions.impl1, crate.eq_assertions.impl3>.self, RydshiftMirror.NoGlue<crate.eq_assertions.Loud>.self)
             try crate.eq_assertions.through_ord(crate.eq_assertions.Loud((3 as Swift.UInt8)), crate.eq_assertions.impl5.self, crate.eq_assertions.impl4.self, RydshiftMirror.AssertedPartialEq<crate.eq_assertions.impl1, crate.eq_assertions.impl3>.self, RydshiftMirror.NoGlue<crate.eq_assertions.Loud>.self)
-            try crate.eq_assertions.through_keyed(crate.eq_assertions.Loud((4 as Swift.UInt8)), crate.eq_assertions.impl10.self, RydshiftMirror.NoGlue<crate.eq_assertions.Loud>.self)
+            try crate.eq_assertions.through_keyed(crate.eq_assertions.Loud((4 as Swift.UInt8)), crate.eq_assertions.impl10.self, RydshiftMirror.AssertedPartialEq<crate.eq_assertions.impl1, crate.eq_assertions.impl3>.self, RydshiftMirror.NoGlue<crate.eq_assertions.Loud>.self)
             try crate.eq_assertions.forwarded(crate.eq_assertions.Loud((5 as Swift.UInt8)), RydshiftMirror.AssertedPartialEq<crate.eq_assertions.impl1, crate.eq_assertions.impl3>.self, RydshiftMirror.NoGlue<crate.eq_assertions.Loud>.self)
             try crate.eq_assertions.through_eq(crate.eq_assertions.Loud((6 as Swift.UInt8)), RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<crate.eq_assertions.Loud, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.AssertedPartialEq<crate.eq_assertions.impl1, crate.eq_assertions.impl3>>>.self, RydshiftMirror.NoGlue<crate.eq_assertions.Loud>.self)
             try crate.eq_assertions.through_eq(Swift.Optional<crate.eq_assertions.Loud>.`some`(crate.eq_assertions.Loud((7 as Swift.UInt8))), RydshiftMirror.EqPartialEq<RydshiftMirror.Option<crate.eq_assertions.Loud>.PartialEq<RydshiftMirror.AssertedPartialEq<crate.eq_assertions.impl1, crate.eq_assertions.impl3>>>.self, RydshiftMirror.NoGlue<Swift.Optional<crate.eq_assertions.Loud>>.self)

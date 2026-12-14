@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, some, ok, err, unwrapSome, panicArguments, unwinding, Option, Result, Tuple, Range, ref, deref, Discriminant, HashMap, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, some, ok, err, unwrapSome, panicArguments, unwinding, Option, Result, Tuple, Range, ref, deref, lent, Discriminant, HashMap, BTreeMap, BTreeSet, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, RangeType, Ref, SliceMut, HashMapType, BTreeMapType, BTreeSetType, VecDequeType, RandomStateType, ArrayIter, MapIter, ChainIter, LocationType } from "@rydshift/mirror";
 import { drop_4 } from "./kit.ts";
 import type { Tick } from "./kit.ts";
@@ -365,7 +365,12 @@ export function firstOf<
 					live = false;
 					const t: Associated0 = dictionary1.intoIter(values);
 					tmp = t;
-					return Iter.next(Iter.fromRecordHybrid(t, dictionary1.intoIter_0));
+					let borrow: Associated0 = t;
+					return Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: Associated0) => {
+						borrow = value;
+					})), dictionary1.intoIter_0));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -481,7 +486,11 @@ export function firstTick<
 			{
 				let unwound2 = false;
 				try {
-					return Option.mapOr(Iter.next(Iter.fromRecordHybrid(iterator, dictionary1.intoIter_0)), 0, (tick: Tick): number => {
+					return Option.mapOr(Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return iterator;
+					}, (value: Associated0) => {
+						iterator = value;
+					})), dictionary1.intoIter_0)), 0, (tick: Tick): number => {
 						{
 							let unwound = false;
 							try {

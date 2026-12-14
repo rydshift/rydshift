@@ -5,14 +5,14 @@ import RydshiftMirror
 
 extension crate {
     public enum gathered_wrappers {
-        public static func gathered<C, A, Witness2: RydshiftMirror.FromIteratorWitness, DropC: RydshiftMirror.DropGlue, DropA: RydshiftMirror.DropGlue>(_ items: RydshiftMirror.Vec<A>, _ witness2: Witness2.Type, _ dropC: DropC.Type, _ dropA: DropA.Type) throws(RydshiftMirror.Panic) -> C where Witness2.Value == C, Witness2.A == A, DropC.Value == C, DropA.Value == A {
+        public static func gathered<C, A, Witness2: RydshiftMirror.FromIteratorWitness, DropC: RydshiftMirror.DropGlue, DropA: RydshiftMirror.DropGlue>(_ items: RydshiftMirror.Vec<A>, _ witness2: Witness2.Type, _ dropC: DropC.Type, _ dropA: DropA.Type) throws(RydshiftMirror.Panic) -> C where Witness2.Value == C, Witness2.Item == A, DropC.Value == C, DropA.Value == A {
             var live_items: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_items = false
                 let called_closure_0: (A) throws(RydshiftMirror.Panic) -> () = { (dropped: A) throws(RydshiftMirror.Panic) -> () in
                     try DropA.drop(dropped)
                 }
-                let result: C = try Witness2.fromIter(items.intoIter(.sequential).dropping(called_closure_0), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<A, RydshiftMirror.Elements<A>>>.self)
+                let result: C = try Witness2.fromIter(items.intoIter(.sequential).dropping(called_closure_0), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<A, RydshiftMirror.Elements<A>>>.self, at: RydshiftMirror.StdLocations.current.iterators.collectFromIter)
                 if RydshiftMirror.Live.holds(live_items) {
                     live_items = false
                     let called_closure_1: (A) throws(RydshiftMirror.Panic) -> () = { (element: A) throws(RydshiftMirror.Panic) -> () in

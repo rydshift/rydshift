@@ -6,22 +6,22 @@ import { U8, Str, RustString, Fmt, print, panicArguments, Location, Cow } from "
 import type { Arguments, Argument, RustStringType, CowType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/to_owned_associated_bound.rs", 13, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/to_owned_associated_bound.rs", 23, 24);
-type Borrowed = {
+export type Borrowed = {
 	0: number;
 };
-type Owned = {
+export type Owned = {
 	0: Borrowed;
 };
 export function borrow(self: Owned): Borrowed {
 	if (self[0][0] === 0) {
-		panicArguments(Fmt.compose(["borrow failed"], [], []), panicSite0);
+		return panicArguments(Fmt.compose(["borrow failed"], [], []), panicSite0);
 	}
 	return self[0];
 }
 export function toOwned(self: Borrowed): Owned {
 	return { 0: { 0: U8.add(self[0], 1, panicSite1) } satisfies Borrowed } satisfies Owned;
 }
-function borrowed<
+export function borrowed<
 	Value,
 	Associated0 = unknown
 >(owned: Associated0, dictionary1: ({
@@ -35,7 +35,7 @@ function borrowed<
 }, drop0?: (value: Value) => void): Value {
 	return dictionary1.owned_0.borrow(owned);
 }
-function made<
+export function made<
 	Value,
 	Associated0 = unknown
 >(value: Value, dictionary1: ({

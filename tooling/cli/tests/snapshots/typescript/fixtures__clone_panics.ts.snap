@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, RefRecord, Cell, Ordering, Discriminant, HashMap, BTreeMap, BinaryHeap, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, Ref, CellType, FormatterType, OrderingType, FmtErrorType, HashMapType, BTreeMapType, BinaryHeapType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Tuple, Range, RefRecord, lent, Cell, Ordering, Discriminant, HashMap, BTreeMap, BinaryHeap, Iter, Location, Hasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, CellType, FormatterType, OrderingType, FmtErrorType, HashMapType, BTreeMapType, BinaryHeapType, HasherType, HasherRecord, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/clone_panics.rs", 32, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/clone_panics.rs", 54, 11);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
@@ -73,7 +73,7 @@ function dropGlue8(value: Fragile[][]): void {
 var PANIC_ONCell: {
 	v: number;
 } | undefined;
-function PANIC_ON(): {
+export function PANIC_ON(): {
 	v: number;
 } {
 	if (PANIC_ONCell === void 0) {
@@ -81,11 +81,11 @@ function PANIC_ON(): {
 	}
 	return PANIC_ONCell;
 }
-function panicOn(id: number): undefined {
+export function panicOn(id: number): undefined {
 	PANIC_ON().v = id;
 	return;
 }
-type Fragile = {
+export type Fragile = {
 	id: number;
 	copy: boolean;
 };
@@ -115,11 +115,11 @@ export function cmp(self: Fragile, other: Fragile): OrderingType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function hash<__H>(self: Fragile, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	U32.Hash.hash(self.id, state);
-	return Bool.Hash.hash(self.copy, state);
+export function hash<__H>(self: Fragile, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	U32.Hash.hash(self.id, Hasher.ofHybrid(state, dictionary1));
+	return Bool.Hash.hash(self.copy, Hasher.ofHybrid(state, dictionary1));
 }
-function fragile(id: number): Fragile {
+export function fragile(id: number): Fragile {
 	return {
 		id,
 		copy: false
@@ -144,7 +144,7 @@ export function clone(self: Fragile): Fragile {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite0);
+		return panicArguments(v2, panicSite0);
 	}
 	return {
 		id: self.id,
@@ -156,11 +156,13 @@ export function drop(self: Fragile): undefined {
 	const c: boolean = self.copy;
 	let v4!: string;
 	if (c) {
-		v4 = "copy ";
+		let v2!: string;
+		v2 = "copy ";
+		v4 = v2;
 	} else {
-		let v5!: string;
-		v5 = "";
-		v4 = v5;
+		let v3!: string;
+		v3 = "";
+		v4 = v3;
 	}
 	const args: [string, number] = [v4, self.id] satisfies [string, number];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -192,7 +194,7 @@ export function drop(self: Fragile): undefined {
 	print(v);
 	return;
 }
-type Point = {
+export type Point = {
 	x: number;
 };
 export function fmt2(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -201,7 +203,7 @@ export function fmt2(self: Point, f: FormatterType): ResultType<undefined, FmtEr
 export function clone2(self: Point): Point {
 	return { x: I32.Clone.clone(self.x) } satisfies Point;
 }
-function duplicate<T>(value: T, dictionary1: {
+export function duplicate<T>(value: T, dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
@@ -876,7 +878,7 @@ export function panicCaseFromElem(): undefined {
 		}
 	}
 }
-function cloned<Value>(value: Value, dictionary1: {
+export function cloned<Value>(value: Value, dictionary1: {
 	readonly clone: (value: Value, at?: LocationType) => Value;
 } & {
 	"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
@@ -1604,8 +1606,8 @@ export const impl4 = { partialCmp: (arg0: Fragile, arg1: Fragile, _at?: Location
 export const impl5 = { cmp: (arg0: Fragile, arg1: Fragile): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl6 = { hash: <__H>(arg0: Fragile, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl6 = { hash: <__H>(arg0: Fragile, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
 export const impl7 = { clone: (arg0: Fragile, _at?: LocationType): Fragile => {
 	return clone(arg0);

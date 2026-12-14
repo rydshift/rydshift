@@ -235,20 +235,20 @@ export type MutatedRecord<
 	"fill"(arg0: Self, arg1: Bag<Associated0>, arg2: boolean): undefined;
 	"emptied"(arg0: Self, arg1: Bag<Associated0>): undefined;
 	"refilled"(arg0: Self, arg1: DynType<{
-		"refill"(arg0: unknown, arg1: Associated0[], arg2: Associated0[], dictionary3: {
+		"refill"(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[], dictionary3: {
 			readonly clone: (value: Associated0[], at?: LocationType) => Associated0[];
 		} & {
 			"cloneFrom"?(target: Associated0[], source: Associated0[], at?: LocationType): undefined;
 		}): undefined;
-		"swapped"(arg0: unknown, arg1: Associated0[], arg2: Associated0[]): undefined;
+		"swapped"(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[] | Ref<Associated0[]>): undefined;
 	} & {
 		readonly Refiller: {
-			"refill"(arg0: unknown, arg1: Associated0[], arg2: Associated0[], dictionary3: {
+			"refill"(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[], dictionary3: {
 				readonly clone: (value: Associated0[], at?: LocationType) => Associated0[];
 			} & {
 				"cloneFrom"?(target: Associated0[], source: Associated0[], at?: LocationType): undefined;
 			}): undefined;
-			"swapped"(arg0: unknown, arg1: Associated0[], arg2: Associated0[]): undefined;
+			"swapped"(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[] | Ref<Associated0[]>): undefined;
 		};
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -256,20 +256,20 @@ export type MutatedRecord<
 		readonly [Dyn.PLACED]?: boolean;
 	}>): RustStringType;
 	"refiller"(arg0: Self): DynType<{
-		"refill"(arg0: unknown, arg1: Associated0[], arg2: Associated0[], dictionary3: {
+		"refill"(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[], dictionary3: {
 			readonly clone: (value: Associated0[], at?: LocationType) => Associated0[];
 		} & {
 			"cloneFrom"?(target: Associated0[], source: Associated0[], at?: LocationType): undefined;
 		}): undefined;
-		"swapped"(arg0: unknown, arg1: Associated0[], arg2: Associated0[]): undefined;
+		"swapped"(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[] | Ref<Associated0[]>): undefined;
 	} & {
 		readonly Refiller: {
-			"refill"(arg0: unknown, arg1: Associated0[], arg2: Associated0[], dictionary3: {
+			"refill"(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[], dictionary3: {
 				readonly clone: (value: Associated0[], at?: LocationType) => Associated0[];
 			} & {
 				"cloneFrom"?(target: Associated0[], source: Associated0[], at?: LocationType): undefined;
 			}): undefined;
-			"swapped"(arg0: unknown, arg1: Associated0[], arg2: Associated0[]): undefined;
+			"swapped"(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[] | Ref<Associated0[]>): undefined;
 		};
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -301,20 +301,20 @@ export type MutatedObjectRecord<
 	"fill"(arg0: Self, arg1: Bag<Associated0>, arg2: boolean): undefined;
 	"emptied"(arg0: Self, arg1: Bag<Associated0>): undefined;
 	"refilled"(arg0: Self, arg1: DynType<{
-		"refill"(arg0: unknown, arg1: Associated0[], arg2: Associated0[], dictionary3: {
+		"refill"(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[], dictionary3: {
 			readonly clone: (value: Associated0[], at?: LocationType) => Associated0[];
 		} & {
 			"cloneFrom"?(target: Associated0[], source: Associated0[], at?: LocationType): undefined;
 		}): undefined;
-		"swapped"(arg0: unknown, arg1: Associated0[], arg2: Associated0[]): undefined;
+		"swapped"(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[] | Ref<Associated0[]>): undefined;
 	} & {
 		readonly Refiller: {
-			"refill"(arg0: unknown, arg1: Associated0[], arg2: Associated0[], dictionary3: {
+			"refill"(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[], dictionary3: {
 				readonly clone: (value: Associated0[], at?: LocationType) => Associated0[];
 			} & {
 				"cloneFrom"?(target: Associated0[], source: Associated0[], at?: LocationType): undefined;
 			}): undefined;
-			"swapped"(arg0: unknown, arg1: Associated0[], arg2: Associated0[]): undefined;
+			"swapped"(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[] | Ref<Associated0[]>): undefined;
 		};
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -322,20 +322,20 @@ export type MutatedObjectRecord<
 		readonly [Dyn.PLACED]?: boolean;
 	}>): RustStringType;
 	"refiller"(arg0: Self): DynType<{
-		"refill"(arg0: unknown, arg1: Associated0[], arg2: Associated0[], dictionary3: {
+		"refill"(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[], dictionary3: {
 			readonly clone: (value: Associated0[], at?: LocationType) => Associated0[];
 		} & {
 			"cloneFrom"?(target: Associated0[], source: Associated0[], at?: LocationType): undefined;
 		}): undefined;
-		"swapped"(arg0: unknown, arg1: Associated0[], arg2: Associated0[]): undefined;
+		"swapped"(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[] | Ref<Associated0[]>): undefined;
 	} & {
 		readonly Refiller: {
-			"refill"(arg0: unknown, arg1: Associated0[], arg2: Associated0[], dictionary3: {
+			"refill"(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[], dictionary3: {
 				readonly clone: (value: Associated0[], at?: LocationType) => Associated0[];
 			} & {
 				"cloneFrom"?(target: Associated0[], source: Associated0[], at?: LocationType): undefined;
 			}): undefined;
-			"swapped"(arg0: unknown, arg1: Associated0[], arg2: Associated0[]): undefined;
+			"swapped"(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[] | Ref<Associated0[]>): undefined;
 		};
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -522,20 +522,20 @@ export function emptied<V>(self: Holder<V>, bag: Bag<[V, number]>, dictionary1: 
 	return;
 }
 export function refilled<V>(self: Holder<V>, refiller2: DynType<{
-	"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+	"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 		readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 	} & {
 		"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 	}): undefined;
-	"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+	"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 } & {
 	readonly Refiller: {
-		"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+		"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 			readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 		} & {
 			"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 		}): undefined;
-		"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+		"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 	};
 } & {
 	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -570,20 +570,20 @@ export function refilled<V>(self: Holder<V>, refiller2: DynType<{
 				let unwound2 = false;
 				try {
 					const s3: DynType<{
-						"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+						"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 							readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 						} & {
 							"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 						}): undefined;
-						"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+						"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 					} & {
 						readonly Refiller: {
-							"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+							"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 								readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 							} & {
 								"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 							}): undefined;
-							"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+							"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 						};
 					} & {
 						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -628,20 +628,20 @@ export function refilled<V>(self: Holder<V>, refiller2: DynType<{
 					}]));
 					tmp = t;
 					const dyn: DynType<{
-						"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+						"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 							readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 						} & {
 							"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 						}): undefined;
-						"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+						"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 					} & {
 						readonly Refiller: {
-							"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+							"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 								readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 							} & {
 								"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 							}): undefined;
-							"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+							"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 						};
 					} & {
 						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -681,20 +681,20 @@ export function refilled<V>(self: Holder<V>, refiller2: DynType<{
 				let unwound3 = false;
 				try {
 					const dyn2: DynType<{
-						"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+						"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 							readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 						} & {
 							"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 						}): undefined;
-						"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+						"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 					} & {
 						readonly Refiller: {
-							"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+							"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 								readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 							} & {
 								"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 							}): undefined;
-							"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+							"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 						};
 					} & {
 						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -769,20 +769,20 @@ export function refiller<V>(self: Holder<V>, dictionary1: {
 }, dictionary3: {
 	readonly default: () => V;
 }, layout0: SortLayout, drop0?: (value: V) => void): DynType<{
-	"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+	"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 		readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 	} & {
 		"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 	}): undefined;
-	"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+	"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 } & {
 	readonly Refiller: {
-		"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+		"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 			readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 		} & {
 			"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 		}): undefined;
-		"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+		"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 	};
 } & {
 	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -790,20 +790,20 @@ export function refiller<V>(self: Holder<V>, dictionary1: {
 	readonly [Dyn.PLACED]?: boolean;
 }> {
 	let v!: DynType<{
-		"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+		"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 			readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 		} & {
 			"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 		}): undefined;
-		"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+		"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 	} & {
 		readonly Refiller: {
-			"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+			"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 				readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 			} & {
 				"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 			}): undefined;
-			"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+			"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 		};
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -1159,20 +1159,20 @@ export function mutated<
 						}
 					});
 					const refiller2: DynType<{
-						"refill"(arg0: unknown, arg1: Applied<Associated0, [string]>[], arg2: Applied<Associated0, [string]>[], dictionary3: {
+						"refill"(arg0: unknown, arg1: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>[], dictionary3: {
 							readonly clone: (value: Applied<Associated0, [string]>[], at?: LocationType) => Applied<Associated0, [string]>[];
 						} & {
 							"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: LocationType): undefined;
 						}): undefined;
-						"swapped"(arg0: unknown, arg1: Applied<Associated0, [string]>[], arg2: Applied<Associated0, [string]>[]): undefined;
+						"swapped"(arg0: unknown, arg1: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>): undefined;
 					} & {
 						readonly Refiller: {
-							"refill"(arg0: unknown, arg1: Applied<Associated0, [string]>[], arg2: Applied<Associated0, [string]>[], dictionary3: {
+							"refill"(arg0: unknown, arg1: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>[], dictionary3: {
 								readonly clone: (value: Applied<Associated0, [string]>[], at?: LocationType) => Applied<Associated0, [string]>[];
 							} & {
 								"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: LocationType): undefined;
 							}): undefined;
-							"swapped"(arg0: unknown, arg1: Applied<Associated0, [string]>[], arg2: Applied<Associated0, [string]>[]): undefined;
+							"swapped"(arg0: unknown, arg1: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>): undefined;
 						};
 					} & {
 						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -1274,20 +1274,20 @@ export function mutated<
 								}).part(held)
 							] satisfies Applied<Associated0, [string]>[], layout0);
 							const dyn: DynType<{
-								"refill"(arg0: unknown, arg1: Applied<Associated0, [string]>[], arg2: Applied<Associated0, [string]>[], dictionary3: {
+								"refill"(arg0: unknown, arg1: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>[], dictionary3: {
 									readonly clone: (value: Applied<Associated0, [string]>[], at?: LocationType) => Applied<Associated0, [string]>[];
 								} & {
 									"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: LocationType): undefined;
 								}): undefined;
-								"swapped"(arg0: unknown, arg1: Applied<Associated0, [string]>[], arg2: Applied<Associated0, [string]>[]): undefined;
+								"swapped"(arg0: unknown, arg1: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>): undefined;
 							} & {
 								readonly Refiller: {
-									"refill"(arg0: unknown, arg1: Applied<Associated0, [string]>[], arg2: Applied<Associated0, [string]>[], dictionary3: {
+									"refill"(arg0: unknown, arg1: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>[], dictionary3: {
 										readonly clone: (value: Applied<Associated0, [string]>[], at?: LocationType) => Applied<Associated0, [string]>[];
 									} & {
 										"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: LocationType): undefined;
 									}): undefined;
-									"swapped"(arg0: unknown, arg1: Applied<Associated0, [string]>[], arg2: Applied<Associated0, [string]>[]): undefined;
+									"swapped"(arg0: unknown, arg1: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>): undefined;
 								};
 							} & {
 								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -1313,20 +1313,20 @@ export function mutated<
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}).part_1, void 0, Location.stdAt(stdSite0)));
 							const dyn2: DynType<{
-								"refill"(arg0: unknown, arg1: Applied<Associated0, [string]>[], arg2: Applied<Associated0, [string]>[], dictionary3: {
+								"refill"(arg0: unknown, arg1: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>[], dictionary3: {
 									readonly clone: (value: Applied<Associated0, [string]>[], at?: LocationType) => Applied<Associated0, [string]>[];
 								} & {
 									"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: LocationType): undefined;
 								}): undefined;
-								"swapped"(arg0: unknown, arg1: Applied<Associated0, [string]>[], arg2: Applied<Associated0, [string]>[]): undefined;
+								"swapped"(arg0: unknown, arg1: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>): undefined;
 							} & {
 								readonly Refiller: {
-									"refill"(arg0: unknown, arg1: Applied<Associated0, [string]>[], arg2: Applied<Associated0, [string]>[], dictionary3: {
+									"refill"(arg0: unknown, arg1: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>[], dictionary3: {
 										readonly clone: (value: Applied<Associated0, [string]>[], at?: LocationType) => Applied<Associated0, [string]>[];
 									} & {
 										"cloneFrom"?(target: Applied<Associated0, [string]>[], source: Applied<Associated0, [string]>[], at?: LocationType): undefined;
 									}): undefined;
-									"swapped"(arg0: unknown, arg1: Applied<Associated0, [string]>[], arg2: Applied<Associated0, [string]>[]): undefined;
+									"swapped"(arg0: unknown, arg1: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>[] | Ref<Applied<Associated0, [string]>[]>): undefined;
 								};
 							} & {
 								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -1624,20 +1624,20 @@ export function impl5<V>(dictionary1: {
 	"fill"(arg0: Holder<V>, arg1: Bag<[V, number]>, arg2: boolean): undefined;
 	"emptied"(arg0: Holder<V>, arg1: Bag<[V, number]>): undefined;
 	"refilled"(arg0: Holder<V>, arg1: DynType<{
-		"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+		"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 			readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 		} & {
 			"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 		}): undefined;
-		"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+		"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 	} & {
 		readonly Refiller: {
-			"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+			"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 				readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 			} & {
 				"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 			}): undefined;
-			"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+			"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 		};
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -1645,20 +1645,20 @@ export function impl5<V>(dictionary1: {
 		readonly [Dyn.PLACED]?: boolean;
 	}>): RustStringType;
 	"refiller"(arg0: Holder<V>): DynType<{
-		"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+		"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 			readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 		} & {
 			"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 		}): undefined;
-		"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+		"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 	} & {
 		readonly Refiller: {
-			"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+			"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 				readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 			} & {
 				"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 			}): undefined;
-			"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+			"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 		};
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -1693,20 +1693,20 @@ export function impl5<V>(dictionary1: {
 			return emptied<V>(arg0, arg1, dictionary1, dictionary2, dictionary3, drop0);
 		},
 		refilled: (arg0: Holder<V>, arg1: DynType<{
-			"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+			"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 				readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 			} & {
 				"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 			}): undefined;
-			"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+			"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 		} & {
 			readonly Refiller: {
-				"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+				"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 					readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 				} & {
 					"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 				}): undefined;
-				"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+				"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 			};
 		} & {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -1716,20 +1716,20 @@ export function impl5<V>(dictionary1: {
 			return refilled<V>(arg0, arg1, dictionary1, dictionary2, dictionary3, layout0, drop0);
 		},
 		refiller: (arg0: Holder<V>): DynType<{
-			"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+			"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 				readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 			} & {
 				"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 			}): undefined;
-			"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+			"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 		} & {
 			readonly Refiller: {
-				"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+				"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 					readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 				} & {
 					"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 				}): undefined;
-				"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+				"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 			};
 		} & {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -1803,20 +1803,20 @@ export const impl6 = {
 		"fill"(arg0: Holder<V>, arg1: Bag<[V, number]>, arg2: boolean): undefined;
 		"emptied"(arg0: Holder<V>, arg1: Bag<[V, number]>): undefined;
 		"refilled"(arg0: Holder<V>, arg1: DynType<{
-			"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+			"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 				readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 			} & {
 				"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 			}): undefined;
-			"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+			"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 		} & {
 			readonly Refiller: {
-				"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+				"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 					readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 				} & {
 					"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 				}): undefined;
-				"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+				"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 			};
 		} & {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -1824,20 +1824,20 @@ export const impl6 = {
 			readonly [Dyn.PLACED]?: boolean;
 		}>): RustStringType;
 		"refiller"(arg0: Holder<V>): DynType<{
-			"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+			"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 				readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 			} & {
 				"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 			}): undefined;
-			"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+			"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 		} & {
 			readonly Refiller: {
-				"refill"(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+				"refill"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 					readonly clone: (value: [V, number][], at?: LocationType) => [V, number][];
 				} & {
 					"cloneFrom"?(target: [V, number][], source: [V, number][], at?: LocationType): undefined;
 				}): undefined;
-				"swapped"(arg0: unknown, arg1: [V, number][], arg2: [V, number][]): undefined;
+				"swapped"(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][] | Ref<[V, number][]>): undefined;
 			};
 		} & {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;

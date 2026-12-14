@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Fmt, print, Vec, some, unwrapSome, unwinding, continued as mirrorContinued, continueUnwinding, Option, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { OptionType, Arguments, Argument, ArrayIter, LocationType } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 22, 30);
 const panicSite1 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 23, 16);
 const panicSite2 = Location.at("tooling/fixtures/src/drop_destructuring.rs", 23, 34);
@@ -70,7 +70,7 @@ function dropGlue5(value: Pair[]): void {
 		dropGlue4(element);
 	});
 }
-type Noisy = {
+export type Noisy = {
 	0: number;
 };
 export function drop(self: Noisy): undefined {
@@ -91,11 +91,11 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Pair = {
+export type Pair = {
 	left: Noisy;
 	right: Noisy;
 };
-function pairs(start: number): [Noisy, Noisy][] {
+export function pairs(start: number): [Noisy, Noisy][] {
 	const s7: unknown = Vec.new() satisfies unknown;
 	const held: Noisy = { 0: start } satisfies Noisy;
 	let s!: Noisy;
@@ -234,7 +234,7 @@ function pairs(start: number): [Noisy, Noisy][] {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function both(pairs2: [Noisy, Noisy][]): number {
+export function both(pairs2: [Noisy, Noisy][]): number {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -392,7 +392,7 @@ function both(pairs2: [Noisy, Noisy][]): number {
 		}
 	}
 }
-function lefts(pairs2: [Noisy, Noisy][]): undefined {
+export function lefts(pairs2: [Noisy, Noisy][]): undefined {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -501,7 +501,7 @@ function lefts(pairs2: [Noisy, Noisy][]): undefined {
 		}
 	}
 }
-function nothingBound(values: Noisy[]): undefined {
+export function nothingBound(values: Noisy[]): undefined {
 	let live = true;
 	{
 		let unwound3 = false;
@@ -566,7 +566,7 @@ function nothingBound(values: Noisy[]): undefined {
 		}
 	}
 }
-function until(pairs2: [Noisy, Noisy][], stop2: number): undefined {
+export function until(pairs2: [Noisy, Noisy][], stop2: number): undefined {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -740,7 +740,7 @@ function until(pairs2: [Noisy, Noisy][], stop2: number): undefined {
 		}
 	}
 }
-function structs(pairs2: Pair[]): undefined {
+export function structs(pairs2: Pair[]): undefined {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -849,7 +849,7 @@ function structs(pairs2: Pair[]): undefined {
 		}
 	}
 }
-function movedOn(pairs2: [Noisy, Noisy][]): Noisy[] {
+export function movedOn(pairs2: [Noisy, Noisy][]): Noisy[] {
 	let live = true;
 	{
 		let unwound5 = false;
@@ -1030,7 +1030,7 @@ function movedOn(pairs2: [Noisy, Noisy][]): Noisy[] {
 		}
 	}
 }
-function parameters(parameter2: [Noisy, Noisy], parameter3: [Noisy, Noisy]): undefined {
+export function parameters(parameter2: [Noisy, Noisy], parameter3: [Noisy, Noisy]): undefined {
 	let moved = false;
 	let moved2 = false;
 	moved = true;
@@ -1152,7 +1152,7 @@ function parameters(parameter2: [Noisy, Noisy], parameter3: [Noisy, Noisy]): und
 		}
 	}
 }
-function parameter(parameter2: [Noisy, Noisy]): number {
+export function parameter(parameter2: [Noisy, Noisy]): number {
 	let moved = false;
 	let moved2 = false;
 	moved = true;
@@ -1233,7 +1233,7 @@ function parameter(parameter2: [Noisy, Noisy]): number {
 		}
 	}
 }
-function structParameter(parameter2: Pair, after: Noisy): number {
+export function structParameter(parameter2: Pair, after: Noisy): number {
 	let moved = false;
 	moved = true;
 	let left!: Noisy;
@@ -1325,7 +1325,7 @@ function structParameter(parameter2: Pair, after: Noisy): number {
 		}
 	}
 }
-function rightParameter(parameter2: Pair): number {
+export function rightParameter(parameter2: Pair): number {
 	let moved = false;
 	moved = true;
 	let right!: Noisy;
@@ -1388,10 +1388,10 @@ function rightParameter(parameter2: Pair): number {
 		}
 	}
 }
-type Tally = {
+export type Tally = {
 	0: number;
 };
-const Tally = {
+export const Tally = {
 	method: function(self: Tally, parameter2: [Noisy, Noisy], last: Noisy): number {
 		let moved = false;
 		moved = true;
@@ -1630,7 +1630,7 @@ const Tally = {
 		}
 	}
 };
-function referenced(pairs2: [Noisy, Noisy][]): undefined {
+export function referenced(pairs2: [Noisy, Noisy][]): undefined {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -1754,7 +1754,7 @@ function referenced(pairs2: [Noisy, Noisy][]): undefined {
 		}
 	}
 }
-function boundAt(pairs2: [Noisy, Noisy][]): undefined {
+export function boundAt(pairs2: [Noisy, Noisy][]): undefined {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -1863,7 +1863,7 @@ function boundAt(pairs2: [Noisy, Noisy][]): undefined {
 		}
 	}
 }
-function wholeAt(pairs2: [Noisy, Noisy][]): undefined {
+export function wholeAt(pairs2: [Noisy, Noisy][]): undefined {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -1980,7 +1980,7 @@ function wholeAt(pairs2: [Noisy, Noisy][]): undefined {
 		}
 	}
 }
-function continued(pairs2: [Noisy, Noisy][], skipped: number): undefined {
+export function continued(pairs2: [Noisy, Noisy][], skipped: number): undefined {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -2154,7 +2154,7 @@ function continued(pairs2: [Noisy, Noisy][], skipped: number): undefined {
 		}
 	}
 }
-function returned(pairs2: [Noisy, Noisy][], stop2: number): number {
+export function returned(pairs2: [Noisy, Noisy][], stop2: number): number {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -2281,7 +2281,7 @@ function returned(pairs2: [Noisy, Noisy][], stop2: number): number {
 		}
 	}
 }
-function questioned(pairs2: [Noisy, Noisy][], floor: number): OptionType<number> {
+export function questioned(pairs2: [Noisy, Noisy][], floor: number): OptionType<number> {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -2444,7 +2444,7 @@ function questioned(pairs2: [Noisy, Noisy][], floor: number): OptionType<number>
 		}
 	}
 }
-function labelled(outer: [Noisy, Noisy][]): undefined {
+export function labelled(outer: [Noisy, Noisy][]): undefined {
 	let live = true;
 	{
 		let unwound7 = false;
@@ -2655,7 +2655,7 @@ function labelled(outer: [Noisy, Noisy][]): undefined {
 		}
 	}
 }
-function checked(index: number | bigint, parameter2: [Noisy, Noisy]): number {
+export function checked(index: number | bigint, parameter2: [Noisy, Noisy]): number {
 	let moved = false;
 	moved = true;
 	let left!: Noisy;
@@ -2724,32 +2724,7 @@ export function main(): undefined {
 	print(Fmt.compose(["lefts\n"], [], []));
 	lefts(pairs(10));
 	print(Fmt.compose(["nothing bound\n"], [], []));
-	const s2: unknown = Vec.new() satisfies unknown;
-	const held: Noisy = { 0: 20 } satisfies Noisy;
-	let s!: Noisy;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: 21 } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
-	nothingBound(Vec.made([held, s] satisfies Noisy[], {
+	nothingBound(Vec.made([{ 0: 20 } satisfies Noisy, { 0: 21 } satisfies Noisy] satisfies Noisy[], {
 		size: 1,
 		align: 1,
 		copy: false,
@@ -2762,90 +2737,18 @@ export function main(): undefined {
 	print(Fmt.compose(["until\n"], [], []));
 	until(pairs(30), 32);
 	print(Fmt.compose(["structs\n"], [], []));
-	const held2: Noisy = { 0: 40 } satisfies Noisy;
-	let s3!: Noisy;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			s3 = { 0: 41 } satisfies Noisy;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			}
-		}
-	}
-	const held4: Pair = {
-		left: held2,
-		right: s3
-	} satisfies Pair;
-	let s5!: Pair;
-	let live4 = true;
-	{
-		let unwound4 = false;
-		try {
-			const held3: Noisy = { 0: 42 } satisfies Noisy;
-			let s4!: Noisy;
-			let live3 = true;
-			{
-				let unwound3 = false;
-				try {
-					s4 = { 0: 43 } satisfies Noisy;
-					live3 = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live3) {
-							dropGlue0(held3);
-						}
-					});
-					throw thrown3;
-				} finally {
-					if (!unwound3) {
-						if (live3) {
-							dropGlue0(held3);
-						}
-					}
-				}
-			}
-			s5 = {
-				left: held3,
-				right: s4
-			} satisfies Pair;
-			live4 = false;
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
-				if (live4) {
-					dropGlue4(held4);
-				}
-			});
-			throw thrown4;
-		} finally {
-			if (!unwound4) {
-				if (live4) {
-					dropGlue4(held4);
-				}
-			}
-		}
-	}
-	structs([held4, s5] satisfies Pair[]);
+	structs([{
+		left: { 0: 40 } satisfies Noisy,
+		right: { 0: 41 } satisfies Noisy
+	} satisfies Pair, {
+		left: { 0: 42 } satisfies Noisy,
+		right: { 0: 43 } satisfies Noisy
+	} satisfies Pair] satisfies Pair[]);
 	print(Fmt.compose(["moved on\n"], [], []));
 	const kept: Noisy[] = movedOn(pairs(50));
-	let live5 = true;
+	let live = true;
 	{
-		let unwound29 = false;
+		let unwound10 = false;
 		try {
 			let v2!: Arguments;
 			const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(kept))] satisfies [number | bigint];
@@ -2862,108 +2765,12 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v2);
-			live5 = false;
+			live = false;
 			dropGlue3(kept);
 			print(Fmt.compose(["parameters\n"], [], []));
-			const held5: Noisy = { 0: 0 } satisfies Noisy;
-			let s6!: Noisy;
-			let live6 = true;
-			{
-				let unwound5 = false;
-				try {
-					s6 = { 0: 1 } satisfies Noisy;
-					live6 = false;
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
-						if (live6) {
-							dropGlue0(held5);
-						}
-					});
-					throw thrown5;
-				} finally {
-					if (!unwound5) {
-						if (live6) {
-							dropGlue0(held5);
-						}
-					}
-				}
-			}
-			const held7: [Noisy, Noisy] = [held5, s6] satisfies [Noisy, Noisy];
-			let s8!: [Noisy, Noisy];
-			let live8 = true;
-			{
-				let unwound7 = false;
-				try {
-					const held6: Noisy = { 0: 2 } satisfies Noisy;
-					let s7!: Noisy;
-					let live7 = true;
-					{
-						let unwound6 = false;
-						try {
-							s7 = { 0: 3 } satisfies Noisy;
-							live7 = false;
-						} catch (thrown6) {
-							unwound6 = true;
-							unwinding(thrown6, () => {
-								if (live7) {
-									dropGlue0(held6);
-								}
-							});
-							throw thrown6;
-						} finally {
-							if (!unwound6) {
-								if (live7) {
-									dropGlue0(held6);
-								}
-							}
-						}
-					}
-					s8 = [held6, s7] satisfies [Noisy, Noisy];
-					live8 = false;
-				} catch (thrown7) {
-					unwound7 = true;
-					unwinding(thrown7, () => {
-						if (live8) {
-							dropGlue1(held7);
-						}
-					});
-					throw thrown7;
-				} finally {
-					if (!unwound7) {
-						if (live8) {
-							dropGlue1(held7);
-						}
-					}
-				}
-			}
-			parameters(held7, s8);
+			parameters([{ 0: 0 } satisfies Noisy, { 0: 1 } satisfies Noisy] satisfies [Noisy, Noisy], [{ 0: 2 } satisfies Noisy, { 0: 3 } satisfies Noisy] satisfies [Noisy, Noisy]);
 			let v3!: Arguments;
-			const held8: Noisy = { 0: 60 } satisfies Noisy;
-			let s9!: Noisy;
-			let live9 = true;
-			{
-				let unwound8 = false;
-				try {
-					s9 = { 0: 61 } satisfies Noisy;
-					live9 = false;
-				} catch (thrown8) {
-					unwound8 = true;
-					unwinding(thrown8, () => {
-						if (live9) {
-							dropGlue0(held8);
-						}
-					});
-					throw thrown8;
-				} finally {
-					if (!unwound8) {
-						if (live9) {
-							dropGlue0(held8);
-						}
-					}
-				}
-			}
-			const args5: [number] = [parameter([held8, s9] satisfies [Noisy, Noisy])] satisfies [number];
+			const args5: [number] = [parameter([{ 0: 60 } satisfies Noisy, { 0: 61 } satisfies Noisy] satisfies [Noisy, Noisy])] satisfies [number];
 			const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["parameter ", "\n"], args6, [{
 				arg: 0,
@@ -2977,65 +2784,17 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v3);
-			const held9: Noisy = { 0: 70 } satisfies Noisy;
-			let s10!: Noisy;
-			let live10 = true;
+			const pair: Pair = {
+				left: { 0: 70 } satisfies Noisy,
+				right: { 0: 71 } satisfies Noisy
+			} satisfies Pair;
+			let live2 = true;
 			{
 				let unwound9 = false;
 				try {
-					s10 = { 0: 71 } satisfies Noisy;
-					live10 = false;
-				} catch (thrown9) {
-					unwound9 = true;
-					unwinding(thrown9, () => {
-						if (live10) {
-							dropGlue0(held9);
-						}
-					});
-					throw thrown9;
-				} finally {
-					if (!unwound9) {
-						if (live10) {
-							dropGlue0(held9);
-						}
-					}
-				}
-			}
-			const pair: Pair = {
-				left: held9,
-				right: s10
-			} satisfies Pair;
-			let live11 = true;
-			{
-				let unwound28 = false;
-				try {
 					let v4!: Arguments;
-					live11 = false;
-					const held10: Pair = pair;
-					let s11!: Noisy;
-					let live12 = true;
-					{
-						let unwound10 = false;
-						try {
-							s11 = { 0: 72 } satisfies Noisy;
-							live12 = false;
-						} catch (thrown10) {
-							unwound10 = true;
-							unwinding(thrown10, () => {
-								if (live12) {
-									dropGlue4(held10);
-								}
-							});
-							throw thrown10;
-						} finally {
-							if (!unwound10) {
-								if (live12) {
-									dropGlue4(held10);
-								}
-							}
-						}
-					}
-					const args7: [number] = [structParameter(held10, s11)] satisfies [number];
+					live2 = false;
+					const args7: [number] = [structParameter(pair, { 0: 72 } satisfies Noisy)] satisfies [number];
 					const args8: Argument[] = [Fmt.arg(args7[0], U8.Display.fmt)] satisfies Argument[];
 					v4 = Fmt.compose(["returned ", "\n"], args8, [{
 						arg: 0,
@@ -3049,40 +2808,16 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v4);
-					const held11: Noisy = { 0: 73 } satisfies Noisy;
-					let s12!: Noisy;
-					let live13 = true;
-					{
-						let unwound11 = false;
-						try {
-							s12 = { 0: 74 } satisfies Noisy;
-							live13 = false;
-						} catch (thrown11) {
-							unwound11 = true;
-							unwinding(thrown11, () => {
-								if (live13) {
-									dropGlue0(held11);
-								}
-							});
-							throw thrown11;
-						} finally {
-							if (!unwound11) {
-								if (live13) {
-									dropGlue0(held11);
-								}
-							}
-						}
-					}
 					const pair2: Pair = {
-						left: held11,
-						right: s12
+						left: { 0: 73 } satisfies Noisy,
+						right: { 0: 74 } satisfies Noisy
 					} satisfies Pair;
-					let live14 = true;
+					let live3 = true;
 					{
-						let unwound27 = false;
+						let unwound8 = false;
 						try {
 							let v5!: Arguments;
-							live14 = false;
+							live3 = false;
 							const args9: [number] = [rightParameter(pair2)] satisfies [number];
 							const args10: Argument[] = [Fmt.arg(args9[0], U8.Display.fmt)] satisfies Argument[];
 							v5 = Fmt.compose(["returned ", "\n"], args10, [{
@@ -3107,13 +2842,13 @@ export function main(): undefined {
 								const patternValue = parameter2;
 								true && (left = patternValue[0], true) && true;
 								{
-									let unwound14 = false;
+									let unwound3 = false;
 									try {
 										{
-											let unwound13 = false;
+											let unwound2 = false;
 											try {
 												{
-													let unwound12 = false;
+													let unwound = false;
 													try {
 														let v6!: Arguments;
 														const args11: [number, number] = [left[0], last[0]] satisfies [number, number];
@@ -3145,33 +2880,33 @@ export function main(): undefined {
 														}]);
 														print(v6);
 														return;
-													} catch (thrown12) {
-														unwound12 = true;
-														unwinding(thrown12, () => {
+													} catch (thrown) {
+														unwound = true;
+														unwinding(thrown, () => {
 															dropGlue0(last);
 														});
-														throw thrown12;
+														throw thrown;
 													} finally {
-														if (!unwound12) {
+														if (!unwound) {
 															dropGlue0(last);
 														}
 													}
 												}
-											} catch (thrown13) {
-												unwound13 = true;
-												unwinding(thrown13, () => {
+											} catch (thrown2) {
+												unwound2 = true;
+												unwinding(thrown2, () => {
 													dropGlue0(left);
 												});
-												throw thrown13;
+												throw thrown2;
 											} finally {
-												if (!unwound13) {
+												if (!unwound2) {
 													dropGlue0(left);
 												}
 											}
 										}
-									} catch (thrown14) {
-										unwound14 = true;
-										unwinding(thrown14, () => {
+									} catch (thrown3) {
+										unwound3 = true;
+										unwinding(thrown3, () => {
 											{
 												if (!moved) {
 													dropGlue0(parameter2[0]);
@@ -3179,9 +2914,9 @@ export function main(): undefined {
 												dropGlue0(parameter2[1]);
 											}
 										});
-										throw thrown14;
+										throw thrown3;
 									} finally {
-										if (!unwound14) {
+										if (!unwound3) {
 											{
 												if (!moved) {
 													dropGlue0(parameter2[0]);
@@ -3192,108 +2927,10 @@ export function main(): undefined {
 									}
 								}
 							};
-							const held12: Noisy = { 0: 80 } satisfies Noisy;
-							let s13!: Noisy;
-							let live15 = true;
-							{
-								let unwound15 = false;
-								try {
-									s13 = { 0: 81 } satisfies Noisy;
-									live15 = false;
-								} catch (thrown15) {
-									unwound15 = true;
-									unwinding(thrown15, () => {
-										if (live15) {
-											dropGlue0(held12);
-										}
-									});
-									throw thrown15;
-								} finally {
-									if (!unwound15) {
-										if (live15) {
-											dropGlue0(held12);
-										}
-									}
-								}
-							}
-							const held13: [Noisy, Noisy] = [held12, s13] satisfies [Noisy, Noisy];
-							let s14!: Noisy;
-							let live16 = true;
-							{
-								let unwound16 = false;
-								try {
-									s14 = { 0: 82 } satisfies Noisy;
-									live16 = false;
-								} catch (thrown16) {
-									unwound16 = true;
-									unwinding(thrown16, () => {
-										if (live16) {
-											dropGlue1(held13);
-										}
-									});
-									throw thrown16;
-								} finally {
-									if (!unwound16) {
-										if (live16) {
-											dropGlue1(held13);
-										}
-									}
-								}
-							}
-							closure(held13, s14);
+							closure([{ 0: 80 } satisfies Noisy, { 0: 81 } satisfies Noisy] satisfies [Noisy, Noisy], { 0: 82 } satisfies Noisy);
 							print(Fmt.compose(["method\n"], [], []));
 							let v7!: Arguments;
-							const s16: Tally = { 0: 1 } satisfies Tally;
-							const held14: Noisy = { 0: 83 } satisfies Noisy;
-							let s15!: Noisy;
-							let live17 = true;
-							{
-								let unwound17 = false;
-								try {
-									s15 = { 0: 84 } satisfies Noisy;
-									live17 = false;
-								} catch (thrown17) {
-									unwound17 = true;
-									unwinding(thrown17, () => {
-										if (live17) {
-											dropGlue0(held14);
-										}
-									});
-									throw thrown17;
-								} finally {
-									if (!unwound17) {
-										if (live17) {
-											dropGlue0(held14);
-										}
-									}
-								}
-							}
-							const s17: Tally = s16;
-							const held15: [Noisy, Noisy] = [held14, s15] satisfies [Noisy, Noisy];
-							let s18!: Noisy;
-							let live18 = true;
-							{
-								let unwound18 = false;
-								try {
-									s18 = { 0: 85 } satisfies Noisy;
-									live18 = false;
-								} catch (thrown18) {
-									unwound18 = true;
-									unwinding(thrown18, () => {
-										if (live18) {
-											dropGlue1(held15);
-										}
-									});
-									throw thrown18;
-								} finally {
-									if (!unwound18) {
-										if (live18) {
-											dropGlue1(held15);
-										}
-									}
-								}
-							}
-							const args13: [number] = [Tally.method(s17, held15, s18)] satisfies [number];
+							const args13: [number] = [Tally.method({ 0: 1 } satisfies Tally, [{ 0: 83 } satisfies Noisy, { 0: 84 } satisfies Noisy] satisfies [Noisy, Noisy], { 0: 85 } satisfies Noisy)] satisfies [number];
 							const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt)] satisfies Argument[];
 							v7 = Fmt.compose(["returned ", "\n"], args14, [{
 								arg: 0,
@@ -3307,89 +2944,17 @@ export function main(): undefined {
 								debugHex: null
 							}]);
 							print(v7);
-							const held16: Noisy = { 0: 86 } satisfies Noisy;
-							let s19!: Noisy;
-							let live19 = true;
-							{
-								let unwound19 = false;
-								try {
-									s19 = { 0: 87 } satisfies Noisy;
-									live19 = false;
-								} catch (thrown19) {
-									unwound19 = true;
-									unwinding(thrown19, () => {
-										if (live19) {
-											dropGlue0(held16);
-										}
-									});
-									throw thrown19;
-								} finally {
-									if (!unwound19) {
-										if (live19) {
-											dropGlue0(held16);
-										}
-									}
-								}
-							}
 							const pair3: Pair = {
-								left: held16,
-								right: s19
+								left: { 0: 86 } satisfies Noisy,
+								right: { 0: 87 } satisfies Noisy
 							} satisfies Pair;
-							let live20 = true;
+							let live4 = true;
 							{
-								let unwound26 = false;
+								let unwound7 = false;
 								try {
 									let v8!: Arguments;
-									live20 = false;
-									const held18: Pair = pair3;
-									let s21!: [Noisy, Noisy];
-									let live22 = true;
-									{
-										let unwound21 = false;
-										try {
-											const held17: Noisy = { 0: 88 } satisfies Noisy;
-											let s20!: Noisy;
-											let live21 = true;
-											{
-												let unwound20 = false;
-												try {
-													s20 = { 0: 89 } satisfies Noisy;
-													live21 = false;
-												} catch (thrown20) {
-													unwound20 = true;
-													unwinding(thrown20, () => {
-														if (live21) {
-															dropGlue0(held17);
-														}
-													});
-													throw thrown20;
-												} finally {
-													if (!unwound20) {
-														if (live21) {
-															dropGlue0(held17);
-														}
-													}
-												}
-											}
-											s21 = [held17, s20] satisfies [Noisy, Noisy];
-											live22 = false;
-										} catch (thrown21) {
-											unwound21 = true;
-											unwinding(thrown21, () => {
-												if (live22) {
-													dropGlue4(held18);
-												}
-											});
-											throw thrown21;
-										} finally {
-											if (!unwound21) {
-												if (live22) {
-													dropGlue4(held18);
-												}
-											}
-										}
-									}
-									const args15: [number] = [Tally.associated(held18, s21)] satisfies [number];
+									live4 = false;
+									const args15: [number] = [Tally.associated(pair3, [{ 0: 88 } satisfies Noisy, { 0: 89 } satisfies Noisy] satisfies [Noisy, Noisy])] satisfies [number];
 									const args16: Argument[] = [Fmt.arg(args15[0], U8.Display.fmt)] satisfies Argument[];
 									v8 = Fmt.compose(["returned ", "\n"], args16, [{
 										arg: 0,
@@ -3404,86 +2969,60 @@ export function main(): undefined {
 									}]);
 									print(v8);
 									print(Fmt.compose(["adapter closure\n"], [], []));
-									const held19: ArrayIter<[Noisy, Noisy]> = Vec.intoIter<[Noisy, Noisy]>(pairs(130), dropGlue1);
-									let s22!: {
-										"call"(arg0: [Noisy, Noisy], caller0?: LocationType, traitCaller?: LocationType): Noisy;
-									}["call"];
-									let live24 = true;
-									{
-										let unwound24 = false;
-										try {
-											s22 = (parameter3: [Noisy, Noisy]): Noisy => {
-												let moved2 = false;
-												moved2 = true;
-												let left2!: Noisy;
-												let live23 = false;
-												const patternValue2 = parameter3;
-												true && (left2 = patternValue2[0], live23 = true, true) && true;
+									const lefts2: Noisy[] = Iter.collectVec(Iter.map(Vec.intoIter<[Noisy, Noisy]>(pairs(130), dropGlue1), (parameter3: [Noisy, Noisy]): Noisy => {
+										let moved2 = false;
+										moved2 = true;
+										let left2!: Noisy;
+										let live5 = false;
+										const patternValue2 = parameter3;
+										true && (left2 = patternValue2[0], live5 = true, true) && true;
+										{
+											let unwound5 = false;
+											try {
 												{
-													let unwound23 = false;
+													let unwound4 = false;
 													try {
-														{
-															let unwound22 = false;
-															try {
-																live23 = false;
-																return left2;
-															} catch (thrown22) {
-																unwound22 = true;
-																unwinding(thrown22, () => {
-																	if (live23) {
-																		dropGlue0(left2);
-																	}
-																});
-																throw thrown22;
-															} finally {
-																if (!unwound22) {
-																	if (live23) {
-																		dropGlue0(left2);
-																	}
-																}
-															}
-														}
-													} catch (thrown23) {
-														unwound23 = true;
-														unwinding(thrown23, () => {
-															{
-																if (!moved2) {
-																	dropGlue0(parameter3[0]);
-																}
-																dropGlue0(parameter3[1]);
+														live5 = false;
+														return left2;
+													} catch (thrown4) {
+														unwound4 = true;
+														unwinding(thrown4, () => {
+															if (live5) {
+																dropGlue0(left2);
 															}
 														});
-														throw thrown23;
+														throw thrown4;
 													} finally {
-														if (!unwound23) {
-															{
-																if (!moved2) {
-																	dropGlue0(parameter3[0]);
-																}
-																dropGlue0(parameter3[1]);
+														if (!unwound4) {
+															if (live5) {
+																dropGlue0(left2);
 															}
 														}
 													}
 												}
-											};
-											live24 = false;
-										} catch (thrown24) {
-											unwound24 = true;
-											unwinding(thrown24, () => {
-												if (live24) {
-													Iter.drop(held19);
-												}
-											});
-											throw thrown24;
-										} finally {
-											if (!unwound24) {
-												if (live24) {
-													Iter.drop(held19);
+											} catch (thrown5) {
+												unwound5 = true;
+												unwinding(thrown5, () => {
+													{
+														if (!moved2) {
+															dropGlue0(parameter3[0]);
+														}
+														dropGlue0(parameter3[1]);
+													}
+												});
+												throw thrown5;
+											} finally {
+												if (!unwound5) {
+													{
+														if (!moved2) {
+															dropGlue0(parameter3[0]);
+														}
+														dropGlue0(parameter3[1]);
+													}
 												}
 											}
 										}
-									}
-									const lefts2: Noisy[] = Iter.collectVec(Iter.map(held19, s22), dropGlue0, {
+									}), dropGlue0, {
 										size: 1,
 										align: 1,
 										copy: false,
@@ -3493,9 +3032,9 @@ export function main(): undefined {
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
-									let live25 = true;
+									let live6 = true;
 									{
-										let unwound25 = false;
+										let unwound6 = false;
 										try {
 											let v9!: Arguments;
 											const args17: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(lefts2))] satisfies [number | bigint];
@@ -3512,7 +3051,7 @@ export function main(): undefined {
 												debugHex: null
 											}]);
 											print(v9);
-											live25 = false;
+											live6 = false;
 											dropGlue3(lefts2);
 											print(Fmt.compose(["referenced\n"], [], []));
 											referenced(pairs(140));
@@ -3573,81 +3112,81 @@ export function main(): undefined {
 											labelled(pairs(10));
 											print(Fmt.compose(["end\n"], [], []));
 											return;
-										} catch (thrown25) {
-											unwound25 = true;
-											unwinding(thrown25, () => {
-												if (live25) {
+										} catch (thrown6) {
+											unwound6 = true;
+											unwinding(thrown6, () => {
+												if (live6) {
 													dropGlue3(lefts2);
 												}
 											});
-											throw thrown25;
+											throw thrown6;
 										} finally {
-											if (!unwound25) {
-												if (live25) {
+											if (!unwound6) {
+												if (live6) {
 													dropGlue3(lefts2);
 												}
 											}
 										}
 									}
-								} catch (thrown26) {
-									unwound26 = true;
-									unwinding(thrown26, () => {
-										if (live20) {
+								} catch (thrown7) {
+									unwound7 = true;
+									unwinding(thrown7, () => {
+										if (live4) {
 											dropGlue4(pair3);
 										}
 									});
-									throw thrown26;
+									throw thrown7;
 								} finally {
-									if (!unwound26) {
-										if (live20) {
+									if (!unwound7) {
+										if (live4) {
 											dropGlue4(pair3);
 										}
 									}
 								}
 							}
-						} catch (thrown27) {
-							unwound27 = true;
-							unwinding(thrown27, () => {
-								if (live14) {
+						} catch (thrown8) {
+							unwound8 = true;
+							unwinding(thrown8, () => {
+								if (live3) {
 									dropGlue4(pair2);
 								}
 							});
-							throw thrown27;
+							throw thrown8;
 						} finally {
-							if (!unwound27) {
-								if (live14) {
+							if (!unwound8) {
+								if (live3) {
 									dropGlue4(pair2);
 								}
 							}
 						}
 					}
-				} catch (thrown28) {
-					unwound28 = true;
-					unwinding(thrown28, () => {
-						if (live11) {
+				} catch (thrown9) {
+					unwound9 = true;
+					unwinding(thrown9, () => {
+						if (live2) {
 							dropGlue4(pair);
 						}
 					});
-					throw thrown28;
+					throw thrown9;
 				} finally {
-					if (!unwound28) {
-						if (live11) {
+					if (!unwound9) {
+						if (live2) {
 							dropGlue4(pair);
 						}
 					}
 				}
 			}
-		} catch (thrown29) {
-			unwound29 = true;
-			unwinding(thrown29, () => {
-				if (live5) {
+		} catch (thrown10) {
+			unwound10 = true;
+			unwinding(thrown10, () => {
+				if (live) {
 					dropGlue3(kept);
 				}
 			});
-			throw thrown29;
+			throw thrown10;
 		} finally {
-			if (!unwound29) {
-				if (live5) {
+			if (!unwound10) {
+				if (live) {
 					dropGlue3(kept);
 				}
 			}
@@ -3656,31 +3195,7 @@ export function main(): undefined {
 }
 export function panicCaseBodyPanicsAfterDestructuring(): undefined {
 	let v!: Arguments;
-	const held: Noisy = { 0: 1 } satisfies Noisy;
-	let s!: Noisy;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: 2 } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
-	const args: [number] = [checked(5, [held, s] satisfies [Noisy, Noisy])] satisfies [number];
+	const args: [number] = [checked(5, [{ 0: 1 } satisfies Noisy, { 0: 2 } satisfies Noisy] satisfies [Noisy, Noisy])] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -3697,10 +3212,7 @@ export function panicCaseBodyPanicsAfterDestructuring(): undefined {
 	return;
 }
 export function panicCaseLoopBodyPanics(): undefined {
-	const repeat: number = 0;
-	const values: number[] = Array.from({ length: 2 }, () => {
-		return repeat;
-	});
+	const values: number[] = Array<number>(2).fill(0);
 	const items: [Noisy, Noisy][] = pairs(90);
 	let taken = 0;
 	{

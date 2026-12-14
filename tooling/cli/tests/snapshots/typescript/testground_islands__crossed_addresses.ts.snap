@@ -1,0 +1,682 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { U8, U16, Usize, Str, RustString, Fmt, print, IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, SocketAddrV4, SocketAddrV6, Island, Vec, Option, Result, Tuple, Duration, Discriminant, HashMap, BTreeMap, BTreeSet, Iter } from "@rydshift/mirror";
+import type { IpAddrType, Ipv4AddrType, Ipv6AddrType, SocketAddrType, SocketAddrV4Type, SocketAddrV6Type, OptionType, ResultType, Arguments, Argument, DurationType, SliceMut, HashMapType, BTreeMapType, BTreeSetType, RustStringType, RandomStateType } from "@rydshift/mirror";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
+import { island } from "./testground_islands.island.ts";
+const islandCodec0 = Island.lazy<Visit>(() => {
+	return Island.of<Visit>({
+		encode: (writer, value) => {
+			Island.socketAddr.encode(writer, value.from);
+			Island.duration.encode(writer, value.lasted);
+			Island.rustString.encode(writer, value.name);
+		},
+		decode: (reader) => {
+			return {
+				from: Island.socketAddr.decode(reader),
+				lasted: Island.duration.decode(reader),
+				name: Island.rustString.decode(reader)
+			};
+		}
+	});
+});
+export type Visit = {
+	from: SocketAddrType;
+	lasted: DurationType;
+	name: RustStringType;
+};
+export function doubled(pause: DurationType): OptionType<DurationType> {
+	const call = Island.begin();
+	Island.duration.encode(call, pause);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1644", call);
+	const value = Island.option(Island.duration).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function longest(pauses: DurationType[] | SliceMut<DurationType>): DurationType {
+	const call = Island.begin();
+	Island.vec(Island.duration).encode(call, pauses);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1645", call);
+	const value = Island.duration.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function between(earlier: DurationType, later: DurationType): ResultType<DurationType, DurationType> {
+	const call = Island.begin();
+	Island.duration.encode(call, earlier);
+	Island.duration.encode(call, later);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1646", call);
+	const value = Island.result(Island.duration, Island.duration).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function nextShort(address: Ipv4AddrType): Ipv4AddrType {
+	const call = Island.begin();
+	Island.ipv4Addr.encode(call, address);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1647", call);
+	const value = Island.ipv4Addr.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function nextLong(address: Ipv6AddrType): Ipv6AddrType {
+	const call = Island.begin();
+	Island.ipv6Addr.encode(call, address);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1648", call);
+	const value = Island.ipv6Addr.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function mapped(address: IpAddrType): IpAddrType {
+	const call = Island.begin();
+	Island.ipAddr.encode(call, address);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1649", call);
+	const value = Island.ipAddr.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function nextPort(address: SocketAddrV4Type): SocketAddrV4Type {
+	const call = Island.begin();
+	Island.socketAddrV4.encode(call, address);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1650", call);
+	const value = Island.socketAddrV4.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function rescoped(address: SocketAddrV6Type): SocketAddrV6Type {
+	const call = Island.begin();
+	Island.socketAddrV6.encode(call, address);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1651", call);
+	const value = Island.socketAddrV6.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function atEachPort(address: IpAddrType, ports2: number[] | SliceMut<number>): SocketAddrType[] {
+	const call = Island.begin();
+	Island.ipAddr.encode(call, address);
+	Island.vec(Island.u16).encode(call, ports2);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1652", call);
+	const value = Island.ownedVec(Island.socketAddr).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function prolonged(visit: Visit): Visit {
+	const call = Island.begin();
+	islandCodec0.encode(call, visit);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1653", call);
+	const value2 = islandCodec0.decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function named(visit: Visit): [string, DurationType, IpAddrType] {
+	const call = Island.begin();
+	islandCodec0.encode(call, visit);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1654", call);
+	const value = Island.of<[string, DurationType, IpAddrType]>({
+		encode: (writer, value2) => {
+			Island.text.encode(writer, value2[0]);
+			Island.duration.encode(writer, value2[1]);
+			Island.ipAddr.encode(writer, value2[2]);
+		},
+		decode: (reader) => {
+			return [
+				Island.text.decode(reader),
+				Island.duration.decode(reader),
+				Island.ipAddr.decode(reader)
+			];
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function byAddress(visits: [IpAddrType, DurationType][]): BTreeMapType<IpAddrType, DurationType> {
+	const call = Island.begin();
+	Island.ownedVec(Island.of<[IpAddrType, DurationType]>({
+		encode: (writer, value) => {
+			Island.ipAddr.encode(writer, value[0]);
+			Island.duration.encode(writer, value[1]);
+		},
+		decode: (reader) => {
+			return [Island.ipAddr.decode(reader), Island.duration.decode(reader)];
+		}
+	})).encode(call, visits);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1655", call);
+	const value2 = Island.btreeMap(Island.ipAddr, Island.duration, IpAddr.Ord).decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function distinct(pauses: BTreeSetType<DurationType>): number | bigint {
+	const call = Island.begin();
+	Island.btreeSet(Island.duration, Duration.Ord).encode(call, pauses);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1656", call);
+	const value = Island.usize.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function ports(listening: HashMapType<SocketAddrType, number, RandomStateType>): HashMapType<SocketAddrType, number, RandomStateType> {
+	const call = Island.begin();
+	Island.hashMap(Island.socketAddr, Island.u8, SocketAddr.Hash, SocketAddr.PartialEq, HashMap.WIDE).encode(call, listening);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1657", call);
+	const value = Island.hashMap(Island.socketAddr, Island.u16, SocketAddr.Hash, SocketAddr.PartialEq, HashMap.WIDE).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function main(): undefined {
+	const pause: DurationType = Duration.new(90n, 250000001);
+	let v!: Arguments;
+	const args: [OptionType<DurationType>, OptionType<DurationType>, DurationType] = [
+		doubled(pause),
+		doubled(Duration.MAX),
+		longest([
+			pause,
+			Duration.fromMicros(7n),
+			Duration.ZERO
+		] satisfies DurationType[])
+	] satisfies [OptionType<DurationType>, OptionType<DurationType>, DurationType];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Option.Debug(Duration.Debug).fmt),
+		Fmt.arg(args[1], Option.Debug(Duration.Debug).fmt),
+		Fmt.arg(args[2], Duration.Debug.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [ResultType<DurationType, DurationType>, ResultType<DurationType, DurationType>] = [between(Duration.fromMillis(5n), pause), between(pause, Duration.fromMillis(5n))] satisfies [ResultType<DurationType, DurationType>, ResultType<DurationType, DurationType>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Duration.Debug, Duration.Debug).fmt), Fmt.arg(args3[1], Result.Debug(Duration.Debug, Duration.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const short: Ipv4AddrType = Ipv4Addr.new(192, 168, 4, 250);
+	const long: Ipv6AddrType = Ipv6Addr.new(65152, 0, 0, 0, 28, 0, 255, 9);
+	let v3!: Arguments;
+	const args5: [Ipv4AddrType, Ipv4AddrType, Ipv6AddrType, Ipv6AddrType] = [
+		nextShort(short),
+		nextShort(Ipv4Addr.BROADCAST),
+		nextLong(long),
+		nextLong(Ipv6Addr.fromBits(340282366920938463463374607431768211455n))
+	] satisfies [Ipv4AddrType, Ipv4AddrType, Ipv6AddrType, Ipv6AddrType];
+	const args6: Argument[] = [
+		Fmt.arg(args5[0], Ipv4Addr.Display.fmt),
+		Fmt.arg(args5[1], Ipv4Addr.Display.fmt),
+		Fmt.arg(args5[2], Ipv6Addr.Display.fmt),
+		Fmt.arg(args5[3], Ipv6Addr.Display.fmt)
+	] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args6, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v3);
+	let v4!: Arguments;
+	const variant: IpAddrType = {
+		tag: "V4",
+		0: short
+	};
+	const s: IpAddrType = mapped(variant);
+	const variant2: IpAddrType = {
+		tag: "V4",
+		0: short
+	};
+	const s2: IpAddrType = s;
+	const s3: IpAddrType = mapped(mapped(variant2));
+	const variant3: IpAddrType = {
+		tag: "V6",
+		0: long
+	};
+	const args7: [IpAddrType, IpAddrType, IpAddrType] = [
+		s2,
+		s3,
+		mapped(variant3)
+	] satisfies [IpAddrType, IpAddrType, IpAddrType];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], IpAddr.Display.fmt),
+		Fmt.arg(args7[1], IpAddr.Display.fmt),
+		Fmt.arg(args7[2], IpAddr.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [SocketAddrV4Type, SocketAddrV6Type] = [nextPort(SocketAddrV4.new(short, 65535)), rescoped(SocketAddrV6.new(long, 443, 7, 4294967295))] satisfies [SocketAddrV4Type, SocketAddrV6Type];
+	const args10: Argument[] = [Fmt.arg(args9[0], SocketAddrV4.Display.fmt), Fmt.arg(args9[1], SocketAddrV6.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const variant4: IpAddrType = {
+		tag: "V6",
+		0: long
+	};
+	const args11: [SocketAddrType[]] = [atEachPort(variant4, [
+		0,
+		80,
+		65535
+	] satisfies number[])] satisfies [SocketAddrType[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(SocketAddr.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const variant5: IpAddrType = {
+		tag: "V4",
+		0: short
+	};
+	const visit: Visit = prolonged({
+		from: SocketAddr.new(variant5, 8080),
+		lasted: Duration.new(90n, 999999999),
+		name: RustString.from("morning")
+	} satisfies Visit);
+	let v7!: Arguments;
+	const args13: [SocketAddrType, DurationType, RustStringType] = [
+		visit.from,
+		visit.lasted,
+		visit.name
+	] satisfies [SocketAddrType, DurationType, RustStringType];
+	const args14: Argument[] = [
+		Fmt.arg(args13[0], SocketAddr.Display.fmt),
+		Fmt.arg(args13[1], Duration.Debug.fmt),
+		Fmt.arg(args13[2], RustString.Display.fmt)
+	] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [[string, DurationType, IpAddrType]] = [named(visit)] satisfies [[string, DurationType, IpAddrType]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[string, DurationType, IpAddrType]>([
+		Str.Debug,
+		Duration.Debug,
+		IpAddr.Debug
+	]).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const s7: unknown = Vec.new() satisfies unknown;
+	const variant6: IpAddrType = {
+		tag: "V6",
+		0: long
+	};
+	const s4: [IpAddrType, DurationType] = [variant6, pause] satisfies [IpAddrType, DurationType];
+	const variant7: IpAddrType = {
+		tag: "V4",
+		0: short
+	};
+	const s5: [IpAddrType, DurationType] = s4;
+	const s6: [IpAddrType, DurationType] = [variant7, pause] satisfies [IpAddrType, DurationType];
+	const variant8: IpAddrType = {
+		tag: "V6",
+		0: long
+	};
+	const args17: [BTreeMapType<IpAddrType, DurationType>] = [byAddress(Vec.made([
+		s5,
+		s6,
+		[variant8, Duration.fromSecs(1n)] satisfies [IpAddrType, DurationType]
+	] satisfies [IpAddrType, DurationType][], {
+		size: 40,
+		align: 8,
+		niche: {
+			offset: 32,
+			bytes: 4,
+			start: 0n,
+			end: 999999999n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "(core::net::ip_addr::IpAddr, core::time::Duration)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [BTreeMapType<IpAddrType, DurationType>];
+	const args18: Argument[] = [Fmt.arg(args17[0], BTreeMap.Debug(IpAddr.Debug, Duration.Debug).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [number | bigint] = [distinct(BTreeSet.from([
+		pause,
+		Duration.ZERO,
+		pause
+	] satisfies DurationType[], Duration.Ord, Duration.PartialOrd, {
+		...Duration.PartialEq,
+		isEq: true
+	}, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 8,
+			bytes: 4,
+			start: 0n,
+			end: 999999999n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "core::time::Duration",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [number | bigint];
+	const args20: Argument[] = [Fmt.arg(args19[0], Usize.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const variant9: IpAddrType = {
+		tag: "V4",
+		0: short
+	};
+	const s8: [SocketAddrType, number] = [SocketAddr.new(variant9, 22), 1] satisfies [SocketAddrType, number];
+	const variant10: IpAddrType = {
+		tag: "V6",
+		0: long
+	};
+	let listening: [SocketAddrType, number][] = Iter.collectVec(HashMap.intoIter(ports(HashMap.from([s8, [SocketAddr.new(variant10, 22), 2] satisfies [SocketAddrType, number]] satisfies [SocketAddrType, number][], SocketAddr.Hash, {
+		...SocketAddr.PartialEq,
+		isEq: true
+	}, {
+		size: 36,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 2,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "(core::net::socket_addr::SocketAddr, u8)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE))), void 0, {
+		size: 36,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 2,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "(core::net::socket_addr::SocketAddr, u16)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sort(listening, Tuple.PartialOrd<[SocketAddrType, number]>([SocketAddr.PartialOrd, U16.PartialOrd]), {
+		size: 36,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 2,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "(core::net::socket_addr::SocketAddr, u16)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v11!: Arguments;
+	const args21: [[SocketAddrType, number][]] = [listening] satisfies [[SocketAddrType, number][]];
+	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(Tuple.Debug<[SocketAddrType, number]>([SocketAddr.Debug, U16.Debug])).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	return;
+}

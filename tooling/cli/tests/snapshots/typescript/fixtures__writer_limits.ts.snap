@@ -4,7 +4,7 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Usize, Fmt, print, Io, Vec, unwinding, Result, Discriminant, VecDeque, Iter } from "@rydshift/mirror";
 import type { IoError, ResultType, Arguments, Argument, Ref, VecDequeType, IoWriteRecord } from "@rydshift/mirror";
-function fill<W>(out: W | Ref<W>, dictionary1: IoWriteRecord<W | Ref<W>, number | bigint>, drop0?: (value: W) => void): number | bigint {
+export function fill<W>(out: W | Ref<W>, dictionary1: IoWriteRecord<W | Ref<W>, number | bigint>, drop0?: (value: W) => void): number | bigint {
 	const operand: ResultType<number | bigint, IoError> = dictionary1.write(out, [
 		97,
 		98,

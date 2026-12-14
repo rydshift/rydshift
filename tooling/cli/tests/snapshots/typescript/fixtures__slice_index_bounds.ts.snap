@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Str, Fmt, print, Vec, unwinding, Option, RangeInclusive, Range, RangeFrom, deref, RangeFull, Discriminant, RangeTo, RangeToInclusive, Location, Bound } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Str, Fmt, print, Vec, unwinding, Option, RangeInclusive, Range, RangeFrom, deref, derefPlace, RangeFull, Discriminant, RangeTo, RangeToInclusive, Location, Bound } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, RangeInclusiveType, RangeType, RangeFromType, Ref, FormatterType, RangeFullType, SliceMut, RangeToType, RangeToInclusiveType, BoundType, SliceIndexRecord, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/slice_index_bounds.rs", 21, 15);
 const panicSite1 = Location.at("tooling/fixtures/src/slice_index_bounds.rs", 31, 14);
@@ -12,7 +12,7 @@ const panicSite4 = Location.at("tooling/fixtures/src/slice_index_bounds.rs", 69,
 const panicSite5 = Location.at("tooling/fixtures/src/slice_index_bounds.rs", 96, 24);
 const panicSite6 = Location.at("tooling/fixtures/src/slice_index_bounds.rs", 105, 37);
 const panicSite7 = Location.at("tooling/fixtures/src/slice_index_bounds.rs", 56, 5);
-function got<
+export function got<
 	I,
 	Associated0 = unknown
 >(values: number[] | SliceMut<number>, index2: I, dictionary1: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, I, Associated0, Associated0 | Ref<Associated0>> & {
@@ -50,7 +50,7 @@ function got<
 		}
 	}
 }
-function gotText<
+export function gotText<
 	I,
 	Associated0 = unknown
 >(text: string, index2: I, dictionary1: SliceIndexRecord<string, Ref<string>, I, Associated0, Associated0 | Ref<Associated0>> & {
@@ -84,7 +84,7 @@ function gotText<
 		}
 	}
 }
-function indexed<
+export function indexed<
 	C,
 	I,
 	Associated0 = unknown
@@ -121,7 +121,7 @@ function indexed<
 		}
 	}
 }
-function replaced<I>(values: number[] | SliceMut<number>, index2: I, value: number, dictionary1: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, I, number, Ref<number>> & {
+export function replaced<I>(values: number[] | SliceMut<number>, index2: I, value: number, dictionary1: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, I, number, Ref<number>> & {
 	readonly Output_drop?: ((value: number) => void) | undefined;
 }, drop0?: (value: I) => void): undefined {
 	let live = true;
@@ -157,15 +157,13 @@ function replaced<I>(values: number[] | SliceMut<number>, index2: I, value: numb
 		}
 	}
 }
-function filled<
+export function filled<
 	C,
 	I
 >(container: C | Ref<C>, index2: I, value: number, dictionary2: {
-	"indexMut"(left: C | Ref<C>, right: I, at?: LocationType): number[] | SliceMut<number>;
+	"indexMut"(left: C | Ref<C>, right: I, at?: LocationType): (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>;
 }, dictionary3: {
 	readonly index: (left: C, right: I, at?: LocationType) => number[];
-} & {
-	readonly Output_drop?: ((value: number[] | SliceMut<number>) => void) | undefined;
 }, drop0?: (value: C) => void, drop1?: (value: I) => void): undefined {
 	let live = true;
 	{
@@ -173,7 +171,7 @@ function filled<
 		try {
 			const s: C | Ref<C> = container;
 			live = false;
-			Vec.fill(dictionary2.indexMut(s, index2, panicSite1), value, U32.Clone);
+			Vec.fill(derefPlace<number[] | SliceMut<number>>((dictionary2.indexMut(s, index2, panicSite1) as unknown) as number[] | SliceMut<number>), value, U32.Clone);
 			return;
 		} catch (thrown) {
 			unwound = true;
@@ -196,6 +194,9 @@ function filled<
 		}
 	}
 }
+export interface ArrayTypes {
+	readonly A0: unknown;
+}
 export type ArrayRecord<
 	Self,
 	Associated0
@@ -213,7 +214,7 @@ export type ArrayObjectRecord<
 export function items(self: number[]): number[] | SliceMut<number> {
 	return self;
 }
-type Tiny<A> = {
+export type Tiny<A> = {
 	data: A;
 };
 export function index<

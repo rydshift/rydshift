@@ -14,7 +14,7 @@ extension crate {
         }
 
         public protocol Object_Picker: RydshiftMirror.DynamicLayout {
-            func Picker_label() throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar
+            func fixtures_held_supertrait_objects_Picker_label() throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -35,7 +35,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func Picker_label() throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar {
+                public func fixtures_held_supertrait_objects_Picker_label() throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar {
                     return try ObjectImplWitness.label(self.value.value)
                 }
 
@@ -45,6 +45,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -59,9 +71,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Picker_label() throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar {
+                public func fixtures_held_supertrait_objects_Picker_label() throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar {
                     return try ObjectImplWitness.label(self.value.value)
                 }
 
@@ -71,6 +84,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -85,9 +112,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Picker_label() throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar {
+                public func fixtures_held_supertrait_objects_Picker_label() throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar {
                     return try ObjectImplWitness.label(self.value)
                 }
 
@@ -98,6 +126,20 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness: crate.held_supertrait_objects.Picker {
@@ -106,7 +148,7 @@ extension crate {
                 public typealias Bound1 = RydshiftMirror.HoldingObject.SliceIndex<Value, Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.MutSlice<Swift.UInt8>, Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.MutSlice<Swift.UInt8>>
 
                 public static func label(_ param0: any crate.held_supertrait_objects.Object_Picker) throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar {
-                    return try param0.Picker_label()
+                    return try param0.fixtures_held_supertrait_objects_Picker_label()
                 }
             }
         }
@@ -130,7 +172,7 @@ extension crate {
         }
 
         public protocol Object_Negated: RydshiftMirror.DynamicLayout {
-            func Negated_base() throws(RydshiftMirror.Panic) -> Swift.Int32
+            func fixtures_held_supertrait_objects_Negated_base() throws(RydshiftMirror.Panic) -> Swift.Int32
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -151,7 +193,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func Negated_base() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func fixtures_held_supertrait_objects_Negated_base() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.base(self.value.value)
                 }
 
@@ -161,6 +203,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -175,9 +229,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Negated_base() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func fixtures_held_supertrait_objects_Negated_base() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.base(self.value.value)
                 }
 
@@ -187,6 +242,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -201,9 +270,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Negated_base() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func fixtures_held_supertrait_objects_Negated_base() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.base(self.value)
                 }
 
@@ -214,6 +284,20 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness: crate.held_supertrait_objects.Negated {
@@ -222,7 +306,7 @@ extension crate {
                 public typealias Bound1 = RydshiftMirror.HoldingObject.Neg<Value, Swift.Int32>
 
                 public static func base(_ param0: any crate.held_supertrait_objects.Object_Negated) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                    return try param0.Negated_base()
+                    return try param0.fixtures_held_supertrait_objects_Negated_base()
                 }
             }
         }
@@ -329,7 +413,7 @@ extension crate {
         }
 
         public protocol Object_Summed: RydshiftMirror.DynamicLayout {
-            func Summed_twice() throws(RydshiftMirror.Panic) -> Swift.Int32
+            func fixtures_held_supertrait_objects_Summed_twice() throws(RydshiftMirror.Panic) -> Swift.Int32
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -350,7 +434,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func Summed_twice() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func fixtures_held_supertrait_objects_Summed_twice() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.twice(self.value.value)
                 }
 
@@ -360,6 +444,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -374,9 +470,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Summed_twice() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func fixtures_held_supertrait_objects_Summed_twice() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.twice(self.value.value)
                 }
 
@@ -386,6 +483,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -400,9 +511,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Summed_twice() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+                public func fixtures_held_supertrait_objects_Summed_twice() throws(RydshiftMirror.Panic) -> Swift.Int32 {
                     return try ObjectImplWitness.twice(self.value)
                 }
 
@@ -413,6 +525,20 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness: crate.held_supertrait_objects.Summed {
@@ -421,7 +547,7 @@ extension crate {
                 public typealias Bound1 = RydshiftMirror.HoldingObject.Add<Value, Swift.Int32, Swift.Int32>
 
                 public static func twice(_ param0: any crate.held_supertrait_objects.Object_Summed) throws(RydshiftMirror.Panic) -> Swift.Int32 {
-                    return try param0.Summed_twice()
+                    return try param0.fixtures_held_supertrait_objects_Summed_twice()
                 }
             }
         }
@@ -447,7 +573,7 @@ extension crate {
         public protocol Object_Flipped<Output>: RydshiftMirror.DynamicLayout {
             associatedtype Output
 
-            func Flipped_held() throws(RydshiftMirror.Panic) -> Swift.Bool
+            func fixtures_held_supertrait_objects_Flipped_held() throws(RydshiftMirror.Panic) -> Swift.Bool
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -470,7 +596,7 @@ extension crate {
 
                 public typealias Output = ObjectImplWitness.Bound1.Output
 
-                public func Flipped_held() throws(RydshiftMirror.Panic) -> Swift.Bool {
+                public func fixtures_held_supertrait_objects_Flipped_held() throws(RydshiftMirror.Panic) -> Swift.Bool {
                     return try ObjectImplWitness.held(self.value.value)
                 }
 
@@ -480,6 +606,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -494,11 +632,12 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Output = ObjectImplWitness.Bound1.Output
 
-                public func Flipped_held() throws(RydshiftMirror.Panic) -> Swift.Bool {
+                public func fixtures_held_supertrait_objects_Flipped_held() throws(RydshiftMirror.Panic) -> Swift.Bool {
                     return try ObjectImplWitness.held(self.value.value)
                 }
 
@@ -508,6 +647,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -522,11 +675,12 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Output = ObjectImplWitness.Bound1.Output
 
-                public func Flipped_held() throws(RydshiftMirror.Panic) -> Swift.Bool {
+                public func fixtures_held_supertrait_objects_Flipped_held() throws(RydshiftMirror.Panic) -> Swift.Bool {
                     return try ObjectImplWitness.held(self.value)
                 }
 
@@ -536,6 +690,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -547,7 +715,7 @@ extension crate {
                 public typealias Bound1 = RydshiftMirror.HoldingObject.Not<Value, ObjectAssociated0>
 
                 public static func held(_ param0: any crate.held_supertrait_objects.Object_Flipped<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> Swift.Bool {
-                    return try param0.Flipped_held()
+                    return try param0.fixtures_held_supertrait_objects_Flipped_held()
                 }
             }
         }
@@ -571,7 +739,7 @@ extension crate {
         }
 
         public protocol Object_Ended: RydshiftMirror.DynamicLayout {
-            func Ended_code() throws(RydshiftMirror.Panic) -> Swift.UInt8
+            func fixtures_held_supertrait_objects_Ended_code() throws(RydshiftMirror.Panic) -> Swift.UInt8
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -592,7 +760,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func Ended_code() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                public func fixtures_held_supertrait_objects_Ended_code() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
                     return try ObjectImplWitness.code(self.value.value)
                 }
 
@@ -602,6 +770,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -616,9 +796,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Ended_code() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                public func fixtures_held_supertrait_objects_Ended_code() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
                     return try ObjectImplWitness.code(self.value.value)
                 }
 
@@ -628,6 +809,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -642,9 +837,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Ended_code() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+                public func fixtures_held_supertrait_objects_Ended_code() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
                     return try ObjectImplWitness.code(self.value)
                 }
 
@@ -655,6 +851,20 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness: crate.held_supertrait_objects.Ended {
@@ -663,7 +873,7 @@ extension crate {
                 public typealias Bound1 = RydshiftMirror.HoldingObject.Termination<Value>
 
                 public static func code(_ param0: any crate.held_supertrait_objects.Object_Ended) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
-                    return try param0.Ended_code()
+                    return try param0.fixtures_held_supertrait_objects_Ended_code()
                 }
             }
         }
@@ -687,7 +897,7 @@ extension crate {
         }
 
         public protocol Object_Listed: RydshiftMirror.DynamicLayout {
-            func Listed_count() throws(RydshiftMirror.Panic) -> Swift.UInt
+            func fixtures_held_supertrait_objects_Listed_count() throws(RydshiftMirror.Panic) -> Swift.UInt
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -708,7 +918,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func Listed_count() throws(RydshiftMirror.Panic) -> Swift.UInt {
+                public func fixtures_held_supertrait_objects_Listed_count() throws(RydshiftMirror.Panic) -> Swift.UInt {
                     return try ObjectImplWitness.count(self.value.value)
                 }
 
@@ -718,6 +928,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -732,9 +954,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Listed_count() throws(RydshiftMirror.Panic) -> Swift.UInt {
+                public func fixtures_held_supertrait_objects_Listed_count() throws(RydshiftMirror.Panic) -> Swift.UInt {
                     return try ObjectImplWitness.count(self.value.value)
                 }
 
@@ -744,6 +967,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -758,9 +995,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Listed_count() throws(RydshiftMirror.Panic) -> Swift.UInt {
+                public func fixtures_held_supertrait_objects_Listed_count() throws(RydshiftMirror.Panic) -> Swift.UInt {
                     return try ObjectImplWitness.count(self.value)
                 }
 
@@ -771,15 +1009,29 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
-            public enum Witness<ObjectHeldIterator_Listed_Bound1: RydshiftMirror.IteratorWitness>: crate.held_supertrait_objects.Listed where ObjectHeldIterator_Listed_Bound1.Value == RydshiftMirror.Elements<Swift.UInt8>, ObjectHeldIterator_Listed_Bound1.Item == Swift.UInt8 {
+            public enum Witness<ObjectHeldIterator_fixtures_held_supertrait_objects_Listed_Bound1: RydshiftMirror.IteratorWitness>: crate.held_supertrait_objects.Listed where ObjectHeldIterator_fixtures_held_supertrait_objects_Listed_Bound1.Value == RydshiftMirror.Elements<Swift.UInt8>, ObjectHeldIterator_fixtures_held_supertrait_objects_Listed_Bound1.Item == Swift.UInt8 {
                 public typealias Value = any crate.held_supertrait_objects.Object_Listed
 
-                public typealias Bound1 = RydshiftMirror.HoldingObject.IntoIterator<Value, Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>, ObjectHeldIterator_Listed_Bound1>
+                public typealias Bound1 = RydshiftMirror.HoldingObject.IntoIterator<Value, Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>, ObjectHeldIterator_fixtures_held_supertrait_objects_Listed_Bound1>
 
                 public static func count(_ param0: any crate.held_supertrait_objects.Object_Listed) throws(RydshiftMirror.Panic) -> Swift.UInt {
-                    return try param0.Listed_count()
+                    return try param0.fixtures_held_supertrait_objects_Listed_count()
                 }
             }
         }
@@ -822,7 +1074,7 @@ extension crate {
 
                 public typealias Bound1 = ObjectImplWitness.Bound1
 
-                public func Listed_count() throws(RydshiftMirror.Panic) -> Swift.UInt {
+                public func fixtures_held_supertrait_objects_Listed_count() throws(RydshiftMirror.Panic) -> Swift.UInt {
                     return try ObjectImplWitness.Bound1.count(self.value.value)
                 }
 
@@ -832,6 +1084,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -846,11 +1110,12 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Bound1 = ObjectImplWitness.Bound1
 
-                public func Listed_count() throws(RydshiftMirror.Panic) -> Swift.UInt {
+                public func fixtures_held_supertrait_objects_Listed_count() throws(RydshiftMirror.Panic) -> Swift.UInt {
                     return try ObjectImplWitness.Bound1.count(self.value.value)
                 }
 
@@ -860,6 +1125,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -874,11 +1153,12 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Bound1 = ObjectImplWitness.Bound1
 
-                public func Listed_count() throws(RydshiftMirror.Panic) -> Swift.UInt {
+                public func fixtures_held_supertrait_objects_Listed_count() throws(RydshiftMirror.Panic) -> Swift.UInt {
                     return try ObjectImplWitness.Bound1.count(self.value)
                 }
 
@@ -889,21 +1169,35 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
-            public enum Witness<ObjectHeldIterator_Listed_Bound1: RydshiftMirror.IteratorWitness>: crate.held_supertrait_objects.Deep where ObjectHeldIterator_Listed_Bound1.Value == RydshiftMirror.Elements<Swift.UInt8>, ObjectHeldIterator_Listed_Bound1.Item == Swift.UInt8 {
+            public enum Witness<ObjectHeldIterator_fixtures_held_supertrait_objects_Listed_Bound1: RydshiftMirror.IteratorWitness>: crate.held_supertrait_objects.Deep where ObjectHeldIterator_fixtures_held_supertrait_objects_Listed_Bound1.Value == RydshiftMirror.Elements<Swift.UInt8>, ObjectHeldIterator_fixtures_held_supertrait_objects_Listed_Bound1.Item == Swift.UInt8 {
                 public typealias Value = any crate.held_supertrait_objects.Object_Deep
 
-                public typealias Bound1 = Witness_crate_held_supertrait_objects_Listed<ObjectHeldIterator_Listed_Bound1>
+                public typealias Bound1 = Witness_crate_held_supertrait_objects_Listed<ObjectHeldIterator_fixtures_held_supertrait_objects_Listed_Bound1>
             }
 
-            public enum Witness_crate_held_supertrait_objects_Listed<ObjectHeldIterator_Listed_Bound1: RydshiftMirror.IteratorWitness>: crate.held_supertrait_objects.Listed where ObjectHeldIterator_Listed_Bound1.Value == RydshiftMirror.Elements<Swift.UInt8>, ObjectHeldIterator_Listed_Bound1.Item == Swift.UInt8 {
+            public enum Witness_crate_held_supertrait_objects_Listed<ObjectHeldIterator_fixtures_held_supertrait_objects_Listed_Bound1: RydshiftMirror.IteratorWitness>: crate.held_supertrait_objects.Listed where ObjectHeldIterator_fixtures_held_supertrait_objects_Listed_Bound1.Value == RydshiftMirror.Elements<Swift.UInt8>, ObjectHeldIterator_fixtures_held_supertrait_objects_Listed_Bound1.Item == Swift.UInt8 {
                 public typealias Value = any crate.held_supertrait_objects.Object_Deep
 
-                public typealias Bound1 = RydshiftMirror.HoldingObject.IntoIterator<Value, Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>, ObjectHeldIterator_Listed_Bound1>
+                public typealias Bound1 = RydshiftMirror.HoldingObject.IntoIterator<Value, Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>, ObjectHeldIterator_fixtures_held_supertrait_objects_Listed_Bound1>
 
                 public static func count(_ param0: any crate.held_supertrait_objects.Object_Deep) throws(RydshiftMirror.Panic) -> Swift.UInt {
-                    return try param0.Listed_count()
+                    return try param0.fixtures_held_supertrait_objects_Listed_count()
                 }
             }
         }
@@ -914,12 +1208,12 @@ extension crate {
             public typealias Bound1 = crate.held_supertrait_objects.impl8
         }
 
-        public static func measured<I, Witness1: RydshiftMirror.SliceIndexWitness, DropI: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ index: I, _ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness1.Value == I, Witness1.Container == Swift.ArraySlice<Swift.UInt8>, Witness1.Lending == RydshiftMirror.MutSlice<Swift.UInt8>, DropI.Value == I {
+        public static func measured<I, Witness1: RydshiftMirror.SliceIndexWitness, DropI: RydshiftMirror.DropGlue, DropOutput1: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ index: I, _ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropI: DropI.Type, _ dropOutput1: DropOutput1.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness1.Value == I, Witness1.Container == Swift.ArraySlice<Swift.UInt8>, Witness1.Lending == RydshiftMirror.MutSlice<Swift.UInt8>, DropI.Value == I, DropOutput1.Value == Witness1.Output {
             return Swift.UInt(RydshiftMirror.RustLayout.ofValue(index, Layout0.rust).size)
         }
 
-        public static func labeled<P, Witness1: crate.held_supertrait_objects.Picker, DropP: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ picker: P, _ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropP: DropP.Type) throws(RydshiftMirror.Panic) -> (Swift.Unicode.Scalar, Swift.UInt) where Witness1.Value == P, DropP.Value == P {
-            return (try Witness1.label(picker), try crate.held_supertrait_objects.measured(picker, Witness1.Bound1.self, Layout0.self, DropP.self))
+        public static func labeled<P, Witness1: crate.held_supertrait_objects.Picker, DropP: RydshiftMirror.DropGlue, DropOutput1: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ picker: P, _ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropP: DropP.Type, _ dropOutput1: DropOutput1.Type) throws(RydshiftMirror.Panic) -> (Swift.Unicode.Scalar, Swift.UInt) where Witness1.Value == P, DropP.Value == P, DropOutput1.Value == Witness1.Bound1.Output {
+            return (try Witness1.label(picker), try crate.held_supertrait_objects.measured(picker, Witness1.Bound1.self, Layout0.self, DropP.self, DropOutput1.self))
         }
 
         public static func negatable<T, Witness1: RydshiftMirror.NegWitness, DropT: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ value: T, _ witness1: Witness1.Type, _ layout0: Layout0.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness1.Value == T, Witness1.Output == Swift.Int32, DropT.Value == T {
@@ -985,10 +1279,10 @@ extension crate {
             let value: RydshiftMirror.RustRange<Swift.UInt> = RydshiftMirror.RustRange<Swift.UInt>((1 as Swift.UInt), (3 as Swift.UInt))
             let value_1 = { () throws(RydshiftMirror.Panic) -> () in
             }
-            let picker: any crate.held_supertrait_objects.Object_Picker = (crate.held_supertrait_objects.Dyn_Picker.Lent<crate.held_supertrait_objects.impl0>(value, crate.held_supertrait_objects._Layout1.rust, value_1) as any crate.held_supertrait_objects.Object_Picker)
+            let picker: any crate.held_supertrait_objects.Object_Picker = (crate.held_supertrait_objects.Dyn_Picker.Lent<crate.held_supertrait_objects.impl0>(value, crate.held_supertrait_objects._Layout1.rust, value_1).placed(at: RydshiftMirror.PlaceAddress(value)) as any crate.held_supertrait_objects.Object_Picker)
             do {
                 var value_2: RydshiftMirror.Arguments
-                let args: (Swift.Unicode.Scalar, (Swift.Unicode.Scalar, Swift.UInt)) = (try picker.Picker_label(), try crate.held_supertrait_objects.labeled(picker, crate.held_supertrait_objects.Dyn_Picker.Witness.self, crate.held_supertrait_objects._Layout2.self, crate.held_supertrait_objects.drop_glue_0.self))
+                let args: (Swift.Unicode.Scalar, (Swift.Unicode.Scalar, Swift.UInt)) = (try picker.fixtures_held_supertrait_objects_Picker_label(), try crate.held_supertrait_objects.labeled(picker, crate.held_supertrait_objects.Dyn_Picker.Witness.self, crate.held_supertrait_objects._Layout2.self, crate.held_supertrait_objects.drop_glue_0.self, RydshiftMirror.NoGlue<Swift.ArraySlice<Swift.UInt8>>.self))
                 let value_3: Swift.Unicode.Scalar = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Char.Display.fmt(value_3, formatter)
@@ -1007,7 +1301,7 @@ extension crate {
             let up: RydshiftMirror.DynAuto = RydshiftMirror.DynAuto(called_closure_2, picker.rustLayout())
             do {
                 var value_6: RydshiftMirror.Arguments
-                let args_2: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.held_supertrait_objects.measured(up, RydshiftMirror.HoldingObject.SliceIndex<RydshiftMirror.DynAuto, Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.MutSlice<Swift.UInt8>, Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.MutSlice<Swift.UInt8>>.self, crate.held_supertrait_objects._Layout3.self, crate.held_supertrait_objects.drop_glue_1.self))
+                let args_2: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.held_supertrait_objects.measured(up, RydshiftMirror.HoldingObject.SliceIndex<RydshiftMirror.DynAuto, Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.MutSlice<Swift.UInt8>, Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.MutSlice<Swift.UInt8>>.self, crate.held_supertrait_objects._Layout3.self, crate.held_supertrait_objects.drop_glue_1.self, RydshiftMirror.NoGlue<Swift.ArraySlice<Swift.UInt8>>.self))
                 let value_7: Swift.UInt = args_2._0
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_7, formatter_2)
@@ -1024,7 +1318,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 do {
                     var value_10: RydshiftMirror.Arguments
-                    let args_4: RydshiftMirror.Tuple1<(Swift.Unicode.Scalar, Swift.UInt)> = RydshiftMirror.Tuple1(try crate.held_supertrait_objects.labeled(boxed.value, crate.held_supertrait_objects.Dyn_Picker.Witness.self, crate.held_supertrait_objects._Layout2.self, crate.held_supertrait_objects.drop_glue_0.self))
+                    let args_4: RydshiftMirror.Tuple1<(Swift.Unicode.Scalar, Swift.UInt)> = RydshiftMirror.Tuple1(try crate.held_supertrait_objects.labeled(boxed.value, crate.held_supertrait_objects.Dyn_Picker.Witness.self, crate.held_supertrait_objects._Layout2.self, crate.held_supertrait_objects.drop_glue_0.self, RydshiftMirror.NoGlue<Swift.ArraySlice<Swift.UInt8>>.self))
                     let value_11: (Swift.Unicode.Scalar, Swift.UInt) = args_4._0
                     let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.TupleDebug<RydshiftMirror.Char.Debug, RydshiftMirror.Integer<Swift.UInt>.Debug>.fmt(value_11, formatter_3)
@@ -1042,7 +1336,7 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     do {
                         var value_12: RydshiftMirror.Arguments
-                        let args_6: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.held_supertrait_objects.measured(boxed_up.value, RydshiftMirror.HoldingObject.SliceIndex<RydshiftMirror.DynAuto, Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.MutSlice<Swift.UInt8>, Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.MutSlice<Swift.UInt8>>.self, crate.held_supertrait_objects._Layout3.self, crate.held_supertrait_objects.drop_glue_1.self))
+                        let args_6: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.held_supertrait_objects.measured(boxed_up.value, RydshiftMirror.HoldingObject.SliceIndex<RydshiftMirror.DynAuto, Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.MutSlice<Swift.UInt8>, Swift.ArraySlice<Swift.UInt8>, RydshiftMirror.MutSlice<Swift.UInt8>>.self, crate.held_supertrait_objects._Layout3.self, crate.held_supertrait_objects.drop_glue_1.self, RydshiftMirror.NoGlue<Swift.ArraySlice<Swift.UInt8>>.self))
                         let value_13: Swift.UInt = args_6._0
                         let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_13, formatter_4)
@@ -1087,7 +1381,7 @@ extension crate {
             let negated: any crate.held_supertrait_objects.Object_Negated = (crate.held_supertrait_objects.Dyn_Negated.Lent<crate.held_supertrait_objects.impl1>(value, crate.held_supertrait_objects._Layout4.rust, value_1) as any crate.held_supertrait_objects.Object_Negated)
             do {
                 var value_2: RydshiftMirror.Arguments
-                let args: (Swift.Int32, (Swift.Int32, Swift.UInt), Swift.UInt) = (try negated.Negated_base(), try crate.held_supertrait_objects.based(negated, crate.held_supertrait_objects.Dyn_Negated.Witness.self, crate.held_supertrait_objects._Layout5.self, crate.held_supertrait_objects.drop_glue_2.self), try crate.held_supertrait_objects.negatable(negated, RydshiftMirror.HoldingObject.Neg<any crate.held_supertrait_objects.Object_Negated, Swift.Int32>.self, crate.held_supertrait_objects._Layout5.self, crate.held_supertrait_objects.drop_glue_2.self))
+                let args: (Swift.Int32, (Swift.Int32, Swift.UInt), Swift.UInt) = (try negated.fixtures_held_supertrait_objects_Negated_base(), try crate.held_supertrait_objects.based(negated, crate.held_supertrait_objects.Dyn_Negated.Witness.self, crate.held_supertrait_objects._Layout5.self, crate.held_supertrait_objects.drop_glue_2.self), try crate.held_supertrait_objects.negatable(negated, RydshiftMirror.HoldingObject.Neg<any crate.held_supertrait_objects.Object_Negated, Swift.Int32>.self, crate.held_supertrait_objects._Layout5.self, crate.held_supertrait_objects.drop_glue_2.self))
                 let value_3: Swift.Int32 = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_3, formatter)
@@ -1161,56 +1455,54 @@ extension crate {
                         let value_16: RydshiftMirror.Box<RydshiftMirror.DynAuto> = loud_up
                         try value_16.value.drop()
                     }
-                    let called_closure_8: (RydshiftMirror.MutRef<crate.held_supertrait_objects.Loud>) -> any crate.held_supertrait_objects.Object_Negated = { (place: RydshiftMirror.MutRef<crate.held_supertrait_objects.Loud>) -> any crate.held_supertrait_objects.Object_Negated in
+                    let shared: RydshiftMirror.Rc<any crate.held_supertrait_objects.Object_Negated> = RydshiftMirror.Rc<crate.held_supertrait_objects.Loud>(crate.held_supertrait_objects.Loud((8 as Swift.Int32))).unsized({ (place: RydshiftMirror.MutRef<crate.held_supertrait_objects.Loud>) -> any crate.held_supertrait_objects.Object_Negated in
                         let value_17 = { () throws(RydshiftMirror.Panic) -> () in
                             try crate.held_supertrait_objects.Loud._drop(place.value)
                         }
-                        return (crate.held_supertrait_objects.Dyn_Negated.Placed<crate.held_supertrait_objects.impl3>(place, crate.held_supertrait_objects._Layout7.rust, value_17) as any crate.held_supertrait_objects.Object_Negated)
-                    }
-                    let shared: RydshiftMirror.Rc<any crate.held_supertrait_objects.Object_Negated> = RydshiftMirror.Rc<crate.held_supertrait_objects.Loud>(crate.held_supertrait_objects.Loud((8 as Swift.Int32))).unsized(called_closure_8)
+                        return (crate.held_supertrait_objects.Dyn_Negated.Placed<crate.held_supertrait_objects.impl3>(place, crate.held_supertrait_objects._Layout7.rust, value_17).placed(at: place.placeAddress) as any crate.held_supertrait_objects.Object_Negated)
+                    })
                     var live_shared: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        let called_closure_9: (RydshiftMirror.MutRef<any crate.held_supertrait_objects.Object_Negated>) -> RydshiftMirror.DynAuto = { (place_1: RydshiftMirror.MutRef<any crate.held_supertrait_objects.Object_Negated>) -> RydshiftMirror.DynAuto in
+                        let shared_up: RydshiftMirror.Rc<RydshiftMirror.DynAuto> = (try RydshiftMirror.Rc<any crate.held_supertrait_objects.Object_Negated>.Clone.clone(shared, at: RydshiftMirror.Location(file: "tooling/fixtures/src/held_supertrait_objects.rs", line: (175 as Swift.UInt32), column: (55 as Swift.UInt32)))).unsized({ (place_1: RydshiftMirror.MutRef<any crate.held_supertrait_objects.Object_Negated>) -> RydshiftMirror.DynAuto in
                             let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 try place_1.value.drop()
                             }
                             return RydshiftMirror.DynAuto(called_closure_0, place_1.value.rustLayout())
-                        }
-                        let shared_up: RydshiftMirror.Rc<RydshiftMirror.DynAuto> = (try RydshiftMirror.Rc<any crate.held_supertrait_objects.Object_Negated>.Clone.clone(shared, at: RydshiftMirror.Location(file: "tooling/fixtures/src/held_supertrait_objects.rs", line: (175 as Swift.UInt32), column: (55 as Swift.UInt32)))).unsized(called_closure_9)
+                        })
                         var live_shared_up: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             do {
                                 var value_18: RydshiftMirror.Arguments
                                 let args_8: (Swift.UInt, Swift.UInt) = (RydshiftMirror.Rc<any crate.held_supertrait_objects.Object_Negated>.strongCount(shared), try crate.held_supertrait_objects.negatable(shared_up.value, RydshiftMirror.HoldingObject.Neg<RydshiftMirror.DynAuto, Swift.Int32>.self, crate.held_supertrait_objects._Layout6.self, crate.held_supertrait_objects.drop_glue_3.self))
                                 let value_19: Swift.UInt = args_8.0
-                                let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_19, formatter_6)
                                 }
-                                let value_21: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_10)
+                                let value_21: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_8)
                                 let value_20: Swift.UInt = args_8.1
-                                let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_20, formatter_7)
                                 }
-                                let args_9: Swift.Array<RydshiftMirror.Argument> = [value_21, RydshiftMirror.Argument(called_closure_11)]
+                                let args_9: Swift.Array<RydshiftMirror.Argument> = [value_21, RydshiftMirror.Argument(called_closure_9)]
                                 value_18 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
                                 try RydshiftMirror.Io.print(value_18)
                             }
                             do {
                                 live_shared = false
                                 let value_22: RydshiftMirror.Rc<any crate.held_supertrait_objects.Object_Negated> = shared
-                                let called_closure_12: (any crate.held_supertrait_objects.Object_Negated) throws(RydshiftMirror.Panic) -> () = { (dropped: any crate.held_supertrait_objects.Object_Negated) throws(RydshiftMirror.Panic) -> () in
+                                let called_closure_10: (any crate.held_supertrait_objects.Object_Negated) throws(RydshiftMirror.Panic) -> () = { (dropped: any crate.held_supertrait_objects.Object_Negated) throws(RydshiftMirror.Panic) -> () in
                                     try dropped.drop()
                                 }
-                                try value_22.release(called_closure_12)
+                                try value_22.release(called_closure_10)
                             }
                             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("kept\n")))
                             do {
                                 live_shared_up = false
                                 let value_23: RydshiftMirror.Rc<RydshiftMirror.DynAuto> = shared_up
-                                let called_closure_13: (RydshiftMirror.DynAuto) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.DynAuto) throws(RydshiftMirror.Panic) -> () in
+                                let called_closure_11: (RydshiftMirror.DynAuto) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.DynAuto) throws(RydshiftMirror.Panic) -> () in
                                     try dropped.drop()
                                 }
-                                try value_23.release(called_closure_13)
+                                try value_23.release(called_closure_11)
                             }
                             let value_24: RydshiftMirror.Box<Swift.Int32> = RydshiftMirror.Box<Swift.Int32>((4 as Swift.Int32))
                             let value_25 = { () throws(RydshiftMirror.Panic) -> () in
@@ -1220,35 +1512,35 @@ extension crate {
                             do throws(RydshiftMirror.Panic) {
                                 do {
                                     var value_26: RydshiftMirror.Arguments
-                                    let args_10: (Swift.Int32, Swift.UInt) = (try summed.value.Summed_twice(), try crate.held_supertrait_objects.addable(summed.value, RydshiftMirror.HoldingObject.Add<any crate.held_supertrait_objects.Object_Summed, Swift.Int32, Swift.Int32>.self, crate.held_supertrait_objects._Layout8.self, crate.held_supertrait_objects.drop_glue_4.self))
+                                    let args_10: (Swift.Int32, Swift.UInt) = (try summed.value.fixtures_held_supertrait_objects_Summed_twice(), try crate.held_supertrait_objects.addable(summed.value, RydshiftMirror.HoldingObject.Add<any crate.held_supertrait_objects.Object_Summed, Swift.Int32, Swift.Int32>.self, crate.held_supertrait_objects._Layout8.self, crate.held_supertrait_objects.drop_glue_4.self))
                                     let value_27: Swift.Int32 = args_10.0
-                                    let called_closure_14: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                         return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_27, formatter_8)
                                     }
-                                    let value_29: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_14)
+                                    let value_29: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_12)
                                     let value_28: Swift.UInt = args_10.1
-                                    let called_closure_15: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    let called_closure_13: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                         return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_28, formatter_9)
                                     }
-                                    let args_11: Swift.Array<RydshiftMirror.Argument> = [value_29, RydshiftMirror.Argument(called_closure_15)]
+                                    let args_11: Swift.Array<RydshiftMirror.Argument> = [value_29, RydshiftMirror.Argument(called_closure_13)]
                                     value_26 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
                                     try RydshiftMirror.Io.print(value_26)
                                 }
                                 live_summed = false
-                                let called_closure_16: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                let called_closure_14: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     try summed.value.drop()
                                 }
-                                let summed_up: RydshiftMirror.Box<RydshiftMirror.DynAuto> = RydshiftMirror.Box<RydshiftMirror.DynAuto>(RydshiftMirror.DynAuto(called_closure_16, summed.value.rustLayout()))
+                                let summed_up: RydshiftMirror.Box<RydshiftMirror.DynAuto> = RydshiftMirror.Box<RydshiftMirror.DynAuto>(RydshiftMirror.DynAuto(called_closure_14, summed.value.rustLayout()))
                                 var live_summed_up: Swift.Bool = true
                                 do throws(RydshiftMirror.Panic) {
                                     do {
                                         var value_30: RydshiftMirror.Arguments
                                         let args_12: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.held_supertrait_objects.addable(summed_up.value, RydshiftMirror.HoldingObject.Add<RydshiftMirror.DynAuto, Swift.Int32, Swift.Int32>.self, crate.held_supertrait_objects._Layout9.self, crate.held_supertrait_objects.drop_glue_5.self))
                                         let value_31: Swift.UInt = args_12._0
-                                        let called_closure_17: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        let called_closure_15: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                             return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_31, formatter_10)
                                         }
-                                        let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_17)]
+                                        let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_15)]
                                         value_30 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
                                         try RydshiftMirror.Io.print(value_30)
                                     }
@@ -1258,31 +1550,31 @@ extension crate {
                                     let flipped: any crate.held_supertrait_objects.Object_Flipped<Swift.Bool> = (crate.held_supertrait_objects.Dyn_Flipped.Lent<crate.held_supertrait_objects.impl6>(value_32, crate.held_supertrait_objects._Layout10.rust, value_33) as any crate.held_supertrait_objects.Object_Flipped<Swift.Bool>)
                                     do {
                                         var value_34: RydshiftMirror.Arguments
-                                        let args_14: (Swift.Bool, Swift.UInt) = (try flipped.Flipped_held(), try crate.held_supertrait_objects.flippable(flipped, RydshiftMirror.HoldingObject.Not<any crate.held_supertrait_objects.Object_Flipped<Swift.Bool>, Swift.Bool>.self, crate.held_supertrait_objects._Layout11.self, crate.held_supertrait_objects.drop_glue_6.self))
+                                        let args_14: (Swift.Bool, Swift.UInt) = (try flipped.fixtures_held_supertrait_objects_Flipped_held(), try crate.held_supertrait_objects.flippable(flipped, RydshiftMirror.HoldingObject.Not<any crate.held_supertrait_objects.Object_Flipped<Swift.Bool>, Swift.Bool>.self, crate.held_supertrait_objects._Layout11.self, crate.held_supertrait_objects.drop_glue_6.self))
                                         let value_35: Swift.Bool = args_14.0
-                                        let called_closure_18: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        let called_closure_16: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                             return try RydshiftMirror.Boolean.Display.fmt(value_35, formatter_11)
                                         }
-                                        let value_37: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_18)
+                                        let value_37: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_16)
                                         let value_36: Swift.UInt = args_14.1
-                                        let called_closure_19: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        let called_closure_17: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                             return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_36, formatter_12)
                                         }
-                                        let args_15: Swift.Array<RydshiftMirror.Argument> = [value_37, RydshiftMirror.Argument(called_closure_19)]
+                                        let args_15: Swift.Array<RydshiftMirror.Argument> = [value_37, RydshiftMirror.Argument(called_closure_17)]
                                         value_34 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
                                         try RydshiftMirror.Io.print(value_34)
                                     }
-                                    let called_closure_20: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    let called_closure_18: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     }
-                                    let flipped_up: RydshiftMirror.DynAuto = RydshiftMirror.DynAuto(called_closure_20, flipped.rustLayout())
+                                    let flipped_up: RydshiftMirror.DynAuto = RydshiftMirror.DynAuto(called_closure_18, flipped.rustLayout())
                                     do {
                                         var value_38: RydshiftMirror.Arguments
                                         let args_16: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.held_supertrait_objects.flippable(flipped_up, RydshiftMirror.HoldingObject.Not<RydshiftMirror.DynAuto, Swift.Bool>.self, crate.held_supertrait_objects._Layout12.self, crate.held_supertrait_objects.drop_glue_7.self))
                                         let value_39: Swift.UInt = args_16._0
-                                        let called_closure_21: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                        let called_closure_19: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                             return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_39, formatter_13)
                                         }
-                                        let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_21)]
+                                        let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_19)]
                                         value_38 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
                                         try RydshiftMirror.Io.print(value_38)
                                     }
@@ -1296,17 +1588,17 @@ extension crate {
                                     }
                                     if RydshiftMirror.Live.holds(live_shared_up) {
                                         live_shared_up = false
-                                        let called_closure_22: (RydshiftMirror.DynAuto) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.DynAuto) throws(RydshiftMirror.Panic) -> () in
+                                        let called_closure_20: (RydshiftMirror.DynAuto) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.DynAuto) throws(RydshiftMirror.Panic) -> () in
                                             try dropped.drop()
                                         }
-                                        try shared_up.release(called_closure_22)
+                                        try shared_up.release(called_closure_20)
                                     }
                                     if RydshiftMirror.Live.holds(live_shared) {
                                         live_shared = false
-                                        let called_closure_23: (any crate.held_supertrait_objects.Object_Negated) throws(RydshiftMirror.Panic) -> () = { (dropped: any crate.held_supertrait_objects.Object_Negated) throws(RydshiftMirror.Panic) -> () in
+                                        let called_closure_21: (any crate.held_supertrait_objects.Object_Negated) throws(RydshiftMirror.Panic) -> () = { (dropped: any crate.held_supertrait_objects.Object_Negated) throws(RydshiftMirror.Panic) -> () in
                                             try dropped.drop()
                                         }
-                                        try shared.release(called_closure_23)
+                                        try shared.release(called_closure_21)
                                     }
                                     if RydshiftMirror.Live.holds(live_loud_up) {
                                         live_loud_up = false
@@ -1318,25 +1610,25 @@ extension crate {
                                     }
                                     return
                                 } catch let panic {
-                                    let called_closure_24: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                    let called_closure_22: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                         if RydshiftMirror.Live.holds(live_summed_up) {
                                             try summed_up.value.drop()
                                         }
                                     }
-                                    RydshiftMirror.Panics.unwinding(panic, called_closure_24)
+                                    RydshiftMirror.Panics.unwinding(panic, called_closure_22)
                                     throw panic
                                 }
                             } catch let panic_1 {
-                                let called_closure_25: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                let called_closure_23: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     if RydshiftMirror.Live.holds(live_summed) {
                                         try summed.value.drop()
                                     }
                                 }
-                                RydshiftMirror.Panics.unwinding(panic_1, called_closure_25)
+                                RydshiftMirror.Panics.unwinding(panic_1, called_closure_23)
                                 throw panic_1
                             }
                         } catch let panic_2 {
-                            let called_closure_26: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            let called_closure_24: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 if RydshiftMirror.Live.holds(live_shared_up) {
                                     let called_closure_0: (RydshiftMirror.DynAuto) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.DynAuto) throws(RydshiftMirror.Panic) -> () in
                                         try dropped.drop()
@@ -1344,11 +1636,11 @@ extension crate {
                                     try shared_up.release(called_closure_0)
                                 }
                             }
-                            RydshiftMirror.Panics.unwinding(panic_2, called_closure_26)
+                            RydshiftMirror.Panics.unwinding(panic_2, called_closure_24)
                             throw panic_2
                         }
                     } catch let panic_3 {
-                        let called_closure_27: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        let called_closure_25: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(live_shared) {
                                 let called_closure_0: (any crate.held_supertrait_objects.Object_Negated) throws(RydshiftMirror.Panic) -> () = { (dropped: any crate.held_supertrait_objects.Object_Negated) throws(RydshiftMirror.Panic) -> () in
                                     try dropped.drop()
@@ -1356,25 +1648,25 @@ extension crate {
                                 try shared.release(called_closure_0)
                             }
                         }
-                        RydshiftMirror.Panics.unwinding(panic_3, called_closure_27)
+                        RydshiftMirror.Panics.unwinding(panic_3, called_closure_25)
                         throw panic_3
                     }
                 } catch let panic_4 {
-                    let called_closure_28: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_26: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_loud_up) {
                             try loud_up.value.drop()
                         }
                     }
-                    RydshiftMirror.Panics.unwinding(panic_4, called_closure_28)
+                    RydshiftMirror.Panics.unwinding(panic_4, called_closure_26)
                     throw panic_4
                 }
             } catch let panic_5 {
-                let called_closure_29: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_27: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_loud) {
                         try loud.value.drop()
                     }
                 }
-                RydshiftMirror.Panics.unwinding(panic_5, called_closure_29)
+                RydshiftMirror.Panics.unwinding(panic_5, called_closure_27)
                 throw panic_5
             }
         }
@@ -1388,7 +1680,7 @@ extension crate {
             do throws(RydshiftMirror.Panic) {
                 do {
                     var value_2: RydshiftMirror.Arguments
-                    let args: (Swift.UInt8, Swift.UInt) = (try ended.value.Ended_code(), try crate.held_supertrait_objects.ending(ended.value, RydshiftMirror.HoldingObject.Termination<any crate.held_supertrait_objects.Object_Ended>.self, crate.held_supertrait_objects._Layout14.self, crate.held_supertrait_objects.drop_glue_8.self))
+                    let args: (Swift.UInt8, Swift.UInt) = (try ended.value.fixtures_held_supertrait_objects_Ended_code(), try crate.held_supertrait_objects.ending(ended.value, RydshiftMirror.HoldingObject.Termination<any crate.held_supertrait_objects.Object_Ended>.self, crate.held_supertrait_objects._Layout14.self, crate.held_supertrait_objects.drop_glue_8.self))
                     let value_3: Swift.UInt8 = args.0
                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_3, formatter)
@@ -1437,10 +1729,10 @@ extension crate {
             let value: RydshiftMirror.Vec<Swift.UInt8> = temporary
             let value_1 = { () throws(RydshiftMirror.Panic) -> () in
             }
-            let listed: any crate.held_supertrait_objects.Object_Listed = (crate.held_supertrait_objects.Dyn_Listed.Lent<crate.held_supertrait_objects.impl8>(value, crate.held_supertrait_objects._Layout16.rust, value_1) as any crate.held_supertrait_objects.Object_Listed)
+            let listed: any crate.held_supertrait_objects.Object_Listed = (crate.held_supertrait_objects.Dyn_Listed.Lent<crate.held_supertrait_objects.impl8>(value, crate.held_supertrait_objects._Layout16.rust, value_1).placed(at: RydshiftMirror.PlaceAddress(value)) as any crate.held_supertrait_objects.Object_Listed)
             do {
                 var value_2: RydshiftMirror.Arguments
-                let args: (Swift.UInt, (Swift.UInt, Swift.UInt), Swift.UInt) = (try listed.Listed_count(), try crate.held_supertrait_objects.counted(listed, crate.held_supertrait_objects.Dyn_Listed.Witness<RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>>>.self, crate.held_supertrait_objects._Layout17.self, crate.held_supertrait_objects.drop_glue_10.self, crate.held_supertrait_objects.drop_glue_11.self, RydshiftMirror.NoGlue<Swift.UInt8>.self), try crate.held_supertrait_objects.listing(listed, RydshiftMirror.HoldingObject.IntoIterator<any crate.held_supertrait_objects.Object_Listed, Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>, RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>>>.self, crate.held_supertrait_objects._Layout17.self, crate.held_supertrait_objects.drop_glue_10.self, crate.held_supertrait_objects.drop_glue_11.self))
+                let args: (Swift.UInt, (Swift.UInt, Swift.UInt), Swift.UInt) = (try listed.fixtures_held_supertrait_objects_Listed_count(), try crate.held_supertrait_objects.counted(listed, crate.held_supertrait_objects.Dyn_Listed.Witness<RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>>>.self, crate.held_supertrait_objects._Layout17.self, crate.held_supertrait_objects.drop_glue_10.self, crate.held_supertrait_objects.drop_glue_11.self, RydshiftMirror.NoGlue<Swift.UInt8>.self), try crate.held_supertrait_objects.listing(listed, RydshiftMirror.HoldingObject.IntoIterator<any crate.held_supertrait_objects.Object_Listed, Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>, RydshiftMirror.IteratingAs<Swift.UInt8, RydshiftMirror.Elements<Swift.UInt8>>>.self, crate.held_supertrait_objects._Layout17.self, crate.held_supertrait_objects.drop_glue_10.self, crate.held_supertrait_objects.drop_glue_11.self))
                 let value_3: Swift.UInt = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_3, formatter)
@@ -1729,7 +2021,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9589121589837382712, high: 5133201426634565914)
+                return RydshiftMirror.TypeId(low: 3417493819445226365, high: 8772793060756985371)
             }
         }
 
@@ -1807,7 +2099,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 1448705580051466574, high: 9787299005205690277)
+                return RydshiftMirror.TypeId(low: 2454019938161780663, high: 14488460803250981877)
             }
         }
 
@@ -1859,7 +2151,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 2514259679036149380, high: 17489072522553037167)
+                return RydshiftMirror.TypeId(low: 9884327062848449821, high: 11552899782251937935)
             }
         }
 
@@ -1885,7 +2177,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 16608154109984391893, high: 14662005620840215463)
+                return RydshiftMirror.TypeId(low: 8601996435220219025, high: 6945871480927917502)
             }
         }
 
@@ -1963,7 +2255,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 9890792177830652644, high: 7431684684354977765)
+                return RydshiftMirror.TypeId(low: 9281933182635029174, high: 5172420499445616455)
             }
         }
 
@@ -2041,7 +2333,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 11754560424014650691, high: 10980695078369353437)
+                return RydshiftMirror.TypeId(low: 13523380961450061332, high: 1439747513277291098)
             }
         }
 
@@ -2119,7 +2411,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 11896595297136882461, high: 2524567548035465915)
+                return RydshiftMirror.TypeId(low: 10277198129905318263, high: 17256694781810795200)
             }
         }
 
@@ -2171,7 +2463,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 710946854961357131, high: 5975768988137624521)
+                return RydshiftMirror.TypeId(low: 4266586885626888829, high: 10944129173567928148)
             }
         }
     }

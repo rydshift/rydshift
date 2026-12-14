@@ -1,0 +1,2304 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum nested_borrows {
+        public struct Countdown {
+            public var high: Swift.UInt32
+
+            public var low: Swift.UInt32
+
+            public init(high: Swift.UInt32, low: Swift.UInt32) {
+                self.high = high
+                self.low = low
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.nested_borrows.impl4.drop(&place)
+            }
+        }
+
+        public enum impl1: RydshiftMirror.IteratorImplWitness {
+            public typealias Value = crate.nested_borrows.Countdown
+
+            public typealias Item = Swift.UInt32
+
+            public static func _dropItem(_ dropped: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public static func _dropValue(_ dropped: crate.nested_borrows.Countdown) throws(RydshiftMirror.Panic) -> () {
+                try crate.nested_borrows.Countdown._drop(dropped)
+            }
+
+            public static func next(_ this: RydshiftMirror.MutRef<crate.nested_borrows.Countdown>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> {
+                return try Self.next(&this.value)
+            }
+
+            public static func next(_ this: inout crate.nested_borrows.Countdown) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> {
+                if this.high == this.low {
+                    return Swift.Optional<Swift.UInt32>.none
+                }
+                this.high = try RydshiftMirror.Integer<Swift.UInt32>.sub(this.high, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (28 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return Swift.Optional<Swift.UInt32>.`some`(this.high)
+            }
+
+            public static func nth(_ this: RydshiftMirror.MutRef<crate.nested_borrows.Countdown>, _ count: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> {
+                return try Self.nth(&this.value, count)
+            }
+
+            public static func nth(_ this: inout crate.nested_borrows.Countdown, _ count: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(count)
+                    let value_1: Swift.UInt = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("nth "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                do {
+                    let value_2 = (0 as Swift.UInt)
+                    let value_3 = count
+                    if value_2 < value_3 {
+                        block: for _ in value_2 ..< value_3 {
+                            do {
+                                let value_4: Swift.Optional<Swift.UInt32> = try crate.nested_borrows.impl1.next(&this)
+                                if value_4 == nil {
+                                    return nil
+                                }
+                            }
+                        }
+                    }
+                }
+                return try crate.nested_borrows.impl1.next(&this)
+            }
+
+            public static func sizeHint(_ this: crate.nested_borrows.Countdown) throws(RydshiftMirror.Panic) -> (Swift.UInt, Swift.Optional<Swift.UInt>) {
+                let left: Swift.UInt = Swift.UInt(truncatingIfNeeded: try RydshiftMirror.Integer<Swift.UInt32>.sub(this.high, this.low, at: RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (41 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                return (left, Swift.Optional<Swift.UInt>.`some`(left))
+            }
+        }
+
+        public enum impl2: RydshiftMirror.DoubleEndedIteratorWitness {
+            public typealias Value = crate.nested_borrows.Countdown
+
+            public typealias Bound0 = crate.nested_borrows.impl1
+
+            public static func nextBack(_ this: RydshiftMirror.MutRef<crate.nested_borrows.Countdown>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> {
+                return try Self.nextBack(&this.value)
+            }
+
+            public static func nextBack(_ this: inout crate.nested_borrows.Countdown) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> {
+                if this.high == this.low {
+                    return Swift.Optional<Swift.UInt32>.none
+                }
+                this.low = try RydshiftMirror.Integer<Swift.UInt32>.add(this.low, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (51 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return Swift.Optional<Swift.UInt32>.`some`(try RydshiftMirror.Integer<Swift.UInt32>.sub(this.low, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (52 as Swift.UInt32), column: (14 as Swift.UInt32))))
+            }
+        }
+
+        public enum impl3: RydshiftMirror.ExactSizeIteratorWitness {
+            public typealias Value = crate.nested_borrows.Countdown
+
+            public typealias Bound0 = crate.nested_borrows.impl1
+        }
+
+        public enum impl4 {
+            public typealias Value = crate.nested_borrows.Countdown
+
+            public static func drop(_ this: inout crate.nested_borrows.Countdown) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: (Swift.UInt32, Swift.UInt32) = (this.low, this.high)
+                    let value_1: Swift.UInt32 = args.0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                    }
+                    let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                    let value_2: Swift.UInt32 = args.1
+                    let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_2, formatter_1)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, RydshiftMirror.Argument(called_closure_1)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(".."), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public static func folded<I, Witness1: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ iterator: I, _ witness1: Witness1.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness1.Value == I, Witness1.Item == Swift.UInt32, DropI.Value == I {
+            var live_iterator: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_iterator = false
+                let operand: I = iterator
+                let called_closure_0: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
+                    try DropI.drop(dropped)
+                }
+                let value = RydshiftMirror.SteppedOwning<Witness1>(operand, called_closure_0)
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                    let called_closure_0: (Swift.UInt32, Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (sum: Swift.UInt32, item: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.add(try RydshiftMirror.Integer<Swift.UInt32>.mul(sum, (10 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (65 as Swift.UInt32), column: (34 as Swift.UInt32))), item, at: RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (65 as Swift.UInt32), column: (34 as Swift.UInt32)))
+                    }
+                    return try value.fold((0 as Swift.UInt32), called_closure_0)
+                }
+                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    try value.drop()
+                }
+                let result: Swift.UInt32 = try RydshiftMirror.Panics.withCleanup(called_closure_1, called_closure_2)
+                if RydshiftMirror.Live.holds(live_iterator) {
+                    live_iterator = false
+                    try DropI.drop(iterator)
+                }
+                return result
+            } catch let panic {
+                let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_iterator) {
+                        try DropI.drop(iterator)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_3)
+                throw panic
+            }
+        }
+
+        public static func stepped<I, Witness1: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ iterator: RydshiftMirror.MutRef<I>, _ witness1: Witness1.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> (Swift.Optional<Swift.UInt32>, Swift.Optional<Swift.UInt32>) where Witness1.Value == I, Witness1.Item == Swift.UInt32, DropI.Value == I {
+            return (try Witness1.next(iterator), try RydshiftMirror.Borrowed<Witness1>(iterator, reachesOwn: true).nth((1 as Swift.UInt)))
+        }
+
+        public static func backwards<I, Witness1: RydshiftMirror.DoubleEndedIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, Witness3: RydshiftMirror.ExactSizeIteratorWitness, DropI: RydshiftMirror.DropGlue>(_ iterator: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> (Swift.UInt, Swift.Optional<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>) where Witness1.Value == I, Witness1.Bound0.Item == Swift.UInt32, Witness2.Value == I, Witness2.Item == Swift.UInt32, Witness3.Value == I, Witness3.Bound0.Item == Swift.UInt32, Witness1.Bound0 == Witness2, Witness3.Bound0 == Witness2, DropI.Value == I {
+            var iterator_1: I = iterator
+            var live_iterator_1: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let called_closure_0: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
+                    try DropI.drop(dropped)
+                }
+                let value: Swift.UInt = try RydshiftMirror.SteppedBackExact<Witness1, Witness3>(iterator_1, called_closure_0).len()
+                let value_1: Swift.Optional<Swift.UInt32> = try RydshiftMirror.BorrowedBackExact<Witness1, Witness3>(RydshiftMirror.MutRef(get: { () -> I in
+                    return iterator_1
+                }, set: { (written: I) -> () in
+                    iterator_1 = written
+                }), reachesOwn: true).nthBack((1 as Swift.UInt))
+                let provided: RydshiftMirror.RevIter<Swift.UInt32>
+                if Witness2.owns(.rev) {
+                    live_iterator_1 = false
+                    provided = try Witness2.rev(iterator_1, Witness1.self, Witness2.self, RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (79 as Swift.UInt32), column: (18 as Swift.UInt32)))
+                } else {
+                    live_iterator_1 = false
+                    let called_closure_1: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
+                        try DropI.drop(dropped)
+                    }
+                    provided = RydshiftMirror.SteppedBackExact<Witness1, Witness3>(iterator_1, called_closure_1).rev()
+                }
+                let result: (Swift.UInt, Swift.Optional<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>) = (value, value_1, try provided.collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
+                if RydshiftMirror.Live.holds(live_iterator_1) {
+                    live_iterator_1 = false
+                    try DropI.drop(iterator_1)
+                }
+                return result
+            } catch let panic {
+                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_iterator_1) {
+                        try DropI.drop(iterator_1)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                throw panic
+            }
+        }
+
+        public static func twice<I, Witness1: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ iterator: RydshiftMirror.MutRef<I>, _ witness1: Witness1.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness1.Value == I, Witness1.Item == Swift.UInt32, DropI.Value == I {
+            var borrowed: RydshiftMirror.MutRef<I> = iterator
+            do {
+                var value: RydshiftMirror.Arguments
+                var borrowed_1: RydshiftMirror.MutRef<RydshiftMirror.MutRef<I>> = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<I> in
+                    return borrowed
+                }, set: { (written: RydshiftMirror.MutRef<I>) -> () in
+                    borrowed = written
+                })
+                let args: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try Witness1.next(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<RydshiftMirror.MutRef<I>> in
+                    return borrowed_1
+                }, set: { (written_1: RydshiftMirror.MutRef<RydshiftMirror.MutRef<I>>) -> () in
+                    borrowed_1 = written_1
+                }).value.value))
+                let value_1: Swift.Optional<Swift.UInt32> = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_1, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                let value_2 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<I> in
+                    return borrowed
+                }, set: { (written_2: RydshiftMirror.MutRef<I>) -> () in
+                    borrowed = written_2
+                })
+                block: while let item: Swift.UInt32 = try Witness1.next(value_2.value) {
+                    if item == (3 as Swift.UInt32) {
+                        break block
+                    }
+                }
+            }
+            return try crate.nested_borrows.folded(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<I> in
+                return borrowed
+            }, set: { (written_3: RydshiftMirror.MutRef<I>) -> () in
+                borrowed = written_3
+            }), RydshiftMirror.MutRef<RydshiftMirror.MutRef<I>>.Iterator<RydshiftMirror.MutRef<I>.Iterator<Witness1, RydshiftMirror.NoGlue<Witness1.Item>>, RydshiftMirror.NoGlue<Swift.UInt32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.MutRef<RydshiftMirror.MutRef<I>>>.self)
+        }
+
+        public static func iterators() throws(RydshiftMirror.Panic) -> () {
+            let _ = RydshiftMirror.RawPointers.storage(0)
+            var source: crate.nested_borrows.Countdown = try crate.nested_borrows.Countdown.from((6 as Swift.UInt32))
+            var live_source: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                var borrowed: RydshiftMirror.MutRef<crate.nested_borrows.Countdown> = RydshiftMirror.MutRef(get: { () -> crate.nested_borrows.Countdown in
+                    return source
+                }, set: { (written: crate.nested_borrows.Countdown) -> () in
+                    source = written
+                })
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<(Swift.Optional<Swift.UInt32>, Swift.Optional<Swift.UInt32>)> = RydshiftMirror.Tuple1(try crate.nested_borrows.stepped(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<crate.nested_borrows.Countdown> in
+                        return borrowed
+                    }, set: { (written_1: RydshiftMirror.MutRef<crate.nested_borrows.Countdown>) -> () in
+                        borrowed = written_1
+                    }), RydshiftMirror.MutRef<crate.nested_borrows.Countdown>.Iterator<crate.nested_borrows.impl1, RydshiftMirror.NoGlue<Swift.UInt32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.MutRef<crate.nested_borrows.Countdown>>.self))
+                    let value_1: (Swift.Optional<Swift.UInt32>, Swift.Optional<Swift.UInt32>) = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.TupleDebug<RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>, RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>>.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                do {
+                    var value_2: RydshiftMirror.Arguments
+                    let temporary: (Swift.UInt, Swift.Optional<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>) = try crate.nested_borrows.backwards(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<crate.nested_borrows.Countdown> in
+                        return borrowed
+                    }, set: { (written_2: RydshiftMirror.MutRef<crate.nested_borrows.Countdown>) -> () in
+                        borrowed = written_2
+                    }), RydshiftMirror.MutRef<RydshiftMirror.MutRef<crate.nested_borrows.Countdown>>.DoubleEndedIterator<RydshiftMirror.MutRef<crate.nested_borrows.Countdown>.DoubleEndedIterator<crate.nested_borrows.impl2, RydshiftMirror.NoGlue<Swift.UInt32>>, RydshiftMirror.NoGlue<Swift.UInt32>>.self, RydshiftMirror.MutRef<RydshiftMirror.MutRef<crate.nested_borrows.Countdown>>.Iterator<RydshiftMirror.MutRef<crate.nested_borrows.Countdown>.Iterator<crate.nested_borrows.impl1, RydshiftMirror.NoGlue<Swift.UInt32>>, RydshiftMirror.NoGlue<Swift.UInt32>>.self, RydshiftMirror.MutRef<RydshiftMirror.MutRef<crate.nested_borrows.Countdown>>.ExactSizeIterator<RydshiftMirror.MutRef<crate.nested_borrows.Countdown>.ExactSizeIterator<crate.nested_borrows.impl3, RydshiftMirror.NoGlue<Swift.UInt32>>, RydshiftMirror.NoGlue<Swift.UInt32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.MutRef<RydshiftMirror.MutRef<crate.nested_borrows.Countdown>>>.self)
+                    let args_2: ((Swift.UInt, Swift.Optional<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>), Swift.Optional<Swift.UInt32>) = (temporary, try crate.nested_borrows.impl1.next(&source))
+                    let value_3: (Swift.UInt, Swift.Optional<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>) = args_2.0
+                    let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt>.Debug, RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>, RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>>.fmt(value_3, formatter_1)
+                    }
+                    let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_1)
+                    let value_4: Swift.Optional<Swift.UInt32> = args_2.1
+                    let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_4, formatter_2)
+                    }
+                    let args_3: Swift.Array<RydshiftMirror.Argument> = [value_5, RydshiftMirror.Argument(called_closure_2)]
+                    value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                    try RydshiftMirror.Io.print(value_2)
+                }
+                do {
+                    var temporary_1: Swift.Optional<crate.nested_borrows.Countdown> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        var value_6: RydshiftMirror.Arguments
+                        temporary_1 = .`some`(try crate.nested_borrows.Countdown.from((6 as Swift.UInt32)))
+                        let args_4: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.nested_borrows.twice(RydshiftMirror.MutRef(get: { () -> crate.nested_borrows.Countdown in
+                            return temporary_1!
+                        }, set: { (written_3: crate.nested_borrows.Countdown) -> () in
+                            temporary_1! = written_3
+                        }), crate.nested_borrows.impl1.self, crate.nested_borrows.drop_glue_0.self))
+                        let value_7: Swift.UInt32 = args_4._0
+                        let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_7, formatter_3)
+                        }
+                        let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_3)]
+                        value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                        try RydshiftMirror.Io.print(value_6)
+                    } catch let panic {
+                        let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped) = temporary_1 {
+                                temporary_1 = nil
+                                try crate.nested_borrows.Countdown._drop(dropped)
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic, called_closure_4)
+                        throw panic
+                    }
+                    if case .`some`(let dropped) = temporary_1 {
+                        temporary_1 = nil
+                        try crate.nested_borrows.Countdown._drop(dropped)
+                    }
+                }
+                do {
+                    var value_8: RydshiftMirror.Arguments
+                    let value_9 = RydshiftMirror.RustRange<Swift.UInt32>((1 as Swift.UInt32), (6 as Swift.UInt32))
+                    let args_6: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.nested_borrows.twice(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RustRange<Swift.UInt32> in
+                        return value_9
+                    }, set: { (written_4: RydshiftMirror.RustRange<Swift.UInt32>) -> () in
+                        let _ = value_9.replace(with: written_4)
+                    }, exchange: { (replacing: RydshiftMirror.RustRange<Swift.UInt32>) -> RydshiftMirror.RustRange<Swift.UInt32> in
+                        return value_9.replace(with: replacing)
+                    }), RydshiftMirror.IteratingAs<Swift.UInt32, RydshiftMirror.RustRange<Swift.UInt32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.RustRange<Swift.UInt32>>.self))
+                    let value_10: Swift.UInt32 = args_6._0
+                    let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_10, formatter_4)
+                    }
+                    let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_5)]
+                    value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                    try RydshiftMirror.Io.print(value_8)
+                }
+                let held: RydshiftMirror.Box<crate.nested_borrows.Countdown> = RydshiftMirror.Box<crate.nested_borrows.Countdown>(try crate.nested_borrows.Countdown.from((7 as Swift.UInt32)))
+                var live_held: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        var value_11: RydshiftMirror.Arguments
+                        let value_12 = held
+                        let args_8: ((Swift.Optional<Swift.UInt32>, Swift.Optional<Swift.UInt32>), (Swift.UInt, Swift.Optional<Swift.UInt>)) = (try crate.nested_borrows.stepped(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Box<crate.nested_borrows.Countdown> in
+                            return value_12
+                        }, set: { (written_5: RydshiftMirror.Box<crate.nested_borrows.Countdown>) -> () in
+                            let _ = value_12.replace(with: written_5)
+                        }, exchange: { (replacing_1: RydshiftMirror.Box<crate.nested_borrows.Countdown>) -> RydshiftMirror.Box<crate.nested_borrows.Countdown> in
+                            return value_12.replace(with: replacing_1)
+                        }), RydshiftMirror.Box<crate.nested_borrows.Countdown>.Iterator<crate.nested_borrows.impl1, RydshiftMirror.NoGlue<Swift.UInt32>>.self, crate.nested_borrows.drop_glue_1.self), try crate.nested_borrows.impl1.sizeHint(held.value))
+                        let value_13: (Swift.Optional<Swift.UInt32>, Swift.Optional<Swift.UInt32>) = args_8.0
+                        let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.TupleDebug<RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>, RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>>.fmt(value_13, formatter_5)
+                        }
+                        let value_15: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_6)
+                        let value_14: (Swift.UInt, Swift.Optional<Swift.UInt>) = args_8.1
+                        let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt>.Debug, RydshiftMirror.Option<Swift.UInt>.Debug<RydshiftMirror.Integer<Swift.UInt>.Debug>>.fmt(value_14, formatter_6)
+                        }
+                        let args_9: Swift.Array<RydshiftMirror.Argument> = [value_15, RydshiftMirror.Argument(called_closure_7)]
+                        value_11 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                        try RydshiftMirror.Io.print(value_11)
+                    }
+                    do {
+                        var value_16: RydshiftMirror.Arguments
+                        var borrowed_1: RydshiftMirror.Box<crate.nested_borrows.Countdown> = held
+                        let temporary_2: (Swift.UInt, Swift.Optional<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>) = try crate.nested_borrows.backwards(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Box<crate.nested_borrows.Countdown> in
+                            return borrowed_1
+                        }, set: { (written_6: RydshiftMirror.Box<crate.nested_borrows.Countdown>) -> () in
+                            borrowed_1 = written_6
+                        }), RydshiftMirror.MutRef<RydshiftMirror.Box<crate.nested_borrows.Countdown>>.DoubleEndedIterator<RydshiftMirror.LentDoubleEndedIterator<RydshiftMirror.Box<crate.nested_borrows.Countdown>.DoubleEndedIterator<crate.nested_borrows.impl2, RydshiftMirror.NoGlue<Swift.UInt32>>, RydshiftMirror.NoGlue<Swift.UInt32>>, RydshiftMirror.NoGlue<Swift.UInt32>>.self, RydshiftMirror.MutRef<RydshiftMirror.Box<crate.nested_borrows.Countdown>>.Iterator<RydshiftMirror.LentIterator<RydshiftMirror.Box<crate.nested_borrows.Countdown>.Iterator<crate.nested_borrows.impl1, RydshiftMirror.NoGlue<Swift.UInt32>>, RydshiftMirror.NoGlue<Swift.UInt32>>, RydshiftMirror.NoGlue<Swift.UInt32>>.self, RydshiftMirror.MutRef<RydshiftMirror.Box<crate.nested_borrows.Countdown>>.ExactSizeIterator<RydshiftMirror.LentExactSizeIterator<RydshiftMirror.Box<crate.nested_borrows.Countdown>.ExactSizeIterator<crate.nested_borrows.impl3, RydshiftMirror.NoGlue<Swift.UInt32>>, RydshiftMirror.NoGlue<Swift.UInt32>>, RydshiftMirror.NoGlue<Swift.UInt32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.MutRef<RydshiftMirror.Box<crate.nested_borrows.Countdown>>>.self)
+                        let called_closure_8: (crate.nested_borrows.Countdown) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.nested_borrows.Countdown) throws(RydshiftMirror.Panic) -> () in
+                            try crate.nested_borrows.Countdown._drop(dropped)
+                        }
+                        let args_10: ((Swift.UInt, Swift.Optional<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>), Swift.UInt) = (temporary_2, try RydshiftMirror.Boxed(RydshiftMirror.SteppedBackExact<crate.nested_borrows.impl2, crate.nested_borrows.impl3>(held.value, called_closure_8)).len())
+                        let value_17: (Swift.UInt, Swift.Optional<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>) = args_10.0
+                        let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.UInt>.Debug, RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>, RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>>.fmt(value_17, formatter_7)
+                        }
+                        let value_19: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_9)
+                        let value_18: Swift.UInt = args_10.1
+                        let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_18, formatter_8)
+                        }
+                        let args_11: Swift.Array<RydshiftMirror.Argument> = [value_19, RydshiftMirror.Argument(called_closure_10)]
+                        value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                        try RydshiftMirror.Io.print(value_16)
+                    }
+                    let called_closure_11: (crate.nested_borrows.Countdown) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.nested_borrows.Countdown) throws(RydshiftMirror.Panic) -> () in
+                        try crate.nested_borrows.Countdown._drop(dropped)
+                    }
+                    let boxed: RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>> = RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>>(RydshiftMirror.SteppedOwning<crate.nested_borrows.impl1>(RydshiftMirror.Box<crate.nested_borrows.Countdown>(try crate.nested_borrows.Countdown.from((5 as Swift.UInt32))).value, called_closure_11))
+                    var live_boxed: Swift.Bool = true
+                    do throws(RydshiftMirror.Panic) {
+                        do {
+                            var value_20: RydshiftMirror.Arguments
+                            let args_12: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try boxed.value.next())
+                            let value_21: Swift.Optional<Swift.UInt32> = args_12._0
+                            let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_21, formatter_9)
+                            }
+                            let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_12)]
+                            value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                            try RydshiftMirror.Io.print(value_20)
+                        }
+                        do {
+                            var value_22: RydshiftMirror.Arguments
+                            let value_23 = boxed
+                            let args_14: RydshiftMirror.Tuple1<(Swift.Optional<Swift.UInt32>, Swift.Optional<Swift.UInt32>)> = RydshiftMirror.Tuple1(try crate.nested_borrows.stepped(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>> in
+                                return value_23
+                            }, set: { (written_7: RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>>) -> () in
+                                let _ = value_23.replace(with: written_7)
+                            }, exchange: { (replacing_2: RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>>) -> RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>> in
+                                return value_23.replace(with: replacing_2)
+                            }), RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>>.Iterator<RydshiftMirror.IteratingAs<Swift.UInt32, RydshiftMirror.Iter<Swift.UInt32>>, RydshiftMirror.NoGlue<Swift.UInt32>>.self, crate.nested_borrows.drop_glue_2.self))
+                            let value_24: (Swift.Optional<Swift.UInt32>, Swift.Optional<Swift.UInt32>) = args_14._0
+                            let called_closure_13: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.TupleDebug<RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>, RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>>.fmt(value_24, formatter_10)
+                            }
+                            let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_13)]
+                            value_22 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                            try RydshiftMirror.Io.print(value_22)
+                        }
+                        var borrowed_2: RydshiftMirror.Iter<Swift.UInt32> = boxed.value
+                        do {
+                            var value_25: RydshiftMirror.Arguments
+                            let args_16: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.nested_borrows.folded(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Iter<Swift.UInt32> in
+                                return borrowed_2
+                            }, set: { (written_8: RydshiftMirror.Iter<Swift.UInt32>) -> () in
+                                borrowed_2 = written_8
+                            }), RydshiftMirror.MutRef<RydshiftMirror.Iter<Swift.UInt32>>.Iterator<RydshiftMirror.IteratingThrough<Swift.UInt32, RydshiftMirror.Iter<Swift.UInt32>>, RydshiftMirror.NoGlue<Swift.UInt32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.MutRef<RydshiftMirror.Iter<Swift.UInt32>>>.self))
+                            let value_26: Swift.UInt32 = args_16._0
+                            let called_closure_14: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_26, formatter_11)
+                            }
+                            let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_14)]
+                            value_25 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                            try RydshiftMirror.Io.print(value_25)
+                        }
+                        var source_1: crate.nested_borrows.Countdown = try crate.nested_borrows.Countdown.from((4 as Swift.UInt32))
+                        var live_source_1: Swift.Bool = true
+                        do throws(RydshiftMirror.Panic) {
+                            var lent: RydshiftMirror.Iter<Swift.UInt32> = RydshiftMirror.BorrowedBack<crate.nested_borrows.impl2>(RydshiftMirror.MutRef(get: { () -> crate.nested_borrows.Countdown in
+                                return source_1
+                            }, set: { (written_9: crate.nested_borrows.Countdown) -> () in
+                                source_1 = written_9
+                            }))
+                            do {
+                                var value_27: RydshiftMirror.Arguments
+                                let operand_2: RydshiftMirror.RevIter<Swift.UInt32> = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Iter<Swift.UInt32> in
+                                    return lent
+                                }, set: { (written_10: RydshiftMirror.Iter<Swift.UInt32>) -> () in
+                                    lent = written_10
+                                }).value.rev()
+                                let temporary_3: RydshiftMirror.Vec<Swift.UInt32> = try operand_2.take((2 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                                let args_18: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary_3)
+                                let value_28: RydshiftMirror.Vec<Swift.UInt32> = args_18._0
+                                let called_closure_15: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_28, formatter_12)
+                                }
+                                let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_15)]
+                                value_27 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
+                                try RydshiftMirror.Io.print(value_27)
+                            }
+                            do {
+                                var value_29: RydshiftMirror.Arguments
+                                let args_20: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.nested_borrows.folded(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Iter<Swift.UInt32> in
+                                    return lent
+                                }, set: { (written_11: RydshiftMirror.Iter<Swift.UInt32>) -> () in
+                                    lent = written_11
+                                }), RydshiftMirror.MutRef<RydshiftMirror.Iter<Swift.UInt32>>.Iterator<RydshiftMirror.IteratingThrough<Swift.UInt32, RydshiftMirror.Iter<Swift.UInt32>>, RydshiftMirror.NoGlue<Swift.UInt32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.MutRef<RydshiftMirror.Iter<Swift.UInt32>>>.self))
+                                let value_30: Swift.UInt32 = args_20._0
+                                let called_closure_16: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_30, formatter_13)
+                                }
+                                let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_16)]
+                                value_29 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_21)
+                                try RydshiftMirror.Io.print(value_29)
+                            }
+                            if RydshiftMirror.Live.holds(live_source_1) {
+                                live_source_1 = false
+                                try crate.nested_borrows.Countdown._drop(source_1)
+                            }
+                            if RydshiftMirror.Live.holds(live_boxed) {
+                                live_boxed = false
+                                try boxed.value.drop()
+                            }
+                            if RydshiftMirror.Live.holds(live_held) {
+                                live_held = false
+                                try crate.nested_borrows.Countdown._drop(held.value)
+                            }
+                            if RydshiftMirror.Live.holds(live_source) {
+                                live_source = false
+                                try crate.nested_borrows.Countdown._drop(source)
+                            }
+                            return
+                        } catch let panic_1 {
+                            let called_closure_17: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                if RydshiftMirror.Live.holds(live_source_1) {
+                                    try crate.nested_borrows.Countdown._drop(source_1)
+                                }
+                            }
+                            RydshiftMirror.Panics.unwinding(panic_1, called_closure_17)
+                            throw panic_1
+                        }
+                    } catch let panic_2 {
+                        let called_closure_18: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if RydshiftMirror.Live.holds(live_boxed) {
+                                try boxed.value.drop()
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_2, called_closure_18)
+                        throw panic_2
+                    }
+                } catch let panic_3 {
+                    let called_closure_19: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_held) {
+                            try crate.nested_borrows.Countdown._drop(held.value)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_3, called_closure_19)
+                    throw panic_3
+                }
+            } catch let panic_4 {
+                let called_closure_20: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_source) {
+                        try crate.nested_borrows.Countdown._drop(source)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_4, called_closure_20)
+                throw panic_4
+            }
+        }
+
+        public static func applied(_ callable: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            var live_callable: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let operand: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> = callable
+                let value: Swift.UInt32 = try operand.call((4 as Swift.UInt32), RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (120 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+                let operand_1: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> = callable
+                let result: Swift.UInt32 = try RydshiftMirror.Integer<Swift.UInt32>.add(value, try operand_1.call((5 as Swift.UInt32), RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (120 as Swift.UInt32), column: (19 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut), at: RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (120 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                if RydshiftMirror.Live.holds(live_callable) {
+                    live_callable = false
+                    try callable.drop()
+                }
+                return result
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_callable) {
+                        try callable.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func each<I, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ items: I, _ visitor: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, ()>, _ witness2: Witness2.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> () where Witness2.Value == I, Witness2.Item == Swift.UInt32, DropI.Value == I {
+            var live_items: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                var live_visitor: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        live_items = false
+                        let operand: I = items
+                        let value = operand
+                        let value_1 = visitor
+                        let called_closure_0: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
+                            try DropI.drop(dropped)
+                        }
+                        let value_2 = RydshiftMirror.SteppedOwning<Witness2>(value, called_closure_0)
+                        let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> () = { (argument: Swift.UInt32) throws(RydshiftMirror.Panic) -> () in
+                                return try value_1.call(argument, RydshiftMirror.Location.libraryCall, RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+                            }
+                            return try value_2.forEach(called_closure_0)
+                        }
+                        let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            try value_2.drop()
+                        }
+                        try RydshiftMirror.Panics.withCleanup(called_closure_1, called_closure_2)
+                    }
+                    do {
+                        let operand_1: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, ()> = visitor
+                        try operand_1.call((9 as Swift.UInt32), RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (125 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+                    }
+                    if RydshiftMirror.Live.holds(live_visitor) {
+                        live_visitor = false
+                        try visitor.drop()
+                    }
+                    if RydshiftMirror.Live.holds(live_items) {
+                        live_items = false
+                        try DropI.drop(items)
+                    }
+                    return
+                } catch let panic {
+                    let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_visitor) {
+                            try visitor.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_3)
+                    throw panic
+                }
+            } catch let panic_1 {
+                let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_items) {
+                        try DropI.drop(items)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_4)
+                throw panic_1
+            }
+        }
+
+        public static func lent(_ callable: RydshiftMirror.MutRef<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            var again: RydshiftMirror.MutRef<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>> = callable
+            let value = RydshiftMirror.MutRef(holding: RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>> in
+                return again
+            }, set: { (written: RydshiftMirror.MutRef<RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>) -> () in
+                again = written
+            }))
+            let called_closure_0: (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (argument: Swift.UInt32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                return try value.value.value.value.call(argument, caller, trait_caller)
+            }
+            let value_2: Swift.UInt32 = try crate.nested_borrows.applied(RydshiftMirror.Owning(called_closure_0, drop: nil).keeping(value))
+            let value_1 = RydshiftMirror.MutRef(holding: again)
+            let called_closure_1: (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (argument_1: Swift.UInt32, caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                return try value_1.value.value.call(argument_1, caller_1, trait_caller_1)
+            }
+            return try RydshiftMirror.Integer<Swift.UInt32>.add(value_2, try crate.nested_borrows.applied(RydshiftMirror.Owning(called_closure_1, drop: nil).keeping(value_1)), at: RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (130 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func callables() throws(RydshiftMirror.Panic) -> () {
+            var total: Swift.UInt32 = (0 as Swift.UInt32)
+            var adds: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (item: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                do {
+                    let value = item
+                    total = try RydshiftMirror.Integer<Swift.UInt32>.add(total, value, at: RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (144 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                }
+                return total
+            }
+            do {
+                var value_1: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try Swift.Optional<Swift.UInt32>.`some`((3 as Swift.UInt32)).map(adds))
+                let value_2: Swift.Optional<Swift.UInt32> = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_2, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value_1)
+            }
+            let called_closure_1: () -> (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () -> (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                return adds
+            }
+            let called_closure_2: (@escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32) -> () = { (written: @escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32) -> () in
+                adds = written
+            }
+            var one: RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32> = RydshiftMirror.MutRef(get: called_closure_1, set: called_closure_2)
+            let called_closure_3: () -> RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32> = { () -> RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32> in
+                return one
+            }
+            let called_closure_4: (RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>) -> () = { (written_1: RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>) -> () in
+                one = written_1
+            }
+            var two: RydshiftMirror.MutRef<RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>> = RydshiftMirror.MutRef(get: called_closure_3, set: called_closure_4)
+            do {
+                var value_3: RydshiftMirror.Arguments
+                let called_closure_5: () -> RydshiftMirror.MutRef<RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>> = { () -> RydshiftMirror.MutRef<RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>> in
+                    return two
+                }
+                let called_closure_6: (RydshiftMirror.MutRef<RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>>) -> () = { (written_2: RydshiftMirror.MutRef<RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>>) -> () in
+                    two = written_2
+                }
+                let value_4 = RydshiftMirror.MutRef(holding: RydshiftMirror.MutRef(get: called_closure_5, set: called_closure_6))
+                let called_closure_7: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (argument: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                    return try value_4.value.value.value.value(argument)
+                }
+                let value_5 = RydshiftMirror.Owning(called_closure_7, drop: nil)
+                let called_closure_8: (RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (adapted: RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                    return { (argument_1: Swift.UInt32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return try adapted.call(argument_1)
+                    }
+                }
+                let value_9: Swift.UInt32 = try crate.nested_borrows.applied(value_5.adapted(called_closure_8).keeping(value_4))
+                let called_closure_9: () -> RydshiftMirror.MutRef<RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>> = { () -> RydshiftMirror.MutRef<RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>> in
+                    return two
+                }
+                let called_closure_10: (RydshiftMirror.MutRef<RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>>) -> () = { (written_3: RydshiftMirror.MutRef<RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>>) -> () in
+                    two = written_3
+                }
+                let value_6 = RydshiftMirror.MutRef(get: called_closure_9, set: called_closure_10)
+                let args_2: (Swift.UInt32, Swift.UInt32) = (value_9, try crate.nested_borrows.lent(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> in
+                    let value_7 = RydshiftMirror.MutRef(holding: value_6.value)
+                    let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (argument_2: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return try value_7.value.value.value(argument_2)
+                    }
+                    let value_8 = RydshiftMirror.Owning(called_closure_0, drop: nil)
+                    let called_closure_1: (RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (adapted_1: RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return { (argument_3: Swift.UInt32, caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                            return try adapted_1.call(argument_3)
+                        }
+                    }
+                    return value_8.adapted(called_closure_1).keeping(value_7)
+                }, set: { (written_4: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>) -> () in
+                    value_6.value = written_4.programValue(RydshiftMirror.MutRef<RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>>.self)
+                })))
+                let value_10: Swift.UInt32 = args_2.0
+                let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_10, formatter_1)
+                }
+                let value_12: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_11)
+                let value_11: Swift.UInt32 = args_2.1
+                let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_11, formatter_2)
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_12, RydshiftMirror.Argument(called_closure_12)]
+                value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_3)
+            }
+            let operand: RydshiftMirror.Elements<Swift.UInt32> = RydshiftMirror.Elements([(1 as Swift.UInt32), (2 as Swift.UInt32)], .positional)
+            let called_closure_13: () -> RydshiftMirror.MutRef<RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>> = { () -> RydshiftMirror.MutRef<RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>> in
+                return two
+            }
+            let called_closure_14: (RydshiftMirror.MutRef<RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>>) -> () = { (written_5: RydshiftMirror.MutRef<RydshiftMirror.MutRef<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>>) -> () in
+                two = written_5
+            }
+            let sums: RydshiftMirror.Vec<Swift.UInt32> = try operand.map(RydshiftMirror.MutRef(get: called_closure_13, set: called_closure_14).value.value.value).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            do {
+                var value_13: RydshiftMirror.Arguments
+                let args_4: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(sums)
+                let value_14: RydshiftMirror.Vec<Swift.UInt32> = args_4._0
+                let called_closure_15: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_14, formatter_3)
+                }
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_15)]
+                value_13 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_13)
+            }
+            let called_closure_16: () -> (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () -> (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                return adds
+            }
+            let called_closure_17: (@escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32) -> () = { (written_6: @escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32) -> () in
+                adds = written_6
+            }
+            let called_closure_18: (@escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32) -> RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32> = { (function: @escaping (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32) -> RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32> in
+                return RydshiftMirror.Owning(function, drop: nil)
+            }
+            var held: RydshiftMirror.MutRef<RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>> = RydshiftMirror.MutRef.unsized(RydshiftMirror.MutRef(get: called_closure_16, set: called_closure_17), called_closure_18)
+            do {
+                var value_15: RydshiftMirror.Arguments
+                let value_16 = RydshiftMirror.MutRef(holding: RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>> in
+                    return held
+                }, set: { (written_7: RydshiftMirror.MutRef<RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>>) -> () in
+                    held = written_7
+                }))
+                let called_closure_19: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (argument_4: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                    return try value_16.value.value.value.call(argument_4)
+                }
+                let value_17 = RydshiftMirror.Owning(called_closure_19, drop: nil)
+                let called_closure_20: (RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (adapted_2: RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                    return { (argument_5: Swift.UInt32, caller_2: RydshiftMirror.Location, trait_caller_2: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return try adapted_2.call(argument_5)
+                    }
+                }
+                let value_21: Swift.UInt32 = try crate.nested_borrows.applied(value_17.adapted(called_closure_20).keeping(value_16))
+                let value_18 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>> in
+                    return held
+                }, set: { (written_8: RydshiftMirror.MutRef<RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>>) -> () in
+                    held = written_8
+                })
+                let args_6: (Swift.UInt32, Swift.UInt32) = (value_21, try crate.nested_borrows.lent(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> in
+                    let value_19 = RydshiftMirror.MutRef(holding: value_18.value)
+                    let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (argument_6: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return try value_19.value.value.call(argument_6)
+                    }
+                    let value_20 = RydshiftMirror.Owning(called_closure_0, drop: nil)
+                    let called_closure_1: (RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (adapted_3: RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return { (argument_7: Swift.UInt32, caller_3: RydshiftMirror.Location, trait_caller_3: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                            return try adapted_3.call(argument_7)
+                        }
+                    }
+                    return value_20.adapted(called_closure_1).keeping(value_19)
+                }, set: { (written_9: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>) -> () in
+                    value_18.value = written_9.programValue(RydshiftMirror.MutRef<RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>>.self)
+                })))
+                let value_22: Swift.UInt32 = args_6.0
+                let called_closure_21: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_22, formatter_4)
+                }
+                let value_24: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_21)
+                let value_23: Swift.UInt32 = args_6.1
+                let called_closure_22: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_23, formatter_5)
+                }
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [value_24, RydshiftMirror.Argument(called_closure_22)]
+                value_15 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_15)
+            }
+            do {
+                var value_25: RydshiftMirror.Arguments
+                let value_26 = Swift.Optional<Swift.UInt32>.`some`((1 as Swift.UInt32))
+                let value_27 = held.value
+                let called_closure_23: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (argument_8: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                    return try value_27.call(argument_8)
+                }
+                let args_8: (Swift.Optional<Swift.UInt32>, Swift.UInt32) = (try value_26.map(called_closure_23), total)
+                let value_28: Swift.Optional<Swift.UInt32> = args_8.0
+                let called_closure_24: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_28, formatter_6)
+                }
+                let value_30: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_24)
+                let value_29: Swift.UInt32 = args_8.1
+                let called_closure_25: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_29, formatter_7)
+                }
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [value_30, RydshiftMirror.Argument(called_closure_25)]
+                value_25 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                try RydshiftMirror.Io.print(value_25)
+            }
+            let called_closure_26: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (item_1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                return try RydshiftMirror.Integer<Swift.UInt32>.add(item_1, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (156 as Swift.UInt32), column: (65 as Swift.UInt32)))
+            }
+            let boxed: RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32> = RydshiftMirror.Owning(called_closure_26, drop: nil)
+            var live_boxed: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    var value_31: RydshiftMirror.Arguments
+                    var borrowed: RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32> = boxed
+                    let value_32 = RydshiftMirror.MutRef(holding: RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32> in
+                        return borrowed
+                    }, set: { (written_10: RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> () in
+                        borrowed = written_10
+                    }))
+                    let called_closure_27: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (argument_9: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return try value_32.value.value.call(argument_9)
+                    }
+                    let value_33 = RydshiftMirror.Owning(called_closure_27, drop: nil)
+                    let called_closure_28: (RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (adapted_4: RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return { (argument_10: Swift.UInt32, caller_4: RydshiftMirror.Location, trait_caller_4: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                            return try adapted_4.call(argument_10)
+                        }
+                    }
+                    let value_36: Swift.UInt32 = try crate.nested_borrows.applied(value_33.adapted(called_closure_28).keeping(value_32))
+                    let value_34 = Swift.Optional<Swift.UInt32>.`some`((1 as Swift.UInt32))
+                    let value_35 = boxed
+                    let called_closure_29: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (argument_11: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return try value_35.call(argument_11)
+                    }
+                    let args_10: (Swift.UInt32, Swift.Optional<Swift.UInt32>) = (value_36, try value_34.map(called_closure_29))
+                    let value_37: Swift.UInt32 = args_10.0
+                    let called_closure_30: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_37, formatter_8)
+                    }
+                    let value_39: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_30)
+                    let value_38: Swift.Optional<Swift.UInt32> = args_10.1
+                    let called_closure_31: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_38, formatter_9)
+                    }
+                    let args_11: Swift.Array<RydshiftMirror.Argument> = [value_39, RydshiftMirror.Argument(called_closure_31)]
+                    value_31 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                    try RydshiftMirror.Io.print(value_31)
+                }
+                let closure: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (item_2: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                    return try RydshiftMirror.Integer<Swift.UInt32>.mul(item_2, (3 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (162 as Swift.UInt32), column: (46 as Swift.UInt32)))
+                }
+                var pointer: RydshiftMirror.FnPointer<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(3671837561249577021), index: 207319 }", []), closure)
+                do {
+                    var value_40: RydshiftMirror.Arguments
+                    let called_closure_32: () -> RydshiftMirror.FnPointer<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32> = { () -> RydshiftMirror.FnPointer<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32> in
+                        return pointer
+                    }
+                    let called_closure_33: (RydshiftMirror.FnPointer<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>) -> () = { (written_11: RydshiftMirror.FnPointer<(Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32>) -> () in
+                        pointer = written_11
+                    }
+                    let value_41 = RydshiftMirror.MutRef(holding: RydshiftMirror.MutRef(get: called_closure_32, set: called_closure_33))
+                    let called_closure_34: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (argument_12: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return try value_41.value.value.function(argument_12)
+                    }
+                    let value_42 = RydshiftMirror.Owning(called_closure_34, drop: nil)
+                    let called_closure_35: (RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (adapted_5: RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return { (argument_13: Swift.UInt32, caller_5: RydshiftMirror.Location, trait_caller_5: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                            return try adapted_5.call(argument_13)
+                        }
+                    }
+                    let args_12: (Swift.UInt32, Swift.Optional<Swift.UInt32>) = (try crate.nested_borrows.applied(value_42.adapted(called_closure_35).keeping(value_41)), try Swift.Optional<Swift.UInt32>.`some`((5 as Swift.UInt32)).map(pointer.function))
+                    let value_43: Swift.UInt32 = args_12.0
+                    let called_closure_36: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_43, formatter_10)
+                    }
+                    let value_45: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_36)
+                    let value_44: Swift.Optional<Swift.UInt32> = args_12.1
+                    let called_closure_37: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_44, formatter_11)
+                    }
+                    let args_13: Swift.Array<RydshiftMirror.Argument> = [value_45, RydshiftMirror.Argument(called_closure_37)]
+                    value_40 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                    try RydshiftMirror.Io.print(value_40)
+                }
+                var seen: Swift.Int32 = (0 as Swift.Int32)
+                let odd: (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool = { (item_3: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool in
+                    seen = try RydshiftMirror.Integer<Swift.Int32>.add(seen, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (166 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    return (try RydshiftMirror.Integer<Swift.UInt32>.rem(item_3, (2 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (167 as Swift.UInt32), column: (9 as Swift.UInt32)))) == (1 as Swift.UInt32)
+                }
+                let items: RydshiftMirror.Vec<Swift.UInt32> = RydshiftMirror.Vec<Swift.UInt32>(elements: [(1 as Swift.UInt32), (2 as Swift.UInt32), (3 as Swift.UInt32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                try items.retain(odd)
+                do {
+                    var value_46: RydshiftMirror.Arguments
+                    let args_14: (Swift.Optional<Swift.UInt32>, RydshiftMirror.Vec<Swift.UInt32>, Swift.Int32) = (try RydshiftMirror.Elements(items.elements[...], .coercible).copied().find(odd), items, seen)
+                    let value_47: Swift.Optional<Swift.UInt32> = args_14.0
+                    let called_closure_38: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_47, formatter_12)
+                    }
+                    let value_49: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_38)
+                    let value_48: RydshiftMirror.Vec<Swift.UInt32> = args_14.1
+                    let called_closure_39: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Vec<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_48, formatter_13)
+                    }
+                    let value_51: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_39)
+                    let value_50: Swift.Int32 = args_14.2
+                    let called_closure_40: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_50, formatter_14)
+                    }
+                    let args_15: Swift.Array<RydshiftMirror.Argument> = [value_49, value_51, RydshiftMirror.Argument(called_closure_40)]
+                    value_46 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                    try RydshiftMirror.Io.print(value_46)
+                }
+                do {
+                    let called_closure_41: (Swift.UInt32) throws(RydshiftMirror.Panic) -> () = { (item_4: Swift.UInt32) throws(RydshiftMirror.Panic) -> () in
+                        do {
+                            var value_52: RydshiftMirror.Arguments
+                            let args_16: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(item_4)
+                            let value_53: Swift.UInt32 = args_16._0
+                            let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_53, formatter_15)
+                            }
+                            let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                            value_52 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("each "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                            try RydshiftMirror.Io.print(value_52)
+                        }
+                        return
+                    }
+                    let value_54 = RydshiftMirror.Owning(called_closure_41, drop: nil)
+                    let called_closure_42: (RydshiftMirror.Owning<Swift.UInt32, ()>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = { (adapted_6: RydshiftMirror.Owning<Swift.UInt32, ()>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                        return { (argument_15: Swift.UInt32, caller_6: RydshiftMirror.Location, trait_caller_6: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                            return try adapted_6.call(argument_15)
+                        }
+                    }
+                    try crate.nested_borrows.each(RydshiftMirror.RustRange<Swift.UInt32>((1 as Swift.UInt32), (3 as Swift.UInt32)), value_54.adapted(called_closure_42), RydshiftMirror.IteratingAs<Swift.UInt32, RydshiftMirror.RustRange<Swift.UInt32>>.self, RydshiftMirror.NoGlue<RydshiftMirror.RustRange<Swift.UInt32>>.self)
+                }
+                let text: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("owned"))
+                func make(_ taken: RydshiftMirror.RustString) -> RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.RustString> {
+                    let text_1: RydshiftMirror.RustString = taken
+                    let called_closure_0: (Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (item_5: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                        var value_55: RydshiftMirror.RustString
+                        var value_56: RydshiftMirror.Arguments
+                        let args_18: (RydshiftMirror.RustString, Swift.UInt32) = (text_1, item_5)
+                        let value_57: RydshiftMirror.RustString = args_18.0
+                        let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_16: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Display.fmt(value_57, formatter_16)
+                        }
+                        let value_59: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                        let value_58: Swift.UInt32 = args_18.1
+                        let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_58, formatter_17)
+                        }
+                        let args_19: Swift.Array<RydshiftMirror.Argument> = [value_59, RydshiftMirror.Argument(called_closure_1)]
+                        value_56 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_19)
+                        value_55 = try RydshiftMirror.RustString.format(value_56)
+                        return value_55
+                    }
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.RustString> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.RustString> in
+                        let cloned: RydshiftMirror.RustString = try RydshiftMirror.RustString.Clone.clone(text_1, at: RydshiftMirror.StdLocations.current.library.closureCloneCapture)
+                        return make(cloned)
+                    }
+                    return RydshiftMirror.Owning(called_closure_0, drop: nil, cloned: called_closure_1, copied: { () -> RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.RustString> in
+                        return make(text_1)
+                    })
+                }
+                let named: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.RustString> = make(text)
+                do {
+                    var value_60: RydshiftMirror.Arguments
+                    let value_61 = Swift.Optional<Swift.UInt32>.`some`((1 as Swift.UInt32))
+                    let value_62 = named
+                    let called_closure_43: (Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (argument_16: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                        return try value_62.call(argument_16)
+                    }
+                    let temporary: Swift.Optional<RydshiftMirror.RustString> = try value_61.map(called_closure_43)
+                    let value_63: Swift.Optional<RydshiftMirror.RustString> = temporary
+                    let temporary_1: RydshiftMirror.RustString = try named.call((2 as Swift.UInt32))
+                    let args_20: (Swift.Optional<RydshiftMirror.RustString>, RydshiftMirror.RustString) = (value_63, temporary_1)
+                    let value_64: Swift.Optional<RydshiftMirror.RustString> = args_20.0
+                    let called_closure_44: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_18: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Option<RydshiftMirror.RustString>.Debug<RydshiftMirror.RustString.Debug>.fmt(value_64, formatter_18)
+                    }
+                    let value_66: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_44)
+                    let value_65: RydshiftMirror.RustString = args_20.1
+                    let called_closure_45: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_65, formatter_19)
+                    }
+                    let args_21: Swift.Array<RydshiftMirror.Argument> = [value_66, RydshiftMirror.Argument(called_closure_45)]
+                    value_60 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_21)
+                    try RydshiftMirror.Io.print(value_60)
+                }
+                if RydshiftMirror.Live.holds(live_boxed) {
+                    live_boxed = false
+                    try boxed.drop()
+                }
+                return
+            } catch let panic {
+                let called_closure_46: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_boxed) {
+                        try boxed.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_46)
+                throw panic
+            }
+        }
+
+        public protocol Shape {
+            associatedtype Value
+
+            static func grow(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> Swift.UInt32
+
+            static func side(_ param0: Value) throws(RydshiftMirror.Panic) -> Swift.UInt32
+        }
+
+        public protocol Object_Shape: RydshiftMirror.DynamicLayout {
+            func testground_nested_borrows_Shape_grow() throws(RydshiftMirror.Panic) -> Swift.UInt32
+
+            func testground_nested_borrows_Shape_side() throws(RydshiftMirror.Panic) -> Swift.UInt32
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Shape {
+            public struct Boxed<ObjectImplWitness: crate.nested_borrows.Shape>: Object_Shape {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public func testground_nested_borrows_Shape_grow() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try ObjectImplWitness.grow(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
+                        return self.value.value
+                    }, set: { (newValue: ObjectImplWitness.Value) -> () in
+                        self.value.value = newValue
+                    }))
+                }
+
+                public func testground_nested_borrows_Shape_side() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try ObjectImplWitness.side(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.nested_borrows.Shape>: Object_Shape {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                    self.placeAddress = nil
+                }
+
+                public func testground_nested_borrows_Shape_grow() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try ObjectImplWitness.grow(self.value)
+                }
+
+                public func testground_nested_borrows_Shape_side() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try ObjectImplWitness.side(self.value.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.nested_borrows.Shape>: Object_Shape {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                    self.placeAddress = nil
+                }
+
+                public func testground_nested_borrows_Shape_grow() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
+                }
+
+                public func testground_nested_borrows_Shape_side() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try ObjectImplWitness.side(self.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public enum Witness: crate.nested_borrows.Shape {
+                public typealias Value = any crate.nested_borrows.Object_Shape
+
+                public static func grow(_ param0: RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try param0.value.testground_nested_borrows_Shape_grow()
+                }
+
+                public static func side(_ param0: any crate.nested_borrows.Object_Shape) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                    return try param0.testground_nested_borrows_Shape_side()
+                }
+            }
+        }
+
+        public struct Square {
+            public var _0: Swift.UInt32
+
+            public init(_ _0: Swift.UInt32) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.nested_borrows.impl6.drop(&place)
+            }
+        }
+
+        public enum impl5: crate.nested_borrows.Shape {
+            public typealias Value = crate.nested_borrows.Square
+
+            public static func grow(_ this: RydshiftMirror.MutRef<crate.nested_borrows.Square>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                do {
+                    let value = this
+                    value.value._0 = try RydshiftMirror.Integer<Swift.UInt32>.add(value.value._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (197 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                }
+                return this.value._0
+            }
+
+            public static func side(_ this: crate.nested_borrows.Square) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                return this._0
+            }
+        }
+
+        public enum impl6 {
+            public typealias Value = crate.nested_borrows.Square
+
+            public static func drop(_ this: inout crate.nested_borrows.Square) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: Swift.UInt32 = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public static func pointed(_ slot: inout any crate.nested_borrows.Object_Shape, _ other: any crate.nested_borrows.Object_Shape) throws(RydshiftMirror.Panic) -> () {
+            do {
+                let value: any crate.nested_borrows.Object_Shape = other
+                slot = value
+            }
+            return
+        }
+
+        public static func relent(_ slot: inout RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape>, _ other: RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape>) throws(RydshiftMirror.Panic) -> () {
+            _ = try slot.value.testground_nested_borrows_Shape_grow()
+            do {
+                let value: RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape> = other
+                slot = value
+            }
+            _ = try slot.value.testground_nested_borrows_Shape_grow()
+            return
+        }
+
+        public static func replaced<T, DropT: RydshiftMirror.DropGlue>(_ slot: RydshiftMirror.MutRef<T>, _ other: T, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where DropT.Value == T {
+            var live_other: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let value: RydshiftMirror.MutRef<T> = slot
+                live_other = false
+                let result: T = value.replace(with: other)
+                if RydshiftMirror.Live.holds(live_other) {
+                    live_other = false
+                    try DropT.drop(other)
+                }
+                return result
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_other) {
+                        try DropT.drop(other)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func same<T, DropT: RydshiftMirror.DropGlue>(_ value: T, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where DropT.Value == T {
+            var live_value: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                live_value = false
+                let result: T = value
+                if RydshiftMirror.Live.holds(live_value) {
+                    live_value = false
+                    try DropT.drop(value)
+                }
+                return result
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_value) {
+                        try DropT.drop(value)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func slots() throws(RydshiftMirror.Panic) -> () {
+            let squareAddress = RydshiftMirror.RawPointers.storage(0)
+            let otherAddress = RydshiftMirror.RawPointers.storage(0)
+            let oneAddress = RydshiftMirror.RawPointers.storage(0)
+            let twoAddress = RydshiftMirror.RawPointers.storage(0)
+            let operand: crate.nested_borrows.Square = crate.nested_borrows.Square((3 as Swift.UInt32))
+            let value: (crate.nested_borrows.Square, crate.nested_borrows.Square) = (operand, crate.nested_borrows.Square((2 as Swift.UInt32)))
+            let square: crate.nested_borrows.Square = value.0
+            let other: crate.nested_borrows.Square = value.1
+            var live_square: Swift.Bool = true
+            var live_other: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let value_1: crate.nested_borrows.Square = square
+                let value_2 = { () throws(RydshiftMirror.Panic) -> () in
+                }
+                var held: any crate.nested_borrows.Object_Shape = (crate.nested_borrows.Dyn_Shape.Lent<crate.nested_borrows.impl5>(value_1, crate.nested_borrows._Layout0.rust, value_2).placed(at: squareAddress) as any crate.nested_borrows.Object_Shape)
+                do {
+                    let value_3: crate.nested_borrows.Square = other
+                    let value_4 = { () throws(RydshiftMirror.Panic) -> () in
+                    }
+                    try crate.nested_borrows.pointed(&held, (crate.nested_borrows.Dyn_Shape.Lent<crate.nested_borrows.impl5>(value_3, crate.nested_borrows._Layout0.rust, value_4).placed(at: otherAddress) as any crate.nested_borrows.Object_Shape))
+                }
+                do {
+                    var value_5: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try held.testground_nested_borrows_Shape_side())
+                    let value_6: Swift.UInt32 = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_6, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value_5)
+                }
+                do {
+                    var value_7: RydshiftMirror.Arguments
+                    let value_10: RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape> = RydshiftMirror.MutRef(get: { () -> any crate.nested_borrows.Object_Shape in
+                        return held
+                    }, set: { (written: any crate.nested_borrows.Object_Shape) -> () in
+                        held = written
+                    })
+                    let value_8: crate.nested_borrows.Square = square
+                    let value_9 = { () throws(RydshiftMirror.Panic) -> () in
+                    }
+                    let args_2: (Swift.UInt32, Swift.UInt32) = (try (try crate.nested_borrows.replaced(value_10, (crate.nested_borrows.Dyn_Shape.Lent<crate.nested_borrows.impl5>(value_8, crate.nested_borrows._Layout0.rust, value_9).placed(at: squareAddress) as any crate.nested_borrows.Object_Shape), RydshiftMirror.NoGlue<any crate.nested_borrows.Object_Shape>.self)).testground_nested_borrows_Shape_side(), try held.testground_nested_borrows_Shape_side())
+                    let value_11: Swift.UInt32 = args_2.0
+                    let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_11, formatter_1)
+                    }
+                    let value_13: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_1)
+                    let value_12: Swift.UInt32 = args_2.1
+                    let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_12, formatter_2)
+                    }
+                    let args_3: Swift.Array<RydshiftMirror.Argument> = [value_13, RydshiftMirror.Argument(called_closure_2)]
+                    value_7 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                    try RydshiftMirror.Io.print(value_7)
+                }
+                let operand_2: crate.nested_borrows.Square = crate.nested_borrows.Square((10 as Swift.UInt32))
+                let value_14: (crate.nested_borrows.Square, crate.nested_borrows.Square) = (operand_2, crate.nested_borrows.Square((20 as Swift.UInt32)))
+                var one: crate.nested_borrows.Square = value_14.0
+                var two: crate.nested_borrows.Square = value_14.1
+                var live_one: Swift.Bool = true
+                var live_two: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let value_15: RydshiftMirror.MutRef<crate.nested_borrows.Square> = RydshiftMirror.MutRef(get: { () -> crate.nested_borrows.Square in
+                        return one
+                    }, set: { (written_1: crate.nested_borrows.Square) -> () in
+                        one = written_1
+                    })
+                    let value_16 = { () throws(RydshiftMirror.Panic) -> () in
+                    }
+                    let value_17 = (crate.nested_borrows.Dyn_Shape.Placed<crate.nested_borrows.impl5>(value_15, crate.nested_borrows._Layout0.rust, value_16).placed(at: oneAddress) as any crate.nested_borrows.Object_Shape)
+                    var held_1: RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape> = RydshiftMirror.MutRef(get: { () -> any crate.nested_borrows.Object_Shape in
+                        return value_17
+                    }, set: { (_: any crate.nested_borrows.Object_Shape) -> () in
+                    })
+                    do {
+                        let value_18: RydshiftMirror.MutRef<crate.nested_borrows.Square> = RydshiftMirror.MutRef(get: { () -> crate.nested_borrows.Square in
+                            return two
+                        }, set: { (written_2: crate.nested_borrows.Square) -> () in
+                            two = written_2
+                        })
+                        let value_19 = { () throws(RydshiftMirror.Panic) -> () in
+                        }
+                        let value_20 = (crate.nested_borrows.Dyn_Shape.Placed<crate.nested_borrows.impl5>(value_18, crate.nested_borrows._Layout0.rust, value_19).placed(at: twoAddress) as any crate.nested_borrows.Object_Shape)
+                        try crate.nested_borrows.relent(&held_1, RydshiftMirror.MutRef(get: { () -> any crate.nested_borrows.Object_Shape in
+                            return value_20
+                        }, set: { (_: any crate.nested_borrows.Object_Shape) -> () in
+                        }))
+                    }
+                    var borrowed: RydshiftMirror.MutRef<RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape>> = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape> in
+                        return held_1
+                    }, set: { (written_3: RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape>) -> () in
+                        held_1 = written_3
+                    })
+                    let deeper: RydshiftMirror.MutRef<RydshiftMirror.MutRef<RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape>>> = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape>> in
+                        return borrowed
+                    }, set: { (written_4: RydshiftMirror.MutRef<RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape>>) -> () in
+                        borrowed = written_4
+                    })
+                    do {
+                        var value_21: RydshiftMirror.Arguments
+                        let args_4: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try deeper.value.value.value.testground_nested_borrows_Shape_grow())
+                        let value_22: Swift.UInt32 = args_4._0
+                        let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_22, formatter_3)
+                        }
+                        let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_3)]
+                        value_21 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                        try RydshiftMirror.Io.print(value_21)
+                    }
+                    do {
+                        var value_23: RydshiftMirror.Arguments
+                        let args_6: (Swift.UInt32, Swift.UInt32) = (try crate.nested_borrows.impl5.side(one), try crate.nested_borrows.impl5.side(two))
+                        let value_24: Swift.UInt32 = args_6.0
+                        let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_24, formatter_4)
+                        }
+                        let value_26: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_4)
+                        let value_25: Swift.UInt32 = args_6.1
+                        let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_25, formatter_5)
+                        }
+                        let args_7: Swift.Array<RydshiftMirror.Argument> = [value_26, RydshiftMirror.Argument(called_closure_5)]
+                        value_23 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                        try RydshiftMirror.Io.print(value_23)
+                    }
+                    if RydshiftMirror.Live.holds(live_two) {
+                        live_two = false
+                        try crate.nested_borrows.Square._drop(two)
+                    }
+                    if RydshiftMirror.Live.holds(live_one) {
+                        live_one = false
+                        try crate.nested_borrows.Square._drop(one)
+                    }
+                    if RydshiftMirror.Live.holds(live_other) {
+                        live_other = false
+                        try crate.nested_borrows.Square._drop(other)
+                    }
+                    if RydshiftMirror.Live.holds(live_square) {
+                        live_square = false
+                        try crate.nested_borrows.Square._drop(square)
+                    }
+                    return
+                } catch let panic {
+                    let called_closure_6: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_two) {
+                            try crate.nested_borrows.Square._drop(two)
+                        }
+                        if RydshiftMirror.Live.holds(live_one) {
+                            try crate.nested_borrows.Square._drop(one)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_6)
+                    throw panic
+                }
+            } catch let panic_1 {
+                let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_other) {
+                        try crate.nested_borrows.Square._drop(other)
+                    }
+                    if RydshiftMirror.Live.holds(live_square) {
+                        try crate.nested_borrows.Square._drop(square)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_7)
+                throw panic_1
+            }
+        }
+
+        public static func reborrowed(_ which: Swift.Bool) throws(RydshiftMirror.Panic) -> () {
+            let value: RydshiftMirror.Box<crate.nested_borrows.Square> = RydshiftMirror.Box<crate.nested_borrows.Square>(crate.nested_borrows.Square((100 as Swift.UInt32)))
+            let value_1 = { () throws(RydshiftMirror.Panic) -> () in
+                try crate.nested_borrows.Square._drop(value.value)
+            }
+            let first: RydshiftMirror.Box<any crate.nested_borrows.Object_Shape> = RydshiftMirror.Box<any crate.nested_borrows.Object_Shape>((crate.nested_borrows.Dyn_Shape.Boxed<crate.nested_borrows.impl5>(value, crate.nested_borrows._Layout0.rust, value_1) as any crate.nested_borrows.Object_Shape))
+            var live_first: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let value_2: RydshiftMirror.Box<crate.nested_borrows.Square> = RydshiftMirror.Box<crate.nested_borrows.Square>(crate.nested_borrows.Square((200 as Swift.UInt32)))
+                let value_3 = { () throws(RydshiftMirror.Panic) -> () in
+                    try crate.nested_borrows.Square._drop(value_2.value)
+                }
+                let second: RydshiftMirror.Box<any crate.nested_borrows.Object_Shape> = RydshiftMirror.Box<any crate.nested_borrows.Object_Shape>((crate.nested_borrows.Dyn_Shape.Boxed<crate.nested_borrows.impl5>(value_2, crate.nested_borrows._Layout0.rust, value_3) as any crate.nested_borrows.Object_Shape))
+                var live_second: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let value_4 = first
+                    var borrowed: RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape> = RydshiftMirror.MutRef(get: { () -> any crate.nested_borrows.Object_Shape in
+                        return value_4.value
+                    }, set: { (written: any crate.nested_borrows.Object_Shape) -> () in
+                        value_4.value = written
+                    })
+                    do {
+                        var value_5: RydshiftMirror.Arguments
+                        let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try borrowed.value.testground_nested_borrows_Shape_grow())
+                        let value_6: Swift.UInt32 = args._0
+                        let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_6, formatter)
+                        }
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                        value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value_5)
+                    }
+                    do {
+                        let value_7 = second
+                        let value_8: RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape> = RydshiftMirror.MutRef(get: { () -> any crate.nested_borrows.Object_Shape in
+                            return value_7.value
+                        }, set: { (written_1: any crate.nested_borrows.Object_Shape) -> () in
+                            value_7.value = written_1
+                        })
+                        borrowed = value_8
+                    }
+                    do {
+                        var value_9: RydshiftMirror.Arguments
+                        let args_2: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try borrowed.value.testground_nested_borrows_Shape_grow())
+                        let value_10: Swift.UInt32 = args_2._0
+                        let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_10, formatter_1)
+                        }
+                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
+                        value_9 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                        try RydshiftMirror.Io.print(value_9)
+                    }
+                    let shared: any crate.nested_borrows.Object_Shape = second.value
+                    let again: any crate.nested_borrows.Object_Shape = shared
+                    do {
+                        var value_11: RydshiftMirror.Arguments
+                        let args_4: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try again.testground_nested_borrows_Shape_side())
+                        let value_12: Swift.UInt32 = args_4._0
+                        let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_12, formatter_2)
+                        }
+                        let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
+                        value_11 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                        try RydshiftMirror.Io.print(value_11)
+                    }
+                    let value_13 = first
+                    let pair: (RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape>, Swift.Int32) = (RydshiftMirror.MutRef(get: { () -> any crate.nested_borrows.Object_Shape in
+                        return value_13.value
+                    }, set: { (written_2: any crate.nested_borrows.Object_Shape) -> () in
+                        value_13.value = written_2
+                    }), (1 as Swift.Int32))
+                    do {
+                        var value_14: RydshiftMirror.Arguments
+                        let args_6: (Swift.UInt32, Swift.Int32) = (try pair.0.value.testground_nested_borrows_Shape_grow(), pair.1)
+                        let value_15: Swift.UInt32 = args_6.0
+                        let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_15, formatter_3)
+                        }
+                        let value_17: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_3)
+                        let value_16: Swift.Int32 = args_6.1
+                        let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_16, formatter_4)
+                        }
+                        let args_7: Swift.Array<RydshiftMirror.Argument> = [value_17, RydshiftMirror.Argument(called_closure_4)]
+                        value_14 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                        try RydshiftMirror.Io.print(value_14)
+                    }
+                    do {
+                        let value_18 = first
+                        block: for each: RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape> in [RydshiftMirror.MutRef(get: { () -> any crate.nested_borrows.Object_Shape in
+                            return value_18.value
+                        }, set: { (written_3: any crate.nested_borrows.Object_Shape) -> () in
+                            value_18.value = written_3
+                        })] {
+                            do {
+                                var value_19: RydshiftMirror.Arguments
+                                let args_8: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try each.value.testground_nested_borrows_Shape_grow())
+                                let value_20: Swift.UInt32 = args_8._0
+                                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                    return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_20, formatter_5)
+                                }
+                                let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_5)]
+                                value_19 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                                try RydshiftMirror.Io.print(value_19)
+                            }
+                        }
+                    }
+                    var value_21: RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape>
+                    if which {
+                        let value_22 = first
+                        value_21 = RydshiftMirror.MutRef(get: { () -> any crate.nested_borrows.Object_Shape in
+                            return value_22.value
+                        }, set: { (written_4: any crate.nested_borrows.Object_Shape) -> () in
+                            value_22.value = written_4
+                        })
+                    } else {
+                        var value_23: RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape>
+                        let value_24 = second
+                        value_23 = RydshiftMirror.MutRef(get: { () -> any crate.nested_borrows.Object_Shape in
+                            return value_24.value
+                        }, set: { (written_5: any crate.nested_borrows.Object_Shape) -> () in
+                            value_24.value = written_5
+                        })
+                        value_21 = value_23
+                    }
+                    let picked: RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape> = value_21
+                    do {
+                        var value_25: RydshiftMirror.Arguments
+                        let args_10: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try picked.value.testground_nested_borrows_Shape_grow())
+                        let value_26: Swift.UInt32 = args_10._0
+                        let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_26, formatter_6)
+                        }
+                        let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_6)]
+                        value_25 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                        try RydshiftMirror.Io.print(value_25)
+                    }
+                    do {
+                        var value_27: RydshiftMirror.Arguments
+                        let value_28 = first
+                        let called_closure_7: (RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape>) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (shape: RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape>) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                            return try shape.value.testground_nested_borrows_Shape_grow()
+                        }
+                        let args_12: RydshiftMirror.Tuple1<Swift.Optional<Swift.UInt32>> = RydshiftMirror.Tuple1(try Swift.Optional<RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape>>.`some`(RydshiftMirror.MutRef(get: { () -> any crate.nested_borrows.Object_Shape in
+                            return value_28.value
+                        }, set: { (written_6: any crate.nested_borrows.Object_Shape) -> () in
+                            value_28.value = written_6
+                        })).map(called_closure_7))
+                        let value_29: Swift.Optional<Swift.UInt32> = args_12._0
+                        let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Option<Swift.UInt32>.Debug<RydshiftMirror.Integer<Swift.UInt32>.Debug>.fmt(value_29, formatter_7)
+                        }
+                        let args_13: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_8)]
+                        value_27 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                        try RydshiftMirror.Io.print(value_27)
+                    }
+                    do {
+                        var value_30: RydshiftMirror.Arguments
+                        let value_31 = first
+                        let args_14: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try (try crate.nested_borrows.same(RydshiftMirror.MutRef(get: { () -> any crate.nested_borrows.Object_Shape in
+                            return value_31.value
+                        }, set: { (written_7: any crate.nested_borrows.Object_Shape) -> () in
+                            value_31.value = written_7
+                        }), RydshiftMirror.NoGlue<RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape>>.self)).value.testground_nested_borrows_Shape_grow())
+                        let value_32: Swift.UInt32 = args_14._0
+                        let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_32, formatter_8)
+                        }
+                        let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_9)]
+                        value_30 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                        try RydshiftMirror.Io.print(value_30)
+                    }
+                    let value_33 = first
+                    let moved: RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape> = RydshiftMirror.MutRef(get: { () -> any crate.nested_borrows.Object_Shape in
+                        return value_33.value
+                    }, set: { (written_8: any crate.nested_borrows.Object_Shape) -> () in
+                        value_33.value = written_8
+                    })
+                    let moved_1: RydshiftMirror.MutRef<any crate.nested_borrows.Object_Shape> = moved
+                    let value_34 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                        return try moved_1.value.testground_nested_borrows_Shape_grow()
+                    }
+                    let grow: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = value_34
+                    do {
+                        var value_35: RydshiftMirror.Arguments
+                        let value_36 = grow
+                        let args_16: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try value_36())
+                        let value_37: Swift.UInt32 = args_16._0
+                        let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_37, formatter_9)
+                        }
+                        let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_10)]
+                        value_35 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                        try RydshiftMirror.Io.print(value_35)
+                    }
+                    if RydshiftMirror.Live.holds(live_second) {
+                        live_second = false
+                        try second.value.drop()
+                    }
+                    if RydshiftMirror.Live.holds(live_first) {
+                        live_first = false
+                        try first.value.drop()
+                    }
+                    return
+                } catch let panic {
+                    let called_closure_11: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_second) {
+                            try second.value.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_11)
+                    throw panic
+                }
+            } catch let panic_1 {
+                let called_closure_12: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_first) {
+                        try first.value.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_12)
+                throw panic_1
+            }
+        }
+
+        public enum impl7: RydshiftMirror.DefaultWitness {
+            public typealias Value = crate.nested_borrows.Square
+
+            public static func `default`() throws(RydshiftMirror.Panic) -> crate.nested_borrows.Square {
+                return crate.nested_borrows.Square((0 as Swift.UInt32))
+            }
+        }
+
+        public static func reset<T, Witness1: RydshiftMirror.DefaultWitness, DropT: RydshiftMirror.DropGlue>(_ slot: RydshiftMirror.Box<T>, _ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, DropT.Value == T {
+            var live_value: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let value_1 = slot
+                let value_2: RydshiftMirror.MutRef<T> = RydshiftMirror.MutRef(get: { () -> T in
+                    return value_1.value
+                }, set: { (written: T) -> () in
+                    value_1.value = written
+                })
+                live_value = false
+                let old: T = value_2.replace(with: value)
+                var live_old: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    if false {
+                        do {
+                            let value_3: T = try Witness1.`default`()
+                            let value_4 = slot
+                            do throws(RydshiftMirror.Panic) {
+                                try DropT.drop(value_4.value)
+                            } catch let panic {
+                                value_4.value = value_3
+                                throw panic
+                            }
+                            value_4.value = value_3
+                        }
+                    }
+                    live_old = false
+                    let result: T = old
+                    if RydshiftMirror.Live.holds(live_old) {
+                        live_old = false
+                        try DropT.drop(old)
+                    }
+                    if RydshiftMirror.Live.holds(live_value) {
+                        live_value = false
+                        try DropT.drop(value)
+                    }
+                    return result
+                } catch let panic_1 {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_old) {
+                            try DropT.drop(old)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_0)
+                    throw panic_1
+                }
+            } catch let panic_2 {
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_value) {
+                        try DropT.drop(value)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_2, called_closure_1)
+                throw panic_2
+            }
+        }
+
+        public static func whole<T, DropT: RydshiftMirror.DropGlue>(_ slot: RydshiftMirror.Box<T>, _ value: T, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<T> where DropT.Value == T {
+            var live_value: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                var value_1: RydshiftMirror.Box<T>
+                do {
+                    live_value = false
+                    let value_2: RydshiftMirror.Box<T> = RydshiftMirror.Box<T>(value)
+                    let replaced: RydshiftMirror.Box<T> = slot.replace(with: value_2)
+                    try DropT.drop(replaced.value)
+                }
+                value_1 = slot
+                let result: RydshiftMirror.Box<T> = value_1
+                if RydshiftMirror.Live.holds(live_value) {
+                    live_value = false
+                    try DropT.drop(value)
+                }
+                return result
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_value) {
+                        try DropT.drop(value)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func exchanged<T, DropT: RydshiftMirror.DropGlue>(_ left: RydshiftMirror.Box<T>, _ right: RydshiftMirror.Box<T>, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> () where DropT.Value == T {
+            left.swap(with: right)
+            do {
+                let value = left
+                let value_2: RydshiftMirror.MutRef<T> = RydshiftMirror.MutRef(get: { () -> T in
+                    return value.value
+                }, set: { (written: T) -> () in
+                    value.value = written
+                })
+                let value_1 = right
+                value_2.swap(with: RydshiftMirror.MutRef(get: { () -> T in
+                    return value_1.value
+                }, set: { (written_1: T) -> () in
+                    value_1.value = written_1
+                }))
+            }
+            left.swap(with: right)
+            return
+        }
+
+        public static func stored<T, Witness1: RydshiftMirror.CloneWitness, DropT: RydshiftMirror.DropGlue>(_ slot_place: inout T, _ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where Witness1.Value == T, DropT.Value == T {
+            var slot_held: T = slot_place
+            defer {
+                slot_place = slot_held
+            }
+            let slot: RydshiftMirror.MutRef<T> = RydshiftMirror.MutRef(get: { () -> T in
+                return slot_held
+            }, set: { (written: T) -> () in
+                slot_held = written
+            })
+            var live_value: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let value_1 = slot
+                let old: T = try Witness1.clone(value_1.value, at: RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (304 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                var live_old: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    do {
+                        live_value = false
+                        let value_2: T = value
+                        let value_3 = slot
+                        do throws(RydshiftMirror.Panic) {
+                            try DropT.drop(value_3.value)
+                        } catch let panic {
+                            value_3.value = value_2
+                            throw panic
+                        }
+                        value_3.value = value_2
+                    }
+                    live_old = false
+                    let result: T = old
+                    if RydshiftMirror.Live.holds(live_old) {
+                        live_old = false
+                        try DropT.drop(old)
+                    }
+                    if RydshiftMirror.Live.holds(live_value) {
+                        live_value = false
+                        try DropT.drop(value)
+                    }
+                    return result
+                } catch let panic_1 {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_old) {
+                            try DropT.drop(old)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_0)
+                    throw panic_1
+                }
+            } catch let panic_2 {
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_value) {
+                        try DropT.drop(value)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_2, called_closure_1)
+                throw panic_2
+            }
+        }
+
+        public static func wrappers() throws(RydshiftMirror.Panic) -> () {
+            let held: RydshiftMirror.Box<crate.nested_borrows.Square> = RydshiftMirror.Box<crate.nested_borrows.Square>(crate.nested_borrows.Square((4 as Swift.UInt32)))
+            var live_held: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                do {
+                    var temporary: Swift.Optional<crate.nested_borrows.Square> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        var value: RydshiftMirror.Arguments
+                        temporary = .`some`(try crate.nested_borrows.reset(held, crate.nested_borrows.Square((5 as Swift.UInt32)), crate.nested_borrows.impl7.self, crate.nested_borrows.drop_glue_3.self))
+                        let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(temporary!._0)
+                        let value_1: Swift.UInt32 = args._0
+                        let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
+                        }
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                        value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value)
+                    } catch let panic {
+                        let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped) = temporary {
+                                temporary = nil
+                                try crate.nested_borrows.Square._drop(dropped)
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic, called_closure_1)
+                        throw panic
+                    }
+                    if case .`some`(let dropped) = temporary {
+                        temporary = nil
+                        try crate.nested_borrows.Square._drop(dropped)
+                    }
+                }
+                do {
+                    let value_2 = try crate.nested_borrows.whole(held, crate.nested_borrows.Square((6 as Swift.UInt32)), crate.nested_borrows.drop_glue_3.self)
+                    value_2.value._0 = try RydshiftMirror.Integer<Swift.UInt32>.add(value_2.value._0, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (312 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                }
+                let other: RydshiftMirror.Box<crate.nested_borrows.Square> = RydshiftMirror.Box<crate.nested_borrows.Square>(crate.nested_borrows.Square((8 as Swift.UInt32)))
+                var live_other: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    try crate.nested_borrows.exchanged(held, other, crate.nested_borrows.drop_glue_3.self)
+                    do {
+                        var value_3: RydshiftMirror.Arguments
+                        let args_2: (Swift.UInt32, Swift.UInt32) = (held.value._0, other.value._0)
+                        let value_4: Swift.UInt32 = args_2.0
+                        let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_4, formatter_1)
+                        }
+                        let value_6: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
+                        let value_5: Swift.UInt32 = args_2.1
+                        let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_5, formatter_2)
+                        }
+                        let args_3: Swift.Array<RydshiftMirror.Argument> = [value_6, RydshiftMirror.Argument(called_closure_3)]
+                        value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                        try RydshiftMirror.Io.print(value_3)
+                    }
+                    let number: RydshiftMirror.Box<Swift.UInt32> = RydshiftMirror.Box<Swift.UInt32>((5 as Swift.UInt32))
+                    do {
+                        var value_7: RydshiftMirror.Arguments
+                        let args_4: (Swift.UInt32, RydshiftMirror.Box<Swift.UInt32>) = (try crate.nested_borrows.reset(number, (6 as Swift.UInt32), RydshiftMirror.Integer<Swift.UInt32>.Default.self, RydshiftMirror.NoGlue<Swift.UInt32>.self), number)
+                        let value_8: Swift.UInt32 = args_4.0
+                        let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_8, formatter_3)
+                        }
+                        let value_10: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_4)
+                        let value_9: RydshiftMirror.Box<Swift.UInt32> = args_4.1
+                        let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Box<Swift.UInt32>.Display<RydshiftMirror.Integer<Swift.UInt32>.Display>.fmt(value_9, formatter_4)
+                        }
+                        let args_5: Swift.Array<RydshiftMirror.Argument> = [value_10, RydshiftMirror.Argument(called_closure_5)]
+                        value_7 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                        try RydshiftMirror.Io.print(value_7)
+                    }
+                    do {
+                        let value_11 = try crate.nested_borrows.whole(number, (7 as Swift.UInt32), RydshiftMirror.NoGlue<Swift.UInt32>.self)
+                        value_11.value = try RydshiftMirror.Integer<Swift.UInt32>.add(value_11.value, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/testground/src/nested_borrows.rs", line: (318 as Swift.UInt32), column: (5 as Swift.UInt32)))
+                    }
+                    do {
+                        var value_12: RydshiftMirror.Arguments
+                        let args_6: RydshiftMirror.Tuple1<RydshiftMirror.Box<Swift.UInt32>> = RydshiftMirror.Tuple1(number)
+                        let value_13: RydshiftMirror.Box<Swift.UInt32> = args_6._0
+                        let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Box<Swift.UInt32>.Display<RydshiftMirror.Integer<Swift.UInt32>.Display>.fmt(value_13, formatter_5)
+                        }
+                        let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_6)]
+                        value_12 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                        try RydshiftMirror.Io.print(value_12)
+                    }
+                    var text: RydshiftMirror.RustString = RydshiftMirror.RustString(RydshiftMirror.Str("one"))
+                    do {
+                        var value_14: RydshiftMirror.Arguments
+                        let value_15 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RustString in
+                            return text
+                        }, set: { (written: RydshiftMirror.RustString) -> () in
+                            text = written
+                        })
+                        let temporary_1: RydshiftMirror.RustString = try crate.nested_borrows.stored(&value_15.value, RydshiftMirror.RustString(RydshiftMirror.Str("two")), RydshiftMirror.RustString.Clone.self, RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self)
+                        let args_8: (RydshiftMirror.RustString, RydshiftMirror.RustString) = (temporary_1, text)
+                        let value_16: RydshiftMirror.RustString = args_8.0
+                        let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Display.fmt(value_16, formatter_6)
+                        }
+                        let value_18: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_7)
+                        let value_17: RydshiftMirror.RustString = args_8.1
+                        let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Display.fmt(value_17, formatter_7)
+                        }
+                        let args_9: Swift.Array<RydshiftMirror.Argument> = [value_18, RydshiftMirror.Argument(called_closure_8)]
+                        value_14 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                        try RydshiftMirror.Io.print(value_14)
+                    }
+                    var count: Swift.UInt32 = (3 as Swift.UInt32)
+                    do {
+                        var value_19: RydshiftMirror.Arguments
+                        let value_20 = RydshiftMirror.MutRef(get: { () -> Swift.UInt32 in
+                            return count
+                        }, set: { (written_1: Swift.UInt32) -> () in
+                            count = written_1
+                        })
+                        let args_10: (Swift.UInt32, Swift.UInt32) = (try crate.nested_borrows.stored(&value_20.value, (4 as Swift.UInt32), RydshiftMirror.Integer<Swift.UInt32>.Clone.self, RydshiftMirror.NoGlue<Swift.UInt32>.self), count)
+                        let value_21: Swift.UInt32 = args_10.0
+                        let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_21, formatter_8)
+                        }
+                        let value_23: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_9)
+                        let value_22: Swift.UInt32 = args_10.1
+                        let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_22, formatter_9)
+                        }
+                        let args_11: Swift.Array<RydshiftMirror.Argument> = [value_23, RydshiftMirror.Argument(called_closure_10)]
+                        value_19 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                        try RydshiftMirror.Io.print(value_19)
+                    }
+                    if RydshiftMirror.Live.holds(live_other) {
+                        live_other = false
+                        try crate.nested_borrows.Square._drop(other.value)
+                    }
+                    if RydshiftMirror.Live.holds(live_held) {
+                        live_held = false
+                        try crate.nested_borrows.Square._drop(held.value)
+                    }
+                    return
+                } catch let panic_1 {
+                    let called_closure_11: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_other) {
+                            try crate.nested_borrows.Square._drop(other.value)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_11)
+                    throw panic_1
+                }
+            } catch let panic_2 {
+                let called_closure_12: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_held) {
+                        try crate.nested_borrows.Square._drop(held.value)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_2, called_closure_12)
+                throw panic_2
+            }
+        }
+
+        public static func expanded() throws(RydshiftMirror.Panic) -> () {
+            let value: Swift.Int32 = (7 as Swift.Int32)
+            let value_1 = { () throws(RydshiftMirror.Panic) -> () in
+            }
+            let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value, formatter)
+            }
+            let seven: RydshiftMirror.DynDebug = RydshiftMirror.DynDebug(called_closure_0, value_1, crate.nested_borrows._Layout1.rust)
+            do {
+                var value_2: RydshiftMirror.Arguments
+                let value_3: RydshiftMirror.Str = RydshiftMirror.Str("text")
+                let value_4 = { () throws(RydshiftMirror.Panic) -> () in
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Debug.fmt(value_3, formatter_1)
+                }
+                let args: (RydshiftMirror.DynDebug, RydshiftMirror.DynDebug) = (RydshiftMirror.DynDebug(called_closure_1, value_4, crate.nested_borrows._Layout2.rust), seven)
+                let value_5: RydshiftMirror.DynDebug = args.1
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.DynDebug.Debug.fmt(value_5, formatter_2)
+                }
+                let value_7: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
+                let value_6: RydshiftMirror.DynDebug = args.0
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.DynDebug.Debug.fmt(value_6, formatter_3)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_7, RydshiftMirror.Argument(called_closure_3)]
+                value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value_2)
+            }
+            let value_8: Swift.Unicode.Scalar = ("c" as Swift.Unicode.Scalar)
+            let value_9 = { () throws(RydshiftMirror.Panic) -> () in
+            }
+            let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Char.Debug.fmt(value_8, formatter_4)
+            }
+            let value_12: RydshiftMirror.DynDebug = RydshiftMirror.DynDebug(called_closure_4, value_9, crate.nested_borrows._Layout3.rust)
+            let value_13: RydshiftMirror.DynDebug = seven
+            let value_10: Swift.Optional<Swift.Double> = Swift.Optional<Swift.Double>.`some`((1.5 as Swift.Double))
+            let value_11 = { () throws(RydshiftMirror.Panic) -> () in
+            }
+            let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Option<Swift.Double>.Debug<RydshiftMirror.Floating<Swift.Double>.Debug>.fmt(value_10, formatter_5)
+            }
+            let held: Swift.Array<RydshiftMirror.DynDebug> = [value_12, value_13, RydshiftMirror.DynDebug(called_closure_5, value_11, crate.nested_borrows._Layout4.rust)]
+            do {
+                var value_14: RydshiftMirror.Arguments
+                let args_2: RydshiftMirror.Tuple1<Swift.Array<RydshiftMirror.DynDebug>> = RydshiftMirror.Tuple1(held)
+                let value_15: Swift.Array<RydshiftMirror.DynDebug> = args_2._0
+                let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Arrays<RydshiftMirror.DynDebug>.Debug<RydshiftMirror.DynDebug.Debug>.fmt(value_15, formatter_6)
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_6)]
+                value_14 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_14)
+            }
+            let value_16: Swift.Int32 = (2 as Swift.Int32)
+            let value_17 = { () throws(RydshiftMirror.Panic) -> () in
+            }
+            let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_16, formatter_7)
+            }
+            let value_18: (RydshiftMirror.DynDebug, Swift.Int32) = (RydshiftMirror.DynDebug(called_closure_7, value_17, crate.nested_borrows._Layout1.rust), (3 as Swift.Int32))
+            let first: RydshiftMirror.DynDebug = value_18.0
+            let second: Swift.Int32 = value_18.1
+            do {
+                var value_19: RydshiftMirror.Arguments
+                let args_4: (RydshiftMirror.DynDebug, Swift.Int32) = (first, second)
+                let value_20: RydshiftMirror.DynDebug = args_4.0
+                let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.DynDebug.Debug.fmt(value_20, formatter_8)
+                }
+                let value_22: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_8)
+                let value_21: Swift.Int32 = args_4.1
+                let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_21, formatter_9)
+                }
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [value_22, RydshiftMirror.Argument(called_closure_9)]
+                value_19 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_19)
+            }
+            return
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try crate.nested_borrows.iterators()
+            try crate.nested_borrows.callables()
+            try crate.nested_borrows.slots()
+            try crate.nested_borrows.reborrowed(true)
+            try crate.nested_borrows.reborrowed(false)
+            try crate.nested_borrows.expanded()
+            try crate.nested_borrows.wrappers()
+            return
+        }
+
+        public enum drop_glue_0: RydshiftMirror.DropGlue {
+            public typealias Value = crate.nested_borrows.Countdown
+
+            public static func drop(_ value: crate.nested_borrows.Countdown) throws(RydshiftMirror.Panic) -> () {
+                try crate.nested_borrows.Countdown._drop(value)
+            }
+        }
+
+        public enum drop_glue_1: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Box<crate.nested_borrows.Countdown>
+
+            public static func drop(_ value: RydshiftMirror.Box<crate.nested_borrows.Countdown>) throws(RydshiftMirror.Panic) -> () {
+                try crate.nested_borrows.Countdown._drop(value.value)
+            }
+        }
+
+        public enum drop_glue_2: RydshiftMirror.DropGlue {
+            public typealias Value = RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>>
+
+            public static func drop(_ value: RydshiftMirror.Box<RydshiftMirror.Iter<Swift.UInt32>>) throws(RydshiftMirror.Panic) -> () {
+                try value.value.drop()
+            }
+        }
+
+        public enum drop_glue_3: RydshiftMirror.DropGlue {
+            public typealias Value = crate.nested_borrows.Square
+
+            public static func drop(_ value: crate.nested_borrows.Square) throws(RydshiftMirror.Panic) -> () {
+                try crate.nested_borrows.Square._drop(value)
+            }
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("testground::nested_borrows::Square")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 10718488673844993074, high: 14808192793698965206)
+            }
+        }
+
+        public enum _Layout1: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("i32")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 5472693621608081120, high: 12065267397806158608)
+            }
+        }
+
+        public enum _Layout2: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (1 as Swift.UInt128), end: (18446744073709551615 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("&str")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 13399900886812718684, high: 2648505749699871217)
+            }
+        }
+
+        public enum _Layout3: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (4 as Swift.Int), start: (0 as Swift.UInt128), end: (1114111 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("char")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 10186741650551946464, high: 16746273583362969591)
+            }
+        }
+
+        public enum _Layout4: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (0 as Swift.UInt128), end: (1 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "isize", names: ["None", "Some"], magnitudes: [(0 as Swift.UInt128), (1 as Swift.UInt128)], negatives: [false, false])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("core::option::Option<f64>")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 15505943338754016238, high: 13649138154209926820)
+            }
+        }
+    }
+}
+
+extension crate.nested_borrows.Countdown {
+    public static func from(_ high: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.nested_borrows.Countdown {
+        return crate.nested_borrows.Countdown(high: high, low: (0 as Swift.UInt32))
+    }
+}

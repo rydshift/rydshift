@@ -1,0 +1,164 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.lent_objects {
+    public enum elements {
+        public static func reversed<Value_0, DropValue_0: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind>(_ values: RydshiftMirror.Vec<Value_0>, _ layout0: Layout0.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.VecDeque<RydshiftMirror.MutRef<Value_0>> where DropValue_0.Value == Value_0 {
+            return try RydshiftMirror.VecDeque<RydshiftMirror.MutRef<Value_0>>.gathered(RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: values).places(), .coercible).rev(), RydshiftMirror.VecGrowth(crate.lent_objects.elements._Composed0<Layout0>.self))
+        }
+
+        public static func keyed<Value_0, DropValue_0: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ values: RydshiftMirror.Vec<Value_0>, _ layout0: Layout0.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.BTreeMap<Swift.UInt, RydshiftMirror.MutRef<Value_0>> where DropValue_0.Value == Value_0 {
+            return try RydshiftMirror.BTreeMap<Swift.UInt, RydshiftMirror.MutRef<Value_0>>.gathered(RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: values).places(), .coercible).enumerate(), RydshiftMirror.Integer<Swift.UInt>.Ord.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt>.PartialEq>.self, crate.lent_objects.elements._Composed1<Layout0>.layout)
+        }
+
+        public static func each<Value_0, DropValue_0: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<Value_0>, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Elements<RydshiftMirror.MutRef<Value_0>> where DropValue_0.Value == Value_0 {
+            return RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: values).places(), .coercible)
+        }
+
+        public static func skipping<Value_0, DropValue_0: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<Value_0>, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.SkipIter<RydshiftMirror.MutRef<Value_0>> where DropValue_0.Value == Value_0 {
+            return RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: values).places(), .coercible).skip((1 as Swift.UInt))
+        }
+
+        public static func counted<Value_0, DropValue_0: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<Value_0>, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.EnumerateIter<RydshiftMirror.MutRef<Value_0>> where DropValue_0.Value == Value_0 {
+            return RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: values).places(), .coercible).enumerate()
+        }
+
+        public static func paired<Value_0, DropValue_0: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<Value_0>, _ others: RydshiftMirror.Vec<Value_0>, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.ZipIter<RydshiftMirror.MutRef<Value_0>, RydshiftMirror.MutRef<Value_0>> where DropValue_0.Value == Value_0 {
+            return try RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: values).places(), .coercible).zip(RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: others).places(), .coercible))
+        }
+
+        public static func chained<Value_0, DropValue_0: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<Value_0>, _ others: RydshiftMirror.Vec<Value_0>, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.FuseIter<RydshiftMirror.MutRef<Value_0>> where DropValue_0.Value == Value_0 {
+            let operand: RydshiftMirror.ChainIter<RydshiftMirror.MutRef<Value_0>> = RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: values).places(), .coercible).chain(RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: others).places(), .coercible))
+            let operand_1: RydshiftMirror.StepByIter<RydshiftMirror.MutRef<Value_0>> = try operand.stepBy((2 as Swift.UInt))
+            return operand_1.take((3 as Swift.UInt)).peekable().fuseFused()
+        }
+
+        public static func boxed<Value_0, DropValue_0: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ values: RydshiftMirror.Vec<Value_0>, _ layout0: Layout0.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<RydshiftMirror.Iter<RydshiftMirror.MutRef<Value_0>>> where DropValue_0.Value == Value_0 {
+            var value: RydshiftMirror.Box<RydshiftMirror.Iter<RydshiftMirror.MutRef<Value_0>>>
+            value = RydshiftMirror.Box<RydshiftMirror.Iter<RydshiftMirror.MutRef<Value_0>>>(RydshiftMirror.Box<RydshiftMirror.Elements<RydshiftMirror.MutRef<Value_0>>>(RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: values).places(), .coercible)).value)
+            return value
+        }
+
+        public static func stepped<Value_1, T2, Witness3: RydshiftMirror.IteratorWitness, DropValue_1: RydshiftMirror.DropGlue, DropT2: RydshiftMirror.DropGlue>(_ values: T2, _ change: RydshiftMirror.Owning<RydshiftMirror.MutRef<Value_1>, RydshiftMirror.Location, RydshiftMirror.Location, ()>, _ witness3: Witness3.Type, _ dropValue_1: DropValue_1.Type, _ dropT2: DropT2.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness3.Value == T2, Witness3.Item == RydshiftMirror.MutRef<Value_1>, DropValue_1.Value == Value_1, DropT2.Value == T2 {
+            var live_values: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                var live_change: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    var count: Swift.UInt = (0 as Swift.UInt)
+                    do {
+                        live_values = false
+                        var iterator: T2 = values
+                        do throws(RydshiftMirror.Panic) {
+                            block: while let value: RydshiftMirror.MutRef<Value_1> = try Witness3.next(RydshiftMirror.MutRef(get: { () -> T2 in
+                                return iterator
+                            }, set: { (written: T2) -> () in
+                                iterator = written
+                            })) {
+                                do {
+                                    let operand: RydshiftMirror.Owning<RydshiftMirror.MutRef<Value_1>, RydshiftMirror.Location, RydshiftMirror.Location, ()> = change
+                                    try operand.call(value, RydshiftMirror.Location(file: "tooling/testground/src/lent_objects/elements.rs", line: (65 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                                }
+                                count = try RydshiftMirror.Integer<Swift.UInt>.add(count, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/lent_objects/elements.rs", line: (66 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                            }
+                        } catch let panic {
+                            let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                try DropT2.drop(iterator)
+                            }
+                            RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                            throw panic
+                        }
+                        try DropT2.drop(iterator)
+                    }
+                    let result: Swift.UInt = count
+                    if RydshiftMirror.Live.holds(live_change) {
+                        live_change = false
+                        try change.drop()
+                    }
+                    if RydshiftMirror.Live.holds(live_values) {
+                        live_values = false
+                        try DropT2.drop(values)
+                    }
+                    return result
+                } catch let panic_1 {
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_change) {
+                            try change.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
+                    throw panic_1
+                }
+            } catch let panic_2 {
+                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_values) {
+                        try DropT2.drop(values)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_2, called_closure_2)
+                throw panic_2
+            }
+        }
+
+        public static func lent<Value_0, DropValue_0: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind>(_ values: RydshiftMirror.Vec<Value_0>, _ read: RydshiftMirror.Owning<RydshiftMirror.Vec<RydshiftMirror.MutRef<Value_0>>, RydshiftMirror.Location, RydshiftMirror.Location, ()>, _ layout0: Layout0.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where DropValue_0.Value == Value_0 {
+            var live_read: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let held: RydshiftMirror.Vec<RydshiftMirror.MutRef<Value_0>> = try RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: values).places(), .coercible).collectVec(RydshiftMirror.VecGrowth(crate.lent_objects.elements._Composed0<Layout0>.self))
+                do {
+                    let operand: RydshiftMirror.Owning<RydshiftMirror.Vec<RydshiftMirror.MutRef<Value_0>>, RydshiftMirror.Location, RydshiftMirror.Location, ()> = read
+                    try operand.call(held, RydshiftMirror.Location(file: "tooling/testground/src/lent_objects/elements.rs", line: (74 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                }
+                let result: Swift.UInt = held.len
+                if RydshiftMirror.Live.holds(live_read) {
+                    live_read = false
+                    try read.drop()
+                }
+                return result
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_read) {
+                        try read.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public enum _Composed0<Part0: RydshiftMirror.TableItemsKind>: RydshiftMirror.TableItemsKind {
+            public static var rust: Swift.Optional<RydshiftMirror.RustLayout> {
+                    if case .`some`(_) = Part0.rust {
+                        return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (1 as Swift.UInt128), end: (18446744073709551615 as Swift.UInt128)))
+                    }
+                    return nil
+            }
+        }
+
+        public enum _Composed1<Part0: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (8 as Swift.Int), bytes: (8 as Swift.Int), start: (1 as Swift.UInt128), end: (18446744073709551615 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout.zero
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("(usize, &mut "), Part0.name(), RydshiftMirror.Str(")")])
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                Swift.fatalError("rydshift: the identity of a composed type no generic code reads")
+            }
+        }
+    }
+}

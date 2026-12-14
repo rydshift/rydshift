@@ -64,10 +64,10 @@ export function twice<
 	v = RustString.format(v2);
 	return v;
 }
-type Cat = {
+export type Cat = {
 	lives: number;
 };
-type Robot = {};
+export type Robot = {};
 export function name(self: Cat): RustStringType {
 	return RustString.from("cat");
 }
@@ -350,7 +350,7 @@ export function twice2<T>(self: Robot, detail: T, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function show<D>(subject: D, number_: bigint, dictionary1: DescribeRecord<D>, drop0?: (value: D) => void): RustStringType {
+export function show<D>(subject: D, number_: bigint, dictionary1: DescribeRecord<D>, drop0?: (value: D) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [RustStringType, RustStringType] = [dictionary1.describe(subject, number_, I64.Display), dictionary1.twice(subject, "x", Char.Display, Char.Clone, Char.Clone)] satisfies [RustStringType, RustStringType];

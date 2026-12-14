@@ -330,7 +330,7 @@ export function drop_4(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function genericGuard<T>(value: T, dictionary1: {
+export function genericGuard<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): undefined {
 	let live = true;
@@ -380,7 +380,7 @@ function genericGuard<T>(value: T, dictionary1: {
 		}
 	}
 }
-function genericHolder<T>(value: T, dictionary1: {
+export function genericHolder<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -498,7 +498,7 @@ function genericHolder<T>(value: T, dictionary1: {
 		}
 	}
 }
-function reversed(wrapped: ReverseType<Noisy>): number {
+export function reversed(wrapped: ReverseType<Noisy>): number {
 	let moved = false;
 	{
 		let unwound2 = false;
@@ -539,7 +539,7 @@ function reversed(wrapped: ReverseType<Noisy>): number {
 		}
 	}
 }
-function destructured(wrapped: ReverseType<Noisy>): number {
+export function destructured(wrapped: ReverseType<Noisy>): number {
 	let moved = false;
 	{
 		let unwound2 = false;
@@ -581,7 +581,7 @@ function destructured(wrapped: ReverseType<Noisy>): number {
 		}
 	}
 }
-function rangeStart(range: RangeType<Noisy>): number {
+export function rangeStart(range: RangeType<Noisy>): number {
 	let moved = false;
 	{
 		let unwound2 = false;
@@ -669,7 +669,7 @@ export function main(): undefined {
 		}
 	}
 	genericGuard<string>("x", Char.Display);
-	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_90805), dropGlue8, {
+	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_102447), dropGlue8, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -681,14 +681,14 @@ export function main(): undefined {
 	});
 	let live = true;
 	{
-		let unwound8 = false;
+		let unwound6 = false;
 		try {
 			live = false;
 			dropGlue9(guards);
 			const holder: Holder<RustStringType> = genericHolder<RustStringType>(RustString.from("own"), RustString.Display, RustString.Clone);
 			let live2 = true;
 			{
-				let unwound7 = false;
+				let unwound5 = false;
 				try {
 					live2 = false;
 					dropGlue10(holder);
@@ -702,7 +702,7 @@ export function main(): undefined {
 						]
 					} satisfies Pair<string, number>;
 					{
-						let unwound6 = false;
+						let unwound4 = false;
 						try {
 							const _full: Slot<number[]> = ({
 								tag: "Full",
@@ -719,34 +719,23 @@ export function main(): undefined {
 								[Destructor.RECORDS]: [Vec.Debug(I32.Debug)]
 							} satisfies Slot<number[]>) as Slot<number[]>;
 							{
-								let unwound4 = false;
+								let unwound3 = false;
 								try {
 									const _empty: Slot<number> = ({
 										tag: "Empty",
 										[Destructor.RECORDS]: [U8.Debug]
 									} satisfies Slot<number>) as Slot<number>;
 									{
-										let unwound3 = false;
-										try {} catch (thrown3) {
-											unwound3 = true;
-											unwinding(thrown3, () => {
-												dropGlue12(_empty);
-											});
-											throw thrown3;
-										} finally {
-											if (!unwound3) {
-												dropGlue12(_empty);
-											}
-										}
+										dropGlue12(_empty);
 									}
-								} catch (thrown4) {
-									unwound4 = true;
-									unwinding(thrown4, () => {
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
 										dropGlue13(_full);
 									});
-									throw thrown4;
+									throw thrown3;
 								} finally {
-									if (!unwound4) {
+									if (!unwound3) {
 										dropGlue13(_full);
 									}
 								}
@@ -782,31 +771,7 @@ export function main(): undefined {
 							}]);
 							print(v2);
 							let v3!: Arguments;
-							const held: Noisy = { 0: 3 } satisfies Noisy;
-							let s!: Noisy;
-							let live3 = true;
-							{
-								let unwound5 = false;
-								try {
-									s = { 0: 4 } satisfies Noisy;
-									live3 = false;
-								} catch (thrown5) {
-									unwound5 = true;
-									unwinding(thrown5, () => {
-										if (live3) {
-											dropGlue4(held);
-										}
-									});
-									throw thrown5;
-								} finally {
-									if (!unwound5) {
-										if (live3) {
-											dropGlue4(held);
-										}
-									}
-								}
-							}
-							const args5: [number] = [rangeStart(Range.bounds<Noisy>(held, s))] satisfies [number];
+							const args5: [number] = [rangeStart(Range.bounds<Noisy>({ 0: 3 } satisfies Noisy, { 0: 4 } satisfies Noisy))] satisfies [number];
 							const args6: Argument[] = [Fmt.arg(args5[0], U8.Display.fmt)] satisfies Argument[];
 							v3 = Fmt.compose(["", "\n"], args6, [{
 								arg: 0,
@@ -822,44 +787,44 @@ export function main(): undefined {
 							print(v3);
 							print(Fmt.compose(["end of main\n"], [], []));
 							return;
-						} catch (thrown6) {
-							unwound6 = true;
-							unwinding(thrown6, () => {
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
 								dropGlue14(_pair);
 							});
-							throw thrown6;
+							throw thrown4;
 						} finally {
-							if (!unwound6) {
+							if (!unwound4) {
 								dropGlue14(_pair);
 							}
 						}
 					}
-				} catch (thrown7) {
-					unwound7 = true;
-					unwinding(thrown7, () => {
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
 						if (live2) {
 							dropGlue10(holder);
 						}
 					});
-					throw thrown7;
+					throw thrown5;
 				} finally {
-					if (!unwound7) {
+					if (!unwound5) {
 						if (live2) {
 							dropGlue10(holder);
 						}
 					}
 				}
 			}
-		} catch (thrown8) {
-			unwound8 = true;
-			unwinding(thrown8, () => {
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
 				if (live) {
 					dropGlue9(guards);
 				}
 			});
-			throw thrown8;
+			throw thrown6;
 		} finally {
-			if (!unwound8) {
+			if (!unwound6) {
 				if (live) {
 					dropGlue9(guards);
 				}
@@ -870,7 +835,7 @@ export function main(): undefined {
 export const impl1 = { describe: (arg0: number, caller0?: LocationType): RustStringType => {
 	return describe(arg0);
 } };
-const pointed$[crate]_90805: {
+const pointed$[crate]_102447: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Guard<number>;
 }["call"] = (argument0: number) => {
 	return {
@@ -878,4 +843,4 @@ const pointed$[crate]_90805: {
 		[Destructor.RECORDS]: [U32.Display]
 	};
 };
-Island.registerValue("[crate]:90805", pointed$[crate]_90805);
+Island.registerValue("[crate]:102447", pointed$[crate]_102447);

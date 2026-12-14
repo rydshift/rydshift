@@ -10,24 +10,19 @@ import { island } from "./fixtures_islands.island.ts";
 const panicSite0 = Location.at("tooling/fixtures/islands/src/island_handles.rs", 290, 57);
 const panicSite1 = Location.at("tooling/fixtures/islands/src/island_handles.rs", 311, 25);
 const panicSite2 = Location.at("tooling/fixtures/islands/src/island_handles.rs", 346, 31);
-const panicSite3 = Location.at("tooling/fixtures/islands/src/island_handles.rs", 412, 9);
+const panicSite3 = Location.at("tooling/fixtures/islands/src/island_handles.rs", 416, 9);
 function dropGlue0(value: Cell): void {
-	Island.release(island, "rydshift:lib:fixtures_islands:drop:1439", value);
+	Island.release(island, "rydshift:lib:fixtures_islands:drop:2114", value);
 }
-function dropGlue1(value: ResultType<Cell, ParseIntErrorType>): void {
-	if (value.ok) {
-		dropGlue0(value.value);
-	} else {}
+function dropGlue1(value: Words): void {
+	Island.release(island, "rydshift:lib:fixtures_islands:drop:2156", value);
 }
-function dropGlue2(value: Words): void {
-	Island.release(island, "rydshift:lib:fixtures_islands:drop:1481", value);
-}
-function dropGlue3(value: Cell[]): void {
+function dropGlue2(value: Cell[]): void {
 	Vec.dropEach(value, (element) => {
 		dropGlue0(element);
 	});
 }
-function dropGlue4(value: Pair): void {
+function dropGlue3(value: Pair): void {
 	let failure!: unknown;
 	try {
 		dropGlue0(value.left);
@@ -43,19 +38,19 @@ function dropGlue4(value: Pair): void {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue5(value: Text): void {
-	Island.release(island, "rydshift:lib:fixtures_islands:drop:1467", value);
+function dropGlue4(value: Text): void {
+	Island.release(island, "rydshift:lib:fixtures_islands:drop:2142", value);
 }
-function dropGlue6(value: Bits): void {
-	Island.release(island, "rydshift:lib:fixtures_islands:drop:1502", value);
+function dropGlue5(value: Bits): void {
+	Island.release(island, "rydshift:lib:fixtures_islands:drop:2177", value);
 }
-function dropGlue7(value: Words[]): void {
+function dropGlue6(value: Words[]): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue2(element);
+		dropGlue1(element);
 	});
 }
-function dropGlue8(value: Reader): void {
-	Island.release(island, "rydshift:lib:fixtures_islands:drop:1477", value);
+function dropGlue7(value: Reader): void {
+	Island.release(island, "rydshift:lib:fixtures_islands:drop:2152", value);
 }
 export type Cell = Handle;
 export const Cell = {
@@ -63,7 +58,7 @@ export const Cell = {
 		const call = Island.begin();
 		Island.text.encode(call, label);
 		Island.i64.encode(call, value);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1446", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2121", call);
 		const value2 = Island.handle.decode(answer);
 		Island.finish(answer);
 		return value2;
@@ -71,7 +66,7 @@ export const Cell = {
 	get: function(self: Cell): bigint {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1448", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2123", call);
 		const value = Island.i64.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -80,13 +75,13 @@ export const Cell = {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
 		Island.i64.encode(call, value);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1449", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2124", call);
 		Island.finish(answer);
 	},
 	label: function(self: Cell): RustStringType {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1450", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2125", call);
 		const value = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -94,7 +89,7 @@ export const Cell = {
 	labelOf: function(cell2: OptionType<Cell>): RustStringType {
 		const call = Island.begin();
 		Island.option(Island.handle).encode(call, cell2);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1451", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2126", call);
 		const value = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -102,7 +97,7 @@ export const Cell = {
 	readThrough: function(cell2: Cell): bigint {
 		const call = Island.begin();
 		Island.handle.encode(call, cell2);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1452", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2127", call);
 		const value = Island.i64.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -126,12 +121,12 @@ export const Cell = {
 		}
 	}
 };
-type Address = Handle;
+export type Address = Handle;
 export function fmt(self: Cell, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	const call = Island.begin();
 	Island.handle.encode(call, self);
 	Island.formatter.encode(call, formatter);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1457", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:2132", call, (changed) => {
 		Island.formatted(formatter, Island.text.decode(changed));
 	});
 	const value = Island.result(Island.unit, Island.fmtError).decode(answer);
@@ -142,7 +137,7 @@ export function fmt2(self: Cell, formatter: FormatterType): ResultType<undefined
 	const call = Island.begin();
 	Island.handle.encode(call, self);
 	Island.formatter.encode(call, formatter);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1459", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:2134", call, (changed) => {
 		Island.formatted(formatter, Island.text.decode(changed));
 	});
 	const value = Island.result(Island.unit, Island.fmtError).decode(answer);
@@ -201,67 +196,41 @@ export function larger(left: Cell, right: Cell): Cell {
 export function parse(label: string, text: string): ResultType<Cell, RustStringType> {
 	const s: ResultType<bigint, ParseIntErrorType> = I64.fromStr(text);
 	const label2: string = label;
-	const held: ResultType<Cell, ParseIntErrorType> = Result.map(s, (value: bigint): Cell => {
+	return Result.mapErr(Result.map(s, (value: bigint): Cell => {
 		return Cell.make(label2, value);
+	}), (error: ParseIntErrorType): RustStringType => {
+		let v!: RustStringType;
+		let v2!: Arguments;
+		const args: [string, ParseIntErrorType] = [text, error] satisfies [string, ParseIntErrorType];
+		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], ParseIntError.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"`",
+			"` is no number: ",
+			""
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		v = RustString.format(v2);
+		return v;
 	});
-	let s2!: {
-		"call"(arg0: ParseIntErrorType, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-	}["call"];
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s2 = (error: ParseIntErrorType): RustStringType => {
-				let v!: RustStringType;
-				let v2!: Arguments;
-				const args: [string, ParseIntErrorType] = [text, error] satisfies [string, ParseIntErrorType];
-				const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], ParseIntError.Display.fmt)] satisfies Argument[];
-				v2 = Fmt.compose([
-					"`",
-					"` is no number: ",
-					""
-				], args2, [{
-					arg: 0,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				}, {
-					arg: 1,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				}]);
-				v = RustString.format(v2);
-				return v;
-			};
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue1(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue1(held);
-				}
-			}
-		}
-	}
-	return Result.mapErr(held, s2);
 }
 export function holding(label: string, value: bigint): OptionType<Cell> {
 	const s: boolean = value !== 0n;
@@ -320,7 +289,7 @@ export function largest(cells: Cell[] | SliceMut<Cell>): OptionType<Cell> {
 		return Cell.get(cell2);
 	}, I64.Ord, I64.PartialOrd);
 }
-type Pair = {
+export type Pair = {
 	left: Cell;
 	right: Cell;
 };
@@ -329,7 +298,7 @@ export const Text = {
 	of: function(text: string): Text {
 		const call = Island.begin();
 		Island.text.encode(call, text);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1474", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2149", call);
 		const value = Island.handle.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -337,7 +306,7 @@ export const Text = {
 	text: function(self: Text): RustStringType {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1475", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2150", call);
 		const value = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -345,7 +314,7 @@ export const Text = {
 	reader: function(self: Text): Reader {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1476", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2151", call);
 		const value = Island.handle.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -354,7 +323,7 @@ export const Text = {
 export function clone(self: Text): Text {
 	const call = Island.begin();
 	Island.handle.encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1469", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2144", call);
 	const value = Island.handle.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -363,7 +332,7 @@ export function eq(self: Text, other: Text): boolean {
 	const call = Island.begin();
 	Island.handle.encode(call, self);
 	Island.handle.encode(call, other);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1472", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2147", call);
 	const value = Island.bool.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -373,7 +342,7 @@ export const Reader = {
 	atStart: function(self: Reader): boolean {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1479", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2154", call);
 		const value = Island.bool.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -381,7 +350,7 @@ export const Reader = {
 	text: function(self: Reader): RustStringType {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1480", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2155", call);
 		const value = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -391,7 +360,7 @@ export type Words = Handle;
 export const Words = { nextWord: function(self: Words): OptionType<string> {
 	const call = Island.begin();
 	Island.handle.encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1486", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2161", call);
 	const value = Island.option(Island.text).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -399,13 +368,13 @@ export const Words = { nextWord: function(self: Words): OptionType<string> {
 export function words(text: string): Words {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1482", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2157", call);
 	const value = Island.handle.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function checkedWords(text: string): ResultType<Words, RustStringType> {
-	if (Iter.any(Str.split(text, " ", "char"), pointed$[crate]_22556)) {
+	if (Iter.any(Str.split(text, " ", "char"), pointed$[crate]_33580)) {
 		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [string] = [text] satisfies [string];
@@ -438,14 +407,14 @@ export function skipped(words2: Words): Words {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue2(words2);
+					dropGlue1(words2);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue2(words2);
+					dropGlue1(words2);
 				}
 			}
 		}
@@ -454,7 +423,7 @@ export function skipped(words2: Words): Words {
 export function keptLength(text: Text): number | bigint {
 	const call = Island.begin();
 	Island.handle.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1487", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2162", call);
 	const value = Island.usize.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -464,34 +433,29 @@ export const Start = {
 	of: function(text: string): Start {
 		const call = Island.begin();
 		Island.text.encode(call, text);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1494", call);
-		const value = Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:1488").decode(answer);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2169", call);
+		const value = Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:2163").decode(answer);
 		Island.finish(answer);
 		return value;
 	},
 	is: function(self: Start, other: Start): boolean {
 		const call = Island.begin();
-		Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:1488").encode(call, self);
-		Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:1488").encode(call, other);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1495", call);
+		Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:2163").encode(call, self);
+		Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:2163").encode(call, other);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2170", call);
 		const value = Island.bool.decode(answer);
 		Island.finish(answer);
 		return value;
 	},
 	advance: function(self: Start): undefined {
 		const call = Island.begin();
-		Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:1488").encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1496", call);
+		Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:2163").encode(call, self);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2171", call);
 		Island.finish(answer);
 	}
 };
 export function clone2(self: Start): Start {
-	const call = Island.begin();
-	Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:1488").encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1491", call);
-	const value = Island.copiedHandle(island, "rydshift:lib:fixtures_islands:drop:1488").decode(answer);
-	Island.finish(answer);
-	return value;
+	return Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", self);
 }
 export type Span = {
 	start: Start;
@@ -500,7 +464,7 @@ export type Span = {
 export function clone3(self: Span): Span {
 	const copy: Span = self;
 	return {
-		start: Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", copy.start),
+		start: Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", copy.start),
 		length: copy.length
 	} satisfies Span;
 }
@@ -509,7 +473,7 @@ export const Bits = {
 	of: function(float: number): Bits {
 		const call = Island.begin();
 		Island.f32.encode(call, float);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1504", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2179", call);
 		const value = Island.handle.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -517,13 +481,13 @@ export const Bits = {
 	integer: function(self: Bits): number {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1505", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2180", call);
 		const value = Island.u32.decode(answer);
 		Island.finish(answer);
 		return value;
 	}
 };
-function show(cell2: Cell): undefined {
+export function show(cell2: Cell): undefined {
 	let v!: Arguments;
 	const args: [RustStringType, bigint] = [Cell.label(cell2), Cell.get(cell2)] satisfies [RustStringType, bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], I64.Display.fmt)] satisfies Argument[];
@@ -790,7 +754,7 @@ export function main(): undefined {
 							}]);
 							print(v8);
 							live2 = false;
-							dropGlue3(cells);
+							dropGlue2(cells);
 							print(Fmt.compose(["cells dropped\n"], [], []));
 							live3 = false;
 							const held: Cell = removed;
@@ -864,7 +828,7 @@ export function main(): undefined {
 										print(v9);
 									}
 									if (!matched) {
-										panicLiteral("internal error: entered unreachable code: no match arm matched");
+										return panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
 									let patternValue3: ResultType<Cell, RustStringType> = parse("unparsed", "twelve");
 									let matched2: boolean = false;
@@ -908,10 +872,12 @@ export function main(): undefined {
 										print(v10);
 									}
 									if (!matched2) {
-										panicLiteral("internal error: entered unreachable code: no match arm matched");
+										return panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
-									loop: for (const item of [0n, 4n] satisfies bigint[]) {
-										const value: bigint = item;
+									const items: bigint[] = [0n, 4n] satisfies bigint[];
+									const len = items.length;
+									loop: for (let i = 0; i < len; i = i + 1) {
+										const value: bigint = items[i] as bigint;
 										let patternValue4: OptionType<Cell> = holding("held", value);
 										let matched3: boolean = false;
 										let cell7!: Cell;
@@ -953,7 +919,7 @@ export function main(): undefined {
 											print(v11);
 										}
 										if (!matched3) {
-											panicLiteral("internal error: entered unreachable code: no match arm matched");
+											return panicLiteral("internal error: entered unreachable code: no match arm matched");
 										}
 									}
 									let slot: Cell = Cell.make("slot", 1n);
@@ -1017,7 +983,7 @@ export function main(): undefined {
 															}]);
 															print(v12);
 															live6 = false;
-															dropGlue4(pair);
+															dropGlue3(pair);
 															const shown: Cell = Cell.make("shown", 7n);
 															let live7 = true;
 															{
@@ -1200,7 +1166,7 @@ export function main(): undefined {
 																			}]);
 																			print(v18);
 																			live9 = false;
-																			dropGlue3(several);
+																			dropGlue2(several);
 																			live7 = false;
 																			dropGlue0(shown);
 																			const hello: Text = Text.of("hello");
@@ -1269,14 +1235,14 @@ export function main(): undefined {
 																									unwound8 = true;
 																									unwinding(thrown8, () => {
 																										if (tmp !== void 0) {
-																											dropGlue5(tmp);
+																											dropGlue4(tmp);
 																										}
 																									});
 																									throw thrown8;
 																								} finally {
 																									if (!unwound8) {
 																										if (tmp !== void 0) {
-																											dropGlue5(tmp);
+																											dropGlue4(tmp);
 																										}
 																									}
 																								}
@@ -1314,8 +1280,8 @@ export function main(): undefined {
 																										debugHex: null
 																									}]);
 																									print(v21);
-																									const lent: RustStringType = RustString.from("lent to the island");
-																									let read: Words = words(lent.text);
+																									const lent2: RustStringType = RustString.from("lent to the island");
+																									let read: Words = words(lent2.text);
 																									let live10 = true;
 																									{
 																										let unwound14 = false;
@@ -1365,9 +1331,11 @@ export function main(): undefined {
 																														}
 																													}
 																													live11 = false;
-																													dropGlue2(rest);
-																													loop3: for (const item2 of ["two words", "an  empty"] satisfies string[]) {
-																														const text: string = item2;
+																													dropGlue1(rest);
+																													const items2: string[] = ["two words", "an  empty"] satisfies string[];
+																													const len2 = items2.length;
+																													loop3: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+																														const text: string = items2[i2] as string;
 																														let patternValue6: ResultType<Words, RustStringType> = checkedWords(text);
 																														let matched4: boolean = false;
 																														let checked!: Words;
@@ -1394,12 +1362,12 @@ export function main(): undefined {
 																																} catch (thrown9) {
 																																	unwound9 = true;
 																																	unwinding(thrown9, () => {
-																																		dropGlue2(checked);
+																																		dropGlue1(checked);
 																																	});
 																																	throw thrown9;
 																																} finally {
 																																	if (!unwound9) {
-																																		dropGlue2(checked);
+																																		dropGlue1(checked);
 																																	}
 																																}
 																															}
@@ -1424,10 +1392,10 @@ export function main(): undefined {
 																															print(v25);
 																														}
 																														if (!matched4) {
-																															panicLiteral("internal error: entered unreachable code: no match arm matched");
+																															return panicLiteral("internal error: entered unreachable code: no match arm matched");
 																														}
 																													}
-																													const many: Words[] = Iter.collectVec(Iter.map(Vec.intoIter<string>(["a b", "c"] satisfies string[], void 0, "positional"), words), dropGlue2, {
+																													const many: Words[] = Iter.collectVec(Iter.map(Vec.intoIter<string>(["a b", "c"] satisfies string[], void 0, "positional"), words), dropGlue1, {
 																														size: 24,
 																														align: 8,
 																														niche: {
@@ -1449,7 +1417,7 @@ export function main(): undefined {
 																														try {
 																															let v26!: Arguments;
 																															live12 = false;
-																															const args49: [OptionType<string>[]] = [Iter.collectVec(Iter.map(Vec.intoIter<Words>(many, dropGlue2), (each: Words): OptionType<string> => {
+																															const args49: [OptionType<string>[]] = [Iter.collectVec(Iter.map(Vec.intoIter<Words>(many, dropGlue1), (each: Words): OptionType<string> => {
 																																{
 																																	let unwound10 = false;
 																																	try {
@@ -1457,12 +1425,12 @@ export function main(): undefined {
 																																	} catch (thrown10) {
 																																		unwound10 = true;
 																																		unwinding(thrown10, () => {
-																																			dropGlue2(each);
+																																			dropGlue1(each);
 																																		});
 																																		throw thrown10;
 																																	} finally {
 																																		if (!unwound10) {
-																																			dropGlue2(each);
+																																			dropGlue1(each);
 																																		}
 																																	}
 																																}
@@ -1512,14 +1480,14 @@ export function main(): undefined {
 																															}]);
 																															print(v27);
 																															const start: Start = Start.of("start");
-																															const copied: Start = Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", start);
-																															let advanced: Start = Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", start);
+																															const copied: Start = Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", start);
+																															let advanced: Start = Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", start);
 																															Start.advance(advanced);
 																															let v28!: Arguments;
 																															const args53: [boolean, boolean, boolean] = [
-																																Start.is(Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", copied), Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", start)),
-																																Start.is(Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", advanced), Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", start)),
-																																Start.is(impl14.clone(start), Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", start))
+																																Start.is(Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", copied), Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", start)),
+																																Start.is(Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", advanced), Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", start)),
+																																Start.is(impl14.clone(start), Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", start))
 																															] satisfies [boolean, boolean, boolean];
 																															const args54: Argument[] = [
 																																Fmt.arg(args53[0], Bool.Display.fmt),
@@ -1568,24 +1536,24 @@ export function main(): undefined {
 																															]);
 																															print(v28);
 																															const span: Span = {
-																																start: Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", start),
+																																start: Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", start),
 																																length: 5
 																															} satisfies Span;
 																															const copy2: Span = span;
 																															let moved: Span = {
-																																start: Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", copy2.start),
+																																start: Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", copy2.start),
 																																length: copy2.length
 																															} satisfies Span;
 																															Start.advance(moved.start);
-																															const repeat: Start = Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", start);
+																															const repeat: Start = Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", start);
 																															const starts: Start[] = Array.from({ length: 2 }, () => {
-																																return Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", repeat);
+																																return Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", repeat);
 																															});
 																															let v29!: Arguments;
 																															const args55: [boolean, number | bigint, boolean] = [
-																																Start.is(Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", moved.start), Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", span.start)),
+																																Start.is(Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", moved.start), Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", span.start)),
 																																span.length,
-																																Start.is(Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", Vec.index(starts, IntegerCrossing.narrowHybrid(1), panicSite3)), Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", start))
+																																Start.is(Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", Vec.index(starts, IntegerCrossing.narrowHybrid(1), panicSite3)), Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", start))
 																															] satisfies [boolean, number | bigint, boolean];
 																															const args56: Argument[] = [
 																																Fmt.arg(args55[0], Bool.Display.fmt),
@@ -1673,12 +1641,12 @@ export function main(): undefined {
 																																} catch (thrown11) {
 																																	unwound11 = true;
 																																	unwinding(thrown11, () => {
-																																		dropGlue6(bits);
+																																		dropGlue5(bits);
 																																	});
 																																	throw thrown11;
 																																} finally {
 																																	if (!unwound11) {
-																																		dropGlue6(bits);
+																																		dropGlue5(bits);
 																																	}
 																																}
 																															}
@@ -1686,14 +1654,14 @@ export function main(): undefined {
 																															unwound12 = true;
 																															unwinding(thrown12, () => {
 																																if (live12) {
-																																	dropGlue7(many);
+																																	dropGlue6(many);
 																																}
 																															});
 																															throw thrown12;
 																														} finally {
 																															if (!unwound12) {
 																																if (live12) {
-																																	dropGlue7(many);
+																																	dropGlue6(many);
 																																}
 																															}
 																														}
@@ -1702,14 +1670,14 @@ export function main(): undefined {
 																													unwound13 = true;
 																													unwinding(thrown13, () => {
 																														if (live11) {
-																															dropGlue2(rest);
+																															dropGlue1(rest);
 																														}
 																													});
 																													throw thrown13;
 																												} finally {
 																													if (!unwound13) {
 																														if (live11) {
-																															dropGlue2(rest);
+																															dropGlue1(rest);
 																														}
 																													}
 																												}
@@ -1718,14 +1686,14 @@ export function main(): undefined {
 																											unwound14 = true;
 																											unwinding(thrown14, () => {
 																												if (live10) {
-																													dropGlue2(read);
+																													dropGlue1(read);
 																												}
 																											});
 																											throw thrown14;
 																										} finally {
 																											if (!unwound14) {
 																												if (live10) {
-																													dropGlue2(read);
+																													dropGlue1(read);
 																												}
 																											}
 																										}
@@ -1733,36 +1701,36 @@ export function main(): undefined {
 																								} catch (thrown15) {
 																									unwound15 = true;
 																									unwinding(thrown15, () => {
-																										dropGlue8(reader);
+																										dropGlue7(reader);
 																									});
 																									throw thrown15;
 																								} finally {
 																									if (!unwound15) {
-																										dropGlue8(reader);
+																										dropGlue7(reader);
 																									}
 																								}
 																							}
 																						} catch (thrown16) {
 																							unwound16 = true;
 																							unwinding(thrown16, () => {
-																								dropGlue5(copy);
+																								dropGlue4(copy);
 																							});
 																							throw thrown16;
 																						} finally {
 																							if (!unwound16) {
-																								dropGlue5(copy);
+																								dropGlue4(copy);
 																							}
 																						}
 																					}
 																				} catch (thrown17) {
 																					unwound17 = true;
 																					unwinding(thrown17, () => {
-																						dropGlue5(hello);
+																						dropGlue4(hello);
 																					});
 																					throw thrown17;
 																				} finally {
 																					if (!unwound17) {
-																						dropGlue5(hello);
+																						dropGlue4(hello);
 																					}
 																				}
 																			}
@@ -1770,14 +1738,14 @@ export function main(): undefined {
 																			unwound18 = true;
 																			unwinding(thrown18, () => {
 																				if (live9) {
-																					dropGlue3(several);
+																					dropGlue2(several);
 																				}
 																			});
 																			throw thrown18;
 																		} finally {
 																			if (!unwound18) {
 																				if (live9) {
-																					dropGlue3(several);
+																					dropGlue2(several);
 																				}
 																			}
 																		}
@@ -1802,14 +1770,14 @@ export function main(): undefined {
 															unwound20 = true;
 															unwinding(thrown20, () => {
 																if (live6) {
-																	dropGlue4(pair);
+																	dropGlue3(pair);
 																}
 															});
 															throw thrown20;
 														} finally {
 															if (!unwound20) {
 																if (live6) {
-																	dropGlue4(pair);
+																	dropGlue3(pair);
 																}
 															}
 														}
@@ -1870,14 +1838,14 @@ export function main(): undefined {
 					unwound25 = true;
 					unwinding(thrown25, () => {
 						if (live2) {
-							dropGlue3(cells);
+							dropGlue2(cells);
 						}
 					});
 					throw thrown25;
 				} finally {
 					if (!unwound25) {
 						if (live2) {
-							dropGlue3(cells);
+							dropGlue2(cells);
 						}
 					}
 				}
@@ -1957,7 +1925,7 @@ export const impl14 = { clone: (arg0: Start, _at?: LocationType): Start => {
 	return clone2(arg0);
 } };
 export const impl15 = { clone: (value: Start): Start => {
-	return Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", value);
+	return Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", value);
 } };
 export const impl18 = { clone: (arg0: Span, _at?: LocationType): Span => {
 	return clone3(arg0);
@@ -1965,13 +1933,13 @@ export const impl18 = { clone: (arg0: Span, _at?: LocationType): Span => {
 export const impl19 = { clone: (value: Span): Span => {
 	const copy: Span = value;
 	return {
-		start: Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:1488", "rydshift:lib:fixtures_islands:drop:1488", copy.start),
+		start: Island.copyHandle(island, "rydshift:lib:fixtures_islands:copy:2163", "rydshift:lib:fixtures_islands:drop:2163", copy.start),
 		length: copy.length
 	} satisfies Span;
 } };
-const pointed$[crate]_22556: {
+const pointed$[crate]_33580: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Str.isEmpty(argument0_);
 };
-Island.registerValue("[crate]:22556", pointed$[crate]_22556);
+Island.registerValue("[crate]:33580", pointed$[crate]_33580);

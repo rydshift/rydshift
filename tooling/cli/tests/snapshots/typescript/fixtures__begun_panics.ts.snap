@@ -2,14 +2,14 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Str, RustString, Fmt, Dyn, Closure, print, Island, some, panicLiteral, unwinding, Option, Never, Discriminant, Unwind, Location } from "@rydshift/mirror";
+import { U8, U32, Str, RustString, Fmt, Dyn, Closure, print, Island, some, panicLiteral, unwinding, Option, Discriminant, Unwind, Location } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument, RustStringType, LocationType, PanicHookInfo } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/begun_panics.rs", 21, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/begun_panics.rs", 25, 5);
 const panicSite2 = Location.at("tooling/fixtures/src/begun_panics.rs", 29, 5);
 const panicSite3 = Location.at("tooling/fixtures/src/begun_panics.rs", 47, 5);
 const panicSite4 = Location.at("tooling/fixtures/src/begun_panics.rs", 51, 5);
-function caught(run: {
+export function caught(run: {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]): undefined {
 	let patternValue: ResultType<undefined, DynType<{
@@ -199,8 +199,8 @@ function caught(run: {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function begunWithAString(): undefined {
-	Unwind.panicAny(RustString.from("a string"), "[identity]", {
+export function begunWithAString(): undefined {
+	return Unwind.panicAny(RustString.from("a string"), "[identity]", {
 		literal: "[identity]",
 		formatted: "[identity]",
 		literalLayout: {
@@ -251,10 +251,9 @@ function begunWithAString(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	return Never.unreachable();
 }
-function begunWithText(): undefined {
-	Unwind.panicAny("text", "[identity]", {
+export function begunWithText(): undefined {
+	return Unwind.panicAny("text", "[identity]", {
 		literal: "[identity]",
 		formatted: "[identity]",
 		literalLayout: {
@@ -305,10 +304,9 @@ function begunWithText(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	return Never.unreachable();
 }
-function begunWithANumber(): undefined {
-	Unwind.panicAny(7, "[identity]", {
+export function begunWithANumber(): undefined {
+	return Unwind.panicAny(7, "[identity]", {
 		literal: "[identity]",
 		formatted: "[identity]",
 		literalLayout: {
@@ -353,7 +351,6 @@ function begunWithANumber(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	return Never.unreachable();
 }
 export function main(): undefined {
 	Unwind.setHook((info: PanicHookInfo): undefined => {
@@ -436,7 +433,7 @@ export function main(): undefined {
 export function panicCaseBeginPanicWithAString(): undefined {
 	let v!: RustStringType;
 	v = RustString.format(Fmt.compose(["formatted 3"], [], []));
-	Unwind.panicAny(v, "[identity]", {
+	return Unwind.panicAny(v, "[identity]", {
 		literal: "[identity]",
 		formatted: "[identity]",
 		literalLayout: {
@@ -487,10 +484,9 @@ export function panicCaseBeginPanicWithAString(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	return Never.unreachable();
 }
 export function panicCaseBeginPanicWithANumber(): undefined {
-	Unwind.panicAny(5n, "[identity]", {
+	return Unwind.panicAny(5n, "[identity]", {
 		literal: "[identity]",
 		formatted: "[identity]",
 		literalLayout: {
@@ -535,8 +531,7 @@ export function panicCaseBeginPanicWithANumber(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	return Never.unreachable();
 }
-Island.registerValue("[crate]:1041", begunWithAString);
-Island.registerValue("[crate]:1042", begunWithText);
-Island.registerValue("[crate]:1043", begunWithANumber);
+Island.registerValue("[crate]:1167", begunWithAString);
+Island.registerValue("[crate]:1168", begunWithText);
+Island.registerValue("[crate]:1169", begunWithANumber);

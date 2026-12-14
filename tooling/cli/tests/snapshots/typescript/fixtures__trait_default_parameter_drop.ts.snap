@@ -3,11 +3,11 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Str, Fmt, print, unwinding } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -34,16 +34,10 @@ export type ConsumeRecord<
 > = {
 	"consume"(arg0: Value): undefined;
 };
-export type ConsumeObjectRecord<
-	Self,
-	Value
-> = {
-	"consume"(arg0: Value): undefined;
-};
 export function consume<
 	Self,
 	Value
->(value: Value, dictionary2: DynBound<Self, ConsumeObjectRecord<Self, Value>, ConsumeRecord<Self, Value>>, drop0?: (value: Self) => void, drop1?: (value: Value) => void): undefined {
+>(value: Value, dictionary2: ConsumeRecord<Self, Value>, drop0?: (value: Self) => void, drop1?: (value: Value) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;

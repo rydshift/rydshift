@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground_islands.std-locations.ts";
-import { I64, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, format, print, Island, Vec, Mem, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, ParseIntErrorType, FormatterType, SliceMut, FmtErrorType, Handle, LocationType } from "@rydshift/mirror";
+import { I64, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Island, Vec, Mem, Cmp, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, ParseIntErrorType, FormatterType, SliceMut, FmtErrorType, RustStringType, Handle, LocationType } from "@rydshift/mirror";
 import "../crossed_errors.ts";
 import "../crossed_writers.ts";
 import { island } from "../testground_islands.island.ts";
@@ -12,10 +12,10 @@ const panicSite1 = Location.at("tooling/testground/islands/src/held_in_island/ha
 const panicSite2 = Location.at("tooling/testground/islands/src/held_in_island/handles.rs", 305, 31);
 const panicSite3 = Location.at("tooling/testground/islands/src/held_in_island/handles.rs", 356, 9);
 function dropGlue0(value: Cell): void {
-	Island.release(island, "rydshift:lib:testground_islands:drop:2557", value);
+	Island.release(island, "rydshift:lib:testground_islands:drop:2777", value);
 }
 function dropGlue1(value: Tokens): void {
-	Island.release(island, "rydshift:lib:testground_islands:drop:2598", value);
+	Island.release(island, "rydshift:lib:testground_islands:drop:2818", value);
 }
 function dropGlue2(value: Cell[]): void {
 	Vec.dropEach(value, (element) => {
@@ -44,13 +44,13 @@ function dropGlue4(value: Pair): void {
 	}
 }
 function dropGlue5(value: Bits): void {
-	Island.release(island, "rydshift:lib:testground_islands:drop:2618", value);
+	Island.release(island, "rydshift:lib:testground_islands:drop:2838", value);
 }
 function dropGlue6(value: Text): void {
-	Island.release(island, "rydshift:lib:testground_islands:drop:2585", value);
+	Island.release(island, "rydshift:lib:testground_islands:drop:2805", value);
 }
 function dropGlue7(value: Reader): void {
-	Island.release(island, "rydshift:lib:testground_islands:drop:2595", value);
+	Island.release(island, "rydshift:lib:testground_islands:drop:2815", value);
 }
 export type Cell = Handle;
 export const Cell = {
@@ -58,7 +58,7 @@ export const Cell = {
 		const call = Island.begin();
 		Island.text.encode(call, label);
 		Island.i64.encode(call, value);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2564", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2784", call);
 		const value2 = Island.handle.decode(answer);
 		Island.finish(answer);
 		return value2;
@@ -66,7 +66,7 @@ export const Cell = {
 	get: function(self: Cell): bigint {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2566", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2786", call);
 		const value = Island.i64.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -75,29 +75,29 @@ export const Cell = {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
 		Island.i64.encode(call, value);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2567", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2787", call);
 		Island.finish(answer);
 	},
-	label: function(self: Cell): string {
+	label: function(self: Cell): RustStringType {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2568", call);
-		const value = Island.string.decode(answer);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2788", call);
+		const value = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value;
 	},
-	labelOf: function(cell2: OptionType<Cell>): string {
+	labelOf: function(cell2: OptionType<Cell>): RustStringType {
 		const call = Island.begin();
 		Island.option(Island.handle).encode(call, cell2);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2569", call);
-		const value = Island.string.decode(answer);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2789", call);
+		const value = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value;
 	},
 	readThrough: function(cell2: Cell): bigint {
 		const call = Island.begin();
 		Island.handle.encode(call, cell2);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2570", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2790", call);
 		const value = Island.i64.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -126,7 +126,7 @@ export function fmt(self: Cell, formatter: FormatterType): ResultType<undefined,
 	const call = Island.begin();
 	Island.handle.encode(call, self);
 	Island.formatter.encode(call, formatter);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2575", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2795", call, (changed) => {
 		Island.formatted(formatter, Island.text.decode(changed));
 	});
 	const value = Island.result(Island.unit, Island.fmtError).decode(answer);
@@ -137,7 +137,7 @@ export function fmt2(self: Cell, formatter: FormatterType): ResultType<undefined
 	const call = Island.begin();
 	Island.handle.encode(call, self);
 	Island.formatter.encode(call, formatter);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2577", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2797", call, (changed) => {
 		Island.formatted(formatter, Island.text.decode(changed));
 	});
 	const value = Island.result(Island.unit, Island.fmtError).decode(answer);
@@ -193,13 +193,13 @@ export function larger(left: Cell, right: Cell): Cell {
 		}
 	}
 }
-export function parse(label: string, text: string): ResultType<Cell, string> {
+export function parse(label: string, text: string): ResultType<Cell, RustStringType> {
 	const s: ResultType<bigint, ParseIntErrorType> = I64.fromStr(text);
 	const label2: string = label;
 	return Result.mapErr(Result.map(s, (value: bigint): Cell => {
 		return Cell.make(label2, value);
-	}), (error: ParseIntErrorType): string => {
-		let v!: string;
+	}), (error: ParseIntErrorType): RustStringType => {
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [string, ParseIntErrorType] = [text, error] satisfies [string, ParseIntErrorType];
 		const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], ParseIntError.Display.fmt)] satisfies Argument[];
@@ -228,7 +228,7 @@ export function parse(label: string, text: string): ResultType<Cell, string> {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	});
 }
@@ -298,23 +298,23 @@ export const Text = {
 	of: function(text: string): Text {
 		const call = Island.begin();
 		Island.text.encode(call, text);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2592", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2812", call);
 		const value = Island.handle.decode(answer);
 		Island.finish(answer);
 		return value;
 	},
-	text: function(self: Text): string {
+	text: function(self: Text): RustStringType {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2593", call);
-		const value = Island.string.decode(answer);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2813", call);
+		const value = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value;
 	},
 	reader: function(self: Text): Reader {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2594", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2814", call);
 		const value = Island.handle.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -323,7 +323,7 @@ export const Text = {
 export function clone(self: Text): Text {
 	const call = Island.begin();
 	Island.handle.encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2587", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2807", call);
 	const value = Island.handle.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -332,7 +332,7 @@ export function eq(self: Text, other: Text): boolean {
 	const call = Island.begin();
 	Island.handle.encode(call, self);
 	Island.handle.encode(call, other);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2590", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2810", call);
 	const value = Island.bool.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -341,7 +341,7 @@ export type Reader = Handle;
 export const Reader = { atStart: function(self: Reader): boolean {
 	const call = Island.begin();
 	Island.handle.encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2597", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2817", call);
 	const value = Island.bool.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -350,16 +350,16 @@ export type Tokens = Handle;
 export const Tokens = { token: function(self: Tokens): OptionType<string> {
 	const call = Island.begin();
 	Island.handle.encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2602", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2822", call);
 	const value = Island.option(Island.text).decode(answer);
 	Island.finish(answer);
 	return value;
 } };
-export function tokens(text: string): ResultType<Tokens, string> {
+export function tokens(text: string): ResultType<Tokens, RustStringType> {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2599", call);
-	const value = Island.result(Island.handle, Island.string).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2819", call);
+	const value = Island.result(Island.handle, Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
 }
@@ -391,7 +391,7 @@ export function pastOne(tokens2: Tokens): Tokens {
 export function keptLength(text: Text): number | bigint {
 	const call = Island.begin();
 	Island.handle.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2603", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2823", call);
 	const value = Island.usize.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -401,34 +401,29 @@ export const Start = {
 	of: function(text: string): Start {
 		const call = Island.begin();
 		Island.text.encode(call, text);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2610", call);
-		const value = Island.copiedHandle(island, "rydshift:lib:testground_islands:drop:2604").decode(answer);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2830", call);
+		const value = Island.copiedHandle(island, "rydshift:lib:testground_islands:drop:2824").decode(answer);
 		Island.finish(answer);
 		return value;
 	},
 	is: function(self: Start, other: Start): boolean {
 		const call = Island.begin();
-		Island.copiedHandle(island, "rydshift:lib:testground_islands:drop:2604").encode(call, self);
-		Island.copiedHandle(island, "rydshift:lib:testground_islands:drop:2604").encode(call, other);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2611", call);
+		Island.copiedHandle(island, "rydshift:lib:testground_islands:drop:2824").encode(call, self);
+		Island.copiedHandle(island, "rydshift:lib:testground_islands:drop:2824").encode(call, other);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2831", call);
 		const value = Island.bool.decode(answer);
 		Island.finish(answer);
 		return value;
 	},
 	advance: function(self: Start): undefined {
 		const call = Island.begin();
-		Island.copiedHandle(island, "rydshift:lib:testground_islands:drop:2604").encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2612", call);
+		Island.copiedHandle(island, "rydshift:lib:testground_islands:drop:2824").encode(call, self);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2832", call);
 		Island.finish(answer);
 	}
 };
 export function clone2(self: Start): Start {
-	const call = Island.begin();
-	Island.copiedHandle(island, "rydshift:lib:testground_islands:drop:2604").encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2607", call);
-	const value = Island.copiedHandle(island, "rydshift:lib:testground_islands:drop:2604").decode(answer);
-	Island.finish(answer);
-	return value;
+	return Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", self);
 }
 export type Span = {
 	start: Start;
@@ -437,7 +432,7 @@ export type Span = {
 export function clone3(self: Span): Span {
 	const copy: Span = self;
 	return {
-		start: Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", copy.start),
+		start: Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", copy.start),
 		length: copy.length
 	} satisfies Span;
 }
@@ -446,7 +441,7 @@ export const Bits = {
 	of: function(float: number): Bits {
 		const call = Island.begin();
 		Island.f32.encode(call, float);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2620", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2840", call);
 		const value = Island.handle.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -454,7 +449,7 @@ export const Bits = {
 	integer: function(self: Bits): number {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2621", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2841", call);
 		const value = Island.u32.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -472,8 +467,8 @@ export function handles(): undefined {
 				let unwound = false;
 				try {
 					let v!: Arguments;
-					const args: [string, bigint] = [Cell.label(second), Cell.get(first)] satisfies [string, bigint];
-					const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], I64.Display.fmt)] satisfies Argument[];
+					const args: [RustStringType, bigint] = [Cell.label(second), Cell.get(first)] satisfies [RustStringType, bigint];
+					const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], I64.Display.fmt)] satisfies Argument[];
 					v = Fmt.compose([
 						"",
 						" ",
@@ -513,7 +508,7 @@ export function handles(): undefined {
 				}
 			}
 			let cells: Cell[] = Iter.collectVec(Iter.map(RangeInclusive.new<bigint>(1n, 3n, I64), (index: bigint): Cell => {
-				let v2!: string;
+				let v2!: RustStringType;
 				let v3!: Arguments;
 				const args3: [bigint] = [index] satisfies [bigint];
 				const args4: Argument[] = [Fmt.arg(args3[0], I64.Display.fmt)] satisfies Argument[];
@@ -528,8 +523,8 @@ export function handles(): undefined {
 					precision: null,
 					debugHex: null
 				}]);
-				v2 = format(v3);
-				return Cell.make(v2, I64.mul(index, 11n, panicSite0));
+				v2 = RustString.format(v3);
+				return Cell.make(v2.text, I64.mul(index, 11n, panicSite0));
 			}), dropGlue0, {
 				size: 32,
 				align: 8,
@@ -552,8 +547,8 @@ export function handles(): undefined {
 				try {
 					Vec.push(cells, Cell.make("pushed", 5n));
 					let v4!: Arguments;
-					const args5: [bigint, OptionType<string>] = [total(cells), Option.map(largest(cells), Cell.label)] satisfies [bigint, OptionType<string>];
-					const args6: Argument[] = [Fmt.arg(args5[0], I64.Display.fmt), Fmt.arg(args5[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+					const args5: [bigint, OptionType<RustStringType>] = [total(cells), Option.map(largest(cells), Cell.label)] satisfies [bigint, OptionType<RustStringType>];
+					const args6: Argument[] = [Fmt.arg(args5[0], I64.Display.fmt), Fmt.arg(args5[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 					v4 = Fmt.compose([
 						"total ",
 						" largest ",
@@ -580,7 +575,7 @@ export function handles(): undefined {
 						debugHex: null
 					}]);
 					print(v4);
-					const overTwenty: string[] = Iter.collectVec(Iter.map(Iter.filter(Vec.iter(cells), (cell2: Cell): boolean => {
+					const overTwenty: RustStringType[] = Iter.collectVec(Iter.map(Iter.filter(Vec.iter(cells), (cell2: Cell): boolean => {
 						return Cell.readThrough(cell2) > 20n;
 					}), Cell.label), void 0, {
 						size: 24,
@@ -599,8 +594,8 @@ export function handles(): undefined {
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					let v5!: Arguments;
-					const args7: [string[]] = [overTwenty] satisfies [string[]];
-					const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+					const args7: [RustStringType[]] = [overTwenty] satisfies [RustStringType[]];
+					const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 					v5 = Fmt.compose(["over twenty ", "\n"], args8, [{
 						arg: 0,
 						fill: " ",
@@ -614,8 +609,8 @@ export function handles(): undefined {
 					}]);
 					print(v5);
 					let v6!: Arguments;
-					const args9: [string, string] = [Cell.labelOf(Vec.first(cells)), Cell.labelOf(null)] satisfies [string, string];
-					const args10: Argument[] = [Fmt.arg(args9[0], Str.Debug.fmt), Fmt.arg(args9[1], Str.Debug.fmt)] satisfies Argument[];
+					const args9: [RustStringType, RustStringType] = [Cell.labelOf(Vec.first(cells)), Cell.labelOf(null)] satisfies [RustStringType, RustStringType];
+					const args10: Argument[] = [Fmt.arg(args9[0], RustString.Debug.fmt), Fmt.arg(args9[1], RustString.Debug.fmt)] satisfies Argument[];
 					v6 = Fmt.compose([
 						"",
 						" ",
@@ -661,7 +656,7 @@ export function handles(): undefined {
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					let v7!: Arguments;
-					const args11: [string[]] = [Iter.collectVec(Iter.map(Vec.iter(cells), Cell.label), void 0, {
+					const args11: [RustStringType[]] = [Iter.collectVec(Iter.map(Vec.iter(cells), Cell.label), void 0, {
 						size: 24,
 						align: 8,
 						niche: {
@@ -676,8 +671,8 @@ export function handles(): undefined {
 						name: "alloc::string::String",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					})] satisfies [string[]];
-					const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+					})] satisfies [RustStringType[]];
+					const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 					v7 = Fmt.compose(["", "\n"], args12, [{
 						arg: 0,
 						fill: " ",
@@ -749,7 +744,7 @@ export function handles(): undefined {
 										let text!: string;
 										const patternValue = item;
 										true && (label = patternValue[0], true) && (text = patternValue[1], true);
-										let patternValue2: ResultType<Cell, string> = parse(label, text);
+										let patternValue2: ResultType<Cell, RustStringType> = parse(label, text);
 										let matched: boolean = false;
 										let cell4!: Cell;
 										if (!matched && true && patternValue2.ok && (cell4 = patternValue2.value, true)) {
@@ -785,12 +780,12 @@ export function handles(): undefined {
 												}
 											}
 										}
-										let message!: string;
+										let message!: RustStringType;
 										if (!matched && true && !patternValue2.ok && (message = patternValue2.error, true)) {
 											matched = true;
 											let v10!: Arguments;
-											const args17: [string] = [message] satisfies [string];
-											const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt)] satisfies Argument[];
+											const args17: [RustStringType] = [message] satisfies [RustStringType];
+											const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt)] satisfies Argument[];
 											v10 = Fmt.compose(["", "\n"], args18, [{
 												arg: 0,
 												fill: " ",
@@ -1100,12 +1095,12 @@ export function handles(): undefined {
 																								let unwound7 = false;
 																								try {
 																									let v16!: Arguments;
-																									const s6: string = Text.text(copy);
+																									const s6: RustStringType = Text.text(copy);
 																									const s7: boolean = eq(copy, hello);
 																									const s5: Text = hello;
 																									const t2: Text = Text.of("world");
 																									tmp2 = t2;
-																									const s8: string = s6;
+																									const s8: RustStringType = s6;
 																									const s9: boolean = s7;
 																									const s10: boolean = Cmp.ne({
 																										...impl9,
@@ -1113,14 +1108,14 @@ export function handles(): undefined {
 																									}, s5, t2);
 																									const t3: Bits = Bits.of(1.5);
 																									tmp3 = t3;
-																									const args29: [string, boolean, boolean, number] = [
+																									const args29: [RustStringType, boolean, boolean, number] = [
 																										s8,
 																										s9,
 																										s10,
 																										Bits.integer(t3)
-																									] satisfies [string, boolean, boolean, number];
+																									] satisfies [RustStringType, boolean, boolean, number];
 																									const args30: Argument[] = [
-																										Fmt.arg(args29[0], Str.Display.fmt),
+																										Fmt.arg(args29[0], RustString.Display.fmt),
 																										Fmt.arg(args29[1], Bool.Display.fmt),
 																										Fmt.arg(args29[2], Bool.Display.fmt),
 																										Fmt.arg(args29[3], U32.LowerHex.fmt)
@@ -1276,10 +1271,10 @@ export function handles(): undefined {
 																									}
 																								}
 																							}
-																							const lent: string = "a,b,c";
+																							const lent2: RustStringType = RustString.from("a,b,c");
 																							let read!: Tokens;
 																							let live9 = false;
-																							let patternValue3: ResultType<Tokens, string> = tokens(lent);
+																							let patternValue3: ResultType<Tokens, RustStringType> = tokens(lent2.text);
 																							if (true && patternValue3.ok && (read = patternValue3.value, live9 = true, true)) {
 																								{
 																									let unwound10 = false;
@@ -1371,8 +1366,8 @@ export function handles(): undefined {
 																								}
 																							}
 																							let v19!: Arguments;
-																							const operand: ResultType<Tokens, string> = tokens("");
-																							let v20!: OptionType<string>;
+																							const operand: ResultType<Tokens, RustStringType> = tokens("");
+																							let v20!: OptionType<RustStringType>;
 																							{
 																								let unwound11 = false;
 																								try {
@@ -1393,8 +1388,8 @@ export function handles(): undefined {
 																									}
 																								}
 																							}
-																							const args35: [OptionType<string>] = [v20] satisfies [OptionType<string>];
-																							const args36: Argument[] = [Fmt.arg(args35[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+																							const args35: [OptionType<RustStringType>] = [v20] satisfies [OptionType<RustStringType>];
+																							const args36: Argument[] = [Fmt.arg(args35[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 																							v19 = Fmt.compose(["", "\n"], args36, [{
 																								arg: 0,
 																								fill: " ",
@@ -1408,14 +1403,14 @@ export function handles(): undefined {
 																							}]);
 																							print(v19);
 																							const start: Start = Start.of("start");
-																							const copied: Start = Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", start);
-																							let advanced: Start = Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", start);
+																							const copied: Start = Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", start);
+																							let advanced: Start = Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", start);
 																							Start.advance(advanced);
 																							let v21!: Arguments;
 																							const args37: [boolean, boolean, boolean] = [
-																								Start.is(Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", copied), Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", start)),
-																								Start.is(Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", advanced), Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", start)),
-																								Start.is(impl14.clone(start), Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", start))
+																								Start.is(Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", copied), Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", start)),
+																								Start.is(Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", advanced), Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", start)),
+																								Start.is(impl14.clone(start), Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", start))
 																							] satisfies [boolean, boolean, boolean];
 																							const args38: Argument[] = [
 																								Fmt.arg(args37[0], Bool.Display.fmt),
@@ -1464,24 +1459,24 @@ export function handles(): undefined {
 																							]);
 																							print(v21);
 																							const span: Span = {
-																								start: Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", start),
+																								start: Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", start),
 																								length: 5
 																							} satisfies Span;
 																							const copy2: Span = span;
 																							let moved: Span = {
-																								start: Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", copy2.start),
+																								start: Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", copy2.start),
 																								length: copy2.length
 																							} satisfies Span;
 																							Start.advance(moved.start);
-																							const repeat: Start = Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", start);
+																							const repeat: Start = Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", start);
 																							const starts: Start[] = Array.from({ length: 2 }, () => {
-																								return Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", repeat);
+																								return Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", repeat);
 																							});
 																							let v22!: Arguments;
 																							const args39: [boolean, number | bigint, boolean] = [
-																								Start.is(Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", moved.start), Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", span.start)),
+																								Start.is(Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", moved.start), Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", span.start)),
 																								span.length,
-																								Start.is(Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", Vec.index(starts, IntegerCrossing.narrowHybrid(1), panicSite3)), Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", start))
+																								Start.is(Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", Vec.index(starts, IntegerCrossing.narrowHybrid(1), panicSite3)), Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", start))
 																							] satisfies [boolean, number | bigint, boolean];
 																							const args40: Argument[] = [
 																								Fmt.arg(args39[0], Bool.Display.fmt),
@@ -1706,8 +1701,8 @@ export function aDestructorThatPanics(): undefined {
 		let unwound = false;
 		try {
 			let v!: Arguments;
-			const args: [string] = [Cell.label(boom)] satisfies [string];
-			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			const args: [RustStringType] = [Cell.label(boom)] satisfies [RustStringType];
+			const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["made ", "\n"], args2, [{
 				arg: 0,
 				fill: " ",
@@ -1757,7 +1752,7 @@ export const impl14 = { clone: (arg0: Start, _at?: LocationType): Start => {
 	return clone2(arg0);
 } };
 export const impl15 = { clone: (value: Start): Start => {
-	return Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", value);
+	return Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", value);
 } };
 export const impl18 = { clone: (arg0: Span, _at?: LocationType): Span => {
 	return clone3(arg0);
@@ -1765,7 +1760,7 @@ export const impl18 = { clone: (arg0: Span, _at?: LocationType): Span => {
 export const impl19 = { clone: (value: Span): Span => {
 	const copy: Span = value;
 	return {
-		start: Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2604", "rydshift:lib:testground_islands:drop:2604", copy.start),
+		start: Island.copyHandle(island, "rydshift:lib:testground_islands:copy:2824", "rydshift:lib:testground_islands:drop:2824", copy.start),
 		length: copy.length
 	} satisfies Span;
 } };

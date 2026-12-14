@@ -1,0 +1,1955 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, U32, U64, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, Closure, print, Io, Vec, Ptr, some, err, unwinding, Option, Result, Tuple, Range, fieldRef, RefRecord, deref, derefPlace, lentField, Discriminant, Iter, Location, Future, Waker, Context, Poll, Hasher, DefaultHasher, BuildHasherDefault } from "@rydshift/mirror";
+import type { DynType, IoError, OptionType, ResultType, Arguments, Argument, ErasedIteratorRecord, RangeType, Ref, SliceMut, HasherRecord, SeekRecord, CursorType, SeekFromType, DefaultHasherType, BuildHasherDefaultType, FutureType, ContextType, PollType, ArrayIter, MapIter, Remade, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/lent_steppers.rs", 74, 20);
+const panicSite1 = Location.at("tooling/testground/src/lent_steppers.rs", 131, 9);
+const panicSite2 = Location.at("tooling/testground/src/lent_steppers.rs", 143, 36);
+const panicSite3 = Location.at("tooling/testground/src/lent_steppers.rs", 163, 18);
+const panicSite4 = Location.at("tooling/testground/src/lent_steppers.rs", 164, 18);
+const panicSite5 = Location.at("tooling/testground/src/lent_steppers.rs", 174, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
+const panicSite6 = Location.at("tooling/testground/src/lent_steppers.rs", 174, 26);
+const panicSite7 = Location.at("tooling/testground/src/lent_steppers.rs", 231, 44);
+const panicSite8 = Location.at("tooling/testground/src/lent_steppers.rs", 287, 13);
+const panicSite9 = Location.at("tooling/testground/src/lent_steppers.rs", 294, 13);
+const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+function dropGlue0(value: Called<{
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>): void {
+	Closure.drop(value.call);
+}
+function dropGlue1(value: Polled<DynType<{
+	"poll"(value: unknown, right: ContextType): PollType<number>;
+} & {
+	readonly Future: {
+		"poll"(value: unknown, right: ContextType): PollType<number>;
+	};
+} & {
+	[Dyn.DROP_GLUE]?(value: never): void;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>>): void {
+	Dyn.drop(value.future);
+}
+function dropGlue2(value: Walk<DynType<ErasedIteratorRecord<number, number | bigint> & {
+	readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>>): void {
+	Dyn.drop(value.items);
+}
+function dropGlue3(value: Hashed<DynType<HasherRecord<unknown, number | bigint> & {
+	readonly Hasher: HasherRecord<unknown, number | bigint>;
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>>): void {
+	Dyn.drop(value.hasher);
+}
+export type Summed = {
+	sum: bigint;
+};
+export function default_(): Summed {
+	return { sum: U64.Default.default() } satisfies Summed;
+}
+export function clone(self: Summed): Summed {
+	return { sum: U64.Clone.clone(self.sum) } satisfies Summed;
+}
+export function finish(self: Summed): bigint {
+	return self.sum;
+}
+export function write(self: Summed, bytes: number[] | SliceMut<number>): undefined {
+	loop: for (const item of bytes) {
+		const byte: number = item;
+		const value: bigint = U64.wrappingAdd(U64.wrappingMul(self.sum, 31n), U64.cast(byte, "u8"));
+		self.sum = value;
+	}
+	return;
+}
+export type Hashed<H> = {
+	hasher: H;
+};
+export const Hashed = {
+	put: function<H>(self: Hashed<H>, value: number, dictionary1: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: H) => void): bigint {
+		Hasher.writeU32(Hasher.ofHybrid(lentField(self, "hasher"), dictionary1), value);
+		U32.Hash.hash(value, Hasher.ofHybrid(lentField(self, "hasher"), dictionary1));
+		Tuple.Hash<[string, number]>([Str.Hash, U32.Hash]).hash(["text", value] satisfies [string, number], Hasher.ofHybrid(lentField(self, "hasher"), dictionary1));
+		return Hasher.finish(Hasher.ofHybrid(self.hasher, dictionary1));
+	},
+	relayed: function<H>(self: Hashed<H>, dictionary1: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: H) => void): bigint {
+		let inner: Hashed<H> = { hasher: lentField(self, "hasher") } satisfies Hashed<H>;
+		Hashed.put<H>(inner, 3, dictionary1);
+		let twice: Hashed<H> = { hasher: derefPlace<H>(inner.hasher) } satisfies Hashed<H>;
+		return Hashed.put<H>(twice, 4, dictionary1);
+	}
+};
+export type Walk<I> = {
+	items: I;
+};
+export const Walk = {
+	two: function<I>(self: Walk<I>, dictionary0: {
+		readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+		"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	}, drop0?: (value: I) => void): [OptionType<number>, OptionType<number>] {
+		return [Iter.next(Iter.fromRecordHybrid(lentField(self, "items"), dictionary0)), Iter.next(Iter.fromRecordHybrid(lentField(self, "items"), dictionary0))] satisfies [OptionType<number>, OptionType<number>];
+	},
+	relayed: function<I>(self: Walk<I>, dictionary0: {
+		readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+		"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	}, drop0?: (value: I) => void): [OptionType<number>, OptionType<number>] {
+		let inner: Walk<I> = { items: lentField(self, "items") } satisfies Walk<I>;
+		Walk.two<I>(inner, Iter.mutRefRecord(dictionary0, true));
+		return Walk.two<I>({ items: derefPlace<I>(inner.items) } satisfies Walk<I>, Iter.mutRefRecord(Iter.mutRefRecord(dictionary0, true), true));
+	},
+	byRef: function<I>(self: Walk<I>, dictionary0: {
+		readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+		"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	}, drop0?: (value: I) => void): number[] {
+		const impl = dictionary0;
+		let provided!: I;
+		const own = Reflect.get(impl, "byRef");
+		if (own !== void 0) {
+			provided = own(lentField(self, "items"), panicSite0);
+		} else {
+			provided = lentField(self, "items");
+		}
+		return Iter.collectVec(Iter.take(Iter.byRef(Iter.fromRecordHybrid(provided, dictionary0)), IntegerCrossing.narrowHybrid(2)), void 0, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u32",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	}
+};
+export type Ends<I> = {
+	items: I;
+};
+export const Ends = {
+	both: function<I>(self: Ends<I>, dictionary0: {
+		"nextBack"(iterator: I): OptionType<number>;
+	}, dictionary1: {
+		readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+		"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	}, dictionary3: {
+		readonly len?: {
+			"len"(iterator: I): number | bigint;
+		}["len"] | undefined;
+	}, drop0?: (value: I) => void): [OptionType<number>, OptionType<number>, number | bigint] {
+		return [
+			Iter.nextBack(Iter.fromRecordHybrid(lentField(self, "items"), {
+				...dictionary1,
+				...dictionary0,
+				...dictionary3
+			})),
+			Iter.next(Iter.fromRecordHybrid(lentField(self, "items"), {
+				...dictionary1,
+				...dictionary0,
+				...dictionary3
+			})),
+			IntegerCrossing.wideHybrid(Iter.len(Iter.fromRecordHybrid(self.items, {
+				...dictionary1,
+				...dictionary0,
+				...dictionary3
+			})))
+		] satisfies [OptionType<number>, OptionType<number>, number | bigint];
+	},
+	relayed: function<I>(self: Ends<I>, dictionary0: {
+		"nextBack"(iterator: I): OptionType<number>;
+	}, dictionary1: {
+		readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+		"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	}, dictionary3: {
+		readonly len?: {
+			"len"(iterator: I): number | bigint;
+		}["len"] | undefined;
+	}, drop0?: (value: I) => void): [OptionType<number>, OptionType<number>, number | bigint] {
+		let inner: Ends<I> = { items: lentField(self, "items") } satisfies Ends<I>;
+		return Ends.both<I>({ items: derefPlace<I>(inner.items) } satisfies Ends<I>, dictionary0, Iter.mutRefRecord(Iter.mutRefRecord(dictionary1, true), true), dictionary3);
+	}
+};
+export type Sought<S> = {
+	place: S;
+};
+export const Sought = {
+	to: function<S>(self: Sought<S>, at: bigint, dictionary1: SeekRecord<S | Ref<S>, bigint>, drop0?: (value: S) => void): ResultType<bigint, IoError> {
+		const s: S | Ref<S> = fieldRef(self, "place");
+		const variant: SeekFromType<bigint> = {
+			tag: "Start",
+			0: at
+		};
+		const try_: ResultType<bigint, IoError> = dictionary1.seek(s, variant);
+		if (!try_.ok) {
+			return err(try_.error);
+		}
+		try_.value;
+		return dictionary1.streamPosition(fieldRef(self, "place"));
+	},
+	relayed: function<S>(self: Sought<S>, dictionary1: SeekRecord<S | Ref<S>, bigint>, drop0?: (value: S) => void): ResultType<bigint, IoError> {
+		let inner: Sought<S | Ref<S>> = { place: fieldRef(self, "place") } satisfies Sought<S | Ref<S>>;
+		return Sought.to<Ref<S | Ref<S>>>({ place: fieldRef(inner, "place") } satisfies Sought<Ref<S | Ref<S>>>, 2n, RefRecord.seek(RefRecord.seek(dictionary1)));
+	}
+};
+export type Counted = {
+	left: number;
+};
+export function poll(self: Counted, _context: ContextType): PollType<number> {
+	if (self.left === 0) {
+		const variant: PollType<number> = {
+			tag: "Ready",
+			0: 7
+		};
+		return variant;
+	}
+	self.left = U32.sub(self.left, 1, panicSite1);
+	return { tag: "Pending" };
+}
+export type Polled<F> = {
+	future: F;
+};
+export const Polled = {
+	once: function<F>(self: Polled<F>, dictionary0: {
+		readonly poll: (value: F | (F | Ref<F>), right: ContextType, at?: LocationType) => PollType<number>;
+	} & {
+		readonly Output_drop?: ((value: number) => void) | undefined;
+	}, drop0?: (value: F) => void): PollType<number> {
+		let context: ContextType = Context.fromWaker(Waker.noop());
+		return dictionary0.poll(fieldRef(self, "future"), context, panicSite2);
+	},
+	relayed: function<F>(self: Polled<F>, dictionary0: {
+		readonly poll: (value: F | (F | Ref<F>), right: ContextType, at?: LocationType) => PollType<number>;
+	} & {
+		readonly Output_drop?: ((value: number) => void) | undefined;
+	}, drop0?: (value: F) => void): PollType<number> {
+		let inner: Polled<F | Ref<F>> = { future: fieldRef(self, "future") } satisfies Polled<F | Ref<F>>;
+		return Polled.once<Ref<F | Ref<F>>>({ future: fieldRef(inner, "future") } satisfies Polled<Ref<F | Ref<F>>>, RefRecord.future(RefRecord.future(dictionary0)));
+	}
+};
+export type Summing<E> = {
+	sum: E;
+};
+export const Summing = { add: function<E>(self: Summing<E>, dictionary1: {
+	"extend"<
+		Taken,
+		Made
+	>(value: E | Ref<E>, iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made, caller0?: LocationType) => OptionType<number>;
+			readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<number>) | undefined;
+			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+			"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+			"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<number>;
+			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+			readonly Item_drop?: ((value: number) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: E | Ref<E>, item: number, at?: LocationType): undefined;
+	"extendReserve"?(value: E | Ref<E>, additional: number | bigint, at?: LocationType): undefined;
+}, drop0?: (value: E) => void): undefined {
+	dictionary1.extend(fieldRef(self, "sum"), [1, 2] satisfies number[], {
+		intoIter: (value: number[]) => {
+			return Vec.intoIter<number>(value, void 0, "positional");
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<number>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+					return IntegerCrossing.wideHybrid(crossed);
+				}, (crossed2) => {
+					return Option.map(crossed2, (crossed3) => {
+						return IntegerCrossing.wideHybrid(crossed3);
+					});
+				});
+			}
+		}
+	}, panicSite3);
+	dictionary1.extend(fieldRef(self, "sum"), some(3), {
+		intoIter: (value: OptionType<number>) => {
+			return Option.intoIter<number>(value);
+		},
+		intoIter_0: {
+			next: (iterator: ArrayIter<number>) => {
+				return Iter.next(iterator);
+			},
+			sizeHint: (iterator: ArrayIter<number>) => {
+				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+					return IntegerCrossing.wideHybrid(crossed4);
+				}, (crossed5) => {
+					return Option.map(crossed5, (crossed6) => {
+						return IntegerCrossing.wideHybrid(crossed6);
+					});
+				});
+			}
+		}
+	}, panicSite4);
+	return;
+} };
+export type Called<F> = {
+	call: F;
+};
+export const Called = {
+	twice: function<F extends {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>(self: Called<F>, drop0?: (value: F) => void): number {
+		return U32.add(deref(fieldRef(self, "call"))(1, panicSite5, Location.stdAt(stdSite0)), deref(fieldRef(self, "call"))(2, panicSite6, Location.stdAt(stdSite0)), panicSite5);
+	},
+	relayed: function<F extends {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>(self: Called<F>, drop0?: (value: F) => void): number {
+		let inner: Called<F | Ref<F>> = { call: fieldRef(self, "call") } satisfies Called<F | Ref<F>>;
+		const lent2: Called<Ref<F | Ref<F>>> = { call: fieldRef(inner, "call") } satisfies Called<Ref<F | Ref<F>>>;
+		lent2.call = (Closure.borrowed(lent2.call) as unknown) as Ref<F | Ref<F>>;
+		let given!: number;
+		{
+			let unwound = false;
+			try {
+				given = (((Called.twice as unknown) as (handed0: unknown) => unknown)(lent2) as unknown) as number;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					lent2.call = ((Closure.heldBy(lent2.call) as Ref<F | Ref<F>>) as unknown) as Ref<F | Ref<F>>;
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					lent2.call = ((Closure.heldBy(lent2.call) as Ref<F | Ref<F>>) as unknown) as Ref<F | Ref<F>>;
+				}
+			}
+		}
+		return given;
+	}
+};
+export function main(): undefined {
+	const objectAddress = Ptr.storage(0n);
+	let summed: Hashed<Summed> = { hasher: impl0.default() } satisfies Hashed<Summed>;
+	let v!: Arguments;
+	const args: [bigint, bigint] = [Hashed.put<Summed>(summed, 1, impl2), Hashed.relayed<Summed>(summed, impl2)] satisfies [bigint, bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt), Fmt.arg(args[1], U64.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let held: Summed = impl0.default();
+	let lent2: Hashed<Summed> = { hasher: held } satisfies Hashed<Summed>;
+	let v2!: Arguments;
+	const args3: [bigint, bigint] = [Hashed.put<Summed>(lent2, 1, impl2), Hashed.relayed<Summed>(lent2, impl2)] satisfies [bigint, bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], U64.Display.fmt), Fmt.arg(args3[1], U64.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [bigint] = [finish(held)] satisfies [bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], U64.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let standard: Hashed<DefaultHasherType> = { hasher: DefaultHasher.new() } satisfies Hashed<DefaultHasherType>;
+	const first: [bigint, bigint] = [Hashed.put<DefaultHasherType>(standard, 1, Hasher.record), Hashed.relayed<DefaultHasherType>(standard, Hasher.record)] satisfies [bigint, bigint];
+	let own: DefaultHasherType = DefaultHasher.new();
+	let lent3: Hashed<DefaultHasherType> = { hasher: own } satisfies Hashed<DefaultHasherType>;
+	let v4!: Arguments;
+	const args7: [boolean] = [{
+		...Tuple.PartialEq<[bigint, bigint]>([{
+			...U64.PartialEq,
+			isEq: true
+		}, {
+			...U64.PartialEq,
+			isEq: true
+		}]),
+		isEq: true
+	}.eq(first, [Hashed.put<DefaultHasherType>(lent3, 1, Hasher.record), Hashed.relayed<DefaultHasherType>(lent3, Hasher.record)] satisfies [bigint, bigint])] satisfies [boolean];
+	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [boolean] = [Hasher.finish(own) === first[1]] satisfies [boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const vt = impl2;
+	let boxed: Hashed<DynType<HasherRecord<unknown, number | bigint> & {
+		readonly Hasher: HasherRecord<unknown, number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>> = { hasher: {
+		data: impl0.default(),
+		layout: {
+			size: 8,
+			align: 8,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "testground::lent_steppers::Summed",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Hasher: vt
+		}
+	} } satisfies Hashed<DynType<HasherRecord<unknown, number | bigint> & {
+		readonly Hasher: HasherRecord<unknown, number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>>;
+	{
+		let unwound8 = false;
+		try {
+			let v6!: Arguments;
+			const args11: [bigint, bigint] = [Hashed.put<DynType<HasherRecord<unknown, number | bigint> & {
+				readonly Hasher: HasherRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>(boxed, 1, Dyn.objectHasher((value: DynType<HasherRecord<unknown, number | bigint> & {
+				readonly Hasher: HasherRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>) => {
+				return value.vtable;
+			}), (value: DynType<HasherRecord<unknown, number | bigint> & {
+				readonly Hasher: HasherRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): void => {
+				Dyn.drop(value);
+			}), Hashed.relayed<DynType<HasherRecord<unknown, number | bigint> & {
+				readonly Hasher: HasherRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>(boxed, Dyn.objectHasher((value: DynType<HasherRecord<unknown, number | bigint> & {
+				readonly Hasher: HasherRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>) => {
+				return value.vtable;
+			}), (value: DynType<HasherRecord<unknown, number | bigint> & {
+				readonly Hasher: HasherRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>): void => {
+				Dyn.drop(value);
+			})] satisfies [bigint, bigint];
+			const args12: Argument[] = [Fmt.arg(args11[0], U64.Display.fmt), Fmt.arg(args11[1], U64.Display.fmt)] satisfies Argument[];
+			v6 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v6);
+			let built: Hashed<Summed> = { hasher: Hasher.original<Summed>(BuildHasherDefault.BuildHasher(() => {
+				return Hasher.ofHybrid(impl0.default(), impl2);
+			}).buildHasher(BuildHasherDefault.Default.default() satisfies BuildHasherDefaultType)) } satisfies Hashed<Summed>;
+			let v7!: Arguments;
+			const args13: [bigint] = [Hashed.put<Summed>(built, 9, impl2)] satisfies [bigint];
+			const args14: Argument[] = [Fmt.arg(args13[0], U64.Display.fmt)] satisfies Argument[];
+			v7 = Fmt.compose(["", "\n"], args14, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v7);
+			let object_: Summed = impl0.default();
+			const vt2 = impl2;
+			let dynamic: Hashed<DynType<HasherRecord<unknown, number | bigint> & {
+				readonly Hasher: HasherRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>> = { hasher: {
+				data: object_,
+				layout: {
+					size: 8,
+					align: 8,
+					copy: false,
+					freeze: true,
+					dropFree: true,
+					name: "testground::lent_steppers::Summed",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt2,
+					Hasher: vt2
+				}
+			} } satisfies Hashed<DynType<HasherRecord<unknown, number | bigint> & {
+				readonly Hasher: HasherRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>;
+			let v8!: Arguments;
+			const args15: [bigint, bigint] = [Hashed.put<DynType<HasherRecord<unknown, number | bigint> & {
+				readonly Hasher: HasherRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>(dynamic, 1, Dyn.objectHasher((value: DynType<HasherRecord<unknown, number | bigint> & {
+				readonly Hasher: HasherRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>) => {
+				return value.vtable;
+			})), Hashed.relayed<DynType<HasherRecord<unknown, number | bigint> & {
+				readonly Hasher: HasherRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>(dynamic, Dyn.objectHasher((value: DynType<HasherRecord<unknown, number | bigint> & {
+				readonly Hasher: HasherRecord<unknown, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>) => {
+				return value.vtable;
+			}))] satisfies [bigint, bigint];
+			const args16: Argument[] = [Fmt.arg(args15[0], U64.Display.fmt), Fmt.arg(args15[1], U64.Display.fmt)] satisfies Argument[];
+			v8 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args16, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v8);
+			let range: Walk<RangeType<number>> = { items: Range.new<number>(0, 20) } satisfies Walk<RangeType<number>>;
+			let v9!: Arguments;
+			const args17: [[OptionType<number>, OptionType<number>], [OptionType<number>, OptionType<number>], number[]] = [
+				Walk.two<RangeType<number>>(range, {
+					next: (iterator: RangeType<number>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: RangeType<number>) => {
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+							return IntegerCrossing.wideHybrid(crossed);
+						}, (crossed2) => {
+							return Option.map(crossed2, (crossed3) => {
+								return IntegerCrossing.wideHybrid(crossed3);
+							});
+						});
+					}
+				}),
+				Walk.relayed<RangeType<number>>(range, {
+					next: (iterator: RangeType<number>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: RangeType<number>) => {
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+							return IntegerCrossing.wideHybrid(crossed4);
+						}, (crossed5) => {
+							return Option.map(crossed5, (crossed6) => {
+								return IntegerCrossing.wideHybrid(crossed6);
+							});
+						});
+					}
+				}),
+				Walk.byRef<RangeType<number>>(range, {
+					next: (iterator: RangeType<number>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: RangeType<number>) => {
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+							return IntegerCrossing.wideHybrid(crossed7);
+						}, (crossed8) => {
+							return Option.map(crossed8, (crossed9) => {
+								return IntegerCrossing.wideHybrid(crossed9);
+							});
+						});
+					}
+				})
+			] satisfies [[OptionType<number>, OptionType<number>], [OptionType<number>, OptionType<number>], number[]];
+			const args18: Argument[] = [
+				Fmt.arg(args17[0], Tuple.Debug<[OptionType<number>, OptionType<number>]>([Option.Debug(U32.Debug), Option.Debug(U32.Debug)]).fmt),
+				Fmt.arg(args17[1], Tuple.Debug<[OptionType<number>, OptionType<number>]>([Option.Debug(U32.Debug), Option.Debug(U32.Debug)]).fmt),
+				Fmt.arg(args17[2], Vec.Debug(U32.Debug).fmt)
+			] satisfies Argument[];
+			v9 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				"\n"
+			], args18, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v9);
+			let items: ArrayIter<number> = Vec.intoIter<number>(Vec.made([
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9
+			] satisfies number[], {
+				size: 4,
+				align: 4,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}), void 0, "positional");
+			let lent4: Walk<ArrayIter<number>> = { items } satisfies Walk<ArrayIter<number>>;
+			let v10!: Arguments;
+			const args19: [[OptionType<number>, OptionType<number>], [OptionType<number>, OptionType<number>], number[]] = [
+				Walk.two<ArrayIter<number>>(lent4, Iter.mutRefRecord({
+					next: (iterator: ArrayIter<number>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: ArrayIter<number>) => {
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+							return IntegerCrossing.wideHybrid(crossed10);
+						}, (crossed11) => {
+							return Option.map(crossed11, (crossed12) => {
+								return IntegerCrossing.wideHybrid(crossed12);
+							});
+						});
+					}
+				}, true)),
+				Walk.relayed<ArrayIter<number>>(lent4, Iter.mutRefRecord({
+					next: (iterator: ArrayIter<number>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: ArrayIter<number>) => {
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+							return IntegerCrossing.wideHybrid(crossed13);
+						}, (crossed14) => {
+							return Option.map(crossed14, (crossed15) => {
+								return IntegerCrossing.wideHybrid(crossed15);
+							});
+						});
+					}
+				}, true)),
+				Walk.byRef<ArrayIter<number>>(lent4, Iter.mutRefRecord({
+					next: (iterator: ArrayIter<number>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: ArrayIter<number>) => {
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+							return IntegerCrossing.wideHybrid(crossed16);
+						}, (crossed17) => {
+							return Option.map(crossed17, (crossed18) => {
+								return IntegerCrossing.wideHybrid(crossed18);
+							});
+						});
+					}
+				}, true))
+			] satisfies [[OptionType<number>, OptionType<number>], [OptionType<number>, OptionType<number>], number[]];
+			const args20: Argument[] = [
+				Fmt.arg(args19[0], Tuple.Debug<[OptionType<number>, OptionType<number>]>([Option.Debug(U32.Debug), Option.Debug(U32.Debug)]).fmt),
+				Fmt.arg(args19[1], Tuple.Debug<[OptionType<number>, OptionType<number>]>([Option.Debug(U32.Debug), Option.Debug(U32.Debug)]).fmt),
+				Fmt.arg(args19[2], Vec.Debug(U32.Debug).fmt)
+			] satisfies Argument[];
+			v10 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				"\n"
+			], args20, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v10);
+			let v11!: Arguments;
+			const args21: [OptionType<number>] = [Iter.next(items)] satisfies [OptionType<number>];
+			const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v11 = Fmt.compose(["", "\n"], args22, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v11);
+			const vt3 = {
+				next: (iterator: MapIter<number, number>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: MapIter<number, number>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed19) => {
+						return IntegerCrossing.wideHybrid(crossed19);
+					}, (crossed20) => {
+						return Option.map(crossed20, (crossed21) => {
+							return IntegerCrossing.wideHybrid(crossed21);
+						});
+					});
+				}
+			};
+			let boxed2: Walk<DynType<ErasedIteratorRecord<number, number | bigint> & {
+				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>> = { items: {
+				data: Iter.map(Range.new<number>(0, 20), (item: number): number => {
+					return U32.mul(item, 2, panicSite7);
+				}),
+				layout: {
+					size: 8,
+					align: 4,
+					copy: false,
+					freeze: true,
+					dropFree: true,
+					name: "core::iter::adapters::map::Map<core::ops::range::Range<u32>, testground::lent_steppers::main::{{closure}}>",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt3,
+					Iterator: vt3
+				}
+			} } satisfies Walk<DynType<ErasedIteratorRecord<number, number | bigint> & {
+				readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>;
+			{
+				let unwound7 = false;
+				try {
+					let v12!: Arguments;
+					const args23: [[OptionType<number>, OptionType<number>], [OptionType<number>, OptionType<number>], number[]] = [
+						Walk.two<DynType<ErasedIteratorRecord<number, number | bigint> & {
+							readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
+						} & {
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>>(boxed2, Iter.boxedRecord(Iter.objectRecord<DynType<ErasedIteratorRecord<number, number | bigint> & {
+							readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
+						} & {
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>, number, number | bigint>((crossed22) => {
+							return IntegerCrossing.wideHybrid(crossed22);
+						}, (crossed23) => {
+							return IntegerCrossing.narrowHybrid(crossed23);
+						}), false), (value: DynType<ErasedIteratorRecord<number, number | bigint> & {
+							readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
+						} & {
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>): void => {
+							Dyn.drop(value);
+						}),
+						Walk.relayed<DynType<ErasedIteratorRecord<number, number | bigint> & {
+							readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
+						} & {
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>>(boxed2, Iter.boxedRecord(Iter.objectRecord<DynType<ErasedIteratorRecord<number, number | bigint> & {
+							readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
+						} & {
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>, number, number | bigint>((crossed24) => {
+							return IntegerCrossing.wideHybrid(crossed24);
+						}, (crossed25) => {
+							return IntegerCrossing.narrowHybrid(crossed25);
+						}), false), (value: DynType<ErasedIteratorRecord<number, number | bigint> & {
+							readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
+						} & {
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>): void => {
+							Dyn.drop(value);
+						}),
+						Walk.byRef<DynType<ErasedIteratorRecord<number, number | bigint> & {
+							readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
+						} & {
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>>(boxed2, Iter.boxedRecord(Iter.objectRecord<DynType<ErasedIteratorRecord<number, number | bigint> & {
+							readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
+						} & {
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>, number, number | bigint>((crossed26) => {
+							return IntegerCrossing.wideHybrid(crossed26);
+						}, (crossed27) => {
+							return IntegerCrossing.narrowHybrid(crossed27);
+						}), false), (value: DynType<ErasedIteratorRecord<number, number | bigint> & {
+							readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
+						} & {
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>): void => {
+							Dyn.drop(value);
+						})
+					] satisfies [[OptionType<number>, OptionType<number>], [OptionType<number>, OptionType<number>], number[]];
+					const args24: Argument[] = [
+						Fmt.arg(args23[0], Tuple.Debug<[OptionType<number>, OptionType<number>]>([Option.Debug(U32.Debug), Option.Debug(U32.Debug)]).fmt),
+						Fmt.arg(args23[1], Tuple.Debug<[OptionType<number>, OptionType<number>]>([Option.Debug(U32.Debug), Option.Debug(U32.Debug)]).fmt),
+						Fmt.arg(args23[2], Vec.Debug(U32.Debug).fmt)
+					] satisfies Argument[];
+					v12 = Fmt.compose([
+						"",
+						" ",
+						" ",
+						"\n"
+					], args24, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v12);
+					let ends: Ends<ArrayIter<number>> = { items: Vec.intoIter<number>(Vec.made([
+						1,
+						2,
+						3,
+						4,
+						5,
+						6
+					] satisfies number[], {
+						size: 4,
+						align: 4,
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "u32",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}), void 0, "positional") } satisfies Ends<ArrayIter<number>>;
+					let v13!: Arguments;
+					const args25: [[OptionType<number>, OptionType<number>, number | bigint], [OptionType<number>, OptionType<number>, number | bigint]] = [Ends.both<ArrayIter<number>>(ends, { nextBack: (iterator: ArrayIter<number>) => {
+						return Iter.nextBack(iterator);
+					} }, {
+						next: (iterator: ArrayIter<number>) => {
+							return Iter.next(iterator);
+						},
+						sizeHint: (iterator: ArrayIter<number>) => {
+							return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed28) => {
+								return IntegerCrossing.wideHybrid(crossed28);
+							}, (crossed29) => {
+								return Option.map(crossed29, (crossed30) => {
+									return IntegerCrossing.wideHybrid(crossed30);
+								});
+							});
+						}
+					}, { len: (iterator: ArrayIter<number>) => {
+						return IntegerCrossing.wideHybrid(Iter.len(iterator));
+					} }), Ends.relayed<ArrayIter<number>>(ends, { nextBack: (iterator: ArrayIter<number>) => {
+						return Iter.nextBack(iterator);
+					} }, {
+						next: (iterator: ArrayIter<number>) => {
+							return Iter.next(iterator);
+						},
+						sizeHint: (iterator: ArrayIter<number>) => {
+							return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed31) => {
+								return IntegerCrossing.wideHybrid(crossed31);
+							}, (crossed32) => {
+								return Option.map(crossed32, (crossed33) => {
+									return IntegerCrossing.wideHybrid(crossed33);
+								});
+							});
+						}
+					}, { len: (iterator: ArrayIter<number>) => {
+						return IntegerCrossing.wideHybrid(Iter.len(iterator));
+					} })] satisfies [[OptionType<number>, OptionType<number>, number | bigint], [OptionType<number>, OptionType<number>, number | bigint]];
+					const args26: Argument[] = [Fmt.arg(args25[0], Tuple.Debug<[OptionType<number>, OptionType<number>, number | bigint]>([
+						Option.Debug(U32.Debug),
+						Option.Debug(U32.Debug),
+						Usize.Debug
+					]).fmt), Fmt.arg(args25[1], Tuple.Debug<[OptionType<number>, OptionType<number>, number | bigint]>([
+						Option.Debug(U32.Debug),
+						Option.Debug(U32.Debug),
+						Usize.Debug
+					]).fmt)] satisfies Argument[];
+					v13 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args26, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v13);
+					let sought: Sought<CursorType<number[]>> = { place: Io.cursorNew(Vec.made([
+						1,
+						2,
+						3,
+						4
+					] satisfies number[], {
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "u8",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					})) } satisfies Sought<CursorType<number[]>>;
+					let v14!: Arguments;
+					const operand: ResultType<bigint, IoError> = Sought.to<CursorType<number[]>>(sought, 3n, Io.cursorSeek({ asRef: (value: number[]) => {
+						return value;
+					} }));
+					let v15!: OptionType<bigint>;
+					{
+						let unwound = false;
+						try {
+							v15 = Result.ok(operand);
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								if (!operand.ok) {
+									Io.dropError(operand.error);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								if (!operand.ok) {
+									Io.dropError(operand.error);
+								}
+							}
+						}
+					}
+					const s: OptionType<bigint> = v15;
+					const operand2: ResultType<bigint, IoError> = Sought.relayed<CursorType<number[]>>(sought, Io.cursorSeek({ asRef: (value: number[]) => {
+						return value;
+					} }));
+					let v16!: OptionType<bigint>;
+					{
+						let unwound2 = false;
+						try {
+							v16 = Result.ok(operand2);
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								if (!operand2.ok) {
+									Io.dropError(operand2.error);
+								}
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								if (!operand2.ok) {
+									Io.dropError(operand2.error);
+								}
+							}
+						}
+					}
+					const args27: [OptionType<bigint>, OptionType<bigint>] = [s, v16] satisfies [OptionType<bigint>, OptionType<bigint>];
+					const args28: Argument[] = [Fmt.arg(args27[0], Option.Debug(U64.Debug).fmt), Fmt.arg(args27[1], Option.Debug(U64.Debug).fmt)] satisfies Argument[];
+					v14 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args28, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v14);
+					let cursor: CursorType<number[]> = Io.cursorNew([
+						1,
+						2,
+						3
+					] satisfies number[]);
+					let lent5: Sought<CursorType<number[]>> = { place: cursor } satisfies Sought<CursorType<number[]>>;
+					let v17!: Arguments;
+					const operand3: ResultType<bigint, IoError> = Sought.to<CursorType<number[]>>(lent5, 1n, Io.cursorSeek({ asRef: (value: number[]) => {
+						return value;
+					} }));
+					let v18!: OptionType<bigint>;
+					{
+						let unwound3 = false;
+						try {
+							v18 = Result.ok(operand3);
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (!operand3.ok) {
+									Io.dropError(operand3.error);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (!operand3.ok) {
+									Io.dropError(operand3.error);
+								}
+							}
+						}
+					}
+					const s2: OptionType<bigint> = v18;
+					const operand4: ResultType<bigint, IoError> = Sought.relayed<CursorType<number[]>>(lent5, Io.cursorSeek({ asRef: (value: number[]) => {
+						return value;
+					} }));
+					let v19!: OptionType<bigint>;
+					{
+						let unwound4 = false;
+						try {
+							v19 = Result.ok(operand4);
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								if (!operand4.ok) {
+									Io.dropError(operand4.error);
+								}
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								if (!operand4.ok) {
+									Io.dropError(operand4.error);
+								}
+							}
+						}
+					}
+					const args29: [OptionType<bigint>, OptionType<bigint>] = [s2, v19] satisfies [OptionType<bigint>, OptionType<bigint>];
+					const args30: Argument[] = [Fmt.arg(args29[0], Option.Debug(U64.Debug).fmt), Fmt.arg(args29[1], Option.Debug(U64.Debug).fmt)] satisfies Argument[];
+					v17 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args30, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v17);
+					let v20!: Arguments;
+					const args31: [bigint] = [Io.cursorPosition(cursor)] satisfies [bigint];
+					const args32: Argument[] = [Fmt.arg(args31[0], U64.Display.fmt)] satisfies Argument[];
+					v20 = Fmt.compose(["", "\n"], args32, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v20);
+					let polled: Polled<Counted> = { future: { left: 2 } satisfies Counted } satisfies Polled<Counted>;
+					let v21!: Arguments;
+					const args33: [PollType<number>, PollType<number>, PollType<number>] = [
+						Polled.once<Counted>(polled, impl7),
+						Polled.relayed<Counted>(polled, impl7),
+						Polled.once<Counted>(polled, impl7)
+					] satisfies [PollType<number>, PollType<number>, PollType<number>];
+					const args34: Argument[] = [
+						Fmt.arg(args33[0], Poll.Debug(U32.Debug).fmt),
+						Fmt.arg(args33[1], Poll.Debug(U32.Debug).fmt),
+						Fmt.arg(args33[2], Poll.Debug(U32.Debug).fmt)
+					] satisfies Argument[];
+					v21 = Fmt.compose([
+						"",
+						" ",
+						" ",
+						"\n"
+					], args34, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v21);
+					let counted: Counted = { left: 1 } satisfies Counted;
+					let lent6: Polled<Counted> = { future: counted } satisfies Polled<Counted>;
+					let v22!: Arguments;
+					const args35: [PollType<number>, PollType<number>] = [Polled.once<Counted>(lent6, impl7), Polled.relayed<Counted>(lent6, impl7)] satisfies [PollType<number>, PollType<number>];
+					const args36: Argument[] = [Fmt.arg(args35[0], Poll.Debug(U32.Debug).fmt), Fmt.arg(args35[1], Poll.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v22 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args36, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v22);
+					let boxed3: Polled<FutureType<number>> = { future: Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
+						return 5;
+					}) } satisfies Polled<FutureType<number>>;
+					let v23!: Arguments;
+					const args37: [PollType<number>] = [Polled.relayed<FutureType<number>>(boxed3, { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
+						return Future.Future.poll(value, deref(right), at);
+					} })] satisfies [PollType<number>];
+					const args38: Argument[] = [Fmt.arg(args37[0], Poll.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v23 = Fmt.compose(["", "\n"], args38, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v23);
+					let ready: Polled<FutureType<number>> = { future: Future.ready(6) } satisfies Polled<FutureType<number>>;
+					let v24!: Arguments;
+					const args39: [PollType<number>] = [Polled.relayed<FutureType<number>>(ready, { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
+						return Future.Future.poll(value, deref(right), at);
+					} })] satisfies [PollType<number>];
+					const args40: Argument[] = [Fmt.arg(args39[0], Poll.Debug(U32.Debug).fmt)] satisfies Argument[];
+					v24 = Fmt.compose(["", "\n"], args40, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v24);
+					const vt4 = impl7;
+					let object_2: Polled<DynType<{
+						"poll"(value: unknown, right: ContextType): PollType<number>;
+					} & {
+						readonly Future: {
+							"poll"(value: unknown, right: ContextType): PollType<number>;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: never): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>> = { future: {
+						data: { left: 1 } satisfies Counted,
+						layout: {
+							size: 4,
+							align: 4,
+							copy: false,
+							freeze: true,
+							dropFree: true,
+							name: "testground::lent_steppers::Counted",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt4,
+							Future: vt4
+						}
+					} } satisfies Polled<DynType<{
+						"poll"(value: unknown, right: ContextType): PollType<number>;
+					} & {
+						readonly Future: {
+							"poll"(value: unknown, right: ContextType): PollType<number>;
+						};
+					} & {
+						[Dyn.DROP_GLUE]?(value: never): void;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>>;
+					{
+						let unwound6 = false;
+						try {
+							let v25!: Arguments;
+							const args41: [PollType<number>, PollType<number>] = [Polled.once<DynType<{
+								"poll"(value: unknown, right: ContextType): PollType<number>;
+							} & {
+								readonly Future: {
+									"poll"(value: unknown, right: ContextType): PollType<number>;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>>(object_2, { poll: (value: DynType<{
+								"poll"(value: unknown, right: ContextType): PollType<number>;
+							} & {
+								readonly Future: {
+									"poll"(value: unknown, right: ContextType): PollType<number>;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}> | Ref<DynType<{
+								"poll"(value: unknown, right: ContextType): PollType<number>;
+							} & {
+								readonly Future: {
+									"poll"(value: unknown, right: ContextType): PollType<number>;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>>, right: ContextType) => {
+								const object_3 = deref(value);
+								return object_3.vtable.poll(object_3.data, right);
+							} }, (value: DynType<{
+								"poll"(value: unknown, right: ContextType): PollType<number>;
+							} & {
+								readonly Future: {
+									"poll"(value: unknown, right: ContextType): PollType<number>;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>): void => {
+								Dyn.drop(value);
+							}), Polled.relayed<DynType<{
+								"poll"(value: unknown, right: ContextType): PollType<number>;
+							} & {
+								readonly Future: {
+									"poll"(value: unknown, right: ContextType): PollType<number>;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>>(object_2, { poll: (value: DynType<{
+								"poll"(value: unknown, right: ContextType): PollType<number>;
+							} & {
+								readonly Future: {
+									"poll"(value: unknown, right: ContextType): PollType<number>;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}> | Ref<DynType<{
+								"poll"(value: unknown, right: ContextType): PollType<number>;
+							} & {
+								readonly Future: {
+									"poll"(value: unknown, right: ContextType): PollType<number>;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>>, right: ContextType) => {
+								const object_4 = deref(value);
+								return object_4.vtable.poll(object_4.data, right);
+							} }, (value: DynType<{
+								"poll"(value: unknown, right: ContextType): PollType<number>;
+							} & {
+								readonly Future: {
+									"poll"(value: unknown, right: ContextType): PollType<number>;
+								};
+							} & {
+								[Dyn.DROP_GLUE]?(value: never): void;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>): void => {
+								Dyn.drop(value);
+							})] satisfies [PollType<number>, PollType<number>];
+							const args42: Argument[] = [Fmt.arg(args41[0], Poll.Debug(U32.Debug).fmt), Fmt.arg(args41[1], Poll.Debug(U32.Debug).fmt)] satisfies Argument[];
+							v25 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args42, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v25);
+							let summing: Summing<number[]> = { sum: Vec.made(Vec.new(), {
+								size: 4,
+								align: 4,
+								copy: true,
+								freeze: true,
+								dropFree: true,
+								name: "u32",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							}) satisfies number[] } satisfies Summing<number[]>;
+							Summing.add<number[]>(summing, {
+								extend: <
+									Taken,
+									Made
+								>(value: number[], iterator: Taken, takenRecord: {
+									readonly intoIter: (value: Taken) => Made;
+									readonly intoIter_0: {
+										readonly next: (iterator: Made, caller0?: LocationType) => OptionType<number>;
+										readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+										readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+										readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<number>) | undefined;
+										readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+										"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+										"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+										"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+										"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+										"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+										"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+										"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+										"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+										"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+										"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+										"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number>;
+										"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<number>;
+										"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+										readonly Item_drop?: ((value: number) => void) | undefined;
+									};
+									readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+									readonly Item_drop?: ((value: number) => void) | undefined;
+								}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
+									Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
+								},
+								extendReserve: (value: number[], additional: number | bigint) => {
+									return Vec.extendReserve(deref(value), additional);
+								}
+							});
+							let v26!: Arguments;
+							const args43: [number[]] = [summing.sum] satisfies [number[]];
+							const args44: Argument[] = [Fmt.arg(args43[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+							v26 = Fmt.compose(["", "\n"], args44, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v26);
+							let total: number = 0;
+							let called: Called<{
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+							}["call"]> = { call: (by: number): number => {
+								total = U32.add(total, by, panicSite8);
+								return total;
+							} } satisfies Called<{
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+							}["call"]>;
+							let v27!: Arguments;
+							const args45: [number, number] = [Called.twice<{
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+							}["call"]>(called), Called.relayed<{
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+							}["call"]>(called)] satisfies [number, number];
+							const args46: Argument[] = [Fmt.arg(args45[0], U32.Display.fmt), Fmt.arg(args45[1], U32.Display.fmt)] satisfies Argument[];
+							v27 = Fmt.compose([
+								"",
+								" ",
+								"\n"
+							], args46, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v27);
+							const make = (total2: number): Remade<{
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+							}["call"]> => {
+								return Closure.remade((by2: number): number => {
+									total2 = U32.add(total2, by2, panicSite9);
+									return total2;
+								}, (): Remade<{
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+								}["call"]> => {
+									const made: [number] = Tuple.Clone<[number]>([U32.Clone], [void 0], Location.stdAt(stdSite1)).clone([total2]);
+									return make(made[0]);
+								});
+							};
+							let boxed4: Called<{
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+							}["call"]> = { call: make(total) } satisfies Called<{
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+							}["call"]>;
+							{
+								let unwound5 = false;
+								try {
+									let v28!: Arguments;
+									const args47: [number, number] = [Called.twice<{
+										"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+									}["call"]>(boxed4, (value: {
+										"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+									}["call"]): void => {
+										Closure.drop(value);
+									}), Called.relayed<{
+										"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+									}["call"]>(boxed4, (value: {
+										"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+									}["call"]): void => {
+										Closure.drop(value);
+									})] satisfies [number, number];
+									const args48: Argument[] = [Fmt.arg(args47[0], U32.Display.fmt), Fmt.arg(args47[1], U32.Display.fmt)] satisfies Argument[];
+									v28 = Fmt.compose([
+										"",
+										" ",
+										"\n"
+									], args48, [{
+										arg: 0,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}, {
+										arg: 1,
+										fill: " ",
+										align: null,
+										sign: null,
+										alternate: false,
+										zeroPad: false,
+										width: null,
+										precision: null,
+										debugHex: null
+									}]);
+									print(v28);
+									return;
+								} catch (thrown5) {
+									unwound5 = true;
+									unwinding(thrown5, () => {
+										dropGlue0(boxed4);
+									});
+									throw thrown5;
+								} finally {
+									if (!unwound5) {
+										dropGlue0(boxed4);
+									}
+								}
+							}
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								dropGlue1(object_2);
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								dropGlue1(object_2);
+							}
+						}
+					}
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						dropGlue2(boxed2);
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						dropGlue2(boxed2);
+					}
+				}
+			}
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				dropGlue3(boxed);
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				dropGlue3(boxed);
+			}
+		}
+	}
+}
+export const impl0 = { default: (): Summed => {
+	return default_();
+} };
+export const impl1 = { clone: (arg0: Summed, _at?: LocationType): Summed => {
+	return clone(arg0);
+} };
+export const impl2 = {
+	finish: (arg0: Summed): bigint => {
+		return finish(arg0);
+	},
+	write: (arg0: Summed | Ref<Summed>, arg1: number[] | SliceMut<number>): undefined => {
+		return write(deref(arg0), arg1);
+	}
+};
+export const impl7 = { poll: (arg0: Counted | Ref<Counted>, arg1: ContextType): PollType<number> => {
+	return poll(deref(arg0), arg1);
+} };

@@ -1719,7 +1719,7 @@ export function spoken4(self: Held2): RustStringType {
 	return RustString.from("right");
 }
 export function allSpoken<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): RustStringType[] {
-	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:326229:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): RustStringType => {
 			return dictionary1.spoken(argument0);
 		};
@@ -3188,36 +3188,13 @@ export const impl20 = { fromStr: (arg0: string): ResultType<Point, RustStringTyp
 	return fromStr(arg0);
 } };
 (function<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [
-		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): RustStringType => {
-				return dictionary1.spoken(argument0);
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"],
-		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): RustStringType => {
-				return dictionary1.spoken(argument0);
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"],
-		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): RustStringType => {
-				return dictionary1.spoken(argument0);
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"],
-		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): RustStringType => {
-				return dictionary1.spoken(argument0);
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"]
-	];
+	return [(Island.instanceValue("[crate]:326229:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): RustStringType => {
+			return dictionary1.spoken(argument0);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"]];
 })<Tile>(void 0 as never, impl13, {
 	size: 4,
 	align: 4,
@@ -3229,36 +3206,13 @@ export const impl20 = { fromStr: (arg0: string): ResultType<Point, RustStringTyp
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
 (function<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [
-		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): RustStringType => {
-				return dictionary1.spoken(argument0);
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"],
-		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): RustStringType => {
-				return dictionary1.spoken(argument0);
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"],
-		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): RustStringType => {
-				return dictionary1.spoken(argument0);
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"],
-		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): RustStringType => {
-				return dictionary1.spoken(argument0);
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"]
-	];
+	return [(Island.instanceValue("[crate]:326229:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): RustStringType => {
+			return dictionary1.spoken(argument0);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"]];
 })<number>(void 0 as never, impl14, {
 	size: 1,
 	align: 1,
@@ -3269,35 +3223,12 @@ export const impl20 = { fromStr: (arg0: string): ResultType<Point, RustStringTyp
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:9232", function<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [
-		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): RustStringType => {
-				return dictionary1.spoken(argument0);
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"],
-		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): RustStringType => {
-				return dictionary1.spoken(argument0);
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"],
-		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): RustStringType => {
-				return dictionary1.spoken(argument0);
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"],
-		(Island.instanceValue("[crate]:300761:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): RustStringType => {
-				return dictionary1.spoken(argument0);
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-		}["call"]
-	];
+Island.registerMaker("values:[crate]:9932", function<T>(items: T[] | SliceMut<T>, dictionary1: SpokenRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("[crate]:326229:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): RustStringType => {
+			return dictionary1.spoken(argument0);
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"]];
 } as never);

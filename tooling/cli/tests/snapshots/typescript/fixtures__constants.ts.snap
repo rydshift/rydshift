@@ -14,7 +14,7 @@ const panicSite6 = Location.at("tooling/fixtures/src/constants.rs", 54, 5);
 var LIMITCell: {
 	v: number;
 } | undefined;
-function LIMIT(): number {
+export function LIMIT(): number {
 	if (LIMITCell === void 0) {
 		LIMITCell = { v: 10 };
 	}
@@ -23,7 +23,7 @@ function LIMIT(): number {
 var SQUARECell: {
 	v: number;
 } | undefined;
-function SQUARE(): number {
+export function SQUARE(): number {
 	if (SQUARECell === void 0) {
 		let v!: number;
 		const side: number = 7;
@@ -35,7 +35,7 @@ function SQUARE(): number {
 var NAMESCell: {
 	v: string[];
 } | undefined;
-function NAMES(): string[] {
+export function NAMES(): string[] {
 	if (NAMESCell === void 0) {
 		NAMESCell = { v: [
 			"ash",
@@ -45,7 +45,7 @@ function NAMES(): string[] {
 	}
 	return NAMESCell.v;
 }
-function EMPTY(): number[] {
+export function EMPTY(): number[] {
 	return Vec.made(Vec.new(), {
 		size: 4,
 		align: 4,
@@ -60,20 +60,20 @@ function EMPTY(): number[] {
 var OUT_OF_BOUNDSCell: {
 	v: number | bigint;
 } | undefined;
-function OUT_OF_BOUNDS(): number | bigint {
+export function OUT_OF_BOUNDS(): number | bigint {
 	if (OUT_OF_BOUNDSCell === void 0) {
 		OUT_OF_BOUNDSCell = { v: 4 };
 	}
 	return OUT_OF_BOUNDSCell.v;
 }
-type Point = {
+export type Point = {
 	x: number;
 	y: number;
 };
 export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
-function ORIGIN(): Point {
+export function ORIGIN(): Point {
 	return {
 		x: 0,
 		y: -1
@@ -82,7 +82,7 @@ function ORIGIN(): Point {
 var GREETINGCell: {
 	v: string;
 } | undefined;
-function GREETING(): string {
+export function GREETING(): string {
 	if (GREETINGCell === void 0) {
 		GREETINGCell = { v: "hello" };
 	}
@@ -91,7 +91,7 @@ function GREETING(): string {
 var TABLECell: {
 	v: number[];
 } | undefined;
-function TABLE(): number[] {
+export function TABLE(): number[] {
 	if (TABLECell === void 0) {
 		TABLECell = { v: [
 			1,
@@ -155,8 +155,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	loop: for (const item of NAMES().slice()) {
-		const name: string = item;
+	const items: string[] = NAMES().slice();
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const name: string = items[i] as string;
 		let v3!: Arguments;
 		const args5: [string] = [name] satisfies [string];
 		const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
@@ -330,16 +332,14 @@ export function main(): undefined {
 		}
 	]);
 	print(v7);
-	const repeat: number = 0;
-	const repeat2: number[] = Array.from({ length: 3 }, () => {
-		return repeat;
-	});
+	const repeat: number[] = Array<number>(3).fill(0);
 	let grid: number[][] = Array.from({ length: 2 }, () => {
-		return repeat2.slice();
+		return repeat.slice();
 	});
-	Vec.indexMut(Vec.indexMut(grid, IntegerCrossing.narrowHybrid(1), panicSite4).v, IntegerCrossing.narrowHybrid(2), panicSite4).v = 9;
-	const index = Vec.indexMut(Vec.indexMut(grid, IntegerCrossing.narrowHybrid(0), panicSite5).v, IntegerCrossing.narrowHybrid(0), panicSite5);
-	index.v = U8.add(index.v, 1, panicSite5);
+	Vec.setIndex(Vec.index(grid, IntegerCrossing.narrowHybrid(1), panicSite4), IntegerCrossing.narrowHybrid(2), 9, panicSite4);
+	const place: number[] = Vec.index(grid, IntegerCrossing.narrowHybrid(0), panicSite5);
+	const idx = IntegerCrossing.narrowHybrid(0);
+	place[idx] = U8.add(Vec.index(place, idx, panicSite5), 1, panicSite5);
 	let v8!: Arguments;
 	const args15: [number[][]] = [grid] satisfies [number[][]];
 	const args16: Argument[] = [Fmt.arg(args15[0], Vec.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
@@ -357,8 +357,8 @@ export function main(): undefined {
 	print(v8);
 	return;
 }
-function writeAt(values: number[], position: number | bigint): undefined {
-	Vec.indexMut(values, IntegerCrossing.narrowHybrid(position), panicSite6).v = 0;
+export function writeAt(values: number[], position: number | bigint): undefined {
+	Vec.setIndex(values, IntegerCrossing.narrowHybrid(position), 0, panicSite6);
 	return;
 }
 export function panicCaseWritePastTheEnd(): undefined {

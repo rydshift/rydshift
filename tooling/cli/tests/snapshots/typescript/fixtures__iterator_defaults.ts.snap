@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, unwrapSome, unwinding, Option, Tuple, RefRecord, Iter, IterDebug, Location, OsStr } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, unwrapSome, unwinding, Option, Tuple, ref, RefRecord, lent, Iter, IterDebug, Location, OsStr } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, IterType, Ref, FormatterType, RustStringType, ArrayIter, UncountedIter, RepeatNIter, MapIter, ChainIter, RevIter, FlattenIter, FuseIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/iterator_defaults.rs", 29, 40);
 function dropGlue0<
@@ -18,12 +18,12 @@ function dropGlue0<
 		}
 	}
 }
-function made<T>(dictionary1: {
+export function made<T>(dictionary1: {
 	readonly default: () => T;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.default();
 }
-function stepped<
+export function stepped<
 	I,
 	Associated0 = unknown
 >(name: string, dictionary1: {
@@ -69,7 +69,11 @@ function stepped<
 					return IntegerCrossing.wideHybrid(crossed3);
 				});
 			});
-			const first: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(iterator, dictionary1));
+			const first: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return iterator;
+			}, (value: I) => {
+				iterator = value;
+			})), dictionary1));
 			{
 				let unwound = false;
 				try {
@@ -169,7 +173,7 @@ function stepped<
 		}
 	}
 }
-function counted<
+export function counted<
 	I,
 	Associated0 = unknown
 >(name: string, dictionary1: {
@@ -227,8 +231,8 @@ function counted<
 	print(v);
 	return;
 }
-type Owned = ArrayIter<number>;
-type Lent = ArrayIter<number>;
+export type Owned = ArrayIter<number>;
+export type Lent = ArrayIter<number>;
 export function main(): undefined {
 	stepped("chain", {
 		next: (iterator: ChainIter<number>) => {

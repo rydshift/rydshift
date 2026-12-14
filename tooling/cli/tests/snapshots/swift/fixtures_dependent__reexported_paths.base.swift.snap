@@ -1,0 +1,11 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import fixtures_dependency_base_0_1_0_[crate]
+
+extension crate.reexported_paths {
+    public enum base {
+        public typealias Shape = fixtures_dependency_base_0_1_0_[crate].crate.shapes.Shape
+    }
+}

@@ -329,7 +329,7 @@ export function area(self: Shape): number {
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function totalArea<T>(items: T[] | SliceMut<T>, dictionary1: AreaRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): number {
-	return Iter.sum(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:179587:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return Iter.sum(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:196031:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: T): number => {
 			return dictionary1.area(argument0, Location.stdAt(stdSite0));
 		};
@@ -443,7 +443,7 @@ export function produceAll<
 	T,
 	Associated0 = unknown
 >(items: T[] | SliceMut<T>, dictionary1: ProducerRecord<T, Associated0>, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): Associated0[] {
-	return Iter.collectVec(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:179682:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+	return Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:196126:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.produce(argument0, Location.stdAt(stdSite0));
 		};
@@ -3634,36 +3634,13 @@ export const impl14 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<num
 	return next(deref(arg0));
 } };
 (function<T>(items: T[] | SliceMut<T>, dictionary1: AreaRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [
-		(Island.instanceValue("[crate]:179587:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): number => {
-				return dictionary1.area(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"],
-		(Island.instanceValue("[crate]:179587:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): number => {
-				return dictionary1.area(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"],
-		(Island.instanceValue("[crate]:179587:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): number => {
-				return dictionary1.area(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"],
-		(Island.instanceValue("[crate]:179587:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): number => {
-				return dictionary1.area(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"]
-	];
+	return [(Island.instanceValue("[crate]:196031:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): number => {
+			return dictionary1.area(argument0, Location.stdAt(stdSite0));
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]];
 })<Shape>(void 0 as never, impl12, {
 	size: 8,
 	align: 4,
@@ -3693,70 +3670,24 @@ export const impl14 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<num
 		}
 	], Isize.Debug, Isize.Hash)
 });
-Island.registerMaker("values:[crate]:5576", function<T>(items: T[] | SliceMut<T>, dictionary1: AreaRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [
-		(Island.instanceValue("[crate]:179587:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): number => {
-				return dictionary1.area(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"],
-		(Island.instanceValue("[crate]:179587:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): number => {
-				return dictionary1.area(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"],
-		(Island.instanceValue("[crate]:179587:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): number => {
-				return dictionary1.area(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"],
-		(Island.instanceValue("[crate]:179587:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: T): number => {
-				return dictionary1.area(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"]
-	];
+Island.registerMaker("values:[crate]:5990", function<T>(items: T[] | SliceMut<T>, dictionary1: AreaRecord<T>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("[crate]:196031:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: T): number => {
+			return dictionary1.area(argument0, Location.stdAt(stdSite0));
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]];
 } as never);
-Island.registerMaker("values:[crate]:5586", function<
+Island.registerMaker("values:[crate]:6000", function<
 	T,
 	Associated0 = unknown
 >(items: T[] | SliceMut<T>, dictionary1: ProducerRecord<T, Associated0>, layout0: SortLayout | undefined, layout1: SortLayout, drop0?: (value: T) => void): unknown {
-	return [
-		(Island.instanceValue("[crate]:179682:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
-			return (argument0: T): Associated0 => {
-				return dictionary1.produce(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
-		}["call"],
-		(Island.instanceValue("[crate]:179682:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
-			return (argument0: T): Associated0 => {
-				return dictionary1.produce(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
-		}["call"],
-		(Island.instanceValue("[crate]:179682:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
-			return (argument0: T): Associated0 => {
-				return dictionary1.produce(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
-		}["call"],
-		(Island.instanceValue("[crate]:179682:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
-			return (argument0: T): Associated0 => {
-				return dictionary1.produce(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
-		}["call"]
-	];
+	return [(Island.instanceValue("[crate]:196126:" + Browser.instanceKey([Layouts.identityOf(layout1)], []), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.produce(argument0, Location.stdAt(stdSite0));
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
+	}["call"]];
 } as never);

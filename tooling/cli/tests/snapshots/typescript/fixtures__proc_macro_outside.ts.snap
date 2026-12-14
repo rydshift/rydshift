@@ -6,7 +6,7 @@ import { Isize, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, pri
 import type { TokenStreamType, ExpandErrorType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/proc_macro_outside.rs", 72, 45);
 const panicSite1 = Location.at("tooling/fixtures/src/proc_macro_outside.rs", 31, 5);
-type Told = {
+export type Told = {
 	left: number;
 };
 export function next(self: Told): OptionType<TokenStreamType> {
@@ -52,7 +52,7 @@ export function sizeHint(self: Told, caller0: LocationType): [number | bigint, O
 	const left: number | bigint = Result.unwrapOr(Usize.tryCast(self.left, "u32"), 18446744073709551615n);
 	return [left, some(left)] satisfies [number | bigint, OptionType<number | bigint>];
 }
-type Hinted<T> = {
+export type Hinted<T> = {
 	lower: number | bigint;
 	items: undefined;
 };
@@ -62,7 +62,7 @@ export function next2<T>(self: Hinted<T>, drop0?: (value: T) => void): OptionTyp
 export function sizeHint2<T>(self: Hinted<T>, drop0?: (value: T) => void): [number | bigint, OptionType<number | bigint>] {
 	return [self.lower, null] satisfies [number | bigint, OptionType<number | bigint>];
 }
-function shown<T>(value: T, dictionary1: {
+export function shown<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -84,7 +84,7 @@ function shown<T>(value: T, dictionary1: {
 	print(v);
 	return;
 }
-function streams(): undefined {
+export function streams(): undefined {
 	const stream: TokenStreamType = TokenStream.new();
 	let v!: Arguments;
 	const args: [boolean, TokenStreamType, TokenStreamType, TokenStreamType, TokenStreamType] = [
@@ -267,12 +267,12 @@ function streams(): undefined {
 		print(v5);
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	shown<TokenStreamType>(stream, TokenStream.Debug);
 	return;
 }
-function iterated(): undefined {
+export function iterated(): undefined {
 	const collected: TokenStreamType = Iter.collectTokenStreams(Iter.fromRecordHybrid({ left: 2 } satisfies Told, {
 		next: (iterator: Told) => {
 			return next(iterator);
@@ -505,15 +505,17 @@ function iterated(): undefined {
 	print(v2);
 	return;
 }
-function enums(): undefined {
+export function enums(): undefined {
 	const delimiters: string[] = [
 		"Parenthesis",
 		"Brace",
 		"Bracket",
 		"None"
 	] satisfies string[];
-	loop: for (const item of delimiters.slice()) {
-		const delimiter: string = item;
+	const items: string[] = delimiters.slice();
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const delimiter: string = items[i] as string;
 		let v!: Arguments;
 		const args: [boolean, string] = [{
 			...Str.PartialEq,
@@ -628,7 +630,7 @@ function enums(): undefined {
 	shown<OptionType<string>>(some("Alone"), Option.Debug(Fmt.DebugVariantName));
 	return;
 }
-function unmade(): undefined {
+export function unmade(): undefined {
 	const trees: never[] = Vec.made(Vec.new(), {
 		size: 20,
 		align: 4,
@@ -739,7 +741,7 @@ function unmade(): undefined {
 		print(Fmt.compose(["no first tree\n"], [], []));
 	}
 	if (!matched2) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let v5!: Arguments;
 	const args7: [string[]] = [kinds(TokenStream.new())] satisfies [string[]];
@@ -758,7 +760,7 @@ function unmade(): undefined {
 	print(v5);
 	return;
 }
-function kinds(stream: TokenStreamType): string[] {
+export function kinds(stream: TokenStreamType): string[] {
 	return Iter.collectVec(Iter.map(TokenStream.intoIter(stream), (tree: never): string => {
 		let matched: boolean = false;
 		return panicLiteral("internal error: entered unreachable code: no match arm matched");

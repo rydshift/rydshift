@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, I64, U8, U64, Usize, IntegerCrossing, F32, F64, Bool, Atomic, Char, Str, RustString, Fmt, Dyn, print, Io, Ipv4Addr, Vec, Cmp, panicLiteral, unwinding, Option, Result, Tuple, Range, RangeFrom, ref, RefRecord, deref, assignThrough, assignInPlace, Cell, Ordering, RangeFull, FmtError, Discriminant, HashMap, BTreeMap, BinaryHeap, Iter, Location, Cow } from "@rydshift/mirror";
+import { I32, I64, U8, U64, Usize, IntegerCrossing, F32, F64, Bool, Atomic, Char, Str, RustString, Fmt, Dyn, print, Io, Ipv4Addr, Vec, Cmp, panicLiteral, unwinding, Option, Result, Tuple, Range, RangeFrom, ref, RefRecord, deref, derefPlace, assignThrough, assignInPlace, lent, Cell, Ordering, RangeFull, FmtError, Discriminant, HashMap, BTreeMap, BinaryHeap, Iter, Location, Cow } from "@rydshift/mirror";
 import type { DynType, ErrorVtable, IoError, Ipv4AddrType, OptionType, ResultType, Arguments, Argument, Ref, CellType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashMapType, BTreeMapType, BinaryHeapType, RustStringType, IoReadRecord, BufReadRecord, RandomStateType, Peekable, CowType, AtomicType, ArrayIter, UncountedIter, TextIter, MapIter, StepByIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 15, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 19, 21);
@@ -18,7 +18,7 @@ const panicSite10 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 142, 
 const panicSite11 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 159, 42);
 const panicSite12 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 163, 11);
 const panicSite13 = Location.at("tooling/fixtures/src/bound_std_impls.rs", 167, 30);
-function converted<T>(dictionary1: {
+export function converted<T>(dictionary1: {
 	readonly from: (value: boolean, at?: LocationType) => T;
 }, dictionary2: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
@@ -27,7 +27,7 @@ function converted<T>(dictionary1: {
 }, drop0?: (value: T) => void): T {
 	return dictionary1.from(true, panicSite0);
 }
-function madeFrom<
+export function madeFrom<
 	A,
 	B
 >(value: A, dictionary2: {
@@ -106,7 +106,7 @@ function madeFrom<
 		}
 	}
 }
-function tried<
+export function tried<
 	T,
 	Associated0 = unknown
 >(slice: number[] | SliceMut<number>, dictionary1: {
@@ -114,7 +114,7 @@ function tried<
 }, drop0?: (value: T) => void): OptionType<T> {
 	return Result.ok(dictionary1.tryFrom(slice, panicSite2));
 }
-function conversions(): undefined {
+export function conversions(): undefined {
 	let v!: Arguments;
 	const args: [number, number] = [converted<number>({ from: (value: boolean) => {
 		return Number(value);
@@ -294,9 +294,11 @@ function conversions(): undefined {
 	let v9!: Arguments;
 	const slice: number[] = numbers;
 	const slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
-	const args17: [OptionType<number[]>] = [tried(Vec.sliceMut(slice2, 0, Vec.len(slice2)), { tryFrom: (value: number[] | SliceMut<number>) => {
+	const args17: [OptionType<number[]>] = [Option.map(tried(Vec.sliceMut(slice2, 0, Vec.len(slice2)), { tryFrom: (value: number[] | SliceMut<number>) => {
 		return Vec.arrayMutOfSlice(value, 2);
-	} })] satisfies [OptionType<number[]>];
+	} }), (element: number[] | Ref<number[]>) => {
+		return derefPlace<number[]>((element as unknown) as number[]);
+	})] satisfies [OptionType<number[]>];
 	const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
@@ -313,9 +315,11 @@ function conversions(): undefined {
 	let v10!: Arguments;
 	const slice3: number[] = numbers;
 	const slice4: number[] | SliceMut<number> = Vec.sliceMut(slice3, 0, Vec.len(slice3));
-	const args19: [OptionType<number[]>] = [tried(Vec.sliceMut(slice4, 0, Vec.len(slice4)), { tryFrom: (value: number[] | SliceMut<number>) => {
+	const args19: [OptionType<number[]>] = [Option.map(tried(Vec.sliceMut(slice4, 0, Vec.len(slice4)), { tryFrom: (value: number[] | SliceMut<number>) => {
 		return Vec.arrayMutOfSlice(value, 3);
-	} })] satisfies [OptionType<number[]>];
+	} }), (element2: number[] | Ref<number[]>) => {
+		return derefPlace<number[]>((element2 as unknown) as number[]);
+	})] satisfies [OptionType<number[]>];
 	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
@@ -367,14 +371,16 @@ function conversions(): undefined {
 		debugHex: null
 	}]);
 	print(v12);
-	let lent!: number[];
+	let lent2!: number[];
 	const slice9: number[] = numbers;
 	const slice10: number[] | SliceMut<number> = Vec.sliceMut(slice9, 0, Vec.len(slice9));
-	let patternValue: OptionType<number[]> = tried(Vec.sliceMut(slice10, 0, Vec.len(slice10)), { tryFrom: (value: number[] | SliceMut<number>) => {
+	let patternValue: OptionType<number[]> = Option.map(tried(Vec.sliceMut(slice10, 0, Vec.len(slice10)), { tryFrom: (value: number[] | SliceMut<number>) => {
 		return Vec.arrayMutOfSlice(value, 2);
-	} });
-	if (true && patternValue !== null && (lent = patternValue, true)) {
-		Vec.indexMut(lent, IntegerCrossing.narrowHybrid(0), panicSite3).v = 7;
+	} }), (element3: number[] | Ref<number[]>) => {
+		return derefPlace<number[]>((element3 as unknown) as number[]);
+	});
+	if (true && patternValue !== null && (lent2 = patternValue, true)) {
+		Vec.setIndex(lent2, IntegerCrossing.narrowHybrid(0), 7, panicSite3);
 	}
 	let v13!: Arguments;
 	const args25: [number[]] = [numbers] satisfies [number[]];
@@ -393,7 +399,7 @@ function conversions(): undefined {
 	print(v13);
 	return;
 }
-function exclaimed<T>(value: T, dictionary1: {
+export function exclaimed<T>(value: T, dictionary1: {
 	readonly add: (left: T, right: string, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -427,7 +433,7 @@ function exclaimed<T>(value: T, dictionary1: {
 		}
 	}
 }
-function appended<T>(value: T, dictionary1: {
+export function appended<T>(value: T, dictionary1: {
 	"addAssign"(left: T | Ref<T>, right: string, at?: LocationType): undefined;
 }, dictionary2: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
@@ -464,7 +470,7 @@ function appended<T>(value: T, dictionary1: {
 		}
 	}
 }
-function joined<
+export function joined<
 	T,
 	U
 >(value: T, other: U, dictionary2: {
@@ -525,7 +531,7 @@ function joined<
 		}
 	}
 }
-function joinedInPlace<
+export function joinedInPlace<
 	T,
 	U
 >(value: T, other: U, dictionary2: {
@@ -589,7 +595,7 @@ function joinedInPlace<
 		}
 	}
 }
-function held(text: CowType<string, RustStringType>): RustStringType {
+export function held(text: CowType<string, RustStringType>): RustStringType {
 	let matched: boolean = false;
 	if (!matched && true && text.tag === "Borrowed" && true) {
 		matched = true;
@@ -618,7 +624,7 @@ function held(text: CowType<string, RustStringType>): RustStringType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function operators(): undefined {
+export function operators(): undefined {
 	const variant: CowType<string, RustStringType> = {
 		tag: "Borrowed",
 		0: "hi"
@@ -1088,7 +1094,7 @@ function operators(): undefined {
 	print(v12);
 	return;
 }
-function equal<T>(first: T, second: T, dictionary1: {
+export function equal<T>(first: T, second: T, dictionary1: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary2: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
@@ -1098,7 +1104,7 @@ function equal<T>(first: T, second: T, dictionary1: {
 }, drop0?: (value: T) => void): [boolean, boolean] {
 	return [RefRecord.sharedPartialEq(dictionary2).eq(first, second), Cmp.ne(RefRecord.sharedPartialEq(dictionary2), first, second)] satisfies [boolean, boolean];
 }
-function ordered<T>(first: T, second: T, dictionary1: {
+export function ordered<T>(first: T, second: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -1116,7 +1122,7 @@ function ordered<T>(first: T, second: T, dictionary1: {
 		isEq: true
 	}.eq(first, second), dictionary2.partialCmp(first, second, panicSite6)] satisfies [boolean, OptionType<OrderingType>];
 }
-function copied<T>(value: T, dictionary1: {
+export function copied<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -1125,7 +1131,7 @@ function copied<T>(value: T, dictionary1: {
 }): T {
 	return dictionary2.clone(value, panicSite7);
 }
-function described<E>(error: E, dictionary1: {
+export function described<E>(error: E, dictionary1: {
 	readonly source: (value: E) => OptionType<DynType<ErrorVtable>>;
 } & {
 	readonly description: (value: E) => string;
@@ -1170,7 +1176,7 @@ function described<E>(error: E, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function fromBack<I>(items: I, dictionary1: {
+export function fromBack<I>(items: I, dictionary1: {
 	"nextBack"(iterator: I): OptionType<number>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
@@ -1198,7 +1204,11 @@ function fromBack<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			const first: OptionType<number> = Iter.next(Iter.fromRecordHybrid(items, {
+			const first: OptionType<number> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), {
 				...dictionary2,
 				...dictionary1
 			}));
@@ -1235,7 +1245,7 @@ function fromBack<I>(items: I, dictionary1: {
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: number) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): number[] => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 					return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
 						size: 1,
 						align: 1,
@@ -1284,7 +1294,7 @@ function fromBack<I>(items: I, dictionary1: {
 		}
 	}
 }
-function measured<I>(items: I, dictionary1: {
+export function measured<I>(items: I, dictionary1: {
 	readonly len?: {
 		"len"(iterator: I): number | bigint;
 	}["len"] | undefined;
@@ -1312,84 +1322,24 @@ function measured<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): number[] {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary2;
 			let provided!: MapIter<number, number>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
 				live = false;
-				const held3: I = items;
-				let s2!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (item2: number): number => {
-							return U8.saturatingMul(item2, 2);
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held3);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held3, s2, panicSite9);
+				provided = own(items, (item2: number): number => {
+					return U8.saturatingMul(item2, 2);
+				}, panicSite9);
 			} else {
 				live = false;
-				const held2: I = items;
-				let s!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (item: number): number => {
-							return U8.saturatingMul(item, 2);
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held2, {
+				provided = Iter.map(Iter.fromRecordHybrid(items, {
 					...dictionary2,
 					...dictionary1
-				}, drop0), s);
+				}, drop0), (item: number): number => {
+					return U8.saturatingMul(item, 2);
+				});
 			}
 			return Iter.collectVec(provided, void 0, {
 				size: 1,
@@ -1401,18 +1351,18 @@ function measured<I>(items: I, dictionary1: {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -1422,7 +1372,7 @@ function measured<I>(items: I, dictionary1: {
 		}
 	}
 }
-function fused<I>(items: I, dictionary2: {
+export function fused<I>(items: I, dictionary2: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -1471,16 +1421,13 @@ function fused<I>(items: I, dictionary2: {
 		}
 	}
 }
-function readThrough<R>(reader: R, dictionary1: BufReadRecord<R | Ref<R>, number | bigint> & {
+export function readThrough<R>(reader: R, dictionary1: BufReadRecord<R | Ref<R>, number | bigint> & {
 	readonly IoRead: IoReadRecord<R | Ref<R>, number | bigint>;
 }, drop0?: (value: R) => void): [number | bigint, number[]] {
 	{
 		let unwound2 = false;
 		try {
-			const repeat: number = 0;
-			let bytes2: number[] = Array.from({ length: 2 }, () => {
-				return repeat;
-			});
+			let bytes2: number[] = Array<number>(2).fill(0);
 			const s: R | Ref<R> = ref(() => {
 				return reader;
 			}, (value: R) => {
@@ -1537,7 +1484,7 @@ function readThrough<R>(reader: R, dictionary1: BufReadRecord<R | Ref<R>, number
 		}
 	}
 }
-function supertraits(): undefined {
+export function supertraits(): undefined {
 	let v!: Arguments;
 	const args: [[boolean, boolean], [boolean, boolean]] = [equal<number>(1, 1, I32.PartialOrd, {
 		...I32.PartialEq,
@@ -1808,14 +1755,14 @@ function supertraits(): undefined {
 	print(v8);
 	return;
 }
-function copyOf<T>(value: T, dictionary1: {
+export function copyOf<T>(value: T, dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
 }, drop0?: (value: T) => void): T {
 	return dictionary1.clone(value, panicSite12);
 }
-function peeked<I>(items: I, dictionary1: {
+export function peeked<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -1944,7 +1891,7 @@ function peeked<I>(items: I, dictionary1: {
 		}
 	}
 }
-function iteratorClones(): undefined {
+export function iteratorClones(): undefined {
 	const tree: BTreeMapType<number, string> = BTreeMap.from([[1, "a"] satisfies [number, string], [2, "b"] satisfies [number, string]] satisfies [number, string][], U8.Ord, {
 		...U8.PartialEq,
 		isEq: true
@@ -2244,7 +2191,7 @@ function iteratorClones(): undefined {
 	print(v9);
 	return;
 }
-function viewed<S>(source: S, dictionary1: {
+export function viewed<S>(source: S, dictionary1: {
 	"asRef"(value: S): number[] | SliceMut<number>;
 }, drop0?: (value: S) => void): number | bigint {
 	{
@@ -2268,27 +2215,27 @@ function viewed<S>(source: S, dictionary1: {
 		}
 	}
 }
-function changed<S>(source: S, dictionary1: {
-	"asMut"(value: S | Ref<S>): number[] | SliceMut<number>;
+export function changed<S>(source: S, dictionary1: {
+	"asMut"(value: S | Ref<S>): (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>;
 }, drop0?: (value: S) => void): number | bigint {
 	{
 		let unwound = false;
 		try {
 			let first!: Ref<number>;
-			let patternValue: OptionType<Ref<number>> = Vec.firstMut(dictionary1.asMut(ref(() => {
+			let patternValue: OptionType<Ref<number>> = Vec.firstMut(derefPlace<number[] | SliceMut<number>>((dictionary1.asMut(ref(() => {
 				return source;
 			}, (value: S) => {
 				source = value;
-			})));
+			})) as unknown) as number[] | SliceMut<number>));
 			if (true && patternValue !== null && (first = patternValue, true)) {
 				const value2: number = I32.saturatingAdd(first.v, 10);
 				first.v = value2;
 			}
-			return IntegerCrossing.wideHybrid(Vec.len(dictionary1.asMut(ref(() => {
+			return IntegerCrossing.wideHybrid(Vec.len(derefPlace<number[] | SliceMut<number>>((dictionary1.asMut(ref(() => {
 				return source;
 			}, (value3: S) => {
 				source = value3;
-			}))));
+			})) as unknown) as number[] | SliceMut<number>)));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -2306,7 +2253,7 @@ function changed<S>(source: S, dictionary1: {
 		}
 	}
 }
-function texts<S>(source: S, dictionary1: {
+export function texts<S>(source: S, dictionary1: {
 	"asRef"(value: S): string;
 }, drop0?: (value: S) => void): number | bigint {
 	{
@@ -2330,7 +2277,7 @@ function texts<S>(source: S, dictionary1: {
 		}
 	}
 }
-function bytes<S>(source: S, dictionary1: {
+export function bytes<S>(source: S, dictionary1: {
 	"asRef"(value: S): number[] | SliceMut<number>;
 }, drop0?: (value: S) => void): number | bigint {
 	{
@@ -2354,7 +2301,7 @@ function bytes<S>(source: S, dictionary1: {
 		}
 	}
 }
-function views(): undefined {
+export function views(): undefined {
 	let pair: number[] = [1, 2] satisfies number[];
 	let v!: Arguments;
 	const args: [number | bigint, number | bigint] = [viewed<number[]>(pair, { asRef: (value: number[]) => {

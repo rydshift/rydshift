@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -286,17 +286,17 @@ extension crate {
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
             do {
-                let operand: Swift.Optional<crate.param_pattern_drops.Loud> = .`some`(crate.param_pattern_drops.Loud(RydshiftMirror.Str("first")))
-                let operand_1: Swift.Optional<crate.param_pattern_drops.Loud> = .`some`(crate.param_pattern_drops.Loud(RydshiftMirror.Str("bound")))
-                let operand_3: Swift.Optional<(crate.param_pattern_drops.Loud, crate.param_pattern_drops.Loud)> = .`some`((operand_1!, crate.param_pattern_drops.Loud(RydshiftMirror.Str("rest"))))
-                try crate.param_pattern_drops.spread(operand!, operand_3!, crate.param_pattern_drops.Loud(RydshiftMirror.Str("last")))
+                let operand: crate.param_pattern_drops.Loud = crate.param_pattern_drops.Loud(RydshiftMirror.Str("first"))
+                let operand_1: crate.param_pattern_drops.Loud = crate.param_pattern_drops.Loud(RydshiftMirror.Str("bound"))
+                let operand_3: (crate.param_pattern_drops.Loud, crate.param_pattern_drops.Loud) = (operand_1, crate.param_pattern_drops.Loud(RydshiftMirror.Str("rest")))
+                try crate.param_pattern_drops.spread(operand, operand_3, crate.param_pattern_drops.Loud(RydshiftMirror.Str("last")))
             }
             do {
-                let operand_5: Swift.Optional<crate.param_pattern_drops.Loud> = .`some`(crate.param_pattern_drops.Loud(RydshiftMirror.Str("left")))
-                try crate.param_pattern_drops.both((operand_5!, crate.param_pattern_drops.Loud(RydshiftMirror.Str("right"))))
+                let operand_5: crate.param_pattern_drops.Loud = crate.param_pattern_drops.Loud(RydshiftMirror.Str("left"))
+                try crate.param_pattern_drops.both((operand_5, crate.param_pattern_drops.Loud(RydshiftMirror.Str("right"))))
             }
-            let operand_8: Swift.Optional<crate.param_pattern_drops.Loud> = .`some`(crate.param_pattern_drops.Loud(RydshiftMirror.Str("kept")))
-            let value: crate.param_pattern_drops.Loud = try crate.param_pattern_drops.kept((operand_8!, (7 as Swift.UInt32)))
+            let operand_8: crate.param_pattern_drops.Loud = crate.param_pattern_drops.Loud(RydshiftMirror.Str("kept"))
+            let value: crate.param_pattern_drops.Loud = try crate.param_pattern_drops.kept((operand_8, (7 as Swift.UInt32)))
             var live_value: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -316,10 +316,10 @@ extension crate {
                     try crate.param_pattern_drops.Loud._drop(value_3)
                 }
                 do {
-                    let operand_10: Swift.Optional<crate.param_pattern_drops.Loud> = .`some`(crate.param_pattern_drops.Loud(RydshiftMirror.Str("l1")))
-                    let operand_12: Swift.Optional<(crate.param_pattern_drops.Loud, crate.param_pattern_drops.Loud)> = .`some`((operand_10!, crate.param_pattern_drops.Loud(RydshiftMirror.Str("r1"))))
-                    let operand_13: Swift.Optional<crate.param_pattern_drops.Loud> = .`some`(crate.param_pattern_drops.Loud(RydshiftMirror.Str("l2")))
-                    let value_4 = RydshiftMirror.Elements([operand_12!, (operand_13!, crate.param_pattern_drops.Loud(RydshiftMirror.Str("r2")))], .sequential).dropping({ (dropped: (crate.param_pattern_drops.Loud, crate.param_pattern_drops.Loud)) throws(RydshiftMirror.Panic) -> () in
+                    let operand_10: crate.param_pattern_drops.Loud = crate.param_pattern_drops.Loud(RydshiftMirror.Str("l1"))
+                    let operand_12: (crate.param_pattern_drops.Loud, crate.param_pattern_drops.Loud) = (operand_10, crate.param_pattern_drops.Loud(RydshiftMirror.Str("r1")))
+                    let operand_13: crate.param_pattern_drops.Loud = crate.param_pattern_drops.Loud(RydshiftMirror.Str("l2"))
+                    let value_4 = RydshiftMirror.Elements([operand_12, (operand_13, crate.param_pattern_drops.Loud(RydshiftMirror.Str("r2")))], .sequential).dropping({ (dropped: (crate.param_pattern_drops.Loud, crate.param_pattern_drops.Loud)) throws(RydshiftMirror.Panic) -> () in
                         do throws(RydshiftMirror.Panic) {
                             try crate.param_pattern_drops.Loud._drop(dropped.0)
                         } catch let dropping {
@@ -399,11 +399,11 @@ extension crate {
                 }
                 do {
                     let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.param_pattern_drops.Loud>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.param_pattern_drops.Loud>>>(nil)
-                    let operand_16: Swift.Optional<crate.param_pattern_drops.Loud> = .`some`(crate.param_pattern_drops.Loud(RydshiftMirror.Str("a")))
+                    let operand_16: crate.param_pattern_drops.Loud = crate.param_pattern_drops.Loud(RydshiftMirror.Str("a"))
                     let called_closure_6: (crate.param_pattern_drops.Loud) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.param_pattern_drops.Loud) throws(RydshiftMirror.Panic) -> () in
                         try crate.param_pattern_drops.Loud._drop(dropped)
                     }
-                    let value_8 = RydshiftMirror.Vec<crate.param_pattern_drops.Loud>(elements: [operand_16!, crate.param_pattern_drops.Loud(RydshiftMirror.Str("b"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).dropping(called_closure_6).enumerate().dropping({ (dropped: (Swift.UInt, crate.param_pattern_drops.Loud)) throws(RydshiftMirror.Panic) -> () in
+                    let value_8 = RydshiftMirror.Vec<crate.param_pattern_drops.Loud>(elements: [operand_16, crate.param_pattern_drops.Loud(RydshiftMirror.Str("b"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int))).intoIter(.sequential).dropping(called_closure_6).enumerate().dropping({ (dropped: (Swift.UInt, crate.param_pattern_drops.Loud)) throws(RydshiftMirror.Panic) -> () in
                         try crate.param_pattern_drops.Loud._drop(dropped.1)
                     })
                     do throws(RydshiftMirror.Panic) {
@@ -554,8 +554,8 @@ extension crate {
                 }
                 do {
                     let value_15: ((crate.param_pattern_drops.Loud, crate.param_pattern_drops.Loud)) throws(RydshiftMirror.Panic) -> () = closure
-                    let operand_20: Swift.Optional<crate.param_pattern_drops.Loud> = .`some`(crate.param_pattern_drops.Loud(RydshiftMirror.Str("p")))
-                    try value_15((operand_20!, crate.param_pattern_drops.Loud(RydshiftMirror.Str("q"))))
+                    let operand_20: crate.param_pattern_drops.Loud = crate.param_pattern_drops.Loud(RydshiftMirror.Str("p"))
+                    try value_15((operand_20, crate.param_pattern_drops.Loud(RydshiftMirror.Str("q"))))
                 }
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("end\n")))
                 if RydshiftMirror.Live.holds(live_value) {

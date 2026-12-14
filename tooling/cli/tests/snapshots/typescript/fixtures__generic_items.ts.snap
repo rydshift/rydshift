@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Vec, Cmp, unwinding, Option, Tuple, RefRecord, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Vec, Ptr, Cmp, unwinding, Option, Tuple, RefRecord, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, RustStringType, SortLayout, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/generic_items.rs", 42, 22);
 const panicSite1 = Location.at("tooling/fixtures/src/generic_items.rs", 47, 11);
@@ -25,7 +25,7 @@ export type NamedRecord<Self> = {
 export type NamedObjectRecord<Self> = {
 	"name"(arg0: Self, caller0?: LocationType): RustStringType;
 };
-type Crab = {
+export type Crab = {
 	legs: number;
 };
 export function fmt(self: Crab, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -58,7 +58,7 @@ export function fmt2(self: Crab, formatter: FormatterType): ResultType<undefined
 export function name(self: Crab): RustStringType {
 	return RustString.from("Ferris");
 }
-function shown<T>(value: T, dictionary2: {
+export function shown<T>(value: T, dictionary2: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): RustStringType {
 	{
@@ -98,7 +98,7 @@ function shown<T>(value: T, dictionary2: {
 		}
 	}
 }
-function twice<T>(value: T, dictionary2: {
+export function twice<T>(value: T, dictionary2: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -159,7 +159,7 @@ function twice<T>(value: T, dictionary2: {
 		}
 	}
 }
-function total<Parameter0>(bytes: Parameter0, dictionary2: {
+export function total<Parameter0>(bytes: Parameter0, dictionary2: {
 	readonly next: (iterator: Parameter0, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: Parameter0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: Parameter0, caller0?: LocationType) => number | bigint) | undefined;
@@ -183,95 +183,35 @@ function total<Parameter0>(bytes: Parameter0, dictionary2: {
 }, drop0?: (value: Parameter0) => void): number {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary2;
 			let provided!: MapIter<number, number>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
 				live = false;
-				const held2: Parameter0 = bytes;
-				let s2!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (argument0_2: number): number => {
-							return U32.cast(argument0_2, "u8");
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held2, s2, panicSite1);
+				provided = own(bytes, (argument0_2: number): number => {
+					return U32.cast(argument0_2, "u8");
+				}, panicSite1);
 			} else {
 				live = false;
-				const held: Parameter0 = bytes;
-				let s!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (argument0_: number): number => {
-							return U32.cast(argument0_, "u8");
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held, dictionary2, drop0), s);
+				provided = Iter.map(Iter.fromRecordHybrid(bytes, dictionary2, drop0), (argument0_: number): number => {
+					return U32.cast(argument0_, "u8");
+				});
 			}
 			return Iter.sum(provided, U32);
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(bytes);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(bytes);
@@ -281,7 +221,7 @@ function total<Parameter0>(bytes: Parameter0, dictionary2: {
 		}
 	}
 }
-function between<T>(value: T, low: T, high: T, dictionary2: {
+export function between<T>(value: T, low: T, high: T, dictionary2: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
 } & {
 	readonly isEq?: boolean | undefined;
@@ -291,7 +231,7 @@ function between<T>(value: T, low: T, high: T, dictionary2: {
 }, drop0?: (value: T) => void): boolean {
 	return Cmp.ge(RefRecord.sharedPartialOrd(dictionary3), value, low) && Cmp.lt(RefRecord.sharedPartialOrd(dictionary3), value, high) && Cmp.ne(RefRecord.sharedPartialEq(dictionary2), value, low);
 }
-function labelled<T>(value: T, dictionary3: {
+export function labelled<T>(value: T, dictionary3: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, dictionary4: NamedRecord<T>, drop0?: (value: T) => void): RustStringType {
 	let v!: RustStringType;
@@ -326,7 +266,7 @@ function labelled<T>(value: T, dictionary3: {
 	v = RustString.format(v2);
 	return v;
 }
-function described(value: unknown): RustStringType {
+export function described(value: unknown): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [unknown] = [value] satisfies [unknown];
@@ -347,10 +287,10 @@ function described(value: unknown): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-type Wrapper<T> = {
+export type Wrapper<T> = {
 	inner: T;
 };
-const Wrapper = { copied: function<T>(self: Wrapper<T>, dictionary2: {
+export const Wrapper = { copied: function<T>(self: Wrapper<T>, dictionary2: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -414,9 +354,6 @@ export function DOUBLE_WIDTH<T>(dictionary1: WidthRecord<T>, drop0?: (value: T) 
 export type WidthRecord<Self> = {
 	readonly BITS: () => number;
 };
-export type WidthObjectRecord<Self> = {
-	readonly BITS: () => number;
-};
 var BITSCell: {
 	v: number;
 } | undefined;
@@ -435,7 +372,7 @@ export function BITS2(): number {
 	}
 	return BITS2Cell.v;
 }
-function widest<
+export function widest<
 	T,
 	U
 >(dictionary2: WidthRecord<T>, dictionary3: WidthRecord<U>, drop0?: (value: T) => void, drop1?: (value: U) => void): number {
@@ -445,10 +382,7 @@ export function EMPTY<T>(layout0: SortLayout | undefined, drop0?: (value: T) => 
 	return Vec.made(Vec.new(), layout0) satisfies T[];
 }
 export function FILLED(N: number | bigint): number[] {
-	const repeat: number = 7;
-	return Array.from({ length: IntegerCrossing.narrowHybrid(N) }, () => {
-		return repeat;
-	});
+	return Array<number>(IntegerCrossing.narrowHybrid(N)).fill(7);
 }
 export function PAIRED<T>(N: number | bigint, dictionary1: {
 	readonly clone: (value: T) => T;
@@ -459,19 +393,19 @@ export function PAIRED<T>(N: number | bigint, dictionary1: {
 }): [OptionType<T>, number | bigint] {
 	return [null, Usize.mul(N, 2, panicSite5)] satisfies [OptionType<T>, number | bigint];
 }
-function filledSum(N: number | bigint): number {
+export function filledSum(N: number | bigint): number {
 	return Iter.sum(Iter.map(Vec.iter(FILLED(N)), (byte: number): number => {
 		return U32.cast(byte, "u8");
 	}), U32);
 }
 export type Block = number[];
 export type Grid<T> = T[][];
-function blockTotal(block: number[], N: number | bigint): number {
+export function blockTotal(block: number[], N: number | bigint): number {
 	return Iter.sum(Iter.map(Vec.iter(block), (byte: number): number => {
 		return U32.cast(byte, "u8");
 	}), U32);
 }
-function gridCorners(grid: string[][]): RustStringType {
+export function gridCorners(grid: string[][]): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [string, string] = [Vec.index(Vec.index(grid, IntegerCrossing.narrowHybrid(0), panicSite6), IntegerCrossing.narrowHybrid(0), panicSite6), Vec.index(Vec.index(grid, IntegerCrossing.narrowHybrid(1), panicSite7), IntegerCrossing.narrowHybrid(2), panicSite7)] satisfies [string, string];
@@ -504,7 +438,7 @@ function gridCorners(grid: string[][]): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-type Packet = {
+export type Packet = {
 	header: number[];
 	body: number[];
 };
@@ -545,11 +479,11 @@ export function scale<Self>(self: Self, value: number, FACTOR: number, dictionar
 }, dictionary2: DynBound<Self, ScaledObjectRecord<Self>, ScaledRecord<Self>>, drop0?: (value: Self) => void): number {
 	return U32.mul(value, FACTOR, panicSite10);
 }
-type Small = {};
+export type Small = {};
 export function fmt3(self: Small, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(f, "Small");
 }
-type Large = {
+export type Large = {
 	0: number;
 };
 export function fmt4(self: Large, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -558,10 +492,10 @@ export function fmt4(self: Large, f: FormatterType): ResultType<undefined, FmtEr
 export function size2(self: Large): number | bigint {
 	return Usize.add(16, Usize.cast(self[0], "u8"), panicSite11);
 }
-function sizedFour<T>(value: T, dictionary1: Sized2Record<T>, drop0?: (value: T) => void): number | bigint {
+export function sizedFour<T>(value: T, dictionary1: Sized2Record<T>, drop0?: (value: T) => void): number | bigint {
 	return dictionary1.doubled(value, panicSite12);
 }
-function scaledBy<T>(value: T, by: number, F: number, dictionary1: ScaledRecord<T>, drop0?: (value: T) => void): RustStringType {
+export function scaledBy<T>(value: T, by: number, F: number, dictionary1: ScaledRecord<T>, drop0?: (value: T) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number, T] = [dictionary1.scale(value, by, panicSite13), value] satisfies [number, T];
@@ -594,7 +528,7 @@ function scaledBy<T>(value: T, by: number, F: number, dictionary1: ScaledRecord<
 	v = RustString.format(v2);
 	return v;
 }
-function objectSize(value: DynType<{
+export function objectSize(value: DynType<{
 	"size"(arg0: unknown, caller0?: LocationType): number | bigint;
 	"doubled"(arg0: unknown, caller0?: LocationType): number | bigint;
 } & {
@@ -623,6 +557,8 @@ function objectSize(value: DynType<{
 	return dyn.vtable.size(dyn.data, void 0);
 }
 export function main(): undefined {
+	const crabAddress = Ptr.storage(0n);
+	const largeAddress = Ptr.storage(0n);
 	const crab: Crab = { legs: 8 } satisfies Crab;
 	let v!: Arguments;
 	const args: [RustStringType, RustStringType] = [shown<number>(5, I32.Display), shown<Crab>(crab, RustString.unspecialized(impl4))] satisfies [RustStringType, RustStringType];
@@ -1247,9 +1183,9 @@ export function main(): undefined {
 	print(v14);
 	let v15!: Arguments;
 	const args29: [number, RustStringType, RustStringType] = [
-		scale<Small>({} satisfies Small, 5, 3, impl9, impl14(impl9)),
+		scale<Small>({} satisfies Small, 5, 3, impl9, impl14),
 		scaledBy<Large>(large, 2, 7, impl15(7, impl10)),
-		scaledBy<Small>({} satisfies Small, 1, 3, impl14(impl9))
+		scaledBy<Small>({} satisfies Small, 1, 3, impl14)
 	] satisfies [number, RustStringType, RustStringType];
 	const args30: Argument[] = [
 		Fmt.arg(args29[0], U32.Display.fmt),
@@ -1378,26 +1314,12 @@ export const impl13 = {
 		return doubled<Large>(arg0, 1, impl13);
 	}
 };
-export function impl14(supertrait0: {
-	"fmt"(value: Small, formatter: FormatterType): unknown;
-} & {
-	readonly trustedRandomAccess?: boolean | undefined;
-}): {
-	"scale"(arg0: Small, arg1: number, caller0?: LocationType): number;
-	readonly Debug: {
-		"fmt"(value: Small, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-} {
-	const record = {
-		scale: (arg0: Small, arg1: number, caller0?: LocationType): number => {
-			return scale<Small>(arg0, arg1, 3, supertrait0, record);
-		},
-		Debug: supertrait0
-	};
-	return record;
-}
+export const impl14 = {
+	scale: (arg0: Small, arg1: number, caller0?: LocationType): number => {
+		return scale<Small>(arg0, arg1, 3, impl9, impl14);
+	},
+	Debug: impl9
+};
 export function impl15(F: number, supertrait0: {
 	"fmt"(value: Large, formatter: FormatterType): unknown;
 } & {
@@ -1410,11 +1332,11 @@ export function impl15(F: number, supertrait0: {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 } {
-	const record2 = {
+	const record = {
 		scale: (arg0: Large, arg1: number, caller0?: LocationType): number => {
-			return scale<Large>(arg0, arg1, F, supertrait0, record2);
+			return scale<Large>(arg0, arg1, F, supertrait0, record);
 		},
 		Debug: supertrait0
 	};
-	return record2;
+	return record;
 }

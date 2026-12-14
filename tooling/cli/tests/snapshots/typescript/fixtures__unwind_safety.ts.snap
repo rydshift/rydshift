@@ -51,10 +51,10 @@ function dropGlue1(value: ResultType<never, DynType<{
 function dropGlue2(value: PrintedDrop): void {
 	drop(value);
 }
-type Marked = {
+export type Marked = {
 	0: number;
 };
-type PrintedDrop = {
+export type PrintedDrop = {
 	0: RustStringType;
 };
 export function drop(self: PrintedDrop): undefined {
@@ -75,7 +75,7 @@ export function drop(self: PrintedDrop): undefined {
 	print(v);
 	return;
 }
-function needsUnwindSafe<Value>(value: Value, drop0?: (value: Value) => void): Value {
+export function needsUnwindSafe<Value>(value: Value, drop0?: (value: Value) => void): Value {
 	let live = true;
 	{
 		let unwound = false;
@@ -103,10 +103,10 @@ function needsUnwindSafe<Value>(value: Value, drop0?: (value: Value) => void): V
 		}
 	}
 }
-function needsRefUnwindSafe<Value>(value: Value, drop0?: (value: Value) => void): Value {
+export function needsRefUnwindSafe<Value>(value: Value, drop0?: (value: Value) => void): Value {
 	return value;
 }
-function caughtWrite(): undefined {
+export function caughtWrite(): undefined {
 	let place: number = 1;
 	const outcome: ResultType<never, DynType<{
 		readonly typeId: string;
@@ -120,7 +120,7 @@ function caughtWrite(): undefined {
 		readonly [Dyn.PLACED]?: boolean;
 	}>> = Unwind.catchUnwind(AssertUnwindSafe.new((): never => {
 		place = 7;
-		panicArguments(Fmt.compose(["caught after write"], [], []), panicSite0);
+		return panicArguments(Fmt.compose(["caught after write"], [], []), panicSite0);
 	})[0], {
 		literal: "[identity]",
 		formatted: "[identity]",
@@ -396,7 +396,7 @@ function caughtWrite(): undefined {
 		}
 	}
 }
-function markers(): undefined {
+export function markers(): undefined {
 	const marked: Marked = needsUnwindSafe<Marked>({ 0: 4 } satisfies Marked);
 	let v!: Arguments;
 	const args: [number] = [needsRefUnwindSafe<Marked>(marked)[0]] satisfies [number];
@@ -415,7 +415,7 @@ function markers(): undefined {
 	print(v);
 	return;
 }
-function wrapperValues(): undefined {
+export function wrapperValues(): undefined {
 	let number_: AssertUnwindSafeType<number> = AssertUnwindSafe.Default<number>(U16.Default).default() satisfies AssertUnwindSafeType<number>;
 	fieldRef(number_, 0).v = 9;
 	let v!: Arguments;
@@ -508,7 +508,7 @@ function wrapperValues(): undefined {
 	print(v3);
 	return;
 }
-function wrappedFuture(): undefined {
+export function wrappedFuture(): undefined {
 	let future: AssertUnwindSafeType<FutureType<number>> = AssertUnwindSafe.new(Future.ready(13));
 	let context: ContextType = Context.fromWaker(Waker.noop());
 	const polled: PollType<number> = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
@@ -542,7 +542,7 @@ function wrappedFuture(): undefined {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function callDeref<
+export function callDeref<
 	Wrapped,
 	Callable extends {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -554,7 +554,7 @@ function callDeref<
 }, drop0?: (value: Wrapped) => void, drop1?: (value: Callable) => void): number {
 	return dictionary2.deref(wrapped)(input, panicSite3, Location.stdAt(stdSite0));
 }
-function callDerefMut<
+export function callDerefMut<
 	Wrapped,
 	Callable extends {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -568,10 +568,10 @@ function callDerefMut<
 }, drop0?: (value: Wrapped) => void, drop1?: (value: Callable) => void): number {
 	return deref(dictionary2.derefMut(wrapped))(input, panicSite4, Location.stdAt(stdSite1));
 }
-function increment(input: number): number {
+export function increment(input: number): number {
 	return U8.add(input, 1, panicSite5);
 }
-function wrappedFunctionsInGenericCode(): undefined {
+export function wrappedFunctionsInGenericCode(): undefined {
 	const closure: AssertUnwindSafeType<{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = AssertUnwindSafe.new((input: number): number => {
@@ -694,13 +694,13 @@ function wrappedFunctionsInGenericCode(): undefined {
 	print(v4);
 	return;
 }
-function plusFour(input: number): number {
+export function plusFour(input: number): number {
 	return U8.add(input, 4, panicSite8);
 }
-function plusFive(input: number): number {
+export function plusFive(input: number): number {
 	return U8.add(input, 5, panicSite9);
 }
-function assertedCallableConsumers(): undefined {
+export function assertedCallableConsumers(): undefined {
 	const functionField: AssertUnwindSafeType<{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = AssertUnwindSafe.new(plusFour);
@@ -1080,6 +1080,6 @@ export function main(): undefined {
 	assertedCallableConsumers();
 	return;
 }
-Island.registerValue("[crate]:10466", increment);
-Island.registerValue("[crate]:10468", plusFour);
-Island.registerValue("[crate]:10469", plusFive);
+Island.registerValue("[crate]:11756", increment);
+Island.registerValue("[crate]:11758", plusFour);
+Island.registerValue("[crate]:11759", plusFive);

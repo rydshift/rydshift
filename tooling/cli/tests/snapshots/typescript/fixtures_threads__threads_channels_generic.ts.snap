@@ -1,16 +1,13 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_threads.std-locations.ts";
 import { U32, Fmt, print, Island } from "@rydshift/mirror";
-import type { Result, Arguments, Argument, Formatter, FmtError, Handle } from "@rydshift/mirror";
+import type { Arguments, Argument, Handle } from "@rydshift/mirror";
 import { island } from "./fixtures_threads.island.ts";
-type Loud = {
+export type Loud = {
 	0: number;
 };
-export function fmt(self: Loud, f: Formatter): Result<undefined, FmtError> {
-	return Fmt.debugTupleFieldsFinish(f, "Loud", [self[0]], [U32.Debug]);
-}
 export function drop(self: Loud): undefined {
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
@@ -29,7 +26,7 @@ export function drop(self: Loud): undefined {
 	print(v);
 	return;
 }
-type Inbox<T> = Handle;
+export type Inbox<T> = Handle;
 export function summed(): undefined {
 	Island.call(island, "rydshift:lib:fixtures_threads:island:17");
 }
@@ -69,6 +66,3 @@ export function main(): undefined {
 	inbox();
 	return;
 }
-export const impl0 = { fmt: (arg0: Loud, arg1: Formatter) => {
-	return fmt(arg0, arg1);
-} };

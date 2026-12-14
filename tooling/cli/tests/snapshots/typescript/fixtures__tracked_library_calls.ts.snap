@@ -1,0 +1,429 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, RustString, Fmt, Closure, print, Island, Vec, some, Option, Tuple, ref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, ArrayIter, Remade, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("[rust-src]/library/core/src/option.rs", 1165, 29);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
+const stdSite1 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/tracked_library_calls.rs", 42, 14);
+const panicSite2 = Location.at("[rust-src]/library/core/src/ops/try_trait.rs", 426, 45);
+const stdSite2 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
+const panicSite3 = Location.at("[rust-src]/library/alloc/src/vec/mod.rs", 2407, 32);
+const panicSite4 = Location.at("[rust-src]/library/core/src/option.rs", 1582, 16);
+const panicSite5 = Location.at("tooling/fixtures/src/tracked_library_calls.rs", 9, 5);
+export type Named = {
+	0: number;
+};
+export function from(value: number, caller0: LocationType): Named {
+	let v!: Arguments;
+	const args: [LocationType] = [caller0] satisfies [LocationType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
+	v = Fmt.compose(["from at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return { 0: value } satisfies Named;
+}
+export function plain(value: number, caller0: LocationType): number {
+	let v!: Arguments;
+	const args: [LocationType] = [caller0] satisfies [LocationType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
+	v = Fmt.compose(["plain at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return value;
+}
+export function main(): undefined {
+	const tracked: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = (value: number, caller0: LocationType, traitCaller: LocationType): number => {
+		let v!: Arguments;
+		const args: [LocationType, number] = [caller0, value] satisfies [LocationType, number];
+		const args2: Argument[] = [Fmt.arg(args[1], U8.Display.fmt), Fmt.arg(args[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			" at ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return value;
+	};
+	let v2!: Arguments;
+	const s: OptionType<number> = some(1);
+	const make = (callable: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]): Remade<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]> => {
+		return Closure.remade((argument0_: number): number => {
+			return callable(argument0_, panicSite0, Location.stdAt(stdSite0));
+		}, (): Remade<{
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"]> => {
+			const made: [{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]] = Tuple.Clone<[{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]]>([Closure.cloneShared<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>()], [void 0], Location.stdAt(stdSite1)).clone([callable]);
+			return make(made[0]);
+		});
+	};
+	const args3: [OptionType<number>] = [Option.map(s, make(tracked))] satisfies [OptionType<number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [OptionType<number>] = [Option.map(some(2), (argument0: number): number => {
+		return plain(argument0, Location.stdAt(stdSite0));
+	})] satisfies [OptionType<number>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [OptionType<number>] = [Option.map(Option.map(some(3), pointed$[crate]_373276), (named: Named): number => {
+		return named[0];
+	})] satisfies [OptionType<number>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const held: OptionType<Named> = Option.map(some(4), pointed$[crate]_373310);
+	let v5!: Arguments;
+	const args9: [OptionType<number>] = [Option.map(held, (named2: Named): number => {
+		return named2[0];
+	})] satisfies [OptionType<number>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const make2 = (callable2: {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]): Remade<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]> => {
+		return Closure.remade((): number => {
+			return callable2(panicSite1, Location.stdAt(stdSite0));
+		}, (): Remade<{
+			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"]> => {
+			const made2: [{
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]] = Tuple.Clone<[{
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]]>([Closure.cloneShared<{
+				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>()], [void 0], Location.stdAt(stdSite1)).clone([callable2]);
+			return make2(made2[0]);
+		});
+	};
+	const args13: [number] = [Option.unwrapOrElse(null, make2((caller0: LocationType, traitCaller: LocationType): number => {
+		let v7!: Arguments;
+		const args11: [LocationType] = [caller0] satisfies [LocationType];
+		const args12: Argument[] = [Fmt.arg(args11[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
+		v7 = Fmt.compose(["else ", "\n"], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v7);
+		return 5;
+	}), panicSite1)] satisfies [number];
+	const args14: Argument[] = [Fmt.arg(args13[0], I32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v8!: Arguments;
+	const s2: ArrayIter<number> = Vec.intoIter<number>([6, 7] satisfies number[], void 0, "positional");
+	const make3 = (callable3: {
+		"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]): Remade<{
+		"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]> => {
+		return Closure.remade((argument0_4: number, argument1_: number): number => {
+			return ref(() => {
+				return callable3;
+			}, (value3: {
+				"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]) => {
+				callable3 = value3;
+			}).v(argument0_4, argument1_, panicSite2, Location.stdAt(stdSite2));
+		}, (): Remade<{
+			"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"]> => {
+			const made3: [{
+				"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]] = Tuple.Clone<[{
+				"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]]>([Closure.cloneShared<{
+				"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>()], [void 0], Location.stdAt(stdSite1)).clone([callable3]);
+			return make3(made3[0]);
+		});
+	};
+	const args17: [number] = [Iter.fold(s2, 0, make3((sum: number, value2: number, caller0: LocationType, traitCaller: LocationType): number => {
+		let v9!: Arguments;
+		const args15: [LocationType] = [caller0] satisfies [LocationType];
+		const args16: Argument[] = [Fmt.arg(args15[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
+		v9 = Fmt.compose(["fold ", "\n"], args16, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v9);
+		return U8.add(sum, value2, caller0);
+	}))] satisfies [number];
+	const args18: Argument[] = [Fmt.arg(args17[0], U8.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let kept: number[] = Vec.made([8, 9] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const s3: number[] = kept;
+	const make4 = (callable4: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+	}["call"]): Remade<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+	}["call"]> => {
+		return Closure.remade((argument0_5: number): boolean => {
+			return ref(() => {
+				return callable4;
+			}, (value5: {
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+			}["call"]) => {
+				callable4 = value5;
+			}).v(argument0_5, panicSite3, Location.stdAt(stdSite2));
+		}, (): Remade<{
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+		}["call"]> => {
+			const made4: [{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+			}["call"]] = Tuple.Clone<[{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+			}["call"]]>([Closure.cloneShared<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+			}["call"]>()], [void 0], Location.stdAt(stdSite1)).clone([callable4]);
+			return make4(made4[0]);
+		});
+	};
+	Vec.retain(s3, make4((value4: number, caller0: LocationType, traitCaller: LocationType): boolean => {
+		let v10!: Arguments;
+		const args19: [LocationType] = [caller0] satisfies [LocationType];
+		const args20: Argument[] = [Fmt.arg(args19[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
+		v10 = Fmt.compose(["retain ", "\n"], args20, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v10);
+		return value4 > 8;
+	}));
+	let v11!: Arguments;
+	const args21: [number[]] = [kept] satisfies [number[]];
+	const args22: Argument[] = [Fmt.arg(args21[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const s4: OptionType<number> = some(1);
+	const make5 = (callable5: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+	}["call"]): Remade<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+	}["call"]> => {
+		return Closure.remade((argument0_6: number): boolean => {
+			return callable5(argument0_6, panicSite4, Location.stdAt(stdSite0));
+		}, (): Remade<{
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+		}["call"]> => {
+			const made5: [{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+			}["call"]] = Tuple.Clone<[{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+			}["call"]]>([Closure.cloneShared<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+			}["call"]>()], [void 0], Location.stdAt(stdSite1)).clone([callable5]);
+			return make5(made5[0]);
+		});
+	};
+	const args25: [OptionType<number>] = [Option.filter(s4, make5((value6: number, caller0: LocationType, traitCaller: LocationType): boolean => {
+		let v13!: Arguments;
+		const args23: [LocationType] = [caller0] satisfies [LocationType];
+		const args24: Argument[] = [Fmt.arg(args23[0], RustString.unspecialized(Location.Display).fmt)] satisfies Argument[];
+		v13 = Fmt.compose(["filter ", "\n"], args24, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v13);
+		return value6 > 8;
+	}))] satisfies [OptionType<number>];
+	const args26: Argument[] = [Fmt.arg(args25[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	return;
+}
+export const impl0 = { from: (arg0: number, caller0?: LocationType): Named => {
+	return from(arg0, caller0 ?? panicSite5);
+} };
+Island.registerValue("[crate]:11105", plain);
+const pointed$[crate]_373276: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Named;
+}["call"] = (argument0_2: number): Named => {
+	return from(argument0_2, Location.stdAt(stdSite0));
+};
+Island.registerValue("[crate]:373276", pointed$[crate]_373276);
+const pointed$[crate]_373310: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Named;
+}["call"] = (argument0_3: number): Named => {
+	return impl0.from(argument0_3, Location.stdAt(stdSite0));
+};
+Island.registerValue("[crate]:373310", pointed$[crate]_373310);

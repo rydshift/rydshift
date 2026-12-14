@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Bool, Fmt, print, Vec, Cmp, some, ok, unwrapSome, panicArguments, unwinding, Option, Result, ref, deref, Never, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Bool, Fmt, print, Vec, Cmp, some, ok, unwrapSome, panicArguments, unwinding, Option, Result, ref, deref, lent, Never, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, OrderingType, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/bound_overrides/reached.rs", 37, 34);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
@@ -169,7 +169,12 @@ export function eqBy<
 							live = false;
 							const t: Associated0 = dictionary2.intoIter(other);
 							tmp = t;
-							const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(t, dictionary2.intoIter_0));
+							let borrow: Associated0 = t;
+							const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+								return borrow;
+							}, (value: Associated0) => {
+								borrow = value;
+							})), dictionary2.intoIter_0));
 							let s2!: {
 								"call"(arg0: Associated1, caller0?: LocationType, traitCaller?: LocationType): boolean;
 							}["call"];
@@ -187,8 +192,8 @@ export function eqBy<
 												live2 = false;
 												return deref(ref(() => {
 													return eq2;
-												}, (value: F) => {
-													eq2 = value;
+												}, (value2: F) => {
+													eq2 = value2;
 												}))(s, first, panicSite0, Location.stdAt(stdSite0));
 											} catch (thrown) {
 												unwound = true;
@@ -336,7 +341,12 @@ export function partialCmpBy<
 							live = false;
 							const t: Associated0 = dictionary2.intoIter(other);
 							tmp = t;
-							const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(t, dictionary2.intoIter_0));
+							let borrow: Associated0 = t;
+							const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+								return borrow;
+							}, (value: Associated0) => {
+								borrow = value;
+							})), dictionary2.intoIter_0));
 							let s2!: {
 								"call"(arg0: Associated1, caller0?: LocationType, traitCaller?: LocationType): OptionType<OrderingType>;
 							}["call"];
@@ -354,8 +364,8 @@ export function partialCmpBy<
 												live2 = false;
 												return deref(ref(() => {
 													return partialCmp;
-												}, (value: F) => {
-													partialCmp = value;
+												}, (value2: F) => {
+													partialCmp = value2;
 												}))(s, first, panicSite1, Location.stdAt(stdSite0));
 											} catch (thrown) {
 												unwound = true;
@@ -503,7 +513,12 @@ export function cmpBy<
 							live = false;
 							const t: Associated0 = dictionary2.intoIter(other);
 							tmp = t;
-							const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(t, dictionary2.intoIter_0));
+							let borrow: Associated0 = t;
+							const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+								return borrow;
+							}, (value: Associated0) => {
+								borrow = value;
+							})), dictionary2.intoIter_0));
 							let s3!: OrderingType;
 							let s4!: {
 								"call"(arg0: Associated1, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
@@ -524,8 +539,8 @@ export function cmpBy<
 												live2 = false;
 												return deref(ref(() => {
 													return cmp;
-												}, (value: F) => {
-													cmp = value;
+												}, (value2: F) => {
+													cmp = value2;
 												}))(s, first, panicSite2, Location.stdAt(stdSite0));
 											} catch (thrown) {
 												unwound = true;
@@ -771,7 +786,12 @@ export function reachedBack<
 					let v!: Arguments;
 					const t: I = make(panicSite5, Location.stdAt(stdSite1));
 					tmp = t;
-					const args: [OptionType<number>] = [Iter.nthBack(Iter.fromRecordHybrid(t, {
+					let borrow: I = t;
+					const args: [OptionType<number>] = [Iter.nthBack(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: I) => {
+						borrow = value;
+					})), {
 						...dictionary3,
 						...dictionary2
 					}), IntegerCrossing.narrowHybrid(1), dictionary3.Item_drop)] satisfies [OptionType<number>];
@@ -815,11 +835,16 @@ export function reachedBack<
 					let v2!: Arguments;
 					const t2: I = make(panicSite6, Location.stdAt(stdSite1));
 					tmp2 = t2;
-					const args3: [OptionType<number>] = [Iter.rfind(Iter.fromRecordHybrid(t2, {
+					let borrow2: I = t2;
+					const args3: [OptionType<number>] = [Iter.rfind(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow2;
+					}, (value2: I) => {
+						borrow2 = value2;
+					})), {
 						...dictionary3,
 						...dictionary2
-					}), (value: number): boolean => {
-						return value > 1;
+					}), (value3: number): boolean => {
+						return value3 > 1;
 					}, dictionary3.Item_drop)] satisfies [OptionType<number>];
 					const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v2 = Fmt.compose(["rfind ", "\n"], args4, [{
@@ -1028,7 +1053,11 @@ export function advanced<
 	{
 		let unwound = false;
 		try {
-			return Iter.nth(Iter.fromRecordHybrid(items, dictionary1), IntegerCrossing.narrowHybrid(1), dictionary1.Item_drop);
+			return Iter.nth(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), IntegerCrossing.narrowHybrid(1), dictionary1.Item_drop);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -1076,7 +1105,11 @@ export function advancedBack<
 	{
 		let unwound = false;
 		try {
-			return Iter.nthBack(Iter.fromRecordHybrid(items, {
+			return Iter.nthBack(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), {
 				...dictionary2,
 				...dictionary1
 			}), IntegerCrossing.narrowHybrid(1), dictionary2.Item_drop);
@@ -1350,7 +1383,12 @@ export function reached<
 					let v!: Arguments;
 					const t: I = make(panicSite9, Location.stdAt(stdSite1));
 					tmp = t;
-					const args: [OptionType<number>] = [Iter.nth(Iter.fromRecordHybrid(t, dictionary2), IntegerCrossing.narrowHybrid(1), dictionary2.Item_drop)] satisfies [OptionType<number>];
+					let borrow: I = t;
+					const args: [OptionType<number>] = [Iter.nth(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: I) => {
+						borrow = value;
+					})), dictionary2), IntegerCrossing.narrowHybrid(1), dictionary2.Item_drop)] satisfies [OptionType<number>];
 					const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v = Fmt.compose(["nth ", "\n"], args2, [{
 						arg: 0,

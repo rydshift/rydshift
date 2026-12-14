@@ -25,7 +25,7 @@ function dropGlue1(value: Pair): void {
 		throw continueUnwinding(failure);
 	}
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -46,41 +46,17 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Pair = {
+export type Pair = {
 	first: Noisy;
 	second: Noisy;
 };
-function pair(first: string, second: string): Pair {
-	const held: Noisy = { 0: first } satisfies Noisy;
-	let s!: Noisy;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: second } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
+export function pair(first: string, second: string): Pair {
 	return {
-		first: held,
-		second: s
+		first: { 0: first } satisfies Noisy,
+		second: { 0: second } satisfies Noisy
 	} satisfies Pair;
 }
-function handedBack(pair2: Pair): number | bigint {
+export function handedBack(pair2: Pair): number | bigint {
 	let moved = false;
 	{
 		let unwound4 = false;
@@ -185,7 +161,7 @@ function handedBack(pair2: Pair): number | bigint {
 		}
 	}
 }
-function kept(): undefined {
+export function kept(): undefined {
 	const pair2: Pair = pair("kept first", "kept second");
 	let moved = false;
 	{
@@ -287,7 +263,7 @@ function kept(): undefined {
 		}
 	}
 }
-function consumed(): undefined {
+export function consumed(): undefined {
 	const pair2: Pair = pair("consumed first", "consumed second");
 	let moved = false;
 	{
@@ -387,11 +363,11 @@ function consumed(): undefined {
 		}
 	}
 }
-function droppedEarly(): undefined {
+export function droppedEarly(): undefined {
 	const pair2: Pair = pair("early first", "early second");
 	let moved = false;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			moved = true;
 			const pair3: Noisy = pair2.second;
@@ -408,7 +384,7 @@ function droppedEarly(): undefined {
 			});
 			let live = true;
 			{
-				let unwound2 = false;
+				let unwound = false;
 				try {
 					live = false;
 					const closure: {
@@ -417,20 +393,8 @@ function droppedEarly(): undefined {
 					Closure.drop(closure);
 					let v!: undefined;
 					{
-						let unwound = false;
-						try {
-							v = void 0;
-						} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								Closure.drop(closure);
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								Closure.drop(closure);
-							}
-						}
+						v = void 0;
+						Closure.drop(closure);
 					}
 					let v2!: Arguments;
 					const args: [string] = [pair2.first[0]] satisfies [string];
@@ -448,25 +412,25 @@ function droppedEarly(): undefined {
 					}]);
 					print(v2);
 					return;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						if (live) {
 							Closure.drop(holder);
 						}
 					});
-					throw thrown2;
+					throw thrown;
 				} finally {
-					if (!unwound2) {
+					if (!unwound) {
 						if (live) {
 							Closure.drop(holder);
 						}
 					}
 				}
 			}
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				{
 					dropGlue0(pair2.first);
 					if (!moved) {
@@ -474,9 +438,9 @@ function droppedEarly(): undefined {
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				{
 					dropGlue0(pair2.first);
 					if (!moved) {
@@ -487,7 +451,7 @@ function droppedEarly(): undefined {
 		}
 	}
 }
-function bothParts(): undefined {
+export function bothParts(): undefined {
 	const pair2: Pair = pair("left", "right");
 	let moved = false;
 	let moved2 = false;
@@ -643,7 +607,7 @@ export function panicCaseClosurePanics(): undefined {
 			}["call"] = Closure.owning((): undefined => {
 				const first: Noisy = pair3;
 				if (!Str.isEmpty(first[0])) {
-					panicArguments(Fmt.compose(["closure panics"], [], []), panicSite1);
+					return panicArguments(Fmt.compose(["closure panics"], [], []), panicSite1);
 				}
 			}, (): void => {
 				if (owned) {

@@ -44,7 +44,7 @@ function dropGlue2(value: Pair): void {
 		throw continueUnwinding(failure);
 	}
 }
-type Noisy = {
+export type Noisy = {
 	0: number;
 };
 export function drop(self: Noisy): undefined {
@@ -65,11 +65,11 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Pair = {
+export type Pair = {
 	left: Noisy;
 	right: Noisy;
 };
-type Yield = {
+export type Yield = {
 	0: boolean;
 };
 export function poll(self: Yield, context: ContextType): PollType<undefined> {
@@ -84,7 +84,7 @@ export function poll(self: Yield, context: ContextType): PollType<undefined> {
 	Waker.wake(deref(deref(context).waker));
 	return { tag: "Pending" };
 }
-function yielded(): FutureType<undefined> {
+export function yielded(): FutureType<undefined> {
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
 		let patternValue: Yield = { 0: false } satisfies Yield;
 		let matched: boolean = false;
@@ -102,12 +102,12 @@ function yielded(): FutureType<undefined> {
 			polled[0];
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 		return;
 	});
 }
-function awaited(__arg0: [Noisy, Noisy], last: Noisy): FutureType<number> {
+export function awaited(__arg0: [Noisy, Noisy], last: Noisy): FutureType<number> {
 	let live = true;
 	let live2 = true;
 	{
@@ -195,7 +195,7 @@ function awaited(__arg0: [Noisy, Noisy], last: Noisy): FutureType<number> {
 															polled[0];
 														}
 														if (!matched) {
-															panicLiteral("internal error: entered unreachable code: no match arm matched");
+															return panicLiteral("internal error: entered unreachable code: no match arm matched");
 														}
 														let v2!: Arguments;
 														const args3: [number] = [left[0]] satisfies [number];
@@ -346,7 +346,7 @@ function awaited(__arg0: [Noisy, Noisy], last: Noisy): FutureType<number> {
 		}
 	}
 }
-function structured(__arg0: Pair): FutureType<number> {
+export function structured(__arg0: Pair): FutureType<number> {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -393,7 +393,7 @@ function structured(__arg0: Pair): FutureType<number> {
 											polled[0];
 										}
 										if (!matched) {
-											panicLiteral("internal error: entered unreachable code: no match arm matched");
+											return panicLiteral("internal error: entered unreachable code: no match arm matched");
 										}
 										let v!: Arguments;
 										const args: [number] = [right[0]] satisfies [number];
@@ -488,60 +488,12 @@ export function mainFuture(): FutureType<undefined> {
 		print(Fmt.compose(["polled\n"], [], []));
 		let v!: Arguments;
 		let v2!: number;
-		const held: Noisy = { 0: 0 } satisfies Noisy;
-		let s!: Noisy;
-		let live = true;
-		{
-			let unwound = false;
-			try {
-				s = { 0: 1 } satisfies Noisy;
-				live = false;
-			} catch (thrown) {
-				unwound = true;
-				unwinding(thrown, () => {
-					if (live) {
-						dropGlue1(held);
-					}
-				});
-				throw thrown;
-			} finally {
-				if (!unwound) {
-					if (live) {
-						dropGlue1(held);
-					}
-				}
-			}
-		}
-		const held2: [Noisy, Noisy] = [held, s] satisfies [Noisy, Noisy];
-		let s2!: Noisy;
-		let live2 = true;
-		{
-			let unwound2 = false;
-			try {
-				s2 = { 0: 2 } satisfies Noisy;
-				live2 = false;
-			} catch (thrown2) {
-				unwound2 = true;
-				unwinding(thrown2, () => {
-					if (live2) {
-						dropGlue0(held2);
-					}
-				});
-				throw thrown2;
-			} finally {
-				if (!unwound2) {
-					if (live2) {
-						dropGlue0(held2);
-					}
-				}
-			}
-		}
-		let patternValue: FutureType<number> = awaited(held2, s2);
+		let patternValue: FutureType<number> = awaited([{ 0: 0 } satisfies Noisy, { 0: 1 } satisfies Noisy] satisfies [Noisy, Noisy], { 0: 2 } satisfies Noisy);
 		let matched: boolean = false;
 		let __awaitee!: FutureType<number>;
 		if (!matched && (__awaitee = patternValue, true)) {
 			{
-				let unwound3 = false;
+				let unwound = false;
 				try {
 					matched = true;
 					let polled!: PollType<number>;
@@ -559,14 +511,14 @@ export function mainFuture(): FutureType<undefined> {
 						_taskContext = yield void 0;
 					}
 					v2 = polled[0];
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						Future.drop(__awaitee);
 					});
-					throw thrown3;
+					throw thrown;
 				} finally {
-					if (!unwound3) {
+					if (!unwound) {
 						Future.drop(__awaitee);
 					}
 				}
@@ -589,37 +541,13 @@ export function mainFuture(): FutureType<undefined> {
 			debugHex: null
 		}]);
 		print(v);
-		const held3: Noisy = { 0: 3 } satisfies Noisy;
-		let s3!: Noisy;
-		let live3 = true;
-		{
-			let unwound4 = false;
-			try {
-				s3 = { 0: 4 } satisfies Noisy;
-				live3 = false;
-			} catch (thrown4) {
-				unwound4 = true;
-				unwinding(thrown4, () => {
-					if (live3) {
-						dropGlue1(held3);
-					}
-				});
-				throw thrown4;
-			} finally {
-				if (!unwound4) {
-					if (live3) {
-						dropGlue1(held3);
-					}
-				}
-			}
-		}
 		const pair: Pair = {
-			left: held3,
-			right: s3
+			left: { 0: 3 } satisfies Noisy,
+			right: { 0: 4 } satisfies Noisy
 		} satisfies Pair;
-		let live4 = true;
+		let live = true;
 		{
-			let unwound12 = false;
+			let unwound5 = false;
 			try {
 				let v3!: Arguments;
 				const args3: [number, number] = [pair.left[0], pair.right[0]] satisfies [number, number];
@@ -652,13 +580,13 @@ export function mainFuture(): FutureType<undefined> {
 				print(v3);
 				let v4!: Arguments;
 				let v5!: number;
-				live4 = false;
+				live = false;
 				let patternValue2: FutureType<number> = structured(pair);
 				let matched2: boolean = false;
 				let __awaitee2!: FutureType<number>;
 				if (!matched2 && (__awaitee2 = patternValue2, true)) {
 					{
-						let unwound5 = false;
+						let unwound2 = false;
 						try {
 							matched2 = true;
 							let polled2!: PollType<number>;
@@ -676,14 +604,14 @@ export function mainFuture(): FutureType<undefined> {
 								_taskContext = yield void 0;
 							}
 							v5 = polled2[0];
-						} catch (thrown5) {
-							unwound5 = true;
-							unwinding(thrown5, () => {
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
 								Future.drop(__awaitee2);
 							});
-							throw thrown5;
+							throw thrown2;
 						} finally {
-							if (!unwound5) {
+							if (!unwound2) {
 								Future.drop(__awaitee2);
 							}
 						}
@@ -707,114 +635,18 @@ export function mainFuture(): FutureType<undefined> {
 				}]);
 				print(v4);
 				print(Fmt.compose(["unpolled\n"], [], []));
-				const held4: Noisy = { 0: 10 } satisfies Noisy;
-				let s4!: Noisy;
-				let live5 = true;
+				const future: FutureType<number> = awaited([{ 0: 10 } satisfies Noisy, { 0: 11 } satisfies Noisy] satisfies [Noisy, Noisy], { 0: 12 } satisfies Noisy);
+				let live2 = true;
 				{
-					let unwound6 = false;
+					let unwound4 = false;
 					try {
-						s4 = { 0: 11 } satisfies Noisy;
-						live5 = false;
-					} catch (thrown6) {
-						unwound6 = true;
-						unwinding(thrown6, () => {
-							if (live5) {
-								dropGlue1(held4);
-							}
-						});
-						throw thrown6;
-					} finally {
-						if (!unwound6) {
-							if (live5) {
-								dropGlue1(held4);
-							}
-						}
-					}
-				}
-				const held5: [Noisy, Noisy] = [held4, s4] satisfies [Noisy, Noisy];
-				let s5!: Noisy;
-				let live6 = true;
-				{
-					let unwound7 = false;
-					try {
-						s5 = { 0: 12 } satisfies Noisy;
-						live6 = false;
-					} catch (thrown7) {
-						unwound7 = true;
-						unwinding(thrown7, () => {
-							if (live6) {
-								dropGlue0(held5);
-							}
-						});
-						throw thrown7;
-					} finally {
-						if (!unwound7) {
-							if (live6) {
-								dropGlue0(held5);
-							}
-						}
-					}
-				}
-				const future: FutureType<number> = awaited(held5, s5);
-				let live7 = true;
-				{
-					let unwound11 = false;
-					try {
-						live7 = false;
+						live2 = false;
 						Future.drop(future);
 						print(Fmt.compose(["suspended\n"], [], []));
-						const held6: Noisy = { 0: 20 } satisfies Noisy;
-						let s6!: Noisy;
-						let live8 = true;
+						let future2: FutureType<number> = awaited([{ 0: 20 } satisfies Noisy, { 0: 21 } satisfies Noisy] satisfies [Noisy, Noisy], { 0: 22 } satisfies Noisy);
+						let live3 = true;
 						{
-							let unwound8 = false;
-							try {
-								s6 = { 0: 21 } satisfies Noisy;
-								live8 = false;
-							} catch (thrown8) {
-								unwound8 = true;
-								unwinding(thrown8, () => {
-									if (live8) {
-										dropGlue1(held6);
-									}
-								});
-								throw thrown8;
-							} finally {
-								if (!unwound8) {
-									if (live8) {
-										dropGlue1(held6);
-									}
-								}
-							}
-						}
-						const held7: [Noisy, Noisy] = [held6, s6] satisfies [Noisy, Noisy];
-						let s7!: Noisy;
-						let live9 = true;
-						{
-							let unwound9 = false;
-							try {
-								s7 = { 0: 22 } satisfies Noisy;
-								live9 = false;
-							} catch (thrown9) {
-								unwound9 = true;
-								unwinding(thrown9, () => {
-									if (live9) {
-										dropGlue0(held7);
-									}
-								});
-								throw thrown9;
-							} finally {
-								if (!unwound9) {
-									if (live9) {
-										dropGlue0(held7);
-									}
-								}
-							}
-						}
-						let future2: FutureType<number> = awaited(held7, s7);
-						let live10 = true;
-						{
-							let unwound10 = false;
+							let unwound3 = false;
 							try {
 								let context: ContextType = Context.fromWaker(Waker.noop());
 								const polled3: PollType<number> = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
@@ -852,53 +684,53 @@ export function mainFuture(): FutureType<undefined> {
 									debugHex: null
 								}]);
 								print(v6);
-								live10 = false;
+								live3 = false;
 								Future.drop(future2);
 								print(Fmt.compose(["end\n"], [], []));
 								return;
-							} catch (thrown10) {
-								unwound10 = true;
-								unwinding(thrown10, () => {
-									if (live10) {
+							} catch (thrown3) {
+								unwound3 = true;
+								unwinding(thrown3, () => {
+									if (live3) {
 										Future.drop(future2);
 									}
 								});
-								throw thrown10;
+								throw thrown3;
 							} finally {
-								if (!unwound10) {
-									if (live10) {
+								if (!unwound3) {
+									if (live3) {
 										Future.drop(future2);
 									}
 								}
 							}
 						}
-					} catch (thrown11) {
-						unwound11 = true;
-						unwinding(thrown11, () => {
-							if (live7) {
+					} catch (thrown4) {
+						unwound4 = true;
+						unwinding(thrown4, () => {
+							if (live2) {
 								Future.drop(future);
 							}
 						});
-						throw thrown11;
+						throw thrown4;
 					} finally {
-						if (!unwound11) {
-							if (live7) {
+						if (!unwound4) {
+							if (live2) {
 								Future.drop(future);
 							}
 						}
 					}
 				}
-			} catch (thrown12) {
-				unwound12 = true;
-				unwinding(thrown12, () => {
-					if (live4) {
+			} catch (thrown5) {
+				unwound5 = true;
+				unwinding(thrown5, () => {
+					if (live) {
 						dropGlue2(pair);
 					}
 				});
-				throw thrown12;
+				throw thrown5;
 			} finally {
-				if (!unwound12) {
-					if (live4) {
+				if (!unwound5) {
+					if (live) {
 						dropGlue2(pair);
 					}
 				}

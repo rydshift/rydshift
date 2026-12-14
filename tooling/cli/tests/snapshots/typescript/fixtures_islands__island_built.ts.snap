@@ -7,7 +7,7 @@ import type { FormatterType, RustStringType, Handle, LocationType } from "@rydsh
 import "./island_errors.ts";
 import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
-const panicSite0 = Location.at("tooling/fixtures/islands/src/island_built.rs", 20, 31);
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_built.rs", 21, 31);
 export type Failure = Handle;
 export const Failure = {
 	message: function<Parameter0>(text: Parameter0, dictionary1: {
@@ -96,36 +96,36 @@ export const Failure = {
 	describe: function(self: Failure): RustStringType {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1026", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1722", call);
 		const value = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value;
 	}
 };
-function failureMessage(field0: RustStringType): Failure {
+export function failureMessage(field0: RustStringType): Failure {
 	const call = Island.begin();
 	Island.rustString.encode(call, field0);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2153", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:3145", call);
 	const value = Island.handle.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function failureCoded(field0: RustStringType, field1: number): Failure {
+export function failureCoded(field0: RustStringType, field1: number): Failure {
 	const call = Island.begin();
 	Island.rustString.encode(call, field0);
 	Island.u32.encode(call, field1);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2154", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:3146", call);
 	const value = Island.handle.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function failureMissing(): Failure {
+export function failureMissing(): Failure {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2155", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:3147", call);
 	const value = Island.handle.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function main(): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:1028");
+	Island.call(island, "rydshift:lib:fixtures_islands:island:1724");
 }

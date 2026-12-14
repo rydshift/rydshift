@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, RustString, Fmt, print, Vec, panicArguments, Option, RefRecord, deref, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, RustString, Fmt, print, Vec, panicArguments, Option, RefRecord, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, RustStringType, Peekable, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/peekable_peek_mut.rs", 24, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/peekable_peek_mut.rs", 16, 5);
@@ -22,8 +22,7 @@ export function next(self: Tracked, caller0: LocationType): OptionType<number> {
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, caller0);
-	return Never.unreachable();
+	return panicArguments(v, caller0);
 }
 export function main(): undefined {
 	let items: Peekable<number> = Iter.peekable(Vec.intoIter<number>([

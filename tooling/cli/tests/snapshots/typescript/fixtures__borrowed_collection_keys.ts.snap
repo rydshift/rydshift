@@ -2,18 +2,18 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Bool, Str, RustString, Fmt, print, some, Option, Tuple, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, Location, DefaultHasher, BuildHasherDefault } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, RustStringType, HasherType, BuildHasherDefaultType, LocationType } from "@rydshift/mirror";
+import { I32, U8, Bool, Str, RustString, Fmt, print, some, Option, Tuple, lent, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, Location, Hasher, DefaultHasher, BuildHasherDefault } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, RustStringType, HasherType, HasherRecord, BuildHasherDefaultType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/borrowed_collection_keys.rs", 27, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/borrowed_collection_keys.rs", 44, 9);
-type Key = {
+export type Key = {
 	0: RustStringType;
 };
 export function fmt(self: Key, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Key", [self[0]], [RustString.Debug]);
 }
-export function hash<__H>(self: Key, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	return RustString.Hash.hash(self[0], state);
+export function hash<__H>(self: Key, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	return RustString.Hash.hash(self[0], Hasher.ofHybrid(state, dictionary1));
 }
 export function eq(self: Key, other: Key): boolean {
 	return {
@@ -33,7 +33,7 @@ export function cmp(self: Key, other: Key): OrderingType {
 export function borrow(self: Key): string {
 	return self[0].text;
 }
-type Stable = BuildHasherDefaultType;
+export type Stable = BuildHasherDefaultType;
 export function main(): undefined {
 	let hashMap: HashMapType<Key, number, BuildHasherDefaultType> = HashMap.Default<Key, number, BuildHasherDefaultType>(BuildHasherDefault.Default, impl1, {
 		...impl3,
@@ -309,8 +309,8 @@ export function main(): undefined {
 export const impl0 = { fmt: (arg0: Key, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export const impl1 = { hash: <__H>(arg0: Key, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl1 = { hash: <__H>(arg0: Key, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
 export const impl3 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);

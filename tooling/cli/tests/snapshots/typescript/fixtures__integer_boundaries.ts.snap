@@ -25,7 +25,7 @@ const panicSite17 = Location.at("tooling/fixtures/src/integer_boundaries.rs", 13
 const panicSite18 = Location.at("tooling/fixtures/src/integer_boundaries.rs", 142, 20);
 const panicSite19 = Location.at("tooling/fixtures/src/integer_boundaries.rs", 147, 25);
 const panicSite20 = Location.at("tooling/fixtures/src/integer_boundaries.rs", 152, 26);
-function edges<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function edges<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;

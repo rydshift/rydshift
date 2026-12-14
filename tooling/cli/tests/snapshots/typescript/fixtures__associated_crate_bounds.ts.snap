@@ -41,6 +41,14 @@ function dropGlue2<V>(value: Chain<[V, number]>, drop0?: (value: V) => void): vo
 		}
 	}
 }
+function dropGlue3<V>(value: Tile<V>, drop0?: (value: V) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
 export type LabellerRecord<
 	Self,
 	P
@@ -53,7 +61,7 @@ export type LabellerObjectRecord<
 > = {
 	"label"(arg0: Self, arg1: P): RustStringType;
 };
-type Brackets = {};
+export type Brackets = {};
 export function label<P>(self: Brackets, part2: P, dictionary1: {
 	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
@@ -77,7 +85,7 @@ export function label<P>(self: Brackets, part2: P, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-type Wrapped<P> = {
+export type Wrapped<P> = {
 	part: P;
 	count: number;
 };
@@ -88,7 +96,7 @@ export function fmt<P>(self: Wrapped<P>, f: FormatterType, dictionary1: {
 }, drop0?: (value: P) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Wrapped", ["part", "count"], [self.part, self.count], [dictionary1, U8.Debug]);
 }
-type Either<P> = {
+export type Either<P> = {
 	readonly tag: "Left";
 	0: P;
 } | {
@@ -119,7 +127,7 @@ export function fmt2<P>(self: Either<P>, f: FormatterType, dictionary1: {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Chain<P> = {
+export type Chain<P> = {
 	readonly tag: "Link";
 	0: P;
 	1: Chain<P>;
@@ -144,6 +152,9 @@ export function fmt3<P>(self: Chain<P>, f: FormatterType, dictionary1: {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
+export interface PieceTypes {
+	readonly A0: unknown;
+}
 export type PieceRecord<
 	Self,
 	Associated0
@@ -160,7 +171,7 @@ export type PieceRecord<
 	} & {
 		"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
 	}): Associated0;
-	"labelled"<L>(arg0: Self, arg1: L, dictionary4: DynBound<L, LabellerObjectRecord<L, Associated0>, LabellerRecord<L, Associated0>>, drop1?: (value: L) => void): RustStringType;
+	"labelled"<L>(arg0: Self, arg1: L, dictionary4: LabellerRecord<L, Associated0>, drop1?: (value: L) => void): RustStringType;
 	"wrapped"(arg0: Self, arg1: number): Wrapped<Associated0>;
 	"chosen"(arg0: Self, arg1: Either<Associated0>): RustStringType;
 	"chained"(arg0: Self, arg1: number): Chain<Associated0>;
@@ -221,8 +232,9 @@ export type MakerRecord<
 		readonly isEq?: boolean | undefined;
 		"assertReceiverIsTotalEq"?(value: V): undefined;
 	}) => PieceRecord<Applied<Associated1, [V]>, Applied<Associated0, [V]>>;
+	readonly Made_drop?: (<V>(drop0?: (value: V) => void) => ((value: Applied<Associated1, [V]>) => void) | undefined) | undefined;
 };
-type Tile<V> = {
+export type Tile<V> = {
 	0: V;
 	1: number;
 };
@@ -606,62 +618,37 @@ export function chained<V>(self: Tile<V>, links: number, dictionary1: {
 	"assertReceiverIsTotalEq"?(value: V): undefined;
 }, drop0?: (value: V) => void): Chain<[V, number]> {
 	const s2: RangeType<number> = Range.new<number>(0, links);
-	const held: Chain<[V, number]> = ({ tag: "End" } satisfies Chain<[V, number]>) as Chain<[V, number]>;
-	let s3!: {
-		"call"(arg0: Chain<[V, number]>, arg1: number, caller0?: LocationType, traitCaller?: LocationType): Chain<[V, number]>;
-	}["call"];
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			const self2: Tile<V> = self;
-			s3 = (chain: Chain<[V, number]>, link: number): Chain<[V, number]> => {
-				let live = true;
-				{
-					let unwound = false;
-					try {
-						const s: [V, number] = [dictionary2.clone(self2[0], panicSite3), link] satisfies [V, number];
-						live = false;
-						return ({
-							tag: "Link",
-							0: s,
-							1: chain
-						} satisfies Chain<[V, number]>) as Chain<[V, number]>;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live) {
-								dropGlue2(chain, drop0);
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live) {
-								dropGlue2(chain, drop0);
-							}
-						}
+	const s3: Chain<[V, number]> = ({ tag: "End" } satisfies Chain<[V, number]>) as Chain<[V, number]>;
+	const self2: Tile<V> = self;
+	return Iter.fold(s2, s3, (chain: Chain<[V, number]>, link: number): Chain<[V, number]> => {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				const s: [V, number] = [dictionary2.clone(self2[0], panicSite3), link] satisfies [V, number];
+				live = false;
+				return ({
+					tag: "Link",
+					0: s,
+					1: chain
+				} satisfies Chain<[V, number]>) as Chain<[V, number]>;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						dropGlue2(chain, drop0);
 					}
-				}
-			};
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue2(held, drop0);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue2(held, drop0);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						dropGlue2(chain, drop0);
+					}
 				}
 			}
 		}
-	}
-	return Iter.fold(s2, held, s3);
+	});
 }
 export function length<V>(self: Tile<V>, chain: Chain<[V, number]>, dictionary1: {
 	"fmt"(value: V, formatter: FormatterType): unknown;
@@ -742,7 +729,7 @@ export function length<V>(self: Tile<V>, chain: Chain<[V, number]>, dictionary1:
 		}
 	}
 }
-type Workshop = {
+export type Workshop = {
 	0: number;
 };
 export function make<V>(self: Workshop, value: V, dictionary1: {
@@ -817,7 +804,7 @@ export function make<V>(self: Workshop, value: V, dictionary1: {
 		}
 	}
 }
-function pieces<
+export function pieces<
 	M,
 	Associated0 extends TypeLambda = TypeLambda,
 	Associated1 extends TypeLambda = TypeLambda
@@ -826,298 +813,323 @@ function pieces<
 		...U16.PartialEq,
 		isEq: true
 	});
-	const part2: Applied<Associated0, [number]> = dictionary1.made_0(U16.Debug, U16.Clone, {
-		...U16.PartialEq,
-		isEq: true
-	}).part(piece);
-	let v!: RustStringType;
-	let v2!: Arguments;
-	const args: [Applied<Associated0, [number]>] = [part2] satisfies [Applied<Associated0, [number]>];
-	const args2: Argument[] = [Fmt.arg(args[0], dictionary1.made_0(U16.Debug, U16.Clone, {
-		...U16.PartialEq,
-		isEq: true
-	}).part_0.fmt)] satisfies Argument[];
-	v2 = Fmt.compose(["", ""], args2, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	v = RustString.format(v2);
-	const shown: RustStringType = v;
-	const same: boolean = dictionary1.made_0(U16.Debug, U16.Clone, {
-		...U16.PartialEq,
-		isEq: true
-	}).matches(piece, dictionary1.made_0(U16.Debug, U16.Clone, {
-		...U16.PartialEq,
-		isEq: true
-	}).part(piece), dictionary1.made_0(U16.Debug, U16.Clone, {
-		...U16.PartialEq,
-		isEq: true
-	}).part_1);
-	const equal: boolean = dictionary1.made_0(U16.Debug, U16.Clone, {
-		...U16.PartialEq,
-		isEq: true
-	}).part_1.eq(part2, dictionary1.made_0(U16.Debug, U16.Clone, {
-		...U16.PartialEq,
-		isEq: true
-	}).copied(piece, dictionary1.made_0(U16.Debug, U16.Clone, {
-		...U16.PartialEq,
-		isEq: true
-	}).part_2), panicSite4);
-	const copied2: Applied<Associated0, [number]> = dictionary1.made_0(U16.Debug, U16.Clone, {
-		...U16.PartialEq,
-		isEq: true
-	}).copied(piece, dictionary1.made_0(U16.Debug, U16.Clone, {
-		...U16.PartialEq,
-		isEq: true
-	}).part_2);
-	const labelled2: RustStringType = dictionary1.made_0(U16.Debug, U16.Clone, {
-		...U16.PartialEq,
-		isEq: true
-	}).labelled(piece, {} satisfies Brackets, impl0<Applied<Associated0, [number]>>(dictionary1.made_0(U16.Debug, U16.Clone, {
-		...U16.PartialEq,
-		isEq: true
-	}).part_0));
-	const wrapped2: Wrapped<Applied<Associated0, [number]>> = dictionary1.made_0(U16.Debug, U16.Clone, {
-		...U16.PartialEq,
-		isEq: true
-	}).wrapped(piece, 3);
-	const unwrapped: [boolean, number] = [dictionary1.made_0(U16.Debug, U16.Clone, {
-		...U16.PartialEq,
-		isEq: true
-	}).part_1.eq(wrapped2.part, part2, panicSite5), wrapped2.count] satisfies [boolean, number];
-	const chosen2: RustStringType[] = [
-		dictionary1.made_0(U16.Debug, U16.Clone, {
-			...U16.PartialEq,
-			isEq: true
-		}).chosen(piece, ({
-			tag: "Left",
-			0: dictionary1.made_0(U16.Debug, U16.Clone, {
+	{
+		let unwound = false;
+		try {
+			const part2: Applied<Associated0, [number]> = dictionary1.made_0(U16.Debug, U16.Clone, {
 				...U16.PartialEq,
 				isEq: true
-			}).part(piece)
-		} satisfies Either<Applied<Associated0, [number]>>) as Either<Applied<Associated0, [number]>>),
-		dictionary1.made_0(U16.Debug, U16.Clone, {
-			...U16.PartialEq,
-			isEq: true
-		}).chosen(piece, ({
-			tag: "Right",
-			0: 4
-		} satisfies Either<Applied<Associated0, [number]>>) as Either<Applied<Associated0, [number]>>),
-		dictionary1.made_0(U16.Debug, U16.Clone, {
-			...U16.PartialEq,
-			isEq: true
-		}).chosen(piece, ({ tag: "Neither" } satisfies Either<Applied<Associated0, [number]>>) as Either<Applied<Associated0, [number]>>)
-	] satisfies RustStringType[];
-	const chain: Chain<Applied<Associated0, [number]>> = dictionary1.made_0(U16.Debug, U16.Clone, {
-		...U16.PartialEq,
-		isEq: true
-	}).chained(piece, 3);
-	let v3!: RustStringType;
-	let v4!: Arguments;
-	const args3: [Chain<Applied<Associated0, [number]>>] = [chain] satisfies [Chain<Applied<Associated0, [number]>>];
-	const args4: Argument[] = [Fmt.arg(args3[0], impl3<Applied<Associated0, [number]>>(dictionary1.made_0(U16.Debug, U16.Clone, {
-		...U16.PartialEq,
-		isEq: true
-	}).part_0).fmt)] satisfies Argument[];
-	v4 = Fmt.compose(["", ""], args4, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	v3 = RustString.format(v4);
-	const shownChain: RustStringType = v3;
-	const length2: number | bigint = dictionary1.made_0(U16.Debug, U16.Clone, {
-		...U16.PartialEq,
-		isEq: true
-	}).length(piece, chain);
-	let v5!: RustStringType;
-	let v6!: Arguments;
-	const args5: [RustStringType, boolean, boolean, Applied<Associated0, [number]>, RustStringType, Wrapped<Applied<Associated0, [number]>>, [boolean, number], RustStringType[], Applied<Associated1, [number]>, RustStringType, number | bigint] = [
-		shown,
-		same,
-		equal,
-		copied2,
-		labelled2,
-		wrapped2,
-		unwrapped,
-		chosen2,
-		piece,
-		shownChain,
-		length2
-	] satisfies [RustStringType, boolean, boolean, Applied<Associated0, [number]>, RustStringType, Wrapped<Applied<Associated0, [number]>>, [boolean, number], RustStringType[], Applied<Associated1, [number]>, RustStringType, number | bigint];
-	const args6: Argument[] = [
-		Fmt.arg(args5[0], RustString.Display.fmt),
-		Fmt.arg(args5[1], Bool.Display.fmt),
-		Fmt.arg(args5[2], Bool.Display.fmt),
-		Fmt.arg(args5[3], dictionary1.made_0(U16.Debug, U16.Clone, {
-			...U16.PartialEq,
-			isEq: true
-		}).part_0.fmt),
-		Fmt.arg(args5[4], RustString.Display.fmt),
-		Fmt.arg(args5[5], impl1<Applied<Associated0, [number]>>(dictionary1.made_0(U16.Debug, U16.Clone, {
-			...U16.PartialEq,
-			isEq: true
-		}).part_0).fmt),
-		Fmt.arg(args5[6], Tuple.Debug<[boolean, number]>([Bool.Debug, U8.Debug]).fmt),
-		Fmt.arg(args5[7], Vec.Debug(RustString.Debug).fmt),
-		Fmt.arg(args5[8], dictionary1.made_0(U16.Debug, U16.Clone, {
-			...U16.PartialEq,
-			isEq: true
-		}).Debug.fmt),
-		Fmt.arg(args5[9], RustString.Display.fmt),
-		Fmt.arg(args5[10], Usize.Display.fmt)
-	] satisfies Argument[];
-	v6 = Fmt.compose([
-		"",
-		" ",
-		" ",
-		" ",
-		" ",
-		" ",
-		" ",
-		" ",
-		" ",
-		" ",
-		" ",
-		""
-	], args6, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 3,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 4,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 5,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 6,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 7,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 8,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 9,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 10,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
+			}).part(piece);
+			let v!: RustStringType;
+			let v2!: Arguments;
+			const args: [Applied<Associated0, [number]>] = [part2] satisfies [Applied<Associated0, [number]>];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary1.made_0(U16.Debug, U16.Clone, {
+				...U16.PartialEq,
+				isEq: true
+			}).part_0.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+			const shown: RustStringType = v;
+			const same: boolean = dictionary1.made_0(U16.Debug, U16.Clone, {
+				...U16.PartialEq,
+				isEq: true
+			}).matches(piece, dictionary1.made_0(U16.Debug, U16.Clone, {
+				...U16.PartialEq,
+				isEq: true
+			}).part(piece), dictionary1.made_0(U16.Debug, U16.Clone, {
+				...U16.PartialEq,
+				isEq: true
+			}).part_1);
+			const equal: boolean = dictionary1.made_0(U16.Debug, U16.Clone, {
+				...U16.PartialEq,
+				isEq: true
+			}).part_1.eq(part2, dictionary1.made_0(U16.Debug, U16.Clone, {
+				...U16.PartialEq,
+				isEq: true
+			}).copied(piece, dictionary1.made_0(U16.Debug, U16.Clone, {
+				...U16.PartialEq,
+				isEq: true
+			}).part_2), panicSite4);
+			const copied2: Applied<Associated0, [number]> = dictionary1.made_0(U16.Debug, U16.Clone, {
+				...U16.PartialEq,
+				isEq: true
+			}).copied(piece, dictionary1.made_0(U16.Debug, U16.Clone, {
+				...U16.PartialEq,
+				isEq: true
+			}).part_2);
+			const labelled2: RustStringType = dictionary1.made_0(U16.Debug, U16.Clone, {
+				...U16.PartialEq,
+				isEq: true
+			}).labelled(piece, {} satisfies Brackets, impl0<Applied<Associated0, [number]>>(dictionary1.made_0(U16.Debug, U16.Clone, {
+				...U16.PartialEq,
+				isEq: true
+			}).part_0));
+			const wrapped2: Wrapped<Applied<Associated0, [number]>> = dictionary1.made_0(U16.Debug, U16.Clone, {
+				...U16.PartialEq,
+				isEq: true
+			}).wrapped(piece, 3);
+			const unwrapped: [boolean, number] = [dictionary1.made_0(U16.Debug, U16.Clone, {
+				...U16.PartialEq,
+				isEq: true
+			}).part_1.eq(wrapped2.part, part2, panicSite5), wrapped2.count] satisfies [boolean, number];
+			const chosen2: RustStringType[] = [
+				dictionary1.made_0(U16.Debug, U16.Clone, {
+					...U16.PartialEq,
+					isEq: true
+				}).chosen(piece, ({
+					tag: "Left",
+					0: dictionary1.made_0(U16.Debug, U16.Clone, {
+						...U16.PartialEq,
+						isEq: true
+					}).part(piece)
+				} satisfies Either<Applied<Associated0, [number]>>) as Either<Applied<Associated0, [number]>>),
+				dictionary1.made_0(U16.Debug, U16.Clone, {
+					...U16.PartialEq,
+					isEq: true
+				}).chosen(piece, ({
+					tag: "Right",
+					0: 4
+				} satisfies Either<Applied<Associated0, [number]>>) as Either<Applied<Associated0, [number]>>),
+				dictionary1.made_0(U16.Debug, U16.Clone, {
+					...U16.PartialEq,
+					isEq: true
+				}).chosen(piece, ({ tag: "Neither" } satisfies Either<Applied<Associated0, [number]>>) as Either<Applied<Associated0, [number]>>)
+			] satisfies RustStringType[];
+			const chain: Chain<Applied<Associated0, [number]>> = dictionary1.made_0(U16.Debug, U16.Clone, {
+				...U16.PartialEq,
+				isEq: true
+			}).chained(piece, 3);
+			let v3!: RustStringType;
+			let v4!: Arguments;
+			const args3: [Chain<Applied<Associated0, [number]>>] = [chain] satisfies [Chain<Applied<Associated0, [number]>>];
+			const args4: Argument[] = [Fmt.arg(args3[0], impl3<Applied<Associated0, [number]>>(dictionary1.made_0(U16.Debug, U16.Clone, {
+				...U16.PartialEq,
+				isEq: true
+			}).part_0).fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["", ""], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v3 = RustString.format(v4);
+			const shownChain: RustStringType = v3;
+			const length2: number | bigint = dictionary1.made_0(U16.Debug, U16.Clone, {
+				...U16.PartialEq,
+				isEq: true
+			}).length(piece, chain);
+			let v5!: RustStringType;
+			let v6!: Arguments;
+			const args5: [RustStringType, boolean, boolean, Applied<Associated0, [number]>, RustStringType, Wrapped<Applied<Associated0, [number]>>, [boolean, number], RustStringType[], Applied<Associated1, [number]>, RustStringType, number | bigint] = [
+				shown,
+				same,
+				equal,
+				copied2,
+				labelled2,
+				wrapped2,
+				unwrapped,
+				chosen2,
+				piece,
+				shownChain,
+				length2
+			] satisfies [RustStringType, boolean, boolean, Applied<Associated0, [number]>, RustStringType, Wrapped<Applied<Associated0, [number]>>, [boolean, number], RustStringType[], Applied<Associated1, [number]>, RustStringType, number | bigint];
+			const args6: Argument[] = [
+				Fmt.arg(args5[0], RustString.Display.fmt),
+				Fmt.arg(args5[1], Bool.Display.fmt),
+				Fmt.arg(args5[2], Bool.Display.fmt),
+				Fmt.arg(args5[3], dictionary1.made_0(U16.Debug, U16.Clone, {
+					...U16.PartialEq,
+					isEq: true
+				}).part_0.fmt),
+				Fmt.arg(args5[4], RustString.Display.fmt),
+				Fmt.arg(args5[5], impl1<Applied<Associated0, [number]>>(dictionary1.made_0(U16.Debug, U16.Clone, {
+					...U16.PartialEq,
+					isEq: true
+				}).part_0).fmt),
+				Fmt.arg(args5[6], Tuple.Debug<[boolean, number]>([Bool.Debug, U8.Debug]).fmt),
+				Fmt.arg(args5[7], Vec.Debug(RustString.Debug).fmt),
+				Fmt.arg(args5[8], dictionary1.made_0(U16.Debug, U16.Clone, {
+					...U16.PartialEq,
+					isEq: true
+				}).Debug.fmt),
+				Fmt.arg(args5[9], RustString.Display.fmt),
+				Fmt.arg(args5[10], Usize.Display.fmt)
+			] satisfies Argument[];
+			v6 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				" ",
+				" ",
+				" ",
+				" ",
+				" ",
+				" ",
+				" ",
+				" ",
+				""
+			], args6, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 3,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 4,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 5,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 6,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 7,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 8,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 9,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 10,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			v5 = RustString.format(v6);
+			return v5;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				{
+					const glue = dictionary1.Made_drop?.(void 0);
+					if (glue !== void 0) {
+						glue(piece);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				{
+					const glue = dictionary1.Made_drop?.(void 0);
+					if (glue !== void 0) {
+						glue(piece);
+					}
+				}
+			}
 		}
-	]);
-	v5 = RustString.format(v6);
-	return v5;
+	}
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -1250,7 +1262,7 @@ export function impl5<V>(dictionary1: {
 	} & {
 		"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 	}): [V, number];
-	"labelled"<L>(arg0: Tile<V>, arg1: L, dictionary4: DynBound<L, LabellerObjectRecord<L, [V, number]>, LabellerRecord<L, [V, number]>>, drop1?: (value: L) => void): RustStringType;
+	"labelled"<L>(arg0: Tile<V>, arg1: L, dictionary4: LabellerRecord<L, [V, number]>, drop1?: (value: L) => void): RustStringType;
 	"wrapped"(arg0: Tile<V>, arg1: number): Wrapped<[V, number]>;
 	"chosen"(arg0: Tile<V>, arg1: Either<[V, number]>): RustStringType;
 	"chained"(arg0: Tile<V>, arg1: number): Chain<[V, number]>;
@@ -1297,11 +1309,9 @@ export function impl5<V>(dictionary1: {
 		}): [V, number] => {
 			return copied<V>(arg0, dictionary1, dictionary2, dictionary3, dictionary4, drop0);
 		},
-		labelled: <L>(arg0: Tile<V>, arg1: L, dictionary5: DynBound<L, {
+		labelled: <L>(arg0: Tile<V>, arg1: L, dictionary5: {
 			"label"(arg0: L, arg1: [V, number]): RustStringType;
-		}, {
-			"label"(arg0: L, arg1: [V, number]): RustStringType;
-		}>, drop1?: (value: L) => void): RustStringType => {
+		}, drop1?: (value: L) => void): RustStringType => {
 			return labelled(arg0, arg1, dictionary1, dictionary2, dictionary3, dictionary5, drop0, drop1);
 		},
 		wrapped: (arg0: Tile<V>, arg1: number): Wrapped<[V, number]> => {
@@ -1378,6 +1388,11 @@ export const impl6 = {
 	}, drop0?: (value: V) => void): Tile<V> => {
 		return make(arg0, arg1, dictionary1, dictionary2, dictionary3, drop0);
 	},
+	Made_drop: <V>(drop?: (value: V) => void): ((value: Tile<V>) => void) | undefined => {
+		return (value: Tile<V>): void => {
+			dropGlue3(value, drop);
+		};
+	},
 	made_0: <V>(dictionary1: {
 		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
@@ -1404,7 +1419,7 @@ export const impl6 = {
 		} & {
 			"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 		}): [V, number];
-		"labelled"<L>(arg0: Tile<V>, arg1: L, dictionary4: DynBound<L, LabellerObjectRecord<L, [V, number]>, LabellerRecord<L, [V, number]>>, drop1?: (value: L) => void): RustStringType;
+		"labelled"<L>(arg0: Tile<V>, arg1: L, dictionary4: LabellerRecord<L, [V, number]>, drop1?: (value: L) => void): RustStringType;
 		"wrapped"(arg0: Tile<V>, arg1: number): Wrapped<[V, number]>;
 		"chosen"(arg0: Tile<V>, arg1: Either<[V, number]>): RustStringType;
 		"chained"(arg0: Tile<V>, arg1: number): Chain<[V, number]>;
@@ -1431,16 +1446,7 @@ export const impl6 = {
 			"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 		};
 		readonly Part_drop?: ((value: [V, number]) => void) | undefined;
-	} & {
-		readonly Debug: {
-			"fmt"(value: Tile<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl5<V>(dictionary1, dictionary2, dictionary3, impl4<V>(dictionary1)),
-			Debug: impl4<V>(dictionary1)
-		};
+		return impl5<V>(dictionary1, dictionary2, dictionary3, impl4<V>(dictionary1));
 	}
 };

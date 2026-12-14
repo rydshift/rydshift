@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_dependent.std-locations.ts";
 import { U8, IntegerCrossing, Bool, Char, Str, Fmt, print, Vec, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Discriminant, Iter, Layouts } from "@rydshift/mirror";
-import type { Arguments, Argument, SortLayout, ArrayIter, TextIter, Location } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, SortLayout, ArrayIter, TextIter, LocationType } from "@rydshift/mirror";
 import { Peeking, impl2, next } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
 function dropGlue1<
 	I,
@@ -27,7 +27,7 @@ function dropGlue0<
 function dropGlue4<
 	I,
 	Associated0
->(value: Option<Associated0>, drop0?: (value: Associated0) => void): void {
+>(value: OptionType<Associated0>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
 		{
 			const dropped3 = unwrapSome(value) as Associated0;
@@ -40,9 +40,9 @@ function dropGlue4<
 function dropGlue3<
 	I,
 	Associated0
->(value: Option<Option<Associated0>>, drop0?: (value: Associated0) => void): void {
+>(value: OptionType<OptionType<Associated0>>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
-		dropGlue4(unwrapSome(value) as Option<Associated0>, drop0);
+		dropGlue4(unwrapSome(value) as OptionType<Associated0>, drop0);
 	}
 }
 function dropGlue2<
@@ -69,28 +69,28 @@ function dropGlue2<
 		throw continueUnwinding(failure);
 	}
 }
-function withMore<
+export function withMore<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
-	readonly next: (iterator: I, caller0?: Location) => Option<Associated0>;
-	readonly sizeHint?: ((iterator: I, caller0?: Location) => [number | bigint, Option<number | bigint>]) | undefined;
-	readonly count?: ((iterator: I, caller0?: Location) => number | bigint) | undefined;
-	readonly last?: ((iterator: I, caller0?: Location) => Option<Associated0>) | undefined;
-	readonly nth?: ((iterator: I, index: number | bigint, caller0?: Location) => Option<Associated0>) | undefined;
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
 	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-	"any"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"all"?(iterator: I, value: unknown, caller0?: Location): boolean;
-	"find"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"rfind"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"position"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"rposition"?(iterator: I, value: unknown, caller0?: Location): Option<number | bigint>;
-	"forEach"?(iterator: I, value: unknown, caller0?: Location): undefined;
-	"reduce"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"maxBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"minBy"?(iterator: I, value: unknown, caller0?: Location): Option<Associated0>;
-	"nthBack"?(iterator: I, index: number | bigint, caller0?: Location): Option<Associated0>;
-	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: Location): Option<Mapped>;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 }, layout0: SortLayout | undefined, drop0?: (value: I) => void): [Associated0, boolean][] {
@@ -114,6 +114,7 @@ function withMore<
 						},
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "bool",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -125,7 +126,7 @@ function withMore<
 							loop: while (true) {
 								let item!: Associated0;
 								let live3 = false;
-								let patternValue: Option<Associated0> = next<I, Associated0>(peeking, dictionary1, drop0);
+								let patternValue: OptionType<Associated0> = next<I, Associated0>(peeking, dictionary1, drop0);
 								if (true && patternValue !== null && (item = unwrapSome<Associated0>(patternValue), live3 = true, true)) {
 									{
 										let unwound = false;
@@ -221,6 +222,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -239,7 +241,7 @@ export function main(): undefined {
 		}
 	});
 	let v!: Arguments;
-	const args: [Option<string>] = [Peeking.peek<ArrayIter<string>, string>(peeking, {
+	const args: [OptionType<string>] = [Peeking.peek<ArrayIter<string>, string>(peeking, {
 		next: (iterator: ArrayIter<string>) => {
 			return Iter.next(iterator);
 		},
@@ -252,7 +254,7 @@ export function main(): undefined {
 				});
 			});
 		}
-	})] satisfies [Option<string>];
+	})] satisfies [OptionType<string>];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -267,7 +269,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Option<string>] = [next<ArrayIter<string>, string>(peeking, {
+	const args3: [OptionType<string>] = [next<ArrayIter<string>, string>(peeking, {
 		next: (iterator: ArrayIter<string>) => {
 			return Iter.next(iterator);
 		},
@@ -280,7 +282,7 @@ export function main(): undefined {
 				});
 			});
 		}
-	})] satisfies [Option<string>];
+	})] satisfies [OptionType<string>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -309,8 +311,9 @@ export function main(): undefined {
 			});
 		}
 	});
+	const record2 = record;
 	const args5: [string[]] = [Iter.collectVec(Iter.fromRecordHybrid(peeking, { next: (iterator: Peeking<ArrayIter<string>, string>) => {
-		return Iter.own(record.next)(iterator);
+		return Iter.own(record2.next)(iterator);
 	} }), void 0, {
 		size: 24,
 		align: 8,
@@ -322,6 +325,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -362,6 +366,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -404,6 +409,7 @@ export function main(): undefined {
 		},
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "char",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)

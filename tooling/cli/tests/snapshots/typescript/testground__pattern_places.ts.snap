@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U16, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, RangeFrom, ref, fieldRef, RefRecord, deref as mirrorDeref, Rc, RangeFull, Discriminant, HashMap, BTreeMap, RangeTo, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, U16, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, panicLiteral, unwinding, Option, Result, Tuple, RangeFrom, ref, fieldRef, RefRecord, deref as mirrorDeref, Rc, RangeFull, Discriminant, HashMap, BTreeMap, RangeTo, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, FormatterType, RangeFullType, SliceMut, FmtErrorType, HashMapType, BTreeMapType, RustStringType, EntryType, BTreeEntryType, RandomStateType } from "@rydshift/mirror";
 import { Loud, impl1 as impl1_2, impl3 as impl3_2, impl4 as impl4_2, impl6, drop } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/pattern_places.rs", 32, 13);
@@ -127,26 +127,14 @@ export function bumpMixed(held: Ref<OptionType<[number, OptionType<number>]>>): 
 	let matched: boolean = false;
 	let count!: Ref<number>;
 	let inner!: Ref<number>;
-	if (!matched && true && held.v !== null && true && (count = ref(() => {
-		return unwrapSome(held.v)[0];
-	}, (value: number) => {
-		return unwrapSome(held.v)[0] = value;
-	}), true) && true && held.v[1] !== null && (inner = ref(() => {
-		return unwrapSome(unwrapSome(held.v)[1]);
-	}, (value2: number) => {
-		return unwrapSome(held.v)[1] = some(value2);
-	}), true)) {
+	if (!matched && true && held.v !== null && true && (count = fieldRef(held.v, 0), true) && true && held.v[1] !== null && (inner = Option.payloadRef<number>(fieldRef(held.v, 1)), true)) {
 		matched = true;
 		count.v = I32.add(count.v, 1, panicSite0);
 		inner.v = I32.add(inner.v, count.v, panicSite1);
 		return "inner";
 	}
 	let count2!: Ref<number>;
-	if (!matched && true && held.v !== null && true && (count2 = ref(() => {
-		return unwrapSome(held.v)[0];
-	}, (value3: number) => {
-		return unwrapSome(held.v)[0] = value3;
-	}), true) && true && held.v[1] === null) {
+	if (!matched && true && held.v !== null && true && (count2 = fieldRef(held.v, 0), true) && true && held.v[1] === null) {
 		matched = true;
 		count2.v = I32.sub(count2.v, 1, panicSite2);
 		return "empty";
@@ -184,15 +172,7 @@ export function bumpShape(held: Ref<OptionType<Shape>>): undefined {
 export function bumpEnds(held: Ref<OptionType<number[]>>): undefined {
 	let first!: Ref<number>;
 	let last!: Ref<number>;
-	if (true && held.v !== null && true && held.v.length >= 2 && (first = ref(() => {
-		return Vec.index(unwrapSome(held.v), 0);
-	}, (value: number) => {
-		return Vec.setIndex(unwrapSome(held.v), 0, value);
-	}), true) && (last = ref(() => {
-		return Vec.index(unwrapSome(held.v), unwrapSome(held.v).length - 1);
-	}, (value2: number) => {
-		return Vec.setIndex(unwrapSome(held.v), unwrapSome(held.v).length - 1, value2);
-	}), true)) {
+	if (true && held.v !== null && true && held.v.length >= 2 && (first = Vec.indexMutUnchecked(held.v, 0), true) && (last = Vec.indexMutUnchecked(held.v, held.v.length - 1), true)) {
 		first.v = I32.add(first.v, 100, panicSite7);
 		last.v = I32.add(last.v, 200, panicSite8);
 		return;
@@ -200,15 +180,11 @@ export function bumpEnds(held: Ref<OptionType<number[]>>): undefined {
 }
 export function bumpWhole(held: Ref<OptionType<[number, number]>>): undefined {
 	let pair!: Ref<[number, number]>;
-	if (true && held.v !== null && (pair = ref(() => {
-		return unwrapSome(held.v);
-	}, (value: [number, number]) => {
-		return held.v = some(value);
-	}), true)) {
+	if (true && held.v !== null && (pair = Option.payloadRef<[number, number]>(held), true)) {
 		const place: [number, number] = pair.v;
 		place[0] = I32.add(place[0], 1, panicSite9);
-		const value2: [number, number] = [pair.v[1], pair.v[0]] satisfies [number, number];
-		pair.v = value2;
+		const value: [number, number] = [pair.v[1], pair.v[0]] satisfies [number, number];
+		pair.v = value;
 		return;
 	}
 }
@@ -231,15 +207,7 @@ export function drain(stack: [number, number][]): number {
 	let left!: Ref<number>;
 	let right!: Ref<number>;
 	let patternValue: OptionType<Ref<[number, number]>> = Vec.firstMut(stack);
-	if (true && patternValue !== null && true && (left = ref(() => {
-		return unwrapSome(patternValue).v[0];
-	}, (value: number) => {
-		return unwrapSome(patternValue).v[0] = value;
-	}), true) && (right = ref(() => {
-		return unwrapSome(patternValue).v[1];
-	}, (value2: number) => {
-		return unwrapSome(patternValue).v[1] = value2;
-	}), true)) {
+	if (true && patternValue !== null && true && (left = fieldRef(patternValue.v, 0), true) && (right = fieldRef(patternValue.v, 1), true)) {
 		left.v = I32.add(left.v, 7, panicSite11);
 		right.v = I32.add(right.v, 8, panicSite12);
 	}
@@ -248,15 +216,7 @@ export function drain(stack: [number, number][]): number {
 		let remaining!: Ref<number>;
 		let weight!: Ref<number>;
 		let patternValue2: OptionType<Ref<[number, number]>> = Vec.lastMut(stack);
-		if (true && patternValue2 !== null && true && (remaining = ref(() => {
-			return unwrapSome(patternValue2).v[0];
-		}, (value3: number) => {
-			return unwrapSome(patternValue2).v[0] = value3;
-		}), true) && (weight = ref(() => {
-			return unwrapSome(patternValue2).v[1];
-		}, (value4: number) => {
-			return unwrapSome(patternValue2).v[1] = value4;
-		}), true)) {
+		if (true && patternValue2 !== null && true && (remaining = fieldRef(patternValue2.v, 0), true) && (weight = fieldRef(patternValue2.v, 1), true)) {
 			if (remaining.v === 0) {
 				Vec.pop(stack);
 				continue loop;
@@ -287,33 +247,21 @@ export function vecRest(held: Ref<OptionType<number[]>>): number {
 	let last!: Ref<number>;
 	let rest!: number[] | SliceMut<number>;
 	let rest2!: number[] | SliceMut<number>;
-	if (!matched && true && patternValue !== null && true && patternValue.length >= 2 && (first = ref(() => {
-		return Vec.index(unwrapSome(patternValue), 0);
-	}, (value: number) => {
-		return Vec.setIndex(unwrapSome(patternValue), 0, value);
-	}), true) && (last = ref(() => {
-		return Vec.index(unwrapSome(patternValue), unwrapSome(patternValue).length - 1);
-	}, (value2: number) => {
-		return Vec.setIndex(unwrapSome(patternValue), unwrapSome(patternValue).length - 1, value2);
-	}), true) && (rest2 = Vec.sliceMut(patternValue, 1, patternValue.length - 1), true) && true && (rest = rest2, true) && true) {
+	if (!matched && true && patternValue !== null && true && patternValue.length >= 2 && (first = Vec.indexMutUnchecked(patternValue, 0), true) && (last = Vec.indexMutUnchecked(patternValue, patternValue.length - 1), true) && (rest2 = Vec.sliceMut(patternValue, 1, patternValue.length - 1), true) && true && (rest = rest2, true) && true) {
 		matched = true;
 		first.v = I32.add(first.v, 1, panicSite19);
 		loop: for (const item of Vec.iterMut(rest)) {
-			const value3: Ref<number> = item;
-			value3.v = I32.mul(value3.v, 2, panicSite20);
+			const value: Ref<number> = item;
+			value.v = I32.mul(value.v, 2, panicSite20);
 		}
 		last.v = I32.add(last.v, 1, panicSite21);
 		return Result.unwrapOr(I32.tryCast(IntegerCrossing.wideHybrid(Vec.len(rest)), "usize"), -1);
 	}
 	let only!: Ref<number>;
-	if (!matched && true && patternValue !== null && true && patternValue.length === 1 && (only = ref(() => {
-		return Vec.index(unwrapSome(patternValue), 0);
-	}, (value4: number) => {
-		return Vec.setIndex(unwrapSome(patternValue), 0, value4);
-	}), true)) {
+	if (!matched && true && patternValue !== null && true && patternValue.length === 1 && (only = Vec.indexMutUnchecked(patternValue, 0), true)) {
 		matched = true;
-		const value5: number = I32.neg(only.v, panicSite22);
-		only.v = value5;
+		const value2: number = I32.neg(only.v, panicSite22);
+		only.v = value2;
 		return -1;
 	}
 	if (!matched && true && patternValue !== null && true && patternValue.length === 0) {
@@ -341,11 +289,7 @@ export function tailOfTail(values: number[] | SliceMut<number>): number {
 	let first!: Ref<number>;
 	let middle!: number[] | SliceMut<number>;
 	let rest!: number[] | SliceMut<number>;
-	if (!matched && true && values.length >= 2 && (first = ref(() => {
-		return Vec.index(values, 0);
-	}, (value: number) => {
-		return Vec.setIndex(values, 0, value);
-	}), true) && true && (rest = Vec.sliceMut(values, 1, values.length - 1), true) && true && (middle = rest, true) && true) {
+	if (!matched && true && values.length >= 2 && (first = Vec.indexMutUnchecked(values, 0), true) && true && (rest = Vec.sliceMut(values, 1, values.length - 1), true) && true && (middle = rest, true) && true) {
 		matched = true;
 		first.v = I32.add(first.v, 1, panicSite24);
 		let matched2: boolean = false;
@@ -354,8 +298,8 @@ export function tailOfTail(values: number[] | SliceMut<number>): number {
 		if (!matched2 && true && middle.length >= 1 && true && (rest2 = Vec.sliceMut(middle, 1, middle.length - 0), true) && true && (inner = rest2, true) && true) {
 			matched2 = true;
 			loop: for (const item of Vec.iterMut(inner)) {
-				const value2: Ref<number> = item;
-				value2.v = I32.add(value2.v, 1e3, panicSite25);
+				const value: Ref<number> = item;
+				value.v = I32.add(value.v, 1e3, panicSite25);
 			}
 			return Result.unwrapOr(I32.tryCast(IntegerCrossing.wideHybrid(Vec.len(inner)), "usize"), -1);
 		}
@@ -376,20 +320,12 @@ export function arrays(held: number[]): number {
 	let last!: Ref<number>;
 	let middle!: number[];
 	let rest!: number[];
-	true && held.length >= 2 && (first = ref(() => {
-		return Vec.index(held, 0);
-	}, (value: number) => {
-		return Vec.setIndex(held, 0, value);
-	}), true) && (last = ref(() => {
-		return Vec.index(held, held.length - 1);
-	}, (value2: number) => {
-		return Vec.setIndex(held, held.length - 1, value2);
-	}), true) && (rest = Vec.arrayViewMut(held, 1, held.length - 1), true) && true && (middle = rest, true) && true;
+	true && held.length >= 2 && (first = Vec.indexMutUnchecked(held, 0), true) && (last = Vec.indexMutUnchecked(held, held.length - 1), true) && (rest = Vec.arrayViewMut(held, 1, held.length - 1), true) && true && (middle = rest, true) && true;
 	first.v = I32.add(first.v, 1, panicSite26);
 	const slice: number[] = middle;
 	loop: for (const item of Vec.iterMut(Vec.sliceMut(slice, 0, Vec.len(slice)))) {
-		const value3: Ref<number> = item;
-		value3.v = I32.mul(value3.v, 2, panicSite27);
+		const value: Ref<number> = item;
+		value.v = I32.mul(value.v, 2, panicSite27);
 	}
 	const slice2: number[] = middle;
 	Vec.swap(Vec.sliceMut(slice2, 0, Vec.len(slice2)), IntegerCrossing.narrowHybrid(0), IntegerCrossing.narrowHybrid(2), panicSite28);
@@ -398,11 +334,7 @@ export function arrays(held: number[]): number {
 	let head!: Ref<number>;
 	let tail!: number[];
 	let rest2!: number[];
-	if (!matched && true && held.length >= 1 && (head = ref(() => {
-		return Vec.index(held, 0);
-	}, (value4: number) => {
-		return Vec.setIndex(held, 0, value4);
-	}), true) && (rest2 = Vec.arrayViewMut(held, 1, held.length - 0), true) && true && (tail = rest2, true) && true) {
+	if (!matched && true && held.length >= 1 && (head = Vec.indexMutUnchecked(held, 0), true) && (rest2 = Vec.arrayViewMut(held, 1, held.length - 0), true) && true && (tail = rest2, true) && true) {
 		if (IntegerCrossing.wideHybrid(Vec.len(tail)) === 4) {
 			matched = true;
 			const slice3: number[] = tail;
@@ -954,21 +886,13 @@ export function places(): undefined {
 	let head!: Ref<number>;
 	let tail!: number[];
 	let rest!: number[];
-	true && owned.length >= 1 && (head = ref(() => {
-		return Vec.index(owned, 0);
-	}, (value3: number) => {
-		return Vec.setIndex(owned, 0, value3);
-	}), true) && (rest = Vec.arrayViewMut(owned, 1, owned.length - 0), true) && true && (tail = rest, true) && true;
+	true && owned.length >= 1 && (head = Vec.indexMutUnchecked(owned, 0), true) && (rest = Vec.arrayViewMut(owned, 1, owned.length - 0), true) && true && (tail = rest, true) && true;
 	head.v = I32.add(head.v, 1, panicSite35);
 	Vec.setIndex(tail, IntegerCrossing.narrowHybrid(1), 99, panicSite36);
 	let pair: [number, number] = [1, 2] satisfies [number, number];
 	let first!: Ref<number>;
 	let second!: number;
-	true && (first = ref(() => {
-		return pair[0];
-	}, (value4: number) => {
-		return pair[0] = value4;
-	}), true) && (second = pair[1], true);
+	true && (first = fieldRef(pair, 0), true) && (second = pair[1], true);
 	first.v = I32.add(first.v, second, panicSite37);
 	const keyed: [Loud, number] = [{ 0: "held" } satisfies Loud, 5] satisfies [Loud, number];
 	{
@@ -1070,11 +994,7 @@ export function places(): undefined {
 			let row2!: number[];
 			let patternValue: number[][] = grid;
 			let rest2!: number[];
-			true && patternValue.length >= 1 && true && Vec.index(patternValue, 0).length >= 1 && (corner = ref(() => {
-				return Vec.index(Vec.index(patternValue, 0), 0);
-			}, (value5: number) => {
-				return Vec.setIndex(Vec.index(patternValue, 0), 0, value5);
-			}), true) && (rest2 = Vec.arrayViewMut(Vec.index(patternValue, 0), 1, Vec.index(patternValue, 0).length - 0), true) && true && (row2 = rest2, true) && true;
+			true && patternValue.length >= 1 && true && Vec.index(patternValue, 0).length >= 1 && (corner = Vec.indexMutUnchecked(Vec.index(patternValue, 0), 0), true) && (rest2 = Vec.arrayViewMut(Vec.index(patternValue, 0), 1, Vec.index(patternValue, 0).length - 0), true) && true && (row2 = rest2, true) && true;
 			corner.v = 0;
 			Vec.setIndex(row2, IntegerCrossing.narrowHybrid(1), 7, panicSite38);
 			let v9!: Arguments;

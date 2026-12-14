@@ -20,6 +20,7 @@ const panicSite12 = Location.at("tooling/fixtures/src/operator_supertraits.rs", 
 const panicSite13 = Location.at("tooling/fixtures/src/operator_supertraits.rs", 126, 57);
 const panicSite14 = Location.at("tooling/fixtures/src/operator_supertraits.rs", 82, 9);
 const panicSite15 = Location.at("tooling/fixtures/src/operator_supertraits.rs", 90, 9);
+export interface NumberTypes {}
 export type NumberRecord<Self> = {
 	readonly Add: {
 		readonly add: (left: Self, right: number, at?: LocationType) => number;
@@ -65,52 +66,7 @@ export type NumberRecord<Self> = {
 		"assertReceiverIsTotalEq"?(value: Self): undefined;
 	};
 };
-export type NumberObjectRecord<Self> = {
-	readonly Add: {
-		readonly add: (left: Self, right: number, at?: LocationType) => number;
-	} & {
-		readonly Output_drop?: ((value: number) => void) | undefined;
-	};
-	readonly Add_1: {
-		readonly add: (left: Self, right: boolean, at?: LocationType) => bigint;
-	} & {
-		readonly Output_drop?: ((value: bigint) => void) | undefined;
-	};
-	readonly Mul: {
-		readonly mul: (left: Self, right: Self, at?: LocationType) => Self;
-	} & {
-		readonly Output_drop?: ((value: Self) => void) | undefined;
-	};
-	readonly AddAssign: {
-		"addAssign"(left: Self | Ref<Self>, right: number, at?: LocationType): undefined;
-	};
-	readonly AddAssign_4: {
-		"addAssign"(left: Self | Ref<Self>, right: boolean, at?: LocationType): undefined;
-	};
-	readonly Copy: {
-		readonly clone: (value: Self, at?: LocationType) => Self;
-	} & {
-		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
-	};
-	readonly Clone: {
-		readonly clone: (value: Self, at?: LocationType) => Self;
-	} & {
-		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
-	};
-	readonly PartialEq: {
-		readonly eq: (left: Self, right: number, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-		"assertReceiverIsTotalEq"?(value: Self): undefined;
-	};
-	readonly PartialEq_8: {
-		readonly eq: (left: Self, right: boolean, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-		"assertReceiverIsTotalEq"?(value: Self): undefined;
-	};
-};
-type Count = {
+export type Count = {
 	0: number;
 };
 export function clone(self: Count): Count {
@@ -150,6 +106,7 @@ export function eq(self: Count, other: number): boolean {
 export function eq2(self: Count, other: boolean): boolean {
 	return other;
 }
+export interface LookedTypes {}
 export type LookedRecord<Self> = {
 	readonly Index: {
 		readonly index: (left: Self, right: number, at?: LocationType) => number;
@@ -174,7 +131,7 @@ export type LookedObjectRecord<Self> = {
 		readonly Output_drop?: ((value: string) => void) | undefined;
 	};
 };
-type Pair = {
+export type Pair = {
 	0: number;
 	1: number;
 };
@@ -192,7 +149,7 @@ export function index2(self: Pair, flag: boolean, caller0: LocationType): string
 		return "no";
 	}
 }
-function looked<Value>(value: Value, dictionary1: LookedRecord<Value>, drop0?: (value: Value) => void): undefined {
+export function looked<Value>(value: Value, dictionary1: LookedRecord<Value>, drop0?: (value: Value) => void): undefined {
 	let v!: Arguments;
 	const args: [number, string] = [dictionary1.Index.index(value, 1, panicSite4), dictionary1.Index_1.index(value, true, panicSite5)] satisfies [number, string];
 	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
@@ -224,25 +181,32 @@ function looked<Value>(value: Value, dictionary1: LookedRecord<Value>, drop0?: (
 	print(v);
 	return;
 }
+export interface HolderNested {
+	readonly N0: LookedTypes;
+}
+export interface HolderTypes {
+	readonly A0: unknown;
+	readonly N: HolderNested;
+}
 export type HolderRecord<
 	Self,
 	Associated0,
-	Associated1,
-	Associated2
+	Nested0 extends HolderNested = HolderNested
 > = {
-	"held"(arg0: Self): Associated2;
-	readonly held_0: DynBound<Associated2, LookedObjectRecord<Associated2>, LookedRecord<Associated2>>;
-	readonly Held_drop?: ((value: Associated2) => void) | undefined;
+	"held"(arg0: Self): Associated0;
+	readonly held_0: DynBound<Associated0, LookedObjectRecord<Associated0>, LookedRecord<Associated0>>;
+	readonly Held_drop?: ((value: Associated0) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
 };
 export type HolderObjectRecord<
 	Self,
 	Associated0,
-	Associated1,
-	Associated2
+	Nested0 extends HolderNested = HolderNested
 > = {
-	"held"(arg0: Self): Associated2;
-	readonly held_0: DynBound<Associated2, LookedObjectRecord<Associated2>, LookedRecord<Associated2>>;
-	readonly Held_drop?: ((value: Associated2) => void) | undefined;
+	"held"(arg0: Self): Associated0;
+	readonly held_0: DynBound<Associated0, LookedObjectRecord<Associated0>, LookedRecord<Associated0>>;
+	readonly Held_drop?: ((value: Associated0) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
 };
 export function held(self: number): Pair {
 	return {
@@ -250,22 +214,21 @@ export function held(self: number): Pair {
 		1: U8.add(self, 1, panicSite6)
 	} satisfies Pair;
 }
-function holder<
+export function holder<
 	Value,
 	Associated0 = unknown,
-	Associated1 = unknown,
-	Associated2 = unknown
->(value: Value, dictionary1: HolderRecord<Value, Associated0, Associated1, Associated2>, drop0?: (value: Value) => void): undefined {
+	Nested0 extends HolderNested = HolderNested
+>(value: Value, dictionary1: HolderRecord<Value, Associated0, Nested0>, drop0?: (value: Value) => void): undefined {
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
 			live = false;
-			const held2: Associated2 = dictionary1.held(value);
+			const held2: Associated0 = dictionary1.held(value);
 			{
 				let unwound = false;
 				try {
-					looked<Associated2>(held2, dictionary1.held_0, dictionary1.Held_drop);
+					looked<Associated0>(held2, dictionary1.held_0, dictionary1.Held_drop);
 					let v!: Arguments;
 					const args: [number, string] = [dictionary1.held_0.Index.index(held2, 0, panicSite7), dictionary1.held_0.Index_1.index(held2, false, panicSite8)] satisfies [number, string];
 					const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
@@ -333,7 +296,11 @@ function holder<
 		}
 	}
 }
-function number_<Value>(value: Value, dictionary1: NumberRecord<Value>, dictionary2: {
+export function number_<Value>(value: Value, dictionary1: NumberRecord<Value>, dictionary2: {
+	readonly clone: (value: Value, at?: LocationType) => Value;
+} & {
+	"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
+}, dictionary3: {
 	"fmt"(value: Value, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -385,7 +352,7 @@ function number_<Value>(value: Value, dictionary1: NumberRecord<Value>, dictiona
 		same
 	] satisfies [Value, boolean, boolean];
 	const args4: Argument[] = [
-		Fmt.arg(args3[0], dictionary2.fmt),
+		Fmt.arg(args3[0], dictionary3.fmt),
 		Fmt.arg(args3[2], Bool.Display.fmt),
 		Fmt.arg(args3[1], Bool.Display.fmt)
 	] satisfies Argument[];
@@ -433,18 +400,12 @@ function number_<Value>(value: Value, dictionary1: NumberRecord<Value>, dictiona
 	return;
 }
 export function run(): undefined {
-	number_<Count>({ 0: 2 } satisfies Count, impl11(impl4, impl5, impl6, impl7, impl8, impl2, impl1, {
-		...impl9,
-		isEq: false
-	}, {
-		...impl10,
-		isEq: false
-	}), impl3);
+	number_<Count>({ 0: 2 } satisfies Count, impl11, impl1, impl3);
 	looked<Pair>({
 		0: 1,
 		1: 2
-	} satisfies Pair, impl14(impl12, impl13));
-	holder(6, impl15);
+	} satisfies Pair, impl14);
+	holder<number, Pair, impl15Types["N"]>(6, impl15);
 	return;
 }
 export const impl1 = { clone: (arg0: Count, _at?: LocationType): Count => {
@@ -478,181 +439,47 @@ export const impl9 = { eq: (arg0: Count, arg1: number, _at?: LocationType): bool
 export const impl10 = { eq: (arg0: Count, arg1: boolean, _at?: LocationType): boolean => {
 	return eq2(arg0, arg1);
 } };
-export function impl11(supertrait0: {
-	readonly add: (left: Count, right: number, at?: LocationType) => number;
-} & {
-	readonly Output_drop?: ((value: number) => void) | undefined;
-}, supertrait1: {
-	readonly add: (left: Count, right: boolean, at?: LocationType) => bigint;
-} & {
-	readonly Output_drop?: ((value: bigint) => void) | undefined;
-}, supertrait2: {
-	readonly mul: (left: Count, right: Count, at?: LocationType) => Count;
-} & {
-	readonly Output_drop?: ((value: Count) => void) | undefined;
-}, supertrait3: {
-	"addAssign"(left: Count, right: number, at?: LocationType): undefined;
-}, supertrait4: {
-	"addAssign"(left: Count, right: boolean, at?: LocationType): undefined;
-}, supertrait5: {
-	readonly clone: (value: Count, at?: LocationType) => Count;
-} & {
-	"cloneFrom"?(target: Count, source: Count, at?: LocationType): undefined;
-}, supertrait6: {
-	readonly clone: (value: Count, at?: LocationType) => Count;
-} & {
-	"cloneFrom"?(target: Count, source: Count, at?: LocationType): undefined;
-}, supertrait7: {
-	readonly eq: (left: Count, right: number, at?: LocationType) => boolean;
-} & {
-	readonly isEq?: boolean | undefined;
-	"assertReceiverIsTotalEq"?(value: Count): undefined;
-}, supertrait8: {
-	readonly eq: (left: Count, right: boolean, at?: LocationType) => boolean;
-} & {
-	readonly isEq?: boolean | undefined;
-	"assertReceiverIsTotalEq"?(value: Count): undefined;
-}): {
-	readonly Add: {
-		readonly add: (left: Count, right: number, at?: LocationType) => number;
-	} & {
-		readonly Output_drop?: ((value: number) => void) | undefined;
-	};
-	readonly Add_1: {
-		readonly add: (left: Count, right: boolean, at?: LocationType) => bigint;
-	} & {
-		readonly Output_drop?: ((value: bigint) => void) | undefined;
-	};
-	readonly Mul: {
-		readonly mul: (left: Count, right: Count, at?: LocationType) => Count;
-	} & {
-		readonly Output_drop?: ((value: Count) => void) | undefined;
-	};
-	readonly AddAssign: {
-		"addAssign"(left: Count, right: number, at?: LocationType): undefined;
-	};
-	readonly AddAssign_4: {
-		"addAssign"(left: Count, right: boolean, at?: LocationType): undefined;
-	};
-	readonly Copy: {
-		readonly clone: (value: Count, at?: LocationType) => Count;
-	} & {
-		"cloneFrom"?(target: Count, source: Count, at?: LocationType): undefined;
-	};
-	readonly Clone: {
-		readonly clone: (value: Count, at?: LocationType) => Count;
-	} & {
-		"cloneFrom"?(target: Count, source: Count, at?: LocationType): undefined;
-	};
-	readonly PartialEq: {
-		readonly eq: (left: Count, right: number, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-		"assertReceiverIsTotalEq"?(value: Count): undefined;
-	};
-	readonly PartialEq_8: {
-		readonly eq: (left: Count, right: boolean, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-		"assertReceiverIsTotalEq"?(value: Count): undefined;
-	};
-} {
-	const record = {
-		Add: supertrait0,
-		Add_1: supertrait1,
-		Mul: supertrait2,
-		AddAssign: supertrait3,
-		AddAssign_4: supertrait4,
-		Copy: supertrait5,
-		Clone: supertrait6,
-		PartialEq: supertrait7,
-		PartialEq_8: supertrait8
-	};
-	return record;
-}
+export const impl11 = {
+	Add: impl4,
+	Add_1: impl5,
+	Mul: impl6,
+	AddAssign: impl7,
+	AddAssign_4: impl8,
+	Copy: impl2,
+	Clone: impl1,
+	PartialEq: {
+		...impl9,
+		isEq: false
+	},
+	PartialEq_8: {
+		...impl10,
+		isEq: false
+	}
+};
 export const impl12 = { index: (arg0: Pair, arg1: number, caller0?: LocationType): number => {
 	return index(arg0, arg1, caller0 ?? panicSite14);
 } };
 export const impl13 = { index: (arg0: Pair, arg1: boolean, caller0?: LocationType): string => {
 	return index2(arg0, arg1, caller0 ?? panicSite15);
 } };
-export function impl14(supertrait0: {
-	readonly index: (left: Pair, right: number, at?: LocationType) => number;
-} & {
-	readonly Output_drop?: ((value: number) => void) | undefined;
-}, supertrait1: {
-	readonly index: (left: Pair, right: boolean, at?: LocationType) => string;
-} & {
-	readonly Output_drop?: ((value: string) => void) | undefined;
-}): {
-	readonly Index: {
-		readonly index: (left: Pair, right: number, at?: LocationType) => number;
-	} & {
-		readonly Output_drop?: ((value: number) => void) | undefined;
+export const impl14 = {
+	Index: impl12,
+	Index_1: impl13
+};
+export interface impl15Types extends HolderTypes {
+	readonly A0: Pair;
+	readonly N: {
+		readonly N0: {};
 	};
-	readonly Index_1: {
-		readonly index: (left: Pair, right: boolean, at?: LocationType) => string;
-	} & {
-		readonly Output_drop?: ((value: string) => void) | undefined;
-	};
-} {
-	const record2 = {
-		Index: supertrait0,
-		Index_1: supertrait1
-	};
-	return record2;
 }
-export const impl15 = {
+export const impl15: {
+	"held"(arg0: number): Pair;
+	readonly held_0: DynBound<Pair, LookedObjectRecord<Pair>, LookedRecord<Pair>>;
+	readonly Held_drop?: ((value: Pair) => void) | undefined;
+	readonly "#nested"?: impl15Types["N"] | undefined;
+} = {
 	held: (arg0: number): Pair => {
 		return held(arg0);
 	},
-	held_0: ({
-		...impl14(impl12, impl13),
-		Index: impl12,
-		Index_1: impl13
-	} satisfies {
-		readonly Index: {
-			readonly index: (left: Pair, right: number, at?: LocationType) => number;
-		} & {
-			readonly Output_drop?: ((value: number) => void) | undefined;
-		};
-		readonly Index_1: {
-			readonly index: (left: Pair, right: boolean, at?: LocationType) => string;
-		} & {
-			readonly Output_drop?: ((value: string) => void) | undefined;
-		};
-	} & {
-		readonly Index: {
-			readonly index: (left: Pair, right: number, at?: LocationType) => number;
-		} & {
-			readonly Output_drop?: ((value: number) => void) | undefined;
-		};
-		readonly Index_1: {
-			readonly index: (left: Pair, right: boolean, at?: LocationType) => string;
-		} & {
-			readonly Output_drop?: ((value: string) => void) | undefined;
-		};
-	}) as {
-		readonly Index: {
-			readonly index: (left: Pair, right: number, at?: LocationType) => number;
-		} & {
-			readonly Output_drop?: ((value: number) => void) | undefined;
-		};
-		readonly Index_1: {
-			readonly index: (left: Pair, right: boolean, at?: LocationType) => string;
-		} & {
-			readonly Output_drop?: ((value: string) => void) | undefined;
-		};
-	} & {
-		readonly Index: {
-			readonly index: (left: Pair, right: number, at?: LocationType) => number;
-		} & {
-			readonly Output_drop?: ((value: number) => void) | undefined;
-		};
-		readonly Index_1: {
-			readonly index: (left: Pair, right: boolean, at?: LocationType) => string;
-		} & {
-			readonly Output_drop?: ((value: string) => void) | undefined;
-		};
-	}
+	held_0: impl14
 };

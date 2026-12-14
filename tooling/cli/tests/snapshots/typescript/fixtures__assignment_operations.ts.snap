@@ -87,14 +87,13 @@ export const CalculationState = {
 		if (!matched && true) {
 			matched = true;
 			const tempResult: number = (previousValue + inputValue) / 2;
-			const value: number = tempResult * .9 + self.operationCount * .01;
-			self.currentValue = value;
+			self.currentValue = tempResult * .9 + self.operationCount * .01;
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
-		const value2: OptionType<number> = some(previousValue);
-		self.lastResult = value2;
+		const value: OptionType<number> = some(previousValue);
+		self.lastResult = value;
 		return self.currentValue;
 	},
 	applyPercentageChange: function(self: CalculationState, percentageValue: number): undefined {
@@ -148,8 +147,9 @@ export function processArrayOperations(inputNumbers: number[], scaleFactor: numb
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
 	let runningTotal: number = 0;
-	loop: for (const item of inputNumbers) {
-		const currentNumber: number = item;
+	const len = inputNumbers.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const currentNumber: number = inputNumbers[i] as number;
 		const scaledValue: number = currentNumber * scaleFactor;
 		runningTotal = runningTotal + scaledValue;
 		const processedValue: number = (scaledValue + runningTotal) / 2;
@@ -362,13 +362,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	loop: for (const item of [
+	const items: number[] = [
 		2,
 		3,
 		4,
 		99
-	] satisfies number[]) {
-		const operationType: number = item;
+	] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const operationType: number = items[i] as number;
 		let v8!: Arguments;
 		const args15: [number] = [CalculationState.performCalculation(calcState, 2, operationType)] satisfies [number];
 		const args16: Argument[] = [Fmt.arg(args15[0], F64.Debug.fmt)] satisfies Argument[];

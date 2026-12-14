@@ -8,7 +8,7 @@ const panicSite0 = Location.at("tooling/fixtures/src/std_formatters.rs", 60, 33)
 const panicSite1 = Location.at("tooling/fixtures/src/std_formatters.rs", 61, 25);
 const panicSite2 = Location.at("tooling/fixtures/src/std_formatters.rs", 62, 26);
 const panicSite3 = Location.at("tooling/fixtures/src/std_formatters.rs", 63, 29);
-type Flags = {};
+export type Flags = {};
 export function fmt(self: Flags, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	const s2: FormatterType = formatter;
 	let v!: Arguments;
@@ -161,7 +161,7 @@ export function fmt(self: Flags, formatter: FormatterType): ResultType<undefined
 	]);
 	return Formatter.writeFmt(s2, v);
 }
-type Letters = {};
+export type Letters = {};
 export function fmt2(self: Letters, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	const try_: ResultType<undefined, FmtErrorType> = Formatter.writeChar(formatter, "a");
 	if (!try_.ok) {
@@ -175,7 +175,7 @@ export function fmt2(self: Letters, formatter: FormatterType): ResultType<undefi
 	try_2.value;
 	return Formatter.writeChar(formatter, "d");
 }
-type Number_ = {
+export type Number_ = {
 	0: bigint;
 };
 export function fmt3(self: Number_, formatter: FormatterType): ResultType<undefined, FmtErrorType> {

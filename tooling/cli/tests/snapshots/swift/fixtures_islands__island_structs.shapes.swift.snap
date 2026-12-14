@@ -50,10 +50,9 @@ extension crate.island_structs {
             var writer = RydshiftMirror.Island.begin()
             try crate.island_structs.shapes.Circle._islandCodec().encode(circle, &writer)
             try RydshiftMirror.IslandCodecs.u32.encode(by, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1949()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_2866()
+            })
             let value: crate.island_structs.shapes.Circle = try crate.island_structs.shapes.Circle._islandCodec().decode(&reader)
             try reader.finish()
             return value
@@ -62,10 +61,9 @@ extension crate.island_structs {
         public static func radius(_ circle: crate.island_structs.shapes.Circle) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
             var writer = RydshiftMirror.Island.begin()
             try crate.island_structs.shapes.Circle._islandCodec().encode(circle, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1950()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_2867()
+            })
             let value: Swift.UInt32 = try RydshiftMirror.IslandCodecs.u32.decode(&reader)
             try reader.finish()
             return value
@@ -74,7 +72,7 @@ extension crate.island_structs {
 }
 
 extension crate.island_structs.shapes.Circle {
-    public static func new(_ centre: crate.island_structs.Point, _ radius: Swift.UInt32) throws(RydshiftMirror.Panic) -> crate.island_structs.shapes.Circle {
+    public static func new(_ centre: crate.island_structs.Point, _ radius: Swift.UInt32) -> crate.island_structs.shapes.Circle {
         return crate.island_structs.shapes.Circle(centre: centre, radius: radius)
     }
 }

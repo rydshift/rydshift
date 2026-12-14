@@ -78,7 +78,7 @@ function dropGlue7(value: VecDequeType<Bomb>): void {
 		dropGlue0(element);
 	});
 }
-type Bomb = {
+export type Bomb = {
 	name: number;
 	armed: boolean;
 };
@@ -113,32 +113,31 @@ export function drop(self: Bomb): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite0);
+		return panicArguments(v2, panicSite0);
 	}
 }
-function bomb(name: number): Bomb {
+export function bomb(name: number): Bomb {
 	return {
 		name,
 		armed: true
 	} satisfies Bomb;
 }
-function quiet(name: number): Bomb {
+export function quiet(name: number): Bomb {
 	return {
 		name,
 		armed: false
 	} satisfies Bomb;
 }
-type Pair = {
+export type Pair = {
 	_first: Bomb;
 	_second: Bomb;
 };
-type Guarded = {
+export type Guarded = {
 	_inner: Bomb;
 };
 export function drop_2(self: Guarded): undefined {
 	print(Fmt.compose(["drop guarded\n"], [], []));
-	panicArguments(Fmt.compose(["guarded"], [], []), panicSite1);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["guarded"], [], []), panicSite1);
 }
 export function main(): undefined {
 	let tmp!: Bomb | undefined;
@@ -519,7 +518,7 @@ export function panicCaseCollectPanics(): undefined {
 				precision: null,
 				debugHex: null
 			}]);
-			panicArguments(v, panicSite2);
+			return panicArguments(v, panicSite2);
 		}
 		return quiet(name);
 	}), dropGlue0, {
@@ -572,7 +571,7 @@ export function panicCaseCollectDequePanics(): undefined {
 				precision: null,
 				debugHex: null
 			}]);
-			panicArguments(v, panicSite3);
+			return panicArguments(v, panicSite3);
 		}
 		return quiet(name);
 	}), {
@@ -621,7 +620,7 @@ export function panicCaseDestructorPanicsWhileUnwinding(): undefined {
 					{
 						let unwound = false;
 						try {
-							panicArguments(Fmt.compose(["first panic"], [], []), panicSite4);
+							return panicArguments(Fmt.compose(["first panic"], [], []), panicSite4);
 						} catch (thrown) {
 							unwound = true;
 							unwinding(thrown, () => {

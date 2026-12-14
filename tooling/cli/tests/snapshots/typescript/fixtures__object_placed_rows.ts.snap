@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Fmt, Dyn, print, Island, Vec, unwrapSome, panicLiteral, unwinding, Range, deref, Discriminant, VecDeque, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Fmt, Dyn, print, Island, Vec, Ptr, unwrapSome, panicLiteral, unwinding, deref, Discriminant, VecDeque, Iter, Location } from "@rydshift/mirror";
 import type { DynType, OptionType, Arguments, Argument, SliceMut, VecDequeType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/object_placed_rows.rs", 30, 20);
 const panicSite1 = Location.at("tooling/fixtures/src/object_placed_rows.rs", 31, 14);
@@ -31,10 +31,10 @@ function dropGlue1<F>(value: F[][], drop0?: (value: F) => void): void {
 		dropGlue2(element, drop0);
 	});
 }
-function step(by: number): {
+export function step(by: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_218393(by);
+	return closureOf$[crate]_241814(by);
 }
 export type ShelverRecord<
 	Self,
@@ -52,7 +52,7 @@ export type ShelverObjectRecord<
 	"rotate"(arg0: Self, arg1: VecDequeType<F>): undefined;
 	"first"(arg0: Self, arg1: F[][]): OptionType<F[]>;
 };
-type Plain = {
+export type Plain = {
 	0: number;
 };
 export function shelve<F extends {
@@ -79,7 +79,7 @@ export function shelve<F extends {
 				Vec.push(s3, Vec.made([function_] satisfies F[], layout0));
 			}
 			if (!matched) {
-				panicLiteral("internal error: entered unreachable code: no match arm matched");
+				return panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			Vec.push(rows, Vec.made(Vec.new(), layout0) satisfies F[]);
 			const last: number | bigint = Usize.sub(IntegerCrossing.wideHybrid(Vec.len(rows)), 1, panicSite0);
@@ -109,8 +109,9 @@ export function shelve<F extends {
 export function rotate<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(self: Plain, queue: VecDequeType<F>, drop0?: (value: F) => void): undefined {
-	loop: for (const item of Range.new<number>(0, self[0])) {
-		const _: number = item;
+	const end: number = self[0];
+	loop: for (let i = 0; i < end; i = i + 1) {
+		const _: number = i;
 		let front!: F;
 		let live = false;
 		let patternValue: OptionType<F> = VecDeque.popFront(queue);
@@ -156,7 +157,7 @@ export function first<F extends {
 	Vec.insert(rows, IntegerCrossing.narrowHybrid(0), Vec.made(Vec.new(), layout0) satisfies F[], panicSite2);
 	return Vec.first(rows);
 }
-function applied<F extends {
+export function applied<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(rows: F[][] | SliceMut<F[]>, value: number, drop0?: (value: F) => void): number[][] {
 	return Iter.collectVec(Iter.map(Vec.iter(rows), (row: F[]): number[] => {
@@ -189,7 +190,7 @@ function applied<F extends {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function shelved<F extends {
+export function shelved<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(shelver: DynType<{
 	"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
@@ -326,7 +327,7 @@ function shelved<F extends {
 		}
 	}
 }
-function rotated<F extends {
+export function rotated<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(shelver: DynType<{
 	"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
@@ -388,7 +389,7 @@ function rotated<F extends {
 		}
 	}
 }
-function madeShelver<F extends {
+export function madeShelver<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(start: number, layout0: SortLayout, drop0?: (value: F) => void): DynType<{
 	"shelve"(arg0: unknown, arg1: F[][], arg2: F): undefined;
@@ -441,6 +442,7 @@ function madeShelver<F extends {
 	return v;
 }
 export function main(): undefined {
+	const plainAddress = Ptr.storage(0n);
 	const plain: Plain = { 0: 2 } satisfies Plain;
 	let v!: Arguments;
 	const vt = impl0<{
@@ -896,19 +898,19 @@ export function impl0<F extends {
 	};
 	return record;
 }
-const closureOf$[crate]_218393 = (by2: number): {
+const closureOf$[crate]_241814 = (by2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const by3: number = by2;
-	return Island.closureMade("[crate]:218393", [by2], (value: number): number => {
+	return Island.closureMade("[crate]:241814", [by2], (value: number): number => {
 		return U8.wrappingAdd(value, by3);
 	});
 };
-Island.registerClosure("[crate]:218393", Island.of<[number]>({
+Island.registerClosure("[crate]:241814", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_218393);
+}), closureOf$[crate]_241814);

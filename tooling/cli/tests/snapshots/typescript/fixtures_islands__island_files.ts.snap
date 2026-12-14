@@ -1,0 +1,762 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { Bool, Str, RustString, Fmt, print, Io, Island, panicLiteral, unwinding, Option, Result, Location, Cow, OsStr, Env, Fs } from "@rydshift/mirror";
+import type { ErrorKind, IoError, FsFileObject, ResultType, Arguments, Argument, FormatterType, RustStringType } from "@rydshift/mirror";
+import "./island_errors.ts";
+import "./island_writers.ts";
+import { island } from "./fixtures_islands.island.ts";
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_files.rs", 327, 38);
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_files.rs", 328, 17);
+const panicSite2 = Location.at("tooling/fixtures/islands/src/island_files.rs", 330, 19);
+function dropGlue0<T>(value: ResultType<T, IoError>, drop0?: (value: T) => void): void {
+	if (value.ok) {
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} else {
+		Io.dropError(value.error);
+	}
+}
+function dropGlue1(value: ResultType<RustStringType, IoError>): void {
+	if (value.ok) {} else {
+		Io.dropError(value.error);
+	}
+}
+function dropGlue2(value: FsFileObject): void {
+	Fs.dropFile(value);
+}
+export function shown<T>(result: ResultType<T, IoError>, dictionary1: {
+	"fmt"(value: T, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: T) => void): RustStringType {
+	let moved = false;
+	let moved2 = false;
+	{
+		let unwound3 = false;
+		try {
+			let matched: boolean = false;
+			let value!: T;
+			if (!matched && true && result.ok && (value = result.value, true)) {
+				{
+					let unwound = false;
+					try {
+						matched = true;
+						moved = true;
+						let v!: RustStringType;
+						let v2!: Arguments;
+						const args: [T] = [value] satisfies [T];
+						const args2: Argument[] = [Fmt.arg(args[0], dictionary1.fmt)] satisfies Argument[];
+						v2 = Fmt.compose(["", ""], args2, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						v = RustString.format(v2);
+						return v;
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (drop0 !== void 0) {
+								drop0(value);
+							}
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (drop0 !== void 0) {
+								drop0(value);
+							}
+						}
+					}
+				}
+			}
+			let error!: IoError;
+			if (!matched && true && !result.ok && (error = result.error, true)) {
+				{
+					let unwound2 = false;
+					try {
+						matched = true;
+						moved2 = true;
+						let v3!: RustStringType;
+						let v4!: Arguments;
+						const args3: [ErrorKind] = [Io.kind(error)] satisfies [ErrorKind];
+						const args4: Argument[] = [Fmt.arg(args3[0], Io.ErrorKindDebug.fmt)] satisfies Argument[];
+						v4 = Fmt.compose(["failed: ", ""], args4, [{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}]);
+						v3 = RustString.format(v4);
+						return v3;
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							Io.dropError(error);
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							Io.dropError(error);
+						}
+					}
+				}
+			}
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (result.ok) {
+					if (!moved) {
+						{
+							const dropped2 = result.value;
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
+						}
+					}
+				} else if (!result.ok) {
+					if (!moved2) {
+						Io.dropError(result.error);
+					}
+				} else {
+					dropGlue0(result, drop0);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (result.ok) {
+					if (!moved) {
+						{
+							const dropped2 = result.value;
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
+						}
+					}
+				} else if (!result.ok) {
+					if (!moved2) {
+						Io.dropError(result.error);
+					}
+				} else {
+					dropGlue0(result, drop0);
+				}
+			}
+		}
+	}
+}
+export function islandScratch(name: string): RustStringType {
+	const call = Island.begin();
+	Island.text.encode(call, name);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1955", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandWrite(directory: string): RustStringType {
+	const call = Island.begin();
+	Island.text.encode(call, directory);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1956", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandRead(path: string): RustStringType {
+	const call = Island.begin();
+	Island.text.encode(call, path);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1957", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandMode(path: string, mode: number): RustStringType {
+	const call = Island.begin();
+	Island.text.encode(call, path);
+	Island.u32.encode(call, mode);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1958", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandListed(directory: string): RustStringType {
+	const call = Island.begin();
+	Island.text.encode(call, directory);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1959", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandMoved(directory: string): RustStringType {
+	const call = Island.begin();
+	Island.text.encode(call, directory);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1960", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandStatus(path: string): RustStringType {
+	const call = Island.begin();
+	Island.text.encode(call, path);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1961", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandCreated(directory: string): RustStringType {
+	const call = Island.begin();
+	Island.text.encode(call, directory);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1962", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandOwned(path: string): RustStringType {
+	const call = Island.begin();
+	Island.text.encode(call, path);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1963", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandPaths(paths: string): RustStringType {
+	const call = Island.begin();
+	Island.text.encode(call, paths);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1964", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandChangeDirectory(directory: string): RustStringType {
+	const call = Island.begin();
+	Island.text.encode(call, directory);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1965", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandMissing(directory: string): RustStringType {
+	const call = Island.begin();
+	Island.text.encode(call, directory);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1966", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandHome(): RustStringType {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1967", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandTemporary(): RustStringType {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1968", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandLocks(path: string): RustStringType {
+	const call = Island.begin();
+	Island.text.encode(call, path);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1970", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandTryLock(path: string): RustStringType {
+	const call = Island.begin();
+	Island.text.encode(call, path);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1971", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandRemoved(directory: string): RustStringType {
+	const call = Island.begin();
+	Island.text.encode(call, directory);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1972", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function main(): undefined {
+	const directory: RustStringType = islandScratch("files");
+	let v!: RustStringType;
+	let v2!: Arguments;
+	const args: [RustStringType] = [directory] satisfies [RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "/nested/note.txt"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	const note: RustStringType = v;
+	let v3!: Arguments;
+	const args3: [RustStringType] = [islandWrite(directory.text)] satisfies [RustStringType];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["written: ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args5: [RustStringType] = [islandRead(note.text)] satisfies [RustStringType];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["read: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args7: [RustStringType] = [islandMode(note.text, 416)] satisfies [RustStringType];
+	const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["mode: ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args9: [RustStringType] = [islandMode(note.text, 292)] satisfies [RustStringType];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["read-only: ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args11: [RustStringType] = [islandMode(note.text, 384)] satisfies [RustStringType];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["mode again: ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args13: [RustStringType] = [islandStatus(note.text)] satisfies [RustStringType];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["status: ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args15: [RustStringType] = [islandCreated(directory.text)] satisfies [RustStringType];
+	const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["created: ", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args17: [RustStringType] = [islandOwned(note.text)] satisfies [RustStringType];
+	const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["owned: ", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args19: [RustStringType] = [islandLocks(note.text)] satisfies [RustStringType];
+	const args20: Argument[] = [Fmt.arg(args19[0], RustString.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["locks: ", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	const operand: ResultType<FsFileObject, IoError> = Fs.fileOpen(OsStr.ofText(note.text));
+	let v12!: FsFileObject;
+	{
+		let unwound = false;
+		try {
+			v12 = Result.unwrap(operand, Io.Debug, panicSite0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			}
+		}
+	}
+	const held: FsFileObject = v12;
+	{
+		let unwound5 = false;
+		try {
+			const operand2: ResultType<undefined, IoError> = Fs.fileLock(held);
+			let v13!: undefined;
+			{
+				let unwound2 = false;
+				try {
+					v13 = Result.unwrap(operand2, Io.Debug, panicSite1);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (!operand2.ok) {
+							Io.dropError(operand2.error);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (!operand2.ok) {
+							Io.dropError(operand2.error);
+						}
+					}
+				}
+			}
+			let v14!: Arguments;
+			const args21: [RustStringType] = [islandTryLock(note.text)] satisfies [RustStringType];
+			const args22: Argument[] = [Fmt.arg(args21[0], RustString.Display.fmt)] satisfies Argument[];
+			v14 = Fmt.compose(["held by the program: ", "\n"], args22, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v14);
+			const operand3: ResultType<undefined, IoError> = Fs.fileUnlock(held);
+			let v15!: undefined;
+			{
+				let unwound3 = false;
+				try {
+					v15 = Result.unwrap(operand3, Io.Debug, panicSite2);
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (!operand3.ok) {
+							Io.dropError(operand3.error);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (!operand3.ok) {
+							Io.dropError(operand3.error);
+						}
+					}
+				}
+			}
+			let v16!: Arguments;
+			const args23: [RustStringType] = [islandTryLock(note.text)] satisfies [RustStringType];
+			const args24: Argument[] = [Fmt.arg(args23[0], RustString.Display.fmt)] satisfies Argument[];
+			v16 = Fmt.compose(["let go by the program: ", "\n"], args24, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v16);
+			const paths: RustStringType = islandPaths("/usr/local/bin::/bin:");
+			let lists!: string;
+			let program!: string;
+			let patternValue: [string, string] = Option.unwrapOr(Str.splitOnce(paths.text, "|"), [paths.text, ""] satisfies [string, string]);
+			true && (lists = patternValue[0], true) && (program = patternValue[1], true);
+			let v17!: Arguments;
+			const args25: [string] = [lists] satisfies [string];
+			const args26: Argument[] = [Fmt.arg(args25[0], Str.Display.fmt)] satisfies Argument[];
+			v17 = Fmt.compose(["paths: ", "\n"], args26, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v17);
+			const own2: ResultType<RustStringType, IoError> = Result.map(Env.currentExe() satisfies ResultType<number[], IoError>, (own: number[]): RustStringType => {
+				return Cow.intoOwned(OsStr.toStringLossyHeld(own), {
+					toOwned: (value: string) => {
+						return RustString.from(value);
+					},
+					owned_0: { borrow: (value: RustStringType) => {
+						return value.text;
+					} }
+				});
+			});
+			let live = true;
+			{
+				let unwound4 = false;
+				try {
+					let v18!: Arguments;
+					const s: string = program;
+					live = false;
+					const args27: [boolean] = [{
+						...RustString.StrPartialEq,
+						isEq: true
+					}.eq(s, shown<RustStringType>(own2, RustString.Debug))] satisfies [boolean];
+					const args28: Argument[] = [Fmt.arg(args27[0], Bool.Display.fmt)] satisfies Argument[];
+					v18 = Fmt.compose(["program: ", "\n"], args28, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v18);
+					let v19!: Arguments;
+					const args29: [RustStringType] = [islandListed(directory.text)] satisfies [RustStringType];
+					const args30: Argument[] = [Fmt.arg(args29[0], RustString.Display.fmt)] satisfies Argument[];
+					v19 = Fmt.compose(["listed: ", "\n"], args30, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v19);
+					let v20!: Arguments;
+					const args31: [RustStringType] = [islandMoved(directory.text)] satisfies [RustStringType];
+					const args32: Argument[] = [Fmt.arg(args31[0], RustString.Display.fmt)] satisfies Argument[];
+					v20 = Fmt.compose(["moved: ", "\n"], args32, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v20);
+					let v21!: Arguments;
+					const args33: [RustStringType] = [islandListed(directory.text)] satisfies [RustStringType];
+					const args34: Argument[] = [Fmt.arg(args33[0], RustString.Display.fmt)] satisfies Argument[];
+					v21 = Fmt.compose(["listed again: ", "\n"], args34, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v21);
+					let v22!: Arguments;
+					const args35: [RustStringType] = [islandChangeDirectory(directory.text)] satisfies [RustStringType];
+					const args36: Argument[] = [Fmt.arg(args35[0], RustString.Display.fmt)] satisfies Argument[];
+					v22 = Fmt.compose(["changed directory: ", "\n"], args36, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v22);
+					let v23!: Arguments;
+					const args37: [RustStringType] = [islandMissing(directory.text)] satisfies [RustStringType];
+					const args38: Argument[] = [Fmt.arg(args37[0], RustString.Display.fmt)] satisfies Argument[];
+					v23 = Fmt.compose(["missing: ", "\n"], args38, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v23);
+					let v24!: Arguments;
+					const args39: [RustStringType] = [islandHome()] satisfies [RustStringType];
+					const args40: Argument[] = [Fmt.arg(args39[0], RustString.Display.fmt)] satisfies Argument[];
+					v24 = Fmt.compose(["home: ", "\n"], args40, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v24);
+					const temporary: RustStringType = islandTemporary();
+					let v25!: Arguments;
+					const args41: [boolean] = [{
+						...Cow.PartialEqText,
+						isEq: true
+					}.eq(temporary, OsStr.toStringLossyHeld(Env.tempDir()))] satisfies [boolean];
+					const args42: Argument[] = [Fmt.arg(args41[0], Bool.Display.fmt)] satisfies Argument[];
+					v25 = Fmt.compose(["temporary: ", "\n"], args42, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v25);
+					let v26!: Arguments;
+					const args43: [RustStringType] = [islandRemoved(directory.text)] satisfies [RustStringType];
+					const args44: Argument[] = [Fmt.arg(args43[0], RustString.Display.fmt)] satisfies Argument[];
+					v26 = Fmt.compose(["removed: ", "\n"], args44, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v26);
+					return;
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live) {
+							dropGlue1(own2);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (live) {
+							dropGlue1(own2);
+						}
+					}
+				}
+			}
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				dropGlue2(held);
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				dropGlue2(held);
+			}
+		}
+	}
+}

@@ -62,7 +62,7 @@ export function readText(input: string, scratch: Ref<RustStringType>): Reference
 	const call = Island.begin();
 	Island.text.encode(call, input);
 	Island.rustString.encode(call, scratch.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:969", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1662", call, (changed) => {
 		scratch.v = Island.rustString.decode(changed);
 	});
 	const value = islandCodec0.decode(answer);
@@ -149,6 +149,11 @@ export function fmt5(self: Shape, f: FormatterType): ResultType<undefined, FmtEr
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
+export type Measured<U> = {
+	text: string;
+	unit: undefined;
+};
+export type Metres = {};
 export type Limits = {
 	names: RustStringType[];
 	cap: number;
@@ -196,7 +201,7 @@ export type Indices = Handle;
 export function indices(text: string): Indices {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1015", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1711", call);
 	const value = Island.handle.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -204,7 +209,7 @@ export function indices(text: string): Indices {
 export function next(self: Indices): OptionType<[number | bigint, string]> {
 	const call = Island.begin();
 	Island.handle.encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1018", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1714", call);
 	const value = Island.option(Island.of<[number | bigint, string]>({
 		encode: (writer, value2) => {
 			Island.usize.encode(writer, value2[0]);
@@ -220,13 +225,13 @@ export function next(self: Indices): OptionType<[number | bigint, string]> {
 export function remaining(indices2: Indices): number | bigint {
 	const call = Island.begin();
 	Island.handle.encode(call, indices2);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1019", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1715", call);
 	const value = Island.usize.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function main(): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:1020");
+	Island.call(island, "rydshift:lib:fixtures_islands:island:1716");
 }
 export function impl0<T>(dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;

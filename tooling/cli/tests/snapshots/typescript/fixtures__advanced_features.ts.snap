@@ -731,7 +731,7 @@ export function blockOn<
 							matched = true;
 						}
 						if (!matched) {
-							panicLiteral("internal error: entered unreachable code: no match arm matched");
+							return panicLiteral("internal error: entered unreachable code: no match arm matched");
 						}
 					}
 				} catch (thrown2) {
@@ -836,7 +836,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	loop: for (const item of [
+	const items: Message[] = [
 		({ tag: "Quit" } satisfies Message) as Message,
 		createMoveMessage(10, 20),
 		({
@@ -844,8 +844,10 @@ export function main(): undefined {
 			0: RustString.toString("Hello World", Str.Display)
 		} satisfies Message) as Message,
 		createColorMessage(255, 128, 64)
-	] satisfies Message[]) {
-		const message: Message = item;
+	] satisfies Message[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const message: Message = items[i] as Message;
 		let v5!: Arguments;
 		const args9: [RustStringType] = [processMessage(message)] satisfies [RustStringType];
 		const args10: Argument[] = [Fmt.arg(args9[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -894,12 +896,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	loop2: for (const item2 of [
+	const items2: TrafficLight[] = [
 		("Red" satisfies TrafficLight) as TrafficLight,
 		("Yellow" satisfies TrafficLight) as TrafficLight,
 		("Green" satisfies TrafficLight) as TrafficLight
-	] satisfies TrafficLight[]) {
-		const light: TrafficLight = item2;
+	] satisfies TrafficLight[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const light: TrafficLight = items2[i2] as TrafficLight;
 		let v8!: Arguments;
 		const args15: [number] = [TrafficLight.duration(light)] satisfies [number];
 		const args16: Argument[] = [Fmt.arg(args15[0], I32.Debug.fmt)] satisfies Argument[];
@@ -1191,7 +1195,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v26);
-	loop3: for (const item3 of [
+	const items3: Event[] = [
 		({
 			tag: "Click",
 			x: 2,
@@ -1248,8 +1252,10 @@ export function main(): undefined {
 			name: RustString.toString("ready", Str.Display),
 			data: RustString.toString("yes", Str.Display)
 		} satisfies Event) as Event
-	] satisfies Event[]) {
-		const event: Event = item3;
+	] satisfies Event[];
+	const len3 = items3.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const event: Event = items3[i3] as Event;
 		let v27!: Arguments;
 		const args53: [RustStringType] = [describeEvent(event)] satisfies [RustStringType];
 		const args54: Argument[] = [Fmt.arg(args53[0], RustString.Debug.fmt)] satisfies Argument[];

@@ -19,7 +19,7 @@ extension crate.associated_records {
         public enum impl0<T, DropT: RydshiftMirror.DropGlue>: RydshiftMirror.SumWitness where DropT.Value == T {
             public typealias Value = crate.associated_records.walked.Tally
 
-            public typealias A = T
+            public typealias Item = T
 
             public static func sum<I, Witness2: RydshiftMirror.IteratorWitness>(_ items: I, _ witness2: Witness2.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.associated_records.walked.Tally where Witness2.Value == I, Witness2.Item == T {
                 return try Self.sum(items, witness2)
@@ -63,7 +63,7 @@ extension crate.associated_records {
         public enum impl1<T, DropT: RydshiftMirror.DropGlue>: RydshiftMirror.ProductWitness where DropT.Value == T {
             public typealias Value = crate.associated_records.walked.Tally
 
-            public typealias A = T
+            public typealias Item = T
 
             public static func product<I, Witness2: RydshiftMirror.IteratorWitness>(_ items: I, _ witness2: Witness2.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.associated_records.walked.Tally where Witness2.Value == I, Witness2.Item == T {
                 return try Self.product(items, witness2)
@@ -333,23 +333,23 @@ extension crate.associated_records {
 
             static func walked<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.DebugWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
 
-            static func gathered<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.FromIteratorWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> P where Witness3.Value == P, Witness4.Value == P, Witness4.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
+            static func gathered<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.FromIteratorWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> P where Witness3.Value == P, Witness4.Value == P, Witness4.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
 
-            static func extended<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.ExtendWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P, Witness4.Value == P, Witness4.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
+            static func extended<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.ExtendWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P, Witness4.Value == P, Witness4.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
 
-            static func tallied<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.SumWitness, Witness6: RydshiftMirror.ProductWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == crate.associated_records.walked.Tally, Witness5.A == Witness3.Item, Witness6.Value == crate.associated_records.walked.Tally, Witness6.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
+            static func tallied<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.SumWitness, Witness6: RydshiftMirror.ProductWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == crate.associated_records.walked.Tally, Witness5.Item == Witness3.Item, Witness6.Value == crate.associated_records.walked.Tally, Witness6.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
         }
 
         public protocol Object_Walker<P>: RydshiftMirror.DynamicLayout {
             associatedtype P
 
-            func Walker_walked<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.DebugWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
+            func testground_associated_records_walked_Walker_walked<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.DebugWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
 
-            func Walker_gathered<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.FromIteratorWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> P where Witness3.Value == P, Witness4.Value == P, Witness4.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
+            func testground_associated_records_walked_Walker_gathered<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.FromIteratorWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> P where Witness3.Value == P, Witness4.Value == P, Witness4.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
 
-            func Walker_extended<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.ExtendWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P, Witness4.Value == P, Witness4.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
+            func testground_associated_records_walked_Walker_extended<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.ExtendWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P, Witness4.Value == P, Witness4.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
 
-            func Walker_tallied<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.SumWitness, Witness6: RydshiftMirror.ProductWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == crate.associated_records.walked.Tally, Witness5.A == Witness3.Item, Witness6.Value == crate.associated_records.walked.Tally, Witness6.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
+            func testground_associated_records_walked_Walker_tallied<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.SumWitness, Witness6: RydshiftMirror.ProductWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == crate.associated_records.walked.Tally, Witness5.Item == Witness3.Item, Witness6.Value == crate.associated_records.walked.Tally, Witness6.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -372,19 +372,19 @@ extension crate.associated_records {
 
                 public typealias P = ObjectImplWitness.P
 
-                public func Walker_walked<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.DebugWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                public func testground_associated_records_walked_Walker_walked<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.DebugWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
                     return try ObjectImplWitness.walked(self.value.value, param1, witness3, witness4, dropIntoIter3, dropItem3)
                 }
 
-                public func Walker_gathered<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.FromIteratorWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> P where Witness3.Value == P, Witness4.Value == P, Witness4.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                public func testground_associated_records_walked_Walker_gathered<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.FromIteratorWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> P where Witness3.Value == P, Witness4.Value == P, Witness4.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
                     return try ObjectImplWitness.gathered(self.value.value, param1, witness3, witness4, dropIntoIter3, dropItem3)
                 }
 
-                public func Walker_extended<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.ExtendWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P, Witness4.Value == P, Witness4.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                public func testground_associated_records_walked_Walker_extended<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.ExtendWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P, Witness4.Value == P, Witness4.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
                     return try ObjectImplWitness.extended(self.value.value, param1, param2, witness3, witness4, dropIntoIter3, dropItem3)
                 }
 
-                public func Walker_tallied<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.SumWitness, Witness6: RydshiftMirror.ProductWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == crate.associated_records.walked.Tally, Witness5.A == Witness3.Item, Witness6.Value == crate.associated_records.walked.Tally, Witness6.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                public func testground_associated_records_walked_Walker_tallied<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.SumWitness, Witness6: RydshiftMirror.ProductWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == crate.associated_records.walked.Tally, Witness5.Item == Witness3.Item, Witness6.Value == crate.associated_records.walked.Tally, Witness6.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
                     return try ObjectImplWitness.tallied(self.value.value, param1, witness3, witness4, witness5, witness6, dropIntoIter3, dropItem3)
                 }
 
@@ -394,6 +394,18 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -408,23 +420,24 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias P = ObjectImplWitness.P
 
-                public func Walker_walked<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.DebugWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                public func testground_associated_records_walked_Walker_walked<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.DebugWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
                     return try ObjectImplWitness.walked(self.value.value, param1, witness3, witness4, dropIntoIter3, dropItem3)
                 }
 
-                public func Walker_gathered<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.FromIteratorWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> P where Witness3.Value == P, Witness4.Value == P, Witness4.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                public func testground_associated_records_walked_Walker_gathered<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.FromIteratorWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> P where Witness3.Value == P, Witness4.Value == P, Witness4.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
                     return try ObjectImplWitness.gathered(self.value.value, param1, witness3, witness4, dropIntoIter3, dropItem3)
                 }
 
-                public func Walker_extended<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.ExtendWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P, Witness4.Value == P, Witness4.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                public func testground_associated_records_walked_Walker_extended<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.ExtendWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P, Witness4.Value == P, Witness4.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
                     return try ObjectImplWitness.extended(self.value.value, param1, param2, witness3, witness4, dropIntoIter3, dropItem3)
                 }
 
-                public func Walker_tallied<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.SumWitness, Witness6: RydshiftMirror.ProductWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == crate.associated_records.walked.Tally, Witness5.A == Witness3.Item, Witness6.Value == crate.associated_records.walked.Tally, Witness6.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                public func testground_associated_records_walked_Walker_tallied<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.SumWitness, Witness6: RydshiftMirror.ProductWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == crate.associated_records.walked.Tally, Witness5.Item == Witness3.Item, Witness6.Value == crate.associated_records.walked.Tally, Witness6.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
                     return try ObjectImplWitness.tallied(self.value.value, param1, witness3, witness4, witness5, witness6, dropIntoIter3, dropItem3)
                 }
 
@@ -434,6 +447,20 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -448,23 +475,24 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias P = ObjectImplWitness.P
 
-                public func Walker_walked<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.DebugWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                public func testground_associated_records_walked_Walker_walked<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.DebugWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
                     return try ObjectImplWitness.walked(self.value, param1, witness3, witness4, dropIntoIter3, dropItem3)
                 }
 
-                public func Walker_gathered<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.FromIteratorWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> P where Witness3.Value == P, Witness4.Value == P, Witness4.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                public func testground_associated_records_walked_Walker_gathered<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.FromIteratorWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> P where Witness3.Value == P, Witness4.Value == P, Witness4.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
                     return try ObjectImplWitness.gathered(self.value, param1, witness3, witness4, dropIntoIter3, dropItem3)
                 }
 
-                public func Walker_extended<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.ExtendWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P, Witness4.Value == P, Witness4.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                public func testground_associated_records_walked_Walker_extended<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.ExtendWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P, Witness4.Value == P, Witness4.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
                     return try ObjectImplWitness.extended(self.value, param1, param2, witness3, witness4, dropIntoIter3, dropItem3)
                 }
 
-                public func Walker_tallied<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.SumWitness, Witness6: RydshiftMirror.ProductWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == crate.associated_records.walked.Tally, Witness5.A == Witness3.Item, Witness6.Value == crate.associated_records.walked.Tally, Witness6.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                public func testground_associated_records_walked_Walker_tallied<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.SumWitness, Witness6: RydshiftMirror.ProductWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == crate.associated_records.walked.Tally, Witness5.Item == Witness3.Item, Witness6.Value == crate.associated_records.walked.Tally, Witness6.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
                     return try ObjectImplWitness.tallied(self.value, param1, witness3, witness4, witness5, witness6, dropIntoIter3, dropItem3)
                 }
 
@@ -475,6 +503,20 @@ extension crate.associated_records {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0>: crate.associated_records.walked.Walker {
@@ -483,19 +525,19 @@ extension crate.associated_records {
                 public typealias P = ObjectAssociated0
 
                 public static func walked<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.DebugWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
-                    return try param0.Walker_walked(param1, witness3, witness4, dropIntoIter3, dropItem3)
+                    return try param0.testground_associated_records_walked_Walker_walked(param1, witness3, witness4, dropIntoIter3, dropItem3)
                 }
 
-                public static func gathered<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.FromIteratorWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> P where Witness3.Value == P, Witness4.Value == P, Witness4.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
-                    return try param0.Walker_gathered(param1, witness3, witness4, dropIntoIter3, dropItem3)
+                public static func gathered<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.FromIteratorWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> P where Witness3.Value == P, Witness4.Value == P, Witness4.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                    return try param0.testground_associated_records_walked_Walker_gathered(param1, witness3, witness4, dropIntoIter3, dropItem3)
                 }
 
-                public static func extended<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.ExtendWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P, Witness4.Value == P, Witness4.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
-                    return try param0.Walker_extended(param1, param2, witness3, witness4, dropIntoIter3, dropItem3)
+                public static func extended<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.ExtendWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P, Witness4.Value == P, Witness4.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                    return try param0.testground_associated_records_walked_Walker_extended(param1, param2, witness3, witness4, dropIntoIter3, dropItem3)
                 }
 
-                public static func tallied<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.SumWitness, Witness6: RydshiftMirror.ProductWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == crate.associated_records.walked.Tally, Witness5.A == Witness3.Item, Witness6.Value == crate.associated_records.walked.Tally, Witness6.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
-                    return try param0.Walker_tallied(param1, witness3, witness4, witness5, witness6, dropIntoIter3, dropItem3)
+                public static func tallied<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.SumWitness, Witness6: RydshiftMirror.ProductWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == crate.associated_records.walked.Tally, Witness5.Item == Witness3.Item, Witness6.Value == crate.associated_records.walked.Tally, Witness6.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                    return try param0.testground_associated_records_walked_Walker_tallied(param1, witness3, witness4, witness5, witness6, dropIntoIter3, dropItem3)
                 }
             }
         }
@@ -511,7 +553,7 @@ extension crate.associated_records {
         public protocol Object_Stepper<P>: RydshiftMirror.DynamicLayout {
             associatedtype P
 
-            func Stepper_stepped<Witness3: RydshiftMirror.IteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DebugWitness, Witness6: RydshiftMirror.DebugWitness, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == P, Witness6.Value == Witness3.Item, DropItem3.Value == Witness3.Item
+            func testground_associated_records_walked_Stepper_stepped<Witness3: RydshiftMirror.IteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DebugWitness, Witness6: RydshiftMirror.DebugWitness, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == P, Witness6.Value == Witness3.Item, DropItem3.Value == Witness3.Item
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -534,7 +576,7 @@ extension crate.associated_records {
 
                 public typealias P = ObjectImplWitness.P
 
-                public func Stepper_stepped<Witness3: RydshiftMirror.IteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DebugWitness, Witness6: RydshiftMirror.DebugWitness, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == P, Witness6.Value == Witness3.Item, DropItem3.Value == Witness3.Item {
+                public func testground_associated_records_walked_Stepper_stepped<Witness3: RydshiftMirror.IteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DebugWitness, Witness6: RydshiftMirror.DebugWitness, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == P, Witness6.Value == Witness3.Item, DropItem3.Value == Witness3.Item {
                     return try ObjectImplWitness.stepped(self.value.value, param1, witness3, witness4, witness5, witness6, dropItem3)
                 }
 
@@ -544,6 +586,18 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -558,11 +612,12 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias P = ObjectImplWitness.P
 
-                public func Stepper_stepped<Witness3: RydshiftMirror.IteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DebugWitness, Witness6: RydshiftMirror.DebugWitness, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == P, Witness6.Value == Witness3.Item, DropItem3.Value == Witness3.Item {
+                public func testground_associated_records_walked_Stepper_stepped<Witness3: RydshiftMirror.IteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DebugWitness, Witness6: RydshiftMirror.DebugWitness, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == P, Witness6.Value == Witness3.Item, DropItem3.Value == Witness3.Item {
                     return try ObjectImplWitness.stepped(self.value.value, param1, witness3, witness4, witness5, witness6, dropItem3)
                 }
 
@@ -572,6 +627,20 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -586,11 +655,12 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias P = ObjectImplWitness.P
 
-                public func Stepper_stepped<Witness3: RydshiftMirror.IteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DebugWitness, Witness6: RydshiftMirror.DebugWitness, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == P, Witness6.Value == Witness3.Item, DropItem3.Value == Witness3.Item {
+                public func testground_associated_records_walked_Stepper_stepped<Witness3: RydshiftMirror.IteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DebugWitness, Witness6: RydshiftMirror.DebugWitness, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == P, Witness6.Value == Witness3.Item, DropItem3.Value == Witness3.Item {
                     return try ObjectImplWitness.stepped(self.value, param1, witness3, witness4, witness5, witness6, dropItem3)
                 }
 
@@ -601,6 +671,20 @@ extension crate.associated_records {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0>: crate.associated_records.walked.Stepper {
@@ -609,7 +693,7 @@ extension crate.associated_records {
                 public typealias P = ObjectAssociated0
 
                 public static func stepped<Witness3: RydshiftMirror.IteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DebugWitness, Witness6: RydshiftMirror.DebugWitness, DropItem3: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == P, Witness6.Value == Witness3.Item, DropItem3.Value == Witness3.Item {
-                    return try param0.Stepper_stepped(param1, witness3, witness4, witness5, witness6, dropItem3)
+                    return try param0.testground_associated_records_walked_Stepper_stepped(param1, witness3, witness4, witness5, witness6, dropItem3)
                 }
             }
         }
@@ -682,7 +766,7 @@ extension crate.associated_records {
                 }
             }
 
-            public static func gathered<Witness1: RydshiftMirror.IntoIteratorWitness, Witness2: RydshiftMirror.FromIteratorWitness, DropIntoIter1: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ this: crate.associated_records.walked.Plain, _ part: P, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> P where Witness1.Value == P, Witness2.Value == P, Witness2.A == Witness1.Item, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
+            public static func gathered<Witness1: RydshiftMirror.IntoIteratorWitness, Witness2: RydshiftMirror.FromIteratorWitness, DropIntoIter1: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ this: crate.associated_records.walked.Plain, _ part: P, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> P where Witness1.Value == P, Witness2.Value == P, Witness2.Item == Witness1.Item, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
                 var live_part: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     let provided: RydshiftMirror.SkipIter<Witness1.Item>
@@ -721,7 +805,7 @@ extension crate.associated_records {
                 }
             }
 
-            public static func extended<Witness1: RydshiftMirror.IntoIteratorWitness, Witness2: RydshiftMirror.ExtendWitness, DropIntoIter1: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ this: crate.associated_records.walked.Plain, _ part: RydshiftMirror.MutRef<P>, _ more: P, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == P, Witness2.Value == P, Witness2.A == Witness1.Item, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
+            public static func extended<Witness1: RydshiftMirror.IntoIteratorWitness, Witness2: RydshiftMirror.ExtendWitness, DropIntoIter1: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ this: crate.associated_records.walked.Plain, _ part: RydshiftMirror.MutRef<P>, _ more: P, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == P, Witness2.Value == P, Witness2.Item == Witness1.Item, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
                 var live_more: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
@@ -745,7 +829,7 @@ extension crate.associated_records {
                 }
             }
 
-            public static func tallied<Witness1: RydshiftMirror.IntoIteratorWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.SumWitness, Witness4: RydshiftMirror.ProductWitness, DropIntoIter1: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ this: crate.associated_records.walked.Plain, _ part: P, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == P, Witness2.Value == P, Witness3.Value == crate.associated_records.walked.Tally, Witness3.A == Witness1.Item, Witness4.Value == crate.associated_records.walked.Tally, Witness4.A == Witness1.Item, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
+            public static func tallied<Witness1: RydshiftMirror.IntoIteratorWitness, Witness2: RydshiftMirror.CloneWitness, Witness3: RydshiftMirror.SumWitness, Witness4: RydshiftMirror.ProductWitness, DropIntoIter1: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue>(_ this: crate.associated_records.walked.Plain, _ part: P, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter1: DropIntoIter1.Type, _ dropItem1: DropItem1.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == P, Witness2.Value == P, Witness3.Value == crate.associated_records.walked.Tally, Witness3.Item == Witness1.Item, Witness4.Value == crate.associated_records.walked.Tally, Witness4.Item == Witness1.Item, DropIntoIter1.Value == Witness1.IntoIter, DropItem1.Value == Witness1.Item {
                 var live_part: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     let provided: crate.associated_records.walked.Tally
@@ -1035,15 +1119,15 @@ extension crate.associated_records {
 
             associatedtype _Associated997_PartBound1: RydshiftMirror.CloneWitness where _Associated997_PartBound1.Value == _Associated997_Part
 
-            func Walked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated997_Part
+            func testground_associated_records_walked_Walked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated997_Part
 
-            func Walked_walk(_ param0: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_associated_records_walked_Walked_walk(_ param0: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            func Walked_step(_ param0: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_associated_records_walked_Walked_step(_ param0: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            func Walked_walker() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>>
+            func testground_associated_records_walked_Walked_walker() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>>
 
-            func Walked_stepper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>>
+            func testground_associated_records_walked_Walked_stepper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>>
 
             func Debug_fmt(_ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult
 
@@ -1072,23 +1156,23 @@ extension crate.associated_records {
 
                 public typealias _Associated997_PartBound1 = ObjectImplWitness._Associated997_PartBound1
 
-                public func Walked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated997_Part {
+                public func testground_associated_records_walked_Walked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated997_Part {
                     return try ObjectImplWitness.part(self.value.value, param0)
                 }
 
-                public func Walked_walk(_ param0: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_walked_Walked_walk(_ param0: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.walk(self.value.value, param0)
                 }
 
-                public func Walked_step(_ param0: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_walked_Walked_step(_ param0: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.step(self.value.value, param0)
                 }
 
-                public func Walked_walker() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>> {
+                public func testground_associated_records_walked_Walked_walker() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>> {
                     return try ObjectImplWitness.walker(self.value.value)
                 }
 
-                public func Walked_stepper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>> {
+                public func testground_associated_records_walked_Walked_stepper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>> {
                     return try ObjectImplWitness.stepper(self.value.value)
                 }
 
@@ -1102,6 +1186,18 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -1116,6 +1212,7 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias _Associated997_Part = ObjectImplWitness._Associated997_Part
@@ -1124,23 +1221,23 @@ extension crate.associated_records {
 
                 public typealias _Associated997_PartBound1 = ObjectImplWitness._Associated997_PartBound1
 
-                public func Walked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated997_Part {
+                public func testground_associated_records_walked_Walked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated997_Part {
                     return try ObjectImplWitness.part(self.value.value, param0)
                 }
 
-                public func Walked_walk(_ param0: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_walked_Walked_walk(_ param0: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.walk(self.value.value, param0)
                 }
 
-                public func Walked_step(_ param0: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_walked_Walked_step(_ param0: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.step(self.value.value, param0)
                 }
 
-                public func Walked_walker() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>> {
+                public func testground_associated_records_walked_Walked_walker() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>> {
                     return try ObjectImplWitness.walker(self.value.value)
                 }
 
-                public func Walked_stepper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>> {
+                public func testground_associated_records_walked_Walked_stepper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>> {
                     return try ObjectImplWitness.stepper(self.value.value)
                 }
 
@@ -1155,6 +1252,20 @@ extension crate.associated_records {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Lent<ObjectImplWitness: crate.associated_records.walked.Walked>: Object_Walked {
@@ -1168,6 +1279,7 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias _Associated997_Part = ObjectImplWitness._Associated997_Part
@@ -1176,23 +1288,23 @@ extension crate.associated_records {
 
                 public typealias _Associated997_PartBound1 = ObjectImplWitness._Associated997_PartBound1
 
-                public func Walked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated997_Part {
+                public func testground_associated_records_walked_Walked_part(_ param0: Swift.UInt8) throws(RydshiftMirror.Panic) -> _Associated997_Part {
                     return try ObjectImplWitness.part(self.value, param0)
                 }
 
-                public func Walked_walk(_ param0: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_walked_Walked_walk(_ param0: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.walk(self.value, param0)
                 }
 
-                public func Walked_step(_ param0: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_walked_Walked_step(_ param0: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.step(self.value, param0)
                 }
 
-                public func Walked_walker() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>> {
+                public func testground_associated_records_walked_Walked_walker() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<_Associated997_Part>>> {
                     return try ObjectImplWitness.walker(self.value)
                 }
 
-                public func Walked_stepper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>> {
+                public func testground_associated_records_walked_Walked_stepper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<_Associated997_Part>>> {
                     return try ObjectImplWitness.stepper(self.value)
                 }
 
@@ -1206,6 +1318,20 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -1225,23 +1351,23 @@ extension crate.associated_records {
                 public typealias Bound1 = Debug<ObjectAssociated0>
 
                 public static func part(_ param0: any crate.associated_records.walked.Object_Walked<ObjectAssociated0>, _ param1: Swift.UInt8) throws(RydshiftMirror.Panic) -> ObjectAssociated0 {
-                    return try param0.Walked_part(param1)
+                    return try param0.testground_associated_records_walked_Walked_part(param1)
                 }
 
                 public static func walk(_ param0: any crate.associated_records.walked.Object_Walked<ObjectAssociated0>, _ param1: any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Walked_walk(param1)
+                    return try param0.testground_associated_records_walked_Walked_walk(param1)
                 }
 
                 public static func step(_ param0: any crate.associated_records.walked.Object_Walked<ObjectAssociated0>, _ param1: any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Walked_step(param1)
+                    return try param0.testground_associated_records_walked_Walked_step(param1)
                 }
 
                 public static func walker(_ param0: any crate.associated_records.walked.Object_Walked<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<ObjectAssociated0>>> {
-                    return try param0.Walked_walker()
+                    return try param0.testground_associated_records_walked_Walked_walker()
                 }
 
                 public static func stepper(_ param0: any crate.associated_records.walked.Object_Walked<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<ObjectAssociated0>>> {
-                    return try param0.Walked_stepper()
+                    return try param0.testground_associated_records_walked_Walked_stepper()
                 }
             }
 
@@ -1323,15 +1449,15 @@ extension crate.associated_records {
                             return part
                         })
                     }
-                    return try Opened.walk((param0 as? Opened.Value)!, (crate.associated_records.walked._CrossedObject0<RydshiftMirror.Vec<Opened._Associated997_Part>, RydshiftMirror.Vec<Any>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Opened._Associated997_Part, Any>>>(original: param1, Walker_walked_param1: called_closure_0, Walker_gathered_param1: called_closure_1, Walker_gathered_output: called_closure_2, Walker_extended_in1: { (part: RydshiftMirror.Vec<Opened._Associated997_Part>) -> RydshiftMirror.Vec<Any> in
+                    return try Opened.walk((param0 as? Opened.Value)!, (crate.associated_records.walked._CrossedObject0<RydshiftMirror.Vec<Opened._Associated997_Part>, RydshiftMirror.Vec<Any>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Opened._Associated997_Part, Any>>>(original: param1, testground_associated_records_walked_Walker_walked_param1: called_closure_0, testground_associated_records_walked_Walker_gathered_param1: called_closure_1, testground_associated_records_walked_Walker_gathered_output: called_closure_2, testground_associated_records_walked_Walker_extended_in1: { (part: RydshiftMirror.Vec<Opened._Associated997_Part>) -> RydshiftMirror.Vec<Any> in
                         return part.crossed({ (part: Opened._Associated997_Part) -> Any in
                             return part
                         })
-                    }, Walker_extended_back1: { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated997_Part> in
+                    }, testground_associated_records_walked_Walker_extended_back1: { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated997_Part> in
                         return part.crossed({ (part: Any) -> Opened._Associated997_Part in
                             return (part as? Opened._Associated997_Part)!
                         })
-                    }, Walker_extended_param2: called_closure_3, Walker_tallied_param1: called_closure_4) as any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Opened._Associated997_Part>>))
+                    }, testground_associated_records_walked_Walker_extended_param2: called_closure_3, testground_associated_records_walked_Walker_tallied_param1: called_closure_4) as any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Opened._Associated997_Part>>))
                 }
                 return try opened(Self._erasedImpl)
             }
@@ -1343,7 +1469,7 @@ extension crate.associated_records {
                             return part
                         })
                     }
-                    return try Opened.step((param0 as? Opened.Value)!, (crate.associated_records.walked._CrossedObject1<crate.associated_records.walked.Drip<Opened._Associated997_Part>, crate.associated_records.walked.Drip<Any>, Walking__Associated1004_Held_Bound0_Recaster_crate_associated_records_walked_Drip<RydshiftMirror.CastRecaster<Opened._Associated997_Part, Any>>>(original: param1, Stepper_stepped_param1: called_closure_0) as any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Opened._Associated997_Part>>))
+                    return try Opened.step((param0 as? Opened.Value)!, (crate.associated_records.walked._CrossedObject1<crate.associated_records.walked.Drip<Opened._Associated997_Part>, crate.associated_records.walked.Drip<Any>, Walking__Associated1004_Held_Bound0_Recaster_crate_associated_records_walked_Drip<RydshiftMirror.CastRecaster<Opened._Associated997_Part, Any>>>(original: param1, testground_associated_records_walked_Stepper_stepped_param1: called_closure_0) as any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Opened._Associated997_Part>>))
                 }
                 return try opened(Self._erasedImpl)
             }
@@ -1377,15 +1503,15 @@ extension crate.associated_records {
                                 return (part as? Opened._Associated997_Part)!
                             })
                         }
-                        return (crate.associated_records.walked._CrossedObject0<RydshiftMirror.Vec<Any>, RydshiftMirror.Vec<Opened._Associated997_Part>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Any, Opened._Associated997_Part>>>(original: part, Walker_walked_param1: called_closure_0, Walker_gathered_param1: called_closure_1, Walker_gathered_output: called_closure_2, Walker_extended_in1: { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated997_Part> in
+                        return (crate.associated_records.walked._CrossedObject0<RydshiftMirror.Vec<Any>, RydshiftMirror.Vec<Opened._Associated997_Part>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Any, Opened._Associated997_Part>>>(original: part, testground_associated_records_walked_Walker_walked_param1: called_closure_0, testground_associated_records_walked_Walker_gathered_param1: called_closure_1, testground_associated_records_walked_Walker_gathered_output: called_closure_2, testground_associated_records_walked_Walker_extended_in1: { (part: RydshiftMirror.Vec<Any>) -> RydshiftMirror.Vec<Opened._Associated997_Part> in
                             return part.crossed({ (part: Any) -> Opened._Associated997_Part in
                                 return (part as? Opened._Associated997_Part)!
                             })
-                        }, Walker_extended_back1: { (part: RydshiftMirror.Vec<Opened._Associated997_Part>) -> RydshiftMirror.Vec<Any> in
+                        }, testground_associated_records_walked_Walker_extended_back1: { (part: RydshiftMirror.Vec<Opened._Associated997_Part>) -> RydshiftMirror.Vec<Any> in
                             return part.crossed({ (part: Opened._Associated997_Part) -> Any in
                                 return part
                             })
-                        }, Walker_extended_param2: called_closure_3, Walker_tallied_param1: called_closure_4) as any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Any>>)
+                        }, testground_associated_records_walked_Walker_extended_param2: called_closure_3, testground_associated_records_walked_Walker_tallied_param1: called_closure_4) as any crate.associated_records.walked.Object_Walker<RydshiftMirror.Vec<Any>>)
                     })
                 }
                 return try opened(Self._erasedImpl)
@@ -1400,7 +1526,7 @@ extension crate.associated_records {
                                 return (part as? Opened._Associated997_Part)!
                             })
                         }
-                        return (crate.associated_records.walked._CrossedObject1<crate.associated_records.walked.Drip<Any>, crate.associated_records.walked.Drip<Opened._Associated997_Part>, Walking__Associated1004_Held_Bound0_Recaster_crate_associated_records_walked_Drip<RydshiftMirror.CastRecaster<Any, Opened._Associated997_Part>>>(original: part, Stepper_stepped_param1: called_closure_0) as any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Any>>)
+                        return (crate.associated_records.walked._CrossedObject1<crate.associated_records.walked.Drip<Any>, crate.associated_records.walked.Drip<Opened._Associated997_Part>, Walking__Associated1004_Held_Bound0_Recaster_crate_associated_records_walked_Drip<RydshiftMirror.CastRecaster<Any, Opened._Associated997_Part>>>(original: part, testground_associated_records_walked_Stepper_stepped_param1: called_closure_0) as any crate.associated_records.walked.Object_Stepper<crate.associated_records.walked.Drip<Any>>)
                     })
                 }
                 return try opened(Self._erasedImpl)
@@ -1722,8 +1848,8 @@ extension crate.associated_records {
                 return crate.associated_records.walked.impl8<_Own0, Witness1, Witness2, Required0, Drop_Own0>.self
             }
 
-            public static func hold<V, Witness3: RydshiftMirror.DebugWitness, Witness4: RydshiftMirror.CloneWitness, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: V, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> Any where Witness3.Value == V, Witness4.Value == V, DropV.Value == V {
-                let given: crate.associated_records.walked.Holder<V> = try Self.hold(param0, param1, witness3, witness4, dropV)
+            @_disfavoredOverload public static func hold<LentV, LentWitness3: RydshiftMirror.DebugWitness, LentWitness4: RydshiftMirror.CloneWitness, LentDropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: LentV, _ witness3: LentWitness3.Type, _ witness4: LentWitness4.Type, _ dropV: LentDropV.Type) throws(RydshiftMirror.Panic) -> Any where LentWitness3.Value == LentV, LentWitness4.Value == LentV, LentDropV.Value == LentV {
+                let given: crate.associated_records.walked.Holder<LentV> = try Self.hold(param0, param1, witness3, witness4, dropV)
                 return given
             }
 
@@ -2010,42 +2136,54 @@ extension crate.associated_records {
                 }
             }
 
-            public var Walker_walked_param1: (P) throws(RydshiftMirror.Panic) -> Original_P
-
-            public var Walker_gathered_param1: (P) throws(RydshiftMirror.Panic) -> Original_P
-
-            public var Walker_gathered_output: (Original_P) throws(RydshiftMirror.Panic) -> P
-
-            public var Walker_extended_in1: (P) -> Original_P
-
-            public var Walker_extended_back1: (Original_P) -> P
-
-            public var Walker_extended_param2: (P) throws(RydshiftMirror.Panic) -> Original_P
-
-            public var Walker_tallied_param1: (P) throws(RydshiftMirror.Panic) -> Original_P
-
-            public func Walker_walked<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.DebugWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
-                return try self.original.Walker_walked(try self.Walker_walked_param1(param1), RydshiftMirror.RecastingIntoIterator<Witness3, Recaster_P, RydshiftMirror.SameRecaster<Witness3.Item>, RydshiftMirror.SameRecaster<Witness3.IntoIter>>.self, RydshiftMirror.RecastingDebug<Witness4, Recaster_P>.self, dropIntoIter3, dropItem3)
-            }
-
-            public func Walker_gathered<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.FromIteratorWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> P where Witness3.Value == P, Witness4.Value == P, Witness4.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
-                return try self.Walker_gathered_output(try self.original.Walker_gathered(try self.Walker_gathered_param1(param1), RydshiftMirror.RecastingIntoIterator<Witness3, Recaster_P, RydshiftMirror.SameRecaster<Witness3.Item>, RydshiftMirror.SameRecaster<Witness3.IntoIter>>.self, RydshiftMirror.RecastingFromIterator<Witness4, Recaster_P, RydshiftMirror.SameRecaster<Witness4.A>>.self, dropIntoIter3, dropItem3))
-            }
-
-            public func Walker_extended<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.ExtendWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P, Witness4.Value == P, Witness4.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
-                var inner1: Original_P = self.Walker_extended_in1(param1.value)
-                defer {
-                    param1.value = self.Walker_extended_back1(inner1)
+            public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                get {
+                    return RydshiftMirror.RawPointers.placeAddress(ofObject: self.original)
                 }
-                return try self.original.Walker_extended(RydshiftMirror.MutRef(get: { () -> Original_P in
+            }
+
+            public var rustVtable: Swift.UInt {
+                get {
+                    return RydshiftMirror.RawPointers.vtable(ofObject: self.original)
+                }
+            }
+
+            public var testground_associated_records_walked_Walker_walked_param1: (P) throws(RydshiftMirror.Panic) -> Original_P
+
+            public var testground_associated_records_walked_Walker_gathered_param1: (P) throws(RydshiftMirror.Panic) -> Original_P
+
+            public var testground_associated_records_walked_Walker_gathered_output: (Original_P) throws(RydshiftMirror.Panic) -> P
+
+            public var testground_associated_records_walked_Walker_extended_in1: (P) -> Original_P
+
+            public var testground_associated_records_walked_Walker_extended_back1: (Original_P) -> P
+
+            public var testground_associated_records_walked_Walker_extended_param2: (P) throws(RydshiftMirror.Panic) -> Original_P
+
+            public var testground_associated_records_walked_Walker_tallied_param1: (P) throws(RydshiftMirror.Panic) -> Original_P
+
+            public func testground_associated_records_walked_Walker_walked<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.DebugWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                return try self.original.testground_associated_records_walked_Walker_walked(try self.testground_associated_records_walked_Walker_walked_param1(param1), RydshiftMirror.RecastingIntoIterator<Witness3, Recaster_P, RydshiftMirror.SameRecaster<Witness3.Item>, RydshiftMirror.SameRecaster<Witness3.IntoIter>>.self, RydshiftMirror.RecastingDebug<Witness4, Recaster_P>.self, dropIntoIter3, dropItem3)
+            }
+
+            public func testground_associated_records_walked_Walker_gathered<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.FromIteratorWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> P where Witness3.Value == P, Witness4.Value == P, Witness4.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                return try self.testground_associated_records_walked_Walker_gathered_output(try self.original.testground_associated_records_walked_Walker_gathered(try self.testground_associated_records_walked_Walker_gathered_param1(param1), RydshiftMirror.RecastingIntoIterator<Witness3, Recaster_P, RydshiftMirror.SameRecaster<Witness3.Item>, RydshiftMirror.SameRecaster<Witness3.IntoIter>>.self, RydshiftMirror.RecastingFromIterator<Witness4, Recaster_P, RydshiftMirror.SameRecaster<Witness4.Item>>.self, dropIntoIter3, dropItem3))
+            }
+
+            public func testground_associated_records_walked_Walker_extended<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.ExtendWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: RydshiftMirror.MutRef<P>, _ param2: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> () where Witness3.Value == P, Witness4.Value == P, Witness4.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                var inner1: Original_P = self.testground_associated_records_walked_Walker_extended_in1(param1.value)
+                defer {
+                    param1.value = self.testground_associated_records_walked_Walker_extended_back1(inner1)
+                }
+                return try self.original.testground_associated_records_walked_Walker_extended(RydshiftMirror.MutRef(get: { () -> Original_P in
                     return inner1
                 }, set: { (written: Original_P) -> () in
                     inner1 = written
-                }), try self.Walker_extended_param2(param2), RydshiftMirror.RecastingIntoIterator<Witness3, Recaster_P, RydshiftMirror.SameRecaster<Witness3.Item>, RydshiftMirror.SameRecaster<Witness3.IntoIter>>.self, RydshiftMirror.RecastingExtend<Witness4, Recaster_P, RydshiftMirror.SameRecaster<Witness4.A>>.self, dropIntoIter3, dropItem3)
+                }), try self.testground_associated_records_walked_Walker_extended_param2(param2), RydshiftMirror.RecastingIntoIterator<Witness3, Recaster_P, RydshiftMirror.SameRecaster<Witness3.Item>, RydshiftMirror.SameRecaster<Witness3.IntoIter>>.self, RydshiftMirror.RecastingExtend<Witness4, Recaster_P, RydshiftMirror.SameRecaster<Witness4.Item>>.self, dropIntoIter3, dropItem3)
             }
 
-            public func Walker_tallied<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.SumWitness, Witness6: RydshiftMirror.ProductWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == crate.associated_records.walked.Tally, Witness5.A == Witness3.Item, Witness6.Value == crate.associated_records.walked.Tally, Witness6.A == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
-                return try self.original.Walker_tallied(try self.Walker_tallied_param1(param1), RydshiftMirror.RecastingIntoIterator<Witness3, Recaster_P, RydshiftMirror.SameRecaster<Witness3.Item>, RydshiftMirror.SameRecaster<Witness3.IntoIter>>.self, RydshiftMirror.RecastingClone<Witness4, Recaster_P>.self, witness5, witness6, dropIntoIter3, dropItem3)
+            public func testground_associated_records_walked_Walker_tallied<Witness3: RydshiftMirror.IntoIteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.SumWitness, Witness6: RydshiftMirror.ProductWitness, DropIntoIter3: RydshiftMirror.DropGlue, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropIntoIter3: DropIntoIter3.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == crate.associated_records.walked.Tally, Witness5.Item == Witness3.Item, Witness6.Value == crate.associated_records.walked.Tally, Witness6.Item == Witness3.Item, DropIntoIter3.Value == Witness3.IntoIter, DropItem3.Value == Witness3.Item {
+                return try self.original.testground_associated_records_walked_Walker_tallied(try self.testground_associated_records_walked_Walker_tallied_param1(param1), RydshiftMirror.RecastingIntoIterator<Witness3, Recaster_P, RydshiftMirror.SameRecaster<Witness3.Item>, RydshiftMirror.SameRecaster<Witness3.IntoIter>>.self, RydshiftMirror.RecastingClone<Witness4, Recaster_P>.self, witness5, witness6, dropIntoIter3, dropItem3)
             }
 
             public func drop() throws(RydshiftMirror.Panic) -> () {
@@ -2066,10 +2204,22 @@ extension crate.associated_records {
                 }
             }
 
-            public var Stepper_stepped_param1: (P) throws(RydshiftMirror.Panic) -> Original_P
+            public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                get {
+                    return RydshiftMirror.RawPointers.placeAddress(ofObject: self.original)
+                }
+            }
 
-            public func Stepper_stepped<Witness3: RydshiftMirror.IteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DebugWitness, Witness6: RydshiftMirror.DebugWitness, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == P, Witness6.Value == Witness3.Item, DropItem3.Value == Witness3.Item {
-                return try self.original.Stepper_stepped(try self.Stepper_stepped_param1(param1), RydshiftMirror.RecastingIterator<Witness3, Recaster_P, RydshiftMirror.SameRecaster<Witness3.Item>>.self, RydshiftMirror.RecastingClone<Witness4, Recaster_P>.self, RydshiftMirror.RecastingDebug<Witness5, Recaster_P>.self, witness6, dropItem3)
+            public var rustVtable: Swift.UInt {
+                get {
+                    return RydshiftMirror.RawPointers.vtable(ofObject: self.original)
+                }
+            }
+
+            public var testground_associated_records_walked_Stepper_stepped_param1: (P) throws(RydshiftMirror.Panic) -> Original_P
+
+            public func testground_associated_records_walked_Stepper_stepped<Witness3: RydshiftMirror.IteratorWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.DebugWitness, Witness6: RydshiftMirror.DebugWitness, DropItem3: RydshiftMirror.DropGlue>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ witness6: Witness6.Type, _ dropItem3: DropItem3.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P, Witness5.Value == P, Witness6.Value == Witness3.Item, DropItem3.Value == Witness3.Item {
+                return try self.original.testground_associated_records_walked_Stepper_stepped(try self.testground_associated_records_walked_Stepper_stepped_param1(param1), RydshiftMirror.RecastingIterator<Witness3, Recaster_P, RydshiftMirror.SameRecaster<Witness3.Item>>.self, RydshiftMirror.RecastingClone<Witness4, Recaster_P>.self, RydshiftMirror.RecastingDebug<Witness5, Recaster_P>.self, witness6, dropItem3)
             }
 
             public func drop() throws(RydshiftMirror.Panic) -> () {
@@ -2129,7 +2279,7 @@ extension crate.associated_records {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 5687680043502754762, high: 8738124380037897562)
+                return RydshiftMirror.TypeId(low: 5850117578316525811, high: 2774339413755413926)
             }
         }
 

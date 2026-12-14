@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { IntegerCrossing, Bool, Str, Fmt, print, Island, Vec, Option, assignInPlace, OsStr, Path } from "@rydshift/mirror";
-import type { OptionType, Arguments, Argument } from "@rydshift/mirror";
+import { IntegerCrossing, Bool, RustString, Fmt, print, Island, Vec, Option, assignInPlace, OsStr, Path } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
@@ -11,23 +11,23 @@ export function joined(base: number[], name: string): number[] {
 	const call = Island.begin();
 	Island.osBytes.encode(call, base);
 	Island.text.encode(call, name);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1968", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2102", call);
 	const value = Island.osBuffer.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export function extensionOf(path: number[]): OptionType<string> {
+export function extensionOf(path: number[]): OptionType<RustStringType> {
 	const call = Island.begin();
 	Island.osBytes.encode(call, path);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1969", call);
-	const value = Island.option(Island.string).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2103", call);
+	const value = Island.option(Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function parentOf(path: number[]): OptionType<number[]> {
 	const call = Island.begin();
 	Island.osBytes.encode(call, path);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1970", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2104", call);
 	const value = Island.option(Island.osBytes).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -36,7 +36,7 @@ export function renamed(path: number[], extension: string): boolean {
 	const call = Island.begin();
 	Island.osBuffer.encode(call, path);
 	Island.text.encode(call, extension);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1971", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2105", call, (changed) => {
 		assignInPlace(path, Island.osBuffer.decode(changed));
 	});
 	const value = Island.bool.decode(answer);
@@ -46,22 +46,22 @@ export function renamed(path: number[], extension: string): boolean {
 export function named(text: number[]): number[] {
 	const call = Island.begin();
 	Island.osBytes.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1972", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2106", call);
 	const value = Island.osBuffer.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export function components(path: number[]): string[] {
+export function components(path: number[]): RustStringType[] {
 	const call = Island.begin();
 	Island.osBuffer.encode(call, path);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1973", call);
-	const value = Island.ownedVec(Island.string).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2107", call);
+	const value = Island.ownedVec(Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function unspoken(): number[] {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1974", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2108", call);
 	const value = Island.osBuffer.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -99,8 +99,8 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [OptionType<string>, OptionType<string>] = [extensionOf(file), extensionOf(OsStr.ofText("plain"))] satisfies [OptionType<string>, OptionType<string>];
-	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt), Fmt.arg(args3[1], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args3: [OptionType<RustStringType>, OptionType<RustStringType>] = [extensionOf(file), extensionOf(OsStr.ofText("plain"))] satisfies [OptionType<RustStringType>, OptionType<RustStringType>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(RustString.Debug).fmt), Fmt.arg(args3[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		" ",
@@ -217,8 +217,8 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [string[]] = [components(OsStr.toOsString(OsStr.ofText("a/./b/../c/")))] satisfies [string[]];
-	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args13: [RustStringType[]] = [components(OsStr.toOsString(OsStr.ofText("a/./b/../c/")))] satisfies [RustStringType[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
 		fill: " ",

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, U64, U128, F64, Str, RustString, Fmt, Formatter, Dyn, print, Cmp, unwinding, Tuple, deref, Duration, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, U32, U64, U128, F64, Str, RustString, Fmt, Formatter, Dyn, print, Ptr, Cmp, unwinding, Tuple, deref, Duration, Discriminant, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, DurationType, FormatterType, OrderingType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/issue_generics.rs", 12, 14);
 const panicSite1 = Location.at("tooling/fixtures/src/issue_generics.rs", 20, 14);
@@ -17,7 +17,7 @@ const panicSite8 = Location.at("tooling/fixtures/src/issue_generics.rs", 138, 9)
 const panicSite9 = Location.at("tooling/fixtures/src/issue_generics.rs", 157, 42);
 const panicSite10 = Location.at("tooling/fixtures/src/issue_generics.rs", 158, 42);
 const panicSite11 = Location.at("tooling/fixtures/src/issue_generics.rs", 181, 27);
-type Scalar = {
+export type Scalar = {
 	0: number;
 };
 export function clone(self: Scalar): Scalar {
@@ -57,13 +57,13 @@ export function fmt2(self: Scalar, formatter: FormatterType): ResultType<undefin
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-type SourceA = {
+export type SourceA = {
 	0: number;
 };
-type SourceB = {
+export type SourceB = {
 	0: number;
 };
-type Destination = {
+export type Destination = {
 	0: number;
 };
 export function fmt3(self: Destination, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -75,7 +75,7 @@ export function from(source: SourceA): Destination {
 export function from2(source: SourceB): Destination {
 	return { 0: I32.add(source[0], 20, panicSite3) } satisfies Destination;
 }
-function genericAdd<T>(left: T, right: T, dictionary1: {
+export function genericAdd<T>(left: T, right: T, dictionary1: {
 	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -133,7 +133,7 @@ function genericAdd<T>(left: T, right: T, dictionary1: {
 		}
 	}
 }
-function genericMultiply<T>(left: T, right: T, dictionary1: {
+export function genericMultiply<T>(left: T, right: T, dictionary1: {
 	readonly mul: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -191,7 +191,7 @@ function genericMultiply<T>(left: T, right: T, dictionary1: {
 		}
 	}
 }
-function genericLarger<T>(left: T, right: T, dictionary1: {
+export function genericLarger<T>(left: T, right: T, dictionary1: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary2: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
@@ -255,7 +255,7 @@ function genericLarger<T>(left: T, right: T, dictionary1: {
 		}
 	}
 }
-function displayArgument<Parameter0>(value2: Parameter0, dictionary1: {
+export function displayArgument<Parameter0>(value2: Parameter0, dictionary1: {
 	"fmt"(value: Parameter0, formatter: FormatterType): unknown;
 }, drop0?: (value: Parameter0) => void): RustStringType {
 	{
@@ -295,7 +295,7 @@ function displayArgument<Parameter0>(value2: Parameter0, dictionary1: {
 		}
 	}
 }
-function displayReturn(value2: number): Scalar {
+export function displayReturn(value2: number): Scalar {
 	return { 0: value2 } satisfies Scalar;
 }
 export type DescribeRecord<Self> = {
@@ -328,7 +328,7 @@ export function description<Self>(self: Self, dictionary1: DynBound<Self, Descri
 export function name(self: Scalar): string {
 	return "scalar";
 }
-function describeRef(value2: DynType<{
+export function describeRef(value2: DynType<{
 	"name"(arg0: unknown): string;
 	"description"(arg0: unknown): RustStringType;
 } & {
@@ -356,7 +356,7 @@ function describeRef(value2: DynType<{
 	}> = deref(value2);
 	return dyn.vtable.description(dyn.data);
 }
-function describeBox(value2: DynType<{
+export function describeBox(value2: DynType<{
 	"name"(arg0: unknown): string;
 	"description"(arg0: unknown): RustStringType;
 } & {
@@ -399,17 +399,12 @@ function describeBox(value2: DynType<{
 		}
 	}
 }
-function callFunction(function_: {
+export function callFunction(function_: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"], value2: number): number {
 	return function_(value2, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 }
 export type FactoryRecord<Self> = {
-	"new"(arg0: number): Self;
-	"value"(arg0: Self): number;
-	readonly LABEL: () => string;
-};
-export type FactoryObjectRecord<Self> = {
 	"new"(arg0: number): Self;
 	"value"(arg0: Self): number;
 	readonly LABEL: () => string;
@@ -429,10 +424,10 @@ export function LABEL(): string {
 	}
 	return LABELCell.v;
 }
-function construct<T>(value2: number, dictionary1: FactoryRecord<T>, drop0?: (value: T) => void): T {
+export function construct<T>(value2: number, dictionary1: FactoryRecord<T>, drop0?: (value: T) => void): T {
 	return dictionary1.new(value2);
 }
-function factoryData<T>(value2: T, dictionary1: FactoryRecord<T>, drop0?: (value: T) => void): [string, number] {
+export function factoryData<T>(value2: T, dictionary1: FactoryRecord<T>, drop0?: (value: T) => void): [string, number] {
 	{
 		let unwound = false;
 		try {
@@ -454,10 +449,10 @@ function factoryData<T>(value2: T, dictionary1: FactoryRecord<T>, drop0?: (value
 		}
 	}
 }
-type Calculator = {
+export type Calculator = {
 	0: number;
 };
-const Calculator = {
+export const Calculator = {
 	scale: function(self: Calculator, factor: number): number {
 		return I32.mul(self[0], factor, panicSite7);
 	},
@@ -469,10 +464,10 @@ const Calculator = {
 		return I32.add(I32.add(self[0], left, panicSite8), right, panicSite8);
 	}
 };
-type Wrapper<T> = {
+export type Wrapper<T> = {
 	value: T;
 };
-const Wrapper = { getValue: function<T>(self: Wrapper<T>, drop0?: (value: T) => void): T {
+export const Wrapper = { getValue: function<T>(self: Wrapper<T>, drop0?: (value: T) => void): T {
 	return self.value;
 } };
 export function fmt4<T>(self: Wrapper<T>, f: FormatterType, dictionary1: {
@@ -483,6 +478,7 @@ export function fmt4<T>(self: Wrapper<T>, f: FormatterType, dictionary1: {
 	return Fmt.debugStructFieldsFinish(f, "Wrapper", ["value"], [self.value], [dictionary1]);
 }
 export function main(): undefined {
+	const scalarAddress = Ptr.storage(0n);
 	const scalar: Scalar = { 0: 7 } satisfies Scalar;
 	let v!: Arguments;
 	const args: [Scalar] = [scalar] satisfies [Scalar];

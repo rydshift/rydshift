@@ -8,7 +8,7 @@ const panicSite0 = Location.at("tooling/fixtures/islands/src/bin/island_binary_p
 function dropGlue0(value: Guard): void {
 	drop(value);
 }
-type Guard = {};
+export type Guard = {};
 export function drop(self: Guard): undefined {
 	print(Fmt.compose(["dropped the program's guard\n"], [], []));
 	return;
@@ -39,7 +39,7 @@ function checked(value: number): number {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v, panicSite0);
+		return panicArguments(v, panicSite0);
 	}
 	return value;
 }

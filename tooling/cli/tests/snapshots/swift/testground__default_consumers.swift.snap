@@ -589,8 +589,8 @@ extension crate {
                         return (1 as Swift.UInt32)
                     }, drop: nil)
                     provided = try Witness2.map(operand_3, value.adapted({ (adapted: RydshiftMirror.Owning<(), Swift.UInt32>) -> ((), RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                        return { (argument: (), caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                            return try adapted.call(argument)
+                        return { (argument_1: (), caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                            return try adapted.call(argument_1)
                         }
                     }), RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/testground/src/default_consumers.rs", line: (155 as Swift.UInt32), column: (29 as Swift.UInt32)))
                 } else {
@@ -717,8 +717,8 @@ extension crate {
                     }
                     let value = RydshiftMirror.Owning(called_closure_0, drop: nil)
                     let called_closure_1: (RydshiftMirror.Owning<crate.kit.Tick, Swift.UInt8>) -> (crate.kit.Tick, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted: RydshiftMirror.Owning<crate.kit.Tick, Swift.UInt8>) -> (crate.kit.Tick, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return { (argument: crate.kit.Tick, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return try adapted.call(argument)
+                        return { (argument_1: crate.kit.Tick, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try adapted.call(argument_1)
                         }
                     }
                     provided = try Witness2.map(operand_3, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.UInt8>.self, RydshiftMirror.Location(file: "tooling/testground/src/default_consumers.rs", line: (162 as Swift.UInt32), column: (28 as Swift.UInt32)))
@@ -1987,7 +1987,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 7512628805202522504, high: 863867030584807984)
+                return RydshiftMirror.TypeId(low: 14021094037431486326, high: 12521322585559083368)
             }
         }
     }

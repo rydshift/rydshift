@@ -145,10 +145,10 @@ extension crate {
                 }
                 do {
                     let value_5: Swift.Optional<Swift.UInt32> = try crate.heaps.PANICKING.get()
-                    let `self`: crate.heaps.Ranked = this
+                    let this_1: crate.heaps.Ranked = this
                     let other_1: crate.heaps.Ranked = other
                     let value_4 = { (rank: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                        return (rank == `self`._0) || (rank == other_1._0)
+                        return (rank == this_1._0) || (rank == other_1._0)
                     }
                     if try value_5.isSomeAnd(value_4) {
                         do {

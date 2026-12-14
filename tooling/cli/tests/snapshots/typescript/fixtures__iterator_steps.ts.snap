@@ -11,7 +11,7 @@ const panicSite3 = Location.at("tooling/fixtures/src/iterator_steps.rs", 79, 34)
 const panicSite4 = Location.at("tooling/fixtures/src/iterator_steps.rs", 90, 35);
 const panicSite5 = Location.at("tooling/fixtures/src/iterator_steps.rs", 93, 55);
 const panicSite6 = Location.at("tooling/fixtures/src/iterator_steps.rs", 94, 49);
-type Key = {
+export type Key = {
 	0: number;
 };
 export function fmt(self: Key, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -94,7 +94,7 @@ export function cmp(self: Key, other: Key): OrderingType {
 	print(v);
 	return I32.Ord.cmp(self[0], other[0]);
 }
-function shown(value: number): number {
+export function shown(value: number): number {
 	let v!: Arguments;
 	const args: [number] = [value] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(I32.Display).fmt)] satisfies Argument[];
@@ -112,7 +112,7 @@ function shown(value: number): number {
 	print(v);
 	return value;
 }
-function stepped(value: number): number {
+export function stepped(value: number): number {
 	let v!: Arguments;
 	const args: [number] = [value] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
@@ -686,9 +686,13 @@ export function main(): undefined {
 	}]);
 	print(v17);
 	let v18!: Arguments;
-	const args35: [bigint] = [Iter.fold(Range.new<bigint>(1n, 6n), 0n, (total: bigint, value7: bigint): bigint => {
-		return U64.add(U64.mul(total, 10n, panicSite5), value7, panicSite5);
-	})] satisfies [bigint];
+	let acc: bigint = 0n;
+	loop: for (let i = 1n; i < 6n; i = i + 1n) {
+		const total: bigint = acc;
+		const value7: bigint = i;
+		acc = U64.add(U64.mul(total, 10n, panicSite5), value7, panicSite5);
+	}
+	const args35: [bigint] = [acc] satisfies [bigint];
 	const args36: Argument[] = [Fmt.arg(args35[0], U64.Debug.fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["", "\n"], args36, [{
 		arg: 0,

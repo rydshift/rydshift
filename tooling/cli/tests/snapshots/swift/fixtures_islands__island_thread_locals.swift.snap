@@ -39,10 +39,9 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1976()
-            }
-            try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            try RydshiftMirror.Island.call(crate._islandEntries, { () -> () in
+                rydshift_lib_fixtures_islands_island_2948()
+            })
         }
     }
 }

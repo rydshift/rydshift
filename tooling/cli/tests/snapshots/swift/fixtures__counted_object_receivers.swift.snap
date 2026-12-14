@@ -16,11 +16,11 @@ extension crate {
         }
 
         public protocol Object_Shape: RydshiftMirror.DynamicLayout {
-            func Shape_area() throws(RydshiftMirror.Panic) -> Swift.UInt32
+            func fixtures_counted_object_receivers_Shape_area() throws(RydshiftMirror.Panic) -> Swift.UInt32
 
-            func Shape_consume<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>) throws(RydshiftMirror.Panic) -> Swift.UInt32
+            func fixtures_counted_object_receivers_Shape_consume<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>) throws(RydshiftMirror.Panic) -> Swift.UInt32
 
-            func Shape_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func fixtures_counted_object_receivers_Shape_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -41,15 +41,15 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func Shape_area() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func fixtures_counted_object_receivers_Shape_area() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness.area(self.value.value)
                 }
 
-                public func Shape_consume<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func fixtures_counted_object_receivers_Shape_consume<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness.consume(RydshiftMirror.Rc<ObjectImplWitness.Value>.handedOn(self.value.value, from: counted))
                 }
 
-                public func Shape_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func fixtures_counted_object_receivers_Shape_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.shared(RydshiftMirror.Rc<ObjectImplWitness.Value>.handedOn(self.value.value, from: counted))
                 }
 
@@ -59,6 +59,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -73,17 +85,18 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Shape_area() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func fixtures_counted_object_receivers_Shape_area() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness.area(self.value.value)
                 }
 
-                public func Shape_consume<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func fixtures_counted_object_receivers_Shape_consume<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness.consume(RydshiftMirror.Rc<ObjectImplWitness.Value>.handedOn(self.value.value, from: counted))
                 }
 
-                public func Shape_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func fixtures_counted_object_receivers_Shape_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.shared(RydshiftMirror.Rc<ObjectImplWitness.Value>.handedOn(self.value.value, from: counted))
                 }
 
@@ -93,6 +106,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -107,17 +134,18 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Shape_area() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func fixtures_counted_object_receivers_Shape_area() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness.area(self.value)
                 }
 
-                public func Shape_consume<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func fixtures_counted_object_receivers_Shape_consume<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness.consume(RydshiftMirror.Rc<ObjectImplWitness.Value>.handedOn(self.value, from: counted))
                 }
 
-                public func Shape_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func fixtures_counted_object_receivers_Shape_shared<CountedObject>(_ counted: RydshiftMirror.Rc<CountedObject>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.shared(RydshiftMirror.Rc<ObjectImplWitness.Value>.handedOn(self.value, from: counted))
                 }
 
@@ -128,21 +156,35 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness: crate.counted_object_receivers.Shape {
                 public typealias Value = any crate.counted_object_receivers.Object_Shape
 
                 public static func area(_ param0: any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-                    return try param0.Shape_area()
+                    return try param0.fixtures_counted_object_receivers_Shape_area()
                 }
 
                 public static func consume(_ param0: RydshiftMirror.Rc<any crate.counted_object_receivers.Object_Shape>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-                    return try param0.value.Shape_consume(param0)
+                    return try param0.value.fixtures_counted_object_receivers_Shape_consume(param0)
                 }
 
                 public static func shared(_ param0: RydshiftMirror.Rc<any crate.counted_object_receivers.Object_Shape>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.value.Shape_shared(param0)
+                    return try param0.value.fixtures_counted_object_receivers_Shape_shared(param0)
                 }
             }
         }
@@ -293,13 +335,12 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let called_closure_0: (RydshiftMirror.MutRef<crate.counted_object_receivers.Square>) -> any crate.counted_object_receivers.Object_Shape = { (place: RydshiftMirror.MutRef<crate.counted_object_receivers.Square>) -> any crate.counted_object_receivers.Object_Shape in
+            let shape: RydshiftMirror.Rc<any crate.counted_object_receivers.Object_Shape> = RydshiftMirror.Rc<crate.counted_object_receivers.Square>(crate.counted_object_receivers.Square(side: (3 as Swift.UInt32))).unsized({ (place: RydshiftMirror.MutRef<crate.counted_object_receivers.Square>) -> any crate.counted_object_receivers.Object_Shape in
                 let value = { () throws(RydshiftMirror.Panic) -> () in
                     try crate.counted_object_receivers.Square._drop(place.value)
                 }
-                return (crate.counted_object_receivers.Dyn_Shape.Placed<crate.counted_object_receivers.impl1>(place, crate.counted_object_receivers._Layout0.rust, value) as any crate.counted_object_receivers.Object_Shape)
-            }
-            let shape: RydshiftMirror.Rc<any crate.counted_object_receivers.Object_Shape> = RydshiftMirror.Rc<crate.counted_object_receivers.Square>(crate.counted_object_receivers.Square(side: (3 as Swift.UInt32))).unsized(called_closure_0)
+                return (crate.counted_object_receivers.Dyn_Shape.Placed<crate.counted_object_receivers.impl1>(place, crate.counted_object_receivers._Layout0.rust, value).placed(at: place.placeAddress) as any crate.counted_object_receivers.Object_Shape)
+            })
             var live_shape: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let other: RydshiftMirror.Rc<any crate.counted_object_receivers.Object_Shape> = try RydshiftMirror.Rc<any crate.counted_object_receivers.Object_Shape>.Clone.clone(shape, at: RydshiftMirror.Location(file: "tooling/fixtures/src/counted_object_receivers.rs", line: (42 as Swift.UInt32), column: (17 as Swift.UInt32)))
@@ -307,12 +348,12 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     do {
                         var value_1: RydshiftMirror.Arguments
-                        let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try shape.value.Shape_area())
+                        let args: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try shape.value.fixtures_counted_object_receivers_Shape_area())
                         let value_2: Swift.UInt32 = args._0
-                        let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_2, formatter)
                         }
-                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                         value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                         try RydshiftMirror.Io.print(value_1)
                     }
@@ -320,12 +361,12 @@ extension crate {
                         var value_3: RydshiftMirror.Arguments
                         live_shape = false
                         let value_4 = shape
-                        let args_2: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try value_4.value.Shape_consume(value_4))
+                        let args_2: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try value_4.value.fixtures_counted_object_receivers_Shape_consume(value_4))
                         let value_5: Swift.UInt32 = args_2._0
-                        let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_5, formatter_1)
                         }
-                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
+                        let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_1)]
                         value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                         try RydshiftMirror.Io.print(value_3)
                     }
@@ -333,10 +374,10 @@ extension crate {
                         var value_6: RydshiftMirror.Arguments
                         let args_4: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(RydshiftMirror.Rc<any crate.counted_object_receivers.Object_Shape>.strongCount(other))
                         let value_7: Swift.UInt = args_4._0
-                        let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_7, formatter_2)
                         }
-                        let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_3)]
+                        let args_5: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_2)]
                         value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("left "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                         try RydshiftMirror.Io.print(value_6)
                     }
@@ -344,45 +385,43 @@ extension crate {
                         var value_8: RydshiftMirror.Arguments
                         live_other = false
                         let value_9 = other
-                        let args_6: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try value_9.value.Shape_consume(value_9))
+                        let args_6: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try value_9.value.fixtures_counted_object_receivers_Shape_consume(value_9))
                         let value_10: Swift.UInt32 = args_6._0
-                        let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_10, formatter_3)
                         }
-                        let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_4)]
+                        let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_3)]
                         value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                         try RydshiftMirror.Io.print(value_8)
                     }
-                    let called_closure_5: (RydshiftMirror.MutRef<crate.counted_object_receivers.Square>) -> any crate.counted_object_receivers.Object_Shape = { (place_1: RydshiftMirror.MutRef<crate.counted_object_receivers.Square>) -> any crate.counted_object_receivers.Object_Shape in
+                    let arc: RydshiftMirror.Rc<any crate.counted_object_receivers.Object_Shape> = RydshiftMirror.Rc<crate.counted_object_receivers.Square>(crate.counted_object_receivers.Square(side: (4 as Swift.UInt32))).unsized({ (place_1: RydshiftMirror.MutRef<crate.counted_object_receivers.Square>) -> any crate.counted_object_receivers.Object_Shape in
                         let value_11 = { () throws(RydshiftMirror.Panic) -> () in
                             try crate.counted_object_receivers.Square._drop(place_1.value)
                         }
-                        return (crate.counted_object_receivers.Dyn_Shape.Placed<crate.counted_object_receivers.impl1>(place_1, crate.counted_object_receivers._Layout0.rust, value_11) as any crate.counted_object_receivers.Object_Shape)
-                    }
-                    let arc: RydshiftMirror.Rc<any crate.counted_object_receivers.Object_Shape> = RydshiftMirror.Rc<crate.counted_object_receivers.Square>(crate.counted_object_receivers.Square(side: (4 as Swift.UInt32))).unsized(called_closure_5)
+                        return (crate.counted_object_receivers.Dyn_Shape.Placed<crate.counted_object_receivers.impl1>(place_1, crate.counted_object_receivers._Layout0.rust, value_11).placed(at: place_1.placeAddress) as any crate.counted_object_receivers.Object_Shape)
+                    })
                     var live_arc: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {
                             var value_12: RydshiftMirror.Arguments
                             live_arc = false
                             let value_13 = arc
-                            let temporary: RydshiftMirror.RustString = try value_13.value.Shape_shared(value_13)
+                            let temporary: RydshiftMirror.RustString = try value_13.value.fixtures_counted_object_receivers_Shape_shared(value_13)
                             let args_8: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
                             let value_14: RydshiftMirror.RustString = args_8._0
-                            let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                 return try RydshiftMirror.RustString.Display.fmt(value_14, formatter_4)
                             }
-                            let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_6)]
+                            let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_4)]
                             value_12 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
                             try RydshiftMirror.Io.print(value_12)
                         }
-                        let called_closure_7: (RydshiftMirror.MutRef<crate.counted_object_receivers.Square>) -> any crate.counted_object_receivers.Object_Shape = { (place_2: RydshiftMirror.MutRef<crate.counted_object_receivers.Square>) -> any crate.counted_object_receivers.Object_Shape in
+                        let generic: RydshiftMirror.Rc<any crate.counted_object_receivers.Object_Shape> = RydshiftMirror.Rc<crate.counted_object_receivers.Square>(crate.counted_object_receivers.Square(side: (5 as Swift.UInt32))).unsized({ (place_2: RydshiftMirror.MutRef<crate.counted_object_receivers.Square>) -> any crate.counted_object_receivers.Object_Shape in
                             let value_15 = { () throws(RydshiftMirror.Panic) -> () in
                                 try crate.counted_object_receivers.Square._drop(place_2.value)
                             }
-                            return (crate.counted_object_receivers.Dyn_Shape.Placed<crate.counted_object_receivers.impl1>(place_2, crate.counted_object_receivers._Layout0.rust, value_15) as any crate.counted_object_receivers.Object_Shape)
-                        }
-                        let generic: RydshiftMirror.Rc<any crate.counted_object_receivers.Object_Shape> = RydshiftMirror.Rc<crate.counted_object_receivers.Square>(crate.counted_object_receivers.Square(side: (5 as Swift.UInt32))).unsized(called_closure_7)
+                            return (crate.counted_object_receivers.Dyn_Shape.Placed<crate.counted_object_receivers.impl1>(place_2, crate.counted_object_receivers._Layout0.rust, value_15).placed(at: place_2.placeAddress) as any crate.counted_object_receivers.Object_Shape)
+                        })
                         var live_generic: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             do {
@@ -390,45 +429,45 @@ extension crate {
                                 live_generic = false
                                 let args_10: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.counted_object_receivers.through(generic, crate.counted_object_receivers.Dyn_Shape.Witness.self, crate.counted_object_receivers.drop_glue_0.self))
                                 let value_17: Swift.UInt32 = args_10._0
-                                let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_17, formatter_5)
                                 }
-                                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_8)]
+                                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_5)]
                                 value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
                                 try RydshiftMirror.Io.print(value_16)
                             }
                             try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("end\n")))
                             if RydshiftMirror.Live.holds(live_generic) {
                                 live_generic = false
-                                let called_closure_9: (any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () = { (dropped: any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () in
+                                let called_closure_6: (any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () = { (dropped: any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () in
                                     try dropped.drop()
                                 }
-                                try generic.release(called_closure_9)
+                                try generic.release(called_closure_6)
                             }
                             if RydshiftMirror.Live.holds(live_arc) {
                                 live_arc = false
-                                let called_closure_10: (any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () = { (dropped: any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () in
+                                let called_closure_7: (any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () = { (dropped: any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () in
                                     try dropped.drop()
                                 }
-                                try arc.release(called_closure_10)
+                                try arc.release(called_closure_7)
                             }
                             if RydshiftMirror.Live.holds(live_other) {
                                 live_other = false
-                                let called_closure_11: (any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () = { (dropped: any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () in
+                                let called_closure_8: (any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () = { (dropped: any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () in
                                     try dropped.drop()
                                 }
-                                try other.release(called_closure_11)
+                                try other.release(called_closure_8)
                             }
                             if RydshiftMirror.Live.holds(live_shape) {
                                 live_shape = false
-                                let called_closure_12: (any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () = { (dropped: any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () in
+                                let called_closure_9: (any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () = { (dropped: any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () in
                                     try dropped.drop()
                                 }
-                                try shape.release(called_closure_12)
+                                try shape.release(called_closure_9)
                             }
                             return
                         } catch let panic {
-                            let called_closure_13: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            let called_closure_10: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 if RydshiftMirror.Live.holds(live_generic) {
                                     let called_closure_0: (any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () = { (dropped: any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () in
                                         try dropped.drop()
@@ -436,11 +475,11 @@ extension crate {
                                     try generic.release(called_closure_0)
                                 }
                             }
-                            RydshiftMirror.Panics.unwinding(panic, called_closure_13)
+                            RydshiftMirror.Panics.unwinding(panic, called_closure_10)
                             throw panic
                         }
                     } catch let panic_1 {
-                        let called_closure_14: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        let called_closure_11: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(live_arc) {
                                 let called_closure_0: (any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () = { (dropped: any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () in
                                     try dropped.drop()
@@ -448,11 +487,11 @@ extension crate {
                                 try arc.release(called_closure_0)
                             }
                         }
-                        RydshiftMirror.Panics.unwinding(panic_1, called_closure_14)
+                        RydshiftMirror.Panics.unwinding(panic_1, called_closure_11)
                         throw panic_1
                     }
                 } catch let panic_2 {
-                    let called_closure_15: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_12: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_other) {
                             let called_closure_0: (any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () = { (dropped: any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () in
                                 try dropped.drop()
@@ -460,11 +499,11 @@ extension crate {
                             try other.release(called_closure_0)
                         }
                     }
-                    RydshiftMirror.Panics.unwinding(panic_2, called_closure_15)
+                    RydshiftMirror.Panics.unwinding(panic_2, called_closure_12)
                     throw panic_2
                 }
             } catch let panic_3 {
-                let called_closure_16: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_13: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_shape) {
                         let called_closure_0: (any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () = { (dropped: any crate.counted_object_receivers.Object_Shape) throws(RydshiftMirror.Panic) -> () in
                             try dropped.drop()
@@ -472,7 +511,7 @@ extension crate {
                         try shape.release(called_closure_0)
                     }
                 }
-                RydshiftMirror.Panics.unwinding(panic_3, called_closure_16)
+                RydshiftMirror.Panics.unwinding(panic_3, called_closure_13)
                 throw panic_3
             }
         }
@@ -507,7 +546,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 1527060805859651589, high: 14490724539160526099)
+                return RydshiftMirror.TypeId(low: 1097142451848138547, high: 16050688989712570247)
             }
         }
     }

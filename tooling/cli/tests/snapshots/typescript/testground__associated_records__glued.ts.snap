@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Bool, Char, RustString, Fmt, Dyn, print, Vec, unwinding, Option, Tuple, Range, deref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, Char, RustString, Fmt, Dyn, print, Vec, unwinding, Option, Tuple, Range, ref, deref, lent, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, RangeType, Ref, FormatterType, TypeLambda, Applied, FmtErrorType, RustStringType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/associated_records/glued.rs", 72, 36);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
@@ -149,7 +149,12 @@ export function first<
 					live = false;
 					const t: Associated0 = dictionary1.intoIter(part2);
 					tmp = t;
-					return Iter.next(Iter.fromRecordHybrid(t, dictionary1.intoIter_0));
+					let borrow: Associated0 = t;
+					return Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: Associated0) => {
+						borrow = value;
+					})), dictionary1.intoIter_0));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -256,7 +261,12 @@ export function first2<
 					live = false;
 					const t: Associated0 = dictionary1.intoIter(part2);
 					tmp = t;
-					return Iter.nth(Iter.fromRecordHybrid(t, dictionary1.intoIter_0), IntegerCrossing.narrowHybrid(self[0]), dictionary1.intoIter_0.Item_drop);
+					let borrow: Associated0 = t;
+					return Iter.nth(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: Associated0) => {
+						borrow = value;
+					})), dictionary1.intoIter_0), IntegerCrossing.narrowHybrid(self[0]), dictionary1.intoIter_0.Item_drop);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {

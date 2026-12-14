@@ -147,34 +147,34 @@ const islandCodec5 = Island.lazy<Wrapped<OptionType<RustStringType>>>(() => {
 		}
 	});
 });
-function doubled(value: Wrapped<number>): Wrapped<number> {
+export function doubled(value: Wrapped<number>): Wrapped<number> {
 	const call = Island.begin();
 	islandCodec0.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1587", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2352", call);
 	const value3 = islandCodec0.decode(answer);
 	Island.finish(answer);
 	return value3;
 }
-function widened(reading: Reading<number>): Reading<bigint> {
+export function widened(reading: Reading<number>): Reading<bigint> {
 	const call = Island.begin();
 	islandCodec1.encode(call, reading);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1588", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2353", call);
 	const value2 = islandCodec2.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function exact(readings: Reading<Wrapped<number>>[] | SliceMut<Reading<Wrapped<number>>>): Wrapped<number>[] {
+export function exact(readings: Reading<Wrapped<number>>[] | SliceMut<Reading<Wrapped<number>>>): Wrapped<number>[] {
 	const call = Island.begin();
 	Island.vec(islandCodec4).encode(call, readings);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1589", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2354", call);
 	const value3 = Island.ownedVec(islandCodec3).decode(answer);
 	Island.finish(answer);
 	return value3;
 }
-function bumped(value: Wrapped<OptionType<RustStringType>>): undefined {
+export function bumped(value: Wrapped<OptionType<RustStringType>>): undefined {
 	const call = Island.begin();
 	islandCodec5.encode(call, value);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1590", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:2355", call, (changed) => {
 		assignInPlace(value, islandCodec5.decode(changed));
 	});
 	Island.finish(answer);
@@ -212,7 +212,8 @@ export function main(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [Reading<bigint>] = [widened(({ tag: "Missing" } satisfies Reading<number>) as Reading<number>)] satisfies [Reading<bigint>];
-	const args6: Argument[] = [Fmt.arg(args5[0], impl10<bigint>(U64.Debug, U64.Clone, U64.Clone).fmt)] satisfies Argument[];
+	const record = impl10<bigint>(U64.Debug, U64.Clone, U64.Clone);
+	const args6: Argument[] = [Fmt.arg(args5[0], record.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -230,7 +231,8 @@ export function main(): undefined {
 		tag: "Exact",
 		0: 4294967295
 	} satisfies Reading<number>) as Reading<number>)] satisfies [Reading<bigint>];
-	const args8: Argument[] = [Fmt.arg(args7[0], impl10<bigint>(U64.Debug, U64.Clone, U64.Clone).fmt)] satisfies Argument[];
+	const record2 = impl10<bigint>(U64.Debug, U64.Clone, U64.Clone);
+	const args8: Argument[] = [Fmt.arg(args7[0], record2.fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
 		fill: " ",
@@ -249,7 +251,8 @@ export function main(): undefined {
 		low: 4,
 		high: 9
 	} satisfies Reading<number>) as Reading<number>)] satisfies [Reading<bigint>];
-	const args10: Argument[] = [Fmt.arg(args9[0], impl10<bigint>(U64.Debug, U64.Clone, U64.Clone).fmt)] satisfies Argument[];
+	const record3 = impl10<bigint>(U64.Debug, U64.Clone, U64.Clone);
+	const args10: Argument[] = [Fmt.arg(args9[0], record3.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
 		fill: " ",

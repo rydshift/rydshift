@@ -14,14 +14,14 @@ const panicSite4 = Location.at("tooling/fixtures/src/bin/binary_uses_library.rs"
 function dropGlue0(value: Logger): void {
 	drop(value);
 }
-type Plot = {
+export type Plot = {
 	width: number;
 	depth: number;
 };
 export function area(self: Plot): number {
 	return U32.mul(self.width, self.depth, panicSite0);
 }
-type Word = {
+export type Word = {
 	0: string;
 };
 export function produce(self: Word): number | bigint {
@@ -107,7 +107,7 @@ function main(): undefined {
 		} satisfies Shape) as Shape,
 		({ tag: "Empty" } satisfies Shape) as Shape
 	] satisfies Shape[];
-	loop: for (const item of shapes.map((element: Shape): Shape => {
+	const items: Shape[] = shapes.map((element: Shape): Shape => {
 		const copyEnum: Shape = element;
 		return copyEnum.tag === "Circle" ? {
 			tag: "Circle",
@@ -120,8 +120,10 @@ function main(): undefined {
 				readonly 0: number;
 			})[0]
 		} satisfies Shape : { tag: "Empty" } satisfies Shape;
-	})) {
-		const shape: Shape = item;
+	});
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const shape: Shape = items[i] as Shape;
 		let matched: boolean = false;
 		let radius!: number;
 		if (!matched && true && shape.tag === "Circle" && (radius = shape.radius, true)) {
@@ -208,7 +210,7 @@ function main(): undefined {
 			print(v4);
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let v5!: Arguments;
@@ -411,10 +413,10 @@ function main(): undefined {
 	}]);
 	print(v9);
 	const iterator: Countdown = { from: 3 } satisfies Countdown;
-	loop2: for (const item2 of Iter.fromRecordHybrid(iterator, { next: (iterator: Countdown) => {
+	loop2: for (const item of Iter.fromRecordHybrid(iterator, { next: (iterator: Countdown) => {
 		return next(iterator);
 	} })) {
-		const left: number = item2;
+		const left: number = item;
 		let v10!: Arguments;
 		const args19: [number] = [left] satisfies [number];
 		const args20: Argument[] = [Fmt.arg(args19[0], U32.Display.fmt)] satisfies Argument[];

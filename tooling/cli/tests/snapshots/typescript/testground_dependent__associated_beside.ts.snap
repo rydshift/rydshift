@@ -2,9 +2,11 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_dependent.std-locations.ts";
-import { U8, Str, Fmt, print, unwinding, TypeId, Discriminant, Layouts } from "@rydshift/mirror";
+import { U8, Str, Fmt, print, Vec, unwinding, TypeId, Discriminant, Layouts } from "@rydshift/mirror";
 import type { Arguments, Argument, TypeLambda, SortLayout, LocationType } from "@rydshift/mirror";
 import { measured } from "./deps/fixtures_dependency_base-0.1.0-[crate]/held.ts";
+import { impl1 as impl1_2, impl6, found, shown3 } from "./deps/fixtures_dependency_base-0.1.0-[crate]/sealed.ts";
+import type { Reach } from "./deps/fixtures_dependency_base-0.1.0-[crate]/sealed.ts";
 function dropGlue1<V>(value: [V, number], drop0?: (value: V) => void): void {
 	{
 		const dropped = value[0];
@@ -88,6 +90,48 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
+	let v3!: Arguments;
+	const args5: [string] = [found<Reach>("sealed", {
+		start: 2,
+		end: 5
+	} satisfies Reach, impl6)] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [string] = [shown3<number[], number | bigint>(Vec.made([4, 5] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), impl1_2)] satisfies [string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
 	return;
 }
 export function impl0<V>(layout0: SortLayout, drop0?: (value: V) => void): {

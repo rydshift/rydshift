@@ -22,13 +22,13 @@ extension crate.program_values {
         public protocol Object_Shown<F>: RydshiftMirror.DynamicLayout {
             associatedtype F
 
-            func Shown_shown<Witness4: RydshiftMirror.DebugWitness>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>
+            func testground_program_values_objects_Shown_shown<Witness4: RydshiftMirror.DebugWitness>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>
 
-            func Shown_described<Witness4: crate.program_values.described.Described>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>
+            func testground_program_values_objects_Shown_described<Witness4: crate.program_values.described.Described>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>
 
-            func Shown_cloned_applied<Witness4: RydshiftMirror.CloneWitness>(_ param1: Swift.UInt32, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>
+            func testground_program_values_objects_Shown_cloned_applied<Witness4: RydshiftMirror.CloneWitness>(_ param1: Swift.UInt32, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>
 
-            func Shown_applied(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32
+            func testground_program_values_objects_Shown_applied(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -51,19 +51,19 @@ extension crate.program_values {
 
                 public typealias F = RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>
 
-                public func Shown_shown<Witness4: RydshiftMirror.DebugWitness>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
+                public func testground_program_values_objects_Shown_shown<Witness4: RydshiftMirror.DebugWitness>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
                     return try ObjectImplWitness.shown(self.value.value, witness4)
                 }
 
-                public func Shown_described<Witness4: crate.program_values.described.Described>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
+                public func testground_program_values_objects_Shown_described<Witness4: crate.program_values.described.Described>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
                     return try ObjectImplWitness.described(self.value.value, witness4)
                 }
 
-                public func Shown_cloned_applied<Witness4: RydshiftMirror.CloneWitness>(_ param1: Swift.UInt32, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
+                public func testground_program_values_objects_Shown_cloned_applied<Witness4: RydshiftMirror.CloneWitness>(_ param1: Swift.UInt32, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
                     return try ObjectImplWitness.cloned_applied(self.value.value, param1, witness4)
                 }
 
-                public func Shown_applied(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func testground_program_values_objects_Shown_applied(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness.applied(self.value.value, param0)
                 }
 
@@ -73,6 +73,18 @@ extension crate.program_values {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -87,23 +99,24 @@ extension crate.program_values {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias F = RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>
 
-                public func Shown_shown<Witness4: RydshiftMirror.DebugWitness>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
+                public func testground_program_values_objects_Shown_shown<Witness4: RydshiftMirror.DebugWitness>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
                     return try ObjectImplWitness.shown(self.value.value, witness4)
                 }
 
-                public func Shown_described<Witness4: crate.program_values.described.Described>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
+                public func testground_program_values_objects_Shown_described<Witness4: crate.program_values.described.Described>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
                     return try ObjectImplWitness.described(self.value.value, witness4)
                 }
 
-                public func Shown_cloned_applied<Witness4: RydshiftMirror.CloneWitness>(_ param1: Swift.UInt32, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
+                public func testground_program_values_objects_Shown_cloned_applied<Witness4: RydshiftMirror.CloneWitness>(_ param1: Swift.UInt32, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
                     return try ObjectImplWitness.cloned_applied(self.value.value, param1, witness4)
                 }
 
-                public func Shown_applied(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func testground_program_values_objects_Shown_applied(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness.applied(self.value.value, param0)
                 }
 
@@ -113,6 +126,20 @@ extension crate.program_values {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -127,23 +154,24 @@ extension crate.program_values {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias F = RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>
 
-                public func Shown_shown<Witness4: RydshiftMirror.DebugWitness>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
+                public func testground_program_values_objects_Shown_shown<Witness4: RydshiftMirror.DebugWitness>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
                     return try ObjectImplWitness.shown(self.value, witness4)
                 }
 
-                public func Shown_described<Witness4: crate.program_values.described.Described>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
+                public func testground_program_values_objects_Shown_described<Witness4: crate.program_values.described.Described>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
                     return try ObjectImplWitness.described(self.value, witness4)
                 }
 
-                public func Shown_cloned_applied<Witness4: RydshiftMirror.CloneWitness>(_ param1: Swift.UInt32, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
+                public func testground_program_values_objects_Shown_cloned_applied<Witness4: RydshiftMirror.CloneWitness>(_ param1: Swift.UInt32, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
                     return try ObjectImplWitness.cloned_applied(self.value, param1, witness4)
                 }
 
-                public func Shown_applied(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func testground_program_values_objects_Shown_applied(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness.applied(self.value, param0)
                 }
 
@@ -154,6 +182,20 @@ extension crate.program_values {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0>: crate.program_values.objects.Shown {
@@ -162,19 +204,19 @@ extension crate.program_values {
                 public typealias F = RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>
 
                 public static func shown<Witness4: RydshiftMirror.DebugWitness>(_ param0: Value, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
-                    return try param0.Shown_shown(witness4)
+                    return try param0.testground_program_values_objects_Shown_shown(witness4)
                 }
 
                 public static func described<Witness4: crate.program_values.described.Described>(_ param0: Value, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
-                    return try param0.Shown_described(witness4)
+                    return try param0.testground_program_values_objects_Shown_described(witness4)
                 }
 
                 public static func cloned_applied<Witness4: RydshiftMirror.CloneWitness>(_ param0: Value, _ param1: Swift.UInt32, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
-                    return try param0.Shown_cloned_applied(param1, witness4)
+                    return try param0.testground_program_values_objects_Shown_cloned_applied(param1, witness4)
                 }
 
                 public static func applied(_ param0: any crate.program_values.objects.Object_Shown<ObjectAssociated0>, _ param1: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-                    return try param0.Shown_applied(param1)
+                    return try param0.testground_program_values_objects_Shown_applied(param1)
                 }
             }
         }
@@ -346,14 +388,14 @@ extension crate.program_values {
         public enum ProgramForwarded0<Impl: crate.program_values.described.Described, Held: RydshiftMirror.ProgramHolder, Making: RydshiftMirror.ProgramMaking>: crate.program_values.described.Described where Making.Held == Held, Making.Program == Impl.Value {
             public typealias Value = Held
 
-            public typealias _Associated6643_Part = Impl._Associated6643_Part
+            public typealias _Associated7557_Part = Impl._Associated7557_Part
 
-            public typealias _Associated6643_PartBound0 = Impl._Associated6643_PartBound0
+            public typealias _Associated7557_PartBound0 = Impl._Associated7557_PartBound0
 
             public typealias Bound1 = RydshiftMirror.ProgramDebug<Impl.Bound1, Held>
 
-            public static func _drop_Associated6643_Part(_ param0: _Associated6643_Part) throws(RydshiftMirror.Panic) -> () {
-                return try Impl._drop_Associated6643_Part(param0)
+            public static func _drop_Associated7557_Part(_ param0: _Associated7557_Part) throws(RydshiftMirror.Panic) -> () {
+                return try Impl._drop_Associated7557_Part(param0)
             }
 
             public static func _dropValue(_ param0: Value) throws(RydshiftMirror.Panic) -> () {
@@ -368,7 +410,7 @@ extension crate.program_values {
                 return try Impl.described(param0.programValue(Impl.Value.self))
             }
 
-            public static func part(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated6643_Part {
+            public static func part(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated7557_Part {
                 return try Impl.part(param0.programValue(Impl.Value.self))
             }
 
@@ -411,20 +453,32 @@ extension crate.program_values {
                 }
             }
 
-            public func Shown_shown<Witness4: RydshiftMirror.DebugWitness>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
-                return try self.original.Shown_shown(witness4)
+            public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                get {
+                    return RydshiftMirror.RawPointers.placeAddress(ofObject: self.original)
+                }
             }
 
-            public func Shown_described<Witness4: crate.program_values.described.Described>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
-                return try self.original.Shown_described(witness4)
+            public var rustVtable: Swift.UInt {
+                get {
+                    return RydshiftMirror.RawPointers.vtable(ofObject: self.original)
+                }
             }
 
-            public func Shown_cloned_applied<Witness4: RydshiftMirror.CloneWitness>(_ param1: Swift.UInt32, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
-                return try self.original.Shown_cloned_applied(param1, witness4)
+            public func testground_program_values_objects_Shown_shown<Witness4: RydshiftMirror.DebugWitness>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
+                return try self.original.testground_program_values_objects_Shown_shown(witness4)
             }
 
-            public func Shown_applied(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-                return try self.original.Shown_applied(param0)
+            public func testground_program_values_objects_Shown_described<Witness4: crate.program_values.described.Described>(_ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
+                return try self.original.testground_program_values_objects_Shown_described(witness4)
+            }
+
+            public func testground_program_values_objects_Shown_cloned_applied<Witness4: RydshiftMirror.CloneWitness>(_ param1: Swift.UInt32, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness4.Value == RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> {
+                return try self.original.testground_program_values_objects_Shown_cloned_applied(param1, witness4)
+            }
+
+            public func testground_program_values_objects_Shown_applied(_ param0: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                return try self.original.testground_program_values_objects_Shown_applied(param0)
             }
 
             public func drop() throws(RydshiftMirror.Panic) -> () {
@@ -458,7 +512,7 @@ extension crate.program_values {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 18041095006041691159, high: 7680778700448593333)
+                return RydshiftMirror.TypeId(low: 8155807931939665763, high: 1789074854287328872)
             }
         }
 

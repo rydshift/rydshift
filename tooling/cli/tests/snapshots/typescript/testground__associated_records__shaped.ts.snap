@@ -28,7 +28,7 @@ function dropGlue3<V>(value: [V, number][], drop0?: (value: V) => void): void {
 		dropGlue0(element, drop0);
 	});
 }
-function dropGlue2<V>(value: Grid<[V, number]>, const0: number | bigint, drop0?: (value: V) => void): void {
+function dropGlue2<V>(value: Grid<[V, number]>, N: number | bigint, drop0?: (value: V) => void): void {
 	dropGlue3(value.cells, drop0);
 }
 function dropGlue4<V>(value: [V, number][], drop0?: (value: V) => void): void {

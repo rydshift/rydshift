@@ -1,8 +1,8 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U32, Bool, Str, Fmt, print, panicLiteral, unwinding, Range, Location } from "@rydshift/mirror";
+import { I32, U32, Bool, Str, Fmt, print, panicLiteral, unwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/drop_moves.rs", 108, 9);
 function dropGlue0(value: Noisy): void {
@@ -11,7 +11,7 @@ function dropGlue0(value: Noisy): void {
 function dropGlue1(value: Pair): void {
 	dropGlue0(value.left);
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -32,7 +32,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function consume(value: Noisy): undefined {
+export function consume(value: Noisy): undefined {
 	{
 		let unwound = false;
 		try {
@@ -65,7 +65,7 @@ function consume(value: Noisy): undefined {
 		}
 	}
 }
-function make(name: string): Noisy {
+export function make(name: string): Noisy {
 	const value: Noisy = { 0: name } satisfies Noisy;
 	let live = true;
 	{
@@ -105,7 +105,7 @@ function make(name: string): Noisy {
 		}
 	}
 }
-function maybe(flag: boolean): undefined {
+export function maybe(flag: boolean): undefined {
 	const value: Noisy = { 0: "maybe" } satisfies Noisy;
 	let live = true;
 	{
@@ -148,7 +148,7 @@ function maybe(flag: boolean): undefined {
 		}
 	}
 }
-function rebind(): undefined {
+export function rebind(): undefined {
 	const first: Noisy = { 0: "rebound" } satisfies Noisy;
 	let live = true;
 	{
@@ -204,7 +204,7 @@ function rebind(): undefined {
 		}
 	}
 }
-function reassign(): undefined {
+export function reassign(): undefined {
 	let value: Noisy = { 0: "old" } satisfies Noisy;
 	{
 		let unwound = false;
@@ -256,9 +256,9 @@ function reassign(): undefined {
 		}
 	}
 }
-function looped(): undefined {
-	loop: for (const item of Range.new<number>(0, 3)) {
-		const round: number = item;
+export function looped(): undefined {
+	loop: for (let i = 0; i < 3; i = i + 1) {
+		const round: number = i;
 		const value: Noisy = { 0: "loop" } satisfies Noisy;
 		let live = true;
 		{
@@ -303,7 +303,7 @@ function looped(): undefined {
 	}
 	return;
 }
-function choose(flag: boolean): Noisy {
+export function choose(flag: boolean): Noisy {
 	const left: Noisy = { 0: "left" } satisfies Noisy;
 	let live = true;
 	{
@@ -354,7 +354,7 @@ function choose(flag: boolean): Noisy {
 		}
 	}
 }
-function late(flag: boolean): Noisy {
+export function late(flag: boolean): Noisy {
 	let value!: Noisy;
 	let live = false;
 	{
@@ -426,11 +426,11 @@ function late(flag: boolean): Noisy {
 		}
 	}
 }
-type Pair = {
+export type Pair = {
 	left: Noisy;
 	count: number;
 };
-function paramMaybe(value: Noisy, pass: boolean): undefined {
+export function paramMaybe(value: Noisy, pass: boolean): undefined {
 	let live = true;
 	{
 		let unwound = false;
@@ -472,7 +472,7 @@ function paramMaybe(value: Noisy, pass: boolean): undefined {
 		}
 	}
 }
-function shortCircuit(flag: boolean): undefined {
+export function shortCircuit(flag: boolean): undefined {
 	const value: Noisy = { 0: "short" } satisfies Noisy;
 	let live = true;
 	{
@@ -520,7 +520,7 @@ function shortCircuit(flag: boolean): undefined {
 		}
 	}
 }
-function matchMove(code: number): undefined {
+export function matchMove(code: number): undefined {
 	const value: Noisy = { 0: "matched" } satisfies Noisy;
 	let live = true;
 	{
@@ -554,7 +554,7 @@ function matchMove(code: number): undefined {
 				matched = true;
 			}
 			if (!matched) {
-				panicLiteral("internal error: entered unreachable code: no match arm matched");
+				return panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			let v2!: Arguments;
 			const args3: [number] = [code] satisfies [number];
@@ -589,7 +589,7 @@ function matchMove(code: number): undefined {
 		}
 	}
 }
-function loopBreak(): undefined {
+export function loopBreak(): undefined {
 	const value: Noisy = { 0: "breaker" } satisfies Noisy;
 	let live = true;
 	{
@@ -623,7 +623,7 @@ function loopBreak(): undefined {
 		}
 	}
 }
-function reassignLoop(): undefined {
+export function reassignLoop(): undefined {
 	let value: Noisy = { 0: "zero" } satisfies Noisy;
 	{
 		let unwound = false;
@@ -643,8 +643,10 @@ function reassignLoop(): undefined {
 				debugHex: null
 			}]);
 			print(v);
-			loop: for (const item of ["one", "two"] satisfies string[]) {
-				const name: string = item;
+			const items: string[] = ["one", "two"] satisfies string[];
+			const len = items.length;
+			loop: for (let i = 0; i < len; i = i + 1) {
+				const name: string = items[i] as string;
 				const old: Noisy = value;
 				value = { 0: name } satisfies Noisy;
 				dropGlue0(old);
@@ -678,7 +680,7 @@ function reassignLoop(): undefined {
 		}
 	}
 }
-function moveThenReassign(): undefined {
+export function moveThenReassign(): undefined {
 	let value: Noisy = { 0: "first" } satisfies Noisy;
 	let live = true;
 	{
@@ -726,7 +728,7 @@ function moveThenReassign(): undefined {
 		}
 	}
 }
-function intoStruct(): undefined {
+export function intoStruct(): undefined {
 	const part: Noisy = { 0: "part" } satisfies Noisy;
 	let live = true;
 	{
@@ -799,7 +801,7 @@ function intoStruct(): undefined {
 		}
 	}
 }
-function early(flag: boolean): number {
+export function early(flag: boolean): number {
 	const value: Noisy = { 0: "early" } satisfies Noisy;
 	let live = true;
 	{
@@ -828,7 +830,7 @@ function early(flag: boolean): number {
 		}
 	}
 }
-function conditionalValue(flag: boolean): undefined {
+export function conditionalValue(flag: boolean): undefined {
 	const first: Noisy = { 0: "first of two" } satisfies Noisy;
 	let live = true;
 	{
@@ -837,10 +839,14 @@ function conditionalValue(flag: boolean): undefined {
 			const c: boolean = flag;
 			let v3!: Noisy;
 			if (c) {
+				let v!: Noisy;
 				live = false;
-				v3 = first;
+				v = first;
+				v3 = v;
 			} else {
-				v3 = { 0: "fresh" } satisfies Noisy;
+				let v2!: Noisy;
+				v2 = { 0: "fresh" } satisfies Noisy;
+				v3 = v2;
 			}
 			const second: Noisy = v3;
 			{
@@ -891,7 +897,7 @@ function conditionalValue(flag: boolean): undefined {
 		}
 	}
 }
-function shadow(): undefined {
+export function shadow(): undefined {
 	const value: Noisy = { 0: "outer" } satisfies Noisy;
 	{
 		let unwound2 = false;
@@ -956,7 +962,7 @@ function shadow(): undefined {
 		}
 	}
 }
-function lateMaybe(flag: boolean): undefined {
+export function lateMaybe(flag: boolean): undefined {
 	let value!: Noisy;
 	let live = false;
 	{
@@ -1019,7 +1025,7 @@ function lateMaybe(flag: boolean): undefined {
 		}
 	}
 }
-function nested(): undefined {
+export function nested(): undefined {
 	const outer: Noisy = { 0: "nested outer" } satisfies Noisy;
 	{
 		let unwound2 = false;

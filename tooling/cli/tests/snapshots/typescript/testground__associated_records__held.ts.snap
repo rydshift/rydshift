@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { I32, U8, IntegerCrossing, RustString, Fmt, Closure, print, Island, Vec, unwrapSome, unwinding, Option, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, IntegerCrossing, RustString, Fmt, Closure, print, Island, Vec, unwrapSome, unwinding, Option, Tuple, ref, deref, lentField, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, FormatterType, TypeLambda, Applied, RustStringType, ArrayIter, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/associated_records/held.rs", 33, 48);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
@@ -88,7 +88,7 @@ export function advance<
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
 }, dictionary5: ShapedRecord<S, Associated0>, drop0?: (value: I) => void, drop1?: (value: F) => void, drop2?: (value: S) => void): OptionType<RustStringType> {
-	const held: OptionType<F> = Iter.next(Iter.fromRecordHybrid(self[0], dictionary1));
+	const held: OptionType<F> = Iter.next(Iter.fromRecordHybrid(lentField(self, 0), dictionary1));
 	let s!: Remade<{
 		"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"]>;
@@ -181,7 +181,7 @@ export function advance<
 export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_20425(base, by);
+	return closureOf$[crate]_21194(base, by);
 }
 export function advanced<T>(value: T | Ref<T>, dictionary1: AdvanceRecord<T>, drop0?: (value: T) => void): OptionType<RustStringType> {
 	return dictionary1.advance(value);
@@ -483,16 +483,16 @@ export function impl1<
 	} };
 	return record;
 }
-const closureOf$[crate]_20425 = (base2: number, by2: number): {
+const closureOf$[crate]_21194 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:20425", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:21194", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite1);
 	});
 };
-Island.registerClosure("[crate]:20425", Island.of<[number, number]>({
+Island.registerClosure("[crate]:21194", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -500,4 +500,4 @@ Island.registerClosure("[crate]:20425", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_20425);
+}), closureOf$[crate]_21194);

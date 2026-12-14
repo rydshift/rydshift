@@ -2,24 +2,24 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { I64, Isize, U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, Island, Vec, some, Option, Tuple, Range, RangeFrom, assignInPlace, Discriminant, BTreeMap, BTreeSet, Iter, Location } from "@rydshift/mirror";
-import type { OptionType, Arguments, Argument, SliceMut, BTreeMapType, BTreeSetType, LocationType } from "@rydshift/mirror";
+import { I64, Isize, U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, some, Option, Tuple, Range, RangeFrom, assignInPlace, Discriminant, BTreeMap, BTreeSet, Iter, Location } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, SliceMut, BTreeMapType, BTreeSetType, RustStringType, LocationType } from "@rydshift/mirror";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
 const panicSite0 = Location.at("tooling/testground/islands/src/crossed_ordered.rs", 70, 25);
-export function totals(scores: BTreeMapType<string, number[]>): BTreeMapType<string, number> {
+export function totals(scores: BTreeMapType<RustStringType, number[]>): BTreeMapType<RustStringType, number> {
 	const call = Island.begin();
-	Island.btreeMap(Island.string, Island.ownedVec(Island.u32), Str.Ord).encode(call, scores);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1962", call);
-	const value = Island.btreeMap(Island.string, Island.u32, Str.Ord).decode(answer);
+	Island.btreeMap(Island.rustString, Island.ownedVec(Island.u32), RustString.Ord).encode(call, scores);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2073", call);
+	const value = Island.btreeMap(Island.rustString, Island.u32, RustString.Ord).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function distinct(values: number[] | SliceMut<number>): BTreeSetType<number> {
 	const call = Island.begin();
 	Island.vec(Island.u16).encode(call, values);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1963", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2074", call);
 	const value = Island.btreeSet(Island.u16, U16.Ord).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -36,7 +36,7 @@ export function counted(counts: BTreeMapType<[string, number], number>, word: st
 		}
 	}), Island.u32, Tuple.Ord<[string, number]>([Char.Ord, U8.Ord])).encode(call, counts);
 	Island.text.encode(call, word);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1964", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:2075", call, (changed) => {
 		assignInPlace(counts, Island.btreeMap(Island.of<[string, number]>({
 			encode: (writer, value) => {
 				Island.char.encode(writer, value[0]);
@@ -52,22 +52,22 @@ export function counted(counts: BTreeMapType<[string, number], number>, word: st
 export function smallest(set: BTreeSetType<OptionType<bigint>>): OptionType<OptionType<bigint>> {
 	const call = Island.begin();
 	Island.btreeSet(Island.option(Island.i64), Option.Ord(I64.Ord)).encode(call, set);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1965", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2076", call);
 	const value = Island.option(Island.option(Island.i64)).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export function grouped(words: string[] | SliceMut<string>): BTreeMapType<number | bigint, BTreeSetType<string>> {
+export function grouped(words: RustStringType[] | SliceMut<RustStringType>): BTreeMapType<number | bigint, BTreeSetType<RustStringType>> {
 	const call = Island.begin();
-	Island.vec(Island.string).encode(call, words);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1966", call);
-	const value = Island.btreeMap(Island.usize, Island.btreeSet(Island.string, Str.Ord), Usize.Ord).decode(answer);
+	Island.vec(Island.rustString).encode(call, words);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2077", call);
+	const value = Island.btreeMap(Island.usize, Island.btreeSet(Island.rustString, RustString.Ord), Usize.Ord).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function main(): undefined {
-	let scores: BTreeMapType<string, number[]> = BTreeMap.new(Str.Ord) satisfies BTreeMapType<string, number[]>;
-	BTreeMap.insert(scores, "cy", Vec.made([10] satisfies number[], {
+	let scores: BTreeMapType<RustStringType, number[]> = BTreeMap.new(RustString.Ord) satisfies BTreeMapType<RustStringType, number[]>;
+	BTreeMap.insert(scores, RustString.from("cy"), Vec.made([10] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -77,7 +77,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	BTreeMap.insert(scores, "ada", Vec.made([3, 4] satisfies number[], {
+	BTreeMap.insert(scores, RustString.from("ada"), Vec.made([3, 4] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -87,7 +87,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	BTreeMap.insert(scores, "bo", Vec.made(Vec.new(), {
+	BTreeMap.insert(scores, RustString.from("bo"), Vec.made(Vec.new(), {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -97,10 +97,10 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[]);
-	let answered: BTreeMapType<string, number> = totals(scores);
+	let answered: BTreeMapType<RustStringType, number> = totals(scores);
 	let v!: Arguments;
-	const args: [BTreeMapType<string, number>] = [answered] satisfies [BTreeMapType<string, number>];
-	const args2: Argument[] = [Fmt.arg(args[0], BTreeMap.Debug(Str.Debug, U32.Debug).fmt)] satisfies Argument[];
+	const args: [BTreeMapType<RustStringType, number>] = [answered] satisfies [BTreeMapType<RustStringType, number>];
+	const args2: Argument[] = [Fmt.arg(args[0], BTreeMap.Debug(RustString.Debug, U32.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -113,22 +113,22 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	BTreeMap.insert(answered, "aa", 1);
-	BTreeMap.removeBorrowed(answered, "bo", { borrow: (value: string) => {
-		return value;
+	BTreeMap.insert(answered, RustString.from("aa"), 1);
+	BTreeMap.removeBorrowed(answered, "bo", { borrow: (value: RustStringType) => {
+		return value.text;
 	} }, Str.Ord);
 	let v2!: Arguments;
-	const args3: [OptionType<[string, number]>, number | bigint, BTreeMapType<string, number>] = [
-		Iter.next(BTreeMap.range(answered, RangeFrom.bounds<string>("b"), Str.PartialOrd, {
-			...Str.PartialEq,
+	const args3: [OptionType<[RustStringType, number]>, number | bigint, BTreeMapType<RustStringType, number>] = [
+		Iter.next(BTreeMap.range(answered, RangeFrom.bounds<RustStringType>(RustString.from("b")), RustString.PartialOrd, {
+			...RustString.PartialEq,
 			isEq: true
 		})),
 		IntegerCrossing.wideHybrid(BTreeMap.len(answered)),
 		answered
-	] satisfies [OptionType<[string, number]>, number | bigint, BTreeMapType<string, number>];
+	] satisfies [OptionType<[RustStringType, number]>, number | bigint, BTreeMapType<RustStringType, number>];
 	const args4: Argument[] = [
-		Fmt.arg(args3[2], BTreeMap.Debug(Str.Debug, U32.Debug).fmt),
-		Fmt.arg(args3[0], Option.Debug(Tuple.Debug<[string, number]>([Str.Debug, U32.Debug])).fmt),
+		Fmt.arg(args3[2], BTreeMap.Debug(RustString.Debug, U32.Debug).fmt),
+		Fmt.arg(args3[0], Option.Debug(Tuple.Debug<[RustStringType, number]>([RustString.Debug, U32.Debug])).fmt),
 		Fmt.arg(args3[1], Usize.Display.fmt)
 	] satisfies Argument[];
 	v2 = Fmt.compose([
@@ -412,14 +412,14 @@ export function main(): undefined {
 		}
 	]);
 	print(v7);
-	const words: string[] = Iter.collectVec(Iter.map(Vec.intoIter<string>([
+	const words: RustStringType[] = Iter.collectVec(Iter.map(Vec.intoIter<string>([
 		"pear",
 		"fig",
 		"plum",
 		"kiwi",
 		"apple",
 		"fig"
-	] satisfies string[], void 0, "positional"), pointed$[crate]_29209), void 0, {
+	] satisfies string[], void 0, "positional"), pointed$[crate]_27734), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -436,8 +436,8 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v8!: Arguments;
-	const args15: [BTreeMapType<number | bigint, BTreeSetType<string>>] = [grouped(words)] satisfies [BTreeMapType<number | bigint, BTreeSetType<string>>];
-	const args16: Argument[] = [Fmt.arg(args15[0], BTreeMap.Debug(Usize.Debug, BTreeSet.Debug(Str.Debug)).fmt)] satisfies Argument[];
+	const args15: [BTreeMapType<number | bigint, BTreeSetType<RustStringType>>] = [grouped(words)] satisfies [BTreeMapType<number | bigint, BTreeSetType<RustStringType>>];
+	const args16: Argument[] = [Fmt.arg(args15[0], BTreeMap.Debug(Usize.Debug, BTreeSet.Debug(RustString.Debug)).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
@@ -452,9 +452,9 @@ export function main(): undefined {
 	print(v8);
 	return;
 }
-const pointed$[crate]_29209: {
-	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): string;
-}["call"] = (argument0_: string): string => {
-	return argument0_;
+const pointed$[crate]_27734: {
+	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+}["call"] = (argument0_: string): RustStringType => {
+	return RustString.from(argument0_);
 };
-Island.registerValue("[crate]:29209", pointed$[crate]_29209);
+Island.registerValue("[crate]:27734", pointed$[crate]_27734);

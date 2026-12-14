@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, Dyn, print, Io, Island, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, Range, ref, deref, TypeId, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, Dyn, print, Io, Island, Vec, Ptr, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, Range, ref, deref, TypeId, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { DynType, ErrorVtable, IoError, OptionType, ResultType, Arguments, Argument, ErasedIteratorRecord, RangeType, Ref, FormatterType, FmtErrorType, RustStringType, SortLayout, ArrayIter, FilterIter } from "@rydshift/mirror";
 import { drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -148,7 +148,7 @@ export function kept(loud: boolean): DynType<{
 			},
 			vtable: {
 				[Dyn.DROP_GLUE]: dropGlue0,
-				[Dyn.COPY_KEY]: "[crate]:12404"
+				[Dyn.COPY_KEY]: "[crate]:13169"
 			}
 		};
 		v4 = {
@@ -171,7 +171,7 @@ export function kept(loud: boolean): DynType<{
 				}>): void => {
 					Dyn.drop(value);
 				},
-				[Dyn.COPY_KEY]: "[crate]:12406"
+				[Dyn.COPY_KEY]: "[crate]:13171"
 			}
 		};
 	} else {
@@ -192,7 +192,7 @@ export function kept(loud: boolean): DynType<{
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			},
-			vtable: { [Dyn.COPY_KEY]: "[crate]:12409" }
+			vtable: { [Dyn.COPY_KEY]: "[crate]:13174" }
 		};
 		v4 = v3;
 	}
@@ -216,7 +216,7 @@ export function kept(loud: boolean): DynType<{
 			}>): void => {
 				Dyn.drop(value);
 			},
-			[Dyn.COPY_KEY]: "[crate]:12412"
+			[Dyn.COPY_KEY]: "[crate]:13177"
 		}
 	};
 	return {
@@ -239,7 +239,7 @@ export function kept(loud: boolean): DynType<{
 			}>): void => {
 				Dyn.drop(value);
 			},
-			[Dyn.COPY_KEY]: "[crate]:12414"
+			[Dyn.COPY_KEY]: "[crate]:13179"
 		}
 	};
 }
@@ -561,6 +561,9 @@ export function total(items: DynType<ErasedIteratorRecord<number, number | bigin
 	return Iter.sum(Iter.byRef(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator))), U32);
 }
 export function iterators(): undefined {
+	const countedAddress = Ptr.storage(0n);
+	const sharedRangeAddress = Ptr.storage(0n);
+	const sharedCountdownAddress = Ptr.storage(0n);
 	const items: boolean[] = [true, false] satisfies boolean[];
 	const len = items.length;
 	loop: for (let i = 0; i < len; i = i + 1) {
@@ -1174,7 +1177,7 @@ export function iterators(): undefined {
 											}>): void => {
 												Dyn.drop(value);
 											},
-											[Dyn.COPY_KEY]: "[crate]:12822"
+											[Dyn.COPY_KEY]: "[crate]:13588"
 										}
 									};
 									let s4!: DynType<{
@@ -1206,7 +1209,7 @@ export function iterators(): undefined {
 													}>): void => {
 														Dyn.drop(value);
 													},
-													[Dyn.COPY_KEY]: "[crate]:12825"
+													[Dyn.COPY_KEY]: "[crate]:13591"
 												}
 											};
 											live4 = false;
@@ -1293,7 +1296,7 @@ export function iterators(): undefined {
 													identity: "[identity]",
 													discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 												},
-												vtable: { [Dyn.COPY_KEY]: "[crate]:12859" }
+												vtable: { [Dyn.COPY_KEY]: "[crate]:13625" }
 											};
 											let live6 = true;
 											{
@@ -2345,7 +2348,7 @@ export function anys(): undefined {
 										vtable: {
 											...vt9,
 											Any: vt9,
-											[Dyn.COPY_KEY]: "[crate]:13149",
+											[Dyn.COPY_KEY]: "[crate]:13916",
 											[Dyn.PLACED]: true
 										}
 									};
@@ -3083,7 +3086,7 @@ export function errors(): undefined {
 										Error: vt3,
 										Debug: impl4,
 										Display: impl5,
-										[Dyn.COPY_KEY]: "[crate]:13564"
+										[Dyn.COPY_KEY]: "[crate]:14333"
 									}
 								};
 							} }.from({ 0: 7 } satisfies Refused));
@@ -3330,7 +3333,7 @@ export const impl10 = {
 	},
 	Error: impl6
 };
-Island.registerObject("[crate]:12404", Island.of<Loud>({
+Island.registerObject("[crate]:13169", Island.of<Loud>({
 	encode: (writer, value) => {
 		Island.text.encode(writer, value[0]);
 	},
@@ -3340,7 +3343,7 @@ Island.registerObject("[crate]:12404", Island.of<Loud>({
 }), () => {
 	return {
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "[crate]:12404"
+		[Dyn.COPY_KEY]: "[crate]:13169"
 	};
 }, {
 	size: 16,
@@ -3358,7 +3361,7 @@ Island.registerObject("[crate]:12404", Island.of<Loud>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:12406", Island.dynObject<DynType<{
+Island.registerObject("[crate]:13171", Island.dynObject<DynType<{
 	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
@@ -3371,7 +3374,7 @@ Island.registerObject("[crate]:12406", Island.dynObject<DynType<{
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "[crate]:12406"
+		[Dyn.COPY_KEY]: "[crate]:13171"
 	};
 }, {
 	size: 0,
@@ -3383,8 +3386,8 @@ Island.registerObject("[crate]:12406", Island.dynObject<DynType<{
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:12409", Island.u32, () => {
-	return { [Dyn.COPY_KEY]: "[crate]:12409" };
+Island.registerObject("[crate]:13174", Island.u32, () => {
+	return { [Dyn.COPY_KEY]: "[crate]:13174" };
 }, {
 	size: 4,
 	align: 4,
@@ -3395,7 +3398,7 @@ Island.registerObject("[crate]:12409", Island.u32, () => {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:12412", Island.dynObject<DynType<{
+Island.registerObject("[crate]:13177", Island.dynObject<DynType<{
 	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
@@ -3408,7 +3411,7 @@ Island.registerObject("[crate]:12412", Island.dynObject<DynType<{
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "[crate]:12412"
+		[Dyn.COPY_KEY]: "[crate]:13177"
 	};
 }, {
 	size: 0,
@@ -3420,7 +3423,7 @@ Island.registerObject("[crate]:12412", Island.dynObject<DynType<{
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:12414", Island.dynObject<DynType<{
+Island.registerObject("[crate]:13179", Island.dynObject<DynType<{
 	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
@@ -3433,7 +3436,7 @@ Island.registerObject("[crate]:12414", Island.dynObject<DynType<{
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "[crate]:12414"
+		[Dyn.COPY_KEY]: "[crate]:13179"
 	};
 }, {
 	size: 0,
@@ -3445,7 +3448,7 @@ Island.registerObject("[crate]:12414", Island.dynObject<DynType<{
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:12822", Island.dynObject<DynType<{
+Island.registerObject("[crate]:13588", Island.dynObject<DynType<{
 	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
@@ -3458,7 +3461,7 @@ Island.registerObject("[crate]:12822", Island.dynObject<DynType<{
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "[crate]:12822"
+		[Dyn.COPY_KEY]: "[crate]:13588"
 	};
 }, {
 	size: 0,
@@ -3470,7 +3473,7 @@ Island.registerObject("[crate]:12822", Island.dynObject<DynType<{
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:12825", Island.dynObject<DynType<{
+Island.registerObject("[crate]:13591", Island.dynObject<DynType<{
 	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
@@ -3483,7 +3486,7 @@ Island.registerObject("[crate]:12825", Island.dynObject<DynType<{
 		}>): void => {
 			Dyn.drop(value);
 		},
-		[Dyn.COPY_KEY]: "[crate]:12825"
+		[Dyn.COPY_KEY]: "[crate]:13591"
 	};
 }, {
 	size: 0,
@@ -3495,8 +3498,8 @@ Island.registerObject("[crate]:12825", Island.dynObject<DynType<{
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:12859", Island.rustString, () => {
-	return { [Dyn.COPY_KEY]: "[crate]:12859" };
+Island.registerObject("[crate]:13625", Island.rustString, () => {
+	return { [Dyn.COPY_KEY]: "[crate]:13625" };
 }, {
 	size: 24,
 	align: 8,
@@ -3513,12 +3516,12 @@ Island.registerObject("[crate]:12859", Island.rustString, () => {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:13149", Island.u8, () => {
+Island.registerObject("[crate]:13916", Island.u8, () => {
 	const vt8 = { typeId: "[identity]" };
 	return {
 		...vt8,
 		Any: vt8,
-		[Dyn.COPY_KEY]: "[crate]:13149",
+		[Dyn.COPY_KEY]: "[crate]:13916",
 		[Dyn.PLACED]: true
 	};
 }, {
@@ -3547,7 +3550,7 @@ Dyn.textErrorLayout({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:13564", Island.of<Refused>({
+Island.registerObject("[crate]:14333", Island.of<Refused>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 	},
@@ -3561,7 +3564,7 @@ Island.registerObject("[crate]:13564", Island.of<Refused>({
 		Error: vt2,
 		Debug: impl4,
 		Display: impl5,
-		[Dyn.COPY_KEY]: "[crate]:13564"
+		[Dyn.COPY_KEY]: "[crate]:14333"
 	};
 }, {
 	size: 4,

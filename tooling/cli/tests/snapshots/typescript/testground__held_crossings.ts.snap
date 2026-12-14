@@ -298,7 +298,7 @@ export function drop(self: Noisy): undefined {
 export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_133511(base, by);
+	return closureOf$[crate]_139091(base, by);
 }
 export function noisy(label: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -307,7 +307,7 @@ export function noisy(label: number): {
 	{
 		let unwound = false;
 		try {
-			return closureOf$[crate]_133521(held[0]);
+			return closureOf$[crate]_139101(held[0]);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -1220,7 +1220,7 @@ export function iterators(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let lent: ArrayIter<{
+	let lent2: ArrayIter<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = Vec.intoIter<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -1243,7 +1243,7 @@ export function iterators(): undefined {
 	let v5!: Arguments;
 	const args9: [[number | bigint, [number | bigint, OptionType<number | bigint>]]] = [counted<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(lent)] satisfies [[number | bigint, [number | bigint, OptionType<number | bigint>]]];
+	}["call"]>(lent2)] satisfies [[number | bigint, [number | bigint, OptionType<number | bigint>]]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[number | bigint, [number | bigint, OptionType<number | bigint>]]>([Usize.Debug, Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)])]).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -1260,9 +1260,9 @@ export function iterators(): undefined {
 	let v6!: Arguments;
 	const args11: [number, number] = [stepped<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(lent), stepped<{
+	}["call"]>(lent2), stepped<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(lent)] satisfies [number, number];
+	}["call"]>(lent2)] satisfies [number, number];
 	const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt), Fmt.arg(args11[1], I32.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -1291,7 +1291,7 @@ export function iterators(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [number[]] = [Iter.collectVec(Iter.map(lent, (function_2: {
+	const args13: [number[]] = [Iter.collectVec(Iter.map(lent2, (function_2: {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]): number => {
 		return function_2(panicSite15, Location.stdAt(stdSite0));
@@ -1772,7 +1772,7 @@ export function applyAll<F extends {
 					{
 						let unwound = false;
 						try {
-							s = (Island.instanceValue("[crate]:134364:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+							s = (Island.instanceValue("[crate]:139944:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 								return (argument0: Op<F>): number => {
 									return apply<F>(argument0, drop0);
 								};
@@ -1808,7 +1808,7 @@ export function applyAll<F extends {
 						let unwound2 = false;
 						try {
 							s2 = -1;
-							s3 = (Island.instanceValue("[crate]:134369:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+							s3 = (Island.instanceValue("[crate]:139949:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 								return (argument0: Op<F>): number => {
 									return apply<F>(argument0, drop0);
 								};
@@ -2869,43 +2869,19 @@ export function main(): undefined {
 (function<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(ops: Op<F>[], maybe: OptionType<Op<F>>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [
-		(Island.instanceValue("[crate]:134364:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Op<F>): number => {
-				return apply<F>(argument0, drop0);
-			};
-		}) as unknown) as {
-			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"],
-		(Island.instanceValue("[crate]:134364:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Op<F>): number => {
-				return apply<F>(argument0, drop0);
-			};
-		}) as unknown) as {
-			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"],
-		(Island.instanceValue("[crate]:134364:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Op<F>): number => {
-				return apply<F>(argument0, drop0);
-			};
-		}) as unknown) as {
-			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"],
-		(Island.instanceValue("[crate]:134364:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Op<F>): number => {
-				return apply<F>(argument0, drop0);
-			};
-		}) as unknown) as {
-			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"],
-		(Island.instanceValue("[crate]:134369:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Op<F>): number => {
-				return apply<F>(argument0, drop0);
-			};
-		}) as unknown) as {
-			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"]
-	];
+	return [(Island.instanceValue("[crate]:139944:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: Op<F>): number => {
+			return apply<F>(argument0, drop0);
+		};
+	}) as unknown) as {
+		"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"], (Island.instanceValue("[crate]:139949:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: Op<F>): number => {
+			return apply<F>(argument0, drop0);
+		};
+	}) as unknown) as {
+		"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]];
 })<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(void 0 as never, void 0 as never, {
@@ -2918,57 +2894,33 @@ export function main(): undefined {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:4420", function<F extends {
+Island.registerMaker("values:[crate]:4556", function<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(ops: Op<F>[], maybe: OptionType<Op<F>>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [
-		(Island.instanceValue("[crate]:134364:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Op<F>): number => {
-				return apply<F>(argument0, drop0);
-			};
-		}) as unknown) as {
-			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"],
-		(Island.instanceValue("[crate]:134364:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Op<F>): number => {
-				return apply<F>(argument0, drop0);
-			};
-		}) as unknown) as {
-			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"],
-		(Island.instanceValue("[crate]:134364:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Op<F>): number => {
-				return apply<F>(argument0, drop0);
-			};
-		}) as unknown) as {
-			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"],
-		(Island.instanceValue("[crate]:134364:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Op<F>): number => {
-				return apply<F>(argument0, drop0);
-			};
-		}) as unknown) as {
-			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"],
-		(Island.instanceValue("[crate]:134369:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Op<F>): number => {
-				return apply<F>(argument0, drop0);
-			};
-		}) as unknown) as {
-			"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"]
-	];
+	return [(Island.instanceValue("[crate]:139944:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: Op<F>): number => {
+			return apply<F>(argument0, drop0);
+		};
+	}) as unknown) as {
+		"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"], (Island.instanceValue("[crate]:139949:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: Op<F>): number => {
+			return apply<F>(argument0, drop0);
+		};
+	}) as unknown) as {
+		"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]];
 } as never);
-const closureOf$[crate]_133511 = (base2: number, by2: number): {
+const closureOf$[crate]_139091 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:133511", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:139091", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:133511", Island.of<[number, number]>({
+Island.registerClosure("[crate]:139091", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -2976,20 +2928,20 @@ Island.registerClosure("[crate]:133511", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_133511);
-const closureOf$[crate]_133521 = (held2: number): {
+}), closureOf$[crate]_139091);
+const closureOf$[crate]_139101 = (held2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const held3: number = held2;
-	return Island.closureMade("[crate]:133521", [held2], (): number => {
+	return Island.closureMade("[crate]:139101", [held2], (): number => {
 		return held3;
 	});
 };
-Island.registerClosure("[crate]:133521", Island.of<[number]>({
+Island.registerClosure("[crate]:139101", Island.of<[number]>({
 	encode: (writer, value) => {
 		Island.u8.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_133521);
+}), closureOf$[crate]_139101);

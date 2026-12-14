@@ -232,13 +232,11 @@ extension crate {
                             if !(value != nil) {
                                 break block_1
                             }
-                            let called_closure_0: () -> RydshiftMirror.Reverse<RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>> = { () -> RydshiftMirror.Reverse<RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>> in
+                            let reversed: RydshiftMirror.MutRef<RydshiftMirror.Reverse<RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>>> = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Reverse<RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>> in
                                 return value!.value.0
-                            }
-                            let called_closure_1: (RydshiftMirror.Reverse<RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>>) -> () = { (written: RydshiftMirror.Reverse<RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>>) -> () in
+                            }, set: { (written: RydshiftMirror.Reverse<RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>>) -> () in
                                 value!.value.0 = written
-                            }
-                            let reversed: RydshiftMirror.MutRef<RydshiftMirror.Reverse<RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>>> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+                            })
                             let pinned: RydshiftMirror.Box<RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>> = value!.value.1
                             do {
                                 let value_1: RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = reversed.value._0
@@ -271,21 +269,21 @@ extension crate {
                         return
                     }
                 } catch let panic {
-                    let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_more) {
                             try more.drop()
                         }
                     }
-                    RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                     throw panic
                 }
             } catch let panic_1 {
-                let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_function) {
                         try function.drop()
                     }
                 }
-                RydshiftMirror.Panics.unwinding(panic_1, called_closure_3)
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
                 throw panic_1
             }
         }
@@ -396,29 +394,29 @@ extension crate {
                 let provided: RydshiftMirror.MapIter<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, Swift.UInt8>
                 if Witness3.owns(.map) {
                     live_functions = false
-                    let operand_2: Swift.Optional<T2> = .`some`(functions)
+                    let operand_2: T2 = functions
                     let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (function_1: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        let operand_3: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function_1)
-                        return try operand_3!.call((1 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_wrappers.rs", line: (105 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                        let operand_3: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = function_1
+                        return try operand_3.call((1 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_wrappers.rs", line: (105 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                     }
                     let value = RydshiftMirror.Owning(called_closure_0, drop: nil)
                     let called_closure_1: (RydshiftMirror.Owning<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, Swift.UInt8>) -> (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted: RydshiftMirror.Owning<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, Swift.UInt8>) -> (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return { (argument: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return try adapted.call(argument)
+                        return { (argument_1: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try adapted.call(argument_1)
                         }
                     }
-                    provided = try Witness3.map(operand_2!, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.UInt8>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_wrappers.rs", line: (105 as Swift.UInt32), column: (15 as Swift.UInt32)))
+                    provided = try Witness3.map(operand_2, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.UInt8>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_wrappers.rs", line: (105 as Swift.UInt32), column: (15 as Swift.UInt32)))
                 } else {
                     live_functions = false
-                    let operand: Swift.Optional<T2> = .`some`(functions)
+                    let operand: T2 = functions
                     let called_closure_2: (T2) throws(RydshiftMirror.Panic) -> () = { (dropped: T2) throws(RydshiftMirror.Panic) -> () in
                         try DropT2.drop(dropped)
                     }
                     let called_closure_3: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (function: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        let operand_1: Swift.Optional<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = .`some`(function)
-                        return try operand_1!.call((1 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_wrappers.rs", line: (105 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                        let operand_1: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = function
+                        return try operand_1.call((1 as Swift.UInt8), RydshiftMirror.Location(file: "tooling/fixtures/src/object_placed_wrappers.rs", line: (105 as Swift.UInt32), column: (30 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
                     }
-                    provided = RydshiftMirror.SteppedOwning<Witness3>(operand!, called_closure_2).map(called_closure_3)
+                    provided = RydshiftMirror.SteppedOwning<Witness3>(operand, called_closure_2).map(called_closure_3)
                 }
                 let result: RydshiftMirror.Vec<Swift.UInt8> = try provided.collectVec(RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int)))
                 if RydshiftMirror.Live.holds(live_functions) {
@@ -448,8 +446,8 @@ extension crate {
                         let called_closure_0: (@escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = { (crossing_1: @escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> in
                             let value = RydshiftMirror.Owning(crossing_1, drop: nil)
                             let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                return { (argument: Swift.UInt8, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                    return try adapted.call(argument)
+                                return { (argument_1: Swift.UInt8, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                    return try adapted.call(argument_1)
                                 }
                             }
                             let crossed: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = value.adapted(called_closure_0)
@@ -463,8 +461,8 @@ extension crate {
                         let called_closure_1: (RydshiftMirror.LinkedList<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>) -> RydshiftMirror.LinkedList<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> = { (crossing_2: RydshiftMirror.LinkedList<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>) -> RydshiftMirror.LinkedList<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> in
                             let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (crossing_3: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                                 let value_1 = crossing_3
-                                let crossed_2: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_1: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                    return try value_1.call(argument_1, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                                let crossed_2: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_2: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                    return try value_1.call(argument_2, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
                                 }
                                 return crossed_2
                             }
@@ -474,13 +472,13 @@ extension crate {
                         original.takeBack(lent, called_closure_1)
                     }
                     let called_closure_2: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_1: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return { (argument_2: Swift.UInt8, caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return try adapted_1.call(argument_2)
+                        return { (argument_4: Swift.UInt8, caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try adapted_1.call(argument_4)
                         }
                     }
                     let called_closure_3: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_2: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return { (argument_3: Swift.UInt8, caller_2: RydshiftMirror.Location, trait_caller_2: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return try adapted_2.call(argument_3)
+                        return { (argument_6: Swift.UInt8, caller_2: RydshiftMirror.Location, trait_caller_2: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try adapted_2.call(argument_6)
                         }
                     }
                     try crate.object_placed_wrappers.listed(lent, value_2.adapted(called_closure_2), value_3.adapted(called_closure_3))
@@ -490,8 +488,8 @@ extension crate {
                 let called_closure_0: (@escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = { (crossing_4: @escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> in
                     let value_4 = RydshiftMirror.Owning(crossing_4, drop: nil)
                     let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_3: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return { (argument_4: Swift.UInt8, caller_3: RydshiftMirror.Location, trait_caller_3: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return try adapted_3.call(argument_4)
+                        return { (argument_8: Swift.UInt8, caller_3: RydshiftMirror.Location, trait_caller_3: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try adapted_3.call(argument_8)
                         }
                     }
                     let crossed_4: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = value_4.adapted(called_closure_0)
@@ -499,8 +497,8 @@ extension crate {
                 }
                 let called_closure_1: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (crossing_5: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                     let value_5 = crossing_5
-                    let crossed_5: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_5: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return try value_5.call(argument_5, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                    let crossed_5: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_9: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                        return try value_5.call(argument_9, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
                     }
                     return crossed_5
                 }
@@ -530,8 +528,8 @@ extension crate {
                             let field: Swift.UInt8 = crossing_8.rank
                             let value_8 = RydshiftMirror.Owning(crossing_8.run, drop: nil)
                             let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_4: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                return { (argument_6: Swift.UInt8, caller_4: RydshiftMirror.Location, trait_caller_4: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                    return try adapted_4.call(argument_6)
+                                return { (argument_11: Swift.UInt8, caller_4: RydshiftMirror.Location, trait_caller_4: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                    return try adapted_4.call(argument_11)
                                 }
                             }
                             let field_1: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = value_8.adapted(called_closure_0)
@@ -542,8 +540,8 @@ extension crate {
                             let crossing_10: crate.object_placed_wrappers.Ranked<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = crossing_9
                             let field_2: Swift.UInt8 = crossing_10.rank
                             let value_9 = crossing_10.run
-                            let field_3: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_7: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                return try value_9.call(argument_7, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                            let field_3: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_12: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                return try value_9.call(argument_12, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
                             }
                             let crossed_9: crate.object_placed_wrappers.Ranked<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> = crate.object_placed_wrappers.Ranked<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>(rank: field_2, run: field_3)
                             return crossed_9
@@ -558,8 +556,8 @@ extension crate {
                                 let crossing_13: crate.object_placed_wrappers.Ranked<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>> = crossing_12
                                 let field_4: Swift.UInt8 = crossing_13.rank
                                 let value_10 = crossing_13.run
-                                let field_5: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_8: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                    return try value_10.call(argument_8, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                                let field_5: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_13: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                    return try value_10.call(argument_13, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
                                 }
                                 let crossed_12: crate.object_placed_wrappers.Ranked<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> = crate.object_placed_wrappers.Ranked<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>(rank: field_4, run: field_5)
                                 return crossed_12
@@ -569,8 +567,8 @@ extension crate {
                                 let field_6: Swift.UInt8 = crossing_15.rank
                                 let value_11 = RydshiftMirror.Owning(crossing_15.run, drop: nil)
                                 let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_5: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                    return { (argument_9: Swift.UInt8, caller_5: RydshiftMirror.Location, trait_caller_5: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                        return try adapted_5.call(argument_9)
+                                    return { (argument_15: Swift.UInt8, caller_5: RydshiftMirror.Location, trait_caller_5: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                        return try adapted_5.call(argument_15)
                                     }
                                 }
                                 let field_7: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = value_11.adapted(called_closure_0)
@@ -583,26 +581,26 @@ extension crate {
                         original_1.takeBack(lent_1, called_closure_7)
                     }
                     let called_closure_8: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_6: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return { (argument_10: Swift.UInt8, caller_6: RydshiftMirror.Location, trait_caller_6: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return try adapted_6.call(argument_10)
+                        return { (argument_17: Swift.UInt8, caller_6: RydshiftMirror.Location, trait_caller_6: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try adapted_6.call(argument_17)
                         }
                     }
                     let called_closure_9: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_7: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return { (argument_11: Swift.UInt8, caller_7: RydshiftMirror.Location, trait_caller_7: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return try adapted_7.call(argument_11)
+                        return { (argument_19: Swift.UInt8, caller_7: RydshiftMirror.Location, trait_caller_7: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try adapted_7.call(argument_19)
                         }
                     }
                     try crate.object_placed_wrappers.heaped(lent_1, value_12.adapted(called_closure_8), value_13.adapted(called_closure_9), RydshiftMirror.TableItems.Of<crate.object_placed_wrappers._Layout1>.self)
                 }
             }
             let called_closure_10: (RydshiftMirror.BinaryHeap<crate.object_placed_wrappers.Ranked<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(Swift.UInt8, Swift.UInt8)> = { (heap: RydshiftMirror.BinaryHeap<crate.object_placed_wrappers.Ranked<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<(Swift.UInt8, Swift.UInt8)> in
-                let operand_1: Swift.Optional<RydshiftMirror.Iter<crate.object_placed_wrappers.Ranked<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>>> = .`some`(heap.iter())
+                let operand_1: RydshiftMirror.Iter<crate.object_placed_wrappers.Ranked<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>> = heap.iter()
                 let called_closure_0: (crate.object_placed_wrappers.Ranked<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>) throws(RydshiftMirror.Panic) -> (Swift.UInt8, Swift.UInt8) = { (ranked: crate.object_placed_wrappers.Ranked<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8>) throws(RydshiftMirror.Panic) -> (Swift.UInt8, Swift.UInt8) in
                     let value_15: Swift.UInt8 = ranked.rank
                     let value_14 = ranked.run
                     return (value_15, try value_14((1 as Swift.UInt8)))
                 }
-                return try operand_1!.map(called_closure_0).collectVec(RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (1 as Swift.Int)))
+                return try operand_1.map(called_closure_0).collectVec(RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (1 as Swift.Int)))
             }
             let heaps_1: RydshiftMirror.Vec<RydshiftMirror.Vec<(Swift.UInt8, Swift.UInt8)>> = try RydshiftMirror.Elements(heaps.elements[...], .coercible).map(called_closure_10).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
             do {
@@ -627,8 +625,8 @@ extension crate {
                         let called_closure_0: (@escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = { (crossing_17: @escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> in
                             let value_19 = RydshiftMirror.Owning(crossing_17, drop: nil)
                             let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_8: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                return { (argument_12: Swift.UInt8, caller_8: RydshiftMirror.Location, trait_caller_8: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                    return try adapted_8.call(argument_12)
+                                return { (argument_21: Swift.UInt8, caller_8: RydshiftMirror.Location, trait_caller_8: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                    return try adapted_8.call(argument_21)
                                 }
                             }
                             let crossed_16: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = value_19.adapted(called_closure_0)
@@ -637,8 +635,8 @@ extension crate {
                         let called_closure_1: (@escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = { (crossing_18: @escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> in
                             let value_20 = RydshiftMirror.Owning(crossing_18, drop: nil)
                             let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_9: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                return { (argument_13: Swift.UInt8, caller_9: RydshiftMirror.Location, trait_caller_9: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                    return try adapted_9.call(argument_13)
+                                return { (argument_23: Swift.UInt8, caller_9: RydshiftMirror.Location, trait_caller_9: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                    return try adapted_9.call(argument_23)
                                 }
                             }
                             let crossed_17: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = value_20.adapted(called_closure_0)
@@ -652,15 +650,15 @@ extension crate {
                             let value_21 = crossing_19
                             let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (crossing_20: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                                 let value_22 = crossing_20
-                                let crossed_19: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_14: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                    return try value_22.call(argument_14, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                                let crossed_19: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_24: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                    return try value_22.call(argument_24, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
                                 }
                                 return crossed_19
                             }
                             let called_closure_1: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (crossing_21: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                                 let value_23 = crossing_21
-                                let crossed_20: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_15: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                    return try value_23.call(argument_15, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                                let crossed_20: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_25: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                    return try value_23.call(argument_25, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
                                 }
                                 return crossed_20
                             }
@@ -669,13 +667,13 @@ extension crate {
                         })
                     }
                     let called_closure_12: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_10: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return { (argument_16: Swift.UInt8, caller_10: RydshiftMirror.Location, trait_caller_10: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return try adapted_10.call(argument_16)
+                        return { (argument_27: Swift.UInt8, caller_10: RydshiftMirror.Location, trait_caller_10: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try adapted_10.call(argument_27)
                         }
                     }
                     let called_closure_13: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_11: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return { (argument_17: Swift.UInt8, caller_11: RydshiftMirror.Location, trait_caller_11: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return try adapted_11.call(argument_17)
+                        return { (argument_29: Swift.UInt8, caller_11: RydshiftMirror.Location, trait_caller_11: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try adapted_11.call(argument_29)
                         }
                     }
                     try crate.object_placed_wrappers.wrapped(lent_2, value_24.adapted(called_closure_12), value_25.adapted(called_closure_13))
@@ -687,8 +685,8 @@ extension crate {
                 let called_closure_0: (@escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = { (crossing_22: @escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> in
                     let value_26 = RydshiftMirror.Owning(crossing_22, drop: nil)
                     let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_12: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return { (argument_18: Swift.UInt8, caller_12: RydshiftMirror.Location, trait_caller_12: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return try adapted_12.call(argument_18)
+                        return { (argument_31: Swift.UInt8, caller_12: RydshiftMirror.Location, trait_caller_12: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try adapted_12.call(argument_31)
                         }
                     }
                     let crossed_22: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = value_26.adapted(called_closure_0)
@@ -696,16 +694,16 @@ extension crate {
                 }
                 let called_closure_1: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (crossing_23: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                     let value_27 = crossing_23
-                    let crossed_23: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_19: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return try value_27.call(argument_19, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                    let crossed_23: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_32: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                        return try value_27.call(argument_32, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
                     }
                     return crossed_23
                 }
                 let called_closure_2: (@escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = { (crossing_24: @escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> in
                     let value_28 = RydshiftMirror.Owning(crossing_24, drop: nil)
                     let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_13: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return { (argument_20: Swift.UInt8, caller_13: RydshiftMirror.Location, trait_caller_13: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return try adapted_13.call(argument_20)
+                        return { (argument_34: Swift.UInt8, caller_13: RydshiftMirror.Location, trait_caller_13: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try adapted_13.call(argument_34)
                         }
                     }
                     let crossed_24: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = value_28.adapted(called_closure_0)
@@ -713,8 +711,8 @@ extension crate {
                 }
                 let called_closure_3: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (crossing_25: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                     let value_29 = crossing_25
-                    let crossed_25: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_21: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return try value_29.call(argument_21, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                    let crossed_25: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_35: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                        return try value_29.call(argument_35, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
                     }
                     return crossed_25
                 }
@@ -742,8 +740,8 @@ extension crate {
                             let called_closure_0: (@escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = { (crossing_28: @escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> in
                                 let value_32 = RydshiftMirror.Owning(crossing_28, drop: nil)
                                 let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_14: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                    return { (argument_22: Swift.UInt8, caller_14: RydshiftMirror.Location, trait_caller_14: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                        return try adapted_14.call(argument_22)
+                                    return { (argument_37: Swift.UInt8, caller_14: RydshiftMirror.Location, trait_caller_14: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                        return try adapted_14.call(argument_37)
                                     }
                                 }
                                 let crossed_26: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = value_32.adapted(called_closure_0)
@@ -756,8 +754,8 @@ extension crate {
                             let called_closure_0: (@escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = { (crossing_30: @escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> in
                                 let value_33 = RydshiftMirror.Owning(crossing_30, drop: nil)
                                 let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_15: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                    return { (argument_23: Swift.UInt8, caller_15: RydshiftMirror.Location, trait_caller_15: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                        return try adapted_15.call(argument_23)
+                                    return { (argument_39: Swift.UInt8, caller_15: RydshiftMirror.Location, trait_caller_15: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                        return try adapted_15.call(argument_39)
                                     }
                                 }
                                 let crossed_28: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = value_33.adapted(called_closure_0)
@@ -775,8 +773,8 @@ extension crate {
                             let called_closure_0: (Swift.ArraySlice<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>) -> Swift.ArraySlice<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> = { (crossing_32: Swift.ArraySlice<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>) -> Swift.ArraySlice<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> in
                                 let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (crossing_33: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                                     let value_34 = crossing_33
-                                    let crossed_31: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_24: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                        return try value_34.call(argument_24, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                                    let crossed_31: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_40: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                        return try value_34.call(argument_40, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
                                     }
                                     return crossed_31
                                 }
@@ -786,8 +784,8 @@ extension crate {
                             let called_closure_1: (RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>) -> RydshiftMirror.Vec<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> = { (crossing_34: RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>) -> RydshiftMirror.Vec<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> in
                                 let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (crossing_35: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                                     let value_35 = crossing_35
-                                    let crossed_33: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_25: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                        return try value_35.call(argument_25, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                                    let crossed_33: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_41: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                        return try value_35.call(argument_41, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
                                     }
                                     return crossed_33
                                 }
@@ -800,8 +798,8 @@ extension crate {
                         original_3.takeBack(lent_3, called_closure_16)
                     }
                     let called_closure_17: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_16: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return { (argument_26: Swift.UInt8, caller_16: RydshiftMirror.Location, trait_caller_16: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return try adapted_16.call(argument_26)
+                        return { (argument_43: Swift.UInt8, caller_16: RydshiftMirror.Location, trait_caller_16: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try adapted_16.call(argument_43)
                         }
                     }
                     try crate.object_placed_wrappers.owned(lent_3, value_36.adapted(called_closure_17), RydshiftMirror.OwningClone<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>.self, RydshiftMirror.TableItems.Of<crate.object_placed_wrappers._Layout1>.self)
@@ -811,8 +809,8 @@ extension crate {
                 let called_closure_0: (@escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = { (crossing_36: @escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> in
                     let value_37 = RydshiftMirror.Owning(crossing_36, drop: nil)
                     let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_17: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return { (argument_27: Swift.UInt8, caller_17: RydshiftMirror.Location, trait_caller_17: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return try adapted_17.call(argument_27)
+                        return { (argument_45: Swift.UInt8, caller_17: RydshiftMirror.Location, trait_caller_17: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try adapted_17.call(argument_45)
                         }
                     }
                     let crossed_36: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = value_37.adapted(called_closure_0)
@@ -820,8 +818,8 @@ extension crate {
                 }
                 let called_closure_1: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (crossing_37: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                     let value_38 = crossing_37
-                    let crossed_37: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_28: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return try value_38.call(argument_28, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                    let crossed_37: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_46: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                        return try value_38.call(argument_46, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
                     }
                     return crossed_37
                 }
@@ -849,8 +847,8 @@ extension crate {
                             let called_closure_0: (@escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = { (crossing_40: @escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> in
                                 let value_41 = RydshiftMirror.Owning(crossing_40, drop: nil)
                                 let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_18: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                    return { (argument_29: Swift.UInt8, caller_18: RydshiftMirror.Location, trait_caller_18: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                        return try adapted_18.call(argument_29)
+                                    return { (argument_48: Swift.UInt8, caller_18: RydshiftMirror.Location, trait_caller_18: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                        return try adapted_18.call(argument_48)
                                     }
                                 }
                                 let crossed_38: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = value_41.adapted(called_closure_0)
@@ -868,8 +866,8 @@ extension crate {
                             let called_closure_0: (RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>) -> RydshiftMirror.Vec<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> = { (crossing_42: RydshiftMirror.Vec<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>) -> RydshiftMirror.Vec<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> in
                                 let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (crossing_43: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                                     let value_42 = crossing_43
-                                    let crossed_41: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_30: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                        return try value_42.call(argument_30, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                                    let crossed_41: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_49: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                        return try value_42.call(argument_49, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
                                     }
                                     return crossed_41
                                 }
@@ -882,8 +880,8 @@ extension crate {
                         original_4.takeBack(lent_4, called_closure_21)
                     }
                     let called_closure_22: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_19: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                        return { (argument_31: Swift.UInt8, caller_19: RydshiftMirror.Location, trait_caller_19: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return try adapted_19.call(argument_31)
+                        return { (argument_51: Swift.UInt8, caller_19: RydshiftMirror.Location, trait_caller_19: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try adapted_19.call(argument_51)
                         }
                     }
                     try crate.object_placed_wrappers.optional(lent_4, value_43.adapted(called_closure_22))
@@ -894,8 +892,8 @@ extension crate {
                     let called_closure_0: (@escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = { (crossing_44: @escaping (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8) -> RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> in
                         let value_44 = RydshiftMirror.Owning(crossing_44, drop: nil)
                         let called_closure_0: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (adapted_20: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return { (argument_32: Swift.UInt8, caller_20: RydshiftMirror.Location, trait_caller_20: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                                return try adapted_20.call(argument_32)
+                            return { (argument_53: Swift.UInt8, caller_20: RydshiftMirror.Location, trait_caller_20: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                                return try adapted_20.call(argument_53)
                             }
                         }
                         let crossed_44: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = value_44.adapted(called_closure_0)
@@ -903,8 +901,8 @@ extension crate {
                     }
                     let called_closure_1: (RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (crossing_45: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>) -> (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
                         let value_45 = crossing_45
-                        let crossed_45: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_33: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                            return try value_45.call(argument_33, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
+                        let crossed_45: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument_54: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                            return try value_45.call(argument_54, RydshiftMirror.StdLocations.current.library.fnCall, RydshiftMirror.StdLocations.current.library.fnCall)
                         }
                         return crossed_45
                     }
@@ -983,7 +981,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 5501970059769913640, high: 18213156778035284919)
+                return RydshiftMirror.TypeId(low: 14863591179649697846, high: 2791437491581055092)
             }
         }
 

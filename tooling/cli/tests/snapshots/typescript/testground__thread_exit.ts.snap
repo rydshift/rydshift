@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U32, Bool, Str, Fmt, Closure, print, LocalKey, Island, panicArguments, unwinding, Result, Tuple, Cell, RefCell, BorrowRef, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, CellType, RefCellType, BorrowRefType, LocalKeyType, Remade, LocationType } from "@rydshift/mirror";
+import { U32, Bool, Str, Fmt, Closure, print, LocalKey, Island, panicArguments, unwinding, Result, Tuple, derefPlace, Cell, RefCell, BorrowRef, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, CellType, RefCellType, BorrowRefType, LocalKeyType, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_4 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/thread_exit.rs", 16, 54);
@@ -400,7 +400,7 @@ export function main(): undefined {
 	}
 	const s3: LocalKeyType<RefCellType<Watcher>> = FIRST();
 	let v8!: Remade<{
-		"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): undefined;
+		"call"(arg0: Watcher | Ref<Watcher>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]>;
 	const capture5: Loud = { 0: "with_borrow_mut closure" } satisfies Loud;
 	let live3 = true;
@@ -409,10 +409,11 @@ export function main(): undefined {
 		try {
 			live3 = false;
 			const make3 = (capture6: Loud): Remade<{
-				"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): undefined;
+				"call"(arg0: Watcher | Ref<Watcher>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"]> => {
 				let owned3 = true;
-				return Closure.remade(Closure.owning((first3: Watcher): undefined => {
+				return Closure.remade(Closure.owning((handed: Watcher | Ref<Watcher>): undefined => {
+					const first3: Watcher = derefPlace<Watcher>((handed as unknown) as Watcher);
 					first3[0] = "changed";
 					return;
 				}, (): void => {
@@ -420,7 +421,7 @@ export function main(): undefined {
 						dropGlue4(capture6);
 					}
 				}), (): Remade<{
-					"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): undefined;
+					"call"(arg0: Watcher | Ref<Watcher>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 				}["call"]> => {
 					const made3: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue4], Location.stdAt(stdSite0)).clone([capture6]);
 					return make3(made3[0]);
@@ -444,7 +445,7 @@ export function main(): undefined {
 		}
 	}
 	const closure3: Remade<{
-		"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): undefined;
+		"call"(arg0: Watcher | Ref<Watcher>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]> = v8;
 	let v9!: undefined;
 	{
@@ -700,7 +701,7 @@ export function panicCaseWithBorrowClosure(): undefined {
 export function panicCaseWithBorrowMutClosure(): undefined {
 	const s: LocalKeyType<RefCellType<Watcher>> = FIRST();
 	let v!: Remade<{
-		"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): never;
+		"call"(arg0: Watcher | Ref<Watcher>, caller0?: LocationType, traitCaller?: LocationType): never;
 	}["call"]>;
 	const capture: Loud = { 0: "with_borrow_mut panic closure" } satisfies Loud;
 	let live = true;
@@ -709,17 +710,18 @@ export function panicCaseWithBorrowMutClosure(): undefined {
 		try {
 			live = false;
 			const make = (capture2: Loud): Remade<{
-				"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): never;
+				"call"(arg0: Watcher | Ref<Watcher>, caller0?: LocationType, traitCaller?: LocationType): never;
 			}["call"]> => {
 				let owned = true;
-				return Closure.remade(Closure.owning((_first: Watcher): never => {
+				return Closure.remade(Closure.owning((handed: Watcher | Ref<Watcher>): never => {
+					const _first: Watcher = derefPlace<Watcher>((handed as unknown) as Watcher);
 					return panicArguments(Fmt.compose(["with_borrow_mut closure panics"], [], []), panicSite8);
 				}, (): void => {
 					if (owned) {
 						dropGlue4(capture2);
 					}
 				}), (): Remade<{
-					"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): never;
+					"call"(arg0: Watcher | Ref<Watcher>, caller0?: LocationType, traitCaller?: LocationType): never;
 				}["call"]> => {
 					const made: [Loud] = Tuple.Clone<[Loud]>([impl0_2], [dropGlue4], Location.stdAt(stdSite0)).clone([capture2]);
 					return make(made[0]);
@@ -743,7 +745,7 @@ export function panicCaseWithBorrowMutClosure(): undefined {
 		}
 	}
 	const closure: Remade<{
-		"call"(arg0: Watcher, caller0?: LocationType, traitCaller?: LocationType): never;
+		"call"(arg0: Watcher | Ref<Watcher>, caller0?: LocationType, traitCaller?: LocationType): never;
 	}["call"]> = v;
 	let v2!: never;
 	{
@@ -764,8 +766,8 @@ export function panicCaseWithBorrowMutClosure(): undefined {
 	}
 	return;
 }
-Island.registerValue("[crate]:9077", FIRST());
-Island.registerValue("[crate]:9078", SECOND());
-Island.registerValue("[crate]:9079", MAKER());
-Island.registerValue("[crate]:9080", LATE());
-Island.registerValue("[crate]:9081", COUNT());
+Island.registerValue("[crate]:9777", FIRST());
+Island.registerValue("[crate]:9778", SECOND());
+Island.registerValue("[crate]:9779", MAKER());
+Island.registerValue("[crate]:9780", LATE());
+Island.registerValue("[crate]:9781", COUNT());

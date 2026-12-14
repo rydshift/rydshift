@@ -5,7 +5,7 @@ import "./fixtures.std-locations.ts";
 import { I32, U8, Fmt, print, Vec, unwinding, Discriminant, HashMap, HashSet, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { Arguments, Argument, HashSetType, BTreeSetType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/set_operators.rs", 8, 5);
-function added<T>(left: T, right: T, dictionary1: {
+export function added<T>(left: T, right: T, dictionary1: {
 	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -63,10 +63,10 @@ function added<T>(left: T, right: T, dictionary1: {
 		}
 	}
 }
-function wrappingWitness(): number {
+export function wrappingWitness(): number {
 	return added<number>(20, 22, { add: U8.wrappingAdd });
 }
-function checkedWitness(): number {
+export function checkedWitness(): number {
 	return Iter.sum(Vec.intoIter<number>([40, 2] satisfies number[], void 0, "positional"), U8);
 }
 export function main(): undefined {
@@ -166,8 +166,9 @@ export function main(): undefined {
 			}, HashMap.WIDE);
 		} }.sub(hashLeft, hashRight)
 	] satisfies HashSetType<number, RandomStateType>[];
-	loop: for (const item of hashResults) {
-		const result: HashSetType<number, RandomStateType> = item;
+	const len = hashResults.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const result: HashSetType<number, RandomStateType> = hashResults[i] as HashSetType<number, RandomStateType>;
 		let values: number[] = Iter.collectVec(HashSet.iter(result), void 0, {
 			size: 4,
 			align: 4,

@@ -110,7 +110,7 @@ export type CounterObjectRecord<Self> = {
 	"bump"(arg0: Self | Ref<Self>): number;
 	"name"(arg0: Self): RustStringType;
 };
-type Step = {
+export type Step = {
 	by: number;
 	total: number;
 };
@@ -175,7 +175,7 @@ export type ObserverRecord<Self> = {
 export type ObserverObjectRecord<Self> = {
 	"seen"(arg0: Self, arg1: number): undefined;
 };
-type Log = {
+export type Log = {
 	prefix: string;
 };
 export function seen(self: Log, value: number): undefined {
@@ -228,7 +228,7 @@ export function drop_2(self: Log): undefined {
 	print(v);
 	return;
 }
-function notify(observers: DynType<{
+export function notify(observers: DynType<{
 	"seen"(arg0: unknown, arg1: number): undefined;
 } & {
 	readonly Observer: {

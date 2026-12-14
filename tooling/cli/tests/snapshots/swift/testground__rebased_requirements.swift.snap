@@ -8,7 +8,7 @@ extension crate {
         public protocol Keyed {
             associatedtype Value
 
-            static func __Associated7739_Out_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
+            static func __Associated8685_Out_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
 
             static func _shim_make<Required0: RydshiftMirror.TypeLayoutKind>(_ param0: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, _ required0: Required0.Type) throws(RydshiftMirror.Panic) -> Any
 
@@ -19,9 +19,9 @@ extension crate {
             static func read<Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Any, _ param1: Swift.UInt32, _ required0: Required0.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32
         }
 
-        public enum Keyed__Associated7739_Out_Glue<Witness2: Keyed, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
+        public enum Keyed__Associated8685_Out_Glue<Witness2: Keyed, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
             public static var erased: any RydshiftMirror.DropGlue.Type {
-                    return Witness2.__Associated7739_Out_glue(Drop_Own0.self)
+                    return Witness2.__Associated8685_Out_glue(Drop_Own0.self)
             }
         }
 
@@ -33,7 +33,7 @@ extension crate {
         public enum impl0: crate.rebased_requirements.Keyed {
             public typealias Value = crate.rebased_requirements.Direct
 
-            public static func __Associated7739_Out_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
+            public static func __Associated8685_Out_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
                 return Drop_Own0.self
             }
 
@@ -45,12 +45,12 @@ extension crate {
                 return try Self.make(make, required0)
             }
 
-            public static func make<Required0: RydshiftMirror.TypeLayoutKind>(_ param0: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, _ required0: Required0.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Any {
+            @_disfavoredOverload public static func make<LentRequired0: RydshiftMirror.TypeLayoutKind>(_ param0: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, _ required0: LentRequired0.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Any {
                 let given: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> = try Self.make(param0, required0)
                 return given
             }
 
-            public static func _shim_make<Required0: RydshiftMirror.TypeLayoutKind>(_ param0: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, _ required0: Required0.Type) throws(RydshiftMirror.Panic) -> Any {
+            @_disfavoredOverload public static func _shim_make<LentRequired0: RydshiftMirror.TypeLayoutKind>(_ param0: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, _ required0: LentRequired0.Type) throws(RydshiftMirror.Panic) -> Any {
                 let given: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> = try Self.make(param0, required0)
                 return given
             }
@@ -84,11 +84,11 @@ extension crate {
                 return try Self.read(out, value, required0)
             }
 
-            public static func read<Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Any, _ param1: Swift.UInt32, _ required0: Required0.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            @_disfavoredOverload public static func read<LentRequired0: RydshiftMirror.TypeLayoutKind>(_ param0: Any, _ param1: Swift.UInt32, _ required0: LentRequired0.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                 return try Self.read((param0 as? RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>)!, param1, required0)
             }
 
-            public static func _shim_read<Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Any, _ param1: Swift.UInt32, _ required0: Required0.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            @_disfavoredOverload public static func _shim_read<LentRequired0: RydshiftMirror.TypeLayoutKind>(_ param0: Any, _ param1: Swift.UInt32, _ required0: LentRequired0.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                 return try Self.read((param0 as? RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>)!, param1, required0)
             }
 
@@ -106,7 +106,7 @@ extension crate {
         public enum impl1: crate.rebased_requirements.Keyed {
             public typealias Value = crate.rebased_requirements.Counted
 
-            public static func __Associated7739_Out_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
+            public static func __Associated8685_Out_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
                 return crate.rebased_requirements.drop_glue_0<_Own0, Drop_Own0>.self
             }
 
@@ -118,12 +118,12 @@ extension crate {
                 return try Self.make(make, required0)
             }
 
-            public static func make<Required0: RydshiftMirror.TypeLayoutKind>(_ param0: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, _ required0: Required0.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Any {
+            @_disfavoredOverload public static func make<LentRequired0: RydshiftMirror.TypeLayoutKind>(_ param0: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, _ required0: LentRequired0.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Any {
                 let given: (RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, Swift.UInt32) = try Self.make(param0, required0)
                 return given
             }
 
-            public static func _shim_make<Required0: RydshiftMirror.TypeLayoutKind>(_ param0: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, _ required0: Required0.Type) throws(RydshiftMirror.Panic) -> Any {
+            @_disfavoredOverload public static func _shim_make<LentRequired0: RydshiftMirror.TypeLayoutKind>(_ param0: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, _ required0: LentRequired0.Type) throws(RydshiftMirror.Panic) -> Any {
                 let given: (RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, Swift.UInt32) = try Self.make(param0, required0)
                 return given
             }
@@ -158,11 +158,11 @@ extension crate {
                 return try Self.read(out, value, required0)
             }
 
-            public static func read<Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Any, _ param1: Swift.UInt32, _ required0: Required0.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            @_disfavoredOverload public static func read<LentRequired0: RydshiftMirror.TypeLayoutKind>(_ param0: Any, _ param1: Swift.UInt32, _ required0: LentRequired0.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                 return try Self.read((param0 as? (RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, Swift.UInt32))!, param1, required0)
             }
 
-            public static func _shim_read<Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Any, _ param1: Swift.UInt32, _ required0: Required0.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            @_disfavoredOverload public static func _shim_read<LentRequired0: RydshiftMirror.TypeLayoutKind>(_ param0: Any, _ param1: Swift.UInt32, _ required0: LentRequired0.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                 return try Self.read((param0 as? (RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, Swift.UInt32))!, param1, required0)
             }
 
@@ -207,6 +207,18 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Placed<ObjectImplWitness: crate.rebased_requirements.Ranking>: Object_Ranking {
@@ -220,6 +232,7 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
@@ -228,6 +241,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -242,6 +269,7 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
@@ -250,6 +278,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -288,15 +330,15 @@ extension crate {
                     }
                     let value_3 = RydshiftMirror.Owning(value_2, drop: nil)
                     let called_closure_0: (RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (adapted: RydshiftMirror.Owning<Swift.UInt32, Swift.UInt32>) -> (Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                        return { (argument: Swift.UInt32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                            return try adapted.call(argument)
+                        return { (argument_1: Swift.UInt32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                            return try adapted.call(argument_1)
                         }
                     }
                     let operand_1: Any = try Witness1.make(value_3.adapted(called_closure_0), crate.rebased_requirements._Composed0<Required0>.self, RydshiftMirror.Location(file: "tooling/testground/src/rebased_requirements.rs", line: (59 as Swift.UInt32), column: (21 as Swift.UInt32)))
                     return (operand_1, value)
                 }
                 let held: RydshiftMirror.Vec<(Any, Swift.UInt32)> = try operand.map(called_closure_0).dropping({ (dropped: (Any, Swift.UInt32)) throws(RydshiftMirror.Panic) -> () in
-                    try crate.rebased_requirements.Keyed__Associated7739_Out_Glue<Witness1, RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, RydshiftMirror.OwningGlue<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>.drop(dropped.0)
+                    try crate.rebased_requirements.Keyed__Associated8685_Out_Glue<Witness1, RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, RydshiftMirror.OwningGlue<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>.drop(dropped.0)
                 }).collectVec(RydshiftMirror.VecGrowth(RydshiftMirror.TableItems.Of<crate.rebased_requirements._Composed1<Required1, crate.rebased_requirements._Layout0>>.self))
                 var live_held: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
@@ -327,7 +369,7 @@ extension crate {
                     if RydshiftMirror.Live.holds(live_held) {
                         live_held = false
                         try RydshiftMirror.Panics.dropAll(held.elements, { (element: (Any, Swift.UInt32)) throws(RydshiftMirror.Panic) -> () in
-                            try crate.rebased_requirements.Keyed__Associated7739_Out_Glue<Witness1, RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, RydshiftMirror.OwningGlue<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>.drop(element.0)
+                            try crate.rebased_requirements.Keyed__Associated8685_Out_Glue<Witness1, RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, RydshiftMirror.OwningGlue<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>.drop(element.0)
                         })
                     }
                     return result
@@ -335,7 +377,7 @@ extension crate {
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_held) {
                             try RydshiftMirror.Panics.dropAll(held.elements, { (element: (Any, Swift.UInt32)) throws(RydshiftMirror.Panic) -> () in
-                                try crate.rebased_requirements.Keyed__Associated7739_Out_Glue<Witness1, RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, RydshiftMirror.OwningGlue<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>.drop(element.0)
+                                try crate.rebased_requirements.Keyed__Associated8685_Out_Glue<Witness1, RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>, RydshiftMirror.OwningGlue<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32>>.drop(element.0)
                             })
                         }
                     }
@@ -449,7 +491,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 1643481917645100014, high: 681897988592663653)
+                return RydshiftMirror.TypeId(low: 17193105562126318019, high: 9186094954820758028)
             }
         }
 
@@ -475,7 +517,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 12928936023071953735, high: 570046343798332808)
+                return RydshiftMirror.TypeId(low: 5853307516336394804, high: 17913013326687754927)
             }
         }
 
@@ -501,7 +543,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 10003755413306216802, high: 8266868627674794522)
+                return RydshiftMirror.TypeId(low: 9154009070887929656, high: 12362909148070331114)
             }
         }
 
@@ -527,7 +569,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 7071397902940804469, high: 9403182405522907061)
+                return RydshiftMirror.TypeId(low: 3036504198945746896, high: 11267724335488429089)
             }
         }
 
@@ -553,7 +595,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId.composed(RydshiftMirror.TypeId(low: 12798416058179667557, high: 4956783278212935155), [Part0.id()])
+                return RydshiftMirror.TypeId.composed(RydshiftMirror.TypeId(low: 15797310773037970343, high: 245292174313606284), [Part0.id()])
             }
         }
 

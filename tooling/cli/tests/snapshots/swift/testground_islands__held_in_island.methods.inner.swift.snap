@@ -32,7 +32,7 @@ extension crate.held_in_island.methods.inner.Meter {
         var writer = RydshiftMirror.Island.begin()
         try crate.held_in_island.methods.inner.Meter._islandCodec().encode(this, &writer)
         var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-            rydshift_lib_testground_islands_island_1890()
+            rydshift_lib_testground_islands_island_2878()
         })
         let value: Swift.Int64 = try RydshiftMirror.IslandCodecs.i64.decode(&reader)
         try reader.finish()

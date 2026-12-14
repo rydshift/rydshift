@@ -62,7 +62,7 @@ function dropGlue8(value: Noisy[]): void {
 		dropGlue0(element);
 	});
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -83,69 +83,18 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function make(name: string): Noisy {
+export function make(name: string): Noisy {
 	return { 0: name } satisfies Noisy;
 }
-type Node = {
+export type Node = {
 	parent: RefCellType<WeakType<Node>>;
 	children: RefCellType<RcType<Node>[]>;
 };
 export function main(): undefined {
-	const s4: unknown = Vec.new() satisfies unknown;
-	const held2: Noisy = { 0: "a" } satisfies Noisy;
-	let s2!: Noisy;
-	let s3!: Noisy;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			const held: Noisy = { 0: "b" } satisfies Noisy;
-			let s!: Noisy;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: "c" } satisfies Noisy;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue0(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue0(held);
-						}
-					}
-				}
-			}
-			s2 = held;
-			s3 = s;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			}
-		}
-	}
 	let items: Noisy[] = Vec.made([
-		held2,
-		s2,
-		s3
+		{ 0: "a" } satisfies Noisy,
+		{ 0: "b" } satisfies Noisy,
+		{ 0: "c" } satisfies Noisy
 	] satisfies Noisy[], {
 		size: 16,
 		align: 8,
@@ -163,24 +112,24 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
-		let unwound26 = false;
+		let unwound24 = false;
 		try {
 			let tmp!: Noisy | undefined;
 			{
-				let unwound3 = false;
+				let unwound = false;
 				try {
 					const t: Noisy = Vec.remove(items, IntegerCrossing.narrowHybrid(0), panicSite0);
 					tmp = t;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						if (tmp !== void 0) {
 							dropGlue0(tmp);
 						}
 					});
-					throw thrown3;
+					throw thrown;
 				} finally {
-					if (!unwound3) {
+					if (!unwound) {
 						if (tmp !== void 0) {
 							dropGlue0(tmp);
 						}
@@ -190,20 +139,20 @@ export function main(): undefined {
 			print(Fmt.compose(["after remove\n"], [], []));
 			let tmp2!: OptionType<Noisy> | undefined;
 			{
-				let unwound4 = false;
+				let unwound2 = false;
 				try {
 					const t2: OptionType<Noisy> = Vec.pop(items);
 					tmp2 = t2;
-				} catch (thrown4) {
-					unwound4 = true;
-					unwinding(thrown4, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						if (tmp2 !== void 0) {
 							dropGlue1(tmp2);
 						}
 					});
-					throw thrown4;
+					throw thrown2;
 				} finally {
-					if (!unwound4) {
+					if (!unwound2) {
 						if (tmp2 !== void 0) {
 							dropGlue1(tmp2);
 						}
@@ -213,20 +162,20 @@ export function main(): undefined {
 			print(Fmt.compose(["after pop\n"], [], []));
 			let tmp3!: Noisy | undefined;
 			{
-				let unwound5 = false;
+				let unwound3 = false;
 				try {
 					const t3: Noisy = make("discarded");
 					tmp3 = t3;
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
 						if (tmp3 !== void 0) {
 							dropGlue0(tmp3);
 						}
 					});
-					throw thrown5;
+					throw thrown3;
 				} finally {
-					if (!unwound5) {
+					if (!unwound3) {
 						if (tmp3 !== void 0) {
 							dropGlue0(tmp3);
 						}
@@ -236,20 +185,20 @@ export function main(): undefined {
 			print(Fmt.compose(["after call\n"], [], []));
 			let tmp4!: Noisy | undefined;
 			{
-				let unwound6 = false;
+				let unwound4 = false;
 				try {
 					const t4: Noisy = make("underscore");
 					tmp4 = t4;
-				} catch (thrown6) {
-					unwound6 = true;
-					unwinding(thrown6, () => {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
 						if (tmp4 !== void 0) {
 							dropGlue0(tmp4);
 						}
 					});
-					throw thrown6;
+					throw thrown4;
 				} finally {
-					if (!unwound6) {
+					if (!unwound4) {
 						if (tmp4 !== void 0) {
 							dropGlue0(tmp4);
 						}
@@ -259,25 +208,25 @@ export function main(): undefined {
 			print(Fmt.compose(["after underscore\n"], [], []));
 			const _kept: Noisy = make("kept");
 			{
-				let unwound25 = false;
+				let unwound23 = false;
 				try {
 					print(Fmt.compose(["after kept\n"], [], []));
 					let tmp5!: Noisy | undefined;
 					{
-						let unwound7 = false;
+						let unwound5 = false;
 						try {
 							const t5: Noisy = Vec.swapRemove(items, IntegerCrossing.narrowHybrid(0));
 							tmp5 = t5;
-						} catch (thrown7) {
-							unwound7 = true;
-							unwinding(thrown7, () => {
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
 								if (tmp5 !== void 0) {
 									dropGlue0(tmp5);
 								}
 							});
-							throw thrown7;
+							throw thrown5;
 						} finally {
-							if (!unwound7) {
+							if (!unwound5) {
 								if (tmp5 !== void 0) {
 									dropGlue0(tmp5);
 								}
@@ -299,13 +248,13 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v);
-					const held3: RefCellType<WeakType<Node>> = RefCell.new(Weak.new() satisfies WeakType<Node>);
-					let s5!: RefCellType<RcType<Node>[]>;
-					let live3 = true;
+					const held: RefCellType<WeakType<Node>> = RefCell.new(Weak.new() satisfies WeakType<Node>);
+					let s!: RefCellType<RcType<Node>[]>;
+					let live = true;
 					{
-						let unwound8 = false;
+						let unwound6 = false;
 						try {
-							s5 = RefCell.new(Vec.made(Vec.new(), {
+							s = RefCell.new(Vec.made(Vec.new(), {
 								size: 8,
 								align: 8,
 								niche: {
@@ -321,37 +270,37 @@ export function main(): undefined {
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}) satisfies RcType<Node>[]);
-							live3 = false;
-						} catch (thrown8) {
-							unwound8 = true;
-							unwinding(thrown8, () => {
-								if (live3) {
-									dropGlue2(held3);
+							live = false;
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								if (live) {
+									dropGlue2(held);
 								}
 							});
-							throw thrown8;
+							throw thrown6;
 						} finally {
-							if (!unwound8) {
-								if (live3) {
-									dropGlue2(held3);
+							if (!unwound6) {
+								if (live) {
+									dropGlue2(held);
 								}
 							}
 						}
 					}
 					const root: RcType<Node> = Rc.new({
-						parent: held3,
-						children: s5
+						parent: held,
+						children: s
 					} satisfies Node);
 					{
-						let unwound24 = false;
+						let unwound22 = false;
 						try {
-							const held4: RefCellType<WeakType<Node>> = RefCell.new(Weak.new() satisfies WeakType<Node>);
-							let s6!: RefCellType<RcType<Node>[]>;
-							let live4 = true;
+							const held2: RefCellType<WeakType<Node>> = RefCell.new(Weak.new() satisfies WeakType<Node>);
+							let s2!: RefCellType<RcType<Node>[]>;
+							let live2 = true;
 							{
-								let unwound9 = false;
+								let unwound7 = false;
 								try {
-									s6 = RefCell.new(Vec.made(Vec.new(), {
+									s2 = RefCell.new(Vec.made(Vec.new(), {
 										size: 8,
 										align: 8,
 										niche: {
@@ -367,38 +316,38 @@ export function main(): undefined {
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									}) satisfies RcType<Node>[]);
-									live4 = false;
-								} catch (thrown9) {
-									unwound9 = true;
-									unwinding(thrown9, () => {
-										if (live4) {
-											dropGlue2(held4);
+									live2 = false;
+								} catch (thrown7) {
+									unwound7 = true;
+									unwinding(thrown7, () => {
+										if (live2) {
+											dropGlue2(held2);
 										}
 									});
-									throw thrown9;
+									throw thrown7;
 								} finally {
-									if (!unwound9) {
-										if (live4) {
-											dropGlue2(held4);
+									if (!unwound7) {
+										if (live2) {
+											dropGlue2(held2);
 										}
 									}
 								}
 							}
 							const child: RcType<Node> = Rc.new({
-								parent: held4,
-								children: s6
+								parent: held2,
+								children: s2
 							} satisfies Node);
-							let live5 = true;
+							let live3 = true;
 							{
-								let unwound23 = false;
+								let unwound21 = false;
 								try {
-									const held5: RefCellType<WeakType<Node>> = RefCell.new(Weak.new() satisfies WeakType<Node>);
-									let s7!: RefCellType<RcType<Node>[]>;
-									let live6 = true;
+									const held3: RefCellType<WeakType<Node>> = RefCell.new(Weak.new() satisfies WeakType<Node>);
+									let s3!: RefCellType<RcType<Node>[]>;
+									let live4 = true;
 									{
-										let unwound10 = false;
+										let unwound8 = false;
 										try {
-											s7 = RefCell.new(Vec.made(Vec.new(), {
+											s3 = RefCell.new(Vec.made(Vec.new(), {
 												size: 8,
 												align: 8,
 												niche: {
@@ -414,85 +363,85 @@ export function main(): undefined {
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}) satisfies RcType<Node>[]);
-											live6 = false;
-										} catch (thrown10) {
-											unwound10 = true;
-											unwinding(thrown10, () => {
-												if (live6) {
-													dropGlue2(held5);
+											live4 = false;
+										} catch (thrown8) {
+											unwound8 = true;
+											unwinding(thrown8, () => {
+												if (live4) {
+													dropGlue2(held3);
 												}
 											});
-											throw thrown10;
+											throw thrown8;
 										} finally {
-											if (!unwound10) {
-												if (live6) {
-													dropGlue2(held5);
+											if (!unwound8) {
+												if (live4) {
+													dropGlue2(held3);
 												}
 											}
 										}
 									}
 									const leaf: RcType<Node> = Rc.new({
-										parent: held5,
-										children: s7
+										parent: held3,
+										children: s3
 									} satisfies Node);
 									{
-										let unwound22 = false;
+										let unwound20 = false;
 										try {
 											let tmp6!: BorrowRefMutType<WeakType<Node>> | undefined;
 											{
-												let unwound13 = false;
+												let unwound11 = false;
 												try {
 													const value: WeakType<Node> = Rc.downgrade(root);
-													let live7 = true;
+													let live5 = true;
 													{
-														let unwound12 = false;
+														let unwound10 = false;
 														try {
 															const t6: BorrowRefMutType<WeakType<Node>> = RefCell.borrowMut(child.value.parent, panicSite1);
 															tmp6 = t6;
 															const place: WeakType<Node> = t6.v;
-															live7 = false;
+															live5 = false;
 															{
-																let unwound11 = false;
+																let unwound9 = false;
 																try {
 																	Weak.drop(place);
-																} catch (thrown11) {
-																	unwound11 = true;
-																	unwinding(thrown11, () => {
+																} catch (thrown9) {
+																	unwound9 = true;
+																	unwinding(thrown9, () => {
 																		Mem.replaceObject(place, value);
 																	});
-																	throw thrown11;
+																	throw thrown9;
 																} finally {
-																	if (!unwound11) {
+																	if (!unwound9) {
 																		Mem.replaceObject(place, value);
 																	}
 																}
 															}
-														} catch (thrown12) {
-															unwound12 = true;
-															unwinding(thrown12, () => {
-																if (live7) {
+														} catch (thrown10) {
+															unwound10 = true;
+															unwinding(thrown10, () => {
+																if (live5) {
 																	Weak.drop(value);
 																}
 															});
-															throw thrown12;
+															throw thrown10;
 														} finally {
-															if (!unwound12) {
-																if (live7) {
+															if (!unwound10) {
+																if (live5) {
 																	Weak.drop(value);
 																}
 															}
 														}
 													}
-												} catch (thrown13) {
-													unwound13 = true;
-													unwinding(thrown13, () => {
+												} catch (thrown11) {
+													unwound11 = true;
+													unwinding(thrown11, () => {
 														if (tmp6 !== void 0) {
 															BorrowRefMut.drop(tmp6);
 														}
 													});
-													throw thrown13;
+													throw thrown11;
 												} finally {
-													if (!unwound13) {
+													if (!unwound11) {
 														if (tmp6 !== void 0) {
 															BorrowRefMut.drop(tmp6);
 														}
@@ -501,59 +450,59 @@ export function main(): undefined {
 											}
 											let tmp7!: BorrowRefMutType<WeakType<Node>> | undefined;
 											{
-												let unwound16 = false;
+												let unwound14 = false;
 												try {
 													const value2: WeakType<Node> = Rc.downgrade(child);
-													let live8 = true;
+													let live6 = true;
 													{
-														let unwound15 = false;
+														let unwound13 = false;
 														try {
 															const t7: BorrowRefMutType<WeakType<Node>> = RefCell.borrowMut(leaf.value.parent, panicSite2);
 															tmp7 = t7;
 															const place2: WeakType<Node> = t7.v;
-															live8 = false;
+															live6 = false;
 															{
-																let unwound14 = false;
+																let unwound12 = false;
 																try {
 																	Weak.drop(place2);
-																} catch (thrown14) {
-																	unwound14 = true;
-																	unwinding(thrown14, () => {
+																} catch (thrown12) {
+																	unwound12 = true;
+																	unwinding(thrown12, () => {
 																		Mem.replaceObject(place2, value2);
 																	});
-																	throw thrown14;
+																	throw thrown12;
 																} finally {
-																	if (!unwound14) {
+																	if (!unwound12) {
 																		Mem.replaceObject(place2, value2);
 																	}
 																}
 															}
-														} catch (thrown15) {
-															unwound15 = true;
-															unwinding(thrown15, () => {
-																if (live8) {
+														} catch (thrown13) {
+															unwound13 = true;
+															unwinding(thrown13, () => {
+																if (live6) {
 																	Weak.drop(value2);
 																}
 															});
-															throw thrown15;
+															throw thrown13;
 														} finally {
-															if (!unwound15) {
-																if (live8) {
+															if (!unwound13) {
+																if (live6) {
 																	Weak.drop(value2);
 																}
 															}
 														}
 													}
-												} catch (thrown16) {
-													unwound16 = true;
-													unwinding(thrown16, () => {
+												} catch (thrown14) {
+													unwound14 = true;
+													unwinding(thrown14, () => {
 														if (tmp7 !== void 0) {
 															BorrowRefMut.drop(tmp7);
 														}
 													});
-													throw thrown16;
+													throw thrown14;
 												} finally {
-													if (!unwound16) {
+													if (!unwound14) {
 														if (tmp7 !== void 0) {
 															BorrowRefMut.drop(tmp7);
 														}
@@ -562,21 +511,21 @@ export function main(): undefined {
 											}
 											let tmp8!: BorrowRefMutType<RcType<Node>[]> | undefined;
 											{
-												let unwound17 = false;
+												let unwound15 = false;
 												try {
 													const t8: BorrowRefMutType<RcType<Node>[]> = RefCell.borrowMut(root.value.children, panicSite3);
 													tmp8 = t8;
 													Vec.push(t8.v, Rc.Clone<Node>().clone(child));
-												} catch (thrown17) {
-													unwound17 = true;
-													unwinding(thrown17, () => {
+												} catch (thrown15) {
+													unwound15 = true;
+													unwinding(thrown15, () => {
 														if (tmp8 !== void 0) {
 															BorrowRefMut.drop(tmp8);
 														}
 													});
-													throw thrown17;
+													throw thrown15;
 												} finally {
-													if (!unwound17) {
+													if (!unwound15) {
 														if (tmp8 !== void 0) {
 															BorrowRefMut.drop(tmp8);
 														}
@@ -585,21 +534,21 @@ export function main(): undefined {
 											}
 											let tmp9!: BorrowRefMutType<RcType<Node>[]> | undefined;
 											{
-												let unwound18 = false;
+												let unwound16 = false;
 												try {
 													const t9: BorrowRefMutType<RcType<Node>[]> = RefCell.borrowMut(child.value.children, panicSite4);
 													tmp9 = t9;
 													Vec.push(t9.v, Rc.Clone<Node>().clone(leaf));
-												} catch (thrown18) {
-													unwound18 = true;
-													unwinding(thrown18, () => {
+												} catch (thrown16) {
+													unwound16 = true;
+													unwinding(thrown16, () => {
 														if (tmp9 !== void 0) {
 															BorrowRefMut.drop(tmp9);
 														}
 													});
-													throw thrown18;
+													throw thrown16;
 												} finally {
-													if (!unwound18) {
+													if (!unwound16) {
 														if (tmp9 !== void 0) {
 															BorrowRefMut.drop(tmp9);
 														}
@@ -638,15 +587,15 @@ export function main(): undefined {
 											let tmp10!: BorrowRefMutType<RcType<Node>[]> | undefined;
 											let tmp11!: RcType<Node> | undefined;
 											{
-												let unwound19 = false;
+												let unwound17 = false;
 												try {
 													const t10: BorrowRefMutType<RcType<Node>[]> = RefCell.borrowMut(root.value.children, panicSite5);
 													tmp10 = t10;
 													const t11: RcType<Node> = Vec.remove(t10.v, IntegerCrossing.narrowHybrid(0), panicSite6);
 													tmp11 = t11;
-												} catch (thrown19) {
-													unwound19 = true;
-													unwinding(thrown19, () => {
+												} catch (thrown17) {
+													unwound17 = true;
+													unwinding(thrown17, () => {
 														let failure2!: unknown;
 														try {
 															if (tmp11 !== void 0) {
@@ -666,9 +615,9 @@ export function main(): undefined {
 															throw continueUnwinding(failure2);
 														}
 													});
-													throw thrown19;
+													throw thrown17;
 												} finally {
-													if (!unwound19) {
+													if (!unwound17) {
 														let failure2!: unknown;
 														try {
 															if (tmp11 !== void 0) {
@@ -719,12 +668,12 @@ export function main(): undefined {
 												debugHex: null
 											}]);
 											print(v3);
-											live5 = false;
+											live3 = false;
 											dropGlue3(child);
 											let tmp12!: BorrowRefType<WeakType<Node>> | undefined;
 											let tmp13!: OptionType<RcType<Node>> | undefined;
 											{
-												let unwound20 = false;
+												let unwound18 = false;
 												try {
 													let v4!: Arguments;
 													const t12: BorrowRefType<WeakType<Node>> = RefCell.borrow(leaf.value.parent, panicSite7);
@@ -745,9 +694,9 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v4);
-												} catch (thrown20) {
-													unwound20 = true;
-													unwinding(thrown20, () => {
+												} catch (thrown18) {
+													unwound18 = true;
+													unwinding(thrown18, () => {
 														let failure3!: unknown;
 														try {
 															if (tmp13 !== void 0) {
@@ -767,9 +716,9 @@ export function main(): undefined {
 															throw continueUnwinding(failure3);
 														}
 													});
-													throw thrown20;
+													throw thrown18;
 												} finally {
-													if (!unwound20) {
+													if (!unwound18) {
 														let failure3!: unknown;
 														try {
 															if (tmp13 !== void 0) {
@@ -793,7 +742,7 @@ export function main(): undefined {
 											}
 											let tmp14!: Noisy[] | undefined;
 											{
-												let unwound21 = false;
+												let unwound19 = false;
 												try {
 													const t14: Noisy[] = Mem.replaceArray(items, Vec.made([{ 0: "fresh" } satisfies Noisy] satisfies Noisy[], {
 														size: 16,
@@ -812,16 +761,16 @@ export function main(): undefined {
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													}));
 													tmp14 = t14;
-												} catch (thrown21) {
-													unwound21 = true;
-													unwinding(thrown21, () => {
+												} catch (thrown19) {
+													unwound19 = true;
+													unwinding(thrown19, () => {
 														if (tmp14 !== void 0) {
 															dropGlue8(tmp14);
 														}
 													});
-													throw thrown21;
+													throw thrown19;
 												} finally {
-													if (!unwound21) {
+													if (!unwound19) {
 														if (tmp14 !== void 0) {
 															dropGlue8(tmp14);
 														}
@@ -831,66 +780,66 @@ export function main(): undefined {
 											print(Fmt.compose(["replaced\n"], [], []));
 											print(Fmt.compose(["end\n"], [], []));
 											return;
-										} catch (thrown22) {
-											unwound22 = true;
-											unwinding(thrown22, () => {
+										} catch (thrown20) {
+											unwound20 = true;
+											unwinding(thrown20, () => {
 												dropGlue3(leaf);
 											});
-											throw thrown22;
+											throw thrown20;
 										} finally {
-											if (!unwound22) {
+											if (!unwound20) {
 												dropGlue3(leaf);
 											}
 										}
 									}
-								} catch (thrown23) {
-									unwound23 = true;
-									unwinding(thrown23, () => {
-										if (live5) {
+								} catch (thrown21) {
+									unwound21 = true;
+									unwinding(thrown21, () => {
+										if (live3) {
 											dropGlue3(child);
 										}
 									});
-									throw thrown23;
+									throw thrown21;
 								} finally {
-									if (!unwound23) {
-										if (live5) {
+									if (!unwound21) {
+										if (live3) {
 											dropGlue3(child);
 										}
 									}
 								}
 							}
-						} catch (thrown24) {
-							unwound24 = true;
-							unwinding(thrown24, () => {
+						} catch (thrown22) {
+							unwound22 = true;
+							unwinding(thrown22, () => {
 								dropGlue3(root);
 							});
-							throw thrown24;
+							throw thrown22;
 						} finally {
-							if (!unwound24) {
+							if (!unwound22) {
 								dropGlue3(root);
 							}
 						}
 					}
-				} catch (thrown25) {
-					unwound25 = true;
-					unwinding(thrown25, () => {
+				} catch (thrown23) {
+					unwound23 = true;
+					unwinding(thrown23, () => {
 						dropGlue0(_kept);
 					});
-					throw thrown25;
+					throw thrown23;
 				} finally {
-					if (!unwound25) {
+					if (!unwound23) {
 						dropGlue0(_kept);
 					}
 				}
 			}
-		} catch (thrown26) {
-			unwound26 = true;
-			unwinding(thrown26, () => {
+		} catch (thrown24) {
+			unwound24 = true;
+			unwinding(thrown24, () => {
 				dropGlue8(items);
 			});
-			throw thrown26;
+			throw thrown24;
 		} finally {
-			if (!unwound26) {
+			if (!unwound24) {
 				dropGlue8(items);
 			}
 		}

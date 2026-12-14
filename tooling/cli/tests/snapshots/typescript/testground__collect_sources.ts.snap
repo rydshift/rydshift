@@ -934,7 +934,7 @@ export function items(stop2: number): MapIter<[number, number], OptionType<[numb
 		2,
 		9,
 		4
-	] satisfies number[], void 0, "positional"), RangeFrom.new<number>(0, U8.MAX)), closureOf$[crate]_64907(stop2));
+	] satisfies number[], void 0, "positional"), RangeFrom.new<number>(0, U8.MAX)), closureOf$[crate]_67796(stop2));
 }
 export function collected(): undefined {
 	const found: OptionType<BTreeMapType<number, Tick>> = Iter.collectOptionBTreeMap(items(9), U32.Ord, {
@@ -1145,7 +1145,7 @@ export function collected(): undefined {
 									});
 									let v3!: Arguments;
 									const args5: [OptionType<number[]>, OptionType<BTreeSetType<number>>, OptionType<HashSetType<number, RandomStateType>>, OptionType<VecDequeType<Tick>>] = [
-										Option.map(heap, pointed$[crate]_65034),
+										Option.map(heap, pointed$[crate]_67923),
 										set,
 										hashSet,
 										deque
@@ -1808,11 +1808,11 @@ export const impl6 = { partialCmp: (arg0: Keyed, arg1: Keyed, _at?: LocationType
 export const impl7 = { cmp: (arg0: Keyed, arg1: Keyed): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-const closureOf$[crate]_64907 = (stop3: number): {
+const closureOf$[crate]_67796 = (stop3: number): {
 	"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): OptionType<[number, Tick]>;
 }["call"] => {
 	const stop4: number = stop3;
-	return Island.closureMade("[crate]:64907", [stop3], (parameter: [number, number]): OptionType<[number, Tick]> => {
+	return Island.closureMade("[crate]:67796", [stop3], (parameter: [number, number]): OptionType<[number, Tick]> => {
 		let key!: number;
 		let value!: number;
 		const patternValue = parameter;
@@ -1822,17 +1822,17 @@ const closureOf$[crate]_64907 = (stop3: number): {
 		});
 	});
 };
-Island.registerClosure("[crate]:64907", Island.of<[number]>({
+Island.registerClosure("[crate]:67796", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_64907);
-const pointed$[crate]_65034: {
+}), closureOf$[crate]_67796);
+const pointed$[crate]_67923: {
 	"call"(arg0: BinaryHeapType<number>, caller0?: LocationType, traitCaller?: LocationType): number[];
 }["call"] = (argument0_: BinaryHeapType<number>): number[] => {
 	return BinaryHeap.intoSortedVec(argument0_);
 };
-Island.registerValue("[crate]:65034", pointed$[crate]_65034);
+Island.registerValue("[crate]:67923", pointed$[crate]_67923);

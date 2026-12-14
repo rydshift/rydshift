@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { I32, U8, U16, Usize, IntegerCrossing, Char, RustString, Fmt, print, Vec, some, unwrapSome, unwinding, Option, Range, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U16, Usize, IntegerCrossing, Char, RustString, Fmt, print, Vec, some, unwrapSome, unwinding, Option, Range, ref, deref, lent, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, SliceMut, TypeLambda, Applied, FmtErrorType, RustStringType, SortLayout, ArrayIter, RevIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/associated_records/iterated.rs", 112, 20);
 const panicSite1 = Location.at("tooling/testground/src/associated_records/iterated.rs", 140, 21);
@@ -933,7 +933,11 @@ export function product<
 	{
 		let unwound2 = false;
 		try {
-			const first: OptionType<V> = Iter.next(Iter.fromRecordHybrid(items, dictionary2));
+			const first: OptionType<V> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary2));
 			let live2 = true;
 			{
 				let unwound = false;
@@ -1056,7 +1060,11 @@ export function walked<
 	{
 		let unwound2 = false;
 		try {
-			const first: OptionType<number> = Iter.next(Iter.fromRecordHybrid(steps3, {
+			const first: OptionType<number> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return steps3;
+			}, (value: Applied<Associated1, [number]>) => {
+				steps3 = value;
+			})), {
 				...dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
 					...U8.PartialEq,
 					isEq: true
@@ -1070,7 +1078,11 @@ export function walked<
 					isEq: true
 				})
 			}));
-			const back: OptionType<number> = Iter.nextBack(Iter.fromRecordHybrid(steps3, {
+			const back: OptionType<number> = Iter.nextBack(Iter.fromRecordHybrid(lent(ref(() => {
+				return steps3;
+			}, (value2: Applied<Associated1, [number]>) => {
+				steps3 = value2;
+			})), {
 				...dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
 					...U8.PartialEq,
 					isEq: true
@@ -1098,7 +1110,11 @@ export function walked<
 					isEq: true
 				})
 			})));
-			const skipped: OptionType<number> = Iter.nth(Iter.fromRecordHybrid(steps3, {
+			const skipped: OptionType<number> = Iter.nth(Iter.fromRecordHybrid(lent(ref(() => {
+				return steps3;
+			}, (value3: Applied<Associated1, [number]>) => {
+				steps3 = value3;
+			})), {
 				...dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
 					...U8.PartialEq,
 					isEq: true
@@ -1147,8 +1163,8 @@ export function walked<
 					})
 				}, dictionary1.Steps_drop?.(void 0)));
 			}
-			const rest: number[] = Iter.collectVec(Iter.map(provided, (value: number): number => {
-				return U8.wrappingMul(value, 2);
+			const rest: number[] = Iter.collectVec(Iter.map(provided, (value4: number): number => {
+				return U8.wrappingMul(value4, 2);
 			}), void 0, {
 				size: 1,
 				align: 1,
@@ -1317,7 +1333,12 @@ export function walked<
 						isEq: true
 					});
 					tmp = t;
-					v = Option.map(Iter.rposition(Iter.fromRecordHybrid(t, {
+					let borrow: Applied<Associated1, [number]> = t;
+					v = Option.map(Iter.rposition(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value5: Applied<Associated1, [number]>) => {
+						borrow = value5;
+					})), {
 						...dictionary1.steps_1(U8.Clone, U8.Clone, U8.Ord, U8.PartialOrd, {
 							...U8.PartialEq,
 							isEq: true
@@ -1330,8 +1351,8 @@ export function walked<
 							...U8.PartialEq,
 							isEq: true
 						})
-					}), (value2: number): boolean => {
-						return U8.rem(value2, 2, panicSite6) === 1;
+					}), (value6: number): boolean => {
+						return U8.rem(value6, 2, panicSite6) === 1;
 					}), (crossed) => {
 						return IntegerCrossing.wideHybrid(crossed);
 					});

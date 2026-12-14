@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { U8, U32, Bool, Str, Fmt, Dyn, print, Island, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, Discriminant, Unwind, Location } from "@rydshift/mirror";
-import type { DynType, OptionType, ResultType, Arguments, Argument } from "@rydshift/mirror";
+import { U8, U32, Bool, Str, RustString, Fmt, Dyn, print, Island, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, Discriminant, Unwind, Location } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
@@ -55,18 +55,18 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-export function joinedMessage(code: number): string {
+export function joinedMessage(code: number): RustStringType {
 	const call = Island.begin();
 	Island.u32.encode(call, code);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2890", call);
-	const value = Island.string.decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:3119", call);
+	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function poisoned(value: number): [boolean, number] {
 	const call = Island.begin();
 	Island.u32.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2891", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:3120", call);
 	const value2 = Island.of<[boolean, number]>({
 		encode: (writer, value3) => {
 			Island.bool.encode(writer, value3[0]);
@@ -80,10 +80,10 @@ export function poisoned(value: number): [boolean, number] {
 	return value2;
 }
 export function scopePanics(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2892"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:3121"));
 }
 export function unwrapped(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:2893"));
+	return Island.u32.lift(Island.call(island, "rydshift:lib:testground_islands:island:3122"));
 }
 export function caughtPayloads(): [boolean, number, boolean] {
 	const caught: ResultType<number, DynType<{
@@ -357,7 +357,7 @@ export function caughtPayloads(): [boolean, number, boolean] {
 									readonly [Dyn.PLACED]?: boolean;
 								}> = other;
 								const identity2 = "[identity]";
-								v = U32.cast(Dyn.holds<string>(object_2.data, object_2.vtable, identity2), "bool");
+								v = U32.cast(Dyn.holds<RustStringType>(object_2.data, object_2.vtable, identity2), "bool");
 							} catch (thrown2) {
 								unwound2 = true;
 								unwinding(thrown2, () => {
@@ -486,7 +486,7 @@ export function caughtPayloads(): [boolean, number, boolean] {
 								readonly [Dyn.PLACED]?: boolean;
 							}> = payload2;
 							const identity3 = "[identity]";
-							let patternValue2: ResultType<string, DynType<{
+							let patternValue2: ResultType<RustStringType, DynType<{
 								readonly typeId: string;
 							} & {
 								readonly Any: {
@@ -496,12 +496,12 @@ export function caughtPayloads(): [boolean, number, boolean] {
 								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 								readonly [Dyn.COPY_KEY]?: string;
 								readonly [Dyn.PLACED]?: boolean;
-							}>> = Dyn.holds<string>(object_3.data, object_3.vtable, identity3) ? ok(object_3.data) : err(object_3);
+							}>> = Dyn.holds<RustStringType>(object_3.data, object_3.vtable, identity3) ? ok(object_3.data) : err(object_3);
 							let matched2: boolean = false;
-							let text!: string;
+							let text!: RustStringType;
 							if (!matched2 && true && patternValue2.ok && (text = patternValue2.value, true)) {
 								matched2 = true;
-								v2 = Str.isEmpty(text);
+								v2 = RustString.isEmpty(text);
 							}
 							let payload3!: DynType<{
 								readonly typeId: string;
@@ -868,7 +868,7 @@ export function resumed(): OptionType<number> {
 }
 export function threadPayloads(): [number, boolean] {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2896", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:3125", call);
 	const value = Island.of<[number, boolean]>({
 		encode: (writer, value2) => {
 			Island.u32.encode(writer, value2[0]);
@@ -903,12 +903,12 @@ export function drop_2(self: Capture): undefined {
 	return;
 }
 export function waited(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:2900");
+	Island.call(island, "rydshift:lib:testground_islands:island:3129");
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [string, [boolean, number]] = [joinedMessage(3), poisoned(10)] satisfies [string, [boolean, number]];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Debug.fmt), Fmt.arg(args[1], Tuple.Debug<[boolean, number]>([Bool.Debug, U32.Debug]).fmt)] satisfies Argument[];
+	const args: [RustStringType, [boolean, number]] = [joinedMessage(3), poisoned(10)] satisfies [RustStringType, [boolean, number]];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Debug.fmt), Fmt.arg(args[1], Tuple.Debug<[boolean, number]>([Bool.Debug, U32.Debug]).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
 		" ",
@@ -1079,8 +1079,8 @@ export function panicCaseUncaught(): undefined {
 	}, dropGlue0);
 }
 export function panicCaseCondvarWaitWhileDropsClosure(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:2905");
+	Island.call(island, "rydshift:lib:testground_islands:island:3134");
 }
 export function panicCaseCondvarWaitTimeoutWhileDropsClosure(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:2906");
+	Island.call(island, "rydshift:lib:testground_islands:island:3135");
 }

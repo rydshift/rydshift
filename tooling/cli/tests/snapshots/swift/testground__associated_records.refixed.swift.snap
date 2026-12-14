@@ -107,7 +107,7 @@ extension crate.associated_records {
         }
 
         public protocol Object_Counted: RydshiftMirror.DynamicLayout {
-            func Counted_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_associated_records_refixed_Counted_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -128,7 +128,7 @@ extension crate.associated_records {
                     self.glue = glue
                 }
 
-                public func Counted_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_refixed_Counted_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.counted(self.value.value)
                 }
 
@@ -138,6 +138,18 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -152,9 +164,10 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Counted_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_refixed_Counted_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.counted(self.value.value)
                 }
 
@@ -164,6 +177,20 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -178,9 +205,10 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Counted_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_refixed_Counted_counted() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.counted(self.value)
                 }
 
@@ -191,13 +219,27 @@ extension crate.associated_records {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness: crate.associated_records.refixed.Counted {
                 public typealias Value = any crate.associated_records.refixed.Object_Counted
 
                 public static func counted(_ param0: any crate.associated_records.refixed.Object_Counted) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Counted_counted()
+                    return try param0.testground_associated_records_refixed_Counted_counted()
                 }
 
                 public static func doubled<Witness3: RydshiftMirror.CloneWitness>(_ param0: Value, _ witness3: Witness3.Type) throws(RydshiftMirror.Panic) -> (Value, Value) where Witness3.Value == Value {
@@ -274,9 +316,9 @@ extension crate.associated_records {
         public protocol Object_Keeper<P>: RydshiftMirror.DynamicLayout {
             associatedtype P
 
-            func Keeper_wrapped<Witness3: RydshiftMirror.CloneWitness, Witness4: RydshiftMirror.DebugWitness, Witness5: RydshiftMirror.PartialEqWitness>(_ param1: crate.associated_records.refixed.Wrapped<P>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == crate.associated_records.refixed.Wrapped<P>, Witness4.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Other == crate.associated_records.refixed.Wrapped<P>
+            func testground_associated_records_refixed_Keeper_wrapped<Witness3: RydshiftMirror.CloneWitness, Witness4: RydshiftMirror.DebugWitness, Witness5: RydshiftMirror.PartialEqWitness>(_ param1: crate.associated_records.refixed.Wrapped<P>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == crate.associated_records.refixed.Wrapped<P>, Witness4.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Other == crate.associated_records.refixed.Wrapped<P>
 
-            func Keeper_twice<Witness3: crate.associated_records.refixed.Counted, Witness4: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P
+            func testground_associated_records_refixed_Keeper_twice<Witness3: crate.associated_records.refixed.Counted, Witness4: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -299,11 +341,11 @@ extension crate.associated_records {
 
                 public typealias P = ObjectImplWitness.P
 
-                public func Keeper_wrapped<Witness3: RydshiftMirror.CloneWitness, Witness4: RydshiftMirror.DebugWitness, Witness5: RydshiftMirror.PartialEqWitness>(_ param1: crate.associated_records.refixed.Wrapped<P>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == crate.associated_records.refixed.Wrapped<P>, Witness4.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Other == crate.associated_records.refixed.Wrapped<P> {
+                public func testground_associated_records_refixed_Keeper_wrapped<Witness3: RydshiftMirror.CloneWitness, Witness4: RydshiftMirror.DebugWitness, Witness5: RydshiftMirror.PartialEqWitness>(_ param1: crate.associated_records.refixed.Wrapped<P>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == crate.associated_records.refixed.Wrapped<P>, Witness4.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Other == crate.associated_records.refixed.Wrapped<P> {
                     return try ObjectImplWitness.wrapped(self.value.value, param1, witness3, witness4, witness5)
                 }
 
-                public func Keeper_twice<Witness3: crate.associated_records.refixed.Counted, Witness4: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
+                public func testground_associated_records_refixed_Keeper_twice<Witness3: crate.associated_records.refixed.Counted, Witness4: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
                     return try ObjectImplWitness.twice(self.value.value, param1, witness3, witness4)
                 }
 
@@ -313,6 +355,18 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -327,15 +381,16 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias P = ObjectImplWitness.P
 
-                public func Keeper_wrapped<Witness3: RydshiftMirror.CloneWitness, Witness4: RydshiftMirror.DebugWitness, Witness5: RydshiftMirror.PartialEqWitness>(_ param1: crate.associated_records.refixed.Wrapped<P>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == crate.associated_records.refixed.Wrapped<P>, Witness4.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Other == crate.associated_records.refixed.Wrapped<P> {
+                public func testground_associated_records_refixed_Keeper_wrapped<Witness3: RydshiftMirror.CloneWitness, Witness4: RydshiftMirror.DebugWitness, Witness5: RydshiftMirror.PartialEqWitness>(_ param1: crate.associated_records.refixed.Wrapped<P>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == crate.associated_records.refixed.Wrapped<P>, Witness4.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Other == crate.associated_records.refixed.Wrapped<P> {
                     return try ObjectImplWitness.wrapped(self.value.value, param1, witness3, witness4, witness5)
                 }
 
-                public func Keeper_twice<Witness3: crate.associated_records.refixed.Counted, Witness4: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
+                public func testground_associated_records_refixed_Keeper_twice<Witness3: crate.associated_records.refixed.Counted, Witness4: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
                     return try ObjectImplWitness.twice(self.value.value, param1, witness3, witness4)
                 }
 
@@ -345,6 +400,20 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -359,15 +428,16 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias P = ObjectImplWitness.P
 
-                public func Keeper_wrapped<Witness3: RydshiftMirror.CloneWitness, Witness4: RydshiftMirror.DebugWitness, Witness5: RydshiftMirror.PartialEqWitness>(_ param1: crate.associated_records.refixed.Wrapped<P>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == crate.associated_records.refixed.Wrapped<P>, Witness4.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Other == crate.associated_records.refixed.Wrapped<P> {
+                public func testground_associated_records_refixed_Keeper_wrapped<Witness3: RydshiftMirror.CloneWitness, Witness4: RydshiftMirror.DebugWitness, Witness5: RydshiftMirror.PartialEqWitness>(_ param1: crate.associated_records.refixed.Wrapped<P>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == crate.associated_records.refixed.Wrapped<P>, Witness4.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Other == crate.associated_records.refixed.Wrapped<P> {
                     return try ObjectImplWitness.wrapped(self.value, param1, witness3, witness4, witness5)
                 }
 
-                public func Keeper_twice<Witness3: crate.associated_records.refixed.Counted, Witness4: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
+                public func testground_associated_records_refixed_Keeper_twice<Witness3: crate.associated_records.refixed.Counted, Witness4: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
                     return try ObjectImplWitness.twice(self.value, param1, witness3, witness4)
                 }
 
@@ -378,6 +448,20 @@ extension crate.associated_records {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0>: crate.associated_records.refixed.Keeper {
@@ -386,11 +470,11 @@ extension crate.associated_records {
                 public typealias P = ObjectAssociated0
 
                 public static func wrapped<Witness3: RydshiftMirror.CloneWitness, Witness4: RydshiftMirror.DebugWitness, Witness5: RydshiftMirror.PartialEqWitness>(_ param0: Value, _ param1: crate.associated_records.refixed.Wrapped<P>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == crate.associated_records.refixed.Wrapped<P>, Witness4.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Other == crate.associated_records.refixed.Wrapped<P> {
-                    return try param0.Keeper_wrapped(param1, witness3, witness4, witness5)
+                    return try param0.testground_associated_records_refixed_Keeper_wrapped(param1, witness3, witness4, witness5)
                 }
 
                 public static func twice<Witness3: crate.associated_records.refixed.Counted, Witness4: RydshiftMirror.CloneWitness>(_ param0: Value, _ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
-                    return try param0.Keeper_twice(param1, witness3, witness4)
+                    return try param0.testground_associated_records_refixed_Keeper_twice(param1, witness3, witness4)
                 }
             }
         }
@@ -543,11 +627,11 @@ extension crate.associated_records {
 
             associatedtype _Associated823_PartBound2: RydshiftMirror.PartialEqWitness where _Associated823_PartBound2.Value == _Associated823_Part, _Associated823_PartBound2.Other == _Associated823_Part
 
-            func Refixed_part() throws(RydshiftMirror.Panic) -> _Associated823_Part
+            func testground_associated_records_refixed_Refixed_part() throws(RydshiftMirror.Panic) -> _Associated823_Part
 
-            func Refixed_kept(_ param0: any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<_Associated823_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_associated_records_refixed_Refixed_kept(_ param0: any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<_Associated823_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            func Refixed_keeper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<_Associated823_Part>>>
+            func testground_associated_records_refixed_Refixed_keeper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<_Associated823_Part>>>
 
             func Debug_fmt(_ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult
 
@@ -578,15 +662,15 @@ extension crate.associated_records {
 
                 public typealias _Associated823_PartBound2 = ObjectImplWitness._Associated823_PartBound2
 
-                public func Refixed_part() throws(RydshiftMirror.Panic) -> _Associated823_Part {
+                public func testground_associated_records_refixed_Refixed_part() throws(RydshiftMirror.Panic) -> _Associated823_Part {
                     return try ObjectImplWitness.part(self.value.value)
                 }
 
-                public func Refixed_kept(_ param0: any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<_Associated823_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_refixed_Refixed_kept(_ param0: any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<_Associated823_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.kept(self.value.value, param0)
                 }
 
-                public func Refixed_keeper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<_Associated823_Part>>> {
+                public func testground_associated_records_refixed_Refixed_keeper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<_Associated823_Part>>> {
                     return try ObjectImplWitness.keeper(self.value.value)
                 }
 
@@ -600,6 +684,18 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -614,6 +710,7 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias _Associated823_Part = ObjectImplWitness._Associated823_Part
@@ -624,15 +721,15 @@ extension crate.associated_records {
 
                 public typealias _Associated823_PartBound2 = ObjectImplWitness._Associated823_PartBound2
 
-                public func Refixed_part() throws(RydshiftMirror.Panic) -> _Associated823_Part {
+                public func testground_associated_records_refixed_Refixed_part() throws(RydshiftMirror.Panic) -> _Associated823_Part {
                     return try ObjectImplWitness.part(self.value.value)
                 }
 
-                public func Refixed_kept(_ param0: any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<_Associated823_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_refixed_Refixed_kept(_ param0: any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<_Associated823_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.kept(self.value.value, param0)
                 }
 
-                public func Refixed_keeper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<_Associated823_Part>>> {
+                public func testground_associated_records_refixed_Refixed_keeper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<_Associated823_Part>>> {
                     return try ObjectImplWitness.keeper(self.value.value)
                 }
 
@@ -647,6 +744,20 @@ extension crate.associated_records {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public struct Lent<ObjectImplWitness: crate.associated_records.refixed.Refixed>: Object_Refixed {
@@ -660,6 +771,7 @@ extension crate.associated_records {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias _Associated823_Part = ObjectImplWitness._Associated823_Part
@@ -670,15 +782,15 @@ extension crate.associated_records {
 
                 public typealias _Associated823_PartBound2 = ObjectImplWitness._Associated823_PartBound2
 
-                public func Refixed_part() throws(RydshiftMirror.Panic) -> _Associated823_Part {
+                public func testground_associated_records_refixed_Refixed_part() throws(RydshiftMirror.Panic) -> _Associated823_Part {
                     return try ObjectImplWitness.part(self.value)
                 }
 
-                public func Refixed_kept(_ param0: any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<_Associated823_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_associated_records_refixed_Refixed_kept(_ param0: any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<_Associated823_Part>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.kept(self.value, param0)
                 }
 
-                public func Refixed_keeper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<_Associated823_Part>>> {
+                public func testground_associated_records_refixed_Refixed_keeper() throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<_Associated823_Part>>> {
                     return try ObjectImplWitness.keeper(self.value)
                 }
 
@@ -692,6 +804,20 @@ extension crate.associated_records {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -713,15 +839,15 @@ extension crate.associated_records {
                 public typealias Bound1 = Debug<ObjectAssociated0>
 
                 public static func part(_ param0: any crate.associated_records.refixed.Object_Refixed<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> ObjectAssociated0 {
-                    return try param0.Refixed_part()
+                    return try param0.testground_associated_records_refixed_Refixed_part()
                 }
 
                 public static func kept(_ param0: any crate.associated_records.refixed.Object_Refixed<ObjectAssociated0>, _ param1: any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Refixed_kept(param1)
+                    return try param0.testground_associated_records_refixed_Refixed_kept(param1)
                 }
 
                 public static func keeper(_ param0: any crate.associated_records.refixed.Object_Refixed<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<ObjectAssociated0>>> {
-                    return try param0.Refixed_keeper()
+                    return try param0.testground_associated_records_refixed_Refixed_keeper()
                 }
             }
 
@@ -792,7 +918,7 @@ extension crate.associated_records {
                             return part
                         })
                     }
-                    return try Opened.kept((param0 as? Opened.Value)!, (crate.associated_records.refixed._CrossedObject0<RydshiftMirror.Vec<Opened._Associated823_Part>, RydshiftMirror.Vec<Any>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Opened._Associated823_Part, Any>>>(original: param1, Keeper_wrapped_param1: called_closure_0, Keeper_twice_param1: called_closure_1) as any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<Opened._Associated823_Part>>))
+                    return try Opened.kept((param0 as? Opened.Value)!, (crate.associated_records.refixed._CrossedObject0<RydshiftMirror.Vec<Opened._Associated823_Part>, RydshiftMirror.Vec<Any>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Opened._Associated823_Part, Any>>>(original: param1, testground_associated_records_refixed_Keeper_wrapped_param1: called_closure_0, testground_associated_records_refixed_Keeper_twice_param1: called_closure_1) as any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<Opened._Associated823_Part>>))
                 }
                 return try opened(Self._erasedImpl)
             }
@@ -813,7 +939,7 @@ extension crate.associated_records {
                                 return (part as? Opened._Associated823_Part)!
                             })
                         }
-                        return (crate.associated_records.refixed._CrossedObject0<RydshiftMirror.Vec<Any>, RydshiftMirror.Vec<Opened._Associated823_Part>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Any, Opened._Associated823_Part>>>(original: part, Keeper_wrapped_param1: called_closure_0, Keeper_twice_param1: called_closure_1) as any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<Any>>)
+                        return (crate.associated_records.refixed._CrossedObject0<RydshiftMirror.Vec<Any>, RydshiftMirror.Vec<Opened._Associated823_Part>, RydshiftMirror.VecRecaster<RydshiftMirror.CastRecaster<Any, Opened._Associated823_Part>>>(original: part, testground_associated_records_refixed_Keeper_wrapped_param1: called_closure_0, testground_associated_records_refixed_Keeper_twice_param1: called_closure_1) as any crate.associated_records.refixed.Object_Keeper<RydshiftMirror.Vec<Any>>)
                     })
                 }
                 return try opened(Self._erasedImpl)
@@ -1017,8 +1143,8 @@ extension crate.associated_records {
                 return crate.associated_records.refixed.impl7<_Own0, Witness1, Witness2, Witness3, Required0, Drop_Own0>.self
             }
 
-            public static func hold<V, Witness3: RydshiftMirror.DebugWitness, Witness4: RydshiftMirror.CloneWitness, Witness5: RydshiftMirror.PartialEqWitness, DropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: V, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> Any where Witness3.Value == V, Witness4.Value == V, Witness5.Value == V, Witness5.Other == V, DropV.Value == V {
-                let given: crate.associated_records.refixed.Holder<V> = try Self.hold(param0, param1, witness3, witness4, witness5, dropV)
+            @_disfavoredOverload public static func hold<LentV, LentWitness3: RydshiftMirror.DebugWitness, LentWitness4: RydshiftMirror.CloneWitness, LentWitness5: RydshiftMirror.PartialEqWitness, LentDropV: RydshiftMirror.DropGlue>(_ param0: Value, _ param1: LentV, _ witness3: LentWitness3.Type, _ witness4: LentWitness4.Type, _ witness5: LentWitness5.Type, _ dropV: LentDropV.Type) throws(RydshiftMirror.Panic) -> Any where LentWitness3.Value == LentV, LentWitness4.Value == LentV, LentWitness5.Value == LentV, LentWitness5.Other == LentV, LentDropV.Value == LentV {
+                let given: crate.associated_records.refixed.Holder<LentV> = try Self.hold(param0, param1, witness3, witness4, witness5, dropV)
                 return given
             }
 
@@ -1198,16 +1324,28 @@ extension crate.associated_records {
                 }
             }
 
-            public var Keeper_wrapped_param1: (crate.associated_records.refixed.Wrapped<P>) throws(RydshiftMirror.Panic) -> crate.associated_records.refixed.Wrapped<Original_P>
-
-            public var Keeper_twice_param1: (P) throws(RydshiftMirror.Panic) -> Original_P
-
-            public func Keeper_wrapped<Witness3: RydshiftMirror.CloneWitness, Witness4: RydshiftMirror.DebugWitness, Witness5: RydshiftMirror.PartialEqWitness>(_ param1: crate.associated_records.refixed.Wrapped<P>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == crate.associated_records.refixed.Wrapped<P>, Witness4.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Other == crate.associated_records.refixed.Wrapped<P> {
-                return try self.original.Keeper_wrapped(try self.Keeper_wrapped_param1(param1), RydshiftMirror.RecastingClone<Witness3, _CrossedRecast815_Keeper_wrapped_Recaster_crate_associated_records_refixed_Wrapped<Recaster_P>>.self, RydshiftMirror.RecastingDebug<Witness4, _CrossedRecast815_Keeper_wrapped_Recaster_crate_associated_records_refixed_Wrapped<Recaster_P>>.self, RydshiftMirror.RecastingPartialEq<Witness5, _CrossedRecast815_Keeper_wrapped_Recaster_crate_associated_records_refixed_Wrapped<Recaster_P>, _CrossedRecast815_Keeper_wrapped_Recaster_crate_associated_records_refixed_Wrapped<Recaster_P>>.self)
+            public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                get {
+                    return RydshiftMirror.RawPointers.placeAddress(ofObject: self.original)
+                }
             }
 
-            public func Keeper_twice<Witness3: crate.associated_records.refixed.Counted, Witness4: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
-                return try self.original.Keeper_twice(try self.Keeper_twice_param1(param1), _CrossedRecast815_Keeper_twice_Witness3<Witness3, Recaster_P>.self, RydshiftMirror.RecastingClone<Witness4, Recaster_P>.self)
+            public var rustVtable: Swift.UInt {
+                get {
+                    return RydshiftMirror.RawPointers.vtable(ofObject: self.original)
+                }
+            }
+
+            public var testground_associated_records_refixed_Keeper_wrapped_param1: (crate.associated_records.refixed.Wrapped<P>) throws(RydshiftMirror.Panic) -> crate.associated_records.refixed.Wrapped<Original_P>
+
+            public var testground_associated_records_refixed_Keeper_twice_param1: (P) throws(RydshiftMirror.Panic) -> Original_P
+
+            public func testground_associated_records_refixed_Keeper_wrapped<Witness3: RydshiftMirror.CloneWitness, Witness4: RydshiftMirror.DebugWitness, Witness5: RydshiftMirror.PartialEqWitness>(_ param1: crate.associated_records.refixed.Wrapped<P>, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == crate.associated_records.refixed.Wrapped<P>, Witness4.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Value == crate.associated_records.refixed.Wrapped<P>, Witness5.Other == crate.associated_records.refixed.Wrapped<P> {
+                return try self.original.testground_associated_records_refixed_Keeper_wrapped(try self.testground_associated_records_refixed_Keeper_wrapped_param1(param1), RydshiftMirror.RecastingClone<Witness3, _CrossedRecast815_testground_associated_records_refixed_Keeper_wrapped_Recaster_crate_associated_records_refixed_Wrapped<Recaster_P>>.self, RydshiftMirror.RecastingDebug<Witness4, _CrossedRecast815_testground_associated_records_refixed_Keeper_wrapped_Recaster_crate_associated_records_refixed_Wrapped<Recaster_P>>.self, RydshiftMirror.RecastingPartialEq<Witness5, _CrossedRecast815_testground_associated_records_refixed_Keeper_wrapped_Recaster_crate_associated_records_refixed_Wrapped<Recaster_P>, _CrossedRecast815_testground_associated_records_refixed_Keeper_wrapped_Recaster_crate_associated_records_refixed_Wrapped<Recaster_P>>.self)
+            }
+
+            public func testground_associated_records_refixed_Keeper_twice<Witness3: crate.associated_records.refixed.Counted, Witness4: RydshiftMirror.CloneWitness>(_ param1: P, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness3.Value == P, Witness4.Value == P {
+                return try self.original.testground_associated_records_refixed_Keeper_twice(try self.testground_associated_records_refixed_Keeper_twice_param1(param1), _CrossedRecast815_testground_associated_records_refixed_Keeper_twice_Witness3<Witness3, Recaster_P>.self, RydshiftMirror.RecastingClone<Witness4, Recaster_P>.self)
             }
 
             public func drop() throws(RydshiftMirror.Panic) -> () {
@@ -1219,33 +1357,33 @@ extension crate.associated_records {
             }
         }
 
-        public static func _CrossedRecast815_Keeper_wrapped_recast_crate_associated_records_refixed_Wrapped<From0, To0>(_ held: crate.associated_records.refixed.Wrapped<From0>, _ part0: @escaping (From0) -> To0) -> crate.associated_records.refixed.Wrapped<To0> {
+        public static func _CrossedRecast815_testground_associated_records_refixed_Keeper_wrapped_recast_crate_associated_records_refixed_Wrapped<From0, To0>(_ held: crate.associated_records.refixed.Wrapped<From0>, _ part0: @escaping (From0) -> To0) -> crate.associated_records.refixed.Wrapped<To0> {
             return crate.associated_records.refixed.Wrapped<To0>(part0(held._0), held._1)
         }
 
-        public static func _CrossedRecast815_Keeper_wrapped_place_crate_associated_records_refixed_Wrapped<From0, To0>(_ held: crate.associated_records.refixed.Wrapped<From0>, _ part0: @escaping (From0) -> To0, _ back0: @escaping (To0) -> From0) -> crate.associated_records.refixed.Wrapped<To0> {
+        public static func _CrossedRecast815_testground_associated_records_refixed_Keeper_wrapped_place_crate_associated_records_refixed_Wrapped<From0, To0>(_ held: crate.associated_records.refixed.Wrapped<From0>, _ part0: @escaping (From0) -> To0, _ back0: @escaping (To0) -> From0) -> crate.associated_records.refixed.Wrapped<To0> {
             return crate.associated_records.refixed.Wrapped<To0>(part0(held._0), held._1)
         }
 
-        public enum _CrossedRecast815_Keeper_wrapped_Recaster_crate_associated_records_refixed_Wrapped<Part0: RydshiftMirror.Recaster>: RydshiftMirror.Recaster {
+        public enum _CrossedRecast815_testground_associated_records_refixed_Keeper_wrapped_Recaster_crate_associated_records_refixed_Wrapped<Part0: RydshiftMirror.Recaster>: RydshiftMirror.Recaster {
             public typealias Held = crate.associated_records.refixed.Wrapped<Part0.Held>
 
             public typealias Target = crate.associated_records.refixed.Wrapped<Part0.Target>
 
             public static func made(_ held: crate.associated_records.refixed.Wrapped<Part0.Held>) -> crate.associated_records.refixed.Wrapped<Part0.Target> {
-                return _CrossedRecast815_Keeper_wrapped_recast_crate_associated_records_refixed_Wrapped(held, { (part: Part0.Held) -> Part0.Target in
+                return _CrossedRecast815_testground_associated_records_refixed_Keeper_wrapped_recast_crate_associated_records_refixed_Wrapped(held, { (part: Part0.Held) -> Part0.Target in
                     return Part0.made(part)
                 })
             }
 
             public static func back(_ target: crate.associated_records.refixed.Wrapped<Part0.Target>) -> crate.associated_records.refixed.Wrapped<Part0.Held> {
-                return _CrossedRecast815_Keeper_wrapped_recast_crate_associated_records_refixed_Wrapped(target, { (part: Part0.Target) -> Part0.Held in
+                return _CrossedRecast815_testground_associated_records_refixed_Keeper_wrapped_recast_crate_associated_records_refixed_Wrapped(target, { (part: Part0.Target) -> Part0.Held in
                     return Part0.back(part)
                 })
             }
 
             public static func placed(_ held: crate.associated_records.refixed.Wrapped<Part0.Held>) -> crate.associated_records.refixed.Wrapped<Part0.Target> {
-                return _CrossedRecast815_Keeper_wrapped_place_crate_associated_records_refixed_Wrapped(held, { (part: Part0.Held) -> Part0.Target in
+                return _CrossedRecast815_testground_associated_records_refixed_Keeper_wrapped_place_crate_associated_records_refixed_Wrapped(held, { (part: Part0.Held) -> Part0.Target in
                     return Part0.placed(part)
                 }, { (part: Part0.Target) -> Part0.Held in
                     return Part0.back(part)
@@ -1253,7 +1391,7 @@ extension crate.associated_records {
             }
 
             public static func placedBack(_ target: crate.associated_records.refixed.Wrapped<Part0.Target>) -> crate.associated_records.refixed.Wrapped<Part0.Held> {
-                return _CrossedRecast815_Keeper_wrapped_place_crate_associated_records_refixed_Wrapped(target, { (part: Part0.Target) -> Part0.Held in
+                return _CrossedRecast815_testground_associated_records_refixed_Keeper_wrapped_place_crate_associated_records_refixed_Wrapped(target, { (part: Part0.Target) -> Part0.Held in
                     return Part0.placedBack(part)
                 }, { (part: Part0.Held) -> Part0.Target in
                     return Part0.made(part)
@@ -1261,7 +1399,7 @@ extension crate.associated_records {
             }
         }
 
-        public enum _CrossedRecast815_Keeper_twice_Witness3<Handed: crate.associated_records.refixed.Counted, Through_Value: RydshiftMirror.Recaster>: crate.associated_records.refixed.Counted where Through_Value.Held == Handed.Value {
+        public enum _CrossedRecast815_testground_associated_records_refixed_Keeper_twice_Witness3<Handed: crate.associated_records.refixed.Counted, Through_Value: RydshiftMirror.Recaster>: crate.associated_records.refixed.Counted where Through_Value.Held == Handed.Value {
             public typealias Value = Through_Value.Target
 
             public static func counted(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
@@ -1332,7 +1470,7 @@ extension crate.associated_records {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 15873571802349317999, high: 17843414350004856788)
+                return RydshiftMirror.TypeId(low: 13765044087317696570, high: 669586941704477451)
             }
         }
 

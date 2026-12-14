@@ -42,7 +42,7 @@ function dropGlue3(value: [Noisy, Noisy]): void {
 		throw continueUnwinding(failure);
 	}
 }
-type List = {
+export type List = {
 	readonly tag: "Cons";
 	0: number;
 	1: List;
@@ -63,7 +63,7 @@ export function fmt(self: List, f: FormatterType): ResultType<undefined, FmtErro
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function list(values: number[] | SliceMut<number>): List {
+export function list(values: number[] | SliceMut<number>): List {
 	let built: List = ({ tag: "Nil" } satisfies List) as List;
 	loop: for (const item of Iter.rev(Vec.iter(values))) {
 		const value: number = item;
@@ -75,7 +75,7 @@ function list(values: number[] | SliceMut<number>): List {
 	}
 	return built;
 }
-function sum(list2: List): number {
+export function sum(list2: List): number {
 	let matched: boolean = false;
 	let value!: number;
 	let rest!: List;
@@ -89,7 +89,7 @@ function sum(list2: List): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Tree = {
+export type Tree = {
 	value: number;
 	left: OptionType<Tree>;
 	right: OptionType<Tree>;
@@ -141,7 +141,7 @@ export function eq(self: Tree, other: Tree): boolean {
 		isEq: false
 	}.eq(self.right, other.right);
 }
-function insert(tree: OptionType<Tree>, value: number): OptionType<Tree> {
+export function insert(tree: OptionType<Tree>, value: number): OptionType<Tree> {
 	let matched: boolean = false;
 	if (!matched && true && tree === null) {
 		matched = true;
@@ -162,9 +162,13 @@ function insert(tree: OptionType<Tree>, value: number): OptionType<Tree> {
 		const c: boolean = value < here;
 		let v3!: [OptionType<Tree>, OptionType<Tree>];
 		if (c) {
-			v3 = [insert(left, value), right] satisfies [OptionType<Tree>, OptionType<Tree>];
+			let v!: [OptionType<Tree>, OptionType<Tree>];
+			v = [insert(left, value), right] satisfies [OptionType<Tree>, OptionType<Tree>];
+			v3 = v;
 		} else {
-			v3 = [left, insert(right, value)] satisfies [OptionType<Tree>, OptionType<Tree>];
+			let v2!: [OptionType<Tree>, OptionType<Tree>];
+			v2 = [left, insert(right, value)] satisfies [OptionType<Tree>, OptionType<Tree>];
+			v3 = v2;
 		}
 		let left2!: OptionType<Tree>;
 		let right2!: OptionType<Tree>;
@@ -178,7 +182,7 @@ function insert(tree: OptionType<Tree>, value: number): OptionType<Tree> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function inOrder(tree: OptionType<Tree>, into: number[]): undefined {
+export function inOrder(tree: OptionType<Tree>, into: number[]): undefined {
 	let node!: Tree;
 	if (true && tree !== null && (node = tree, true)) {
 		inOrder(node.left, into);
@@ -187,7 +191,7 @@ function inOrder(tree: OptionType<Tree>, into: number[]): undefined {
 		return;
 	}
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -208,10 +212,10 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Holder = {
+export type Holder = {
 	held: Noisy;
 };
-function consume(holder: Holder): undefined {
+export function consume(holder: Holder): undefined {
 	{
 		let unwound = false;
 		try {
@@ -244,7 +248,7 @@ function consume(holder: Holder): undefined {
 		}
 	}
 }
-function leaked(): undefined {
+export function leaked(): undefined {
 	const count: Ref<number> = cell(4);
 	count.v = U32.add(count.v, 1, panicSite1);
 	const again: number = count.v;
@@ -424,7 +428,7 @@ function leaked(): undefined {
 	print(v6);
 	return;
 }
-function calledTwice(function_: Ref<{
+export function calledTwice(function_: Ref<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>): number {
 	function_.v(Location.stdAt(stdSite2), Location.stdAt(stdSite2));
@@ -468,15 +472,17 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let tree: OptionType<Tree> = null;
-	loop: for (const item of [
+	const items: number[] = [
 		5,
 		2,
 		8,
 		1,
 		9,
 		3
-	] satisfies number[]) {
-		const value: number = item;
+	] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: number = items[i] as number;
 		tree = insert(tree, value);
 	}
 	let ordered: number[] = Vec.made(Vec.new(), {
@@ -726,34 +732,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	const held: Noisy = { 0: "slice first" } satisfies Noisy;
-	let s!: Noisy;
+	const boxedSlice: Noisy[] = [{ 0: "slice first" } satisfies Noisy, { 0: "slice second" } satisfies Noisy] satisfies Noisy[];
 	let live = true;
 	{
-		let unwound = false;
-		try {
-			s = { 0: "slice second" } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue1(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue1(held);
-				}
-			}
-		}
-	}
-	const boxedSlice: Noisy[] = [held, s] satisfies Noisy[];
-	let live2 = true;
-	{
-		let unwound6 = false;
+		let unwound4 = false;
 		try {
 			let v11!: Arguments;
 			const args21: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(boxedSlice))] satisfies [number | bigint];
@@ -770,57 +752,33 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v11);
-			live2 = false;
+			live = false;
 			dropGlue2(boxedSlice);
 			const first: Noisy = { 0: "first" } satisfies Noisy;
 			{
-				let unwound5 = false;
+				let unwound3 = false;
 				try {
 					const _inner: Noisy = { 0: "inner" } satisfies Noisy;
 					{
-						let unwound2 = false;
+						let unwound = false;
 						try {
 							print(Fmt.compose(["inner scope ends\n"], [], []));
-						} catch (thrown2) {
-							unwound2 = true;
-							unwinding(thrown2, () => {
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
 								dropGlue1(_inner);
 							});
-							throw thrown2;
+							throw thrown;
 						} finally {
-							if (!unwound2) {
+							if (!unwound) {
 								dropGlue1(_inner);
 							}
 						}
 					}
 					consume({ held: { 0: "consumed" } satisfies Noisy } satisfies Holder);
-					const held2: Noisy = { 0: "left" } satisfies Noisy;
-					let s2!: Noisy;
-					let live3 = true;
+					const pair: [Noisy, Noisy] = [{ 0: "left" } satisfies Noisy, { 0: "right" } satisfies Noisy] satisfies [Noisy, Noisy];
 					{
-						let unwound3 = false;
-						try {
-							s2 = { 0: "right" } satisfies Noisy;
-							live3 = false;
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
-								if (live3) {
-									dropGlue1(held2);
-								}
-							});
-							throw thrown3;
-						} finally {
-							if (!unwound3) {
-								if (live3) {
-									dropGlue1(held2);
-								}
-							}
-						}
-					}
-					const pair: [Noisy, Noisy] = [held2, s2] satisfies [Noisy, Noisy];
-					{
-						let unwound4 = false;
+						let unwound2 = false;
 						try {
 							let v12!: Arguments;
 							const args23: [string, string, string] = [
@@ -877,41 +835,41 @@ export function main(): undefined {
 							leaked();
 							print(Fmt.compose(["main ends\n"], [], []));
 							return;
-						} catch (thrown4) {
-							unwound4 = true;
-							unwinding(thrown4, () => {
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
 								dropGlue3(pair);
 							});
-							throw thrown4;
+							throw thrown2;
 						} finally {
-							if (!unwound4) {
+							if (!unwound2) {
 								dropGlue3(pair);
 							}
 						}
 					}
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
 						dropGlue1(first);
 					});
-					throw thrown5;
+					throw thrown3;
 				} finally {
-					if (!unwound5) {
+					if (!unwound3) {
 						dropGlue1(first);
 					}
 				}
 			}
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
-				if (live2) {
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (live) {
 					dropGlue2(boxedSlice);
 				}
 			});
-			throw thrown6;
+			throw thrown4;
 		} finally {
-			if (!unwound6) {
-				if (live2) {
+			if (!unwound4) {
+				if (live) {
 					dropGlue2(boxedSlice);
 				}
 			}
@@ -939,7 +897,7 @@ export function panicCaseBoxedValueDroppedWhileUnwinding(): undefined {
 					precision: null,
 					debugHex: null
 				}]);
-				panicArguments(v, panicSite6);
+				return panicArguments(v, panicSite6);
 			}
 		} catch (thrown) {
 			unwound = true;

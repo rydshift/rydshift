@@ -834,7 +834,7 @@ export function floats(): undefined {
 		F64.fromStr("1e3"),
 		F64.fromStr(".5"),
 		F64.fromStr("inf"),
-		Result.map(F64.fromStr("NaN"), pointed$[crate]_116525),
+		Result.map(F64.fromStr("NaN"), pointed$[crate]_119846),
 		Result.isErr(F64.fromStr("1_0"))
 	] satisfies [ResultType<number, ParseFloatErrorType>, ResultType<number, ParseFloatErrorType>, ResultType<number, ParseFloatErrorType>, ResultType<boolean, ParseFloatErrorType>, boolean];
 	const args18: Argument[] = [
@@ -1800,9 +1800,9 @@ export const impl13 = { clone: (value: Named): Named => {
 export const impl14 = { fmt: (arg0: Named, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt6(arg0, arg1);
 } };
-const pointed$[crate]_116525: {
+const pointed$[crate]_119846: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: number): boolean => {
 	return F64.isNan(argument0_);
 };
-Island.registerValue("[crate]:116525", pointed$[crate]_116525);
+Island.registerValue("[crate]:119846", pointed$[crate]_119846);

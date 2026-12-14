@@ -1,0 +1,91 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import fixtures_dependency_0_1_0_[crate]
+import fixtures_dependency_base_0_1_0_[crate]
+
+extension crate {
+    public enum reexported_paths {
+        public static func main() throws(RydshiftMirror.Panic) -> RydshiftMirror.Future<()> {
+            return try crate.reexported_paths.declared.main()
+        }
+
+        public static func panic_case_reexported() throws(RydshiftMirror.Panic) -> () {
+            return try crate.reexported_paths.declared.panic_case_reexported()
+        }
+
+        public static func EMPTY() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt8> {
+            return try crate.reexported_paths.declared.EMPTY()
+        }
+
+        public static var LIMIT: Swift.UInt8 {
+                return crate.reexported_paths.declared.LIMIT
+        }
+
+        public typealias Level = crate.reexported_paths.declared.Level
+
+        public typealias Named = crate.reexported_paths.declared.Named
+
+        public typealias Pair = crate.reexported_paths.declared.Pair
+
+        public static var SEEN: RydshiftMirror.LocalKey<RydshiftMirror.Cell<Swift.UInt32>> {
+                return crate.reexported_paths.declared.SEEN
+        }
+
+        public typealias Spoken = crate.reexported_paths.declared.Spoken
+
+        public static var TITLE: RydshiftMirror.Str {
+                return crate.reexported_paths.declared.TITLE
+        }
+
+        public typealias Tally = crate.reexported_paths.declared.Tally
+
+        public static var WRITTEN: Swift.UInt32 {
+            get {
+                return crate.reexported_paths.declared.WRITTEN
+            }
+            set {
+                crate.reexported_paths.declared.WRITTEN = newValue
+            }
+        }
+
+        public static func awaited(_ value0: Swift.UInt32) throws(RydshiftMirror.Panic) -> RydshiftMirror.Future<Swift.UInt32> {
+            return try crate.reexported_paths.declared.awaited(value0)
+        }
+
+        public static func located(_ value0: Swift.UInt, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 {
+            return try crate.reexported_paths.declared.located(value0, caller)
+        }
+
+        public static func named<Item, Witness1: crate.reexported_paths.declared.Named, DropItem: RydshiftMirror.DropGlue>(_ value0: Item, _ witness1: Witness1.Type, _ dropItem: DropItem.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == Item, DropItem.Value == Item {
+            return try crate.reexported_paths.declared.named(value0, witness1, dropItem)
+        }
+
+        public static func replaced<Value_0, Witness1: RydshiftMirror.DebugWitness, DropValue_0: RydshiftMirror.DropGlue>(_ value0: RydshiftMirror.MutRef<Value_0>, _ value1: Value_0, _ witness1: Witness1.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> Value_0 where Witness1.Value == Value_0, DropValue_0.Value == Value_0 {
+            return try crate.reexported_paths.declared.replaced(value0, value1, witness1, dropValue_0)
+        }
+
+        public static func sorted<Item, Witness1: RydshiftMirror.OrdWitness, Witness2: RydshiftMirror.PartialOrdWitness, Witness3: RydshiftMirror.PartialEqWitness, Witness4: RydshiftMirror.DebugWitness, DropItem: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind, ConstCOUNT: RydshiftMirror.ConstValue>(_ value0: Swift.Array<Item>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ COUNT: ConstCOUNT.Type, _ layout0: Layout0.Type, _ dropItem: DropItem.Type) throws(RydshiftMirror.Panic) -> Swift.Array<Item> where Witness1.Value == Item, Witness2.Value == Item, Witness2.Other == Item, Witness3.Value == Item, Witness3.Other == Item, Witness4.Value == Item, DropItem.Value == Item, ConstCOUNT.Value == Swift.UInt {
+            return try crate.reexported_paths.declared.sorted(value0, witness1, witness2, witness3, witness4, COUNT, layout0, dropItem)
+        }
+
+        public typealias Planned = fixtures_dependency_0_1_0_[crate].crate.planned.Planned
+
+        public typealias Counting = fixtures_dependency_base_0_1_0_[crate].crate.values.Countdown
+
+        public typealias Describe = fixtures_dependency_base_0_1_0_[crate].crate.Describe
+
+        public static var GREETING: RydshiftMirror.Str {
+                return fixtures_dependency_base_0_1_0_[crate].crate.GREETING
+        }
+
+        public static func largest<T, Witness1: RydshiftMirror.PartialOrdWitness, Witness2: RydshiftMirror.PartialEqWitness, Witness3: RydshiftMirror.CopyWitness, Witness4: RydshiftMirror.CloneWitness>(_ value0: Swift.ArraySlice<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<T> where Witness1.Value == T, Witness1.Other == T, Witness2.Value == T, Witness2.Other == T, Witness3.Value == T, Witness4.Value == T {
+            return try fixtures_dependency_base_0_1_0_[crate].crate.largest(value0, witness1, witness2, witness3, witness4)
+        }
+
+        public static func ranked<T, Witness1: RydshiftMirror.OrdWitness, Witness2: RydshiftMirror.PartialOrdWitness, Witness3: RydshiftMirror.PartialEqWitness, DropT: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ value0: RydshiftMirror.Vec<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ layout0: Layout0.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<T> where Witness1.Value == T, Witness2.Value == T, Witness2.Other == T, Witness3.Value == T, Witness3.Other == T, DropT.Value == T {
+            return try fixtures_dependency_base_0_1_0_[crate].crate.ranked(value0, witness1, witness2, witness3, layout0, dropT)
+        }
+    }
+}

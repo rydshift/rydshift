@@ -1,0 +1,4614 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { U8, U32, IntegerCrossing, Fmt, Closure, print, Island, Vec, some, unwinding, continued, continueUnwinding, Option, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, IterType, Ref, OrderingType, ArrayIter, LocationType } from "@rydshift/mirror";
+import { drop_6, callMut, drop_16, impl38, impl39, drop_21, impl49, drop_34, callMut8, drop_35, impl83, impl84, impl85, drop_38, impl94, impl95, impl96, drop_39, callMut11, drop_40, impl102, drop_43, callMut12, drop_44, callMut13, drop_47, callMut15, drop_48, callMut16, drop_52, impl131, impl132, drop_53, impl134, drop_55, callMut19, drop_61, callMut21, drop_62, impl156, drop_66, callMut23, drop_68, callMut25, drop_69, callMut26, drop_72, impl183, drop_75, impl189, impl190, drop_76, impl192, drop_78, callMut29, drop_82, impl206, drop_87, callMut33, drop_88, callMut34, drop_93, callMut36, drop_94, impl239, drop_97, callMut38, drop_104, callMut42 } from "./__rydshift_island_values.ts";
+import type { __RydshiftIslandValue0a1911d90d27b3ca, __RydshiftIslandValue1d86023237eab6c2, __RydshiftIslandValue2221f73dc96a82a0, __RydshiftIslandValue4206f485f94844b6, __RydshiftIslandValue46c26336b0cfc720, __RydshiftIslandValue586c36ca7d07ad32, __RydshiftIslandValue5898fed0fd3f3126, __RydshiftIslandValue5acc0647f4790b34, __RydshiftIslandValue60b4c3f9d93d1d2c, __RydshiftIslandValue62417d9e9d90209b, __RydshiftIslandValue67fb32a0c0ae25da, __RydshiftIslandValue68ddb67518d11340, __RydshiftIslandValue6b3e854fa4aa9f40, __RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue6e7840343a5dcfc1, __RydshiftIslandValue75ec57514e0cfbd0, __RydshiftIslandValue78b86fe93e7efe21, __RydshiftIslandValue7f1e8bd43c673e6c, __RydshiftIslandValue88c19a767f84148d, __RydshiftIslandValue8af85cecbe09e575, __RydshiftIslandValue8c7a309875683fe4, __RydshiftIslandValue8dfc06b3ff9c62a2, __RydshiftIslandValue925af673e6ec00b1, __RydshiftIslandValue9339f07f343b7bf7, __RydshiftIslandValue933b9fc256216f40, __RydshiftIslandValuea847994522b5a2d5, __RydshiftIslandValuec153c6a2def6fde2, __RydshiftIslandValuec3f250df26e9933d, __RydshiftIslandValuec953c4c2db72b06b, __RydshiftIslandValuecdbb8d918690ded6, __RydshiftIslandValued7500555b431b720, __RydshiftIslandValuee715abd91b3c19ba } from "./__rydshift_island_values.ts";
+import "./island_errors.ts";
+import "./island_writers.ts";
+import { island } from "./fixtures_islands.island.ts";
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_value_callables.rs", 27, 9);
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_value_callables.rs", 42, 9);
+const panicSite2 = Location.at("tooling/fixtures/islands/src/island_value_callables.rs", 43, 23);
+const panicSite3 = Location.at("[rust-src]/library/core/src/iter/traits/iterator.rs", 1964, 5);
+const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
+const panicSite4 = Location.at("[rust-src]/library/core/src/iter/traits/iterator.rs", 2281, 5);
+const stdSite1 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3334, 46);
+const panicSite5 = Location.at("[rust-src]/library/core/src/iter/traits/iterator.rs", 3320, 5);
+const stdSite2 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3401, 46);
+const panicSite6 = Location.at("[rust-src]/library/core/src/iter/traits/iterator.rs", 3387, 5);
+const stdSite3 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3694, 9);
+const stdSite4 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3726, 9);
+const stdSite5 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3749, 14);
+const panicSite7 = Location.at("[rust-src]/library/core/src/iter/traits/iterator.rs", 3743, 5);
+const stdSite6 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 4152, 14);
+const panicSite8 = Location.at("[rust-src]/library/core/src/iter/traits/iterator.rs", 4146, 5);
+function dropGlue0(value: __RydshiftIslandValue78b86fe93e7efe21): void {
+	drop_61(value);
+}
+function dropGlue1(value: __RydshiftIslandValue8dfc06b3ff9c62a2): void {
+	drop_72(value);
+}
+function dropGlue2(value: __RydshiftIslandValue4206f485f94844b6): void {
+	drop_34(value);
+}
+function dropGlue3(value: __RydshiftIslandValue6db92bb45bd36ae5): void {
+	drop_52(value);
+}
+function dropGlue4(value: __RydshiftIslandValue8af85cecbe09e575): void {
+	drop_68(value);
+}
+function dropGlue5(value: __RydshiftIslandValue5898fed0fd3f3126): void {
+	drop_39(value);
+}
+function dropGlue6(value: __RydshiftIslandValue68ddb67518d11340): void {
+	drop_47(value);
+}
+function dropGlue7(value: __RydshiftIslandValuec153c6a2def6fde2): void {
+	drop_87(value);
+}
+function dropGlue8(value: __RydshiftIslandValuec3f250df26e9933d): void {
+	drop_88(value);
+}
+function dropGlue9(value: __RydshiftIslandValue46c26336b0cfc720): void {
+	drop_35(value);
+}
+function dropGlue10<
+	I,
+	Associated0
+>(value: [__RydshiftIslandValue46c26336b0cfc720, Associated0], drop0?: (value: Associated0) => void): void {
+	let failure!: unknown;
+	try {
+		dropGlue9(value[0]);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped = value[1];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue11(value: __RydshiftIslandValue60b4c3f9d93d1d2c): void {
+	drop_43(value);
+}
+function dropGlue12(value: __RydshiftIslandValue586c36ca7d07ad32): void {
+	drop_38(value);
+}
+function dropGlue13<
+	I,
+	Associated0
+>(value: [__RydshiftIslandValue586c36ca7d07ad32, Associated0], drop0?: (value: Associated0) => void): void {
+	let failure2!: unknown;
+	try {
+		dropGlue12(value[0]);
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		{
+			const dropped2 = value[1];
+			if (drop0 !== void 0) {
+				drop0(dropped2);
+			}
+		}
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+function dropGlue14(value: __RydshiftIslandValuea847994522b5a2d5): void {
+	drop_82(value);
+}
+function dropGlue15(value: __RydshiftIslandValue2221f73dc96a82a0): void {
+	drop_21(value);
+}
+function dropGlue16(value: __RydshiftIslandValue9339f07f343b7bf7): void {
+	drop_76(value);
+}
+function dropGlue17(value: __RydshiftIslandValue88c19a767f84148d): void {
+	drop_66(value);
+}
+function dropGlue18(value: __RydshiftIslandValue1d86023237eab6c2): void {
+	drop_16(value);
+}
+function dropGlue19(value: __RydshiftIslandValuec953c4c2db72b06b): void {
+	drop_93(value);
+}
+function dropGlue20(value: __RydshiftIslandValue7f1e8bd43c673e6c): void {
+	drop_62(value);
+}
+function dropGlue21(value: __RydshiftIslandValuee715abd91b3c19ba): void {
+	drop_104(value);
+}
+function dropGlue22(value: __RydshiftIslandValue925af673e6ec00b1): void {
+	drop_75(value);
+}
+function dropGlue23(value: __RydshiftIslandValue0a1911d90d27b3ca): void {
+	drop_6(value);
+}
+function dropGlue24(value: __RydshiftIslandValue6b3e854fa4aa9f40): void {
+	drop_48(value);
+}
+function dropGlue25(value: __RydshiftIslandValue75ec57514e0cfbd0): void {
+	drop_55(value);
+}
+function dropGlue26(value: __RydshiftIslandValued7500555b431b720): void {
+	drop_97(value);
+}
+function dropGlue27(value: __RydshiftIslandValue933b9fc256216f40): void {
+	drop_78(value);
+}
+function dropGlue28<
+	I,
+	Associated0
+>(value: [__RydshiftIslandValue46c26336b0cfc720, Associated0], drop0?: (value: Associated0) => void): void {
+	let failure!: unknown;
+	try {
+		dropGlue9(value[0]);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped = value[1];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue29(value: __RydshiftIslandValue8c7a309875683fe4): void {
+	drop_69(value);
+}
+function dropGlue30<
+	I,
+	Associated0
+>(value: [__RydshiftIslandValue586c36ca7d07ad32, Associated0], drop0?: (value: Associated0) => void): void {
+	let failure2!: unknown;
+	try {
+		dropGlue12(value[0]);
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		{
+			const dropped2 = value[1];
+			if (drop0 !== void 0) {
+				drop0(dropped2);
+			}
+		}
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+function dropGlue31(value: __RydshiftIslandValue5acc0647f4790b34): void {
+	drop_40(value);
+}
+function dropGlue32(value: __RydshiftIslandValue6e7840343a5dcfc1): void {
+	drop_53(value);
+}
+function dropGlue33(value: __RydshiftIslandValuecdbb8d918690ded6): void {
+	drop_94(value);
+}
+function dropGlue34(value: __RydshiftIslandValue62417d9e9d90209b): void {
+	drop_44(value);
+}
+function dropGlue35<
+	C,
+	Associated0
+>(value: [__RydshiftIslandValue46c26336b0cfc720, never], drop0?: (value: never) => void): void {
+	let failure!: unknown;
+	try {
+		dropGlue9(value[0]);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped = value[1];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue36<
+	C,
+	Associated0
+>(value: [__RydshiftIslandValue586c36ca7d07ad32, never], drop0?: (value: never) => void): void {
+	let failure2!: unknown;
+	try {
+		dropGlue12(value[0]);
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		{
+			const dropped2 = value[1];
+			if (drop0 !== void 0) {
+				drop0(dropped2);
+			}
+		}
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+const islandCodec0 = Island.lazy<__RydshiftIslandValue78b86fe93e7efe21>(() => {
+	return Island.of<__RydshiftIslandValue78b86fe93e7efe21>({
+		encode: (writer2, value2) => {
+			Island.u64.encode(writer2, value2[0]);
+		},
+		decode: (reader2) => {
+			return { 0: Island.u64.decode(reader2) };
+		}
+	});
+});
+const islandCodec1 = Island.lazy<__RydshiftIslandValue8dfc06b3ff9c62a2>(() => {
+	return Island.of<__RydshiftIslandValue8dfc06b3ff9c62a2>({
+		encode: (writer3, value3) => {
+			Island.u64.encode(writer3, value3[0]);
+		},
+		decode: (reader3) => {
+			return { 0: Island.u64.decode(reader3) };
+		}
+	});
+});
+const islandCodec2 = Island.lazy<__RydshiftIslandValue4206f485f94844b6>(() => {
+	return Island.of<__RydshiftIslandValue4206f485f94844b6>({
+		encode: (writer4, value4) => {
+			Island.u64.encode(writer4, value4[0]);
+		},
+		decode: (reader4) => {
+			return { 0: Island.u64.decode(reader4) };
+		}
+	});
+});
+const islandCodec3 = Island.lazy<__RydshiftIslandValue6db92bb45bd36ae5>(() => {
+	return Island.of<__RydshiftIslandValue6db92bb45bd36ae5>({
+		encode: (writer6, value6) => {
+			Island.u64.encode(writer6, value6[0]);
+		},
+		decode: (reader6) => {
+			return { 0: Island.u64.decode(reader6) };
+		}
+	});
+});
+const islandCodec4 = Island.lazy<__RydshiftIslandValue8af85cecbe09e575>(() => {
+	return Island.of<__RydshiftIslandValue8af85cecbe09e575>({
+		encode: (writer7, value7) => {
+			Island.u64.encode(writer7, value7[0]);
+		},
+		decode: (reader7) => {
+			return { 0: Island.u64.decode(reader7) };
+		}
+	});
+});
+const islandCodec5 = Island.lazy<__RydshiftIslandValue5898fed0fd3f3126>(() => {
+	return Island.of<__RydshiftIslandValue5898fed0fd3f3126>({
+		encode: (writer8, value8) => {
+			Island.u64.encode(writer8, value8[0]);
+		},
+		decode: (reader8) => {
+			return { 0: Island.u64.decode(reader8) };
+		}
+	});
+});
+const islandCodec6 = Island.lazy<__RydshiftIslandValue68ddb67518d11340>(() => {
+	return Island.of<__RydshiftIslandValue68ddb67518d11340>({
+		encode: (writer9, value9) => {
+			Island.u64.encode(writer9, value9[0]);
+		},
+		decode: (reader9) => {
+			return { 0: Island.u64.decode(reader9) };
+		}
+	});
+});
+const islandCodec7 = Island.lazy<__RydshiftIslandValue67fb32a0c0ae25da>(() => {
+	return Island.of<__RydshiftIslandValue67fb32a0c0ae25da>({
+		encode: (writer10, value10) => {
+			Island.u64.encode(writer10, value10[0]);
+		},
+		decode: (reader10) => {
+			return { 0: Island.u64.decode(reader10) };
+		}
+	});
+});
+const islandCodec8 = Island.lazy<__RydshiftIslandValuec153c6a2def6fde2>(() => {
+	return Island.of<__RydshiftIslandValuec153c6a2def6fde2>({
+		encode: (writer11, value11) => {
+			Island.u64.encode(writer11, value11[0]);
+		},
+		decode: (reader11) => {
+			return { 0: Island.u64.decode(reader11) };
+		}
+	});
+});
+const islandCodec9 = Island.lazy<__RydshiftIslandValuec3f250df26e9933d>(() => {
+	return Island.of<__RydshiftIslandValuec3f250df26e9933d>({
+		encode: (writer12, value12) => {
+			Island.u64.encode(writer12, value12[0]);
+		},
+		decode: (reader12) => {
+			return { 0: Island.u64.decode(reader12) };
+		}
+	});
+});
+const islandCodec10 = Island.lazy<__RydshiftIslandValue60b4c3f9d93d1d2c>(() => {
+	return Island.of<__RydshiftIslandValue60b4c3f9d93d1d2c>({
+		encode: (writer13, value13) => {
+			Island.u64.encode(writer13, value13[0]);
+		},
+		decode: (reader13) => {
+			return { 0: Island.u64.decode(reader13) };
+		}
+	});
+});
+const islandCodec11 = Island.lazy<__RydshiftIslandValuea847994522b5a2d5>(() => {
+	return Island.of<__RydshiftIslandValuea847994522b5a2d5>({
+		encode: (writer14, value14) => {
+			Island.u64.encode(writer14, value14[0]);
+		},
+		decode: (reader14) => {
+			return { 0: Island.u64.decode(reader14) };
+		}
+	});
+});
+const islandCodec12 = Island.lazy<__RydshiftIslandValue2221f73dc96a82a0>(() => {
+	return Island.of<__RydshiftIslandValue2221f73dc96a82a0>({
+		encode: (writer15, value15) => {
+			Island.u64.encode(writer15, value15[0]);
+		},
+		decode: (reader15) => {
+			return { 0: Island.u64.decode(reader15) };
+		}
+	});
+});
+const islandCodec13 = Island.lazy<__RydshiftIslandValue9339f07f343b7bf7>(() => {
+	return Island.of<__RydshiftIslandValue9339f07f343b7bf7>({
+		encode: (writer16, value16) => {
+			Island.u64.encode(writer16, value16[0]);
+		},
+		decode: (reader16) => {
+			return { 0: Island.u64.decode(reader16) };
+		}
+	});
+});
+const islandCodec14 = Island.lazy<__RydshiftIslandValue88c19a767f84148d>(() => {
+	return Island.of<__RydshiftIslandValue88c19a767f84148d>({
+		encode: (writer17, value17) => {
+			Island.u64.encode(writer17, value17[0]);
+		},
+		decode: (reader17) => {
+			return { 0: Island.u64.decode(reader17) };
+		}
+	});
+});
+const islandCodec15 = Island.lazy<__RydshiftIslandValuec953c4c2db72b06b>(() => {
+	return Island.of<__RydshiftIslandValuec953c4c2db72b06b>({
+		encode: (writer3, value3) => {
+			Island.u64.encode(writer3, value3[0]);
+		},
+		decode: (reader3) => {
+			return { 0: Island.u64.decode(reader3) };
+		}
+	});
+});
+const islandCodec16 = Island.lazy<__RydshiftIslandValue7f1e8bd43c673e6c>(() => {
+	return Island.of<__RydshiftIslandValue7f1e8bd43c673e6c>({
+		encode: (writer4, value4) => {
+			Island.u64.encode(writer4, value4[0]);
+		},
+		decode: (reader4) => {
+			return { 0: Island.u64.decode(reader4) };
+		}
+	});
+});
+const islandCodec17 = Island.lazy<__RydshiftIslandValuee715abd91b3c19ba>(() => {
+	return Island.of<__RydshiftIslandValuee715abd91b3c19ba>({
+		encode: (writer5, value5) => {
+			Island.u64.encode(writer5, value5[0]);
+		},
+		decode: (reader5) => {
+			return { 0: Island.u64.decode(reader5) };
+		}
+	});
+});
+const islandCodec18 = Island.lazy<__RydshiftIslandValue925af673e6ec00b1>(() => {
+	return Island.of<__RydshiftIslandValue925af673e6ec00b1>({
+		encode: (writer7, value7) => {
+			Island.u64.encode(writer7, value7[0]);
+		},
+		decode: (reader7) => {
+			return { 0: Island.u64.decode(reader7) };
+		}
+	});
+});
+const islandCodec19 = Island.lazy<__RydshiftIslandValue0a1911d90d27b3ca>(() => {
+	return Island.of<__RydshiftIslandValue0a1911d90d27b3ca>({
+		encode: (writer8, value8) => {
+			Island.u64.encode(writer8, value8[0]);
+		},
+		decode: (reader8) => {
+			return { 0: Island.u64.decode(reader8) };
+		}
+	});
+});
+const islandCodec20 = Island.lazy<__RydshiftIslandValue6b3e854fa4aa9f40>(() => {
+	return Island.of<__RydshiftIslandValue6b3e854fa4aa9f40>({
+		encode: (writer9, value9) => {
+			Island.u64.encode(writer9, value9[0]);
+		},
+		decode: (reader9) => {
+			return { 0: Island.u64.decode(reader9) };
+		}
+	});
+});
+const islandCodec21 = Island.lazy<__RydshiftIslandValue75ec57514e0cfbd0>(() => {
+	return Island.of<__RydshiftIslandValue75ec57514e0cfbd0>({
+		encode: (writer11, value11) => {
+			Island.u64.encode(writer11, value11[0]);
+		},
+		decode: (reader11) => {
+			return { 0: Island.u64.decode(reader11) };
+		}
+	});
+});
+const islandCodec22 = Island.lazy<__RydshiftIslandValued7500555b431b720>(() => {
+	return Island.of<__RydshiftIslandValued7500555b431b720>({
+		encode: (writer12, value12) => {
+			Island.u64.encode(writer12, value12[0]);
+		},
+		decode: (reader12) => {
+			return { 0: Island.u64.decode(reader12) };
+		}
+	});
+});
+const islandCodec23 = Island.lazy<__RydshiftIslandValue933b9fc256216f40>(() => {
+	return Island.of<__RydshiftIslandValue933b9fc256216f40>({
+		encode: (writer13, value13) => {
+			Island.u64.encode(writer13, value13[0]);
+		},
+		decode: (reader13) => {
+			return { 0: Island.u64.decode(reader13) };
+		}
+	});
+});
+const islandCodec24 = Island.lazy<__RydshiftIslandValue8c7a309875683fe4>(() => {
+	return Island.of<__RydshiftIslandValue8c7a309875683fe4>({
+		encode: (writer15, value15) => {
+			Island.u64.encode(writer15, value15[0]);
+		},
+		decode: (reader15) => {
+			return { 0: Island.u64.decode(reader15) };
+		}
+	});
+});
+const islandCodec25 = Island.lazy<__RydshiftIslandValue5acc0647f4790b34>(() => {
+	return Island.of<__RydshiftIslandValue5acc0647f4790b34>({
+		encode: (writer17, value17) => {
+			Island.u64.encode(writer17, value17[0]);
+		},
+		decode: (reader17) => {
+			return { 0: Island.u64.decode(reader17) };
+		}
+	});
+});
+const islandCodec26 = Island.lazy<__RydshiftIslandValue6e7840343a5dcfc1>(() => {
+	return Island.of<__RydshiftIslandValue6e7840343a5dcfc1>({
+		encode: (writer18, value18) => {
+			Island.u64.encode(writer18, value18[0]);
+		},
+		decode: (reader18) => {
+			return { 0: Island.u64.decode(reader18) };
+		}
+	});
+});
+const islandCodec27 = Island.lazy<__RydshiftIslandValuecdbb8d918690ded6>(() => {
+	return Island.of<__RydshiftIslandValuecdbb8d918690ded6>({
+		encode: (writer19, value19) => {
+			Island.u64.encode(writer19, value19[0]);
+		},
+		decode: (reader19) => {
+			return { 0: Island.u64.decode(reader19) };
+		}
+	});
+});
+const islandCodec28 = Island.lazy<__RydshiftIslandValue62417d9e9d90209b>(() => {
+	return Island.of<__RydshiftIslandValue62417d9e9d90209b>({
+		encode: (writer20, value20) => {
+			Island.u64.encode(writer20, value20[0]);
+		},
+		decode: (reader20) => {
+			return { 0: Island.u64.decode(reader20) };
+		}
+	});
+});
+export type Countdown = {
+	0: number;
+};
+export function next(self: Countdown): OptionType<number> {
+	if (self[0] === 0) {
+		return null;
+	}
+	self[0] = U32.sub(self[0], 1, panicSite0);
+	return some(self[0]);
+}
+export type Doubled = {
+	0: number;
+};
+export function next2(self: Doubled): OptionType<[number, number]> {
+	if (self[0] === 0) {
+		return null;
+	}
+	self[0] = U8.sub(self[0], 1, panicSite1);
+	return some([self[0], U8.mul(self[0], 2, panicSite2)] satisfies [number, number]);
+}
+export function summed<I>(items: I, dictionary1: {
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, drop0?: (value: I) => void): number {
+	const forwarded = (argument0_: I): OptionType<number> => {
+		return Iter.next(Iter.fromRecordHybrid(argument0_, dictionary1));
+	};
+	const forwarded2 = (argument0_3: I): [number | bigint, OptionType<number | bigint>] => {
+		return IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(argument0_3, dictionary1)), (crossed) => {
+			return IntegerCrossing.wideHybrid(crossed);
+		}, (crossed2) => {
+			return Option.map(crossed2, (crossed3) => {
+				return IntegerCrossing.wideHybrid(crossed3);
+			});
+		});
+	};
+	const forwarded3 = (argument0_5: I, argument1_: __RydshiftIslandValue78b86fe93e7efe21): undefined => {
+		let live = true;
+		let live2 = true;
+		{
+			let unwound4 = false;
+			try {
+				{
+					let unwound3 = false;
+					try {
+						live = false;
+						const held2: I = argument0_5;
+						let s!: {
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
+						}["call"];
+						let live3 = true;
+						{
+							let unwound = false;
+							try {
+								live2 = false;
+								let callable: __RydshiftIslandValue78b86fe93e7efe21 = argument1_;
+								let owned = true;
+								s = Closure.owning((argument0_6: number): undefined => {
+									return callMut21(callable, [argument0_6] satisfies [number]);
+								}, (): void => {
+									if (owned) {
+										dropGlue0(callable);
+									}
+								});
+								live3 = false;
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (live3) {
+										if (drop0 !== void 0) {
+											drop0(held2);
+										}
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (live3) {
+										if (drop0 !== void 0) {
+											drop0(held2);
+										}
+									}
+								}
+							}
+						}
+						const closure: {
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
+						}["call"] = s;
+						let v!: undefined;
+						{
+							let unwound2 = false;
+							try {
+								v = Iter.forEach(Iter.fromRecordHybrid(held2, dictionary1, drop0), closure);
+							} catch (thrown2) {
+								unwound2 = true;
+								unwinding(thrown2, () => {
+									Closure.drop(closure);
+								});
+								throw thrown2;
+							} finally {
+								if (!unwound2) {
+									Closure.drop(closure);
+								}
+							}
+						}
+						return;
+					} catch (thrown3) {
+						unwound3 = true;
+						unwinding(thrown3, () => {
+							if (live2) {
+								dropGlue0(argument1_);
+							}
+						});
+						throw thrown3;
+					} finally {
+						if (!unwound3) {
+							if (live2) {
+								dropGlue0(argument1_);
+							}
+						}
+					}
+				}
+			} catch (thrown4) {
+				unwound4 = true;
+				unwinding(thrown4, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_5);
+						}
+					}
+				});
+				throw thrown4;
+			} finally {
+				if (!unwound4) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_5);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded4 = (argument0_8: I): I => {
+		const impl = dictionary1;
+		let provided!: I;
+		const own2 = Reflect.get(impl, "byRef");
+		if (own2 !== void 0) {
+			provided = own2(argument0_8, panicSite3);
+		} else {
+			provided = argument0_8;
+		}
+		return provided;
+	};
+	const forwarded5 = (argument0_10: I): __RydshiftIslandValue8dfc06b3ff9c62a2 => {
+		let live4 = true;
+		{
+			let unwound5 = false;
+			try {
+				const impl3 = dictionary1;
+				let provided2!: __RydshiftIslandValue8dfc06b3ff9c62a2;
+				const own3 = Reflect.get(impl3, "collect");
+				if (own3 !== void 0) {
+					live4 = false;
+					provided2 = own3(argument0_10, impl183, Location.stdAt(stdSite0), dropGlue1);
+				} else {
+					live4 = false;
+					provided2 = impl183.fromIter<I, I>(argument0_10, {
+						intoIter: (value: I) => {
+							return value;
+						},
+						intoIter_0: dictionary1,
+						IntoIter_drop: drop0,
+						Item_drop: dictionary1.Item_drop
+					}, Location.stdAt(stdSite0), drop0);
+				}
+				return provided2;
+			} catch (thrown5) {
+				unwound5 = true;
+				unwinding(thrown5, () => {
+					if (live4) {
+						if (drop0 !== void 0) {
+							drop0(argument0_10);
+						}
+					}
+				});
+				throw thrown5;
+			} finally {
+				if (!unwound5) {
+					if (live4) {
+						if (drop0 !== void 0) {
+							drop0(argument0_10);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded6 = (argument0_12: I, argument1_3: __RydshiftIslandValue4206f485f94844b6): [__RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue6db92bb45bd36ae5] => {
+		let live5 = true;
+		let live6 = true;
+		{
+			let unwound9 = false;
+			try {
+				{
+					let unwound8 = false;
+					try {
+						const impl4 = dictionary1;
+						let provided3!: [__RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue6db92bb45bd36ae5];
+						const own5 = Reflect.get(impl4, "partition");
+						if (own5 !== void 0) {
+							live5 = false;
+							const s3: I = argument0_12;
+							live6 = false;
+							provided3 = own5(s3, argument1_3, impl132, impl131, panicSite4, dropGlue3, dropGlue2);
+						} else {
+							live5 = false;
+							const held3: I = argument0_12;
+							let s2!: {
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+							}["call"];
+							let live7 = true;
+							{
+								let unwound6 = false;
+								try {
+									live6 = false;
+									let callable2: __RydshiftIslandValue4206f485f94844b6 = argument1_3;
+									let owned2 = true;
+									s2 = Closure.owning((argument0_13: number): boolean => {
+										return callMut8(callable2, [argument0_13] satisfies [number]);
+									}, (): void => {
+										if (owned2) {
+											dropGlue2(callable2);
+										}
+									});
+									live7 = false;
+								} catch (thrown6) {
+									unwound6 = true;
+									unwinding(thrown6, () => {
+										if (live7) {
+											if (drop0 !== void 0) {
+												drop0(held3);
+											}
+										}
+									});
+									throw thrown6;
+								} finally {
+									if (!unwound6) {
+										if (live7) {
+											if (drop0 !== void 0) {
+												drop0(held3);
+											}
+										}
+									}
+								}
+							}
+							const closure2: {
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+							}["call"] = s2;
+							let v2!: [__RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue6db92bb45bd36ae5];
+							{
+								let unwound7 = false;
+								try {
+									v2 = Iter.partitionInto<[__RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue6db92bb45bd36ae5], number>(Iter.fromRecordHybrid(held3, dictionary1, drop0), closure2, [impl132.default(), impl132.default()], [impl131, impl131], dictionary1.Item_drop, dropGlue3, dropGlue3);
+								} catch (thrown7) {
+									unwound7 = true;
+									unwinding(thrown7, () => {
+										Closure.drop(closure2);
+									});
+									throw thrown7;
+								} finally {
+									if (!unwound7) {
+										Closure.drop(closure2);
+									}
+								}
+							}
+							provided3 = v2;
+						}
+						return provided3;
+					} catch (thrown8) {
+						unwound8 = true;
+						unwinding(thrown8, () => {
+							if (live6) {
+								dropGlue2(argument1_3);
+							}
+						});
+						throw thrown8;
+					} finally {
+						if (!unwound8) {
+							if (live6) {
+								dropGlue2(argument1_3);
+							}
+						}
+					}
+				}
+			} catch (thrown9) {
+				unwound9 = true;
+				unwinding(thrown9, () => {
+					if (live5) {
+						if (drop0 !== void 0) {
+							drop0(argument0_12);
+						}
+					}
+				});
+				throw thrown9;
+			} finally {
+				if (!unwound9) {
+					if (live5) {
+						if (drop0 !== void 0) {
+							drop0(argument0_12);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded7 = (argument0_15: I, argument1_5: __RydshiftIslandValue8af85cecbe09e575): boolean => {
+		let live8 = true;
+		{
+			let unwound11 = false;
+			try {
+				const s4: I = argument0_15;
+				live8 = false;
+				let callable3: __RydshiftIslandValue8af85cecbe09e575 = argument1_5;
+				let owned3 = true;
+				const closure3: {
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				}["call"] = Closure.owning((argument0_16: number): boolean => {
+					return callMut25(callable3, [argument0_16] satisfies [number]);
+				}, (): void => {
+					if (owned3) {
+						dropGlue4(callable3);
+					}
+				});
+				let v3!: boolean;
+				{
+					let unwound10 = false;
+					try {
+						v3 = Iter.any(Iter.fromRecordHybrid(s4, dictionary1), closure3);
+					} catch (thrown10) {
+						unwound10 = true;
+						unwinding(thrown10, () => {
+							Closure.drop(closure3);
+						});
+						throw thrown10;
+					} finally {
+						if (!unwound10) {
+							Closure.drop(closure3);
+						}
+					}
+				}
+				return v3;
+			} catch (thrown11) {
+				unwound11 = true;
+				unwinding(thrown11, () => {
+					if (live8) {
+						dropGlue4(argument1_5);
+					}
+				});
+				throw thrown11;
+			} finally {
+				if (!unwound11) {
+					if (live8) {
+						dropGlue4(argument1_5);
+					}
+				}
+			}
+		}
+	};
+	const forwarded8 = (argument0_18: I, argument1_7: __RydshiftIslandValue5898fed0fd3f3126): OptionType<number> => {
+		let live9 = true;
+		{
+			let unwound13 = false;
+			try {
+				const s5: I = argument0_18;
+				live9 = false;
+				let callable4: __RydshiftIslandValue5898fed0fd3f3126 = argument1_7;
+				let owned4 = true;
+				const closure4: {
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				}["call"] = Closure.owning((argument0_19: number): boolean => {
+					return callMut11(callable4, [argument0_19] satisfies [number]);
+				}, (): void => {
+					if (owned4) {
+						dropGlue5(callable4);
+					}
+				});
+				let v4!: OptionType<number>;
+				{
+					let unwound12 = false;
+					try {
+						v4 = Iter.find(Iter.fromRecordHybrid(s5, dictionary1), closure4, dictionary1.Item_drop);
+					} catch (thrown12) {
+						unwound12 = true;
+						unwinding(thrown12, () => {
+							Closure.drop(closure4);
+						});
+						throw thrown12;
+					} finally {
+						if (!unwound12) {
+							Closure.drop(closure4);
+						}
+					}
+				}
+				return v4;
+			} catch (thrown13) {
+				unwound13 = true;
+				unwinding(thrown13, () => {
+					if (live9) {
+						dropGlue5(argument1_7);
+					}
+				});
+				throw thrown13;
+			} finally {
+				if (!unwound13) {
+					if (live9) {
+						dropGlue5(argument1_7);
+					}
+				}
+			}
+		}
+	};
+	const forwarded9 = (argument0_21: I, argument1_9: __RydshiftIslandValue68ddb67518d11340): OptionType<__RydshiftIslandValue67fb32a0c0ae25da> => {
+		let live10 = true;
+		{
+			let unwound15 = false;
+			try {
+				const s6: I = argument0_21;
+				live10 = false;
+				let callable5: __RydshiftIslandValue68ddb67518d11340 = argument1_9;
+				let owned5 = true;
+				const closure5: {
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<__RydshiftIslandValue67fb32a0c0ae25da>;
+				}["call"] = Closure.owning((argument0_22: number): OptionType<__RydshiftIslandValue67fb32a0c0ae25da> => {
+					return callMut15(callable5, [argument0_22] satisfies [number]);
+				}, (): void => {
+					if (owned5) {
+						dropGlue6(callable5);
+					}
+				});
+				let v5!: OptionType<__RydshiftIslandValue67fb32a0c0ae25da>;
+				{
+					let unwound14 = false;
+					try {
+						v5 = Iter.findMap(Iter.fromRecordHybrid(s6, dictionary1), closure5);
+					} catch (thrown14) {
+						unwound14 = true;
+						unwinding(thrown14, () => {
+							Closure.drop(closure5);
+						});
+						throw thrown14;
+					} finally {
+						if (!unwound14) {
+							Closure.drop(closure5);
+						}
+					}
+				}
+				return v5;
+			} catch (thrown15) {
+				unwound15 = true;
+				unwinding(thrown15, () => {
+					if (live10) {
+						dropGlue6(argument1_9);
+					}
+				});
+				throw thrown15;
+			} finally {
+				if (!unwound15) {
+					if (live10) {
+						dropGlue6(argument1_9);
+					}
+				}
+			}
+		}
+	};
+	const forwarded10 = (argument0_24: I, argument1_11: __RydshiftIslandValuec153c6a2def6fde2): OptionType<number | bigint> => {
+		let live11 = true;
+		{
+			let unwound17 = false;
+			try {
+				const s7: I = argument0_24;
+				live11 = false;
+				let callable6: __RydshiftIslandValuec153c6a2def6fde2 = argument1_11;
+				let owned6 = true;
+				const closure6: {
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				}["call"] = Closure.owning((argument0_25: number): boolean => {
+					return callMut33(callable6, [argument0_25] satisfies [number]);
+				}, (): void => {
+					if (owned6) {
+						dropGlue7(callable6);
+					}
+				});
+				let v6!: OptionType<number>;
+				{
+					let unwound16 = false;
+					try {
+						v6 = Iter.position(Iter.fromRecordHybrid(s7, dictionary1), closure6);
+					} catch (thrown16) {
+						unwound16 = true;
+						unwinding(thrown16, () => {
+							Closure.drop(closure6);
+						});
+						throw thrown16;
+					} finally {
+						if (!unwound16) {
+							Closure.drop(closure6);
+						}
+					}
+				}
+				return Option.map(v6, (crossed4) => {
+					return IntegerCrossing.wideHybrid(crossed4);
+				});
+			} catch (thrown17) {
+				unwound17 = true;
+				unwinding(thrown17, () => {
+					if (live11) {
+						dropGlue7(argument1_11);
+					}
+				});
+				throw thrown17;
+			} finally {
+				if (!unwound17) {
+					if (live11) {
+						dropGlue7(argument1_11);
+					}
+				}
+			}
+		}
+	};
+	const forwarded11 = (argument0_27: I, argument1_13: __RydshiftIslandValuec3f250df26e9933d): OptionType<number> => {
+		let live12 = true;
+		let live13 = true;
+		{
+			let unwound21 = false;
+			try {
+				{
+					let unwound20 = false;
+					try {
+						const impl5 = dictionary1;
+						let provided4!: OptionType<number>;
+						const own14 = Reflect.get(impl5, "maxByKey");
+						if (own14 !== void 0) {
+							live12 = false;
+							const s10: I = argument0_27;
+							live13 = false;
+							provided4 = own14(s10, argument1_13, impl83, impl84, {
+								...impl85,
+								isEq: true
+							}, panicSite5, dropGlue9, dropGlue8);
+						} else {
+							const own13 = Reflect.get(impl5, "map");
+							if (own13 !== void 0) {
+								live12 = false;
+								const s9: I = argument0_27;
+								live13 = false;
+								const held5: __RydshiftIslandValuec3f250df26e9933d = argument1_13;
+								const callable8 = Closure.callable((argument0: number) => {
+									return callMut34(held5, [argument0]);
+								}, held5, () => {
+									return dropGlue8(held5);
+								});
+								const key = callable8;
+								own13(s9, (item: never) => {
+									return [key(item), item];
+								}, Location.stdAt(stdSite1), dropGlue10, dropGlue8);
+								throw new TypeError("an impl's own map gave back a Map");
+							} else {
+								live12 = false;
+								const held4: I = argument0_27;
+								let s8!: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue46c26336b0cfc720;
+								}["call"];
+								let live14 = true;
+								{
+									let unwound18 = false;
+									try {
+										live13 = false;
+										let callable7: __RydshiftIslandValuec3f250df26e9933d = argument1_13;
+										let owned7 = true;
+										s8 = Closure.owning((argument0_28: number): __RydshiftIslandValue46c26336b0cfc720 => {
+											return callMut34(callable7, [argument0_28] satisfies [number]);
+										}, (): void => {
+											if (owned7) {
+												dropGlue8(callable7);
+											}
+										});
+										live14 = false;
+									} catch (thrown18) {
+										unwound18 = true;
+										unwinding(thrown18, () => {
+											if (live14) {
+												if (drop0 !== void 0) {
+													drop0(held4);
+												}
+											}
+										});
+										throw thrown18;
+									} finally {
+										if (!unwound18) {
+											if (live14) {
+												if (drop0 !== void 0) {
+													drop0(held4);
+												}
+											}
+										}
+									}
+								}
+								const closure7: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue46c26336b0cfc720;
+								}["call"] = s8;
+								let v7!: OptionType<number>;
+								{
+									let unwound19 = false;
+									try {
+										v7 = Iter.maxByKey(Iter.fromRecordHybrid(held4, dictionary1, drop0), closure7, impl83, impl84, dictionary1.Item_drop, dropGlue9);
+									} catch (thrown19) {
+										unwound19 = true;
+										unwinding(thrown19, () => {
+											Closure.drop(closure7);
+										});
+										throw thrown19;
+									} finally {
+										if (!unwound19) {
+											Closure.drop(closure7);
+										}
+									}
+								}
+								provided4 = v7;
+							}
+						}
+						return provided4;
+					} catch (thrown20) {
+						unwound20 = true;
+						unwinding(thrown20, () => {
+							if (live13) {
+								dropGlue8(argument1_13);
+							}
+						});
+						throw thrown20;
+					} finally {
+						if (!unwound20) {
+							if (live13) {
+								dropGlue8(argument1_13);
+							}
+						}
+					}
+				}
+			} catch (thrown21) {
+				unwound21 = true;
+				unwinding(thrown21, () => {
+					if (live12) {
+						if (drop0 !== void 0) {
+							drop0(argument0_27);
+						}
+					}
+				});
+				throw thrown21;
+			} finally {
+				if (!unwound21) {
+					if (live12) {
+						if (drop0 !== void 0) {
+							drop0(argument0_27);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded12 = (argument0_30: I, argument1_15: __RydshiftIslandValue60b4c3f9d93d1d2c): OptionType<number> => {
+		let live15 = true;
+		let live16 = true;
+		{
+			let unwound25 = false;
+			try {
+				{
+					let unwound24 = false;
+					try {
+						const impl6 = dictionary1;
+						let provided5!: OptionType<number>;
+						const own17 = Reflect.get(impl6, "minByKey");
+						if (own17 !== void 0) {
+							live15 = false;
+							const s13: I = argument0_30;
+							live16 = false;
+							provided5 = own17(s13, argument1_15, impl94, impl95, {
+								...impl96,
+								isEq: true
+							}, panicSite6, dropGlue12, dropGlue11);
+						} else {
+							const own16 = Reflect.get(impl6, "map");
+							if (own16 !== void 0) {
+								live15 = false;
+								const s12: I = argument0_30;
+								live16 = false;
+								const held7: __RydshiftIslandValue60b4c3f9d93d1d2c = argument1_15;
+								const callable10 = Closure.callable((argument0: number) => {
+									return callMut12(held7, [argument0]);
+								}, held7, () => {
+									return dropGlue11(held7);
+								});
+								const key2 = callable10;
+								own16(s12, (item: never) => {
+									return [key2(item), item];
+								}, Location.stdAt(stdSite2), dropGlue13, dropGlue11);
+								throw new TypeError("an impl's own map gave back a Map");
+							} else {
+								live15 = false;
+								const held6: I = argument0_30;
+								let s11!: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue586c36ca7d07ad32;
+								}["call"];
+								let live17 = true;
+								{
+									let unwound22 = false;
+									try {
+										live16 = false;
+										let callable9: __RydshiftIslandValue60b4c3f9d93d1d2c = argument1_15;
+										let owned8 = true;
+										s11 = Closure.owning((argument0_31: number): __RydshiftIslandValue586c36ca7d07ad32 => {
+											return callMut12(callable9, [argument0_31] satisfies [number]);
+										}, (): void => {
+											if (owned8) {
+												dropGlue11(callable9);
+											}
+										});
+										live17 = false;
+									} catch (thrown22) {
+										unwound22 = true;
+										unwinding(thrown22, () => {
+											if (live17) {
+												if (drop0 !== void 0) {
+													drop0(held6);
+												}
+											}
+										});
+										throw thrown22;
+									} finally {
+										if (!unwound22) {
+											if (live17) {
+												if (drop0 !== void 0) {
+													drop0(held6);
+												}
+											}
+										}
+									}
+								}
+								const closure8: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue586c36ca7d07ad32;
+								}["call"] = s11;
+								let v8!: OptionType<number>;
+								{
+									let unwound23 = false;
+									try {
+										v8 = Iter.minByKey(Iter.fromRecordHybrid(held6, dictionary1, drop0), closure8, impl94, impl95, dictionary1.Item_drop, dropGlue12);
+									} catch (thrown23) {
+										unwound23 = true;
+										unwinding(thrown23, () => {
+											Closure.drop(closure8);
+										});
+										throw thrown23;
+									} finally {
+										if (!unwound23) {
+											Closure.drop(closure8);
+										}
+									}
+								}
+								provided5 = v8;
+							}
+						}
+						return provided5;
+					} catch (thrown24) {
+						unwound24 = true;
+						unwinding(thrown24, () => {
+							if (live16) {
+								dropGlue11(argument1_15);
+							}
+						});
+						throw thrown24;
+					} finally {
+						if (!unwound24) {
+							if (live16) {
+								dropGlue11(argument1_15);
+							}
+						}
+					}
+				}
+			} catch (thrown25) {
+				unwound25 = true;
+				unwinding(thrown25, () => {
+					if (live15) {
+						if (drop0 !== void 0) {
+							drop0(argument0_30);
+						}
+					}
+				});
+				throw thrown25;
+			} finally {
+				if (!unwound25) {
+					if (live15) {
+						if (drop0 !== void 0) {
+							drop0(argument0_30);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded13 = (argument0_33: I): __RydshiftIslandValuea847994522b5a2d5 => {
+		let live18 = true;
+		{
+			let unwound26 = false;
+			try {
+				const impl7 = dictionary1;
+				let provided6!: __RydshiftIslandValuea847994522b5a2d5;
+				const own19 = Reflect.get(impl7, "sum");
+				if (own19 !== void 0) {
+					live18 = false;
+					provided6 = own19(argument0_33, impl206, Location.stdAt(stdSite3), dropGlue14);
+				} else {
+					live18 = false;
+					provided6 = impl206.sum<I>(argument0_33, dictionary1, Location.stdAt(stdSite3), drop0);
+				}
+				return provided6;
+			} catch (thrown26) {
+				unwound26 = true;
+				unwinding(thrown26, () => {
+					if (live18) {
+						if (drop0 !== void 0) {
+							drop0(argument0_33);
+						}
+					}
+				});
+				throw thrown26;
+			} finally {
+				if (!unwound26) {
+					if (live18) {
+						if (drop0 !== void 0) {
+							drop0(argument0_33);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded14 = (argument0_35: I): __RydshiftIslandValue2221f73dc96a82a0 => {
+		let live19 = true;
+		{
+			let unwound27 = false;
+			try {
+				const impl8 = dictionary1;
+				let provided7!: __RydshiftIslandValue2221f73dc96a82a0;
+				const own21 = Reflect.get(impl8, "product");
+				if (own21 !== void 0) {
+					live19 = false;
+					provided7 = own21(argument0_35, impl49, Location.stdAt(stdSite4), dropGlue15);
+				} else {
+					live19 = false;
+					provided7 = impl49.product<I>(argument0_35, dictionary1, Location.stdAt(stdSite4), drop0);
+				}
+				return provided7;
+			} catch (thrown27) {
+				unwound27 = true;
+				unwinding(thrown27, () => {
+					if (live19) {
+						if (drop0 !== void 0) {
+							drop0(argument0_35);
+						}
+					}
+				});
+				throw thrown27;
+			} finally {
+				if (!unwound27) {
+					if (live19) {
+						if (drop0 !== void 0) {
+							drop0(argument0_35);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded15 = (argument0_37: I, argument1_17: __RydshiftIslandValue9339f07f343b7bf7): OrderingType => {
+		let live20 = true;
+		let live21 = true;
+		{
+			let unwound30 = false;
+			try {
+				{
+					let unwound29 = false;
+					try {
+						const impl9 = dictionary1;
+						let provided8!: OrderingType;
+						const own24 = Reflect.get(impl9, "cmp");
+						if (own24 !== void 0) {
+							live20 = false;
+							const s16: I = argument0_37;
+							live21 = false;
+							provided8 = own24(s16, argument1_17, impl192, U32.Ord, U32.PartialOrd, {
+								...U32.PartialEq,
+								isEq: true
+							}, panicSite7, dropGlue16);
+						} else {
+							const own23 = Reflect.get(impl9, "cmpBy");
+							if (own23 !== void 0) {
+								live20 = false;
+								const s15: I = argument0_37;
+								live21 = false;
+								const compared = U32.Ord;
+								provided8 = own23(s15, argument1_17, (left: never, right: never) => {
+									return compared.cmp(left, right);
+								}, impl192, Location.stdAt(stdSite5), dropGlue16);
+							} else {
+								live20 = false;
+								const held8: I = argument0_37;
+								let s14!: IterType<number>;
+								let live22 = true;
+								{
+									let unwound28 = false;
+									try {
+										live21 = false;
+										const iterable = impl192;
+										s14 = Iter.fromRecordHybrid(iterable.intoIter(argument1_17), iterable.intoIter_0, iterable.IntoIter_drop);
+										live22 = false;
+									} catch (thrown28) {
+										unwound28 = true;
+										unwinding(thrown28, () => {
+											if (live22) {
+												if (drop0 !== void 0) {
+													drop0(held8);
+												}
+											}
+										});
+										throw thrown28;
+									} finally {
+										if (!unwound28) {
+											if (live22) {
+												if (drop0 !== void 0) {
+													drop0(held8);
+												}
+											}
+										}
+									}
+								}
+								provided8 = Iter.cmp(Iter.fromRecordHybrid(held8, dictionary1, drop0), s14, U32.Ord, dictionary1.Item_drop);
+							}
+						}
+						return provided8;
+					} catch (thrown29) {
+						unwound29 = true;
+						unwinding(thrown29, () => {
+							if (live21) {
+								dropGlue16(argument1_17);
+							}
+						});
+						throw thrown29;
+					} finally {
+						if (!unwound29) {
+							if (live21) {
+								dropGlue16(argument1_17);
+							}
+						}
+					}
+				}
+			} catch (thrown30) {
+				unwound30 = true;
+				unwinding(thrown30, () => {
+					if (live20) {
+						if (drop0 !== void 0) {
+							drop0(argument0_37);
+						}
+					}
+				});
+				throw thrown30;
+			} finally {
+				if (!unwound30) {
+					if (live20) {
+						if (drop0 !== void 0) {
+							drop0(argument0_37);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded16 = (argument0_39: I, argument1_19: __RydshiftIslandValue88c19a767f84148d): boolean => {
+		let live23 = true;
+		let live24 = true;
+		{
+			let unwound34 = false;
+			try {
+				{
+					let unwound33 = false;
+					try {
+						const impl10 = dictionary1;
+						let provided9!: boolean;
+						const own27 = Reflect.get(impl10, "isSortedByKey");
+						if (own27 !== void 0) {
+							live23 = false;
+							const s19: I = argument0_39;
+							live24 = false;
+							provided9 = own27(s19, argument1_19, impl38, {
+								...impl39,
+								isEq: false
+							}, panicSite8, dropGlue17, dropGlue18);
+						} else {
+							const own26 = Reflect.get(impl10, "map");
+							if (own26 !== void 0) {
+								live23 = false;
+								const s18: I = argument0_39;
+								live24 = false;
+								const held10: __RydshiftIslandValue88c19a767f84148d = argument1_19;
+								const callable12 = Closure.callable((argument0: number) => {
+									return callMut23(held10, [argument0]);
+								}, held10, () => {
+									return dropGlue17(held10);
+								});
+								own26(s18, callable12, Location.stdAt(stdSite6), dropGlue18, dropGlue17);
+								throw new TypeError("an impl's own map gave back a Map");
+							} else {
+								live23 = false;
+								const held9: I = argument0_39;
+								let s17!: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue1d86023237eab6c2;
+								}["call"];
+								let live25 = true;
+								{
+									let unwound31 = false;
+									try {
+										live24 = false;
+										let callable11: __RydshiftIslandValue88c19a767f84148d = argument1_19;
+										let owned9 = true;
+										s17 = Closure.owning((argument0_40: number): __RydshiftIslandValue1d86023237eab6c2 => {
+											return callMut23(callable11, [argument0_40] satisfies [number]);
+										}, (): void => {
+											if (owned9) {
+												dropGlue17(callable11);
+											}
+										});
+										live25 = false;
+									} catch (thrown31) {
+										unwound31 = true;
+										unwinding(thrown31, () => {
+											if (live25) {
+												if (drop0 !== void 0) {
+													drop0(held9);
+												}
+											}
+										});
+										throw thrown31;
+									} finally {
+										if (!unwound31) {
+											if (live25) {
+												if (drop0 !== void 0) {
+													drop0(held9);
+												}
+											}
+										}
+									}
+								}
+								const closure9: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue1d86023237eab6c2;
+								}["call"] = s17;
+								let v9!: boolean;
+								{
+									let unwound32 = false;
+									try {
+										v9 = Iter.isSortedByKey(Iter.fromRecordHybrid(held9, dictionary1, drop0), closure9, impl38, dropGlue18);
+									} catch (thrown32) {
+										unwound32 = true;
+										unwinding(thrown32, () => {
+											Closure.drop(closure9);
+										});
+										throw thrown32;
+									} finally {
+										if (!unwound32) {
+											Closure.drop(closure9);
+										}
+									}
+								}
+								provided9 = v9;
+							}
+						}
+						return provided9;
+					} catch (thrown33) {
+						unwound33 = true;
+						unwinding(thrown33, () => {
+							if (live24) {
+								dropGlue17(argument1_19);
+							}
+						});
+						throw thrown33;
+					} finally {
+						if (!unwound33) {
+							if (live24) {
+								dropGlue17(argument1_19);
+							}
+						}
+					}
+				}
+			} catch (thrown34) {
+				unwound34 = true;
+				unwinding(thrown34, () => {
+					if (live23) {
+						if (drop0 !== void 0) {
+							drop0(argument0_39);
+						}
+					}
+				});
+				throw thrown34;
+			} finally {
+				if (!unwound34) {
+					if (live23) {
+						if (drop0 !== void 0) {
+							drop0(argument0_39);
+						}
+					}
+				}
+			}
+		}
+	};
+	const proxies = Island.proxies(island, [
+		(receiver, input, output) => {
+			const argument0_2 = Island.proxyChanged(held, receiver);
+			Island.finish(input);
+			Island.option(Island.u32).encode(output, forwarded(argument0_2));
+			return void 0;
+		},
+		(receiver2, input2, output2) => {
+			const argument0_4 = Island.proxyRead(held, receiver2);
+			Island.finish(input2);
+			Island.of<[number | bigint, OptionType<number | bigint>]>({
+				encode: (writer, value) => {
+					Island.usize.encode(writer, value[0]);
+					Island.option(Island.usize).encode(writer, value[1]);
+				},
+				decode: (reader) => {
+					return [Island.usize.decode(reader), Island.option(Island.usize).decode(reader)];
+				}
+			}).encode(output2, forwarded2(argument0_4));
+			return void 0;
+		},
+		(receiver3, input3, output3) => {
+			const argument0_7 = Island.proxyMoved(held, receiver3);
+			const argument1_2 = islandCodec0.decode(input3);
+			Island.finish(input3);
+			Island.unit.encode(output3, forwarded3(argument0_7, argument1_2));
+			return void 0;
+		},
+		(receiver4, input4, output4) => {
+			const argument0_9 = Island.proxyChanged(held, receiver4);
+			Island.finish(input4);
+			Island.proxyReferencedMutable(held, output4, forwarded4(argument0_9), argument0_9);
+			return void 0;
+		},
+		(receiver5, input5, output5) => {
+			const argument0_11 = Island.proxyMoved(held, receiver5);
+			Island.finish(input5);
+			islandCodec1.encode(output5, forwarded5(argument0_11));
+			return void 0;
+		},
+		(receiver6, input6, output6) => {
+			const argument0_14 = Island.proxyMoved(held, receiver6);
+			const argument1_4 = islandCodec2.decode(input6);
+			Island.finish(input6);
+			Island.of<[__RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue6db92bb45bd36ae5]>({
+				encode: (writer5, value5) => {
+					islandCodec3.encode(writer5, value5[0]);
+					islandCodec3.encode(writer5, value5[1]);
+				},
+				decode: (reader5) => {
+					return [islandCodec3.decode(reader5), islandCodec3.decode(reader5)];
+				}
+			}).encode(output6, forwarded6(argument0_14, argument1_4));
+			return void 0;
+		},
+		(receiver7, input7, output7) => {
+			const argument0_17 = Island.proxyChanged(held, receiver7);
+			const argument1_6 = islandCodec4.decode(input7);
+			Island.finish(input7);
+			Island.bool.encode(output7, forwarded7(argument0_17, argument1_6));
+			return void 0;
+		},
+		(receiver8, input8, output8) => {
+			const argument0_20 = Island.proxyChanged(held, receiver8);
+			const argument1_8 = islandCodec5.decode(input8);
+			Island.finish(input8);
+			Island.option(Island.u32).encode(output8, forwarded8(argument0_20, argument1_8));
+			return void 0;
+		},
+		(receiver9, input9, output9) => {
+			const argument0_23 = Island.proxyChanged(held, receiver9);
+			const argument1_10 = islandCodec6.decode(input9);
+			Island.finish(input9);
+			Island.option(islandCodec7).encode(output9, forwarded9(argument0_23, argument1_10));
+			return void 0;
+		},
+		(receiver10, input10, output10) => {
+			const argument0_26 = Island.proxyChanged(held, receiver10);
+			const argument1_12 = islandCodec8.decode(input10);
+			Island.finish(input10);
+			Island.option(Island.usize).encode(output10, forwarded10(argument0_26, argument1_12));
+			return void 0;
+		},
+		(receiver11, input11, output11) => {
+			const argument0_29 = Island.proxyMoved(held, receiver11);
+			const argument1_14 = islandCodec9.decode(input11);
+			Island.finish(input11);
+			Island.option(Island.u32).encode(output11, forwarded11(argument0_29, argument1_14));
+			return void 0;
+		},
+		(receiver12, input12, output12) => {
+			const argument0_32 = Island.proxyMoved(held, receiver12);
+			const argument1_16 = islandCodec10.decode(input12);
+			Island.finish(input12);
+			Island.option(Island.u32).encode(output12, forwarded12(argument0_32, argument1_16));
+			return void 0;
+		},
+		(receiver13, input13, output13) => {
+			const argument0_34 = Island.proxyMoved(held, receiver13);
+			Island.finish(input13);
+			islandCodec11.encode(output13, forwarded13(argument0_34));
+			return void 0;
+		},
+		(receiver14, input14, output14) => {
+			const argument0_36 = Island.proxyMoved(held, receiver14);
+			Island.finish(input14);
+			islandCodec12.encode(output14, forwarded14(argument0_36));
+			return void 0;
+		},
+		(receiver15, input15, output15) => {
+			const argument0_38 = Island.proxyMoved(held, receiver15);
+			const argument1_18 = islandCodec13.decode(input15);
+			Island.finish(input15);
+			Island.names<OrderingType>([
+				"Less",
+				"Equal",
+				"Greater"
+			]).encode(output15, forwarded15(argument0_38, argument1_18));
+			return void 0;
+		},
+		(receiver16, input16, output16) => {
+			const argument0_41 = Island.proxyMoved(held, receiver16);
+			const argument1_20 = islandCodec14.decode(input16);
+			Island.finish(input16);
+			Island.bool.encode(output16, forwarded16(argument0_41, argument1_20));
+			return void 0;
+		}
+	]);
+	const held = Island.proxySlot<I, I>(proxies, (get, set) => {
+		return get();
+	}, (reference) => {
+		return reference;
+	}, (value18) => {
+		if (drop0 !== void 0) {
+			drop0(value18);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyOwned(held, call, items);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2983", call);
+		const value19 = Island.u32.decode(answer);
+		Island.finish(answer);
+		return value19;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export function split<I>(items: I, dictionary1: {
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<[number, number]>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<[number, number]>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<[number, number]>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: [number, number]) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<[number, number]>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<[number, number]>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<[number, number]>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<[number, number]>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<[number, number]>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<[number, number]>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: [number, number]) => void) | undefined;
+}, drop0?: (value: I) => void): [number[], number[]] {
+	const forwarded = (argument0_: I): OptionType<[number, number]> => {
+		return Iter.next(Iter.fromRecordHybrid(argument0_, dictionary1));
+	};
+	const forwarded2 = (argument0_3: I): [number | bigint, OptionType<number | bigint>] => {
+		return IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(argument0_3, dictionary1)), (crossed) => {
+			return IntegerCrossing.wideHybrid(crossed);
+		}, (crossed2) => {
+			return Option.map(crossed2, (crossed3) => {
+				return IntegerCrossing.wideHybrid(crossed3);
+			});
+		});
+	};
+	const forwarded3 = (argument0_5: I, argument1_: __RydshiftIslandValuec953c4c2db72b06b): undefined => {
+		let live = true;
+		let live2 = true;
+		{
+			let unwound4 = false;
+			try {
+				{
+					let unwound3 = false;
+					try {
+						live = false;
+						const held2: I = argument0_5;
+						let s!: {
+							"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): undefined;
+						}["call"];
+						let live3 = true;
+						{
+							let unwound = false;
+							try {
+								live2 = false;
+								let callable: __RydshiftIslandValuec953c4c2db72b06b = argument1_;
+								let owned = true;
+								s = Closure.owning((argument0_6: [number, number]): undefined => {
+									return callMut36(callable, [argument0_6] satisfies [[number, number]]);
+								}, (): void => {
+									if (owned) {
+										dropGlue19(callable);
+									}
+								});
+								live3 = false;
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (live3) {
+										if (drop0 !== void 0) {
+											drop0(held2);
+										}
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (live3) {
+										if (drop0 !== void 0) {
+											drop0(held2);
+										}
+									}
+								}
+							}
+						}
+						const closure: {
+							"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): undefined;
+						}["call"] = s;
+						let v!: undefined;
+						{
+							let unwound2 = false;
+							try {
+								v = Iter.forEach(Iter.fromRecordHybrid(held2, dictionary1, drop0), closure);
+							} catch (thrown2) {
+								unwound2 = true;
+								unwinding(thrown2, () => {
+									Closure.drop(closure);
+								});
+								throw thrown2;
+							} finally {
+								if (!unwound2) {
+									Closure.drop(closure);
+								}
+							}
+						}
+						return;
+					} catch (thrown3) {
+						unwound3 = true;
+						unwinding(thrown3, () => {
+							if (live2) {
+								dropGlue19(argument1_);
+							}
+						});
+						throw thrown3;
+					} finally {
+						if (!unwound3) {
+							if (live2) {
+								dropGlue19(argument1_);
+							}
+						}
+					}
+				}
+			} catch (thrown4) {
+				unwound4 = true;
+				unwinding(thrown4, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_5);
+						}
+					}
+				});
+				throw thrown4;
+			} finally {
+				if (!unwound4) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_5);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded4 = (argument0_8: I): I => {
+		const impl = dictionary1;
+		let provided!: I;
+		const own2 = Reflect.get(impl, "byRef");
+		if (own2 !== void 0) {
+			provided = own2(argument0_8, panicSite3);
+		} else {
+			provided = argument0_8;
+		}
+		return provided;
+	};
+	const forwarded5 = (argument0_10: I): __RydshiftIslandValue7f1e8bd43c673e6c => {
+		let live4 = true;
+		{
+			let unwound5 = false;
+			try {
+				const impl3 = dictionary1;
+				let provided2!: __RydshiftIslandValue7f1e8bd43c673e6c;
+				const own3 = Reflect.get(impl3, "collect");
+				if (own3 !== void 0) {
+					live4 = false;
+					provided2 = own3(argument0_10, impl156, Location.stdAt(stdSite0), dropGlue20);
+				} else {
+					live4 = false;
+					provided2 = impl156.fromIter<I, I>(argument0_10, {
+						intoIter: (value: I) => {
+							return value;
+						},
+						intoIter_0: dictionary1,
+						IntoIter_drop: drop0,
+						Item_drop: dictionary1.Item_drop
+					}, Location.stdAt(stdSite0), drop0);
+				}
+				return provided2;
+			} catch (thrown5) {
+				unwound5 = true;
+				unwinding(thrown5, () => {
+					if (live4) {
+						if (drop0 !== void 0) {
+							drop0(argument0_10);
+						}
+					}
+				});
+				throw thrown5;
+			} finally {
+				if (!unwound5) {
+					if (live4) {
+						if (drop0 !== void 0) {
+							drop0(argument0_10);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded6 = (argument0_12: I, argument1_3: __RydshiftIslandValuee715abd91b3c19ba): [__RydshiftIslandValue925af673e6ec00b1, __RydshiftIslandValue925af673e6ec00b1] => {
+		let live5 = true;
+		let live6 = true;
+		{
+			let unwound9 = false;
+			try {
+				{
+					let unwound8 = false;
+					try {
+						const impl4 = dictionary1;
+						let provided3!: [__RydshiftIslandValue925af673e6ec00b1, __RydshiftIslandValue925af673e6ec00b1];
+						const own5 = Reflect.get(impl4, "partition");
+						if (own5 !== void 0) {
+							live5 = false;
+							const s3: I = argument0_12;
+							live6 = false;
+							provided3 = own5(s3, argument1_3, impl190, impl189, panicSite4, dropGlue22, dropGlue21);
+						} else {
+							live5 = false;
+							const held3: I = argument0_12;
+							let s2!: {
+								"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): boolean;
+							}["call"];
+							let live7 = true;
+							{
+								let unwound6 = false;
+								try {
+									live6 = false;
+									let callable2: __RydshiftIslandValuee715abd91b3c19ba = argument1_3;
+									let owned2 = true;
+									s2 = Closure.owning((argument0_13: [number, number]): boolean => {
+										return callMut42(callable2, [argument0_13] satisfies [[number, number]]);
+									}, (): void => {
+										if (owned2) {
+											dropGlue21(callable2);
+										}
+									});
+									live7 = false;
+								} catch (thrown6) {
+									unwound6 = true;
+									unwinding(thrown6, () => {
+										if (live7) {
+											if (drop0 !== void 0) {
+												drop0(held3);
+											}
+										}
+									});
+									throw thrown6;
+								} finally {
+									if (!unwound6) {
+										if (live7) {
+											if (drop0 !== void 0) {
+												drop0(held3);
+											}
+										}
+									}
+								}
+							}
+							const closure2: {
+								"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): boolean;
+							}["call"] = s2;
+							let v2!: [__RydshiftIslandValue925af673e6ec00b1, __RydshiftIslandValue925af673e6ec00b1];
+							{
+								let unwound7 = false;
+								try {
+									v2 = Iter.partitionInto<[__RydshiftIslandValue925af673e6ec00b1, __RydshiftIslandValue925af673e6ec00b1], [number, number]>(Iter.fromRecordHybrid(held3, dictionary1, drop0), closure2, [impl190.default(), impl190.default()], [impl189, impl189], dictionary1.Item_drop, dropGlue22, dropGlue22);
+								} catch (thrown7) {
+									unwound7 = true;
+									unwinding(thrown7, () => {
+										Closure.drop(closure2);
+									});
+									throw thrown7;
+								} finally {
+									if (!unwound7) {
+										Closure.drop(closure2);
+									}
+								}
+							}
+							provided3 = v2;
+						}
+						return provided3;
+					} catch (thrown8) {
+						unwound8 = true;
+						unwinding(thrown8, () => {
+							if (live6) {
+								dropGlue21(argument1_3);
+							}
+						});
+						throw thrown8;
+					} finally {
+						if (!unwound8) {
+							if (live6) {
+								dropGlue21(argument1_3);
+							}
+						}
+					}
+				}
+			} catch (thrown9) {
+				unwound9 = true;
+				unwinding(thrown9, () => {
+					if (live5) {
+						if (drop0 !== void 0) {
+							drop0(argument0_12);
+						}
+					}
+				});
+				throw thrown9;
+			} finally {
+				if (!unwound9) {
+					if (live5) {
+						if (drop0 !== void 0) {
+							drop0(argument0_12);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded7 = (argument0_15: I, argument1_5: __RydshiftIslandValue0a1911d90d27b3ca): boolean => {
+		let live8 = true;
+		{
+			let unwound11 = false;
+			try {
+				const s4: I = argument0_15;
+				live8 = false;
+				let callable3: __RydshiftIslandValue0a1911d90d27b3ca = argument1_5;
+				let owned3 = true;
+				const closure3: {
+					"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): boolean;
+				}["call"] = Closure.owning((argument0_16: [number, number]): boolean => {
+					return callMut(callable3, [argument0_16] satisfies [[number, number]]);
+				}, (): void => {
+					if (owned3) {
+						dropGlue23(callable3);
+					}
+				});
+				let v3!: boolean;
+				{
+					let unwound10 = false;
+					try {
+						v3 = Iter.any(Iter.fromRecordHybrid(s4, dictionary1), closure3);
+					} catch (thrown10) {
+						unwound10 = true;
+						unwinding(thrown10, () => {
+							Closure.drop(closure3);
+						});
+						throw thrown10;
+					} finally {
+						if (!unwound10) {
+							Closure.drop(closure3);
+						}
+					}
+				}
+				return v3;
+			} catch (thrown11) {
+				unwound11 = true;
+				unwinding(thrown11, () => {
+					if (live8) {
+						dropGlue23(argument1_5);
+					}
+				});
+				throw thrown11;
+			} finally {
+				if (!unwound11) {
+					if (live8) {
+						dropGlue23(argument1_5);
+					}
+				}
+			}
+		}
+	};
+	const forwarded8 = (argument0_18: I, argument1_7: __RydshiftIslandValue6b3e854fa4aa9f40): OptionType<[number, number]> => {
+		let live9 = true;
+		{
+			let unwound13 = false;
+			try {
+				const s5: I = argument0_18;
+				live9 = false;
+				let callable4: __RydshiftIslandValue6b3e854fa4aa9f40 = argument1_7;
+				let owned4 = true;
+				const closure4: {
+					"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): boolean;
+				}["call"] = Closure.owning((argument0_19: [number, number]): boolean => {
+					return callMut16(callable4, [argument0_19] satisfies [[number, number]]);
+				}, (): void => {
+					if (owned4) {
+						dropGlue24(callable4);
+					}
+				});
+				let v4!: OptionType<[number, number]>;
+				{
+					let unwound12 = false;
+					try {
+						v4 = Iter.find(Iter.fromRecordHybrid(s5, dictionary1), closure4, dictionary1.Item_drop);
+					} catch (thrown12) {
+						unwound12 = true;
+						unwinding(thrown12, () => {
+							Closure.drop(closure4);
+						});
+						throw thrown12;
+					} finally {
+						if (!unwound12) {
+							Closure.drop(closure4);
+						}
+					}
+				}
+				return v4;
+			} catch (thrown13) {
+				unwound13 = true;
+				unwinding(thrown13, () => {
+					if (live9) {
+						dropGlue24(argument1_7);
+					}
+				});
+				throw thrown13;
+			} finally {
+				if (!unwound13) {
+					if (live9) {
+						dropGlue24(argument1_7);
+					}
+				}
+			}
+		}
+	};
+	const forwarded9 = (argument0_21: I, argument1_9: __RydshiftIslandValue75ec57514e0cfbd0): OptionType<__RydshiftIslandValue67fb32a0c0ae25da> => {
+		let live10 = true;
+		{
+			let unwound15 = false;
+			try {
+				const s6: I = argument0_21;
+				live10 = false;
+				let callable5: __RydshiftIslandValue75ec57514e0cfbd0 = argument1_9;
+				let owned5 = true;
+				const closure5: {
+					"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): OptionType<__RydshiftIslandValue67fb32a0c0ae25da>;
+				}["call"] = Closure.owning((argument0_22: [number, number]): OptionType<__RydshiftIslandValue67fb32a0c0ae25da> => {
+					return callMut19(callable5, [argument0_22] satisfies [[number, number]]);
+				}, (): void => {
+					if (owned5) {
+						dropGlue25(callable5);
+					}
+				});
+				let v5!: OptionType<__RydshiftIslandValue67fb32a0c0ae25da>;
+				{
+					let unwound14 = false;
+					try {
+						v5 = Iter.findMap(Iter.fromRecordHybrid(s6, dictionary1), closure5);
+					} catch (thrown14) {
+						unwound14 = true;
+						unwinding(thrown14, () => {
+							Closure.drop(closure5);
+						});
+						throw thrown14;
+					} finally {
+						if (!unwound14) {
+							Closure.drop(closure5);
+						}
+					}
+				}
+				return v5;
+			} catch (thrown15) {
+				unwound15 = true;
+				unwinding(thrown15, () => {
+					if (live10) {
+						dropGlue25(argument1_9);
+					}
+				});
+				throw thrown15;
+			} finally {
+				if (!unwound15) {
+					if (live10) {
+						dropGlue25(argument1_9);
+					}
+				}
+			}
+		}
+	};
+	const forwarded10 = (argument0_24: I, argument1_11: __RydshiftIslandValued7500555b431b720): OptionType<number | bigint> => {
+		let live11 = true;
+		{
+			let unwound17 = false;
+			try {
+				const s7: I = argument0_24;
+				live11 = false;
+				let callable6: __RydshiftIslandValued7500555b431b720 = argument1_11;
+				let owned6 = true;
+				const closure6: {
+					"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): boolean;
+				}["call"] = Closure.owning((argument0_25: [number, number]): boolean => {
+					return callMut38(callable6, [argument0_25] satisfies [[number, number]]);
+				}, (): void => {
+					if (owned6) {
+						dropGlue26(callable6);
+					}
+				});
+				let v6!: OptionType<number>;
+				{
+					let unwound16 = false;
+					try {
+						v6 = Iter.position(Iter.fromRecordHybrid(s7, dictionary1), closure6);
+					} catch (thrown16) {
+						unwound16 = true;
+						unwinding(thrown16, () => {
+							Closure.drop(closure6);
+						});
+						throw thrown16;
+					} finally {
+						if (!unwound16) {
+							Closure.drop(closure6);
+						}
+					}
+				}
+				return Option.map(v6, (crossed4) => {
+					return IntegerCrossing.wideHybrid(crossed4);
+				});
+			} catch (thrown17) {
+				unwound17 = true;
+				unwinding(thrown17, () => {
+					if (live11) {
+						dropGlue26(argument1_11);
+					}
+				});
+				throw thrown17;
+			} finally {
+				if (!unwound17) {
+					if (live11) {
+						dropGlue26(argument1_11);
+					}
+				}
+			}
+		}
+	};
+	const forwarded11 = (argument0_27: I, argument1_13: __RydshiftIslandValue933b9fc256216f40): OptionType<[number, number]> => {
+		let live12 = true;
+		let live13 = true;
+		{
+			let unwound21 = false;
+			try {
+				{
+					let unwound20 = false;
+					try {
+						const impl5 = dictionary1;
+						let provided4!: OptionType<[number, number]>;
+						const own13 = Reflect.get(impl5, "maxByKey");
+						if (own13 !== void 0) {
+							live12 = false;
+							const s10: I = argument0_27;
+							live13 = false;
+							provided4 = own13(s10, argument1_13, impl83, impl84, {
+								...impl85,
+								isEq: true
+							}, panicSite5, dropGlue9, dropGlue27);
+						} else {
+							const own12 = Reflect.get(impl5, "map");
+							if (own12 !== void 0) {
+								live12 = false;
+								const s9: I = argument0_27;
+								live13 = false;
+								const held5: __RydshiftIslandValue933b9fc256216f40 = argument1_13;
+								const callable8 = Closure.callable((argument0: [number, number]) => {
+									return callMut29(held5, [argument0]);
+								}, held5, () => {
+									return dropGlue27(held5);
+								});
+								const key = callable8;
+								own12(s9, (item: never) => {
+									return [key(item), item];
+								}, Location.stdAt(stdSite1), dropGlue28, dropGlue27);
+								throw new TypeError("an impl's own map gave back a Map");
+							} else {
+								live12 = false;
+								const held4: I = argument0_27;
+								let s8!: {
+									"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue46c26336b0cfc720;
+								}["call"];
+								let live14 = true;
+								{
+									let unwound18 = false;
+									try {
+										live13 = false;
+										let callable7: __RydshiftIslandValue933b9fc256216f40 = argument1_13;
+										let owned7 = true;
+										s8 = Closure.owning((argument0_28: [number, number]): __RydshiftIslandValue46c26336b0cfc720 => {
+											return callMut29(callable7, [argument0_28] satisfies [[number, number]]);
+										}, (): void => {
+											if (owned7) {
+												dropGlue27(callable7);
+											}
+										});
+										live14 = false;
+									} catch (thrown18) {
+										unwound18 = true;
+										unwinding(thrown18, () => {
+											if (live14) {
+												if (drop0 !== void 0) {
+													drop0(held4);
+												}
+											}
+										});
+										throw thrown18;
+									} finally {
+										if (!unwound18) {
+											if (live14) {
+												if (drop0 !== void 0) {
+													drop0(held4);
+												}
+											}
+										}
+									}
+								}
+								const closure7: {
+									"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue46c26336b0cfc720;
+								}["call"] = s8;
+								let v7!: OptionType<[number, number]>;
+								{
+									let unwound19 = false;
+									try {
+										v7 = Iter.maxByKey(Iter.fromRecordHybrid(held4, dictionary1, drop0), closure7, impl83, impl84, dictionary1.Item_drop, dropGlue9);
+									} catch (thrown19) {
+										unwound19 = true;
+										unwinding(thrown19, () => {
+											Closure.drop(closure7);
+										});
+										throw thrown19;
+									} finally {
+										if (!unwound19) {
+											Closure.drop(closure7);
+										}
+									}
+								}
+								provided4 = v7;
+							}
+						}
+						return provided4;
+					} catch (thrown20) {
+						unwound20 = true;
+						unwinding(thrown20, () => {
+							if (live13) {
+								dropGlue27(argument1_13);
+							}
+						});
+						throw thrown20;
+					} finally {
+						if (!unwound20) {
+							if (live13) {
+								dropGlue27(argument1_13);
+							}
+						}
+					}
+				}
+			} catch (thrown21) {
+				unwound21 = true;
+				unwinding(thrown21, () => {
+					if (live12) {
+						if (drop0 !== void 0) {
+							drop0(argument0_27);
+						}
+					}
+				});
+				throw thrown21;
+			} finally {
+				if (!unwound21) {
+					if (live12) {
+						if (drop0 !== void 0) {
+							drop0(argument0_27);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded12 = (argument0_30: I, argument1_15: __RydshiftIslandValue8c7a309875683fe4): OptionType<[number, number]> => {
+		let live15 = true;
+		let live16 = true;
+		{
+			let unwound25 = false;
+			try {
+				{
+					let unwound24 = false;
+					try {
+						const impl6 = dictionary1;
+						let provided5!: OptionType<[number, number]>;
+						const own16 = Reflect.get(impl6, "minByKey");
+						if (own16 !== void 0) {
+							live15 = false;
+							const s13: I = argument0_30;
+							live16 = false;
+							provided5 = own16(s13, argument1_15, impl94, impl95, {
+								...impl96,
+								isEq: true
+							}, panicSite6, dropGlue12, dropGlue29);
+						} else {
+							const own15 = Reflect.get(impl6, "map");
+							if (own15 !== void 0) {
+								live15 = false;
+								const s12: I = argument0_30;
+								live16 = false;
+								const held7: __RydshiftIslandValue8c7a309875683fe4 = argument1_15;
+								const callable10 = Closure.callable((argument0: [number, number]) => {
+									return callMut26(held7, [argument0]);
+								}, held7, () => {
+									return dropGlue29(held7);
+								});
+								const key2 = callable10;
+								own15(s12, (item: never) => {
+									return [key2(item), item];
+								}, Location.stdAt(stdSite2), dropGlue30, dropGlue29);
+								throw new TypeError("an impl's own map gave back a Map");
+							} else {
+								live15 = false;
+								const held6: I = argument0_30;
+								let s11!: {
+									"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue586c36ca7d07ad32;
+								}["call"];
+								let live17 = true;
+								{
+									let unwound22 = false;
+									try {
+										live16 = false;
+										let callable9: __RydshiftIslandValue8c7a309875683fe4 = argument1_15;
+										let owned8 = true;
+										s11 = Closure.owning((argument0_31: [number, number]): __RydshiftIslandValue586c36ca7d07ad32 => {
+											return callMut26(callable9, [argument0_31] satisfies [[number, number]]);
+										}, (): void => {
+											if (owned8) {
+												dropGlue29(callable9);
+											}
+										});
+										live17 = false;
+									} catch (thrown22) {
+										unwound22 = true;
+										unwinding(thrown22, () => {
+											if (live17) {
+												if (drop0 !== void 0) {
+													drop0(held6);
+												}
+											}
+										});
+										throw thrown22;
+									} finally {
+										if (!unwound22) {
+											if (live17) {
+												if (drop0 !== void 0) {
+													drop0(held6);
+												}
+											}
+										}
+									}
+								}
+								const closure8: {
+									"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue586c36ca7d07ad32;
+								}["call"] = s11;
+								let v8!: OptionType<[number, number]>;
+								{
+									let unwound23 = false;
+									try {
+										v8 = Iter.minByKey(Iter.fromRecordHybrid(held6, dictionary1, drop0), closure8, impl94, impl95, dictionary1.Item_drop, dropGlue12);
+									} catch (thrown23) {
+										unwound23 = true;
+										unwinding(thrown23, () => {
+											Closure.drop(closure8);
+										});
+										throw thrown23;
+									} finally {
+										if (!unwound23) {
+											Closure.drop(closure8);
+										}
+									}
+								}
+								provided5 = v8;
+							}
+						}
+						return provided5;
+					} catch (thrown24) {
+						unwound24 = true;
+						unwinding(thrown24, () => {
+							if (live16) {
+								dropGlue29(argument1_15);
+							}
+						});
+						throw thrown24;
+					} finally {
+						if (!unwound24) {
+							if (live16) {
+								dropGlue29(argument1_15);
+							}
+						}
+					}
+				}
+			} catch (thrown25) {
+				unwound25 = true;
+				unwinding(thrown25, () => {
+					if (live15) {
+						if (drop0 !== void 0) {
+							drop0(argument0_30);
+						}
+					}
+				});
+				throw thrown25;
+			} finally {
+				if (!unwound25) {
+					if (live15) {
+						if (drop0 !== void 0) {
+							drop0(argument0_30);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded13 = (argument0_33: I): __RydshiftIslandValue5acc0647f4790b34 => {
+		let live18 = true;
+		{
+			let unwound26 = false;
+			try {
+				const impl7 = dictionary1;
+				let provided6!: __RydshiftIslandValue5acc0647f4790b34;
+				const own18 = Reflect.get(impl7, "sum");
+				if (own18 !== void 0) {
+					live18 = false;
+					provided6 = own18(argument0_33, impl102, Location.stdAt(stdSite3), dropGlue31);
+				} else {
+					live18 = false;
+					provided6 = impl102.sum<I>(argument0_33, dictionary1, Location.stdAt(stdSite3), drop0);
+				}
+				return provided6;
+			} catch (thrown26) {
+				unwound26 = true;
+				unwinding(thrown26, () => {
+					if (live18) {
+						if (drop0 !== void 0) {
+							drop0(argument0_33);
+						}
+					}
+				});
+				throw thrown26;
+			} finally {
+				if (!unwound26) {
+					if (live18) {
+						if (drop0 !== void 0) {
+							drop0(argument0_33);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded14 = (argument0_35: I): __RydshiftIslandValue6e7840343a5dcfc1 => {
+		let live19 = true;
+		{
+			let unwound27 = false;
+			try {
+				const impl8 = dictionary1;
+				let provided7!: __RydshiftIslandValue6e7840343a5dcfc1;
+				const own20 = Reflect.get(impl8, "product");
+				if (own20 !== void 0) {
+					live19 = false;
+					provided7 = own20(argument0_35, impl134, Location.stdAt(stdSite4), dropGlue32);
+				} else {
+					live19 = false;
+					provided7 = impl134.product<I>(argument0_35, dictionary1, Location.stdAt(stdSite4), drop0);
+				}
+				return provided7;
+			} catch (thrown27) {
+				unwound27 = true;
+				unwinding(thrown27, () => {
+					if (live19) {
+						if (drop0 !== void 0) {
+							drop0(argument0_35);
+						}
+					}
+				});
+				throw thrown27;
+			} finally {
+				if (!unwound27) {
+					if (live19) {
+						if (drop0 !== void 0) {
+							drop0(argument0_35);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded15 = (argument0_37: I, argument1_17: __RydshiftIslandValuecdbb8d918690ded6): OrderingType => {
+		let live20 = true;
+		let live21 = true;
+		{
+			let unwound30 = false;
+			try {
+				{
+					let unwound29 = false;
+					try {
+						const impl9 = dictionary1;
+						let provided8!: OrderingType;
+						const own23 = Reflect.get(impl9, "cmp");
+						if (own23 !== void 0) {
+							live20 = false;
+							const s16: I = argument0_37;
+							live21 = false;
+							provided8 = own23(s16, argument1_17, impl239, Tuple.Ord<[number, number]>([U8.Ord, U8.Ord]), Tuple.PartialOrd<[number, number]>([U8.PartialOrd, U8.PartialOrd]), {
+								...Tuple.PartialEq<[number, number]>([{
+									...U8.PartialEq,
+									isEq: true
+								}, {
+									...U8.PartialEq,
+									isEq: true
+								}]),
+								isEq: true
+							}, panicSite7, dropGlue33);
+						} else {
+							const own22 = Reflect.get(impl9, "cmpBy");
+							if (own22 !== void 0) {
+								live20 = false;
+								const s15: I = argument0_37;
+								live21 = false;
+								const compared = Tuple.Ord<[number, number]>([U8.Ord, U8.Ord]);
+								provided8 = own22(s15, argument1_17, (left: never, right: never) => {
+									return compared.cmp(left, right);
+								}, impl239, Location.stdAt(stdSite5), dropGlue33);
+							} else {
+								live20 = false;
+								const held8: I = argument0_37;
+								let s14!: IterType<[number, number]>;
+								let live22 = true;
+								{
+									let unwound28 = false;
+									try {
+										live21 = false;
+										const iterable = impl239;
+										s14 = Iter.fromRecordHybrid(iterable.intoIter(argument1_17), iterable.intoIter_0, iterable.IntoIter_drop);
+										live22 = false;
+									} catch (thrown28) {
+										unwound28 = true;
+										unwinding(thrown28, () => {
+											if (live22) {
+												if (drop0 !== void 0) {
+													drop0(held8);
+												}
+											}
+										});
+										throw thrown28;
+									} finally {
+										if (!unwound28) {
+											if (live22) {
+												if (drop0 !== void 0) {
+													drop0(held8);
+												}
+											}
+										}
+									}
+								}
+								provided8 = Iter.cmp(Iter.fromRecordHybrid(held8, dictionary1, drop0), s14, Tuple.Ord<[number, number]>([U8.Ord, U8.Ord]), dictionary1.Item_drop);
+							}
+						}
+						return provided8;
+					} catch (thrown29) {
+						unwound29 = true;
+						unwinding(thrown29, () => {
+							if (live21) {
+								dropGlue33(argument1_17);
+							}
+						});
+						throw thrown29;
+					} finally {
+						if (!unwound29) {
+							if (live21) {
+								dropGlue33(argument1_17);
+							}
+						}
+					}
+				}
+			} catch (thrown30) {
+				unwound30 = true;
+				unwinding(thrown30, () => {
+					if (live20) {
+						if (drop0 !== void 0) {
+							drop0(argument0_37);
+						}
+					}
+				});
+				throw thrown30;
+			} finally {
+				if (!unwound30) {
+					if (live20) {
+						if (drop0 !== void 0) {
+							drop0(argument0_37);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded16 = (argument0_39: I, argument1_19: __RydshiftIslandValue62417d9e9d90209b): boolean => {
+		let live23 = true;
+		let live24 = true;
+		{
+			let unwound34 = false;
+			try {
+				{
+					let unwound33 = false;
+					try {
+						const impl10 = dictionary1;
+						let provided9!: boolean;
+						const own26 = Reflect.get(impl10, "isSortedByKey");
+						if (own26 !== void 0) {
+							live23 = false;
+							const s19: I = argument0_39;
+							live24 = false;
+							provided9 = own26(s19, argument1_19, impl38, {
+								...impl39,
+								isEq: false
+							}, panicSite8, dropGlue34, dropGlue18);
+						} else {
+							const own25 = Reflect.get(impl10, "map");
+							if (own25 !== void 0) {
+								live23 = false;
+								const s18: I = argument0_39;
+								live24 = false;
+								const held10: __RydshiftIslandValue62417d9e9d90209b = argument1_19;
+								const callable12 = Closure.callable((argument0: [number, number]) => {
+									return callMut13(held10, [argument0]);
+								}, held10, () => {
+									return dropGlue34(held10);
+								});
+								own25(s18, callable12, Location.stdAt(stdSite6), dropGlue18, dropGlue34);
+								throw new TypeError("an impl's own map gave back a Map");
+							} else {
+								live23 = false;
+								const held9: I = argument0_39;
+								let s17!: {
+									"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue1d86023237eab6c2;
+								}["call"];
+								let live25 = true;
+								{
+									let unwound31 = false;
+									try {
+										live24 = false;
+										let callable11: __RydshiftIslandValue62417d9e9d90209b = argument1_19;
+										let owned9 = true;
+										s17 = Closure.owning((argument0_40: [number, number]): __RydshiftIslandValue1d86023237eab6c2 => {
+											return callMut13(callable11, [argument0_40] satisfies [[number, number]]);
+										}, (): void => {
+											if (owned9) {
+												dropGlue34(callable11);
+											}
+										});
+										live25 = false;
+									} catch (thrown31) {
+										unwound31 = true;
+										unwinding(thrown31, () => {
+											if (live25) {
+												if (drop0 !== void 0) {
+													drop0(held9);
+												}
+											}
+										});
+										throw thrown31;
+									} finally {
+										if (!unwound31) {
+											if (live25) {
+												if (drop0 !== void 0) {
+													drop0(held9);
+												}
+											}
+										}
+									}
+								}
+								const closure9: {
+									"call"(arg0: [number, number], caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue1d86023237eab6c2;
+								}["call"] = s17;
+								let v9!: boolean;
+								{
+									let unwound32 = false;
+									try {
+										v9 = Iter.isSortedByKey(Iter.fromRecordHybrid(held9, dictionary1, drop0), closure9, impl38, dropGlue18);
+									} catch (thrown32) {
+										unwound32 = true;
+										unwinding(thrown32, () => {
+											Closure.drop(closure9);
+										});
+										throw thrown32;
+									} finally {
+										if (!unwound32) {
+											Closure.drop(closure9);
+										}
+									}
+								}
+								provided9 = v9;
+							}
+						}
+						return provided9;
+					} catch (thrown33) {
+						unwound33 = true;
+						unwinding(thrown33, () => {
+							if (live24) {
+								dropGlue34(argument1_19);
+							}
+						});
+						throw thrown33;
+					} finally {
+						if (!unwound33) {
+							if (live24) {
+								dropGlue34(argument1_19);
+							}
+						}
+					}
+				}
+			} catch (thrown34) {
+				unwound34 = true;
+				unwinding(thrown34, () => {
+					if (live23) {
+						if (drop0 !== void 0) {
+							drop0(argument0_39);
+						}
+					}
+				});
+				throw thrown34;
+			} finally {
+				if (!unwound34) {
+					if (live23) {
+						if (drop0 !== void 0) {
+							drop0(argument0_39);
+						}
+					}
+				}
+			}
+		}
+	};
+	const proxies = Island.proxies(island, [
+		(receiver, input, output) => {
+			const argument0_2 = Island.proxyChanged(held, receiver);
+			Island.finish(input);
+			Island.option(Island.of<[number, number]>({
+				encode: (writer, value) => {
+					Island.u8.encode(writer, value[0]);
+					Island.u8.encode(writer, value[1]);
+				},
+				decode: (reader) => {
+					return [Island.u8.decode(reader), Island.u8.decode(reader)];
+				}
+			})).encode(output, forwarded(argument0_2));
+			return void 0;
+		},
+		(receiver2, input2, output2) => {
+			const argument0_4 = Island.proxyRead(held, receiver2);
+			Island.finish(input2);
+			Island.of<[number | bigint, OptionType<number | bigint>]>({
+				encode: (writer2, value2) => {
+					Island.usize.encode(writer2, value2[0]);
+					Island.option(Island.usize).encode(writer2, value2[1]);
+				},
+				decode: (reader2) => {
+					return [Island.usize.decode(reader2), Island.option(Island.usize).decode(reader2)];
+				}
+			}).encode(output2, forwarded2(argument0_4));
+			return void 0;
+		},
+		(receiver3, input3, output3) => {
+			const argument0_7 = Island.proxyMoved(held, receiver3);
+			const argument1_2 = islandCodec15.decode(input3);
+			Island.finish(input3);
+			Island.unit.encode(output3, forwarded3(argument0_7, argument1_2));
+			return void 0;
+		},
+		(receiver4, input4, output4) => {
+			const argument0_9 = Island.proxyChanged(held, receiver4);
+			Island.finish(input4);
+			Island.proxyReferencedMutable(held, output4, forwarded4(argument0_9), argument0_9);
+			return void 0;
+		},
+		(receiver5, input5, output5) => {
+			const argument0_11 = Island.proxyMoved(held, receiver5);
+			Island.finish(input5);
+			islandCodec16.encode(output5, forwarded5(argument0_11));
+			return void 0;
+		},
+		(receiver6, input6, output6) => {
+			const argument0_14 = Island.proxyMoved(held, receiver6);
+			const argument1_4 = islandCodec17.decode(input6);
+			Island.finish(input6);
+			Island.of<[__RydshiftIslandValue925af673e6ec00b1, __RydshiftIslandValue925af673e6ec00b1]>({
+				encode: (writer6, value6) => {
+					islandCodec18.encode(writer6, value6[0]);
+					islandCodec18.encode(writer6, value6[1]);
+				},
+				decode: (reader6) => {
+					return [islandCodec18.decode(reader6), islandCodec18.decode(reader6)];
+				}
+			}).encode(output6, forwarded6(argument0_14, argument1_4));
+			return void 0;
+		},
+		(receiver7, input7, output7) => {
+			const argument0_17 = Island.proxyChanged(held, receiver7);
+			const argument1_6 = islandCodec19.decode(input7);
+			Island.finish(input7);
+			Island.bool.encode(output7, forwarded7(argument0_17, argument1_6));
+			return void 0;
+		},
+		(receiver8, input8, output8) => {
+			const argument0_20 = Island.proxyChanged(held, receiver8);
+			const argument1_8 = islandCodec20.decode(input8);
+			Island.finish(input8);
+			Island.option(Island.of<[number, number]>({
+				encode: (writer10, value10) => {
+					Island.u8.encode(writer10, value10[0]);
+					Island.u8.encode(writer10, value10[1]);
+				},
+				decode: (reader10) => {
+					return [Island.u8.decode(reader10), Island.u8.decode(reader10)];
+				}
+			})).encode(output8, forwarded8(argument0_20, argument1_8));
+			return void 0;
+		},
+		(receiver9, input9, output9) => {
+			const argument0_23 = Island.proxyChanged(held, receiver9);
+			const argument1_10 = islandCodec21.decode(input9);
+			Island.finish(input9);
+			Island.option(islandCodec7).encode(output9, forwarded9(argument0_23, argument1_10));
+			return void 0;
+		},
+		(receiver10, input10, output10) => {
+			const argument0_26 = Island.proxyChanged(held, receiver10);
+			const argument1_12 = islandCodec22.decode(input10);
+			Island.finish(input10);
+			Island.option(Island.usize).encode(output10, forwarded10(argument0_26, argument1_12));
+			return void 0;
+		},
+		(receiver11, input11, output11) => {
+			const argument0_29 = Island.proxyMoved(held, receiver11);
+			const argument1_14 = islandCodec23.decode(input11);
+			Island.finish(input11);
+			Island.option(Island.of<[number, number]>({
+				encode: (writer14, value14) => {
+					Island.u8.encode(writer14, value14[0]);
+					Island.u8.encode(writer14, value14[1]);
+				},
+				decode: (reader14) => {
+					return [Island.u8.decode(reader14), Island.u8.decode(reader14)];
+				}
+			})).encode(output11, forwarded11(argument0_29, argument1_14));
+			return void 0;
+		},
+		(receiver12, input12, output12) => {
+			const argument0_32 = Island.proxyMoved(held, receiver12);
+			const argument1_16 = islandCodec24.decode(input12);
+			Island.finish(input12);
+			Island.option(Island.of<[number, number]>({
+				encode: (writer16, value16) => {
+					Island.u8.encode(writer16, value16[0]);
+					Island.u8.encode(writer16, value16[1]);
+				},
+				decode: (reader16) => {
+					return [Island.u8.decode(reader16), Island.u8.decode(reader16)];
+				}
+			})).encode(output12, forwarded12(argument0_32, argument1_16));
+			return void 0;
+		},
+		(receiver13, input13, output13) => {
+			const argument0_34 = Island.proxyMoved(held, receiver13);
+			Island.finish(input13);
+			islandCodec25.encode(output13, forwarded13(argument0_34));
+			return void 0;
+		},
+		(receiver14, input14, output14) => {
+			const argument0_36 = Island.proxyMoved(held, receiver14);
+			Island.finish(input14);
+			islandCodec26.encode(output14, forwarded14(argument0_36));
+			return void 0;
+		},
+		(receiver15, input15, output15) => {
+			const argument0_38 = Island.proxyMoved(held, receiver15);
+			const argument1_18 = islandCodec27.decode(input15);
+			Island.finish(input15);
+			Island.names<OrderingType>([
+				"Less",
+				"Equal",
+				"Greater"
+			]).encode(output15, forwarded15(argument0_38, argument1_18));
+			return void 0;
+		},
+		(receiver16, input16, output16) => {
+			const argument0_41 = Island.proxyMoved(held, receiver16);
+			const argument1_20 = islandCodec28.decode(input16);
+			Island.finish(input16);
+			Island.bool.encode(output16, forwarded16(argument0_41, argument1_20));
+			return void 0;
+		}
+	]);
+	const held = Island.proxySlot<I, I>(proxies, (get, set) => {
+		return get();
+	}, (reference) => {
+		return reference;
+	}, (value21) => {
+		if (drop0 !== void 0) {
+			drop0(value21);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyOwned(held, call, items);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2984", call);
+		const value22 = Island.of<[number[], number[]]>({
+			encode: (writer21, value23) => {
+				Island.ownedVec(Island.u8).encode(writer21, value23[0]);
+				Island.ownedVec(Island.u8).encode(writer21, value23[1]);
+			},
+			decode: (reader21) => {
+				return [Island.ownedVec(Island.u8).decode(reader21), Island.ownedVec(Island.u8).decode(reader21)];
+			}
+		}).decode(answer);
+		Island.finish(answer);
+		return value22;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export type Bag = {
+	0: number[];
+};
+export function intoIter(self: Bag): ArrayIter<number> {
+	return Vec.intoIter<number>(self[0], void 0, "positional");
+}
+export function listed<
+	C,
+	Associated0 = unknown
+>(items: C, dictionary1: {
+	readonly intoIter: (value: C) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: number) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, drop0?: (value: C) => void): number {
+	const forwarded = (argument0_: C): Associated0 => {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				live = false;
+				return dictionary1.intoIter(argument0_);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded2 = (argument0_3: Associated0): OptionType<number> => {
+		return Iter.next(Iter.fromRecordHybrid(argument0_3, dictionary1.intoIter_0));
+	};
+	const forwarded3 = (argument0_5: Associated0): [number | bigint, OptionType<number | bigint>] => {
+		return IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(argument0_5, dictionary1.intoIter_0)), (crossed) => {
+			return IntegerCrossing.wideHybrid(crossed);
+		}, (crossed2) => {
+			return Option.map(crossed2, (crossed3) => {
+				return IntegerCrossing.wideHybrid(crossed3);
+			});
+		});
+	};
+	const forwarded4 = (argument0_7: Associated0, argument1_: __RydshiftIslandValue78b86fe93e7efe21): undefined => {
+		let live2 = true;
+		let live3 = true;
+		{
+			let unwound5 = false;
+			try {
+				{
+					let unwound4 = false;
+					try {
+						live2 = false;
+						const held3: Associated0 = argument0_7;
+						let s!: {
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
+						}["call"];
+						let live4 = true;
+						{
+							let unwound2 = false;
+							try {
+								live3 = false;
+								let callable: __RydshiftIslandValue78b86fe93e7efe21 = argument1_;
+								let owned = true;
+								s = Closure.owning((argument0_8: number): undefined => {
+									return callMut21(callable, [argument0_8] satisfies [number]);
+								}, (): void => {
+									if (owned) {
+										dropGlue0(callable);
+									}
+								});
+								live4 = false;
+							} catch (thrown2) {
+								unwound2 = true;
+								unwinding(thrown2, () => {
+									if (live4) {
+										if (dictionary1.IntoIter_drop !== void 0) {
+											dictionary1.IntoIter_drop(held3);
+										}
+									}
+								});
+								throw thrown2;
+							} finally {
+								if (!unwound2) {
+									if (live4) {
+										if (dictionary1.IntoIter_drop !== void 0) {
+											dictionary1.IntoIter_drop(held3);
+										}
+									}
+								}
+							}
+						}
+						const closure: {
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
+						}["call"] = s;
+						let v!: undefined;
+						{
+							let unwound3 = false;
+							try {
+								v = Iter.forEach(Iter.fromRecordHybrid(held3, dictionary1.intoIter_0, dictionary1.IntoIter_drop), closure);
+							} catch (thrown3) {
+								unwound3 = true;
+								unwinding(thrown3, () => {
+									Closure.drop(closure);
+								});
+								throw thrown3;
+							} finally {
+								if (!unwound3) {
+									Closure.drop(closure);
+								}
+							}
+						}
+						return;
+					} catch (thrown4) {
+						unwound4 = true;
+						unwinding(thrown4, () => {
+							if (live3) {
+								dropGlue0(argument1_);
+							}
+						});
+						throw thrown4;
+					} finally {
+						if (!unwound4) {
+							if (live3) {
+								dropGlue0(argument1_);
+							}
+						}
+					}
+				}
+			} catch (thrown5) {
+				unwound5 = true;
+				unwinding(thrown5, () => {
+					if (live2) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_7);
+						}
+					}
+				});
+				throw thrown5;
+			} finally {
+				if (!unwound5) {
+					if (live2) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_7);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded5 = (argument0_10: Associated0): Associated0 => {
+		const impl = dictionary1.intoIter_0;
+		let provided!: Associated0;
+		const own = Reflect.get(impl, "byRef");
+		if (own !== void 0) {
+			provided = own(argument0_10, panicSite3);
+		} else {
+			provided = argument0_10;
+		}
+		return provided;
+	};
+	const forwarded6 = (argument0_12: Associated0): __RydshiftIslandValue8dfc06b3ff9c62a2 => {
+		let live5 = true;
+		{
+			let unwound6 = false;
+			try {
+				const impl3 = dictionary1.intoIter_0;
+				let provided2!: __RydshiftIslandValue8dfc06b3ff9c62a2;
+				const own2 = Reflect.get(impl3, "collect");
+				if (own2 !== void 0) {
+					live5 = false;
+					provided2 = own2(argument0_12, impl183, Location.stdAt(stdSite0), dropGlue1);
+				} else {
+					live5 = false;
+					provided2 = impl183.fromIter<Associated0, Associated0>(argument0_12, {
+						intoIter: (value: Associated0) => {
+							return value;
+						},
+						intoIter_0: dictionary1.intoIter_0,
+						IntoIter_drop: dictionary1.IntoIter_drop,
+						Item_drop: dictionary1.intoIter_0.Item_drop
+					}, Location.stdAt(stdSite0), dictionary1.IntoIter_drop);
+				}
+				return provided2;
+			} catch (thrown6) {
+				unwound6 = true;
+				unwinding(thrown6, () => {
+					if (live5) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_12);
+						}
+					}
+				});
+				throw thrown6;
+			} finally {
+				if (!unwound6) {
+					if (live5) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_12);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded7 = (argument0_14: Associated0, argument1_3: __RydshiftIslandValue4206f485f94844b6): [__RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue6db92bb45bd36ae5] => {
+		let live6 = true;
+		let live7 = true;
+		{
+			let unwound10 = false;
+			try {
+				{
+					let unwound9 = false;
+					try {
+						const impl4 = dictionary1.intoIter_0;
+						let provided3!: [__RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue6db92bb45bd36ae5];
+						const own3 = Reflect.get(impl4, "partition");
+						if (own3 !== void 0) {
+							live6 = false;
+							const s3: Associated0 = argument0_14;
+							live7 = false;
+							provided3 = own3(s3, argument1_3, impl132, impl131, panicSite4, dropGlue3, dropGlue2);
+						} else {
+							live6 = false;
+							const held4: Associated0 = argument0_14;
+							let s2!: {
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+							}["call"];
+							let live8 = true;
+							{
+								let unwound7 = false;
+								try {
+									live7 = false;
+									let callable2: __RydshiftIslandValue4206f485f94844b6 = argument1_3;
+									let owned2 = true;
+									s2 = Closure.owning((argument0_15: number): boolean => {
+										return callMut8(callable2, [argument0_15] satisfies [number]);
+									}, (): void => {
+										if (owned2) {
+											dropGlue2(callable2);
+										}
+									});
+									live8 = false;
+								} catch (thrown7) {
+									unwound7 = true;
+									unwinding(thrown7, () => {
+										if (live8) {
+											if (dictionary1.IntoIter_drop !== void 0) {
+												dictionary1.IntoIter_drop(held4);
+											}
+										}
+									});
+									throw thrown7;
+								} finally {
+									if (!unwound7) {
+										if (live8) {
+											if (dictionary1.IntoIter_drop !== void 0) {
+												dictionary1.IntoIter_drop(held4);
+											}
+										}
+									}
+								}
+							}
+							const closure2: {
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+							}["call"] = s2;
+							let v2!: [__RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue6db92bb45bd36ae5];
+							{
+								let unwound8 = false;
+								try {
+									v2 = Iter.partitionInto<[__RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue6db92bb45bd36ae5], number>(Iter.fromRecordHybrid(held4, dictionary1.intoIter_0, dictionary1.IntoIter_drop), closure2, [impl132.default(), impl132.default()], [impl131, impl131], dictionary1.intoIter_0.Item_drop, dropGlue3, dropGlue3);
+								} catch (thrown8) {
+									unwound8 = true;
+									unwinding(thrown8, () => {
+										Closure.drop(closure2);
+									});
+									throw thrown8;
+								} finally {
+									if (!unwound8) {
+										Closure.drop(closure2);
+									}
+								}
+							}
+							provided3 = v2;
+						}
+						return provided3;
+					} catch (thrown9) {
+						unwound9 = true;
+						unwinding(thrown9, () => {
+							if (live7) {
+								dropGlue2(argument1_3);
+							}
+						});
+						throw thrown9;
+					} finally {
+						if (!unwound9) {
+							if (live7) {
+								dropGlue2(argument1_3);
+							}
+						}
+					}
+				}
+			} catch (thrown10) {
+				unwound10 = true;
+				unwinding(thrown10, () => {
+					if (live6) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_14);
+						}
+					}
+				});
+				throw thrown10;
+			} finally {
+				if (!unwound10) {
+					if (live6) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_14);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded8 = (argument0_17: Associated0, argument1_5: __RydshiftIslandValue8af85cecbe09e575): boolean => {
+		let live9 = true;
+		{
+			let unwound12 = false;
+			try {
+				const s4: Associated0 = argument0_17;
+				live9 = false;
+				let callable3: __RydshiftIslandValue8af85cecbe09e575 = argument1_5;
+				let owned3 = true;
+				const closure3: {
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				}["call"] = Closure.owning((argument0_18: number): boolean => {
+					return callMut25(callable3, [argument0_18] satisfies [number]);
+				}, (): void => {
+					if (owned3) {
+						dropGlue4(callable3);
+					}
+				});
+				let v3!: boolean;
+				{
+					let unwound11 = false;
+					try {
+						v3 = Iter.any(Iter.fromRecordHybrid(s4, dictionary1.intoIter_0), closure3);
+					} catch (thrown11) {
+						unwound11 = true;
+						unwinding(thrown11, () => {
+							Closure.drop(closure3);
+						});
+						throw thrown11;
+					} finally {
+						if (!unwound11) {
+							Closure.drop(closure3);
+						}
+					}
+				}
+				return v3;
+			} catch (thrown12) {
+				unwound12 = true;
+				unwinding(thrown12, () => {
+					if (live9) {
+						dropGlue4(argument1_5);
+					}
+				});
+				throw thrown12;
+			} finally {
+				if (!unwound12) {
+					if (live9) {
+						dropGlue4(argument1_5);
+					}
+				}
+			}
+		}
+	};
+	const forwarded9 = (argument0_20: Associated0, argument1_7: __RydshiftIslandValue5898fed0fd3f3126): OptionType<number> => {
+		let live10 = true;
+		{
+			let unwound14 = false;
+			try {
+				const s5: Associated0 = argument0_20;
+				live10 = false;
+				let callable4: __RydshiftIslandValue5898fed0fd3f3126 = argument1_7;
+				let owned4 = true;
+				const closure4: {
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				}["call"] = Closure.owning((argument0_21: number): boolean => {
+					return callMut11(callable4, [argument0_21] satisfies [number]);
+				}, (): void => {
+					if (owned4) {
+						dropGlue5(callable4);
+					}
+				});
+				let v4!: OptionType<number>;
+				{
+					let unwound13 = false;
+					try {
+						v4 = Iter.find(Iter.fromRecordHybrid(s5, dictionary1.intoIter_0), closure4, dictionary1.intoIter_0.Item_drop);
+					} catch (thrown13) {
+						unwound13 = true;
+						unwinding(thrown13, () => {
+							Closure.drop(closure4);
+						});
+						throw thrown13;
+					} finally {
+						if (!unwound13) {
+							Closure.drop(closure4);
+						}
+					}
+				}
+				return v4;
+			} catch (thrown14) {
+				unwound14 = true;
+				unwinding(thrown14, () => {
+					if (live10) {
+						dropGlue5(argument1_7);
+					}
+				});
+				throw thrown14;
+			} finally {
+				if (!unwound14) {
+					if (live10) {
+						dropGlue5(argument1_7);
+					}
+				}
+			}
+		}
+	};
+	const forwarded10 = (argument0_23: Associated0, argument1_9: __RydshiftIslandValue68ddb67518d11340): OptionType<__RydshiftIslandValue67fb32a0c0ae25da> => {
+		let live11 = true;
+		{
+			let unwound16 = false;
+			try {
+				const s6: Associated0 = argument0_23;
+				live11 = false;
+				let callable5: __RydshiftIslandValue68ddb67518d11340 = argument1_9;
+				let owned5 = true;
+				const closure5: {
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<__RydshiftIslandValue67fb32a0c0ae25da>;
+				}["call"] = Closure.owning((argument0_24: number): OptionType<__RydshiftIslandValue67fb32a0c0ae25da> => {
+					return callMut15(callable5, [argument0_24] satisfies [number]);
+				}, (): void => {
+					if (owned5) {
+						dropGlue6(callable5);
+					}
+				});
+				let v5!: OptionType<__RydshiftIslandValue67fb32a0c0ae25da>;
+				{
+					let unwound15 = false;
+					try {
+						v5 = Iter.findMap(Iter.fromRecordHybrid(s6, dictionary1.intoIter_0), closure5);
+					} catch (thrown15) {
+						unwound15 = true;
+						unwinding(thrown15, () => {
+							Closure.drop(closure5);
+						});
+						throw thrown15;
+					} finally {
+						if (!unwound15) {
+							Closure.drop(closure5);
+						}
+					}
+				}
+				return v5;
+			} catch (thrown16) {
+				unwound16 = true;
+				unwinding(thrown16, () => {
+					if (live11) {
+						dropGlue6(argument1_9);
+					}
+				});
+				throw thrown16;
+			} finally {
+				if (!unwound16) {
+					if (live11) {
+						dropGlue6(argument1_9);
+					}
+				}
+			}
+		}
+	};
+	const forwarded11 = (argument0_26: Associated0, argument1_11: __RydshiftIslandValuec153c6a2def6fde2): OptionType<number | bigint> => {
+		let live12 = true;
+		{
+			let unwound18 = false;
+			try {
+				const s7: Associated0 = argument0_26;
+				live12 = false;
+				let callable6: __RydshiftIslandValuec153c6a2def6fde2 = argument1_11;
+				let owned6 = true;
+				const closure6: {
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				}["call"] = Closure.owning((argument0_27: number): boolean => {
+					return callMut33(callable6, [argument0_27] satisfies [number]);
+				}, (): void => {
+					if (owned6) {
+						dropGlue7(callable6);
+					}
+				});
+				let v6!: OptionType<number>;
+				{
+					let unwound17 = false;
+					try {
+						v6 = Iter.position(Iter.fromRecordHybrid(s7, dictionary1.intoIter_0), closure6);
+					} catch (thrown17) {
+						unwound17 = true;
+						unwinding(thrown17, () => {
+							Closure.drop(closure6);
+						});
+						throw thrown17;
+					} finally {
+						if (!unwound17) {
+							Closure.drop(closure6);
+						}
+					}
+				}
+				return Option.map(v6, (crossed4) => {
+					return IntegerCrossing.wideHybrid(crossed4);
+				});
+			} catch (thrown18) {
+				unwound18 = true;
+				unwinding(thrown18, () => {
+					if (live12) {
+						dropGlue7(argument1_11);
+					}
+				});
+				throw thrown18;
+			} finally {
+				if (!unwound18) {
+					if (live12) {
+						dropGlue7(argument1_11);
+					}
+				}
+			}
+		}
+	};
+	const forwarded12 = (argument0_29: Associated0, argument1_13: __RydshiftIslandValuec3f250df26e9933d): OptionType<number> => {
+		let live13 = true;
+		let live14 = true;
+		{
+			let unwound22 = false;
+			try {
+				{
+					let unwound21 = false;
+					try {
+						const impl5 = dictionary1.intoIter_0;
+						let provided4!: OptionType<number>;
+						const own5 = Reflect.get(impl5, "maxByKey");
+						if (own5 !== void 0) {
+							live13 = false;
+							const s10: Associated0 = argument0_29;
+							live14 = false;
+							provided4 = own5(s10, argument1_13, impl83, impl84, {
+								...impl85,
+								isEq: true
+							}, panicSite5, dropGlue9, dropGlue8);
+						} else {
+							const own4 = Reflect.get(impl5, "map");
+							if (own4 !== void 0) {
+								live13 = false;
+								const s9: Associated0 = argument0_29;
+								live14 = false;
+								const held6: __RydshiftIslandValuec3f250df26e9933d = argument1_13;
+								const callable8 = Closure.callable((argument0: number) => {
+									return callMut34(held6, [argument0]);
+								}, held6, () => {
+									return dropGlue8(held6);
+								});
+								const key = callable8;
+								own4(s9, (item: never) => {
+									return [key(item), item];
+								}, Location.stdAt(stdSite1), dropGlue35, dropGlue8);
+								throw new TypeError("an impl's own map gave back a Map");
+							} else {
+								live13 = false;
+								const held5: Associated0 = argument0_29;
+								let s8!: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue46c26336b0cfc720;
+								}["call"];
+								let live15 = true;
+								{
+									let unwound19 = false;
+									try {
+										live14 = false;
+										let callable7: __RydshiftIslandValuec3f250df26e9933d = argument1_13;
+										let owned7 = true;
+										s8 = Closure.owning((argument0_30: number): __RydshiftIslandValue46c26336b0cfc720 => {
+											return callMut34(callable7, [argument0_30] satisfies [number]);
+										}, (): void => {
+											if (owned7) {
+												dropGlue8(callable7);
+											}
+										});
+										live15 = false;
+									} catch (thrown19) {
+										unwound19 = true;
+										unwinding(thrown19, () => {
+											if (live15) {
+												if (dictionary1.IntoIter_drop !== void 0) {
+													dictionary1.IntoIter_drop(held5);
+												}
+											}
+										});
+										throw thrown19;
+									} finally {
+										if (!unwound19) {
+											if (live15) {
+												if (dictionary1.IntoIter_drop !== void 0) {
+													dictionary1.IntoIter_drop(held5);
+												}
+											}
+										}
+									}
+								}
+								const closure7: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue46c26336b0cfc720;
+								}["call"] = s8;
+								let v7!: OptionType<number>;
+								{
+									let unwound20 = false;
+									try {
+										v7 = Iter.maxByKey(Iter.fromRecordHybrid(held5, dictionary1.intoIter_0, dictionary1.IntoIter_drop), closure7, impl83, impl84, dictionary1.intoIter_0.Item_drop, dropGlue9);
+									} catch (thrown20) {
+										unwound20 = true;
+										unwinding(thrown20, () => {
+											Closure.drop(closure7);
+										});
+										throw thrown20;
+									} finally {
+										if (!unwound20) {
+											Closure.drop(closure7);
+										}
+									}
+								}
+								provided4 = v7;
+							}
+						}
+						return provided4;
+					} catch (thrown21) {
+						unwound21 = true;
+						unwinding(thrown21, () => {
+							if (live14) {
+								dropGlue8(argument1_13);
+							}
+						});
+						throw thrown21;
+					} finally {
+						if (!unwound21) {
+							if (live14) {
+								dropGlue8(argument1_13);
+							}
+						}
+					}
+				}
+			} catch (thrown22) {
+				unwound22 = true;
+				unwinding(thrown22, () => {
+					if (live13) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_29);
+						}
+					}
+				});
+				throw thrown22;
+			} finally {
+				if (!unwound22) {
+					if (live13) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_29);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded13 = (argument0_32: Associated0, argument1_15: __RydshiftIslandValue60b4c3f9d93d1d2c): OptionType<number> => {
+		let live16 = true;
+		let live17 = true;
+		{
+			let unwound26 = false;
+			try {
+				{
+					let unwound25 = false;
+					try {
+						const impl6 = dictionary1.intoIter_0;
+						let provided5!: OptionType<number>;
+						const own7 = Reflect.get(impl6, "minByKey");
+						if (own7 !== void 0) {
+							live16 = false;
+							const s13: Associated0 = argument0_32;
+							live17 = false;
+							provided5 = own7(s13, argument1_15, impl94, impl95, {
+								...impl96,
+								isEq: true
+							}, panicSite6, dropGlue12, dropGlue11);
+						} else {
+							const own6 = Reflect.get(impl6, "map");
+							if (own6 !== void 0) {
+								live16 = false;
+								const s12: Associated0 = argument0_32;
+								live17 = false;
+								const held8: __RydshiftIslandValue60b4c3f9d93d1d2c = argument1_15;
+								const callable10 = Closure.callable((argument0: number) => {
+									return callMut12(held8, [argument0]);
+								}, held8, () => {
+									return dropGlue11(held8);
+								});
+								const key2 = callable10;
+								own6(s12, (item: never) => {
+									return [key2(item), item];
+								}, Location.stdAt(stdSite2), dropGlue36, dropGlue11);
+								throw new TypeError("an impl's own map gave back a Map");
+							} else {
+								live16 = false;
+								const held7: Associated0 = argument0_32;
+								let s11!: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue586c36ca7d07ad32;
+								}["call"];
+								let live18 = true;
+								{
+									let unwound23 = false;
+									try {
+										live17 = false;
+										let callable9: __RydshiftIslandValue60b4c3f9d93d1d2c = argument1_15;
+										let owned8 = true;
+										s11 = Closure.owning((argument0_33: number): __RydshiftIslandValue586c36ca7d07ad32 => {
+											return callMut12(callable9, [argument0_33] satisfies [number]);
+										}, (): void => {
+											if (owned8) {
+												dropGlue11(callable9);
+											}
+										});
+										live18 = false;
+									} catch (thrown23) {
+										unwound23 = true;
+										unwinding(thrown23, () => {
+											if (live18) {
+												if (dictionary1.IntoIter_drop !== void 0) {
+													dictionary1.IntoIter_drop(held7);
+												}
+											}
+										});
+										throw thrown23;
+									} finally {
+										if (!unwound23) {
+											if (live18) {
+												if (dictionary1.IntoIter_drop !== void 0) {
+													dictionary1.IntoIter_drop(held7);
+												}
+											}
+										}
+									}
+								}
+								const closure8: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue586c36ca7d07ad32;
+								}["call"] = s11;
+								let v8!: OptionType<number>;
+								{
+									let unwound24 = false;
+									try {
+										v8 = Iter.minByKey(Iter.fromRecordHybrid(held7, dictionary1.intoIter_0, dictionary1.IntoIter_drop), closure8, impl94, impl95, dictionary1.intoIter_0.Item_drop, dropGlue12);
+									} catch (thrown24) {
+										unwound24 = true;
+										unwinding(thrown24, () => {
+											Closure.drop(closure8);
+										});
+										throw thrown24;
+									} finally {
+										if (!unwound24) {
+											Closure.drop(closure8);
+										}
+									}
+								}
+								provided5 = v8;
+							}
+						}
+						return provided5;
+					} catch (thrown25) {
+						unwound25 = true;
+						unwinding(thrown25, () => {
+							if (live17) {
+								dropGlue11(argument1_15);
+							}
+						});
+						throw thrown25;
+					} finally {
+						if (!unwound25) {
+							if (live17) {
+								dropGlue11(argument1_15);
+							}
+						}
+					}
+				}
+			} catch (thrown26) {
+				unwound26 = true;
+				unwinding(thrown26, () => {
+					if (live16) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_32);
+						}
+					}
+				});
+				throw thrown26;
+			} finally {
+				if (!unwound26) {
+					if (live16) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_32);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded14 = (argument0_35: Associated0): __RydshiftIslandValuea847994522b5a2d5 => {
+		let live19 = true;
+		{
+			let unwound27 = false;
+			try {
+				const impl7 = dictionary1.intoIter_0;
+				let provided6!: __RydshiftIslandValuea847994522b5a2d5;
+				const own8 = Reflect.get(impl7, "sum");
+				if (own8 !== void 0) {
+					live19 = false;
+					provided6 = own8(argument0_35, impl206, Location.stdAt(stdSite3), dropGlue14);
+				} else {
+					live19 = false;
+					provided6 = impl206.sum<Associated0>(argument0_35, dictionary1.intoIter_0, Location.stdAt(stdSite3), dictionary1.IntoIter_drop);
+				}
+				return provided6;
+			} catch (thrown27) {
+				unwound27 = true;
+				unwinding(thrown27, () => {
+					if (live19) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_35);
+						}
+					}
+				});
+				throw thrown27;
+			} finally {
+				if (!unwound27) {
+					if (live19) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_35);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded15 = (argument0_37: Associated0): __RydshiftIslandValue2221f73dc96a82a0 => {
+		let live20 = true;
+		{
+			let unwound28 = false;
+			try {
+				const impl8 = dictionary1.intoIter_0;
+				let provided7!: __RydshiftIslandValue2221f73dc96a82a0;
+				const own9 = Reflect.get(impl8, "product");
+				if (own9 !== void 0) {
+					live20 = false;
+					provided7 = own9(argument0_37, impl49, Location.stdAt(stdSite4), dropGlue15);
+				} else {
+					live20 = false;
+					provided7 = impl49.product<Associated0>(argument0_37, dictionary1.intoIter_0, Location.stdAt(stdSite4), dictionary1.IntoIter_drop);
+				}
+				return provided7;
+			} catch (thrown28) {
+				unwound28 = true;
+				unwinding(thrown28, () => {
+					if (live20) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_37);
+						}
+					}
+				});
+				throw thrown28;
+			} finally {
+				if (!unwound28) {
+					if (live20) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_37);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded16 = (argument0_39: Associated0, argument1_17: __RydshiftIslandValue9339f07f343b7bf7): OrderingType => {
+		let live21 = true;
+		let live22 = true;
+		{
+			let unwound31 = false;
+			try {
+				{
+					let unwound30 = false;
+					try {
+						const impl9 = dictionary1.intoIter_0;
+						let provided8!: OrderingType;
+						const own11 = Reflect.get(impl9, "cmp");
+						if (own11 !== void 0) {
+							live21 = false;
+							const s16: Associated0 = argument0_39;
+							live22 = false;
+							provided8 = own11(s16, argument1_17, impl192, U32.Ord, U32.PartialOrd, {
+								...U32.PartialEq,
+								isEq: true
+							}, panicSite7, dropGlue16);
+						} else {
+							const own10 = Reflect.get(impl9, "cmpBy");
+							if (own10 !== void 0) {
+								live21 = false;
+								const s15: Associated0 = argument0_39;
+								live22 = false;
+								const compared = U32.Ord;
+								provided8 = own10(s15, argument1_17, (left: never, right: never) => {
+									return compared.cmp(left, right);
+								}, impl192, Location.stdAt(stdSite5), dropGlue16);
+							} else {
+								live21 = false;
+								const held9: Associated0 = argument0_39;
+								let s14!: IterType<number>;
+								let live23 = true;
+								{
+									let unwound29 = false;
+									try {
+										live22 = false;
+										const iterable = impl192;
+										s14 = Iter.fromRecordHybrid(iterable.intoIter(argument1_17), iterable.intoIter_0, iterable.IntoIter_drop);
+										live23 = false;
+									} catch (thrown29) {
+										unwound29 = true;
+										unwinding(thrown29, () => {
+											if (live23) {
+												if (dictionary1.IntoIter_drop !== void 0) {
+													dictionary1.IntoIter_drop(held9);
+												}
+											}
+										});
+										throw thrown29;
+									} finally {
+										if (!unwound29) {
+											if (live23) {
+												if (dictionary1.IntoIter_drop !== void 0) {
+													dictionary1.IntoIter_drop(held9);
+												}
+											}
+										}
+									}
+								}
+								provided8 = Iter.cmp(Iter.fromRecordHybrid(held9, dictionary1.intoIter_0, dictionary1.IntoIter_drop), s14, U32.Ord, dictionary1.intoIter_0.Item_drop);
+							}
+						}
+						return provided8;
+					} catch (thrown30) {
+						unwound30 = true;
+						unwinding(thrown30, () => {
+							if (live22) {
+								dropGlue16(argument1_17);
+							}
+						});
+						throw thrown30;
+					} finally {
+						if (!unwound30) {
+							if (live22) {
+								dropGlue16(argument1_17);
+							}
+						}
+					}
+				}
+			} catch (thrown31) {
+				unwound31 = true;
+				unwinding(thrown31, () => {
+					if (live21) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_39);
+						}
+					}
+				});
+				throw thrown31;
+			} finally {
+				if (!unwound31) {
+					if (live21) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_39);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded17 = (argument0_41: Associated0, argument1_19: __RydshiftIslandValue88c19a767f84148d): boolean => {
+		let live24 = true;
+		let live25 = true;
+		{
+			let unwound35 = false;
+			try {
+				{
+					let unwound34 = false;
+					try {
+						const impl10 = dictionary1.intoIter_0;
+						let provided9!: boolean;
+						const own13 = Reflect.get(impl10, "isSortedByKey");
+						if (own13 !== void 0) {
+							live24 = false;
+							const s19: Associated0 = argument0_41;
+							live25 = false;
+							provided9 = own13(s19, argument1_19, impl38, {
+								...impl39,
+								isEq: false
+							}, panicSite8, dropGlue17, dropGlue18);
+						} else {
+							const own12 = Reflect.get(impl10, "map");
+							if (own12 !== void 0) {
+								live24 = false;
+								const s18: Associated0 = argument0_41;
+								live25 = false;
+								const held11: __RydshiftIslandValue88c19a767f84148d = argument1_19;
+								const callable12 = Closure.callable((argument0: number) => {
+									return callMut23(held11, [argument0]);
+								}, held11, () => {
+									return dropGlue17(held11);
+								});
+								own12(s18, callable12, Location.stdAt(stdSite6), dropGlue18, dropGlue17);
+								throw new TypeError("an impl's own map gave back a Map");
+							} else {
+								live24 = false;
+								const held10: Associated0 = argument0_41;
+								let s17!: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue1d86023237eab6c2;
+								}["call"];
+								let live26 = true;
+								{
+									let unwound32 = false;
+									try {
+										live25 = false;
+										let callable11: __RydshiftIslandValue88c19a767f84148d = argument1_19;
+										let owned9 = true;
+										s17 = Closure.owning((argument0_42: number): __RydshiftIslandValue1d86023237eab6c2 => {
+											return callMut23(callable11, [argument0_42] satisfies [number]);
+										}, (): void => {
+											if (owned9) {
+												dropGlue17(callable11);
+											}
+										});
+										live26 = false;
+									} catch (thrown32) {
+										unwound32 = true;
+										unwinding(thrown32, () => {
+											if (live26) {
+												if (dictionary1.IntoIter_drop !== void 0) {
+													dictionary1.IntoIter_drop(held10);
+												}
+											}
+										});
+										throw thrown32;
+									} finally {
+										if (!unwound32) {
+											if (live26) {
+												if (dictionary1.IntoIter_drop !== void 0) {
+													dictionary1.IntoIter_drop(held10);
+												}
+											}
+										}
+									}
+								}
+								const closure9: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue1d86023237eab6c2;
+								}["call"] = s17;
+								let v9!: boolean;
+								{
+									let unwound33 = false;
+									try {
+										v9 = Iter.isSortedByKey(Iter.fromRecordHybrid(held10, dictionary1.intoIter_0, dictionary1.IntoIter_drop), closure9, impl38, dropGlue18);
+									} catch (thrown33) {
+										unwound33 = true;
+										unwinding(thrown33, () => {
+											Closure.drop(closure9);
+										});
+										throw thrown33;
+									} finally {
+										if (!unwound33) {
+											Closure.drop(closure9);
+										}
+									}
+								}
+								provided9 = v9;
+							}
+						}
+						return provided9;
+					} catch (thrown34) {
+						unwound34 = true;
+						unwinding(thrown34, () => {
+							if (live25) {
+								dropGlue17(argument1_19);
+							}
+						});
+						throw thrown34;
+					} finally {
+						if (!unwound34) {
+							if (live25) {
+								dropGlue17(argument1_19);
+							}
+						}
+					}
+				}
+			} catch (thrown35) {
+				unwound35 = true;
+				unwinding(thrown35, () => {
+					if (live24) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_41);
+						}
+					}
+				});
+				throw thrown35;
+			} finally {
+				if (!unwound35) {
+					if (live24) {
+						if (dictionary1.IntoIter_drop !== void 0) {
+							dictionary1.IntoIter_drop(argument0_41);
+						}
+					}
+				}
+			}
+		}
+	};
+	const proxies = Island.proxies(island, [
+		(receiver, input, output) => {
+			const argument0_2 = Island.proxyMoved(held, receiver);
+			Island.finish(input);
+			Island.proxyOwned(held2, output, forwarded(argument0_2));
+			return void 0;
+		},
+		(receiver2, input2, output2) => {
+			const argument0_4 = Island.proxyChanged(held2, receiver2);
+			Island.finish(input2);
+			Island.option(Island.u32).encode(output2, forwarded2(argument0_4));
+			return void 0;
+		},
+		(receiver3, input3, output3) => {
+			const argument0_6 = Island.proxyRead(held2, receiver3);
+			Island.finish(input3);
+			Island.of<[number | bigint, OptionType<number | bigint>]>({
+				encode: (writer, value) => {
+					Island.usize.encode(writer, value[0]);
+					Island.option(Island.usize).encode(writer, value[1]);
+				},
+				decode: (reader) => {
+					return [Island.usize.decode(reader), Island.option(Island.usize).decode(reader)];
+				}
+			}).encode(output3, forwarded3(argument0_6));
+			return void 0;
+		},
+		(receiver4, input4, output4) => {
+			const argument0_9 = Island.proxyMoved(held2, receiver4);
+			const argument1_2 = islandCodec0.decode(input4);
+			Island.finish(input4);
+			Island.unit.encode(output4, forwarded4(argument0_9, argument1_2));
+			return void 0;
+		},
+		(receiver5, input5, output5) => {
+			const argument0_11 = Island.proxyChanged(held2, receiver5);
+			Island.finish(input5);
+			Island.proxyReferencedMutable(held2, output5, forwarded5(argument0_11), argument0_11);
+			return void 0;
+		},
+		(receiver6, input6, output6) => {
+			const argument0_13 = Island.proxyMoved(held2, receiver6);
+			Island.finish(input6);
+			islandCodec1.encode(output6, forwarded6(argument0_13));
+			return void 0;
+		},
+		(receiver7, input7, output7) => {
+			const argument0_16 = Island.proxyMoved(held2, receiver7);
+			const argument1_4 = islandCodec2.decode(input7);
+			Island.finish(input7);
+			Island.of<[__RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue6db92bb45bd36ae5]>({
+				encode: (writer2, value2) => {
+					islandCodec3.encode(writer2, value2[0]);
+					islandCodec3.encode(writer2, value2[1]);
+				},
+				decode: (reader2) => {
+					return [islandCodec3.decode(reader2), islandCodec3.decode(reader2)];
+				}
+			}).encode(output7, forwarded7(argument0_16, argument1_4));
+			return void 0;
+		},
+		(receiver8, input8, output8) => {
+			const argument0_19 = Island.proxyChanged(held2, receiver8);
+			const argument1_6 = islandCodec4.decode(input8);
+			Island.finish(input8);
+			Island.bool.encode(output8, forwarded8(argument0_19, argument1_6));
+			return void 0;
+		},
+		(receiver9, input9, output9) => {
+			const argument0_22 = Island.proxyChanged(held2, receiver9);
+			const argument1_8 = islandCodec5.decode(input9);
+			Island.finish(input9);
+			Island.option(Island.u32).encode(output9, forwarded9(argument0_22, argument1_8));
+			return void 0;
+		},
+		(receiver10, input10, output10) => {
+			const argument0_25 = Island.proxyChanged(held2, receiver10);
+			const argument1_10 = islandCodec6.decode(input10);
+			Island.finish(input10);
+			Island.option(islandCodec7).encode(output10, forwarded10(argument0_25, argument1_10));
+			return void 0;
+		},
+		(receiver11, input11, output11) => {
+			const argument0_28 = Island.proxyChanged(held2, receiver11);
+			const argument1_12 = islandCodec8.decode(input11);
+			Island.finish(input11);
+			Island.option(Island.usize).encode(output11, forwarded11(argument0_28, argument1_12));
+			return void 0;
+		},
+		(receiver12, input12, output12) => {
+			const argument0_31 = Island.proxyMoved(held2, receiver12);
+			const argument1_14 = islandCodec9.decode(input12);
+			Island.finish(input12);
+			Island.option(Island.u32).encode(output12, forwarded12(argument0_31, argument1_14));
+			return void 0;
+		},
+		(receiver13, input13, output13) => {
+			const argument0_34 = Island.proxyMoved(held2, receiver13);
+			const argument1_16 = islandCodec10.decode(input13);
+			Island.finish(input13);
+			Island.option(Island.u32).encode(output13, forwarded13(argument0_34, argument1_16));
+			return void 0;
+		},
+		(receiver14, input14, output14) => {
+			const argument0_36 = Island.proxyMoved(held2, receiver14);
+			Island.finish(input14);
+			islandCodec11.encode(output14, forwarded14(argument0_36));
+			return void 0;
+		},
+		(receiver15, input15, output15) => {
+			const argument0_38 = Island.proxyMoved(held2, receiver15);
+			Island.finish(input15);
+			islandCodec12.encode(output15, forwarded15(argument0_38));
+			return void 0;
+		},
+		(receiver16, input16, output16) => {
+			const argument0_40 = Island.proxyMoved(held2, receiver16);
+			const argument1_18 = islandCodec13.decode(input16);
+			Island.finish(input16);
+			Island.names<OrderingType>([
+				"Less",
+				"Equal",
+				"Greater"
+			]).encode(output16, forwarded16(argument0_40, argument1_18));
+			return void 0;
+		},
+		(receiver17, input17, output17) => {
+			const argument0_43 = Island.proxyMoved(held2, receiver17);
+			const argument1_20 = islandCodec14.decode(input17);
+			Island.finish(input17);
+			Island.bool.encode(output17, forwarded17(argument0_43, argument1_20));
+			return void 0;
+		}
+	]);
+	const held = Island.proxySlot<C, C | Ref<C>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value3) => {
+		if (drop0 !== void 0) {
+			drop0(value3);
+		}
+		return void 0;
+	});
+	const held2 = Island.proxySlot<Associated0, Associated0>(proxies, (get2, set2) => {
+		return get2();
+	}, (reference2) => {
+		return reference2;
+	}, (value4) => {
+		if (dictionary1.IntoIter_drop !== void 0) {
+			dictionary1.IntoIter_drop(value4);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyOwned(held, call, items);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2990", call);
+		const value5 = Island.u32.decode(answer);
+		Island.finish(answer);
+		return value5;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [number] = [summed<Countdown>({ 0: 4 } satisfies Countdown, impl0)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [[number[], number[]]] = [split<Doubled>({ 0: 3 } satisfies Doubled, impl1)] satisfies [[number[], number[]]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [number] = [listed<Bag, ArrayIter<number>>({ 0: Vec.made([
+		4,
+		5,
+		6
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Bag, impl2)] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export const impl0 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
+	return next(deref(arg0));
+} };
+export const impl1 = { next: (arg0: Doubled | Ref<Doubled>): OptionType<[number, number]> => {
+	return next2(deref(arg0));
+} };
+export const impl2 = {
+	intoIter: (arg0: Bag): ArrayIter<number> => {
+		return intoIter(arg0);
+	},
+	intoIter_0: ({
+		next: (iterator: ArrayIter<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	} satisfies {
+		readonly next: (iterator: ArrayIter<number>, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: ArrayIter<number>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: ArrayIter<number>, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: ArrayIter<number>, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: ArrayIter<number>, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+		"fold"?<Folded>(iterator: ArrayIter<number>, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: ArrayIter<number>, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	}) as {
+		readonly next: (iterator: ArrayIter<number>, caller0?: LocationType) => OptionType<number>;
+		readonly sizeHint?: ((iterator: ArrayIter<number>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: ArrayIter<number>, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: ArrayIter<number>, caller0?: LocationType) => OptionType<number>) | undefined;
+		readonly nth?: ((iterator: ArrayIter<number>, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+		"fold"?<Folded>(iterator: ArrayIter<number>, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+		"any"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"rfind"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"position"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"maxBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"minBy"?(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<number>;
+		"nthBack"?(iterator: ArrayIter<number>, index: number | bigint, caller0?: LocationType): OptionType<number>;
+		"findMap"?<Mapped>(iterator: ArrayIter<number>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	}
+};

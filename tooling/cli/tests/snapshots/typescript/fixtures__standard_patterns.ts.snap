@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, some, panicLiteral, unwinding, Option, Tuple, ref, RefRecord, deref as mirrorDeref, Rc, RangeFull, Discriminant, HashMap, BTreeMap, Iter, Location } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, FormatterType, OrderingType, RangeFullType, SliceMut, FmtErrorType, HashMapType, BTreeMapType, RustStringType, EntryType, BTreeEntryType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
+import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, some, panicLiteral, unwinding, Option, Tuple, fieldRef, RefRecord, deref as mirrorDeref, lent, Rc, RangeFull, Discriminant, HashMap, BTreeMap, Iter, Location, Hasher } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, FormatterType, OrderingType, RangeFullType, SliceMut, FmtErrorType, HashMapType, BTreeMapType, RustStringType, EntryType, BTreeEntryType, HasherType, HasherRecord, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/standard_patterns.rs", 25, 46);
 const panicSite1 = Location.at("tooling/fixtures/src/standard_patterns.rs", 85, 17);
 const panicSite2 = Location.at("tooling/fixtures/src/standard_patterns.rs", 89, 17);
@@ -64,7 +64,7 @@ function dropGlue8(value: [Key, number]): void {
 function dropGlue9(value: RcType<[number, RustStringType]>): void {
 	Rc.drop(value);
 }
-type Key = {
+export type Key = {
 	0: string;
 };
 export function fmt(self: Key, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -82,8 +82,8 @@ export function eq(self: Key, other: Key): boolean {
 export function assertFieldsAreEq(self: Key): undefined {
 	return;
 }
-export function hash<__H>(self: Key, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	return Str.Hash.hash(self[0], state);
+export function hash<__H>(self: Key, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	return Str.Hash.hash(self[0], Hasher.ofHybrid(state, dictionary1));
 }
 export function partialCmp(self: Key, other: Key): OptionType<OrderingType> {
 	return some(cmp(self, other));
@@ -112,7 +112,7 @@ export function drop(self: Key): undefined {
 	print(v);
 	return;
 }
-function tally(words: string[] | SliceMut<string>): [string, number | bigint][] {
+export function tally(words: string[] | SliceMut<string>): [string, number | bigint][] {
 	let counts: HashMapType<string, number | bigint, RandomStateType> = HashMap.new(Str.Hash, {
 		...RefRecord.sharedPartialEq({
 			...Str.PartialEq,
@@ -151,7 +151,7 @@ function tally(words: string[] | SliceMut<string>): [string, number | bigint][] 
 			HashMap.orInsert(vacant, 1);
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let sorted: [string, number | bigint][] = Iter.collectVec(HashMap.intoIter(counts), void 0, {
@@ -188,7 +188,7 @@ function tally(words: string[] | SliceMut<string>): [string, number | bigint][] 
 	});
 	return sorted;
 }
-function hashEntries(): undefined {
+export function hashEntries(): undefined {
 	let map: HashMapType<Key, RustStringType, RandomStateType> = HashMap.new(impl4, {
 		...impl2,
 		isEq: true
@@ -410,7 +410,7 @@ function hashEntries(): undefined {
 				print(Fmt.compose(["unexpected\n"], [], []));
 			}
 			if (!matched) {
-				panicLiteral("internal error: entered unreachable code: no match arm matched");
+				return panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			let temporary!: EntryType<Key, RustStringType>;
 			let live5 = false;
@@ -517,7 +517,7 @@ function hashEntries(): undefined {
 						print(Fmt.compose(["unexpected\n"], [], []));
 					}
 					if (!matched2) {
-						panicLiteral("internal error: entered unreachable code: no match arm matched");
+						return panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
 				} catch (thrown8) {
 					unwound8 = true;
@@ -610,7 +610,7 @@ function hashEntries(): undefined {
 				print(Fmt.compose(["unexpected\n"], [], []));
 			}
 			if (!matched3) {
-				panicLiteral("internal error: entered unreachable code: no match arm matched");
+				return panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			let vacant3!: EntryType<Key, RustStringType>;
 			let patternValue6: EntryType<Key, RustStringType> = HashMap.entry(map, { 0: "unused" } satisfies Key, { key: dropGlue0 });
@@ -755,20 +755,22 @@ function hashEntries(): undefined {
 		}
 	}
 }
-function treeEntries(): undefined {
+export function treeEntries(): undefined {
 	let map: BTreeMapType<Key, number> = BTreeMap.new(impl6) satisfies BTreeMapType<Key, number>;
 	{
 		let unwound7 = false;
 		try {
-			loop: for (const item of [
+			const items: string[] = [
 				"b",
 				"a",
 				"b",
 				"c",
 				"a",
 				"b"
-			] satisfies string[]) {
-				const name: string = item;
+			] satisfies string[];
+			const len = items.length;
+			loop: for (let i = 0; i < len; i = i + 1) {
+				const name: string = items[i] as string;
 				let patternValue: BTreeEntryType<Key, number> = BTreeMap.entry(map, { 0: name } satisfies Key, dropGlue0);
 				let matched: boolean = false;
 				let occupied!: BTreeEntryType<Key, number>;
@@ -820,7 +822,7 @@ function treeEntries(): undefined {
 					}
 				}
 				if (!matched) {
-					panicLiteral("internal error: entered unreachable code: no match arm matched");
+					return panicLiteral("internal error: entered unreachable code: no match arm matched");
 				}
 			}
 			let v!: Arguments;
@@ -1017,49 +1019,37 @@ function treeEntries(): undefined {
 		}
 	}
 }
-function bumpRest(held: number[]): number | bigint {
+export function bumpRest(held: number[]): number | bigint {
 	let first!: Ref<number>;
 	let rest!: number[];
 	let rest2!: number[];
-	true && held.length >= 1 && (first = ref(() => {
-		return Vec.index(held, 0);
-	}, (value: number) => {
-		return Vec.setIndex(held, 0, value);
-	}), true) && (rest2 = Vec.arrayViewMut(held, 1, held.length - 0), true) && true && (rest = rest2, true) && true;
+	true && held.length >= 1 && (first = Vec.indexMutUnchecked(held, 0), true) && (rest2 = Vec.arrayViewMut(held, 1, held.length - 0), true) && true && (rest = rest2, true) && true;
 	first.v = I32.add(first.v, 1, panicSite3);
-	const index = Vec.indexMut(rest, IntegerCrossing.narrowHybrid(0), panicSite4);
-	index.v = I32.add(index.v, 10, panicSite4);
+	const idx = IntegerCrossing.narrowHybrid(0);
+	rest[idx] = I32.add(Vec.index(rest, idx, panicSite4), 10, panicSite4);
 	return IntegerCrossing.wideHybrid(Vec.len(rest));
 }
-function doubledMiddle(held: number[]): undefined {
+export function doubledMiddle(held: number[]): undefined {
 	let last!: Ref<number>;
 	let middle!: number[];
 	let rest!: number[];
-	true && held.length >= 2 && true && (last = ref(() => {
-		return Vec.index(held, held.length - 1);
-	}, (value: number) => {
-		return Vec.setIndex(held, held.length - 1, value);
-	}), true) && (rest = Vec.arrayViewMut(held, 1, held.length - 1), true) && true && (middle = rest, true) && true;
+	true && held.length >= 2 && true && (last = Vec.indexMutUnchecked(held, held.length - 1), true) && (rest = Vec.arrayViewMut(held, 1, held.length - 1), true) && true && (middle = rest, true) && true;
 	const slice: number[] = middle;
 	loop: for (const item of Vec.iterMut(Vec.sliceMut(slice, 0, Vec.len(slice)))) {
-		const value2: Ref<number> = item;
-		value2.v = I32.mul(value2.v, 2, panicSite5);
+		const value: Ref<number> = item;
+		value.v = I32.mul(value.v, 2, panicSite5);
 	}
 	const slice2: number[] = middle;
 	Vec.swap(Vec.sliceMut(slice2, 0, Vec.len(slice2)), IntegerCrossing.narrowHybrid(0), IntegerCrossing.narrowHybrid(2), panicSite6);
 	last.v = 0;
 	return;
 }
-function sortedTail(held: number[]): number {
+export function sortedTail(held: number[]): number {
 	let matched: boolean = false;
 	let head!: Ref<number>;
 	let tail!: number[];
 	let rest!: number[];
-	if (!matched && true && held.length >= 1 && (head = ref(() => {
-		return Vec.index(held, 0);
-	}, (value: number) => {
-		return Vec.setIndex(held, 0, value);
-	}), true) && (rest = Vec.arrayViewMut(held, 1, held.length - 0), true) && true && (tail = rest, true) && true) {
+	if (!matched && true && held.length >= 1 && (head = Vec.indexMutUnchecked(held, 0), true) && (rest = Vec.arrayViewMut(held, 1, held.length - 0), true) && true && (tail = rest, true) && true) {
 		if (IntegerCrossing.wideHybrid(Vec.len(tail)) === 4) {
 			matched = true;
 			const slice: number[] = tail;
@@ -1084,14 +1074,14 @@ function sortedTail(held: number[]): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function summed(values: number[] | SliceMut<number>): number {
+export function summed(values: number[] | SliceMut<number>): number {
 	Iter.forEach(Vec.iterMut(values), (value: Ref<number>): undefined => {
 		value.v = I32.add(value.v, 1, panicSite9);
 		return;
 	});
 	return Iter.sum(Vec.iter(values), I32);
 }
-function restArrays(): undefined {
+export function restArrays(): undefined {
 	let held: number[] = [
 		1,
 		2,
@@ -1194,13 +1184,9 @@ function restArrays(): undefined {
 	let head!: Ref<number>;
 	let tail!: number[];
 	let rest!: number[];
-	true && owned.length >= 1 && (head = ref(() => {
-		return Vec.index(owned, 0);
-	}, (value: number) => {
-		return Vec.setIndex(owned, 0, value);
-	}), true) && (rest = Vec.arrayViewMut(owned, 1, owned.length - 0), true) && true && (tail = rest, true) && true;
+	true && owned.length >= 1 && (head = Vec.indexMutUnchecked(owned, 0), true) && (rest = Vec.arrayViewMut(owned, 1, owned.length - 0), true) && true && (tail = rest, true) && true;
 	head.v = I32.add(head.v, 1, panicSite10);
-	Vec.indexMut(tail, IntegerCrossing.narrowHybrid(1), panicSite11).v = 99;
+	Vec.setIndex(tail, IntegerCrossing.narrowHybrid(1), 99, panicSite11);
 	const slice: number[] = tail;
 	const slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
 	const total: number = summed(Vec.sliceMut(slice2, 0, Vec.len(slice2)));
@@ -1236,11 +1222,7 @@ function restArrays(): undefined {
 	let pair: [number, number] = [1, 2] satisfies [number, number];
 	let first!: Ref<number>;
 	let second!: number;
-	true && (first = ref(() => {
-		return pair[0];
-	}, (value2: number) => {
-		return pair[0] = value2;
-	}), true) && (second = pair[1], true);
+	true && (first = fieldRef(pair, 0), true) && (second = pair[1], true);
 	first.v = I32.add(first.v, second, panicSite12);
 	let v5!: Arguments;
 	const args9: [[number, number]] = [pair] satisfies [[number, number]];
@@ -1329,13 +1311,9 @@ function restArrays(): undefined {
 			let row!: number[];
 			let patternValue: number[][] = grid;
 			let rest2!: number[];
-			true && patternValue.length >= 1 && true && Vec.index(patternValue, 0).length >= 1 && (corner = ref(() => {
-				return Vec.index(Vec.index(patternValue, 0), 0);
-			}, (value3: number) => {
-				return Vec.setIndex(Vec.index(patternValue, 0), 0, value3);
-			}), true) && (rest2 = Vec.arrayViewMut(Vec.index(patternValue, 0), 1, Vec.index(patternValue, 0).length - 0), true) && true && (row = rest2, true) && true;
+			true && patternValue.length >= 1 && true && Vec.index(patternValue, 0).length >= 1 && (corner = Vec.indexMutUnchecked(Vec.index(patternValue, 0), 0), true) && (rest2 = Vec.arrayViewMut(Vec.index(patternValue, 0), 1, Vec.index(patternValue, 0).length - 0), true) && true && (row = rest2, true) && true;
 			corner.v = 0;
-			Vec.indexMut(row, IntegerCrossing.narrowHybrid(1), panicSite13).v = 7;
+			Vec.setIndex(row, IntegerCrossing.narrowHybrid(1), 7, panicSite13);
 			let v7!: Arguments;
 			const args13: [number[][]] = [grid] satisfies [number[][]];
 			const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
@@ -1365,7 +1343,7 @@ function restArrays(): undefined {
 		}
 	}
 }
-type Stack = {
+export type Stack = {
 	0: number[];
 };
 export function deref(self: Stack): number[] {
@@ -1376,7 +1354,7 @@ export function derefMut(self: Stack): number[] {
 	v = self[0];
 	return v;
 }
-function greeting(text: RustStringType): string {
+export function greeting(text: RustStringType): string {
 	let matched: boolean = false;
 	let derefed!: RustStringType;
 	let derefed2!: string;
@@ -1396,7 +1374,7 @@ function greeting(text: RustStringType): string {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function firstByte(values: number[]): number {
+export function firstByte(values: number[]): number {
 	let matched: boolean = false;
 	let derefed!: number[];
 	let first!: number;
@@ -1413,7 +1391,7 @@ function firstByte(values: number[]): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function derefAlternative(value: RustStringType): boolean {
+export function derefAlternative(value: RustStringType): boolean {
 	let matched: boolean = false;
 	let derefed!: RustStringType;
 	let derefed2!: RustStringType;
@@ -1429,7 +1407,7 @@ function derefAlternative(value: RustStringType): boolean {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function derefAlternativeBindings(value: number[]): number {
+export function derefAlternativeBindings(value: number[]): number {
 	let matched: boolean = false;
 	let derefed!: number[];
 	let first!: number;
@@ -1447,7 +1425,7 @@ function derefAlternativeBindings(value: number[]): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function assertionKind(kind: "Eq" | "Ne" | "Match"): string {
+export function assertionKind(kind: "Eq" | "Ne" | "Match"): string {
 	let matched: boolean = false;
 	if (!matched && true && kind === "Eq") {
 		matched = true;
@@ -1463,7 +1441,7 @@ function assertionKind(kind: "Eq" | "Ne" | "Match"): string {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function rangeFull(value: RangeFullType): string {
+export function rangeFull(value: RangeFullType): string {
 	let matched: boolean = false;
 	if (!matched && true && true) {
 		matched = true;
@@ -1471,10 +1449,10 @@ function rangeFull(value: RangeFullType): string {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Parcel = {
+export type Parcel = {
 	contents: OptionType<RustStringType>;
 };
-function unboxed(parcel: Parcel): RustStringType {
+export function unboxed(parcel: Parcel): RustStringType {
 	let matched: boolean = false;
 	let text!: RustStringType;
 	if (!matched && true && parcel.contents !== null && (text = parcel.contents, true)) {
@@ -1487,7 +1465,7 @@ function unboxed(parcel: Parcel): RustStringType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function shared(value: RcType<[number, RustStringType]>): number | bigint {
+export function shared(value: RcType<[number, RustStringType]>): number | bigint {
 	{
 		let unwound = false;
 		try {
@@ -1520,7 +1498,7 @@ function shared(value: RcType<[number, RustStringType]>): number | bigint {
 		}
 	}
 }
-function stacked(stack: Stack): number {
+export function stacked(stack: Stack): number {
 	let matched: boolean = false;
 	let derefed!: Stack;
 	let derefed2!: number[];
@@ -1540,7 +1518,7 @@ function stacked(stack: Stack): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function top(stack: Stack): OptionType<number> {
+export function top(stack: Stack): OptionType<number> {
 	let matched: boolean = false;
 	let derefed!: Stack;
 	let derefed2!: number[];
@@ -1557,7 +1535,7 @@ function top(stack: Stack): OptionType<number> {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function derefs(): undefined {
+export function derefs(): undefined {
 	let v!: Arguments;
 	const args: [string, string, string] = [
 		greeting(RustString.from("hello")),
@@ -2068,8 +2046,8 @@ export const impl0 = { fmt: (arg0: Key, arg1: FormatterType): ResultType<undefin
 export const impl2 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { hash: <__H>(arg0: Key, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl4 = { hash: <__H>(arg0: Key, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
 export const impl5 = { partialCmp: (arg0: Key, arg1: Key, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);

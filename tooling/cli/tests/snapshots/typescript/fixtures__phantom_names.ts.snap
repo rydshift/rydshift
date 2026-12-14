@@ -11,7 +11,7 @@ function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 		}
 	});
 }
-function marked<T>(marker: undefined, layout0: SortLayout, drop0?: (value: T) => void): RustStringType {
+export function marked<T>(marker: undefined, layout0: SortLayout, drop0?: (value: T) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [undefined] = [marker] satisfies [undefined];
@@ -32,7 +32,7 @@ function marked<T>(marker: undefined, layout0: SortLayout, drop0?: (value: T) =>
 	v = RustString.format(v2);
 	return v;
 }
-type Tagged<T> = {
+export type Tagged<T> = {
 	value: number;
 	marker: undefined;
 };
@@ -45,13 +45,13 @@ export function fmt<T>(self: Tagged<T>, f: FormatterType, dictionary1: {
 		return Formatter.writeStr(formatter, "PhantomData<" + layout0.name + ">");
 	} }]);
 }
-function tagged<T>(value: number, drop0?: (value: T) => void): Tagged<T> {
+export function tagged<T>(value: number, drop0?: (value: T) => void): Tagged<T> {
 	return {
 		value,
 		marker: void 0
 	} satisfies Tagged<T>;
 }
-function nested<T>(layout0: SortLayout, drop0?: (value: T) => void): RustStringType {
+export function nested<T>(layout0: SortLayout, drop0?: (value: T) => void): RustStringType {
 	return marked<T[]>(void 0, Layouts.laid({
 		size: 24,
 		align: 8,

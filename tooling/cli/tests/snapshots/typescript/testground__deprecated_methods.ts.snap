@@ -240,7 +240,7 @@ export function errors(): undefined {
 			Error: vt2,
 			Debug: impl6,
 			Display: impl7,
-			[Dyn.COPY_KEY]: "[crate]:91102"
+			[Dyn.COPY_KEY]: "[crate]:94205"
 		}
 	};
 	{
@@ -288,7 +288,7 @@ export function errors(): undefined {
 								Error: vt4,
 								Debug: impl6,
 								Display: impl7,
-								[Dyn.COPY_KEY]: "[crate]:91115"
+								[Dyn.COPY_KEY]: "[crate]:94218"
 							}
 						};
 					} }.from({ 0: {} satisfies Inner } satisfies Legacy));
@@ -345,7 +345,7 @@ export function errors(): undefined {
 								Error: vt6,
 								Debug: impl3,
 								Display: impl4,
-								[Dyn.COPY_KEY]: "[crate]:91126"
+								[Dyn.COPY_KEY]: "[crate]:94229"
 							}
 						};
 					} }.from({ 0: {} satisfies Inner } satisfies Sourced));
@@ -857,7 +857,7 @@ export const impl13 = { partialCmp: (arg0: Asserting, arg1: Asserting, _at?: Loc
 export const impl14 = { cmp: (arg0: Asserting, arg1: Asserting): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-Island.registerObject("[crate]:91102", Island.of<Legacy>({
+Island.registerObject("[crate]:94205", Island.of<Legacy>({
 	encode: (writer, value) => {
 		Island.of<Inner>({
 			encode: (writer2, value2) => {},
@@ -881,7 +881,7 @@ Island.registerObject("[crate]:91102", Island.of<Legacy>({
 		Error: vt,
 		Debug: impl6,
 		Display: impl7,
-		[Dyn.COPY_KEY]: "[crate]:91102"
+		[Dyn.COPY_KEY]: "[crate]:94205"
 	};
 }, {
 	size: 0,
@@ -893,7 +893,7 @@ Island.registerObject("[crate]:91102", Island.of<Legacy>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:91115", Island.of<Legacy>({
+Island.registerObject("[crate]:94218", Island.of<Legacy>({
 	encode: (writer4, value4) => {
 		Island.of<Inner>({
 			encode: (writer5, value5) => {},
@@ -917,7 +917,7 @@ Island.registerObject("[crate]:91115", Island.of<Legacy>({
 		Error: vt3,
 		Debug: impl6,
 		Display: impl7,
-		[Dyn.COPY_KEY]: "[crate]:91115"
+		[Dyn.COPY_KEY]: "[crate]:94218"
 	};
 }, {
 	size: 0,
@@ -929,7 +929,7 @@ Island.registerObject("[crate]:91115", Island.of<Legacy>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:91126", Island.of<Sourced>({
+Island.registerObject("[crate]:94229", Island.of<Sourced>({
 	encode: (writer7, value7) => {
 		Island.of<Inner>({
 			encode: (writer8, value8) => {},
@@ -953,7 +953,7 @@ Island.registerObject("[crate]:91126", Island.of<Sourced>({
 		Error: vt5,
 		Debug: impl3,
 		Display: impl4,
-		[Dyn.COPY_KEY]: "[crate]:91126"
+		[Dyn.COPY_KEY]: "[crate]:94229"
 	};
 }, {
 	size: 0,

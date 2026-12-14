@@ -2,12 +2,14 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Str, Fmt, print, Island, Vec, some, panicArguments, unwinding, Option, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Str, Fmt, print, Island, Vec, some, panicArguments, unwinding, Option, ref, deref, lent, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, SliceMut, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/from_iterator_drops.rs", 58, 17);
 const panicSite1 = Location.at("tooling/fixtures/src/from_iterator_drops.rs", 60, 13);
 const panicSite2 = Location.at("tooling/fixtures/src/from_iterator_drops.rs", 71, 9);
 const panicSite3 = Location.at("tooling/fixtures/src/from_iterator_drops.rs", 98, 13);
+const panicSite4 = Location.at("tooling/fixtures/src/from_iterator_drops.rs", 124, 12);
+const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -22,7 +24,7 @@ function dropGlue1(value: Shelf): void {
 function dropGlue3(value: Countdown): void {
 	drop_2(value);
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -43,7 +45,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Ignored = {};
+export type Ignored = {};
 export function fromIter<
 	I,
 	Associated0 = unknown
@@ -203,7 +205,7 @@ export function fromIter3<
 		}
 	}
 }
-type Head = {
+export type Head = {
 	0: number | bigint;
 };
 export function fromIter4<
@@ -246,7 +248,11 @@ export function fromIter4<
 			{
 				let unwound = false;
 				try {
-					return { 0: Option.unwrapOr(Iter.next(Iter.fromRecordHybrid(made, dictionary1.intoIter_0)), 0) } satisfies Head;
+					return { 0: Option.unwrapOr(Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return made;
+					}, (value: Associated0) => {
+						made = value;
+					})), dictionary1.intoIter_0)), 0) } satisfies Head;
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -284,7 +290,7 @@ export function fromIter4<
 		}
 	}
 }
-type Checked = {
+export type Checked = {
 	0: number | bigint;
 };
 export function fromIter5<
@@ -331,7 +337,7 @@ export function fromIter5<
 					loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary1.intoIter_0)) {
 						const item2: number | bigint = item;
 						if (item2 === 0) {
-							panicArguments(Fmt.compose(["a zero"], [], []), panicSite0);
+							return panicArguments(Fmt.compose(["a zero"], [], []), panicSite0);
 						}
 						total = Usize.add(total, item2, panicSite1);
 					}
@@ -373,7 +379,7 @@ export function fromIter5<
 		}
 	}
 }
-type Deaf = {
+export type Deaf = {
 	0: number | bigint;
 };
 export function extend<
@@ -429,7 +435,7 @@ export function extend<
 		}
 	}
 }
-type Shelf = {
+export type Shelf = {
 	0: Noisy[];
 };
 export function intoIter(self: Shelf): ArrayIter<Noisy> {
@@ -457,7 +463,7 @@ export function intoIter(self: Shelf): ArrayIter<Noisy> {
 		}
 	}
 }
-type Countdown = {
+export type Countdown = {
 	0: number | bigint;
 };
 export function next(self: Countdown): OptionType<number | bigint> {
@@ -486,14 +492,14 @@ export function drop_2(self: Countdown): undefined {
 	print(v);
 	return;
 }
-type Stack = {
+export type Stack = {
 	0: number | bigint;
 };
 export function intoIter2(self: Stack): Countdown {
 	print(Fmt.compose(["stack into_iter\n"], [], []));
 	return { 0: self[0] } satisfies Countdown;
 }
-function extended<E>(target: E | Ref<E>, from: Stack, dictionary1: {
+export function extended<E>(target: E | Ref<E>, from: Stack, dictionary1: {
 	"extend"<
 		Taken,
 		Made
@@ -522,14 +528,14 @@ function extended<E>(target: E | Ref<E>, from: Stack, dictionary1: {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined;
-	"extendOne"?(value: E | Ref<E>, item: number | bigint): undefined;
-	"extendReserve"?(value: E | Ref<E>, additional: number | bigint): undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: E | Ref<E>, item: number | bigint, at?: LocationType): undefined;
+	"extendReserve"?(value: E | Ref<E>, additional: number | bigint, at?: LocationType): undefined;
 }, drop0?: (value: E) => void): undefined {
-	dictionary1.extend<Stack, Countdown>(target, from, impl10);
+	dictionary1.extend<Stack, Countdown>(target, from, impl10, panicSite4);
 	return;
 }
-function noisy(names: string[] | SliceMut<string>): Noisy[] {
+export function noisy(names: string[] | SliceMut<string>): Noisy[] {
 	return Iter.collectVec(Iter.map(Vec.iter(names), (name: string): Noisy => {
 		return { 0: name } satisfies Noisy;
 	}), dropGlue0, {
@@ -549,7 +555,7 @@ function noisy(names: string[] | SliceMut<string>): Noisy[] {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function lengths(names: Noisy[]): MapIter<Noisy, number | bigint> {
+export function lengths(names: Noisy[]): MapIter<Noisy, number | bigint> {
 	let live = true;
 	{
 		let unwound3 = false;
@@ -563,7 +569,7 @@ function lengths(names: Noisy[]): MapIter<Noisy, number | bigint> {
 			{
 				let unwound2 = false;
 				try {
-					s = closureOf$[crate]_114474();
+					s = closureOf$[crate]_126182();
 					live2 = false;
 				} catch (thrown2) {
 					unwound2 = true;
@@ -599,7 +605,7 @@ function lengths(names: Noisy[]): MapIter<Noisy, number | bigint> {
 		}
 	}
 }
-function gathered<C>(names: Noisy[], dictionary1: {
+export function gathered<C>(names: Noisy[], dictionary1: {
 	"fromIter"<
 		Taken,
 		Made
@@ -628,7 +634,7 @@ function gathered<C>(names: Noisy[], dictionary1: {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): C;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): C;
 }, drop0?: (value: C) => void): C {
 	let live = true;
 	{
@@ -656,7 +662,7 @@ function gathered<C>(names: Noisy[], dictionary1: {
 				IntoIter_drop: (value: MapIter<Noisy, number | bigint>): void => {
 					Iter.drop(value);
 				}
-			}, (value: MapIter<Noisy, number | bigint>): void => {
+			}, Location.stdAt(stdSite0), (value: MapIter<Noisy, number | bigint>): void => {
 				Iter.drop(value);
 			});
 		} catch (thrown) {
@@ -698,7 +704,7 @@ export function main(): undefined {
 		IntoIter_drop: (value: MapIter<Noisy, number | bigint>): void => {
 			Iter.drop(value);
 		}
-	}, (value: MapIter<Noisy, number | bigint>): void => {
+	}, Location.stdAt(stdSite0), (value: MapIter<Noisy, number | bigint>): void => {
 		Iter.drop(value);
 	});
 	print(Fmt.compose(["after ignored\n"], [], []));
@@ -727,7 +733,7 @@ export function main(): undefined {
 		IntoIter_drop: (value: MapIter<Noisy, number | bigint>): void => {
 			Iter.drop(value);
 		}
-	}, (value: MapIter<Noisy, number | bigint>): void => {
+	}, Location.stdAt(stdSite0), (value: MapIter<Noisy, number | bigint>): void => {
 		Iter.drop(value);
 	});
 	let v!: Arguments;
@@ -791,7 +797,7 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): (number | bigint)[] => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): (number | bigint)[] => {
 		return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
 			size: 8,
 			align: 8,
@@ -867,7 +873,7 @@ export function main(): undefined {
 						});
 					}
 				}
-			});
+			}, Location.stdAt(stdSite0));
 			print(Fmt.compose(["after ignored borrows\n"], [], []));
 			let deaf: Deaf = { 0: 0 } satisfies Deaf;
 			extend(deaf, lengths(noisy(["aa", "b"] satisfies string[])), {
@@ -917,7 +923,7 @@ export function main(): undefined {
 					return next(iterator);
 				} },
 				IntoIter_drop: dropGlue3
-			}, dropGlue3);
+			}, Location.stdAt(stdSite0), dropGlue3);
 			let v5!: Arguments;
 			const args9: [number | bigint] = [head3[0]] satisfies [number | bigint];
 			const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
@@ -941,7 +947,7 @@ export function main(): undefined {
 					return next(iterator);
 				} },
 				IntoIter_drop: dropGlue3
-			}, dropGlue3);
+			}, Location.stdAt(stdSite0), dropGlue3);
 			print(Fmt.compose(["after ignored countdown\n"], [], []));
 			const head4: Head = fromIter4<Stack, Countdown>({ 0: 4 } satisfies Stack, impl10);
 			let v6!: Arguments;
@@ -1009,7 +1015,7 @@ export function panicCaseFromIterPanicsHoldingACountdown(): undefined {
 			return next(iterator);
 		} },
 		IntoIter_drop: dropGlue3
-	}, dropGlue3);
+	}, Location.stdAt(stdSite0), dropGlue3);
 	let v!: Arguments;
 	const args: [number | bigint] = [checked[0]] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -1053,7 +1059,7 @@ export function panicCaseFromIterPanicsHoldingTheIterator(): undefined {
 		IntoIter_drop: (value: MapIter<Noisy, number | bigint>): void => {
 			Iter.drop(value);
 		}
-	}, (value: MapIter<Noisy, number | bigint>): void => {
+	}, Location.stdAt(stdSite0), (value: MapIter<Noisy, number | bigint>): void => {
 		Iter.drop(value);
 	});
 	let v!: Arguments;
@@ -1103,7 +1109,7 @@ export const impl1 = { fromIter: <
 } & {
 	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: I) => void): Ignored => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Ignored => {
 	return fromIter(arg0, dictionary1, drop0);
 } };
 export const impl2 = { fromIter: <
@@ -1136,7 +1142,7 @@ export const impl2 = { fromIter: <
 } & {
 	readonly Item_drop?: ((value: Noisy) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: I) => void): Ignored => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Ignored => {
 	return fromIter2(arg0, dictionary1, drop0);
 } };
 export const impl3 = { fromIter: <
@@ -1169,7 +1175,7 @@ export const impl3 = { fromIter: <
 } & {
 	readonly Item_drop?: ((value: Noisy) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: I) => void): Ignored => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Ignored => {
 	return fromIter3(arg0, dictionary1, drop0);
 } };
 export const impl4 = { fromIter: <
@@ -1202,7 +1208,7 @@ export const impl4 = { fromIter: <
 } & {
 	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: I) => void): Head => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Head => {
 	return fromIter4(arg0, dictionary1, drop0);
 } };
 export const impl5 = { fromIter: <
@@ -1235,7 +1241,7 @@ export const impl5 = { fromIter: <
 } & {
 	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: I) => void): Checked => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Checked => {
 	return fromIter5(arg0, dictionary1, drop0);
 } };
 export const impl6 = { extend: <
@@ -1268,7 +1274,7 @@ export const impl6 = { extend: <
 } & {
 	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: I) => void): undefined => {
+}, caller0?: LocationType, drop0?: (value: I) => void): undefined => {
 	return extend(deref(arg0), arg1, dictionary1, drop0);
 } };
 export const impl7 = {
@@ -1347,10 +1353,10 @@ export const impl10 = {
 	IntoIter_drop: dropGlue3,
 	intoIter_0: impl8
 };
-const closureOf$[crate]_114474 = (): {
+const closureOf$[crate]_126182 = (): {
 	"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] => {
-	return Island.closureMade("[crate]:114474", [], (noisy2: Noisy): number | bigint => {
+	return Island.closureMade("[crate]:126182", [], (noisy2: Noisy): number | bigint => {
 		{
 			let unwound = false;
 			try {
@@ -1369,9 +1375,9 @@ const closureOf$[crate]_114474 = (): {
 		}
 	});
 };
-Island.registerClosure("[crate]:114474", Island.of<[]>({
+Island.registerClosure("[crate]:126182", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_114474);
+}), closureOf$[crate]_126182);

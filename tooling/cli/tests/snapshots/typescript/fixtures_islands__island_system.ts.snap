@@ -1,0 +1,187 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { U32, Str, RustString, Fmt, print, Io, Process, Island, unwinding, Result, Location, Cow, OsStr, Path, Env, Fs } from "@rydshift/mirror";
+import type { IoError, ResultType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
+import "./island_errors.ts";
+import "./island_writers.ts";
+import { island } from "./fixtures_islands.island.ts";
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_system.rs", 108, 33);
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_system.rs", 110, 28);
+export function islandNative(): string {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2869", call);
+	const value = Island.text.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandSystem(): RustStringType {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2870", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandText(): string {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2871", call);
+	const value = Island.text.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function islandChanged(path: string): RustStringType {
+	const call = Island.begin();
+	Island.text.encode(call, path);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2872", call);
+	const value = Island.rustString.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [RustStringType] = [islandSystem()] satisfies [RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["system: ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string] = [islandNative()] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["native: ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [string] = [islandText()] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["text: ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const s: number[] = Env.tempDir();
+	let v4!: RustStringType;
+	let v5!: Arguments;
+	const args7: [number] = [Process.id()] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["rydshift-island-system-", ""], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v4 = RustString.format(v5);
+	const file: number[] = Path.join(s, OsStr.ofText(v4.text));
+	const operand: ResultType<undefined, IoError> = Fs.write(file, Str.asBytes("seven b"));
+	let v6!: undefined;
+	{
+		let unwound = false;
+		try {
+			v6 = Result.unwrap(operand, Io.Debug, panicSite0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			}
+		}
+	}
+	let v7!: Arguments;
+	const args9: [RustStringType] = [islandChanged(Cow.deref(OsStr.toStringLossyHeld(file), {
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustStringType) => {
+			return value.text;
+		} }
+	}))] satisfies [RustStringType];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["changed: ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const operand2: ResultType<undefined, IoError> = Fs.removeFile(file);
+	let v8!: undefined;
+	{
+		let unwound2 = false;
+		try {
+			v8 = Result.unwrap(operand2, Io.Debug, panicSite1);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (!operand2.ok) {
+					Io.dropError(operand2.error);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (!operand2.ok) {
+					Io.dropError(operand2.error);
+				}
+			}
+		}
+	}
+	let v9!: Arguments;
+	const args11: [RustStringType] = [islandChanged("/rydshift/no/such/file")] satisfies [RustStringType];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["missing: ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	return;
+}

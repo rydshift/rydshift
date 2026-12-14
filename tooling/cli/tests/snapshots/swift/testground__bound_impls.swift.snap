@@ -693,7 +693,7 @@ extension crate {
             }
         }
 
-        public static func gathered<C, A, Witness2: RydshiftMirror.FromIteratorWitness, DropC: RydshiftMirror.DropGlue, DropA: RydshiftMirror.DropGlue>(_ items: RydshiftMirror.Vec<A>, _ witness2: Witness2.Type, _ dropC: DropC.Type, _ dropA: DropA.Type) throws(RydshiftMirror.Panic) -> C where Witness2.Value == C, Witness2.A == A, DropC.Value == C, DropA.Value == A {
+        public static func gathered<C, A, Witness2: RydshiftMirror.FromIteratorWitness, DropC: RydshiftMirror.DropGlue, DropA: RydshiftMirror.DropGlue>(_ items: RydshiftMirror.Vec<A>, _ witness2: Witness2.Type, _ dropC: DropC.Type, _ dropA: DropA.Type) throws(RydshiftMirror.Panic) -> C where Witness2.Value == C, Witness2.Item == A, DropC.Value == C, DropA.Value == A {
             var live_items: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_items = false
@@ -1278,7 +1278,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 5958343831353128447, high: 10432323820903828832)
+                return RydshiftMirror.TypeId(low: 6848404215313073076, high: 13811343143194804795)
             }
         }
     }

@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Str, Fmt, print, Island, Vec, some, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, deref, Rc, Weak, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, WeakType, FormatterType, SliceMut, FmtErrorType, Handle, LocationType } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Island, Vec, some, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, deref, Rc, Weak, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, WeakType, FormatterType, SliceMut, FmtErrorType, RustStringType, Handle, LocationType } from "@rydshift/mirror";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
@@ -43,7 +43,7 @@ function dropGlue8(value: Holder): void {
 	dropGlue0(value[0]);
 }
 function dropGlue9(value: Shelf): void {
-	Island.release(island, "rydshift:lib:testground_islands:drop:2203", value);
+	Island.release(island, "rydshift:lib:testground_islands:drop:2340", value);
 }
 function dropGlue10(value: OptionType<RcType<number>>): void {
 	if (value !== null) {
@@ -63,7 +63,7 @@ function dropGlue13(value: OptionType<RcType<number>>[]): void {
 		dropGlue3(element);
 	});
 }
-function dropGlue14(value: RcType<string>): void {
+function dropGlue14(value: RcType<RustStringType>): void {
 	Rc.drop(value);
 }
 const islandCodec0 = Island.lazy<Point>(() => {
@@ -103,10 +103,10 @@ export type Labelled = {
 export function fmt2(self: Labelled, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Labelled", ["label", "line"], [self.label, self.line], [Rc.Debug(Str.Debug), U32.Debug]);
 }
-export function counted(shared: RcType<string>): number | bigint {
+export function counted(shared: RcType<RustStringType>): number | bigint {
 	const call = Island.begin();
-	Island.shared(island, Island.string).encode(call, shared);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2183", call);
+	Island.shared(island, Island.rustString).encode(call, shared);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2320", call);
 	const value = Island.usize.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -114,7 +114,7 @@ export function counted(shared: RcType<string>): number | bigint {
 export function countedLent(shared: RcType<string>): [number | bigint, number | bigint] {
 	const call = Island.begin();
 	Island.lending(Island.shared(island, Island.text)).encode(call, shared);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2184", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2321", call);
 	const value = Island.of<[number | bigint, number | bigint]>({
 		encode: (writer, value2) => {
 			Island.usize.encode(writer, value2[0]);
@@ -130,7 +130,7 @@ export function countedLent(shared: RcType<string>): [number | bigint, number | 
 export function passed(shared: RcType<Point>): RcType<Point> {
 	const call = Island.begin();
 	Island.shared(island, islandCodec0).encode(call, shared);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2185", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2322", call);
 	const value2 = Island.shared(island, islandCodec0).decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -139,7 +139,7 @@ export function twice(x: number, y: number): [RcType<Point>, RcType<Point>] {
 	const call = Island.begin();
 	Island.i32.encode(call, x);
 	Island.i32.encode(call, y);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2186", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2323", call);
 	const value = Island.of<[RcType<Point>, RcType<Point>]>({
 		encode: (writer, value2) => {
 			Island.shared(island, islandCodec0).encode(writer, value2[0]);
@@ -155,7 +155,7 @@ export function twice(x: number, y: number): [RcType<Point>, RcType<Point>] {
 export function movedOver(shared: RcType<Point>): RcType<Point> {
 	const call = Island.begin();
 	Island.shared(island, islandCodec0).encode(call, shared);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2187", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2324", call);
 	const value = Island.shared(island, islandCodec0).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -163,7 +163,7 @@ export function movedOver(shared: RcType<Point>): RcType<Point> {
 export function unwrapped(shared: RcType<Point>): OptionType<Point> {
 	const call = Island.begin();
 	Island.shared(island, islandCodec0).encode(call, shared);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2188", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2325", call);
 	const value = Island.option(islandCodec0).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -171,13 +171,13 @@ export function unwrapped(shared: RcType<Point>): OptionType<Point> {
 export function dropped(shared: RcType<Point>): undefined {
 	const call = Island.begin();
 	Island.shared(island, islandCodec0).encode(call, shared);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2189", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2326", call);
 	Island.finish(answer);
 }
 export function countedHeld(counts: OptionType<RcType<number>>[]): [number | bigint, number] {
 	const call = Island.begin();
 	Island.ownedVec(Island.option(Island.shared(island, Island.u8))).encode(call, counts);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2190", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2327", call);
 	const value = Island.of<[number | bigint, number]>({
 		encode: (writer, value2) => {
 			Island.usize.encode(writer, value2[0]);
@@ -193,12 +193,12 @@ export function countedHeld(counts: OptionType<RcType<number>>[]): [number | big
 export function summed(numbers: RcType<number[]>): number {
 	const call = Island.begin();
 	Island.shared(island, Island.vec(Island.u32)).encode(call, numbers);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2191", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2328", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export function labelOf(labelled2: Labelled): string {
+export function labelOf(labelled2: Labelled): RustStringType {
 	const call = Island.begin();
 	Island.lending(Island.of<Labelled>({
 		encode: (writer, value) => {
@@ -212,8 +212,8 @@ export function labelOf(labelled2: Labelled): string {
 			};
 		}
 	})).encode(call, labelled2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2192", call);
-	const value2 = Island.string.decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2329", call);
+	const value2 = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
@@ -221,7 +221,7 @@ export function labelled(text: string, line: number): Labelled {
 	const call = Island.begin();
 	Island.text.encode(call, text);
 	Island.u32.encode(call, line);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2193", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2330", call);
 	const value = Island.of<Labelled>({
 		encode: (writer, value2) => {
 			Island.shared(island, Island.text).encode(writer, value2.label);
@@ -311,7 +311,7 @@ export function through<S>(source: S, dictionary1: SourceRecord<S>, drop0?: (val
 		const call = Island.begin();
 		Island.proxyTypes(proxies, call);
 		Island.proxyShared(held, call, source);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2201", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2338", call);
 		const value2 = Island.of<[number, number | bigint, number | bigint]>({
 			encode: (writer, value3) => {
 				Island.u32.encode(writer, value3[0]);
@@ -335,7 +335,7 @@ export function through<S>(source: S, dictionary1: SourceRecord<S>, drop0?: (val
 export function firstListed(values: RcType<number>[] | SliceMut<RcType<number>>): OptionType<RcType<number>> {
 	const call = Island.begin();
 	Island.lending(Island.vec(Island.shared(island, Island.u32))).encode(call, values);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2202", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2339", call);
 	const value = Island.option(Island.lending(Island.shared(island, Island.u32))).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -344,7 +344,7 @@ export type Shelf = Handle;
 export function shelved(value: number): Shelf {
 	const call = Island.begin();
 	Island.u32.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2204", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2341", call);
 	const value2 = Island.handle.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -352,18 +352,18 @@ export function shelved(value: number): Shelf {
 export function onShelf(shelf: Shelf): RcType<number> {
 	const call = Island.begin();
 	Island.handle.encode(call, shelf);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2205", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2342", call);
 	const value = Island.lending(Island.shared(island, Island.u32)).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function main(): undefined {
-	const shared: RcType<string> = Rc.new("shared");
+	const shared: RcType<RustStringType> = Rc.new(RustString.from("shared"));
 	let live = true;
 	{
 		let unwound34 = false;
 		try {
-			const kept: RcType<string> = Rc.Clone<string>().clone(shared);
+			const kept: RcType<RustStringType> = Rc.Clone<RustStringType>().clone(shared);
 			let live2 = true;
 			{
 				let unwound33 = false;
@@ -1050,8 +1050,8 @@ export function main(): undefined {
 																																								let unwound15 = false;
 																																								try {
 																																									let v19!: Arguments;
-																																									const args37: [string] = [labelOf(label)] satisfies [string];
-																																									const args38: Argument[] = [Fmt.arg(args37[0], Str.Display.fmt)] satisfies Argument[];
+																																									const args37: [RustStringType] = [labelOf(label)] satisfies [RustStringType];
+																																									const args38: Argument[] = [Fmt.arg(args37[0], RustString.Display.fmt)] satisfies Argument[];
 																																									v19 = Fmt.compose(["label: ", "\n"], args38, [{
 																																										arg: 0,
 																																										fill: " ",
@@ -1210,7 +1210,7 @@ export function main(): undefined {
 																																																			})
 																																																		] satisfies [RcType<number>, number | bigint, boolean];
 																																																		const args48: Argument[] = [
-																																																			Fmt.arg(args47[0], Rc.Display(U32.Display).fmt),
+																																																			Fmt.arg(args47[0], RustString.unspecialized(Rc.Display(U32.Display)).fmt),
 																																																			Fmt.arg(args47[1], Usize.Display.fmt),
 																																																			Fmt.arg(args47[2], Bool.Display.fmt)
 																																																		] satisfies Argument[];
@@ -1269,7 +1269,7 @@ export function main(): undefined {
 																																																}
 																																															}
 																																															let v25!: Arguments;
-																																															const args49: [(number | bigint)[]] = [Iter.collectVec(Iter.map(Vec.iter(listed), pointed$[crate]_34298), void 0, {
+																																															const args49: [(number | bigint)[]] = [Iter.collectVec(Iter.map(Vec.iter(listed), pointed$[crate]_32856), void 0, {
 																																																size: 8,
 																																																align: 8,
 																																																copy: true,
@@ -1866,9 +1866,9 @@ export const impl5 = {
 		return seen(arg0, arg1);
 	}
 };
-const pointed$[crate]_34298: {
+const pointed$[crate]_32856: {
 	"call"(arg0: RcType<number>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0_: RcType<number>): number | bigint => {
 	return IntegerCrossing.wideHybrid(Rc.strongCount(argument0_));
 };
-Island.registerValue("[crate]:34298", pointed$[crate]_34298);
+Island.registerValue("[crate]:32856", pointed$[crate]_32856);

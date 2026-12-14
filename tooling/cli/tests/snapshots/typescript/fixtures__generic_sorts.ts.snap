@@ -136,7 +136,7 @@ function dropGlue14<T>(value: OptionType<T>, drop0?: (value: T) => void): void {
 		}
 	}
 }
-type Loud = {
+export type Loud = {
 	0: number;
 };
 export function fmt(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -148,7 +148,7 @@ export function eq(self: Loud, other: Loud): boolean {
 export function assertFieldsAreEq(self: Loud): undefined {
 	return;
 }
-type LoudPairs = [Loud, number][];
+export type LoudPairs = [Loud, number][];
 export function partialCmp(self: Loud, other: Loud): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
@@ -187,7 +187,7 @@ export function lt(self: Loud, other: Loud): boolean {
 export function cmp(self: Loud, other: Loud): OrderingType {
 	return U32.Ord.cmp(self[0], other[0]);
 }
-function sorted<T>(values: T[], dictionary1: {
+export function sorted<T>(values: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -221,7 +221,7 @@ function sorted<T>(values: T[], dictionary1: {
 		}
 	}
 }
-function forwarded<T>(values: T[], dictionary1: {
+export function forwarded<T>(values: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -257,7 +257,7 @@ function forwarded<T>(values: T[], dictionary1: {
 		}
 	}
 }
-function unstable<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function unstable<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -270,7 +270,7 @@ function unstable<T>(values: T[] | SliceMut<T>, dictionary1: {
 	Vec.sortUnstable(values, dictionary2, layout0);
 	return;
 }
-function byKey<
+export function byKey<
 	T,
 	K,
 	Parameter2 extends {
@@ -336,7 +336,7 @@ function byKey<
 		}
 	}
 }
-function throughClosure<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function throughClosure<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -379,10 +379,10 @@ function throughClosure<T>(values: T[] | SliceMut<T>, dictionary1: {
 	};
 	return sort(Vec.made(Vec.toVec(values, dictionary4, drop0), layout0));
 }
-type Stack<T> = {
+export type Stack<T> = {
 	items: T[];
 };
-const Stack = { arrange: function<T>(self: Stack<T>, dictionary1: {
+export const Stack = { arrange: function<T>(self: Stack<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -395,7 +395,7 @@ const Stack = { arrange: function<T>(self: Stack<T>, dictionary1: {
 	Vec.sortUnstable(self.items, dictionary2, layout0);
 	return;
 } };
-function sortedPairs<T>(values: T[], dictionary1: {
+export function sortedPairs<T>(values: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -407,7 +407,7 @@ function sortedPairs<T>(values: T[], dictionary1: {
 }, layout0: SortLayout, drop0?: (value: T) => void): T[] {
 	let live = true;
 	{
-		let unwound6 = false;
+		let unwound5 = false;
 		try {
 			live = false;
 			const held: ArrayIter<T> = Vec.intoIter<T>(values, drop0);
@@ -448,7 +448,7 @@ function sortedPairs<T>(values: T[], dictionary1: {
 			}]));
 			let live3 = true;
 			{
-				let unwound5 = false;
+				let unwound4 = false;
 				try {
 					Vec.sortUnstable(pairs, Tuple.PartialOrd<[T, number]>([dictionary2, U32.PartialOrd]), Layouts.tuple([layout0, {
 						size: 4,
@@ -461,122 +461,96 @@ function sortedPairs<T>(values: T[], dictionary1: {
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}]));
 					live3 = false;
-					const held2: ArrayIter<[T, number]> = Vec.intoIter<[T, number]>(pairs, (value: [T, number]): void => {
+					return Iter.collectVec(Iter.map(Vec.intoIter<[T, number]>(pairs, (value: [T, number]): void => {
 						dropGlue3(value, drop0);
-					});
-					let s2!: {
-						"call"(arg0: [T, number], caller0?: LocationType, traitCaller?: LocationType): T;
-					}["call"];
-					let live5 = true;
-					{
-						let unwound4 = false;
-						try {
-							s2 = (parameter: [T, number]): T => {
-								let moved = false;
-								moved = true;
-								let value!: T;
-								let live4 = false;
-								const patternValue = parameter;
-								true && (value = patternValue[0], live4 = true, true) && true;
+					}), (parameter: [T, number]): T => {
+						let moved = false;
+						moved = true;
+						let value!: T;
+						let live4 = false;
+						const patternValue = parameter;
+						true && (value = patternValue[0], live4 = true, true) && true;
+						{
+							let unwound3 = false;
+							try {
 								{
-									let unwound3 = false;
+									let unwound2 = false;
 									try {
-										{
-											let unwound2 = false;
-											try {
-												live4 = false;
-												return value;
-											} catch (thrown2) {
-												unwound2 = true;
-												unwinding(thrown2, () => {
-													if (live4) {
-														if (drop0 !== void 0) {
-															drop0(value);
-														}
-													}
-												});
-												throw thrown2;
-											} finally {
-												if (!unwound2) {
-													if (live4) {
-														if (drop0 !== void 0) {
-															drop0(value);
-														}
-													}
-												}
-											}
-										}
-									} catch (thrown3) {
-										unwound3 = true;
-										unwinding(thrown3, () => {
-											if (!moved) {
-												{
-													const dropped2 = parameter[0];
-													if (drop0 !== void 0) {
-														drop0(dropped2);
-													}
+										live4 = false;
+										return value;
+									} catch (thrown2) {
+										unwound2 = true;
+										unwinding(thrown2, () => {
+											if (live4) {
+												if (drop0 !== void 0) {
+													drop0(value);
 												}
 											}
 										});
-										throw thrown3;
+										throw thrown2;
 									} finally {
-										if (!unwound3) {
-											if (!moved) {
-												{
-													const dropped2 = parameter[0];
-													if (drop0 !== void 0) {
-														drop0(dropped2);
-													}
+										if (!unwound2) {
+											if (live4) {
+												if (drop0 !== void 0) {
+													drop0(value);
 												}
 											}
 										}
 									}
 								}
-							};
-							live5 = false;
-						} catch (thrown4) {
-							unwound4 = true;
-							unwinding(thrown4, () => {
-								if (live5) {
-									Iter.drop(held2);
-								}
-							});
-							throw thrown4;
-						} finally {
-							if (!unwound4) {
-								if (live5) {
-									Iter.drop(held2);
+							} catch (thrown3) {
+								unwound3 = true;
+								unwinding(thrown3, () => {
+									if (!moved) {
+										{
+											const dropped2 = parameter[0];
+											if (drop0 !== void 0) {
+												drop0(dropped2);
+											}
+										}
+									}
+								});
+								throw thrown3;
+							} finally {
+								if (!unwound3) {
+									if (!moved) {
+										{
+											const dropped2 = parameter[0];
+											if (drop0 !== void 0) {
+												drop0(dropped2);
+											}
+										}
+									}
 								}
 							}
 						}
-					}
-					return Iter.collectVec(Iter.map(held2, s2), drop0, layout0);
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
+					}), drop0, layout0);
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
 						if (live3) {
 							dropGlue4(pairs, drop0);
 						}
 					});
-					throw thrown5;
+					throw thrown4;
 				} finally {
-					if (!unwound5) {
+					if (!unwound4) {
 						if (live3) {
 							dropGlue4(pairs, drop0);
 						}
 					}
 				}
 			}
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				if (live) {
 					dropGlue5(values, drop0);
 				}
 			});
-			throw thrown6;
+			throw thrown5;
 		} finally {
-			if (!unwound6) {
+			if (!unwound5) {
 				if (live) {
 					dropGlue5(values, drop0);
 				}
@@ -584,7 +558,7 @@ function sortedPairs<T>(values: T[], dictionary1: {
 		}
 	}
 }
-function sortedThrough<T>(values: T[], dictionary1: {
+export function sortedThrough<T>(values: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -672,7 +646,7 @@ function sortedThrough<T>(values: T[], dictionary1: {
 		}
 	}
 }
-function sortedOptions<T>(values: OptionType<T>[], dictionary1: {
+export function sortedOptions<T>(values: OptionType<T>[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -751,7 +725,7 @@ function sortedOptions<T>(values: OptionType<T>[], dictionary1: {
 		}
 	}
 }
-function sortedReferences<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function sortedReferences<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -785,7 +759,7 @@ function sortedReferences<T>(values: T[] | SliceMut<T>, dictionary1: {
 	}, true, true, true, ["&", layout0]));
 	return references;
 }
-function cached<
+export function cached<
 	T,
 	K,
 	Parameter2 extends {
@@ -869,7 +843,7 @@ function cached<
 		}
 	}
 }
-function tree<T>(values: T[], dictionary1: {
+export function tree<T>(values: T[], dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -905,7 +879,7 @@ function tree<T>(values: T[], dictionary1: {
 		}
 	}
 }
-function halves<T>(values: T[] | SliceMut<T>, depth: number, dictionary1: {
+export function halves<T>(values: T[] | SliceMut<T>, depth: number, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -970,18 +944,12 @@ export function arrange2<
 	Vec.sortUnstable(self.v[1], Tuple.PartialOrd<[U, T]>([dictionary6, dictionary3]), Layouts.tuple([layout1, layout0]));
 	return;
 }
-function arrangeTwice<A>(arranged: A | Ref<A>, dictionary1: ArrangeRecord<A>, drop0?: (value: A) => void): undefined {
+export function arrangeTwice<A>(arranged: A | Ref<A>, dictionary1: ArrangeRecord<A>, drop0?: (value: A) => void): undefined {
 	dictionary1.arrange(arranged);
 	dictionary1.arrange(arranged);
 	return;
 }
 export type RankedRecord<Self> = {
-	"ranked"(arg0: Self[]): Self[];
-	readonly Ord: {
-		readonly cmp: (left: Self, right: Self) => OrderingType;
-	};
-};
-export type RankedObjectRecord<Self> = {
 	"ranked"(arg0: Self[]): Self[];
 	readonly Ord: {
 		readonly cmp: (left: Self, right: Self) => OrderingType;
@@ -1021,7 +989,14 @@ export function ranked<Self>(items: Self[], dictionary1: {
 		}
 	}
 }
-function rank<R>(items: R[], dictionary1: RankedRecord<R>, drop0?: (value: R) => void): R[] {
+export function rank<R>(items: R[], dictionary1: RankedRecord<R>, dictionary2: {
+	readonly partialCmp: (left: R, right: R, at?: LocationType) => OptionType<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: R, right: R, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: R): undefined;
+}, drop0?: (value: R) => void): R[] {
 	let live = true;
 	{
 		let unwound = false;
@@ -1045,7 +1020,7 @@ function rank<R>(items: R[], dictionary1: RankedRecord<R>, drop0?: (value: R) =>
 		}
 	}
 }
-function scrambled(count: number): number[] {
+export function scrambled(count: number): number[] {
 	return Iter.collectVec(Iter.map(Range.new<number>(0, count), (index: number): number => {
 		return U32.rem(U32.wrappingMul(index, 2654435761), 37, panicSite3);
 	}), void 0, {
@@ -1088,7 +1063,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [Loud[]] = [forwarded<Loud>(Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(5), void 0, "positional"), pointed$[crate]_124191), void 0, {
+	const args3: [Loud[]] = [forwarded<Loud>(Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(5), void 0, "positional"), pointed$[crate]_136767), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -1302,7 +1277,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	let stack: Stack<Loud> = { items: Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(24), void 0, "positional"), pointed$[crate]_124422), void 0, {
+	let stack: Stack<Loud> = { items: Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(24), void 0, "positional"), pointed$[crate]_136998), void 0, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -1343,7 +1318,7 @@ export function main(): undefined {
 	const loud: {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud[];
 	}["call"] = (count: number): Loud[] => {
-		return Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(count), void 0, "positional"), pointed$[crate]_124464), void 0, {
+		return Iter.collectVec(Iter.map(Vec.intoIter<number>(scrambled(count), void 0, "positional"), pointed$[crate]_137040), void 0, {
 			size: 4,
 			align: 4,
 			copy: false,
@@ -1868,7 +1843,10 @@ export function main(): undefined {
 				dyn.vtable.arrange(Dyn.place(dyn));
 			}
 			let v16!: Arguments;
-			const args31: [Loud[]] = [rank<Loud>(loud(5), impl9(impl5))] satisfies [Loud[]];
+			const args31: [Loud[]] = [rank<Loud>(loud(5), impl9, impl4, {
+				...impl2,
+				isEq: true
+			})] satisfies [Loud[]];
 			const args32: Argument[] = [Fmt.arg(args31[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
 			v16 = Fmt.compose(["", "\n"], args32, [{
 				arg: 0,
@@ -1920,7 +1898,13 @@ export function main(): undefined {
 				name: "i32",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}))] satisfies [OptionType<number>[]];
+			}), Option.PartialOrd(I32.PartialOrd), {
+				...Option.PartialEq({
+					...I32.PartialEq,
+					isEq: true
+				}),
+				isEq: true
+			})] satisfies [OptionType<number>[]];
 			const args34: Argument[] = [Fmt.arg(args33[0], Vec.Debug(Option.Debug(I32.Debug)).fmt)] satisfies Argument[];
 			v17 = Fmt.compose(["", "\n"], args34, [{
 				arg: 0,
@@ -1936,7 +1920,7 @@ export function main(): undefined {
 			print(v17);
 			const sort: {
 				"call"(arg0: [Loud, number][], caller0?: LocationType, traitCaller?: LocationType): [Loud, number][];
-			}["call"] = pointed$[crate]_124885;
+			}["call"] = pointed$[crate]_137462;
 			let v18!: Arguments;
 			const args35: [[Loud, number][]] = [sort(Vec.made([
 				[{ 0: 2 } satisfies Loud, 1] satisfies [Loud, number],
@@ -1966,7 +1950,7 @@ export function main(): undefined {
 			}]);
 			print(v18);
 			let v19!: Arguments;
-			const args37: [number[][]] = [Iter.collectVec(Iter.map(Vec.intoIter<number[]>([scrambled(4), scrambled(6)] satisfies number[][]), pointed$[crate]_124935), void 0, {
+			const args37: [number[][]] = [Iter.collectVec(Iter.map(Vec.intoIter<number[]>([scrambled(4), scrambled(6)] satisfies number[][]), pointed$[crate]_137512), void 0, {
 				size: 24,
 				align: 8,
 				niche: {
@@ -2072,34 +2056,24 @@ export function impl8<
 	} };
 	return record2;
 }
-export function impl9(supertrait0: {
-	readonly cmp: (left: Loud, right: Loud) => OrderingType;
-}): {
-	"ranked"(arg0: Loud[]): Loud[];
-	readonly Ord: {
-		readonly cmp: (left: Loud, right: Loud) => OrderingType;
-	};
-} {
-	const record3 = {
-		ranked: (arg0: Loud[]): Loud[] => {
-			return ranked<Loud>(arg0, supertrait0, impl4, {
-				...impl2,
-				isEq: true
-			}, record3, {
-				size: 4,
-				align: 4,
-				copy: false,
-				freeze: true,
-				dropFree: true,
-				name: "fixtures::generic_sorts::Loud",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			});
-		},
-		Ord: supertrait0
-	};
-	return record3;
-}
+export const impl9 = {
+	ranked: (arg0: Loud[]): Loud[] => {
+		return ranked<Loud>(arg0, impl5, impl4, {
+			...impl2,
+			isEq: true
+		}, impl9, {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "fixtures::generic_sorts::Loud",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	},
+	Ord: impl5
+};
 export function impl10<T>(dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
@@ -2117,7 +2091,7 @@ export function impl10<T>(dictionary1: {
 		readonly cmp: (left: OptionType<T>, right: OptionType<T>) => OrderingType;
 	};
 } {
-	const record4 = {
+	const record3 = {
 		ranked: (arg0: OptionType<T>[]): OptionType<T>[] => {
 			return ranked<OptionType<T>>(arg0, supertrait0, Option.PartialOrd(dictionary2), {
 				...Option.PartialEq({
@@ -2125,7 +2099,7 @@ export function impl10<T>(dictionary1: {
 					isEq: true
 				}),
 				isEq: true
-			}, record4, Layouts.enumeration([[], [layout0]], [0n, 1n], {
+			}, record3, Layouts.enumeration([[], [layout0]], [0n, 1n], {
 				repr: {},
 				hidesNiche: false,
 				copy: [layout0],
@@ -2142,27 +2116,27 @@ export function impl10<T>(dictionary1: {
 		},
 		Ord: supertrait0
 	};
-	return record4;
+	return record3;
 }
-const pointed$[crate]_124191: {
+const pointed$[crate]_136767: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:124191", pointed$[crate]_124191);
-const pointed$[crate]_124422: {
+Island.registerValue("[crate]:136767", pointed$[crate]_136767);
+const pointed$[crate]_136998: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:124422", pointed$[crate]_124422);
-const pointed$[crate]_124464: {
+Island.registerValue("[crate]:136998", pointed$[crate]_136998);
+const pointed$[crate]_137040: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Loud;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:124464", pointed$[crate]_124464);
-const pointed$[crate]_124885: {
+Island.registerValue("[crate]:137040", pointed$[crate]_137040);
+const pointed$[crate]_137462: {
 	"call"(arg0: [Loud, number][], caller0?: LocationType, traitCaller?: LocationType): [Loud, number][];
 }["call"] = (argument0: [Loud, number][]): [Loud, number][] => {
 	return sorted<[Loud, number]>(argument0, Tuple.Ord<[Loud, number]>([impl5, U8.Ord]), Tuple.PartialOrd<[Loud, number]>([impl4, U8.PartialOrd]), {
@@ -2185,8 +2159,8 @@ const pointed$[crate]_124885: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("[crate]:124885", pointed$[crate]_124885);
-const pointed$[crate]_124935: {
+Island.registerValue("[crate]:137462", pointed$[crate]_137462);
+const pointed$[crate]_137512: {
 	"call"(arg0: number[], caller0?: LocationType, traitCaller?: LocationType): number[];
 }["call"] = (argument0: number[]): number[] => {
 	return sorted<number>(argument0, U32.Ord, U32.PartialOrd, {
@@ -2203,4 +2177,4 @@ const pointed$[crate]_124935: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 };
-Island.registerValue("[crate]:124935", pointed$[crate]_124935);
+Island.registerValue("[crate]:137512", pointed$[crate]_137512);

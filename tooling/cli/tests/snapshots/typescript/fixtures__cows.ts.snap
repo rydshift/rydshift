@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Vec, panicLiteral, unwinding, ref, RefRecord, RangeFull, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
+import { I32, Isize, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Vec, panicLiteral, unwinding, fieldRef, RefRecord, RangeFull, Discriminant, Iter, Location, Cow } from "@rydshift/mirror";
 import type { ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, CowType, LocationType } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const stdSite1 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
@@ -31,7 +31,7 @@ function dropGlue4(value: Loud[]): void {
 		dropGlue0(element);
 	});
 }
-type Point = {
+export type Point = {
 	x: number;
 	y: number;
 };
@@ -47,7 +47,7 @@ export function fmt(self: Point, f: FormatterType): ResultType<undefined, FmtErr
 export function eq(self: Point, other: Point): boolean {
 	return self.x === other.x && self.y === other.y;
 }
-type Label = {
+export type Label = {
 	0: RustStringType;
 };
 export function fmt2(self: Label, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -59,7 +59,7 @@ export function eq2(self: Label, other: Label): boolean {
 		isEq: true
 	}.eq(self[0], other[0]);
 }
-type OwnedLabel = {
+export type OwnedLabel = {
 	0: Label;
 };
 export function fmt3(self: OwnedLabel, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -136,7 +136,7 @@ export function fmt4(self: Point, formatter: FormatterType): ResultType<undefine
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-type Loud = {
+export type Loud = {
 	0: string;
 };
 export function fmt5(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -278,7 +278,7 @@ export function shown<
 	v = RustString.format(v2);
 	return v;
 }
-function names(names2: CowType<RustStringType[] | SliceMut<RustStringType>, RustStringType[]>): number | bigint {
+export function names(names2: CowType<RustStringType[] | SliceMut<RustStringType>, RustStringType[]>): number | bigint {
 	return IntegerCrossing.wideHybrid(Vec.len(Cow.deref(names2, {
 		toOwned: (value: RustStringType[] | SliceMut<RustStringType>) => {
 			return Vec.toVec(value, RustString.Clone);
@@ -902,13 +902,13 @@ export function main(): undefined {
 				tag: "Borrowed",
 				0: loud
 			};
-			const lent: CowType<Loud[] | SliceMut<Loud>, Loud[]> = variant5;
+			const lent2: CowType<Loud[] | SliceMut<Loud>, Loud[]> = variant5;
 			let live = true;
 			{
 				let unwound2 = false;
 				try {
 					live = false;
-					const made: Loud[] = Cow.intoOwned(lent, {
+					const made: Loud[] = Cow.intoOwned(lent2, {
 						toOwned: (value: Loud[] | SliceMut<Loud>) => {
 							return Vec.toVec(value, impl16, dropGlue0);
 						},
@@ -951,14 +951,14 @@ export function main(): undefined {
 					unwound2 = true;
 					unwinding(thrown2, () => {
 						if (live) {
-							dropGlue2(lent);
+							dropGlue2(lent2);
 						}
 					});
 					throw thrown2;
 				} finally {
 					if (!unwound2) {
 						if (live) {
-							dropGlue2(lent);
+							dropGlue2(lent2);
 						}
 					}
 				}
@@ -1203,12 +1203,7 @@ export function main(): undefined {
 				0: label
 			};
 			let custom: CowType<Label, OwnedLabel> = variant10;
-			const place: Label = Cow.toMut(custom, impl10)[0];
-			const string_: Ref<RustStringType> = ref(() => {
-				return place[0];
-			}, (value3: RustStringType) => {
-				place[0] = value3;
-			});
+			const string_: Ref<RustStringType> = fieldRef(Cow.toMut(custom, impl10)[0], 0);
 			string_.v = RustString.push(string_.v, "!");
 			let v13!: Arguments;
 			const args25: [RustStringType, CowType<Label, OwnedLabel>] = [Cow.deref(custom, impl10)[0], custom] satisfies [RustStringType, CowType<Label, OwnedLabel>];

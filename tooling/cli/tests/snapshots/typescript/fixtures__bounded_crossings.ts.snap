@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, RustString, Fmt, Dyn, Closure, print, Island, Vec, unwinding, Tuple, deref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import { I32, U8, RustString, Fmt, Dyn, Closure, print, Island, Vec, Ptr, unwinding, Tuple, deref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { DynType, Arguments, Argument, Ref, RustStringType, SortLayout, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/bounded_crossings.rs", 7, 13);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
@@ -27,20 +27,20 @@ function dropGlue0<F>(value: Holder<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-function offset(base: number, by: number): {
+export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_37110(base, by);
+	return closureOf$[crate]_44223(base, by);
 }
-function summing(values: number[]): Remade<{
+export function summing(values: number[]): Remade<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]> {
-	return closureOf$[crate]_37117(values);
+	return closureOf$[crate]_44230(values);
 }
-function seven(): number {
+export function seven(): number {
 	return 7;
 }
-function nine(): number {
+export function nine(): number {
 	return 9;
 }
 export type ShownRecord<
@@ -99,7 +99,7 @@ export type ShownObjectRecord<
 	}): number;
 	"label"(arg0: Self): number;
 };
-type Holder<F> = {
+export type Holder<F> = {
 	0: F;
 	1: number;
 };
@@ -255,7 +255,7 @@ export function label<F extends {
 }["call"]>(self: Holder<F>, drop0?: (value: F) => void): number {
 	return self[1];
 }
-function shown<F extends {
+export function shown<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(object_: DynType<{
 	"show"(arg0: unknown, dictionary4: {
@@ -717,7 +717,7 @@ function shown<F extends {
 		}
 	}
 }
-function boxedShown<F extends {
+export function boxedShown<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(object_: DynType<{
 	"show"(arg0: unknown, dictionary4: {
@@ -932,7 +932,7 @@ function boxedShown<F extends {
 		}
 	}
 }
-function copied2<F extends {
+export function copied2<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(object_: DynType<{
 	"show"(arg0: unknown, dictionary4: {
@@ -1169,7 +1169,7 @@ function copied2<F extends {
 		dyn3.vtable.show(dyn3.data, dictionary3)
 	] satisfies [number, number, RustStringType];
 }
-function labelled<F extends {
+export function labelled<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(object_: DynType<{
 	"show"(arg0: unknown, dictionary4: {
@@ -1283,7 +1283,7 @@ function labelled<F extends {
 	}> = deref(object_);
 	return dyn.vtable.label(dyn.data);
 }
-function made<F extends {
+export function made<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, label2: number, layout0: SortLayout, drop0?: (value: F) => void): DynType<{
 	"show"(arg0: unknown, dictionary4: {
@@ -1458,6 +1458,9 @@ function made<F extends {
 	}
 }
 export function main(): undefined {
+	const holderAddress = Ptr.storage(0n);
+	const pointerAddress = Ptr.storage(0n);
+	const summedAddress = Ptr.storage(0n);
 	const base: number = 10;
 	const holder: Holder<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -3443,18 +3446,18 @@ export function impl0<F extends {
 	};
 	return record;
 }
-Island.registerValue("[crate]:1162", seven);
-Island.registerValue("[crate]:1163", nine);
-const closureOf$[crate]_37110 = (base2: number, by2: number): {
+Island.registerValue("[crate]:1461", seven);
+Island.registerValue("[crate]:1462", nine);
+const closureOf$[crate]_44223 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:37110", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:44223", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:37110", Island.of<[number, number]>({
+Island.registerClosure("[crate]:44223", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -3462,8 +3465,8 @@ Island.registerClosure("[crate]:37110", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_37110);
-const closureOf$[crate]_37117 = (values2: number[]): Remade<{
+}), closureOf$[crate]_44223);
+const closureOf$[crate]_44230 = (values2: number[]): Remade<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]> => {
 	const make = (values3: number[]): Remade<{
@@ -3475,16 +3478,16 @@ const closureOf$[crate]_37117 = (values2: number[]): Remade<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]> => {
 			const made2: [number[]] = Tuple.Clone<[number[]]>([Vec.Clone(I32.Clone, void 0, Location.stdAt(stdSite0))], [void 0], Location.stdAt(stdSite1)).clone([values3]);
-			return closureOf$[crate]_37117(made2[0]);
+			return closureOf$[crate]_44230(made2[0]);
 		});
 	};
-	return Island.closureMade("[crate]:37117", [values2], make(values2));
+	return Island.closureMade("[crate]:44230", [values2], make(values2));
 };
-Island.registerClosure("[crate]:37117", Island.of<[number[]]>({
+Island.registerClosure("[crate]:44230", Island.of<[number[]]>({
 	encode: (writer, value) => {
 		Island.ownedVec(Island.i32).encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.ownedVec(Island.i32).decode(reader)];
 	}
-}), closureOf$[crate]_37117);
+}), closureOf$[crate]_44230);

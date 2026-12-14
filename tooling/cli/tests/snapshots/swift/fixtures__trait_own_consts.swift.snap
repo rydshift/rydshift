@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -26,7 +26,7 @@ extension crate {
         }
 
         public protocol Object_Scaled: RydshiftMirror.DynamicLayout {
-            func Scaled_value() throws(RydshiftMirror.Panic) -> Swift.UInt32
+            func fixtures_trait_own_consts_Scaled_value() throws(RydshiftMirror.Panic) -> Swift.UInt32
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -47,7 +47,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func Scaled_value() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func fixtures_trait_own_consts_Scaled_value() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness.value(self.value.value)
                 }
 
@@ -57,6 +57,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -71,9 +83,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Scaled_value() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func fixtures_trait_own_consts_Scaled_value() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness.value(self.value.value)
                 }
 
@@ -83,6 +96,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -97,9 +124,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Scaled_value() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func fixtures_trait_own_consts_Scaled_value() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness.value(self.value)
                 }
 
@@ -110,13 +138,27 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness: crate.trait_own_consts.Scaled {
                 public typealias Value = any crate.trait_own_consts.Object_Scaled
 
                 public static func value(_ param0: any crate.trait_own_consts.Object_Scaled) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-                    return try param0.Scaled_value()
+                    return try param0.fixtures_trait_own_consts_Scaled_value()
                 }
 
                 public static func scaled<ConstN: RydshiftMirror.ConstValue>(_ param0: Value, _ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where ConstN.Value == Swift.UInt32 {
@@ -226,9 +268,9 @@ extension crate {
             }
 
             public static func padded<ConstN: RydshiftMirror.ConstValue>(_ this: crate.trait_own_consts.Offset, _ N: ConstN.Type) throws(RydshiftMirror.Panic) -> Swift.Array<Swift.UInt32> where ConstN.Value == Swift.UInt {
-                let `self`: crate.trait_own_consts.Offset = this
+                let this_1: crate.trait_own_consts.Offset = this
                 let value = { (index: Swift.UInt) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                    return try RydshiftMirror.Integer<Swift.UInt32>.add(`self`._0, RydshiftMirror.Integer<Swift.UInt32>.tryFrom(index).unwrapOr((4294967295 as Swift.UInt32)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_own_consts.rs", line: (57 as Swift.UInt32), column: (37 as Swift.UInt32)))
+                    return try RydshiftMirror.Integer<Swift.UInt32>.add(this_1._0, RydshiftMirror.Integer<Swift.UInt32>.tryFrom(index).unwrapOr((4294967295 as Swift.UInt32)), at: RydshiftMirror.Location(file: "tooling/fixtures/src/trait_own_consts.rs", line: (57 as Swift.UInt32), column: (37 as Swift.UInt32)))
                 }
                 return try RydshiftMirror.Arrays<Swift.UInt32>.fromFn(ConstN.value(), value)
             }
@@ -265,7 +307,7 @@ extension crate {
         }
 
         public protocol Object_Stepped: RydshiftMirror.DynamicLayout {
-            func Stepped_start() throws(RydshiftMirror.Panic) -> Swift.UInt32
+            func fixtures_trait_own_consts_Stepped_start() throws(RydshiftMirror.Panic) -> Swift.UInt32
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -286,7 +328,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func Stepped_start() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func fixtures_trait_own_consts_Stepped_start() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness.start(self.value.value)
                 }
 
@@ -296,6 +338,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -310,9 +364,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Stepped_start() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func fixtures_trait_own_consts_Stepped_start() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness.start(self.value.value)
                 }
 
@@ -322,6 +377,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -336,9 +405,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Stepped_start() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+                public func fixtures_trait_own_consts_Stepped_start() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
                     return try ObjectImplWitness.start(self.value)
                 }
 
@@ -349,13 +419,27 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness: crate.trait_own_consts.Stepped {
                 public typealias Value = any crate.trait_own_consts.Object_Stepped
 
                 public static func start(_ param0: any crate.trait_own_consts.Object_Stepped) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-                    return try param0.Stepped_start()
+                    return try param0.fixtures_trait_own_consts_Stepped_start()
                 }
 
                 public static func stepped<ConstTIMES: RydshiftMirror.ConstValue>(_ param0: Value, _ TIMES: ConstTIMES.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where ConstTIMES.Value == Swift.UInt32 {

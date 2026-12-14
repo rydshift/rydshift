@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, RefRecord, Ordering, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, RangeTo, Iter, Location, RandomState, BuildHasherDefault } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, SliceMut, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, RustStringType, ReverseType, HasherType, RandomStateType, BuildHasherDefaultType, LocationType } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, RefRecord, lent, Ordering, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, RangeTo, Iter, Location, Hasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, SliceMut, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, RustStringType, ReverseType, HasherType, HasherRecord, RandomStateType, BuildHasherDefaultType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/collections.rs", 45, 10);
 const panicSite1 = Location.at("tooling/fixtures/src/collections.rs", 57, 23);
 const panicSite2 = Location.at("tooling/fixtures/src/collections.rs", 67, 20);
@@ -50,7 +50,7 @@ function dropGlue3(value: BTreeSetType<Dropped>): void {
 		dropGlue0(element);
 	});
 }
-type BorrowedPart = {
+export type BorrowedPart = {
 	0: number[];
 };
 export function borrow(self: BorrowedPart): number[] | SliceMut<number> {
@@ -72,9 +72,9 @@ export function fmt(self: Key, f: FormatterType): ResultType<undefined, FmtError
 export function assertFieldsAreEq(self: Key): undefined {
 	return;
 }
-export function hash<__H>(self: Key, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	I32.Hash.hash(self.group, state);
-	return I32.Hash.hash(self.item, state);
+export function hash<__H>(self: Key, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	I32.Hash.hash(self.group, Hasher.ofHybrid(state, dictionary1));
+	return I32.Hash.hash(self.item, Hasher.ofHybrid(state, dictionary1));
 }
 export function eq(self: Key, other: Key): boolean {
 	return self.group === other.group && self.item === other.item;
@@ -96,10 +96,10 @@ export function cmp(self: Key, other: Key): OrderingType {
 export function partialCmp(self: Key, other: Key): OptionType<OrderingType> {
 	return some(cmp(self, other));
 }
-type Separator = {
+export type Separator = {
 	0: RustStringType;
 };
-type Dropped = {
+export type Dropped = {
 	0: number;
 };
 export function assertFieldsAreEq2(self: Dropped): undefined {
@@ -135,7 +135,7 @@ export function drop(self: Dropped): undefined {
 export function deref(self: Separator): string {
 	return self[0].text;
 }
-function ordered<T>(left: T, right: T, dictionary1: {
+export function ordered<T>(left: T, right: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -147,7 +147,7 @@ function ordered<T>(left: T, right: T, dictionary1: {
 }, drop0?: (value: T) => void): OrderingType {
 	return dictionary1.cmp(left, right);
 }
-function partiallyOrdered<T>(left: T, right: T, dictionary1: {
+export function partiallyOrdered<T>(left: T, right: T, dictionary1: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
 }, dictionary2: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
@@ -157,7 +157,7 @@ function partiallyOrdered<T>(left: T, right: T, dictionary1: {
 }, drop0?: (value: T) => void): OptionType<OrderingType> {
 	return dictionary1.partialCmp(left, right, panicSite0);
 }
-function concatenatedBorrowed<T>(parts: T[] | SliceMut<T>, dictionary1: {
+export function concatenatedBorrowed<T>(parts: T[] | SliceMut<T>, dictionary1: {
 	"borrow"(value: T): number[] | SliceMut<number>;
 }, drop0?: (value: T) => void): number[] {
 	return Vec.made(Vec.concatBorrowed(parts, dictionary1, I32.Clone), {
@@ -171,7 +171,7 @@ function concatenatedBorrowed<T>(parts: T[] | SliceMut<T>, dictionary1: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function joinedBorrowed<T>(parts: T[] | SliceMut<T>, dictionary1: {
+export function joinedBorrowed<T>(parts: T[] | SliceMut<T>, dictionary1: {
 	"borrow"(value: T): number[] | SliceMut<number>;
 }, drop0?: (value: T) => void): number[] {
 	return Vec.made(Vec.joinBorrowed(parts, 0, dictionary1, I32.Clone), {
@@ -185,7 +185,7 @@ function joinedBorrowed<T>(parts: T[] | SliceMut<T>, dictionary1: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function joinedSliceBorrowed<T>(parts: T[] | SliceMut<T>, dictionary1: {
+export function joinedSliceBorrowed<T>(parts: T[] | SliceMut<T>, dictionary1: {
 	"borrow"(value: T): number[] | SliceMut<number>;
 }, drop0?: (value: T) => void): number[] {
 	return Vec.made(Vec.joinBorrowedSlice(parts, Vec.indexRange([7, 8] satisfies number[], RangeFull.new(), panicSite1), dictionary1, I32.Clone), {
@@ -199,7 +199,7 @@ function joinedSliceBorrowed<T>(parts: T[] | SliceMut<T>, dictionary1: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function textBorrowed<T>(parts: T[] | SliceMut<T>, dictionary1: {
+export function textBorrowed<T>(parts: T[] | SliceMut<T>, dictionary1: {
 	"borrow"(value: T): string;
 }, drop0?: (value: T) => void): [RustStringType, RustStringType] {
 	return [RustString.concatBorrowed(parts, dictionary1), RustString.joinBorrowed(parts, "/", dictionary1)] satisfies [RustStringType, RustStringType];
@@ -317,7 +317,7 @@ export function wordCounts(text: string): [RustStringType, number][] {
 	});
 	return pairs;
 }
-function incrementFirst(values: number[] | SliceMut<number>): undefined {
+export function incrementFirst(values: number[] | SliceMut<number>): undefined {
 	const index = Vec.indexMut(values, IntegerCrossing.narrowHybrid(0), panicSite7);
 	index.v = I32.add(index.v, 1, panicSite7);
 	return;
@@ -355,52 +355,27 @@ export function main(): undefined {
 	print(v2);
 	let map: BTreeMapType<Dropped, Dropped> = BTreeMap.Default<Dropped, Dropped>(impl10).default() satisfies BTreeMapType<Dropped, Dropped>;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			let tmp!: OptionType<Dropped> | undefined;
 			{
-				let unwound2 = false;
+				let unwound = false;
 				try {
-					const s: BTreeMapType<Dropped, Dropped> = map;
-					const held: Dropped = { 0: 1 } satisfies Dropped;
-					let s2!: Dropped;
-					let live = true;
-					{
-						let unwound = false;
-						try {
-							s2 = { 0: 10 } satisfies Dropped;
-							live = false;
-						} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								if (live) {
-									dropGlue0(held);
-								}
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								if (live) {
-									dropGlue0(held);
-								}
-							}
-						}
-					}
-					const t: OptionType<Dropped> = BTreeMap.insert(s, held, s2, {
+					const t: OptionType<Dropped> = BTreeMap.insert(map, { 0: 1 } satisfies Dropped, { 0: 10 } satisfies Dropped, {
 						key: dropGlue0,
 						value: dropGlue0
 					});
 					tmp = t;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						if (tmp !== void 0) {
 							dropGlue1(tmp);
 						}
 					});
-					throw thrown2;
+					throw thrown;
 				} finally {
-					if (!unwound2) {
+					if (!unwound) {
 						if (tmp !== void 0) {
 							dropGlue1(tmp);
 						}
@@ -422,21 +397,21 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v3);
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				dropGlue2(map);
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				dropGlue2(map);
 			}
 		}
 	}
 	let set: BTreeSetType<Dropped> = BTreeSet.Default<Dropped>(impl10).default() satisfies BTreeSetType<Dropped>;
 	{
-		let unwound4 = false;
+		let unwound3 = false;
 		try {
 			BTreeSet.insert(set, { 0: 2 } satisfies Dropped, dropGlue0);
 			let v4!: Arguments;
@@ -454,14 +429,14 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v4);
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				dropGlue3(set);
 			});
-			throw thrown4;
+			throw thrown3;
 		} finally {
-			if (!unwound4) {
+			if (!unwound3) {
 				dropGlue3(set);
 			}
 		}
@@ -2285,8 +2260,8 @@ export const impl2 = { fmt: (arg0: Key, arg1: FormatterType): ResultType<undefin
 export const impl6 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { hash: <__H>(arg0: Key, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl4 = { hash: <__H>(arg0: Key, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
 export const impl8 = { partialCmp: (arg0: Key, arg1: Key, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);

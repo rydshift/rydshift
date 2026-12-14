@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, ref, deref, Rc, Discriminant, Location, Future, Waker, Context } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, Ptr, some, panicLiteral, unwinding, continued, continueUnwinding, Option, fieldRef, deref, Rc, Discriminant, Location, Future, Waker, Context } from "@rydshift/mirror";
 import type { DynType, DynBound, ErrorVtable, OptionType, Arguments, Argument, Ref, RcType, FormatterType, RustStringType, FutureType, ContextType, PollType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/held_trait_objects.rs", 66, 18);
 const panicSite1 = Location.at("tooling/fixtures/src/held_trait_objects.rs", 98, 32);
@@ -181,7 +181,7 @@ export function show(self: number): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-type Loud = {
+export type Loud = {
 	0: string;
 };
 export function show2(self: Loud): RustStringType {
@@ -239,7 +239,7 @@ export type Outer<T> = {
 	tag: number;
 	inner: Wrap<T>;
 };
-function reported<E>(error: E, dictionary1: {
+export function reported<E>(error: E, dictionary1: {
 	readonly source: (value: E) => OptionType<DynType<ErrorVtable>>;
 } & {
 	readonly description: (value: E) => string;
@@ -270,7 +270,7 @@ function reported<E>(error: E, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function polled<F>(future: F | Ref<F>, dictionary1: {
+export function polled<F>(future: F | Ref<F>, dictionary1: {
 	readonly poll: (value: F | (F | Ref<F>), right: ContextType, at?: LocationType) => PollType<number>;
 } & {
 	readonly Output_drop?: ((value: number) => void) | undefined;
@@ -289,7 +289,7 @@ function polled<F>(future: F | Ref<F>, dictionary1: {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function keepFuture(_future: DynType<{
+export function keepFuture(_future: DynType<{
 	"poll"(value: unknown, right: ContextType): PollType<number>;
 } & {
 	readonly Future: {
@@ -302,7 +302,7 @@ function keepFuture(_future: DynType<{
 }>): undefined {
 	return;
 }
-type Immediate = {
+export type Immediate = {
 	0: number;
 };
 export function poll(self: Immediate, _context: ContextType): PollType<number> {
@@ -312,7 +312,7 @@ export function poll(self: Immediate, _context: ContextType): PollType<number> {
 	};
 	return variant;
 }
-function described(labelled: DynType<{
+export function described(labelled: DynType<{
 	"show"(arg0: unknown, caller0?: LocationType): RustStringType;
 } & {
 	readonly Show: {
@@ -402,10 +402,10 @@ function described(labelled: DynType<{
 	v = RustString.format(v2);
 	return v;
 }
-function loudValue(): Wrap<Loud> {
+export function loudValue(): Wrap<Loud> {
 	return { 0: { 0: "passed" } satisfies Loud } satisfies Wrap<Loud>;
 }
-function shownTwice<T>(first: T, second: T, dictionary1: DynBound<T, ShowObjectRecord<T>, ShowRecord<T>>, drop0?: (value: T) => void): RustStringType {
+export function shownTwice<T>(first: T, second: T, dictionary1: DynBound<T, ShowObjectRecord<T>, ShowRecord<T>>, drop0?: (value: T) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [RustStringType, RustStringType] = [dictionary1.show(first, panicSite1), dictionary1.show(second, panicSite2)] satisfies [RustStringType, RustStringType];
@@ -439,6 +439,8 @@ function shownTwice<T>(first: T, second: T, dictionary1: DynBound<T, ShowObjectR
 	return v;
 }
 export function main(): undefined {
+	const borrowedAddress = Ptr.storage(0n);
+	const immediateAddress = Ptr.storage(0n);
 	const vt = impl0;
 	const shown: DynType<{
 		"show"(arg0: unknown, caller0?: LocationType): RustStringType;
@@ -894,12 +896,7 @@ export function main(): undefined {
 										try {
 											const place: Labelled<unknown> = labelled.data;
 											place.count = U32.add(place.count, 1, panicSite3);
-											const place2: Labelled<unknown> = labelled.data;
-											const string_: Ref<RustStringType> = ref(() => {
-												return place2.label;
-											}, (value: RustStringType) => {
-												place2.label = value;
-											});
+											const string_: Ref<RustStringType> = fieldRef(labelled.data, "label");
 											string_.v = RustString.push(string_.v, "!");
 											let v6!: Arguments;
 											const args11: [RustStringType] = [described(labelled)] satisfies [RustStringType];
@@ -1194,7 +1191,8 @@ export function main(): undefined {
 															{
 																let unwound5 = false;
 																try {
-																	loop: for (const item of shows) {
+																	const len = shows.length;
+																	loop: for (let i = 0; i < len; i = i + 1) {
 																		const each: DynType<{
 																			"show"(arg0: unknown, caller0?: LocationType): RustStringType;
 																		} & {
@@ -1205,7 +1203,17 @@ export function main(): undefined {
 																			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 																			readonly [Dyn.COPY_KEY]?: string;
 																			readonly [Dyn.PLACED]?: boolean;
-																		}, Wrap<unknown>> = item;
+																		}, Wrap<unknown>> = shows[i] as DynType<{
+																			"show"(arg0: unknown, caller0?: LocationType): RustStringType;
+																		} & {
+																			readonly Show: {
+																				"show"(arg0: unknown, caller0?: LocationType): RustStringType;
+																			};
+																		} & {
+																			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+																			readonly [Dyn.COPY_KEY]?: string;
+																			readonly [Dyn.PLACED]?: boolean;
+																		}, Wrap<unknown>>;
 																		let v8!: Arguments;
 																		const held8: DynType<{
 																			"show"(arg0: unknown, caller0?: LocationType): RustStringType;
@@ -1286,8 +1294,8 @@ export function main(): undefined {
 																	{
 																		let unwound4 = false;
 																		try {
-																			const place3: Outer<unknown> = outer.data;
-																			place3.tag = U8.add(place3.tag, 1, panicSite4);
+																			const place2: Outer<unknown> = outer.data;
+																			place2.tag = U8.add(place2.tag, 1, panicSite4);
 																			let v9!: Arguments;
 																			const s6: number = outer.data.tag;
 																			const held9: DynType<{

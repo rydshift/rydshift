@@ -279,7 +279,7 @@ extension crate {
             }
         }
 
-        public static func back<I, Witness1: RydshiftMirror.DoubleEndedIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ iterator: RydshiftMirror.MutRef<I>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> where Witness1.Value == I, Witness1.Bound0.Item == Swift.UInt32, Witness1.Bound0 == Witness2, Witness2.Value == I, Witness2.Item == Swift.UInt32, DropI.Value == I {
+        public static func back<I, Witness1: RydshiftMirror.DoubleEndedIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ iterator: RydshiftMirror.MutRef<I>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt32> where Witness1.Value == I, Witness1.Bound0.Item == Swift.UInt32, Witness2.Value == I, Witness2.Item == Swift.UInt32, Witness1.Bound0 == Witness2, DropI.Value == I {
             return try Witness1.nextBack(iterator)
         }
 
@@ -369,6 +369,7 @@ extension crate {
         }
 
         public static func boxes() throws(RydshiftMirror.Panic) -> () {
+            let _ = RydshiftMirror.RawPointers.storage(0)
             let boxed: RydshiftMirror.Box<crate.forwarded.Countdown> = RydshiftMirror.Box<crate.forwarded.Countdown>(crate.forwarded.Countdown((5 as Swift.UInt32)))
             do {
                 var value: RydshiftMirror.Arguments
@@ -914,7 +915,7 @@ extension crate {
             }
         }
 
-        public static func gathered<T, C, Witness2: RydshiftMirror.FromIteratorWitness, DropT: RydshiftMirror.DropGlue, DropC: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<T>, _ witness2: Witness2.Type, _ dropT: DropT.Type, _ dropC: DropC.Type) throws(RydshiftMirror.Panic) -> C where Witness2.Value == C, Witness2.A == T, DropT.Value == T, DropC.Value == C {
+        public static func gathered<T, C, Witness2: RydshiftMirror.FromIteratorWitness, DropT: RydshiftMirror.DropGlue, DropC: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<T>, _ witness2: Witness2.Type, _ dropT: DropT.Type, _ dropC: DropC.Type) throws(RydshiftMirror.Panic) -> C where Witness2.Value == C, Witness2.Item == T, DropT.Value == T, DropC.Value == C {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_values = false
@@ -944,7 +945,7 @@ extension crate {
             }
         }
 
-        public static func extended<T, C, Witness2: RydshiftMirror.ExtendWitness, DropT: RydshiftMirror.DropGlue, DropC: RydshiftMirror.DropGlue>(_ collection: C, _ values: RydshiftMirror.Vec<T>, _ witness2: Witness2.Type, _ dropT: DropT.Type, _ dropC: DropC.Type) throws(RydshiftMirror.Panic) -> C where Witness2.Value == C, Witness2.A == T, DropT.Value == T, DropC.Value == C {
+        public static func extended<T, C, Witness2: RydshiftMirror.ExtendWitness, DropT: RydshiftMirror.DropGlue, DropC: RydshiftMirror.DropGlue>(_ collection: C, _ values: RydshiftMirror.Vec<T>, _ witness2: Witness2.Type, _ dropT: DropT.Type, _ dropC: DropC.Type) throws(RydshiftMirror.Panic) -> C where Witness2.Value == C, Witness2.Item == T, DropT.Value == T, DropC.Value == C {
             var collection_1: C = collection
             var live_collection_1: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -996,7 +997,7 @@ extension crate {
             }
         }
 
-        public static func reversed<I, Witness1: RydshiftMirror.DoubleEndedIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue, DropItem2: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind>(_ values: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ layout0: Layout0.Type, _ dropI: DropI.Type, _ dropItem1: DropItem1.Type, _ dropItem2: DropItem2.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Witness2.Item> where Witness1.Value == I, Witness1.Bound0 == Witness2, Witness2.Value == I, DropI.Value == I, DropItem1.Value == Witness2.Item, DropItem2.Value == Witness2.Item {
+        public static func reversed<I, Witness1: RydshiftMirror.DoubleEndedIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue, DropItem2: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind>(_ values: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ layout0: Layout0.Type, _ dropI: DropI.Type, _ dropItem1: DropItem1.Type, _ dropItem2: DropItem2.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Witness2.Item> where Witness1.Value == I, Witness2.Value == I, Witness1.Bound0 == Witness2, DropI.Value == I, DropItem1.Value == Witness2.Item, DropItem2.Value == Witness2.Item {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let provided: RydshiftMirror.RevIter<Witness2.Item>
@@ -1033,7 +1034,7 @@ extension crate {
             }
         }
 
-        public static func length<I, Witness1: RydshiftMirror.ExactSizeIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue, DropItem2: RydshiftMirror.DropGlue>(_ values: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type, _ dropItem1: DropItem1.Type, _ dropItem2: DropItem2.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness1.Value == I, Witness1.Bound0 == Witness2, Witness2.Value == I, DropI.Value == I, DropItem1.Value == Witness2.Item, DropItem2.Value == Witness2.Item {
+        public static func length<I, Witness1: RydshiftMirror.ExactSizeIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue, DropItem2: RydshiftMirror.DropGlue>(_ values: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type, _ dropItem1: DropItem1.Type, _ dropItem2: DropItem2.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where Witness1.Value == I, Witness2.Value == I, Witness1.Bound0 == Witness2, DropI.Value == I, DropItem1.Value == Witness2.Item, DropItem2.Value == Witness2.Item {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let called_closure_0: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
@@ -1059,7 +1060,7 @@ extension crate {
             }
         }
 
-        public static func summed<T, S, Witness2: RydshiftMirror.SumWitness, DropT: RydshiftMirror.DropGlue, DropS: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<T>, _ witness2: Witness2.Type, _ dropT: DropT.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> S where Witness2.Value == S, Witness2.A == T, DropT.Value == T, DropS.Value == S {
+        public static func summed<T, S, Witness2: RydshiftMirror.SumWitness, DropT: RydshiftMirror.DropGlue, DropS: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<T>, _ witness2: Witness2.Type, _ dropT: DropT.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> S where Witness2.Value == S, Witness2.Item == T, DropT.Value == T, DropS.Value == S {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_values = false
@@ -1089,7 +1090,7 @@ extension crate {
             }
         }
 
-        public static func multiplied<T, P, Witness2: RydshiftMirror.ProductWitness, DropT: RydshiftMirror.DropGlue, DropP: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<T>, _ witness2: Witness2.Type, _ dropT: DropT.Type, _ dropP: DropP.Type) throws(RydshiftMirror.Panic) -> P where Witness2.Value == P, Witness2.A == T, DropT.Value == T, DropP.Value == P {
+        public static func multiplied<T, P, Witness2: RydshiftMirror.ProductWitness, DropT: RydshiftMirror.DropGlue, DropP: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<T>, _ witness2: Witness2.Type, _ dropT: DropT.Type, _ dropP: DropP.Type) throws(RydshiftMirror.Panic) -> P where Witness2.Value == P, Witness2.Item == T, DropT.Value == T, DropP.Value == P {
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_values = false
@@ -1437,7 +1438,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17591898048307634805, high: 11140944037771661647)
+                return RydshiftMirror.TypeId(low: 1693690044361047406, high: 3466557955979722204)
             }
         }
 

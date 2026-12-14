@@ -23,25 +23,25 @@ const islandCodec0 = Island.lazy<Span>(() => {
 		}
 	});
 });
-function bump(value: number | bigint): number | bigint {
-	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1793", Island.usize.lower(value)));
+export function bump(value: number | bigint): number | bigint {
+	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2601", Island.usize.lower(value)));
 }
-function bumpSigned(value: number | bigint): number | bigint {
-	return Island.isize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1794", Island.isize.lower(value)));
+export function bumpSigned(value: number | bigint): number | bigint {
+	return Island.isize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2602", Island.isize.lower(value)));
 }
-function largest(): number | bigint {
-	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1795"));
+export function largest(): number | bigint {
+	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2603"));
 }
-function lowest(): number | bigint {
-	return Island.isize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1796"));
+export function lowest(): number | bigint {
+	return Island.isize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2604"));
 }
-function unitsCapacity(): number | bigint {
-	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1797"));
+export function unitsCapacity(): number | bigint {
+	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2605"));
 }
-function pointerBytes(): number | bigint {
-	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1798"));
+export function pointerBytes(): number | bigint {
+	return Island.usize.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2606"));
 }
-function totalSizes(sizes: [number, number | bigint][]): bigint {
+export function totalSizes(sizes: [number, number | bigint][]): bigint {
 	const call = Island.begin();
 	Island.ownedVec(Island.of<[number, number | bigint]>({
 		encode: (writer, value) => {
@@ -52,7 +52,7 @@ function totalSizes(sizes: [number, number | bigint][]): bigint {
 			return [Island.u8.decode(reader), Island.usize.decode(reader)];
 		}
 	})).encode(call, sizes);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1799", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2607", call);
 	const value2 = Island.u64.decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -61,18 +61,18 @@ export type Span = {
 	start: number | bigint;
 	length: number;
 };
-function spanEnd(span: Span): number | bigint {
+export function spanEnd(span: Span): number | bigint {
 	const call = Island.begin();
 	islandCodec0.encode(call, span);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1801", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2609", call);
 	const value2 = Island.isize.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function halves(value: number | bigint): (number | bigint)[] {
+export function halves(value: number | bigint): (number | bigint)[] {
 	const call = Island.begin();
 	Island.usize.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1802", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2610", call);
 	const value2 = Island.ownedVec(Island.usize).decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -89,8 +89,10 @@ export function main(): undefined {
 		Usize.sub(18446744073709551615n, 1, panicSite0),
 		18446744073709551615n
 	] satisfies (number | bigint)[];
-	loop: for (const item of unsigned.slice()) {
-		const value: number | bigint = item;
+	const items: (number | bigint)[] = unsigned.slice();
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: number | bigint = items[i] as number | bigint;
 		let v!: Arguments;
 		const args: [number | bigint, (number | bigint)[], number | bigint] = [
 			bump(value),
@@ -153,8 +155,10 @@ export function main(): undefined {
 		9007199254740993n,
 		9223372036854775807n
 	] satisfies (number | bigint)[];
-	loop2: for (const item2 of signed.slice()) {
-		const value2: number | bigint = item2;
+	const items2: (number | bigint)[] = signed.slice();
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const value2: number | bigint = items2[i2] as number | bigint;
 		let v2!: Arguments;
 		const args3: [number | bigint, number | bigint] = [bumpSigned(value2), value2] satisfies [number | bigint, number | bigint];
 		const args4: Argument[] = [Fmt.arg(args3[1], Isize.Display.fmt), Fmt.arg(args3[0], Isize.Display.fmt)] satisfies Argument[];

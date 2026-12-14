@@ -45,6 +45,9 @@ function dropGlue1(value: DynType<{
 		Dyn.drop(element);
 	});
 }
+export interface SourceTypes {
+	readonly A0: unknown;
+}
 export type SourceRecord<
 	Self,
 	Associated0
@@ -67,11 +70,11 @@ export function count<
 >(self: Self, dictionary1: DynBound<Self, SourceObjectRecord<Self, Associated0>, SourceRecord<Self, Associated0>>, drop0?: (value: Self) => void): number | bigint {
 	return 1;
 }
-type One = {};
+export type One = {};
 export function get(self: One): number {
 	return 1;
 }
-type Words = {
+export type Words = {
 	0: RustStringType[];
 };
 export function get2(self: Words): RustStringType {
@@ -130,6 +133,9 @@ export function scaled<
 export function name<Self>(self: Self, dictionary1: DynBound<Self, ShapeObjectRecord<Self>, ShapeRecord<Self>>, drop0?: (value: Self) => void): RustStringType {
 	return RustString.from("shape");
 }
+export interface ParentTypes {
+	readonly A0: unknown;
+}
 export type ParentRecord<
 	Self,
 	Value,
@@ -146,6 +152,7 @@ export type ParentObjectRecord<
 	"parent"(arg0: Self, arg1: Value): Associated0;
 	readonly Answer_drop?: ((value: Associated0) => void) | undefined;
 };
+export interface ChildTypes {}
 export type ChildRecord<Self> = {
 	"child"(arg0: Self): string;
 	readonly parent: DynBound<Self, {
@@ -166,7 +173,7 @@ export type ChildObjectRecord<Self> = {
 		readonly Answer_drop?: ((value: RustStringType) => void) | undefined;
 	}>;
 };
-type Family = {};
+export type Family = {};
 export function parent(self: Family, value: number): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
@@ -189,8 +196,8 @@ export function parent(self: Family, value: number): RustStringType {
 export function child(self: Family): string {
 	return "child";
 }
-function inheritedObjectMembers(): undefined {
-	const vt = impl3(impl2);
+export function inheritedObjectMembers(): undefined {
+	const vt = impl3;
 	const child2: DynType<{
 		"child"(arg0: unknown): string;
 	} & {
@@ -323,13 +330,13 @@ function inheritedObjectMembers(): undefined {
 	print(v2);
 	return;
 }
-type Square = {
+export type Square = {
 	0: number;
 };
 export function area(self: Square): number {
 	return U32.mul(self[0], self[0], panicSite3);
 }
-type Circle = {
+export type Circle = {
 	0: number;
 };
 export function area2(self: Circle): number {
@@ -338,7 +345,7 @@ export function area2(self: Circle): number {
 export function name2(self: Circle): RustStringType {
 	return RustString.from("circle");
 }
-function total(sources: DynType<{
+export function total(sources: DynType<{
 	"get"(arg0: unknown, caller0?: LocationType): number;
 	"count"(arg0: unknown, caller0?: LocationType): number | bigint;
 } & {
@@ -392,7 +399,7 @@ function total(sources: DynType<{
 		return U32.cast(dyn.vtable.get(dyn.data, void 0), "u8");
 	}), U32);
 }
-function genericArea<T>(shape: T, dictionary1: DynBound<T, ShapeObjectRecord<T>, ShapeRecord<T>>, drop0?: (value: T) => void): number {
+export function genericArea<T>(shape: T, dictionary1: DynBound<T, ShapeObjectRecord<T>, ShapeRecord<T>>, drop0?: (value: T) => void): number {
 	return dictionary1.area(shape, panicSite5);
 }
 export function main(): undefined {
@@ -874,7 +881,8 @@ export function main(): undefined {
 			{
 				let unwound4 = false;
 				try {
-					loop: for (const item of shapes) {
+					const len = shapes.length;
+					loop: for (let i = 0; i < len; i = i + 1) {
 						const shape: DynType<{
 							"area"(arg0: unknown, caller0?: LocationType): number;
 							"name"(arg0: unknown, caller0?: LocationType): RustStringType;
@@ -887,7 +895,19 @@ export function main(): undefined {
 							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
-						}> = item;
+						}> = shapes[i] as DynType<{
+							"area"(arg0: unknown, caller0?: LocationType): number;
+							"name"(arg0: unknown, caller0?: LocationType): RustStringType;
+						} & {
+							readonly Shape: {
+								"area"(arg0: unknown, caller0?: LocationType): number;
+								"name"(arg0: unknown, caller0?: LocationType): RustStringType;
+							};
+						} & {
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>;
 						let v4!: Arguments;
 						const dyn5: DynType<{
 							"area"(arg0: unknown, caller0?: LocationType): number;
@@ -1079,24 +1099,12 @@ export const impl1 = {
 export const impl2 = { parent: (arg0: Family, arg1: number): RustStringType => {
 	return parent(arg0, arg1);
 } };
-export function impl3(supertrait0: {
-	"parent"(arg0: Family, arg1: number): RustStringType;
-	readonly Answer_drop?: ((value: RustStringType) => void) | undefined;
-}): {
-	"child"(arg0: Family): string;
-	readonly parent: {
-		"parent"(arg0: Family, arg1: number): RustStringType;
-		readonly Answer_drop?: ((value: RustStringType) => void) | undefined;
-	};
-} {
-	const record = {
-		child: (arg0: Family): string => {
-			return child(arg0);
-		},
-		parent: supertrait0
-	};
-	return record;
-}
+export const impl3 = {
+	child: (arg0: Family): string => {
+		return child(arg0);
+	},
+	parent: impl2
+};
 export const impl4 = {
 	area: (arg0: Square, caller0?: LocationType): number => {
 		return area(arg0);

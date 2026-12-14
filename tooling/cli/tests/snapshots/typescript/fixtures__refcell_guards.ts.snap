@@ -32,11 +32,11 @@ const panicSite24 = Location.at("tooling/fixtures/src/refcell_guards.rs", 80, 33
 const panicSite25 = Location.at("tooling/fixtures/src/refcell_guards.rs", 81, 9);
 const panicSite26 = Location.at("tooling/fixtures/src/refcell_guards.rs", 83, 27);
 const panicSite27 = Location.at("tooling/fixtures/src/refcell_guards.rs", 84, 27);
-type Counter = {
+export type Counter = {
 	hits: number;
 	name: string;
 };
-function bump(counter: RefCellType<Counter>): number {
+export function bump(counter: RefCellType<Counter>): number {
 	let guard: BorrowRefMutType<Counter> = RefCell.borrowMut(counter, panicSite0);
 	{
 		let unwound = false;
@@ -57,7 +57,7 @@ function bump(counter: RefCellType<Counter>): number {
 		}
 	}
 }
-function total(values: RefCellType<number[]>): number {
+export function total(values: RefCellType<number[]>): number {
 	let tmp!: BorrowRefType<number[]> | undefined;
 	{
 		let unwound = false;
@@ -82,7 +82,7 @@ function total(values: RefCellType<number[]>): number {
 		}
 	}
 }
-function grow(values: RefCellType<number[]>, limit: number | bigint): undefined {
+export function grow(values: RefCellType<number[]>, limit: number | bigint): undefined {
 	loop: while (true) {
 		let v!: boolean;
 		let tmp!: BorrowRefType<number[]> | undefined;
@@ -162,7 +162,7 @@ function grow(values: RefCellType<number[]>, limit: number | bigint): undefined 
 		}
 	}
 }
-function pick(values: RefCellType<number[]>, which: number): number {
+export function pick(values: RefCellType<number[]>, which: number): number {
 	let matched: boolean = false;
 	if (!matched && which === 0) {
 		matched = true;
@@ -245,7 +245,7 @@ function pick(values: RefCellType<number[]>, which: number): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function firstEven(values: RefCellType<number[]>): OptionType<number> {
+export function firstEven(values: RefCellType<number[]>): OptionType<number> {
 	let tmp!: BorrowRefType<number[]> | undefined;
 	{
 		let unwound = false;

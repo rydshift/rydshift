@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, Closure, print, Vec, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, EntryType, BTreeEntryType, HasherType, RandomStateType, Remade, LocationType } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, Closure, print, Vec, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, lent, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, Iter, Location, Hasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, EntryType, BTreeEntryType, HasherType, HasherRecord, RandomStateType, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop, Brittle, impl10, drop_2 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
 const stdSite0 = Location.librarySite("library/core/src/clone.rs", 236, 5);
@@ -1784,8 +1784,8 @@ export function partialCmp(self: Keyed, other: Keyed): OptionType<OrderingType> 
 export function cmp(self: Keyed, other: Keyed): OrderingType {
 	return U8.Ord.cmp(self.key, other.key);
 }
-export function hash<H>(self: Keyed, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	U8.Hash.hash(self.key, state);
+export function hash<H>(self: Keyed, state: H, dictionary1: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: H) => void): undefined {
+	U8.Hash.hash(self.key, Hasher.ofHybrid(state, dictionary1));
 	return;
 }
 export function namedKeyed(value: OptionType<Keyed>): string {
@@ -4005,6 +4005,6 @@ export const impl3 = { partialCmp: (arg0: Keyed, arg1: Keyed, _at?: LocationType
 export const impl4 = { cmp: (arg0: Keyed, arg1: Keyed): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl5 = { hash: <H>(arg0: Keyed, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl5 = { hash: <H>(arg0: Keyed, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };

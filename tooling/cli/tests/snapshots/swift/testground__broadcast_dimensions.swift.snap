@@ -10,29 +10,29 @@ extension crate {
 
             associatedtype Other
 
-            associatedtype _Associated1355_Output
+            associatedtype _Associated1480_Output
 
-            associatedtype _Associated1355_OutputBound0: crate.broadcast_dimensions.Dimension where _Associated1355_OutputBound0.Value == Self._Associated1355_Output
+            associatedtype _Associated1480_OutputBound0: crate.broadcast_dimensions.Dimension where _Associated1480_OutputBound0.Value == Self._Associated1480_Output
 
             associatedtype Bound2: crate.broadcast_dimensions.Dimension where Bound2.Value == Other
 
-            static func _drop_Associated1355_Output(_ param0: _Associated1355_Output) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated1480_Output(_ param0: _Associated1480_Output) throws(RydshiftMirror.Panic) -> ()
         }
 
-        public enum DimAdd__Associated1355_Output_Glue<Witness: DimAdd>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated1355_Output
+        public enum DimAdd__Associated1480_Output_Glue<Witness: DimAdd>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated1480_Output
 
-            public static func drop(_ value: Witness._Associated1355_Output) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated1355_Output(value)
+            public static func drop(_ value: Witness._Associated1480_Output) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated1480_Output(value)
             }
         }
 
-        public protocol Object_DimAdd<Other, _Associated1355_Output>: RydshiftMirror.DynamicLayout {
+        public protocol Object_DimAdd<Other, _Associated1480_Output>: RydshiftMirror.DynamicLayout {
             associatedtype Other
 
-            associatedtype _Associated1355_Output
+            associatedtype _Associated1480_Output
 
-            associatedtype _Associated1355_OutputBound0: crate.broadcast_dimensions.Dimension where _Associated1355_OutputBound0.Value == _Associated1355_Output
+            associatedtype _Associated1480_OutputBound0: crate.broadcast_dimensions.Dimension where _Associated1480_OutputBound0.Value == _Associated1480_Output
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -55,9 +55,9 @@ extension crate {
 
                 public typealias Other = ObjectImplWitness.Other
 
-                public typealias _Associated1355_Output = ObjectImplWitness._Associated1355_Output
+                public typealias _Associated1480_Output = ObjectImplWitness._Associated1480_Output
 
-                public typealias _Associated1355_OutputBound0 = ObjectImplWitness._Associated1355_OutputBound0
+                public typealias _Associated1480_OutputBound0 = ObjectImplWitness._Associated1480_OutputBound0
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -65,6 +65,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -79,13 +91,14 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Other = ObjectImplWitness.Other
 
-                public typealias _Associated1355_Output = ObjectImplWitness._Associated1355_Output
+                public typealias _Associated1480_Output = ObjectImplWitness._Associated1480_Output
 
-                public typealias _Associated1355_OutputBound0 = ObjectImplWitness._Associated1355_OutputBound0
+                public typealias _Associated1480_OutputBound0 = ObjectImplWitness._Associated1480_OutputBound0
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -93,6 +106,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -107,13 +134,14 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Other = ObjectImplWitness.Other
 
-                public typealias _Associated1355_Output = ObjectImplWitness._Associated1355_Output
+                public typealias _Associated1480_Output = ObjectImplWitness._Associated1480_Output
 
-                public typealias _Associated1355_OutputBound0 = ObjectImplWitness._Associated1355_OutputBound0
+                public typealias _Associated1480_OutputBound0 = ObjectImplWitness._Associated1480_OutputBound0
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -122,6 +150,36 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public enum Witness<ObjectAssociated0, ObjectAssociated1, ObjectAssociatedDrop1: RydshiftMirror.DropGlue, ObjectAssociatedBound1_0: crate.broadcast_dimensions.Dimension, ObjectParameterBound0: crate.broadcast_dimensions.Dimension>: crate.broadcast_dimensions.DimAdd where ObjectAssociatedDrop1.Value == ObjectAssociated1, ObjectAssociatedBound1_0.Value == ObjectAssociated1, ObjectParameterBound0.Value == ObjectAssociated0 {
+                public typealias Value = any crate.broadcast_dimensions.Object_DimAdd<ObjectAssociated0, ObjectAssociated1>
+
+                public typealias Other = ObjectAssociated0
+
+                public typealias _Associated1480_Output = ObjectAssociated1
+
+                public static func _drop_Associated1480_Output(_ param0: _Associated1480_Output) throws(RydshiftMirror.Panic) -> () {
+                    try ObjectAssociatedDrop1.drop(param0)
+                }
+
+                public typealias _Associated1480_OutputBound0 = ObjectAssociatedBound1_0
+
+                public typealias Bound2 = ObjectParameterBound0
             }
         }
 
@@ -130,29 +188,29 @@ extension crate {
 
             associatedtype Other
 
-            associatedtype _Associated1357_Output
+            associatedtype _Associated1482_Output
 
-            associatedtype _Associated1357_OutputBound0: crate.broadcast_dimensions.Dimension where _Associated1357_OutputBound0.Value == Self._Associated1357_Output
+            associatedtype _Associated1482_OutputBound0: crate.broadcast_dimensions.Dimension where _Associated1482_OutputBound0.Value == Self._Associated1482_Output
 
             associatedtype Bound2: crate.broadcast_dimensions.Dimension where Bound2.Value == Other
 
-            static func _drop_Associated1357_Output(_ param0: _Associated1357_Output) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated1482_Output(_ param0: _Associated1482_Output) throws(RydshiftMirror.Panic) -> ()
         }
 
-        public enum DimMax__Associated1357_Output_Glue<Witness: DimMax>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated1357_Output
+        public enum DimMax__Associated1482_Output_Glue<Witness: DimMax>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated1482_Output
 
-            public static func drop(_ value: Witness._Associated1357_Output) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated1357_Output(value)
+            public static func drop(_ value: Witness._Associated1482_Output) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated1482_Output(value)
             }
         }
 
-        public protocol Object_DimMax<Other, _Associated1357_Output>: RydshiftMirror.DynamicLayout {
+        public protocol Object_DimMax<Other, _Associated1482_Output>: RydshiftMirror.DynamicLayout {
             associatedtype Other
 
-            associatedtype _Associated1357_Output
+            associatedtype _Associated1482_Output
 
-            associatedtype _Associated1357_OutputBound0: crate.broadcast_dimensions.Dimension where _Associated1357_OutputBound0.Value == _Associated1357_Output
+            associatedtype _Associated1482_OutputBound0: crate.broadcast_dimensions.Dimension where _Associated1482_OutputBound0.Value == _Associated1482_Output
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -175,9 +233,9 @@ extension crate {
 
                 public typealias Other = ObjectImplWitness.Other
 
-                public typealias _Associated1357_Output = ObjectImplWitness._Associated1357_Output
+                public typealias _Associated1482_Output = ObjectImplWitness._Associated1482_Output
 
-                public typealias _Associated1357_OutputBound0 = ObjectImplWitness._Associated1357_OutputBound0
+                public typealias _Associated1482_OutputBound0 = ObjectImplWitness._Associated1482_OutputBound0
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -185,6 +243,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -199,13 +269,14 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Other = ObjectImplWitness.Other
 
-                public typealias _Associated1357_Output = ObjectImplWitness._Associated1357_Output
+                public typealias _Associated1482_Output = ObjectImplWitness._Associated1482_Output
 
-                public typealias _Associated1357_OutputBound0 = ObjectImplWitness._Associated1357_OutputBound0
+                public typealias _Associated1482_OutputBound0 = ObjectImplWitness._Associated1482_OutputBound0
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -213,6 +284,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -227,13 +312,14 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Other = ObjectImplWitness.Other
 
-                public typealias _Associated1357_Output = ObjectImplWitness._Associated1357_Output
+                public typealias _Associated1482_Output = ObjectImplWitness._Associated1482_Output
 
-                public typealias _Associated1357_OutputBound0 = ObjectImplWitness._Associated1357_OutputBound0
+                public typealias _Associated1482_OutputBound0 = ObjectImplWitness._Associated1482_OutputBound0
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -242,19 +328,49 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public enum Witness<ObjectAssociated0, ObjectAssociated1, ObjectAssociatedDrop1: RydshiftMirror.DropGlue, ObjectAssociatedBound1_0: crate.broadcast_dimensions.Dimension, ObjectParameterBound0: crate.broadcast_dimensions.Dimension>: crate.broadcast_dimensions.DimMax where ObjectAssociatedDrop1.Value == ObjectAssociated1, ObjectAssociatedBound1_0.Value == ObjectAssociated1, ObjectParameterBound0.Value == ObjectAssociated0 {
+                public typealias Value = any crate.broadcast_dimensions.Object_DimMax<ObjectAssociated0, ObjectAssociated1>
+
+                public typealias Other = ObjectAssociated0
+
+                public typealias _Associated1482_Output = ObjectAssociated1
+
+                public static func _drop_Associated1482_Output(_ param0: _Associated1482_Output) throws(RydshiftMirror.Panic) -> () {
+                    try ObjectAssociatedDrop1.drop(param0)
+                }
+
+                public typealias _Associated1482_OutputBound0 = ObjectAssociatedBound1_0
+
+                public typealias Bound2 = ObjectParameterBound0
             }
         }
 
         public protocol Dimension {
             associatedtype Value
 
-            associatedtype _Associated1359_Smaller
+            associatedtype _Associated1484_Smaller
 
-            associatedtype _Associated1359_SmallerBound0: crate.broadcast_dimensions.Dimension where _Associated1359_SmallerBound0.Value == Self._Associated1359_Smaller
+            associatedtype _Associated1484_SmallerBound0: crate.broadcast_dimensions.Dimension where _Associated1484_SmallerBound0.Value == Self._Associated1484_Smaller
 
-            associatedtype _Associated1360_Larger
+            associatedtype _Associated1485_Larger
 
-            associatedtype _Associated1360_LargerBound0: crate.broadcast_dimensions.Dimension where _Associated1360_LargerBound0.Value == Self._Associated1360_Larger
+            associatedtype _Associated1485_LargerBound0: crate.broadcast_dimensions.Dimension where _Associated1485_LargerBound0.Value == Self._Associated1485_Larger
 
             associatedtype Bound1: RydshiftMirror.CloneWitness where Bound1.Value == Value
 
@@ -262,27 +378,27 @@ extension crate {
 
             associatedtype Bound3: RydshiftMirror.DefaultWitness where Bound3.Value == Value
 
-            associatedtype Bound4: crate.broadcast_dimensions.DimMax where Bound4.Value == Value, Bound4.Other == Value, Bound4._Associated1357_Output == Value
+            associatedtype Bound4: crate.broadcast_dimensions.DimMax where Bound4.Value == Value, Bound4.Other == Value, Bound4._Associated1482_Output == Value
 
-            associatedtype Bound5: crate.broadcast_dimensions.DimMax where Bound5.Value == Value, Bound5.Other == Self._Associated1359_Smaller, Bound5._Associated1357_Output == Value
+            associatedtype Bound5: crate.broadcast_dimensions.DimMax where Bound5.Value == Value, Bound5.Other == Self._Associated1484_Smaller, Bound5._Associated1482_Output == Value, Bound5.Bound2 == _Associated1484_SmallerBound0
 
-            associatedtype Bound6: crate.broadcast_dimensions.DimMax where Bound6.Value == Value, Bound6.Other == Self._Associated1360_Larger, Bound6._Associated1357_Output == Self._Associated1360_Larger
+            associatedtype Bound6: crate.broadcast_dimensions.DimMax where Bound6.Value == Value, Bound6.Other == Self._Associated1485_Larger, Bound6._Associated1482_Output == Self._Associated1485_Larger, Bound6.Bound2 == _Associated1485_LargerBound0
 
             associatedtype Bound7: crate.broadcast_dimensions.DimAdd where Bound7.Value == Value, Bound7.Other == Value
 
-            associatedtype Bound8: crate.broadcast_dimensions.DimAdd where Bound8.Value == Value, Bound8.Other == Self._Associated1359_Smaller
+            associatedtype Bound8: crate.broadcast_dimensions.DimAdd where Bound8.Value == Value, Bound8.Other == Self._Associated1484_Smaller, Bound8.Bound2 == _Associated1484_SmallerBound0
 
-            associatedtype Bound9: crate.broadcast_dimensions.DimAdd where Bound9.Value == Value, Bound9.Other == Self._Associated1360_Larger
+            associatedtype Bound9: crate.broadcast_dimensions.DimAdd where Bound9.Value == Value, Bound9.Other == Self._Associated1485_Larger, Bound9.Bound2 == _Associated1485_LargerBound0
 
-            associatedtype Bound10: crate.broadcast_dimensions.DimAdd where Bound10.Value == Value, Bound10.Other == crate.broadcast_dimensions.Ix0, Bound10._Associated1355_Output == Value
+            associatedtype Bound10: crate.broadcast_dimensions.DimAdd where Bound10.Value == Value, Bound10.Other == crate.broadcast_dimensions.Ix0, Bound10._Associated1480_Output == Value, Bound10.Bound2._Associated1484_Smaller == crate.broadcast_dimensions.Ix0, Bound10.Bound2._Associated1485_Larger == crate.broadcast_dimensions.Ix1, Bound10.Bound2.Bound4._Associated1482_Output == crate.broadcast_dimensions.Ix0
 
-            associatedtype Bound11: crate.broadcast_dimensions.DimAdd where Bound11.Value == Value, Bound11.Other == crate.broadcast_dimensions.Ix1, Bound11._Associated1355_Output == Self._Associated1360_Larger
+            associatedtype Bound11: crate.broadcast_dimensions.DimAdd where Bound11.Value == Value, Bound11.Other == crate.broadcast_dimensions.Ix1, Bound11._Associated1480_Output == Self._Associated1485_Larger, Bound11.Bound2._Associated1484_Smaller == crate.broadcast_dimensions.Ix0, Bound11.Bound2._Associated1485_Larger == crate.broadcast_dimensions.Ix2, Bound11.Bound2.Bound4._Associated1482_Output == crate.broadcast_dimensions.Ix1
 
-            associatedtype Bound12: crate.broadcast_dimensions.DimAdd where Bound12.Value == Value, Bound12.Other == crate.broadcast_dimensions.IxDyn, Bound12._Associated1355_Output == crate.broadcast_dimensions.IxDyn
+            associatedtype Bound12: crate.broadcast_dimensions.DimAdd where Bound12.Value == Value, Bound12.Other == crate.broadcast_dimensions.IxDyn, Bound12._Associated1480_Output == crate.broadcast_dimensions.IxDyn, Bound12.Bound2._Associated1484_Smaller == crate.broadcast_dimensions.IxDyn, Bound12.Bound2._Associated1485_Larger == crate.broadcast_dimensions.IxDyn, Bound12.Bound2.Bound4._Associated1482_Output == crate.broadcast_dimensions.IxDyn
 
-            static func _drop_Associated1359_Smaller(_ param0: _Associated1359_Smaller) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated1484_Smaller(_ param0: _Associated1484_Smaller) throws(RydshiftMirror.Panic) -> ()
 
-            static func _drop_Associated1360_Larger(_ param0: _Associated1360_Larger) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated1485_Larger(_ param0: _Associated1485_Larger) throws(RydshiftMirror.Panic) -> ()
 
             static func _shim_ndim(_ param0: Value) throws(RydshiftMirror.Panic) -> Swift.UInt
 
@@ -293,19 +409,19 @@ extension crate {
             static func zeros(_ param0: Swift.UInt, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Value
         }
 
-        public enum Dimension__Associated1359_Smaller_Glue<Witness: Dimension>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated1359_Smaller
+        public enum Dimension__Associated1484_Smaller_Glue<Witness: Dimension>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated1484_Smaller
 
-            public static func drop(_ value: Witness._Associated1359_Smaller) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated1359_Smaller(value)
+            public static func drop(_ value: Witness._Associated1484_Smaller) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated1484_Smaller(value)
             }
         }
 
-        public enum Dimension__Associated1360_Larger_Glue<Witness: Dimension>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated1360_Larger
+        public enum Dimension__Associated1485_Larger_Glue<Witness: Dimension>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated1485_Larger
 
-            public static func drop(_ value: Witness._Associated1360_Larger) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated1360_Larger(value)
+            public static func drop(_ value: Witness._Associated1485_Larger) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated1485_Larger(value)
             }
         }
 
@@ -504,18 +620,18 @@ extension crate {
         public enum impl12: crate.broadcast_dimensions.Dimension {
             public typealias Value = crate.broadcast_dimensions.Ix0
 
-            public typealias _Associated1359_Smaller = crate.broadcast_dimensions.Ix0
+            public typealias _Associated1484_Smaller = crate.broadcast_dimensions.Ix0
 
-            public typealias _Associated1359_SmallerBound0 = crate.broadcast_dimensions.impl12
+            public typealias _Associated1484_SmallerBound0 = crate.broadcast_dimensions.impl12
 
-            public static func _drop_Associated1359_Smaller(_ dropped: crate.broadcast_dimensions.Ix0) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1484_Smaller(_ dropped: crate.broadcast_dimensions.Ix0) throws(RydshiftMirror.Panic) -> () {
             }
 
-            public typealias _Associated1360_Larger = crate.broadcast_dimensions.Ix1
+            public typealias _Associated1485_Larger = crate.broadcast_dimensions.Ix1
 
-            public typealias _Associated1360_LargerBound0 = crate.broadcast_dimensions.impl13
+            public typealias _Associated1485_LargerBound0 = crate.broadcast_dimensions.impl13
 
-            public static func _drop_Associated1360_Larger(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1485_Larger(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound1 = crate.broadcast_dimensions.impl0
@@ -570,18 +686,18 @@ extension crate {
         public enum impl13: crate.broadcast_dimensions.Dimension {
             public typealias Value = crate.broadcast_dimensions.Ix1
 
-            public typealias _Associated1359_Smaller = crate.broadcast_dimensions.Ix0
+            public typealias _Associated1484_Smaller = crate.broadcast_dimensions.Ix0
 
-            public typealias _Associated1359_SmallerBound0 = crate.broadcast_dimensions.impl12
+            public typealias _Associated1484_SmallerBound0 = crate.broadcast_dimensions.impl12
 
-            public static func _drop_Associated1359_Smaller(_ dropped: crate.broadcast_dimensions.Ix0) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1484_Smaller(_ dropped: crate.broadcast_dimensions.Ix0) throws(RydshiftMirror.Panic) -> () {
             }
 
-            public typealias _Associated1360_Larger = crate.broadcast_dimensions.Ix2
+            public typealias _Associated1485_Larger = crate.broadcast_dimensions.Ix2
 
-            public typealias _Associated1360_LargerBound0 = crate.broadcast_dimensions.impl14
+            public typealias _Associated1485_LargerBound0 = crate.broadcast_dimensions.impl14
 
-            public static func _drop_Associated1360_Larger(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1485_Larger(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound1 = crate.broadcast_dimensions.impl3
@@ -636,18 +752,18 @@ extension crate {
         public enum impl14: crate.broadcast_dimensions.Dimension {
             public typealias Value = crate.broadcast_dimensions.Ix2
 
-            public typealias _Associated1359_Smaller = crate.broadcast_dimensions.Ix1
+            public typealias _Associated1484_Smaller = crate.broadcast_dimensions.Ix1
 
-            public typealias _Associated1359_SmallerBound0 = crate.broadcast_dimensions.impl13
+            public typealias _Associated1484_SmallerBound0 = crate.broadcast_dimensions.impl13
 
-            public static func _drop_Associated1359_Smaller(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1484_Smaller(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
             }
 
-            public typealias _Associated1360_Larger = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1485_Larger = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1360_LargerBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1485_LargerBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1360_Larger(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1485_Larger(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound1 = crate.broadcast_dimensions.impl6
@@ -702,18 +818,18 @@ extension crate {
         public enum impl15: crate.broadcast_dimensions.Dimension {
             public typealias Value = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1359_Smaller = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1484_Smaller = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1359_SmallerBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1484_SmallerBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1359_Smaller(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1484_Smaller(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
-            public typealias _Associated1360_Larger = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1485_Larger = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1360_LargerBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1485_LargerBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1360_Larger(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1485_Larger(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound1 = crate.broadcast_dimensions.impl9
@@ -770,11 +886,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix0
 
-            public typealias _Associated1355_Output = crate.broadcast_dimensions.Ix0
+            public typealias _Associated1480_Output = crate.broadcast_dimensions.Ix0
 
-            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl12
+            public typealias _Associated1480_OutputBound0 = crate.broadcast_dimensions.impl12
 
-            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.Ix0) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1480_Output(_ dropped: crate.broadcast_dimensions.Ix0) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl12
@@ -785,11 +901,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix1
 
-            public typealias _Associated1355_Output = crate.broadcast_dimensions.Ix1
+            public typealias _Associated1480_Output = crate.broadcast_dimensions.Ix1
 
-            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl13
+            public typealias _Associated1480_OutputBound0 = crate.broadcast_dimensions.impl13
 
-            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1480_Output(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl13
@@ -800,11 +916,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix2
 
-            public typealias _Associated1355_Output = crate.broadcast_dimensions.Ix2
+            public typealias _Associated1480_Output = crate.broadcast_dimensions.Ix2
 
-            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl14
+            public typealias _Associated1480_OutputBound0 = crate.broadcast_dimensions.impl14
 
-            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1480_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl14
@@ -815,11 +931,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1480_Output = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1480_OutputBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1480_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl15
@@ -830,11 +946,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix0
 
-            public typealias _Associated1355_Output = crate.broadcast_dimensions.Ix1
+            public typealias _Associated1480_Output = crate.broadcast_dimensions.Ix1
 
-            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl13
+            public typealias _Associated1480_OutputBound0 = crate.broadcast_dimensions.impl13
 
-            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1480_Output(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl12
@@ -845,11 +961,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix1
 
-            public typealias _Associated1355_Output = crate.broadcast_dimensions.Ix2
+            public typealias _Associated1480_Output = crate.broadcast_dimensions.Ix2
 
-            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl14
+            public typealias _Associated1480_OutputBound0 = crate.broadcast_dimensions.impl14
 
-            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1480_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl13
@@ -860,11 +976,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix2
 
-            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1480_Output = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1480_OutputBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1480_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl14
@@ -875,11 +991,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1480_Output = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1480_OutputBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1480_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl15
@@ -890,11 +1006,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix0
 
-            public typealias _Associated1355_Output = crate.broadcast_dimensions.Ix2
+            public typealias _Associated1480_Output = crate.broadcast_dimensions.Ix2
 
-            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl14
+            public typealias _Associated1480_OutputBound0 = crate.broadcast_dimensions.impl14
 
-            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1480_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl12
@@ -905,11 +1021,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix1
 
-            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1480_Output = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1480_OutputBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1480_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl13
@@ -920,11 +1036,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix2
 
-            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1480_Output = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1480_OutputBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1480_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl14
@@ -935,11 +1051,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1480_Output = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1480_OutputBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1480_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl15
@@ -950,11 +1066,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix0
 
-            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1480_Output = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1480_OutputBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1480_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl12
@@ -965,11 +1081,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix1
 
-            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1480_Output = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1480_OutputBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1480_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl13
@@ -980,11 +1096,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix2
 
-            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1480_Output = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1480_OutputBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1480_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl14
@@ -995,11 +1111,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1355_Output = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1480_Output = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1355_OutputBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1480_OutputBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1355_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1480_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl15
@@ -1010,11 +1126,11 @@ extension crate {
 
             public typealias Other = D
 
-            public typealias _Associated1357_Output = D
+            public typealias _Associated1482_Output = D
 
-            public typealias _Associated1357_OutputBound0 = Witness1
+            public typealias _Associated1482_OutputBound0 = Witness1
 
-            public static func _drop_Associated1357_Output(_ dropped: D) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1482_Output(_ dropped: D) throws(RydshiftMirror.Panic) -> () {
                 try DropD.drop(dropped)
             }
 
@@ -1026,11 +1142,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix1
 
-            public typealias _Associated1357_Output = crate.broadcast_dimensions.Ix1
+            public typealias _Associated1482_Output = crate.broadcast_dimensions.Ix1
 
-            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl13
+            public typealias _Associated1482_OutputBound0 = crate.broadcast_dimensions.impl13
 
-            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1482_Output(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl13
@@ -1041,11 +1157,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix0
 
-            public typealias _Associated1357_Output = crate.broadcast_dimensions.Ix1
+            public typealias _Associated1482_Output = crate.broadcast_dimensions.Ix1
 
-            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl13
+            public typealias _Associated1482_OutputBound0 = crate.broadcast_dimensions.impl13
 
-            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1482_Output(_ dropped: crate.broadcast_dimensions.Ix1) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl12
@@ -1056,11 +1172,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix2
 
-            public typealias _Associated1357_Output = crate.broadcast_dimensions.Ix2
+            public typealias _Associated1482_Output = crate.broadcast_dimensions.Ix2
 
-            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl14
+            public typealias _Associated1482_OutputBound0 = crate.broadcast_dimensions.impl14
 
-            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1482_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl14
@@ -1071,11 +1187,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix0
 
-            public typealias _Associated1357_Output = crate.broadcast_dimensions.Ix2
+            public typealias _Associated1482_Output = crate.broadcast_dimensions.Ix2
 
-            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl14
+            public typealias _Associated1482_OutputBound0 = crate.broadcast_dimensions.impl14
 
-            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1482_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl12
@@ -1086,11 +1202,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix2
 
-            public typealias _Associated1357_Output = crate.broadcast_dimensions.Ix2
+            public typealias _Associated1482_Output = crate.broadcast_dimensions.Ix2
 
-            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl14
+            public typealias _Associated1482_OutputBound0 = crate.broadcast_dimensions.impl14
 
-            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1482_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl14
@@ -1101,11 +1217,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix1
 
-            public typealias _Associated1357_Output = crate.broadcast_dimensions.Ix2
+            public typealias _Associated1482_Output = crate.broadcast_dimensions.Ix2
 
-            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl14
+            public typealias _Associated1482_OutputBound0 = crate.broadcast_dimensions.impl14
 
-            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1482_Output(_ dropped: crate.broadcast_dimensions.Ix2) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl13
@@ -1116,11 +1232,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1357_Output = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1482_Output = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1482_OutputBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1482_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl15
@@ -1131,11 +1247,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix0
 
-            public typealias _Associated1357_Output = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1482_Output = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1482_OutputBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1482_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl12
@@ -1146,11 +1262,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1357_Output = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1482_Output = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1482_OutputBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1482_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl15
@@ -1161,11 +1277,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix1
 
-            public typealias _Associated1357_Output = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1482_Output = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1482_OutputBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1482_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl13
@@ -1176,11 +1292,11 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1357_Output = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1482_Output = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1482_OutputBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1482_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl15
@@ -1191,44 +1307,44 @@ extension crate {
 
             public typealias Other = crate.broadcast_dimensions.Ix2
 
-            public typealias _Associated1357_Output = crate.broadcast_dimensions.IxDyn
+            public typealias _Associated1482_Output = crate.broadcast_dimensions.IxDyn
 
-            public typealias _Associated1357_OutputBound0 = crate.broadcast_dimensions.impl15
+            public typealias _Associated1482_OutputBound0 = crate.broadcast_dimensions.impl15
 
-            public static func _drop_Associated1357_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated1482_Output(_ dropped: crate.broadcast_dimensions.IxDyn) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound2 = crate.broadcast_dimensions.impl14
         }
 
-        public static func added<A, B, Witness2: crate.broadcast_dimensions.Dimension, Witness3: crate.broadcast_dimensions.DimAdd, Witness4: crate.broadcast_dimensions.Dimension, DropA: RydshiftMirror.DropGlue, DropB: RydshiftMirror.DropGlue>(_ left: A, _ right: B, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropA: DropA.Type, _ dropB: DropB.Type) throws(RydshiftMirror.Panic) -> Witness3._Associated1355_Output where Witness2.Value == A, Witness3.Value == A, Witness3.Other == B, Witness4.Value == B, DropA.Value == A, DropB.Value == B {
-            return try Witness3._Associated1355_OutputBound0.zeros(try RydshiftMirror.Integer<Swift.UInt>.add(try Witness2.ndim(left, RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (126 as Swift.UInt32), column: (42 as Swift.UInt32))), try Witness4.ndim(right, RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (126 as Swift.UInt32), column: (57 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (126 as Swift.UInt32), column: (37 as Swift.UInt32))), RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (126 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        public static func added<A, B, Witness2: crate.broadcast_dimensions.Dimension, Witness3: crate.broadcast_dimensions.DimAdd, Witness4: crate.broadcast_dimensions.Dimension, DropA: RydshiftMirror.DropGlue, DropB: RydshiftMirror.DropGlue>(_ left: A, _ right: B, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropA: DropA.Type, _ dropB: DropB.Type) throws(RydshiftMirror.Panic) -> Witness3._Associated1480_Output where Witness2.Value == A, Witness3.Value == A, Witness3.Other == B, Witness4.Value == B, Witness3.Bound2 == Witness4, DropA.Value == A, DropB.Value == B {
+            return try Witness3._Associated1480_OutputBound0.zeros(try RydshiftMirror.Integer<Swift.UInt>.add(try Witness2.ndim(left, RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (126 as Swift.UInt32), column: (42 as Swift.UInt32))), try Witness4.ndim(right, RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (126 as Swift.UInt32), column: (57 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (126 as Swift.UInt32), column: (37 as Swift.UInt32))), RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (126 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
-        public static func broadcast<A, B, Witness2: crate.broadcast_dimensions.Dimension, Witness3: crate.broadcast_dimensions.DimMax, Witness4: crate.broadcast_dimensions.Dimension, DropA: RydshiftMirror.DropGlue, DropB: RydshiftMirror.DropGlue>(_ left: A, _ right: B, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropA: DropA.Type, _ dropB: DropB.Type) throws(RydshiftMirror.Panic) -> Witness3._Associated1357_Output where Witness2.Value == A, Witness3.Value == A, Witness3.Other == B, Witness4.Value == B, DropA.Value == A, DropB.Value == B {
-            return try Witness3._Associated1357_OutputBound0.zeros(try RydshiftMirror.Integer<Swift.UInt>.Ord.max(try Witness2.ndim(left, RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (133 as Swift.UInt32), column: (42 as Swift.UInt32))), try Witness4.ndim(right, RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (133 as Swift.UInt32), column: (59 as Swift.UInt32)))), RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (133 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        public static func broadcast<A, B, Witness2: crate.broadcast_dimensions.Dimension, Witness3: crate.broadcast_dimensions.DimMax, Witness4: crate.broadcast_dimensions.Dimension, DropA: RydshiftMirror.DropGlue, DropB: RydshiftMirror.DropGlue>(_ left: A, _ right: B, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ dropA: DropA.Type, _ dropB: DropB.Type) throws(RydshiftMirror.Panic) -> Witness3._Associated1482_Output where Witness2.Value == A, Witness3.Value == A, Witness3.Other == B, Witness4.Value == B, Witness3.Bound2 == Witness4, DropA.Value == A, DropB.Value == B {
+            return try Witness3._Associated1482_OutputBound0.zeros(try RydshiftMirror.Integer<Swift.UInt>.Ord.max(try Witness2.ndim(left, RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (133 as Swift.UInt32), column: (42 as Swift.UInt32))), try Witness4.ndim(right, RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (133 as Swift.UInt32), column: (59 as Swift.UInt32)))), RydshiftMirror.Location(file: "tooling/testground/src/broadcast_dimensions.rs", line: (133 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
-        public static func grown<D, Witness1: crate.broadcast_dimensions.Dimension, DropD: RydshiftMirror.DropGlue>(_ dimension: D, _ witness1: Witness1.Type, _ dropD: DropD.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated1360_Larger where Witness1.Value == D, DropD.Value == D {
-            return try crate.broadcast_dimensions.added(dimension, try crate.broadcast_dimensions.impl5.`default`(), Witness1.self, Witness1.Bound11.self, crate.broadcast_dimensions.impl13.self, DropD.self, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix1>.self)
+        public static func grown<D, Witness1: crate.broadcast_dimensions.Dimension, DropD: RydshiftMirror.DropGlue>(_ dimension: D, _ witness1: Witness1.Type, _ dropD: DropD.Type) throws(RydshiftMirror.Panic) -> Witness1._Associated1485_Larger where Witness1.Value == D, DropD.Value == D {
+            return try crate.broadcast_dimensions.added(dimension, try crate.broadcast_dimensions.impl5.`default`(), Witness1.self, Witness1.Bound11.self, Witness1.Bound11.Bound2.self, DropD.self, RydshiftMirror.NoGlue<crate.broadcast_dimensions.Ix1>.self)
         }
 
         public static func shrunk_back<D, Witness1: crate.broadcast_dimensions.Dimension, DropD: RydshiftMirror.DropGlue>(_ dimension: D, _ witness1: Witness1.Type, _ dropD: DropD.Type) throws(RydshiftMirror.Panic) -> D where Witness1.Value == D, DropD.Value == D {
-            var temporary: Swift.Optional<Witness1._Associated1359_Smaller> = nil
+            var temporary: Swift.Optional<Witness1._Associated1484_Smaller> = nil
             do throws(RydshiftMirror.Panic) {
                 let value: D = dimension
-                temporary = .`some`(try Witness1._Associated1359_SmallerBound0.Bound3.`default`())
-                let result: D = try crate.broadcast_dimensions.broadcast(value, temporary!, Witness1.self, Witness1.Bound5.self, Witness1._Associated1359_SmallerBound0.self, DropD.self, crate.broadcast_dimensions.Dimension__Associated1359_Smaller_Glue<Witness1>.self)
+                temporary = .`some`(try Witness1._Associated1484_SmallerBound0.Bound3.`default`())
+                let result: D = try crate.broadcast_dimensions.broadcast(value, temporary!, Witness1.self, Witness1.Bound5.self, Witness1._Associated1484_SmallerBound0.self, DropD.self, crate.broadcast_dimensions.Dimension__Associated1484_Smaller_Glue<Witness1>.self)
                 if case .`some`(let dropped) = temporary {
                     temporary = nil
-                    try Witness1._drop_Associated1359_Smaller(dropped)
+                    try Witness1._drop_Associated1484_Smaller(dropped)
                 }
                 return result
             } catch let panic {
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if case .`some`(let dropped_1) = temporary {
                         temporary = nil
-                        try Witness1._drop_Associated1359_Smaller(dropped_1)
+                        try Witness1._drop_Associated1484_Smaller(dropped_1)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic, called_closure_0)

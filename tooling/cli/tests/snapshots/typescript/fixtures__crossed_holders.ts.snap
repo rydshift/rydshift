@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, Usize, IntegerCrossing, Str, Fmt, Destructor, Closure, print, Island, Vec, Mem, some, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, LazyCell, Discriminant, HashMap, BTreeMap, VecDeque, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
+import { I32, Isize, U8, Usize, IntegerCrossing, Str, Fmt, Destructor, Closure, print, Island, Vec, Mem, some, ok, err, panicLiteral, unwinding, continued, continueUnwinding, Option, Tuple, LazyCell, Discriminant, HashMap, BTreeMap, VecDeque, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, IterType, Ref, LazyCellType, FormatterType, Peekable, PollType, BoundType, SortLayout, ArrayIter, MapIter, FilterIter, ZipIter, ChainIter, TakeIter, SkipIter, RevIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/crossed_holders.rs", 22, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/crossed_holders.rs", 31, 30);
@@ -47,34 +47,14 @@ const panicSite38 = Location.at("tooling/fixtures/src/crossed_holders.rs", 339, 
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-function dropGlue1<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
-	if (value !== null) {
-		{
-			const dropped = unwrapSome(value) as F;
-			if (drop0 !== void 0) {
-				drop0(dropped);
-			}
-		}
-	}
-}
-function dropGlue2<F>(value: F[], drop0?: (value: F) => void): void {
+function dropGlue1<F>(value: F[], drop0?: (value: F) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
 			drop0(element);
 		}
 	});
 }
-function dropGlue3<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
-	if (value !== null) {
-		{
-			const dropped = unwrapSome(value) as F;
-			if (drop0 !== void 0) {
-				drop0(dropped);
-			}
-		}
-	}
-}
-function dropGlue4<F>(value: [number | bigint, F], drop0?: (value: F) => void): void {
+function dropGlue2<F>(value: [number | bigint, F], drop0?: (value: F) => void): void {
 	{
 		const dropped = value[1];
 		if (drop0 !== void 0) {
@@ -82,11 +62,31 @@ function dropGlue4<F>(value: [number | bigint, F], drop0?: (value: F) => void): 
 		}
 	}
 }
-function dropGlue5<F>(value: [F, number], drop0?: (value: F) => void): void {
+function dropGlue3<F>(value: [F, number], drop0?: (value: F) => void): void {
 	{
 		const dropped = value[0];
 		if (drop0 !== void 0) {
 			drop0(dropped);
+		}
+	}
+}
+function dropGlue4<F>(value: Op<F>, drop0?: (value: F) => void): void {
+	if (value.tag === "Run") {
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	}
+}
+function dropGlue5<F>(value: Op<F>, drop0?: (value: F) => void): void {
+	if (value.tag === "Run") {
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
 		}
 	}
 }
@@ -110,37 +110,17 @@ function dropGlue7<F>(value: Op<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-function dropGlue8<F>(value: Op<F>, drop0?: (value: F) => void): void {
-	if (value.tag === "Run") {
-		{
-			const dropped = value[0];
-			if (drop0 !== void 0) {
-				drop0(dropped);
-			}
-		}
-	}
-}
-function dropGlue9<F>(value: Op<F>, drop0?: (value: F) => void): void {
-	if (value.tag === "Run") {
-		{
-			const dropped = value[0];
-			if (drop0 !== void 0) {
-				drop0(dropped);
-			}
-		}
-	}
-}
-function dropGlue10<F>(value: OptionType<Op<F>>, drop0?: (value: F) => void): void {
+function dropGlue8<F>(value: OptionType<Op<F>>, drop0?: (value: F) => void): void {
 	if (value !== null) {
-		dropGlue9(value, drop0);
+		dropGlue7(value, drop0);
 	}
 }
-function dropGlue11<F>(value: Op<F>[], drop0?: (value: F) => void): void {
+function dropGlue9<F>(value: Op<F>[], drop0?: (value: F) => void): void {
 	Vec.dropEach(value, (element) => {
-		dropGlue9(element, drop0);
+		dropGlue7(element, drop0);
 	});
 }
-function dropGlue12<F extends {
+function dropGlue10<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(value: Guarded<F>, drop0?: (value: F) => void): void {
 	let failure!: unknown;
@@ -163,7 +143,7 @@ function dropGlue12<F extends {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue13<F extends {
+function dropGlue11<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(value: Guarded<F>, drop0?: (value: F) => void): void {
 	let failure!: unknown;
@@ -186,7 +166,7 @@ function dropGlue13<F extends {
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue14<
+function dropGlue12<
 	F,
 	T
 >(value: Labeled<F, T>, drop0?: (value: F) => void, drop1?: (value: T) => void): void {
@@ -220,7 +200,7 @@ function dropGlue14<
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue15<
+function dropGlue13<
 	F,
 	T
 >(value: Labeled<F, T>, drop0?: (value: F) => void, drop1?: (value: T) => void): void {
@@ -254,17 +234,17 @@ function dropGlue15<
 		throw continueUnwinding(failure);
 	}
 }
-function dropGlue16(value: Guarded<{
+function dropGlue14(value: Guarded<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>): void {
 	drop_2(value);
 }
-function dropGlue17(value: Labeled<{
+function dropGlue15(value: Labeled<{
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"], number>): void {
 	drop_3(value, value[Destructor.RECORDS][0]);
 }
-function dropGlue18<F>(value: ResultType<number, F>, drop0?: (value: F) => void): void {
+function dropGlue16<F>(value: ResultType<number, F>, drop0?: (value: F) => void): void {
 	if (value.ok) {} else {
 		{
 			const dropped = value.error;
@@ -274,7 +254,7 @@ function dropGlue18<F>(value: ResultType<number, F>, drop0?: (value: F) => void)
 		}
 	}
 }
-function dropGlue19<F>(value: PollType<F>, drop0?: (value: F) => void): void {
+function dropGlue17<F>(value: PollType<F>, drop0?: (value: F) => void): void {
 	if (value.tag === "Ready") {
 		{
 			const dropped = value[0];
@@ -284,7 +264,7 @@ function dropGlue19<F>(value: PollType<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-function dropGlue20<F>(value: BoundType<F>, drop0?: (value: F) => void): void {
+function dropGlue18<F>(value: BoundType<F>, drop0?: (value: F) => void): void {
 	if (value.tag === "Included" || value.tag === "Excluded") {
 		{
 			const dropped = value[0];
@@ -294,7 +274,7 @@ function dropGlue20<F>(value: BoundType<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
-type Noisy = {
+export type Noisy = {
 	0: number;
 };
 export function drop(self: Noisy): undefined {
@@ -315,19 +295,19 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function offset(base: number, by: number): {
+export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_80215(base, by);
+	return closureOf$[crate]_89409(base, by);
 }
-function noisy(label: number): {
+export function noisy(label: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
 	const held: Noisy = { 0: label } satisfies Noisy;
 	{
 		let unwound = false;
 		try {
-			return closureOf$[crate]_80225(held[0]);
+			return closureOf$[crate]_89419(held[0]);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -341,72 +321,46 @@ function noisy(label: number): {
 		}
 	}
 }
-function runAll<F extends {
+export function runAll<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: ArrayIter<F>, drop0?: (value: F) => void): number {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			live = false;
-			const held: ArrayIter<F> = functions;
-			let s!: {
-				"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound2 = false;
-				try {
-					s = (function_: F): number => {
-						{
-							let unwound = false;
-							try {
-								return function_(panicSite1, Location.stdAt(stdSite0));
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (drop0 !== void 0) {
-										drop0(function_);
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (drop0 !== void 0) {
-										drop0(function_);
-									}
-								}
+			return Iter.sum(Iter.map(functions, (function_: F): number => {
+				{
+					let unwound = false;
+					try {
+						return function_(panicSite1, Location.stdAt(stdSite0));
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (drop0 !== void 0) {
+								drop0(function_);
 							}
-						}
-					};
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							Iter.drop(held);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live2) {
-							Iter.drop(held);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (drop0 !== void 0) {
+								drop0(function_);
+							}
 						}
 					}
 				}
-			}
-			return Iter.sum(Iter.map(held, s), I32);
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+			}), I32);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (live) {
 					Iter.drop(functions);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				if (live) {
 					Iter.drop(functions);
 				}
@@ -414,74 +368,48 @@ function runAll<F extends {
 		}
 	}
 }
-function firstOnly<F extends {
+export function firstOnly<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: ArrayIter<F>, drop0?: (value: F) => void): number {
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
-			const held: OptionType<F> = Iter.next(functions);
-			let s!: {
-				"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"];
-			let live = true;
-			{
-				let unwound2 = false;
-				try {
-					s = (function_: F): number => {
-						{
-							let unwound = false;
-							try {
-								return function_(panicSite2, Location.stdAt(stdSite0));
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (drop0 !== void 0) {
-										drop0(function_);
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (drop0 !== void 0) {
-										drop0(function_);
-									}
-								}
+			return Option.mapOr(Iter.next(functions), 0, (function_: F): number => {
+				{
+					let unwound = false;
+					try {
+						return function_(panicSite2, Location.stdAt(stdSite0));
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (drop0 !== void 0) {
+								drop0(function_);
 							}
-						}
-					};
-					live = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live) {
-							dropGlue1(held, drop0);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live) {
-							dropGlue1(held, drop0);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (drop0 !== void 0) {
+								drop0(function_);
+							}
 						}
 					}
 				}
-			}
-			return Option.mapOr(held, 0, s);
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+			});
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				Iter.drop(functions);
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				Iter.drop(functions);
 			}
 		}
 	}
 }
-function collected<F extends {
+export function collected<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: ArrayIter<F>, layout0: SortLayout | undefined, drop0?: (value: F) => void): [number | bigint, number | bigint, number] {
 	let live = true;
@@ -504,12 +432,12 @@ function collected<F extends {
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
-						dropGlue2(gathered, drop0);
+						dropGlue1(gathered, drop0);
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
-						dropGlue2(gathered, drop0);
+						dropGlue1(gathered, drop0);
 					}
 				}
 			}
@@ -530,7 +458,7 @@ function collected<F extends {
 		}
 	}
 }
-function made<F extends {
+export function made<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, dictionary2: {
 	readonly clone: (value: F, at?: LocationType) => F;
@@ -566,7 +494,7 @@ function made<F extends {
 		}
 	}
 }
-function counted<F extends {
+export function counted<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: ArrayIter<F>, drop0?: (value: F) => void): [number | bigint, [number | bigint, OptionType<number | bigint>]] {
 	return [IntegerCrossing.wideHybrid(Iter.len(functions)), IntegerCrossing.pair(Iter.sizeHint(functions), (crossed) => {
@@ -577,61 +505,33 @@ function counted<F extends {
 		});
 	})] satisfies [number | bigint, [number | bigint, OptionType<number | bigint>]];
 }
-function stepped<F extends {
+export function stepped<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: ArrayIter<F>, drop0?: (value: F) => void): number {
-	const held: OptionType<F> = Iter.next(functions);
-	let s!: number;
-	let s2!: {
-		"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"];
-	let live = true;
-	{
-		let unwound2 = false;
-		try {
-			s = -1;
-			s2 = (function_: F): number => {
-				{
-					let unwound = false;
-					try {
-						return function_(panicSite5, Location.stdAt(stdSite0));
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (drop0 !== void 0) {
-								drop0(function_);
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (drop0 !== void 0) {
-								drop0(function_);
-							}
-						}
+	return Option.mapOr(Iter.next(functions), -1, (function_: F): number => {
+		{
+			let unwound = false;
+			try {
+				return function_(panicSite5, Location.stdAt(stdSite0));
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (drop0 !== void 0) {
+						drop0(function_);
 					}
-				}
-			};
-			live = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live) {
-					dropGlue3(held, drop0);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live) {
-					dropGlue3(held, drop0);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (drop0 !== void 0) {
+						drop0(function_);
+					}
 				}
 			}
 		}
-	}
-	return Option.mapOr(held, s, s2);
+	});
 }
-function peeked<F extends {
+export function peeked<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: Peekable<F>, drop0?: (value: F) => void): [number, number | bigint] {
 	let live = true;
@@ -661,14 +561,14 @@ function peeked<F extends {
 		}
 	}
 }
-function peekLent<F extends {
+export function peekLent<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: Peekable<F>, drop0?: (value: F) => void): number {
 	return Option.mapOr(Iter.peek(functions), 0, (function_: F): number => {
 		return function_(panicSite8, Location.stdAt(stdSite0));
 	});
 }
-function adapted<F extends {
+export function adapted<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(reversed: RevIter<F>, taken: TakeIter<F>, skipped: SkipIter<F>, chained: ChainIter<F>, drop0?: (value: F) => void): number[] {
 	let live = true;
@@ -676,16 +576,16 @@ function adapted<F extends {
 	let live3 = true;
 	let live4 = true;
 	{
-		let unwound6 = false;
+		let unwound5 = false;
 		try {
 			{
-				let unwound5 = false;
+				let unwound4 = false;
 				try {
 					{
-						let unwound4 = false;
+						let unwound3 = false;
 						try {
 							{
-								let unwound3 = false;
+								let unwound2 = false;
 								try {
 									live = false;
 									const s: RevIter<F> = reversed;
@@ -694,54 +594,28 @@ function adapted<F extends {
 									live3 = false;
 									const s3: ChainIter<F> = Iter.chain(s2, skipped, drop0);
 									live4 = false;
-									const held: ChainIter<F> = Iter.chain(s3, chained, drop0);
-									let s4!: {
-										"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-									}["call"];
-									let live5 = true;
-									{
-										let unwound2 = false;
-										try {
-											s4 = (function_: F): number => {
-												{
-													let unwound = false;
-													try {
-														return function_(panicSite9, Location.stdAt(stdSite0));
-													} catch (thrown) {
-														unwound = true;
-														unwinding(thrown, () => {
-															if (drop0 !== void 0) {
-																drop0(function_);
-															}
-														});
-														throw thrown;
-													} finally {
-														if (!unwound) {
-															if (drop0 !== void 0) {
-																drop0(function_);
-															}
-														}
+									return Iter.collectVec(Iter.map(Iter.chain(s3, chained, drop0), (function_: F): number => {
+										{
+											let unwound = false;
+											try {
+												return function_(panicSite9, Location.stdAt(stdSite0));
+											} catch (thrown) {
+												unwound = true;
+												unwinding(thrown, () => {
+													if (drop0 !== void 0) {
+														drop0(function_);
 													}
-												}
-											};
-											live5 = false;
-										} catch (thrown2) {
-											unwound2 = true;
-											unwinding(thrown2, () => {
-												if (live5) {
-													Iter.drop(held);
-												}
-											});
-											throw thrown2;
-										} finally {
-											if (!unwound2) {
-												if (live5) {
-													Iter.drop(held);
+												});
+												throw thrown;
+											} finally {
+												if (!unwound) {
+													if (drop0 !== void 0) {
+														drop0(function_);
+													}
 												}
 											}
 										}
-									}
-									return Iter.collectVec(Iter.map(held, s4), void 0, {
+									}), void 0, {
 										size: 4,
 										align: 4,
 										copy: true,
@@ -751,64 +625,64 @@ function adapted<F extends {
 										identity: "[identity]",
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
-								} catch (thrown3) {
-									unwound3 = true;
-									unwinding(thrown3, () => {
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
 										if (live4) {
 											Iter.drop(chained);
 										}
 									});
-									throw thrown3;
+									throw thrown2;
 								} finally {
-									if (!unwound3) {
+									if (!unwound2) {
 										if (live4) {
 											Iter.drop(chained);
 										}
 									}
 								}
 							}
-						} catch (thrown4) {
-							unwound4 = true;
-							unwinding(thrown4, () => {
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
 								if (live3) {
 									Iter.drop(skipped);
 								}
 							});
-							throw thrown4;
+							throw thrown3;
 						} finally {
-							if (!unwound4) {
+							if (!unwound3) {
 								if (live3) {
 									Iter.drop(skipped);
 								}
 							}
 						}
 					}
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
 						if (live2) {
 							Iter.drop(taken);
 						}
 					});
-					throw thrown5;
+					throw thrown4;
 				} finally {
-					if (!unwound5) {
+					if (!unwound4) {
 						if (live2) {
 							Iter.drop(taken);
 						}
 					}
 				}
 			}
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				if (live) {
 					Iter.drop(reversed);
 				}
 			});
-			throw thrown6;
+			throw thrown5;
 		} finally {
-			if (!unwound6) {
+			if (!unwound5) {
 				if (live) {
 					Iter.drop(reversed);
 				}
@@ -816,97 +690,71 @@ function adapted<F extends {
 		}
 	}
 }
-function numbered<F extends {
+export function numbered<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: MapIter<[number, F], [number | bigint, F]>, drop0?: (value: F) => void): [number | bigint, number][] {
 	let live = true;
 	{
-		let unwound4 = false;
+		let unwound3 = false;
 		try {
 			live = false;
-			const held: MapIter<[number, F], [number | bigint, F]> = functions;
-			let s!: {
-				"call"(arg0: [number | bigint, F], caller0?: LocationType, traitCaller?: LocationType): [number | bigint, number];
-			}["call"];
-			let live2 = true;
-			{
-				let unwound3 = false;
-				try {
-					s = (parameter: [number | bigint, F]): [number | bigint, number] => {
-						let moved = false;
-						moved = true;
-						let index!: number | bigint;
-						let function_!: F;
-						const patternValue = parameter;
-						true && (index = patternValue[0], true) && (function_ = patternValue[1], true);
+			return Iter.collectVec(Iter.map(functions, (parameter: [number | bigint, F]): [number | bigint, number] => {
+				let moved = false;
+				moved = true;
+				let index!: number | bigint;
+				let function_!: F;
+				const patternValue = parameter;
+				true && (index = patternValue[0], true) && (function_ = patternValue[1], true);
+				{
+					let unwound2 = false;
+					try {
 						{
-							let unwound2 = false;
+							let unwound = false;
 							try {
-								{
-									let unwound = false;
-									try {
-										return [index, function_(panicSite10, Location.stdAt(stdSite0))] satisfies [number | bigint, number];
-									} catch (thrown) {
-										unwound = true;
-										unwinding(thrown, () => {
-											if (drop0 !== void 0) {
-												drop0(function_);
-											}
-										});
-										throw thrown;
-									} finally {
-										if (!unwound) {
-											if (drop0 !== void 0) {
-												drop0(function_);
-											}
-										}
-									}
-								}
-							} catch (thrown2) {
-								unwound2 = true;
-								unwinding(thrown2, () => {
-									if (!moved) {
-										{
-											const dropped2 = parameter[1];
-											if (drop0 !== void 0) {
-												drop0(dropped2);
-											}
-										}
+								return [index, function_(panicSite10, Location.stdAt(stdSite0))] satisfies [number | bigint, number];
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (drop0 !== void 0) {
+										drop0(function_);
 									}
 								});
-								throw thrown2;
+								throw thrown;
 							} finally {
-								if (!unwound2) {
-									if (!moved) {
-										{
-											const dropped2 = parameter[1];
-											if (drop0 !== void 0) {
-												drop0(dropped2);
-											}
-										}
+								if (!unwound) {
+									if (drop0 !== void 0) {
+										drop0(function_);
 									}
 								}
 							}
 						}
-					};
-					live2 = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live2) {
-							Iter.drop(held);
-						}
-					});
-					throw thrown3;
-				} finally {
-					if (!unwound3) {
-						if (live2) {
-							Iter.drop(held);
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (!moved) {
+								{
+									const dropped2 = parameter[1];
+									if (drop0 !== void 0) {
+										drop0(dropped2);
+									}
+								}
+							}
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (!moved) {
+								{
+									const dropped2 = parameter[1];
+									if (drop0 !== void 0) {
+										drop0(dropped2);
+									}
+								}
+							}
 						}
 					}
 				}
-			}
-			return Iter.collectVec(Iter.map(held, s), void 0, {
+			}), void 0, {
 				size: 16,
 				align: 8,
 				copy: true,
@@ -916,16 +764,16 @@ function numbered<F extends {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					Iter.drop(functions);
 				}
 			});
-			throw thrown4;
+			throw thrown3;
 		} finally {
-			if (!unwound4) {
+			if (!unwound3) {
 				if (live) {
 					Iter.drop(functions);
 				}
@@ -933,97 +781,71 @@ function numbered<F extends {
 		}
 	}
 }
-function zipped<F extends {
+export function zipped<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(pairs: ZipIter<F, number>, drop0?: (value: F) => void): number[] {
 	let live = true;
 	{
-		let unwound4 = false;
+		let unwound3 = false;
 		try {
 			live = false;
-			const held: ZipIter<F, number> = pairs;
-			let s!: {
-				"call"(arg0: [F, number], caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound3 = false;
-				try {
-					s = (parameter: [F, number]): number => {
-						let moved = false;
-						moved = true;
-						let function_!: F;
-						let added!: number;
-						const patternValue = parameter;
-						true && (function_ = patternValue[0], true) && (added = patternValue[1], true);
+			return Iter.collectVec(Iter.map(pairs, (parameter: [F, number]): number => {
+				let moved = false;
+				moved = true;
+				let function_!: F;
+				let added!: number;
+				const patternValue = parameter;
+				true && (function_ = patternValue[0], true) && (added = patternValue[1], true);
+				{
+					let unwound2 = false;
+					try {
 						{
-							let unwound2 = false;
+							let unwound = false;
 							try {
-								{
-									let unwound = false;
-									try {
-										return I32.add(function_(panicSite11, Location.stdAt(stdSite0)), added, panicSite11);
-									} catch (thrown) {
-										unwound = true;
-										unwinding(thrown, () => {
-											if (drop0 !== void 0) {
-												drop0(function_);
-											}
-										});
-										throw thrown;
-									} finally {
-										if (!unwound) {
-											if (drop0 !== void 0) {
-												drop0(function_);
-											}
-										}
-									}
-								}
-							} catch (thrown2) {
-								unwound2 = true;
-								unwinding(thrown2, () => {
-									if (!moved) {
-										{
-											const dropped2 = parameter[0];
-											if (drop0 !== void 0) {
-												drop0(dropped2);
-											}
-										}
+								return I32.add(function_(panicSite11, Location.stdAt(stdSite0)), added, panicSite11);
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (drop0 !== void 0) {
+										drop0(function_);
 									}
 								});
-								throw thrown2;
+								throw thrown;
 							} finally {
-								if (!unwound2) {
-									if (!moved) {
-										{
-											const dropped2 = parameter[0];
-											if (drop0 !== void 0) {
-												drop0(dropped2);
-											}
-										}
+								if (!unwound) {
+									if (drop0 !== void 0) {
+										drop0(function_);
 									}
 								}
 							}
 						}
-					};
-					live2 = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live2) {
-							Iter.drop(held);
-						}
-					});
-					throw thrown3;
-				} finally {
-					if (!unwound3) {
-						if (live2) {
-							Iter.drop(held);
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (!moved) {
+								{
+									const dropped2 = parameter[0];
+									if (drop0 !== void 0) {
+										drop0(dropped2);
+									}
+								}
+							}
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (!moved) {
+								{
+									const dropped2 = parameter[0];
+									if (drop0 !== void 0) {
+										drop0(dropped2);
+									}
+								}
+							}
 						}
 					}
 				}
-			}
-			return Iter.collectVec(Iter.map(held, s), void 0, {
+			}), void 0, {
 				size: 4,
 				align: 4,
 				copy: true,
@@ -1033,16 +855,16 @@ function zipped<F extends {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					Iter.drop(pairs);
 				}
 			});
-			throw thrown4;
+			throw thrown3;
 		} finally {
-			if (!unwound4) {
+			if (!unwound3) {
 				if (live) {
 					Iter.drop(pairs);
 				}
@@ -1050,7 +872,7 @@ function zipped<F extends {
 		}
 	}
 }
-function mapped<
+export function mapped<
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
@@ -1081,7 +903,7 @@ function mapped<
 		}
 	}
 }
-function kept<
+export function kept<
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
@@ -1091,57 +913,31 @@ function kept<
 >(kept2: FilterIter<F>, drop0?: (value: F) => void, drop1?: (value: P) => void): number[] {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			live = false;
-			const held: FilterIter<F> = kept2;
-			let s!: {
-				"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound2 = false;
-				try {
-					s = (function_: F): number => {
-						{
-							let unwound = false;
-							try {
-								return function_(panicSite12, Location.stdAt(stdSite0));
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (drop0 !== void 0) {
-										drop0(function_);
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (drop0 !== void 0) {
-										drop0(function_);
-									}
-								}
+			return Iter.collectVec(Iter.map(kept2, (function_: F): number => {
+				{
+					let unwound = false;
+					try {
+						return function_(panicSite12, Location.stdAt(stdSite0));
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (drop0 !== void 0) {
+								drop0(function_);
 							}
-						}
-					};
-					live2 = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live2) {
-							Iter.drop(held);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live2) {
-							Iter.drop(held);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (drop0 !== void 0) {
+								drop0(function_);
+							}
 						}
 					}
 				}
-			}
-			return Iter.collectVec(Iter.map(held, s), void 0, {
+			}), void 0, {
 				size: 4,
 				align: 4,
 				copy: true,
@@ -1151,16 +947,16 @@ function kept<
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (live) {
 					Iter.drop(kept2);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				if (live) {
 					Iter.drop(kept2);
 				}
@@ -1168,116 +964,90 @@ function kept<
 		}
 	}
 }
-function heldElsewhere<F extends {
+export function heldElsewhere<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(queued: ArrayIter<F>, valued: IterType<F>, ordered: IterType<F>, drop0?: (value: F) => void): number {
 	let live = true;
 	let live2 = true;
 	let live3 = true;
 	{
-		let unwound5 = false;
+		let unwound4 = false;
 		try {
 			{
-				let unwound4 = false;
+				let unwound3 = false;
 				try {
 					{
-						let unwound3 = false;
+						let unwound2 = false;
 						try {
 							live = false;
 							const s: ArrayIter<F> = queued;
 							live2 = false;
 							const s2: ChainIter<F> = Iter.chain(s, valued);
 							live3 = false;
-							const held: ChainIter<F> = Iter.chain(s2, ordered);
-							let s3!: {
-								"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): number;
-							}["call"];
-							let live4 = true;
-							{
-								let unwound2 = false;
-								try {
-									s3 = (function_: F): number => {
-										{
-											let unwound = false;
-											try {
-												return function_(panicSite13, Location.stdAt(stdSite0));
-											} catch (thrown) {
-												unwound = true;
-												unwinding(thrown, () => {
-													if (drop0 !== void 0) {
-														drop0(function_);
-													}
-												});
-												throw thrown;
-											} finally {
-												if (!unwound) {
-													if (drop0 !== void 0) {
-														drop0(function_);
-													}
-												}
+							return Iter.sum(Iter.map(Iter.chain(s2, ordered), (function_: F): number => {
+								{
+									let unwound = false;
+									try {
+										return function_(panicSite13, Location.stdAt(stdSite0));
+									} catch (thrown) {
+										unwound = true;
+										unwinding(thrown, () => {
+											if (drop0 !== void 0) {
+												drop0(function_);
 											}
-										}
-									};
-									live4 = false;
-								} catch (thrown2) {
-									unwound2 = true;
-									unwinding(thrown2, () => {
-										if (live4) {
-											Iter.drop(held);
-										}
-									});
-									throw thrown2;
-								} finally {
-									if (!unwound2) {
-										if (live4) {
-											Iter.drop(held);
+										});
+										throw thrown;
+									} finally {
+										if (!unwound) {
+											if (drop0 !== void 0) {
+												drop0(function_);
+											}
 										}
 									}
 								}
-							}
-							return Iter.sum(Iter.map(held, s3), I32);
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
+							}), I32);
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
 								if (live3) {
 									Iter.drop(ordered);
 								}
 							});
-							throw thrown3;
+							throw thrown2;
 						} finally {
-							if (!unwound3) {
+							if (!unwound2) {
 								if (live3) {
 									Iter.drop(ordered);
 								}
 							}
 						}
 					}
-				} catch (thrown4) {
-					unwound4 = true;
-					unwinding(thrown4, () => {
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
 						if (live2) {
 							Iter.drop(valued);
 						}
 					});
-					throw thrown4;
+					throw thrown3;
 				} finally {
-					if (!unwound4) {
+					if (!unwound3) {
 						if (live2) {
 							Iter.drop(valued);
 						}
 					}
 				}
 			}
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
 				if (live) {
 					Iter.drop(queued);
 				}
 			});
-			throw thrown5;
+			throw thrown4;
 		} finally {
-			if (!unwound5) {
+			if (!unwound4) {
 				if (live) {
 					Iter.drop(queued);
 				}
@@ -1285,7 +1055,7 @@ function heldElsewhere<F extends {
 		}
 	}
 }
-function iterators(): undefined {
+export function iterators(): undefined {
 	const base: number = 3;
 	let v!: Arguments;
 	const args: [number] = [runAll<{
@@ -1450,7 +1220,7 @@ function iterators(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	let lent: ArrayIter<{
+	let lent2: ArrayIter<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]> = Vec.intoIter<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -1473,7 +1243,7 @@ function iterators(): undefined {
 	let v5!: Arguments;
 	const args9: [[number | bigint, [number | bigint, OptionType<number | bigint>]]] = [counted<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(lent)] satisfies [[number | bigint, [number | bigint, OptionType<number | bigint>]]];
+	}["call"]>(lent2)] satisfies [[number | bigint, [number | bigint, OptionType<number | bigint>]]];
 	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[number | bigint, [number | bigint, OptionType<number | bigint>]]>([Usize.Debug, Tuple.Debug<[number | bigint, OptionType<number | bigint>]>([Usize.Debug, Option.Debug(Usize.Debug)])]).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
@@ -1490,9 +1260,9 @@ function iterators(): undefined {
 	let v6!: Arguments;
 	const args11: [number, number] = [stepped<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(lent), stepped<{
+	}["call"]>(lent2), stepped<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(lent)] satisfies [number, number];
+	}["call"]>(lent2)] satisfies [number, number];
 	const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt), Fmt.arg(args11[1], I32.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -1521,7 +1291,7 @@ function iterators(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
-	const args13: [number[]] = [Iter.collectVec(Iter.map(lent, (function_2: {
+	const args13: [number[]] = [Iter.collectVec(Iter.map(lent2, (function_2: {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]): number => {
 		return function_2(panicSite15, Location.stdAt(stdSite0));
@@ -1808,13 +1578,13 @@ function iterators(): undefined {
 	print(v15);
 	return;
 }
-type Op<F> = {
+export type Op<F> = {
 	readonly tag: "Run";
 	0: F;
 } | {
 	readonly tag: "Skip";
 };
-function apply<F extends {
+export function apply<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(op: Op<F>, drop0?: (value: F) => void): number {
 	let moved = false;
@@ -1865,7 +1635,7 @@ function apply<F extends {
 						}
 					}
 				} else {
-					dropGlue6(op, drop0);
+					dropGlue4(op, drop0);
 				}
 			});
 			throw thrown2;
@@ -1881,13 +1651,13 @@ function apply<F extends {
 						}
 					}
 				} else {
-					dropGlue6(op, drop0);
+					dropGlue4(op, drop0);
 				}
 			}
 		}
 	}
 }
-function applyLent<F extends {
+export function applyLent<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(op: Op<F>, drop0?: (value: F) => void): number {
 	let matched: boolean = false;
@@ -1902,7 +1672,7 @@ function applyLent<F extends {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function replaced<F extends {
+export function replaced<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(op: Op<F>, with_: F, drop0?: (value: F) => void): undefined {
 	let live = true;
@@ -1910,23 +1680,25 @@ function replaced<F extends {
 		let unwound2 = false;
 		try {
 			live = false;
-			const value: Op<F> = ({
-				tag: "Run",
-				0: with_
-			} satisfies Op<F>) as Op<F>;
 			{
 				let unwound = false;
 				try {
-					dropGlue7(op, drop0);
+					dropGlue5(op, drop0);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
-						Mem.replaceObject(op, value);
+						Mem.replaceObject(op, ({
+							tag: "Run",
+							0: with_
+						} satisfies Op<F>) as Op<F>);
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
-						Mem.replaceObject(op, value);
+						Mem.replaceObject(op, ({
+							tag: "Run",
+							0: with_
+						} satisfies Op<F>) as Op<F>);
 					}
 				}
 			}
@@ -1952,7 +1724,7 @@ function replaced<F extends {
 		}
 	}
 }
-function identity<F extends {
+export function identity<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(op: Op<F>, drop0?: (value: F) => void): Op<F> {
 	let live = true;
@@ -1965,20 +1737,20 @@ function identity<F extends {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue8(op, drop0);
+					dropGlue6(op, drop0);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue8(op, drop0);
+					dropGlue6(op, drop0);
 				}
 			}
 		}
 	}
 }
-function applyAll<F extends {
+export function applyAll<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(ops: Op<F>[], maybe: OptionType<Op<F>>, layout0: SortLayout, drop0?: (value: F) => void): number {
 	let live = true;
@@ -1991,7 +1763,7 @@ function applyAll<F extends {
 				try {
 					live = false;
 					const held: ArrayIter<Op<F>> = Vec.intoIter<Op<F>>(ops, (value: Op<F>): void => {
-						dropGlue9(value, drop0);
+						dropGlue7(value, drop0);
 					});
 					let s!: {
 						"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -2000,7 +1772,7 @@ function applyAll<F extends {
 					{
 						let unwound = false;
 						try {
-							s = (Island.instanceValue("[crate]:81070:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+							s = (Island.instanceValue("[crate]:90262:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 								return (argument0: Op<F>): number => {
 									return apply<F>(argument0, drop0);
 								};
@@ -2036,7 +1808,7 @@ function applyAll<F extends {
 						let unwound2 = false;
 						try {
 							s2 = -1;
-							s3 = (Island.instanceValue("[crate]:81075:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+							s3 = (Island.instanceValue("[crate]:90267:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 								return (argument0: Op<F>): number => {
 									return apply<F>(argument0, drop0);
 								};
@@ -2048,14 +1820,14 @@ function applyAll<F extends {
 							unwound2 = true;
 							unwinding(thrown2, () => {
 								if (live4) {
-									dropGlue10(held2, drop0);
+									dropGlue8(held2, drop0);
 								}
 							});
 							throw thrown2;
 						} finally {
 							if (!unwound2) {
 								if (live4) {
-									dropGlue10(held2, drop0);
+									dropGlue8(held2, drop0);
 								}
 							}
 						}
@@ -2065,14 +1837,14 @@ function applyAll<F extends {
 					unwound3 = true;
 					unwinding(thrown3, () => {
 						if (live2) {
-							dropGlue10(maybe, drop0);
+							dropGlue8(maybe, drop0);
 						}
 					});
 					throw thrown3;
 				} finally {
 					if (!unwound3) {
 						if (live2) {
-							dropGlue10(maybe, drop0);
+							dropGlue8(maybe, drop0);
 						}
 					}
 				}
@@ -2081,20 +1853,20 @@ function applyAll<F extends {
 			unwound4 = true;
 			unwinding(thrown4, () => {
 				if (live) {
-					dropGlue11(ops, drop0);
+					dropGlue9(ops, drop0);
 				}
 			});
 			throw thrown4;
 		} finally {
 			if (!unwound4) {
 				if (live) {
-					dropGlue11(ops, drop0);
+					dropGlue9(ops, drop0);
 				}
 			}
 		}
 	}
 }
-function enums(): undefined {
+export function enums(): undefined {
 	const base: number = 3;
 	let v!: Arguments;
 	const base2: number = base;
@@ -2298,7 +2070,7 @@ function enums(): undefined {
 	print(v5);
 	return;
 }
-type Guarded<F> = {
+export type Guarded<F> = {
 	function_: F;
 };
 export function drop_2<F extends {
@@ -2321,7 +2093,7 @@ export function drop_2<F extends {
 	print(v);
 	return;
 }
-function guarded<F extends {
+export function guarded<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(guard: Guarded<F>, drop0?: (value: F) => void): number {
 	{
@@ -2331,17 +2103,17 @@ function guarded<F extends {
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue12(guard, drop0);
+				dropGlue10(guard, drop0);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue12(guard, drop0);
+				dropGlue10(guard, drop0);
 			}
 		}
 	}
 }
-function guardedBack<F extends {
+export function guardedBack<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(guard: Guarded<F>, drop0?: (value: F) => void): Guarded<F> {
 	let live = true;
@@ -2369,25 +2141,25 @@ function guardedBack<F extends {
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue13(guard, drop0);
+					dropGlue11(guard, drop0);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue13(guard, drop0);
+					dropGlue11(guard, drop0);
 				}
 			}
 		}
 	}
 }
-function guardedLent<F extends {
+export function guardedLent<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(guard: Guarded<F>, drop0?: (value: F) => void): number {
 	return guard.function_(panicSite26, Location.stdAt(stdSite0));
 }
-type Labeled<
+export type Labeled<
 	F,
 	T
 > = {
@@ -2420,7 +2192,7 @@ export function drop_3<
 	print(v);
 	return;
 }
-function labeled<
+export function labeled<
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
@@ -2435,17 +2207,17 @@ function labeled<
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				dropGlue14(held, drop0, drop1);
+				dropGlue12(held, drop0, drop1);
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				dropGlue14(held, drop0, drop1);
+				dropGlue12(held, drop0, drop1);
 			}
 		}
 	}
 }
-function relabeled<
+export function relabeled<
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
@@ -2478,20 +2250,20 @@ function relabeled<
 			unwound = true;
 			unwinding(thrown, () => {
 				if (live) {
-					dropGlue15(held, drop0, drop1);
+					dropGlue13(held, drop0, drop1);
 				}
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
 				if (live) {
-					dropGlue15(held, drop0, drop1);
+					dropGlue13(held, drop0, drop1);
 				}
 			}
 		}
 	}
 }
-function destructors(): undefined {
+export function destructors(): undefined {
 	const base: number = 3;
 	let v!: Arguments;
 	const base2: number = base;
@@ -2547,7 +2319,7 @@ function destructors(): undefined {
 			}]);
 			print(v2);
 			live = false;
-			dropGlue16(kept2);
+			dropGlue14(kept2);
 			let v3!: Arguments;
 			const base4: number = base;
 			const args5: [number] = [labeled<{
@@ -2608,21 +2380,21 @@ function destructors(): undefined {
 					}]);
 					print(v4);
 					live2 = false;
-					dropGlue17(back);
+					dropGlue15(back);
 					print(Fmt.compose(["end\n"], [], []));
 					return;
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
 						if (live2) {
-							dropGlue17(back);
+							dropGlue15(back);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (live2) {
-							dropGlue17(back);
+							dropGlue15(back);
 						}
 					}
 				}
@@ -2631,20 +2403,20 @@ function destructors(): undefined {
 			unwound2 = true;
 			unwinding(thrown2, () => {
 				if (live) {
-					dropGlue16(kept2);
+					dropGlue14(kept2);
 				}
 			});
 			throw thrown2;
 		} finally {
 			if (!unwound2) {
 				if (live) {
-					dropGlue16(kept2);
+					dropGlue14(kept2);
 				}
 			}
 		}
 	}
 }
-function flowed<F extends {
+export function flowed<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(flow: ResultType<number, F>, drop0?: (value: F) => void): number {
 	let moved = false;
@@ -2696,7 +2468,7 @@ function flowed<F extends {
 						}
 					}
 				} else {
-					dropGlue18(flow, drop0);
+					dropGlue16(flow, drop0);
 				}
 			});
 			throw thrown2;
@@ -2712,13 +2484,13 @@ function flowed<F extends {
 						}
 					}
 				} else {
-					dropGlue18(flow, drop0);
+					dropGlue16(flow, drop0);
 				}
 			}
 		}
 	}
 }
-function polled<F extends {
+export function polled<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(poll: PollType<F>, drop0?: (value: F) => void): number {
 	let moved = false;
@@ -2769,7 +2541,7 @@ function polled<F extends {
 						}
 					}
 				} else {
-					dropGlue19(poll, drop0);
+					dropGlue17(poll, drop0);
 				}
 			});
 			throw thrown2;
@@ -2785,13 +2557,13 @@ function polled<F extends {
 						}
 					}
 				} else {
-					dropGlue19(poll, drop0);
+					dropGlue17(poll, drop0);
 				}
 			}
 		}
 	}
 }
-function bounded<F extends {
+export function bounded<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(bound: BoundType<F>, drop0?: (value: F) => void): number {
 	let moved = false;
@@ -2867,7 +2639,7 @@ function bounded<F extends {
 						}
 					}
 				} else {
-					dropGlue20(bound, drop0);
+					dropGlue18(bound, drop0);
 				}
 			});
 			throw thrown3;
@@ -2883,13 +2655,13 @@ function bounded<F extends {
 						}
 					}
 				} else {
-					dropGlue20(bound, drop0);
+					dropGlue18(bound, drop0);
 				}
 			}
 		}
 	}
 }
-function forced<
+export function forced<
 	F extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"],
@@ -2899,7 +2671,7 @@ function forced<
 >(cell2: LazyCellType<F>, drop0?: (value: F) => void, drop1?: (value: I) => void): number {
 	return LazyCell.force(cell2)(panicSite37, Location.stdAt(stdSite0));
 }
-function standard(): undefined {
+export function standard(): undefined {
 	const base: number = 3;
 	let v!: Arguments;
 	const args: [number, number] = [flowed<{
@@ -3097,20 +2869,22 @@ export function main(): undefined {
 (function<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(ops: Op<F>[], maybe: OptionType<Op<F>>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:81070:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:90262:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: Op<F>): number => {
 			return apply<F>(argument0, drop0);
 		};
 	}) as unknown) as {
 		"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"], (Island.instanceValue("[crate]:81075:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	}["call"], (Island.instanceValue("[crate]:90267:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: Op<F>): number => {
 			return apply<F>(argument0, drop0);
 		};
 	}) as unknown) as {
 		"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]];
-})(void 0 as never, void 0 as never, {
+})<{
+	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(void 0 as never, void 0 as never, {
 	size: 8,
 	align: 4,
 	copy: true,
@@ -3120,16 +2894,16 @@ export function main(): undefined {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:2356", function<F extends {
+Island.registerMaker("values:[crate]:2696", function<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(ops: Op<F>[], maybe: OptionType<Op<F>>, layout0: SortLayout, drop0?: (value: F) => void): unknown {
-	return [(Island.instanceValue("[crate]:81070:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	return [(Island.instanceValue("[crate]:90262:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: Op<F>): number => {
 			return apply<F>(argument0, drop0);
 		};
 	}) as unknown) as {
 		"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"], (Island.instanceValue("[crate]:81075:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+	}["call"], (Island.instanceValue("[crate]:90267:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: Op<F>): number => {
 			return apply<F>(argument0, drop0);
 		};
@@ -3137,16 +2911,16 @@ Island.registerMaker("values:[crate]:2356", function<F extends {
 		"call"(arg0: Op<F>, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]];
 } as never);
-const closureOf$[crate]_80215 = (base2: number, by2: number): {
+const closureOf$[crate]_89409 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:80215", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:89409", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:80215", Island.of<[number, number]>({
+Island.registerClosure("[crate]:89409", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -3154,20 +2928,20 @@ Island.registerClosure("[crate]:80215", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_80215);
-const closureOf$[crate]_80225 = (held2: number): {
+}), closureOf$[crate]_89409);
+const closureOf$[crate]_89419 = (held2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const held3: number = held2;
-	return Island.closureMade("[crate]:80225", [held2], (): number => {
+	return Island.closureMade("[crate]:89419", [held2], (): number => {
 		return held3;
 	});
 };
-Island.registerClosure("[crate]:80225", Island.of<[number]>({
+Island.registerClosure("[crate]:89419", Island.of<[number]>({
 	encode: (writer, value) => {
 		Island.u8.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_80225);
+}), closureOf$[crate]_89419);

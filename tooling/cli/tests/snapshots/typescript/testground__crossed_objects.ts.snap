@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, IntegerCrossing, Fmt, Dyn, Closure, print, Island, Vec, some, panicLiteral, unwinding, Option, Tuple, deref, Discriminant, HashMap, BTreeMap, BinaryHeap, PeekMut, Iter, Location, Future, Waker, Context, RandomState } from "@rydshift/mirror";
+import { I32, U8, IntegerCrossing, Fmt, Dyn, Closure, print, Island, Vec, Ptr, some, panicLiteral, unwinding, Option, Tuple, deref, derefPlace, Discriminant, HashMap, BTreeMap, BinaryHeap, PeekMut, Iter, Location, Future, Waker, Context, RandomState } from "@rydshift/mirror";
 import type { DynType, OptionType, Arguments, Argument, Ref, OrderingType, HashMapType, BTreeMapType, BinaryHeapType, PeekMutType, EntryType, BTreeEntryType, RandomStateType, FutureType, ContextType, PollType, SortLayout, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 import { iteratedImpls, packed } from "./crossed_objects/handed_iterators.ts";
 import { placedRows } from "./crossed_objects/placed_rows.ts";
@@ -64,12 +64,12 @@ function dropGlue4<F>(value: F[], drop0?: (value: F) => void): void {
 export function step(by: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_84409(by);
+	return closureOf$[crate]_87421(by);
 }
 export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_84420(base, by);
+	return closureOf$[crate]_87432(base, by);
 }
 export type HandlerRecord<
 	Self,
@@ -486,6 +486,7 @@ export function madeFrom<F extends {
 	}
 }
 export function objects(): undefined {
+	const doublerAddress = Ptr.storage(0n);
 	let v!: Arguments;
 	const vt = impl0<{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -1478,7 +1479,7 @@ export function lowered<F extends {
 	{
 		let unwound = false;
 		try {
-			PeekMut.place(top).v.priority = 0;
+			derefPlace<Job<F>>((PeekMut.place(top).v as unknown) as Job<F>).priority = 0;
 			return top.v.run(panicSite15, Location.stdAt(stdSite0));
 		} catch (thrown) {
 			unwound = true;
@@ -1622,7 +1623,11 @@ export function heaps(): undefined {
 				{
 					let unwound2 = false;
 					try {
-						PeekMut.place(back).v.priority = 1;
+						derefPlace<Job<{
+							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+						}["call"]>>((PeekMut.place(back).v as unknown) as Job<{
+							"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+						}["call"]>).priority = 1;
 						let v2!: Arguments;
 						const args3: [number] = [back.v.run(panicSite16, Location.stdAt(stdSite0))] satisfies [number];
 						const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
@@ -2109,7 +2114,7 @@ export function noisy(value: number): {
 		let unwound = false;
 		try {
 			live = false;
-			return closureOf$[crate]_85599(held);
+			return closureOf$[crate]_88611(held);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -2632,32 +2637,32 @@ export function impl8<F extends {
 	};
 	return record7;
 }
-const closureOf$[crate]_84409 = (by2: number): {
+const closureOf$[crate]_87421 = (by2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const by3: number = by2;
-	return Island.closureMade("[crate]:84409", [by2], (value: number): number => {
+	return Island.closureMade("[crate]:87421", [by2], (value: number): number => {
 		return U8.wrappingAdd(value, by3);
 	});
 };
-Island.registerClosure("[crate]:84409", Island.of<[number]>({
+Island.registerClosure("[crate]:87421", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_84409);
-const closureOf$[crate]_84420 = (base2: number, by2: number): {
+}), closureOf$[crate]_87421);
+const closureOf$[crate]_87432 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:84420", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:87432", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:84420", Island.of<[number, number]>({
+Island.registerClosure("[crate]:87432", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -2665,13 +2670,13 @@ Island.registerClosure("[crate]:84420", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_84420);
-const closureOf$[crate]_85599 = (held2: Noisy): {
+}), closureOf$[crate]_87432);
+const closureOf$[crate]_88611 = (held2: Noisy): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const held3: Noisy = held2;
 	let owned = true;
-	return Island.closureMade("[crate]:85599", [held2], Closure.owning((): number => {
+	return Island.closureMade("[crate]:88611", [held2], Closure.owning((): number => {
 		return Noisy.value(held3);
 	}, (): void => {
 		if (owned) {
@@ -2679,7 +2684,7 @@ const closureOf$[crate]_85599 = (held2: Noisy): {
 		}
 	}));
 };
-Island.registerClosure("[crate]:85599", Island.of<[Noisy]>({
+Island.registerClosure("[crate]:88611", Island.of<[Noisy]>({
 	encode: (writer, value2) => {
 		Island.of<Noisy>({
 			encode: (writer2, value3) => {
@@ -2700,4 +2705,4 @@ Island.registerClosure("[crate]:85599", Island.of<[Noisy]>({
 			}
 		}).decode(reader)];
 	}
-}), closureOf$[crate]_85599);
+}), closureOf$[crate]_88611);

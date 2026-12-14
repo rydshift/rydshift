@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_computed_consts.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Fmt, print, Vec, panicLiteral, Discriminant, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Fmt, print, Vec, panicLiteral, continued, continueUnwinding, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SortLayout } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 6, 5);
 const panicSite1 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 36, 17);
@@ -11,6 +11,39 @@ const panicSite3 = Location.at("tooling/testground/computed_consts/src/computed_
 const panicSite4 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 74, 17);
 const panicSite5 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 93, 34);
 const panicSite6 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 93, 5);
+const panicSite7 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 108, 22);
+const panicSite8 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 125, 17);
+const panicSite9 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 132, 17);
+const panicSite10 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 132, 5);
+const panicSite11 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 141, 38);
+const panicSite12 = Location.at("tooling/testground/computed_consts/src/computed_constants.rs", 141, 5);
+function dropGlue1(value: Dropped, N: number | bigint): void {
+	drop(value, N);
+}
+function dropGlue0(value: [Dropped, number], const0: number | bigint): void {
+	dropGlue1(value[0], const0);
+}
+function dropGlue2(value: Holding, M: number | bigint): void {
+	let v2!: number | bigint;
+	v2 = Usize.add(M, 1, panicSite7);
+	dropGlue1(value._held, v2);
+}
+function dropGlue3(value: [Holding, Holding], const0: number | bigint, const1: number | bigint): void {
+	let failure!: unknown;
+	try {
+		dropGlue2(value[0], const0);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue2(value[1], const1);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
 export function dbl(value: number | bigint): number | bigint {
 	return Usize.mul(value, 2, panicSite0);
 }
@@ -91,6 +124,55 @@ export function outer(M: number | bigint): number | bigint {
 	let v!: number | bigint;
 	v = Usize.add(M, 1, panicSite5);
 	return Usize.add(s, Counted.count({} satisfies Counted, v), panicSite6);
+}
+export type Dropped = {};
+export function drop(self: Dropped, N: number | bigint): undefined {
+	let v!: Arguments;
+	const args: [number | bigint] = [N] satisfies [number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["dropped at ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export type Holding = {
+	_held: Dropped;
+};
+export function dropping(K: number | bigint): undefined {
+	let v!: number | bigint;
+	v = dbl(K);
+	dropGlue0([{} satisfies Dropped, 1] satisfies [Dropped, number], v);
+	dropGlue2({ _held: {} satisfies Dropped } satisfies Holding, K);
+	return;
+}
+export function repeated(N: number | bigint): number | bigint {
+	let v!: number | bigint;
+	v = Usize.add(N, 3, panicSite8);
+	return Counted.count({} satisfies Counted, v);
+}
+export function repeatedAgain(M: number, N: number | bigint): number | bigint {
+	let v!: number | bigint;
+	v = Usize.add(N, 3, panicSite9);
+	return Usize.add(Counted.count({} satisfies Counted, v), Usize.cast(M, "u8"), panicSite10);
+}
+export function lengths(K: number | bigint): number | bigint {
+	const s = IntegerCrossing.wideHybrid(Vec.len(buffer(K)));
+	let v!: number | bigint;
+	v = Usize.add(K, 1, panicSite11);
+	return Usize.add(s, IntegerCrossing.wideHybrid(Vec.len(buffer(v))), panicSite12);
+}
+export function both(K: number | bigint, L: number | bigint): undefined {
+	dropGlue3([{ _held: {} satisfies Dropped } satisfies Holding, { _held: {} satisfies Dropped } satisfies Holding] satisfies [Holding, Holding], K, L);
+	return;
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -311,5 +393,51 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v9);
+	dropping(6);
+	let v10!: Arguments;
+	const args19: [number | bigint, number | bigint] = [repeated(1), repeatedAgain(2, 5)] satisfies [number | bigint, number | bigint];
+	const args20: Argument[] = [Fmt.arg(args19[0], Usize.Display.fmt), Fmt.arg(args19[1], Usize.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [number | bigint] = [lengths(3)] satisfies [number | bigint];
+	const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	both(10, 20);
 	return;
 }

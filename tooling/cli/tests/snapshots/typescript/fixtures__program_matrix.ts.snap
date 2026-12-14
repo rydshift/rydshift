@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I64, U8, Usize, IntegerCrossing, F64, Fmt, Formatter, print, Island, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, Tuple, Range, ref, deref, assignThrough, asRef, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I64, U8, Usize, IntegerCrossing, F64, Fmt, Formatter, print, Island, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, Tuple, Range, deref, assignThrough, asRef, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { ResultType, Arguments, Argument, RangeType, Ref, FormatterType, SliceMut, FmtErrorType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/program_matrix.rs", 13, 20);
 const panicSite1 = Location.at("tooling/fixtures/src/program_matrix.rs", 13, 9);
@@ -42,12 +42,12 @@ function dropGlue0<T>(value: T[], drop0?: (value: T) => void): void {
 		}
 	});
 }
-type Matrix<T> = {
+export type Matrix<T> = {
 	rows: number | bigint;
 	columns: number | bigint;
 	values: T[];
 };
-const Matrix = {
+export const Matrix = {
 	make: function<T>(rows: number | bigint, columns: number | bigint, values: T[], drop0?: (value: T) => void): Matrix<T> {
 		let live = true;
 		{
@@ -61,11 +61,11 @@ const Matrix = {
 					matched = true;
 					if (!(leftVal === rightVal)) {
 						const kind: "Eq" | "Ne" | "Match" = "Eq";
-						Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite1);
+						return Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite1);
 					}
 				}
 				if (!matched) {
-					panicLiteral("internal error: entered unreachable code: no match arm matched");
+					return panicLiteral("internal error: entered unreachable code: no match arm matched");
 				}
 				const s: number | bigint = rows;
 				const s2: number | bigint = columns;
@@ -156,11 +156,7 @@ const Matrix = {
 			try {
 				return Matrix.make<U>(self.rows, self.columns, Iter.collectVec(Iter.map(Iter.copied(Vec.iter(self.values), (value: T): T => {
 					return dictionary1.clone(value);
-				}), ref(() => {
-					return transform;
-				}, (value2: F) => {
-					transform = value2;
-				}).v), drop0, layout0), drop0);
+				}), transform), drop0, layout0), drop0);
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
@@ -242,7 +238,7 @@ export function index<T>(self: Matrix<T>, parameter: [number | bigint, number | 
 	const patternValue = parameter;
 	true && (row = patternValue[0], true) && (column = patternValue[1], true);
 	if (!(row < self.rows && column < self.columns)) {
-		panicArguments(Fmt.compose(["matrix index out of bounds"], [], []), caller0);
+		return panicArguments(Fmt.compose(["matrix index out of bounds"], [], []), caller0);
 	}
 	return Vec.index(self.values, Usize.add(Usize.mul(row, self.columns, caller0), column, caller0), caller0);
 }
@@ -253,7 +249,7 @@ export function indexMut<T>(self: Matrix<T>, parameter: [number | bigint, number
 	true && (row = patternValue[0], true) && (column = patternValue[1], true);
 	let v!: T | Ref<T>;
 	if (!(row < self.rows && column < self.columns)) {
-		panicArguments(Fmt.compose(["matrix index out of bounds"], [], []), caller0);
+		return panicArguments(Fmt.compose(["matrix index out of bounds"], [], []), caller0);
 	}
 	v = Vec.indexMut(self.values, Usize.add(Usize.mul(row, self.columns, caller0), column, caller0), caller0);
 	return v;
@@ -286,11 +282,11 @@ export function add<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 			isEq: true
 		}.eq(leftVal, rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix addition shape mismatch"], [], [])), Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]), Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]), panicSite8);
+			return Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix addition shape mismatch"], [], [])), Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]), Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]), panicSite8);
 		}
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const values: T[] = Iter.collectVec(Iter.map(Iter.zip(Vec.intoIter<T>(self.values), right.values), (parameter: [T, T]): T => {
 		let left!: T;
@@ -326,11 +322,11 @@ export function mul<T>(self: Matrix<T>, right: Matrix<T>, dictionary0: {
 		matched = true;
 		if (!(leftVal === rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix multiplication shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite10);
+			return Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["matrix multiplication shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite10);
 		}
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let values: T[] = Vec.withCapacity(Usize.mul(self.rows, right.columns, panicSite11), layout0);
 	loop: for (const item of Range.new<number | bigint>(0, self.rows)) {
@@ -402,7 +398,7 @@ export function fmt2<T>(self: Matrix<T>, formatter: FormatterType, dictionary1: 
 	}
 	return ok(void 0);
 }
-function trace<T>(matrix: Matrix<T>, dictionary1: {
+export function trace<T>(matrix: Matrix<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -427,11 +423,11 @@ function trace<T>(matrix: Matrix<T>, dictionary1: {
 		matched = true;
 		if (!(leftVal === rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["trace requires a square matrix"], [], [])), Usize.Debug, Usize.Debug, panicSite18);
+			return Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["trace requires a square matrix"], [], [])), Usize.Debug, Usize.Debug, panicSite18);
 		}
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const s: RangeType<number | bigint> = Range.new<number | bigint>(0, matrix.rows);
 	const s2: T = dictionary5.default();
@@ -440,7 +436,7 @@ function trace<T>(matrix: Matrix<T>, dictionary1: {
 		return dictionary3.add(dictionary1.clone(total), dictionary1.clone(index<T>(matrix2, [index2, index2] satisfies [number | bigint, number | bigint], panicSite19)), panicSite20);
 	});
 }
-function rowSums<T>(matrix: Matrix<T>, dictionary1: {
+export function rowSums<T>(matrix: Matrix<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -465,7 +461,7 @@ function rowSums<T>(matrix: Matrix<T>, dictionary1: {
 		});
 	}), void 0, layout0);
 }
-function dot<T>(left: T[] | SliceMut<T>, right: T[] | SliceMut<T>, dictionary1: {
+export function dot<T>(left: T[] | SliceMut<T>, right: T[] | SliceMut<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -490,11 +486,11 @@ function dot<T>(left: T[] | SliceMut<T>, right: T[] | SliceMut<T>, dictionary1: 
 		matched = true;
 		if (!(leftVal === rightVal)) {
 			const kind: "Eq" | "Ne" | "Match" = "Eq";
-			Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["dot product shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite22);
+			return Fmt.assertFailed(kind, leftVal, rightVal, some(Fmt.compose(["dot product shape mismatch"], [], [])), Usize.Debug, Usize.Debug, panicSite22);
 		}
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return Iter.fold(Iter.zip(Iter.copied(Vec.iter(left), (value: T): T => {
 		return dictionary1.clone(value);
@@ -543,7 +539,8 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	const product: Matrix<bigint> = mul<bigint>(impl1<bigint>(I64.Clone).clone(left), right, I64.Add, I64.Mul, I64.Clone, I64.Clone, I64.Default, {
+	const record = impl1<bigint>(I64.Clone);
+	const product: Matrix<bigint> = mul<bigint>(record.clone(left), right, I64.Add, I64.Mul, I64.Clone, I64.Clone, I64.Default, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -559,10 +556,13 @@ export function main(): undefined {
 		left.columns,
 		left
 	] satisfies [number | bigint, number | bigint, Matrix<bigint>];
+	const s: Argument = Fmt.arg(args[0], Usize.Display.fmt);
+	const s2: Argument = Fmt.arg(args[1], Usize.Display.fmt);
+	const record2 = impl11<bigint>(I64.Display);
 	const args2: Argument[] = [
-		Fmt.arg(args[0], Usize.Display.fmt),
-		Fmt.arg(args[1], Usize.Display.fmt),
-		Fmt.arg(args[2], impl11<bigint>(I64.Display).fmt)
+		s,
+		s2,
+		Fmt.arg(args[2], record2.fmt)
 	] satisfies Argument[];
 	v = Fmt.compose([
 		"left ",
@@ -616,7 +616,8 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [Matrix<bigint>];
-	const args4: Argument[] = [Fmt.arg(args3[0], impl11<bigint>(I64.Display).fmt)] satisfies Argument[];
+	const record3 = impl11<bigint>(I64.Display);
+	const args4: Argument[] = [Fmt.arg(args3[0], record3.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["transpose\n", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -631,7 +632,8 @@ export function main(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [Matrix<bigint>] = [product] satisfies [Matrix<bigint>];
-	const args6: Argument[] = [Fmt.arg(args5[0], impl11<bigint>(I64.Display).fmt)] satisfies Argument[];
+	const record4 = impl11<bigint>(I64.Display);
+	const args6: Argument[] = [Fmt.arg(args5[0], record4.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["product\n", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -754,7 +756,8 @@ export function main(): undefined {
 	});
 	let v8!: Arguments;
 	const args15: [Matrix<bigint>] = [identity] satisfies [Matrix<bigint>];
-	const args16: Argument[] = [Fmt.arg(args15[0], impl11<bigint>(I64.Display).fmt)] satisfies Argument[];
+	const record5 = impl11<bigint>(I64.Display);
+	const args16: Argument[] = [Fmt.arg(args15[0], record5.fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["identity\n", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
@@ -768,7 +771,10 @@ export function main(): undefined {
 	}]);
 	print(v8);
 	let v9!: Arguments;
-	const args17: [Matrix<bigint>] = [mul<bigint>(impl1<bigint>(I64.Clone).clone(product), impl1<bigint>(I64.Clone).clone(identity), I64.Add, I64.Mul, I64.Clone, I64.Clone, I64.Default, {
+	const record6 = impl1<bigint>(I64.Clone);
+	const s3: Matrix<bigint> = record6.clone(product);
+	const record7 = impl1<bigint>(I64.Clone);
+	const args17: [Matrix<bigint>] = [mul<bigint>(s3, record7.clone(identity), I64.Add, I64.Mul, I64.Clone, I64.Clone, I64.Default, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -778,7 +784,8 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [Matrix<bigint>];
-	const args18: Argument[] = [Fmt.arg(args17[0], impl11<bigint>(I64.Display).fmt)] satisfies Argument[];
+	const record8 = impl11<bigint>(I64.Display);
+	const args18: Argument[] = [Fmt.arg(args17[0], record8.fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["product * identity\n", "\n"], args18, [{
 		arg: 0,
 		fill: " ",
@@ -802,7 +809,8 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [Matrix<bigint>];
-	const args20: Argument[] = [Fmt.arg(args19[0], impl11<bigint>(I64.Display).fmt)] satisfies Argument[];
+	const record9 = impl11<bigint>(I64.Display);
+	const args20: Argument[] = [Fmt.arg(args19[0], record9.fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["product + identity\n", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
@@ -857,7 +865,8 @@ export function main(): undefined {
 	});
 	let v11!: Arguments;
 	const args21: [Matrix<number>] = [floats] satisfies [Matrix<number>];
-	const args22: Argument[] = [Fmt.arg(args21[0], impl11<number>(F64.Display).fmt)] satisfies Argument[];
+	const record10 = impl11<number>(F64.Display);
+	const args22: Argument[] = [Fmt.arg(args21[0], record10.fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["floats\n", "\n"], args22, [{
 		arg: 0,
 		fill: " ",
@@ -872,7 +881,8 @@ export function main(): undefined {
 	print(v11);
 	let v12!: Arguments;
 	const args23: [Matrix<number>] = [transformed] satisfies [Matrix<number>];
-	const args24: Argument[] = [Fmt.arg(args23[0], impl11<number>(F64.Display).fmt)] satisfies Argument[];
+	const record11 = impl11<number>(F64.Display);
+	const args24: Argument[] = [Fmt.arg(args23[0], record11.fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["transformed\n", "\n"], args24, [{
 		arg: 0,
 		fill: " ",
@@ -903,7 +913,7 @@ export function main(): undefined {
 	let v14!: Arguments;
 	const args27: [Matrix<number>] = [Matrix.map<number, number, {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>(transformed, pointed$[crate]_264828, F64.Clone, F64.Clone, {
+	}["call"]>(transformed, pointed$[crate]_290226, F64.Clone, F64.Clone, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -913,7 +923,8 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	})] satisfies [Matrix<number>];
-	const args28: Argument[] = [Fmt.arg(args27[0], impl11<number>(F64.Display).fmt)] satisfies Argument[];
+	const record12 = impl11<number>(F64.Display);
+	const args28: Argument[] = [Fmt.arg(args27[0], record12.fmt)] satisfies Argument[];
 	v14 = Fmt.compose(["rounded\n", "\n"], args28, [{
 		arg: 0,
 		fill: " ",
@@ -942,7 +953,9 @@ export function main(): undefined {
 	asRef(indexMut<number>(edited, [2, 0] satisfies [number | bigint, number | bigint], panicSite26)).v = -1.25;
 	let v15!: Arguments;
 	const args29: [[number | bigint, number | bigint], Matrix<number>] = [Matrix.shape<number>(edited), edited] satisfies [[number | bigint, number | bigint], Matrix<number>];
-	const args30: Argument[] = [Fmt.arg(args29[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt), Fmt.arg(args29[1], impl11<number>(F64.Display).fmt)] satisfies Argument[];
+	const s4: Argument = Fmt.arg(args29[0], Tuple.Debug<[number | bigint, number | bigint]>([Usize.Debug, Usize.Debug]).fmt);
+	const record13 = impl11<number>(F64.Display);
+	const args30: Argument[] = [s4, Fmt.arg(args29[1], record13.fmt)] satisfies Argument[];
 	v15 = Fmt.compose([
 		"edited ",
 		"\n",
@@ -1129,9 +1142,9 @@ export function impl11<T>(dictionary1: {
 	} };
 	return record8;
 }
-const pointed$[crate]_264828: {
+const pointed$[crate]_290226: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_: number): number => {
 	return F64.round(argument0_);
 };
-Island.registerValue("[crate]:264828", pointed$[crate]_264828);
+Island.registerValue("[crate]:290226", pointed$[crate]_290226);

@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, I16, I32, I64, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32, F64, Bool, Ascii, RustString, Fmt, print, Island, Vec, Cmp, some, panicLiteral, unwinding, Option, Result, Tuple, ref, ParseIntError, TryFromIntError, Ordering, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, TryFromIntErrorType, FormatterType, OrderingType, FmtErrorType, HashSetType, RustStringType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
+import { I8, I16, I32, I64, U8, U16, U32, U64, U128, Usize, IntegerCrossing, F32, F64, Bool, Ascii, RustString, Fmt, print, Island, Vec, Cmp, some, panicLiteral, unwinding, Option, Result, Tuple, ref, lent, ParseIntError, TryFromIntError, Ordering, Discriminant, HashMap, HashSet, Iter, Location, Hasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, TryFromIntErrorType, FormatterType, OrderingType, FmtErrorType, HashSetType, RustStringType, HasherType, HasherRecord, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/number_methods.rs", 19, 5);
 const panicSite1 = Location.at("tooling/testground/src/number_methods.rs", 23, 5);
 const stdSite0 = Location.librarySite("library/core/src/num/wrapping.rs", 566, 1);
@@ -63,9 +63,9 @@ export function cmp(self: Counters, other: Counters): OrderingType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function hash<__H>(self: Counters, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	U8.Hash.hash(self.turns, state);
-	return I8.Hash.hash(self.level, state);
+export function hash<__H>(self: Counters, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	U8.Hash.hash(self.turns, Hasher.ofHybrid(state, dictionary1));
+	return I8.Hash.hash(self.level, Hasher.ofHybrid(state, dictionary1));
 }
 export function default_(): Counters {
 	return {
@@ -4307,7 +4307,7 @@ export function methods(): undefined {
 		debugHex: null
 	}]);
 	print(v41);
-	const rounded: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([1.4, 2.6] satisfies number[])), pointed$[crate]_200880), void 0, {
+	const rounded: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([1.4, 2.6] satisfies number[])), pointed$[crate]_221034), void 0, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -4317,7 +4317,7 @@ export function methods(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const magnitudes: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([-1, 2] satisfies number[])), pointed$[crate]_200894), void 0, {
+	const magnitudes: number[] = Iter.collectVec(Iter.map(Iter.copied(Vec.iter([-1, 2] satisfies number[])), pointed$[crate]_221048), void 0, {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -4380,21 +4380,21 @@ export const impl7 = { partialCmp: (arg0: Counters, arg1: Counters, _at?: Locati
 export const impl8 = { cmp: (arg0: Counters, arg1: Counters): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl9 = { hash: <__H>(arg0: Counters, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl9 = { hash: <__H>(arg0: Counters, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
 export const impl10 = { default: (): Counters => {
 	return default_();
 } };
-const pointed$[crate]_200880: {
+const pointed$[crate]_221034: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_: number): number => {
 	return F64.ceil(argument0_);
 };
-Island.registerValue("[crate]:200880", pointed$[crate]_200880);
-const pointed$[crate]_200894: {
+Island.registerValue("[crate]:221034", pointed$[crate]_221034);
+const pointed$[crate]_221048: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_2: number): number => {
 	return I32.abs(argument0_2);
 };
-Island.registerValue("[crate]:200894", pointed$[crate]_200894);
+Island.registerValue("[crate]:221048", pointed$[crate]_221048);

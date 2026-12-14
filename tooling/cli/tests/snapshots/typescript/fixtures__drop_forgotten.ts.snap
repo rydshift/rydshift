@@ -14,7 +14,7 @@ function dropGlue1(value: OptionType<Noisy>): void {
 		dropGlue0(value);
 	}
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -35,7 +35,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function consume(value: Noisy): undefined {
+export function consume(value: Noisy): undefined {
 	{
 		let unwound = false;
 		try {

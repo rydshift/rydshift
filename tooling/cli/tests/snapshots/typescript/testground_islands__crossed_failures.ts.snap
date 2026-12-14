@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { U32, Str, Fmt, format, print, Island, panicLiteral, ref, deref, Location } from "@rydshift/mirror";
-import type { ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, LocationType } from "@rydshift/mirror";
+import { U32, Str, RustString, Fmt, print, Island, panicLiteral, ref, deref, Location } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
@@ -57,11 +57,11 @@ export function fmt(self: Found, f: FormatterType): ResultType<undefined, FmtErr
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export type FailureRecord<Self> = {
-	"said"(arg0: string, caller0?: LocationType): Self;
+	"said"(arg0: RustStringType, caller0?: LocationType): Self;
 	"found"(arg0: Found, caller0?: LocationType): Self;
 };
 export function found<Self>(found3: Found, dictionary1: FailureRecord<Self>, drop0?: (value: Self) => void): Self {
-	let v!: string;
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [Found] = [found3] satisfies [Found];
 	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt)] satisfies Argument[];
@@ -76,20 +76,20 @@ export function found<Self>(found3: Found, dictionary1: FailureRecord<Self>, dro
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return dictionary1.said(v, panicSite0);
 }
 export type Complaint = {
-	0: string;
+	0: RustStringType;
 };
 export function fmt2(self: Complaint, f: FormatterType): ResultType<undefined, FmtErrorType> {
-	return Fmt.debugTupleFieldsFinish(f, "Complaint", [self[0]], [Str.Debug]);
+	return Fmt.debugTupleFieldsFinish(f, "Complaint", [self[0]], [RustString.Debug]);
 }
-export function said(message: string): Complaint {
+export function said(message: RustStringType): Complaint {
 	return { 0: message } satisfies Complaint;
 }
 export function found2(found3: Found): Complaint {
-	let v!: string;
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [Found] = [found3] satisfies [Found];
 	const args2: Argument[] = [Fmt.arg(args[0], impl0.fmt)] satisfies Argument[];
@@ -104,18 +104,18 @@ export function found2(found3: Found): Complaint {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return { 0: v } satisfies Complaint;
 }
 export function complained<Failed>(word: string, dictionary1: FailureRecord<Failed>, drop0?: (value: Failed) => void): Failed {
-	const forwarded = (argument0_: string): Failed => {
+	const forwarded = (argument0_: RustStringType): Failed => {
 		return dictionary1.said(argument0_, panicSite1);
 	};
 	const forwarded2 = (argument0_3: Found): Failed => {
 		return dictionary1.found(argument0_3, panicSite1);
 	};
 	const proxies = Island.proxies(island, [(receiver, input, output) => {
-		const argument0_2 = Island.string.decode(input);
+		const argument0_2 = Island.rustString.decode(input);
 		Island.finish(input);
 		Island.proxyOwned(held, output, forwarded(argument0_2));
 		return void 0;
@@ -139,7 +139,7 @@ export function complained<Failed>(word: string, dictionary1: FailureRecord<Fail
 		const call = Island.begin();
 		Island.proxyTypes(proxies, call);
 		Island.text.encode(call, word);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1831", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1862", call);
 		const value3 = Island.proxyMoved(held, answer);
 		Island.finish(answer);
 		return value3;
@@ -149,8 +149,8 @@ export function complained<Failed>(word: string, dictionary1: FailureRecord<Fail
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [string] = [complained<Complaint>("twelve", impl2)[0]] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustStringType] = [complained<Complaint>("twelve", impl2)[0]] satisfies [RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -164,8 +164,8 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string] = [complained<Complaint>("12", impl2)[0]] satisfies [string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	const args3: [RustStringType] = [complained<Complaint>("12", impl2)[0]] satisfies [RustStringType];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -187,7 +187,7 @@ export const impl1 = { fmt: (arg0: Complaint, arg1: FormatterType): ResultType<u
 	return fmt2(arg0, arg1);
 } };
 export const impl2 = {
-	said: (arg0: string, caller0?: LocationType): Complaint => {
+	said: (arg0: RustStringType, caller0?: LocationType): Complaint => {
 		return said(arg0);
 	},
 	found: (arg0: Found, caller0?: LocationType): Complaint => {

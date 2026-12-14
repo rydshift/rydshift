@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I16, I32, U8, U64, Usize, IntegerCrossing, F64, Bool, Atomic, AtomicOrdering, Char, Str, RustString, Fmt, print, Island, Vec, some, panicLiteral, unwinding, Option, Tuple, Range, ref, RefRecord, deref, Rc, Weak, Ordering, RangeFull, Discriminant, BTreeMap, VecDeque, BinaryHeap, Unwind, ManuallyDrop, ExitCode, Iter, Location, Future, Waker, Context, Bound, Pin, Hasher, DefaultHasher } from "@rydshift/mirror";
+import { I16, I32, U8, U64, Usize, IntegerCrossing, F64, Bool, Atomic, AtomicOrdering, Char, Str, RustString, Fmt, print, Island, Vec, some, panicLiteral, unwinding, Option, Tuple, Range, ref, RefRecord, deref, derefPlace, Rc, Weak, Ordering, RangeFull, Discriminant, BTreeMap, VecDeque, BinaryHeap, Unwind, ManuallyDrop, ExitCode, Iter, Location, Future, Waker, Context, Bound, Pin, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, IterType, RangeType, Ref, RcType, WeakType, FormatterType, OrderingType, SliceMut, FmtErrorType, BTreeMapType, VecDequeType, BinaryHeapType, RustStringType, HasherType, DefaultHasherType, FutureType, ContextType, PollType, BoundType, AtomicType, LocationType } from "@rydshift/mirror";
 import { run } from "./std_bounds_tour/iterators.ts";
 const panicSite0 = Location.at("tooling/testground/src/std_bounds_tour.rs", 35, 33);
@@ -300,18 +300,18 @@ export function shown<T>(value: T, dictionary1: {
 	}
 }
 export function bump<T>(values: T, dictionary1: {
-	"asMut"(value: T | Ref<T>): number[] | SliceMut<number>;
+	"asMut"(value: T | Ref<T>): (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>;
 }, drop0?: (value: T) => void): T {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			let first!: Ref<number>;
-			let patternValue: OptionType<Ref<number>> = Vec.firstMut(dictionary1.asMut(ref(() => {
+			let patternValue: OptionType<Ref<number>> = Vec.firstMut(derefPlace<number[] | SliceMut<number>>((dictionary1.asMut(ref(() => {
 				return values;
 			}, (value: T) => {
 				values = value;
-			})));
+			})) as unknown) as number[] | SliceMut<number>));
 			if (true && patternValue !== null && (first = patternValue, true)) {
 				first.v = I32.add(first.v, 1, panicSite1);
 			}
@@ -344,11 +344,11 @@ export function measured<T>(text2: T, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return IntegerCrossing.wideHybrid(Str.len(dictionary1.asMut(ref(() => {
+			return IntegerCrossing.wideHybrid(Str.len(((dictionary1.asMut(ref(() => {
 				return text2;
 			}, (value: T) => {
 				text2 = value;
-			})).v));
+			})) as unknown) as Ref<string>).v));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -372,17 +372,17 @@ export function incremented<T>(value: T, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			const place: Ref<number> = dictionary1.asMut(ref(() => {
+			const place: Ref<number> = (dictionary1.asMut(ref(() => {
 				return value;
 			}, (value2: T) => {
 				value = value2;
-			}));
+			})) as unknown) as Ref<number>;
 			place.v = I32.add(place.v, 1, panicSite2);
-			return dictionary1.asMut(ref(() => {
+			return ((dictionary1.asMut(ref(() => {
 				return value;
 			}, (value3: T) => {
 				value = value3;
-			})).v;
+			})) as unknown) as Ref<number>).v;
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -401,23 +401,23 @@ export function incremented<T>(value: T, dictionary1: {
 	}
 }
 export function grow<T>(values: T, dictionary1: {
-	"borrowMut"(value: T | Ref<T>): number[];
+	"borrowMut"(value: T | Ref<T>): number[] | Ref<number[]>;
 }, dictionary2: {
 	"borrow"(value: T): number[];
 }, drop0?: (value: T) => void): number | bigint {
 	{
 		let unwound = false;
 		try {
-			Vec.push(dictionary1.borrowMut(ref(() => {
+			Vec.push(derefPlace<number[]>((dictionary1.borrowMut(ref(() => {
 				return values;
 			}, (value: T) => {
 				values = value;
-			})), 4);
-			return IntegerCrossing.wideHybrid(Vec.len(dictionary1.borrowMut(ref(() => {
+			})) as unknown) as number[]), 4);
+			return IntegerCrossing.wideHybrid(Vec.len(derefPlace<number[]>((dictionary1.borrowMut(ref(() => {
 				return values;
 			}, (value2: T) => {
 				values = value2;
-			}))));
+			})) as unknown) as number[])));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -443,11 +443,11 @@ export function doubled<T>(value: T, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			const place: Ref<number> = dictionary1.borrowMut(ref(() => {
+			const place: Ref<number> = (dictionary1.borrowMut(ref(() => {
 				return value;
 			}, (value2: T) => {
 				value = value2;
-			}));
+			})) as unknown) as Ref<number>;
 			place.v = I32.mul(place.v, 2, panicSite3);
 			return dictionary2.borrow(value);
 		} catch (thrown) {
@@ -1574,8 +1574,8 @@ export function borrows(): undefined {
 	let number_: number = 5;
 	let v6!: Arguments;
 	const args11: [number | bigint, number, number, number[]] = [
-		grow<number[]>(kept, { borrowMut: (value: number[]) => {
-			return deref(value);
+		grow<number[]>(kept, { borrowMut: (value: Ref<number[]>) => {
+			return value.v;
 		} }, { borrow: (value: number[]) => {
 			return value;
 		} }),
@@ -2358,7 +2358,7 @@ export function owners(): undefined {
 	]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [RustStringType[]] = [Iter.collectVec(Iter.map(Vec.iter(["a", "b"] satisfies string[]), pointed$[crate]_273586), void 0, {
+	const args9: [RustStringType[]] = [Iter.collectVec(Iter.map(Vec.iter(["a", "b"] satisfies string[]), pointed$[crate]_298918), void 0, {
 		size: 24,
 		align: 8,
 		niche: {
@@ -2500,9 +2500,9 @@ export const impl24 = {
 export const impl25 = { asRef: (arg0: Name): string => {
 	return asRef(arg0);
 } };
-const pointed$[crate]_273586: {
+const pointed$[crate]_298918: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_: string): RustStringType => {
 	return RustString.toString(argument0_, Str.Display);
 };
-Island.registerValue("[crate]:273586", pointed$[crate]_273586);
+Island.registerValue("[crate]:298918", pointed$[crate]_298918);

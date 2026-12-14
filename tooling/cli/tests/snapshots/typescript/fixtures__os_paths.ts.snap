@@ -2,16 +2,18 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Isize, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, panicLiteral, Option, Result, ref, RefRecord, deref, Ordering, Discriminant, Iter, Cow, Hasher, DefaultHasher, OsStr, Path, PathComponent, PathComponents, StripPrefixError } from "@rydshift/mirror";
+import { Isize, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, panicLiteral, Option, Result, fieldRef, RefRecord, deref, Ordering, Discriminant, Iter, Location, Cow, Hasher, DefaultHasher, OsStr, Path, PathComponent, PathComponents, StripPrefixError } from "@rydshift/mirror";
 import type { PathComponentType, PathComponentsType, StripPrefixErrorType, OptionType, ResultType, Arguments, Argument, Ref, OrderingType, RustStringType, HasherType, DefaultHasherType, CowType, ArrayIter, LocationType } from "@rydshift/mirror";
-function hashed<T>(value: T, dictionary1: {
+const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
+const panicSite0 = Location.at("tooling/fixtures/src/os_paths.rs", 115, 14);
+export function hashed<T>(value: T, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
 	let hasher: DefaultHasherType = DefaultHasher.new();
 	dictionary1.hash(value, hasher);
 	return Hasher.finish(hasher);
 }
-function text(): undefined {
+export function text(): undefined {
 	let owned: number[] = OsStr.withCapacity(IntegerCrossing.narrowHybrid(4));
 	OsStr.push(owned, OsStr.ofText("ab"));
 	OsStr.push(owned, OsStr.ofText("cd"));
@@ -311,7 +313,7 @@ function text(): undefined {
 	print(v8);
 	return;
 }
-function components(): undefined {
+export function components(): undefined {
 	const path: number[] = OsStr.ofText("/usr/./local//bin/../lib.tar.gz");
 	loop: for (const item of Path.components(path)) {
 		const component: PathComponentType = item;
@@ -690,13 +692,9 @@ function components(): undefined {
 	if (true && patternValue !== null && (first = { ...patternValue }, true)) {
 		let renamed: PathComponentType = { ...first };
 		let name2!: Ref<number[]>;
-		if (true && renamed.tag === "Normal" && (name2 = ref(() => {
-			return renamed[0];
-		}, (value: number[]) => {
-			return renamed[0] = value;
-		}), true)) {
-			const value2: number[] = OsStr.ofText("z");
-			name2.v = value2;
+		if (true && renamed.tag === "Normal" && (name2 = fieldRef(renamed, 0), true)) {
+			const value: number[] = OsStr.ofText("z");
+			name2.v = value;
 		}
 		let v15!: Arguments;
 		const args25: [PathComponentType, PathComponentType] = [first, renamed] satisfies [PathComponentType, PathComponentType];
@@ -730,7 +728,7 @@ function components(): undefined {
 		return;
 	}
 }
-function built(): undefined {
+export function built(): undefined {
 	let path: number[] = OsStr.toOsString(OsStr.ofText("/tmp"));
 	Path.push(path, OsStr.ofText("dir"));
 	Path.push(path, OsStr.ofText("file.txt"));
@@ -991,7 +989,7 @@ function built(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: string) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): number[] => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 		return Path.collectPaths(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), (item: string) => {
 			return OsStr.ofText(item);
 		});
@@ -1017,7 +1015,7 @@ function built(): undefined {
 				});
 			}
 		}
-	});
+	}, Location.stdAt(stdSite0));
 	let v13!: Arguments;
 	const args25: [number[]] = [collected] satisfies [number[]];
 	const args26: Argument[] = [Fmt.arg(args25[0], Path.Debug.fmt)] satisfies Argument[];
@@ -1062,7 +1060,7 @@ function built(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: string) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): undefined => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 		return Path.extendPathsViewed(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), (item: string) => {
 			return OsStr.ofText(item);
 		});
@@ -1084,7 +1082,7 @@ function built(): undefined {
 				});
 			}
 		}
-	});
+	}, panicSite0);
 	let v14!: Arguments;
 	const args27: [number[]] = [extended] satisfies [number[]];
 	const args28: Argument[] = [Fmt.arg(args27[0], Path.Debug.fmt)] satisfies Argument[];
@@ -1148,7 +1146,7 @@ function built(): undefined {
 	print(v16);
 	return;
 }
-function compared(): undefined {
+export function compared(): undefined {
 	const path: number[] = OsStr.ofText("/a/b");
 	const buffer: number[] = OsStr.toOsString(OsStr.ofText("/a/b"));
 	const text2: number[] = OsStr.ofText("/a/b");

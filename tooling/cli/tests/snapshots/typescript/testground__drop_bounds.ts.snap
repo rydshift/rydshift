@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, F64, Char, Str, RustString, Fmt, Destructor, print, LocalKey, Island, Vec, Mem, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Unit, Range, ref, fieldRef, RefRecord, Cell, Never, Discriminant, HashMap, Reverse, Iter, Location } from "@rydshift/mirror";
-import type { DynBound, OptionType, Arguments, Argument, RangeType, Ref, CellType, LocalKeyType, FormatterType, HashMapType, RustStringType, ReverseType, HasherType, RandomStateType, RepeatIter, LocationType } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, F64, Char, Str, RustString, Fmt, Destructor, print, LocalKey, Island, Vec, Mem, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Unit, Range, ref, fieldRef, RefRecord, lent, Cell, Never, Discriminant, HashMap, Reverse, Iter, Location, Hasher } from "@rydshift/mirror";
+import type { DynBound, OptionType, Arguments, Argument, RangeType, Ref, CellType, LocalKeyType, FormatterType, HashMapType, RustStringType, ReverseType, HasherType, HasherRecord, RandomStateType, RepeatIter, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_5, made, drop_4 as drop_4_2 } from "./kit.ts";
 import type { Loud, Tick } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/drop_bounds.rs", 51, 5);
@@ -189,8 +189,8 @@ export function eq(self: Key, other: Key): boolean {
 		isEq: true
 	}.eq(self[0], other[0]);
 }
-export function hash<State>(self: Key, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	Str.Hash.hash(self[0], state);
+export function hash<State>(self: Key, state: State, dictionary1: HasherRecord<State | Ref<State>, number | bigint>, drop0?: (value: State) => void): undefined {
+	Str.Hash.hash(self[0], Hasher.ofHybrid(state, dictionary1));
 	return;
 }
 export function drop(self: Key): undefined {
@@ -1419,7 +1419,7 @@ export function bounded(): undefined {
 			}
 		}
 	}
-	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_93128), dropGlue14, {
+	const guards: Guard<number>[] = Iter.collectVec(Iter.map(Range.new<number>(1, 4), pointed$[crate]_96231), dropGlue14, {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -2113,8 +2113,8 @@ export function panicCaseImpliedBounds(): undefined {
 export const impl0 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl2 = { hash: <State>(arg0: Key, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl2 = { hash: <State>(arg0: Key, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
 export const impl4 = { choose: <T>(arg0: Chooser, arg1: T, dictionary1: ChildBoundRecord<T>, drop0?: (value: T) => void): string => {
 	return choose(arg0, arg1, dictionary1, dictionary1.parentBound, drop0);
@@ -2131,8 +2131,8 @@ export const impl6 = {
 export const impl8 = { describe: (arg0: number): RustStringType => {
 	return describe(arg0);
 } };
-Island.registerValue("[crate]:3229", LOCAL());
-const pointed$[crate]_93128: {
+Island.registerValue("[crate]:3270", LOCAL());
+const pointed$[crate]_96231: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Guard<number>;
 }["call"] = (argument0: number) => {
 	return {
@@ -2140,4 +2140,4 @@ const pointed$[crate]_93128: {
 		[Destructor.RECORDS]: [U32.Display]
 	};
 };
-Island.registerValue("[crate]:93128", pointed$[crate]_93128);
+Island.registerValue("[crate]:96231", pointed$[crate]_96231);

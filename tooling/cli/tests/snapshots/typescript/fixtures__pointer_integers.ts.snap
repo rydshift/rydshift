@@ -13,7 +13,7 @@ const panicSite5 = Location.at("tooling/fixtures/src/pointer_integers.rs", 45, 1
 const panicSite6 = Location.at("tooling/fixtures/src/pointer_integers.rs", 45, 10);
 const panicSite7 = Location.at("tooling/fixtures/src/pointer_integers.rs", 47, 35);
 const panicSite8 = Location.at("tooling/fixtures/src/pointer_integers.rs", 56, 34);
-function hash(text: string): number | bigint {
+export function hash(text: string): number | bigint {
 	let value: number | bigint = 0;
 	loop: for (const item of Str.bytes(text)) {
 		const byte: number = item;
@@ -22,17 +22,19 @@ function hash(text: string): number | bigint {
 	}
 	return value;
 }
-function indexed(values: number[] | SliceMut<number>, index: number | bigint): number {
+export function indexed(values: number[] | SliceMut<number>, index: number | bigint): number {
 	return Vec.index(values, index, panicSite0);
 }
 export function main(): undefined {
-	loop: for (const item of [
+	const items: string[] = [
 		"",
 		"a",
 		"rydshift",
 		"FxHash-style"
-	] satisfies string[]) {
-		const text: string = item;
+	] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const text: string = items[i] as string;
 		let v!: Arguments;
 		const args: [number | bigint, string] = [hash(text), text] satisfies [number | bigint, string];
 		const args2: Argument[] = [Fmt.arg(args[1], Str.Debug.fmt), Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -201,8 +203,8 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	loop2: for (const item2 of Range.new<number | bigint>(Usize.sub(safe, 1, panicSite3), Usize.add(safe, 2, panicSite4))) {
-		const value3: number | bigint = item2;
+	loop2: for (const item of Range.new<number | bigint>(Usize.sub(safe, 1, panicSite3), Usize.add(safe, 2, panicSite4))) {
+		const value3: number | bigint = item;
 		let v9!: Arguments;
 		const args13: [number | bigint] = [value3] satisfies [number | bigint];
 		const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt)] satisfies Argument[];

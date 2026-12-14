@@ -28,13 +28,11 @@ extension crate {
 
         public static func hashed<T, Witness1: RydshiftMirror.HashWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> Swift.UInt64 where Witness1.Value == T, DropT.Value == T {
             var hasher: RydshiftMirror.DefaultHasher = RydshiftMirror.DefaultHasher()
-            let called_closure_0: () -> RydshiftMirror.DefaultHasher = { () -> RydshiftMirror.DefaultHasher in
+            try Witness1.hash(value, RydshiftMirror.MutRef(get: { () -> RydshiftMirror.DefaultHasher in
                 return hasher
-            }
-            let called_closure_1: (RydshiftMirror.DefaultHasher) -> () = { (written: RydshiftMirror.DefaultHasher) -> () in
+            }, set: { (written: RydshiftMirror.DefaultHasher) -> () in
                 hasher = written
-            }
-            try Witness1.hash(value, RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), RydshiftMirror.DefaultHasher.Hasher.self)
+            }), RydshiftMirror.DefaultHasher.Hasher.self)
             return try RydshiftMirror.DefaultHasher.Hasher.finish(hasher)
         }
 
@@ -360,7 +358,7 @@ extension crate {
                 var live_formatted: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_literal = false
-                    let operand_3: Swift.Optional<Swift.Optional<RydshiftMirror.Box<RydshiftMirror.DynAny>>> = .`some`(literal)
+                    let operand_3: Swift.Optional<RydshiftMirror.Box<RydshiftMirror.DynAny>> = literal
                     live_formatted = false
                     let called_closure_20: (Swift.Optional<RydshiftMirror.Box<RydshiftMirror.DynAny>>) throws(RydshiftMirror.Panic) -> () = { (dropped: Swift.Optional<RydshiftMirror.Box<RydshiftMirror.DynAny>>) throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let payload) = dropped {
@@ -376,7 +374,7 @@ extension crate {
                     let called_closure_22: (RydshiftMirror.Box<RydshiftMirror.DynAny>) throws(RydshiftMirror.Panic) -> () = { (dropped: RydshiftMirror.Box<RydshiftMirror.DynAny>) throws(RydshiftMirror.Panic) -> () in
                         try dropped.value.drop()
                     }
-                    let value_34 = RydshiftMirror.Elements([operand_3!, formatted], .sequential).dropping(called_closure_20).flatten(called_closure_21, RydshiftMirror.Holds.atMostOne(fixed: nil), keeps: true).dropping(called_closure_22)
+                    let value_34 = RydshiftMirror.Elements([operand_3, formatted], .sequential).dropping(called_closure_20).flatten(called_closure_21, RydshiftMirror.Holds.atMostOne(fixed: nil), keeps: true).dropping(called_closure_22)
                     do throws(RydshiftMirror.Panic) {
                         block_7: while let payload: RydshiftMirror.Box<RydshiftMirror.DynAny> = try value_34.next() {
                             do throws(RydshiftMirror.Panic) {
@@ -534,31 +532,31 @@ extension crate {
 
         public enum type_identity_11: RydshiftMirror.TypeIdentity {
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 11571269630206803024, high: 6373330440660764445)
+                return RydshiftMirror.TypeId(low: 1750992099598408171, high: 2510262091530401101)
             }
         }
 
         public enum type_identity_12: RydshiftMirror.TypeIdentity {
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 705456555653571850, high: 5478647284252345383)
+                return RydshiftMirror.TypeId(low: 3791086845336576722, high: 17676413284335663414)
             }
         }
 
         public enum type_identity_13: RydshiftMirror.TypeIdentity {
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 5102305509687805425, high: 7582610399966309848)
+                return RydshiftMirror.TypeId(low: 16584390070202056317, high: 10993042419031413170)
             }
         }
 
         public enum type_identity_14: RydshiftMirror.TypeIdentity {
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 8015155730879007197, high: 18426030145406969866)
+                return RydshiftMirror.TypeId(low: 11207697227736868017, high: 14649458323355730262)
             }
         }
 
         public enum type_identity_15: RydshiftMirror.TypeIdentity {
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 2825043411292137885, high: 14639411240920250283)
+                return RydshiftMirror.TypeId(low: 11026390766258952338, high: 16492245472963882010)
             }
         }
 

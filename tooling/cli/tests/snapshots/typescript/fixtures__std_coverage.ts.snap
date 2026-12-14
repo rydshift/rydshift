@@ -5,7 +5,7 @@ import "./fixtures.std-locations.ts";
 import { Isize, U8, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, ok, err, Option, Result, Tuple, RangeInclusive, Duration, Never, Discriminant, VecDeque, ExitCode, Iter, Location, Cow } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, DurationType, SliceMut, VecDequeType, RustStringType, CowType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_coverage.rs", 51, 5);
-function bytes(cow: CowType<number[] | SliceMut<number>, number[]>): [number | bigint, number[]] {
+export function bytes(cow: CowType<number[] | SliceMut<number>, number[]>): [number | bigint, number[]] {
 	return [IntegerCrossing.wideHybrid(Vec.len(Cow.deref(cow, {
 		toOwned: (value: number[] | SliceMut<number>) => {
 			return Vec.toVec(value, U8.Clone);
@@ -22,10 +22,10 @@ function bytes(cow: CowType<number[] | SliceMut<number>, number[]>): [number | b
 		} }
 	})] satisfies [number | bigint, number[]];
 }
-function total(durations: OptionType<DurationType>[]): OptionType<DurationType> {
+export function total(durations: OptionType<DurationType>[]): OptionType<DurationType> {
 	return Duration.sumSome(Vec.intoIter<OptionType<DurationType>>(durations));
 }
-function totalResults(durations: ResultType<DurationType, RustStringType>[]): ResultType<DurationType, RustStringType> {
+export function totalResults(durations: ResultType<DurationType, RustStringType>[]): ResultType<DurationType, RustStringType> {
 	return Duration.sumOk(Vec.intoIter<ResultType<DurationType, RustStringType>>(durations));
 }
 export function main(): undefined {

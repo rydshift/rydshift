@@ -12,7 +12,7 @@ function dropGlue1(value: Noisy): void {
 function dropGlue0(value: RefCellType<Noisy>): void {
 	dropGlue1(RefCell.intoInner(value));
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -36,7 +36,7 @@ export function drop(self: Noisy): undefined {
 var HELDCell: {
 	v: LocalKeyType<RefCellType<Noisy>>;
 } | undefined;
-function HELD(): LocalKeyType<RefCellType<Noisy>> {
+export function HELD(): LocalKeyType<RefCellType<Noisy>> {
 	if (HELDCell === void 0) {
 		HELDCell = { v: LocalKey.newConstant((): RefCellType<Noisy> => {
 			let v!: RefCellType<Noisy>;
@@ -49,7 +49,7 @@ function HELD(): LocalKeyType<RefCellType<Noisy>> {
 var COUNTCell: {
 	v: LocalKeyType<CellType<number>>;
 } | undefined;
-function COUNT(): LocalKeyType<CellType<number>> {
+export function COUNT(): LocalKeyType<CellType<number>> {
 	if (COUNTCell === void 0) {
 		COUNTCell = { v: LocalKey.new((): CellType<number> => {
 			let v!: CellType<number>;
@@ -59,7 +59,7 @@ function COUNT(): LocalKeyType<CellType<number>> {
 	}
 	return COUNTCell.v;
 }
-function hooks(): undefined {
+export function hooks(): undefined {
 	const first: Noisy = { 0: "first hook value" } satisfies Noisy;
 	{
 		let unwound3 = false;
@@ -163,7 +163,7 @@ function hooks(): undefined {
 		}
 	}
 }
-function locals(): undefined {
+export function locals(): undefined {
 	LocalKey.setRefCell(HELD(), { 0: "thread second" } satisfies Noisy, dropGlue1);
 	print(Fmt.compose(["thread value set\n"], [], []));
 	LocalKey.withBorrow(HELD(), (held: Noisy): undefined => {
@@ -377,5 +377,5 @@ export function main(): undefined {
 	locals();
 	return;
 }
-Island.registerValue("[crate]:9107", HELD());
-Island.registerValue("[crate]:9108", COUNT());
+Island.registerValue("[crate]:10311", HELD());
+Island.registerValue("[crate]:10312", COUNT());

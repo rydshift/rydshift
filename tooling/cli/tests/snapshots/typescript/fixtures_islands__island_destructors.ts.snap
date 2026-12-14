@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
 import { U8, U32, Usize, IntegerCrossing, Bool, RustString, Fmt, Formatter, print, Island, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, assignInPlace, Discriminant, Iter } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, FormatterType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, SliceMut, FmtErrorType, RustStringType } from "@rydshift/mirror";
 import "./island_errors.ts";
 import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
@@ -109,11 +109,11 @@ const islandCodec2 = Island.lazy<Held>(() => {
 		}
 	});
 });
-type Noisy = {
+export type Noisy = {
 	name: RustStringType;
 	touched: number;
 };
-const Noisy = { make: function(name: string): Noisy {
+export const Noisy = { make: function(name: string): Noisy {
 	return {
 		name: RustString.from(name),
 		touched: 0
@@ -154,7 +154,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Pair = {
+export type Pair = {
 	first: Noisy;
 	second: Noisy;
 };
@@ -193,7 +193,7 @@ export function drop_2(self: Pair): undefined {
 	print(v);
 	return;
 }
-type Held = {
+export type Held = {
 	readonly tag: "Nothing";
 } | {
 	readonly tag: "One";
@@ -241,106 +241,106 @@ export function drop_3(self: Held): undefined {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function consumed(noisy: Noisy): number | bigint {
+export function consumed(noisy: Noisy): number | bigint {
 	const call = Island.begin();
 	islandCodec0.encode(call, noisy);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1126", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1830", call);
 	const value2 = Island.usize.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function read(noisy: Noisy): RustStringType {
+export function read(noisy: Noisy): RustStringType {
 	const call = Island.begin();
 	islandCodec0.encode(call, noisy);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1127", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1831", call);
 	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function touched(noisy: Noisy): undefined {
+export function touched(noisy: Noisy): undefined {
 	const call = Island.begin();
 	islandCodec0.encode(call, noisy);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1128", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1832", call, (changed) => {
 		assignInPlace(noisy, islandCodec0.decode(changed));
 	});
 	Island.finish(answer);
 }
-function replaced(noisy: Noisy, name: string): undefined {
+export function replaced(noisy: Noisy, name: string): undefined {
 	const call = Island.begin();
 	islandCodec0.encode(call, noisy);
 	Island.text.encode(call, name);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1129", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1833", call, (changed) => {
 		assignInPlace(noisy, islandCodec0.decode(changed));
 	});
 	Island.finish(answer);
 }
-function made(name: string): Noisy {
+export function made(name: string): Noisy {
 	const call = Island.begin();
 	Island.text.encode(call, name);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1130", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1834", call);
 	const value = islandCodec0.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function passed(noisy: Noisy): Noisy {
+export function passed(noisy: Noisy): Noisy {
 	const call = Island.begin();
 	islandCodec0.encode(call, noisy);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1131", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1835", call);
 	const value = islandCodec0.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function paired(first: string, second: string): Pair {
+export function paired(first: string, second: string): Pair {
 	const call = Island.begin();
 	Island.text.encode(call, first);
 	Island.text.encode(call, second);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1132", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1836", call);
 	const value = islandCodec1.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function split(pair: Pair): undefined {
+export function split(pair: Pair): undefined {
 	const call = Island.begin();
 	islandCodec1.encode(call, pair);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1133", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1837", call);
 	Island.finish(answer);
 }
-function counted(all: Noisy[] | SliceMut<Noisy>): number {
+export function counted(all: Noisy[] | SliceMut<Noisy>): number {
 	const call = Island.begin();
 	Island.vec(islandCodec0).encode(call, all);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1134", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1838", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function kept(all: Noisy[]): Noisy[] {
+export function kept(all: Noisy[]): Noisy[] {
 	const call = Island.begin();
 	Island.ownedVec(islandCodec0).encode(call, all);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1135", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1839", call);
 	const value = Island.ownedVec(islandCodec0).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function holds(held: Held): boolean {
+export function holds(held: Held): boolean {
 	const call = Island.begin();
 	islandCodec2.encode(call, held);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1136", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1840", call);
 	const value2 = Island.bool.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function emptied(held: Held): Held {
+export function emptied(held: Held): Held {
 	const call = Island.begin();
 	islandCodec2.encode(call, held);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1137", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1841", call);
 	const value = islandCodec2.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function maybe(name: OptionType<string>): OptionType<Noisy> {
+export function maybe(name: OptionType<string>): OptionType<Noisy> {
 	const call = Island.begin();
 	Island.option(Island.text).encode(call, name);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1138", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1842", call);
 	const value = Island.option(islandCodec0).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -361,13 +361,13 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	let lent: Noisy = Noisy.make("lent");
+	let lent2: Noisy = Noisy.make("lent");
 	let live = true;
 	{
-		let unwound13 = false;
+		let unwound12 = false;
 		try {
 			let v2!: Arguments;
-			const args3: [RustStringType] = [read(lent)] satisfies [RustStringType];
+			const args3: [RustStringType] = [read(lent2)] satisfies [RustStringType];
 			const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 			v2 = Fmt.compose(["read: ", "\n"], args4, [{
 				arg: 0,
@@ -381,10 +381,10 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v2);
-			touched(lent);
-			touched(lent);
+			touched(lent2);
+			touched(lent2);
 			let v3!: Arguments;
-			const args5: [RustStringType] = [read(lent)] satisfies [RustStringType];
+			const args5: [RustStringType] = [read(lent2)] satisfies [RustStringType];
 			const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 			v3 = Fmt.compose(["read: ", "\n"], args6, [{
 				arg: 0,
@@ -398,9 +398,9 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v3);
-			replaced(lent, "replacement");
+			replaced(lent2, "replacement");
 			let v4!: Arguments;
-			const args7: [RustStringType] = [read(lent)] satisfies [RustStringType];
+			const args7: [RustStringType] = [read(lent2)] satisfies [RustStringType];
 			const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 			v4 = Fmt.compose(["read: ", "\n"], args8, [{
 				arg: 0,
@@ -415,12 +415,12 @@ export function main(): undefined {
 			}]);
 			print(v4);
 			live = false;
-			dropGlue0(lent);
+			dropGlue0(lent2);
 			print(Fmt.compose(["the program dropped the lent one\n"], [], []));
 			const back: Noisy = made("made");
 			let live2 = true;
 			{
-				let unwound12 = false;
+				let unwound11 = false;
 				try {
 					let v5!: Arguments;
 					const args9: [Noisy] = [back] satisfies [Noisy];
@@ -441,7 +441,7 @@ export function main(): undefined {
 					const back2: Noisy = passed(back);
 					let live3 = true;
 					{
-						let unwound11 = false;
+						let unwound10 = false;
 						try {
 							let v6!: Arguments;
 							const args11: [RustStringType] = [back2.name] satisfies [RustStringType];
@@ -463,7 +463,7 @@ export function main(): undefined {
 							const pair: Pair = paired("left", "right");
 							let live4 = true;
 							{
-								let unwound10 = false;
+								let unwound9 = false;
 								try {
 									let v7!: Arguments;
 									const args13: [RustStringType, RustStringType] = [pair.first.name, pair.second.name] satisfies [RustStringType, RustStringType];
@@ -570,7 +570,7 @@ export function main(): undefined {
 									});
 									let live7 = true;
 									{
-										let unwound9 = false;
+										let unwound8 = false;
 										try {
 											let second!: Noisy;
 											let patternValue: OptionType<Noisy> = Vec.get(all, IntegerCrossing.narrowHybrid(1));
@@ -596,7 +596,7 @@ export function main(): undefined {
 											const all2: Noisy[] = kept(all);
 											let live8 = true;
 											{
-												let unwound8 = false;
+												let unwound7 = false;
 												try {
 													let v9!: Arguments;
 													const args17: [RustStringType[]] = [Iter.collectVec(Iter.map(Vec.iter(all2), (noisy: Noisy): RustStringType => {
@@ -638,7 +638,7 @@ export function main(): undefined {
 													} satisfies Held) as Held;
 													let live9 = true;
 													{
-														let unwound7 = false;
+														let unwound6 = false;
 														try {
 															let v10!: Arguments;
 															const args19: [boolean] = [holds(held3)] satisfies [boolean];
@@ -659,7 +659,7 @@ export function main(): undefined {
 															const held4: Held = emptied(held3);
 															let live10 = true;
 															{
-																let unwound6 = false;
+																let unwound5 = false;
 																try {
 																	let v11!: Arguments;
 																	const args21: [boolean] = [holds(held4)] satisfies [boolean];
@@ -679,50 +679,24 @@ export function main(): undefined {
 																	live10 = false;
 																	dropGlue2(held4);
 																	let v12!: Arguments;
-																	const held5: OptionType<Noisy> = maybe(some("perhaps"));
-																	let s5!: {
-																		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number;
-																	}["call"];
-																	let live11 = true;
-																	{
-																		let unwound4 = false;
-																		try {
-																			s5 = (noisy2: Noisy): number => {
-																				{
-																					let unwound3 = false;
-																					try {
-																						return noisy2.touched;
-																					} catch (thrown3) {
-																						unwound3 = true;
-																						unwinding(thrown3, () => {
-																							dropGlue0(noisy2);
-																						});
-																						throw thrown3;
-																					} finally {
-																						if (!unwound3) {
-																							dropGlue0(noisy2);
-																						}
-																					}
-																				}
-																			};
-																			live11 = false;
-																		} catch (thrown4) {
-																			unwound4 = true;
-																			unwinding(thrown4, () => {
-																				if (live11) {
-																					dropGlue3(held5);
-																				}
-																			});
-																			throw thrown4;
-																		} finally {
-																			if (!unwound4) {
-																				if (live11) {
-																					dropGlue3(held5);
+																	const args23: [OptionType<number>] = [Option.map(maybe(some("perhaps")), (noisy2: Noisy): number => {
+																		{
+																			let unwound3 = false;
+																			try {
+																				return noisy2.touched;
+																			} catch (thrown3) {
+																				unwound3 = true;
+																				unwinding(thrown3, () => {
+																					dropGlue0(noisy2);
+																				});
+																				throw thrown3;
+																			} finally {
+																				if (!unwound3) {
+																					dropGlue0(noisy2);
 																				}
 																			}
 																		}
-																	}
-																	const args23: [OptionType<number>] = [Option.map(held5, s5)] satisfies [OptionType<number>];
+																	})] satisfies [OptionType<number>];
 																	const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 																	v12 = Fmt.compose(["maybe: ", "\n"], args24, [{
 																		arg: 0,
@@ -738,7 +712,7 @@ export function main(): undefined {
 																	print(v12);
 																	let tmp!: OptionType<Noisy> | undefined;
 																	{
-																		let unwound5 = false;
+																		let unwound4 = false;
 																		try {
 																			let v13!: Arguments;
 																			const t: OptionType<Noisy> = maybe(null);
@@ -757,16 +731,16 @@ export function main(): undefined {
 																				debugHex: null
 																			}]);
 																			print(v13);
-																		} catch (thrown5) {
-																			unwound5 = true;
-																			unwinding(thrown5, () => {
+																		} catch (thrown4) {
+																			unwound4 = true;
+																			unwinding(thrown4, () => {
 																				if (tmp !== void 0) {
 																					dropGlue3(tmp);
 																				}
 																			});
-																			throw thrown5;
+																			throw thrown4;
 																		} finally {
-																			if (!unwound5) {
+																			if (!unwound4) {
 																				if (tmp !== void 0) {
 																					dropGlue3(tmp);
 																				}
@@ -775,130 +749,130 @@ export function main(): undefined {
 																	}
 																	print(Fmt.compose(["done\n"], [], []));
 																	return;
-																} catch (thrown6) {
-																	unwound6 = true;
-																	unwinding(thrown6, () => {
+																} catch (thrown5) {
+																	unwound5 = true;
+																	unwinding(thrown5, () => {
 																		if (live10) {
 																			dropGlue2(held4);
 																		}
 																	});
-																	throw thrown6;
+																	throw thrown5;
 																} finally {
-																	if (!unwound6) {
+																	if (!unwound5) {
 																		if (live10) {
 																			dropGlue2(held4);
 																		}
 																	}
 																}
 															}
-														} catch (thrown7) {
-															unwound7 = true;
-															unwinding(thrown7, () => {
+														} catch (thrown6) {
+															unwound6 = true;
+															unwinding(thrown6, () => {
 																if (live9) {
 																	dropGlue2(held3);
 																}
 															});
-															throw thrown7;
+															throw thrown6;
 														} finally {
-															if (!unwound7) {
+															if (!unwound6) {
 																if (live9) {
 																	dropGlue2(held3);
 																}
 															}
 														}
 													}
-												} catch (thrown8) {
-													unwound8 = true;
-													unwinding(thrown8, () => {
+												} catch (thrown7) {
+													unwound7 = true;
+													unwinding(thrown7, () => {
 														if (live8) {
 															dropGlue1(all2);
 														}
 													});
-													throw thrown8;
+													throw thrown7;
 												} finally {
-													if (!unwound8) {
+													if (!unwound7) {
 														if (live8) {
 															dropGlue1(all2);
 														}
 													}
 												}
 											}
-										} catch (thrown9) {
-											unwound9 = true;
-											unwinding(thrown9, () => {
+										} catch (thrown8) {
+											unwound8 = true;
+											unwinding(thrown8, () => {
 												if (live7) {
 													dropGlue1(all);
 												}
 											});
-											throw thrown9;
+											throw thrown8;
 										} finally {
-											if (!unwound9) {
+											if (!unwound8) {
 												if (live7) {
 													dropGlue1(all);
 												}
 											}
 										}
 									}
-								} catch (thrown10) {
-									unwound10 = true;
-									unwinding(thrown10, () => {
+								} catch (thrown9) {
+									unwound9 = true;
+									unwinding(thrown9, () => {
 										if (live4) {
 											dropGlue4(pair);
 										}
 									});
-									throw thrown10;
+									throw thrown9;
 								} finally {
-									if (!unwound10) {
+									if (!unwound9) {
 										if (live4) {
 											dropGlue4(pair);
 										}
 									}
 								}
 							}
-						} catch (thrown11) {
-							unwound11 = true;
-							unwinding(thrown11, () => {
+						} catch (thrown10) {
+							unwound10 = true;
+							unwinding(thrown10, () => {
 								if (live3) {
 									dropGlue0(back2);
 								}
 							});
-							throw thrown11;
+							throw thrown10;
 						} finally {
-							if (!unwound11) {
+							if (!unwound10) {
 								if (live3) {
 									dropGlue0(back2);
 								}
 							}
 						}
 					}
-				} catch (thrown12) {
-					unwound12 = true;
-					unwinding(thrown12, () => {
+				} catch (thrown11) {
+					unwound11 = true;
+					unwinding(thrown11, () => {
 						if (live2) {
 							dropGlue0(back);
 						}
 					});
-					throw thrown12;
+					throw thrown11;
 				} finally {
-					if (!unwound12) {
+					if (!unwound11) {
 						if (live2) {
 							dropGlue0(back);
 						}
 					}
 				}
 			}
-		} catch (thrown13) {
-			unwound13 = true;
-			unwinding(thrown13, () => {
+		} catch (thrown12) {
+			unwound12 = true;
+			unwinding(thrown12, () => {
 				if (live) {
-					dropGlue0(lent);
+					dropGlue0(lent2);
 				}
 			});
-			throw thrown13;
+			throw thrown12;
 		} finally {
-			if (!unwound13) {
+			if (!unwound12) {
 				if (live) {
-					dropGlue0(lent);
+					dropGlue0(lent2);
 				}
 			}
 		}

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Range, RefRecord, deref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, Range, ref, RefRecord, deref, lent, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, TypeLambda, Applied, FmtErrorType, RustStringType, SortLayout, ArrayIter, SkipIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/associated_records/walked.rs", 17, 21);
 const panicSite1 = Location.at("tooling/testground/src/associated_records/walked.rs", 23, 21);
@@ -1512,7 +1512,11 @@ export function stepped<
 			{
 				let unwound3 = false;
 				try {
-					const second: OptionType<Associated0> = Iter.nth(Iter.fromRecordHybrid(stepping, dictionary1), IntegerCrossing.narrowHybrid(1), dictionary1.Item_drop);
+					const second: OptionType<Associated0> = Iter.nth(Iter.fromRecordHybrid(lent(ref(() => {
+						return stepping;
+					}, (value: P) => {
+						stepping = value;
+					})), dictionary1), IntegerCrossing.narrowHybrid(1), dictionary1.Item_drop);
 					{
 						let unwound2 = false;
 						try {
@@ -1528,7 +1532,11 @@ export function stepped<
 									const t: OptionType<Associated0> = Iter.last(Iter.fromRecordHybrid(part2, dictionary1, drop0), dictionary1.Item_drop, panicSite10);
 									tmp = t;
 									const s: OptionType<Associated0> = t;
-									const t2: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(stepping, dictionary1));
+									const t2: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+										return stepping;
+									}, (value2: P) => {
+										stepping = value2;
+									})), dictionary1));
 									tmp2 = t2;
 									const args3: [OptionType<Associated0>, OptionType<Associated0>, RustStringType, number | bigint, OptionType<Associated0>] = [
 										s,
@@ -1813,7 +1821,7 @@ export type WalkedRecord<
 		"extended"<
 			Associated1 = unknown,
 			Associated2 = unknown
-		>(arg0: unknown, arg1: Associated0[], arg2: Associated0[], dictionary3: {
+		>(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[], dictionary3: {
 			readonly intoIter: (value: Associated0[]) => Associated1;
 			readonly intoIter_0: {
 				readonly next: (iterator: Associated1, caller0?: LocationType) => OptionType<Associated2>;
@@ -2053,7 +2061,7 @@ export type WalkedRecord<
 			"extended"<
 				Associated1 = unknown,
 				Associated2 = unknown
-			>(arg0: unknown, arg1: Associated0[], arg2: Associated0[], dictionary3: {
+			>(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[], dictionary3: {
 				readonly intoIter: (value: Associated0[]) => Associated1;
 				readonly intoIter_0: {
 					readonly next: (iterator: Associated1, caller0?: LocationType) => OptionType<Associated2>;
@@ -2375,7 +2383,7 @@ export type WalkedRecord<
 		"extended"<
 			Associated1 = unknown,
 			Associated2 = unknown
-		>(arg0: unknown, arg1: Associated0[], arg2: Associated0[], dictionary3: {
+		>(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[], dictionary3: {
 			readonly intoIter: (value: Associated0[]) => Associated1;
 			readonly intoIter_0: {
 				readonly next: (iterator: Associated1, caller0?: LocationType) => OptionType<Associated2>;
@@ -2615,7 +2623,7 @@ export type WalkedRecord<
 			"extended"<
 				Associated1 = unknown,
 				Associated2 = unknown
-			>(arg0: unknown, arg1: Associated0[], arg2: Associated0[], dictionary3: {
+			>(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[], dictionary3: {
 				readonly intoIter: (value: Associated0[]) => Associated1;
 				readonly intoIter_0: {
 					readonly next: (iterator: Associated1, caller0?: LocationType) => OptionType<Associated2>;
@@ -2959,7 +2967,7 @@ export type WalkedObjectRecord<
 		"extended"<
 			Associated1 = unknown,
 			Associated2 = unknown
-		>(arg0: unknown, arg1: Associated0[], arg2: Associated0[], dictionary3: {
+		>(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[], dictionary3: {
 			readonly intoIter: (value: Associated0[]) => Associated1;
 			readonly intoIter_0: {
 				readonly next: (iterator: Associated1, caller0?: LocationType) => OptionType<Associated2>;
@@ -3199,7 +3207,7 @@ export type WalkedObjectRecord<
 			"extended"<
 				Associated1 = unknown,
 				Associated2 = unknown
-			>(arg0: unknown, arg1: Associated0[], arg2: Associated0[], dictionary3: {
+			>(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[], dictionary3: {
 				readonly intoIter: (value: Associated0[]) => Associated1;
 				readonly intoIter_0: {
 					readonly next: (iterator: Associated1, caller0?: LocationType) => OptionType<Associated2>;
@@ -3521,7 +3529,7 @@ export type WalkedObjectRecord<
 		"extended"<
 			Associated1 = unknown,
 			Associated2 = unknown
-		>(arg0: unknown, arg1: Associated0[], arg2: Associated0[], dictionary3: {
+		>(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[], dictionary3: {
 			readonly intoIter: (value: Associated0[]) => Associated1;
 			readonly intoIter_0: {
 				readonly next: (iterator: Associated1, caller0?: LocationType) => OptionType<Associated2>;
@@ -3761,7 +3769,7 @@ export type WalkedObjectRecord<
 			"extended"<
 				Associated1 = unknown,
 				Associated2 = unknown
-			>(arg0: unknown, arg1: Associated0[], arg2: Associated0[], dictionary3: {
+			>(arg0: unknown, arg1: Associated0[] | Ref<Associated0[]>, arg2: Associated0[], dictionary3: {
 				readonly intoIter: (value: Associated0[]) => Associated1;
 				readonly intoIter_0: {
 					readonly next: (iterator: Associated1, caller0?: LocationType) => OptionType<Associated2>;
@@ -4146,7 +4154,7 @@ export function walk<V>(self: Holder<V>, walker2: DynType<{
 	"extended"<
 		Associated0 = unknown,
 		Associated1 = unknown
-	>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+	>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 		readonly intoIter: (value: [V, number][]) => Associated0;
 		readonly intoIter_0: {
 			readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -4386,7 +4394,7 @@ export function walk<V>(self: Holder<V>, walker2: DynType<{
 		"extended"<
 			Associated0 = unknown,
 			Associated1 = unknown
-		>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+		>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 			readonly intoIter: (value: [V, number][]) => Associated0;
 			readonly intoIter_0: {
 				readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -4639,7 +4647,7 @@ export function walk<V>(self: Holder<V>, walker2: DynType<{
 		"extended"<
 			Associated0 = unknown,
 			Associated1 = unknown
-		>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+		>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 			readonly intoIter: (value: [V, number][]) => Associated0;
 			readonly intoIter_0: {
 				readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -4879,7 +4887,7 @@ export function walk<V>(self: Holder<V>, walker2: DynType<{
 			"extended"<
 				Associated0 = unknown,
 				Associated1 = unknown
-			>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+			>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 				readonly intoIter: (value: [V, number][]) => Associated0;
 				readonly intoIter_0: {
 					readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -5175,7 +5183,7 @@ export function walk<V>(self: Holder<V>, walker2: DynType<{
 		"extended"<
 			Associated0 = unknown,
 			Associated1 = unknown
-		>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+		>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 			readonly intoIter: (value: [V, number][]) => Associated0;
 			readonly intoIter_0: {
 				readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -5415,7 +5423,7 @@ export function walk<V>(self: Holder<V>, walker2: DynType<{
 			"extended"<
 				Associated0 = unknown,
 				Associated1 = unknown
-			>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+			>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 				readonly intoIter: (value: [V, number][]) => Associated0;
 				readonly intoIter_0: {
 					readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -5748,7 +5756,7 @@ export function walk<V>(self: Holder<V>, walker2: DynType<{
 				"extended"<
 					Associated0 = unknown,
 					Associated1 = unknown
-				>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+				>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 					readonly intoIter: (value: [V, number][]) => Associated0;
 					readonly intoIter_0: {
 						readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -5988,7 +5996,7 @@ export function walk<V>(self: Holder<V>, walker2: DynType<{
 					"extended"<
 						Associated0 = unknown,
 						Associated1 = unknown
-					>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+					>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 						readonly intoIter: (value: [V, number][]) => Associated0;
 						readonly intoIter_0: {
 							readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -6309,7 +6317,7 @@ export function walk<V>(self: Holder<V>, walker2: DynType<{
 				"extended"<
 					Associated0 = unknown,
 					Associated1 = unknown
-				>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+				>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 					readonly intoIter: (value: [V, number][]) => Associated0;
 					readonly intoIter_0: {
 						readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -6549,7 +6557,7 @@ export function walk<V>(self: Holder<V>, walker2: DynType<{
 					"extended"<
 						Associated0 = unknown,
 						Associated1 = unknown
-					>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+					>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 						readonly intoIter: (value: [V, number][]) => Associated0;
 						readonly intoIter_0: {
 							readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -6826,7 +6834,7 @@ export function walk<V>(self: Holder<V>, walker2: DynType<{
 				"extended"<
 					Associated0 = unknown,
 					Associated1 = unknown
-				>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+				>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 					readonly intoIter: (value: [V, number][]) => Associated0;
 					readonly intoIter_0: {
 						readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -7066,7 +7074,7 @@ export function walk<V>(self: Holder<V>, walker2: DynType<{
 					"extended"<
 						Associated0 = unknown,
 						Associated1 = unknown
-					>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+					>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 						readonly intoIter: (value: [V, number][]) => Associated0;
 						readonly intoIter_0: {
 							readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -7312,7 +7320,7 @@ export function walk<V>(self: Holder<V>, walker2: DynType<{
 				"extended"<
 					Associated0 = unknown,
 					Associated1 = unknown
-				>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+				>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 					readonly intoIter: (value: [V, number][]) => Associated0;
 					readonly intoIter_0: {
 						readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -7552,7 +7560,7 @@ export function walk<V>(self: Holder<V>, walker2: DynType<{
 					"extended"<
 						Associated0 = unknown,
 						Associated1 = unknown
-					>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+					>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 						readonly intoIter: (value: [V, number][]) => Associated0;
 						readonly intoIter_0: {
 							readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -8197,7 +8205,7 @@ export function walker<V>(self: Holder<V>, dictionary1: {
 	"extended"<
 		Associated0 = unknown,
 		Associated1 = unknown
-	>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+	>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 		readonly intoIter: (value: [V, number][]) => Associated0;
 		readonly intoIter_0: {
 			readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -8437,7 +8445,7 @@ export function walker<V>(self: Holder<V>, dictionary1: {
 		"extended"<
 			Associated0 = unknown,
 			Associated1 = unknown
-		>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+		>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 			readonly intoIter: (value: [V, number][]) => Associated0;
 			readonly intoIter_0: {
 				readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -8682,7 +8690,7 @@ export function walker<V>(self: Holder<V>, dictionary1: {
 		"extended"<
 			Associated0 = unknown,
 			Associated1 = unknown
-		>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+		>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 			readonly intoIter: (value: [V, number][]) => Associated0;
 			readonly intoIter_0: {
 				readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -8922,7 +8930,7 @@ export function walker<V>(self: Holder<V>, dictionary1: {
 			"extended"<
 				Associated0 = unknown,
 				Associated1 = unknown
-			>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+			>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 				readonly intoIter: (value: [V, number][]) => Associated0;
 				readonly intoIter_0: {
 					readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -9487,7 +9495,7 @@ export function walked2<
 				"extended"<
 					Associated2 = unknown,
 					Associated3 = unknown
-				>(arg0: unknown, arg1: Applied<Associated1, [string]>[], arg2: Applied<Associated1, [string]>[], dictionary3: {
+				>(arg0: unknown, arg1: Applied<Associated1, [string]>[] | Ref<Applied<Associated1, [string]>[]>, arg2: Applied<Associated1, [string]>[], dictionary3: {
 					readonly intoIter: (value: Applied<Associated1, [string]>[]) => Associated2;
 					readonly intoIter_0: {
 						readonly next: (iterator: Associated2, caller0?: LocationType) => OptionType<Associated3>;
@@ -9727,7 +9735,7 @@ export function walked2<
 					"extended"<
 						Associated2 = unknown,
 						Associated3 = unknown
-					>(arg0: unknown, arg1: Applied<Associated1, [string]>[], arg2: Applied<Associated1, [string]>[], dictionary3: {
+					>(arg0: unknown, arg1: Applied<Associated1, [string]>[] | Ref<Applied<Associated1, [string]>[]>, arg2: Applied<Associated1, [string]>[], dictionary3: {
 						readonly intoIter: (value: Applied<Associated1, [string]>[]) => Associated2;
 						readonly intoIter_0: {
 							readonly next: (iterator: Associated2, caller0?: LocationType) => OptionType<Associated3>;
@@ -9990,7 +9998,7 @@ export function walked2<
 						"extended"<
 							Associated2 = unknown,
 							Associated3 = unknown
-						>(arg0: unknown, arg1: Applied<Associated1, [string]>[], arg2: Applied<Associated1, [string]>[], dictionary3: {
+						>(arg0: unknown, arg1: Applied<Associated1, [string]>[] | Ref<Applied<Associated1, [string]>[]>, arg2: Applied<Associated1, [string]>[], dictionary3: {
 							readonly intoIter: (value: Applied<Associated1, [string]>[]) => Associated2;
 							readonly intoIter_0: {
 								readonly next: (iterator: Associated2, caller0?: LocationType) => OptionType<Associated3>;
@@ -10230,7 +10238,7 @@ export function walked2<
 							"extended"<
 								Associated2 = unknown,
 								Associated3 = unknown
-							>(arg0: unknown, arg1: Applied<Associated1, [string]>[], arg2: Applied<Associated1, [string]>[], dictionary3: {
+							>(arg0: unknown, arg1: Applied<Associated1, [string]>[] | Ref<Applied<Associated1, [string]>[]>, arg2: Applied<Associated1, [string]>[], dictionary3: {
 								readonly intoIter: (value: Applied<Associated1, [string]>[]) => Associated2;
 								readonly intoIter_0: {
 									readonly next: (iterator: Associated2, caller0?: LocationType) => OptionType<Associated3>;
@@ -10554,7 +10562,7 @@ export function walked2<
 						"extended"<
 							Associated2 = unknown,
 							Associated3 = unknown
-						>(arg0: unknown, arg1: Applied<Associated1, [string]>[], arg2: Applied<Associated1, [string]>[], dictionary3: {
+						>(arg0: unknown, arg1: Applied<Associated1, [string]>[] | Ref<Applied<Associated1, [string]>[]>, arg2: Applied<Associated1, [string]>[], dictionary3: {
 							readonly intoIter: (value: Applied<Associated1, [string]>[]) => Associated2;
 							readonly intoIter_0: {
 								readonly next: (iterator: Associated2, caller0?: LocationType) => OptionType<Associated3>;
@@ -10794,7 +10802,7 @@ export function walked2<
 							"extended"<
 								Associated2 = unknown,
 								Associated3 = unknown
-							>(arg0: unknown, arg1: Applied<Associated1, [string]>[], arg2: Applied<Associated1, [string]>[], dictionary3: {
+							>(arg0: unknown, arg1: Applied<Associated1, [string]>[] | Ref<Applied<Associated1, [string]>[]>, arg2: Applied<Associated1, [string]>[], dictionary3: {
 								readonly intoIter: (value: Applied<Associated1, [string]>[]) => Associated2;
 								readonly intoIter_0: {
 									readonly next: (iterator: Associated2, caller0?: LocationType) => OptionType<Associated3>;
@@ -11220,7 +11228,7 @@ export function walked2<
 								"extended"<
 									Associated2 = unknown,
 									Associated3 = unknown
-								>(arg0: unknown, arg1: Applied<Associated1, [string]>[], arg2: Applied<Associated1, [string]>[], dictionary3: {
+								>(arg0: unknown, arg1: Applied<Associated1, [string]>[] | Ref<Applied<Associated1, [string]>[]>, arg2: Applied<Associated1, [string]>[], dictionary3: {
 									readonly intoIter: (value: Applied<Associated1, [string]>[]) => Associated2;
 									readonly intoIter_0: {
 										readonly next: (iterator: Associated2, caller0?: LocationType) => OptionType<Associated3>;
@@ -11460,7 +11468,7 @@ export function walked2<
 									"extended"<
 										Associated2 = unknown,
 										Associated3 = unknown
-									>(arg0: unknown, arg1: Applied<Associated1, [string]>[], arg2: Applied<Associated1, [string]>[], dictionary3: {
+									>(arg0: unknown, arg1: Applied<Associated1, [string]>[] | Ref<Applied<Associated1, [string]>[]>, arg2: Applied<Associated1, [string]>[], dictionary3: {
 										readonly intoIter: (value: Applied<Associated1, [string]>[]) => Associated2;
 										readonly intoIter_0: {
 											readonly next: (iterator: Associated2, caller0?: LocationType) => OptionType<Associated3>;
@@ -11754,7 +11762,7 @@ export function walked2<
 								"extended"<
 									Associated2 = unknown,
 									Associated3 = unknown
-								>(arg0: unknown, arg1: Applied<Associated1, [string]>[], arg2: Applied<Associated1, [string]>[], dictionary3: {
+								>(arg0: unknown, arg1: Applied<Associated1, [string]>[] | Ref<Applied<Associated1, [string]>[]>, arg2: Applied<Associated1, [string]>[], dictionary3: {
 									readonly intoIter: (value: Applied<Associated1, [string]>[]) => Associated2;
 									readonly intoIter_0: {
 										readonly next: (iterator: Associated2, caller0?: LocationType) => OptionType<Associated3>;
@@ -11994,7 +12002,7 @@ export function walked2<
 									"extended"<
 										Associated2 = unknown,
 										Associated3 = unknown
-									>(arg0: unknown, arg1: Applied<Associated1, [string]>[], arg2: Applied<Associated1, [string]>[], dictionary3: {
+									>(arg0: unknown, arg1: Applied<Associated1, [string]>[] | Ref<Applied<Associated1, [string]>[]>, arg2: Applied<Associated1, [string]>[], dictionary3: {
 										readonly intoIter: (value: Applied<Associated1, [string]>[]) => Associated2;
 										readonly intoIter_0: {
 											readonly next: (iterator: Associated2, caller0?: LocationType) => OptionType<Associated3>;
@@ -13362,7 +13370,7 @@ export function impl8<V>(dictionary1: {
 		"extended"<
 			Associated0 = unknown,
 			Associated1 = unknown
-		>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+		>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 			readonly intoIter: (value: [V, number][]) => Associated0;
 			readonly intoIter_0: {
 				readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -13602,7 +13610,7 @@ export function impl8<V>(dictionary1: {
 			"extended"<
 				Associated0 = unknown,
 				Associated1 = unknown
-			>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+			>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 				readonly intoIter: (value: [V, number][]) => Associated0;
 				readonly intoIter_0: {
 					readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -13924,7 +13932,7 @@ export function impl8<V>(dictionary1: {
 		"extended"<
 			Associated0 = unknown,
 			Associated1 = unknown
-		>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+		>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 			readonly intoIter: (value: [V, number][]) => Associated0;
 			readonly intoIter_0: {
 				readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -14164,7 +14172,7 @@ export function impl8<V>(dictionary1: {
 			"extended"<
 				Associated0 = unknown,
 				Associated1 = unknown
-			>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+			>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 				readonly intoIter: (value: [V, number][]) => Associated0;
 				readonly intoIter_0: {
 					readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -14507,7 +14515,7 @@ export function impl8<V>(dictionary1: {
 			"extended"<
 				Associated0 = unknown,
 				Associated1 = unknown
-			>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+			>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 				readonly intoIter: (value: [V, number][]) => Associated0;
 				readonly intoIter_0: {
 					readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -14747,7 +14755,7 @@ export function impl8<V>(dictionary1: {
 				"extended"<
 					Associated0 = unknown,
 					Associated1 = unknown
-				>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+				>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 					readonly intoIter: (value: [V, number][]) => Associated0;
 					readonly intoIter_0: {
 						readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -15073,7 +15081,7 @@ export function impl8<V>(dictionary1: {
 			"extended"<
 				Associated0 = unknown,
 				Associated1 = unknown
-			>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+			>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 				readonly intoIter: (value: [V, number][]) => Associated0;
 				readonly intoIter_0: {
 					readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -15313,7 +15321,7 @@ export function impl8<V>(dictionary1: {
 				"extended"<
 					Associated0 = unknown,
 					Associated1 = unknown
-				>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+				>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 					readonly intoIter: (value: [V, number][]) => Associated0;
 					readonly intoIter_0: {
 						readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -15697,7 +15705,7 @@ export const impl9 = {
 			"extended"<
 				Associated0 = unknown,
 				Associated1 = unknown
-			>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+			>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 				readonly intoIter: (value: [V, number][]) => Associated0;
 				readonly intoIter_0: {
 					readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -15937,7 +15945,7 @@ export const impl9 = {
 				"extended"<
 					Associated0 = unknown,
 					Associated1 = unknown
-				>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+				>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 					readonly intoIter: (value: [V, number][]) => Associated0;
 					readonly intoIter_0: {
 						readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -16259,7 +16267,7 @@ export const impl9 = {
 			"extended"<
 				Associated0 = unknown,
 				Associated1 = unknown
-			>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+			>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 				readonly intoIter: (value: [V, number][]) => Associated0;
 				readonly intoIter_0: {
 					readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;
@@ -16499,7 +16507,7 @@ export const impl9 = {
 				"extended"<
 					Associated0 = unknown,
 					Associated1 = unknown
-				>(arg0: unknown, arg1: [V, number][], arg2: [V, number][], dictionary3: {
+				>(arg0: unknown, arg1: [V, number][] | Ref<[V, number][]>, arg2: [V, number][], dictionary3: {
 					readonly intoIter: (value: [V, number][]) => Associated0;
 					readonly intoIter_0: {
 						readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<Associated1>;

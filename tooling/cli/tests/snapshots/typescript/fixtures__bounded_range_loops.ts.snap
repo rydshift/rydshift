@@ -165,7 +165,7 @@ function dropGlue7<T>(value: RangeType<T>, drop0?: (value: T) => void): void {
 		throw continueUnwinding(failure);
 	}
 }
-function looped<T>(range: RangeType<T>, dictionary1: {
+export function looped<T>(range: RangeType<T>, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -286,7 +286,7 @@ function looped<T>(range: RangeType<T>, dictionary1: {
 		}
 	}
 }
-function loopedInclusive<T>(range: RangeInclusiveType<T>, dictionary1: {
+export function loopedInclusive<T>(range: RangeInclusiveType<T>, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -407,7 +407,7 @@ function loopedInclusive<T>(range: RangeInclusiveType<T>, dictionary1: {
 		}
 	}
 }
-function stepped<T>(range: RangeType<T>, dictionary1: {
+export function stepped<T>(range: RangeType<T>, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -568,7 +568,7 @@ function stepped<T>(range: RangeType<T>, dictionary1: {
 		}
 	}
 }
-function taken<T>(range: RangeFromType<T>, dictionary1: {
+export function taken<T>(range: RangeFromType<T>, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -652,7 +652,7 @@ function taken<T>(range: RangeFromType<T>, dictionary1: {
 		}
 	}
 }
-function advanced<T>(range: RangeInclusiveType<T>, dictionary1: {
+export function advanced<T>(range: RangeInclusiveType<T>, dictionary1: {
 	readonly next: (iterator: RangeInclusiveType<T>, caller0?: LocationType) => OptionType<T>;
 	readonly sizeHint?: ((iterator: RangeInclusiveType<T>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: RangeInclusiveType<T>, caller0?: LocationType) => number | bigint) | undefined;
@@ -713,7 +713,7 @@ function advanced<T>(range: RangeInclusiveType<T>, dictionary1: {
 		}
 	}
 }
-function moved<T>(range: RangeType<T>, start: T, dictionary1: {
+export function moved<T>(range: RangeType<T>, start: T, dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
@@ -726,7 +726,7 @@ function moved<T>(range: RangeType<T>, start: T, dictionary1: {
 	}
 	return;
 }
-function ends<T>(range: RangeType<T>, dictionary1: {
+export function ends<T>(range: RangeType<T>, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;

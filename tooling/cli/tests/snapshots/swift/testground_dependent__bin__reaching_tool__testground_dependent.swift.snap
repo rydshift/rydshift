@@ -1,0 +1,12 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum testground_dependent {
+        public static func named() throws(RydshiftMirror.Panic) -> RydshiftMirror.Str {
+            return RydshiftMirror.Str("the binary's module")
+        }
+    }
+}

@@ -1,0 +1,903 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { U8, U16, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, panicLiteral, unwinding, continued, continueUnwinding, Tuple, assignInPlace, Discriminant, HashMap, HashSet, Iter, Layouts, Location, Hasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, OrderingType, SliceMut, HashMapType, HashSetType, RustStringType, RandomStateType, SortLayout, LocationType } from "@rydshift/mirror";
+import "./island_errors.ts";
+import "./island_writers.ts";
+import { island } from "./fixtures_islands.island.ts";
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_hashed.rs", 73, 34);
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_hashed.rs", 73, 49);
+const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
+function dropGlue0<
+	Key,
+	Value
+>(value: [Key, Value], drop0?: (value: Key) => void, drop1?: (value: Value) => void): void {
+	let failure!: unknown;
+	try {
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped2 = value[1];
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue1<
+	Key,
+	Value
+>(value: [Key, Value][], drop0?: (value: Key) => void, drop1?: (value: Value) => void): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element, drop0, drop1);
+	});
+}
+export function walked(map: HashMapType<RustStringType, number, RandomStateType>): RustStringType[] {
+	const call = Island.begin();
+	Island.hashMap(Island.rustString, Island.u32, RustString.Hash, RustString.PartialEq, HashMap.WIDE).encode(call, map);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2184", call);
+	const value = Island.ownedVec(Island.rustString).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function totals(scores: HashMapType<RustStringType, number[], RandomStateType>): HashMapType<RustStringType, number, RandomStateType> {
+	const call = Island.begin();
+	Island.hashMap(Island.rustString, Island.ownedVec(Island.u32), RustString.Hash, RustString.PartialEq, HashMap.WIDE).encode(call, scores);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2185", call);
+	const value = Island.hashMap(Island.rustString, Island.u32, RustString.Hash, RustString.PartialEq, HashMap.WIDE).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function built(count: number): [HashMapType<RustStringType, number, RandomStateType>, RustStringType[]] {
+	const call = Island.begin();
+	Island.u32.encode(call, count);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2186", call);
+	const value = Island.of<[HashMapType<RustStringType, number, RandomStateType>, RustStringType[]]>({
+		encode: (writer, value2) => {
+			Island.hashMap(Island.rustString, Island.u32, RustString.Hash, RustString.PartialEq, HashMap.WIDE).encode(writer, value2[0]);
+			Island.ownedVec(Island.rustString).encode(writer, value2[1]);
+		},
+		decode: (reader) => {
+			return [Island.hashMap(Island.rustString, Island.u32, RustString.Hash, RustString.PartialEq, HashMap.WIDE).decode(reader), Island.ownedVec(Island.rustString).decode(reader)];
+		}
+	}).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function counted(counts: HashMapType<string, number, RandomStateType>, word: string): undefined {
+	const call = Island.begin();
+	Island.hashMap(Island.char, Island.u32, Char.Hash, Char.PartialEq, HashMap.WIDE).encode(call, counts);
+	Island.text.encode(call, word);
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:2187", call, (changed) => {
+		assignInPlace(counts, Island.hashMap(Island.char, Island.u32, Char.Hash, Char.PartialEq, HashMap.WIDE).decode(changed));
+	});
+	Island.finish(answer);
+}
+export function distinct(values: number[] | SliceMut<number>): HashSetType<number, RandomStateType> {
+	const call = Island.begin();
+	Island.vec(Island.u16).encode(call, values);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2188", call);
+	const value = Island.hashSet(Island.u16, U16.Hash, U16.PartialEq, HashMap.WIDE).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function members(set: HashSetType<[number, boolean], RandomStateType>): [number, boolean][] {
+	const call = Island.begin();
+	Island.hashSet(Island.of<[number, boolean]>({
+		encode: (writer, value) => {
+			Island.u8.encode(writer, value[0]);
+			Island.bool.encode(writer, value[1]);
+		},
+		decode: (reader) => {
+			return [Island.u8.decode(reader), Island.bool.decode(reader)];
+		}
+	}), Tuple.Hash<[number, boolean]>([U8.Hash, Bool.Hash]), Tuple.PartialEq<[number, boolean]>([U8.PartialEq, Bool.PartialEq]), HashMap.WIDE).encode(call, set);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2189", call);
+	const value2 = Island.ownedVec(Island.of<[number, boolean]>({
+		encode: (writer2, value3) => {
+			Island.u8.encode(writer2, value3[0]);
+			Island.bool.encode(writer2, value3[1]);
+		},
+		decode: (reader2) => {
+			return [Island.u8.decode(reader2), Island.bool.decode(reader2)];
+		}
+	})).decode(answer);
+	Island.finish(answer);
+	return value2;
+}
+export function hashed(state: RandomStateType, text: string): bigint {
+	const call = Island.begin();
+	Island.randomState.encode(call, state);
+	Island.text.encode(call, text);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2190", call);
+	const value = Island.u64.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function sorted<
+	Key,
+	Value
+>(map: HashMapType<Key, Value, RandomStateType>, dictionary2: {
+	readonly cmp: (left: Key, right: Key) => OrderingType;
+}, dictionary3: {
+	readonly partialCmp: (left: Key, right: Key, at?: LocationType) => OptionType<OrderingType>;
+}, dictionary4: {
+	readonly eq: (left: Key, right: Key, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: Key): undefined;
+}, dictionary5: {
+	readonly clone: (value: Key, at?: LocationType) => Key;
+} & {
+	"cloneFrom"?(target: Key | Ref<Key>, source: Key, at?: LocationType): undefined;
+}, dictionary6: {
+	readonly clone: (value: Value, at?: LocationType) => Value;
+} & {
+	"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
+}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Key) => void, drop1?: (value: Value) => void): [Key, Value][] {
+	let entries: [Key, Value][] = Iter.collectVec(Iter.map(HashMap.iter(map), (parameter: [Key, Value]): [Key, Value] => {
+		let key!: Key;
+		let value!: Value;
+		const patternValue = parameter;
+		true && (key = patternValue[0], true) && (value = patternValue[1], true);
+		const held: Key = dictionary5.clone(key, panicSite0);
+		let s!: Value;
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				s = dictionary6.clone(value, panicSite1);
+				live = false;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(held);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(held);
+						}
+					}
+				}
+			}
+		}
+		return [held, s] satisfies [Key, Value];
+	}), (value: [Key, Value]): void => {
+		dropGlue0(value, drop0, drop1);
+	}, Layouts.tuple([layout0, layout1]));
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			Vec.sortBy(entries, (left: [Key, Value], right: [Key, Value]): OrderingType => {
+				return dictionary2.cmp(left[0], right[0]);
+			}, Layouts.tuple([layout0, layout1]));
+			live2 = false;
+			return entries;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue1(entries, drop0, drop1);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue1(entries, drop0, drop1);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	let scores: HashMapType<RustStringType, number[], RandomStateType> = HashMap.new(RustString.Hash, {
+		...RustString.PartialEq,
+		isEq: true
+	}, {
+		size: 48,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "(alloc::string::String, alloc::vec::Vec<u32>)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMapType<RustStringType, number[], RandomStateType>;
+	HashMap.insert(scores, RustString.from("cy"), Vec.made([10] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	HashMap.insert(scores, RustString.from("ada"), Vec.made([3, 4] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}));
+	HashMap.insert(scores, RustString.from("bo"), Vec.made(Vec.new(), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[]);
+	let answered: HashMapType<RustStringType, number, RandomStateType> = totals(scores);
+	let v!: Arguments;
+	const args: [[RustStringType, number][], number | bigint] = [sorted<RustStringType, number>(answered, RustString.Ord, RustString.PartialOrd, {
+		...RustString.PartialEq,
+		isEq: true
+	}, RustString.Clone, U32.Clone, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), IntegerCrossing.wideHybrid(HashMap.capacity(answered))] satisfies [[RustStringType, number][], number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[RustStringType, number]>([RustString.Debug, U32.Debug])).fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	HashMap.insert(answered, RustString.from("aa"), 1);
+	HashMap.removeBorrowed(answered, "bo", { borrow: (value: RustStringType) => {
+		return value.text;
+	} }, Str.Hash, {
+		...Str.PartialEq,
+		isEq: true
+	}, RandomState.BuildHasher);
+	let v2!: Arguments;
+	const args3: [[RustStringType, number][], number | bigint, number | bigint] = [
+		sorted<RustStringType, number>(answered, RustString.Ord, RustString.PartialOrd, {
+			...RustString.PartialEq,
+			isEq: true
+		}, RustString.Clone, U32.Clone, {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u32",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		IntegerCrossing.wideHybrid(HashMap.len(answered)),
+		IntegerCrossing.wideHybrid(HashMap.capacity(answered))
+	] satisfies [[RustStringType, number][], number | bigint, number | bigint];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Vec.Debug(Tuple.Debug<[RustStringType, number]>([RustString.Debug, U32.Debug])).fmt),
+		Fmt.arg(args3[1], Usize.Display.fmt),
+		Fmt.arg(args3[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean] = [{
+		...Vec.PartialEq({
+			...RustString.PartialEq,
+			isEq: true
+		}, Location.stdAt(stdSite0)),
+		isEq: true
+	}.eq(walked(answered), Iter.collectVec(Iter.cloned(HashMap.keys(answered), RustString.Clone), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let made!: HashMapType<RustStringType, number, RandomStateType>;
+	let order!: RustStringType[];
+	const patternValue = built(20);
+	true && (made = patternValue[0], true) && (order = patternValue[1], true);
+	let v4!: Arguments;
+	const s: number | bigint = IntegerCrossing.wideHybrid(HashMap.len(made));
+	let v5!: boolean;
+	let patternValue2: number | bigint = IntegerCrossing.wideHybrid(HashMap.capacity(made));
+	let matched: boolean = false;
+	if (!matched && (false || patternValue2 === 27 || patternValue2 === 28)) {
+		matched = true;
+		v5 = true;
+	}
+	if (!matched && true) {
+		matched = true;
+		v5 = false;
+	}
+	if (!matched) {
+		v5 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	const args7: [number | bigint, boolean, boolean] = [
+		s,
+		v5,
+		{
+			...Vec.PartialEq({
+				...RustString.PartialEq,
+				isEq: true
+			}, Location.stdAt(stdSite0)),
+			isEq: true
+		}.eq(Iter.collectVec(Iter.cloned(HashMap.keys(made), RustString.Clone), void 0, {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "alloc::string::String",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}), order)
+	] satisfies [number | bigint, boolean, boolean];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Usize.Display.fmt),
+		Fmt.arg(args7[1], Bool.Display.fmt),
+		Fmt.arg(args7[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	let roomy: HashMapType<RustStringType, number, RandomStateType> = HashMap.withCapacity(100, RustString.Hash, {
+		...RustString.PartialEq,
+		isEq: true
+	}, {
+		size: 32,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "(alloc::string::String, u32)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	HashMap.insert(roomy, RustString.from("x"), 1);
+	let v6!: Arguments;
+	const args9: [RustStringType[], number | bigint] = [walked(roomy), IntegerCrossing.wideHybrid(HashMap.capacity(roomy))] satisfies [RustStringType[], number | bigint];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(RustString.Debug).fmt), Fmt.arg(args9[1], Usize.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let counts: HashMapType<string, number, RandomStateType> = HashMap.new(Char.Hash, {
+		...Char.PartialEq,
+		isEq: true
+	}, {
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "(char, u32)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMapType<string, number, RandomStateType>;
+	HashMap.insert(counts, "z", 7);
+	counted(counts, "abcab");
+	let v7!: Arguments;
+	const args11: [[string, number][], number | bigint] = [sorted<string, number>(counts, Char.Ord, Char.PartialOrd, {
+		...Char.PartialEq,
+		isEq: true
+	}, Char.Clone, U32.Clone, {
+		size: 4,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "char",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), IntegerCrossing.wideHybrid(HashMap.capacity(counts))] satisfies [[string, number][], number | bigint];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Tuple.Debug<[string, number]>([Char.Debug, U32.Debug])).fmt), Fmt.arg(args11[1], Usize.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const set: HashSetType<number, RandomStateType> = distinct([
+		5,
+		1,
+		5,
+		3
+	] satisfies number[]);
+	let listed: number[] = Iter.collectVec(Iter.copied(HashSet.iter(set)), void 0, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u16",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.sortUnstable(listed, U16.PartialOrd, {
+		size: 2,
+		align: 2,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u16",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v8!: Arguments;
+	const args13: [boolean, boolean, number | bigint, number[]] = [
+		HashSet.containsBorrowed(set, 3, { borrow: (value: number) => {
+			return value;
+		} }, U16.Hash, {
+			...U16.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher),
+		HashSet.containsBorrowed(set, 4, { borrow: (value: number) => {
+			return value;
+		} }, U16.Hash, {
+			...U16.PartialEq,
+			isEq: true
+		}, RandomState.BuildHasher),
+		IntegerCrossing.wideHybrid(HashSet.capacity(set)),
+		listed
+	] satisfies [boolean, boolean, number | bigint, number[]];
+	const args14: Argument[] = [
+		Fmt.arg(args13[3], Vec.Debug(U16.Debug).fmt),
+		Fmt.arg(args13[0], Bool.Display.fmt),
+		Fmt.arg(args13[1], Bool.Display.fmt),
+		Fmt.arg(args13[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v8 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args14, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v8);
+	const pairs: HashSetType<[number, boolean], RandomStateType> = HashSet.from([
+		[1, true] satisfies [number, boolean],
+		[2, false] satisfies [number, boolean],
+		[3, true] satisfies [number, boolean]
+	] satisfies [number, boolean][], Tuple.Hash<[number, boolean]>([U8.Hash, Bool.Hash]), {
+		...Tuple.PartialEq<[number, boolean]>([{
+			...U8.PartialEq,
+			isEq: true
+		}, {
+			...Bool.PartialEq,
+			isEq: true
+		}]),
+		isEq: true
+	}, {
+		size: 2,
+		align: 1,
+		niche: {
+			offset: 1,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "(u8, bool)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let v9!: Arguments;
+	const args15: [boolean] = [{
+		...Vec.PartialEq({
+			...Tuple.PartialEq<[number, boolean]>([{
+				...U8.PartialEq,
+				isEq: true
+			}, {
+				...Bool.PartialEq,
+				isEq: true
+			}]),
+			isEq: true
+		}, Location.stdAt(stdSite0)),
+		isEq: true
+	}.eq(members(HashSet.Clone(Tuple.Clone<[number, boolean]>([U8.Clone, Bool.Clone]), RandomState.Clone).clone(pairs)), Iter.collectVec(Iter.copied(HashSet.iter(pairs), (value2: [number, boolean]): [number, boolean] => {
+		return [value2[0], value2[1]] as [number, boolean];
+	}), void 0, {
+		size: 2,
+		align: 1,
+		niche: {
+			offset: 1,
+			bytes: 1,
+			start: 0n,
+			end: 1n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "(u8, bool)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}))] satisfies [boolean];
+	const args16: Argument[] = [Fmt.arg(args15[0], Bool.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	const nothing: HashMapType<RustStringType, number, RandomStateType> = totals(HashMap.new(RustString.Hash, {
+		...RustString.PartialEq,
+		isEq: true
+	}, {
+		size: 48,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "(alloc::string::String, alloc::vec::Vec<u32>)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMapType<RustStringType, number[], RandomStateType>);
+	let v10!: Arguments;
+	const args17: [number | bigint, number | bigint] = [IntegerCrossing.wideHybrid(HashMap.len(nothing)), IntegerCrossing.wideHybrid(HashMap.capacity(nothing))] satisfies [number | bigint, number | bigint];
+	const args18: Argument[] = [Fmt.arg(args17[0], Usize.Display.fmt), Fmt.arg(args17[1], Usize.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	const state: RandomStateType = RandomState.new();
+	let v11!: Arguments;
+	const args19: [boolean] = [hashed(state, "word") === Hasher.hashOne(RandomState.BuildHasher, state, "word", Str.Hash)] satisfies [boolean];
+	const args20: Argument[] = [Fmt.arg(args19[0], Bool.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	return;
+}

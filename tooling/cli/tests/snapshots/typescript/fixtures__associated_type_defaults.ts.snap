@@ -4,6 +4,9 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { RustString, Fmt, print } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, RustStringType, LocationType } from "@rydshift/mirror";
+export interface MakeTypes {
+	readonly A0: unknown;
+}
 export type MakeRecord<
 	Self,
 	Associated0
@@ -26,8 +29,8 @@ export type MakeObjectRecord<
 	};
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 };
-type Made = {};
-function identity(value: RustStringType): RustStringType {
+export type Made = {};
+export function identity(value: RustStringType): RustStringType {
 	return RustString.Clone.clone(value);
 }
 export function main(): undefined {

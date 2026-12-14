@@ -1,0 +1,502 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, IntegerCrossing, RustString, Fmt, print, Vec, Mem, some, unwrapSome, panicLiteral, unwinding, Option, Tuple, ref, fieldRef, derefPlace, asRef, RangeFull, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/made_references.rs", 44, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/made_references.rs", 46, 20);
+const panicSite2 = Location.at("tooling/fixtures/src/made_references.rs", 53, 9);
+const panicSite3 = Location.at("tooling/fixtures/src/made_references.rs", 63, 33);
+const panicSite4 = Location.at("tooling/fixtures/src/made_references.rs", 64, 28);
+const panicSite5 = Location.at("tooling/fixtures/src/made_references.rs", 66, 27);
+const panicSite6 = Location.at("tooling/fixtures/src/made_references.rs", 66, 9);
+const panicSite7 = Location.at("tooling/fixtures/src/made_references.rs", 87, 9);
+const panicSite8 = Location.at("tooling/fixtures/src/made_references.rs", 91, 9);
+const panicSite9 = Location.at("tooling/fixtures/src/made_references.rs", 93, 26);
+const panicSite10 = Location.at("tooling/fixtures/src/made_references.rs", 97, 33);
+const panicSite11 = Location.at("tooling/fixtures/src/made_references.rs", 98, 29);
+const panicSite12 = Location.at("tooling/fixtures/src/made_references.rs", 102, 9);
+const panicSite13 = Location.at("tooling/fixtures/src/made_references.rs", 110, 9);
+const panicSite14 = Location.at("tooling/fixtures/src/made_references.rs", 114, 9);
+const panicSite15 = Location.at("tooling/fixtures/src/made_references.rs", 116, 21);
+const panicSite16 = Location.at("tooling/fixtures/src/made_references.rs", 131, 14);
+const panicSite17 = Location.at("tooling/fixtures/src/made_references.rs", 139, 9);
+const panicSite18 = Location.at("tooling/fixtures/src/made_references.rs", 141, 20);
+export type Counter = {
+	count: number;
+};
+export function fmt(self: Counter, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Counter", ["count"], [self.count], [I32.Debug]);
+}
+export function clone(self: Counter): Counter {
+	return { count: I32.Clone.clone(self.count) } satisfies Counter;
+}
+export function eq(self: Counter, other: Counter): boolean {
+	return self.count === other.count;
+}
+export type Slot<Value> = {
+	0: Value | Ref<Value>;
+};
+export const Slot = {
+	bump: function(self: Slot<Counter>): number {
+		const place: Counter = derefPlace<Counter>((self[0] as unknown) as Counter);
+		place.count = I32.add(place.count, 1, panicSite0);
+		const value: Counter = { count: I32.mul(derefPlace<Counter>((self[0] as unknown) as Counter).count, 2, panicSite1) } satisfies Counter;
+		const place2: Counter = derefPlace<Counter>((self[0] as unknown) as Counter);
+		place2.count = value.count;
+		return derefPlace<Counter>((self[0] as unknown) as Counter).count;
+	},
+	bump2: function(self: Slot<number>): number {
+		const place: Ref<number> = asRef(self[0]);
+		place.v = I32.add(place.v, 5, panicSite2);
+		return asRef(self[0]).v;
+	},
+	fill: function<Value>(self: Slot<Value[]>, value: Value, N: number | bigint, dictionary1: {
+		readonly clone: (value: Value, at?: LocationType) => Value;
+	} & {
+		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
+	}, drop0?: (value: Value) => void): number | bigint {
+		loop: for (const item of IntegerCrossing.iterator(Iter.enumerate<Value | Ref<Value>>(Vec.iterMut(Vec.indexMutRange(derefPlace<Value[]>((self[0] as unknown) as Value[]), RangeFull.new(), panicSite3))), (crossed) => {
+			return IntegerCrossing.pair(crossed, (crossed2) => {
+				return IntegerCrossing.wideHybrid(crossed2);
+			}, IntegerCrossing.same);
+		})) {
+			const item2: [number | bigint, Value | Ref<Value>] = item;
+			let place!: Value | Ref<Value>;
+			const patternValue = item2;
+			true && true && (place = patternValue[1], true);
+			const value2: Value = dictionary1.clone(value, panicSite4);
+			const old: Value = Mem.replaceThrough(place, value2);
+			if (drop0 !== void 0) {
+				drop0(old);
+			}
+		}
+		const value3: Value = dictionary1.clone(value, panicSite5);
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				const index = Vec.indexMut(derefPlace<Value[]>((self[0] as unknown) as Value[]), IntegerCrossing.narrowHybrid(0), panicSite6);
+				live = false;
+				const old2: Value = index.v;
+				index.v = value3;
+				if (drop0 !== void 0) {
+					drop0(old2);
+				}
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(value3);
+						}
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(value3);
+						}
+					}
+				}
+			}
+		}
+		return IntegerCrossing.wideHybrid(Vec.len(derefPlace<Value[]>((self[0] as unknown) as Value[])));
+	},
+	push: function(self: Slot<number[]>): undefined {
+		Vec.push(derefPlace<number[]>((self[0] as unknown) as number[]), 9);
+		const value2: number[] = Iter.collectVec(Iter.copied(Iter.rev(Vec.iter(derefPlace<number[]>((self[0] as unknown) as number[])))), void 0, {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		Mem.replaceArray(derefPlace<number[]>((self[0] as unknown) as number[]), value2);
+		return;
+	},
+	push2: function(self: Slot<RustStringType>): undefined {
+		const string_: Ref<RustStringType> = asRef(self[0]);
+		string_.v = RustString.push(string_.v, "!");
+		return;
+	}
+};
+export type Named<Value> = {
+	place: Value | Ref<Value>;
+	also: OptionType<Value | Ref<Value>>;
+};
+export type Either<Value> = {
+	readonly tag: "Place";
+	0: Value | Ref<Value>;
+} | {
+	readonly tag: "Both";
+	0: Value | Ref<Value>;
+	1: Value | Ref<Value>;
+};
+export function slotOf<Value>(pair: Ref<[Value, Value]>, drop0?: (value: Value) => void): Slot<Value> {
+	return { 0: fieldRef(pair.v, 1) } satisfies Slot<Value>;
+}
+export function namedOf<Value>(pair: Ref<[Value, Value]>, drop0?: (value: Value) => void): Named<Value> {
+	let first!: Value | Ref<Value>;
+	let second!: Value | Ref<Value>;
+	true && (first = fieldRef(pair.v, 0), true) && (second = fieldRef(pair.v, 1), true);
+	return {
+		place: first,
+		also: some(second)
+	} satisfies Named<Value>;
+}
+export function eitherOf<Value>(pair: Ref<[Value, Value]>, both: boolean, drop0?: (value: Value) => void): Either<Value> {
+	let first!: Value | Ref<Value>;
+	let second!: Value | Ref<Value>;
+	true && (first = fieldRef(pair.v, 0), true) && (second = fieldRef(pair.v, 1), true);
+	if (both) {
+		return ({
+			tag: "Both",
+			0: first,
+			1: second
+		} satisfies Either<Value>) as Either<Value>;
+	} else {
+		return ({
+			tag: "Place",
+			0: second
+		} satisfies Either<Value>) as Either<Value>;
+	}
+}
+export function firstOf<Value>(items: Value[] | SliceMut<Value>, drop0?: (value: Value) => void): OptionType<Value | Ref<Value>> {
+	return Vec.firstMut(items);
+}
+export function main(): undefined {
+	let counters: [Counter, Counter] = [{ count: 1 } satisfies Counter, { count: 2 } satisfies Counter] satisfies [Counter, Counter];
+	let v!: Arguments;
+	const args: [number] = [Slot.bump(slotOf<Counter>(ref(() => {
+		return counters;
+	}, (value: [Counter, Counter]) => {
+		counters = value;
+	})))] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let place!: Counter;
+	const patternValue = slotOf<Counter>(ref(() => {
+		return counters;
+	}, (value2: [Counter, Counter]) => {
+		counters = value2;
+	}));
+	true && (place = derefPlace<Counter>((patternValue[0] as unknown) as Counter), true);
+	place.count = I32.add(place.count, 100, panicSite7);
+	const named: Named<Counter> = namedOf<Counter>(ref(() => {
+		return counters;
+	}, (value3: [Counter, Counter]) => {
+		counters = value3;
+	}));
+	const place2: Counter = derefPlace<Counter>((named.place as unknown) as Counter);
+	place2.count = I32.sub(place2.count, 7, panicSite8);
+	let also!: Counter;
+	if (true && Option.map((named.also as unknown) as OptionType<Counter>, (element: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element as unknown) as Counter);
+	}) !== null && (also = unwrapSome<Counter>(Option.map((named.also as unknown) as OptionType<Counter>, (element2: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element2 as unknown) as Counter);
+	})), true)) {
+		const value4: number = I32.neg(also.count, panicSite9);
+		also.count = value4;
+	}
+	let patternValue2: Either<Counter> = eitherOf<Counter>(ref(() => {
+		return counters;
+	}, (value5: [Counter, Counter]) => {
+		counters = value5;
+	}), false);
+	let matched: boolean = false;
+	let place3!: Counter;
+	if (!matched && true && patternValue2.tag === "Place" && (place3 = derefPlace<Counter>((patternValue2[0] as unknown) as Counter), true)) {
+		matched = true;
+		place3.count = I32.add(place3.count, 1, panicSite10);
+	}
+	if (!matched && true && patternValue2.tag === "Both") {
+		matched = true;
+		return panicLiteral("internal error: entered unreachable code", panicSite11);
+	}
+	if (!matched) {
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	let left!: Counter;
+	let right!: Counter;
+	let patternValue3: Either<Counter> = eitherOf<Counter>(ref(() => {
+		return counters;
+	}, (value6: [Counter, Counter]) => {
+		counters = value6;
+	}), true);
+	if (true && patternValue3.tag === "Both" && (left = derefPlace<Counter>((patternValue3[0] as unknown) as Counter), true) && (right = derefPlace<Counter>((patternValue3[1] as unknown) as Counter), true)) {
+		Mem.swapObjects(left, right);
+		left.count = I32.add(left.count, 1e3, panicSite12);
+		const src: Counter = { count: 0 } satisfies Counter;
+		right.count = src.count;
+	}
+	let v2!: Arguments;
+	const args3: [[Counter, Counter]] = [counters] satisfies [[Counter, Counter]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[Counter, Counter]>([impl0, impl0]).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let numbers: [number, number] = [1, 2] satisfies [number, number];
+	let v3!: Arguments;
+	const args5: [number] = [Slot.bump2(slotOf<number>(ref(() => {
+		return numbers;
+	}, (value7: [number, number]) => {
+		numbers = value7;
+	})))] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let place4!: Ref<number>;
+	const patternValue4 = slotOf<number>(ref(() => {
+		return numbers;
+	}, (value8: [number, number]) => {
+		numbers = value8;
+	}));
+	true && (place4 = asRef(patternValue4[0]), true);
+	place4.v = I32.add(place4.v, 1, panicSite13);
+	const named2: Named<number> = namedOf<number>(ref(() => {
+		return numbers;
+	}, (value9: [number, number]) => {
+		numbers = value9;
+	}));
+	const place5: Ref<number> = asRef(named2.place);
+	place5.v = I32.sub(place5.v, 7, panicSite14);
+	let also2!: Ref<number>;
+	if (true && (named2.also as unknown) as OptionType<Ref<number>> !== null && (also2 = unwrapSome<Ref<number>>((named2.also as unknown) as OptionType<Ref<number>>), true)) {
+		const value10: number = I32.neg(also2.v, panicSite15);
+		also2.v = value10;
+	}
+	let left2!: Ref<number>;
+	let right2!: Ref<number>;
+	let patternValue5: Either<number> = eitherOf<number>(ref(() => {
+		return numbers;
+	}, (value11: [number, number]) => {
+		numbers = value11;
+	}), true);
+	if (true && patternValue5.tag === "Both" && (left2 = asRef(patternValue5[0]), true) && (right2 = asRef(patternValue5[1]), true)) {
+		Mem.swap(left2, right2);
+	}
+	let v4!: Arguments;
+	const args7: [[number, number]] = [numbers] satisfies [[number, number]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let arrays: [number[], number[]] = [Array<number>(3).fill(0), Array<number>(3).fill(1)] satisfies [number[], number[]];
+	let v5!: Arguments;
+	const args9: [number | bigint] = [Slot.fill<number>(slotOf<number[]>(ref(() => {
+		return arrays;
+	}, (value12: [number[], number[]]) => {
+		arrays = value12;
+	})), 4, 3, U8.Clone)] satisfies [number | bigint];
+	const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [[number[], number[]]] = [arrays] satisfies [[number[], number[]]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)]).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let vectors: [number[], number[]] = [Vec.made([1] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([2, 3] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[], number[]];
+	Slot.push(slotOf<number[]>(ref(() => {
+		return vectors;
+	}, (value13: [number[], number[]]) => {
+		vectors = value13;
+	})));
+	let place6!: number[];
+	const patternValue6 = slotOf<number[]>(ref(() => {
+		return vectors;
+	}, (value14: [number[], number[]]) => {
+		vectors = value14;
+	}));
+	true && (place6 = derefPlace<number[]>((patternValue6[0] as unknown) as number[]), true);
+	Vec.push(place6, 1);
+	Vec.indexMut(place6, 0, panicSite16).v = 77;
+	let v7!: Arguments;
+	const args13: [[number[], number[]]] = [vectors] satisfies [[number[], number[]]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)]).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let texts: [RustStringType, RustStringType] = [RustString.from("a"), RustString.from("b")] satisfies [RustStringType, RustStringType];
+	Slot.push2(slotOf<RustStringType>(ref(() => {
+		return texts;
+	}, (value15: [RustStringType, RustStringType]) => {
+		texts = value15;
+	})));
+	let v8!: Arguments;
+	const args15: [[RustStringType, RustStringType]] = [texts] satisfies [[RustStringType, RustStringType]];
+	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[RustStringType, RustStringType]>([RustString.Debug, RustString.Debug]).fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let list: Counter[] = [{ count: 3 } satisfies Counter] satisfies Counter[];
+	let first!: Counter;
+	const slice: Counter[] = list;
+	const slice2: Counter[] | SliceMut<Counter> = Vec.sliceMut(slice, 0, Vec.len(slice));
+	let patternValue7: OptionType<Counter> = Option.map((firstOf<Counter>(Vec.sliceMut(slice2, 0, Vec.len(slice2))) as unknown) as OptionType<Counter>, (element3: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element3 as unknown) as Counter);
+	});
+	if (true && patternValue7 !== null && (first = patternValue7, true)) {
+		first.count = I32.add(first.count, 1, panicSite17);
+		const value16: Counter = { count: I32.mul(first.count, 3, panicSite18) } satisfies Counter;
+		first.count = value16.count;
+	}
+	let v9!: Arguments;
+	const args17: [Counter[]] = [list] satisfies [Counter[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let whole: Counter = { count: 5 } satisfies Counter;
+	let v10!: Arguments;
+	const args19: [number] = [Slot.bump({ 0: whole } satisfies Slot<Counter>)] satisfies [number];
+	const args20: Argument[] = [Fmt.arg(args19[0], I32.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [Counter] = [whole] satisfies [Counter];
+	const args22: Argument[] = [Fmt.arg(args21[0], impl0.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	return;
+}
+export const impl0 = { fmt: (arg0: Counter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { clone: (arg0: Counter, _at?: LocationType): Counter => {
+	return clone(arg0);
+} };
+export const impl3 = { eq: (arg0: Counter, arg1: Counter, _at?: LocationType): boolean => {
+	return eq(arg0, arg1);
+} };

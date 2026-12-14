@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -62,8 +62,8 @@ extension crate {
         }
 
         public static func pair(_ first: RydshiftMirror.Str, _ second: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> crate.closure_part_drops.Pair {
-            let operand: Swift.Optional<crate.closure_part_drops.Noisy> = .`some`(crate.closure_part_drops.Noisy(first))
-            return crate.closure_part_drops.Pair(first: operand!, second: crate.closure_part_drops.Noisy(second))
+            let operand: crate.closure_part_drops.Noisy = crate.closure_part_drops.Noisy(first)
+            return crate.closure_part_drops.Pair(first: operand, second: crate.closure_part_drops.Noisy(second))
         }
 
         public static func handed_back(_ pair: crate.closure_part_drops.Pair) throws(RydshiftMirror.Panic) -> Swift.UInt {

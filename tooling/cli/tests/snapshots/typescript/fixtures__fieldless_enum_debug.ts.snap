@@ -4,7 +4,7 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { IntegerCrossing, Fmt, Formatter, print, panicLiteral, Tuple } from "@rydshift/mirror";
 import type { ResultType, Arguments, Argument, FormatterType, FmtErrorType, LocationType } from "@rydshift/mirror";
-type Pair = "Left" | "Right";
+export type Pair = "Left" | "Right";
 export function fmt(self: Pair, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const s: FormatterType = f;
 	let v!: string;
@@ -25,7 +25,7 @@ export function fmt(self: Pair, f: FormatterType): ResultType<undefined, FmtErro
 export function clone(self: Pair): Pair {
 	return self;
 }
-type Weekday = "Sunday" | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday";
+export type Weekday = "Sunday" | "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday";
 export function fmt2(self: Weekday, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const s: FormatterType = f;
 	let v!: number | bigint;
@@ -66,7 +66,7 @@ export function fmt2(self: Weekday, f: FormatterType): ResultType<undefined, Fmt
 export function clone2(self: Weekday): Weekday {
 	return self;
 }
-type Named = "Ä" | "Ünïcode" | "Ascii";
+export type Named = "Ä" | "Ünïcode" | "Ascii";
 export function fmt3(self: Named, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const s: FormatterType = f;
 	let v!: string;
@@ -121,7 +121,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	loop: for (const item of [
+	const items: Weekday[] = [
 		("Sunday" satisfies Weekday) as Weekday,
 		("Monday" satisfies Weekday) as Weekday,
 		("Tuesday" satisfies Weekday) as Weekday,
@@ -129,8 +129,10 @@ export function main(): undefined {
 		("Thursday" satisfies Weekday) as Weekday,
 		("Friday" satisfies Weekday) as Weekday,
 		("Saturday" satisfies Weekday) as Weekday
-	] satisfies Weekday[]) {
-		const day: Weekday = item;
+	] satisfies Weekday[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const day: Weekday = items[i] as Weekday;
 		let v2!: Arguments;
 		const args3: [Weekday] = [day] satisfies [Weekday];
 		const args4: Argument[] = [Fmt.arg(args3[0], impl4.fmt)] satisfies Argument[];

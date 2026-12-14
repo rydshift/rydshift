@@ -8,37 +8,37 @@ extension crate.standard_supertraits {
         public protocol Source {
             associatedtype Value
 
-            associatedtype _Associated8530_Made
+            associatedtype _Associated9800_Made
 
-            associatedtype _Associated8530_MadeBound0: RydshiftMirror.FromWitness where _Associated8530_MadeBound0.Value == Self._Associated8530_Made, _Associated8530_MadeBound0.Source == Swift.UInt8
+            associatedtype _Associated9800_MadeBound0: RydshiftMirror.FromWitness where _Associated9800_MadeBound0.Value == Self._Associated9800_Made, _Associated9800_MadeBound0.Source == Swift.UInt8
 
-            associatedtype _Associated8530_MadeBound1: RydshiftMirror.FromWitness where _Associated8530_MadeBound1.Value == Self._Associated8530_Made, _Associated8530_MadeBound1.Source == Swift.Bool
+            associatedtype _Associated9800_MadeBound1: RydshiftMirror.FromWitness where _Associated9800_MadeBound1.Value == Self._Associated9800_Made, _Associated9800_MadeBound1.Source == Swift.Bool
 
-            associatedtype _Associated8530_MadeBound2: RydshiftMirror.IntoWitness where _Associated8530_MadeBound2.Value == Self._Associated8530_Made, _Associated8530_MadeBound2.Target == Swift.UInt32
+            associatedtype _Associated9800_MadeBound2: RydshiftMirror.IntoWitness where _Associated9800_MadeBound2.Value == Self._Associated9800_Made, _Associated9800_MadeBound2.Target == Swift.UInt32
 
-            associatedtype _Associated8530_MadeBound3: RydshiftMirror.ExtendWitness where _Associated8530_MadeBound3.Value == Self._Associated8530_Made, _Associated8530_MadeBound3.A == Swift.UInt8
+            associatedtype _Associated9800_MadeBound3: RydshiftMirror.ExtendWitness where _Associated9800_MadeBound3.Value == Self._Associated9800_Made, _Associated9800_MadeBound3.Item == Swift.UInt8
 
-            static func _drop_Associated8530_Made(_ param0: _Associated8530_Made) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated9800_Made(_ param0: _Associated9800_Made) throws(RydshiftMirror.Panic) -> ()
         }
 
-        public enum Source__Associated8530_Made_Glue<Witness: Source>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated8530_Made
+        public enum Source__Associated9800_Made_Glue<Witness: Source>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated9800_Made
 
-            public static func drop(_ value: Witness._Associated8530_Made) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated8530_Made(value)
+            public static func drop(_ value: Witness._Associated9800_Made) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated9800_Made(value)
             }
         }
 
-        public protocol Object_Source<_Associated8530_Made>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated8530_Made
+        public protocol Object_Source<_Associated9800_Made>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated9800_Made
 
-            associatedtype _Associated8530_MadeBound0: RydshiftMirror.FromWitness where _Associated8530_MadeBound0.Value == _Associated8530_Made, _Associated8530_MadeBound0.Source == Swift.UInt8
+            associatedtype _Associated9800_MadeBound0: RydshiftMirror.FromWitness where _Associated9800_MadeBound0.Value == _Associated9800_Made, _Associated9800_MadeBound0.Source == Swift.UInt8
 
-            associatedtype _Associated8530_MadeBound1: RydshiftMirror.FromWitness where _Associated8530_MadeBound1.Value == _Associated8530_Made, _Associated8530_MadeBound1.Source == Swift.Bool
+            associatedtype _Associated9800_MadeBound1: RydshiftMirror.FromWitness where _Associated9800_MadeBound1.Value == _Associated9800_Made, _Associated9800_MadeBound1.Source == Swift.Bool
 
-            associatedtype _Associated8530_MadeBound2: RydshiftMirror.IntoWitness where _Associated8530_MadeBound2.Value == _Associated8530_Made, _Associated8530_MadeBound2.Target == Swift.UInt32
+            associatedtype _Associated9800_MadeBound2: RydshiftMirror.IntoWitness where _Associated9800_MadeBound2.Value == _Associated9800_Made, _Associated9800_MadeBound2.Target == Swift.UInt32
 
-            associatedtype _Associated8530_MadeBound3: RydshiftMirror.ExtendWitness where _Associated8530_MadeBound3.Value == _Associated8530_Made, _Associated8530_MadeBound3.A == Swift.UInt8
+            associatedtype _Associated9800_MadeBound3: RydshiftMirror.ExtendWitness where _Associated9800_MadeBound3.Value == _Associated9800_Made, _Associated9800_MadeBound3.Item == Swift.UInt8
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -59,15 +59,15 @@ extension crate.standard_supertraits {
                     self.glue = glue
                 }
 
-                public typealias _Associated8530_Made = ObjectImplWitness._Associated8530_Made
+                public typealias _Associated9800_Made = ObjectImplWitness._Associated9800_Made
 
-                public typealias _Associated8530_MadeBound0 = ObjectImplWitness._Associated8530_MadeBound0
+                public typealias _Associated9800_MadeBound0 = ObjectImplWitness._Associated9800_MadeBound0
 
-                public typealias _Associated8530_MadeBound1 = ObjectImplWitness._Associated8530_MadeBound1
+                public typealias _Associated9800_MadeBound1 = ObjectImplWitness._Associated9800_MadeBound1
 
-                public typealias _Associated8530_MadeBound2 = ObjectImplWitness._Associated8530_MadeBound2
+                public typealias _Associated9800_MadeBound2 = ObjectImplWitness._Associated9800_MadeBound2
 
-                public typealias _Associated8530_MadeBound3 = ObjectImplWitness._Associated8530_MadeBound3
+                public typealias _Associated9800_MadeBound3 = ObjectImplWitness._Associated9800_MadeBound3
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -75,6 +75,18 @@ extension crate.standard_supertraits {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -89,17 +101,18 @@ extension crate.standard_supertraits {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public typealias _Associated8530_Made = ObjectImplWitness._Associated8530_Made
+                public typealias _Associated9800_Made = ObjectImplWitness._Associated9800_Made
 
-                public typealias _Associated8530_MadeBound0 = ObjectImplWitness._Associated8530_MadeBound0
+                public typealias _Associated9800_MadeBound0 = ObjectImplWitness._Associated9800_MadeBound0
 
-                public typealias _Associated8530_MadeBound1 = ObjectImplWitness._Associated8530_MadeBound1
+                public typealias _Associated9800_MadeBound1 = ObjectImplWitness._Associated9800_MadeBound1
 
-                public typealias _Associated8530_MadeBound2 = ObjectImplWitness._Associated8530_MadeBound2
+                public typealias _Associated9800_MadeBound2 = ObjectImplWitness._Associated9800_MadeBound2
 
-                public typealias _Associated8530_MadeBound3 = ObjectImplWitness._Associated8530_MadeBound3
+                public typealias _Associated9800_MadeBound3 = ObjectImplWitness._Associated9800_MadeBound3
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -107,6 +120,20 @@ extension crate.standard_supertraits {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -121,17 +148,18 @@ extension crate.standard_supertraits {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public typealias _Associated8530_Made = ObjectImplWitness._Associated8530_Made
+                public typealias _Associated9800_Made = ObjectImplWitness._Associated9800_Made
 
-                public typealias _Associated8530_MadeBound0 = ObjectImplWitness._Associated8530_MadeBound0
+                public typealias _Associated9800_MadeBound0 = ObjectImplWitness._Associated9800_MadeBound0
 
-                public typealias _Associated8530_MadeBound1 = ObjectImplWitness._Associated8530_MadeBound1
+                public typealias _Associated9800_MadeBound1 = ObjectImplWitness._Associated9800_MadeBound1
 
-                public typealias _Associated8530_MadeBound2 = ObjectImplWitness._Associated8530_MadeBound2
+                public typealias _Associated9800_MadeBound2 = ObjectImplWitness._Associated9800_MadeBound2
 
-                public typealias _Associated8530_MadeBound3 = ObjectImplWitness._Associated8530_MadeBound3
+                public typealias _Associated9800_MadeBound3 = ObjectImplWitness._Associated9800_MadeBound3
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -140,24 +168,38 @@ extension crate.standard_supertraits {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
-            public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue, ObjectAssociatedBound0_0: RydshiftMirror.FromWitness, ObjectAssociatedBound0_1: RydshiftMirror.FromWitness, ObjectAssociatedBound0_2: RydshiftMirror.IntoWitness, ObjectAssociatedBound0_3: RydshiftMirror.ExtendWitness>: crate.standard_supertraits.bounded.Source where ObjectAssociatedDrop0.Value == ObjectAssociated0, ObjectAssociatedBound0_0.Value == ObjectAssociated0, ObjectAssociatedBound0_0.Source == Swift.UInt8, ObjectAssociatedBound0_1.Value == ObjectAssociated0, ObjectAssociatedBound0_1.Source == Swift.Bool, ObjectAssociatedBound0_2.Value == ObjectAssociated0, ObjectAssociatedBound0_2.Target == Swift.UInt32, ObjectAssociatedBound0_3.Value == ObjectAssociated0, ObjectAssociatedBound0_3.A == Swift.UInt8 {
+            public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue, ObjectAssociatedBound0_0: RydshiftMirror.FromWitness, ObjectAssociatedBound0_1: RydshiftMirror.FromWitness, ObjectAssociatedBound0_2: RydshiftMirror.IntoWitness, ObjectAssociatedBound0_3: RydshiftMirror.ExtendWitness>: crate.standard_supertraits.bounded.Source where ObjectAssociatedDrop0.Value == ObjectAssociated0, ObjectAssociatedBound0_0.Value == ObjectAssociated0, ObjectAssociatedBound0_0.Source == Swift.UInt8, ObjectAssociatedBound0_1.Value == ObjectAssociated0, ObjectAssociatedBound0_1.Source == Swift.Bool, ObjectAssociatedBound0_2.Value == ObjectAssociated0, ObjectAssociatedBound0_2.Target == Swift.UInt32, ObjectAssociatedBound0_3.Value == ObjectAssociated0, ObjectAssociatedBound0_3.Item == Swift.UInt8 {
                 public typealias Value = any crate.standard_supertraits.bounded.Object_Source<ObjectAssociated0>
 
-                public typealias _Associated8530_Made = ObjectAssociated0
+                public typealias _Associated9800_Made = ObjectAssociated0
 
-                public static func _drop_Associated8530_Made(_ param0: _Associated8530_Made) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated9800_Made(_ param0: _Associated9800_Made) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
-                public typealias _Associated8530_MadeBound0 = ObjectAssociatedBound0_0
+                public typealias _Associated9800_MadeBound0 = ObjectAssociatedBound0_0
 
-                public typealias _Associated8530_MadeBound1 = ObjectAssociatedBound0_1
+                public typealias _Associated9800_MadeBound1 = ObjectAssociatedBound0_1
 
-                public typealias _Associated8530_MadeBound2 = ObjectAssociatedBound0_2
+                public typealias _Associated9800_MadeBound2 = ObjectAssociatedBound0_2
 
-                public typealias _Associated8530_MadeBound3 = ObjectAssociatedBound0_3
+                public typealias _Associated9800_MadeBound3 = ObjectAssociatedBound0_3
             }
         }
 
@@ -202,7 +244,15 @@ extension crate.standard_supertraits {
         public enum impl3: RydshiftMirror.ExtendWitness {
             public typealias Value = crate.standard_supertraits.bounded.Count
 
-            public typealias A = Swift.UInt8
+            public typealias Item = Swift.UInt8
+
+            public static func extend<Items, Witness1: RydshiftMirror.IntoIteratorWitness>(_ this: inout crate.standard_supertraits.bounded.Count, _ items: Items, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () where Witness1.Value == Items, Witness1.Item == Swift.UInt8 {
+                return try Self.extend(&this, items, witness1)
+            }
+
+            public static func extend<Items, Witness1: RydshiftMirror.IntoIteratorWitness>(_ this: RydshiftMirror.MutRef<crate.standard_supertraits.bounded.Count>, _ items: Items, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () where Witness1.Value == Items, Witness1.Item == Swift.UInt8 {
+                return try Self.extend(this, items, witness1)
+            }
 
             public static func extend<Items, Witness1: RydshiftMirror.IntoIteratorWitness>(_ this: RydshiftMirror.MutRef<crate.standard_supertraits.bounded.Count>, _ items: Items, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == Items, Witness1.Item == Swift.UInt8 {
                 return try Self.extend(&this.value, items, witness1)
@@ -257,17 +307,17 @@ extension crate.standard_supertraits {
         public enum impl4: crate.standard_supertraits.bounded.Source {
             public typealias Value = crate.standard_supertraits.bounded.Counts
 
-            public typealias _Associated8530_Made = crate.standard_supertraits.bounded.Count
+            public typealias _Associated9800_Made = crate.standard_supertraits.bounded.Count
 
-            public typealias _Associated8530_MadeBound0 = crate.standard_supertraits.bounded.impl0
+            public typealias _Associated9800_MadeBound0 = crate.standard_supertraits.bounded.impl0
 
-            public typealias _Associated8530_MadeBound1 = crate.standard_supertraits.bounded.impl1
+            public typealias _Associated9800_MadeBound1 = crate.standard_supertraits.bounded.impl1
 
-            public typealias _Associated8530_MadeBound2 = RydshiftMirror.IntoByFrom<crate.standard_supertraits.bounded.impl2>
+            public typealias _Associated9800_MadeBound2 = RydshiftMirror.IntoByFrom<crate.standard_supertraits.bounded.impl2>
 
-            public typealias _Associated8530_MadeBound3 = crate.standard_supertraits.bounded.impl3
+            public typealias _Associated9800_MadeBound3 = crate.standard_supertraits.bounded.impl3
 
-            public static func _drop_Associated8530_Made(_ dropped: crate.standard_supertraits.bounded.Count) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated9800_Made(_ dropped: crate.standard_supertraits.bounded.Count) throws(RydshiftMirror.Panic) -> () {
             }
         }
 
@@ -302,25 +352,25 @@ extension crate.standard_supertraits {
         public protocol Holds {
             associatedtype Value
 
-            associatedtype _Associated8548_Held
+            associatedtype _Associated9818_Held
 
-            associatedtype _Associated8548_HeldBound0: crate.standard_supertraits.bounded.Top where _Associated8548_HeldBound0.Value == Self._Associated8548_Held
+            associatedtype _Associated9818_HeldBound0: crate.standard_supertraits.bounded.Top where _Associated9818_HeldBound0.Value == Self._Associated9818_Held
 
-            static func _drop_Associated8548_Held(_ param0: _Associated8548_Held) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated9818_Held(_ param0: _Associated9818_Held) throws(RydshiftMirror.Panic) -> ()
         }
 
-        public enum Holds__Associated8548_Held_Glue<Witness: Holds>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated8548_Held
+        public enum Holds__Associated9818_Held_Glue<Witness: Holds>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated9818_Held
 
-            public static func drop(_ value: Witness._Associated8548_Held) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated8548_Held(value)
+            public static func drop(_ value: Witness._Associated9818_Held) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated9818_Held(value)
             }
         }
 
-        public protocol Object_Holds<_Associated8548_Held>: RydshiftMirror.DynamicLayout {
-            associatedtype _Associated8548_Held
+        public protocol Object_Holds<_Associated9818_Held>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated9818_Held
 
-            associatedtype _Associated8548_HeldBound0: crate.standard_supertraits.bounded.Top where _Associated8548_HeldBound0.Value == _Associated8548_Held
+            associatedtype _Associated9818_HeldBound0: crate.standard_supertraits.bounded.Top where _Associated9818_HeldBound0.Value == _Associated9818_Held
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -341,9 +391,9 @@ extension crate.standard_supertraits {
                     self.glue = glue
                 }
 
-                public typealias _Associated8548_Held = ObjectImplWitness._Associated8548_Held
+                public typealias _Associated9818_Held = ObjectImplWitness._Associated9818_Held
 
-                public typealias _Associated8548_HeldBound0 = ObjectImplWitness._Associated8548_HeldBound0
+                public typealias _Associated9818_HeldBound0 = ObjectImplWitness._Associated9818_HeldBound0
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -351,6 +401,18 @@ extension crate.standard_supertraits {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -365,11 +427,12 @@ extension crate.standard_supertraits {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public typealias _Associated8548_Held = ObjectImplWitness._Associated8548_Held
+                public typealias _Associated9818_Held = ObjectImplWitness._Associated9818_Held
 
-                public typealias _Associated8548_HeldBound0 = ObjectImplWitness._Associated8548_HeldBound0
+                public typealias _Associated9818_HeldBound0 = ObjectImplWitness._Associated9818_HeldBound0
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -377,6 +440,20 @@ extension crate.standard_supertraits {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -391,11 +468,12 @@ extension crate.standard_supertraits {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public typealias _Associated8548_Held = ObjectImplWitness._Associated8548_Held
+                public typealias _Associated9818_Held = ObjectImplWitness._Associated9818_Held
 
-                public typealias _Associated8548_HeldBound0 = ObjectImplWitness._Associated8548_HeldBound0
+                public typealias _Associated9818_HeldBound0 = ObjectImplWitness._Associated9818_HeldBound0
 
                 public func drop() throws(RydshiftMirror.Panic) -> () {
                     try self.glue()
@@ -404,63 +482,75 @@ extension crate.standard_supertraits {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue, ObjectAssociatedBound0_0: crate.standard_supertraits.bounded.Top>: crate.standard_supertraits.bounded.Holds where ObjectAssociatedDrop0.Value == ObjectAssociated0, ObjectAssociatedBound0_0.Value == ObjectAssociated0 {
                 public typealias Value = any crate.standard_supertraits.bounded.Object_Holds<ObjectAssociated0>
 
-                public typealias _Associated8548_Held = ObjectAssociated0
+                public typealias _Associated9818_Held = ObjectAssociated0
 
-                public static func _drop_Associated8548_Held(_ param0: _Associated8548_Held) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated9818_Held(_ param0: _Associated9818_Held) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop0.drop(param0)
                 }
 
-                public typealias _Associated8548_HeldBound0 = ObjectAssociatedBound0_0
+                public typealias _Associated9818_HeldBound0 = ObjectAssociatedBound0_0
             }
         }
 
         public enum impl7: crate.standard_supertraits.bounded.Holds {
             public typealias Value = crate.standard_supertraits.bounded.Counts
 
-            public typealias _Associated8548_Held = crate.standard_supertraits.bounded.Count
+            public typealias _Associated9818_Held = crate.standard_supertraits.bounded.Count
 
-            public typealias _Associated8548_HeldBound0 = crate.standard_supertraits.bounded.impl6
+            public typealias _Associated9818_HeldBound0 = crate.standard_supertraits.bounded.impl6
 
-            public static func _drop_Associated8548_Held(_ dropped: crate.standard_supertraits.bounded.Count) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated9818_Held(_ dropped: crate.standard_supertraits.bounded.Count) throws(RydshiftMirror.Panic) -> () {
             }
         }
 
         public static func made<Value_0, Witness1: crate.standard_supertraits.bounded.Source, DropValue_0: RydshiftMirror.DropGlue>(_ witness1: Witness1.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> (Swift.UInt32, Swift.UInt32) where Witness1.Value == Value_0, DropValue_0.Value == Value_0 {
-            var first: Witness1._Associated8530_Made = try Witness1._Associated8530_MadeBound0.from((4 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (404 as Swift.UInt32), column: (25 as Swift.UInt32)))
+            var first: Witness1._Associated9800_Made = try Witness1._Associated9800_MadeBound0.from((4 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (404 as Swift.UInt32), column: (25 as Swift.UInt32)))
             var live_first: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let called_closure_0: () -> Witness1._Associated8530_Made = { () -> Witness1._Associated8530_Made in
+                try Witness1._Associated9800_MadeBound3.extend(RydshiftMirror.MutRef(get: { () -> Witness1._Associated9800_Made in
                     return first
-                }
-                let called_closure_1: (Witness1._Associated8530_Made) -> () = { (written: Witness1._Associated8530_Made) -> () in
+                }, set: { (written: Witness1._Associated9800_Made) -> () in
                     first = written
-                }
-                try Witness1._Associated8530_MadeBound3.extend(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1), [(1 as Swift.UInt8), (2 as Swift.UInt8)], RydshiftMirror.Arrays<Swift.UInt8>.IntoIteratorCopy.self)
+                }), [(1 as Swift.UInt8), (2 as Swift.UInt8)], RydshiftMirror.Arrays<Swift.UInt8>.IntoIteratorCopy.self, at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (405 as Swift.UInt32), column: (15 as Swift.UInt32)))
                 live_first = false
-                let result: (Swift.UInt32, Swift.UInt32) = (try Witness1._Associated8530_MadeBound2.into(first, at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (406 as Swift.UInt32), column: (16 as Swift.UInt32))), try Witness1._Associated8530_MadeBound2.into(try Witness1._Associated8530_MadeBound1.from(true, at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (406 as Swift.UInt32), column: (24 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (406 as Swift.UInt32), column: (48 as Swift.UInt32))))
+                let result: (Swift.UInt32, Swift.UInt32) = (try Witness1._Associated9800_MadeBound2.into(first, at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (406 as Swift.UInt32), column: (16 as Swift.UInt32))), try Witness1._Associated9800_MadeBound2.into(try Witness1._Associated9800_MadeBound1.from(true, at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (406 as Swift.UInt32), column: (24 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (406 as Swift.UInt32), column: (48 as Swift.UInt32))))
                 if RydshiftMirror.Live.holds(live_first) {
                     live_first = false
-                    try Witness1._drop_Associated8530_Made(first)
+                    try Witness1._drop_Associated9800_Made(first)
                 }
                 return result
             } catch let panic {
-                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_first) {
-                        try Witness1._drop_Associated8530_Made(first)
+                        try Witness1._drop_Associated9800_Made(first)
                     }
                 }
-                RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                 throw panic
             }
         }
 
         public static func deep<Value_0, Witness1: crate.standard_supertraits.bounded.Holds, DropValue_0: RydshiftMirror.DropGlue>(_ witness1: Witness1.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> Swift.UInt32 where Witness1.Value == Value_0, DropValue_0.Value == Value_0 {
-            return try Witness1._Associated8548_HeldBound0.Bound1.Bound2.into(try Witness1._Associated8548_HeldBound0.Bound1.Bound1.from((8 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (410 as Swift.UInt32), column: (9 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (410 as Swift.UInt32), column: (30 as Swift.UInt32)))
+            return try Witness1._Associated9818_HeldBound0.Bound1.Bound2.into(try Witness1._Associated9818_HeldBound0.Bound1.Bound1.from((8 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (410 as Swift.UInt32), column: (9 as Swift.UInt32))), at: RydshiftMirror.Location(file: "tooling/fixtures/src/standard_supertraits.rs", line: (410 as Swift.UInt32), column: (30 as Swift.UInt32)))
         }
 
         public static func run() throws(RydshiftMirror.Panic) -> () {

@@ -2,12 +2,12 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./island_binary_exit.std-locations.ts";
-import { I32, U8, Fmt, print, Io, Process, unwinding, Never, Discriminant } from "@rydshift/mirror";
+import { I32, U8, Fmt, print, Io, Process, unwinding, Discriminant } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 function dropGlue0(value: Guard): void {
 	drop(value);
 }
-type Guard = {};
+export type Guard = {};
 export function drop(self: Guard): undefined {
 	print(Fmt.compose(["never dropped\n"], [], []));
 	return;
@@ -38,8 +38,7 @@ function leave(status: number): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	Io.exit(status);
-	return Never.unreachable();
+	return Io.exit(status);
 }
 function main(): undefined {
 	const _guard: Guard = {} satisfies Guard;

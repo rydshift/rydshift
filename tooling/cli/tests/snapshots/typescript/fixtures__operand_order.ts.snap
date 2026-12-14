@@ -11,11 +11,11 @@ const panicSite3 = Location.at("tooling/fixtures/src/operand_order.rs", 27, 9);
 const panicSite4 = Location.at("tooling/fixtures/src/operand_order.rs", 44, 13);
 const panicSite5 = Location.at("tooling/fixtures/src/operand_order.rs", 50, 9);
 const panicSite6 = Location.at("tooling/fixtures/src/operand_order.rs", 54, 15);
-type Reading = {
+export type Reading = {
 	before: number;
 	after: number;
 };
-function pair(left: number, right: number): number {
+export function pair(left: number, right: number): number {
 	let v!: Arguments;
 	const args: [number, number] = [left, right] satisfies [number, number];
 	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
@@ -47,7 +47,7 @@ function pair(left: number, right: number): number {
 	print(v);
 	return I32.add(I32.mul(left, 10, panicSite0), right, panicSite0);
 }
-function lengths(before: number | bigint, after: number | bigint): number | bigint {
+export function lengths(before: number | bigint, after: number | bigint): number | bigint {
 	let v!: Arguments;
 	const args: [number | bigint, number | bigint] = [before, after] satisfies [number | bigint, number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
@@ -79,7 +79,7 @@ function lengths(before: number | bigint, after: number | bigint): number | bigi
 	print(v);
 	return Usize.sub(after, before, panicSite1);
 }
-function bump(value: Ref<number>): number {
+export function bump(value: Ref<number>): number {
 	value.v = I32.add(value.v, 1, panicSite2);
 	return value.v;
 }

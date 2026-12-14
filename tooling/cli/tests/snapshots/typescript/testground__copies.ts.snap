@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I16, I32, I64, U8, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, Range, ref, fieldRef, RefRecord, deref, assignThrough, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I16, I32, I64, U8, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, Range, ref, fieldRef, RefRecord, deref, assignThrough, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, HashMapType, RustStringType, RandomStateType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/copies.rs", 25, 15);
 const panicSite1 = Location.at("tooling/testground/src/copies.rs", 40, 22);
@@ -467,17 +467,9 @@ export function maybeTwice<T>(held: OptionType<[T, number]>, dictionary1: CellRe
 	}, (value: OptionType<[T, number]>) => {
 		changed = value;
 	});
-	if (true && patternValue.v !== null && true && (cell2 = ref(() => {
-		return unwrapSome(patternValue.v)[0];
-	}, (value2: T) => {
-		return unwrapSome(patternValue.v)[0] = value2;
-	}), true) && (count = ref(() => {
-		return unwrapSome(patternValue.v)[1];
-	}, (value3: number) => {
-		return unwrapSome(patternValue.v)[1] = value3;
-	}), true)) {
-		const value4: T = dictionary1.bump(dictionary1.Copy.clone(deref(cell2)));
-		assignThrough(cell2, value4);
+	if (true && patternValue.v !== null && true && (cell2 = fieldRef(patternValue.v, 0), true) && (count = fieldRef(patternValue.v, 1), true)) {
+		const value2: T = dictionary1.bump(dictionary1.Copy.clone(deref(cell2)));
+		assignThrough(cell2, value2);
 		count.v = I32.add(count.v, 1, panicSite12);
 	}
 	const copy3: OptionType<[T, number]> = held;
@@ -2084,8 +2076,9 @@ export function moment<
 export function moments(): undefined {
 	let universal!: Moment<Universal, Universal>;
 	let patternValue: OptionType<Moment<Universal, Universal>> = moment<Universal, Universal>({} satisfies Universal, 5n, impl37);
-	if (true && patternValue !== null && (universal = function(): Moment<Universal, Universal> {
-		const copy2: Moment<Universal, Universal> = unwrapSome(patternValue);
+	let held!: Moment<Universal, Universal>;
+	if (true && patternValue !== null && (held = patternValue, universal = function(): Moment<Universal, Universal> {
+		const copy2: Moment<Universal, Universal> = held;
 		return {
 			seconds: copy2.seconds,
 			offset: copy2.offset
@@ -2132,8 +2125,9 @@ export function moments(): undefined {
 	}
 	let fixed!: Moment<Fixed, Minutes>;
 	let patternValue2: OptionType<Moment<Fixed, Minutes>> = moment<Fixed, Minutes>({ 0: 2 } satisfies Fixed, 7n, impl38);
-	if (true && patternValue2 !== null && (fixed = function(): Moment<Fixed, Minutes> {
-		const copy6: Moment<Fixed, Minutes> = unwrapSome(patternValue2);
+	let held2!: Moment<Fixed, Minutes>;
+	if (true && patternValue2 !== null && (held2 = patternValue2, fixed = function(): Moment<Fixed, Minutes> {
+		const copy6: Moment<Fixed, Minutes> = held2;
 		const copy7: Minutes = copy6.offset;
 		return {
 			seconds: copy6.seconds,

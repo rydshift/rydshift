@@ -1,0 +1,2343 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { I32, I64, U8, U16, Usize, IntegerCrossing, Bool, Atomic, AtomicOrdering, Str, Fmt, Dyn, Closure, print, Vec, Ptr, Cmp, unwinding, Option, Result, ref, fieldRef, deref, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Ordering, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, RcType, WeakType, RefCellType, BorrowRefType, BorrowRefMutType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashSetType, RandomStateType, AtomicType, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/src/raw_addresses.rs", 27, 9);
+const panicSite1 = Location.at("tooling/testground/src/raw_addresses.rs", 99, 9);
+const panicSite2 = Location.at("tooling/testground/src/raw_addresses.rs", 103, 40);
+const panicSite3 = Location.at("tooling/testground/src/raw_addresses.rs", 108, 9);
+const panicSite4 = Location.at("tooling/testground/src/raw_addresses.rs", 109, 9);
+const panicSite5 = Location.at("tooling/testground/src/raw_addresses.rs", 125, 9);
+const panicSite6 = Location.at("tooling/testground/src/raw_addresses.rs", 128, 44);
+const panicSite7 = Location.at("tooling/testground/src/raw_addresses.rs", 132, 40);
+const panicSite8 = Location.at("tooling/testground/src/raw_addresses.rs", 137, 9);
+const panicSite9 = Location.at("tooling/testground/src/raw_addresses.rs", 160, 37);
+const panicSite10 = Location.at("tooling/testground/src/raw_addresses.rs", 175, 33);
+const panicSite11 = Location.at("tooling/testground/src/raw_addresses.rs", 203, 9);
+const panicSite12 = Location.at("tooling/testground/src/raw_addresses.rs", 300, 16);
+const panicSite13 = Location.at("tooling/testground/src/raw_addresses.rs", 300, 5);
+const panicSite14 = Location.at("tooling/testground/src/raw_addresses.rs", 301, 33);
+const panicSite15 = Location.at("tooling/testground/src/raw_addresses.rs", 302, 58);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+function dropGlue0(value: RcType<number>): void {
+	Rc.drop(value);
+}
+function dropGlue2(value: Told): void {
+	drop(value);
+}
+function dropGlue1(value: RcType<Told>): void {
+	if (Rc.drop(value)) {
+		dropGlue2(value.value);
+	}
+}
+function dropGlue3(value: DynType<{
+	"area"(arg0: unknown): number;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}, RcType<unknown>>): void {
+	if (Rc.drop(value.data)) {
+		Dyn.drop({
+			data: value.data.value,
+			layout: value.layout,
+			vtable: value.vtable
+		});
+	}
+}
+function dropGlue4(value: RcType<{
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>): void {
+	if (Rc.drop(value)) {
+		Closure.drop(value.value);
+	}
+}
+function dropGlue5(value: RcType<RefCellType<number>>): void {
+	Rc.drop(value);
+}
+function dropGlue6(value: RcType<string>): void {
+	Rc.drop(value);
+}
+function dropGlue7(value: RcType<number[]>): void {
+	Rc.drop(value);
+}
+function dropGlue8(value: OptionType<DynType<{
+	"area"(arg0: unknown): number;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}, RcType<unknown>>>): void {
+	if (value !== null) {
+		dropGlue3(value);
+	}
+}
+export type Point = {
+	x: number;
+	y: number;
+};
+export type ShapeRecord<Self> = {
+	"area"(arg0: Self): number;
+};
+export type ShapeObjectRecord<Self> = {
+	"area"(arg0: Self): number;
+};
+export function area(self: Point): number {
+	return I32.mul(self.x, self.y, panicSite0);
+}
+export function area2(self: number): number {
+	return Result.unwrapOr(I32.tryCast(self, "u32"), 2147483647);
+}
+export type Link = {
+	next: Point | null;
+	label: string;
+};
+export function fmt(self: Link, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Link", ["next", "label"], [self.next, self.label], [Ptr.ThinPointer<Point | null>(), Str.Debug]);
+}
+export function compared(): undefined {
+	const firstAddress = Ptr.storage(8n);
+	const secondAddress = Ptr.storage(8n);
+	const first: Point = {
+		x: 1,
+		y: 2
+	} satisfies Point;
+	const second: Point = {
+		x: 1,
+		y: 2
+	} satisfies Point;
+	const atFirst: Point | null = first;
+	const again: Point | null = first;
+	const atSecond: Point | null = second;
+	let v!: Arguments;
+	const args: [boolean, boolean] = [Ptr.eq(atFirst, again), Ptr.eq(first, second)] satisfies [boolean, boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"same ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [boolean, boolean] = [IntegerCrossing.wideHybrid(Ptr.addressNumber(atFirst)) === IntegerCrossing.wideHybrid(Ptr.addressNumber(again)), IntegerCrossing.wideHybrid(Ptr.addressNumber(atFirst)) === IntegerCrossing.wideHybrid(Ptr.addressNumber(atSecond))] satisfies [boolean, boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Bool.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"addresses ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [boolean, boolean] = [Ptr.eq(atFirst, again), Ptr.address(atFirst) === Ptr.address(atSecond)] satisfies [boolean, boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"erased ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [OrderingType, boolean] = [Ptr.ThinOrd<Point | null>().cmp(atFirst, again), Cmp.le(Ptr.ThinPartialOrd<Point | null>(), atFirst, again)] satisfies [OrderingType, boolean];
+	const args8: Argument[] = [Fmt.arg(args7[0], Ordering.Debug.fmt), Fmt.arg(args7[1], Bool.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"ordered ",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const seen: HashSetType<Point | null, RandomStateType> = Iter.collectHashSet(Vec.intoIter<Point | null>([
+		atFirst,
+		again,
+		atSecond
+	] satisfies (Point | null)[]), Ptr.ThinHash<Point | null>(), {
+		...Ptr.ThinPartialEq<Point | null>(),
+		isEq: true
+	}, RandomState.Default, RandomState.BuildHasher, {
+		size: 8,
+		align: 8,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "*const testground::raw_addresses::Point",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE);
+	let v5!: Arguments;
+	const args9: [number | bigint] = [IntegerCrossing.wideHybrid(HashSet.len(seen))] satisfies [number | bigint];
+	const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["distinct ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+export function nulls(): undefined {
+	const none: Point | null = null;
+	const noneMut: Point | null = null;
+	let v!: Arguments;
+	const args: [boolean, boolean, number | bigint] = [
+		none === null,
+		noneMut === null,
+		IntegerCrossing.wideHybrid(Ptr.addressNumber(none))
+	] satisfies [boolean, boolean, number | bigint];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], Usize.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"null ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [Point | null, Point | null] = [none, noneMut] satisfies [Point | null, Point | null];
+	const args4: Argument[] = [Fmt.arg(args3[0], Ptr.ThinPointer<Point | null>().fmt), Fmt.arg(args3[1], Ptr.ThinPointer<Point | null>().fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [Link] = [{
+		next: none,
+		label: "end"
+	} satisfies Link] satisfies [Link];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl2.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	let v5!: OptionType<Point>;
+	v5 = Ptr.asRef<Point>(none);
+	const args7: [OptionType<number>] = [Option.map(v5, (point: Point): number => {
+		return point.x;
+	})] satisfies [OptionType<number>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["as_ref ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
+export function through(): undefined {
+	const pointAddress = Ptr.storage(8n);
+	const countAddress = Ptr.storage(4n);
+	let point: Point = {
+		x: 3,
+		y: 4
+	} satisfies Point;
+	const at: Point | null = point;
+	const place: Point = Ptr.dereferenced<Point>(at, panicSite1);
+	place.x = I32.add(place.x, 10, panicSite1);
+	const read: Point | null = at;
+	let v!: Arguments;
+	let v2!: number;
+	v2 = Ptr.dereferenced<Point>(read, panicSite2).x;
+	const args: [number, number] = [v2, point.y] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"through ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let count: number = 5;
+	const counted2: Ref<number> | null = Ptr.placed(ref(() => {
+		return count;
+	}, (value: number) => {
+		count = value;
+	}), countAddress);
+	const place2: Ref<number> = Ptr.dereferenced<Ref<number>>(counted2, panicSite3);
+	place2.v = I32.add(place2.v, 1, panicSite3);
+	const place3: Ref<number> = Ptr.dereferenced<Ref<number>>(counted2, panicSite4);
+	place3.v = I32.mul(place3.v, 2, panicSite4);
+	let v3!: Arguments;
+	const args3: [number] = [count] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["count ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	let v5!: OptionType<Point>;
+	v5 = Ptr.asRef<Point>(read);
+	const args5: [OptionType<number>] = [Option.map(v5, (point2: Point): number => {
+		return area(point2);
+	})] satisfies [OptionType<number>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["as_ref ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
+export function places(): undefined {
+	const countAddress = Ptr.storage(4n);
+	const fixedAddress = Ptr.storage(4n);
+	const pairAddress = Ptr.storage(8n);
+	let count: number = 1;
+	const written: Ref<number> | null = Ptr.placed(ref(() => {
+		return count;
+	}, (value: number) => {
+		count = value;
+	}), countAddress);
+	const read: Ref<number> | null = written;
+	Ptr.dereferenced<Ref<number>>(written, panicSite5).v = 7;
+	let v!: Arguments;
+	let v2!: number;
+	v2 = Ptr.dereferenced<Ref<number>>(read, panicSite6).v;
+	const args: [number, number] = [v2, count] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"places ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const fixed: number = 3;
+	const at: Ref<number> | null = Ptr.placed(Ptr.fixed(fixed), fixedAddress);
+	let v3!: Arguments;
+	let v4!: number;
+	v4 = Ptr.dereferenced<Ref<number>>(at, panicSite7).v;
+	const s: number = v4;
+	let v5!: OptionType<number>;
+	v5 = Ptr.asRefValue<number>(at);
+	const args3: [number, OptionType<number>] = [s, v5] satisfies [number, OptionType<number>];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt), Fmt.arg(args3[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"fixed ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let pair: [number, number] = [1, 2] satisfies [number, number];
+	const first: Ref<number> | null = Ptr.placed(fieldRef(pair, 0), Ptr.at(pairAddress, 0n));
+	const place: Ref<number> = Ptr.dereferenced<Ref<number>>(first, panicSite8);
+	place.v = I32.add(place.v, 3, panicSite8);
+	let v6!: Arguments;
+	const args5: [number, number] = [pair[0], pair[1]] satisfies [number, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], I32.Display.fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"part ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+export function objects(): undefined {
+	const pointAddress = Ptr.storage(8n);
+	const point: Point = {
+		x: 2,
+		y: 5
+	} satisfies Point;
+	const vt = impl0;
+	const shape: DynType<{
+		"area"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: point,
+		layout: {
+			size: 8,
+			align: 4,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "testground::raw_addresses::Point",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Shape: vt
+		}
+	};
+	const fat: DynType<{
+		"area"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> | null = shape;
+	const thin: unknown = Ptr.dynData(fat);
+	let v!: Arguments;
+	const args: [boolean] = [Ptr.eq(thin, point)] satisfies [boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["thin ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	let v3!: number;
+	const dyn: DynType<{
+		"area"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref((fat as DynType<{
+		"area"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> | null)!);
+	v3 = dyn.vtable.area(dyn.data);
+	const args3: [number] = [v3] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], I32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["area ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const vt2 = impl0;
+	const other: DynType<{
+		"area"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> | null = {
+		data: point,
+		layout: {
+			size: 8,
+			align: 4,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "testground::raw_addresses::Point",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Shape: vt2
+		}
+	};
+	let v4!: Arguments;
+	const args5: [boolean] = [Ptr.dynAddress(fat) === Ptr.dynAddress(other)] satisfies [boolean];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["fat ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
+export function shared(): undefined {
+	const firstAddress = Ptr.storage(8n);
+	const secondAddress = Ptr.storage(8n);
+	let first: Point = {
+		x: 7,
+		y: 1
+	} satisfies Point;
+	let second: Point = {
+		x: 8,
+		y: 1
+	} satisfies Point;
+	const held: AtomicType<Point | null> = Atomic.newPtr(first);
+	const previous: Point | null = Atomic.swap(held, second, AtomicOrdering.AcqRel);
+	let v!: Arguments;
+	let v2!: number;
+	v2 = Ptr.dereferenced<Point>(previous, panicSite9).x;
+	const args: [number] = [v2] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["swapped ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const exchanged: ResultType<Point | null, Point | null> = Atomic.compareExchange(held, first, null, AtomicOrdering.AcqRel, AtomicOrdering.Acquire);
+	let v3!: Arguments;
+	const args3: [boolean] = [Result.isErr(exchanged)] satisfies [boolean];
+	const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["refused ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	Atomic.store(held, null, AtomicOrdering.Release);
+	let v4!: Arguments;
+	const args5: [boolean, AtomicType<Point | null>] = [Atomic.load(held, AtomicOrdering.Acquire) === null, held] satisfies [boolean, AtomicType<Point | null>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], Atomic.Debug(Ptr.ThinPointer<Point | null>()).fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"cleared ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const raw: Point | null = Ptr.intoRaw(Rc.new({
+		x: 9,
+		y: 9
+	} satisfies Point));
+	let v5!: Arguments;
+	let v6!: number;
+	v6 = area(Ptr.referenced<Point>(raw, panicSite10));
+	const args7: [number] = [v6] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["arc ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	return;
+}
+export function byValue(): undefined {
+	const firstAddress = Ptr.storage(4n);
+	const secondAddress = Ptr.storage(4n);
+	const pairAddress = Ptr.storage(8n);
+	const countAddress = Ptr.storage(8n);
+	const first: number = 1;
+	const second: number = 1;
+	const atFirst: Ref<number> | null = Ptr.placed(Ptr.fixed(first), firstAddress);
+	const shared2: number = first;
+	const sharedReferent = firstAddress;
+	let v!: Arguments;
+	const s: boolean = Ptr.eq(atFirst, Ptr.placed(Ptr.fixed(first), firstAddress));
+	const s2: boolean = Ptr.eq(Ptr.placed(Ptr.fixed(first), firstAddress), Ptr.placed(Ptr.fixed(second), secondAddress));
+	let borrow: number = shared2;
+	const args: [boolean, boolean, boolean] = [
+		s,
+		s2,
+		Ptr.eq(Ptr.placed(ref(() => {
+			return borrow;
+		}, (value: number) => {
+			borrow = value;
+		}), sharedReferent), atFirst)
+	] satisfies [boolean, boolean, boolean];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], Bool.Display.fmt),
+		Fmt.arg(args[1], Bool.Display.fmt),
+		Fmt.arg(args[2], Bool.Display.fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"values ",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const pair: [number, number] = [1, 2] satisfies [number, number];
+	const whole: number | bigint = IntegerCrossing.wideHybrid(Ptr.addressNumber(Ptr.placed(Ptr.fixed(pair), pairAddress)));
+	const wide: number | bigint = IntegerCrossing.wideHybrid(Ptr.addressNumber(Ptr.placed(fieldRef(pair, 1), Ptr.at(pairAddress, 4n))));
+	const narrow: number | bigint = IntegerCrossing.wideHybrid(Ptr.addressNumber(Ptr.placed(fieldRef(pair, 0), Ptr.at(pairAddress, 0n))));
+	let v2!: Arguments;
+	const args3: [number | bigint, number | bigint] = [Usize.absDiff(wide, whole), Usize.absDiff(narrow, whole)] satisfies [number | bigint, number | bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt), Fmt.arg(args3[1], Usize.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"offsets ",
+		" ",
+		"\n"
+	], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let count: bigint = 4n;
+	const written: Ref<bigint> | null = Ptr.placed(ref(() => {
+		return count;
+	}, (value2: bigint) => {
+		count = value2;
+	}), countAddress);
+	const read: Ref<bigint> | null = Ptr.placed(ref(() => {
+		return count;
+	}, (value3: bigint) => {
+		count = value3;
+	}), countAddress);
+	const place: Ref<bigint> = Ptr.dereferenced<Ref<bigint>>(written, panicSite11);
+	place.v = I64.add(place.v, 1n, panicSite11);
+	let v3!: Arguments;
+	const args5: [boolean, bigint] = [Ptr.eq(written, read), count] satisfies [boolean, bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], Bool.Display.fmt), Fmt.arg(args5[1], I64.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"written ",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const vt = impl1;
+	const shown: DynType<{
+		"area"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = Ptr.dynPlaced({
+		data: first,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u32",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Shape: vt,
+			[Dyn.PLACED]: true
+		}
+	}, firstAddress);
+	const vt2 = impl1;
+	const again: DynType<{
+		"area"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = Ptr.dynPlaced({
+		data: first,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u32",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Shape: vt2,
+			[Dyn.PLACED]: true
+		}
+	}, firstAddress);
+	const vt3 = impl1;
+	const other: DynType<{
+		"area"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = Ptr.dynPlaced({
+		data: second,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u32",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt3,
+			Shape: vt3,
+			[Dyn.PLACED]: true
+		}
+	}, secondAddress);
+	const erased: unknown = Ptr.dynData(shown);
+	let v4!: Arguments;
+	const s3: boolean = Ptr.dynAddress(shown) === Ptr.dynAddress(again);
+	const s4: boolean = Ptr.dynAddress(shown) === Ptr.dynAddress(other);
+	const s5: boolean = Ptr.eq(erased, atFirst);
+	const dyn: DynType<{
+		"area"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(shown);
+	const args7: [boolean, boolean, boolean, number] = [
+		s3,
+		s4,
+		s5,
+		dyn.vtable.area(dyn.data)
+	] satisfies [boolean, boolean, boolean, number];
+	const args8: Argument[] = [
+		Fmt.arg(args7[0], Bool.Display.fmt),
+		Fmt.arg(args7[1], Bool.Display.fmt),
+		Fmt.arg(args7[2], Bool.Display.fmt),
+		Fmt.arg(args7[3], I32.Display.fmt)
+	] satisfies Argument[];
+	v4 = Fmt.compose([
+		"objects ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args8, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v4);
+	const counted2: RcType<number> = Rc.new(6);
+	{
+		let unwound = false;
+		try {
+			const counter = Rc.Clone<number>().clone(counted2);
+			const raw: Ref<number> | null = Ptr.placed(Ptr.fixed(Ptr.intoRaw(counter)), Ptr.counted(counter));
+			const counter2 = Rc.Clone<number>().clone(counted2);
+			const again2: Ref<number> | null = Ptr.placed(Ptr.fixed(Ptr.intoRaw(counter2)), Ptr.counted(counter2));
+			let v5!: Arguments;
+			const args9: [boolean] = [Ptr.eq(raw, again2)] satisfies [boolean];
+			const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["counted ", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			dropGlue0(Ptr.fromRaw(raw));
+			dropGlue0(Ptr.fromRaw(again2));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(counted2);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(counted2);
+			}
+		}
+	}
+}
+export type Told = {
+	0: string;
+};
+export function area3(self: Told): number {
+	return Result.unwrapOr(I32.tryCast(IntegerCrossing.wideHybrid(Str.len(self[0])), "usize"), 2147483647);
+}
+export function drop(self: Told): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function counted(): undefined {
+	const first: RcType<Told> = Rc.new({ 0: "first" } satisfies Told);
+	let live = true;
+	{
+		let unwound7 = false;
+		try {
+			const raw: Told | null = Ptr.intoRaw(Rc.Clone<Told>().clone(first));
+			let v!: Arguments;
+			const args: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(first))] satisfies [number | bigint];
+			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["given ", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			let v2!: RcType<Told>;
+			v2 = Ptr.fromRaw(raw);
+			const back: RcType<Told> = v2;
+			let live2 = true;
+			{
+				let unwound6 = false;
+				try {
+					let v3!: Arguments;
+					const args3: [boolean, string] = [Rc.ptrEq(first, back), back.value[0]] satisfies [boolean, string];
+					const args4: Argument[] = [Fmt.arg(args3[0], Bool.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose([
+						"taken ",
+						" ",
+						"\n"
+					], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					live = false;
+					dropGlue1(first);
+					let v4!: Arguments;
+					const args5: [number | bigint] = [IntegerCrossing.wideHybrid(Rc.strongCount(back))] satisfies [number | bigint];
+					const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["left ", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					live2 = false;
+					dropGlue1(back);
+					const vt = impl3;
+					const shape: DynType<{
+						"area"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}, RcType<unknown>> = {
+						data: Rc.new({ 0: "shape" } satisfies Told),
+						layout: {
+							size: 16,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: false,
+							freeze: true,
+							dropFree: false,
+							name: "testground::raw_addresses::Told",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt,
+							Shape: vt,
+							[Dyn.DROP_GLUE]: dropGlue2
+						}
+					};
+					let live3 = true;
+					{
+						let unwound5 = false;
+						try {
+							const fat: DynType<{
+								"area"(arg0: unknown): number;
+							} & {
+								readonly Shape: {
+									"area"(arg0: unknown): number;
+								};
+							} & {
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}, RcType<unknown>> = shape;
+							const again: DynType<{
+								"area"(arg0: unknown): number;
+							} & {
+								readonly Shape: {
+									"area"(arg0: unknown): number;
+								};
+							} & {
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}, RcType<unknown>> = {
+								data: Rc.Clone<unknown>().clone(fat.data),
+								layout: fat.layout,
+								vtable: fat.vtable
+							};
+							let live4 = true;
+							{
+								let unwound4 = false;
+								try {
+									live3 = false;
+									const raw2: DynType<{
+										"area"(arg0: unknown): number;
+									} & {
+										readonly Shape: {
+											"area"(arg0: unknown): number;
+										};
+									} & {
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}> | null = Ptr.dynIntoRaw(shape);
+									let v5!: DynType<{
+										"area"(arg0: unknown): number;
+									} & {
+										readonly Shape: {
+											"area"(arg0: unknown): number;
+										};
+									} & {
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}, RcType<unknown>>;
+									v5 = Ptr.dynFromRaw(raw2);
+									const shape2: DynType<{
+										"area"(arg0: unknown): number;
+									} & {
+										readonly Shape: {
+											"area"(arg0: unknown): number;
+										};
+									} & {
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}, RcType<unknown>> = v5;
+									let live5 = true;
+									{
+										let unwound3 = false;
+										try {
+											let v6!: Arguments;
+											const fat2: DynType<{
+												"area"(arg0: unknown): number;
+											} & {
+												readonly Shape: {
+													"area"(arg0: unknown): number;
+												};
+											} & {
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}, RcType<unknown>> = shape2;
+											const dyn: DynType<{
+												"area"(arg0: unknown): number;
+											} & {
+												readonly Shape: {
+													"area"(arg0: unknown): number;
+												};
+											} & {
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}> = deref({
+												data: fat2.data.value,
+												layout: fat2.layout,
+												vtable: fat2.vtable
+											});
+											const s: number = dyn.vtable.area(dyn.data);
+											const fat3: DynType<{
+												"area"(arg0: unknown): number;
+											} & {
+												readonly Shape: {
+													"area"(arg0: unknown): number;
+												};
+											} & {
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}, RcType<unknown>> = again;
+											const args7: [number, number | bigint] = [s, IntegerCrossing.wideHybrid(Rc.strongCount(fat3.data))] satisfies [number, number | bigint];
+											const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt), Fmt.arg(args7[1], Usize.Display.fmt)] satisfies Argument[];
+											v6 = Fmt.compose([
+												"object ",
+												" ",
+												"\n"
+											], args8, [{
+												arg: 0,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}, {
+												arg: 1,
+												fill: " ",
+												align: null,
+												sign: null,
+												alternate: false,
+												zeroPad: false,
+												width: null,
+												precision: null,
+												debugHex: null
+											}]);
+											print(v6);
+											live4 = false;
+											dropGlue3(again);
+											live5 = false;
+											dropGlue3(shape2);
+											const number_: RcType<number> = Rc.new(6);
+											{
+												let unwound2 = false;
+												try {
+													const counter = Rc.Clone<number>().clone(number_);
+													const raw3: Ref<number> | null = Ptr.placed(Ptr.fixed(Ptr.intoRaw(counter)), Ptr.counted(counter));
+													let v7!: RcType<number>;
+													v7 = Ptr.fromRaw(raw3);
+													const numberBack: RcType<number> = v7;
+													{
+														let unwound = false;
+														try {
+															let v8!: Arguments;
+															const args9: [boolean, RcType<number>] = [Rc.ptrEq(number_, numberBack), numberBack] satisfies [boolean, RcType<number>];
+															const args10: Argument[] = [Fmt.arg(args9[1], Rc.Display(U16.Display).fmt), Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+															v8 = Fmt.compose([
+																"number ",
+																" ",
+																"\n"
+															], args10, [{
+																arg: 0,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}, {
+																arg: 1,
+																fill: " ",
+																align: null,
+																sign: null,
+																alternate: false,
+																zeroPad: false,
+																width: null,
+																precision: null,
+																debugHex: null
+															}]);
+															print(v8);
+															return;
+														} catch (thrown) {
+															unwound = true;
+															unwinding(thrown, () => {
+																dropGlue0(numberBack);
+															});
+															throw thrown;
+														} finally {
+															if (!unwound) {
+																dropGlue0(numberBack);
+															}
+														}
+													}
+												} catch (thrown2) {
+													unwound2 = true;
+													unwinding(thrown2, () => {
+														dropGlue0(number_);
+													});
+													throw thrown2;
+												} finally {
+													if (!unwound2) {
+														dropGlue0(number_);
+													}
+												}
+											}
+										} catch (thrown3) {
+											unwound3 = true;
+											unwinding(thrown3, () => {
+												if (live5) {
+													dropGlue3(shape2);
+												}
+											});
+											throw thrown3;
+										} finally {
+											if (!unwound3) {
+												if (live5) {
+													dropGlue3(shape2);
+												}
+											}
+										}
+									}
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (live4) {
+											dropGlue3(again);
+										}
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										if (live4) {
+											dropGlue3(again);
+										}
+									}
+								}
+							}
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								if (live3) {
+									dropGlue3(shape);
+								}
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								if (live3) {
+									dropGlue3(shape);
+								}
+							}
+						}
+					}
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						if (live2) {
+							dropGlue1(back);
+						}
+					});
+					throw thrown6;
+				} finally {
+					if (!unwound6) {
+						if (live2) {
+							dropGlue1(back);
+						}
+					}
+				}
+			}
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				if (live) {
+					dropGlue1(first);
+				}
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				if (live) {
+					dropGlue1(first);
+				}
+			}
+		}
+	}
+}
+export function reshaped(): undefined {
+	const shape: RcType<Told> = Rc.new({ 0: "reshaped" } satisfies Told);
+	let live = true;
+	{
+		let unwound17 = false;
+		try {
+			const thin: Told | null = Ptr.intoRaw(Rc.Clone<Told>().clone(shape));
+			const vt = impl3;
+			const raw: DynType<{
+				"area"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> | null = {
+				data: thin,
+				layout: {
+					size: 16,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 1n,
+						end: 18446744073709551615n
+					},
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "testground::raw_addresses::Told",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt,
+					Shape: vt,
+					[Dyn.DROP_GLUE]: dropGlue2
+				}
+			};
+			let v!: DynType<{
+				"area"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}, RcType<unknown>>;
+			v = Ptr.dynFromRaw(raw);
+			const object_: DynType<{
+				"area"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}, RcType<unknown>> = v;
+			let live2 = true;
+			{
+				let unwound16 = false;
+				try {
+					let v2!: Arguments;
+					const fat: DynType<{
+						"area"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}, RcType<unknown>> = object_;
+					const dyn: DynType<{
+						"area"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref({
+						data: fat.data.value,
+						layout: fat.layout,
+						vtable: fat.vtable
+					});
+					const args: [number, number | bigint] = [dyn.vtable.area(dyn.data), IntegerCrossing.wideHybrid(Rc.strongCount(shape))] satisfies [number, number | bigint];
+					const args2: Argument[] = [Fmt.arg(args[0], I32.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose([
+						"reshaped ",
+						" ",
+						"\n"
+					], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					live = false;
+					dropGlue1(shape);
+					live2 = false;
+					dropGlue3(object_);
+					const told: RcType<Told> = Rc.new({ 0: "upgraded" } satisfies Told);
+					let live3 = true;
+					{
+						let unwound15 = false;
+						try {
+							const downgraded: WeakType<Told> = Rc.downgrade(told);
+							let live4 = true;
+							{
+								let unwound14 = false;
+								try {
+									live4 = false;
+									const vt2 = impl3;
+									const weak: DynType<{
+										"area"(arg0: unknown): number;
+									} & {
+										readonly Shape: {
+											"area"(arg0: unknown): number;
+										};
+									} & {
+										readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+										readonly [Dyn.COPY_KEY]?: string;
+										readonly [Dyn.PLACED]?: boolean;
+									}, WeakType<unknown>> = {
+										data: downgraded,
+										layout: {
+											size: 16,
+											align: 8,
+											niche: {
+												offset: 0,
+												bytes: 8,
+												start: 1n,
+												end: 18446744073709551615n
+											},
+											copy: false,
+											freeze: true,
+											dropFree: false,
+											name: "testground::raw_addresses::Told",
+											identity: "[identity]",
+											discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+										},
+										vtable: {
+											...vt2,
+											Shape: vt2,
+											[Dyn.DROP_GLUE]: dropGlue2
+										}
+									};
+									{
+										let unwound13 = false;
+										try {
+											const fat2: DynType<{
+												"area"(arg0: unknown): number;
+											} & {
+												readonly Shape: {
+													"area"(arg0: unknown): number;
+												};
+											} & {
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}, WeakType<unknown>> = weak;
+											const upgraded: OptionType<DynType<{
+												"area"(arg0: unknown): number;
+											} & {
+												readonly Shape: {
+													"area"(arg0: unknown): number;
+												};
+											} & {
+												readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+												readonly [Dyn.COPY_KEY]?: string;
+												readonly [Dyn.PLACED]?: boolean;
+											}, RcType<unknown>>> = Option.map(Weak.upgrade(fat2.data), (data) => {
+												return {
+													data,
+													layout: fat2.layout,
+													vtable: fat2.vtable
+												};
+											});
+											let live5 = true;
+											{
+												let unwound12 = false;
+												try {
+													live3 = false;
+													dropGlue1(told);
+													let v3!: Arguments;
+													live5 = false;
+													const args3: [OptionType<number>] = [Option.map(upgraded, (shape2: DynType<{
+														"area"(arg0: unknown): number;
+													} & {
+														readonly Shape: {
+															"area"(arg0: unknown): number;
+														};
+													} & {
+														readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+														readonly [Dyn.COPY_KEY]?: string;
+														readonly [Dyn.PLACED]?: boolean;
+													}, RcType<unknown>>): number => {
+														{
+															let unwound = false;
+															try {
+																const fat3: DynType<{
+																	"area"(arg0: unknown): number;
+																} & {
+																	readonly Shape: {
+																		"area"(arg0: unknown): number;
+																	};
+																} & {
+																	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+																	readonly [Dyn.COPY_KEY]?: string;
+																	readonly [Dyn.PLACED]?: boolean;
+																}, RcType<unknown>> = shape2;
+																const dyn2: DynType<{
+																	"area"(arg0: unknown): number;
+																} & {
+																	readonly Shape: {
+																		"area"(arg0: unknown): number;
+																	};
+																} & {
+																	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+																	readonly [Dyn.COPY_KEY]?: string;
+																	readonly [Dyn.PLACED]?: boolean;
+																}> = deref({
+																	data: fat3.data.value,
+																	layout: fat3.layout,
+																	vtable: fat3.vtable
+																});
+																return dyn2.vtable.area(dyn2.data);
+															} catch (thrown) {
+																unwound = true;
+																unwinding(thrown, () => {
+																	dropGlue3(shape2);
+																});
+																throw thrown;
+															} finally {
+																if (!unwound) {
+																	dropGlue3(shape2);
+																}
+															}
+														}
+													})] satisfies [OptionType<number>];
+													const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
+													v3 = Fmt.compose(["upgraded ", "\n"], args4, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v3);
+													const numbers: RcType<number[]> = Rc.new(Vec.made([
+														1,
+														2,
+														3
+													] satisfies number[], {
+														size: 4,
+														align: 4,
+														copy: true,
+														freeze: true,
+														dropFree: true,
+														name: "i32",
+														identity: "[identity]",
+														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+													}));
+													{
+														let unwound11 = false;
+														try {
+															const raw2: (number[] | SliceMut<number>) | null = Ptr.intoRaw(Rc.Clone<number[]>().clone(numbers));
+															let v4!: RcType<number[]>;
+															v4 = Ptr.fromRaw(raw2);
+															const numbersBack: RcType<number[]> = v4;
+															{
+																let unwound10 = false;
+																try {
+																	let v5!: Arguments;
+																	const args5: [number | bigint, RcType<number[]>] = [IntegerCrossing.wideHybrid(Rc.strongCount(numbers)), numbersBack] satisfies [number | bigint, RcType<number[]>];
+																	const args6: Argument[] = [Fmt.arg(args5[1], Rc.Debug(Vec.Debug(I32.Debug)).fmt), Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+																	v5 = Fmt.compose([
+																		"slice ",
+																		" ",
+																		"\n"
+																	], args6, [{
+																		arg: 0,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}, {
+																		arg: 1,
+																		fill: " ",
+																		align: null,
+																		sign: null,
+																		alternate: false,
+																		zeroPad: false,
+																		width: null,
+																		precision: null,
+																		debugHex: null
+																	}]);
+																	print(v5);
+																	const text: RcType<string> = Rc.new("told");
+																	{
+																		let unwound9 = false;
+																		try {
+																			const counter = Rc.Clone<string>().clone(text);
+																			const raw3: Ref<string> | null = Ptr.placed(Ptr.fixed(Ptr.intoRaw(counter)), Ptr.counted(counter));
+																			let v6!: RcType<string>;
+																			v6 = Ptr.fromRaw(raw3);
+																			const textBack: RcType<string> = v6;
+																			{
+																				let unwound8 = false;
+																				try {
+																					let v7!: Arguments;
+																					const args7: [number | bigint, RcType<string>] = [IntegerCrossing.wideHybrid(Rc.strongCount(text)), textBack] satisfies [number | bigint, RcType<string>];
+																					const args8: Argument[] = [Fmt.arg(args7[1], Rc.Display(Str.Display).fmt), Fmt.arg(args7[0], Usize.Display.fmt)] satisfies Argument[];
+																					v7 = Fmt.compose([
+																						"text ",
+																						" ",
+																						"\n"
+																					], args8, [{
+																						arg: 0,
+																						fill: " ",
+																						align: null,
+																						sign: null,
+																						alternate: false,
+																						zeroPad: false,
+																						width: null,
+																						precision: null,
+																						debugHex: null
+																					}, {
+																						arg: 1,
+																						fill: " ",
+																						align: null,
+																						sign: null,
+																						alternate: false,
+																						zeroPad: false,
+																						width: null,
+																						precision: null,
+																						debugHex: null
+																					}]);
+																					print(v7);
+																					const cell2: RcType<RefCellType<number>> = Rc.new(RefCell.new(4));
+																					{
+																						let unwound7 = false;
+																						try {
+																							const raw4: RefCellType<number> | null = Ptr.intoRaw(Rc.Clone<RefCellType<number>>().clone(cell2));
+																							let v8!: RcType<RefCellType<number>>;
+																							v8 = Ptr.fromRaw(raw4);
+																							const cellBack: RcType<RefCellType<number>> = v8;
+																							{
+																								let unwound6 = false;
+																								try {
+																									let tmp!: BorrowRefMutType<number> | undefined;
+																									{
+																										let unwound2 = false;
+																										try {
+																											const t: BorrowRefMutType<number> = RefCell.borrowMut(cellBack.value, panicSite12);
+																											tmp = t;
+																											t.v = I32.add(t.v, 1, panicSite13);
+																										} catch (thrown2) {
+																											unwound2 = true;
+																											unwinding(thrown2, () => {
+																												if (tmp !== void 0) {
+																													BorrowRefMut.drop(tmp);
+																												}
+																											});
+																											throw thrown2;
+																										} finally {
+																											if (!unwound2) {
+																												if (tmp !== void 0) {
+																													BorrowRefMut.drop(tmp);
+																												}
+																											}
+																										}
+																									}
+																									let tmp2!: BorrowRefType<number> | undefined;
+																									{
+																										let unwound3 = false;
+																										try {
+																											let v9!: Arguments;
+																											const t2: BorrowRefType<number> = RefCell.borrow(cell2.value, panicSite14);
+																											tmp2 = t2;
+																											const args9: [BorrowRefType<number>, boolean] = [t2, Rc.ptrEq(cell2, cellBack)] satisfies [BorrowRefType<number>, boolean];
+																											const args10: Argument[] = [Fmt.arg(args9[0], BorrowRef.Display(I32.Display).fmt), Fmt.arg(args9[1], Bool.Display.fmt)] satisfies Argument[];
+																											v9 = Fmt.compose([
+																												"cell ",
+																												" ",
+																												"\n"
+																											], args10, [{
+																												arg: 0,
+																												fill: " ",
+																												align: null,
+																												sign: null,
+																												alternate: false,
+																												zeroPad: false,
+																												width: null,
+																												precision: null,
+																												debugHex: null
+																											}, {
+																												arg: 1,
+																												fill: " ",
+																												align: null,
+																												sign: null,
+																												alternate: false,
+																												zeroPad: false,
+																												width: null,
+																												precision: null,
+																												debugHex: null
+																											}]);
+																											print(v9);
+																										} catch (thrown3) {
+																											unwound3 = true;
+																											unwinding(thrown3, () => {
+																												if (tmp2 !== void 0) {
+																													BorrowRef.drop(tmp2);
+																												}
+																											});
+																											throw thrown3;
+																										} finally {
+																											if (!unwound3) {
+																												if (tmp2 !== void 0) {
+																													BorrowRef.drop(tmp2);
+																												}
+																											}
+																										}
+																									}
+																									const called: RcType<{
+																										"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+																									}["call"]> = Rc.new((given: number): number => {
+																										return I32.mul(given, 2, panicSite15);
+																									});
+																									{
+																										let unwound5 = false;
+																										try {
+																											const counter2 = Rc.Clone<{
+																												"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+																											}["call"]>().clone(called);
+																											const raw5: Ref<{
+																												"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+																											}["call"]> | null = Ptr.placed(Ptr.fixed(Ptr.intoRaw(counter2)), Ptr.counted(counter2));
+																											let v10!: RcType<{
+																												"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+																											}["call"]>;
+																											v10 = Ptr.fromRaw(raw5);
+																											const calledBack: RcType<{
+																												"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+																											}["call"]> = v10;
+																											{
+																												let unwound4 = false;
+																												try {
+																													let v11!: Arguments;
+																													const args11: [number, number | bigint] = [calledBack.value(21, Location.stdAt(stdSite0), Location.stdAt(stdSite0)), IntegerCrossing.wideHybrid(Rc.strongCount(called))] satisfies [number, number | bigint];
+																													const args12: Argument[] = [Fmt.arg(args11[0], I32.Display.fmt), Fmt.arg(args11[1], Usize.Display.fmt)] satisfies Argument[];
+																													v11 = Fmt.compose([
+																														"called ",
+																														" ",
+																														"\n"
+																													], args12, [{
+																														arg: 0,
+																														fill: " ",
+																														align: null,
+																														sign: null,
+																														alternate: false,
+																														zeroPad: false,
+																														width: null,
+																														precision: null,
+																														debugHex: null
+																													}, {
+																														arg: 1,
+																														fill: " ",
+																														align: null,
+																														sign: null,
+																														alternate: false,
+																														zeroPad: false,
+																														width: null,
+																														precision: null,
+																														debugHex: null
+																													}]);
+																													print(v11);
+																													return;
+																												} catch (thrown4) {
+																													unwound4 = true;
+																													unwinding(thrown4, () => {
+																														dropGlue4(calledBack);
+																													});
+																													throw thrown4;
+																												} finally {
+																													if (!unwound4) {
+																														dropGlue4(calledBack);
+																													}
+																												}
+																											}
+																										} catch (thrown5) {
+																											unwound5 = true;
+																											unwinding(thrown5, () => {
+																												dropGlue4(called);
+																											});
+																											throw thrown5;
+																										} finally {
+																											if (!unwound5) {
+																												dropGlue4(called);
+																											}
+																										}
+																									}
+																								} catch (thrown6) {
+																									unwound6 = true;
+																									unwinding(thrown6, () => {
+																										dropGlue5(cellBack);
+																									});
+																									throw thrown6;
+																								} finally {
+																									if (!unwound6) {
+																										dropGlue5(cellBack);
+																									}
+																								}
+																							}
+																						} catch (thrown7) {
+																							unwound7 = true;
+																							unwinding(thrown7, () => {
+																								dropGlue5(cell2);
+																							});
+																							throw thrown7;
+																						} finally {
+																							if (!unwound7) {
+																								dropGlue5(cell2);
+																							}
+																						}
+																					}
+																				} catch (thrown8) {
+																					unwound8 = true;
+																					unwinding(thrown8, () => {
+																						dropGlue6(textBack);
+																					});
+																					throw thrown8;
+																				} finally {
+																					if (!unwound8) {
+																						dropGlue6(textBack);
+																					}
+																				}
+																			}
+																		} catch (thrown9) {
+																			unwound9 = true;
+																			unwinding(thrown9, () => {
+																				dropGlue6(text);
+																			});
+																			throw thrown9;
+																		} finally {
+																			if (!unwound9) {
+																				dropGlue6(text);
+																			}
+																		}
+																	}
+																} catch (thrown10) {
+																	unwound10 = true;
+																	unwinding(thrown10, () => {
+																		dropGlue7(numbersBack);
+																	});
+																	throw thrown10;
+																} finally {
+																	if (!unwound10) {
+																		dropGlue7(numbersBack);
+																	}
+																}
+															}
+														} catch (thrown11) {
+															unwound11 = true;
+															unwinding(thrown11, () => {
+																dropGlue7(numbers);
+															});
+															throw thrown11;
+														} finally {
+															if (!unwound11) {
+																dropGlue7(numbers);
+															}
+														}
+													}
+												} catch (thrown12) {
+													unwound12 = true;
+													unwinding(thrown12, () => {
+														if (live5) {
+															dropGlue8(upgraded);
+														}
+													});
+													throw thrown12;
+												} finally {
+													if (!unwound12) {
+														if (live5) {
+															dropGlue8(upgraded);
+														}
+													}
+												}
+											}
+										} catch (thrown13) {
+											unwound13 = true;
+											unwinding(thrown13, () => {
+												Weak.drop(weak.data);
+											});
+											throw thrown13;
+										} finally {
+											if (!unwound13) {
+												Weak.drop(weak.data);
+											}
+										}
+									}
+								} catch (thrown14) {
+									unwound14 = true;
+									unwinding(thrown14, () => {
+										if (live4) {
+											Weak.drop(downgraded);
+										}
+									});
+									throw thrown14;
+								} finally {
+									if (!unwound14) {
+										if (live4) {
+											Weak.drop(downgraded);
+										}
+									}
+								}
+							}
+						} catch (thrown15) {
+							unwound15 = true;
+							unwinding(thrown15, () => {
+								if (live3) {
+									dropGlue1(told);
+								}
+							});
+							throw thrown15;
+						} finally {
+							if (!unwound15) {
+								if (live3) {
+									dropGlue1(told);
+								}
+							}
+						}
+					}
+				} catch (thrown16) {
+					unwound16 = true;
+					unwinding(thrown16, () => {
+						if (live2) {
+							dropGlue3(object_);
+						}
+					});
+					throw thrown16;
+				} finally {
+					if (!unwound16) {
+						if (live2) {
+							dropGlue3(object_);
+						}
+					}
+				}
+			}
+		} catch (thrown17) {
+			unwound17 = true;
+			unwinding(thrown17, () => {
+				if (live) {
+					dropGlue1(shape);
+				}
+			});
+			throw thrown17;
+		} finally {
+			if (!unwound17) {
+				if (live) {
+					dropGlue1(shape);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	compared();
+	byValue();
+	nulls();
+	through();
+	places();
+	objects();
+	shared();
+	counted();
+	reshaped();
+	return;
+}
+export const impl0 = { area: (arg0: Point): number => {
+	return area(arg0);
+} };
+export const impl1 = { area: (arg0: number): number => {
+	return area2(arg0);
+} };
+export const impl2 = { fmt: (arg0: Link, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl3 = { area: (arg0: Told): number => {
+	return area3(arg0);
+} };

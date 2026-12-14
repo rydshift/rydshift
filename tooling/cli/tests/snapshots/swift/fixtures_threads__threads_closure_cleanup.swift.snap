@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -51,7 +51,7 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     let value: RydshiftMirror.Condvar = ready
                     live_held = false
-                    let operand_1: Swift.Optional<RydshiftMirror.MutexGuard<Swift.UInt8>> = .`some`(held)
+                    let operand_1: RydshiftMirror.MutexGuard<Swift.UInt8> = held
                     live_capture = false
                     let capture_1: crate.threads_closure_cleanup.Capture = capture
                     var owned_capture_1: Swift.Bool = true
@@ -59,7 +59,7 @@ extension crate {
                         _ = capture_1
                         return false
                     }
-                    let value_2 = operand_1!
+                    let value_2 = operand_1
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(owned_capture_1) {
                             owned_capture_1 = false
@@ -109,7 +109,7 @@ extension crate {
                             do throws(RydshiftMirror.Panic) {
                                 let value_7: RydshiftMirror.Condvar = ready
                                 live_held_2 = false
-                                let operand_5: Swift.Optional<RydshiftMirror.MutexGuard<Swift.UInt8>> = .`some`(held_2)
+                                let operand_5: RydshiftMirror.MutexGuard<Swift.UInt8> = held_2
                                 let value_8: RydshiftMirror.RustDuration = RydshiftMirror.RustDuration.ZERO
                                 live_capture_2 = false
                                 let capture_3: crate.threads_closure_cleanup.Capture = capture_2
@@ -118,7 +118,7 @@ extension crate {
                                     _ = capture_3
                                     return false
                                 }
-                                let value_10 = operand_5!
+                                let value_10 = operand_5
                                 let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                     if RydshiftMirror.Live.holds(owned_capture_3) {
                                         owned_capture_3 = false
@@ -249,7 +249,7 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     let value: RydshiftMirror.Condvar = ready
                     live_held = false
-                    let operand_1: Swift.Optional<RydshiftMirror.MutexGuard<Swift.UInt8>> = .`some`(held)
+                    let operand_1: RydshiftMirror.MutexGuard<Swift.UInt8> = held
                     live_capture = false
                     let capture_1: crate.threads_closure_cleanup.Capture = capture
                     var owned_capture_1: Swift.Bool = true
@@ -257,7 +257,7 @@ extension crate {
                         _ = capture_1
                         try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("wait_while closure panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/threads/src/threads_closure_cleanup.rs", line: (46 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
-                    let value_2 = operand_1!
+                    let value_2 = operand_1
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(owned_capture_1) {
                             owned_capture_1 = false
@@ -343,7 +343,7 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     let value: RydshiftMirror.Condvar = ready
                     live_held = false
-                    let operand_1: Swift.Optional<RydshiftMirror.MutexGuard<Swift.UInt8>> = .`some`(held)
+                    let operand_1: RydshiftMirror.MutexGuard<Swift.UInt8> = held
                     let value_1: RydshiftMirror.RustDuration = RydshiftMirror.RustDuration.ZERO
                     live_capture = false
                     let capture_1: crate.threads_closure_cleanup.Capture = capture
@@ -352,7 +352,7 @@ extension crate {
                         _ = capture_1
                         try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("wait_timeout_while closure panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/threads/src/threads_closure_cleanup.rs", line: (57 as Swift.UInt32), column: (9 as Swift.UInt32)))
                     }
-                    let value_3 = operand_1!
+                    let value_3 = operand_1
                     let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(owned_capture_1) {
                             owned_capture_1 = false

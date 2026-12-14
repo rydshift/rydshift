@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Fmt, print, eprint, panicArguments, panicLiteral, Unit, Never, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import { I32, U8, Fmt, Dyn, print, eprint, panicArguments, panicLiteral, Unit, Discriminant, Location } from "@rydshift/mirror";
+import type { Arguments, Argument, FormatterType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/test_macros.rs", 2, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/test_macros.rs", 6, 5);
 const panicSite2 = Location.at("tooling/fixtures/src/test_macros.rs", 7, 5);
@@ -14,15 +14,14 @@ const panicSite6 = Location.at("tooling/fixtures/src/test_macros.rs", 31, 5);
 const panicSite7 = Location.at("tooling/fixtures/src/test_macros.rs", 39, 5);
 const panicSite8 = Location.at("tooling/fixtures/src/test_macros.rs", 43, 24);
 export function panicCasePanicMacro(): undefined {
-	panicArguments(Fmt.compose(["This is a panic message"], [], []), panicSite0);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["This is a panic message"], [], []), panicSite0);
 }
 export function testAssertMacros(x: number, y: number): undefined {
 	if (!(x > 0)) {
-		panicLiteral("assertion failed: x > 0", panicSite1);
+		return panicLiteral("assertion failed: x > 0", panicSite1);
 	}
 	if (!(x < y)) {
-		panicArguments(Fmt.compose(["x should be less than y"], [], []), panicSite2);
+		return panicArguments(Fmt.compose(["x should be less than y"], [], []), panicSite2);
 	}
 	return;
 }
@@ -34,8 +33,36 @@ export function testDbgMacros(value: number): number {
 	if (!matched && (tmp = patternValue, true)) {
 		matched = true;
 		let v2!: Arguments;
-		const args: [number] = [tmp] satisfies [unknown];
-		const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+		const vt = I32.Debug;
+		const args: [unknown] = [{
+			data: tmp,
+			layout: {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "&i32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt,
+				Debug: vt,
+				[Dyn.PLACED]: true
+			}
+		}] satisfies [unknown];
+		const args2: Argument[] = [Fmt.arg(args[0], (Dyn.Debug as {
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}).fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["[tooling/fixtures/src/test_macros.rs:11:18] value * 2 = ", "\n"], args2, [{
 			arg: 0,
 			fill: " ",
@@ -60,8 +87,36 @@ export function testDbgMacros(value: number): number {
 	if (!matched2 && (tmp2 = result, true)) {
 		matched2 = true;
 		let v4!: Arguments;
-		const args3: [number] = [tmp2] satisfies [unknown];
-		const args4: Argument[] = [Fmt.arg(args3[0], I32.Debug.fmt)] satisfies Argument[];
+		const vt2 = I32.Debug;
+		const args3: [unknown] = [{
+			data: tmp2,
+			layout: {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "&i32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt2,
+				Debug: vt2,
+				[Dyn.PLACED]: true
+			}
+		}] satisfies [unknown];
+		const args4: Argument[] = [Fmt.arg(args3[0], (Dyn.Debug as {
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}).fmt)] satisfies Argument[];
 		v4 = Fmt.compose(["[tooling/fixtures/src/test_macros.rs:12:5] result = ", "\n"], args4, [{
 			arg: 0,
 			fill: " ",
@@ -86,8 +141,36 @@ export function testDbgMacros(value: number): number {
 	if (!matched3 && (tmp3 = value, true)) {
 		matched3 = true;
 		let v6!: Arguments;
-		const args5: [number] = [tmp3] satisfies [unknown];
-		const args6: Argument[] = [Fmt.arg(args5[0], I32.Debug.fmt)] satisfies Argument[];
+		const vt3 = I32.Debug;
+		const args5: [unknown] = [{
+			data: tmp3,
+			layout: {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "&i32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt3,
+				Debug: vt3,
+				[Dyn.PLACED]: true
+			}
+		}] satisfies [unknown];
+		const args6: Argument[] = [Fmt.arg(args5[0], (Dyn.Debug as {
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}).fmt)] satisfies Argument[];
 		v6 = Fmt.compose(["[tooling/fixtures/src/test_macros.rs:12:5] value = ", "\n"], args6, [{
 			arg: 0,
 			fill: " ",
@@ -109,28 +192,24 @@ export function testDbgMacros(value: number): number {
 	return result;
 }
 export function testUnreachableMacros(): undefined {
-	if (false) {
-		panicLiteral("internal error: entered unreachable code", panicSite4);
-	}
+	{}
 	if (true) {
 		return;
 	}
-	panicArguments(Fmt.compose(["internal error: entered unreachable code: This should never be reached"], [], []), panicSite5);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["internal error: entered unreachable code: This should never be reached"], [], []), panicSite5);
 }
 export function panicCaseAssertFailure(): undefined {
 	testAssertMacros(10, 5);
 	return;
 }
 export function panicCaseUnreachableMacro(): undefined {
-	panicArguments(Fmt.compose(["internal error: entered unreachable code: This should never be reached"], [], []), panicSite6);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["internal error: entered unreachable code: This should never be reached"], [], []), panicSite6);
 }
 export function main(): undefined {
 	const x: number = 5;
 	const y: number = 10;
 	if (!(x > 0)) {
-		panicLiteral("assertion failed: x > 0", panicSite7);
+		return panicLiteral("assertion failed: x > 0", panicSite7);
 	}
 	testAssertMacros(x, y);
 	let v!: number;
@@ -140,8 +219,36 @@ export function main(): undefined {
 	if (!matched && (tmp = patternValue, true)) {
 		matched = true;
 		let v2!: Arguments;
-		const args: [number] = [tmp] satisfies [unknown];
-		const args2: Argument[] = [Fmt.arg(args[0], I32.Debug.fmt)] satisfies Argument[];
+		const vt = I32.Debug;
+		const args: [unknown] = [{
+			data: tmp,
+			layout: {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "&i32",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt,
+				Debug: vt,
+				[Dyn.PLACED]: true
+			}
+		}] satisfies [unknown];
+		const args2: Argument[] = [Fmt.arg(args[0], (Dyn.Debug as {
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}).fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["[tooling/fixtures/src/test_macros.rs:43:19] x * 2 = ", "\n"], args2, [{
 			arg: 0,
 			fill: " ",

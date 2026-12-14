@@ -4,7 +4,7 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Fmt, print, ok, panicLiteral } from "@rydshift/mirror";
 import type { ResultType, Arguments, Argument } from "@rydshift/mirror";
-function value(result: ResultType<number, never>): number {
+export function value(result: ResultType<number, never>): number {
 	let matched: boolean = false;
 	let value2!: number;
 	if (!matched && true && result.ok && (value2 = result.value, true)) {

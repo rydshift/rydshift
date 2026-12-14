@@ -22,7 +22,7 @@ export function fmt<I>(self: Holder<I>, f: FormatterType, dictionary1: {
 }, drop0?: (value: I) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Holder", ["items"], [self.items], [dictionary1]);
 }
-function show<I>(name: string, value: I, dictionary1: {
+export function show<I>(name: string, value: I, dictionary1: {
 	"fmt"(value: I, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -134,13 +134,14 @@ export function main(): undefined {
 	Iter.next(owned);
 	let v!: Arguments;
 	const args: [Holder<ArrayIter<string>>] = [{ items: owned } satisfies Holder<ArrayIter<string>>] satisfies [Holder<ArrayIter<string>>];
-	const args2: Argument[] = [Fmt.arg(args[0], impl0<ArrayIter<string>>({
+	const record = impl0<ArrayIter<string>>({
 		...IterDebug.vecIntoIter<string>(Str.Debug),
 		trustedRandomAccess: true
 	}, {
 		...IterDebug.vecIntoIter<string>(Str.Debug),
 		trustedRandomAccess: true
-	}).fmt)] satisfies Argument[];
+	});
+	const args2: Argument[] = [Fmt.arg(args[0], record.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -172,13 +173,14 @@ export function main(): undefined {
 	Iter.next(prettyOwned);
 	let v2!: Arguments;
 	const args3: [Holder<ArrayIter<string>>] = [{ items: prettyOwned } satisfies Holder<ArrayIter<string>>] satisfies [Holder<ArrayIter<string>>];
-	const args4: Argument[] = [Fmt.arg(args3[0], impl0<ArrayIter<string>>({
+	const record2 = impl0<ArrayIter<string>>({
 		...IterDebug.vecIntoIter<string>(Str.Debug),
 		trustedRandomAccess: true
 	}, {
 		...IterDebug.vecIntoIter<string>(Str.Debug),
 		trustedRandomAccess: true
-	}).fmt)] satisfies Argument[];
+	});
+	const args4: Argument[] = [Fmt.arg(args3[0], record2.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -541,8 +543,8 @@ export function impl0<I>(dictionary1: {
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record = { fmt: (arg0: Holder<I>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	const record3 = { fmt: (arg0: Holder<I>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt<I>(arg0, arg1, dictionary1, dictionary2, drop0);
 	} };
-	return record;
+	return record3;
 }

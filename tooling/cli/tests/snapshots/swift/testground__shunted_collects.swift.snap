@@ -129,7 +129,7 @@ extension crate {
         public enum impl4: RydshiftMirror.FromIteratorWitness {
             public typealias Value = crate.shunted_collects.Bag
 
-            public typealias A = crate.shunted_collects.Noisy
+            public typealias Item = crate.shunted_collects.Noisy
 
             public static func fromIter<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ items: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.shunted_collects.Bag where Witness1.Value == I, Witness1.Item == crate.shunted_collects.Noisy {
                 return try Self.fromIter(items, witness1)
@@ -265,7 +265,7 @@ extension crate {
         public enum impl6: RydshiftMirror.FromIteratorWitness {
             public typealias Value = crate.shunted_collects.Pair
 
-            public typealias A = Swift.UInt32
+            public typealias Item = Swift.UInt32
 
             public static func fromIter<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ items: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.shunted_collects.Pair where Witness1.Value == I, Witness1.Item == Swift.UInt32 {
                 return try Self.fromIter(items, witness1)
@@ -356,7 +356,7 @@ extension crate {
         public enum impl8: RydshiftMirror.FromIteratorWitness {
             public typealias Value = crate.shunted_collects.Blank
 
-            public typealias A = Swift.UInt32
+            public typealias Item = Swift.UInt32
 
             public static func fromIter<I, Witness1: RydshiftMirror.IntoIteratorWitness>(_ _items: I, _ witness1: Witness1.Type, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.shunted_collects.Blank where Witness1.Value == I, Witness1.Item == Swift.UInt32 {
                 return try Self.fromIter(_items, witness1)
@@ -403,7 +403,7 @@ extension crate {
             return try RydshiftMirror.Elements(values, .coercible).map(called_closure_0).dropping(called_closure_1).collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
         }
 
-        public static func gathered<C, Witness1: RydshiftMirror.FromIteratorWitness, DropC: RydshiftMirror.DropGlue>(_ items: RydshiftMirror.Vec<RydshiftMirror.RustResult<crate.shunted_collects.Noisy, RydshiftMirror.RustString>>, _ witness1: Witness1.Type, _ dropC: DropC.Type) throws(RydshiftMirror.Panic) -> C where Witness1.Value == C, Witness1.A == RydshiftMirror.RustResult<crate.shunted_collects.Noisy, RydshiftMirror.RustString>, DropC.Value == C {
+        public static func gathered<C, Witness1: RydshiftMirror.FromIteratorWitness, DropC: RydshiftMirror.DropGlue>(_ items: RydshiftMirror.Vec<RydshiftMirror.RustResult<crate.shunted_collects.Noisy, RydshiftMirror.RustString>>, _ witness1: Witness1.Type, _ dropC: DropC.Type) throws(RydshiftMirror.Panic) -> C where Witness1.Value == C, Witness1.Item == RydshiftMirror.RustResult<crate.shunted_collects.Noisy, RydshiftMirror.RustString>, DropC.Value == C {
             var live_items: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_items = false
@@ -439,7 +439,7 @@ extension crate {
             }
         }
 
-        public static func bounded<C, Witness1: RydshiftMirror.FromIteratorWitness, DropC: RydshiftMirror.DropGlue>(_ items: Swift.ArraySlice<Swift.Optional<Swift.UInt32>>, _ witness1: Witness1.Type, _ dropC: DropC.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<C> where Witness1.Value == C, Witness1.A == Swift.UInt32, DropC.Value == C {
+        public static func bounded<C, Witness1: RydshiftMirror.FromIteratorWitness, DropC: RydshiftMirror.DropGlue>(_ items: Swift.ArraySlice<Swift.Optional<Swift.UInt32>>, _ witness1: Witness1.Type, _ dropC: DropC.Type) throws(RydshiftMirror.Panic) -> Swift.Optional<C> where Witness1.Value == C, Witness1.Item == Swift.UInt32, DropC.Value == C {
             return try RydshiftMirror.Option<C>.FromIterator<Witness1, DropC>.fromIter(RydshiftMirror.Elements(items, .coercible).copied(), RydshiftMirror.Iterable<RydshiftMirror.IteratingAs<Swift.Optional<Swift.UInt32>, RydshiftMirror.Iter<Swift.Optional<Swift.UInt32>>>>.self, at: RydshiftMirror.StdLocations.current.iterators.collectFromIter)
         }
 
@@ -972,7 +972,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 10687427461550561850, high: 4270055591501573017)
+                return RydshiftMirror.TypeId(low: 2449637000951213085, high: 14130472160264653805)
             }
         }
     }

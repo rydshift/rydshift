@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Str, Fmt, Closure, print, some, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, ref, Never, Location } from "@rydshift/mirror";
+import { Str, Fmt, Closure, print, some, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, fieldRef, Never, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/generic_callable_drops.rs", 13, 9);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
@@ -78,10 +78,10 @@ export function drop(self: Loud): undefined {
 	print(v);
 	return;
 }
-type Holder<Call> = {
+export type Holder<Call> = {
 	0: Call;
 };
-const Holder = {
+export const Holder = {
 	run: function<Call extends {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]>(self: Holder<Call>, drop0?: (value: Call) => void): undefined {
@@ -161,7 +161,7 @@ const Holder = {
 		}
 	}
 };
-type DroppingHolder<Call> = {
+export type DroppingHolder<Call> = {
 	0: OptionType<Call>;
 };
 export function drop_2<Call extends {
@@ -170,12 +170,7 @@ export function drop_2<Call extends {
 	print(Fmt.compose(["dropping holder\n"], [], []));
 	let call!: Call;
 	let live = false;
-	const place: DroppingHolder<Call> = self;
-	let patternValue: OptionType<Call> = Option.take(ref(() => {
-		return place[0];
-	}, (value: OptionType<Call>) => {
-		place[0] = value;
-	}));
+	let patternValue: OptionType<Call> = Option.take(fieldRef(self, 0));
 	if (true && patternValue !== null && (call = unwrapSome<Call>(patternValue), live = true, true)) {
 		{
 			let unwound2 = false;
@@ -363,7 +358,7 @@ export function panicCaseGenericCallableDrop(): undefined {
 				{
 					let unwound = false;
 					try {
-						panicArguments(Fmt.compose(["generic callable panic"], [], []), panicSite2);
+						return panicArguments(Fmt.compose(["generic callable panic"], [], []), panicSite2);
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -430,7 +425,7 @@ export function panicCaseGenericCallableHolderDrop(): undefined {
 			{
 				let unwound = false;
 				try {
-					panicArguments(Fmt.compose(["generic holder panic"], [], []), panicSite3);
+					return panicArguments(Fmt.compose(["generic holder panic"], [], []), panicSite3);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -486,7 +481,7 @@ export function panicCaseGenericCallableDestructor(): undefined {
 			{
 				let unwound = false;
 				try {
-					panicArguments(Fmt.compose(["generic destructor panic"], [], []), panicSite4);
+					return panicArguments(Fmt.compose(["generic destructor panic"], [], []), panicSite4);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {

@@ -407,8 +407,8 @@ extension crate {
             }
             do {
                 var value_67: RydshiftMirror.Arguments
-                let operand_1: Swift.Optional<RydshiftMirror.SkipIter<Swift.Int32>> = .`some`(RydshiftMirror.RustRangeFrom<Swift.Int32>((10 as Swift.Int32), RydshiftMirror.OverflowChecks.checked).skip((3 as Swift.UInt)))
-                let temporary_12: RydshiftMirror.Vec<Swift.Int32> = try operand_1!.take((4 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                let operand_1: RydshiftMirror.SkipIter<Swift.Int32> = RydshiftMirror.RustRangeFrom<Swift.Int32>((10 as Swift.Int32), RydshiftMirror.OverflowChecks.checked).skip((3 as Swift.UInt))
+                let temporary_12: RydshiftMirror.Vec<Swift.Int32> = try operand_1.take((4 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 let args_58: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.Int32>> = RydshiftMirror.Tuple1(temporary_12)
                 let value_68: RydshiftMirror.Vec<Swift.Int32> = args_58._0
                 let called_closure_35: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_31: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

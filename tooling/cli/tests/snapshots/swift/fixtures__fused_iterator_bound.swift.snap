@@ -11,27 +11,27 @@ extension crate {
                 let provided: RydshiftMirror.MapIter<Swift.UInt8, Swift.UInt32>
                 if Witness1.owns(.map) {
                     live_iterator = false
-                    let operand_1: Swift.Optional<I> = .`some`(iterator)
+                    let operand_1: I = iterator
                     let called_closure_0: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (argument0_1: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                         return Swift.UInt32(argument0_1)
                     }
                     let value = RydshiftMirror.Owning(called_closure_0, drop: nil)
                     let called_closure_1: (RydshiftMirror.Owning<Swift.UInt8, Swift.UInt32>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (adapted: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt32>) -> (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                        return { (argument: Swift.UInt8, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
-                            return try adapted.call(argument)
+                        return { (argument_1: Swift.UInt8, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                            return try adapted.call(argument_1)
                         }
                     }
-                    provided = try Witness1.map(operand_1!, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/fused_iterator_bound.rs", line: (9 as Swift.UInt32), column: (14 as Swift.UInt32)))
+                    provided = try Witness1.map(operand_1, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.UInt32>.self, RydshiftMirror.Location(file: "tooling/fixtures/src/fused_iterator_bound.rs", line: (9 as Swift.UInt32), column: (14 as Swift.UInt32)))
                 } else {
                     live_iterator = false
-                    let operand: Swift.Optional<I> = .`some`(iterator)
+                    let operand: I = iterator
                     let called_closure_2: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
                         try DropI.drop(dropped)
                     }
                     let called_closure_3: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (argument0: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                         return Swift.UInt32(argument0)
                     }
-                    provided = RydshiftMirror.SteppedOwning<Witness1>(operand!, called_closure_2).map(called_closure_3)
+                    provided = RydshiftMirror.SteppedOwning<Witness1>(operand, called_closure_2).map(called_closure_3)
                 }
                 let value_1 = provided
                 let called_closure_4: () throws(RydshiftMirror.Panic) -> Swift.UInt32 = { () throws(RydshiftMirror.Panic) -> Swift.UInt32 in

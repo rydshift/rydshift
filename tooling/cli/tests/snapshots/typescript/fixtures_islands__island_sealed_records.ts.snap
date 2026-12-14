@@ -9,7 +9,7 @@ import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const stdSite1 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
-type Tagged = {
+export type Tagged = {
 	tag: string;
 	count: number;
 };
@@ -29,7 +29,7 @@ export function eq(self: Tagged, other: Tagged): boolean {
 		isEq: true
 	}.eq(self.tag, other.tag);
 }
-type Finding = {
+export type Finding = {
 	name: RustStringType;
 	dropped: string[];
 };
@@ -58,7 +58,7 @@ export function eq2(self: Finding, other: Finding): boolean {
 	}.eq(self.dropped, other.dropped);
 }
 export function main(): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:1894");
+	Island.call(island, "rydshift:lib:fixtures_islands:island:2720");
 }
 export const impl2 = { clone: (arg0: Tagged, _at?: LocationType): Tagged => {
 	return clone(arg0);

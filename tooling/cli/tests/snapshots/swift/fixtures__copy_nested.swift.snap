@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -459,7 +459,7 @@ extension crate {
             }
         }
 
-        public static func wrapper_twice<T, Witness1: crate.copy_nested.Cell>(_ wrapper: crate.copy_nested.Wrapper<T>, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> Swift.Array<crate.copy_nested.Wrapper<T>> where Witness1.Value == T {
+        public static func wrapper_twice<T, Witness1: crate.copy_nested.Cell, Witness2: RydshiftMirror.CloneWitness>(_ wrapper: crate.copy_nested.Wrapper<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> Swift.Array<crate.copy_nested.Wrapper<T>> where Witness1.Value == T, Witness2.Value == T {
             let value = wrapper
             let value_1 = value._0
             let called_closure_0: (T) throws(RydshiftMirror.Panic) -> T = { (copying: T) throws(RydshiftMirror.Panic) -> T in
@@ -505,7 +505,7 @@ extension crate {
             return [value_16, crate.copy_nested.Wrapper<T>((Witness1.Bound1.copy(value_15.0), value_15.1), try value_14._1.map(called_closure_5))]
         }
 
-        public static func slot_twice<T, Witness1: crate.copy_nested.Cell>(_ slot: crate.copy_nested.Slot<T>, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> Swift.Array<crate.copy_nested.Slot<T>> where Witness1.Value == T {
+        public static func slot_twice<T, Witness1: crate.copy_nested.Cell, Witness2: RydshiftMirror.CloneWitness>(_ slot: crate.copy_nested.Slot<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> Swift.Array<crate.copy_nested.Slot<T>> where Witness1.Value == T, Witness2.Value == T {
             let value = slot
             let copy: crate.copy_nested.Slot<T>
             switch value._variant {
@@ -522,13 +522,11 @@ extension crate {
             }
             var changed: crate.copy_nested.Slot<T> = copy
             do {
-                let called_closure_1: () -> crate.copy_nested.Slot<T> = { () -> crate.copy_nested.Slot<T> in
+                let value_2: RydshiftMirror.MutRef<crate.copy_nested.Slot<T>> = RydshiftMirror.MutRef(get: { () -> crate.copy_nested.Slot<T> in
                     return changed
-                }
-                let called_closure_2: (crate.copy_nested.Slot<T>) -> () = { (written: crate.copy_nested.Slot<T>) -> () in
+                }, set: { (written: crate.copy_nested.Slot<T>) -> () in
                     changed = written
-                }
-                let value_2: RydshiftMirror.MutRef<crate.copy_nested.Slot<T>> = RydshiftMirror.MutRef(get: called_closure_1, set: called_closure_2)
+                })
                 block: do {
                     block_1: do {
                         if !(value_2.value._variant == (0 as Swift.Int)) {
@@ -540,30 +538,26 @@ extension crate {
                         if !(value_2.value._variant == (1 as Swift.Int)) {
                             break block_2
                         }
-                        let called_closure_3: () -> T = { () -> T in
+                        let first: RydshiftMirror.MutRef<T> = RydshiftMirror.MutRef(get: { () -> T in
                             return value_2.value._Held_0
-                        }
-                        let called_closure_4: (T) -> () = { (written_1: T) -> () in
+                        }, set: { (written_1: T) -> () in
                             value_2.value._Held_0 = written_1
-                        }
-                        let first: RydshiftMirror.MutRef<T> = RydshiftMirror.MutRef(get: called_closure_3, set: called_closure_4)
-                        let called_closure_5: () -> Swift.Array<T> = { () -> Swift.Array<T> in
+                        })
+                        let rest: RydshiftMirror.MutRef<Swift.Array<T>> = RydshiftMirror.MutRef(get: { () -> Swift.Array<T> in
                             return value_2.value._Held_1
-                        }
-                        let called_closure_6: (Swift.Array<T>) -> () = { (written_2: Swift.Array<T>) -> () in
+                        }, set: { (written_2: Swift.Array<T>) -> () in
                             value_2.value._Held_1 = written_2
-                        }
-                        let rest: RydshiftMirror.MutRef<Swift.Array<T>> = RydshiftMirror.MutRef(get: called_closure_5, set: called_closure_6)
+                        })
                         do {
                             let value_3: T = try Witness1.bump(Witness1.Bound1.copy(first.value))
                             let value_4 = first
                             value_4.value = value_3
                         }
                         do {
-                            let called_closure_7: (T) throws(RydshiftMirror.Panic) -> T = { (copying_1: T) throws(RydshiftMirror.Panic) -> T in
+                            let called_closure_1: (T) throws(RydshiftMirror.Panic) -> T = { (copying_1: T) throws(RydshiftMirror.Panic) -> T in
                                 return Witness1.Bound1.copy(copying_1)
                             }
-                            let value_5 = try rest.value.map(called_closure_7)
+                            let value_5 = try rest.value.map(called_closure_1)
                             let value_6 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_5.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_nested.rs", line: (42 as Swift.UInt32), column: (23 as Swift.UInt32)))
                             let value_7: T = try Witness1.bump(Witness1.Bound1.copy(value_5[value_6]))
                             let value_8 = rest
@@ -576,10 +570,9 @@ extension crate {
                         if !(value_2.value._variant == (2 as Swift.Int)) {
                             break block_3
                         }
-                        let called_closure_8: () -> (T, T) = { () -> (T, T) in
+                        let pair: RydshiftMirror.MutRef<(T, T)> = RydshiftMirror.MutRef(get: { () -> (T, T) in
                             return value_2.value._Paired_pair
-                        }
-                        let pair: RydshiftMirror.MutRef<(T, T)> = RydshiftMirror.MutRef(get: called_closure_8, set: { (written_3: (T, T)) -> () in
+                        }, set: { (written_3: (T, T)) -> () in
                             value_2.value._Paired_pair = written_3
                         })
                         let value_10 = pair.value
@@ -597,10 +590,10 @@ extension crate {
                 case 0:
                     copy_1 = crate.copy_nested.Slot<T>.Empty
                 case 1:
-                    let called_closure_9: (T) throws(RydshiftMirror.Panic) -> T = { (copying_2: T) throws(RydshiftMirror.Panic) -> T in
+                    let called_closure_2: (T) throws(RydshiftMirror.Panic) -> T = { (copying_2: T) throws(RydshiftMirror.Panic) -> T in
                         return Witness1.Bound1.copy(copying_2)
                     }
-                    copy_1 = crate.copy_nested.Slot<T>.Held(Witness1.Bound1.copy(value_13._Held_0), try value_13._Held_1.map(called_closure_9))
+                    copy_1 = crate.copy_nested.Slot<T>.Held(Witness1.Bound1.copy(value_13._Held_0), try value_13._Held_1.map(called_closure_2))
                 default:
                     let value_14 = value_13._Paired_pair
                     copy_1 = crate.copy_nested.Slot<T>.Paired(pair: (Witness1.Bound1.copy(value_14.0), Witness1.Bound1.copy(value_14.1)))
@@ -612,10 +605,10 @@ extension crate {
                 case 0:
                     copy_2 = crate.copy_nested.Slot<T>.Empty
                 case 1:
-                    let called_closure_10: (T) throws(RydshiftMirror.Panic) -> T = { (copying_3: T) throws(RydshiftMirror.Panic) -> T in
+                    let called_closure_3: (T) throws(RydshiftMirror.Panic) -> T = { (copying_3: T) throws(RydshiftMirror.Panic) -> T in
                         return Witness1.Bound1.copy(copying_3)
                     }
-                    copy_2 = crate.copy_nested.Slot<T>.Held(Witness1.Bound1.copy(value_15._Held_0), try value_15._Held_1.map(called_closure_10))
+                    copy_2 = crate.copy_nested.Slot<T>.Held(Witness1.Bound1.copy(value_15._Held_0), try value_15._Held_1.map(called_closure_3))
                 default:
                     let value_16 = value_15._Paired_pair
                     copy_2 = crate.copy_nested.Slot<T>.Paired(pair: (Witness1.Bound1.copy(value_16.0), Witness1.Bound1.copy(value_16.1)))
@@ -623,7 +616,7 @@ extension crate {
             return [value_17, copy_2]
         }
 
-        public static func grid_twice<T, Witness1: crate.copy_nested.Cell>(_ grid: Swift.Array<Swift.Array<T>>, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> Swift.Array<Swift.Array<Swift.Array<T>>> where Witness1.Value == T {
+        public static func grid_twice<T, Witness1: crate.copy_nested.Cell, Witness2: RydshiftMirror.CloneWitness>(_ grid: Swift.Array<Swift.Array<T>>, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> Swift.Array<Swift.Array<Swift.Array<T>>> where Witness1.Value == T, Witness2.Value == T {
             let called_closure_0: (Swift.Array<T>) throws(RydshiftMirror.Panic) -> Swift.Array<T> = { (copying: Swift.Array<T>) throws(RydshiftMirror.Panic) -> Swift.Array<T> in
                 let called_closure_0: (T) throws(RydshiftMirror.Panic) -> T = { (copying_1: T) throws(RydshiftMirror.Panic) -> T in
                     return Witness1.Bound1.copy(copying_1)
@@ -665,7 +658,7 @@ extension crate {
             return [try grid.map(called_closure_3), try changed.map(called_closure_4)]
         }
 
-        public static func outcome_twice<T, Witness1: crate.copy_nested.Cell>(_ outcome: RydshiftMirror.RustResult<T, (T, T)>, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> Swift.Array<RydshiftMirror.RustResult<T, (T, T)>> where Witness1.Value == T {
+        public static func outcome_twice<T, Witness1: crate.copy_nested.Cell, Witness2: RydshiftMirror.CloneWitness>(_ outcome: RydshiftMirror.RustResult<T, (T, T)>, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> Swift.Array<RydshiftMirror.RustResult<T, (T, T)>> where Witness1.Value == T, Witness2.Value == T {
             let called_closure_0: (T) throws(RydshiftMirror.Panic) -> T = { (copying: T) throws(RydshiftMirror.Panic) -> T in
                 return Witness1.Bound1.copy(copying)
             }
@@ -674,25 +667,21 @@ extension crate {
                 return (Witness1.Bound1.copy(value.0), Witness1.Bound1.copy(value.1))
             })
             do {
-                let called_closure_1: () -> RydshiftMirror.RustResult<T, (T, T)> = { () -> RydshiftMirror.RustResult<T, (T, T)> in
+                let value_1: RydshiftMirror.MutRef<RydshiftMirror.RustResult<T, (T, T)>> = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RustResult<T, (T, T)> in
                     return changed
-                }
-                let called_closure_2: (RydshiftMirror.RustResult<T, (T, T)>) -> () = { (written: RydshiftMirror.RustResult<T, (T, T)>) -> () in
+                }, set: { (written: RydshiftMirror.RustResult<T, (T, T)>) -> () in
                     changed = written
-                }
-                let value_1: RydshiftMirror.MutRef<RydshiftMirror.RustResult<T, (T, T)>> = RydshiftMirror.MutRef(get: called_closure_1, set: called_closure_2)
+                })
                 block: do {
                     block_1: do {
                         if !value_1.value.isOk {
                             break block_1
                         }
-                        let called_closure_3: () -> T = { () -> T in
+                        let value_2: RydshiftMirror.MutRef<T> = RydshiftMirror.MutRef(get: { () -> T in
                             return value_1.value.okValue
-                        }
-                        let called_closure_4: (T) -> () = { (written_1: T) -> () in
+                        }, set: { (written_1: T) -> () in
                             value_1.value.okValue = written_1
-                        }
-                        let value_2: RydshiftMirror.MutRef<T> = RydshiftMirror.MutRef(get: called_closure_3, set: called_closure_4)
+                        })
                         let value_3: T = try Witness1.bump(Witness1.Bound1.copy(value_2.value))
                         let value_4 = value_2
                         value_4.value = value_3
@@ -702,10 +691,9 @@ extension crate {
                         if !(!value_1.value.isOk) {
                             break block_2
                         }
-                        let called_closure_5: () -> (T, T) = { () -> (T, T) in
+                        let pair: RydshiftMirror.MutRef<(T, T)> = RydshiftMirror.MutRef(get: { () -> (T, T) in
                             return value_1.value.errValue
-                        }
-                        let pair: RydshiftMirror.MutRef<(T, T)> = RydshiftMirror.MutRef(get: called_closure_5, set: { (written_2: (T, T)) -> () in
+                        }, set: { (written_2: (T, T)) -> () in
                             value_1.value.errValue = written_2
                         })
                         let value_5 = pair.value
@@ -717,16 +705,16 @@ extension crate {
                     RydshiftMirror.Panics.unmatched()
                 }
             }
-            let called_closure_6: (T) throws(RydshiftMirror.Panic) -> T = { (copying_2: T) throws(RydshiftMirror.Panic) -> T in
+            let called_closure_1: (T) throws(RydshiftMirror.Panic) -> T = { (copying_2: T) throws(RydshiftMirror.Panic) -> T in
                 return Witness1.Bound1.copy(copying_2)
             }
-            let called_closure_7: (T) throws(RydshiftMirror.Panic) -> T = { (copying_4: T) throws(RydshiftMirror.Panic) -> T in
+            let called_closure_2: (T) throws(RydshiftMirror.Panic) -> T = { (copying_4: T) throws(RydshiftMirror.Panic) -> T in
                 return Witness1.Bound1.copy(copying_4)
             }
-            return [try (try outcome.map(called_closure_6)).mapErr({ (copying_3: (T, T)) throws(RydshiftMirror.Panic) -> (T, T) in
+            return [try (try outcome.map(called_closure_1)).mapErr({ (copying_3: (T, T)) throws(RydshiftMirror.Panic) -> (T, T) in
                 let value_8 = copying_3
                 return (Witness1.Bound1.copy(value_8.0), Witness1.Bound1.copy(value_8.1))
-            }), try (try changed.map(called_closure_7)).mapErr({ (copying_5: (T, T)) throws(RydshiftMirror.Panic) -> (T, T) in
+            }), try (try changed.map(called_closure_2)).mapErr({ (copying_5: (T, T)) throws(RydshiftMirror.Panic) -> (T, T) in
                 let value_9 = copying_5
                 return (Witness1.Bound1.copy(value_9.0), Witness1.Bound1.copy(value_9.1))
             })]
@@ -736,16 +724,16 @@ extension crate {
             return try Witness1.clone(value, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_nested.rs", line: (65 as Swift.UInt32), column: (11 as Swift.UInt32)))
         }
 
-        public static func cloned_pair<T, Witness1: crate.copy_nested.Cell>(_ pair: (T, T), _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> ((T, T), (T, T)) where Witness1.Value == T {
+        public static func cloned_pair<T, Witness1: crate.copy_nested.Cell, Witness2: RydshiftMirror.CloneWitness>(_ pair: (T, T), _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> ((T, T), (T, T)) where Witness1.Value == T, Witness2.Value == T {
             let value = pair
-            var changed: (T, T) = try crate.copy_nested.duplicate((Witness1.Bound1.copy(value.0), Witness1.Bound1.copy(value.1)), RydshiftMirror.TupleClone<Witness1.Bound2, Witness1.Bound2>.self, RydshiftMirror.NoGlue<(T, T)>.self)
+            var changed: (T, T) = try crate.copy_nested.duplicate((Witness1.Bound1.copy(value.0), Witness1.Bound1.copy(value.1)), RydshiftMirror.TupleClone<Witness2, Witness2>.self, RydshiftMirror.NoGlue<(T, T)>.self)
             do {
                 let value_1 = changed
                 let value_2: T = try Witness1.bump(Witness1.Bound1.copy((Witness1.Bound1.copy(value_1.0), Witness1.Bound1.copy(value_1.1)).1))
                 changed.1 = value_2
             }
             let value_3 = pair
-            let value_5: (T, T) = try crate.copy_nested.duplicate((Witness1.Bound1.copy(value_3.0), Witness1.Bound1.copy(value_3.1)), RydshiftMirror.TupleClone<Witness1.Bound2, Witness1.Bound2>.self, RydshiftMirror.NoGlue<(T, T)>.self)
+            let value_5: (T, T) = try crate.copy_nested.duplicate((Witness1.Bound1.copy(value_3.0), Witness1.Bound1.copy(value_3.1)), RydshiftMirror.TupleClone<Witness2, Witness2>.self, RydshiftMirror.NoGlue<(T, T)>.self)
             let value_4 = changed
             return (value_5, (Witness1.Bound1.copy(value_4.0), Witness1.Bound1.copy(value_4.1)))
         }
@@ -753,7 +741,7 @@ extension crate {
         public static func main() throws(RydshiftMirror.Panic) -> () {
             do {
                 var value: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<Swift.Array<crate.copy_nested.Wrapper<crate.copy_nested.Count>>> = RydshiftMirror.Tuple1(try crate.copy_nested.wrapper_twice(crate.copy_nested.Wrapper<crate.copy_nested.Count>((crate.copy_nested.Count((1 as Swift.Int32)), (2 as Swift.Int32)), [crate.copy_nested.Count((3 as Swift.Int32)), crate.copy_nested.Count((4 as Swift.Int32))]), crate.copy_nested.impl6.self))
+                let args: RydshiftMirror.Tuple1<Swift.Array<crate.copy_nested.Wrapper<crate.copy_nested.Count>>> = RydshiftMirror.Tuple1(try crate.copy_nested.wrapper_twice(crate.copy_nested.Wrapper<crate.copy_nested.Count>((crate.copy_nested.Count((1 as Swift.Int32)), (2 as Swift.Int32)), [crate.copy_nested.Count((3 as Swift.Int32)), crate.copy_nested.Count((4 as Swift.Int32))]), crate.copy_nested.impl6.self, crate.copy_nested.impl1.self))
                 let value_1: Swift.Array<crate.copy_nested.Wrapper<crate.copy_nested.Count>> = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Arrays<crate.copy_nested.Wrapper<crate.copy_nested.Count>>.Debug<crate.copy_nested.impl9<crate.copy_nested.Count, crate.copy_nested.impl3, RydshiftMirror.NoGlue<crate.copy_nested.Count>>>.fmt(value_1, formatter)
@@ -764,7 +752,7 @@ extension crate {
             }
             do {
                 var value_2: RydshiftMirror.Arguments
-                let args_2: RydshiftMirror.Tuple1<Swift.Array<crate.copy_nested.Slot<crate.copy_nested.Count>>> = RydshiftMirror.Tuple1(try crate.copy_nested.slot_twice(crate.copy_nested.Slot<crate.copy_nested.Count>.Held(crate.copy_nested.Count((1 as Swift.Int32)), [crate.copy_nested.Count((2 as Swift.Int32)), crate.copy_nested.Count((3 as Swift.Int32))]), crate.copy_nested.impl6.self))
+                let args_2: RydshiftMirror.Tuple1<Swift.Array<crate.copy_nested.Slot<crate.copy_nested.Count>>> = RydshiftMirror.Tuple1(try crate.copy_nested.slot_twice(crate.copy_nested.Slot<crate.copy_nested.Count>.Held(crate.copy_nested.Count((1 as Swift.Int32)), [crate.copy_nested.Count((2 as Swift.Int32)), crate.copy_nested.Count((3 as Swift.Int32))]), crate.copy_nested.impl6.self, crate.copy_nested.impl1.self))
                 let value_3: Swift.Array<crate.copy_nested.Slot<crate.copy_nested.Count>> = args_2._0
                 let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Arrays<crate.copy_nested.Slot<crate.copy_nested.Count>>.Debug<crate.copy_nested.impl12<crate.copy_nested.Count, crate.copy_nested.impl3, RydshiftMirror.NoGlue<crate.copy_nested.Count>>>.fmt(value_3, formatter_1)
@@ -775,7 +763,7 @@ extension crate {
             }
             do {
                 var value_4: RydshiftMirror.Arguments
-                let args_4: RydshiftMirror.Tuple1<Swift.Array<crate.copy_nested.Slot<crate.copy_nested.Count>>> = RydshiftMirror.Tuple1(try crate.copy_nested.slot_twice(crate.copy_nested.Slot<crate.copy_nested.Count>.Paired(pair: (crate.copy_nested.Count((5 as Swift.Int32)), crate.copy_nested.Count((6 as Swift.Int32)))), crate.copy_nested.impl6.self))
+                let args_4: RydshiftMirror.Tuple1<Swift.Array<crate.copy_nested.Slot<crate.copy_nested.Count>>> = RydshiftMirror.Tuple1(try crate.copy_nested.slot_twice(crate.copy_nested.Slot<crate.copy_nested.Count>.Paired(pair: (crate.copy_nested.Count((5 as Swift.Int32)), crate.copy_nested.Count((6 as Swift.Int32)))), crate.copy_nested.impl6.self, crate.copy_nested.impl1.self))
                 let value_5: Swift.Array<crate.copy_nested.Slot<crate.copy_nested.Count>> = args_4._0
                 let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Arrays<crate.copy_nested.Slot<crate.copy_nested.Count>>.Debug<crate.copy_nested.impl12<crate.copy_nested.Count, crate.copy_nested.impl3, RydshiftMirror.NoGlue<crate.copy_nested.Count>>>.fmt(value_5, formatter_2)
@@ -786,7 +774,7 @@ extension crate {
             }
             do {
                 var value_6: RydshiftMirror.Arguments
-                let args_6: RydshiftMirror.Tuple1<Swift.Array<crate.copy_nested.Slot<crate.copy_nested.Count>>> = RydshiftMirror.Tuple1(try crate.copy_nested.slot_twice(crate.copy_nested.Slot<crate.copy_nested.Count>.Empty, crate.copy_nested.impl6.self))
+                let args_6: RydshiftMirror.Tuple1<Swift.Array<crate.copy_nested.Slot<crate.copy_nested.Count>>> = RydshiftMirror.Tuple1(try crate.copy_nested.slot_twice(crate.copy_nested.Slot<crate.copy_nested.Count>.Empty, crate.copy_nested.impl6.self, crate.copy_nested.impl1.self))
                 let value_7: Swift.Array<crate.copy_nested.Slot<crate.copy_nested.Count>> = args_6._0
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Arrays<crate.copy_nested.Slot<crate.copy_nested.Count>>.Debug<crate.copy_nested.impl12<crate.copy_nested.Count, crate.copy_nested.impl3, RydshiftMirror.NoGlue<crate.copy_nested.Count>>>.fmt(value_7, formatter_3)
@@ -797,7 +785,7 @@ extension crate {
             }
             do {
                 var value_8: RydshiftMirror.Arguments
-                let args_8: RydshiftMirror.Tuple1<Swift.Array<Swift.Array<Swift.Array<crate.copy_nested.Count>>>> = RydshiftMirror.Tuple1(try crate.copy_nested.grid_twice([[crate.copy_nested.Count((1 as Swift.Int32)), crate.copy_nested.Count((2 as Swift.Int32))], [crate.copy_nested.Count((3 as Swift.Int32)), crate.copy_nested.Count((4 as Swift.Int32))]], crate.copy_nested.impl6.self))
+                let args_8: RydshiftMirror.Tuple1<Swift.Array<Swift.Array<Swift.Array<crate.copy_nested.Count>>>> = RydshiftMirror.Tuple1(try crate.copy_nested.grid_twice([[crate.copy_nested.Count((1 as Swift.Int32)), crate.copy_nested.Count((2 as Swift.Int32))], [crate.copy_nested.Count((3 as Swift.Int32)), crate.copy_nested.Count((4 as Swift.Int32))]], crate.copy_nested.impl6.self, crate.copy_nested.impl1.self))
                 let value_9: Swift.Array<Swift.Array<Swift.Array<crate.copy_nested.Count>>> = args_8._0
                 let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Arrays<Swift.Array<Swift.Array<crate.copy_nested.Count>>>.Debug<RydshiftMirror.Arrays<Swift.Array<crate.copy_nested.Count>>.Debug<RydshiftMirror.Arrays<crate.copy_nested.Count>.Debug<crate.copy_nested.impl3>>>.fmt(value_9, formatter_4)
@@ -808,7 +796,7 @@ extension crate {
             }
             do {
                 var value_10: RydshiftMirror.Arguments
-                let args_10: RydshiftMirror.Tuple1<Swift.Array<RydshiftMirror.RustResult<crate.copy_nested.Count, (crate.copy_nested.Count, crate.copy_nested.Count)>>> = RydshiftMirror.Tuple1(try crate.copy_nested.outcome_twice(RydshiftMirror.RustResult<crate.copy_nested.Count, (crate.copy_nested.Count, crate.copy_nested.Count)>.ok(crate.copy_nested.Count((7 as Swift.Int32))), crate.copy_nested.impl6.self))
+                let args_10: RydshiftMirror.Tuple1<Swift.Array<RydshiftMirror.RustResult<crate.copy_nested.Count, (crate.copy_nested.Count, crate.copy_nested.Count)>>> = RydshiftMirror.Tuple1(try crate.copy_nested.outcome_twice(RydshiftMirror.RustResult<crate.copy_nested.Count, (crate.copy_nested.Count, crate.copy_nested.Count)>.ok(crate.copy_nested.Count((7 as Swift.Int32))), crate.copy_nested.impl6.self, crate.copy_nested.impl1.self))
                 let value_11: Swift.Array<RydshiftMirror.RustResult<crate.copy_nested.Count, (crate.copy_nested.Count, crate.copy_nested.Count)>> = args_10._0
                 let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Arrays<RydshiftMirror.RustResult<crate.copy_nested.Count, (crate.copy_nested.Count, crate.copy_nested.Count)>>.Debug<RydshiftMirror.RustResult<crate.copy_nested.Count, (crate.copy_nested.Count, crate.copy_nested.Count)>.Debug<crate.copy_nested.impl3, RydshiftMirror.TupleDebug<crate.copy_nested.impl3, crate.copy_nested.impl3>>>.fmt(value_11, formatter_5)
@@ -819,7 +807,7 @@ extension crate {
             }
             do {
                 var value_12: RydshiftMirror.Arguments
-                let args_12: RydshiftMirror.Tuple1<Swift.Array<RydshiftMirror.RustResult<crate.copy_nested.Count, (crate.copy_nested.Count, crate.copy_nested.Count)>>> = RydshiftMirror.Tuple1(try crate.copy_nested.outcome_twice(RydshiftMirror.RustResult<crate.copy_nested.Count, (crate.copy_nested.Count, crate.copy_nested.Count)>.err((crate.copy_nested.Count((8 as Swift.Int32)), crate.copy_nested.Count((9 as Swift.Int32)))), crate.copy_nested.impl6.self))
+                let args_12: RydshiftMirror.Tuple1<Swift.Array<RydshiftMirror.RustResult<crate.copy_nested.Count, (crate.copy_nested.Count, crate.copy_nested.Count)>>> = RydshiftMirror.Tuple1(try crate.copy_nested.outcome_twice(RydshiftMirror.RustResult<crate.copy_nested.Count, (crate.copy_nested.Count, crate.copy_nested.Count)>.err((crate.copy_nested.Count((8 as Swift.Int32)), crate.copy_nested.Count((9 as Swift.Int32)))), crate.copy_nested.impl6.self, crate.copy_nested.impl1.self))
                 let value_13: Swift.Array<RydshiftMirror.RustResult<crate.copy_nested.Count, (crate.copy_nested.Count, crate.copy_nested.Count)>> = args_12._0
                 let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Arrays<RydshiftMirror.RustResult<crate.copy_nested.Count, (crate.copy_nested.Count, crate.copy_nested.Count)>>.Debug<RydshiftMirror.RustResult<crate.copy_nested.Count, (crate.copy_nested.Count, crate.copy_nested.Count)>.Debug<crate.copy_nested.impl3, RydshiftMirror.TupleDebug<crate.copy_nested.impl3, crate.copy_nested.impl3>>>.fmt(value_13, formatter_6)
@@ -830,7 +818,7 @@ extension crate {
             }
             do {
                 var value_14: RydshiftMirror.Arguments
-                let args_14: RydshiftMirror.Tuple1<((crate.copy_nested.Count, crate.copy_nested.Count), (crate.copy_nested.Count, crate.copy_nested.Count))> = RydshiftMirror.Tuple1(try crate.copy_nested.cloned_pair((crate.copy_nested.Count((11 as Swift.Int32)), crate.copy_nested.Count((12 as Swift.Int32))), crate.copy_nested.impl6.self))
+                let args_14: RydshiftMirror.Tuple1<((crate.copy_nested.Count, crate.copy_nested.Count), (crate.copy_nested.Count, crate.copy_nested.Count))> = RydshiftMirror.Tuple1(try crate.copy_nested.cloned_pair((crate.copy_nested.Count((11 as Swift.Int32)), crate.copy_nested.Count((12 as Swift.Int32))), crate.copy_nested.impl6.self, crate.copy_nested.impl1.self))
                 let value_15: ((crate.copy_nested.Count, crate.copy_nested.Count), (crate.copy_nested.Count, crate.copy_nested.Count)) = args_14._0
                 let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.TupleDebug<RydshiftMirror.TupleDebug<crate.copy_nested.impl3, crate.copy_nested.impl3>, RydshiftMirror.TupleDebug<crate.copy_nested.impl3, crate.copy_nested.impl3>>.fmt(value_15, formatter_7)

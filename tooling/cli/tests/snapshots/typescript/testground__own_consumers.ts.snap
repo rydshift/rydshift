@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U32, Usize, IntegerCrossing, Bool, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Option, fieldRef, RefRecord, deref, Never, Iter, Location } from "@rydshift/mirror";
+import { U32, Usize, IntegerCrossing, Bool, Fmt, print, Vec, Cmp, some, panicArguments, unwinding, Option, ref, fieldRef, RefRecord, deref, lent, Never, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, OrderingType, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/own_consumers.rs", 160, 11);
 const panicSite1 = Location.at("tooling/testground/src/own_consumers.rs", 164, 11);
@@ -513,12 +513,16 @@ export function lastPosition<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Option.map(Iter.rposition(Iter.fromRecordHybrid(items, {
+			return Option.map(Iter.rposition(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), {
 				...dictionary2,
 				...dictionary1,
 				...dictionary3
-			}), (value: number): boolean => {
-				return value > 0;
+			}), (value2: number): boolean => {
+				return value2 > 0;
 			}), (crossed) => {
 				return IntegerCrossing.wideHybrid(crossed);
 			});

@@ -21,9 +21,13 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let lent: number[] = values;
-	const slice: number[] | SliceMut<number> = lent;
-	Vec.indexMut(slice, IntegerCrossing.narrowHybrid(0), panicSite0).v = 9;
+	let lent2: number[] = values;
+	const slice: number[] | SliceMut<number> = ref(() => {
+		return lent2;
+	}, (value: number[]) => {
+		lent2 = value;
+	}).v;
+	Vec.setIndex(slice, IntegerCrossing.narrowHybrid(0), 9, panicSite0);
 	let v!: Arguments;
 	const args: [number[]] = [values] satisfies [number[]];
 	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -42,13 +46,13 @@ export function main(): undefined {
 	let number_: number = 5;
 	let held: Ref<number> = ref(() => {
 		return number_;
-	}, (value: number) => {
-		number_ = value;
+	}, (value2: number) => {
+		number_ = value2;
 	});
 	const borrowed: Ref<number> = ref(() => {
 		return held;
-	}, (value2: Ref<number>) => {
-		held = value2;
+	}, (value3: Ref<number>) => {
+		held = value3;
 	}).v;
 	borrowed.v = I32.add(borrowed.v, 1, panicSite1);
 	let v2!: Arguments;
@@ -69,13 +73,13 @@ export function main(): undefined {
 	let text: RustStringType = RustString.from("ab");
 	let lentText: Ref<RustStringType> = ref(() => {
 		return text;
-	}, (value3: RustStringType) => {
-		text = value3;
+	}, (value4: RustStringType) => {
+		text = value4;
 	});
 	const view: Ref<string> = RustString.lentStr(ref(() => {
 		return lentText;
-	}, (value4: Ref<RustStringType>) => {
-		lentText = value4;
+	}, (value5: Ref<RustStringType>) => {
+		lentText = value5;
 	}).v);
 	let v3!: Arguments;
 	const args5: [number | bigint, Ref<string>] = [IntegerCrossing.wideHybrid(Str.len(view.v)), view] satisfies [number | bigint, Ref<string>];

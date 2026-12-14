@@ -3,10 +3,12 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, I64, Isize, U8, Usize, IntegerCrossing, F64, Str, RustString, Fmt, print, Vec, some, ok, err, unwrapSome, unwinding, Option, Result, RefRecord, Duration, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, IterType, DurationType, FormatterType, SliceMut, FmtErrorType, RustStringType, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, IterType, DurationType, FormatterType, SliceMut, FmtErrorType, RustStringType, MapIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/sum_wrapped.rs", 23, 20);
 const panicSite1 = Location.at("tooling/fixtures/src/sum_wrapped.rs", 30, 20);
 const panicSite2 = Location.at("tooling/fixtures/src/sum_wrapped.rs", 37, 20);
+const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3694, 9);
+const stdSite1 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3726, 9);
 function dropGlue0(value: Money): void {
 	drop(value);
 }
@@ -43,7 +45,7 @@ function dropGlue6(value: Money[]): void {
 		dropGlue0(element);
 	});
 }
-type Money = {
+export type Money = {
 	0: bigint;
 };
 export function fmt(self: Money, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -91,7 +93,7 @@ export function sum<I>(iter: I, dictionary1: {
 }, drop0?: (value: I) => void): Money {
 	let live = true;
 	{
-		let unwound5 = false;
+		let unwound3 = false;
 		try {
 			print(Fmt.compose(["summing money\n"], [], []));
 			const impl = dictionary1;
@@ -99,118 +101,58 @@ export function sum<I>(iter: I, dictionary1: {
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
 				live = false;
-				const held2: I = iter;
-				let s2!: {
-					"call"(arg0: Money, caller0?: LocationType, traitCaller?: LocationType): bigint;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound4 = false;
-					try {
-						s2 = (money2: Money): bigint => {
-							{
-								let unwound3 = false;
-								try {
-									return money2[0];
-								} catch (thrown3) {
-									unwound3 = true;
-									unwinding(thrown3, () => {
-										dropGlue0(money2);
-									});
-									throw thrown3;
-								} finally {
-									if (!unwound3) {
-										dropGlue0(money2);
-									}
-								}
-							}
-						};
-						live3 = false;
-					} catch (thrown4) {
-						unwound4 = true;
-						unwinding(thrown4, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown4;
-					} finally {
-						if (!unwound4) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
+				provided = own(iter, (money2: Money): bigint => {
+					{
+						let unwound2 = false;
+						try {
+							return money2[0];
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								dropGlue0(money2);
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								dropGlue0(money2);
 							}
 						}
 					}
-				}
-				provided = own(held2, s2, panicSite0);
+				}, panicSite0);
 			} else {
 				live = false;
-				const held: I = iter;
-				let s!: {
-					"call"(arg0: Money, caller0?: LocationType, traitCaller?: LocationType): bigint;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound2 = false;
-					try {
-						s = (money: Money): bigint => {
-							{
-								let unwound = false;
-								try {
-									return money[0];
-								} catch (thrown) {
-									unwound = true;
-									unwinding(thrown, () => {
-										dropGlue0(money);
-									});
-									throw thrown;
-								} finally {
-									if (!unwound) {
-										dropGlue0(money);
-									}
-								}
-							}
-						};
-						live2 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
+				provided = Iter.map(Iter.fromRecordHybrid(iter, dictionary1, drop0), (money: Money): bigint => {
+					{
+						let unwound = false;
+						try {
+							return money[0];
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue0(money);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue0(money);
 							}
 						}
 					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held, dictionary1, drop0), s);
+				});
 			}
 			return { 0: Iter.sum(provided, I64) } satisfies Money;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(iter);
 					}
 				}
 			});
-			throw thrown5;
+			throw thrown3;
 		} finally {
-			if (!unwound5) {
+			if (!unwound3) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(iter);
@@ -244,7 +186,7 @@ export function sum2<I>(iter: I, dictionary1: {
 }, drop0?: (value: I) => void): Money {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			print(Fmt.compose(["summing borrowed money\n"], [], []));
 			const impl = dictionary1;
@@ -252,88 +194,28 @@ export function sum2<I>(iter: I, dictionary1: {
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
 				live = false;
-				const held2: I = iter;
-				let s2!: {
-					"call"(arg0: Money, caller0?: LocationType, traitCaller?: LocationType): bigint;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (money2: Money): bigint => {
-							return money2[0];
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held2, s2, panicSite1);
+				provided = own(iter, (money2: Money): bigint => {
+					return money2[0];
+				}, panicSite1);
 			} else {
 				live = false;
-				const held: I = iter;
-				let s!: {
-					"call"(arg0: Money, caller0?: LocationType, traitCaller?: LocationType): bigint;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (money: Money): bigint => {
-							return money[0];
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held, dictionary1, drop0), s);
+				provided = Iter.map(Iter.fromRecordHybrid(iter, dictionary1, drop0), (money: Money): bigint => {
+					return money[0];
+				});
 			}
 			return { 0: Iter.sum(provided, I64) } satisfies Money;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(iter);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(iter);
@@ -367,7 +249,7 @@ export function product<I>(iter: I, dictionary1: {
 }, drop0?: (value: I) => void): Money {
 	let live = true;
 	{
-		let unwound5 = false;
+		let unwound3 = false;
 		try {
 			print(Fmt.compose(["multiplying money\n"], [], []));
 			const impl = dictionary1;
@@ -375,118 +257,58 @@ export function product<I>(iter: I, dictionary1: {
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
 				live = false;
-				const held2: I = iter;
-				let s2!: {
-					"call"(arg0: Money, caller0?: LocationType, traitCaller?: LocationType): bigint;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound4 = false;
-					try {
-						s2 = (money2: Money): bigint => {
-							{
-								let unwound3 = false;
-								try {
-									return money2[0];
-								} catch (thrown3) {
-									unwound3 = true;
-									unwinding(thrown3, () => {
-										dropGlue0(money2);
-									});
-									throw thrown3;
-								} finally {
-									if (!unwound3) {
-										dropGlue0(money2);
-									}
-								}
-							}
-						};
-						live3 = false;
-					} catch (thrown4) {
-						unwound4 = true;
-						unwinding(thrown4, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown4;
-					} finally {
-						if (!unwound4) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
+				provided = own(iter, (money2: Money): bigint => {
+					{
+						let unwound2 = false;
+						try {
+							return money2[0];
+						} catch (thrown2) {
+							unwound2 = true;
+							unwinding(thrown2, () => {
+								dropGlue0(money2);
+							});
+							throw thrown2;
+						} finally {
+							if (!unwound2) {
+								dropGlue0(money2);
 							}
 						}
 					}
-				}
-				provided = own(held2, s2, panicSite2);
+				}, panicSite2);
 			} else {
 				live = false;
-				const held: I = iter;
-				let s!: {
-					"call"(arg0: Money, caller0?: LocationType, traitCaller?: LocationType): bigint;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound2 = false;
-					try {
-						s = (money: Money): bigint => {
-							{
-								let unwound = false;
-								try {
-									return money[0];
-								} catch (thrown) {
-									unwound = true;
-									unwinding(thrown, () => {
-										dropGlue0(money);
-									});
-									throw thrown;
-								} finally {
-									if (!unwound) {
-										dropGlue0(money);
-									}
-								}
-							}
-						};
-						live2 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
+				provided = Iter.map(Iter.fromRecordHybrid(iter, dictionary1, drop0), (money: Money): bigint => {
+					{
+						let unwound = false;
+						try {
+							return money[0];
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								dropGlue0(money);
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								dropGlue0(money);
 							}
 						}
 					}
-				}
-				provided = Iter.map(Iter.fromRecordHybrid(held, dictionary1, drop0), s);
+				});
 			}
 			return { 0: Iter.product(provided, I64) } satisfies Money;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(iter);
 					}
 				}
 			});
-			throw thrown5;
+			throw thrown3;
 		} finally {
-			if (!unwound5) {
+			if (!unwound3) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(iter);
@@ -496,7 +318,7 @@ export function product<I>(iter: I, dictionary1: {
 		}
 	}
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop_2(self: Noisy): undefined {
@@ -517,7 +339,7 @@ export function drop_2(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function noisy(names: string[] | SliceMut<string>): Noisy[] {
+export function noisy(names: string[] | SliceMut<string>): Noisy[] {
 	return Iter.collectVec(Iter.map(Vec.iter(names), (name: string): Noisy => {
 		return { 0: name } satisfies Noisy;
 	}), dropGlue1, {
@@ -537,7 +359,7 @@ function noisy(names: string[] | SliceMut<string>): Noisy[] {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function summed<T>(values: OptionType<T>[], dictionary1: {
+export function summed<T>(values: OptionType<T>[], dictionary1: {
 	"sum"<Taken>(iterator: Taken, takenRecord: {
 		readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<T>;
 		readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
@@ -558,7 +380,7 @@ function summed<T>(values: OptionType<T>[], dictionary1: {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<T>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: T) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): T;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): T;
 }, drop0?: (value: T) => void): OptionType<T> {
 	let live = true;
 	{
@@ -582,7 +404,7 @@ function summed<T>(values: OptionType<T>[], dictionary1: {
 						});
 					},
 					Item_drop: drop0
-				}, Iter.drop);
+				}, Location.stdAt(stdSite0), Iter.drop);
 			}, drop0);
 		} catch (thrown) {
 			unwound = true;
@@ -663,11 +485,11 @@ export function main(): undefined {
 				});
 			},
 			Item_drop: dropGlue0
-		}, Iter.drop);
+		}, Location.stdAt(stdSite0), Iter.drop);
 	}, dropGlue0);
 	let live2 = true;
 	{
-		let unwound20 = false;
+		let unwound17 = false;
 		try {
 			let v!: Arguments;
 			const args: [OptionType<Money>] = [some2] satisfies [OptionType<Money>];
@@ -777,10 +599,10 @@ export function main(): undefined {
 						});
 					},
 					Item_drop: dropGlue0
-				}, Iter.drop);
+				}, Location.stdAt(stdSite0), Iter.drop);
 			}, dropGlue0);
 			{
-				let unwound19 = false;
+				let unwound16 = false;
 				try {
 					let v2!: Arguments;
 					const args3: [OptionType<Money>] = [none] satisfies [OptionType<Money>];
@@ -888,11 +710,11 @@ export function main(): undefined {
 								});
 							},
 							Item_drop: dropGlue0
-						}, Iter.drop);
+						}, Location.stdAt(stdSite0), Iter.drop);
 					}, dropGlue0);
 					let live7 = true;
 					{
-						let unwound18 = false;
+						let unwound15 = false;
 						try {
 							let v3!: Arguments;
 							const args5: [ResultType<Money, RustStringType>] = [failed] satisfies [ResultType<Money, RustStringType>];
@@ -972,11 +794,11 @@ export function main(): undefined {
 										});
 									},
 									Item_drop: dropGlue0
-								}, Iter.drop);
+								}, Location.stdAt(stdSite1), Iter.drop);
 							}, dropGlue0);
 							let live9 = true;
 							{
-								let unwound17 = false;
+								let unwound14 = false;
 								try {
 									let v4!: Arguments;
 									const args7: [OptionType<Money>] = [product2] satisfies [OptionType<Money>];
@@ -995,36 +817,12 @@ export function main(): undefined {
 									print(v4);
 									live9 = false;
 									dropGlue4(product2);
-									const held7: Money = { 0: 8n } satisfies Money;
-									let s13!: Money;
+									const held7: Money[] = [{ 0: 8n } satisfies Money, { 0: 9n } satisfies Money] satisfies Money[];
 									let live10 = true;
 									{
-										let unwound7 = false;
+										let unwound13 = false;
 										try {
-											s13 = { 0: 9n } satisfies Money;
-											live10 = false;
-										} catch (thrown7) {
-											unwound7 = true;
-											unwinding(thrown7, () => {
-												if (live10) {
-													dropGlue0(held7);
-												}
-											});
-											throw thrown7;
-										} finally {
-											if (!unwound7) {
-												if (live10) {
-													dropGlue0(held7);
-												}
-											}
-										}
-									}
-									const held8: Money[] = [held7, s13] satisfies Money[];
-									let live11 = true;
-									{
-										let unwound16 = false;
-										try {
-											const borrowed: OptionType<Money> = Iter.shuntedSome<Money, Money>(Iter.map(Vec.iter(held8), (value: Money): OptionType<Money> => {
+											const borrowed: OptionType<Money> = Iter.shuntedSome<Money, Money>(Iter.map(Vec.iter(held7), (value: Money): OptionType<Money> => {
 												return some(value);
 											}), (payloads: IterType<Money>): Money => {
 												return impl3.sum(payloads, {
@@ -1040,11 +838,11 @@ export function main(): undefined {
 															});
 														});
 													}
-												}, Iter.drop);
+												}, Location.stdAt(stdSite0), Iter.drop);
 											}, dropGlue0);
-											let live12 = true;
+											let live11 = true;
 											{
-												let unwound15 = false;
+												let unwound12 = false;
 												try {
 													let v5!: Arguments;
 													const args9: [OptionType<Money>] = [borrowed] satisfies [OptionType<Money>];
@@ -1061,10 +859,10 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v5);
-													live12 = false;
-													dropGlue4(borrowed);
 													live11 = false;
-													dropGlue6(held8);
+													dropGlue4(borrowed);
+													live10 = false;
+													dropGlue6(held7);
 													const nested: OptionType<OptionType<number>> = Iter.shuntedSome<OptionType<number>, OptionType<number>>(Vec.intoIter<OptionType<OptionType<number>>>([
 														some(some(1)),
 														some(null),
@@ -1170,54 +968,28 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v9);
-													const held9: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy([
+													const lengths: OptionType<number | bigint> = Iter.sumOptions(Iter.map(Vec.intoIter<Noisy>(noisy([
 														"ab",
 														"",
 														"cde"
-													] satisfies string[]), dropGlue1);
-													let s14!: {
-														"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): OptionType<number | bigint>;
-													}["call"];
-													let live13 = true;
-													{
-														let unwound9 = false;
-														try {
-															s14 = (name: Noisy): OptionType<number | bigint> => {
-																{
-																	let unwound8 = false;
-																	try {
-																		return !Str.isEmpty(name[0]) ? some(IntegerCrossing.wideHybrid(Str.len(name[0]))) : null;
-																	} catch (thrown8) {
-																		unwound8 = true;
-																		unwinding(thrown8, () => {
-																			dropGlue1(name);
-																		});
-																		throw thrown8;
-																	} finally {
-																		if (!unwound8) {
-																			dropGlue1(name);
-																		}
-																	}
-																}
-															};
-															live13 = false;
-														} catch (thrown9) {
-															unwound9 = true;
-															unwinding(thrown9, () => {
-																if (live13) {
-																	Iter.drop(held9);
-																}
-															});
-															throw thrown9;
-														} finally {
-															if (!unwound9) {
-																if (live13) {
-																	Iter.drop(held9);
+													] satisfies string[]), dropGlue1), (name: Noisy): OptionType<number | bigint> => {
+														{
+															let unwound7 = false;
+															try {
+																return !Str.isEmpty(name[0]) ? some(IntegerCrossing.wideHybrid(Str.len(name[0]))) : null;
+															} catch (thrown7) {
+																unwound7 = true;
+																unwinding(thrown7, () => {
+																	dropGlue1(name);
+																});
+																throw thrown7;
+															} finally {
+																if (!unwound7) {
+																	dropGlue1(name);
 																}
 															}
 														}
-													}
-													const lengths: OptionType<number | bigint> = Iter.sumOptions(Iter.map(held9, s14), Usize);
+													}), Usize);
 													let v10!: Arguments;
 													const args19: [OptionType<number | bigint>] = [lengths] satisfies [OptionType<number | bigint>];
 													const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
@@ -1233,50 +1005,24 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v10);
-													const held10: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy(["f", "gh"] satisfies string[]), dropGlue1);
-													let s15!: {
-														"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
-													}["call"];
-													let live14 = true;
-													{
-														let unwound11 = false;
-														try {
-															s15 = (name2: Noisy): number | bigint => {
-																{
-																	let unwound10 = false;
-																	try {
-																		return IntegerCrossing.wideHybrid(Str.len(name2[0]));
-																	} catch (thrown10) {
-																		unwound10 = true;
-																		unwinding(thrown10, () => {
-																			dropGlue1(name2);
-																		});
-																		throw thrown10;
-																	} finally {
-																		if (!unwound10) {
-																			dropGlue1(name2);
-																		}
-																	}
-																}
-															};
-															live14 = false;
-														} catch (thrown11) {
-															unwound11 = true;
-															unwinding(thrown11, () => {
-																if (live14) {
-																	Iter.drop(held10);
-																}
-															});
-															throw thrown11;
-														} finally {
-															if (!unwound11) {
-																if (live14) {
-																	Iter.drop(held10);
+													const total: number | bigint = Iter.sum(Iter.map(Vec.intoIter<Noisy>(noisy(["f", "gh"] satisfies string[]), dropGlue1), (name2: Noisy): number | bigint => {
+														{
+															let unwound8 = false;
+															try {
+																return IntegerCrossing.wideHybrid(Str.len(name2[0]));
+															} catch (thrown8) {
+																unwound8 = true;
+																unwinding(thrown8, () => {
+																	dropGlue1(name2);
+																});
+																throw thrown8;
+															} finally {
+																if (!unwound8) {
+																	dropGlue1(name2);
 																}
 															}
 														}
-													}
-													const total: number | bigint = Iter.sum(Iter.map(held10, s15), Usize);
+													}), Usize);
 													let v11!: Arguments;
 													const args21: [number | bigint] = [total] satisfies [number | bigint];
 													const args22: Argument[] = [Fmt.arg(args21[0], Usize.Display.fmt)] satisfies Argument[];
@@ -1294,35 +1040,35 @@ export function main(): undefined {
 													print(v11);
 													let tmp!: OptionType<Money> | undefined;
 													{
-														let unwound13 = false;
+														let unwound10 = false;
 														try {
 															let v12!: Arguments;
-															const s17: unknown = Vec.new() satisfies unknown;
-															const held11: OptionType<Money> = some({ 0: 10n } satisfies Money);
-															let s16!: OptionType<Money>;
-															let live15 = true;
+															const s14: unknown = Vec.new() satisfies unknown;
+															const held8: OptionType<Money> = some({ 0: 10n } satisfies Money);
+															let s13!: OptionType<Money>;
+															let live12 = true;
 															{
-																let unwound12 = false;
+																let unwound9 = false;
 																try {
-																	s16 = some({ 0: 11n } satisfies Money);
-																	live15 = false;
-																} catch (thrown12) {
-																	unwound12 = true;
-																	unwinding(thrown12, () => {
-																		if (live15) {
-																			dropGlue4(held11);
+																	s13 = some({ 0: 11n } satisfies Money);
+																	live12 = false;
+																} catch (thrown9) {
+																	unwound9 = true;
+																	unwinding(thrown9, () => {
+																		if (live12) {
+																			dropGlue4(held8);
 																		}
 																	});
-																	throw thrown12;
+																	throw thrown9;
 																} finally {
-																	if (!unwound12) {
-																		if (live15) {
-																			dropGlue4(held11);
+																	if (!unwound9) {
+																		if (live12) {
+																			dropGlue4(held8);
 																		}
 																	}
 																}
 															}
-															const t: OptionType<Money> = summed<Money>(Vec.made([held11, s16] satisfies OptionType<Money>[], {
+															const t: OptionType<Money> = summed<Money>(Vec.made([held8, s13] satisfies OptionType<Money>[], {
 																size: 16,
 																align: 8,
 																niche: {
@@ -1359,16 +1105,16 @@ export function main(): undefined {
 																debugHex: null
 															}]);
 															print(v12);
-														} catch (thrown13) {
-															unwound13 = true;
-															unwinding(thrown13, () => {
+														} catch (thrown10) {
+															unwound10 = true;
+															unwinding(thrown10, () => {
 																if (tmp !== void 0) {
 																	dropGlue4(tmp);
 																}
 															});
-															throw thrown13;
+															throw thrown10;
 														} finally {
-															if (!unwound13) {
+															if (!unwound10) {
 																if (tmp !== void 0) {
 																	dropGlue4(tmp);
 																}
@@ -1377,7 +1123,7 @@ export function main(): undefined {
 													}
 													let tmp2!: OptionType<Money> | undefined;
 													{
-														let unwound14 = false;
+														let unwound11 = false;
 														try {
 															let v13!: Arguments;
 															const t2: OptionType<Money> = summed<Money>(Vec.made([some({ 0: 12n } satisfies Money), null] satisfies OptionType<Money>[], {
@@ -1417,16 +1163,16 @@ export function main(): undefined {
 																debugHex: null
 															}]);
 															print(v13);
-														} catch (thrown14) {
-															unwound14 = true;
-															unwinding(thrown14, () => {
+														} catch (thrown11) {
+															unwound11 = true;
+															unwinding(thrown11, () => {
 																if (tmp2 !== void 0) {
 																	dropGlue4(tmp2);
 																}
 															});
-															throw thrown14;
+															throw thrown11;
 														} finally {
-															if (!unwound14) {
+															if (!unwound11) {
 																if (tmp2 !== void 0) {
 																	dropGlue4(tmp2);
 																}
@@ -1475,7 +1221,7 @@ export function main(): undefined {
 														"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 														"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 														readonly Item_drop?: ((value: number) => void) | undefined;
-													}, dropTaken?: (value: Taken) => void): number => {
+													}, at?: LocationType, dropTaken?: (value: Taken) => void): number => {
 														return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), F64);
 													} })] satisfies [OptionType<number>];
 													const args28: Argument[] = [Fmt.arg(args27[0], Option.Debug(F64.Debug).fmt)] satisfies Argument[];
@@ -1492,92 +1238,92 @@ export function main(): undefined {
 													}]);
 													print(v14);
 													return;
-												} catch (thrown15) {
-													unwound15 = true;
-													unwinding(thrown15, () => {
-														if (live12) {
+												} catch (thrown12) {
+													unwound12 = true;
+													unwinding(thrown12, () => {
+														if (live11) {
 															dropGlue4(borrowed);
 														}
 													});
-													throw thrown15;
+													throw thrown12;
 												} finally {
-													if (!unwound15) {
-														if (live12) {
+													if (!unwound12) {
+														if (live11) {
 															dropGlue4(borrowed);
 														}
 													}
 												}
 											}
-										} catch (thrown16) {
-											unwound16 = true;
-											unwinding(thrown16, () => {
-												if (live11) {
-													dropGlue6(held8);
+										} catch (thrown13) {
+											unwound13 = true;
+											unwinding(thrown13, () => {
+												if (live10) {
+													dropGlue6(held7);
 												}
 											});
-											throw thrown16;
+											throw thrown13;
 										} finally {
-											if (!unwound16) {
-												if (live11) {
-													dropGlue6(held8);
+											if (!unwound13) {
+												if (live10) {
+													dropGlue6(held7);
 												}
 											}
 										}
 									}
-								} catch (thrown17) {
-									unwound17 = true;
-									unwinding(thrown17, () => {
+								} catch (thrown14) {
+									unwound14 = true;
+									unwinding(thrown14, () => {
 										if (live9) {
 											dropGlue4(product2);
 										}
 									});
-									throw thrown17;
+									throw thrown14;
 								} finally {
-									if (!unwound17) {
+									if (!unwound14) {
 										if (live9) {
 											dropGlue4(product2);
 										}
 									}
 								}
 							}
-						} catch (thrown18) {
-							unwound18 = true;
-							unwinding(thrown18, () => {
+						} catch (thrown15) {
+							unwound15 = true;
+							unwinding(thrown15, () => {
 								if (live7) {
 									dropGlue5(failed);
 								}
 							});
-							throw thrown18;
+							throw thrown15;
 						} finally {
-							if (!unwound18) {
+							if (!unwound15) {
 								if (live7) {
 									dropGlue5(failed);
 								}
 							}
 						}
 					}
-				} catch (thrown19) {
-					unwound19 = true;
-					unwinding(thrown19, () => {
+				} catch (thrown16) {
+					unwound16 = true;
+					unwinding(thrown16, () => {
 						dropGlue4(none);
 					});
-					throw thrown19;
+					throw thrown16;
 				} finally {
-					if (!unwound19) {
+					if (!unwound16) {
 						dropGlue4(none);
 					}
 				}
 			}
-		} catch (thrown20) {
-			unwound20 = true;
-			unwinding(thrown20, () => {
+		} catch (thrown17) {
+			unwound17 = true;
+			unwinding(thrown17, () => {
 				if (live2) {
 					dropGlue4(some2);
 				}
 			});
-			throw thrown20;
+			throw thrown17;
 		} finally {
-			if (!unwound20) {
+			if (!unwound17) {
 				if (live2) {
 					dropGlue4(some2);
 				}
@@ -1586,67 +1332,45 @@ export function main(): undefined {
 	}
 }
 export function panicCaseOverflowDropsWhatTheIteratorHolds(): undefined {
-	const held: ArrayIter<Noisy> = Vec.intoIter<Noisy>(noisy([
+	const total: OptionType<number> = Iter.sumOptions(Iter.map(Vec.intoIter<Noisy>(noisy([
 		"x",
 		"y",
 		"z"
-	] satisfies string[]), dropGlue1);
-	let s!: {
-		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
-	}["call"];
-	let live = true;
-	{
-		let unwound2 = false;
-		try {
-			s = (name: Noisy): OptionType<number> => {
-				{
-					let unwound = false;
-					try {
-						const c: boolean = {
-							...RefRecord.sharedPartialEq({
-								...Str.PartialEq,
-								isEq: true
-							}),
-							isEq: true
-						}.eq(name[0], "y");
-						let v3!: number;
-						if (c) {
-							v3 = 250;
-						} else {
-							v3 = 10;
-						}
-						return some(v3);
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							dropGlue1(name);
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							dropGlue1(name);
-						}
-					}
+	] satisfies string[]), dropGlue1), (name: Noisy): OptionType<number> => {
+		{
+			let unwound = false;
+			try {
+				const c: boolean = {
+					...RefRecord.sharedPartialEq({
+						...Str.PartialEq,
+						isEq: true
+					}),
+					isEq: true
+				}.eq(name[0], "y");
+				let v3!: number;
+				if (c) {
+					let v!: number;
+					v = 250;
+					v3 = v;
+				} else {
+					let v2!: number;
+					v2 = 10;
+					v3 = v2;
 				}
-			};
-			live = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live) {
-					Iter.drop(held);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live) {
-					Iter.drop(held);
+				return some(v3);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue1(name);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue1(name);
 				}
 			}
 		}
-	}
-	const total: OptionType<number> = Iter.sumOptions(Iter.map(held, s), U8);
+	}), U8);
 	let v4!: Arguments;
 	const args: [OptionType<number>] = [total] satisfies [OptionType<number>];
 	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U8.Debug).fmt)] satisfies Argument[];
@@ -1688,7 +1412,7 @@ export const impl2 = { sum: <I>(arg0: I, dictionary1: {
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Money) => void) | undefined;
-}, drop0?: (value: I) => void): Money => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Money => {
 	return sum(arg0, dictionary1, drop0);
 } };
 export const impl3 = { sum: <I>(arg0: I, dictionary1: {
@@ -1712,7 +1436,7 @@ export const impl3 = { sum: <I>(arg0: I, dictionary1: {
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Money) => void) | undefined;
-}, drop0?: (value: I) => void): Money => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Money => {
 	return sum2(arg0, dictionary1, drop0);
 } };
 export const impl4 = { product: <I>(arg0: I, dictionary1: {
@@ -1736,6 +1460,6 @@ export const impl4 = { product: <I>(arg0: I, dictionary1: {
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Money) => void) | undefined;
-}, drop0?: (value: I) => void): Money => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Money => {
 	return product(arg0, dictionary1, drop0);
 } };

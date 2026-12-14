@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -90,10 +90,10 @@ extension crate {
                 try RydshiftMirror.Io.print(value_2)
             }
             let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.into_iter_refs.Noisy>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.into_iter_refs.Noisy>>>(nil)
-            let operand: Swift.Optional<crate.into_iter_refs.Noisy> = .`some`(crate.into_iter_refs.Noisy((1 as Swift.Int32)))
-            let operand_1: Swift.Optional<crate.into_iter_refs.Noisy> = .`some`(crate.into_iter_refs.Noisy((2 as Swift.Int32)))
-            let operand_2: Swift.Optional<crate.into_iter_refs.Noisy> = .`some`(crate.into_iter_refs.Noisy((3 as Swift.Int32)))
-            let noisy: RydshiftMirror.Vec<crate.into_iter_refs.Noisy> = RydshiftMirror.Vec<crate.into_iter_refs.Noisy>(elements: [operand!, operand_1!, operand_2!, crate.into_iter_refs.Noisy((4 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            let operand: crate.into_iter_refs.Noisy = crate.into_iter_refs.Noisy((1 as Swift.Int32))
+            let operand_1: crate.into_iter_refs.Noisy = crate.into_iter_refs.Noisy((2 as Swift.Int32))
+            let operand_2: crate.into_iter_refs.Noisy = crate.into_iter_refs.Noisy((3 as Swift.Int32))
+            let noisy: RydshiftMirror.Vec<crate.into_iter_refs.Noisy> = RydshiftMirror.Vec<crate.into_iter_refs.Noisy>(elements: [operand, operand_1, operand_2, crate.into_iter_refs.Noisy((4 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             var live_noisy: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let called_closure_2: (crate.into_iter_refs.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool = { (item: crate.into_iter_refs.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
@@ -147,7 +147,7 @@ extension crate {
                         do {
                             var value_10: RydshiftMirror.Arguments
                             live_first = false
-                            let operand_5: Swift.Optional<Swift.Optional<crate.into_iter_refs.Noisy>> = .`some`(first)
+                            let operand_5: Swift.Optional<crate.into_iter_refs.Noisy> = first
                             let called_closure_8: (crate.into_iter_refs.Noisy) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (item_1: crate.into_iter_refs.Noisy) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                                 var live_item_1: Swift.Bool = true
                                 do throws(RydshiftMirror.Panic) {
@@ -167,7 +167,7 @@ extension crate {
                                     throw panic
                                 }
                             }
-                            let args_8: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try operand_5!.mapOr((0 as Swift.Int32), called_closure_8))
+                            let args_8: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try operand_5.mapOr((0 as Swift.Int32), called_closure_8))
                             let value_11: Swift.Int32 = args_8._0
                             let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                                 return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_11, formatter_4)
@@ -182,9 +182,9 @@ extension crate {
                         try noisy.clear(called_closure_10)
                         try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("cleared\n")))
                         let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.into_iter_refs.Noisy>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.into_iter_refs.Noisy>>>(nil)
-                        let operand_6: Swift.Optional<crate.into_iter_refs.Noisy> = .`some`(crate.into_iter_refs.Noisy((10 as Swift.Int32)))
-                        let operand_7: Swift.Optional<crate.into_iter_refs.Noisy> = .`some`(crate.into_iter_refs.Noisy((11 as Swift.Int32)))
-                        let more: RydshiftMirror.Vec<crate.into_iter_refs.Noisy> = RydshiftMirror.Vec<crate.into_iter_refs.Noisy>(elements: [operand_6!, operand_7!, crate.into_iter_refs.Noisy((12 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                        let operand_6: crate.into_iter_refs.Noisy = crate.into_iter_refs.Noisy((10 as Swift.Int32))
+                        let operand_7: crate.into_iter_refs.Noisy = crate.into_iter_refs.Noisy((11 as Swift.Int32))
+                        let more: RydshiftMirror.Vec<crate.into_iter_refs.Noisy> = RydshiftMirror.Vec<crate.into_iter_refs.Noisy>(elements: [operand_6, operand_7, crate.into_iter_refs.Noisy((12 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                         var live_more: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             live_more = false

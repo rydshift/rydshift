@@ -330,8 +330,8 @@ extension crate {
                 }
                 let value_48 = RydshiftMirror.Owning(called_closure_19, drop: nil)
                 let called_closure_20: (RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> (Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (adapted: RydshiftMirror.Owning<Swift.Int32, Swift.Int32>) -> (Swift.Int32, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                    return { (argument: Swift.Int32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
-                        return try adapted.call(argument)
+                    return { (argument_1: Swift.Int32, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                        return try adapted.call(argument_1)
                     }
                 }
                 let args_12: (crate.modules.model.Reading, crate.modules.utilities.math.detail.Label, RydshiftMirror.Str, Swift.Int32) = (value_46, value_49, value_50, try crate.modules.utilities.math.map((21 as Swift.Int32), value_48.adapted(called_closure_20), RydshiftMirror.NoGlue<Swift.Int32>.self, RydshiftMirror.NoGlue<Swift.Int32>.self))

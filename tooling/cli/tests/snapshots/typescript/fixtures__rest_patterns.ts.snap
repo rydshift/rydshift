@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, some, unwrapSome, panicLiteral, Option, Result, RangeFrom, ref, Discriminant, RangeTo, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Fmt, print, Vec, some, panicLiteral, Option, Result, RangeFrom, ref, Discriminant, RangeTo, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/rest_patterns.rs", 6, 17);
 const panicSite1 = Location.at("tooling/fixtures/src/rest_patterns.rs", 6, 9);
@@ -21,7 +21,7 @@ const panicSite13 = Location.at("tooling/fixtures/src/rest_patterns.rs", 71, 43)
 const panicSite14 = Location.at("tooling/fixtures/src/rest_patterns.rs", 72, 43);
 const panicSite15 = Location.at("tooling/fixtures/src/rest_patterns.rs", 96, 31);
 const panicSite16 = Location.at("tooling/fixtures/src/rest_patterns.rs", 97, 31);
-function sharedRest(held: OptionType<number[]>): number {
+export function sharedRest(held: OptionType<number[]>): number {
 	let first!: number;
 	let last!: number;
 	let rest!: number[];
@@ -32,40 +32,28 @@ function sharedRest(held: OptionType<number[]>): number {
 		return -1;
 	}
 }
-function vecRest(held: Ref<OptionType<number[]>>): number {
+export function vecRest(held: Ref<OptionType<number[]>>): number {
 	let patternValue: OptionType<number[] | SliceMut<number>> = Option.asMut(held, false);
 	let matched: boolean = false;
 	let first!: Ref<number>;
 	let last!: Ref<number>;
 	let rest!: number[] | SliceMut<number>;
 	let rest2!: number[] | SliceMut<number>;
-	if (!matched && true && patternValue !== null && true && patternValue.length >= 2 && (first = ref(() => {
-		return Vec.index(unwrapSome<number[] | SliceMut<number>>(patternValue), 0);
-	}, (value: number) => {
-		return Vec.setIndex(unwrapSome<number[] | SliceMut<number>>(patternValue), 0, value);
-	}), true) && (last = ref(() => {
-		return Vec.index(unwrapSome<number[] | SliceMut<number>>(patternValue), unwrapSome<number[] | SliceMut<number>>(patternValue).length - 1);
-	}, (value2: number) => {
-		return Vec.setIndex(unwrapSome<number[] | SliceMut<number>>(patternValue), unwrapSome<number[] | SliceMut<number>>(patternValue).length - 1, value2);
-	}), true) && (rest2 = Vec.sliceMut(patternValue, 1, patternValue.length - 1), true) && true && (rest = rest2, true) && true) {
+	if (!matched && true && patternValue !== null && true && patternValue.length >= 2 && (first = Vec.indexMutUnchecked(patternValue, 0), true) && (last = Vec.indexMutUnchecked(patternValue, patternValue.length - 1), true) && (rest2 = Vec.sliceMut(patternValue, 1, patternValue.length - 1), true) && true && (rest = rest2, true) && true) {
 		matched = true;
 		first.v = I32.add(first.v, 1, panicSite4);
 		loop: for (const item of Vec.iterMut(rest)) {
-			const value3: Ref<number> = item;
-			value3.v = I32.mul(value3.v, 2, panicSite5);
+			const value: Ref<number> = item;
+			value.v = I32.mul(value.v, 2, panicSite5);
 		}
 		last.v = I32.add(last.v, 1, panicSite6);
 		return Result.unwrapOr(I32.tryCast(IntegerCrossing.wideHybrid(Vec.len(rest)), "usize"), -1);
 	}
 	let only!: Ref<number>;
-	if (!matched && true && patternValue !== null && true && patternValue.length === 1 && (only = ref(() => {
-		return Vec.index(unwrapSome<number[] | SliceMut<number>>(patternValue), 0);
-	}, (value4: number) => {
-		return Vec.setIndex(unwrapSome<number[] | SliceMut<number>>(patternValue), 0, value4);
-	}), true)) {
+	if (!matched && true && patternValue !== null && true && patternValue.length === 1 && (only = Vec.indexMutUnchecked(patternValue, 0), true)) {
 		matched = true;
-		const value5: number = I32.neg(only.v, panicSite7);
-		only.v = value5;
+		const value2: number = I32.neg(only.v, panicSite7);
+		only.v = value2;
 		return -1;
 	}
 	if (!matched && true && patternValue !== null && true && patternValue.length === 0) {
@@ -78,7 +66,7 @@ function vecRest(held: Ref<OptionType<number[]>>): number {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function sharedRestOfMutable(values: number[] | SliceMut<number>): number | bigint {
+export function sharedRestOfMutable(values: number[] | SliceMut<number>): number | bigint {
 	let first!: number;
 	let rest!: number[] | SliceMut<number>;
 	let rest2!: number[];
@@ -88,22 +76,14 @@ function sharedRestOfMutable(values: number[] | SliceMut<number>): number | bigi
 		return 0;
 	}
 }
-function mutableRestOfMutable(values: number[] | SliceMut<number>): number | bigint {
+export function mutableRestOfMutable(values: number[] | SliceMut<number>): number | bigint {
 	let first!: Ref<number>;
 	let rest!: number[] | SliceMut<number>;
 	let rest2!: number[] | SliceMut<number>;
-	if (true && values.length >= 1 && (first = ref(() => {
-		return Vec.index(values, 0);
-	}, (value: number) => {
-		return Vec.setIndex(values, 0, value);
-	}), true) && (rest2 = Vec.sliceMut(values, 1, values.length - 0), true) && true && (rest = rest2, true) && true) {
+	if (true && values.length >= 1 && (first = Vec.indexMutUnchecked(values, 0), true) && (rest2 = Vec.sliceMut(values, 1, values.length - 0), true) && true && (rest = rest2, true) && true) {
 		first.v = I32.add(first.v, 1, panicSite9);
 		let inner!: Ref<number>;
-		if (true && rest.length >= 1 && (inner = ref(() => {
-			return Vec.index(rest, 0);
-		}, (value2: number) => {
-			return Vec.setIndex(rest, 0, value2);
-		}), true)) {
+		if (true && rest.length >= 1 && (inner = Vec.indexMutUnchecked(rest, 0), true)) {
 			inner.v = I32.add(inner.v, 50, panicSite10);
 		}
 		return IntegerCrossing.wideHybrid(Vec.len(rest));
@@ -111,7 +91,7 @@ function mutableRestOfMutable(values: number[] | SliceMut<number>): number | big
 		return 0;
 	}
 }
-function tailOfTail(values: number[] | SliceMut<number>): number {
+export function tailOfTail(values: number[] | SliceMut<number>): number {
 	let matched: boolean = false;
 	let middle!: number[] | SliceMut<number>;
 	let rest!: number[] | SliceMut<number>;

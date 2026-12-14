@@ -8,7 +8,7 @@ const panicSite0 = Location.at("tooling/fixtures/src/text_iterators.rs", 47, 59)
 const panicSite1 = Location.at("tooling/fixtures/src/text_iterators.rs", 72, 9);
 const panicSite2 = Location.at("tooling/fixtures/src/text_iterators.rs", 73, 9);
 const panicSite3 = Location.at("tooling/fixtures/src/text_iterators.rs", 79, 9);
-function utf16(): undefined {
+export function utf16(): undefined {
 	const units: number[] = Iter.collectVec(Str.encodeUtf16("a😀é"), void 0, {
 		size: 2,
 		align: 2,
@@ -238,7 +238,7 @@ function utf16(): undefined {
 			print(v6);
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let v7!: Arguments;
@@ -278,7 +278,7 @@ function utf16(): undefined {
 	print(v7);
 	return;
 }
-function escapes(): undefined {
+export function escapes(): undefined {
 	let v!: Arguments;
 	const args: [ArrayIter<string>, ArrayIter<string>, ArrayIter<string>] = [
 		Char.escapeDefault("a"),
@@ -586,7 +586,7 @@ function escapes(): undefined {
 	print(v11);
 	return;
 }
-function chunks(): undefined {
+export function chunks(): undefined {
 	const bytes: number[] = [
 		111,
 		107,
@@ -648,7 +648,7 @@ function chunks(): undefined {
 	print(v2);
 	return;
 }
-function made(): undefined {
+export function made(): undefined {
 	let calls: number = 0;
 	const once: number[] = Iter.collectVec(Iter.onceWith((): number => {
 		calls = U32.add(calls, 1, panicSite1);

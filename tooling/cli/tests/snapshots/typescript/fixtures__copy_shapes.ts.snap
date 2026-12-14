@@ -2,31 +2,13 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, IntegerCrossing, Bool, Fmt, print, Vec, some, unwrapSome, Option, Tuple, ref, RefRecord, deref, assignThrough, Location } from "@rydshift/mirror";
+import { I32, IntegerCrossing, Bool, Fmt, print, Vec, some, Option, Tuple, ref, fieldRef, RefRecord, deref, assignThrough, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/copy_shapes.rs", 19, 15);
 const panicSite1 = Location.at("tooling/fixtures/src/copy_shapes.rs", 37, 18);
 const panicSite2 = Location.at("tooling/fixtures/src/copy_shapes.rs", 37, 5);
 const panicSite3 = Location.at("tooling/fixtures/src/copy_shapes.rs", 45, 9);
 export type CellRecord<Self> = {
-	"bump"(arg0: Self): Self;
-	readonly Copy: {
-		readonly clone: (value: Self, at?: LocationType) => Self;
-	} & {
-		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
-	};
-	readonly Clone: {
-		readonly clone: (value: Self, at?: LocationType) => Self;
-	} & {
-		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
-	};
-	readonly Debug: {
-		"fmt"(value: Self, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-};
-export type CellObjectRecord<Self> = {
 	"bump"(arg0: Self): Self;
 	readonly Copy: {
 		readonly clone: (value: Self, at?: LocationType) => Self;
@@ -58,21 +40,7 @@ export type KeyRecord<Self> = {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 };
-export type KeyObjectRecord<Self> = {
-	"code"(arg0: Self): number;
-	readonly PartialEq: {
-		readonly eq: (left: Self, right: Self, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-		"assertReceiverIsTotalEq"?(value: Self): undefined;
-	};
-	readonly Debug: {
-		"fmt"(value: Self, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-};
-type Count = {
+export type Count = {
 	0: number;
 };
 export function clone(self: Count): Count {
@@ -94,7 +62,11 @@ export function bump(self: Count): Count {
 export function code(self: Count): number {
 	return self[0];
 }
-function pairTwice<T>(pair: [T, T], dictionary1: CellRecord<T>): [[T, T], [T, T]] {
+export function pairTwice<T>(pair: [T, T], dictionary1: CellRecord<T>, dictionary2: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}): [[T, T], [T, T]] {
 	const copy: [T, T] = pair;
 	let changed: [T, T] = [dictionary1.Copy.clone(copy[0]), dictionary1.Copy.clone(copy[1])] as [T, T];
 	const value: T = dictionary1.bump(dictionary1.Copy.clone(changed[0]));
@@ -104,23 +76,31 @@ function pairTwice<T>(pair: [T, T], dictionary1: CellRecord<T>): [[T, T], [T, T]
 	const copy3: [T, T] = changed;
 	return [s, [dictionary1.Copy.clone(copy3[0]), dictionary1.Copy.clone(copy3[1])] as [T, T]] satisfies [[T, T], [T, T]];
 }
-function rowTwice<T>(row: T[], dictionary1: CellRecord<T>): [T[], T[]] {
+export function rowTwice<T>(row: T[], dictionary1: CellRecord<T>, dictionary2: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}): [T[], T[]] {
 	let changed: T[] = row.map((element: T): T => {
 		return dictionary1.Copy.clone(element);
 	});
 	const value: T = dictionary1.bump(dictionary1.Copy.clone(Vec.index(changed, IntegerCrossing.narrowHybrid(1), panicSite1)));
-	Vec.indexMut(changed, IntegerCrossing.narrowHybrid(1), panicSite2).v = value;
+	Vec.setIndex(changed, IntegerCrossing.narrowHybrid(1), value, panicSite2);
 	return [row.map((element2: T): T => {
 		return dictionary1.Copy.clone(element2);
 	}), changed.map((element3: T): T => {
 		return dictionary1.Copy.clone(element3);
 	})] satisfies [T[], T[]];
 }
-function maybeTwice<T>(held: OptionType<[T, number]>, dictionary1: CellRecord<T>): OptionType<[T, number]>[] {
+export function maybeTwice<T>(held: OptionType<[T, number]>, dictionary1: CellRecord<T>, dictionary2: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}): OptionType<[T, number]>[] {
 	const copy: OptionType<[T, number]> = held;
 	let changed: OptionType<[T, number]> = copy === null ? null : function(): OptionType<[T, number]> {
-		const copy2: [T, number] = unwrapSome(copy) as [T, number];
-		return some([dictionary1.Copy.clone(copy2[0]), copy2[1]] as [T, number]);
+		const copy2: [T, number] = copy as [T, number];
+		return [dictionary1.Copy.clone(copy2[0]), copy2[1]] as [T, number];
 	}();
 	let cell2!: T | Ref<T>;
 	let count!: Ref<number>;
@@ -129,47 +109,49 @@ function maybeTwice<T>(held: OptionType<[T, number]>, dictionary1: CellRecord<T>
 	}, (value: OptionType<[T, number]>) => {
 		changed = value;
 	});
-	if (true && patternValue.v !== null && true && (cell2 = ref(() => {
-		return unwrapSome<[T, number]>(patternValue.v)[0];
-	}, (value2: T) => {
-		return unwrapSome<[T, number]>(patternValue.v)[0] = value2;
-	}), true) && (count = ref(() => {
-		return unwrapSome<[T, number]>(patternValue.v)[1];
-	}, (value3: number) => {
-		return unwrapSome<[T, number]>(patternValue.v)[1] = value3;
-	}), true)) {
-		const value4: T = dictionary1.bump(dictionary1.Copy.clone(deref(cell2)));
-		assignThrough(cell2, value4);
+	if (true && patternValue.v !== null && true && (cell2 = fieldRef(patternValue.v, 0), true) && (count = fieldRef(patternValue.v, 1), true)) {
+		const value2: T = dictionary1.bump(dictionary1.Copy.clone(deref(cell2)));
+		assignThrough(cell2, value2);
 		count.v = I32.add(count.v, 1, panicSite3);
 	}
 	const copy3: OptionType<[T, number]> = held;
 	const s: OptionType<[T, number]> = copy3 === null ? null : function(): OptionType<[T, number]> {
-		const copy4: [T, number] = unwrapSome(copy3) as [T, number];
-		return some([dictionary1.Copy.clone(copy4[0]), copy4[1]] as [T, number]);
+		const copy4: [T, number] = copy3 as [T, number];
+		return [dictionary1.Copy.clone(copy4[0]), copy4[1]] as [T, number];
 	}();
 	const copy5: OptionType<[T, number]> = changed;
 	return [s, copy5 === null ? null : function(): OptionType<[T, number]> {
-		const copy6: [T, number] = unwrapSome(copy5) as [T, number];
-		return some([dictionary1.Copy.clone(copy6[0]), copy6[1]] as [T, number]);
+		const copy6: [T, number] = copy5 as [T, number];
+		return [dictionary1.Copy.clone(copy6[0]), copy6[1]] as [T, number];
 	}()] satisfies OptionType<[T, number]>[];
 }
-function sameKey<K>(left: K, right: K, dictionary1: KeyRecord<K>, drop0?: (value: K) => void): boolean {
+export function sameKey<K>(left: K, right: K, dictionary1: KeyRecord<K>, dictionary2: {
+	readonly eq: (left: K, right: K, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: K): undefined;
+}, drop0?: (value: K) => void): boolean {
 	return {
 		...RefRecord.sharedPartialEq({
-			...dictionary1.PartialEq,
+			...dictionary2,
 			isEq: true
 		}),
 		isEq: true
 	}.eq(left, right);
 }
-function keysMatch<K>(left: [K, K], right: [K, K], dictionary1: KeyRecord<K>, drop0?: (value: K) => void): boolean {
+export function keysMatch<K>(left: [K, K], right: [K, K], dictionary1: KeyRecord<K>, dictionary2: {
+	readonly eq: (left: K, right: K, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: K): undefined;
+}, drop0?: (value: K) => void): boolean {
 	return {
 		...RefRecord.sharedPartialEq({
 			...Tuple.PartialEq<[K, K]>([{
-				...dictionary1.PartialEq,
+				...dictionary2,
 				isEq: true
 			}, {
-				...dictionary1.PartialEq,
+				...dictionary2,
 				isEq: true
 			}]),
 			isEq: true
@@ -179,7 +161,7 @@ function keysMatch<K>(left: [K, K], right: [K, K], dictionary1: KeyRecord<K>, dr
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [[[Count, Count], [Count, Count]]] = [pairTwice<Count>([{ 0: 1 } satisfies Count, { 0: 2 } satisfies Count] satisfies [Count, Count], impl7(impl2, impl1, impl3))] satisfies [[[Count, Count], [Count, Count]]];
+	const args: [[[Count, Count], [Count, Count]]] = [pairTwice<Count>([{ 0: 1 } satisfies Count, { 0: 2 } satisfies Count] satisfies [Count, Count], impl7, impl1)] satisfies [[[Count, Count], [Count, Count]]];
 	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[[Count, Count], [Count, Count]]>([Tuple.Debug<[Count, Count]>([impl3, impl3]), Tuple.Debug<[Count, Count]>([impl3, impl3])]).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -198,7 +180,7 @@ export function main(): undefined {
 		{ 0: 1 } satisfies Count,
 		{ 0: 2 } satisfies Count,
 		{ 0: 3 } satisfies Count
-	] satisfies Count[], impl7(impl2, impl1, impl3))] satisfies [[Count[], Count[]]];
+	] satisfies Count[], impl7, impl1)] satisfies [[Count[], Count[]]];
 	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[Count[], Count[]]>([Vec.Debug(impl3), Vec.Debug(impl3)]).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -213,7 +195,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [OptionType<[Count, number]>[]] = [maybeTwice<Count>(some([{ 0: 4 } satisfies Count, 0] satisfies [Count, number]), impl7(impl2, impl1, impl3))] satisfies [OptionType<[Count, number]>[]];
+	const args5: [OptionType<[Count, number]>[]] = [maybeTwice<Count>(some([{ 0: 4 } satisfies Count, 0] satisfies [Count, number]), impl7, impl1)] satisfies [OptionType<[Count, number]>[]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(Option.Debug(Tuple.Debug<[Count, number]>([impl3, I32.Debug]))).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -228,7 +210,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [OptionType<[Count, number]>[]] = [maybeTwice<Count>(null, impl7(impl2, impl1, impl3))] satisfies [OptionType<[Count, number]>[]];
+	const args7: [OptionType<[Count, number]>[]] = [maybeTwice<Count>(null, impl7, impl1)] satisfies [OptionType<[Count, number]>[]];
 	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Option.Debug(Tuple.Debug<[Count, number]>([impl3, I32.Debug]))).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -243,13 +225,13 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [boolean, boolean] = [sameKey<Count>({ 0: 1 } satisfies Count, { 0: 1 } satisfies Count, impl8({
+	const args9: [boolean, boolean] = [sameKey<Count>({ 0: 1 } satisfies Count, { 0: 1 } satisfies Count, impl8, {
 		...impl5,
 		isEq: true
-	}, impl3)), sameKey<Count>({ 0: 1 } satisfies Count, { 0: 2 } satisfies Count, impl8({
+	}), sameKey<Count>({ 0: 1 } satisfies Count, { 0: 2 } satisfies Count, impl8, {
 		...impl5,
 		isEq: true
-	}, impl3))] satisfies [boolean, boolean];
+	})] satisfies [boolean, boolean];
 	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt), Fmt.arg(args9[1], Bool.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -278,13 +260,13 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [boolean, boolean] = [keysMatch<Count>([{ 0: 1 } satisfies Count, { 0: 2 } satisfies Count] satisfies [Count, Count], [{ 0: 1 } satisfies Count, { 0: 2 } satisfies Count] satisfies [Count, Count], impl8({
+	const args11: [boolean, boolean] = [keysMatch<Count>([{ 0: 1 } satisfies Count, { 0: 2 } satisfies Count] satisfies [Count, Count], [{ 0: 1 } satisfies Count, { 0: 2 } satisfies Count] satisfies [Count, Count], impl8, {
 		...impl5,
 		isEq: true
-	}, impl3)), keysMatch<Count>([{ 0: 1 } satisfies Count, { 0: 2 } satisfies Count] satisfies [Count, Count], [{ 0: 1 } satisfies Count, { 0: 3 } satisfies Count] satisfies [Count, Count], impl8({
+	}), keysMatch<Count>([{ 0: 1 } satisfies Count, { 0: 2 } satisfies Count] satisfies [Count, Count], [{ 0: 1 } satisfies Count, { 0: 3 } satisfies Count] satisfies [Count, Count], impl8, {
 		...impl5,
 		isEq: true
-	}, impl3))] satisfies [boolean, boolean];
+	})] satisfies [boolean, boolean];
 	const args12: Argument[] = [Fmt.arg(args11[0], Bool.Display.fmt), Fmt.arg(args11[1], Bool.Display.fmt)] satisfies Argument[];
 	v6 = Fmt.compose([
 		"",
@@ -327,75 +309,21 @@ export const impl3 = { fmt: (arg0: Count, arg1: FormatterType): ResultType<undef
 export const impl5 = { eq: (arg0: Count, arg1: Count, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export function impl7(supertrait0: {
-	readonly clone: (value: Count, at?: LocationType) => Count;
-} & {
-	"cloneFrom"?(target: Count, source: Count, at?: LocationType): undefined;
-}, supertrait1: {
-	readonly clone: (value: Count, at?: LocationType) => Count;
-} & {
-	"cloneFrom"?(target: Count, source: Count, at?: LocationType): undefined;
-}, supertrait2: {
-	"fmt"(value: Count, formatter: FormatterType): unknown;
-} & {
-	readonly trustedRandomAccess?: boolean | undefined;
-}): {
-	"bump"(arg0: Count): Count;
-	readonly Copy: {
-		readonly clone: (value: Count, at?: LocationType) => Count;
-	} & {
-		"cloneFrom"?(target: Count, source: Count, at?: LocationType): undefined;
-	};
-	readonly Clone: {
-		readonly clone: (value: Count, at?: LocationType) => Count;
-	} & {
-		"cloneFrom"?(target: Count, source: Count, at?: LocationType): undefined;
-	};
-	readonly Debug: {
-		"fmt"(value: Count, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-} {
-	const record = {
-		bump: (arg0: Count): Count => {
-			return bump(arg0);
-		},
-		Copy: supertrait0,
-		Clone: supertrait1,
-		Debug: supertrait2
-	};
-	return record;
-}
-export function impl8(supertrait0: {
-	readonly eq: (left: Count, right: Count, at?: LocationType) => boolean;
-} & {
-	readonly isEq?: boolean | undefined;
-	"assertReceiverIsTotalEq"?(value: Count): undefined;
-}, supertrait1: {
-	"fmt"(value: Count, formatter: FormatterType): unknown;
-} & {
-	readonly trustedRandomAccess?: boolean | undefined;
-}): {
-	"code"(arg0: Count): number;
-	readonly PartialEq: {
-		readonly eq: (left: Count, right: Count, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-		"assertReceiverIsTotalEq"?(value: Count): undefined;
-	};
-	readonly Debug: {
-		"fmt"(value: Count, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-} {
-	const record2 = {
-		code: (arg0: Count): number => {
-			return code(arg0);
-		},
-		PartialEq: supertrait0,
-		Debug: supertrait1
-	};
-	return record2;
-}
+export const impl7 = {
+	bump: (arg0: Count): Count => {
+		return bump(arg0);
+	},
+	Copy: impl2,
+	Clone: impl1,
+	Debug: impl3
+};
+export const impl8 = {
+	code: (arg0: Count): number => {
+		return code(arg0);
+	},
+	PartialEq: {
+		...impl5,
+		isEq: true
+	},
+	Debug: impl3
+};

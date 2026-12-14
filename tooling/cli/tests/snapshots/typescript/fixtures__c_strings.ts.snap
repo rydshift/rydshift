@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Dyn, print, Island, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, RangeFrom, RefRecord, Rc, Utf8Error, Ordering, RangeFull, Discriminant, Iter, IterDebug, Location, Cow, Hasher, DefaultHasher, CStr, NulError, FromVecWithNulError, IntoStringError, FromBytesWithNulError, FromBytesUntilNulError } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, Dyn, print, Island, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, RangeFrom, ref, RefRecord, lent, Rc, Utf8Error, Ordering, RangeFull, Discriminant, Iter, IterDebug, Location, Cow, Hasher, DefaultHasher, CStr, NulError, FromVecWithNulError, IntoStringError, FromBytesWithNulError, FromBytesUntilNulError } from "@rydshift/mirror";
 import type { DynType, ErrorVtable, NulErrorType, FromVecWithNulErrorType, IntoStringErrorType, FromBytesWithNulErrorType, FromBytesUntilNulErrorType, OptionType, ResultType, Arguments, Argument, RangeFromType, Ref, RcType, Utf8ErrorType, FormatterType, OrderingType, RangeFullType, SliceMut, RustStringType, HasherType, DefaultHasherType, CowType, CStrBytes, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/c_strings.rs", 50, 11);
 const panicSite1 = Location.at("tooling/fixtures/src/c_strings.rs", 54, 11);
@@ -72,14 +72,14 @@ function dropGlue1<
 function dropGlue2(value: RcType<number[]>): void {
 	Rc.drop(value);
 }
-function hashed<T>(value: T, dictionary1: {
+export function hashed<T>(value: T, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
 	let hasher: DefaultHasherType = DefaultHasher.new();
 	dictionary1.hash(value, hasher);
 	return Hasher.finish(hasher);
 }
-function shown<T>(value: T, dictionary1: {
+export function shown<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -102,7 +102,7 @@ function shown<T>(value: T, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function ordered<T>(left: T, right: T, dictionary1: {
+export function ordered<T>(left: T, right: T, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -114,7 +114,7 @@ function ordered<T>(left: T, right: T, dictionary1: {
 }, drop0?: (value: T) => void): OrderingType {
 	return dictionary1.cmp(left, right);
 }
-function equal<
+export function equal<
 	T,
 	U
 >(left: T, right: U, dictionary2: {
@@ -125,7 +125,7 @@ function equal<
 }, drop0?: (value: T) => void, drop1?: (value: U) => void): boolean {
 	return RefRecord.sharedPartialEq(dictionary2).eq(left, right);
 }
-function viewed<T>(value: T, dictionary1: {
+export function viewed<T>(value: T, dictionary1: {
 	"asRef"(value: T): number[];
 }, drop0?: (value: T) => void): number | bigint {
 	{
@@ -149,7 +149,7 @@ function viewed<T>(value: T, dictionary1: {
 		}
 	}
 }
-function borrowed<T>(value: T, dictionary1: {
+export function borrowed<T>(value: T, dictionary1: {
 	"borrow"(value: T): number[];
 }, drop0?: (value: T) => void): RustStringType {
 	let v!: RustStringType;
@@ -170,28 +170,28 @@ function borrowed<T>(value: T, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function dereferenced<T>(value: T, dictionary1: {
+export function dereferenced<T>(value: T, dictionary1: {
 	"deref"(value: T): number[];
 } & {
 	readonly Target_drop?: ((value: number[]) => void) | undefined;
 }, drop0?: (value: T) => void): boolean {
 	return CStr.isEmpty(dictionary1.deref(value));
 }
-function indexed<T>(value: T, dictionary1: {
+export function indexed<T>(value: T, dictionary1: {
 	readonly index: (left: T, right: RangeFullType, at?: LocationType) => number[];
 } & {
 	readonly Output_drop?: ((value: number[]) => void) | undefined;
 }, drop0?: (value: T) => void): number[] {
 	return dictionary1.index(value, RangeFull.new(), panicSite0);
 }
-function tail<T>(value: T, from: number | bigint, dictionary1: {
+export function tail<T>(value: T, from: number | bigint, dictionary1: {
 	readonly index: (left: T, right: RangeFromType<number | bigint>, at?: LocationType) => number[];
 } & {
 	readonly Output_drop?: ((value: number[]) => void) | undefined;
 }, drop0?: (value: T) => void): number[] {
 	return dictionary1.index(value, RangeFrom.new<number | bigint>(from, Usize.MAX), panicSite1);
 }
-function stepped<I>(bytes: I, dictionary1: {
+export function stepped<I>(bytes: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -229,7 +229,11 @@ function stepped<I>(bytes: I, dictionary1: {
 			{
 				let unwound = false;
 				try {
-					const first: OptionType<number> = Iter.next(Iter.fromRecordHybrid(bytes, dictionary1));
+					const first: OptionType<number> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return bytes;
+					}, (value: I) => {
+						bytes = value;
+					})), dictionary1));
 					let v!: RustStringType;
 					let v2!: Arguments;
 					const args: [I] = [bytes] satisfies [I];
@@ -290,7 +294,7 @@ function stepped<I>(bytes: I, dictionary1: {
 							};
 							readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 							readonly Item_drop?: ((value: number) => void) | undefined;
-						}, dropTaken?: (value: Taken) => void): number[] => {
+						}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 							return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
 								size: 1,
 								align: 1,
@@ -322,9 +326,17 @@ function stepped<I>(bytes: I, dictionary1: {
 					let provided2!: I;
 					const own2 = Reflect.get(impl2, "byRef");
 					if (own2 !== void 0) {
-						provided2 = own2(bytes, panicSite6);
+						provided2 = own2(lent(ref(() => {
+							return bytes;
+						}, (value3: I) => {
+							bytes = value3;
+						})), panicSite6);
 					} else {
-						provided2 = bytes;
+						provided2 = lent(ref(() => {
+							return bytes;
+						}, (value2: I) => {
+							bytes = value2;
+						}));
 					}
 					const args3: [[number | bigint, OptionType<number | bigint>], number[], number | bigint, OptionType<number>, OptionType<number>, RustStringType] = [
 						s2,
@@ -422,7 +434,11 @@ function stepped<I>(bytes: I, dictionary1: {
 					const s5: RustStringType = v3;
 					let v5!: RustStringType;
 					let v6!: Arguments;
-					const args5: [OptionType<number>, [number | bigint, OptionType<number | bigint>]] = [Iter.next(Iter.fromRecordHybrid(bytes, dictionary1)), IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(bytes, dictionary1)), (crossed4) => {
+					const args5: [OptionType<number>, [number | bigint, OptionType<number | bigint>]] = [Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return bytes;
+					}, (value4: I) => {
+						bytes = value4;
+					})), dictionary1)), IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(bytes, dictionary1)), (crossed4) => {
 						return IntegerCrossing.wideHybrid(crossed4);
 					}, (crossed5) => {
 						return Option.map(crossed5, (crossed6) => {
@@ -494,7 +510,7 @@ function stepped<I>(bytes: I, dictionary1: {
 		}
 	}
 }
-function made<T>(value: T, dictionary1: {
+export function made<T>(value: T, dictionary1: {
 	readonly into: (value: T, at?: LocationType) => number[];
 }, drop0?: (value: T) => void): ResultType<number[], NulErrorType> {
 	let live = true;
@@ -524,7 +540,7 @@ function made<T>(value: T, dictionary1: {
 		}
 	}
 }
-function defaulted<T>(dictionary1: {
+export function defaulted<T>(dictionary1: {
 	readonly default: () => T;
 }, dictionary2: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
@@ -575,7 +591,7 @@ function defaulted<T>(dictionary1: {
 	}
 	return v;
 }
-function cloned<T>(value: T, dictionary1: {
+export function cloned<T>(value: T, dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
@@ -628,7 +644,7 @@ function cloned<T>(value: T, dictionary1: {
 	}
 	return v;
 }
-function ownedCopy<
+export function ownedCopy<
 	T,
 	Associated0 = unknown
 >(value: T, dictionary1: ({
@@ -642,7 +658,7 @@ function ownedCopy<
 }, drop0?: (value: T) => void): Associated0 {
 	return dictionary1.toOwned(value);
 }
-function converted<T>(value: number[], dictionary1: {
+export function converted<T>(value: number[], dictionary1: {
 	readonly from: (value: number[], at?: LocationType) => T;
 }, dictionary2: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
@@ -693,7 +709,7 @@ function converted<T>(value: number[], dictionary1: {
 	}
 	return v;
 }
-function intoBytes<T>(value: T, dictionary1: {
+export function intoBytes<T>(value: T, dictionary1: {
 	readonly into: (value: T, at?: LocationType) => number[];
 }, drop0?: (value: T) => void): number[] {
 	let live = true;
@@ -723,7 +739,7 @@ function intoBytes<T>(value: T, dictionary1: {
 		}
 	}
 }
-function tried<
+export function tried<
 	T,
 	E
 >(value: number[], dictionary2: {
@@ -777,7 +793,7 @@ function tried<
 	}
 	return v;
 }
-function parsed<
+export function parsed<
 	T,
 	E
 >(text: string, dictionary2: {
@@ -833,7 +849,7 @@ function parsed<
 	}
 	return v;
 }
-function reported<E>(error: E, dictionary1: {
+export function reported<E>(error: E, dictionary1: {
 	readonly source: (value: E) => OptionType<DynType<ErrorVtable>>;
 } & {
 	readonly description: (value: E) => string;
@@ -897,7 +913,7 @@ function reported<E>(error: E, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function madeOfText(): undefined {
+export function madeOfText(): undefined {
 	const owned: number[] = Result.unwrapOr(CStr.newOfText("hello"), CStr.Default.default());
 	let v!: Arguments;
 	const args: [number[] | SliceMut<number>, number[] | SliceMut<number>, number[]] = [
@@ -1176,7 +1192,7 @@ function madeOfText(): undefined {
 		print(v9);
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let patternValue2: ResultType<number[], NulErrorType> = CStr.newOfVec({ into: (value: number[], at?: LocationType) => {
 		return value;
@@ -1244,7 +1260,7 @@ function madeOfText(): undefined {
 		print(v11);
 	}
 	if (!matched2) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const parsed2: ResultType<number[], NulErrorType> = CStr.FromStr.fromStr("parsed");
 	let v12!: Arguments;
@@ -1262,7 +1278,7 @@ function madeOfText(): undefined {
 		debugHex: null
 	}]);
 	print(v12);
-	const nonZero: number[] = Iter.collectVec(Iter.filterMap(Vec.intoIter<number>([110, 122] satisfies number[], void 0, "positional"), pointed$[crate]_43840), void 0, {
+	const nonZero: number[] = Iter.collectVec(Iter.filterMap(Vec.intoIter<number>([110, 122] satisfies number[], void 0, "positional"), pointed$[crate]_50952), void 0, {
 		size: 1,
 		align: 1,
 		niche: {
@@ -1295,7 +1311,7 @@ function madeOfText(): undefined {
 	print(v13);
 	return;
 }
-function takenApart(): undefined {
+export function takenApart(): undefined {
 	const owned: number[] = CStr.toOwned(CStr.literal([
 		98,
 		121,
@@ -1551,7 +1567,7 @@ function takenApart(): undefined {
 	print(v7);
 	return;
 }
-function readAsText(): undefined {
+export function readAsText(): undefined {
 	const valid: number[] = CStr.literal([
 		116,
 		101,
@@ -1999,7 +2015,7 @@ function readAsText(): undefined {
 		print(v9);
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const text2: RustStringType = Result.unwrapOr(CStr.intoRustString(CStr.toOwned(CStr.literal([
 		102,
@@ -2097,7 +2113,7 @@ function readAsText(): undefined {
 	print(v12);
 	return;
 }
-function madeOfBytes(): undefined {
+export function madeOfBytes(): undefined {
 	let v!: Arguments;
 	const args: [ResultType<number[], FromBytesWithNulErrorType<number | bigint>>] = [Result.mapErr(CStr.fromBytesWithNul([
 		111,
@@ -2401,9 +2417,9 @@ function madeOfBytes(): undefined {
 		print(v10);
 	}
 	if (!matched2) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	loop: for (const item of [Vec.made(Vec.toVec([
+	const items: number[][] = [Vec.made(Vec.toVec([
 		105,
 		110,
 		0,
@@ -2435,8 +2451,10 @@ function madeOfBytes(): undefined {
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	})] satisfies number[][]) {
-		const bytes: number[] = item;
+	})] satisfies number[][];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const bytes: number[] = items[i] as number[];
 		let error4!: FromVecWithNulErrorType;
 		let patternValue4: ResultType<number[], FromVecWithNulErrorType> = CStr.fromVecWithNul(bytes);
 		if (true && !patternValue4.ok && (error4 = patternValue4.error, true)) {
@@ -2507,7 +2525,7 @@ function madeOfBytes(): undefined {
 	}
 	return;
 }
-function held(): undefined {
+export function held(): undefined {
 	const owned: number[] = CStr.toOwned(CStr.literal([
 		104,
 		101,
@@ -2657,7 +2675,7 @@ function held(): undefined {
 						tag: "Owned",
 						0: CStr.Clone.clone(owned)
 					};
-					const lent: CowType<number[], number[]> = {
+					const lent2: CowType<number[], number[]> = {
 						tag: "Borrowed",
 						0: owned
 					};
@@ -2665,7 +2683,7 @@ function held(): undefined {
 					const args5: [CowType<number[], number[]>, CowType<number[], number[]>, CowType<number[], number[]>] = [
 						borrowed2,
 						owning,
-						lent
+						lent2
 					] satisfies [CowType<number[], number[]>, CowType<number[], number[]>, CowType<number[], number[]>];
 					const args6: Argument[] = [
 						Fmt.arg(args5[0], Cow.Debug(CStr.Debug, {
@@ -2914,7 +2932,7 @@ function held(): undefined {
 		}
 	}
 }
-function compared(): undefined {
+export function compared(): undefined {
 	const owned: number[] = CStr.toOwned(CStr.literal([
 		115,
 		97,
@@ -3219,7 +3237,7 @@ function compared(): undefined {
 	print(v6);
 	return;
 }
-function throughBounds(): undefined {
+export function throughBounds(): undefined {
 	const owned: number[] = CStr.toOwned(CStr.literal([
 		98,
 		111,
@@ -4269,7 +4287,7 @@ function throughBounds(): undefined {
 	print(v24);
 	return;
 }
-function indexedAndStepped(): undefined {
+export function indexedAndStepped(): undefined {
 	const text: number[] = CStr.literal([
 		104,
 		101,
@@ -4657,7 +4675,7 @@ function indexedAndStepped(): undefined {
 		97,
 		112,
 		0
-	])), pointed$[crate]_46801));
+	])), pointed$[crate]_53913));
 	let v12!: Arguments;
 	const args21: [RustStringType, RustStringType] = [stepped<CStrBytes>(CStr.bytes(CStr.literal([
 		115,
@@ -4848,17 +4866,17 @@ export function panicCaseNotNulTerminated(): undefined {
 	print(v);
 	return;
 }
-const pointed$[crate]_43840: {
+const pointed$[crate]_50952: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
 }["call"] = (argument0_: number): OptionType<number> => {
 	return ((value: number): OptionType<number> => {
 		return value === 0 ? null : value;
 	})(argument0_);
 };
-Island.registerValue("[crate]:43840", pointed$[crate]_43840);
-const pointed$[crate]_46801: {
+Island.registerValue("[crate]:50952", pointed$[crate]_50952);
+const pointed$[crate]_53913: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_: number): string => {
 	return Char.fromU8(argument0_);
 };
-Island.registerValue("[crate]:46801", pointed$[crate]_46801);
+Island.registerValue("[crate]:53913", pointed$[crate]_53913);

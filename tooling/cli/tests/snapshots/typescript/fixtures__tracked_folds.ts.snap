@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Fmt, print, Vec, some, panicArguments, unwinding, Option, Tuple, ref, deref, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Fmt, print, Vec, some, panicArguments, unwinding, Option, Tuple, ref, fieldRef, deref, lent, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, ControlFlow, Ref, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/tracked_folds.rs", 66, 11);
 const panicSite1 = Location.at("tooling/fixtures/src/tracked_folds.rs", 70, 11);
@@ -14,12 +14,7 @@ export type Folds = {
 	0: OptionType<number>;
 };
 export function next(self: Folds): OptionType<number> {
-	const place: Folds = self;
-	return Option.take(ref(() => {
-		return place[0];
-	}, (value: OptionType<number>) => {
-		place[0] = value;
-	}));
+	return Option.take(fieldRef(self, 0));
 }
 export function sizeHint(self: Folds): [number | bigint, OptionType<number | bigint>] {
 	const held: number | bigint = Usize.cast(Option.isSome(self[0]), "bool");
@@ -37,7 +32,7 @@ export function fold<
 			{
 				let unwound = false;
 				try {
-					panicArguments(Fmt.compose(["folded"], [], []), caller0);
+					return panicArguments(Fmt.compose(["folded"], [], []), caller0);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -85,7 +80,7 @@ export function tryFold<
 			{
 				let unwound = false;
 				try {
-					panicArguments(Fmt.compose(["tried a fold"], [], []), caller0);
+					return panicArguments(Fmt.compose(["tried a fold"], [], []), caller0);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -121,12 +116,7 @@ export function tryFold<
 	return Never.unreachable();
 }
 export function nextBack(self: Folds): OptionType<number> {
-	const place: Folds = self;
-	return Option.take(ref(() => {
-		return place[0];
-	}, (value: OptionType<number>) => {
-		place[0] = value;
-	}));
+	return Option.take(fieldRef(self, 0));
 }
 export function tryRfold<
 	B,
@@ -141,7 +131,7 @@ export function tryRfold<
 			{
 				let unwound = false;
 				try {
-					panicArguments(Fmt.compose(["tried a fold from the back"], [], []), caller0);
+					return panicArguments(Fmt.compose(["tried a fold from the back"], [], []), caller0);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -176,7 +166,7 @@ export function tryRfold<
 	}
 	return Never.unreachable();
 }
-function counted<
+export function counted<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
@@ -228,7 +218,7 @@ function counted<
 		}
 	}
 }
-function last<
+export function last<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
@@ -280,7 +270,7 @@ function last<
 		}
 	}
 }
-function visited<I>(items: I, dictionary1: {
+export function visited<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -304,70 +294,40 @@ function visited<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): undefined {
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
 			live = false;
-			const held: I = items;
-			let s!: {
-				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					s = (value: number): undefined => {
-						let v!: Arguments;
-						const args: [number] = [value] satisfies [number];
-						const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
-						v = Fmt.compose(["visited ", "\n"], args2, [{
-							arg: 0,
-							fill: " ",
-							align: null,
-							sign: null,
-							alternate: false,
-							zeroPad: false,
-							width: null,
-							precision: null,
-							debugHex: null
-						}]);
-						print(v);
-						return;
-					};
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					}
-				}
-			}
-			Iter.forEach(Iter.fromRecordHybrid(held, dictionary1, drop0), s);
+			Iter.forEach(Iter.fromRecordHybrid(items, dictionary1, drop0), (value: number): undefined => {
+				let v!: Arguments;
+				const args: [number] = [value] satisfies [number];
+				const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+				v = Fmt.compose(["visited ", "\n"], args2, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v);
+				return;
+			});
 			return;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -377,7 +337,7 @@ function visited<I>(items: I, dictionary1: {
 		}
 	}
 }
-function parted<I>(items: I, dictionary1: {
+export function parted<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -401,46 +361,16 @@ function parted<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): [number[], number[]] {
 	let live = true;
 	{
-		let unwound3 = false;
+		let unwound = false;
 		try {
 			const impl = dictionary1;
 			let provided!: [number[], number[]];
 			const own = Reflect.get(impl, "partition");
 			if (own !== void 0) {
 				live = false;
-				const held2: I = items;
-				let s2!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
-				}["call"];
-				let live3 = true;
-				{
-					let unwound2 = false;
-					try {
-						s2 = (value2: number): boolean => {
-							return value2 > 1;
-						};
-						live3 = false;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							if (live3) {
-								if (drop0 !== void 0) {
-									drop0(held2);
-								}
-							}
-						}
-					}
-				}
-				provided = own(held2, s2, Vec.Default<number>({
+				provided = own(items, (value2: number): boolean => {
+					return value2 > 1;
+				}, Vec.Default<number>({
 					size: 4,
 					align: 4,
 					copy: true,
@@ -478,7 +408,7 @@ function parted<I>(items: I, dictionary1: {
 						};
 						readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 						readonly Item_drop?: ((value: number) => void) | undefined;
-					}, dropTaken?: (value: Taken) => void): undefined => {
+					}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 						Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 					},
 					extendReserve: (value: number[], additional: number | bigint) => {
@@ -487,39 +417,9 @@ function parted<I>(items: I, dictionary1: {
 				}, panicSite2);
 			} else {
 				live = false;
-				const held: I = items;
-				let s!: {
-					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
-				}["call"];
-				let live2 = true;
-				{
-					let unwound = false;
-					try {
-						s = (value: number): boolean => {
-							return value > 1;
-						};
-						live2 = false;
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							if (live2) {
-								if (drop0 !== void 0) {
-									drop0(held);
-								}
-							}
-						}
-					}
-				}
-				provided = Iter.partition(Iter.fromRecordHybrid(held, dictionary1, drop0), s, dictionary1.Item_drop, {
+				provided = Iter.partition(Iter.fromRecordHybrid(items, dictionary1, drop0), (value: number): boolean => {
+					return value > 1;
+				}, dictionary1.Item_drop, {
 					size: 4,
 					align: 4,
 					copy: true,
@@ -531,18 +431,18 @@ function parted<I>(items: I, dictionary1: {
 				});
 			}
 			return provided;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown;
 		} finally {
-			if (!unwound3) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -552,7 +452,7 @@ function parted<I>(items: I, dictionary1: {
 		}
 	}
 }
-function reduced<I>(items: I, dictionary1: {
+export function reduced<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -576,54 +476,24 @@ function reduced<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): OptionType<number> {
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
 			live = false;
-			const held: I = items;
-			let s!: {
-				"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					s = (argument0_: number, argument1_: number): number => {
-						return U32.wrappingAdd(argument0_, argument1_);
-					};
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					}
-				}
-			}
-			return Iter.reduce(Iter.fromRecordHybrid(held, dictionary1, drop0), s);
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+			return Iter.reduce(Iter.fromRecordHybrid(items, dictionary1, drop0), (argument0_: number, argument1_: number): number => {
+				return U32.wrappingAdd(argument0_, argument1_);
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -633,7 +503,7 @@ function reduced<I>(items: I, dictionary1: {
 		}
 	}
 }
-function advanced<
+export function advanced<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
@@ -661,7 +531,11 @@ function advanced<
 	{
 		let unwound = false;
 		try {
-			return Iter.nth(Iter.fromRecordHybrid(items, dictionary1), IntegerCrossing.narrowHybrid(1), dictionary1.Item_drop);
+			return Iter.nth(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), IntegerCrossing.narrowHybrid(1), dictionary1.Item_drop);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -679,7 +553,7 @@ function advanced<
 		}
 	}
 }
-function tried<I>(items: I, dictionary1: {
+export function tried<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -704,7 +578,11 @@ function tried<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.tryForEachOption(Iter.fromRecordHybrid(items, dictionary1), (_: number): OptionType<undefined> => {
+			return Iter.tryForEachOption(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), (_: number): OptionType<undefined> => {
 				return some(void 0);
 			});
 		} catch (thrown) {
@@ -724,7 +602,7 @@ function tried<I>(items: I, dictionary1: {
 		}
 	}
 }
-function tryReduced<I>(items: I, dictionary1: {
+export function tryReduced<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -749,7 +627,11 @@ function tryReduced<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.tryReduceOption(Iter.fromRecordHybrid(items, dictionary1), (left: number, right: number): OptionType<number> => {
+			return Iter.tryReduceOption(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), (left: number, right: number): OptionType<number> => {
 				return U32.checkedAdd(left, right);
 			});
 		} catch (thrown) {
@@ -769,7 +651,7 @@ function tryReduced<I>(items: I, dictionary1: {
 		}
 	}
 }
-function all<I>(items: I, dictionary1: {
+export function all<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -794,8 +676,12 @@ function all<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.all(Iter.fromRecordHybrid(items, dictionary1), (value: number): boolean => {
-				return value > 0;
+			return Iter.all(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), (value2: number): boolean => {
+				return value2 > 0;
 			});
 		} catch (thrown) {
 			unwound = true;
@@ -814,7 +700,7 @@ function all<I>(items: I, dictionary1: {
 		}
 	}
 }
-function any_<I>(items: I, dictionary1: {
+export function any_<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -839,8 +725,12 @@ function any_<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.any(Iter.fromRecordHybrid(items, dictionary1), (value: number): boolean => {
-				return value > 0;
+			return Iter.any(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), (value2: number): boolean => {
+				return value2 > 0;
 			});
 		} catch (thrown) {
 			unwound = true;
@@ -859,7 +749,7 @@ function any_<I>(items: I, dictionary1: {
 		}
 	}
 }
-function found<I>(items: I, dictionary1: {
+export function found<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -884,8 +774,12 @@ function found<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.find(Iter.fromRecordHybrid(items, dictionary1), (value: number): boolean => {
-				return value > 0;
+			return Iter.find(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), (value2: number): boolean => {
+				return value2 > 0;
 			}, dictionary1.Item_drop);
 		} catch (thrown) {
 			unwound = true;
@@ -904,7 +798,7 @@ function found<I>(items: I, dictionary1: {
 		}
 	}
 }
-function foundMap<I>(items: I, dictionary1: {
+export function foundMap<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -929,8 +823,12 @@ function foundMap<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.findMap(Iter.fromRecordHybrid(items, dictionary1), (value: number): OptionType<number> => {
-				return U32.checkedSub(value, 1);
+			return Iter.findMap(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), (value2: number): OptionType<number> => {
+				return U32.checkedSub(value2, 1);
 			});
 		} catch (thrown) {
 			unwound = true;
@@ -949,7 +847,7 @@ function foundMap<I>(items: I, dictionary1: {
 		}
 	}
 }
-function tryFound<I>(items: I, dictionary1: {
+export function tryFound<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -974,8 +872,12 @@ function tryFound<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.tryFindOption(Iter.fromRecordHybrid(items, dictionary1), (value: number): OptionType<boolean> => {
-				return some(value > 0);
+			return Iter.tryFindOption(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), (value2: number): OptionType<boolean> => {
+				return some(value2 > 0);
 			});
 		} catch (thrown) {
 			unwound = true;
@@ -994,7 +896,7 @@ function tryFound<I>(items: I, dictionary1: {
 		}
 	}
 }
-function positioned<I>(items: I, dictionary1: {
+export function positioned<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -1019,8 +921,12 @@ function positioned<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Option.map(Iter.position(Iter.fromRecordHybrid(items, dictionary1), (value: number): boolean => {
-				return value > 0;
+			return Option.map(Iter.position(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), (value2: number): boolean => {
+				return value2 > 0;
 			}), (crossed) => {
 				return IntegerCrossing.wideHybrid(crossed);
 			});
@@ -1041,7 +947,7 @@ function positioned<I>(items: I, dictionary1: {
 		}
 	}
 }
-function advancedBack<
+export function advancedBack<
 	I,
 	Associated0 = unknown
 >(items: I, dictionary1: {
@@ -1071,7 +977,11 @@ function advancedBack<
 	{
 		let unwound = false;
 		try {
-			return Iter.nthBack(Iter.fromRecordHybrid(items, {
+			return Iter.nthBack(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), {
 				...dictionary2,
 				...dictionary1
 			}), IntegerCrossing.narrowHybrid(1), dictionary2.Item_drop);
@@ -1092,7 +1002,7 @@ function advancedBack<
 		}
 	}
 }
-function foundBack<I>(items: I, dictionary1: {
+export function foundBack<I>(items: I, dictionary1: {
 	"nextBack"(iterator: I): OptionType<number>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
@@ -1119,11 +1029,15 @@ function foundBack<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.rfind(Iter.fromRecordHybrid(items, {
+			return Iter.rfind(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), {
 				...dictionary2,
 				...dictionary1
-			}), (value: number): boolean => {
-				return value > 0;
+			}), (value2: number): boolean => {
+				return value2 > 0;
 			}, dictionary2.Item_drop);
 		} catch (thrown) {
 			unwound = true;
@@ -1142,7 +1056,7 @@ function foundBack<I>(items: I, dictionary1: {
 		}
 	}
 }
-function positionedBack<I>(items: I, dictionary1: {
+export function positionedBack<I>(items: I, dictionary1: {
 	"nextBack"(iterator: I): OptionType<number>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
@@ -1173,12 +1087,16 @@ function positionedBack<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Option.map(Iter.rposition(Iter.fromRecordHybrid(items, {
+			return Option.map(Iter.rposition(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), {
 				...dictionary2,
 				...dictionary1,
 				...dictionary3
-			}), (value: number): boolean => {
-				return value > 0;
+			}), (value2: number): boolean => {
+				return value2 > 0;
 			}), (crossed) => {
 				return IntegerCrossing.wideHybrid(crossed);
 			});

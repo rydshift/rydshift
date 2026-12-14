@@ -15,7 +15,7 @@ extension crate {
                 let temporary: RydshiftMirror.RustString = try fixtures_islands_handle_dependency_0_1_0_[crate].crate.Spelled.text(spelled)
                 let value_1: RydshiftMirror.RustString = temporary
                 let temporary_1: RydshiftMirror.RustString = try fixtures_islands_handle_dependency_0_1_0_[crate].crate.Spelled.text(tail)
-                let args: (RydshiftMirror.RustString, RydshiftMirror.RustString, Swift.UInt) = (value_1, temporary_1, try fixtures_islands_handle_dependency_0_1_0_[crate].crate.impl12.measure(tail))
+                let args: (RydshiftMirror.RustString, RydshiftMirror.RustString, Swift.UInt) = (value_1, temporary_1, try fixtures_islands_handle_dependency_0_1_0_[crate].crate.impl20.measure(tail))
                 let value_2: RydshiftMirror.RustString = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustString.Display.fmt(value_2, formatter)
@@ -44,7 +44,7 @@ extension crate {
                 do {
                     var value_8: RydshiftMirror.Arguments
                     let temporary_2: RydshiftMirror.RustString = try fixtures_islands_handle_dependency_0_1_0_[crate].crate.Spelled.text(boxed.value)
-                    let args_2: (RydshiftMirror.RustString, Swift.UInt) = (temporary_2, try fixtures_islands_handle_dependency_0_1_0_[crate].crate.impl12.measure(boxed.value))
+                    let args_2: (RydshiftMirror.RustString, Swift.UInt) = (temporary_2, try fixtures_islands_handle_dependency_0_1_0_[crate].crate.impl20.measure(boxed.value))
                     let value_9: RydshiftMirror.RustString = args_2.0
                     let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.RustString.Display.fmt(value_9, formatter_3)

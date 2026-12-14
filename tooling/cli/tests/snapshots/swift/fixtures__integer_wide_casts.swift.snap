@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -175,7 +175,7 @@ extension crate {
             return
         }
 
-        public static func to_i32(_ value: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+        public static func to_i32(_ value: Swift.Double) -> Swift.Int32 {
             return RydshiftMirror.Floating<Swift.Double>.saturated(value, Swift.Int32.self)
         }
 
@@ -204,7 +204,7 @@ extension crate {
             }
             do {
                 var value_4: RydshiftMirror.Arguments
-                let args_4: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.integer_wide_casts.to_i32(Swift.Double(bitPattern: (9221120237041090560 as Swift.UInt64))))
+                let args_4: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(crate.integer_wide_casts.to_i32(Swift.Double(bitPattern: (9221120237041090560 as Swift.UInt64))))
                 let value_5: Swift.Int32 = args_4._0
                 let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_5, formatter_2)

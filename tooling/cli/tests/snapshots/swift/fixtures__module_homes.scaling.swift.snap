@@ -1,0 +1,16 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.module_homes {
+    public enum scaling {
+        public static func scaler(_ factor: Swift.UInt32) throws(RydshiftMirror.Panic) -> (Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            let factor_1: Swift.UInt32 = factor
+            let value_1 = { (value: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+                return try RydshiftMirror.Integer<Swift.UInt32>.mul(value, factor_1, at: RydshiftMirror.Location(file: "tooling/fixtures/src/module_homes.rs", line: (63 as Swift.UInt32), column: (22 as Swift.UInt32)))
+            }
+            return value_1
+        }
+    }
+}

@@ -10,7 +10,7 @@ const panicSite2 = Location.at("tooling/fixtures/src/try_reserve.rs", 39, 59);
 const panicSite3 = Location.at("tooling/fixtures/src/try_reserve.rs", 47, 17);
 const panicSite4 = Location.at("tooling/fixtures/src/try_reserve.rs", 53, 24);
 const panicSite5 = Location.at("tooling/fixtures/src/try_reserve.rs", 58, 57);
-function report(label: string, result: ResultType<undefined, TryReserveErrorType>): undefined {
+export function report(label: string, result: ResultType<undefined, TryReserveErrorType>): undefined {
 	let matched: boolean = false;
 	if (!matched && true && result.ok) {
 		matched = true;

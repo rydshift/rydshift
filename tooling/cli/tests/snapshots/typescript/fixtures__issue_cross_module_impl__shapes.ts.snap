@@ -4,7 +4,6 @@ source: tooling/cli/tests/generated.rs
 import "../fixtures.std-locations.ts";
 import { I64, U32, RustString, Fmt, Location } from "@rydshift/mirror";
 import type { ResultType, Arguments, Argument, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
-import { Meter as Meter2 } from "./shapes.ts";
 import { FACTOR, bounded } from "./shapes/scaling.ts";
 import type { Level } from "./elsewhere.ts";
 const panicSite0 = Location.at("tooling/fixtures/src/issue_cross_module_impl.rs", 66, 29);
@@ -38,7 +37,7 @@ export const Meter = {
 	summary: function(self: Meter): RustStringType {
 		let v!: RustStringType;
 		let v2!: Arguments;
-		const args: [bigint, number] = [Meter2.scaled(self), Meter.calls(self)] satisfies [bigint, number];
+		const args: [bigint, number] = [Meter.scaled(self), Meter.calls(self)] satisfies [bigint, number];
 		const args2: Argument[] = [Fmt.arg(args[0], I64.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",

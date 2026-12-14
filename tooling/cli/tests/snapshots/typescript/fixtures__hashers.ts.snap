@@ -2,10 +2,10 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, Isize, U8, U16, U32, U64, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, some, ok, panicLiteral, Option, Result, Tuple, deref, Ordering, RangeFull, Discriminant, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, Ref, OrderingType, SliceMut, RustStringType, HasherType, DefaultHasherType } from "@rydshift/mirror";
+import { I8, Isize, U8, U16, U32, U64, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, some, ok, panicLiteral, Option, Result, Tuple, deref, lent, Ordering, RangeFull, Discriminant, Location, Hasher, DefaultHasher } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, OrderingType, SliceMut, RustStringType, HasherType, HasherRecord, DefaultHasherType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/hashers.rs", 73, 44);
-type Recorder = {
+export type Recorder = {
 	0: RustStringType[];
 };
 export function default_(): Recorder {
@@ -71,17 +71,17 @@ export function writeU32(self: Recorder, value: number): undefined {
 	Vec.push(s, v);
 	return;
 }
-type Point = {
+export type Point = {
 	x: number;
 	y: number;
 	label: string;
 };
-export function hash<__H>(self: Point, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	U32.Hash.hash(self.x, state);
-	I8.Hash.hash(self.y, state);
-	return Str.Hash.hash(self.label, state);
+export function hash<__H>(self: Point, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	U32.Hash.hash(self.x, Hasher.ofHybrid(state, dictionary1));
+	I8.Hash.hash(self.y, Hasher.ofHybrid(state, dictionary1));
+	return Str.Hash.hash(self.label, Hasher.ofHybrid(state, dictionary1));
 }
-type Shape = {
+export type Shape = {
 	readonly tag: "Dot";
 } | {
 	readonly tag: "Line";
@@ -91,21 +91,21 @@ type Shape = {
 	readonly tag: "Named";
 	name: RustStringType;
 };
-export function hash2<__H>(self: Shape, state: HasherType, drop0?: (value: HasherType) => void): undefined {
+export function hash2<__H>(self: Shape, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
 	const enum_: Shape = self;
-	Isize.Hash.hash(enum_.tag === "Dot" ? 0 : enum_.tag === "Line" ? 1 : 2, state);
+	Isize.Hash.hash(enum_.tag === "Dot" ? 0 : enum_.tag === "Line" ? 1 : 2, Hasher.ofHybrid(state, dictionary1));
 	let matched: boolean = false;
 	let __self0!: number;
 	let __self1!: number;
 	if (!matched && true && self.tag === "Line" && (__self0 = self[0], true) && (__self1 = self[1], true)) {
 		matched = true;
-		U8.Hash.hash(__self0, state);
-		return U8.Hash.hash(__self1, state);
+		U8.Hash.hash(__self0, Hasher.ofHybrid(state, dictionary1));
+		return U8.Hash.hash(__self1, Hasher.ofHybrid(state, dictionary1));
 	}
 	let __self0_2!: RustStringType;
 	if (!matched && true && self.tag === "Named" && (__self0_2 = self.name, true)) {
 		matched = true;
-		return RustString.Hash.hash(__self0_2, state);
+		return RustString.Hash.hash(__self0_2, Hasher.ofHybrid(state, dictionary1));
 	}
 	if (!matched && true) {
 		matched = true;
@@ -120,14 +120,14 @@ export function recorded<T>(value: T, dictionary1: {
 	dictionary1.hash(value, Hasher.ofHybrid(recorder, impl1));
 	return [finish(recorder), recorder[0]] satisfies [bigint, RustStringType[]];
 }
-function fed<H>(hasher: HasherType, drop0?: (value: HasherType) => void): bigint {
-	Hasher.writeU8(hasher, 1);
-	Hasher.writeUsize(hasher, IntegerCrossing.narrowHybrid(2));
-	Hasher.writeI32(hasher, -3);
-	U16.Hash.hash(5, hasher);
-	return Hasher.finish(hasher);
+export function fed<H>(hasher: H, dictionary1: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: H) => void): bigint {
+	Hasher.writeU8(Hasher.ofHybrid(hasher, dictionary1), 1);
+	Hasher.writeUsize(Hasher.ofHybrid(hasher, dictionary1), IntegerCrossing.narrowHybrid(2));
+	Hasher.writeI32(Hasher.ofHybrid(hasher, dictionary1), -3);
+	U16.Hash.hash(5, Hasher.ofHybrid(hasher, dictionary1));
+	return Hasher.finish(Hasher.ofHybrid(hasher, dictionary1));
 }
-function sipped<T>(value: T, dictionary1: {
+export function sipped<T>(value: T, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
 	let hasher: DefaultHasherType = DefaultHasher.new();
@@ -409,7 +409,7 @@ export function main(): undefined {
 	print(v15);
 	let recorder: Recorder = impl0.default();
 	let v16!: Arguments;
-	const args31: [bigint, RustStringType[]] = [fed<Recorder>(Hasher.ofHybrid(recorder, impl1)), recorder[0]] satisfies [bigint, RustStringType[]];
+	const args31: [bigint, RustStringType[]] = [fed<Recorder>(recorder, impl1), recorder[0]] satisfies [bigint, RustStringType[]];
 	const args32: Argument[] = [Fmt.arg(args31[0], U64.Display.fmt), Fmt.arg(args31[1], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v16 = Fmt.compose([
 		"",
@@ -462,7 +462,7 @@ export function main(): undefined {
 	print(v17);
 	let default_2: DefaultHasherType = DefaultHasher.new();
 	let v18!: Arguments;
-	const args35: [bigint] = [fed<DefaultHasherType>(default_2)] satisfies [bigint];
+	const args35: [bigint] = [fed<DefaultHasherType>(default_2, Hasher.record)] satisfies [bigint];
 	const args36: Argument[] = [Fmt.arg(args35[0], U64.Display.fmt)] satisfies Argument[];
 	v18 = Fmt.compose(["", "\n"], args36, [{
 		arg: 0,
@@ -675,9 +675,9 @@ export const impl1 = {
 		return writeU32(deref(arg0), arg1);
 	}
 };
-export const impl2 = { hash: <__H>(arg0: Point, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl2 = { hash: <__H>(arg0: Point, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
-export const impl3 = { hash: <__H>(arg0: Shape, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash2(arg0, arg1, drop0);
+export const impl3 = { hash: <__H>(arg0: Shape, arg1: HasherType): undefined => {
+	return hash2(arg0, lent(arg1), Hasher.record);
 } };

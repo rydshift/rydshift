@@ -2692,7 +2692,7 @@ export function held(threshold: number): Held<{
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), void 0, "positional"), closureOf$[crate]_12281(threshold)) } satisfies Held<{
+	}), void 0, "positional"), closureOf$[crate]_13046(threshold)) } satisfies Held<{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]>;
 }
@@ -2768,19 +2768,19 @@ export const impl10 = {
 export const impl11 = { cmp: (arg0: Key, arg1: Key): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-const closureOf$[crate]_12281 = (threshold2: number): {
+const closureOf$[crate]_13046 = (threshold2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] => {
 	const threshold3: number = threshold2;
-	return Island.closureMade("[crate]:12281", [threshold2], (value: number): boolean => {
+	return Island.closureMade("[crate]:13046", [threshold2], (value: number): boolean => {
 		return value > threshold3;
 	});
 };
-Island.registerClosure("[crate]:12281", Island.of<[number]>({
+Island.registerClosure("[crate]:13046", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u32.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u32.decode(reader)];
 	}
-}), closureOf$[crate]_12281);
+}), closureOf$[crate]_13046);

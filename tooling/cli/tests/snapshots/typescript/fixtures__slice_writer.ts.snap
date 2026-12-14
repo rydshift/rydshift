@@ -2,15 +2,15 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Fmt, print, Io, Vec, unwinding, Option, Result, Unit, RangeFrom, ref, Discriminant, Location } from "@rydshift/mirror";
-import type { ErrorKind, IoError, OptionType, ResultType, Arguments, Argument, Ref, SliceMut, IoWriteRecord, LocationType } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Fmt, print, Io, Vec, unwinding, Option, Result, Unit, RangeFrom, ref, derefPlace, Discriminant, Location } from "@rydshift/mirror";
+import type { ErrorKind, IoError, OptionType, ResultType, Arguments, Argument, Ref, SliceMut, IoWriteRecord } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/slice_writer.rs", 26, 44);
 function dropGlue0(value: ResultType<undefined, IoError>): void {
 	if (value.ok) {} else {
 		Io.dropError(value.error);
 	}
 }
-function fill<W>(out: W | Ref<W>, dictionary1: IoWriteRecord<W | Ref<W>, number | bigint>, drop0?: (value: W) => void): number | bigint {
+export function fill<W>(out: W | Ref<W>, dictionary1: IoWriteRecord<W | Ref<W>, number | bigint>, drop0?: (value: W) => void): number | bigint {
 	const operand: ResultType<number | bigint, IoError> = dictionary1.write(out, [
 		97,
 		98,
@@ -41,18 +41,37 @@ function fill<W>(out: W | Ref<W>, dictionary1: IoWriteRecord<W | Ref<W>, number 
 	return v;
 }
 export function main(): undefined {
-	const repeat: number = 0;
-	let storage: number[] = Array.from({ length: 5 }, () => {
-		return repeat;
-	});
+	let storage: number[] = Array<number>(5).fill(0);
 	const slice: number[] = storage;
 	let slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
 	let v!: Arguments;
-	const args: [number | bigint] = [fill<number[] | SliceMut<number>>(ref(() => {
+	const lent2: Ref<number[] | SliceMut<number>> = ref(() => {
 		return slice2;
 	}, (value: number[] | SliceMut<number>) => {
 		slice2 = value;
-	}), Io.SliceWrite)] satisfies [number | bigint];
+	});
+	let given!: number | bigint;
+	{
+		let unwound = false;
+		try {
+			given = fill<number[] | SliceMut<number>>(lent2, Io.SliceWrite);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				{
+					lent2.v = derefPlace<number[] | SliceMut<number>>(lent2.v);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				{
+					lent2.v = derefPlace<number[] | SliceMut<number>>(lent2.v);
+				}
+			}
+		}
+	}
+	const args: [number | bigint] = [given] satisfies [number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -82,7 +101,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const held: ResultType<undefined, IoError> = Io.SliceWrite.writeAll(ref(() => {
+	const args5: [ResultType<undefined, ErrorKind>] = [Result.mapErr(Io.SliceWrite.writeAll(ref(() => {
 		return slice2;
 	}, (value2: number[] | SliceMut<number>) => {
 		slice2 = value2;
@@ -90,50 +109,24 @@ export function main(): undefined {
 		120,
 		121,
 		122
-	]);
-	let s!: {
-		"call"(arg0: IoError, caller0?: LocationType, traitCaller?: LocationType): ErrorKind;
-	}["call"];
-	let live = true;
-	{
-		let unwound2 = false;
-		try {
-			s = (error: IoError): ErrorKind => {
-				{
-					let unwound = false;
-					try {
-						return Io.kind(error);
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							Io.dropError(error);
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							Io.dropError(error);
-						}
-					}
-				}
-			};
-			live = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live) {
-					dropGlue0(held);
+	]), (error: IoError): ErrorKind => {
+		{
+			let unwound2 = false;
+			try {
+				return Io.kind(error);
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
+					Io.dropError(error);
+				});
+				throw thrown2;
+			} finally {
+				if (!unwound2) {
+					Io.dropError(error);
 				}
 			}
 		}
-	}
-	const args5: [ResultType<undefined, ErrorKind>] = [Result.mapErr(held, s)] satisfies [ResultType<undefined, ErrorKind>];
+	})] satisfies [ResultType<undefined, ErrorKind>];
 	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Unit.Debug, Io.ErrorKindDebug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -148,7 +141,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const s2: number | bigint = IntegerCrossing.wideHybrid(Vec.len(slice2));
+	const s: number | bigint = IntegerCrossing.wideHybrid(Vec.len(slice2));
 	const operand: ResultType<number | bigint, IoError> = Result.map(Io.SliceWrite.write(ref(() => {
 		return slice2;
 	}, (value3: number[] | SliceMut<number>) => {
@@ -182,7 +175,7 @@ export function main(): undefined {
 			}
 		}
 	}
-	const args7: [number | bigint, OptionType<number | bigint>] = [s2, v5] satisfies [number | bigint, OptionType<number | bigint>];
+	const args7: [number | bigint, OptionType<number | bigint>] = [s, v5] satisfies [number | bigint, OptionType<number | bigint>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Usize.Display.fmt), Fmt.arg(args7[1], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose([
 		"",
@@ -225,10 +218,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const repeat2: number = 0;
-	let buffer: number[] = Array.from({ length: 4 }, () => {
-		return repeat2;
-	});
+	let buffer: number[] = Array<number>(4).fill(0);
 	const slice3: number[] = buffer;
 	let cursor: number[] | SliceMut<number> = Vec.sliceMut(slice3, 0, Vec.len(slice3));
 	const written: ResultType<undefined, IoError> = Io.SliceWrite.writeFmt(ref(() => {
@@ -237,7 +227,7 @@ export function main(): undefined {
 		cursor = value4;
 	}), Fmt.compose(["12"], [], []));
 	{
-		let unwound5 = false;
+		let unwound6 = false;
 		try {
 			let v7!: Arguments;
 			const args11: [number | bigint, number[], ResultType<undefined, IoError>] = [
@@ -329,11 +319,34 @@ export function main(): undefined {
 					}
 				}
 			}
-			const args13: [OptionType<undefined>, number | bigint] = [v9, fill<number[] | SliceMut<number>>(ref(() => {
+			const s2: OptionType<undefined> = v9;
+			const lent3: Ref<number[] | SliceMut<number>> = ref(() => {
 				return window;
 			}, (value6: number[] | SliceMut<number>) => {
 				window = value6;
-			}), Io.SliceWrite)] satisfies [OptionType<undefined>, number | bigint];
+			});
+			let given2!: number | bigint;
+			{
+				let unwound5 = false;
+				try {
+					given2 = fill<number[] | SliceMut<number>>(lent3, Io.SliceWrite);
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						{
+							lent3.v = derefPlace<number[] | SliceMut<number>>(lent3.v);
+						}
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						{
+							lent3.v = derefPlace<number[] | SliceMut<number>>(lent3.v);
+						}
+					}
+				}
+			}
+			const args13: [OptionType<undefined>, number | bigint] = [s2, given2] satisfies [OptionType<undefined>, number | bigint];
 			const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Unit.Debug).fmt), Fmt.arg(args13[1], Usize.Debug.fmt)] satisfies Argument[];
 			v8 = Fmt.compose([
 				"",
@@ -377,14 +390,14 @@ export function main(): undefined {
 			}]);
 			print(v10);
 			return;
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
 				dropGlue0(written);
 			});
-			throw thrown5;
+			throw thrown6;
 		} finally {
-			if (!unwound5) {
+			if (!unwound6) {
 				dropGlue0(written);
 			}
 		}

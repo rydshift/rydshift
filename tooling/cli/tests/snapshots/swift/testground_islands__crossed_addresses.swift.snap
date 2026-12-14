@@ -1,0 +1,385 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import RydshiftIsland_testground_islands
+
+extension crate {
+    public enum crossed_addresses {
+        public struct Visit {
+            public var from: RydshiftMirror.SocketAddr
+
+            public var lasted: RydshiftMirror.RustDuration
+
+            public var name: RydshiftMirror.RustString
+
+            public init(from: RydshiftMirror.SocketAddr, lasted: RydshiftMirror.RustDuration, name: RydshiftMirror.RustString) {
+                self.from = from
+                self.lasted = lasted
+                self.name = name
+            }
+
+            public static func _islandCodec() -> RydshiftMirror.IslandCodec<crate.crossed_addresses.Visit> {
+                func encode(_ value: crate.crossed_addresses.Visit, _ writer: inout RydshiftMirror.IslandWriter) throws(RydshiftMirror.Panic) -> () {
+                    try RydshiftMirror.IslandCodecs.socketAddr.encode(value.from, &writer)
+                    try RydshiftMirror.IslandCodecs.duration.encode(value.lasted, &writer)
+                    try RydshiftMirror.IslandCodecs.string.encode(value.name, &writer)
+                }
+                func decode(_ reader: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> crate.crossed_addresses.Visit {
+                    let field0 = try RydshiftMirror.IslandCodecs.socketAddr.decode(&reader)
+                    let field1 = try RydshiftMirror.IslandCodecs.duration.decode(&reader)
+                    let field2 = try RydshiftMirror.IslandCodecs.string.decode(&reader)
+                    return crate.crossed_addresses.Visit(from: field0, lasted: field1, name: field2)
+                }
+                return RydshiftMirror.IslandCodec(encode: encode, decode: decode)
+            }
+        }
+
+        public static func doubled(_ pause: RydshiftMirror.RustDuration) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.RustDuration> {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.duration.encode(pause, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_testground_islands_island_1644()
+            })
+            let value: Swift.Optional<RydshiftMirror.RustDuration> = try RydshiftMirror.IslandCodecs.option(RydshiftMirror.IslandCodecs.duration).decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func longest(_ pauses: Swift.ArraySlice<RydshiftMirror.RustDuration>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustDuration {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.slice(RydshiftMirror.IslandCodecs.duration).encode(pauses, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_testground_islands_island_1645()
+            })
+            let value: RydshiftMirror.RustDuration = try RydshiftMirror.IslandCodecs.duration.decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func between(_ earlier: RydshiftMirror.RustDuration, _ later: RydshiftMirror.RustDuration) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustDuration> {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.duration.encode(earlier, &writer)
+            try RydshiftMirror.IslandCodecs.duration.encode(later, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_testground_islands_island_1646()
+            })
+            let value: RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustDuration> = try RydshiftMirror.IslandCodecs.result(RydshiftMirror.IslandCodecs.duration, RydshiftMirror.IslandCodecs.duration).decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func next_short(_ address: RydshiftMirror.Ipv4Addr) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ipv4Addr {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.ipv4Addr.encode(address, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_testground_islands_island_1647()
+            })
+            let value: RydshiftMirror.Ipv4Addr = try RydshiftMirror.IslandCodecs.ipv4Addr.decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func next_long(_ address: RydshiftMirror.Ipv6Addr) throws(RydshiftMirror.Panic) -> RydshiftMirror.Ipv6Addr {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.ipv6Addr.encode(address, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_testground_islands_island_1648()
+            })
+            let value: RydshiftMirror.Ipv6Addr = try RydshiftMirror.IslandCodecs.ipv6Addr.decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func mapped(_ address: RydshiftMirror.IpAddr) throws(RydshiftMirror.Panic) -> RydshiftMirror.IpAddr {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.ipAddr.encode(address, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_testground_islands_island_1649()
+            })
+            let value: RydshiftMirror.IpAddr = try RydshiftMirror.IslandCodecs.ipAddr.decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func next_port(_ address: RydshiftMirror.SocketAddrV4) throws(RydshiftMirror.Panic) -> RydshiftMirror.SocketAddrV4 {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.socketAddrV4.encode(address, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_testground_islands_island_1650()
+            })
+            let value: RydshiftMirror.SocketAddrV4 = try RydshiftMirror.IslandCodecs.socketAddrV4.decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func rescoped(_ address: RydshiftMirror.SocketAddrV6) throws(RydshiftMirror.Panic) -> RydshiftMirror.SocketAddrV6 {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.socketAddrV6.encode(address, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_testground_islands_island_1651()
+            })
+            let value: RydshiftMirror.SocketAddrV6 = try RydshiftMirror.IslandCodecs.socketAddrV6.decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func at_each_port(_ address: RydshiftMirror.IpAddr, _ ports: Swift.ArraySlice<Swift.UInt16>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.SocketAddr> {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.ipAddr.encode(address, &writer)
+            try RydshiftMirror.IslandCodecs.slice(RydshiftMirror.IslandCodecs.u16).encode(ports, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_testground_islands_island_1652()
+            })
+            let value: RydshiftMirror.Vec<RydshiftMirror.SocketAddr> = try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.socketAddr).decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func prolonged(_ visit: crate.crossed_addresses.Visit) throws(RydshiftMirror.Panic) -> crate.crossed_addresses.Visit {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.crossed_addresses.Visit._islandCodec().encode(visit, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_testground_islands_island_1653()
+            })
+            let value: crate.crossed_addresses.Visit = try crate.crossed_addresses.Visit._islandCodec().decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func named(_ visit: crate.crossed_addresses.Visit) throws(RydshiftMirror.Panic) -> (RydshiftMirror.Str, RydshiftMirror.RustDuration, RydshiftMirror.IpAddr) {
+            var writer = RydshiftMirror.Island.begin()
+            try crate.crossed_addresses.Visit._islandCodec().encode(visit, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_testground_islands_island_1654()
+            })
+            let value: (RydshiftMirror.Str, RydshiftMirror.RustDuration, RydshiftMirror.IpAddr) = try RydshiftMirror.IslandCodecs.tuple(RydshiftMirror.IslandCodecs.text, RydshiftMirror.IslandCodecs.duration, RydshiftMirror.IslandCodecs.ipAddr).decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func by_address(_ visits: RydshiftMirror.Vec<(RydshiftMirror.IpAddr, RydshiftMirror.RustDuration)>) throws(RydshiftMirror.Panic) -> RydshiftMirror.BTreeMap<RydshiftMirror.IpAddr, RydshiftMirror.RustDuration> {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.tuple(RydshiftMirror.IslandCodecs.ipAddr, RydshiftMirror.IslandCodecs.duration)).encode(visits, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_testground_islands_island_1655()
+            })
+            let value: RydshiftMirror.BTreeMap<RydshiftMirror.IpAddr, RydshiftMirror.RustDuration> = try RydshiftMirror.IslandCodecs.btreeMap(RydshiftMirror.IslandCodecs.ipAddr, RydshiftMirror.IslandCodecs.duration, RydshiftMirror.IpAddr.Ord.self).decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func distinct(_ pauses: RydshiftMirror.BTreeSet<RydshiftMirror.RustDuration>) throws(RydshiftMirror.Panic) -> Swift.UInt {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.btreeSet(RydshiftMirror.IslandCodecs.duration, RydshiftMirror.RustDuration.Ord.self).encode(pauses, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_testground_islands_island_1656()
+            })
+            let value: Swift.UInt = try RydshiftMirror.IslandCodecs.usize.decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func ports(_ listening: RydshiftMirror.HashMap<RydshiftMirror.SocketAddr, Swift.UInt8, RydshiftMirror.RandomState>) throws(RydshiftMirror.Panic) -> RydshiftMirror.HashMap<RydshiftMirror.SocketAddr, Swift.UInt16, RydshiftMirror.RandomState> {
+            var writer = RydshiftMirror.Island.begin()
+            try RydshiftMirror.IslandCodecs.hashMap(RydshiftMirror.IslandCodecs.socketAddr, RydshiftMirror.IslandCodecs.u8, RydshiftMirror.SocketAddr.Hash.self, RydshiftMirror.SocketAddr.PartialEq.self, RydshiftMirror.TableGroup.wide).encode(listening, &writer)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_testground_islands_island_1657()
+            })
+            let value: RydshiftMirror.HashMap<RydshiftMirror.SocketAddr, Swift.UInt16, RydshiftMirror.RandomState> = try RydshiftMirror.IslandCodecs.hashMap(RydshiftMirror.IslandCodecs.socketAddr, RydshiftMirror.IslandCodecs.u16, RydshiftMirror.SocketAddr.Hash.self, RydshiftMirror.SocketAddr.PartialEq.self, RydshiftMirror.TableGroup.wide).decode(&reader)
+            try reader.finish()
+            return value
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let pause: RydshiftMirror.RustDuration = try RydshiftMirror.RustDuration.new((90 as Swift.UInt64), (250000001 as Swift.UInt32))
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: (Swift.Optional<RydshiftMirror.RustDuration>, Swift.Optional<RydshiftMirror.RustDuration>, RydshiftMirror.RustDuration) = (try crate.crossed_addresses.doubled(pause), try crate.crossed_addresses.doubled(RydshiftMirror.RustDuration.MAX), try crate.crossed_addresses.longest([pause, RydshiftMirror.RustDuration.fromMicros((7 as Swift.UInt64)), RydshiftMirror.RustDuration.ZERO][...]))
+                let value_1: Swift.Optional<RydshiftMirror.RustDuration> = args.0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<RydshiftMirror.RustDuration>.Debug<RydshiftMirror.RustDuration.Debug>.fmt(value_1, formatter)
+                }
+                let value_3: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                let value_2: Swift.Optional<RydshiftMirror.RustDuration> = args.1
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<RydshiftMirror.RustDuration>.Debug<RydshiftMirror.RustDuration.Debug>.fmt(value_2, formatter_1)
+                }
+                let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_1)
+                let value_4: RydshiftMirror.RustDuration = args.2
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustDuration.Debug.fmt(value_4, formatter_2)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_3, value_5, RydshiftMirror.Argument(called_closure_2)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value)
+            }
+            do {
+                var value_6: RydshiftMirror.Arguments
+                let args_2: (RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustDuration>, RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustDuration>) = (try crate.crossed_addresses.between(RydshiftMirror.RustDuration.fromMillis((5 as Swift.UInt64)), pause), try crate.crossed_addresses.between(pause, RydshiftMirror.RustDuration.fromMillis((5 as Swift.UInt64))))
+                let value_7: RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustDuration> = args_2.0
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustDuration>.Debug<RydshiftMirror.RustDuration.Debug, RydshiftMirror.RustDuration.Debug>.fmt(value_7, formatter_3)
+                }
+                let value_9: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_3)
+                let value_8: RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustDuration> = args_2.1
+                let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustResult<RydshiftMirror.RustDuration, RydshiftMirror.RustDuration>.Debug<RydshiftMirror.RustDuration.Debug, RydshiftMirror.RustDuration.Debug>.fmt(value_8, formatter_4)
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_9, RydshiftMirror.Argument(called_closure_4)]
+                value_6 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_6)
+            }
+            let short: RydshiftMirror.Ipv4Addr = RydshiftMirror.Ipv4Addr.new((192 as Swift.UInt8), (168 as Swift.UInt8), (4 as Swift.UInt8), (250 as Swift.UInt8))
+            let long: RydshiftMirror.Ipv6Addr = RydshiftMirror.Ipv6Addr.new((65152 as Swift.UInt16), (0 as Swift.UInt16), (0 as Swift.UInt16), (0 as Swift.UInt16), (28 as Swift.UInt16), (0 as Swift.UInt16), (255 as Swift.UInt16), (9 as Swift.UInt16))
+            do {
+                var value_10: RydshiftMirror.Arguments
+                let args_4: (RydshiftMirror.Ipv4Addr, RydshiftMirror.Ipv4Addr, RydshiftMirror.Ipv6Addr, RydshiftMirror.Ipv6Addr) = (try crate.crossed_addresses.next_short(short), try crate.crossed_addresses.next_short(RydshiftMirror.Ipv4Addr.BROADCAST), try crate.crossed_addresses.next_long(long), try crate.crossed_addresses.next_long(try RydshiftMirror.Ipv6Addr.FromBits.from((340282366920938463463374607431768211455 as Swift.UInt128))))
+                let value_11: RydshiftMirror.Ipv4Addr = args_4.0
+                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Ipv4Addr.Display.fmt(value_11, formatter_5)
+                }
+                let value_13: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_5)
+                let value_12: RydshiftMirror.Ipv4Addr = args_4.1
+                let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Ipv4Addr.Display.fmt(value_12, formatter_6)
+                }
+                let value_15: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_6)
+                let value_14: RydshiftMirror.Ipv6Addr = args_4.2
+                let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Ipv6Addr.Display.fmt(value_14, formatter_7)
+                }
+                let value_17: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_7)
+                let value_16: RydshiftMirror.Ipv6Addr = args_4.3
+                let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Ipv6Addr.Display.fmt(value_16, formatter_8)
+                }
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [value_13, value_15, value_17, RydshiftMirror.Argument(called_closure_8)]
+                value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_10)
+            }
+            do {
+                var value_18: RydshiftMirror.Arguments
+                let args_6: (RydshiftMirror.IpAddr, RydshiftMirror.IpAddr, RydshiftMirror.IpAddr) = (try crate.crossed_addresses.mapped(RydshiftMirror.IpAddr.v4(short)), try crate.crossed_addresses.mapped(try crate.crossed_addresses.mapped(RydshiftMirror.IpAddr.v4(short))), try crate.crossed_addresses.mapped(RydshiftMirror.IpAddr.v6(long)))
+                let value_19: RydshiftMirror.IpAddr = args_6.0
+                let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.IpAddr.Display.fmt(value_19, formatter_9)
+                }
+                let value_21: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_9)
+                let value_20: RydshiftMirror.IpAddr = args_6.1
+                let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.IpAddr.Display.fmt(value_20, formatter_10)
+                }
+                let value_23: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_10)
+                let value_22: RydshiftMirror.IpAddr = args_6.2
+                let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_11: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.IpAddr.Display.fmt(value_22, formatter_11)
+                }
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [value_21, value_23, RydshiftMirror.Argument(called_closure_11)]
+                value_18 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_18)
+            }
+            do {
+                var value_24: RydshiftMirror.Arguments
+                let args_8: (RydshiftMirror.SocketAddrV4, RydshiftMirror.SocketAddrV6) = (try crate.crossed_addresses.next_port(RydshiftMirror.SocketAddrV4.new(short, (65535 as Swift.UInt16))), try crate.crossed_addresses.rescoped(RydshiftMirror.SocketAddrV6.new(long, (443 as Swift.UInt16), (7 as Swift.UInt32), (4294967295 as Swift.UInt32))))
+                let value_25: RydshiftMirror.SocketAddrV4 = args_8.0
+                let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_12: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.SocketAddrV4.Display.fmt(value_25, formatter_12)
+                }
+                let value_27: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_12)
+                let value_26: RydshiftMirror.SocketAddrV6 = args_8.1
+                let called_closure_13: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_13: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.SocketAddrV6.Display.fmt(value_26, formatter_13)
+                }
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [value_27, RydshiftMirror.Argument(called_closure_13)]
+                value_24 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                try RydshiftMirror.Io.print(value_24)
+            }
+            do {
+                var value_28: RydshiftMirror.Arguments
+                let temporary: RydshiftMirror.Vec<RydshiftMirror.SocketAddr> = try crate.crossed_addresses.at_each_port(RydshiftMirror.IpAddr.v6(long), [(0 as Swift.UInt16), (80 as Swift.UInt16), (65535 as Swift.UInt16)][...])
+                let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Vec<RydshiftMirror.SocketAddr>> = RydshiftMirror.Tuple1(temporary)
+                let value_29: RydshiftMirror.Vec<RydshiftMirror.SocketAddr> = args_10._0
+                let called_closure_14: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_14: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<RydshiftMirror.SocketAddr>.Debug<RydshiftMirror.SocketAddr.Debug>.fmt(value_29, formatter_14)
+                }
+                let args_11: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_14)]
+                value_28 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_11)
+                try RydshiftMirror.Io.print(value_28)
+            }
+            let visit: crate.crossed_addresses.Visit = try crate.crossed_addresses.prolonged(crate.crossed_addresses.Visit(from: RydshiftMirror.SocketAddr.new(RydshiftMirror.IpAddr.v4(short), (8080 as Swift.UInt16)), lasted: try RydshiftMirror.RustDuration.new((90 as Swift.UInt64), (999999999 as Swift.UInt32)), name: RydshiftMirror.RustString(RydshiftMirror.Str("morning"))))
+            do {
+                var value_30: RydshiftMirror.Arguments
+                let args_12: (RydshiftMirror.SocketAddr, RydshiftMirror.RustDuration, RydshiftMirror.RustString) = (visit.from, visit.lasted, visit.name)
+                let value_31: RydshiftMirror.SocketAddr = args_12.0
+                let called_closure_15: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.SocketAddr.Display.fmt(value_31, formatter_15)
+                }
+                let value_33: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_15)
+                let value_32: RydshiftMirror.RustDuration = args_12.1
+                let called_closure_16: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_16: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustDuration.Debug.fmt(value_32, formatter_16)
+                }
+                let value_35: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_16)
+                let value_34: RydshiftMirror.RustString = args_12.2
+                let called_closure_17: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_17: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_34, formatter_17)
+                }
+                let args_13: Swift.Array<RydshiftMirror.Argument> = [value_33, value_35, RydshiftMirror.Argument(called_closure_17)]
+                value_30 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
+                try RydshiftMirror.Io.print(value_30)
+            }
+            do {
+                var value_36: RydshiftMirror.Arguments
+                let args_14: RydshiftMirror.Tuple1<(RydshiftMirror.Str, RydshiftMirror.RustDuration, RydshiftMirror.IpAddr)> = RydshiftMirror.Tuple1(try crate.crossed_addresses.named(visit))
+                let value_37: (RydshiftMirror.Str, RydshiftMirror.RustDuration, RydshiftMirror.IpAddr) = args_14._0
+                let called_closure_18: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_18: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.TupleDebug<RydshiftMirror.Str.Debug, RydshiftMirror.RustDuration.Debug, RydshiftMirror.IpAddr.Debug>.fmt(value_37, formatter_18)
+                }
+                let args_15: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_18)]
+                value_36 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_15)
+                try RydshiftMirror.Io.print(value_36)
+            }
+            do {
+                var value_38: RydshiftMirror.Arguments
+                let temporary_1: RydshiftMirror.BTreeMap<RydshiftMirror.IpAddr, RydshiftMirror.RustDuration> = try crate.crossed_addresses.by_address(RydshiftMirror.Vec<(RydshiftMirror.IpAddr, RydshiftMirror.RustDuration)>(elements: [(RydshiftMirror.IpAddr.v6(long), pause), (RydshiftMirror.IpAddr.v4(short), pause), (RydshiftMirror.IpAddr.v6(long), RydshiftMirror.RustDuration.fromSecs((1 as Swift.UInt64)))], growth: RydshiftMirror.VecGrowth(size: (40 as Swift.Int), align: (8 as Swift.Int))))
+                let args_16: RydshiftMirror.Tuple1<RydshiftMirror.BTreeMap<RydshiftMirror.IpAddr, RydshiftMirror.RustDuration>> = RydshiftMirror.Tuple1(temporary_1)
+                let value_39: RydshiftMirror.BTreeMap<RydshiftMirror.IpAddr, RydshiftMirror.RustDuration> = args_16._0
+                let called_closure_19: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_19: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.BTreeMap<RydshiftMirror.IpAddr, RydshiftMirror.RustDuration>.Debug<RydshiftMirror.IpAddr.Debug, RydshiftMirror.RustDuration.Debug>.fmt(value_39, formatter_19)
+                }
+                let args_17: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_19)]
+                value_38 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_17)
+                try RydshiftMirror.Io.print(value_38)
+            }
+            do {
+                var value_40: RydshiftMirror.Arguments
+                let args_18: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(try crate.crossed_addresses.distinct(try RydshiftMirror.BTreeSet<RydshiftMirror.RustDuration>.gathered(RydshiftMirror.Elements([pause, RydshiftMirror.RustDuration.ZERO, pause], .sequential), RydshiftMirror.RustDuration.Ord.self, RydshiftMirror.EqPartialEq<RydshiftMirror.RustDuration.PartialEq>.self, RydshiftMirror.SortLayout(size: (16 as Swift.Int), copy: true, freeze: true))))
+                let value_41: Swift.UInt = args_18._0
+                let called_closure_20: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_20: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_41, formatter_20)
+                }
+                let args_19: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_20)]
+                value_40 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_19)
+                try RydshiftMirror.Io.print(value_40)
+            }
+            let called_closure_21: () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RandomState in
+                return try RydshiftMirror.RandomState.Default.`default`()
+            }
+            let listening: RydshiftMirror.Vec<(RydshiftMirror.SocketAddr, Swift.UInt16)> = try (try crate.crossed_addresses.ports(try RydshiftMirror.HashMap<RydshiftMirror.SocketAddr, Swift.UInt8, RydshiftMirror.RandomState>.gathered(RydshiftMirror.Elements([(RydshiftMirror.SocketAddr.new(RydshiftMirror.IpAddr.v4(short), (22 as Swift.UInt16)), (1 as Swift.UInt8)), (RydshiftMirror.SocketAddr.new(RydshiftMirror.IpAddr.v6(long), (22 as Swift.UInt16)), (2 as Swift.UInt8))], .sequential), called_closure_21, RydshiftMirror.SocketAddr.Hash.self, RydshiftMirror.EqPartialEq<RydshiftMirror.SocketAddr.PartialEq>.self, RydshiftMirror.RandomState.BuildHasher.self, (36 as Swift.Int), RydshiftMirror.TableGroup.wide))).intoIter().collectVec(RydshiftMirror.VecGrowth(size: (36 as Swift.Int), align: (4 as Swift.Int)))
+            try RydshiftMirror.Sorts.sort(&listening.elements, RydshiftMirror.TuplePartialOrd<RydshiftMirror.SocketAddr.PartialOrd, RydshiftMirror.Integer<Swift.UInt16>.PartialOrd>.self, RydshiftMirror.SortLayout(size: (36 as Swift.Int), copy: true, freeze: true))
+            do {
+                var value_42: RydshiftMirror.Arguments
+                let args_20: RydshiftMirror.Tuple1<RydshiftMirror.Vec<(RydshiftMirror.SocketAddr, Swift.UInt16)>> = RydshiftMirror.Tuple1(listening)
+                let value_43: RydshiftMirror.Vec<(RydshiftMirror.SocketAddr, Swift.UInt16)> = args_20._0
+                let called_closure_22: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_21: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<(RydshiftMirror.SocketAddr, Swift.UInt16)>.Debug<RydshiftMirror.TupleDebug<RydshiftMirror.SocketAddr.Debug, RydshiftMirror.Integer<Swift.UInt16>.Debug>>.fmt(value_43, formatter_21)
+                }
+                let args_21: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_22)]
+                value_42 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_21)
+                try RydshiftMirror.Io.print(value_42)
+            }
+            return
+        }
+    }
+}

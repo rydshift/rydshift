@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -150,23 +150,19 @@ extension crate {
                 var live_mut_ref_2: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
-                        let called_closure_0: () -> RydshiftMirror.RefMut<Swift.Int32> = { () -> RydshiftMirror.RefMut<Swift.Int32> in
+                        let value = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<Swift.Int32> in
                             return mut_ref_1
-                        }
-                        let called_closure_1: (RydshiftMirror.RefMut<Swift.Int32>) -> () = { (written: RydshiftMirror.RefMut<Swift.Int32>) -> () in
+                        }, set: { (written: RydshiftMirror.RefMut<Swift.Int32>) -> () in
                             mut_ref_1 = written
-                        }
-                        let value = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1).value.place
+                        }).value.place
                         value.value = try RydshiftMirror.Integer<Swift.Int32>.add(value.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/giga_complex.rs", line: (116 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     }
                     do {
-                        let called_closure_2: () -> RydshiftMirror.RefMut<Swift.Int32> = { () -> RydshiftMirror.RefMut<Swift.Int32> in
+                        let value_1 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<Swift.Int32> in
                             return mut_ref_2
-                        }
-                        let called_closure_3: (RydshiftMirror.RefMut<Swift.Int32>) -> () = { (written_1: RydshiftMirror.RefMut<Swift.Int32>) -> () in
+                        }, set: { (written_1: RydshiftMirror.RefMut<Swift.Int32>) -> () in
                             mut_ref_2 = written_1
-                        }
-                        let value_1 = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3).value.place
+                        }).value.place
                         value_1.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/giga_complex.rs", line: (117 as Swift.UInt32), column: (5 as Swift.UInt32)))
                     }
                     if RydshiftMirror.Live.holds(live_mut_ref_2) {
@@ -179,21 +175,21 @@ extension crate {
                     }
                     return
                 } catch let panic {
-                    let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if RydshiftMirror.Live.holds(live_mut_ref_2) {
                             mut_ref_2.drop()
                         }
                     }
-                    RydshiftMirror.Panics.unwinding(panic, called_closure_4)
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                     throw panic
                 }
             } catch let panic_1 {
-                let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_mut_ref_1) {
                         mut_ref_1.drop()
                     }
                 }
-                RydshiftMirror.Panics.unwinding(panic_1, called_closure_5)
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
                 throw panic_1
             }
         }

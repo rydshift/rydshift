@@ -566,13 +566,15 @@ export function testWildcardWithBinding(values: [number, number, number]): numbe
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
 export function main(): undefined {
-	loop: for (const item of [
+	const items: number[] = [
 		0,
 		1,
 		2,
 		99
-	] satisfies number[]) {
-		const value: number = item;
+	] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: number = items[i] as number;
 		let v!: Arguments;
 		const args: [RustStringType, number] = [testBasicMatch(value), value] satisfies [RustStringType, number];
 		const args2: Argument[] = [Fmt.arg(args[1], I32.Display.fmt), Fmt.arg(args[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -603,7 +605,7 @@ export function main(): undefined {
 		}]);
 		print(v);
 	}
-	loop2: for (const item2 of [
+	const items2: Color[] = [
 		({ tag: "Red" } satisfies Color) as Color,
 		({ tag: "Green" } satisfies Color) as Color,
 		({ tag: "Blue" } satisfies Color) as Color,
@@ -617,8 +619,10 @@ export function main(): undefined {
 			tag: "Named",
 			name: RustString.toString("crimson", Str.Display)
 		} satisfies Color) as Color
-	] satisfies Color[]) {
-		const color: Color = item2;
+	] satisfies Color[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const color: Color = items2[i2] as Color;
 		let v2!: Arguments;
 		const args3: [RustStringType] = [testEnumMatch(color)] satisfies [RustStringType];
 		const args4: Argument[] = [Fmt.arg(args3[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -635,13 +639,15 @@ export function main(): undefined {
 		}]);
 		print(v2);
 	}
-	loop3: for (const item3 of [
+	const items3: [number, number][] = [
 		[0, 0] satisfies [number, number],
 		[0, 4] satisfies [number, number],
 		[3, 0] satisfies [number, number],
 		[3, 4] satisfies [number, number]
-	] satisfies [number, number][]) {
-		const point: [number, number] = item3;
+	] satisfies [number, number][];
+	const len3 = items3.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const point: [number, number] = items3[i3] as [number, number];
 		let v3!: Arguments;
 		const args5: [RustStringType, [number, number]] = [testTupleMatch(point), point] satisfies [RustStringType, [number, number]];
 		const args6: Argument[] = [Fmt.arg(args5[1], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt), Fmt.arg(args5[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -672,7 +678,7 @@ export function main(): undefined {
 		}]);
 		print(v3);
 	}
-	loop4: for (const item4 of [
+	const items4: Point[] = [
 		{
 			x: 0,
 			y: 0
@@ -689,8 +695,10 @@ export function main(): undefined {
 			x: 3,
 			y: 4
 		} satisfies Point
-	] satisfies Point[]) {
-		const point2: Point = item4;
+	] satisfies Point[];
+	const len4 = items4.length;
+	loop4: for (let i4 = 0; i4 < len4; i4 = i4 + 1) {
+		const point2: Point = items4[i4] as Point;
 		let v4!: Arguments;
 		const args7: [RustStringType] = [testStructMatch(point2)] satisfies [RustStringType];
 		const args8: Argument[] = [Fmt.arg(args7[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -707,13 +715,15 @@ export function main(): undefined {
 		}]);
 		print(v4);
 	}
-	loop5: for (const item5 of [
+	const items5: number[] = [
 		-1,
 		0,
 		5,
 		10
-	] satisfies number[]) {
-		const value2: number = item5;
+	] satisfies number[];
+	const len5 = items5.length;
+	loop5: for (let i5 = 0; i5 < len5; i5 = i5 + 1) {
+		const value2: number = items5[i5] as number;
 		let v5!: Arguments;
 		const args9: [RustStringType, number] = [testGuardClauses(value2), value2] satisfies [RustStringType, number];
 		const args10: Argument[] = [Fmt.arg(args9[1], I32.Display.fmt), Fmt.arg(args9[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -744,14 +754,16 @@ export function main(): undefined {
 		}]);
 		print(v5);
 	}
-	loop6: for (const item6 of [
+	const items6: number[] = [
 		0,
 		3,
 		8,
 		15,
 		50
-	] satisfies number[]) {
-		const value3: number = item6;
+	] satisfies number[];
+	const len6 = items6.length;
+	loop6: for (let i6 = 0; i6 < len6; i6 = i6 + 1) {
+		const value3: number = items6[i6] as number;
 		let v6!: Arguments;
 		const args11: [RustStringType, number] = [testRangeMatch(value3), value3] satisfies [RustStringType, number];
 		const args12: Argument[] = [Fmt.arg(args11[1], I32.Display.fmt), Fmt.arg(args11[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -782,14 +794,16 @@ export function main(): undefined {
 		}]);
 		print(v6);
 	}
-	loop7: for (const item7 of [
+	const items7: string[] = [
 		"a",
 		"e",
 		"5",
 		"x",
 		"!"
-	] satisfies string[]) {
-		const value4: string = item7;
+	] satisfies string[];
+	const len7 = items7.length;
+	loop7: for (let i7 = 0; i7 < len7; i7 = i7 + 1) {
+		const value4: string = items7[i7] as string;
 		let v7!: Arguments;
 		const args13: [RustStringType, string] = [testOrPatterns(value4), value4] satisfies [RustStringType, string];
 		const args14: Argument[] = [Fmt.arg(args13[1], Char.Debug.fmt), Fmt.arg(args13[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -820,13 +834,15 @@ export function main(): undefined {
 		}]);
 		print(v7);
 	}
-	loop8: for (const item8 of [
+	const items8: OptionType<[number, number]>[] = [
 		null,
 		some([0, 0] satisfies [number, number]),
 		some([4, 4] satisfies [number, number]),
 		some([2, 3] satisfies [number, number])
-	] satisfies OptionType<[number, number]>[]) {
-		const value5: OptionType<[number, number]> = item8;
+	] satisfies OptionType<[number, number]>[];
+	const len8 = items8.length;
+	loop8: for (let i8 = 0; i8 < len8; i8 = i8 + 1) {
+		const value5: OptionType<[number, number]> = items8[i8] as OptionType<[number, number]>;
 		let v8!: Arguments;
 		const args15: [RustStringType, OptionType<[number, number]>] = [testNestedMatch(value5), value5] satisfies [RustStringType, OptionType<[number, number]>];
 		const args16: Argument[] = [Fmt.arg(args15[1], Option.Debug(Tuple.Debug<[number, number]>([I32.Debug, I32.Debug])).fmt), Fmt.arg(args15[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -857,7 +873,7 @@ export function main(): undefined {
 		}]);
 		print(v8);
 	}
-	loop9: for (const item9 of [
+	const items9: ResultType<Point, RustStringType>[] = [
 		ok({
 			x: 0,
 			y: 0
@@ -871,8 +887,10 @@ export function main(): undefined {
 			y: 2
 		} satisfies Point),
 		err(RustString.toString("bad", Str.Display))
-	] satisfies ResultType<Point, RustStringType>[]) {
-		const result: ResultType<Point, RustStringType> = item9;
+	] satisfies ResultType<Point, RustStringType>[];
+	const len9 = items9.length;
+	loop9: for (let i9 = 0; i9 < len9; i9 = i9 + 1) {
+		const result: ResultType<Point, RustStringType> = items9[i9] as ResultType<Point, RustStringType>;
 		let v9!: Arguments;
 		const args17: [RustStringType] = [testComplexEnumMatch(result)] satisfies [RustStringType];
 		const args18: Argument[] = [Fmt.arg(args17[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -889,7 +907,7 @@ export function main(): undefined {
 		}]);
 		print(v9);
 	}
-	loop10: for (const item10 of [
+	const items10: [number, number, number][] = [
 		[
 			11,
 			1,
@@ -910,8 +928,10 @@ export function main(): undefined {
 			2,
 			3
 		] satisfies [number, number, number]
-	] satisfies [number, number, number][]) {
-		const values: [number, number, number] = item10;
+	] satisfies [number, number, number][];
+	const len10 = items10.length;
+	loop10: for (let i10 = 0; i10 < len10; i10 = i10 + 1) {
+		const values: [number, number, number] = items10[i10] as [number, number, number];
 		let v10!: Arguments;
 		const args19: [number, [number, number, number]] = [testWildcardWithBinding(values), values] satisfies [number, [number, number, number]];
 		const args20: Argument[] = [Fmt.arg(args19[1], Tuple.Debug<[number, number, number]>([

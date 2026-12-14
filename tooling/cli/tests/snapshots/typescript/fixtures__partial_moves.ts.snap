@@ -91,7 +91,7 @@ function dropGlue6(value: Slot): void {
 		}
 	}
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -112,22 +112,22 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Pair = {
+export type Pair = {
 	left: Noisy;
 	right: Noisy;
 };
-type Nested = {
+export type Nested = {
 	pair: Pair;
 	extra: Noisy;
 };
-type Slot = {
+export type Slot = {
 	readonly tag: "Full";
 	0: Noisy;
 	1: Noisy;
 } | {
 	readonly tag: "Empty";
 };
-function consume(value: Noisy): undefined {
+export function consume(value: Noisy): undefined {
 	{
 		let unwound = false;
 		try {
@@ -160,46 +160,22 @@ function consume(value: Noisy): undefined {
 		}
 	}
 }
-function fieldMove(): undefined {
-	const held: Noisy = { 0: "left" } satisfies Noisy;
-	let s!: Noisy;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: "right" } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
+export function fieldMove(): undefined {
 	const pair: Pair = {
-		left: held,
-		right: s
+		left: { 0: "left" } satisfies Noisy,
+		right: { 0: "right" } satisfies Noisy
 	} satisfies Pair;
 	let moved = false;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
 			moved = true;
 			consume(pair.left);
 			print(Fmt.compose(["end field_move\n"], [], []));
 			return;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				{
 					if (!moved) {
 						dropGlue0(pair.left);
@@ -207,9 +183,9 @@ function fieldMove(): undefined {
 					dropGlue0(pair.right);
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				{
 					if (!moved) {
 						dropGlue0(pair.left);
@@ -220,38 +196,14 @@ function fieldMove(): undefined {
 		}
 	}
 }
-function conditionalFieldMove(flag: boolean): undefined {
-	const held: Noisy = { 0: "cond-left" } satisfies Noisy;
-	let s!: Noisy;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: "cond-right" } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
+export function conditionalFieldMove(flag: boolean): undefined {
 	const pair: Pair = {
-		left: held,
-		right: s
+		left: { 0: "cond-left" } satisfies Noisy,
+		right: { 0: "cond-right" } satisfies Noisy
 	} satisfies Pair;
 	let moved = false;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
 			if (flag) {
 				moved = true;
@@ -273,9 +225,9 @@ function conditionalFieldMove(flag: boolean): undefined {
 			}]);
 			print(v);
 			return;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				{
 					dropGlue0(pair.left);
 					if (!moved) {
@@ -283,9 +235,9 @@ function conditionalFieldMove(flag: boolean): undefined {
 					}
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				{
 					dropGlue0(pair.left);
 					if (!moved) {
@@ -296,70 +248,22 @@ function conditionalFieldMove(flag: boolean): undefined {
 		}
 	}
 }
-function nestedMove(): undefined {
-	const held: Noisy = { 0: "n-left" } satisfies Noisy;
-	let s!: Noisy;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: "n-right" } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
-	const held2: Pair = {
-		left: held,
-		right: s
-	} satisfies Pair;
-	let s2!: Noisy;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			s2 = { 0: "n-extra" } satisfies Noisy;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue1(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue1(held2);
-				}
-			}
-		}
-	}
+export function nestedMove(): undefined {
 	const nested: Nested = {
-		pair: held2,
-		extra: s2
+		pair: {
+			left: { 0: "n-left" } satisfies Noisy,
+			right: { 0: "n-right" } satisfies Noisy
+		} satisfies Pair,
+		extra: { 0: "n-extra" } satisfies Noisy
 	} satisfies Nested;
 	let moved = false;
 	{
-		let unwound4 = false;
+		let unwound2 = false;
 		try {
 			moved = true;
 			const taken: Noisy = nested.pair.right;
 			{
-				let unwound3 = false;
+				let unwound = false;
 				try {
 					let v!: Arguments;
 					const args: [string, string] = [taken[0], nested.extra[0]] satisfies [string, string];
@@ -392,21 +296,21 @@ function nestedMove(): undefined {
 					print(v);
 					print(Fmt.compose(["end nested\n"], [], []));
 					return;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						dropGlue0(taken);
 					});
-					throw thrown3;
+					throw thrown;
 				} finally {
-					if (!unwound3) {
+					if (!unwound) {
 						dropGlue0(taken);
 					}
 				}
 			}
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				{
 					dropGlue0(nested.pair.left);
 					if (!moved) {
@@ -415,9 +319,9 @@ function nestedMove(): undefined {
 					dropGlue0(nested.extra);
 				}
 			});
-			throw thrown4;
+			throw thrown2;
 		} finally {
-			if (!unwound4) {
+			if (!unwound2) {
 				{
 					dropGlue0(nested.pair.left);
 					if (!moved) {
@@ -429,70 +333,20 @@ function nestedMove(): undefined {
 		}
 	}
 }
-function tupleMove(): undefined {
-	const held2: Noisy = { 0: "t0" } satisfies Noisy;
-	let s2!: Noisy;
-	let s3!: Noisy;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			const held: Noisy = { 0: "t1" } satisfies Noisy;
-			let s!: Noisy;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: "t2" } satisfies Noisy;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue0(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue0(held);
-						}
-					}
-				}
-			}
-			s2 = held;
-			s3 = s;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			}
-		}
-	}
+export function tupleMove(): undefined {
 	const tuple: [Noisy, Noisy, Noisy] = [
-		held2,
-		s2,
-		s3
+		{ 0: "t0" } satisfies Noisy,
+		{ 0: "t1" } satisfies Noisy,
+		{ 0: "t2" } satisfies Noisy
 	] satisfies [Noisy, Noisy, Noisy];
 	let moved = false;
 	{
-		let unwound4 = false;
+		let unwound2 = false;
 		try {
 			moved = true;
 			const middle: Noisy = tuple[1];
 			{
-				let unwound3 = false;
+				let unwound = false;
 				try {
 					let v!: Arguments;
 					const args: [string] = [middle[0]] satisfies [string];
@@ -511,21 +365,21 @@ function tupleMove(): undefined {
 					print(v);
 					print(Fmt.compose(["end tuple\n"], [], []));
 					return;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						dropGlue0(middle);
 					});
-					throw thrown3;
+					throw thrown;
 				} finally {
-					if (!unwound3) {
+					if (!unwound) {
 						dropGlue0(middle);
 					}
 				}
 			}
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				{
 					dropGlue0(tuple[0]);
 					if (!moved) {
@@ -534,9 +388,9 @@ function tupleMove(): undefined {
 					dropGlue0(tuple[2]);
 				}
 			});
-			throw thrown4;
+			throw thrown2;
 		} finally {
-			if (!unwound4) {
+			if (!unwound2) {
 				{
 					dropGlue0(tuple[0]);
 					if (!moved) {
@@ -548,45 +402,21 @@ function tupleMove(): undefined {
 		}
 	}
 }
-function patternPartial(): undefined {
-	const held: Noisy = { 0: "p-left" } satisfies Noisy;
-	let s!: Noisy;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: "p-right" } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
+export function patternPartial(): undefined {
 	const pair: Pair = {
-		left: held,
-		right: s
+		left: { 0: "p-left" } satisfies Noisy,
+		right: { 0: "p-right" } satisfies Noisy
 	} satisfies Pair;
 	let moved = false;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			moved = true;
 			let left!: Noisy;
 			const patternValue = pair;
 			true && (left = patternValue.left, true);
 			{
-				let unwound2 = false;
+				let unwound = false;
 				try {
 					let v!: Arguments;
 					const args: [string] = [left[0]] satisfies [string];
@@ -605,21 +435,21 @@ function patternPartial(): undefined {
 					print(v);
 					print(Fmt.compose(["end pattern_partial\n"], [], []));
 					return;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						dropGlue0(left);
 					});
-					throw thrown2;
+					throw thrown;
 				} finally {
-					if (!unwound2) {
+					if (!unwound) {
 						dropGlue0(left);
 					}
 				}
 			}
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				{
 					if (!moved) {
 						dropGlue0(pair.left);
@@ -627,9 +457,9 @@ function patternPartial(): undefined {
 					dropGlue0(pair.right);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				{
 					if (!moved) {
 						dropGlue0(pair.left);
@@ -640,39 +470,15 @@ function patternPartial(): undefined {
 		}
 	}
 }
-function patternWhole(): undefined {
-	const held: Noisy = { 0: "w-left" } satisfies Noisy;
-	let s!: Noisy;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: "w-right" } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
+export function patternWhole(): undefined {
 	const pair: Pair = {
-		left: held,
-		right: s
+		left: { 0: "w-left" } satisfies Noisy,
+		right: { 0: "w-right" } satisfies Noisy
 	} satisfies Pair;
 	let moved = false;
 	let moved2 = false;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			moved = true;
 			moved2 = true;
@@ -681,7 +487,7 @@ function patternWhole(): undefined {
 			const patternValue = pair;
 			true && (left = patternValue.left, true) && (right = patternValue.right, true);
 			{
-				let unwound2 = false;
+				let unwound = false;
 				try {
 					let v!: Arguments;
 					const args: [string, string] = [left[0], right[0]] satisfies [string, string];
@@ -714,9 +520,9 @@ function patternWhole(): undefined {
 					print(v);
 					print(Fmt.compose(["end pattern_whole\n"], [], []));
 					return;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						let failure!: unknown;
 						try {
 							dropGlue0(right);
@@ -732,9 +538,9 @@ function patternWhole(): undefined {
 							throw continueUnwinding(failure);
 						}
 					});
-					throw thrown2;
+					throw thrown;
 				} finally {
-					if (!unwound2) {
+					if (!unwound) {
 						let failure!: unknown;
 						try {
 							dropGlue0(right);
@@ -752,9 +558,9 @@ function patternWhole(): undefined {
 					}
 				}
 			}
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				{
 					if (!moved) {
 						dropGlue0(pair.left);
@@ -764,9 +570,9 @@ function patternWhole(): undefined {
 					}
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				{
 					if (!moved) {
 						dropGlue0(pair.left);
@@ -779,7 +585,7 @@ function patternWhole(): undefined {
 		}
 	}
 }
-function matchOption(slot: OptionType<Noisy>): undefined {
+export function matchOption(slot: OptionType<Noisy>): undefined {
 	let moved = false;
 	{
 		let unwound2 = false;
@@ -825,7 +631,7 @@ function matchOption(slot: OptionType<Noisy>): undefined {
 				print(Fmt.compose(["none\n"], [], []));
 			}
 			if (!matched) {
-				panicLiteral("internal error: entered unreachable code: no match arm matched");
+				return panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			print(Fmt.compose(["end match_option\n"], [], []));
 			return;
@@ -854,7 +660,7 @@ function matchOption(slot: OptionType<Noisy>): undefined {
 		}
 	}
 }
-function matchResult(result: ResultType<Noisy, Noisy>): undefined {
+export function matchResult(result: ResultType<Noisy, Noisy>): undefined {
 	let moved = false;
 	{
 		let unwound2 = false;
@@ -900,7 +706,7 @@ function matchResult(result: ResultType<Noisy, Noisy>): undefined {
 				print(Fmt.compose(["err kept\n"], [], []));
 			}
 			if (!matched) {
-				panicLiteral("internal error: entered unreachable code: no match arm matched");
+				return panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			print(Fmt.compose(["end match_result\n"], [], []));
 			return;
@@ -929,7 +735,7 @@ function matchResult(result: ResultType<Noisy, Noisy>): undefined {
 		}
 	}
 }
-function second(slot: Slot): string {
+export function second(slot: Slot): string {
 	let matched: boolean = false;
 	let second2!: Noisy;
 	if (!matched && true && slot.tag === "Full" && true && (second2 = slot[1], true)) {
@@ -942,7 +748,7 @@ function second(slot: Slot): string {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function matchEnum(slot: Slot): undefined {
+export function matchEnum(slot: Slot): undefined {
 	let moved = false;
 	{
 		let unwound2 = false;
@@ -1003,7 +809,7 @@ function matchEnum(slot: Slot): undefined {
 				print(Fmt.compose(["empty\n"], [], []));
 			}
 			if (!matched) {
-				panicLiteral("internal error: entered unreachable code: no match arm matched");
+				return panicLiteral("internal error: entered unreachable code: no match arm matched");
 			}
 			print(Fmt.compose(["end match_enum\n"], [], []));
 			return;
@@ -1034,7 +840,7 @@ function matchEnum(slot: Slot): undefined {
 		}
 	}
 }
-function ifLet(slot: OptionType<Noisy>): undefined {
+export function ifLet(slot: OptionType<Noisy>): undefined {
 	let moved = false;
 	{
 		let unwound2 = false;
@@ -1102,67 +908,42 @@ function ifLet(slot: OptionType<Noisy>): undefined {
 		}
 	}
 }
-function reassignField(): undefined {
-	const held: Noisy = { 0: "r-left" } satisfies Noisy;
-	let s!: Noisy;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: "r-right" } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
+export function reassignField(): undefined {
 	let pair: Pair = {
-		left: held,
-		right: s
+		left: { 0: "r-left" } satisfies Noisy,
+		right: { 0: "r-right" } satisfies Noisy
 	} satisfies Pair;
 	let moved = false;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			moved = true;
 			consume(pair.left);
-			const value: Noisy = { 0: "r-new" } satisfies Noisy;
 			const old: Noisy = pair.left;
-			pair.left = value;
+			pair.left = { 0: "r-new" } satisfies Noisy;
 			{
-				let unwound2 = false;
+				let unwound = false;
 				try {
 					if (!moved) {
 						dropGlue0(old);
 					}
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						moved = false;
 					});
-					throw thrown2;
+					throw thrown;
 				} finally {
-					if (!unwound2) {
+					if (!unwound) {
 						moved = false;
 					}
 				}
 			}
 			print(Fmt.compose(["end reassign\n"], [], []));
 			return;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				{
 					if (!moved) {
 						dropGlue0(pair.left);
@@ -1170,9 +951,9 @@ function reassignField(): undefined {
 					dropGlue0(pair.right);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				{
 					if (!moved) {
 						dropGlue0(pair.left);
@@ -1195,34 +976,10 @@ export function main(): undefined {
 	matchOption(null);
 	matchResult(ok({ 0: "ok" } satisfies Noisy));
 	matchResult(err({ 0: "err" } satisfies Noisy));
-	const held: Noisy = { 0: "e0" } satisfies Noisy;
-	let s!: Noisy;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: "e1" } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
 	matchEnum(({
 		tag: "Full",
-		0: held,
-		1: s
+		0: { 0: "e0" } satisfies Noisy,
+		1: { 0: "e1" } satisfies Noisy
 	} satisfies Slot) as Slot);
 	matchEnum(({ tag: "Empty" } satisfies Slot) as Slot);
 	ifLet(some({ 0: "iflet" } satisfies Noisy));
@@ -1231,44 +988,20 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseAggregatePartialMove(): undefined {
-	const held: Noisy = { 0: "panic-left" } satisfies Noisy;
-	let s!: Noisy;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: "panic-right" } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
 	const pair: Pair = {
-		left: held,
-		right: s
+		left: { 0: "panic-left" } satisfies Noisy,
+		right: { 0: "panic-right" } satisfies Noisy
 	} satisfies Pair;
 	let moved = false;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			moved = true;
 			let left!: Noisy;
 			const patternValue = pair;
 			true && (left = patternValue.left, true);
 			{
-				let unwound2 = false;
+				let unwound = false;
 				try {
 					let v!: Arguments;
 					const args: [string] = [left[0]] satisfies [string];
@@ -1285,22 +1018,22 @@ export function panicCaseAggregatePartialMove(): undefined {
 						debugHex: null
 					}]);
 					print(v);
-					panicArguments(Fmt.compose(["panic after aggregate partial move"], [], []), panicSite0);
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
+					return panicArguments(Fmt.compose(["panic after aggregate partial move"], [], []), panicSite0);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						dropGlue0(left);
 					});
-					throw thrown2;
+					throw thrown;
 				} finally {
-					if (!unwound2) {
+					if (!unwound) {
 						dropGlue0(left);
 					}
 				}
 			}
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				{
 					if (!moved) {
 						dropGlue0(pair.left);
@@ -1308,9 +1041,9 @@ export function panicCaseAggregatePartialMove(): undefined {
 					dropGlue0(pair.right);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				{
 					if (!moved) {
 						dropGlue0(pair.left);

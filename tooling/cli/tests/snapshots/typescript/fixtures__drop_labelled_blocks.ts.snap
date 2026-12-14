@@ -1,8 +1,8 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Fmt, print, unwinding, Range, Location } from "@rydshift/mirror";
+import { U32, Fmt, print, unwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/drop_labelled_blocks.rs", 15, 28);
 const panicSite1 = Location.at("tooling/fixtures/src/drop_labelled_blocks.rs", 17, 30);
@@ -13,7 +13,7 @@ const panicSite5 = Location.at("tooling/fixtures/src/drop_labelled_blocks.rs", 3
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-type Noisy = {
+export type Noisy = {
 	0: number;
 };
 export function drop(self: Noisy): undefined {
@@ -39,10 +39,10 @@ export function main(): undefined {
 	block: {
 		const _a: Noisy = { 0: 1 } satisfies Noisy;
 		{
-			let unwound3 = false;
+			let unwound2 = false;
 			try {
-				loop: for (const item of Range.new<number>(0, 3)) {
-					const index: number = item;
+				loop: for (let i = 0; i < 3; i = i + 1) {
+					const index: number = i;
 					const _b: Noisy = { 0: U32.add(10, index, panicSite0) } satisfies Noisy;
 					{
 						let unwound = false;
@@ -66,29 +66,17 @@ export function main(): undefined {
 				}
 				const _c: Noisy = { 0: 99 } satisfies Noisy;
 				{
-					let unwound2 = false;
-					try {
-						v = 0;
-					} catch (thrown2) {
-						unwound2 = true;
-						unwinding(thrown2, () => {
-							dropGlue0(_c);
-						});
-						throw thrown2;
-					} finally {
-						if (!unwound2) {
-							dropGlue0(_c);
-						}
-					}
+					v = 0;
+					dropGlue0(_c);
 				}
-			} catch (thrown3) {
-				unwound3 = true;
-				unwinding(thrown3, () => {
+			} catch (thrown2) {
+				unwound2 = true;
+				unwinding(thrown2, () => {
 					dropGlue0(_a);
 				});
-				throw thrown3;
+				throw thrown2;
 			} finally {
-				if (!unwound3) {
+				if (!unwound2) {
 					dropGlue0(_a);
 				}
 			}
@@ -114,14 +102,14 @@ export function main(): undefined {
 	loop2: while (true) {
 		const _d: Noisy = { 0: U32.add(20, count, panicSite2) } satisfies Noisy;
 		{
-			let unwound5 = false;
+			let unwound4 = false;
 			try {
 				count = U32.add(count, 1, panicSite3);
 				loop3: while (true) {
 					if (count < 5) {
 						const _e: Noisy = { 0: U32.add(30, count, panicSite4) } satisfies Noisy;
 						{
-							let unwound4 = false;
+							let unwound3 = false;
 							try {
 								count = U32.add(count, 1, panicSite5);
 								if (count === 3) {
@@ -130,14 +118,14 @@ export function main(): undefined {
 								if (count === 5) {
 									break loop2;
 								}
-							} catch (thrown4) {
-								unwound4 = true;
-								unwinding(thrown4, () => {
+							} catch (thrown3) {
+								unwound3 = true;
+								unwinding(thrown3, () => {
 									dropGlue0(_e);
 								});
-								throw thrown4;
+								throw thrown3;
 							} finally {
-								if (!unwound4) {
+								if (!unwound3) {
 									dropGlue0(_e);
 								}
 							}
@@ -146,14 +134,14 @@ export function main(): undefined {
 						break loop3;
 					}
 				}
-			} catch (thrown5) {
-				unwound5 = true;
-				unwinding(thrown5, () => {
+			} catch (thrown4) {
+				unwound4 = true;
+				unwinding(thrown4, () => {
 					dropGlue0(_d);
 				});
-				throw thrown5;
+				throw thrown4;
 			} finally {
-				if (!unwound5) {
+				if (!unwound4) {
 					dropGlue0(_d);
 				}
 			}

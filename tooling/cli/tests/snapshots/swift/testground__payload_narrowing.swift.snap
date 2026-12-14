@@ -1,0 +1,602 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum payload_narrowing {
+        public struct Date {
+            public var year: Swift.UInt16
+
+            public var month: Swift.UInt8
+
+            public init(year: Swift.UInt16, month: Swift.UInt8) {
+                self.year = year
+                self.month = month
+            }
+        }
+
+        public enum impl1: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.payload_narrowing.Date
+
+            public static func clone(_ this: crate.payload_narrowing.Date, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.payload_narrowing.Date {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.payload_narrowing.Date) throws(RydshiftMirror.Panic) -> crate.payload_narrowing.Date {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.payload_narrowing.Date, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.payload_narrowing.Date {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.payload_narrowing.Date) throws(RydshiftMirror.Panic) -> crate.payload_narrowing.Date {
+                return this
+            }
+        }
+
+        public enum impl2: RydshiftMirror.CopyWitness {
+            public typealias Value = crate.payload_narrowing.Date
+
+            public static func copy(_ value: crate.payload_narrowing.Date) -> crate.payload_narrowing.Date {
+                return crate.payload_narrowing.Date(year: value.year, month: value.month)
+            }
+        }
+
+        public enum impl3: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.payload_narrowing.Date
+
+            public static func fmt(_ this: crate.payload_narrowing.Date, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Swift.UInt16 = this.year
+                let value_1: Swift.UInt8 = this.month
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt16>.Debug.fmt(value, formatter)
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Debug.fmt(value_1, formatter_1)
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Date"), [(RydshiftMirror.Str("year"), RydshiftMirror.DynDebug(called_closure_0)), (RydshiftMirror.Str("month"), RydshiftMirror.DynDebug(called_closure_1))])
+            }
+        }
+
+        public struct Datetime {
+            public var date: Swift.Optional<crate.payload_narrowing.Date>
+
+            public var offset: Swift.Optional<Swift.Int8>
+
+            public init(date: Swift.Optional<crate.payload_narrowing.Date>, offset: Swift.Optional<Swift.Int8>) {
+                self.date = date
+                self.offset = offset
+            }
+        }
+
+        public enum impl5: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.payload_narrowing.Datetime
+
+            public static func clone(_ this: crate.payload_narrowing.Datetime, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.payload_narrowing.Datetime {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.payload_narrowing.Datetime) throws(RydshiftMirror.Panic) -> crate.payload_narrowing.Datetime {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.payload_narrowing.Datetime, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.payload_narrowing.Datetime {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.payload_narrowing.Datetime) throws(RydshiftMirror.Panic) -> crate.payload_narrowing.Datetime {
+                return this
+            }
+        }
+
+        public enum impl6: RydshiftMirror.CopyWitness {
+            public typealias Value = crate.payload_narrowing.Datetime
+
+            public static func copy(_ value: crate.payload_narrowing.Datetime) -> crate.payload_narrowing.Datetime {
+                return crate.payload_narrowing.Datetime(date: value.date, offset: value.offset)
+            }
+        }
+
+        public enum impl7: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.payload_narrowing.Datetime
+
+            public static func fmt(_ this: crate.payload_narrowing.Datetime, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Swift.Optional<crate.payload_narrowing.Date> = this.date
+                let value_1: Swift.Optional<Swift.Int8> = this.offset
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<crate.payload_narrowing.Date>.Debug<crate.payload_narrowing.impl3>.fmt(value, formatter)
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<Swift.Int8>.Debug<RydshiftMirror.Integer<Swift.Int8>.Debug>.fmt(value_1, formatter_1)
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Datetime"), [(RydshiftMirror.Str("date"), RydshiftMirror.DynDebug(called_closure_0)), (RydshiftMirror.Str("offset"), RydshiftMirror.DynDebug(called_closure_1))])
+            }
+        }
+
+        public enum VisitMap {
+            case Datetime(crate.payload_narrowing.Datetime)
+            case Key(RydshiftMirror.RustString)
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .Datetime = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Key = self {
+                        return (1 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .Datetime = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Key = self {
+                        return (1 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _Datetime_0: crate.payload_narrowing.Datetime {
+                get {
+                    if case .Datetime(let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Datetime(_) = self {
+                        self = .Datetime(newValue)
+                    }
+                }
+            }
+
+            public var _Key_0: RydshiftMirror.RustString {
+                get {
+                    if case .Key(let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Key(_) = self {
+                        self = .Key(newValue)
+                    }
+                }
+            }
+        }
+
+        public enum impl8: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.payload_narrowing.VisitMap
+
+            public static func fmt(_ this: crate.payload_narrowing.VisitMap, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: crate.payload_narrowing.VisitMap = this
+                block: do {
+                    block_1: do {
+                        if !(value._variant == (0 as Swift.Int)) {
+                            break block_1
+                        }
+                        let __self_0: crate.payload_narrowing.Datetime = value._Datetime_0
+                        let value_1: crate.payload_narrowing.Datetime = __self_0
+                        let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try crate.payload_narrowing.impl7.fmt(value_1, formatter)
+                        }
+                        return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Datetime"), [RydshiftMirror.DynDebug(called_closure_0)])
+                    }
+                    block_2: do {
+                        if !(value._variant == (1 as Swift.Int)) {
+                            break block_2
+                        }
+                        let __self_0_1: RydshiftMirror.RustString = value._Key_0
+                        let value_2: RydshiftMirror.RustString = __self_0_1
+                        let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.RustString.Debug.fmt(value_2, formatter_1)
+                        }
+                        return try RydshiftMirror.Formatter.debugTuple(f, RydshiftMirror.Str("Key"), [RydshiftMirror.DynDebug(called_closure_1)])
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+        }
+
+        public static func next_key(_ step: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.Optional<crate.payload_narrowing.VisitMap> {
+            let value: Swift.UInt8 = step
+            block: do {
+                block_1: do {
+                    if !(value == (0 as Swift.UInt8)) {
+                        break block_1
+                    }
+                    return Swift.Optional<crate.payload_narrowing.VisitMap>.`some`(crate.payload_narrowing.VisitMap.Datetime(crate.payload_narrowing.Datetime(date: Swift.Optional<crate.payload_narrowing.Date>.`some`(crate.payload_narrowing.Date(year: (1979 as Swift.UInt16), month: (5 as Swift.UInt8))), offset: Swift.Optional<Swift.Int8>.none)))
+                }
+                block_2: do {
+                    if !(value == (1 as Swift.UInt8)) {
+                        break block_2
+                    }
+                    return Swift.Optional<crate.payload_narrowing.VisitMap>.`some`(crate.payload_narrowing.VisitMap.Key(RydshiftMirror.RustString(RydshiftMirror.Str("title"))))
+                }
+                block_3: do {
+                    return Swift.Optional<crate.payload_narrowing.VisitMap>.none
+                }
+            }
+        }
+
+        public static func visited(_ step: Swift.UInt8) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            let value: Swift.Optional<crate.payload_narrowing.VisitMap> = try crate.payload_narrowing.next_key(step)
+            block: do {
+                block_1: do {
+                    if !((value != nil) && (value!._variant == (0 as Swift.Int))) {
+                        break block_1
+                    }
+                    let datetime: crate.payload_narrowing.Datetime = value!._Datetime_0
+                    let value_1: Swift.Optional<crate.payload_narrowing.Date> = datetime.date
+                    block_2: do {
+                        block_3: do {
+                            if !(value_1 != nil) {
+                                break block_3
+                            }
+                            let date: crate.payload_narrowing.Date = value_1!
+                            var value_2: RydshiftMirror.RustString
+                            var value_3: RydshiftMirror.Arguments
+                            let args: (Swift.UInt16, Swift.UInt8, Swift.Optional<Swift.Int8>) = (date.year, date.month, datetime.offset)
+                            let value_4: Swift.UInt16 = args.0
+                            let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.UInt16>.Display.fmt(value_4, formatter)
+                            }
+                            let value_6: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                            let value_5: Swift.UInt8 = args.1
+                            let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_5, formatter_1)
+                            }
+                            let value_8: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_1)
+                            let value_7: Swift.Optional<Swift.Int8> = args.2
+                            let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.Option<Swift.Int8>.Debug<RydshiftMirror.Integer<Swift.Int8>.Debug>.fmt(value_7, formatter_2)
+                            }
+                            let args_1: Swift.Array<RydshiftMirror.Argument> = [value_6, value_8, RydshiftMirror.Argument(called_closure_2)]
+                            value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("-"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: true, debugHex: nil, width: .literal((2 as Swift.Int)), precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                            value_2 = try RydshiftMirror.RustString.format(value_3)
+                            return value_2
+                        }
+                        block_4: do {
+                            if !(value_1 == nil) {
+                                break block_4
+                            }
+                            return RydshiftMirror.RustString(RydshiftMirror.Str("no date"))
+                        }
+                        RydshiftMirror.Panics.unmatched()
+                    }
+                }
+                block_5: do {
+                    if !((value != nil) && (value!._variant == (1 as Swift.Int))) {
+                        break block_5
+                    }
+                    let key: RydshiftMirror.RustString = value!._Key_0
+                    var value_9: RydshiftMirror.RustString
+                    var value_10: RydshiftMirror.Arguments
+                    let args_2: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(key)
+                    let value_11: RydshiftMirror.RustString = args_2._0
+                    let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.RustString.Display.fmt(value_11, formatter_3)
+                    }
+                    let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_3)]
+                    value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("key "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_3)
+                    value_9 = try RydshiftMirror.RustString.format(value_10)
+                    return value_9
+                }
+                block_6: do {
+                    if !(value == nil) {
+                        break block_6
+                    }
+                    return RydshiftMirror.RustString(RydshiftMirror.Str("end"))
+                }
+                RydshiftMirror.Panics.unmatched()
+            }
+        }
+
+        public struct Noisy {
+            public var _0: RydshiftMirror.Str
+
+            public init(_ _0: RydshiftMirror.Str) {
+                self._0 = _0
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.payload_narrowing.impl9.drop(&place)
+            }
+        }
+
+        public enum impl9 {
+            public typealias Value = crate.payload_narrowing.Noisy
+
+            public static func drop(_ this: inout crate.payload_narrowing.Noisy) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(this._0)
+                    let value_1: RydshiftMirror.Str = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+
+        public static func next_value(_ slot_place: inout Swift.Optional<crate.payload_narrowing.Date>, _ seed: RydshiftMirror.Owning<crate.payload_narrowing.Date, RydshiftMirror.Location, RydshiftMirror.Location, RydshiftMirror.RustString>, _ _guard: crate.payload_narrowing.Noisy) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            var slot_held: Swift.Optional<crate.payload_narrowing.Date> = slot_place
+            defer {
+                slot_place = slot_held
+            }
+            let slot: RydshiftMirror.MutRef<Swift.Optional<crate.payload_narrowing.Date>> = RydshiftMirror.MutRef(get: { () -> Swift.Optional<crate.payload_narrowing.Date> in
+                return slot_held
+            }, set: { (written: Swift.Optional<crate.payload_narrowing.Date>) -> () in
+                slot_held = written
+            })
+            var live_seed: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                var live__guard: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    block: do {
+                        block_1: do {
+                            let value: Swift.Optional<crate.payload_narrowing.Date> = slot.take()
+                            if !(value != nil) {
+                                break block_1
+                            }
+                            let date: crate.payload_narrowing.Date = value!
+                            live_seed = false
+                            let operand: RydshiftMirror.Owning<crate.payload_narrowing.Date, RydshiftMirror.Location, RydshiftMirror.Location, RydshiftMirror.RustString> = seed
+                            let value_1 = operand
+                            let called_closure_0: () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                                return try value_1.call(date, RydshiftMirror.Location(file: "tooling/testground/src/payload_narrowing.rs", line: (65 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
+                            }
+                            let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                try value_1.drop()
+                            }
+                            let result: RydshiftMirror.RustString = try RydshiftMirror.Panics.withCleanup(called_closure_0, called_closure_1)
+                            if RydshiftMirror.Live.holds(live__guard) {
+                                live__guard = false
+                                try crate.payload_narrowing.Noisy._drop(_guard)
+                            }
+                            if RydshiftMirror.Live.holds(live_seed) {
+                                live_seed = false
+                                try seed.drop()
+                            }
+                            return result
+                        }
+                        try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("next_value called before next_key")), at: RydshiftMirror.Location(file: "tooling/testground/src/payload_narrowing.rs", line: (67 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    }
+                } catch let panic {
+                    let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live__guard) {
+                            try crate.payload_narrowing.Noisy._drop(_guard)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                    throw panic
+                }
+            } catch let panic_1 {
+                let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_seed) {
+                        try seed.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_3)
+                throw panic_1
+            }
+        }
+
+        public static func stop(_ reason: RydshiftMirror.Str) throws(RydshiftMirror.Panic) -> Swift.Never {
+            do {
+                var value: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<RydshiftMirror.Str> = RydshiftMirror.Tuple1(reason)
+                let value_1: RydshiftMirror.Str = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Str.Display.fmt(value_1, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("stopped: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                try RydshiftMirror.Panics.raise(value, at: RydshiftMirror.Location(file: "tooling/testground/src/payload_narrowing.rs", line: (72 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+        }
+
+        public static func first_year(_ values: Swift.ArraySlice<Swift.Optional<crate.payload_narrowing.Datetime>>, _ _guard: crate.payload_narrowing.Noisy) throws(RydshiftMirror.Panic) -> Swift.UInt16 {
+            var live__guard: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let value: Swift.Optional<Swift.Optional<crate.payload_narrowing.Datetime>> = values.first
+                block: do {
+                    block_1: do {
+                        if !(((value != nil) && (value! != nil)) && (value!!.date != nil)) {
+                            break block_1
+                        }
+                        let date: crate.payload_narrowing.Date = value!!.date!
+                        let result: Swift.UInt16 = date.year
+                        if RydshiftMirror.Live.holds(live__guard) {
+                            live__guard = false
+                            try crate.payload_narrowing.Noisy._drop(_guard)
+                        }
+                        return result
+                    }
+                    block_2: do {
+                        if !(value != nil) {
+                            break block_2
+                        }
+                        let result_1: Swift.UInt16 = (0 as Swift.UInt16)
+                        if RydshiftMirror.Live.holds(live__guard) {
+                            live__guard = false
+                            try crate.payload_narrowing.Noisy._drop(_guard)
+                        }
+                        return result_1
+                    }
+                    block_3: do {
+                        if !(value == nil) {
+                            break block_3
+                        }
+                        try crate.payload_narrowing.stop(RydshiftMirror.Str("no values"))
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live__guard) {
+                        try crate.payload_narrowing.Noisy._drop(_guard)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func years(_ values: Swift.ArraySlice<crate.payload_narrowing.Datetime>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt16> {
+            let operand: RydshiftMirror.CopiedIter<crate.payload_narrowing.Datetime> = RydshiftMirror.Elements(values, .coercible).copied()
+            let called_closure_0: (crate.payload_narrowing.Datetime) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt16> = { (datetime: crate.payload_narrowing.Datetime) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.UInt16> in
+                let called_closure_0: (crate.payload_narrowing.Date) throws(RydshiftMirror.Panic) -> Swift.UInt16 = { (date: crate.payload_narrowing.Date) throws(RydshiftMirror.Panic) -> Swift.UInt16 in
+                    return date.year
+                }
+                return try datetime.date.map(called_closure_0)
+            }
+            return try operand.filterMap(called_closure_0).collectVec(RydshiftMirror.VecGrowth(size: (2 as Swift.Int), align: (2 as Swift.Int)))
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            do {
+                let value = (0 as Swift.UInt8)
+                let value_1 = (3 as Swift.UInt8)
+                if value < value_1 {
+                    block: for step: Swift.UInt8 in value ..< value_1 {
+                        do {
+                            var value_2: RydshiftMirror.Arguments
+                            let temporary: RydshiftMirror.RustString = try crate.payload_narrowing.visited(step)
+                            let args: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary)
+                            let value_3: RydshiftMirror.RustString = args._0
+                            let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                                return try RydshiftMirror.RustString.Display.fmt(value_3, formatter)
+                            }
+                            let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                            value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                            try RydshiftMirror.Io.print(value_2)
+                        }
+                    }
+                }
+            }
+            var slot: Swift.Optional<crate.payload_narrowing.Date> = Swift.Optional<crate.payload_narrowing.Date>.`some`(crate.payload_narrowing.Date(year: (2001 as Swift.UInt16), month: (9 as Swift.UInt8)))
+            let value_9 = RydshiftMirror.MutRef(get: { () -> Swift.Optional<crate.payload_narrowing.Date> in
+                return slot
+            }, set: { (written: Swift.Optional<crate.payload_narrowing.Date>) -> () in
+                slot = written
+            })
+            let called_closure_1: (crate.payload_narrowing.Date) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (date: crate.payload_narrowing.Date) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                var value_4: RydshiftMirror.RustString
+                var value_5: RydshiftMirror.Arguments
+                let args_2: (Swift.UInt16, Swift.UInt8) = (date.year, date.month)
+                let value_6: Swift.UInt16 = args_2.0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt16>.Display.fmt(value_6, formatter_1)
+                }
+                let value_8: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                let value_7: Swift.UInt8 = args_2.1
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_7, formatter_2)
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_8, RydshiftMirror.Argument(called_closure_1)]
+                value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("/"), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_3)
+                value_4 = try RydshiftMirror.RustString.format(value_5)
+                return value_4
+            }
+            let value_10 = RydshiftMirror.Owning(called_closure_1, drop: nil)
+            let called_closure_2: (RydshiftMirror.Owning<crate.payload_narrowing.Date, RydshiftMirror.RustString>) -> (crate.payload_narrowing.Date, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (adapted: RydshiftMirror.Owning<crate.payload_narrowing.Date, RydshiftMirror.RustString>) -> (crate.payload_narrowing.Date, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                return { (argument_1: crate.payload_narrowing.Date, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                    return try adapted.call(argument_1)
+                }
+            }
+            let named: RydshiftMirror.RustString = try crate.payload_narrowing.next_value(&value_9.value, value_10.adapted(called_closure_2), crate.payload_narrowing.Noisy(RydshiftMirror.Str("guard")))
+            do {
+                var value_11: RydshiftMirror.Arguments
+                let args_4: (RydshiftMirror.RustString, Swift.Optional<crate.payload_narrowing.Date>) = (named, slot)
+                let value_12: RydshiftMirror.RustString = args_4.0
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Display.fmt(value_12, formatter_3)
+                }
+                let value_14: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_3)
+                let value_13: Swift.Optional<crate.payload_narrowing.Date> = args_4.1
+                let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Option<crate.payload_narrowing.Date>.Debug<crate.payload_narrowing.impl3>.fmt(value_13, formatter_4)
+                }
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [value_14, RydshiftMirror.Argument(called_closure_4)]
+                value_11 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
+                try RydshiftMirror.Io.print(value_11)
+            }
+            let datetimes: Swift.Array<crate.payload_narrowing.Datetime> = [crate.payload_narrowing.Datetime(date: Swift.Optional<crate.payload_narrowing.Date>.`some`(crate.payload_narrowing.Date(year: (1990 as Swift.UInt16), month: (1 as Swift.UInt8))), offset: Swift.Optional<Swift.Int8>.`some`((2 as Swift.Int8))), crate.payload_narrowing.Datetime(date: Swift.Optional<crate.payload_narrowing.Date>.none, offset: Swift.Optional<Swift.Int8>.none), crate.payload_narrowing.Datetime(date: Swift.Optional<crate.payload_narrowing.Date>.`some`(crate.payload_narrowing.Date(year: (2020 as Swift.UInt16), month: (12 as Swift.UInt8))), offset: Swift.Optional<Swift.Int8>.none)]
+            do {
+                var value_15: RydshiftMirror.Arguments
+                let temporary_1: RydshiftMirror.Vec<Swift.UInt16> = try crate.payload_narrowing.years(datetimes[...])
+                let args_6: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt16>> = RydshiftMirror.Tuple1(temporary_1)
+                let value_16: RydshiftMirror.Vec<Swift.UInt16> = args_6._0
+                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<Swift.UInt16>.Debug<RydshiftMirror.Integer<Swift.UInt16>.Debug>.fmt(value_16, formatter_5)
+                }
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_5)]
+                value_15 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
+                try RydshiftMirror.Io.print(value_15)
+            }
+            let value_17 = datetimes
+            let value_18 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_17.count, at: RydshiftMirror.Location(file: "tooling/testground/src/payload_narrowing.rs", line: (128 as Swift.UInt32), column: (25 as Swift.UInt32)))
+            let options: Swift.Array<Swift.Optional<crate.payload_narrowing.Datetime>> = [Swift.Optional<crate.payload_narrowing.Datetime>.`some`(value_17[value_18]), Swift.Optional<crate.payload_narrowing.Datetime>.none]
+            do {
+                var value_19: RydshiftMirror.Arguments
+                let args_8: RydshiftMirror.Tuple1<Swift.UInt16> = RydshiftMirror.Tuple1(try crate.payload_narrowing.first_year(options[...], crate.payload_narrowing.Noisy(RydshiftMirror.Str("year guard"))))
+                let value_20: Swift.UInt16 = args_8._0
+                let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.UInt16>.Display.fmt(value_20, formatter_6)
+                }
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_6)]
+                value_19 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
+                try RydshiftMirror.Io.print(value_19)
+            }
+            return
+        }
+
+        public static func panic_case_never_returns() throws(RydshiftMirror.Panic) -> () {
+            _ = try crate.payload_narrowing.first_year([][...], crate.payload_narrowing.Noisy(RydshiftMirror.Str("stopped guard")))
+            return
+        }
+
+        public static func panic_case_next_value_before_key() throws(RydshiftMirror.Panic) -> () {
+            var slot: Swift.Optional<crate.payload_narrowing.Date> = Swift.Optional<crate.payload_narrowing.Date>.none
+            let value_3 = RydshiftMirror.MutRef(get: { () -> Swift.Optional<crate.payload_narrowing.Date> in
+                return slot
+            }, set: { (written: Swift.Optional<crate.payload_narrowing.Date>) -> () in
+                slot = written
+            })
+            let called_closure_0: (crate.payload_narrowing.Date) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (date: crate.payload_narrowing.Date) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                var value: RydshiftMirror.RustString
+                var value_1: RydshiftMirror.Arguments
+                let args: RydshiftMirror.Tuple1<crate.payload_narrowing.Date> = RydshiftMirror.Tuple1(date)
+                let value_2: crate.payload_narrowing.Date = args._0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.payload_narrowing.impl3.fmt(value_2, formatter)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                value_1 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_1)
+                value = try RydshiftMirror.RustString.format(value_1)
+                return value
+            }
+            let value_4 = RydshiftMirror.Owning(called_closure_0, drop: nil)
+            let called_closure_1: (RydshiftMirror.Owning<crate.payload_narrowing.Date, RydshiftMirror.RustString>) -> (crate.payload_narrowing.Date, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (adapted: RydshiftMirror.Owning<crate.payload_narrowing.Date, RydshiftMirror.RustString>) -> (crate.payload_narrowing.Date, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                return { (argument_1: crate.payload_narrowing.Date, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                    return try adapted.call(argument_1)
+                }
+            }
+            _ = try crate.payload_narrowing.next_value(&value_3.value, value_4.adapted(called_closure_1), crate.payload_narrowing.Noisy(RydshiftMirror.Str("unwound guard")))
+            return
+        }
+    }
+}

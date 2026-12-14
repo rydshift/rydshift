@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, Closure, print, Island, Vec, some, ok, err, unwrapSome, unwinding, Option, Result, Tuple, Range, deref, TypeId, Discriminant, Iter, IterDebug, Layouts, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, Closure, print, Island, Vec, some, ok, err, unwrapSome, unwinding, Option, Result, Tuple, Range, ref, deref, derefPlace, lent, TypeId, Discriminant, Iter, IterDebug, Layouts, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, SortLayout, ArrayIter, MapIter, Remade, LocationType } from "@rydshift/mirror";
 import { composedObjects } from "./crossed_iterators/composed.ts";
 import { gatheredObjects } from "./crossed_iterators/gathered.ts";
@@ -115,7 +115,7 @@ function dropGlue5<I>(value: OptionType<I>, drop0?: (value: I) => void): void {
 export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_77866(base, by);
+	return closureOf$[crate]_80878(base, by);
 }
 export type Named<F> = {
 	0: string;
@@ -174,7 +174,11 @@ export function clonedSteps<
 	{
 		let unwound7 = false;
 		try {
-			const first: number = Option.mapOr(Iter.next(Iter.fromRecordHybrid(items, dictionary2)), 0, (function_: F): number => {
+			const first: number = Option.mapOr(Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary2)), 0, (function_: F): number => {
 				{
 					let unwound = false;
 					try {
@@ -390,7 +394,11 @@ export function backSteps<
 				...dictionary2,
 				...dictionary4
 			})));
-			const last: OptionType<number> = Option.map(Iter.nextBack(Iter.fromRecordHybrid(items, {
+			const last: OptionType<number> = Option.map(Iter.nextBack(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), {
 				...dictionary3,
 				...dictionary2,
 				...dictionary4
@@ -416,7 +424,11 @@ export function backSteps<
 					}
 				}
 			});
-			const first: OptionType<number> = Option.map(Iter.next(Iter.fromRecordHybrid(items, {
+			const first: OptionType<number> = Option.map(Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value2: I) => {
+				items = value2;
+			})), {
 				...dictionary3,
 				...dictionary2,
 				...dictionary4
@@ -1104,7 +1116,11 @@ export function tallied<
 		let unwound5 = false;
 		try {
 			const tally2: number | bigint = dictionary3.tally(items);
-			const first: number = dictionary3.firstValue(items);
+			const first: number = dictionary3.firstValue(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})));
 			live = false;
 			const rest: I = dictionary3.rebuilt(items, 1);
 			let live2 = true;
@@ -2033,7 +2049,11 @@ export function heldFirst<
 	{
 		let unwound6 = false;
 		try {
-			const first: OptionType<F> = dictionary3.firstHeld(items);
+			const first: OptionType<F> = dictionary3.firstHeld(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})));
 			let live2 = true;
 			{
 				let unwound5 = false;
@@ -2133,7 +2153,11 @@ export function heldFirst<
 						}
 					}
 					const back: number = Option.mapOr(held, s3, s4);
-					const second: number = Option.mapOr(dictionary3.firstHeld(items), -1, (function_2: F): number => {
+					const second: number = Option.mapOr(dictionary3.firstHeld(lent(ref(() => {
+						return items;
+					}, (value2: I) => {
+						items = value2;
+					}))), -1, (function_2: F): number => {
 						{
 							let unwound4 = false;
 							try {
@@ -2679,7 +2703,11 @@ export function sliced<
 	{
 		let unwound2 = false;
 		try {
-			const first: number = Option.mapOr(Iter.next(Iter.fromRecordHybrid(items, dictionary2)), 0, (function_: F): number => {
+			const first: number = Option.mapOr(Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary2)), 0, (function_: F): number => {
 				{
 					let unwound = false;
 					try {
@@ -2869,7 +2897,7 @@ export function converted<
 }, dictionary6: {
 	"borrow"(value: I): I;
 }, dictionary7: {
-	"borrowMut"(value: I): I;
+	"borrowMut"(value: I): I | Ref<I>;
 }, dictionary8: {
 	readonly intoIter: (value: I) => Associated0;
 	readonly intoIter_0: {
@@ -2908,7 +2936,11 @@ export function converted<
 			{
 				let unwound6 = false;
 				try {
-					const first: number = Option.mapOr(Iter.next(Iter.fromRecordHybrid(dictionary7.borrowMut(made), dictionary2)), 0, (function_: F): number => {
+					const first: number = Option.mapOr(Iter.next(Iter.fromRecordHybrid(derefPlace<I>((dictionary7.borrowMut(lent(ref(() => {
+						return made;
+					}, (value: I) => {
+						made = value;
+					}))) as unknown) as I), dictionary2)), 0, (function_: F): number => {
 						{
 							let unwound = false;
 							try {
@@ -3969,16 +4001,16 @@ export function impl5<F extends {
 	};
 	return record6;
 }
-const closureOf$[crate]_77866 = (base2: number, by2: number): {
+const closureOf$[crate]_80878 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:77866", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:80878", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:77866", Island.of<[number, number]>({
+Island.registerClosure("[crate]:80878", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -3986,4 +4018,4 @@ Island.registerClosure("[crate]:77866", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_77866);
+}), closureOf$[crate]_80878);

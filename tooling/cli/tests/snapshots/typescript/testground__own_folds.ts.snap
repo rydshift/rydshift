@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Fmt, print, Vec, some, panicArguments, unwinding, Option, Tuple, fieldRef, deref, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Fmt, print, Vec, some, panicArguments, unwinding, Option, Tuple, ref, fieldRef, deref, lent, Never, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, ControlFlow, Ref, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/own_folds.rs", 68, 11);
 const panicSite1 = Location.at("tooling/testground/src/own_folds.rs", 72, 11);
@@ -531,7 +531,11 @@ export function advanced<
 	{
 		let unwound = false;
 		try {
-			return Iter.nth(Iter.fromRecordHybrid(items, dictionary1), IntegerCrossing.narrowHybrid(1), dictionary1.Item_drop);
+			return Iter.nth(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), IntegerCrossing.narrowHybrid(1), dictionary1.Item_drop);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -574,7 +578,11 @@ export function tried<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.tryForEachOption(Iter.fromRecordHybrid(items, dictionary1), (_: number): OptionType<undefined> => {
+			return Iter.tryForEachOption(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), (_: number): OptionType<undefined> => {
 				return some(void 0);
 			});
 		} catch (thrown) {
@@ -619,7 +627,11 @@ export function tryReduced<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.tryReduceOption(Iter.fromRecordHybrid(items, dictionary1), (left: number, right: number): OptionType<number> => {
+			return Iter.tryReduceOption(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), (left: number, right: number): OptionType<number> => {
 				return U32.checkedAdd(left, right);
 			});
 		} catch (thrown) {
@@ -664,8 +676,12 @@ export function all<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.all(Iter.fromRecordHybrid(items, dictionary1), (value: number): boolean => {
-				return value > 0;
+			return Iter.all(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), (value2: number): boolean => {
+				return value2 > 0;
 			});
 		} catch (thrown) {
 			unwound = true;
@@ -709,8 +725,12 @@ export function any_<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.any(Iter.fromRecordHybrid(items, dictionary1), (value: number): boolean => {
-				return value > 0;
+			return Iter.any(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), (value2: number): boolean => {
+				return value2 > 0;
 			});
 		} catch (thrown) {
 			unwound = true;
@@ -754,8 +774,12 @@ export function found<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.find(Iter.fromRecordHybrid(items, dictionary1), (value: number): boolean => {
-				return value > 0;
+			return Iter.find(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), (value2: number): boolean => {
+				return value2 > 0;
 			}, dictionary1.Item_drop);
 		} catch (thrown) {
 			unwound = true;
@@ -799,8 +823,12 @@ export function foundMap<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.findMap(Iter.fromRecordHybrid(items, dictionary1), (value: number): OptionType<number> => {
-				return U32.checkedSub(value, 1);
+			return Iter.findMap(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), (value2: number): OptionType<number> => {
+				return U32.checkedSub(value2, 1);
 			});
 		} catch (thrown) {
 			unwound = true;
@@ -844,8 +872,12 @@ export function tryFound<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.tryFindOption(Iter.fromRecordHybrid(items, dictionary1), (value: number): OptionType<boolean> => {
-				return some(value > 0);
+			return Iter.tryFindOption(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), (value2: number): OptionType<boolean> => {
+				return some(value2 > 0);
 			});
 		} catch (thrown) {
 			unwound = true;
@@ -889,8 +921,12 @@ export function positioned<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Option.map(Iter.position(Iter.fromRecordHybrid(items, dictionary1), (value: number): boolean => {
-				return value > 0;
+			return Option.map(Iter.position(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), (value2: number): boolean => {
+				return value2 > 0;
 			}), (crossed) => {
 				return IntegerCrossing.wideHybrid(crossed);
 			});
@@ -941,7 +977,11 @@ export function advancedBack<
 	{
 		let unwound = false;
 		try {
-			return Iter.nthBack(Iter.fromRecordHybrid(items, {
+			return Iter.nthBack(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), {
 				...dictionary2,
 				...dictionary1
 			}), IntegerCrossing.narrowHybrid(1), dictionary2.Item_drop);
@@ -989,11 +1029,15 @@ export function foundBack<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.rfind(Iter.fromRecordHybrid(items, {
+			return Iter.rfind(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), {
 				...dictionary2,
 				...dictionary1
-			}), (value: number): boolean => {
-				return value > 0;
+			}), (value2: number): boolean => {
+				return value2 > 0;
 			}, dictionary2.Item_drop);
 		} catch (thrown) {
 			unwound = true;
@@ -1043,12 +1087,16 @@ export function positionedBack<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Option.map(Iter.rposition(Iter.fromRecordHybrid(items, {
+			return Option.map(Iter.rposition(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), {
 				...dictionary2,
 				...dictionary1,
 				...dictionary3
-			}), (value: number): boolean => {
-				return value > 0;
+			}), (value2: number): boolean => {
+				return value2 > 0;
 			}), (crossed) => {
 				return IntegerCrossing.wideHybrid(crossed);
 			});

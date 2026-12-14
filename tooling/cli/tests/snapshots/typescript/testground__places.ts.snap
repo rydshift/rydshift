@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, IntegerCrossing, Bool, Atomic, AtomicOrdering, Str, RustString, Fmt, Closure, print, Vec, Mem, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Tuple, ref, fieldRef, RefRecord, Rc, Cell, RefCell, Mutex, RwLock, RwLockReadGuard, PoisonError, Discriminant, BinaryHeap, PeekMut, Location, Future } from "@rydshift/mirror";
+import { I32, U8, U32, IntegerCrossing, Bool, Atomic, AtomicOrdering, Str, RustString, Fmt, Closure, print, Vec, Mem, panicLiteral, unwinding, continued, continueUnwinding, Tuple, ref, fieldRef, RefRecord, Rc, Cell, RefCell, Mutex, RwLock, RwLockReadGuard, PoisonError, Discriminant, BinaryHeap, PeekMut, Location, Future } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, CellType, RefCellType, MutexType, RwLockType, RwLockReadGuardType, PoisonErrorType, FormatterType, SliceMut, FmtErrorType, BinaryHeapType, PeekMutType, RustStringType, FutureType, ContextType, AtomicType, Remade, LocationType } from "@rydshift/mirror";
 import { drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -1005,7 +1005,7 @@ export function throughReferences(): undefined {
 								}
 							}
 							let patternValue3: [OptionType<PeekMutType<number>>, OptionType<PeekMutType<number>>] = [held, s] satisfies [OptionType<PeekMutType<number>>, OptionType<PeekMutType<number>>];
-							if (true && true && patternValue3[0] !== null && (first = unwrapSome<PeekMutType<number>>(patternValue3[0]), true) && true && patternValue3[1] !== null && (second = unwrapSome<PeekMutType<number>>(patternValue3[1]), live3 = true, true)) {
+							if (true && true && patternValue3[0] !== null && (first = patternValue3[0], true) && true && patternValue3[1] !== null && (second = patternValue3[1], live3 = true, true)) {
 								{
 									let unwound7 = false;
 									try {

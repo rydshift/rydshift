@@ -2,11 +2,11 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Fmt, print, Vec, some, Option, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Fmt, print, Vec, some, Option, deref, derefPlace, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/iterator_protocol.rs", 15, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/iterator_protocol.rs", 33, 63);
-type Countdown = {
+export type Countdown = {
 	from: number;
 };
 export function next(self: Countdown): OptionType<number> {
@@ -40,7 +40,7 @@ export function main(): undefined {
 		print(v);
 	}
 	let manual: Countdown = { from: 5 } satisfies Countdown;
-	const iterator2: Countdown = manual;
+	const iterator2: Countdown = derefPlace<Countdown>((manual as unknown) as Countdown);
 	loop2: for (const item2 of Iter.fromRecordHybrid(iterator2, Iter.mutRefRecord({ next: (iterator: Countdown) => {
 		return next(iterator);
 	} }, true))) {

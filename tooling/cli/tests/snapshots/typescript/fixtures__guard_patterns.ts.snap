@@ -4,7 +4,7 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Bool, Fmt, print, some, panicLiteral } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument } from "@rydshift/mirror";
-function isOne(value: OptionType<number>): boolean {
+export function isOne(value: OptionType<number>): boolean {
 	let matched: boolean = false;
 	if (!matched && true && value !== null && true) {
 		matched = true;

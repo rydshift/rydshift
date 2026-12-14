@@ -8,7 +8,7 @@ const stdSite0 = Location.librarySite("library/core/src/slice/cmp.rs", 123, 25);
 var BELOWCell: {
 	v: string;
 } | undefined;
-function BELOW(): string {
+export function BELOW(): string {
 	if (BELOWCell === void 0) {
 		BELOWCell = { v: "￿" };
 	}
@@ -17,13 +17,13 @@ function BELOW(): string {
 var ABOVECell: {
 	v: string;
 } | undefined;
-function ABOVE(): string {
+export function ABOVE(): string {
 	if (ABOVECell === void 0) {
 		ABOVECell = { v: "𐀀" };
 	}
 	return ABOVECell.v;
 }
-type Tag = {
+export type Tag = {
 	0: string;
 };
 export function fmt(self: Tag, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -36,7 +36,7 @@ export function clone(self: Tag): Tag {
 export function eq(self: Tag, other: Tag): boolean {
 	return Char.eqIgnoreAsciiCase(self[0], other[0]);
 }
-type Label = {
+export type Label = {
 	tag: Tag;
 	weight: number;
 };
@@ -46,7 +46,7 @@ export function fmt2(self: Label, f: FormatterType): ResultType<undefined, FmtEr
 export function eq2(self: Label, other: Label): boolean {
 	return self.weight === other.weight && eq(self.tag, other.tag);
 }
-type Version = {
+export type Version = {
 	major: number;
 	name: string;
 };
@@ -76,7 +76,7 @@ export function partialCmp(self: Version, other: Version): OptionType<OrderingTy
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Level = {
+export type Level = {
 	readonly tag: "Low";
 } | {
 	readonly tag: "Mid";
@@ -191,7 +191,7 @@ export function clone2(self: Level): Level {
 		}).boost
 	} satisfies Level;
 }
-function textOrder(): undefined {
+export function textOrder(): undefined {
 	let v!: Arguments;
 	const args: [boolean, boolean] = [Cmp.lt(RefRecord.sharedPartialOrd(Str.PartialOrd), BELOW(), ABOVE()), Cmp.lt(RefRecord.sharedPartialOrd(Str.PartialOrd), ABOVE(), BELOW())] satisfies [boolean, boolean];
 	const args2: Argument[] = [Fmt.arg(args[0], Bool.Display.fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
@@ -406,7 +406,7 @@ function textOrder(): undefined {
 	print(v7);
 	return;
 }
-function optionOrder(): undefined {
+export function optionOrder(): undefined {
 	const none: OptionType<string> = null;
 	const otherNone: OptionType<string> = null;
 	const below: OptionType<string> = some(BELOW());
@@ -649,7 +649,7 @@ function optionOrder(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [OptionType<number | bigint>] = [Option.map(Cmp.max(below, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), pointed$[crate]_68222)] satisfies [OptionType<number | bigint>];
+	const args11: [OptionType<number | bigint>] = [Option.map(Cmp.max(below, above, Option.Ord(Str.Ord), Option.PartialOrd(RefRecord.sharedPartialOrd(Str.PartialOrd))), pointed$[crate]_76968)] satisfies [OptionType<number | bigint>];
 	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["option max = ", "\n"], args12, [{
 		arg: 0,
@@ -668,10 +668,14 @@ function optionOrder(): undefined {
 		some(null),
 		some(some(-1))
 	] satisfies OptionType<OptionType<number>>[];
-	loop: for (const item of nested.slice()) {
-		const left: OptionType<OptionType<number>> = item;
-		loop2: for (const item2 of nested.slice()) {
-			const right: OptionType<OptionType<number>> = item2;
+	const items: OptionType<OptionType<number>>[] = nested.slice();
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const left: OptionType<OptionType<number>> = items[i] as OptionType<OptionType<number>>;
+		const items2: OptionType<OptionType<number>>[] = nested.slice();
+		const len2 = items2.length;
+		loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+			const right: OptionType<OptionType<number>> = items2[i2] as OptionType<OptionType<number>>;
 			let v7!: Arguments;
 			const args13: [number, number] = [U8.cast(Cmp.lt(Option.PartialOrd(Option.PartialOrd(I32.PartialOrd)), left, right), "bool"), U8.cast(Cmp.ge(Option.PartialOrd(Option.PartialOrd(I32.PartialOrd)), left, right), "bool")] satisfies [number, number];
 			const args14: Argument[] = [Fmt.arg(args13[0], U8.Display.fmt), Fmt.arg(args13[1], U8.Display.fmt)] satisfies Argument[];
@@ -830,7 +834,7 @@ function optionOrder(): undefined {
 	print(v9);
 	return;
 }
-function floatOrder(): undefined {
+export function floatOrder(): undefined {
 	const nan: number = Number.NaN;
 	const otherNan: number = Number.NaN;
 	let v!: Arguments;
@@ -1042,7 +1046,7 @@ function floatOrder(): undefined {
 	print(v4);
 	return;
 }
-function userEquality(): undefined {
+export function userEquality(): undefined {
 	const upper: Tag = { 0: "A" } satisfies Tag;
 	const lower: Tag = { 0: "a" } satisfies Tag;
 	const noTag: OptionType<Tag> = null;
@@ -1299,7 +1303,7 @@ function userEquality(): undefined {
 	print(v7);
 	return;
 }
-function derivedOrder(): undefined {
+export function derivedOrder(): undefined {
 	const old: Version = {
 		major: 1,
 		name: ABOVE()
@@ -1598,9 +1602,9 @@ export const impl20 = { clone: (value: Level): Level => {
 		}).boost
 	} satisfies Level;
 } };
-const pointed$[crate]_68222: {
+const pointed$[crate]_76968: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] = (argument0_: string): number | bigint => {
 	return IntegerCrossing.wideHybrid(Str.len(argument0_));
 };
-Island.registerValue("[crate]:68222", pointed$[crate]_68222);
+Island.registerValue("[crate]:76968", pointed$[crate]_76968);

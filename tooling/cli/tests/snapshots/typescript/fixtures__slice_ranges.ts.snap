@@ -21,7 +21,7 @@ const panicSite13 = Location.at("tooling/fixtures/src/slice_ranges.rs", 89, 19);
 const panicSite14 = Location.at("tooling/fixtures/src/slice_ranges.rs", 93, 31);
 const panicSite15 = Location.at("tooling/fixtures/src/slice_ranges.rs", 97, 31);
 const panicSite16 = Location.at("tooling/fixtures/src/slice_ranges.rs", 101, 32);
-function values(): number[] {
+export function values(): number[] {
 	return Vec.made([
 		1,
 		2,
@@ -39,10 +39,10 @@ function values(): number[] {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function span(start: number | bigint, end: number | bigint): RangeType<number | bigint> {
+export function span(start: number | bigint, end: number | bigint): RangeType<number | bigint> {
 	return Range.new<number | bigint>(start, end);
 }
-function spanInclusive(start: number | bigint, end: number | bigint): RangeInclusiveType<number | bigint> {
+export function spanInclusive(start: number | bigint, end: number | bigint): RangeInclusiveType<number | bigint> {
 	return RangeInclusive.new<number | bigint>(start, end, Usize);
 }
 export function main(): undefined {

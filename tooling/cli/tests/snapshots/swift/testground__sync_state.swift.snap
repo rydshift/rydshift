@@ -43,8 +43,8 @@ extension crate {
             return try operand.call(input, RydshiftMirror.Location(file: "tooling/testground/src/sync_state.rs", line: (41 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
         }
 
-        public static func call_deref_mut<Wrapped, Witness2: RydshiftMirror.DerefMutWitness, Witness3: RydshiftMirror.DerefWitness, DropWrapped: RydshiftMirror.DropGlue>(_ wrapped: RydshiftMirror.MutRef<Wrapped>, _ input: Swift.UInt8, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropWrapped: DropWrapped.Type) throws(RydshiftMirror.Panic) -> Swift.UInt8 where Witness2.Value == Wrapped, Witness2.Lent == RydshiftMirror.MutRef<RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>>, Witness2.Bound0.Target == RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, Witness2.Bound0 == Witness3, Witness3.Value == Wrapped, Witness3.Target == RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, DropWrapped.Value == Wrapped {
-            let operand: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = (try Witness2.derefMut(wrapped)).value
+        public static func call_deref_mut<Wrapped, Witness2: RydshiftMirror.DerefMutWitness, Witness3: RydshiftMirror.DerefWitness, DropWrapped: RydshiftMirror.DropGlue>(_ wrapped: RydshiftMirror.MutRef<Wrapped>, _ input: Swift.UInt8, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropWrapped: DropWrapped.Type) throws(RydshiftMirror.Panic) -> Swift.UInt8 where Witness2.Value == Wrapped, Witness2.Bound0.Target == RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, Witness3.Value == Wrapped, Witness3.Target == RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>, Witness2.Bound0 == Witness3, DropWrapped.Value == Wrapped {
+            let operand: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8> = RydshiftMirror.GenericPlaces.place(try Witness2.derefMut(wrapped), of: RydshiftMirror.Owning<Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt8>.self).value
             return try operand.call(input, RydshiftMirror.Location(file: "tooling/testground/src/sync_state.rs", line: (48 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
         }
 
@@ -210,10 +210,10 @@ extension crate {
                 var closure_mut: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> = RydshiftMirror.Owning(called_closure_17, drop: nil)
                 let called_closure_18: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = crate.sync_state.plus_four
                 let called_closure_19: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = crate.sync_state.plus_four
-                let function: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> = RydshiftMirror.Owning(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(2883143925700350654), index: 8390 }", []), called_closure_18).function, address: RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(2883143925700350654), index: 8390 }", []), called_closure_19).address)
+                let function: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> = RydshiftMirror.Owning(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(3671837561249577021), index: 9654 }", []), called_closure_18).function, address: RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(3671837561249577021), index: 9654 }", []), called_closure_19).address)
                 let called_closure_20: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = crate.sync_state.plus_five
                 let called_closure_21: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = crate.sync_state.plus_five
-                var function_mut: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> = RydshiftMirror.Owning(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(2883143925700350654), index: 8391 }", []), called_closure_20).function, address: RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(2883143925700350654), index: 8391 }", []), called_closure_21).address)
+                var function_mut: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> = RydshiftMirror.Owning(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(3671837561249577021), index: 9655 }", []), called_closure_20).function, address: RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(3671837561249577021), index: 9655 }", []), called_closure_21).address)
                 do {
                     var value_29: RydshiftMirror.Arguments
                     let value_30 = closure
@@ -345,7 +345,7 @@ extension crate {
                 }
                 let called_closure_34: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = crate.sync_state.plus_four
                 let called_closure_35: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = crate.sync_state.plus_four
-                var changed: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> = RydshiftMirror.Owning(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(2883143925700350654), index: 8390 }", []), called_closure_34).function, address: RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(2883143925700350654), index: 8390 }", []), called_closure_35).address)
+                var changed: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> = RydshiftMirror.Owning(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(3671837561249577021), index: 9654 }", []), called_closure_34).function, address: RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(3671837561249577021), index: 9654 }", []), called_closure_35).address)
                 let called_closure_36: () -> RydshiftMirror.FnPointer<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> = { () -> RydshiftMirror.FnPointer<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> in
                     return RydshiftMirror.FnPointer(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> in
                         return changed
@@ -367,14 +367,14 @@ extension crate {
                 let value_67 = RydshiftMirror.MutRef(get: called_closure_36, set: called_closure_37)
                 do {
                     let called_closure_38: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = crate.sync_state.plus_five
-                    let value_68: RydshiftMirror.FnPointer<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(2883143925700350654), index: 8391 }", []), called_closure_38)
+                    let value_68: RydshiftMirror.FnPointer<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(3671837561249577021), index: 9655 }", []), called_closure_38)
                     value_67.value = value_68
                 }
                 let value_69 = RydshiftMirror.FnPointer(changed.address, changed.function).function
                 let after_deref: Swift.UInt8 = try value_69((1 as Swift.UInt8))
                 do {
                     let called_closure_39: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = crate.sync_state.plus_four
-                    let value_70: RydshiftMirror.FnPointer<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(2883143925700350654), index: 8390 }", []), called_closure_39)
+                    let value_70: RydshiftMirror.FnPointer<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(3671837561249577021), index: 9654 }", []), called_closure_39)
                     let value_71 = changed
                     let called_closure_40: () -> RydshiftMirror.FnPointer<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> = { () -> RydshiftMirror.FnPointer<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> in
                         return RydshiftMirror.FnPointer(value_71.address, value_71.function)
@@ -387,7 +387,7 @@ extension crate {
                 }
                 let called_closure_42: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = crate.sync_state.plus_five
                 let called_closure_43: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = crate.sync_state.plus_five
-                let value_72: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> = RydshiftMirror.Owning(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(2883143925700350654), index: 8391 }", []), called_closure_42).function, address: RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(2883143925700350654), index: 8391 }", []), called_closure_43).address)
+                let value_72: RydshiftMirror.Owning<Swift.UInt8, Swift.UInt8> = RydshiftMirror.Owning(RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(3671837561249577021), index: 9655 }", []), called_closure_42).function, address: RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(3671837561249577021), index: 9655 }", []), called_closure_43).address)
                 let inner: RydshiftMirror.FnPointer<(Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8> = RydshiftMirror.FnPointer(value_72.address, value_72.function)
                 do {
                     var value_73: RydshiftMirror.Arguments

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../fixtures.std-locations.ts";
 import { U32, Location } from "@rydshift/mirror";
@@ -16,7 +16,7 @@ export function UNIT(): number {
 	}
 	return UNITCell.v;
 }
-function hidden(): string {
+export function hidden(): string {
 	return "hidden";
 }
 export function reveal(): string {

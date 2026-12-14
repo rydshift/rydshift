@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, IntegerCrossing, F64, Char, Str, RustString, Fmt, Formatter, print, eprint, Vec, some, err, panicArguments, panicLiteral, Option, Result, Tuple, ref, Never, FmtError, Discriminant, Location } from "@rydshift/mirror";
+import { I32, U8, IntegerCrossing, F64, Char, Str, RustString, Fmt, Formatter, print, eprint, Vec, some, err, panicArguments, panicLiteral, Option, Result, Tuple, ref, FmtError, Discriminant, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/formatting.rs", 28, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/formatting.rs", 59, 34);
@@ -106,8 +106,7 @@ export function panicCaseFormattedMessage(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, panicSite0);
-	return Never.unreachable();
+	return panicArguments(v, panicSite0);
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -234,12 +233,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v10);
-	loop: for (const item of [
+	const items: number[] = [
 		-12,
 		0,
 		12
-	] satisfies number[]) {
-		const value: number = item;
+	] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: number = items[i] as number;
 		let v13!: Arguments;
 		let v14!: RustStringType;
 		let v15!: Arguments;
@@ -286,12 +287,14 @@ export function main(): undefined {
 		}]);
 		print(v13);
 	}
-	loop2: for (const item2 of [
+	const items2: number[] = [
 		-12,
 		0,
 		12
-	] satisfies number[]) {
-		const value2: number = item2;
+	] satisfies number[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const value2: number = items2[i2] as number;
 		let v16!: Arguments;
 		let v17!: RustStringType;
 		let v18!: Arguments;
@@ -338,12 +341,14 @@ export function main(): undefined {
 		}]);
 		print(v16);
 	}
-	loop3: for (const item3 of [
+	const items3: number[] = [
 		2.675,
 		.125,
 		1e10
-	] satisfies number[]) {
-		const value3: number = item3;
+	] satisfies number[];
+	const len3 = items3.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const value3: number = items3[i3] as number;
 		let v19!: Arguments;
 		let v20!: RustStringType;
 		let v21!: Arguments;
@@ -911,7 +916,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v71);
-	loop4: for (const item4 of [
+	const items4: Status[] = [
 		({ tag: "Ready" } satisfies Status) as Status,
 		({
 			tag: "Working",
@@ -921,8 +926,10 @@ export function main(): undefined {
 			tag: "Failed",
 			code: 7
 		} satisfies Status) as Status
-	] satisfies Status[]) {
-		const status: Status = item4;
+	] satisfies Status[];
+	const len4 = items4.length;
+	loop4: for (let i4 = 0; i4 < len4; i4 = i4 + 1) {
+		const status: Status = items4[i4] as Status;
 		let v72!: Arguments;
 		const args95: [Status] = [status] satisfies [Status];
 		const args96: Argument[] = [Fmt.arg(args95[0], impl1.fmt)] satisfies Argument[];

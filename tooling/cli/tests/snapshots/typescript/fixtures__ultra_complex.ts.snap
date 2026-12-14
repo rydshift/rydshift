@@ -203,7 +203,7 @@ function dropGlue6(value: DynType<{
 		Dyn.drop(element);
 	});
 }
-type Expr<T> = {
+export type Expr<T> = {
 	readonly tag: "Number";
 	0: T;
 } | {
@@ -221,7 +221,7 @@ type Expr<T> = {
 	readonly tag: "Var";
 	0: RustStringType;
 };
-const Expr = {
+export const Expr = {
 	map: function<
 		T,
 		U,
@@ -518,6 +518,9 @@ export function fmt<T>(self: Expr<T>, f: FormatterType, dictionary1: {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
+export interface ToOutputTypes {
+	readonly A0: unknown;
+}
 export type ToOutputRecord<
 	Self,
 	Associated0
@@ -613,6 +616,9 @@ export function toOutput2<T>(self: T[], dictionary1: {
 		return value.text;
 	} });
 }
+export interface ContainerTypes {
+	readonly A0: unknown;
+}
 export type ContainerRecord<
 	Self,
 	Associated0
@@ -635,7 +641,7 @@ export function len<T>(self: T[], drop0?: (value: T) => void): number | bigint {
 export function get<T>(self: T[], idx: number | bigint, drop0?: (value: T) => void): OptionType<T> {
 	return Vec.get(self, IntegerCrossing.narrowHybrid(idx));
 }
-function describeContainer<
+export function describeContainer<
 	C,
 	Associated0 = unknown
 >(c: C, dictionary1: ContainerRecord<C, Associated0>, dictionary2: {
@@ -705,13 +711,13 @@ export type ShapeObjectRecord<Self> = {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 };
-type Circle = {
+export type Circle = {
 	r: number;
 };
 export function fmt2(self: Circle, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Circle", ["r"], [self.r], [F64.Debug]);
 }
-type Rect = {
+export type Rect = {
 	w: number;
 	h: number;
 };
@@ -724,7 +730,7 @@ export function area(self: Circle): number {
 export function area2(self: Rect): number {
 	return self.w * self.h;
 }
-function totalArea(shapes: DynType<{
+export function totalArea(shapes: DynType<{
 	"area"(arg0: unknown): number;
 } & {
 	readonly Shape: {
@@ -790,7 +796,7 @@ function totalArea(shapes: DynType<{
 		return dyn.vtable.area(dyn.data);
 	}), F64);
 }
-function closureWeirdness(): number | bigint {
+export function closureWeirdness(): number | bigint {
 	let counter: number | bigint = 0;
 	let f: {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number | bigint;
@@ -830,10 +836,10 @@ function closureWeirdness(): number | bigint {
 	}["call"]> = make(captured, counter);
 	return Usize.add(Usize.add(a, b, panicSite4), g(), panicSite4);
 }
-type SharedState = {
+export type SharedState = {
 	inner: RcType<RefCellType<number>>;
 };
-const SharedState = {
+export const SharedState = {
 	make: function(): SharedState {
 		return { inner: Rc.new(RefCell.new(0)) } satisfies SharedState;
 	},
@@ -892,7 +898,7 @@ const SharedState = {
 export function clone2(self: SharedState): SharedState {
 	return { inner: Rc.Clone<RefCellType<number>>().clone(self.inner) } satisfies SharedState;
 }
-type Tracker = {
+export type Tracker = {
 	label: string;
 	log: RcType<RefCellType<RustStringType[]>>;
 };
@@ -939,44 +945,33 @@ export function drop(self: Tracker): undefined {
 	}
 	return;
 }
-function scopedDropExample(log: RcType<RefCellType<RustStringType[]>>): undefined {
+export function scopedDropExample(log: RcType<RefCellType<RustStringType[]>>): undefined {
 	let live = true;
 	{
-		let unwound4 = false;
+		let unwound3 = false;
 		try {
 			const _t1: Tracker = {
 				label: "inner-1",
 				log: Rc.Clone<RefCellType<RustStringType[]>>().clone(log)
 			} satisfies Tracker;
 			{
-				let unwound2 = false;
+				let unwound = false;
 				try {
 					const _t2: Tracker = {
 						label: "inner-2",
 						log: Rc.Clone<RefCellType<RustStringType[]>>().clone(log)
 					} satisfies Tracker;
 					{
-						let unwound = false;
-						try {} catch (thrown) {
-							unwound = true;
-							unwinding(thrown, () => {
-								dropGlue2(_t2);
-							});
-							throw thrown;
-						} finally {
-							if (!unwound) {
-								dropGlue2(_t2);
-							}
-						}
+						dropGlue2(_t2);
 					}
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						dropGlue2(_t1);
 					});
-					throw thrown2;
+					throw thrown;
 				} finally {
-					if (!unwound2) {
+					if (!unwound) {
 						dropGlue2(_t1);
 					}
 				}
@@ -987,31 +982,31 @@ function scopedDropExample(log: RcType<RefCellType<RustStringType[]>>): undefine
 				log
 			} satisfies Tracker;
 			{
-				let unwound3 = false;
+				let unwound2 = false;
 				try {
 					return;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						dropGlue2(_t3);
 					});
-					throw thrown3;
+					throw thrown2;
 				} finally {
-					if (!unwound3) {
+					if (!unwound2) {
 						dropGlue2(_t3);
 					}
 				}
 			}
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					dropGlue3(log);
 				}
 			});
-			throw thrown4;
+			throw thrown3;
 		} finally {
-			if (!unwound4) {
+			if (!unwound3) {
 				if (live) {
 					dropGlue3(log);
 				}
@@ -1019,7 +1014,7 @@ function scopedDropExample(log: RcType<RefCellType<RustStringType[]>>): undefine
 		}
 	}
 }
-function asyncAdd(x: number, y: number): FutureType<number> {
+export function asyncAdd(x: number, y: number): FutureType<number> {
 	const x2: number = x;
 	const y2: number = y;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
@@ -1028,7 +1023,7 @@ function asyncAdd(x: number, y: number): FutureType<number> {
 		return I32.add(x3, y3, panicSite9);
 	});
 }
-function asyncChain(xs: number[]): FutureType<number> {
+export function asyncChain(xs: number[]): FutureType<number> {
 	const xs2: number[] = xs;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const xs3: number[] = xs2;
@@ -1082,13 +1077,13 @@ function asyncChain(xs: number[]): FutureType<number> {
 		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	});
 }
-function evenLenStrings(v: RustStringType[]): FilterIter<RustStringType> {
-	return Iter.filter(Vec.intoIter<RustStringType>(v), closureOf$[crate]_350435());
+export function evenLenStrings(v: RustStringType[]): FilterIter<RustStringType> {
+	return Iter.filter(Vec.intoIter<RustStringType>(v), closureOf$[crate]_383251());
 }
-function evenLenInts(v: number[]): FilterIter<number> {
-	return Iter.filter(Vec.intoIter<number>(v, void 0, "positional"), closureOf$[crate]_350455());
+export function evenLenInts(v: number[]): FilterIter<number> {
+	return Iter.filter(Vec.intoIter<number>(v, void 0, "positional"), closureOf$[crate]_383271());
 }
-function labelledLoops(xs: number[] | SliceMut<number>): number {
+export function labelledLoops(xs: number[] | SliceMut<number>): number {
 	loop: for (const item of IntegerCrossing.iterator(Iter.enumerate(Vec.iter(xs)), (crossed) => {
 		return IntegerCrossing.pair(crossed, (crossed2) => {
 			return IntegerCrossing.wideHybrid(crossed2);
@@ -1115,7 +1110,7 @@ function labelledLoops(xs: number[] | SliceMut<number>): number {
 	}
 	return Iter.sum(Vec.iter(xs), I32);
 }
-function parseAndSum(xs: string[] | SliceMut<string>): ResultType<number, RustStringType> {
+export function parseAndSum(xs: string[] | SliceMut<string>): ResultType<number, RustStringType> {
 	return Result.map(Iter.collectResultVec(Iter.map(Vec.iter(xs), (s: string): ResultType<number, RustStringType> => {
 		return Result.mapErr(I32.fromStr(s), (e: ParseIntErrorType): RustStringType => {
 			return RustString.toString(e, ParseIntError.Display);
@@ -1135,7 +1130,7 @@ function parseAndSum(xs: string[] | SliceMut<string>): ResultType<number, RustSt
 		}), I32);
 	});
 }
-function inferenceFun(): undefined {
+export function inferenceFun(): undefined {
 	const v: number[] = [
 		1,
 		2,
@@ -1223,7 +1218,7 @@ export function blockOn<
 							matched = true;
 						}
 						if (!matched) {
-							panicLiteral("internal error: entered unreachable code: no match arm matched");
+							return panicLiteral("internal error: entered unreachable code: no match arm matched");
 						}
 					}
 				} catch (thrown2) {
@@ -1293,7 +1288,10 @@ export function main(): undefined {
 	}, I32.Clone, I32.Clone, I32.Default);
 	let v!: Arguments;
 	const args: [Expr<number>, Expr<number>] = [expr, exprDoubled] satisfies [Expr<number>, Expr<number>];
-	const args2: Argument[] = [Fmt.arg(args[0], impl1<number>(I32.Debug).fmt), Fmt.arg(args[1], impl1<number>(I32.Debug).fmt)] satisfies Argument[];
+	const record = impl1<number>(I32.Debug);
+	const s: Argument = Fmt.arg(args[0], record.fmt);
+	const record2 = impl1<number>(I32.Debug);
+	const args2: Argument[] = [s, Fmt.arg(args[1], record2.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"expr = ",
 		", doubled = ",
@@ -1328,7 +1326,8 @@ export function main(): undefined {
 			0: 2
 		} satisfies Expr<number>) as Expr<number>
 	} satisfies Expr<number>) as Expr<number>] satisfies [Expr<number>];
-	const args4: Argument[] = [Fmt.arg(args3[0], impl1<number>(I32.Debug).fmt)] satisfies Argument[];
+	const record3 = impl1<number>(I32.Debug);
+	const args4: Argument[] = [Fmt.arg(args3[0], record3.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["expr neg = ", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -1346,7 +1345,8 @@ export function main(): undefined {
 		tag: "Var",
 		0: RustString.toString("x", Str.Display)
 	} satisfies Expr<number>) as Expr<number>] satisfies [Expr<number>];
-	const args6: Argument[] = [Fmt.arg(args5[0], impl1<number>(I32.Debug).fmt)] satisfies Argument[];
+	const record4 = impl1<number>(I32.Debug);
+	const args6: Argument[] = [Fmt.arg(args5[0], record4.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["expr var = ", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -1418,8 +1418,8 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const s2: unknown = Vec.new() satisfies unknown;
-	const vt = impl8(impl6);
+	const s3: unknown = Vec.new() satisfies unknown;
+	const vt = impl8;
 	const held: DynType<{
 		"area"(arg0: unknown): number;
 	} & {
@@ -1453,7 +1453,7 @@ export function main(): undefined {
 			Debug: impl6
 		}
 	};
-	let s!: DynType<{
+	let s2!: DynType<{
 		"area"(arg0: unknown): number;
 	} & {
 		readonly Shape: {
@@ -1473,8 +1473,8 @@ export function main(): undefined {
 	{
 		let unwound = false;
 		try {
-			const vt2 = impl9(impl7);
-			s = {
+			const vt2 = impl9;
+			s2 = {
 				data: {
 					w: 3,
 					h: 4
@@ -1527,7 +1527,7 @@ export function main(): undefined {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
-	}>[] = Vec.made([held, s] satisfies DynType<{
+	}>[] = Vec.made([held, s2] satisfies DynType<{
 		"area"(arg0: unknown): number;
 	} & {
 		readonly Shape: {
@@ -2094,7 +2094,7 @@ export function main(): undefined {
 										print(v35);
 									}
 									if (!matched4) {
-										panicLiteral("internal error: entered unreachable code: no match arm matched");
+										return panicLiteral("internal error: entered unreachable code: no match arm matched");
 									}
 									let v36!: Arguments;
 									const args53: [ResultType<number, RustStringType>] = [parseAndSum(["1", "bad"] satisfies string[])] satisfies [ResultType<number, RustStringType>];
@@ -2171,10 +2171,10 @@ export function impl0<T>(dictionary1: {
 } & {
 	"cloneFrom"?(target: Expr<T>, source: Expr<T>, at?: LocationType): undefined;
 } {
-	const record = { clone: (arg0: Expr<T>, _at?: LocationType): Expr<T> => {
+	const record5 = { clone: (arg0: Expr<T>, _at?: LocationType): Expr<T> => {
 		return clone<T>(arg0, dictionary1, drop0);
 	} };
-	return record;
+	return record5;
 }
 export function impl1<T>(dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
@@ -2185,10 +2185,10 @@ export function impl1<T>(dictionary1: {
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record2 = { fmt: (arg0: Expr<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	const record6 = { fmt: (arg0: Expr<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt<T>(arg0, arg1, dictionary1, drop0);
 	} };
-	return record2;
+	return record6;
 }
 export const impl3 = { toOutput: (arg0: number): RustStringType => {
 	return toOutput(arg0);
@@ -2199,17 +2199,17 @@ export function impl4<T>(dictionary1: {
 	"toOutput"(arg0: T[]): RustStringType;
 	readonly Output_drop?: ((value: RustStringType) => void) | undefined;
 } {
-	const record3 = { toOutput: (arg0: T[]): RustStringType => {
+	const record7 = { toOutput: (arg0: T[]): RustStringType => {
 		return toOutput2<T>(arg0, dictionary1, drop0);
 	} };
-	return record3;
+	return record7;
 }
 export function impl5<T>(drop0?: (value: T) => void): {
 	"len"(arg0: T[]): number | bigint;
 	"get"(arg0: T[], arg1: number | bigint): OptionType<T>;
 	readonly Item_drop?: ((value: T) => void) | undefined;
 } {
-	const record4 = {
+	const record8 = {
 		len: (arg0: T[]): number | bigint => {
 			return len<T>(arg0, drop0);
 		},
@@ -2218,7 +2218,7 @@ export function impl5<T>(drop0?: (value: T) => void): {
 		},
 		Item_drop: drop0
 	};
-	return record4;
+	return record8;
 }
 export const impl6 = { fmt: (arg0: Circle, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
@@ -2226,72 +2226,44 @@ export const impl6 = { fmt: (arg0: Circle, arg1: FormatterType): ResultType<unde
 export const impl7 = { fmt: (arg0: Rect, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
-export function impl8(supertrait0: {
-	"fmt"(value: Circle, formatter: FormatterType): unknown;
-} & {
-	readonly trustedRandomAccess?: boolean | undefined;
-}): {
-	"area"(arg0: Circle): number;
-	readonly Debug: {
-		"fmt"(value: Circle, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-} {
-	const record5 = {
-		area: (arg0: Circle): number => {
-			return area(arg0);
-		},
-		Debug: supertrait0
-	};
-	return record5;
-}
-export function impl9(supertrait0: {
-	"fmt"(value: Rect, formatter: FormatterType): unknown;
-} & {
-	readonly trustedRandomAccess?: boolean | undefined;
-}): {
-	"area"(arg0: Rect): number;
-	readonly Debug: {
-		"fmt"(value: Rect, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-} {
-	const record6 = {
-		area: (arg0: Rect): number => {
-			return area2(arg0);
-		},
-		Debug: supertrait0
-	};
-	return record6;
-}
+export const impl8 = {
+	area: (arg0: Circle): number => {
+		return area(arg0);
+	},
+	Debug: impl6
+};
+export const impl9 = {
+	area: (arg0: Rect): number => {
+		return area2(arg0);
+	},
+	Debug: impl7
+};
 export const impl10 = { clone: (arg0: SharedState, _at?: LocationType): SharedState => {
 	return clone2(arg0);
 } };
-const closureOf$[crate]_350435 = (): {
+const closureOf$[crate]_383251 = (): {
 	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:350435", [], (x: RustStringType): boolean => {
+	return Island.closureMade("[crate]:383251", [], (x: RustStringType): boolean => {
 		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(x, RustString.Display))), 2, panicSite12) === 0;
 	});
 };
-Island.registerClosure("[crate]:350435", Island.of<[]>({
+Island.registerClosure("[crate]:383251", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_350435);
-const closureOf$[crate]_350455 = (): {
+}), closureOf$[crate]_383251);
+const closureOf$[crate]_383271 = (): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:350455", [], (x: number): boolean => {
+	return Island.closureMade("[crate]:383271", [], (x: number): boolean => {
 		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(x, I32.Display))), 2, panicSite13) === 0;
 	});
 };
-Island.registerClosure("[crate]:350455", Island.of<[]>({
+Island.registerClosure("[crate]:383271", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_350455);
+}), closureOf$[crate]_383271);

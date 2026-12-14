@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Vec, Ptr, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, SliceMut, FmtErrorType, RustStringType, SortLayout, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 import { moreBasics, basics } from "./generic_values/basics.ts";
 const panicSite0 = Location.at("tooling/testground/src/generic_values.rs", 14, 11);
@@ -2486,6 +2486,8 @@ export function objectSize(value: DynType<{
 	return dyn.vtable.size(dyn.data, void 0);
 }
 export function items(): undefined {
+	const crabAddress = Ptr.storage(0n);
+	const largeAddress = Ptr.storage(0n);
 	const crab: Crab = { legs: 8 } satisfies Crab;
 	let v!: Arguments;
 	const args: [RustStringType, RustStringType, RustStringType, number] = [

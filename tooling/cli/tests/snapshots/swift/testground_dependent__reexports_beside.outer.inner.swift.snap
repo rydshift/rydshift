@@ -1,0 +1,16 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.reexports_beside.outer {
+    public enum inner {
+        nonisolated(unsafe) public static var DEPTH: Swift.UInt32 = RydshiftMirror.Panics.evaluated({ () throws(RydshiftMirror.Panic) -> Swift.UInt32 in
+            return (2 as Swift.UInt32)
+        })
+
+        public static func depth() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+            return crate.reexports_beside.outer.inner.DEPTH
+        }
+    }
+}

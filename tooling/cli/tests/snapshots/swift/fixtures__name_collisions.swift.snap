@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -100,14 +100,14 @@ extension crate {
             return RydshiftMirror.RustResult<Swift.Int32, RydshiftMirror.RustString>.ok(total)
         }
 
-        public static func first_use() throws(RydshiftMirror.Panic) -> Swift.Int32 {
-            return try crate.name_collisions.helpers.helper()
+        public static func first_use() -> Swift.Int32 {
+            return crate.name_collisions.helpers.helper()
         }
 
         public static func local_beside_an_import() throws(RydshiftMirror.Panic) -> Swift.Int32 {
             let helper: Swift.Int32 = (100 as Swift.Int32)
             let scale: Swift.Int32 = (2 as Swift.Int32)
-            return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(helper, try crate.name_collisions.helpers.helper(), at: RydshiftMirror.Location(file: "tooling/fixtures/src/name_collisions.rs", line: (57 as Swift.UInt32), column: (5 as Swift.UInt32))), try crate.name_collisions.helpers.scale(scale), at: RydshiftMirror.Location(file: "tooling/fixtures/src/name_collisions.rs", line: (57 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.add(helper, crate.name_collisions.helpers.helper(), at: RydshiftMirror.Location(file: "tooling/fixtures/src/name_collisions.rs", line: (57 as Swift.UInt32), column: (5 as Swift.UInt32))), try crate.name_collisions.helpers.scale(scale), at: RydshiftMirror.Location(file: "tooling/fixtures/src/name_collisions.rs", line: (57 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
         public static func compiler_shaped_names() throws(RydshiftMirror.Panic) -> Swift.Int32 {
@@ -172,23 +172,23 @@ extension crate {
             do {
                 let value = (0 as Swift.Int32)
                 let value_1 = (4 as Swift.Int32)
-                var next: Swift.Optional<Swift.Int32> = RydshiftMirror.Integer<Swift.Int32>.rangeStart(value, value_1)
-                block: while let row: Swift.Int32 = next {
-                    next = RydshiftMirror.Integer<Swift.Int32>.rangeNext(row, value_1)
-                    let value_2 = (0 as Swift.Int32)
-                    let value_3 = (4 as Swift.Int32)
-                    var next_1: Swift.Optional<Swift.Int32> = RydshiftMirror.Integer<Swift.Int32>.rangeStart(value_2, value_3)
-                    block_1: while let column: Swift.Int32 = next_1 {
-                        next_1 = RydshiftMirror.Integer<Swift.Int32>.rangeNext(column, value_3)
-                        if column > row {
-                            continue block
-                        }
-                        if row == (3 as Swift.Int32) {
-                            break block
-                        }
-                        do {
-                            let value_4 = try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(row, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/name_collisions.rs", line: (116 as Swift.UInt32), column: (22 as Swift.UInt32))), column, at: RydshiftMirror.Location(file: "tooling/fixtures/src/name_collisions.rs", line: (116 as Swift.UInt32), column: (22 as Swift.UInt32)))
-                            total = try RydshiftMirror.Integer<Swift.Int32>.add(total, value_4, at: RydshiftMirror.Location(file: "tooling/fixtures/src/name_collisions.rs", line: (116 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                if value < value_1 {
+                    block: for row: Swift.Int32 in value ..< value_1 {
+                        let value_2 = (0 as Swift.Int32)
+                        let value_3 = (4 as Swift.Int32)
+                        if value_2 < value_3 {
+                            block_1: for column: Swift.Int32 in value_2 ..< value_3 {
+                                if column > row {
+                                    continue block
+                                }
+                                if row == (3 as Swift.Int32) {
+                                    break block
+                                }
+                                do {
+                                    let value_4 = try RydshiftMirror.Integer<Swift.Int32>.add(try RydshiftMirror.Integer<Swift.Int32>.mul(row, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/name_collisions.rs", line: (116 as Swift.UInt32), column: (22 as Swift.UInt32))), column, at: RydshiftMirror.Location(file: "tooling/fixtures/src/name_collisions.rs", line: (116 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                                    total = try RydshiftMirror.Integer<Swift.Int32>.add(total, value_4, at: RydshiftMirror.Location(file: "tooling/fixtures/src/name_collisions.rs", line: (116 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                                }
+                            }
                         }
                     }
                 }
@@ -264,7 +264,7 @@ extension crate {
             }
             do {
                 var value_12: RydshiftMirror.Arguments
-                let args_10: (Swift.Int32, Swift.Int32) = (try crate.name_collisions.first_use(), try crate.name_collisions.local_beside_an_import())
+                let args_10: (Swift.Int32, Swift.Int32) = (crate.name_collisions.first_use(), try crate.name_collisions.local_beside_an_import())
                 let value_13: Swift.Int32 = args_10.0
                 let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_13, formatter_6)

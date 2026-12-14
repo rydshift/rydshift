@@ -9,10 +9,9 @@ extension crate {
         public static func totals(_ scores: RydshiftMirror.BTreeMap<RydshiftMirror.RustString, RydshiftMirror.Vec<Swift.UInt32>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.BTreeMap<RydshiftMirror.RustString, Swift.UInt32> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.btreeMap(RydshiftMirror.IslandCodecs.string, RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.u32), RydshiftMirror.RustString.Ord.self).encode(scores, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1684()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_2509()
+            })
             let value: RydshiftMirror.BTreeMap<RydshiftMirror.RustString, Swift.UInt32> = try RydshiftMirror.IslandCodecs.btreeMap(RydshiftMirror.IslandCodecs.string, RydshiftMirror.IslandCodecs.u32, RydshiftMirror.RustString.Ord.self).decode(&reader)
             try reader.finish()
             return value
@@ -21,10 +20,9 @@ extension crate {
         public static func distinct(_ values: Swift.ArraySlice<Swift.UInt16>) throws(RydshiftMirror.Panic) -> RydshiftMirror.BTreeSet<Swift.UInt16> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.slice(RydshiftMirror.IslandCodecs.u16).encode(values, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1685()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_2510()
+            })
             let value: RydshiftMirror.BTreeSet<Swift.UInt16> = try RydshiftMirror.IslandCodecs.btreeSet(RydshiftMirror.IslandCodecs.u16, RydshiftMirror.Integer<Swift.UInt16>.Ord.self).decode(&reader)
             try reader.finish()
             return value
@@ -37,20 +35,18 @@ extension crate {
             func receive(_ changed: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> () {
                 _ = counts.replace(with: try RydshiftMirror.IslandCodecs.btreeMap(RydshiftMirror.IslandCodecs.tuple(RydshiftMirror.IslandCodecs.char, RydshiftMirror.IslandCodecs.u8), RydshiftMirror.IslandCodecs.u32, RydshiftMirror.TupleOrd<RydshiftMirror.Char.Ord, RydshiftMirror.Integer<Swift.UInt8>.Ord>.self).decode(&changed))
             }
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1686()
-            }
-            let reader = try RydshiftMirror.Island.sendChanging(crate._islandEntries, writer, called_closure_0, receive)
+            let reader = try RydshiftMirror.Island.sendChanging(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_2511()
+            }, receive)
             try reader.finish()
         }
 
         public static func smallest(_ set: RydshiftMirror.BTreeSet<Swift.Optional<Swift.Int64>>) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Optional<Swift.Int64>> {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.btreeSet(RydshiftMirror.IslandCodecs.option(RydshiftMirror.IslandCodecs.i64), RydshiftMirror.Option<Swift.Int64>.Ord<RydshiftMirror.Integer<Swift.Int64>.Ord>.self).encode(set, &writer)
-            let called_closure_0: () -> () = { () -> () in
-                rydshift_lib_fixtures_islands_island_1687()
-            }
-            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, called_closure_0)
+            var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
+                rydshift_lib_fixtures_islands_island_2512()
+            })
             let value: Swift.Optional<Swift.Optional<Swift.Int64>> = try RydshiftMirror.IslandCodecs.option(RydshiftMirror.IslandCodecs.option(RydshiftMirror.IslandCodecs.i64)).decode(&reader)
             try reader.finish()
             return value

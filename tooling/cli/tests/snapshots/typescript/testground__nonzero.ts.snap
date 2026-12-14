@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, RefRecord, ParseIntError, TryFromIntError, Ordering, Discriminant, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, TryFromIntErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashSetType, RustStringType, HasherType, DefaultHasherType, RandomStateType, LocationType } from "@rydshift/mirror";
+import { I8, I16, I32, I64, I128, Isize, U8, U16, U32, U64, U128, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, RefRecord, lent, ParseIntError, TryFromIntError, Ordering, Discriminant, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, TryFromIntErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashSetType, RustStringType, HasherType, HasherRecord, DefaultHasherType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/nonzero.rs", 27, 11);
 const panicSite1 = Location.at("tooling/testground/src/nonzero.rs", 31, 19);
 const panicSite2 = Location.at("tooling/testground/src/nonzero.rs", 35, 11);
@@ -159,9 +159,9 @@ export function cmp(self: Ticket, other: Ticket): OrderingType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function hash<__H>(self: Ticket, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	U32.Hash.hash(self.id, state);
-	return U8.Hash.hash(self.seat, state);
+export function hash<__H>(self: Ticket, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	U32.Hash.hash(self.id, Hasher.ofHybrid(state, dictionary1));
+	return U8.Hash.hash(self.seat, Hasher.ofHybrid(state, dictionary1));
 }
 export function largest<T>(values2: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
@@ -4002,6 +4002,6 @@ export const impl7 = { partialCmp: (arg0: Ticket, arg1: Ticket, _at?: LocationTy
 export const impl8 = { cmp: (arg0: Ticket, arg1: Ticket): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl9 = { hash: <__H>(arg0: Ticket, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl9 = { hash: <__H>(arg0: Ticket, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -56,26 +56,22 @@ extension crate {
             public static func poll(_ this: RydshiftMirror.MutRef<crate.program_async_entries.Later>, _ context: RydshiftMirror.Context) throws(RydshiftMirror.Panic) -> RydshiftMirror.Poll<Swift.UInt8> {
                 var this_1: RydshiftMirror.MutRef<crate.program_async_entries.Later> = this
                 do {
-                    let called_closure_0: () -> RydshiftMirror.MutRef<crate.program_async_entries.Later> = { () -> RydshiftMirror.MutRef<crate.program_async_entries.Later> in
+                    let value = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<crate.program_async_entries.Later> in
                         return this_1
-                    }
-                    let called_closure_1: (RydshiftMirror.MutRef<crate.program_async_entries.Later>) -> () = { (written: RydshiftMirror.MutRef<crate.program_async_entries.Later>) -> () in
+                    }, set: { (written: RydshiftMirror.MutRef<crate.program_async_entries.Later>) -> () in
                         this_1 = written
-                    }
-                    let value = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1).value
+                    }).value
                     value.value.polls = try RydshiftMirror.Integer<Swift.UInt8>.add(value.value.polls, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_async_entries.rs", line: (27 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
                 if this_1.value.remaining == (0 as Swift.UInt8) {
                     return RydshiftMirror.Poll<Swift.UInt8>.ready(this_1.value.polls)
                 } else {
                     do {
-                        let called_closure_2: () -> RydshiftMirror.MutRef<crate.program_async_entries.Later> = { () -> RydshiftMirror.MutRef<crate.program_async_entries.Later> in
+                        let value_1 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<crate.program_async_entries.Later> in
                             return this_1
-                        }
-                        let called_closure_3: (RydshiftMirror.MutRef<crate.program_async_entries.Later>) -> () = { (written_1: RydshiftMirror.MutRef<crate.program_async_entries.Later>) -> () in
+                        }, set: { (written_1: RydshiftMirror.MutRef<crate.program_async_entries.Later>) -> () in
                             this_1 = written_1
-                        }
-                        let value_1 = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3).value
+                        }).value
                         value_1.value.remaining = try RydshiftMirror.Integer<Swift.UInt8>.sub(value_1.value.remaining, (1 as Swift.UInt8), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_async_entries.rs", line: (31 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                     context.waker.wake()
@@ -84,7 +80,7 @@ extension crate {
             }
         }
 
-        public static func later(_ remaining: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.program_async_entries.Later {
+        public static func later(_ remaining: Swift.UInt8) -> crate.program_async_entries.Later {
             return crate.program_async_entries.Later(remaining: remaining, polls: (0 as Swift.UInt8))
         }
 
@@ -183,7 +179,7 @@ extension crate {
 
             private func part() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<Swift.UInt8> {
                 self.value_3 = nil
-                self.__awaitee = RydshiftMirror.Place(try crate.program_async_entries.later((1 as Swift.UInt8)))
+                self.__awaitee = RydshiftMirror.Place(crate.program_async_entries.later((1 as Swift.UInt8)))
                 return try again()
             }
 
@@ -418,7 +414,7 @@ extension crate {
             }
 
             private func part_1() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<Swift.UInt> {
-                self.__awaitee_2 = RydshiftMirror.Place(try crate.program_async_entries.later((2 as Swift.UInt8)))
+                self.__awaitee_2 = RydshiftMirror.Place(crate.program_async_entries.later((2 as Swift.UInt8)))
                 return try again()
             }
 
@@ -658,7 +654,7 @@ extension crate {
             private func part_3() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("start\n")))
                 self.value = nil
-                self.__awaitee = RydshiftMirror.Place(try crate.program_async_entries.later((3 as Swift.UInt8)))
+                self.__awaitee = RydshiftMirror.Place(crate.program_async_entries.later((3 as Swift.UInt8)))
                 return try again_3()
             }
 
@@ -1190,7 +1186,7 @@ extension crate {
 
             private func part() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 self.value = nil
-                self.__awaitee = RydshiftMirror.Place(try crate.program_async_entries.later((2 as Swift.UInt8)))
+                self.__awaitee = RydshiftMirror.Place(crate.program_async_entries.later((2 as Swift.UInt8)))
                 return try again()
             }
 

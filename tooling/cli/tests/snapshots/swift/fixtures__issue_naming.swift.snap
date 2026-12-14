@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -164,7 +164,7 @@ extension crate {
             try crate.issue_naming.Accumulator.add_value(&accumulator, (5 as Swift.Int32))
             do {
                 var value: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.issue_naming.Accumulator.get_total(accumulator))
+                let args: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(crate.issue_naming.Accumulator.get_total(accumulator))
                 let value_1: Swift.Int32 = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value_1, formatter)
@@ -280,12 +280,12 @@ extension crate.issue_naming.Accumulator {
         return
     }
 
-    public static func get_total(_ this: crate.issue_naming.Accumulator) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+    public static func get_total(_ this: crate.issue_naming.Accumulator) -> Swift.Int32 {
         return this.total
     }
 
     public static func add_then_get(_ this: inout crate.issue_naming.Accumulator, _ value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 {
         try crate.issue_naming.Accumulator.add_value(&this, value)
-        return try crate.issue_naming.Accumulator.get_total(this)
+        return crate.issue_naming.Accumulator.get_total(this)
     }
 }

@@ -1,11 +1,11 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_threads.std-locations.ts";
 import { Str, Fmt, print, Island } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./fixtures_threads.island.ts";
-type Capture = {
+export type Capture = {
 	0: string;
 };
 export function drop(self: Capture): undefined {

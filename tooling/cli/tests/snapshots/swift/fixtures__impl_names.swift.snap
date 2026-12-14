@@ -12,7 +12,7 @@ extension crate {
         }
 
         public protocol Object_Spoken: RydshiftMirror.DynamicLayout {
-            func Spoken_spoken() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func fixtures_impl_names_Spoken_spoken() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -33,7 +33,7 @@ extension crate {
                     self.glue = glue
                 }
 
-                public func Spoken_spoken() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func fixtures_impl_names_Spoken_spoken() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.spoken(self.value.value)
                 }
 
@@ -43,6 +43,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -57,9 +69,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Spoken_spoken() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func fixtures_impl_names_Spoken_spoken() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.spoken(self.value.value)
                 }
 
@@ -69,6 +82,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -83,9 +110,10 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Spoken_spoken() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func fixtures_impl_names_Spoken_spoken() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.spoken(self.value)
                 }
 
@@ -96,18 +124,32 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness: crate.impl_names.Spoken {
                 public typealias Value = any crate.impl_names.Object_Spoken
 
                 public static func spoken(_ param0: any crate.impl_names.Object_Spoken) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Spoken_spoken()
+                    return try param0.fixtures_impl_names_Spoken_spoken()
                 }
             }
         }
 
-        public static func impl0() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+        public static func impl0() -> Swift.UInt32 {
             return (10 as Swift.UInt32)
         }
 
@@ -155,7 +197,7 @@ extension crate {
             }
         }
 
-        public static func impl1() throws(RydshiftMirror.Panic) -> Swift.UInt32 {
+        public static func impl1() -> Swift.UInt32 {
             return (11 as Swift.UInt32)
         }
 
@@ -203,7 +245,7 @@ extension crate {
         public static func main() throws(RydshiftMirror.Panic) -> () {
             do {
                 var value: RydshiftMirror.Arguments
-                let args: (Swift.UInt32, Swift.UInt32) = (try crate.impl_names.impl0(), try crate.impl_names.impl1())
+                let args: (Swift.UInt32, Swift.UInt32) = (crate.impl_names.impl0(), crate.impl_names.impl1())
                 let value_1: Swift.UInt32 = args.0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_1, formatter)
@@ -309,7 +351,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 10977234391381606655, high: 16173315164965759137)
+                return RydshiftMirror.TypeId(low: 12000798045513890083, high: 15982358856981723444)
             }
         }
 

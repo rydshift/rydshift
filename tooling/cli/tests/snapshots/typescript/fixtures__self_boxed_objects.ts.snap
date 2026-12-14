@@ -2,20 +2,24 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Char, Fmt, Dyn, print, Vec, some, unwinding, continued, continueUnwinding, Option, Tuple, deref as mirrorDeref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
-import type { DynType, OptionType, Arguments, Argument, Ref, FormatterType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
-const panicSite0 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 22, 9);
-const panicSite1 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 30, 10);
-const panicSite2 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 35, 16);
-const panicSite3 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 35, 24);
-const panicSite4 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 35, 9);
+import { U8, U32, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Dyn, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Option, Tuple, deref as mirrorDeref, Discriminant, Iter, Layouts, Location } from "@rydshift/mirror";
+import type { DynType, DynBound, OptionType, Arguments, Argument, Ref, FormatterType, RustStringType, SortLayout, ArrayIter, TextIter, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 25, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 33, 10);
+const panicSite2 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 38, 16);
+const panicSite3 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 38, 24);
+const panicSite4 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 38, 9);
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
-const panicSite5 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 78, 44);
-const panicSite6 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 88, 44);
-const panicSite7 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 110, 24);
-const panicSite8 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 158, 14);
-const panicSite9 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 158, 22);
-const panicSite10 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 162, 35);
+const panicSite5 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 81, 44);
+const panicSite6 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 91, 44);
+const panicSite7 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 113, 24);
+const panicSite8 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 161, 14);
+const panicSite9 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 161, 22);
+const panicSite10 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 165, 35);
+const panicSite11 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 186, 23);
+const panicSite12 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 197, 23);
+const stdSite1 = Location.librarySite("library/alloc/src/boxed/iter.rs", 57, 17);
+const panicSite13 = Location.at("tooling/fixtures/src/self_boxed_objects.rs", 230, 63);
 function dropGlue0<T>(value: Scaled<T>, drop0?: (value: T) => void): void {
 	{
 		const dropped = value[0];
@@ -31,9 +35,17 @@ function dropGlue1<T>(value: T[], drop0?: (value: T) => void): void {
 		}
 	});
 }
-function dropGlue2(value: OptionType<DynType<Odd>>): void {
+function dropGlue2<
+	S,
+	Associated0
+>(value: OptionType<Associated0>, drop0?: (value: Associated0) => void): void {
 	if (value !== null) {
-		Dyn.drop(value);
+		{
+			const dropped = unwrapSome(value) as Associated0;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
 	}
 }
 function dropGlue3(value: OptionType<DynType<Even>>): void {
@@ -41,12 +53,17 @@ function dropGlue3(value: OptionType<DynType<Even>>): void {
 		Dyn.drop(value);
 	}
 }
-function dropGlue4(value: DynType<Shape>[]): void {
+function dropGlue4(value: OptionType<DynType<Odd>>): void {
+	if (value !== null) {
+		Dyn.drop(value);
+	}
+}
+function dropGlue5(value: DynType<Shape>[]): void {
 	Vec.dropEach(value, (element) => {
 		Dyn.drop(element);
 	});
 }
-type Shape = {
+export type Shape = {
 	"area"(arg0: unknown): number;
 	"cloneBox"(arg0: unknown): DynType<Shape>;
 } & {
@@ -67,7 +84,7 @@ export type ShapeObjectRecord<Self> = {
 	"area"(arg0: Self): number;
 	"cloneBox"(arg0: Self): DynType<Shape>;
 };
-type Square = {
+export type Square = {
 	0: number;
 };
 export function clone(self: Square): Square {
@@ -98,7 +115,7 @@ export function cloneBox(self: Square): DynType<Shape> {
 	};
 	return v;
 }
-type Scaled<T> = {
+export type Scaled<T> = {
 	0: T;
 	1: number;
 };
@@ -191,7 +208,7 @@ export function cloneBox2<T>(self: Scaled<T>, dictionary1: {
 	};
 	return v;
 }
-type Counted = {
+export type Counted = {
 	"count"(arg0: unknown): number | bigint;
 	"again"(arg0: unknown): DynType<Counted>;
 } & {
@@ -283,7 +300,7 @@ export function again<T>(self: T[], dictionary1: {
 	}
 	return v;
 }
-type Even = {
+export type Even = {
 	"value"(arg0: unknown): number;
 	"next"(arg0: unknown): OptionType<DynType<Odd>>;
 } & {
@@ -304,7 +321,7 @@ export type EvenObjectRecord<Self> = {
 	"value"(arg0: Self): number;
 	"next"(arg0: Self): OptionType<DynType<Odd>>;
 };
-type Odd = {
+export type Odd = {
 	"value"(arg0: unknown): number;
 	"next"(arg0: unknown): OptionType<DynType<Even>>;
 } & {
@@ -325,7 +342,7 @@ export type OddObjectRecord<Self> = {
 	"value"(arg0: Self): number;
 	"next"(arg0: Self): OptionType<DynType<Even>>;
 };
-type Step = {
+export type Step = {
 	0: number;
 };
 export function value(self: Step): number {
@@ -382,7 +399,7 @@ export function next2(self: Step): OptionType<DynType<Even>> {
 		};
 	});
 }
-type Nested<T> = {
+export type Nested<T> = {
 	"depth"(arg0: unknown): number | bigint;
 	"tagged"(arg0: unknown, arg1: T): [T, number | bigint];
 	"wrapped"(arg0: unknown): DynType<Nested<T>>;
@@ -413,7 +430,7 @@ export type NestedObjectRecord<
 	"tagged"(arg0: Self, arg1: T): [T, number | bigint];
 	"wrapped"(arg0: Self): DynType<Nested<T>>;
 };
-type Layer = {
+export type Layer = {
 	0: number | bigint;
 };
 export function depth<T>(self: Layer, drop0?: (value: T) => void): number | bigint {
@@ -497,7 +514,7 @@ export function wrapped<T>(self: Layer, layout0: SortLayout, drop0?: (value: T) 
 	};
 	return v;
 }
-type Source<$Associated0> = {
+export type Source<$Associated0> = {
 	"first"<Associated0 = unknown>(arg0: unknown): $Associated0;
 	"rest"(arg0: unknown): DynType<Source<$Associated0>>;
 } & {
@@ -510,6 +527,9 @@ type Source<$Associated0> = {
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 };
+export interface SourceTypes {
+	readonly A0: unknown;
+}
 export type SourceRecord<
 	Self,
 	Associated0
@@ -526,7 +546,7 @@ export type SourceObjectRecord<
 	"rest"(arg0: Self): DynType<Source<Associated0>>;
 	readonly Item_drop?: ((value: Associated0) => void) | undefined;
 };
-type Counting = {
+export type Counting = {
 	0: number;
 };
 export function first(self: Counting): number {
@@ -554,10 +574,10 @@ export function rest(self: Counting): DynType<Source<number>> {
 	};
 	return v;
 }
-type NoDrop<T> = {
+export type NoDrop<T> = {
 	0: T;
 };
-const NoDrop = { make: function<T>(value3: T, drop0?: (value: T) => void): NoDrop<T> {
+export const NoDrop = { make: function<T>(value3: T, drop0?: (value: T) => void): NoDrop<T> {
 	let live = true;
 	{
 		let unwound = false;
@@ -588,7 +608,7 @@ const NoDrop = { make: function<T>(value3: T, drop0?: (value: T) => void): NoDro
 export function deref<T>(self: NoDrop<T>, drop0?: (value: T) => void): T {
 	return self[0];
 }
-type Remaining = {
+export type Remaining = {
 	"remaining"(arg0: unknown): number | bigint;
 	"cloneBox"(arg0: unknown): DynType<Remaining, NoDrop<unknown>>;
 } & {
@@ -664,7 +684,7 @@ export function cloneBox3<I>(self: I, dictionary0: {
 	"cloneFrom"?(target: I | Ref<I>, source: I, at?: LocationType): undefined;
 }, layout0: SortLayout, drop0?: (value: I) => void): DynType<Remaining, NoDrop<unknown>> {
 	let v!: DynType<Remaining, NoDrop<unknown>>;
-	const vt = impl11(dictionary0, dictionary2, layout0, drop0);
+	const vt = impl11<I>(dictionary0, dictionary2, layout0, drop0);
 	v = {
 		data: NoDrop.make<I>(dictionary2.clone(self, panicSite10), drop0),
 		layout: layout0,
@@ -676,12 +696,1775 @@ export function cloneBox3<I>(self: I, dictionary0: {
 	};
 	return v;
 }
-function shortened(held: DynType<Remaining, NoDrop<unknown>>): DynType<Remaining, NoDrop<unknown>> {
+export function shortened(held: DynType<Remaining, NoDrop<unknown>>): DynType<Remaining, NoDrop<unknown>> {
 	let v!: DynType<Remaining, NoDrop<unknown>>;
 	v = held;
 	return v;
 }
+export type Walk<
+	T,
+	$Associated0
+> = {
+	"boxed"(arg0: unknown): DynType<Walk<T, T>>;
+} & {
+	readonly Walk: {
+		"boxed"(arg0: unknown): DynType<Walk<T, T>>;
+	};
+	readonly Iterator: {
+		"next"(iterator: unknown, caller0?: LocationType): OptionType<$Associated0>;
+		readonly sizeHint?: {
+			"sizeHint"(iterator: unknown, caller0?: LocationType): [number | bigint, OptionType<number | bigint>];
+		}["sizeHint"] | undefined;
+		readonly count?: {
+			"count"(iterator: unknown, caller0?: LocationType): number | bigint;
+		}["count"] | undefined;
+		readonly last?: {
+			"last"(iterator: unknown, caller0?: LocationType): OptionType<$Associated0>;
+		}["last"] | undefined;
+		readonly nth?: {
+			"nth"(iterator: unknown, index: number | bigint, caller0?: LocationType): OptionType<$Associated0>;
+		}["nth"] | undefined;
+		"fold"?<Folded>(iterator: unknown, initial: Folded, folder: (accumulated: Folded, value: $Associated0) => Folded): Folded;
+		"any"?(iterator: unknown, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: unknown, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: unknown, value: unknown, caller0?: LocationType): OptionType<$Associated0>;
+		"rfind"?(iterator: unknown, value: unknown, caller0?: LocationType): OptionType<$Associated0>;
+		"position"?(iterator: unknown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: unknown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: unknown, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: unknown, value: unknown, caller0?: LocationType): OptionType<$Associated0>;
+		"maxBy"?(iterator: unknown, value: unknown, caller0?: LocationType): OptionType<$Associated0>;
+		"minBy"?(iterator: unknown, value: unknown, caller0?: LocationType): OptionType<$Associated0>;
+		"nthBack"?(iterator: unknown, index: number | bigint, caller0?: LocationType): OptionType<$Associated0>;
+		"findMap"?<Mapped>(iterator: unknown, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: $Associated0) => void) | undefined;
+	};
+	readonly DoubleEndedIterator: {
+		"nextBack"(iterator: unknown): OptionType<$Associated0>;
+	};
+	readonly ExactSizeIterator: {
+		readonly len?: {
+			"len"(iterator: unknown): number | bigint;
+		}["len"] | undefined;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+};
+export interface WalkTypes {}
+export type WalkRecord<
+	Self,
+	T
+> = {
+	"boxed"(arg0: Self): DynType<Walk<T, T>>;
+	readonly Iterator: {
+		readonly next: (iterator: Self, caller0?: LocationType) => OptionType<T>;
+		readonly sizeHint?: ((iterator: Self, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Self, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Self, caller0?: LocationType) => OptionType<T>) | undefined;
+		readonly nth?: ((iterator: Self, index: number | bigint, caller0?: LocationType) => OptionType<T>) | undefined;
+		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: T) => Folded): Folded;
+		"any"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<T>;
+		"rfind"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<T>;
+		"position"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<T>;
+		"maxBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<T>;
+		"minBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<T>;
+		"nthBack"?(iterator: Self, index: number | bigint, caller0?: LocationType): OptionType<T>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: T) => void) | undefined;
+	};
+	readonly DoubleEndedIterator: {
+		"nextBack"(iterator: Self): OptionType<T>;
+	};
+	readonly ExactSizeIterator: {
+		readonly len?: {
+			"len"(iterator: Self): number | bigint;
+		}["len"] | undefined;
+	};
+};
+export type WalkObjectRecord<
+	Self,
+	T
+> = {
+	"boxed"(arg0: Self): DynType<Walk<T, T>>;
+	readonly Iterator: {
+		readonly next: (iterator: Self, caller0?: LocationType) => OptionType<T>;
+		readonly sizeHint?: ((iterator: Self, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Self, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Self, caller0?: LocationType) => OptionType<T>) | undefined;
+		readonly nth?: ((iterator: Self, index: number | bigint, caller0?: LocationType) => OptionType<T>) | undefined;
+		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: T) => Folded): Folded;
+		"any"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<T>;
+		"rfind"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<T>;
+		"position"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<T>;
+		"maxBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<T>;
+		"minBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<T>;
+		"nthBack"?(iterator: Self, index: number | bigint, caller0?: LocationType): OptionType<T>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: T) => void) | undefined;
+	};
+	readonly DoubleEndedIterator: {
+		"nextBack"(iterator: Self): OptionType<T>;
+	};
+	readonly ExactSizeIterator: {
+		readonly len?: {
+			"len"(iterator: Self): number | bigint;
+		}["len"] | undefined;
+	};
+};
+export function boxed<
+	T,
+	I
+>(self: I, dictionary1: {
+	"nextBack"(iterator: I): OptionType<T>;
+}, dictionary2: {
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<T>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<T>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<T>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: T) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<T>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<T>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<T>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<T>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<T>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<T>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: T) => void) | undefined;
+}, dictionary4: {
+	readonly len?: {
+		"len"(iterator: I): number | bigint;
+	}["len"] | undefined;
+}, dictionary5: {
+	readonly clone: (value: I, at?: LocationType) => I;
+} & {
+	"cloneFrom"?(target: I | Ref<I>, source: I, at?: LocationType): undefined;
+}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: T) => void, drop1?: (value: I) => void): DynType<Walk<T, T>> {
+	let v!: DynType<Walk<T, T>>;
+	const vt = impl12<T, I>(dictionary1, dictionary2, dictionary4, dictionary5, dictionary2, dictionary1, dictionary4, layout0, layout1, drop0, drop1);
+	v = {
+		data: dictionary5.clone(self, panicSite11),
+		layout: layout1,
+		vtable: {
+			...vt,
+			Walk: vt,
+			Iterator: dictionary2,
+			DoubleEndedIterator: dictionary1,
+			ExactSizeIterator: dictionary4,
+			[Dyn.DROP_GLUE]: drop1
+		}
+	};
+	return v;
+}
+export type Forked<$Associated0> = {
+	"forked"(arg0: unknown): DynType<Forked<$Associated0>>;
+} & {
+	readonly Forked: {
+		"forked"(arg0: unknown): DynType<Forked<$Associated0>>;
+	};
+	readonly Iterator: {
+		"next"(iterator: unknown, caller0?: LocationType): OptionType<$Associated0>;
+		readonly sizeHint?: {
+			"sizeHint"(iterator: unknown, caller0?: LocationType): [number | bigint, OptionType<number | bigint>];
+		}["sizeHint"] | undefined;
+		readonly count?: {
+			"count"(iterator: unknown, caller0?: LocationType): number | bigint;
+		}["count"] | undefined;
+		readonly last?: {
+			"last"(iterator: unknown, caller0?: LocationType): OptionType<$Associated0>;
+		}["last"] | undefined;
+		readonly nth?: {
+			"nth"(iterator: unknown, index: number | bigint, caller0?: LocationType): OptionType<$Associated0>;
+		}["nth"] | undefined;
+		"fold"?<Folded>(iterator: unknown, initial: Folded, folder: (accumulated: Folded, value: $Associated0) => Folded): Folded;
+		"any"?(iterator: unknown, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: unknown, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: unknown, value: unknown, caller0?: LocationType): OptionType<$Associated0>;
+		"rfind"?(iterator: unknown, value: unknown, caller0?: LocationType): OptionType<$Associated0>;
+		"position"?(iterator: unknown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: unknown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: unknown, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: unknown, value: unknown, caller0?: LocationType): OptionType<$Associated0>;
+		"maxBy"?(iterator: unknown, value: unknown, caller0?: LocationType): OptionType<$Associated0>;
+		"minBy"?(iterator: unknown, value: unknown, caller0?: LocationType): OptionType<$Associated0>;
+		"nthBack"?(iterator: unknown, index: number | bigint, caller0?: LocationType): OptionType<$Associated0>;
+		"findMap"?<Mapped>(iterator: unknown, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: $Associated0) => void) | undefined;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+};
+export interface ForkedTypes {
+	readonly A0: unknown;
+}
+export type ForkedRecord<
+	Self,
+	Associated0
+> = {
+	"forked"(arg0: Self): DynType<Forked<Associated0>>;
+	readonly Iterator: {
+		readonly next: (iterator: Self, caller0?: LocationType) => OptionType<Associated0>;
+		readonly sizeHint?: ((iterator: Self, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Self, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Self, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+		readonly nth?: ((iterator: Self, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"rfind"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"position"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"maxBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"minBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"nthBack"?(iterator: Self, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: Associated0) => void) | undefined;
+	};
+};
+export type ForkedObjectRecord<
+	Self,
+	Associated0
+> = {
+	"forked"(arg0: Self): DynType<Forked<Associated0>>;
+	readonly Iterator: {
+		readonly next: (iterator: Self, caller0?: LocationType) => OptionType<Associated0>;
+		readonly sizeHint?: ((iterator: Self, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Self, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Self, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+		readonly nth?: ((iterator: Self, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+		"any"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"rfind"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"position"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Self, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"maxBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"minBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+		"nthBack"?(iterator: Self, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+		"findMap"?<Mapped>(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+	} & {
+		readonly Item_drop?: ((value: Associated0) => void) | undefined;
+	};
+};
+export function forked<
+	I,
+	Associated0 = unknown
+>(self: I, dictionary1: {
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	readonly clone: (value: I, at?: LocationType) => I;
+} & {
+	"cloneFrom"?(target: I | Ref<I>, source: I, at?: LocationType): undefined;
+}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: I) => void): DynType<Forked<Associated0>> {
+	let v!: DynType<Forked<Associated0>>;
+	const vt = impl13<I, Associated0>(dictionary1, dictionary2, dictionary1, layout0, layout1, drop0);
+	v = {
+		data: dictionary2.clone(self, panicSite12),
+		layout: layout1,
+		vtable: {
+			...vt,
+			Forked: vt,
+			Iterator: dictionary1,
+			[Dyn.DROP_GLUE]: drop0
+		}
+	};
+	return v;
+}
+export type Relabeled<$Associated0> = {
+	"relabeled"<Associated1 = unknown>(arg0: unknown, arg1: $Associated0): DynType<Relabeled<$Associated0>>;
+} & {
+	readonly Relabeled: {
+		"relabeled"<Associated1 = unknown>(arg0: unknown, arg1: $Associated0): DynType<Relabeled<$Associated0>>;
+	};
+	readonly Source: {
+		"first"<Associated1 = unknown>(arg0: unknown): $Associated0;
+		"rest"(arg0: unknown): DynType<Source<$Associated0>>;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+};
+export interface RelabeledTypes {
+	readonly A0: unknown;
+}
+export type RelabeledRecord<
+	Self,
+	Associated0
+> = {
+	"relabeled"(arg0: Self, arg1: Associated0): DynType<Relabeled<Associated0>>;
+	readonly source: DynBound<Self, SourceObjectRecord<Self, Associated0>, SourceRecord<Self, Associated0>>;
+};
+export type RelabeledObjectRecord<
+	Self,
+	Associated0
+> = {
+	"relabeled"(arg0: Self, arg1: Associated0): DynType<Relabeled<Associated0>>;
+	readonly source: DynBound<Self, SourceObjectRecord<Self, Associated0>, SourceRecord<Self, Associated0>>;
+};
+export function relabeled(self: Counting, by: number): DynType<Relabeled<number>> {
+	let v!: DynType<Relabeled<number>>;
+	const vt = impl14;
+	v = {
+		data: { 0: U8.wrappingAdd(self[0], by) } satisfies Counting,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "fixtures::self_boxed_objects::Counting",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Relabeled: vt,
+			Source: impl8
+		}
+	};
+	return v;
+}
+export function inherited(): undefined {
+	const words: RustStringType[] = [
+		RustString.from("one"),
+		RustString.from("two"),
+		RustString.from("six")
+	] satisfies RustStringType[];
+	const vt = impl12<RustStringType, ArrayIter<RustStringType>>({ nextBack: (iterator: ArrayIter<RustStringType>) => {
+		return Iter.nextBack(iterator);
+	} }, {
+		next: (iterator: ArrayIter<RustStringType>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<RustStringType>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	}, { len: (iterator: ArrayIter<RustStringType>) => {
+		return IntegerCrossing.wideHybrid(Iter.len(iterator));
+	} }, Iter.cloneArray<RustStringType>(), {
+		next: (iterator: ArrayIter<RustStringType>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<RustStringType>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
+		}
+	}, { nextBack: (iterator: ArrayIter<RustStringType>) => {
+		return Iter.nextBack(iterator);
+	} }, { len: (iterator: ArrayIter<RustStringType>) => {
+		return IntegerCrossing.wideHybrid(Iter.len(iterator));
+	} }, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "core::slice::iter::Iter<'_, alloc::string::String>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let walk: DynType<Walk<RustStringType, RustStringType>> = {
+		data: Vec.iter(words),
+		layout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "core::slice::iter::Iter<'_, alloc::string::String>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Walk: vt,
+			Iterator: {
+				next: (iterator: ArrayIter<RustStringType>) => {
+					return Iter.next(iterator);
+				},
+				sizeHint: (iterator: ArrayIter<RustStringType>) => {
+					return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+						return IntegerCrossing.wideHybrid(crossed7);
+					}, (crossed8) => {
+						return Option.map(crossed8, (crossed9) => {
+							return IntegerCrossing.wideHybrid(crossed9);
+						});
+					});
+				}
+			},
+			DoubleEndedIterator: { nextBack: (iterator: ArrayIter<RustStringType>) => {
+				return Iter.nextBack(iterator);
+			} },
+			ExactSizeIterator: { len: (iterator: ArrayIter<RustStringType>) => {
+				return IntegerCrossing.wideHybrid(Iter.len(iterator));
+			} }
+		}
+	};
+	{
+		let unwound7 = false;
+		try {
+			const dyn: DynType<Walk<RustStringType, RustStringType>> = mirrorDeref(walk);
+			const again3: DynType<Walk<RustStringType, RustStringType>> = dyn.vtable.boxed(dyn.data);
+			let live = true;
+			{
+				let unwound6 = false;
+				try {
+					let v!: Arguments;
+					const dyn2: DynType<Walk<RustStringType, RustStringType>> = walk;
+					const s: OptionType<RustStringType> = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn2), Iter.objectMembers(dyn2.vtable.Iterator, {
+						...dyn2.vtable.DoubleEndedIterator,
+						...dyn2.vtable.ExactSizeIterator
+					})));
+					const dyn3: DynType<Walk<RustStringType, RustStringType>> = walk;
+					const s2: OptionType<RustStringType> = s;
+					const s3: OptionType<RustStringType> = Iter.nextBack(Iter.fromRecordHybrid(Dyn.place(dyn3), Iter.objectMembers(dyn3.vtable.Iterator, {
+						...dyn3.vtable.DoubleEndedIterator,
+						...dyn3.vtable.ExactSizeIterator
+					})));
+					const dyn4: DynType<Walk<RustStringType, RustStringType>> = walk;
+					const args: [OptionType<RustStringType>, OptionType<RustStringType>, number | bigint] = [
+						s2,
+						s3,
+						IntegerCrossing.wideHybrid(Iter.len(Iter.fromRecordHybrid(Dyn.place(dyn4), Iter.objectMembers(dyn4.vtable.Iterator, {
+							...dyn4.vtable.DoubleEndedIterator,
+							...dyn4.vtable.ExactSizeIterator
+						}))))
+					] satisfies [OptionType<RustStringType>, OptionType<RustStringType>, number | bigint];
+					const args2: Argument[] = [
+						Fmt.arg(args[0], Option.Debug(RustString.Debug).fmt),
+						Fmt.arg(args[1], Option.Debug(RustString.Debug).fmt),
+						Fmt.arg(args[2], Usize.Display.fmt)
+					] satisfies Argument[];
+					v = Fmt.compose([
+						"walk ",
+						" ",
+						" ",
+						"\n"
+					], args2, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v);
+					let v2!: Arguments;
+					live = false;
+					const dyn5: DynType<Walk<RustStringType, RustStringType>> = again3;
+					const args3: [RustStringType[]] = [Iter.collectVec(Iter.rev(Iter.fromRecordHybrid(Dyn.place(dyn5), Iter.objectMembers(dyn5.vtable.Iterator, {
+						...dyn5.vtable.DoubleEndedIterator,
+						...dyn5.vtable.ExactSizeIterator
+					}))), void 0, {
+						size: 8,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&alloc::string::String",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					})] satisfies [RustStringType[]];
+					const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["walk ", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					const vt2 = impl13({
+						next: (iterator: TextIter<string>) => {
+							return Iter.next(iterator);
+						},
+						sizeHint: (iterator: TextIter<string>) => {
+							return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
+								return IntegerCrossing.wideHybrid(crossed10);
+							}, (crossed11) => {
+								return Option.map(crossed11, (crossed12) => {
+									return IntegerCrossing.wideHybrid(crossed12);
+								});
+							});
+						}
+					}, Iter.cloneText<string>(), {
+						next: (iterator: TextIter<string>) => {
+							return Iter.next(iterator);
+						},
+						sizeHint: (iterator: TextIter<string>) => {
+							return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed13) => {
+								return IntegerCrossing.wideHybrid(crossed13);
+							}, (crossed14) => {
+								return Option.map(crossed14, (crossed15) => {
+									return IntegerCrossing.wideHybrid(crossed15);
+								});
+							});
+						}
+					}, {
+						size: 4,
+						align: 4,
+						niche: {
+							offset: 0,
+							bytes: 4,
+							start: 0n,
+							end: 1114111n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "char",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: false,
+						freeze: true,
+						dropFree: true,
+						name: "core::str::iter::Chars<'_>",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					});
+					let forked2: DynType<Forked<string>> = {
+						data: Str.chars("abc"),
+						layout: {
+							size: 16,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: false,
+							freeze: true,
+							dropFree: true,
+							name: "core::str::iter::Chars<'_>",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt2,
+							Forked: vt2,
+							Iterator: {
+								next: (iterator: TextIter<string>) => {
+									return Iter.next(iterator);
+								},
+								sizeHint: (iterator: TextIter<string>) => {
+									return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed16) => {
+										return IntegerCrossing.wideHybrid(crossed16);
+									}, (crossed17) => {
+										return Option.map(crossed17, (crossed18) => {
+											return IntegerCrossing.wideHybrid(crossed18);
+										});
+									});
+								}
+							}
+						}
+					};
+					let live2 = true;
+					{
+						let unwound5 = false;
+						try {
+							const dyn6: DynType<Forked<string>> = forked2;
+							const first2: OptionType<string> = Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn6), Iter.objectMembers(dyn6.vtable.Iterator)));
+							const dyn7: DynType<Forked<string>> = mirrorDeref(forked2);
+							const other: DynType<Forked<string>> = dyn7.vtable.forked(dyn7.data);
+							let live3 = true;
+							{
+								let unwound4 = false;
+								try {
+									let v3!: Arguments;
+									live2 = false;
+									const dyn8: DynType<Forked<string>> = forked2;
+									const s4: OptionType<string> = Iter.last(Iter.fromRecordHybrid(Dyn.place(dyn8), Iter.objectMembers(dyn8.vtable.Iterator)), void 0, Location.stdAt(stdSite1));
+									live3 = false;
+									const dyn9: DynType<Forked<string>> = other;
+									const args5: [OptionType<string>, number | bigint, OptionType<string>] = [
+										s4,
+										IntegerCrossing.wideHybrid(Iter.count(Iter.fromRecordHybrid(Dyn.place(dyn9), Iter.objectMembers(dyn9.vtable.Iterator)), void 0, panicSite13)),
+										first2
+									] satisfies [OptionType<string>, number | bigint, OptionType<string>];
+									const args6: Argument[] = [
+										Fmt.arg(args5[2], Option.Debug(Char.Debug).fmt),
+										Fmt.arg(args5[0], Option.Debug(Char.Debug).fmt),
+										Fmt.arg(args5[1], Usize.Display.fmt)
+									] satisfies Argument[];
+									v3 = Fmt.compose([
+										"forked ",
+										" ",
+										" ",
+										"\n"
+									], args6, [
+										{
+											arg: 0,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 1,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										},
+										{
+											arg: 2,
+											fill: " ",
+											align: null,
+											sign: null,
+											alternate: false,
+											zeroPad: false,
+											width: null,
+											precision: null,
+											debugHex: null
+										}
+									]);
+									print(v3);
+									let v4!: DynType<Relabeled<number>>;
+									let tmp!: DynType<Relabeled<number>> | undefined;
+									{
+										let unwound = false;
+										try {
+											const t: DynType<Relabeled<number>> = relabeled({ 0: 7 } satisfies Counting, 2);
+											tmp = t;
+											const dyn10: DynType<Relabeled<number>> = mirrorDeref(t);
+											v4 = dyn10.vtable.relabeled(dyn10.data, 3);
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
+												if (tmp !== void 0) {
+													Dyn.drop(tmp);
+												}
+											});
+											throw thrown;
+										} finally {
+											if (!unwound) {
+												if (tmp !== void 0) {
+													Dyn.drop(tmp);
+												}
+											}
+										}
+									}
+									const relabeled2: DynType<Relabeled<number>> = v4;
+									{
+										let unwound3 = false;
+										try {
+											let tmp2!: DynType<Source<number>> | undefined;
+											{
+												let unwound2 = false;
+												try {
+													let v5!: Arguments;
+													const dyn11: DynType<Relabeled<number>> = mirrorDeref(relabeled2);
+													const s5: number = dyn11.vtable.Source.first(dyn11.data);
+													const dyn12: DynType<Relabeled<number>> = mirrorDeref(relabeled2);
+													const t2: DynType<Source<number>> = dyn12.vtable.Source.rest(dyn12.data);
+													tmp2 = t2;
+													const dyn13: DynType<Source<number>> = mirrorDeref(t2);
+													const args7: [number, number] = [s5, dyn13.vtable.first(dyn13.data)] satisfies [number, number];
+													const args8: Argument[] = [Fmt.arg(args7[0], U8.Display.fmt), Fmt.arg(args7[1], U8.Display.fmt)] satisfies Argument[];
+													v5 = Fmt.compose([
+														"relabeled ",
+														" ",
+														"\n"
+													], args8, [{
+														arg: 0,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}, {
+														arg: 1,
+														fill: " ",
+														align: null,
+														sign: null,
+														alternate: false,
+														zeroPad: false,
+														width: null,
+														precision: null,
+														debugHex: null
+													}]);
+													print(v5);
+												} catch (thrown2) {
+													unwound2 = true;
+													unwinding(thrown2, () => {
+														if (tmp2 !== void 0) {
+															Dyn.drop(tmp2);
+														}
+													});
+													throw thrown2;
+												} finally {
+													if (!unwound2) {
+														if (tmp2 !== void 0) {
+															Dyn.drop(tmp2);
+														}
+													}
+												}
+											}
+											return;
+										} catch (thrown3) {
+											unwound3 = true;
+											unwinding(thrown3, () => {
+												Dyn.drop(relabeled2);
+											});
+											throw thrown3;
+										} finally {
+											if (!unwound3) {
+												Dyn.drop(relabeled2);
+											}
+										}
+									}
+								} catch (thrown4) {
+									unwound4 = true;
+									unwinding(thrown4, () => {
+										if (live3) {
+											Dyn.drop(other);
+										}
+									});
+									throw thrown4;
+								} finally {
+									if (!unwound4) {
+										if (live3) {
+											Dyn.drop(other);
+										}
+									}
+								}
+							}
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								if (live2) {
+									Dyn.drop(forked2);
+								}
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								if (live2) {
+									Dyn.drop(forked2);
+								}
+							}
+						}
+					}
+				} catch (thrown6) {
+					unwound6 = true;
+					unwinding(thrown6, () => {
+						if (live) {
+							Dyn.drop(again3);
+						}
+					});
+					throw thrown6;
+				} finally {
+					if (!unwound6) {
+						if (live) {
+							Dyn.drop(again3);
+						}
+					}
+				}
+			}
+		} catch (thrown7) {
+			unwound7 = true;
+			unwinding(thrown7, () => {
+				Dyn.drop(walk);
+			});
+			throw thrown7;
+		} finally {
+			if (!unwound7) {
+				Dyn.drop(walk);
+			}
+		}
+	}
+}
+export type Deeper<$Associated0> = {
+	"peeked"<Associated0 = unknown>(arg0: unknown): OptionType<$Associated0>;
+	"deeper"(arg0: unknown): DynType<Deeper<$Associated0>>;
+} & {
+	readonly Deeper: {
+		"peeked"<Associated0 = unknown>(arg0: unknown): OptionType<$Associated0>;
+		"deeper"(arg0: unknown): DynType<Deeper<$Associated0>>;
+	};
+	readonly Relabeled: {
+		"relabeled"<Associated0 = unknown>(arg0: unknown, arg1: $Associated0): DynType<Relabeled<$Associated0>>;
+	};
+	readonly Source: {
+		"first"<Associated0 = unknown>(arg0: unknown): $Associated0;
+		"rest"(arg0: unknown): DynType<Source<$Associated0>>;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+};
+export interface DeeperTypes {
+	readonly A0: unknown;
+}
+export type DeeperRecord<
+	Self,
+	Associated0
+> = {
+	"peeked"(arg0: Self): OptionType<Associated0>;
+	"deeper"(arg0: Self): DynType<Deeper<Associated0>>;
+	readonly relabeled: DynBound<Self, RelabeledObjectRecord<Self, Associated0>, RelabeledRecord<Self, Associated0>>;
+};
+export type DeeperObjectRecord<
+	Self,
+	Associated0
+> = {
+	"peeked"(arg0: Self): OptionType<Associated0>;
+	"deeper"(arg0: Self): DynType<Deeper<Associated0>>;
+	readonly relabeled: DynBound<Self, RelabeledObjectRecord<Self, Associated0>, RelabeledRecord<Self, Associated0>>;
+};
+export function peeked(self: Counting): OptionType<number> {
+	return some(self[0]);
+}
+export function deeper(self: Counting): DynType<Deeper<number>> {
+	let v!: DynType<Deeper<number>>;
+	const vt = impl15;
+	v = {
+		data: { 0: U8.wrappingAdd(self[0], 10) } satisfies Counting,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "fixtures::self_boxed_objects::Counting",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Deeper: vt,
+			Relabeled: impl14,
+			Source: impl8
+		}
+	};
+	return v;
+}
+export type Pinned<$Associated0> = {
+	"pinned"<Associated0 = unknown>(arg0: unknown): $Associated0;
+	"again"(arg0: unknown): DynType<Pinned<number>>;
+} & {
+	readonly Pinned: {
+		"pinned"<Associated0 = unknown>(arg0: unknown): $Associated0;
+		"again"(arg0: unknown): DynType<Pinned<number>>;
+	};
+	readonly Source: {
+		"first"<Associated0 = unknown>(arg0: unknown): $Associated0;
+		"rest"(arg0: unknown): DynType<Source<$Associated0>>;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+};
+export interface PinnedTypes {}
+export type PinnedRecord<Self> = {
+	"pinned"(arg0: Self): number;
+	"again"(arg0: Self): DynType<Pinned<number>>;
+	readonly source: DynBound<Self, {
+		"first"(arg0: Self): number;
+		"rest"(arg0: Self): DynType<Source<number>>;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	}, {
+		"first"(arg0: Self): number;
+		"rest"(arg0: Self): DynType<Source<number>>;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	}>;
+};
+export type PinnedObjectRecord<Self> = {
+	"pinned"(arg0: Self): number;
+	"again"(arg0: Self): DynType<Pinned<number>>;
+	readonly source: DynBound<Self, {
+		"first"(arg0: Self): number;
+		"rest"(arg0: Self): DynType<Source<number>>;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	}, {
+		"first"(arg0: Self): number;
+		"rest"(arg0: Self): DynType<Source<number>>;
+		readonly Item_drop?: ((value: number) => void) | undefined;
+	}>;
+};
+export function pinned(self: Counting): number {
+	return U8.wrappingMul(self[0], 2);
+}
+export function again2(self: Counting): DynType<Pinned<number>> {
+	let v!: DynType<Pinned<number>>;
+	const vt = impl16;
+	v = {
+		data: { 0: self[0] } satisfies Counting,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "fixtures::self_boxed_objects::Counting",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Pinned: vt,
+			Source: impl8
+		}
+	};
+	return v;
+}
+export type Paired<
+	$Associated0,
+	$Associated1
+> = {
+	"both"<
+		Associated0 = unknown,
+		Associated1 = unknown
+	>(arg0: unknown): [$Associated1, $Associated0];
+	"paired"(arg0: unknown): DynType<Paired<$Associated0, $Associated1>>;
+} & {
+	readonly Paired: {
+		"both"<
+			Associated0 = unknown,
+			Associated1 = unknown
+		>(arg0: unknown): [$Associated1, $Associated0];
+		"paired"(arg0: unknown): DynType<Paired<$Associated0, $Associated1>>;
+	};
+	readonly Source: {
+		"first"<Associated0 = unknown>(arg0: unknown): $Associated1;
+		"rest"(arg0: unknown): DynType<Source<$Associated1>>;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+};
+export interface PairedTypes {
+	readonly A0: unknown;
+	readonly A1: unknown;
+}
+export type PairedRecord<
+	Self,
+	Associated0,
+	Associated1
+> = {
+	"both"(arg0: Self): [Associated0, Associated1];
+	"paired"(arg0: Self): DynType<Paired<Associated1, Associated0>>;
+	readonly source: DynBound<Self, SourceObjectRecord<Self, Associated0>, SourceRecord<Self, Associated0>>;
+	readonly Other_drop?: ((value: Associated1) => void) | undefined;
+};
+export type PairedObjectRecord<
+	Self,
+	Associated0,
+	Associated1
+> = {
+	"both"(arg0: Self): [Associated0, Associated1];
+	"paired"(arg0: Self): DynType<Paired<Associated1, Associated0>>;
+	readonly source: DynBound<Self, SourceObjectRecord<Self, Associated0>, SourceRecord<Self, Associated0>>;
+	readonly Other_drop?: ((value: Associated1) => void) | undefined;
+};
+export function both(self: Counting): [number, RustStringType] {
+	const s: number = self[0];
+	let v!: RustStringType;
+	let v2!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["<", ">"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return [s, v] satisfies [number, RustStringType];
+}
+export function paired(self: Counting): DynType<Paired<RustStringType, number>> {
+	let v!: DynType<Paired<RustStringType, number>>;
+	const vt = impl17;
+	v = {
+		data: { 0: U8.wrappingMul(self[0], 3) } satisfies Counting,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "fixtures::self_boxed_objects::Counting",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Paired: vt,
+			Source: impl8
+		}
+	};
+	return v;
+}
+export function given<
+	S,
+	Associated0 = unknown
+>(source: S, dictionary1: DynBound<S, SourceObjectRecord<S, Associated0>, SourceRecord<S, Associated0>>, dictionary2: {
+	"fmt"(value: Associated0, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: S) => void): RustStringType {
+	let v!: RustStringType;
+	let tmp!: Associated0 | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const t: Associated0 = dictionary1.first(source);
+			tmp = t;
+			const args: [Associated0] = [t] satisfies [Associated0];
+			const args2: Argument[] = [Fmt.arg(args[0], dictionary2.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", ""], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					if (dictionary1.Item_drop !== void 0) {
+						dictionary1.Item_drop(tmp);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					if (dictionary1.Item_drop !== void 0) {
+						dictionary1.Item_drop(tmp);
+					}
+				}
+			}
+		}
+	}
+	return v;
+}
+export function dug<
+	S,
+	Associated0 = unknown
+>(source: S, dictionary1: DynBound<S, DeeperObjectRecord<S, Associated0>, DeeperRecord<S, Associated0>>, dictionary2: {
+	"fmt"(value: Associated0, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: S) => void): RustStringType {
+	let v!: RustStringType;
+	let tmp!: OptionType<Associated0> | undefined;
+	let tmp2!: DynType<Deeper<Associated0>> | undefined;
+	let tmp3!: Associated0 | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const t: OptionType<Associated0> = dictionary1.peeked(source);
+			tmp = t;
+			const s: OptionType<Associated0> = t;
+			const t2: DynType<Deeper<Associated0>> = dictionary1.deeper(source);
+			tmp2 = t2;
+			const dyn: DynType<Deeper<Associated0>> = mirrorDeref(t2);
+			const t3: Associated0 = dyn.vtable.Source.first(dyn.data);
+			tmp3 = t3;
+			const args: [OptionType<Associated0>, Associated0] = [s, t3] satisfies [OptionType<Associated0>, Associated0];
+			const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(dictionary2).fmt), Fmt.arg(args[1], dictionary2.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				""
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = RustString.format(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				let failure!: unknown;
+				try {
+					if (tmp3 !== void 0) {
+						if (dictionary1.relabeled.source.Item_drop !== void 0) {
+							dictionary1.relabeled.source.Item_drop(tmp3);
+						}
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (tmp2 !== void 0) {
+						Dyn.drop(tmp2);
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				try {
+					if (tmp !== void 0) {
+						dropGlue2(tmp, dictionary1.relabeled.source.Item_drop);
+					}
+				} catch (error3) {
+					failure = continued(failure, error3);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				let failure!: unknown;
+				try {
+					if (tmp3 !== void 0) {
+						if (dictionary1.relabeled.source.Item_drop !== void 0) {
+							dictionary1.relabeled.source.Item_drop(tmp3);
+						}
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (tmp2 !== void 0) {
+						Dyn.drop(tmp2);
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				try {
+					if (tmp !== void 0) {
+						dropGlue2(tmp, dictionary1.relabeled.source.Item_drop);
+					}
+				} catch (error3) {
+					failure = continued(failure, error3);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			}
+		}
+	}
+	return v;
+}
+export function split<T>(source: DynType<Paired<RustStringType, T>>, drop0?: (value: T) => void): T {
+	{
+		let unwound3 = false;
+		try {
+			let v!: [T, RustStringType];
+			let tmp!: DynType<Paired<RustStringType, T>> | undefined;
+			{
+				let unwound = false;
+				try {
+					const dyn: DynType<Paired<RustStringType, T>> = mirrorDeref(source);
+					const t: DynType<Paired<RustStringType, T>> = dyn.vtable.paired(dyn.data);
+					tmp = t;
+					const dyn2: DynType<Paired<RustStringType, T>> = mirrorDeref(t);
+					v = dyn2.vtable.both(dyn2.data);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							Dyn.drop(tmp);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							Dyn.drop(tmp);
+						}
+					}
+				}
+			}
+			let item!: T;
+			let live = false;
+			let other!: RustStringType;
+			const patternValue = v;
+			true && (item = patternValue[0], live = true, true) && (other = patternValue[1], true);
+			{
+				let unwound2 = false;
+				try {
+					let v2!: Arguments;
+					const args: [RustStringType] = [other] satisfies [RustStringType];
+					const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["split ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					live = false;
+					return item;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(item);
+							}
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live) {
+							if (drop0 !== void 0) {
+								drop0(item);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				Dyn.drop(source);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				Dyn.drop(source);
+			}
+		}
+	}
+}
+export function inheritedTwice(): undefined {
+	const vt = impl15;
+	const deeper2: DynType<Deeper<number>> = {
+		data: { 0: 7 } satisfies Counting,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "fixtures::self_boxed_objects::Counting",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Deeper: vt,
+			Relabeled: impl14,
+			Source: impl8
+		}
+	};
+	let v!: Arguments;
+	const dyn: DynType<Deeper<number>> = mirrorDeref(deeper2);
+	const args: [OptionType<number>, RustStringType] = [dyn.vtable.peeked(dyn.data), dug(deeper2, {
+		peeked: (arg0: DynType<Deeper<number>>): OptionType<number> => {
+			return arg0.vtable.peeked(arg0.data);
+		},
+		deeper: (arg0: DynType<Deeper<number>>): DynType<Deeper<number>> => {
+			return arg0.vtable.deeper(arg0.data);
+		},
+		relabeled: {
+			relabeled: (arg0: DynType<Deeper<number>>, arg1: number): DynType<Relabeled<number>> => {
+				return arg0.vtable.Relabeled.relabeled(arg0.data, arg1);
+			},
+			source: {
+				first: (arg0: DynType<Deeper<number>>): number => {
+					return arg0.vtable.Source.first(arg0.data);
+				},
+				rest: (arg0: DynType<Deeper<number>>): DynType<Source<number>> => {
+					return arg0.vtable.Source.rest(arg0.data);
+				}
+			}
+		}
+	}, U8.Debug, (value: DynType<Deeper<number>>): void => {
+		Dyn.drop(value);
+	})] satisfies [OptionType<number>, RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U8.Debug).fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"deeper ",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let tmp!: DynType<Deeper<number>> | undefined;
+	let tmp2!: DynType<Relabeled<number>> | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const dyn2: DynType<Deeper<number>> = mirrorDeref(deeper2);
+			const t: DynType<Deeper<number>> = dyn2.vtable.deeper(dyn2.data);
+			tmp = t;
+			const dyn3: DynType<Deeper<number>> = mirrorDeref(t);
+			const t2: DynType<Relabeled<number>> = dyn3.vtable.Relabeled.relabeled(dyn3.data, 4);
+			tmp2 = t2;
+			const dyn4: DynType<Relabeled<number>> = mirrorDeref(t2);
+			const args3: [number, RustStringType] = [dyn4.vtable.Source.first(dyn4.data), given(deeper2, {
+				first: (arg0: DynType<Deeper<number>>): number => {
+					return arg0.vtable.Source.first(arg0.data);
+				},
+				rest: (arg0: DynType<Deeper<number>>): DynType<Source<number>> => {
+					return arg0.vtable.Source.rest(arg0.data);
+				}
+			}, U8.Debug, (value: DynType<Deeper<number>>): void => {
+				Dyn.drop(value);
+			})] satisfies [number, RustStringType];
+			const args4: Argument[] = [Fmt.arg(args3[0], U8.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"deeper ",
+				" ",
+				"\n"
+			], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				let failure!: unknown;
+				try {
+					if (tmp2 !== void 0) {
+						Dyn.drop(tmp2);
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (tmp !== void 0) {
+						Dyn.drop(tmp);
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				let failure!: unknown;
+				try {
+					if (tmp2 !== void 0) {
+						Dyn.drop(tmp2);
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (tmp !== void 0) {
+						Dyn.drop(tmp);
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			}
+		}
+	}
+	const dyn5 = deeper2;
+	const source: DynType<Source<number>> = Dyn.viewed(dyn5, {
+		...dyn5.vtable,
+		...dyn5.vtable.Source
+	});
+	let v3!: Arguments;
+	const args5: [RustStringType] = [given(source, {
+		first: (arg0: DynType<Source<number>>): number => {
+			return arg0.vtable.first(arg0.data);
+		},
+		rest: (arg0: DynType<Source<number>>): DynType<Source<number>> => {
+			return arg0.vtable.rest(arg0.data);
+		}
+	}, U8.Debug, (value: DynType<Source<number>>): void => {
+		Dyn.drop(value);
+	})] satisfies [RustStringType];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["deeper ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const vt2 = impl16;
+	const pinned2: DynType<Pinned<number>> = {
+		data: { 0: 21 } satisfies Counting,
+		layout: {
+			size: 1,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "fixtures::self_boxed_objects::Counting",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Pinned: vt2,
+			Source: impl8
+		}
+	};
+	{
+		let unwound3 = false;
+		try {
+			let tmp3!: DynType<Pinned<number>> | undefined;
+			{
+				let unwound2 = false;
+				try {
+					let v4!: Arguments;
+					const dyn6: DynType<Pinned<number>> = mirrorDeref(pinned2);
+					const s: number = dyn6.vtable.pinned(dyn6.data);
+					const dyn7: DynType<Pinned<number>> = mirrorDeref(pinned2);
+					const t3: DynType<Pinned<number>> = dyn7.vtable.again(dyn7.data);
+					tmp3 = t3;
+					const dyn8: DynType<Pinned<number>> = mirrorDeref(t3);
+					const args7: [number, number, RustStringType] = [
+						s,
+						dyn8.vtable.Source.first(dyn8.data),
+						given(pinned2, {
+							first: (arg0: DynType<Pinned<number>>): number => {
+								return arg0.vtable.Source.first(arg0.data);
+							},
+							rest: (arg0: DynType<Pinned<number>>): DynType<Source<number>> => {
+								return arg0.vtable.Source.rest(arg0.data);
+							}
+						}, U8.Debug, (value: DynType<Pinned<number>>): void => {
+							Dyn.drop(value);
+						})
+					] satisfies [number, number, RustStringType];
+					const args8: Argument[] = [
+						Fmt.arg(args7[0], U8.Display.fmt),
+						Fmt.arg(args7[1], U8.Display.fmt),
+						Fmt.arg(args7[2], RustString.Display.fmt)
+					] satisfies Argument[];
+					v4 = Fmt.compose([
+						"pinned ",
+						" ",
+						" ",
+						"\n"
+					], args8, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					print(v4);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (tmp3 !== void 0) {
+							Dyn.drop(tmp3);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (tmp3 !== void 0) {
+							Dyn.drop(tmp3);
+						}
+					}
+				}
+			}
+			let v5!: Arguments;
+			const vt3 = impl17;
+			const args9: [number] = [split<number>({
+				data: { 0: 5 } satisfies Counting,
+				layout: {
+					size: 1,
+					align: 1,
+					copy: false,
+					freeze: true,
+					dropFree: true,
+					name: "fixtures::self_boxed_objects::Counting",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt3,
+					Paired: vt3,
+					Source: impl8
+				}
+			})] satisfies [number];
+			const args10: Argument[] = [Fmt.arg(args9[0], U8.Display.fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["paired ", "\n"], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			return;
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				Dyn.drop(pinned2);
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				Dyn.drop(pinned2);
+			}
+		}
+	}
+}
 export function main(): undefined {
+	inherited();
+	inheritedTwice();
 	const s2: unknown = Vec.new() satisfies unknown;
 	const vt = impl1;
 	const held: DynType<Shape> = {
@@ -772,10 +2555,11 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
-		let unwound17 = false;
+		let unwound16 = false;
 		try {
-			loop: for (const item of shapes) {
-				const shape: DynType<Shape> = item;
+			const len = shapes.length;
+			loop: for (let i = 0; i < len; i = i + 1) {
+				const shape: DynType<Shape> = shapes[i] as DynType<Shape>;
 				const dyn: DynType<Shape> = mirrorDeref(shape);
 				const copy: DynType<Shape> = dyn.vtable.cloneBox(dyn.data);
 				{
@@ -904,7 +2688,7 @@ export function main(): undefined {
 				}
 			};
 			{
-				let unwound16 = false;
+				let unwound15 = false;
 				try {
 					let tmp2!: DynType<Counted> | undefined;
 					let tmp3!: DynType<Counted> | undefined;
@@ -1015,20 +2799,20 @@ export function main(): undefined {
 					});
 					let moved = false;
 					{
-						let unwound15 = false;
+						let unwound14 = false;
 						try {
 							loop2: while (true) {
 								let at!: DynType<Even>;
 								if (true && even !== null && (at = even, true)) {
 									{
-										let unwound9 = false;
+										let unwound8 = false;
 										try {
 											moved = true;
 											const dyn9: DynType<Even> = mirrorDeref(at);
 											const odd: OptionType<DynType<Odd>> = dyn9.vtable.next(dyn9.data);
 											let live2 = true;
 											{
-												let unwound8 = false;
+												let unwound7 = false;
 												try {
 													let v3!: Arguments;
 													const dyn10: DynType<Even> = mirrorDeref(at);
@@ -1047,70 +2831,44 @@ export function main(): undefined {
 													}]);
 													print(v3);
 													live2 = false;
-													const held2: OptionType<DynType<Odd>> = odd;
-													let s5!: {
-														"call"(arg0: DynType<Odd>, caller0?: LocationType, traitCaller?: LocationType): OptionType<DynType<Even>>;
-													}["call"];
-													let live3 = true;
-													{
-														let unwound6 = false;
-														try {
-															s5 = (odd2: DynType<Odd>): OptionType<DynType<Even>> => {
-																{
-																	let unwound5 = false;
-																	try {
-																		let v4!: Arguments;
-																		const dyn11: DynType<Odd> = mirrorDeref(odd2);
-																		const args7: [number] = [dyn11.vtable.value(dyn11.data)] satisfies [number];
-																		const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
-																		v4 = Fmt.compose(["", " "], args8, [{
-																			arg: 0,
-																			fill: " ",
-																			align: null,
-																			sign: null,
-																			alternate: false,
-																			zeroPad: false,
-																			width: null,
-																			precision: null,
-																			debugHex: null
-																		}]);
-																		print(v4);
-																		const dyn12: DynType<Odd> = mirrorDeref(odd2);
-																		return dyn12.vtable.next(dyn12.data);
-																	} catch (thrown5) {
-																		unwound5 = true;
-																		unwinding(thrown5, () => {
-																			Dyn.drop(odd2);
-																		});
-																		throw thrown5;
-																	} finally {
-																		if (!unwound5) {
-																			Dyn.drop(odd2);
-																		}
-																	}
-																}
-															};
-															live3 = false;
-														} catch (thrown6) {
-															unwound6 = true;
-															unwinding(thrown6, () => {
-																if (live3) {
-																	dropGlue2(held2);
-																}
-															});
-															throw thrown6;
-														} finally {
-															if (!unwound6) {
-																if (live3) {
-																	dropGlue2(held2);
+													const old: OptionType<DynType<Even>> = even;
+													even = Option.andThen(odd, (odd2: DynType<Odd>): OptionType<DynType<Even>> => {
+														{
+															let unwound5 = false;
+															try {
+																let v4!: Arguments;
+																const dyn11: DynType<Odd> = mirrorDeref(odd2);
+																const args7: [number] = [dyn11.vtable.value(dyn11.data)] satisfies [number];
+																const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+																v4 = Fmt.compose(["", " "], args8, [{
+																	arg: 0,
+																	fill: " ",
+																	align: null,
+																	sign: null,
+																	alternate: false,
+																	zeroPad: false,
+																	width: null,
+																	precision: null,
+																	debugHex: null
+																}]);
+																print(v4);
+																const dyn12: DynType<Odd> = mirrorDeref(odd2);
+																return dyn12.vtable.next(dyn12.data);
+															} catch (thrown5) {
+																unwound5 = true;
+																unwinding(thrown5, () => {
+																	Dyn.drop(odd2);
+																});
+																throw thrown5;
+															} finally {
+																if (!unwound5) {
+																	Dyn.drop(odd2);
 																}
 															}
 														}
-													}
-													const old: OptionType<DynType<Even>> = even;
-													even = Option.andThen(held2, s5);
+													});
 													{
-														let unwound7 = false;
+														let unwound6 = false;
 														try {
 															if (old !== null) {
 																if (!moved) {
@@ -1119,42 +2877,42 @@ export function main(): undefined {
 															} else {
 																dropGlue3(old);
 															}
-														} catch (thrown7) {
-															unwound7 = true;
-															unwinding(thrown7, () => {
+														} catch (thrown6) {
+															unwound6 = true;
+															unwinding(thrown6, () => {
 																moved = false;
 															});
-															throw thrown7;
+															throw thrown6;
 														} finally {
-															if (!unwound7) {
+															if (!unwound6) {
 																moved = false;
 															}
 														}
 													}
-												} catch (thrown8) {
-													unwound8 = true;
-													unwinding(thrown8, () => {
+												} catch (thrown7) {
+													unwound7 = true;
+													unwinding(thrown7, () => {
 														if (live2) {
-															dropGlue2(odd);
+															dropGlue4(odd);
 														}
 													});
-													throw thrown8;
+													throw thrown7;
 												} finally {
-													if (!unwound8) {
+													if (!unwound7) {
 														if (live2) {
-															dropGlue2(odd);
+															dropGlue4(odd);
 														}
 													}
 												}
 											}
-										} catch (thrown9) {
-											unwound9 = true;
-											unwinding(thrown9, () => {
+										} catch (thrown8) {
+											unwound8 = true;
+											unwinding(thrown8, () => {
 												Dyn.drop(at);
 											});
-											throw thrown9;
+											throw thrown8;
 										} finally {
-											if (!unwound9) {
+											if (!unwound8) {
 												Dyn.drop(at);
 											}
 										}
@@ -1192,13 +2950,13 @@ export function main(): undefined {
 								}
 							};
 							{
-								let unwound14 = false;
+								let unwound13 = false;
 								try {
 									let tmp4!: DynType<Nested<number>> | undefined;
 									let tmp5!: DynType<Nested<number>> | undefined;
 									let tmp6!: DynType<Nested<number>> | undefined;
 									{
-										let unwound10 = false;
+										let unwound9 = false;
 										try {
 											let v5!: Arguments;
 											const dyn13: DynType<Nested<number>> = mirrorDeref(nested);
@@ -1208,12 +2966,12 @@ export function main(): undefined {
 											const t5: DynType<Nested<number>> = dyn14.vtable.wrapped(dyn14.data);
 											tmp5 = t5;
 											const dyn15: DynType<Nested<number>> = mirrorDeref(t5);
-											const s6: number | bigint = dyn15.vtable.depth(dyn15.data);
+											const s5: number | bigint = dyn15.vtable.depth(dyn15.data);
 											const dyn16: DynType<Nested<number>> = mirrorDeref(nested);
 											const t6: DynType<Nested<number>> = dyn16.vtable.wrapped(dyn16.data);
 											tmp6 = t6;
 											const dyn17: DynType<Nested<number>> = mirrorDeref(t6);
-											const args9: [number | bigint, [number, number | bigint]] = [s6, dyn17.vtable.tagged(dyn17.data, 7)] satisfies [number | bigint, [number, number | bigint]];
+											const args9: [number | bigint, [number, number | bigint]] = [s5, dyn17.vtable.tagged(dyn17.data, 7)] satisfies [number | bigint, [number, number | bigint]];
 											const args10: Argument[] = [Fmt.arg(args9[0], Usize.Display.fmt), Fmt.arg(args9[1], Tuple.Debug<[number, number | bigint]>([U8.Debug, Usize.Debug]).fmt)] satisfies Argument[];
 											v5 = Fmt.compose([
 												"depth ",
@@ -1241,9 +2999,9 @@ export function main(): undefined {
 												debugHex: null
 											}]);
 											print(v5);
-										} catch (thrown10) {
-											unwound10 = true;
-											unwinding(thrown10, () => {
+										} catch (thrown9) {
+											unwound9 = true;
+											unwinding(thrown9, () => {
 												let failure2!: unknown;
 												try {
 													if (tmp6 !== void 0) {
@@ -1270,9 +3028,9 @@ export function main(): undefined {
 													throw continueUnwinding(failure2);
 												}
 											});
-											throw thrown10;
+											throw thrown9;
 										} finally {
-											if (!unwound10) {
+											if (!unwound9) {
 												let failure2!: unknown;
 												try {
 													if (tmp6 !== void 0) {
@@ -1320,30 +3078,30 @@ export function main(): undefined {
 										}
 									};
 									{
-										let unwound13 = false;
+										let unwound12 = false;
 										try {
 											const dyn18: DynType<Source<number>> = mirrorDeref(source);
 											const rest2: DynType<Source<number>> = dyn18.vtable.rest(dyn18.data);
 											{
-												let unwound12 = false;
+												let unwound11 = false;
 												try {
 													let tmp7!: DynType<Source<number>> | undefined;
 													{
-														let unwound11 = false;
+														let unwound10 = false;
 														try {
 															let v6!: Arguments;
 															const dyn19: DynType<Source<number>> = mirrorDeref(source);
-															const s7: number = dyn19.vtable.first(dyn19.data);
+															const s6: number = dyn19.vtable.first(dyn19.data);
 															const dyn20: DynType<Source<number>> = mirrorDeref(rest2);
-															const s8: number = s7;
-															const s9: number = dyn20.vtable.first(dyn20.data);
+															const s7: number = s6;
+															const s8: number = dyn20.vtable.first(dyn20.data);
 															const dyn21: DynType<Source<number>> = mirrorDeref(rest2);
 															const t7: DynType<Source<number>> = dyn21.vtable.rest(dyn21.data);
 															tmp7 = t7;
 															const dyn22: DynType<Source<number>> = mirrorDeref(t7);
 															const args11: [number, number, number] = [
+																s7,
 																s8,
-																s9,
 																dyn22.vtable.first(dyn22.data)
 															] satisfies [number, number, number];
 															const args12: Argument[] = [
@@ -1392,23 +3150,23 @@ export function main(): undefined {
 																}
 															]);
 															print(v6);
-														} catch (thrown11) {
-															unwound11 = true;
-															unwinding(thrown11, () => {
+														} catch (thrown10) {
+															unwound10 = true;
+															unwinding(thrown10, () => {
 																if (tmp7 !== void 0) {
 																	Dyn.drop(tmp7);
 																}
 															});
-															throw thrown11;
+															throw thrown10;
 														} finally {
-															if (!unwound11) {
+															if (!unwound10) {
 																if (tmp7 !== void 0) {
 																	Dyn.drop(tmp7);
 																}
 															}
 														}
 													}
-													const vt7 = impl11({
+													const vt7 = impl11<ArrayIter<number>>({
 														next: (iterator: ArrayIter<number>) => {
 															return Iter.next(iterator);
 														},
@@ -1452,18 +3210,18 @@ export function main(): undefined {
 															Remaining: vt7
 														}
 													};
-													const held3: DynType<Remaining, NoDrop<unknown>> = digits;
+													const held2: DynType<Remaining, NoDrop<unknown>> = digits;
 													const dyn23: DynType<Remaining> = mirrorDeref(deref<DynType<Remaining>>({ get 0() {
 														return {
-															data: held3.data[0],
-															layout: held3.layout,
-															vtable: held3.vtable
+															data: held2.data[0],
+															layout: held2.layout,
+															vtable: held2.vtable
 														};
 													} }, (value: DynType<Remaining>): void => {
 														Dyn.drop(value);
 													}));
-													const again2: DynType<Remaining, NoDrop<unknown>> = dyn23.vtable.cloneBox(dyn23.data);
-													const vt8 = impl11({
+													const again3: DynType<Remaining, NoDrop<unknown>> = dyn23.vtable.cloneBox(dyn23.data);
+													const vt8 = impl11<ArrayIter<number>>({
 														next: (iterator: ArrayIter<number>) => {
 															return Iter.next(iterator);
 														},
@@ -1525,8 +3283,19 @@ export function main(): undefined {
 														}
 													});
 													let v7!: Arguments;
-													const held4: DynType<Remaining, NoDrop<unknown>> = digits;
+													const held3: DynType<Remaining, NoDrop<unknown>> = digits;
 													const dyn24: DynType<Remaining> = mirrorDeref(deref<DynType<Remaining>>({ get 0() {
+														return {
+															data: held3.data[0],
+															layout: held3.layout,
+															vtable: held3.vtable
+														};
+													} }, (value: DynType<Remaining>): void => {
+														Dyn.drop(value);
+													}));
+													const s9: number | bigint = dyn24.vtable.remaining(dyn24.data);
+													const held4: DynType<Remaining, NoDrop<unknown>> = again3;
+													const dyn25: DynType<Remaining> = mirrorDeref(deref<DynType<Remaining>>({ get 0() {
 														return {
 															data: held4.data[0],
 															layout: held4.layout,
@@ -1535,9 +3304,10 @@ export function main(): undefined {
 													} }, (value: DynType<Remaining>): void => {
 														Dyn.drop(value);
 													}));
-													const s10: number | bigint = dyn24.vtable.remaining(dyn24.data);
-													const held5: DynType<Remaining, NoDrop<unknown>> = again2;
-													const dyn25: DynType<Remaining> = mirrorDeref(deref<DynType<Remaining>>({ get 0() {
+													const s10: number | bigint = s9;
+													const s11: number | bigint = dyn25.vtable.remaining(dyn25.data);
+													const held5: DynType<Remaining, NoDrop<unknown>> = longer;
+													const dyn26: DynType<Remaining> = mirrorDeref(deref<DynType<Remaining>>({ get 0() {
 														return {
 															data: held5.data[0],
 															layout: held5.layout,
@@ -1546,21 +3316,9 @@ export function main(): undefined {
 													} }, (value: DynType<Remaining>): void => {
 														Dyn.drop(value);
 													}));
-													const s11: number | bigint = s10;
-													const s12: number | bigint = dyn25.vtable.remaining(dyn25.data);
-													const held6: DynType<Remaining, NoDrop<unknown>> = longer;
-													const dyn26: DynType<Remaining> = mirrorDeref(deref<DynType<Remaining>>({ get 0() {
-														return {
-															data: held6.data[0],
-															layout: held6.layout,
-															vtable: held6.vtable
-														};
-													} }, (value: DynType<Remaining>): void => {
-														Dyn.drop(value);
-													}));
 													const args13: [number | bigint, number | bigint, number | bigint] = [
+														s10,
 														s11,
-														s12,
 														dyn26.vtable.remaining(dyn26.data)
 													] satisfies [number | bigint, number | bigint, number | bigint];
 													const args14: Argument[] = [
@@ -1610,45 +3368,45 @@ export function main(): undefined {
 													]);
 													print(v7);
 													return;
-												} catch (thrown12) {
-													unwound12 = true;
-													unwinding(thrown12, () => {
+												} catch (thrown11) {
+													unwound11 = true;
+													unwinding(thrown11, () => {
 														Dyn.drop(rest2);
 													});
-													throw thrown12;
+													throw thrown11;
 												} finally {
-													if (!unwound12) {
+													if (!unwound11) {
 														Dyn.drop(rest2);
 													}
 												}
 											}
-										} catch (thrown13) {
-											unwound13 = true;
-											unwinding(thrown13, () => {
+										} catch (thrown12) {
+											unwound12 = true;
+											unwinding(thrown12, () => {
 												Dyn.drop(source);
 											});
-											throw thrown13;
+											throw thrown12;
 										} finally {
-											if (!unwound13) {
+											if (!unwound12) {
 												Dyn.drop(source);
 											}
 										}
 									}
-								} catch (thrown14) {
-									unwound14 = true;
-									unwinding(thrown14, () => {
+								} catch (thrown13) {
+									unwound13 = true;
+									unwinding(thrown13, () => {
 										Dyn.drop(nested);
 									});
-									throw thrown14;
+									throw thrown13;
 								} finally {
-									if (!unwound14) {
+									if (!unwound13) {
 										Dyn.drop(nested);
 									}
 								}
 							}
-						} catch (thrown15) {
-							unwound15 = true;
-							unwinding(thrown15, () => {
+						} catch (thrown14) {
+							unwound14 = true;
+							unwinding(thrown14, () => {
 								if (even !== null) {
 									if (!moved) {
 										Dyn.drop(even);
@@ -1657,9 +3415,9 @@ export function main(): undefined {
 									dropGlue3(even);
 								}
 							});
-							throw thrown15;
+							throw thrown14;
 						} finally {
-							if (!unwound15) {
+							if (!unwound14) {
 								if (even !== null) {
 									if (!moved) {
 										Dyn.drop(even);
@@ -1670,27 +3428,27 @@ export function main(): undefined {
 							}
 						}
 					}
-				} catch (thrown16) {
-					unwound16 = true;
-					unwinding(thrown16, () => {
+				} catch (thrown15) {
+					unwound15 = true;
+					unwinding(thrown15, () => {
 						Dyn.drop(counted);
 					});
-					throw thrown16;
+					throw thrown15;
 				} finally {
-					if (!unwound16) {
+					if (!unwound15) {
 						Dyn.drop(counted);
 					}
 				}
 			}
-		} catch (thrown17) {
-			unwound17 = true;
-			unwinding(thrown17, () => {
-				dropGlue4(shapes);
+		} catch (thrown16) {
+			unwound16 = true;
+			unwinding(thrown16, () => {
+				dropGlue5(shapes);
 			});
-			throw thrown17;
+			throw thrown16;
 		} finally {
-			if (!unwound17) {
-				dropGlue4(shapes);
+			if (!unwound16) {
+				dropGlue5(shapes);
 			}
 		}
 	}
@@ -1853,3 +3611,166 @@ export function impl11<I>(dictionary0: {
 	};
 	return record6;
 }
+export function impl12<
+	T,
+	I
+>(dictionary1: {
+	"nextBack"(iterator: I): OptionType<T>;
+}, dictionary2: {
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<T>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<T>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<T>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: T) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<T>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<T>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<T>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<T>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<T>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<T>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: T) => void) | undefined;
+}, dictionary4: {
+	readonly len?: {
+		"len"(iterator: I): number | bigint;
+	}["len"] | undefined;
+}, dictionary5: {
+	readonly clone: (value: I, at?: LocationType) => I;
+} & {
+	"cloneFrom"?(target: I | Ref<I>, source: I, at?: LocationType): undefined;
+}, supertrait0: {
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<T>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<T>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<T>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: T) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<T>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<T>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<T>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<T>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<T>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<T>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: T) => void) | undefined;
+}, supertrait1: {
+	"nextBack"(iterator: I): OptionType<T>;
+}, supertrait2: {
+	readonly len?: {
+		"len"(iterator: I): number | bigint;
+	}["len"] | undefined;
+}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: T) => void, drop1?: (value: I) => void): WalkRecord<I, T> {
+	const record7 = {
+		boxed: (arg0: I): DynType<Walk<T, T>> => {
+			return boxed(arg0, dictionary1, dictionary2, dictionary4, dictionary5, layout0, layout1, drop0, drop1);
+		},
+		Iterator: supertrait0,
+		DoubleEndedIterator: supertrait1,
+		ExactSizeIterator: supertrait2
+	};
+	return record7;
+}
+export function impl13<
+	I,
+	Associated0 = unknown
+>(dictionary1: {
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, dictionary2: {
+	readonly clone: (value: I, at?: LocationType) => I;
+} & {
+	"cloneFrom"?(target: I | Ref<I>, source: I, at?: LocationType): undefined;
+}, supertrait0: {
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<Associated0>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<Associated0>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout, layout1: SortLayout, drop0?: (value: I) => void): ForkedRecord<I, Associated0> {
+	const record8 = {
+		forked: (arg0: I): DynType<Forked<Associated0>> => {
+			return forked(arg0, dictionary1, dictionary2, layout0, layout1, drop0);
+		},
+		Iterator: supertrait0
+	};
+	return record8;
+}
+export const impl14 = {
+	relabeled: (arg0: Counting, arg1: number): DynType<Relabeled<number>> => {
+		return relabeled(arg0, arg1);
+	},
+	source: impl8
+};
+export const impl15 = {
+	peeked: (arg0: Counting): OptionType<number> => {
+		return peeked(arg0);
+	},
+	deeper: (arg0: Counting): DynType<Deeper<number>> => {
+		return deeper(arg0);
+	},
+	relabeled: impl14
+};
+export const impl16 = {
+	pinned: (arg0: Counting): number => {
+		return pinned(arg0);
+	},
+	again: (arg0: Counting): DynType<Pinned<number>> => {
+		return again2(arg0);
+	},
+	source: impl8
+};
+export const impl17 = {
+	both: (arg0: Counting): [number, RustStringType] => {
+		return both(arg0);
+	},
+	paired: (arg0: Counting): DynType<Paired<RustStringType, number>> => {
+		return paired(arg0);
+	},
+	source: impl8
+};

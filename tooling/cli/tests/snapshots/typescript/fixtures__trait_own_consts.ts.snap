@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U32, IntegerCrossing, Fmt, Closure, print, Island, Vec, Result, Tuple, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, LocationType } from "@rydshift/mirror";
+import type { Arguments, Argument, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/trait_own_consts.rs", 9, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/trait_own_consts.rs", 26, 9);
 const panicSite2 = Location.at("tooling/fixtures/src/trait_own_consts.rs", 53, 9);
@@ -15,18 +15,13 @@ export type ScaledRecord<Self> = {
 	"scaled"(arg0: Self, N: number): number;
 	"padded"(arg0: Self, N: number | bigint): number[];
 };
-export type ScaledObjectRecord<Self> = {
-	"value"(arg0: Self): number;
-	"scaled"(arg0: Self, N: number): number;
-	"padded"(arg0: Self, N: number | bigint): number[];
-};
-export function scaled<Self>(self: Self, N: number, dictionary1: DynBound<Self, ScaledObjectRecord<Self>, ScaledRecord<Self>>, drop0?: (value: Self) => void): number {
+export function scaled<Self>(self: Self, N: number, dictionary1: ScaledRecord<Self>, drop0?: (value: Self) => void): number {
 	return U32.mul(dictionary1.value(self), N, panicSite0);
 }
-type Plain = {
+export type Plain = {
 	0: number;
 };
-type Increment = {
+export type Increment = {
 	amount: number;
 };
 export function eq(self: Increment, other: Increment): boolean {
@@ -35,28 +30,22 @@ export function eq(self: Increment, other: Increment): boolean {
 export function assertFieldsAreEq(self: Increment): undefined {
 	return;
 }
-type Increased = {
+export type Increased = {
 	0: number;
 };
 export function value(self: Increased, BY: Increment): number {
 	return U32.add(self[0], BY.amount, panicSite1);
 }
 export function padded(self: Increased, BY: Increment, N: number | bigint): number[] {
-	const repeat: number = value(self, BY);
-	return Array.from({ length: IntegerCrossing.narrowHybrid(N) }, () => {
-		return repeat;
-	});
+	return Array<number>(IntegerCrossing.narrowHybrid(N)).fill(value(self, BY));
 }
 export function value2(self: Plain): number {
 	return self[0];
 }
 export function padded2(self: Plain, N: number | bigint): number[] {
-	const repeat: number = self[0];
-	return Array.from({ length: IntegerCrossing.narrowHybrid(N) }, () => {
-		return repeat;
-	});
+	return Array<number>(IntegerCrossing.narrowHybrid(N)).fill(self[0]);
 }
-type Offset = {
+export type Offset = {
 	0: number;
 };
 export function value3(self: Offset): number {
@@ -75,24 +64,20 @@ export function padded3(self: Offset, N: number | bigint): number[] {
 		};
 	}));
 }
-function through<S>(scaled3: S, dictionary1: ScaledRecord<S>, drop0?: (value: S) => void): [number, number[]] {
+export function through<S>(scaled3: S, dictionary1: ScaledRecord<S>, drop0?: (value: S) => void): [number, number[]] {
 	return [dictionary1.scaled(scaled3, 3), dictionary1.padded(scaled3, 2)] satisfies [number, number[]];
 }
-function handedOn<S>(scaled3: S, N: number, dictionary1: ScaledRecord<S>, drop0?: (value: S) => void): number {
+export function handedOn<S>(scaled3: S, N: number, dictionary1: ScaledRecord<S>, drop0?: (value: S) => void): number {
 	return dictionary1.scaled(scaled3, N);
 }
-function structural(value4: Increased, BY: Increment): number {
+export function structural(value4: Increased, BY: Increment): number {
 	return scaled<Increased>(value4, 2, impl4(BY));
 }
 export type SteppedRecord<Self> = {
 	"start"(arg0: Self): number;
 	"stepped"(arg0: Self, TIMES: number): number;
 };
-export type SteppedObjectRecord<Self> = {
-	"start"(arg0: Self): number;
-	"stepped"(arg0: Self, TIMES: number): number;
-};
-export function stepped<Self>(self: Self, STEP: number, TIMES: number, dictionary1: DynBound<Self, SteppedObjectRecord<Self>, SteppedRecord<Self>>, drop0?: (value: Self) => void): number {
+export function stepped<Self>(self: Self, STEP: number, TIMES: number, dictionary1: SteppedRecord<Self>, drop0?: (value: Self) => void): number {
 	return U32.add(dictionary1.start(self), U32.mul(STEP, TIMES, panicSite4), panicSite5);
 }
 export function start(self: Plain): number {
@@ -189,7 +174,7 @@ export function main(): undefined {
 	print(v3);
 	const taken: {
 		"call"(arg0: Plain, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"] = pointed$[crate]_344789;
+	}["call"] = pointed$[crate]_377015;
 	let v4!: Arguments;
 	const args7: [number] = [taken(plain)] satisfies [number];
 	const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
@@ -303,9 +288,9 @@ export const impl7 = {
 		return stepped<Plain>(arg0, 5, TIMES, impl7);
 	}
 };
-const pointed$[crate]_344789: {
+const pointed$[crate]_377015: {
 	"call"(arg0: Plain, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0: Plain): number => {
 	return impl5.scaled(argument0, 4);
 };
-Island.registerValue("[crate]:344789", pointed$[crate]_344789);
+Island.registerValue("[crate]:377015", pointed$[crate]_377015);

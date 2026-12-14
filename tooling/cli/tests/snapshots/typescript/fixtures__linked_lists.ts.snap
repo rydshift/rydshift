@@ -20,7 +20,7 @@ function dropGlue2(value: LinkedListType<Loud>): void {
 		dropGlue1(element);
 	});
 }
-type Loud = {
+export type Loud = {
 	0: string;
 };
 export function clone(self: Loud): Loud {
@@ -56,14 +56,14 @@ export function drop(self: Loud): undefined {
 	print(v);
 	return;
 }
-function hashed<T>(value: T, dictionary1: {
+export function hashed<T>(value: T, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
 	let hasher: DefaultHasherType = DefaultHasher.new();
 	dictionary1.hash(value, hasher);
 	return Hasher.finish(hasher);
 }
-function methods(): undefined {
+export function methods(): undefined {
 	let list: LinkedListType<number> = LinkedList.new() satisfies LinkedListType<number>;
 	LinkedList.pushBack(list, 2);
 	LinkedList.pushBack(list, 3);
@@ -494,7 +494,7 @@ function methods(): undefined {
 	print(v12);
 	return;
 }
-function iterators(): undefined {
+export function iterators(): undefined {
 	const list: LinkedListType<string> = Iter.collectLinkedList(Str.chars("abcd"));
 	let iter: ArrayIter<string> = LinkedList.iter(list);
 	let v!: Arguments;
@@ -643,7 +643,7 @@ function iterators(): undefined {
 	print(v6);
 	return;
 }
-function compared(): undefined {
+export function compared(): undefined {
 	const first: LinkedListType<number> = Iter.collectLinkedList(Vec.intoIter<number>([
 		1,
 		2,
@@ -778,7 +778,7 @@ function compared(): undefined {
 	print(v4);
 	return;
 }
-function dropped(): undefined {
+export function dropped(): undefined {
 	let list: LinkedListType<Loud> = LinkedList.new() satisfies LinkedListType<Loud>;
 	let live = true;
 	{

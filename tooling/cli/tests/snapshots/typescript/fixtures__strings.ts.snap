@@ -722,12 +722,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v35);
-	loop: for (const item of [
+	const items: [string, string][] = [
 		["é", "z"] satisfies [string, string],
 		["🦀", "é"] satisfies [string, string],
 		["same", "same"] satisfies [string, string]
-	] satisfies [string, string][]) {
-		const pair: [string, string] = item;
+	] satisfies [string, string][];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const pair: [string, string] = items[i] as [string, string];
 		let v36!: Arguments;
 		const args71: [OrderingType, [string, string]] = [comparison(pair[0], pair[1]), pair] satisfies [OrderingType, [string, string]];
 		const args72: Argument[] = [Fmt.arg(args71[1], Tuple.Debug<[string, string]>([Str.Debug, Str.Debug]).fmt), Fmt.arg(args71[0], Ordering.Debug.fmt)] satisfies Argument[];
@@ -758,14 +760,16 @@ export function main(): undefined {
 		}]);
 		print(v36);
 	}
-	loop2: for (const item2 of [
+	const items2: string[] = [
 		"A",
 		"é",
 		"7",
 		" ",
 		"\n"
-	] satisfies string[]) {
-		const character5: string = item2;
+	] satisfies string[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const character5: string = items2[i2] as string;
 		let v37!: Arguments;
 		const args73: [[boolean, boolean, boolean, boolean, boolean, boolean], string] = [[
 			Char.isAlphabetic(character5),

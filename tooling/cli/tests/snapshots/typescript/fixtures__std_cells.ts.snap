@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Mem, some, err, unwinding, continued, continueUnwinding, Option, Result, ref, Rc, Cell, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Mem, some, err, unwinding, continued, continueUnwinding, Option, Result, ref, fieldRef, Rc, Cell, RefCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard, PoisonError, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, CellType, RefCellType, BorrowRefType, BorrowRefMutType, MutexType, MutexGuardType, RwLockType, RwLockReadGuardType, RwLockWriteGuardType, PoisonErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_cells.rs", 20, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/std_cells.rs", 25, 5);
@@ -22,11 +22,11 @@ const panicSite14 = Location.at("tooling/fixtures/src/std_cells.rs", 89, 5);
 const panicSite15 = Location.at("tooling/fixtures/src/std_cells.rs", 91, 23);
 const panicSite16 = Location.at("tooling/fixtures/src/std_cells.rs", 92, 38);
 const panicSite17 = Location.at("tooling/fixtures/src/std_cells.rs", 92, 63);
-const panicSite18 = Location.at("tooling/fixtures/src/std_cells.rs", 94, 5);
-const panicSite19 = Location.at("tooling/fixtures/src/std_cells.rs", 94, 24);
+const panicSite18 = Location.at("tooling/fixtures/src/std_cells.rs", 94, 24);
+const panicSite19 = Location.at("tooling/fixtures/src/std_cells.rs", 94, 5);
 const panicSite20 = Location.at("tooling/fixtures/src/std_cells.rs", 95, 55);
-const panicSite21 = Location.at("tooling/fixtures/src/std_cells.rs", 97, 5);
-const panicSite22 = Location.at("tooling/fixtures/src/std_cells.rs", 97, 26);
+const panicSite21 = Location.at("tooling/fixtures/src/std_cells.rs", 97, 26);
+const panicSite22 = Location.at("tooling/fixtures/src/std_cells.rs", 97, 5);
 const panicSite23 = Location.at("tooling/fixtures/src/std_cells.rs", 98, 57);
 const panicSite24 = Location.at("tooling/fixtures/src/std_cells.rs", 101, 24);
 const panicSite25 = Location.at("tooling/fixtures/src/std_cells.rs", 102, 23);
@@ -66,7 +66,7 @@ function dropGlue6(value: RcType<RustStringType>): void {
 function dropGlue7(value: RcType<Config>): void {
 	Rc.drop(value);
 }
-type Config = {
+export type Config = {
 	name: RustStringType;
 	level: number;
 };
@@ -109,7 +109,7 @@ export function main(): undefined {
 	let shared: RcType<number> = Rc.new(5);
 	let live = true;
 	{
-		let unwound32 = false;
+		let unwound30 = false;
 		try {
 			let value!: Ref<number>;
 			let patternValue: OptionType<Ref<number>> = Rc.getMutRef(shared);
@@ -119,7 +119,7 @@ export function main(): undefined {
 			const other: RcType<number> = Rc.Clone<number>().clone(shared);
 			let live2 = true;
 			{
-				let unwound31 = false;
+				let unwound29 = false;
 				try {
 					const blocked: boolean = Option.isNone(Rc.getMutRef(shared));
 					let v2!: Arguments;
@@ -205,23 +205,18 @@ export function main(): undefined {
 						level: 2
 					} satisfies Config);
 					{
-						let unwound30 = false;
+						let unwound28 = false;
 						try {
 							const alias: RcType<Config> = Rc.Clone<Config>().clone(config);
 							let live3 = true;
 							{
-								let unwound29 = false;
+								let unwound27 = false;
 								try {
 									Rc.makeMut(config, impl0).level = 9;
 									let unique!: Config;
 									let patternValue2: OptionType<Config> = Rc.getMut(config);
 									if (true && patternValue2 !== null && (unique = patternValue2, true)) {
-										const place2: Config = unique;
-										const string_: Ref<RustStringType> = ref(() => {
-											return place2.name;
-										}, (value2: RustStringType) => {
-											place2.name = value2;
-										});
+										const string_: Ref<RustStringType> = fieldRef(unique, "name");
 										string_.v = RustString.push(string_.v, "!");
 									}
 									let v5!: Arguments;
@@ -274,7 +269,7 @@ export function main(): undefined {
 									let atomic: RcType<RustStringType> = Rc.new(RustString.from("arc"));
 									let live4 = true;
 									{
-										let unwound28 = false;
+										let unwound26 = false;
 										try {
 											const string_2: Ref<RustStringType> = Rc.makeMutRef(atomic, RustString.Clone);
 											string_2.v = RustString.pushStr(string_2.v, "-mut");
@@ -431,8 +426,8 @@ export function main(): undefined {
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}));
 											const previous: number[] = RefCell.replaceWith(refcell, (values: number[]): number[] => {
-												return Iter.collectVec(Iter.map(Vec.iter(values), (value3: number): number => {
-													return I32.mul(value3, 2, panicSite2);
+												return Iter.collectVec(Iter.map(Vec.iter(values), (value2: number): number => {
+													return I32.mul(value2, 2, panicSite2);
 												}), void 0, {
 													size: 4,
 													align: 4,
@@ -562,8 +557,8 @@ export function main(): undefined {
 												let unwound3 = false;
 												try {
 													let v14!: Arguments;
-													const s2: number = RefCell.replaceWithRef(counter, (value4: Ref<number>): number => {
-														return I32.add(value4.v, 4, panicSite6);
+													const s2: number = RefCell.replaceWithRef(counter, (value3: Ref<number>): number => {
+														return I32.add(value3.v, 4, panicSite6);
 													}, panicSite7);
 													const t3: BorrowRefType<number> = RefCell.borrow(counter, panicSite8);
 													tmp3 = t3;
@@ -646,110 +641,48 @@ export function main(): undefined {
 												name: RustString.toString("cell", Str.Display),
 												level: 3
 											} satisfies Config);
-											const held: BorrowRefMutType<Config> = RefCell.borrowMut(configCell, panicSite9);
-											let s3!: {
-												"call"(arg0: Config, caller0?: LocationType, traitCaller?: LocationType): Ref<number>;
-											}["call"];
-											let live5 = true;
+											let level: BorrowRefMutType<number> = BorrowRefMut.mapObjectToRef(RefCell.borrowMut(configCell, panicSite9), (config3: Config): Ref<number> => {
+												return fieldRef(config3, "level");
+											});
 											{
 												let unwound4 = false;
 												try {
-													s3 = (config3: Config): Ref<number> => {
-														const place3: Config = config3;
-														return ref(() => {
-															return place3.level;
-														}, (value5: number) => {
-															place3.level = value5;
-														});
-													};
-													live5 = false;
+													level.v = U32.add(level.v, 1, panicSite10);
 												} catch (thrown4) {
 													unwound4 = true;
 													unwinding(thrown4, () => {
-														if (live5) {
-															BorrowRefMut.drop(held);
-														}
+														BorrowRefMut.drop(level);
 													});
 													throw thrown4;
 												} finally {
 													if (!unwound4) {
-														if (live5) {
-															BorrowRefMut.drop(held);
-														}
+														BorrowRefMut.drop(level);
 													}
 												}
 											}
-											let level: BorrowRefMutType<number> = BorrowRefMut.mapObjectToRef(held, s3);
+											let name: BorrowRefMutType<RustStringType> = BorrowRefMut.mapObjectToRef(RefCell.borrowMut(configCell, panicSite11), (config4: Config): Ref<RustStringType> => {
+												return fieldRef(config4, "name");
+											});
 											{
 												let unwound5 = false;
 												try {
-													level.v = U32.add(level.v, 1, panicSite10);
+													const string_3: Ref<RustStringType> = name;
+													string_3.v = RustString.pushStr(string_3.v, "-mapped");
 												} catch (thrown5) {
 													unwound5 = true;
 													unwinding(thrown5, () => {
-														BorrowRefMut.drop(level);
+														BorrowRefMut.drop(name);
 													});
 													throw thrown5;
 												} finally {
 													if (!unwound5) {
-														BorrowRefMut.drop(level);
-													}
-												}
-											}
-											const held2: BorrowRefMutType<Config> = RefCell.borrowMut(configCell, panicSite11);
-											let s4!: {
-												"call"(arg0: Config, caller0?: LocationType, traitCaller?: LocationType): Ref<RustStringType>;
-											}["call"];
-											let live6 = true;
-											{
-												let unwound6 = false;
-												try {
-													s4 = (config4: Config): Ref<RustStringType> => {
-														const place4: Config = config4;
-														return ref(() => {
-															return place4.name;
-														}, (value6: RustStringType) => {
-															place4.name = value6;
-														});
-													};
-													live6 = false;
-												} catch (thrown6) {
-													unwound6 = true;
-													unwinding(thrown6, () => {
-														if (live6) {
-															BorrowRefMut.drop(held2);
-														}
-													});
-													throw thrown6;
-												} finally {
-													if (!unwound6) {
-														if (live6) {
-															BorrowRefMut.drop(held2);
-														}
-													}
-												}
-											}
-											let name: BorrowRefMutType<RustStringType> = BorrowRefMut.mapObjectToRef(held2, s4);
-											{
-												let unwound7 = false;
-												try {
-													const string_3: Ref<RustStringType> = name;
-													string_3.v = RustString.pushStr(string_3.v, "-mapped");
-												} catch (thrown7) {
-													unwound7 = true;
-													unwinding(thrown7, () => {
-														BorrowRefMut.drop(name);
-													});
-													throw thrown7;
-												} finally {
-													if (!unwound7) {
 														BorrowRefMut.drop(name);
 													}
 												}
 											}
 											let tmp4!: BorrowRefType<Config> | undefined;
 											{
-												let unwound8 = false;
+												let unwound6 = false;
 												try {
 													let v16!: Arguments;
 													const t4: BorrowRefType<Config> = RefCell.borrow(configCell, panicSite12);
@@ -768,16 +701,16 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v16);
-												} catch (thrown8) {
-													unwound8 = true;
-													unwinding(thrown8, () => {
+												} catch (thrown6) {
+													unwound6 = true;
+													unwinding(thrown6, () => {
 														if (tmp4 !== void 0) {
 															BorrowRef.drop(tmp4);
 														}
 													});
-													throw thrown8;
+													throw thrown6;
 												} finally {
-													if (!unwound8) {
+													if (!unwound6) {
 														if (tmp4 !== void 0) {
 															BorrowRef.drop(tmp4);
 														}
@@ -785,38 +718,33 @@ export function main(): undefined {
 												}
 											}
 											let mutex: MutexType<number> = Mutex.new(3);
-											const place5: Ref<number> = Result.unwrap(Mutex.getMutRef(mutex), PoisonError.Debug, panicSite13);
-											place5.v = I32.add(place5.v, 1, panicSite14);
+											const place2: Ref<number> = Result.unwrap(Mutex.getMutRef(mutex), PoisonError.Debug, panicSite13);
+											place2.v = I32.add(place2.v, 1, panicSite14);
 											let guarded: MutexType<Config> = Mutex.new(impl2.default());
-											const place6: Config = Result.unwrap(Mutex.getMut(guarded), PoisonError.Debug, panicSite15);
-											const string_4: Ref<RustStringType> = ref(() => {
-												return place6.name;
-											}, (value7: RustStringType) => {
-												place6.name = value7;
-											});
+											const string_4: Ref<RustStringType> = fieldRef(Result.unwrap(Mutex.getMut(guarded), PoisonError.Debug, panicSite15), "name");
 											string_4.v = RustString.pushStr(string_4.v, "locked");
 											let tmp5!: MutexGuardType<number> | undefined;
 											let tmp6!: MutexGuardType<Config> | undefined;
 											{
-												let unwound11 = false;
+												let unwound9 = false;
 												try {
 													let v17!: Arguments;
 													const operand: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(mutex);
 													let v18!: MutexGuardType<number>;
 													{
-														let unwound9 = false;
+														let unwound7 = false;
 														try {
 															v18 = Result.unwrap(operand, PoisonError.Debug, panicSite16);
-														} catch (thrown9) {
-															unwound9 = true;
-															unwinding(thrown9, () => {
+														} catch (thrown7) {
+															unwound7 = true;
+															unwinding(thrown7, () => {
 																if (!operand.ok) {
 																	dropGlue1(operand.error);
 																}
 															});
-															throw thrown9;
+															throw thrown7;
 														} finally {
-															if (!unwound9) {
+															if (!unwound7) {
 																if (!operand.ok) {
 																	dropGlue1(operand.error);
 																}
@@ -825,23 +753,23 @@ export function main(): undefined {
 													}
 													const t5: MutexGuardType<number> = v18;
 													tmp5 = t5;
-													const s5: MutexGuardType<number> = t5;
+													const s3: MutexGuardType<number> = t5;
 													const operand2: ResultType<MutexGuardType<Config>, PoisonErrorType<MutexGuardType<Config>>> = Mutex.lock(guarded);
 													let v19!: MutexGuardType<Config>;
 													{
-														let unwound10 = false;
+														let unwound8 = false;
 														try {
 															v19 = Result.unwrap(operand2, PoisonError.Debug, panicSite17);
-														} catch (thrown10) {
-															unwound10 = true;
-															unwinding(thrown10, () => {
+														} catch (thrown8) {
+															unwound8 = true;
+															unwinding(thrown8, () => {
 																if (!operand2.ok) {
 																	dropGlue2(operand2.error);
 																}
 															});
-															throw thrown10;
+															throw thrown8;
 														} finally {
-															if (!unwound10) {
+															if (!unwound8) {
 																if (!operand2.ok) {
 																	dropGlue2(operand2.error);
 																}
@@ -850,7 +778,7 @@ export function main(): undefined {
 													}
 													const t6: MutexGuardType<Config> = v19;
 													tmp6 = t6;
-													const args33: [MutexGuardType<number>, MutexGuardType<Config>] = [s5, t6] satisfies [MutexGuardType<number>, MutexGuardType<Config>];
+													const args33: [MutexGuardType<number>, MutexGuardType<Config>] = [s3, t6] satisfies [MutexGuardType<number>, MutexGuardType<Config>];
 													const args34: Argument[] = [Fmt.arg(args33[0], MutexGuard.Display(I32.Display).fmt), Fmt.arg(args33[1], MutexGuard.Debug(impl1).fmt)] satisfies Argument[];
 													v17 = Fmt.compose([
 														"",
@@ -878,9 +806,9 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v17);
-												} catch (thrown11) {
-													unwound11 = true;
-													unwinding(thrown11, () => {
+												} catch (thrown9) {
+													unwound9 = true;
+													unwinding(thrown9, () => {
 														let failure!: unknown;
 														try {
 															if (tmp6 !== void 0) {
@@ -900,9 +828,9 @@ export function main(): undefined {
 															throw continueUnwinding(failure);
 														}
 													});
-													throw thrown11;
+													throw thrown9;
 												} finally {
-													if (!unwound11) {
+													if (!unwound9) {
 														let failure!: unknown;
 														try {
 															if (tmp6 !== void 0) {
@@ -931,24 +859,24 @@ export function main(): undefined {
 											] satisfies number[]);
 											let tmp7!: MutexGuardType<number[]> | undefined;
 											{
-												let unwound13 = false;
+												let unwound11 = false;
 												try {
 													const operand3: ResultType<MutexGuardType<number[]>, PoisonErrorType<MutexGuardType<number[]>>> = Mutex.lock(mutexSlice);
 													let v20!: MutexGuardType<number[]>;
 													{
-														let unwound12 = false;
+														let unwound10 = false;
 														try {
-															v20 = Result.unwrap(operand3, PoisonError.Debug, panicSite19);
-														} catch (thrown12) {
-															unwound12 = true;
-															unwinding(thrown12, () => {
+															v20 = Result.unwrap(operand3, PoisonError.Debug, panicSite18);
+														} catch (thrown10) {
+															unwound10 = true;
+															unwinding(thrown10, () => {
 																if (!operand3.ok) {
 																	dropGlue3(operand3.error);
 																}
 															});
-															throw thrown12;
+															throw thrown10;
 														} finally {
-															if (!unwound12) {
+															if (!unwound10) {
 																if (!operand3.ok) {
 																	dropGlue3(operand3.error);
 																}
@@ -957,17 +885,17 @@ export function main(): undefined {
 													}
 													const t7: MutexGuardType<number[]> = v20;
 													tmp7 = t7;
-													Vec.indexMut(t7.v, IntegerCrossing.narrowHybrid(1), panicSite18).v = 8;
-												} catch (thrown13) {
-													unwound13 = true;
-													unwinding(thrown13, () => {
+													Vec.setIndex(t7.v, IntegerCrossing.narrowHybrid(1), 8, panicSite19);
+												} catch (thrown11) {
+													unwound11 = true;
+													unwinding(thrown11, () => {
 														if (tmp7 !== void 0) {
 															MutexGuard.drop(tmp7);
 														}
 													});
-													throw thrown13;
+													throw thrown11;
 												} finally {
-													if (!unwound13) {
+													if (!unwound11) {
 														if (tmp7 !== void 0) {
 															MutexGuard.drop(tmp7);
 														}
@@ -976,25 +904,25 @@ export function main(): undefined {
 											}
 											let tmp8!: MutexGuardType<number[]> | undefined;
 											{
-												let unwound15 = false;
+												let unwound13 = false;
 												try {
 													let v21!: Arguments;
 													const operand4: ResultType<MutexGuardType<number[]>, PoisonErrorType<MutexGuardType<number[]>>> = Mutex.lock(mutexSlice);
 													let v22!: MutexGuardType<number[]>;
 													{
-														let unwound14 = false;
+														let unwound12 = false;
 														try {
 															v22 = Result.unwrap(operand4, PoisonError.Debug, panicSite20);
-														} catch (thrown14) {
-															unwound14 = true;
-															unwinding(thrown14, () => {
+														} catch (thrown12) {
+															unwound12 = true;
+															unwinding(thrown12, () => {
 																if (!operand4.ok) {
 																	dropGlue3(operand4.error);
 																}
 															});
-															throw thrown14;
+															throw thrown12;
 														} finally {
-															if (!unwound14) {
+															if (!unwound12) {
 																if (!operand4.ok) {
 																	dropGlue3(operand4.error);
 																}
@@ -1017,16 +945,16 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v21);
-												} catch (thrown15) {
-													unwound15 = true;
-													unwinding(thrown15, () => {
+												} catch (thrown13) {
+													unwound13 = true;
+													unwinding(thrown13, () => {
 														if (tmp8 !== void 0) {
 															MutexGuard.drop(tmp8);
 														}
 													});
-													throw thrown15;
+													throw thrown13;
 												} finally {
-													if (!unwound15) {
+													if (!unwound13) {
 														if (tmp8 !== void 0) {
 															MutexGuard.drop(tmp8);
 														}
@@ -1036,24 +964,24 @@ export function main(): undefined {
 											const rwlockSlice: RwLockType<number[]> = RwLock.new([4, 5] satisfies number[]);
 											let tmp9!: RwLockWriteGuardType<number[]> | undefined;
 											{
-												let unwound17 = false;
+												let unwound15 = false;
 												try {
 													const operand5: ResultType<RwLockWriteGuardType<number[]>, PoisonErrorType<RwLockWriteGuardType<number[]>>> = RwLock.write(rwlockSlice);
 													let v23!: RwLockWriteGuardType<number[]>;
 													{
-														let unwound16 = false;
+														let unwound14 = false;
 														try {
-															v23 = Result.unwrap(operand5, PoisonError.Debug, panicSite22);
-														} catch (thrown16) {
-															unwound16 = true;
-															unwinding(thrown16, () => {
+															v23 = Result.unwrap(operand5, PoisonError.Debug, panicSite21);
+														} catch (thrown14) {
+															unwound14 = true;
+															unwinding(thrown14, () => {
 																if (!operand5.ok) {
 																	dropGlue4(operand5.error);
 																}
 															});
-															throw thrown16;
+															throw thrown14;
 														} finally {
-															if (!unwound16) {
+															if (!unwound14) {
 																if (!operand5.ok) {
 																	dropGlue4(operand5.error);
 																}
@@ -1062,17 +990,17 @@ export function main(): undefined {
 													}
 													const t9: RwLockWriteGuardType<number[]> = v23;
 													tmp9 = t9;
-													Vec.indexMut(t9.v, IntegerCrossing.narrowHybrid(0), panicSite21).v = 9;
-												} catch (thrown17) {
-													unwound17 = true;
-													unwinding(thrown17, () => {
+													Vec.setIndex(t9.v, IntegerCrossing.narrowHybrid(0), 9, panicSite22);
+												} catch (thrown15) {
+													unwound15 = true;
+													unwinding(thrown15, () => {
 														if (tmp9 !== void 0) {
 															RwLockWriteGuard.drop(tmp9);
 														}
 													});
-													throw thrown17;
+													throw thrown15;
 												} finally {
-													if (!unwound17) {
+													if (!unwound15) {
 														if (tmp9 !== void 0) {
 															RwLockWriteGuard.drop(tmp9);
 														}
@@ -1081,25 +1009,25 @@ export function main(): undefined {
 											}
 											let tmp10!: RwLockReadGuardType<number[]> | undefined;
 											{
-												let unwound19 = false;
+												let unwound17 = false;
 												try {
 													let v24!: Arguments;
 													const operand6: ResultType<RwLockReadGuardType<number[]>, PoisonErrorType<RwLockReadGuardType<number[]>>> = RwLock.read(rwlockSlice);
 													let v25!: RwLockReadGuardType<number[]>;
 													{
-														let unwound18 = false;
+														let unwound16 = false;
 														try {
 															v25 = Result.unwrap(operand6, PoisonError.Debug, panicSite23);
-														} catch (thrown18) {
-															unwound18 = true;
-															unwinding(thrown18, () => {
+														} catch (thrown16) {
+															unwound16 = true;
+															unwinding(thrown16, () => {
 																if (!operand6.ok) {
 																	dropGlue5(operand6.error);
 																}
 															});
-															throw thrown18;
+															throw thrown16;
 														} finally {
-															if (!unwound18) {
+															if (!unwound16) {
 																if (!operand6.ok) {
 																	dropGlue5(operand6.error);
 																}
@@ -1122,16 +1050,16 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v24);
-												} catch (thrown19) {
-													unwound19 = true;
-													unwinding(thrown19, () => {
+												} catch (thrown17) {
+													unwound17 = true;
+													unwinding(thrown17, () => {
 														if (tmp10 !== void 0) {
 															RwLockReadGuard.drop(tmp10);
 														}
 													});
-													throw thrown19;
+													throw thrown17;
 												} finally {
-													if (!unwound19) {
+													if (!unwound17) {
 														if (tmp10 !== void 0) {
 															RwLockReadGuard.drop(tmp10);
 														}
@@ -1139,37 +1067,37 @@ export function main(): undefined {
 												}
 											}
 											let locks: MutexType<number>[] = [Mutex.new(1), Mutex.new(2)] satisfies MutexType<number>[];
-											const value8: MutexType<number> = Mutex.new(3);
+											const value4: MutexType<number> = Mutex.new(3);
 											const slice: MutexType<number>[] = locks;
-											Mem.replaceObject(Option.unwrap(Vec.first(Vec.sliceMut(slice, 0, Vec.len(slice))), panicSite24), value8);
-											const value9: MutexType<number> = Mutex.new(4);
+											Mem.replaceObject(Option.unwrap(Vec.first(Vec.sliceMut(slice, 0, Vec.len(slice))), panicSite24), value4);
+											const value5: MutexType<number> = Mutex.new(4);
 											const slice2: MutexType<number>[] = locks;
-											Mem.replaceObject(Option.unwrap(Vec.get(Vec.sliceMut(slice2, 0, Vec.len(slice2)), IntegerCrossing.narrowHybrid(1)), panicSite25), value9);
-											const value10: MutexType<number> = Mutex.new(5);
-											Vec.indexMut(locks, IntegerCrossing.narrowHybrid(0), panicSite26).v = value10;
+											Mem.replaceObject(Option.unwrap(Vec.get(Vec.sliceMut(slice2, 0, Vec.len(slice2)), IntegerCrossing.narrowHybrid(1)), panicSite25), value5);
+											const value6: MutexType<number> = Mutex.new(5);
+											Vec.setIndex(locks, IntegerCrossing.narrowHybrid(0), value6, panicSite26);
 											loop: for (const item of locks) {
 												const lock: MutexType<number> = item;
 												let v27!: number;
 												let tmp11!: MutexGuardType<number> | undefined;
 												{
-													let unwound21 = false;
+													let unwound19 = false;
 													try {
 														const operand7: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(lock);
 														let v26!: MutexGuardType<number>;
 														{
-															let unwound20 = false;
+															let unwound18 = false;
 															try {
 																v26 = Result.unwrap(operand7, PoisonError.Debug, panicSite27);
-															} catch (thrown20) {
-																unwound20 = true;
-																unwinding(thrown20, () => {
+															} catch (thrown18) {
+																unwound18 = true;
+																unwinding(thrown18, () => {
 																	if (!operand7.ok) {
 																		dropGlue1(operand7.error);
 																	}
 																});
-																throw thrown20;
+																throw thrown18;
 															} finally {
-																if (!unwound20) {
+																if (!unwound18) {
 																	if (!operand7.ok) {
 																		dropGlue1(operand7.error);
 																	}
@@ -1179,48 +1107,48 @@ export function main(): undefined {
 														const t11: MutexGuardType<number> = v26;
 														tmp11 = t11;
 														v27 = t11.v;
-													} catch (thrown21) {
-														unwound21 = true;
-														unwinding(thrown21, () => {
+													} catch (thrown19) {
+														unwound19 = true;
+														unwinding(thrown19, () => {
 															if (tmp11 !== void 0) {
 																MutexGuard.drop(tmp11);
 															}
 														});
-														throw thrown21;
+														throw thrown19;
 													} finally {
-														if (!unwound21) {
+														if (!unwound19) {
 															if (tmp11 !== void 0) {
 																MutexGuard.drop(tmp11);
 															}
 														}
 													}
 												}
-												const value11: number = v27;
-												const value12: MutexType<number> = Mutex.new(I32.add(value11, 10, panicSite28));
-												Mem.replaceObject(lock, value12);
+												const value7: number = v27;
+												const value8: MutexType<number> = Mutex.new(I32.add(value7, 10, panicSite28));
+												Mem.replaceObject(lock, value8);
 											}
 											let tmp12!: MutexGuardType<number> | undefined;
 											let tmp13!: MutexGuardType<number> | undefined;
 											{
-												let unwound24 = false;
+												let unwound22 = false;
 												try {
 													let v28!: Arguments;
 													const operand8: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(Vec.index(locks, IntegerCrossing.narrowHybrid(0), panicSite29));
 													let v29!: MutexGuardType<number>;
 													{
-														let unwound22 = false;
+														let unwound20 = false;
 														try {
 															v29 = Result.unwrap(operand8, PoisonError.Debug, panicSite30);
-														} catch (thrown22) {
-															unwound22 = true;
-															unwinding(thrown22, () => {
+														} catch (thrown20) {
+															unwound20 = true;
+															unwinding(thrown20, () => {
 																if (!operand8.ok) {
 																	dropGlue1(operand8.error);
 																}
 															});
-															throw thrown22;
+															throw thrown20;
 														} finally {
-															if (!unwound22) {
+															if (!unwound20) {
 																if (!operand8.ok) {
 																	dropGlue1(operand8.error);
 																}
@@ -1229,23 +1157,23 @@ export function main(): undefined {
 													}
 													const t12: MutexGuardType<number> = v29;
 													tmp12 = t12;
-													const s6: number = t12.v;
+													const s4: number = t12.v;
 													const operand9: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(Vec.index(locks, IntegerCrossing.narrowHybrid(1), panicSite31));
 													let v30!: MutexGuardType<number>;
 													{
-														let unwound23 = false;
+														let unwound21 = false;
 														try {
 															v30 = Result.unwrap(operand9, PoisonError.Debug, panicSite32);
-														} catch (thrown23) {
-															unwound23 = true;
-															unwinding(thrown23, () => {
+														} catch (thrown21) {
+															unwound21 = true;
+															unwinding(thrown21, () => {
 																if (!operand9.ok) {
 																	dropGlue1(operand9.error);
 																}
 															});
-															throw thrown23;
+															throw thrown21;
 														} finally {
-															if (!unwound23) {
+															if (!unwound21) {
 																if (!operand9.ok) {
 																	dropGlue1(operand9.error);
 																}
@@ -1254,7 +1182,7 @@ export function main(): undefined {
 													}
 													const t13: MutexGuardType<number> = v30;
 													tmp13 = t13;
-													const args39: [number, number] = [s6, t13.v] satisfies [number, number];
+													const args39: [number, number] = [s4, t13.v] satisfies [number, number];
 													const args40: Argument[] = [Fmt.arg(args39[0], I32.Display.fmt), Fmt.arg(args39[1], I32.Display.fmt)] satisfies Argument[];
 													v28 = Fmt.compose([
 														"locked places ",
@@ -1282,9 +1210,9 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v28);
-												} catch (thrown24) {
-													unwound24 = true;
-													unwinding(thrown24, () => {
+												} catch (thrown22) {
+													unwound22 = true;
+													unwinding(thrown22, () => {
 														let failure2!: unknown;
 														try {
 															if (tmp13 !== void 0) {
@@ -1304,9 +1232,9 @@ export function main(): undefined {
 															throw continueUnwinding(failure2);
 														}
 													});
-													throw thrown24;
+													throw thrown22;
 												} finally {
-													if (!unwound24) {
+													if (!unwound22) {
 														let failure2!: unknown;
 														try {
 															if (tmp13 !== void 0) {
@@ -1329,45 +1257,45 @@ export function main(): undefined {
 												}
 											}
 											let optional: OptionType<MutexType<number>> = some(Mutex.new(6));
-											const value13: MutexType<number> = Mutex.new(7);
+											const value9: MutexType<number> = Mutex.new(7);
 											Mem.replaceObject(Option.unwrap(Option.asMut(ref(() => {
 												return optional;
-											}, (value14: OptionType<MutexType<number>>) => {
-												optional = value14;
-											}), false), panicSite33), value13);
+											}, (value10: OptionType<MutexType<number>>) => {
+												optional = value10;
+											}), false), panicSite33), value9);
 											let resulted: ResultType<MutexType<number>, MutexType<number>> = err(Mutex.new(8));
 											let lock2!: MutexType<number>;
 											let patternValue3: ResultType<MutexType<number>, MutexType<number>> = Result.asMut(ref(() => {
 												return resulted;
-											}, (value15: ResultType<MutexType<number>, MutexType<number>>) => {
-												resulted = value15;
+											}, (value11: ResultType<MutexType<number>, MutexType<number>>) => {
+												resulted = value11;
 											}), false, false);
 											if (true && !patternValue3.ok && (lock2 = patternValue3.error, true)) {
-												const value16: MutexType<number> = Mutex.new(9);
-												Mem.replaceObject(lock2, value16);
+												const value12: MutexType<number> = Mutex.new(9);
+												Mem.replaceObject(lock2, value12);
 											}
 											let tmp14!: MutexGuardType<number> | undefined;
 											let tmp15!: MutexGuardType<number> | undefined;
 											{
-												let unwound27 = false;
+												let unwound25 = false;
 												try {
 													let v31!: Arguments;
 													const operand10: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(Option.unwrap(optional, panicSite34));
 													let v32!: MutexGuardType<number>;
 													{
-														let unwound25 = false;
+														let unwound23 = false;
 														try {
 															v32 = Result.unwrap(operand10, PoisonError.Debug, panicSite35);
-														} catch (thrown25) {
-															unwound25 = true;
-															unwinding(thrown25, () => {
+														} catch (thrown23) {
+															unwound23 = true;
+															unwinding(thrown23, () => {
 																if (!operand10.ok) {
 																	dropGlue1(operand10.error);
 																}
 															});
-															throw thrown25;
+															throw thrown23;
 														} finally {
-															if (!unwound25) {
+															if (!unwound23) {
 																if (!operand10.ok) {
 																	dropGlue1(operand10.error);
 																}
@@ -1376,23 +1304,23 @@ export function main(): undefined {
 													}
 													const t14: MutexGuardType<number> = v32;
 													tmp14 = t14;
-													const s7: number = t14.v;
+													const s5: number = t14.v;
 													const operand11: ResultType<MutexGuardType<number>, PoisonErrorType<MutexGuardType<number>>> = Mutex.lock(Result.unwrapErr(resulted, Mutex.Debug(I32.Debug), panicSite36));
 													let v33!: MutexGuardType<number>;
 													{
-														let unwound26 = false;
+														let unwound24 = false;
 														try {
 															v33 = Result.unwrap(operand11, PoisonError.Debug, panicSite37);
-														} catch (thrown26) {
-															unwound26 = true;
-															unwinding(thrown26, () => {
+														} catch (thrown24) {
+															unwound24 = true;
+															unwinding(thrown24, () => {
 																if (!operand11.ok) {
 																	dropGlue1(operand11.error);
 																}
 															});
-															throw thrown26;
+															throw thrown24;
 														} finally {
-															if (!unwound26) {
+															if (!unwound24) {
 																if (!operand11.ok) {
 																	dropGlue1(operand11.error);
 																}
@@ -1401,7 +1329,7 @@ export function main(): undefined {
 													}
 													const t15: MutexGuardType<number> = v33;
 													tmp15 = t15;
-													const args41: [number, number] = [s7, t15.v] satisfies [number, number];
+													const args41: [number, number] = [s5, t15.v] satisfies [number, number];
 													const args42: Argument[] = [Fmt.arg(args41[0], I32.Display.fmt), Fmt.arg(args41[1], I32.Display.fmt)] satisfies Argument[];
 													v31 = Fmt.compose([
 														"locked variants ",
@@ -1429,9 +1357,9 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v31);
-												} catch (thrown27) {
-													unwound27 = true;
-													unwinding(thrown27, () => {
+												} catch (thrown25) {
+													unwound25 = true;
+													unwinding(thrown25, () => {
 														let failure3!: unknown;
 														try {
 															if (tmp15 !== void 0) {
@@ -1451,9 +1379,9 @@ export function main(): undefined {
 															throw continueUnwinding(failure3);
 														}
 													});
-													throw thrown27;
+													throw thrown25;
 												} finally {
-													if (!unwound27) {
+													if (!unwound25) {
 														let failure3!: unknown;
 														try {
 															if (tmp15 !== void 0) {
@@ -1476,76 +1404,76 @@ export function main(): undefined {
 												}
 											}
 											return;
-										} catch (thrown28) {
-											unwound28 = true;
-											unwinding(thrown28, () => {
+										} catch (thrown26) {
+											unwound26 = true;
+											unwinding(thrown26, () => {
 												if (live4) {
 													dropGlue6(atomic);
 												}
 											});
-											throw thrown28;
+											throw thrown26;
 										} finally {
-											if (!unwound28) {
+											if (!unwound26) {
 												if (live4) {
 													dropGlue6(atomic);
 												}
 											}
 										}
 									}
-								} catch (thrown29) {
-									unwound29 = true;
-									unwinding(thrown29, () => {
+								} catch (thrown27) {
+									unwound27 = true;
+									unwinding(thrown27, () => {
 										if (live3) {
 											dropGlue7(alias);
 										}
 									});
-									throw thrown29;
+									throw thrown27;
 								} finally {
-									if (!unwound29) {
+									if (!unwound27) {
 										if (live3) {
 											dropGlue7(alias);
 										}
 									}
 								}
 							}
-						} catch (thrown30) {
-							unwound30 = true;
-							unwinding(thrown30, () => {
+						} catch (thrown28) {
+							unwound28 = true;
+							unwinding(thrown28, () => {
 								dropGlue7(config);
 							});
-							throw thrown30;
+							throw thrown28;
 						} finally {
-							if (!unwound30) {
+							if (!unwound28) {
 								dropGlue7(config);
 							}
 						}
 					}
-				} catch (thrown31) {
-					unwound31 = true;
-					unwinding(thrown31, () => {
+				} catch (thrown29) {
+					unwound29 = true;
+					unwinding(thrown29, () => {
 						if (live2) {
 							dropGlue0(other);
 						}
 					});
-					throw thrown31;
+					throw thrown29;
 				} finally {
-					if (!unwound31) {
+					if (!unwound29) {
 						if (live2) {
 							dropGlue0(other);
 						}
 					}
 				}
 			}
-		} catch (thrown32) {
-			unwound32 = true;
-			unwinding(thrown32, () => {
+		} catch (thrown30) {
+			unwound30 = true;
+			unwinding(thrown30, () => {
 				if (live) {
 					dropGlue0(shared);
 				}
 			});
-			throw thrown32;
+			throw thrown30;
 		} finally {
-			if (!unwound32) {
+			if (!unwound30) {
 				if (live) {
 					dropGlue0(shared);
 				}

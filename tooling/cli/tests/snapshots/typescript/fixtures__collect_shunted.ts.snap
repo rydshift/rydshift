@@ -2,8 +2,9 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, err, unwinding, continued, continueUnwinding, Option, Result, Tuple, deref, Discriminant, BTreeSet, Iter } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, err, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, deref, lent, Discriminant, BTreeSet, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, IterType, Ref, FormatterType, SliceMut, FmtErrorType, BTreeSetType, RustStringType, ArrayIter, LocationType } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -79,7 +80,7 @@ function dropGlue13(value: ResultType<[Noisy[], RustStringType], number>): void 
 		dropGlue8(value.value);
 	} else {}
 }
-type Noisy = {
+export type Noisy = {
 	0: number;
 };
 export function drop(self: Noisy): undefined {
@@ -118,7 +119,7 @@ export function fmt(self: Noisy, formatter: FormatterType): ResultType<undefined
 	}]);
 	return Formatter.writeFmt(s, v);
 }
-type Bag = {
+export type Bag = {
 	0: Noisy[];
 	1: string;
 };
@@ -325,7 +326,7 @@ export function fromIter<
 		}
 	}
 }
-type Pair = {
+export type Pair = {
 	0: OptionType<number>;
 	1: OptionType<number>;
 };
@@ -401,8 +402,16 @@ export function fromIter2<
 			{
 				let unwound = false;
 				try {
-					const first: OptionType<number> = Iter.next(Iter.fromRecordHybrid(items2, dictionary1.intoIter_0));
-					const second: OptionType<number> = Iter.next(Iter.fromRecordHybrid(items2, dictionary1.intoIter_0));
+					const first: OptionType<number> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return items2;
+					}, (value: Associated0) => {
+						items2 = value;
+					})), dictionary1.intoIter_0));
+					const second: OptionType<number> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return items2;
+					}, (value2: Associated0) => {
+						items2 = value2;
+					})), dictionary1.intoIter_0));
 					let v!: Arguments;
 					const args: [[number | bigint, OptionType<number | bigint>], OptionType<number>, OptionType<number>] = [
 						IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(items2, dictionary1.intoIter_0)), (crossed) => {
@@ -502,7 +511,7 @@ export function fromIter2<
 		}
 	}
 }
-type Blank = {};
+export type Blank = {};
 export function fmt4(self: Blank, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(f, "Blank");
 }
@@ -559,9 +568,9 @@ export function fromIter3<
 		}
 	}
 }
-function noisy(values: ResultType<number, string>[] | SliceMut<ResultType<number, string>>): ResultType<Noisy, RustStringType>[] {
+export function noisy(values: ResultType<number, string>[] | SliceMut<ResultType<number, string>>): ResultType<Noisy, RustStringType>[] {
 	return Iter.collectVec(Iter.map(Vec.iter(values), (value: ResultType<number, string>): ResultType<Noisy, RustStringType> => {
-		return Result.mapErr(Result.map(value, pointed$[crate]_59838), pointed$[crate]_59843);
+		return Result.mapErr(Result.map(value, pointed$[crate]_68584), pointed$[crate]_68589);
 	}), dropGlue2, {
 		size: 24,
 		align: 8,
@@ -585,7 +594,7 @@ function noisy(values: ResultType<number, string>[] | SliceMut<ResultType<number
 		}], Isize.Debug, Isize.Hash)
 	});
 }
-function gathered<C>(items: ResultType<Noisy, RustStringType>[], dictionary1: {
+export function gathered<C>(items: ResultType<Noisy, RustStringType>[], dictionary1: {
 	"fromIter"<
 		Taken,
 		Made
@@ -614,7 +623,7 @@ function gathered<C>(items: ResultType<Noisy, RustStringType>[], dictionary1: {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: ResultType<Noisy, RustStringType>) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): C;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): C;
 }, drop0?: (value: C) => void): C {
 	let live = true;
 	{
@@ -644,7 +653,7 @@ function gathered<C>(items: ResultType<Noisy, RustStringType>[], dictionary1: {
 					Iter.drop(value);
 				},
 				Item_drop: dropGlue2
-			}, (value: ArrayIter<ResultType<Noisy, RustStringType>>): void => {
+			}, Location.stdAt(stdSite0), (value: ArrayIter<ResultType<Noisy, RustStringType>>): void => {
 				Iter.drop(value);
 			});
 		} catch (thrown) {
@@ -664,7 +673,7 @@ function gathered<C>(items: ResultType<Noisy, RustStringType>[], dictionary1: {
 		}
 	}
 }
-function bounded<C>(items: OptionType<number>[] | SliceMut<OptionType<number>>, dictionary1: {
+export function bounded<C>(items: OptionType<number>[] | SliceMut<OptionType<number>>, dictionary1: {
 	"fromIter"<
 		Taken,
 		Made
@@ -693,7 +702,7 @@ function bounded<C>(items: OptionType<number>[] | SliceMut<OptionType<number>>, 
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): C;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): C;
 }, drop0?: (value: C) => void): OptionType<C> {
 	return Iter.shuntedSome<number, C>(Iter.copied(Vec.iter(items)), (payloads: IterType<number>): C => {
 		return dictionary1.fromIter<IterType<number>, IterType<number>>(payloads, {
@@ -714,7 +723,7 @@ function bounded<C>(items: OptionType<number>[] | SliceMut<OptionType<number>>, 
 					});
 				}
 			}
-		}, Iter.drop);
+		}, Location.stdAt(stdSite0), Iter.drop);
 	}, drop0);
 }
 export function main(): undefined {
@@ -746,7 +755,7 @@ export function main(): undefined {
 				Iter.drop(value);
 			},
 			Item_drop: dropGlue0
-		}, Iter.drop);
+		}, Location.stdAt(stdSite0), Iter.drop);
 	}, dropGlue4);
 	let live = true;
 	{
@@ -797,7 +806,7 @@ export function main(): undefined {
 						Iter.drop(value);
 					},
 					Item_drop: dropGlue0
-				}, Iter.drop);
+				}, Location.stdAt(stdSite0), Iter.drop);
 			}, dropGlue4);
 			{
 				let unwound11 = false;
@@ -875,7 +884,7 @@ export function main(): undefined {
 								Iter.drop(value);
 							},
 							Item_drop: dropGlue0
-						}, Iter.drop);
+						}, Location.stdAt(stdSite0), Iter.drop);
 					}, dropGlue4);
 					{
 						let unwound10 = false;
@@ -1132,7 +1141,7 @@ export function main(): undefined {
 								};
 								readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 								readonly Item_drop?: ((value: ResultType<Noisy, RustStringType>) => void) | undefined;
-							}, dropTaken?: (value: Taken) => void): ResultType<Bag, RustStringType> => {
+							}, at?: LocationType, dropTaken?: (value: Taken) => void): ResultType<Bag, RustStringType> => {
 								return Iter.shuntedOk<Noisy, RustStringType, Bag>(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), (payloads: IterType<Noisy>): Bag => {
 									return impl4.fromIter<IterType<Noisy>, IterType<Noisy>>(payloads, {
 										intoIter: (value: IterType<Noisy>) => {
@@ -1157,7 +1166,7 @@ export function main(): undefined {
 											Iter.drop(value);
 										},
 										Item_drop: dropGlue0
-									}, Iter.drop);
+									}, Location.stdAt(stdSite0), Iter.drop);
 								}, dropGlue4);
 							} }, dropGlue5);
 							let live2 = true;
@@ -1209,7 +1218,7 @@ export function main(): undefined {
 										};
 										readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 										readonly Item_drop?: ((value: ResultType<Noisy, RustStringType>) => void) | undefined;
-									}, dropTaken?: (value: Taken) => void): ResultType<Bag, RustStringType> => {
+									}, at?: LocationType, dropTaken?: (value: Taken) => void): ResultType<Bag, RustStringType> => {
 										return Iter.shuntedOk<Noisy, RustStringType, Bag>(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), (payloads: IterType<Noisy>): Bag => {
 											return impl4.fromIter<IterType<Noisy>, IterType<Noisy>>(payloads, {
 												intoIter: (value: IterType<Noisy>) => {
@@ -1234,7 +1243,7 @@ export function main(): undefined {
 													Iter.drop(value);
 												},
 												Item_drop: dropGlue0
-											}, Iter.drop);
+											}, Location.stdAt(stdSite0), Iter.drop);
 										}, dropGlue4);
 									} }, dropGlue5);
 									{
@@ -1278,7 +1287,7 @@ export function main(): undefined {
 															});
 														}
 													}
-												}, Iter.drop);
+												}, Location.stdAt(stdSite0), Iter.drop);
 											});
 											let v9!: Arguments;
 											const args17: [OptionType<Pair>] = [pair] satisfies [OptionType<Pair>];
@@ -1318,7 +1327,7 @@ export function main(): undefined {
 															});
 														}
 													}
-												}, Iter.drop);
+												}, Location.stdAt(stdSite0), Iter.drop);
 											});
 											let v10!: Arguments;
 											const args19: [OptionType<Pair>] = [pair2] satisfies [OptionType<Pair>];
@@ -1354,7 +1363,7 @@ export function main(): undefined {
 															});
 														}
 													}
-												}, Iter.drop);
+												}, Location.stdAt(stdSite0), Iter.drop);
 											});
 											let v11!: Arguments;
 											const args21: [ResultType<Blank, number>] = [blank] satisfies [ResultType<Blank, number>];
@@ -1430,7 +1439,7 @@ export function main(): undefined {
 												};
 												readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 												readonly Item_drop?: ((value: number) => void) | undefined;
-											}, dropTaken?: (value: Taken) => void): number[] => {
+											}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 												return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
 													size: 4,
 													align: 4,
@@ -1552,7 +1561,7 @@ export function main(): undefined {
 													};
 													readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 													readonly Item_drop?: ((value: [number, string]) => void) | undefined;
-												}, dropTaken?: (value: Taken) => void): [number[], RustStringType] => {
+												}, at?: LocationType, dropTaken?: (value: Taken) => void): [number[], RustStringType] => {
 													return Iter.collectTuple<[number[], RustStringType], [number, string]>(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), [Vec.Default<number>({
 														size: 4,
 														align: 4,
@@ -1591,7 +1600,7 @@ export function main(): undefined {
 															};
 															readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 															readonly Item_drop?: ((value: number) => void) | undefined;
-														}, dropTaken?: (value: Taken) => void): undefined => {
+														}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 															Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 														},
 														extendReserve: (value: number[], additional: number | bigint) => {
@@ -1626,7 +1635,7 @@ export function main(): undefined {
 															};
 															readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 															readonly Item_drop?: ((value: string) => void) | undefined;
-														}, dropTaken?: (value: Taken) => void): undefined => {
+														}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 															const extended: Ref<RustStringType> = value;
 															RustString.extendChars(extended, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 														},
@@ -1652,7 +1661,7 @@ export function main(): undefined {
 															});
 														}
 													}
-												}, Iter.drop);
+												}, Location.stdAt(stdSite0), Iter.drop);
 											});
 											let v18!: Arguments;
 											const args35: [OptionType<[number[], RustStringType]>] = [split] satisfies [OptionType<[number[], RustStringType]>];
@@ -1752,7 +1761,7 @@ export function main(): undefined {
 													};
 													readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 													readonly Item_drop?: ((value: [Noisy, string]) => void) | undefined;
-												}, dropTaken?: (value: Taken) => void): [Noisy[], RustStringType] => {
+												}, at?: LocationType, dropTaken?: (value: Taken) => void): [Noisy[], RustStringType] => {
 													return Iter.collectTuple<[Noisy[], RustStringType], [Noisy, string]>(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), [Vec.Default<Noisy>({
 														size: 4,
 														align: 4,
@@ -1791,7 +1800,7 @@ export function main(): undefined {
 															};
 															readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 															readonly Item_drop?: ((value: Noisy) => void) | undefined;
-														}, dropTaken?: (value: Taken) => void): undefined => {
+														}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 															Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 														},
 														extendReserve: (value: Noisy[], additional: number | bigint) => {
@@ -1826,7 +1835,7 @@ export function main(): undefined {
 															};
 															readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 															readonly Item_drop?: ((value: string) => void) | undefined;
-														}, dropTaken?: (value: Taken) => void): undefined => {
+														}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 															const extended2: Ref<RustStringType> = value;
 															RustString.extendChars(extended2, Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 														},
@@ -1857,7 +1866,7 @@ export function main(): undefined {
 														Iter.drop(value);
 													},
 													Item_drop: dropGlue7
-												}, Iter.drop);
+												}, Location.stdAt(stdSite0), Iter.drop);
 											}, dropGlue8);
 											{
 												let unwound7 = false;
@@ -1985,7 +1994,7 @@ export function main(): undefined {
 																	Iter.drop(value);
 																},
 																Item_drop: dropGlue0
-															}, Iter.drop);
+															}, Location.stdAt(stdSite0), Iter.drop);
 														}, dropGlue4);
 													}, dropGlue11);
 													{
@@ -2136,7 +2145,7 @@ export const impl4 = { fromIter: <
 } & {
 	readonly Item_drop?: ((value: Noisy) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: I) => void): Bag => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Bag => {
 	return fromIter(arg0, dictionary1, drop0);
 } };
 export const impl5 = { fmt: (arg0: Pair, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
@@ -2172,7 +2181,7 @@ export const impl6 = { fromIter: <
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: I) => void): Pair => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Pair => {
 	return fromIter2(arg0, dictionary1, drop0);
 } };
 export const impl7 = { fmt: (arg0: Blank, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
@@ -2208,18 +2217,18 @@ export const impl8 = { fromIter: <
 } & {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: I) => void): Blank => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Blank => {
 	return fromIter3(arg0, dictionary1, drop0);
 } };
-const pointed$[crate]_59838: {
+const pointed$[crate]_68584: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:59838", pointed$[crate]_59838);
-const pointed$[crate]_59843: {
+Island.registerValue("[crate]:68584", pointed$[crate]_68584);
+const pointed$[crate]_68589: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_: string): RustStringType => {
 	return RustString.from(argument0_);
 };
-Island.registerValue("[crate]:59843", pointed$[crate]_59843);
+Island.registerValue("[crate]:68589", pointed$[crate]_68589);

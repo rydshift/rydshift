@@ -60,10 +60,6 @@ export type FailureRecord<Self> = {
 	"said"(arg0: RustStringType, caller0?: LocationType): Self;
 	"found"(arg0: Found, caller0?: LocationType): Self;
 };
-export type FailureObjectRecord<Self> = {
-	"said"(arg0: RustStringType, caller0?: LocationType): Self;
-	"found"(arg0: Found, caller0?: LocationType): Self;
-};
 export function found<Self>(found3: Found, dictionary1: FailureRecord<Self>, drop0?: (value: Self) => void): Self {
 	let v!: RustStringType;
 	let v2!: Arguments;
@@ -111,7 +107,7 @@ export function found2(found3: Found): Complaint {
 	v = RustString.format(v2);
 	return { 0: v } satisfies Complaint;
 }
-function complained<Failed>(word: string, dictionary1: FailureRecord<Failed>, drop0?: (value: Failed) => void): Failed {
+export function complained<Failed>(word: string, dictionary1: FailureRecord<Failed>, drop0?: (value: Failed) => void): Failed {
 	const forwarded = (argument0_: RustStringType): Failed => {
 		return dictionary1.said(argument0_, panicSite1);
 	};
@@ -143,7 +139,7 @@ function complained<Failed>(word: string, dictionary1: FailureRecord<Failed>, dr
 		const call = Island.begin();
 		Island.proxyTypes(proxies, call);
 		Island.text.encode(call, word);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1245", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1952", call);
 		const value3 = Island.proxyMoved(held, answer);
 		Island.finish(answer);
 		return value3;

@@ -15,16 +15,35 @@ function dropGlue0<V>(value: V[], drop0?: (value: V) => void): void {
 		}
 	});
 }
-function dropGlue1<
+function dropGlue2<V>(value: [V, number], drop0?: (value: V) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
+function dropGlue1<V>(value: Held<[V, number]>, drop0?: (value: V) => void): void {
+	dropGlue2(value[0], drop0);
+}
+function dropGlue3<V>(value: Held<V>, drop0?: (value: V) => void): void {
+	{
+		const dropped2 = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped2);
+		}
+	}
+}
+function dropGlue5<
 	Tag,
 	V
 >(value: [Tag, V], drop0?: (value: Tag) => void, drop1?: (value: V) => void): void {
 	let failure!: unknown;
 	try {
 		{
-			const dropped = value[0];
+			const dropped3 = value[0];
 			if (drop0 !== void 0) {
-				drop0(dropped);
+				drop0(dropped3);
 			}
 		}
 	} catch (error) {
@@ -32,9 +51,9 @@ function dropGlue1<
 	}
 	try {
 		{
-			const dropped2 = value[1];
+			const dropped4 = value[1];
 			if (drop1 !== void 0) {
-				drop1(dropped2);
+				drop1(dropped4);
 			}
 		}
 	} catch (error2) {
@@ -43,6 +62,12 @@ function dropGlue1<
 	if (failure !== void 0) {
 		throw continueUnwinding(failure);
 	}
+}
+function dropGlue4<
+	Tag,
+	V
+>(value: Held<[Tag, V]>, drop0?: (value: Tag) => void, drop1?: (value: V) => void): void {
+	dropGlue5(value[0], drop0, drop1);
 }
 export type MeasuredRecord<Self> = {
 	"size"(arg0: Self): number | bigint;
@@ -54,7 +79,7 @@ export type MeasuredObjectRecord<Self> = {
 	"grown"(arg0: Self): number | bigint;
 	"same"(arg0: Self, arg1: string): boolean;
 };
-type Held<V> = {
+export type Held<V> = {
 	0: V;
 };
 export function size<V>(self: Held<V>, dictionary1: {
@@ -124,8 +149,10 @@ export type HolderRecord<
 	} & {
 		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, required0: SortLayout) => DynBound<Applied<Associated1, [V]>, MeasuredObjectRecord<Applied<Associated1, [V]>>, MeasuredRecord<Applied<Associated1, [V]>>>;
+	readonly Holding_drop?: (<V>(drop0?: (value: V) => void) => ((value: Applied<Associated0, [V]>) => void) | undefined) | undefined;
+	readonly Defaulted_drop?: (<V>(drop0?: (value: V) => void) => ((value: Applied<Associated1, [V]>) => void) | undefined) | undefined;
 };
-type Boxes = {};
+export type Boxes = {};
 export function hold<V>(self: Boxes, value: V, dictionary1: {
 	readonly clone: (value: V, at?: LocationType) => V;
 } & {
@@ -190,7 +217,7 @@ export function defaulted<V>(self: Boxes, value: V, dictionary1: {
 		}
 	}
 }
-type Tagged<Tag> = {
+export type Tagged<Tag> = {
 	0: Tag;
 };
 export function hold2<
@@ -272,7 +299,7 @@ export function defaulted2<
 		}
 	}
 }
-function shown<M>(measured: M, dictionary1: MeasuredRecord<M>, drop0?: (value: M) => void): RustStringType {
+export function shown<M>(measured: M, dictionary1: MeasuredRecord<M>, drop0?: (value: M) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number | bigint, number | bigint, boolean, boolean, boolean, boolean] = [
@@ -370,110 +397,209 @@ function shown<M>(measured: M, dictionary1: MeasuredRecord<M>, drop0?: (value: M
 	v = RustString.format(v2);
 	return v;
 }
-function held<
+export function held<
 	Tag,
 	H,
 	Associated0 extends TypeLambda = TypeLambda,
 	Associated1 extends TypeLambda = TypeLambda
 >(holder: H, dictionary2: HolderRecord<H, Tag, Associated0, Associated1>, layout0: SortLayout, drop0?: (value: Tag) => void, drop1?: (value: H) => void): RustStringType {
 	let v!: RustStringType;
-	let v2!: Arguments;
-	const s2: RustStringType = shown<Applied<Associated0, [number]>>(dictionary2.hold(holder, 7, U16.Clone), dictionary2.holding_0(U16.Clone, Layouts.identified(Layouts.tuple([{
-		size: 2,
-		align: 2,
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "u16",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}, layout0]), "[identity]", [layout0]), Layouts.identified(Layouts.tuple([layout0, {
-		size: 2,
-		align: 2,
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "u16",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}]), "[identity]", [layout0])));
-	const s3: RustStringType = shown<Applied<Associated1, [number]>>(dictionary2.defaulted(holder, 5, U8.Clone), dictionary2.defaulted_0(U8.Clone, {
-		size: 1,
-		align: 1,
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "u8",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}));
-	const s: H = holder;
-	const repeat: bigint = 3n;
-	const args: [RustStringType, RustStringType, RustStringType] = [
-		s2,
-		s3,
-		shown<Applied<Associated1, [bigint[]]>>(dictionary2.defaulted(s, Array.from({ length: 3 }, () => {
-			return repeat;
-		}), Vec.Clone(U64.Clone, void 0, Location.stdAt(stdSite0))), dictionary2.defaulted_0(Vec.Clone(U64.Clone, void 0, Location.stdAt(stdSite0)), {
-			size: 24,
-			align: 8,
-			copy: true,
-			freeze: true,
-			dropFree: true,
-			name: "[u64; 3]",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		}))
-	] satisfies [RustStringType, RustStringType, RustStringType];
-	const args2: Argument[] = [
-		Fmt.arg(args[0], RustString.Display.fmt),
-		Fmt.arg(args[1], RustString.Display.fmt),
-		Fmt.arg(args[2], RustString.Display.fmt)
-	] satisfies Argument[];
-	v2 = Fmt.compose([
-		"",
-		" | ",
-		" | ",
-		""
-	], args2, [
-		{
-			arg: 0,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 1,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
-		},
-		{
-			arg: 2,
-			fill: " ",
-			align: null,
-			sign: null,
-			alternate: false,
-			zeroPad: false,
-			width: null,
-			precision: null,
-			debugHex: null
+	let tmp!: Applied<Associated0, [number]> | undefined;
+	let tmp2!: Applied<Associated1, [number]> | undefined;
+	let tmp3!: Applied<Associated1, [bigint[]]> | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const t: Applied<Associated0, [number]> = dictionary2.hold(holder, 7, U16.Clone);
+			tmp = t;
+			const s: RustStringType = shown<Applied<Associated0, [number]>>(t, dictionary2.holding_0(U16.Clone, {
+				size: 4,
+				align: 2,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "(u16, u8)",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}, Layouts.identified(Layouts.tuple([layout0, {
+				size: 2,
+				align: 2,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u16",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}]), "[identity]", [layout0])), dictionary2.Holding_drop?.(void 0));
+			const t2: Applied<Associated1, [number]> = dictionary2.defaulted(holder, 5, U8.Clone);
+			tmp2 = t2;
+			const s2: RustStringType = s;
+			const s3: RustStringType = shown<Applied<Associated1, [number]>>(t2, dictionary2.defaulted_0(U8.Clone, {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}), dictionary2.Defaulted_drop?.(void 0));
+			const t3: Applied<Associated1, [bigint[]]> = dictionary2.defaulted(holder, Array<bigint>(3).fill(3n), Vec.Clone(U64.Clone, void 0, Location.stdAt(stdSite0)));
+			tmp3 = t3;
+			const args: [RustStringType, RustStringType, RustStringType] = [
+				s2,
+				s3,
+				shown<Applied<Associated1, [bigint[]]>>(t3, dictionary2.defaulted_0(Vec.Clone(U64.Clone, void 0, Location.stdAt(stdSite0)), {
+					size: 24,
+					align: 8,
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "[u64; 3]",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}), dictionary2.Defaulted_drop?.(void 0))
+			] satisfies [RustStringType, RustStringType, RustStringType];
+			const args2: Argument[] = [
+				Fmt.arg(args[0], RustString.Display.fmt),
+				Fmt.arg(args[1], RustString.Display.fmt),
+				Fmt.arg(args[2], RustString.Display.fmt)
+			] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" | ",
+				" | ",
+				""
+			], args2, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			v = RustString.format(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				let failure!: unknown;
+				try {
+					if (tmp3 !== void 0) {
+						{
+							const glue = dictionary2.Defaulted_drop?.(void 0);
+							if (glue !== void 0) {
+								glue(tmp3);
+							}
+						}
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (tmp2 !== void 0) {
+						{
+							const glue2 = dictionary2.Defaulted_drop?.(void 0);
+							if (glue2 !== void 0) {
+								glue2(tmp2);
+							}
+						}
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				try {
+					if (tmp !== void 0) {
+						{
+							const glue3 = dictionary2.Holding_drop?.(void 0);
+							if (glue3 !== void 0) {
+								glue3(tmp);
+							}
+						}
+					}
+				} catch (error3) {
+					failure = continued(failure, error3);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				let failure!: unknown;
+				try {
+					if (tmp3 !== void 0) {
+						{
+							const glue = dictionary2.Defaulted_drop?.(void 0);
+							if (glue !== void 0) {
+								glue(tmp3);
+							}
+						}
+					}
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					if (tmp2 !== void 0) {
+						{
+							const glue2 = dictionary2.Defaulted_drop?.(void 0);
+							if (glue2 !== void 0) {
+								glue2(tmp2);
+							}
+						}
+					}
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				try {
+					if (tmp !== void 0) {
+						{
+							const glue3 = dictionary2.Holding_drop?.(void 0);
+							if (glue3 !== void 0) {
+								glue3(tmp);
+							}
+						}
+					}
+				} catch (error3) {
+					failure = continued(failure, error3);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			}
 		}
-	]);
-	v = RustString.format(v2);
+	}
 	return v;
 }
-function heldAt<
+export function heldAt<
 	Tag,
 	H,
 	Value,
@@ -486,54 +612,138 @@ function heldAt<
 }, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Tag) => void, drop1?: (value: H) => void, drop2?: (value: Value) => void): RustStringType {
 	let live = true;
 	{
-		let unwound = false;
+		let unwound2 = false;
 		try {
 			let v!: RustStringType;
-			let v2!: Arguments;
-			const s2: RustStringType = shown<Applied<Associated0, [Value]>>(dictionary3.hold(holder, dictionary4.clone(value, panicSite2), dictionary4, drop2), dictionary3.holding_0(dictionary4, Layouts.identified(Layouts.tuple([layout0, layout1]), "[identity]", [layout0, layout1]), Layouts.identified(Layouts.tuple([layout1, layout0]), "[identity]", [layout1, layout0])));
-			const s: H = holder;
-			live = false;
-			const args: [RustStringType, RustStringType] = [s2, shown<Applied<Associated1, [Value]>>(dictionary3.defaulted(s, value, dictionary4, drop2), dictionary3.defaulted_0(dictionary4, layout0))] satisfies [RustStringType, RustStringType];
-			const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
-			v2 = Fmt.compose([
-				"",
-				" | ",
-				""
-			], args2, [{
-				arg: 0,
-				fill: " ",
-				align: null,
-				sign: null,
-				alternate: false,
-				zeroPad: false,
-				width: null,
-				precision: null,
-				debugHex: null
-			}, {
-				arg: 1,
-				fill: " ",
-				align: null,
-				sign: null,
-				alternate: false,
-				zeroPad: false,
-				width: null,
-				precision: null,
-				debugHex: null
-			}]);
-			v = RustString.format(v2);
+			let tmp!: Applied<Associated0, [Value]> | undefined;
+			let tmp2!: Applied<Associated1, [Value]> | undefined;
+			{
+				let unwound = false;
+				try {
+					let v2!: Arguments;
+					const t: Applied<Associated0, [Value]> = dictionary3.hold(holder, dictionary4.clone(value, panicSite2), dictionary4, drop2);
+					tmp = t;
+					const s2: RustStringType = shown<Applied<Associated0, [Value]>>(t, dictionary3.holding_0(dictionary4, Layouts.identified(Layouts.tuple([layout0, {
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "u8",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}]), "[identity]", [layout0]), Layouts.identified(Layouts.tuple([layout1, layout0]), "[identity]", [layout1, layout0])), dictionary3.Holding_drop?.(drop2));
+					const s: H = holder;
+					live = false;
+					const t2: Applied<Associated1, [Value]> = dictionary3.defaulted(s, value, dictionary4, drop2);
+					tmp2 = t2;
+					const args: [RustStringType, RustStringType] = [s2, shown<Applied<Associated1, [Value]>>(t2, dictionary3.defaulted_0(dictionary4, layout0), dictionary3.Defaulted_drop?.(drop2))] satisfies [RustStringType, RustStringType];
+					const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose([
+						"",
+						" | ",
+						""
+					], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					v = RustString.format(v2);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						let failure!: unknown;
+						try {
+							if (tmp2 !== void 0) {
+								{
+									const glue = dictionary3.Defaulted_drop?.(drop2);
+									if (glue !== void 0) {
+										glue(tmp2);
+									}
+								}
+							}
+						} catch (error) {
+							failure = continued(failure, error);
+						}
+						try {
+							if (tmp !== void 0) {
+								{
+									const glue2 = dictionary3.Holding_drop?.(drop2);
+									if (glue2 !== void 0) {
+										glue2(tmp);
+									}
+								}
+							}
+						} catch (error2) {
+							failure = continued(failure, error2);
+						}
+						if (failure !== void 0) {
+							throw continueUnwinding(failure);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						let failure!: unknown;
+						try {
+							if (tmp2 !== void 0) {
+								{
+									const glue = dictionary3.Defaulted_drop?.(drop2);
+									if (glue !== void 0) {
+										glue(tmp2);
+									}
+								}
+							}
+						} catch (error) {
+							failure = continued(failure, error);
+						}
+						try {
+							if (tmp !== void 0) {
+								{
+									const glue2 = dictionary3.Holding_drop?.(drop2);
+									if (glue2 !== void 0) {
+										glue2(tmp);
+									}
+								}
+							}
+						} catch (error2) {
+							failure = continued(failure, error2);
+						}
+						if (failure !== void 0) {
+							throw continueUnwinding(failure);
+						}
+					}
+				}
+			}
 			return v;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (live) {
 					if (drop2 !== void 0) {
 						drop2(value);
 					}
 				}
 			});
-			throw thrown;
+			throw thrown2;
 		} finally {
-			if (!unwound) {
+			if (!unwound2) {
 				if (live) {
 					if (drop2 !== void 0) {
 						drop2(value);
@@ -709,6 +919,11 @@ export const impl1 = {
 	}, drop0?: (value: V) => void): Held<V> => {
 		return defaulted(arg0, arg1, dictionary1, drop0);
 	},
+	Holding_drop: <V>(drop?: (value: V) => void): ((value: Held<[V, number]>) => void) | undefined => {
+		return (value: Held<[V, number]>): void => {
+			dropGlue1(value, drop);
+		};
+	},
 	holding_0: <V>(dictionary1: {
 		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
@@ -719,6 +934,11 @@ export const impl1 = {
 		"same"(arg0: Held<[V, number]>, arg1: string): boolean;
 	} => {
 		return impl0<[V, number]>(Tuple.Clone<[V, number]>([dictionary1, U8.Clone]), required0);
+	},
+	Defaulted_drop: <V>(drop_2?: (value: V) => void): ((value: Held<V>) => void) | undefined => {
+		return (value: Held<V>): void => {
+			dropGlue3(value, drop_2);
+		};
 	},
 	defaulted_0: <V>(dictionary1: {
 		readonly clone: (value: V, at?: LocationType) => V;
@@ -744,21 +964,21 @@ export function impl2<Tag>(dictionary1: {
 	"cloneFrom"?(target: Tag | Ref<Tag>, source: Tag, at?: LocationType): undefined;
 }, drop0?: (value: Tag) => void): {
 	"hold"<
-		V,
+		V_,
 		Associated0 extends TypeLambda = TypeLambda
-	>(arg0: Tagged<Tag>, arg1: V, dictionary4: {
-		readonly clone: (value: V, at?: LocationType) => V;
+	>(arg0: Tagged<Tag>, arg1: V_, dictionary4: {
+		readonly clone: (value: V_, at?: LocationType) => V_;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, drop2?: (value: V) => void): Held<[Tag, V]>;
+		"cloneFrom"?(target: V_ | Ref<V_>, source: V_, at?: LocationType): undefined;
+	}, drop2?: (value: V_) => void): Held<[Tag, V_]>;
 	"defaulted"<
-		V,
+		V_,
 		Associated0 extends TypeLambda = TypeLambda
-	>(arg0: Tagged<Tag>, arg1: V, dictionary4: {
-		readonly clone: (value: V, at?: LocationType) => V;
+	>(arg0: Tagged<Tag>, arg1: V_, dictionary4: {
+		readonly clone: (value: V_, at?: LocationType) => V_;
 	} & {
-		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
-	}, drop2?: (value: V) => void): Held<V>;
+		"cloneFrom"?(target: V_ | Ref<V_>, source: V_, at?: LocationType): undefined;
+	}, drop2?: (value: V_) => void): Held<V_>;
 	readonly holding_0: <V>(dictionary1: {
 		readonly clone: (value: V, at?: LocationType) => V;
 	} & {
@@ -769,6 +989,8 @@ export function impl2<Tag>(dictionary1: {
 	} & {
 		"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 	}, required0: SortLayout) => DynBound<Held<V>, MeasuredObjectRecord<Held<V>>, MeasuredRecord<Held<V>>>;
+	readonly Holding_drop?: (<V>(drop0?: (value: V) => void) => ((value: Held<[Tag, V]>) => void) | undefined) | undefined;
+	readonly Defaulted_drop?: (<V>(drop0?: (value: V) => void) => ((value: Held<V>) => void) | undefined) | undefined;
 } {
 	const record2 = {
 		hold: <V>(arg0: Tagged<Tag>, arg1: V, dictionary3: {
@@ -785,6 +1007,11 @@ export function impl2<Tag>(dictionary1: {
 		}, drop1?: (value: V) => void): Held<V> => {
 			return defaulted2(arg0, arg1, dictionary1, dictionary3, drop0, drop1);
 		},
+		Holding_drop: <V>(drop_3?: (value: V) => void): ((value: Held<[Tag, V]>) => void) | undefined => {
+			return (value: Held<[Tag, V]>): void => {
+				dropGlue4(value, drop0, drop_3);
+			};
+		},
 		holding_0: <V>(dictionary3: {
 			readonly clone: (value: V, at?: LocationType) => V;
 		} & {
@@ -795,8 +1022,13 @@ export function impl2<Tag>(dictionary1: {
 			"same"(arg0: Held<[Tag, V]>, arg1: string): boolean;
 		} => {
 			return impl0<[Tag, V]>(Tuple.Clone<[Tag, V]>([dictionary1, dictionary3], [drop0, void 0]), required1, (value: [Tag, V]): void => {
-				dropGlue1(value, drop0);
+				dropGlue5(value, drop0);
 			});
+		},
+		Defaulted_drop: <V>(drop_4?: (value: V) => void): ((value: Held<V>) => void) | undefined => {
+			return (value: Held<V>): void => {
+				dropGlue3(value, drop_4);
+			};
 		},
 		defaulted_0: <V>(dictionary3: {
 			readonly clone: (value: V, at?: LocationType) => V;

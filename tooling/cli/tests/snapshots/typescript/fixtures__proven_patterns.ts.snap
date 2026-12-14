@@ -4,28 +4,28 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { I32, U8, U32, RustString, Fmt, print, Vec, some, ok, err, panicLiteral, Discriminant, Iter } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
-type Empty = never;
-type Shape = {
+export type Empty = never;
+export type Shape = {
 	readonly tag: "Circle";
 	0: number;
 } | {
 	readonly tag: "Impossible";
 	0: Empty;
 };
-function settled(value: number): ResultType<number, never> {
+export function settled(value: number): ResultType<number, never> {
 	return ok(value);
 }
-function failed(message: string): ResultType<never, RustStringType> {
+export function failed(message: string): ResultType<never, RustStringType> {
 	return err(RustString.from(message));
 }
-function nested(value: OptionType<ResultType<number, never>>): number {
+export function nested(value: OptionType<ResultType<number, never>>): number {
 	let inner!: number;
 	if (!(true && value !== null && true && value.ok && (inner = value.value, true))) {
 		return 0;
 	}
 	return inner;
 }
-function lets(): undefined {
+export function lets(): undefined {
 	let value!: number;
 	let patternValue: ResultType<number, never> = settled(7);
 	true && patternValue.ok && (value = patternValue.value, true);
@@ -134,7 +134,7 @@ function lets(): undefined {
 	print(v5);
 	return;
 }
-function matches(): undefined {
+export function matches(): undefined {
 	let v!: number;
 	let patternValue: ResultType<number, never> = settled(9);
 	let matched: boolean = false;
@@ -187,10 +187,12 @@ function matches(): undefined {
 		print(v3);
 	}
 	if (!matched2) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
-	loop: for (const item of [some(settled(2)), null] satisfies OptionType<ResultType<number, never>>[]) {
-		const nested2: OptionType<ResultType<number, never>> = item;
+	const items: OptionType<ResultType<number, never>>[] = [some(settled(2)), null] satisfies OptionType<ResultType<number, never>>[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const nested2: OptionType<ResultType<number, never>> = items[i] as OptionType<ResultType<number, never>>;
 		let matched3: boolean = false;
 		let value3!: number;
 		if (!matched3 && true && nested2 !== null && true && nested2.ok && (value3 = nested2.value, true)) {
@@ -216,18 +218,18 @@ function matches(): undefined {
 			print(Fmt.compose(["none\n"], [], []));
 		}
 		if (!matched3) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	return;
 }
-function unwrapped(parameter: ResultType<number, never>): number {
+export function unwrapped(parameter: ResultType<number, never>): number {
 	let value!: number;
 	const patternValue = parameter;
 	true && patternValue.ok && (value = patternValue.value, true);
 	return value;
 }
-function parameters(): undefined {
+export function parameters(): undefined {
 	let v!: Arguments;
 	const args: [number] = [unwrapped(settled(11))] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -273,10 +275,12 @@ function parameters(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	loop: for (const item of [settled(3), settled(4)] satisfies ResultType<number, never>[]) {
-		const item2: ResultType<number, never> = item;
+	const items: ResultType<number, never>[] = [settled(3), settled(4)] satisfies ResultType<number, never>[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const item: ResultType<number, never> = items[i] as ResultType<number, never>;
 		let value2!: number;
-		const patternValue2 = item2;
+		const patternValue2 = item;
 		true && patternValue2.ok && (value2 = patternValue2.value, true);
 		let v3!: Arguments;
 		const args5: [number] = [value2] satisfies [number];
@@ -296,7 +300,7 @@ function parameters(): undefined {
 	}
 	return;
 }
-function deferred(flag: boolean): undefined {
+export function deferred(flag: boolean): undefined {
 	let count!: number;
 	let name!: RustStringType;
 	if (flag) {

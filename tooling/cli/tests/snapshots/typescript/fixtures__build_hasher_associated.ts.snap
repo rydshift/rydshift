@@ -7,7 +7,7 @@ import type { Arguments, Argument, Ref, SliceMut, HasherType, DefaultHasherType,
 function dropGlue0(value: NoisyHasher): void {
 	drop(value);
 }
-type NoisyHasher = {
+export type NoisyHasher = {
 	0: string;
 };
 export function finish(self: NoisyHasher): bigint {
@@ -34,11 +34,11 @@ export function drop(self: NoisyHasher): undefined {
 	print(v);
 	return;
 }
-type Maker = {};
+export type Maker = {};
 export function buildHasher(self: Maker): NoisyHasher {
 	return { 0: "custom hasher" } satisfies NoisyHasher;
 }
-function fixed<State>(_state: State, dictionary1: BuildHasher<State> & {
+export function fixed<State>(_state: State, dictionary1: BuildHasher<State> & {
 	readonly Hasher_drop?: ((value: DefaultHasherType) => void) | undefined;
 }, drop0?: (value: State) => void): undefined {
 	{
@@ -63,7 +63,7 @@ function fixed<State>(_state: State, dictionary1: BuildHasher<State> & {
 		}
 	}
 }
-function same<State>(hasher: HasherType, dictionary1: BuildHasher<State> & {
+export function same<State>(hasher: HasherType, dictionary1: BuildHasher<State> & {
 	readonly Hasher_drop?: ((value: HasherType) => void) | undefined;
 }, drop0?: (value: State) => void): HasherType {
 	let live = true;
@@ -93,7 +93,7 @@ function same<State>(hasher: HasherType, dictionary1: BuildHasher<State> & {
 		}
 	}
 }
-function consume<State>(_hasher: HasherType, dictionary1: BuildHasher<State> & {
+export function consume<State>(_hasher: HasherType, dictionary1: BuildHasher<State> & {
 	readonly Hasher_drop?: ((value: HasherType) => void) | undefined;
 }, drop0?: (value: State) => void): undefined {
 	{
@@ -118,7 +118,7 @@ function consume<State>(_hasher: HasherType, dictionary1: BuildHasher<State> & {
 		}
 	}
 }
-function finish2<State>(hasher: HasherType, dictionary1: BuildHasher<State> & {
+export function finish2<State>(hasher: HasherType, dictionary1: BuildHasher<State> & {
 	readonly Hasher_drop?: ((value: HasherType) => void) | undefined;
 }, drop0?: (value: State) => void): bigint {
 	{
@@ -177,6 +177,6 @@ export const impl2 = {
 		return Hasher.ofHybrid(buildHasher(arg0), impl0);
 	},
 	Hasher_drop: (value: HasherType): void => {
-		return dropGlue0(Hasher.original<NoisyHasher>(value));
+		return dropGlue0?.(Hasher.original<NoisyHasher>(value));
 	}
 };

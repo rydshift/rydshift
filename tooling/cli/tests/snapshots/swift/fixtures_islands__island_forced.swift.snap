@@ -7,13 +7,11 @@ import RydshiftIsland_fixtures_islands
 extension crate {
     public enum island_forced {
         public static func checksum(_ bytes: Swift.ArraySlice<Swift.UInt8>) throws(RydshiftMirror.Panic) -> Swift.UInt32 {
-            let called_closure_0: () -> Swift.UInt32 = { () -> Swift.UInt32 in
-                let called_closure_0: (Swift.Optional<Swift.UnsafePointer<Swift.UInt8>>, Swift.UInt) -> Swift.UInt32 = { (start: Swift.Optional<Swift.UnsafePointer<Swift.UInt8>>, length: Swift.UInt) -> Swift.UInt32 in
-                    return rydshift_lib_fixtures_islands_island_1224(start, length)
-                }
-                return RydshiftMirror.Island.lendSlice(bytes, called_closure_0)
-            }
-            return try RydshiftMirror.Island.call(crate._islandEntries, called_closure_0)
+            return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt32 in
+                return RydshiftMirror.Island.lendSlice(bytes, { (start: Swift.Optional<Swift.UnsafePointer<Swift.UInt8>>, length: Swift.UInt) -> Swift.UInt32 in
+                    return rydshift_lib_fixtures_islands_island_1991(start, length)
+                })
+            })
         }
 
         public struct Accumulator {
@@ -149,10 +147,9 @@ extension crate.island_forced.Accumulator {
         func receive(_ changed: inout RydshiftMirror.IslandReader) throws(RydshiftMirror.Panic) -> () {
             this = try crate.island_forced.Accumulator._islandCodec().decode(&changed)
         }
-        let called_closure_0: () -> () = { () -> () in
-            rydshift_lib_fixtures_islands_island_1228()
-        }
-        var reader = try RydshiftMirror.Island.sendChanging(crate._islandEntries, writer, called_closure_0, receive)
+        var reader = try RydshiftMirror.Island.sendChanging(crate._islandEntries, writer, { () -> () in
+            rydshift_lib_fixtures_islands_island_1995()
+        }, receive)
         let value_1: Swift.UInt64 = try RydshiftMirror.IslandCodecs.u64.decode(&reader)
         try reader.finish()
         return value_1

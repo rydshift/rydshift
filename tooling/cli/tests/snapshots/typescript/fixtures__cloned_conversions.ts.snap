@@ -34,7 +34,7 @@ function dropGlue2(value: RcType<Noisy[]>): void {
 function dropGlue3(value: RcType<RefCellType<number>[]>): void {
 	Rc.drop(value);
 }
-type Held = {
+export type Held = {
 	readonly tag: "Borrowed";
 	0: string;
 } | {
@@ -125,7 +125,7 @@ export function fmt(self: Held, f: FormatterType): ResultType<undefined, FmtErro
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Noisy = {
+export type Noisy = {
 	0: number;
 };
 export function fmt2(self: Noisy, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -149,7 +149,7 @@ export function clone2(self: Noisy): Noisy {
 	print(v);
 	return { 0: I32.add(self[0], 10, panicSite0) } satisfies Noisy;
 }
-function vectors(): undefined {
+export function vectors(): undefined {
 	let array: number[] = [1, 2] satisfies number[];
 	let copied: number[] = Vec.made(Vec.toVec(array, I32.Clone, void 0, Location.stdAt(stdSite0)), {
 		size: 4,
@@ -162,7 +162,7 @@ function vectors(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	Vec.push(copied, 4);
-	Vec.indexMut(array, IntegerCrossing.narrowHybrid(0), panicSite1).v = 0;
+	Vec.setIndex(array, IntegerCrossing.narrowHybrid(0), 0, panicSite1);
 	let v!: Arguments;
 	const args: [number | bigint, number[], number[]] = [
 		IntegerCrossing.wideHybrid(Vec.capacity(copied)),
@@ -434,7 +434,7 @@ function vectors(): undefined {
 	print(v6);
 	return;
 }
-function cows(): undefined {
+export function cows(): undefined {
 	const variant: CowType<Noisy[] | SliceMut<Noisy>, Noisy[]> = {
 		tag: "Borrowed",
 		0: [{ 0: 3 } satisfies Noisy] satisfies Noisy[]
@@ -616,7 +616,7 @@ function cows(): undefined {
 		}
 	}
 }
-function strings(): undefined {
+export function strings(): undefined {
 	const text: RustStringType = RustString.from("abc");
 	let cloned: RustStringType = RustString.from(text.text);
 	const string_: Ref<RustStringType> = ref(() => {
@@ -801,7 +801,7 @@ function strings(): undefined {
 	print(v3);
 	return;
 }
-function sharedText(): undefined {
+export function sharedText(): undefined {
 	const shared: RcType<string> = Rc.new("shared");
 	{
 		let unwound5 = false;
@@ -978,7 +978,7 @@ function sharedText(): undefined {
 		}
 	}
 }
-function sharedSlices(): undefined {
+export function sharedSlices(): undefined {
 	const fromVector: RcType<number[]> = Rc.new(Vec.made([1, 2] satisfies number[], {
 		size: 4,
 		align: 4,
@@ -1175,7 +1175,7 @@ function sharedSlices(): undefined {
 		}
 	}
 }
-function shapes(): undefined {
+export function shapes(): undefined {
 	const array: number[] = [
 		1,
 		2,
@@ -1270,7 +1270,7 @@ function shapes(): undefined {
 	print(v);
 	return;
 }
-function options(): undefined {
+export function options(): undefined {
 	const held: OptionType<RustStringType> = some(RustString.from("held"));
 	const borrowed: OptionType<RustStringType> = Option.asRef(held);
 	let v!: Arguments;
@@ -1308,14 +1308,14 @@ function options(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}));
-	let lent!: number[];
+	let lent2!: number[];
 	let patternValue: OptionType<number[]> = Option.asMut(ref(() => {
 		return vector;
 	}, (value3: OptionType<number[]>) => {
 		vector = value3;
 	}), false);
-	if (true && patternValue !== null && (lent = patternValue, true)) {
-		Vec.push(lent, 2);
+	if (true && patternValue !== null && (lent2 = patternValue, true)) {
+		Vec.push(lent2, 2);
 	}
 	let v2!: Arguments;
 	const args3: [OptionType<number>, OptionType<number[]>] = [changed, vector] satisfies [OptionType<number>, OptionType<number[]>];

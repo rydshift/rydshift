@@ -13,7 +13,7 @@ const panicSite5 = Location.at("tooling/fixtures/src/size_hints.rs", 52, 26);
 const panicSite6 = Location.at("tooling/fixtures/src/size_hints.rs", 77, 44);
 const panicSite7 = Location.at("tooling/fixtures/src/size_hints.rs", 86, 43);
 const panicSite8 = Location.at("tooling/fixtures/src/size_hints.rs", 89, 43);
-function show<
+export function show<
 	I,
 	Associated0 = unknown
 >(label: string, iterator: I, dictionary1: {
@@ -75,7 +75,7 @@ function show<
 	print(v);
 	return;
 }
-function sources(): undefined {
+export function sources(): undefined {
 	const values: number[] = [
 		1,
 		2,
@@ -314,7 +314,7 @@ function sources(): undefined {
 	});
 	return;
 }
-function text(): undefined {
+export function text(): undefined {
 	const text2: string = "aé€😀";
 	let characters: TextIter<string> = Str.chars(text2);
 	show("chars", characters, {
@@ -492,7 +492,7 @@ function text(): undefined {
 	});
 	return;
 }
-function collections(): undefined {
+export function collections(): undefined {
 	const map: HashMapType<number, number, RandomStateType> = Iter.collectHashMap(Iter.map(Range.new<number>(0, 5), (key: number): [number, number] => {
 		return [key, key] satisfies [number, number];
 	}), I32.Hash, {
@@ -734,7 +734,7 @@ function collections(): undefined {
 	});
 	return;
 }
-function adapters(): undefined {
+export function adapters(): undefined {
 	const values: number[] = [
 		1,
 		2,

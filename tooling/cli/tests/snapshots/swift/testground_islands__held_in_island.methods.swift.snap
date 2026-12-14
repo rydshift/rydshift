@@ -89,11 +89,11 @@ extension crate.held_in_island {
         }
 
         public protocol Object_Shape: RydshiftMirror.DynamicLayout {
-            func Shape_area() throws(RydshiftMirror.Panic) -> Swift.Double
+            func testground_islands_held_in_island_methods_Shape_area() throws(RydshiftMirror.Panic) -> Swift.Double
 
-            func Shape_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_islands_held_in_island_methods_Shape_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            func Shape_described() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
+            func testground_islands_held_in_island_methods_Shape_described() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -114,15 +114,15 @@ extension crate.held_in_island {
                     self.glue = glue
                 }
 
-                public func Shape_area() throws(RydshiftMirror.Panic) -> Swift.Double {
+                public func testground_islands_held_in_island_methods_Shape_area() throws(RydshiftMirror.Panic) -> Swift.Double {
                     return try ObjectImplWitness.area(self.value.value)
                 }
 
-                public func Shape_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_islands_held_in_island_methods_Shape_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.name(self.value.value)
                 }
 
-                public func Shape_described() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_islands_held_in_island_methods_Shape_described() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.described(self.value.value)
                 }
 
@@ -132,6 +132,18 @@ extension crate.held_in_island {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -146,17 +158,18 @@ extension crate.held_in_island {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Shape_area() throws(RydshiftMirror.Panic) -> Swift.Double {
+                public func testground_islands_held_in_island_methods_Shape_area() throws(RydshiftMirror.Panic) -> Swift.Double {
                     return try ObjectImplWitness.area(self.value.value)
                 }
 
-                public func Shape_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_islands_held_in_island_methods_Shape_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.name(self.value.value)
                 }
 
-                public func Shape_described() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_islands_held_in_island_methods_Shape_described() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.described(self.value.value)
                 }
 
@@ -166,6 +179,20 @@ extension crate.held_in_island {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -180,17 +207,18 @@ extension crate.held_in_island {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
-                public func Shape_area() throws(RydshiftMirror.Panic) -> Swift.Double {
+                public func testground_islands_held_in_island_methods_Shape_area() throws(RydshiftMirror.Panic) -> Swift.Double {
                     return try ObjectImplWitness.area(self.value)
                 }
 
-                public func Shape_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_islands_held_in_island_methods_Shape_name() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.name(self.value)
                 }
 
-                public func Shape_described() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+                public func testground_islands_held_in_island_methods_Shape_described() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
                     return try ObjectImplWitness.described(self.value)
                 }
 
@@ -201,21 +229,35 @@ extension crate.held_in_island {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness: crate.held_in_island.methods.Shape {
                 public typealias Value = any crate.held_in_island.methods.Object_Shape
 
                 public static func area(_ param0: any crate.held_in_island.methods.Object_Shape) throws(RydshiftMirror.Panic) -> Swift.Double {
-                    return try param0.Shape_area()
+                    return try param0.testground_islands_held_in_island_methods_Shape_area()
                 }
 
                 public static func name(_ param0: any crate.held_in_island.methods.Object_Shape) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Shape_name()
+                    return try param0.testground_islands_held_in_island_methods_Shape_name()
                 }
 
                 public static func described(_ param0: any crate.held_in_island.methods.Object_Shape) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
-                    return try param0.Shape_described()
+                    return try param0.testground_islands_held_in_island_methods_Shape_described()
                 }
 
                 public static func sides() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
@@ -276,7 +318,7 @@ extension crate.held_in_island {
                 var writer = RydshiftMirror.Island.begin()
                 try crate.held_in_island.methods.Square._islandCodec().encode(this, &writer)
                 var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                    rydshift_lib_testground_islands_island_1878()
+                    rydshift_lib_testground_islands_island_2866()
                 })
                 let value: Swift.Double = try RydshiftMirror.IslandCodecs.f64.decode(&reader)
                 try reader.finish()
@@ -289,7 +331,7 @@ extension crate.held_in_island {
 
             public static func sides() throws(RydshiftMirror.Panic) -> Swift.UInt8 {
                 return try RydshiftMirror.Island.call(crate._islandEntries, { () -> Swift.UInt8 in
-                    return rydshift_lib_testground_islands_island_1880()
+                    return rydshift_lib_testground_islands_island_2868()
                 })
             }
         }
@@ -308,7 +350,7 @@ extension crate.held_in_island {
                 var writer = RydshiftMirror.Island.begin()
                 try crate.held_in_island.methods.Circle._islandCodec().encode(this, &writer)
                 var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                    rydshift_lib_testground_islands_island_1883()
+                    rydshift_lib_testground_islands_island_2871()
                 })
                 let value: RydshiftMirror.RustString = try RydshiftMirror.IslandCodecs.string.decode(&reader)
                 try reader.finish()
@@ -458,8 +500,8 @@ extension crate.held_in_island {
             block: for shape: any crate.held_in_island.methods.Object_Shape in shapes {
                 do {
                     var value_41: RydshiftMirror.Arguments
-                    let temporary_4: RydshiftMirror.RustString = try shape.Shape_name()
-                    let args_6: (RydshiftMirror.RustString, Swift.Double) = (temporary_4, try shape.Shape_area())
+                    let temporary_4: RydshiftMirror.RustString = try shape.testground_islands_held_in_island_methods_Shape_name()
+                    let args_6: (RydshiftMirror.RustString, Swift.Double) = (temporary_4, try shape.testground_islands_held_in_island_methods_Shape_area())
                     let value_42: RydshiftMirror.RustString = args_6.0
                     let called_closure_15: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_15: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.RustString.Display.fmt(value_42, formatter_15)
@@ -530,7 +572,7 @@ extension crate.held_in_island {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 17532719181552343871, high: 5663693534199898851)
+                return RydshiftMirror.TypeId(low: 14319820643642746218, high: 1599464306809690420)
             }
         }
 
@@ -556,7 +598,7 @@ extension crate.held_in_island {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 2808651352622864996, high: 958874321358243908)
+                return RydshiftMirror.TypeId(low: 13118795028276261633, high: 16172965674153866960)
             }
         }
     }
@@ -571,7 +613,7 @@ extension crate.held_in_island.methods.Counter {
         var writer = RydshiftMirror.Island.begin()
         try RydshiftMirror.IslandCodecs.u32.encode(count, &writer)
         var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-            rydshift_lib_testground_islands_island_1863()
+            rydshift_lib_testground_islands_island_2851()
         })
         let value: crate.held_in_island.methods.Counter = try crate.held_in_island.methods.Counter._islandCodec().decode(&reader)
         try reader.finish()
@@ -586,7 +628,7 @@ extension crate.held_in_island.methods.Counter {
         var writer = RydshiftMirror.Island.begin()
         try crate.held_in_island.methods.Counter._islandCodec().encode(this, &writer)
         var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-            rydshift_lib_testground_islands_island_1865()
+            rydshift_lib_testground_islands_island_2853()
         })
         let value: Swift.UInt32 = try RydshiftMirror.IslandCodecs.u32.decode(&reader)
         try reader.finish()
@@ -598,7 +640,7 @@ extension crate.held_in_island.methods.Counter {
         try crate.held_in_island.methods.Counter._islandCodec().encode(this, &writer)
         try RydshiftMirror.IslandCodecs.u32.encode(times, &writer)
         var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-            rydshift_lib_testground_islands_island_1866()
+            rydshift_lib_testground_islands_island_2854()
         })
         let value: crate.held_in_island.methods.Counter = try crate.held_in_island.methods.Counter._islandCodec().decode(&reader)
         try reader.finish()
@@ -610,7 +652,7 @@ extension crate.held_in_island.methods.Counter {
         try crate.held_in_island.methods.Counter._islandCodec().encode(this, &writer)
         try crate.held_in_island.methods.Counter._islandCodec().encode(other, &writer)
         var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-            rydshift_lib_testground_islands_island_1867()
+            rydshift_lib_testground_islands_island_2855()
         })
         let value: Swift.Bool = try RydshiftMirror.IslandCodecs.bool.decode(&reader)
         try reader.finish()
@@ -622,7 +664,7 @@ extension crate.held_in_island.methods.Counter {
         try crate.held_in_island.methods.Counter._islandCodec().encode(this, &writer)
         try RydshiftMirror.IslandCodecs.u32.encode(type, &writer)
         var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-            rydshift_lib_testground_islands_island_1868()
+            rydshift_lib_testground_islands_island_2856()
         })
         let value: Swift.Bool = try RydshiftMirror.IslandCodecs.bool.decode(&reader)
         try reader.finish()

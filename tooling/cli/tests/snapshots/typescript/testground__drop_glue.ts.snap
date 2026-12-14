@@ -271,7 +271,7 @@ export function truncated<T>(items: T[] | SliceMut<T>, keep: number | bigint, di
 	if (!!layout0.dropFree) {
 		return 0;
 	}
-	return IntegerCrossing.wideHybrid(Iter.count(Iter.map<T | Ref<T>, undefined>(Iter.skip(Vec.iterMut(items), IntegerCrossing.narrowHybrid(keep)), (item: T | Ref<T>): undefined => {
+	return IntegerCrossing.wideHybrid(Iter.count(Iter.map<T | Ref<T>, undefined>(Iter.skip<T | Ref<T>>(Vec.iterMut(items), IntegerCrossing.narrowHybrid(keep)), (item: T | Ref<T>): undefined => {
 		{
 			const dropped = Mem.replaceThrough(item, dictionary1.default());
 			if (drop0 !== void 0) {

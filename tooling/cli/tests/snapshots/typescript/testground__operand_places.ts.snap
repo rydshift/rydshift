@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Vec, Mem, some, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, RangeFrom, ref, fieldRef, RefRecord, deref, Cell, RefCell, BorrowRef, BorrowRefMut, RangeFull, Discriminant, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, print, Vec, Mem, some, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, RangeFrom, ref, fieldRef, RefRecord, deref, derefPlace, Cell, RefCell, BorrowRef, BorrowRefMut, RangeFull, Discriminant, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, CellType, RefCellType, BorrowRefType, BorrowRefMutType, FormatterType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/operand_places.rs", 19, 5);
 const panicSite1 = Location.at("tooling/testground/src/operand_places.rs", 24, 5);
@@ -1323,11 +1323,7 @@ export function fmt4(self: Point, f: FormatterType): ResultType<undefined, FmtEr
 }
 export function bindingsBump(slot: Ref<OptionType<number>>): undefined {
 	let value!: Ref<number>;
-	if (true && slot.v !== null && (value = ref(() => {
-		return unwrapSome(slot.v);
-	}, (value2: number) => {
-		return slot.v = some(value2);
-	}), true)) {
+	if (true && slot.v !== null && (value = Option.payloadRef<number>(slot), true)) {
 		value.v = I32.add(value.v, 100, panicSite34);
 		return;
 	}
@@ -1410,23 +1406,19 @@ export function bindings(): undefined {
 	}, (value5: OptionType<number>) => {
 		count = value5;
 	});
-	if (true && patternValue2.v !== null && (value4 = ref(() => {
-		return unwrapSome(patternValue2.v);
-	}, (value6: number) => {
-		return patternValue2.v = some(value6);
-	}), true)) {
+	if (true && patternValue2.v !== null && (value4 = Option.payloadRef<number>(patternValue2), true)) {
 		value4.v = I32.add(value4.v, 1, panicSite37);
 	}
 	bindingsBump(ref(() => {
 		return count;
-	}, (value7: OptionType<number>) => {
-		count = value7;
+	}, (value6: OptionType<number>) => {
+		count = value6;
 	}));
 	let missing: OptionType<number> = null;
 	bindingsBump(ref(() => {
 		return missing;
-	}, (value8: OptionType<number>) => {
-		missing = value8;
+	}, (value7: OptionType<number>) => {
+		missing = value7;
 	}));
 	let v4!: Arguments;
 	const args7: [OptionType<number>, OptionType<number>] = [count, missing] satisfies [OptionType<number>, OptionType<number>];
@@ -1459,25 +1451,25 @@ export function bindings(): undefined {
 	print(v4);
 	let owned: OptionType<number> = some(10);
 	let matched: boolean = false;
-	let value9!: Ref<number>;
-	if (!matched && true && owned !== null && (value9 = ref(() => {
+	let value8!: Ref<number>;
+	if (!matched && true && owned !== null && (value8 = ref(() => {
 		return unwrapSome(owned);
-	}, (value10: number) => {
-		return owned = some(value10);
+	}, (value9: number) => {
+		return owned = some(value9);
 	}), true)) {
-		if (value9.v > 5) {
+		if (value8.v > 5) {
 			matched = true;
-			value9.v = I32.sub(value9.v, 5, panicSite38);
+			value8.v = I32.sub(value8.v, 5, panicSite38);
 		}
 	}
-	let value11!: Ref<number>;
-	if (!matched && true && owned !== null && (value11 = ref(() => {
+	let value10!: Ref<number>;
+	if (!matched && true && owned !== null && (value10 = ref(() => {
 		return unwrapSome(owned);
-	}, (value12: number) => {
-		return owned = some(value12);
+	}, (value11: number) => {
+		return owned = some(value11);
 	}), true)) {
 		matched = true;
-		value11.v = I32.add(value11.v, 5, panicSite39);
+		value10.v = I32.add(value10.v, 5, panicSite39);
 	}
 	if (!matched && true && owned === null) {
 		matched = true;
@@ -1564,18 +1556,10 @@ export function bindings(): undefined {
 	let second!: Ref<number>;
 	let patternValue3: Ref<[number, number]> = ref(() => {
 		return pair2;
-	}, (value13: [number, number]) => {
-		pair2 = value13;
+	}, (value12: [number, number]) => {
+		pair2 = value12;
 	});
-	true && (first = ref(() => {
-		return patternValue3.v[0];
-	}, (value14: number) => {
-		return patternValue3.v[0] = value14;
-	}), true) && (second = ref(() => {
-		return patternValue3.v[1];
-	}, (value15: number) => {
-		return patternValue3.v[1] = value15;
-	}), true);
+	true && (first = fieldRef(patternValue3.v, 0), true) && (second = fieldRef(patternValue3.v, 1), true);
 	first.v = I32.add(first.v, second.v, panicSite40);
 	second.v = 0;
 	let v7!: Arguments;
@@ -1643,8 +1627,8 @@ export function bindings(): undefined {
 	let values!: number[];
 	let patternValue5: Ref<OptionType<number[]>> = ref(() => {
 		return list;
-	}, (value16: OptionType<number[]>) => {
-		list = value16;
+	}, (value13: OptionType<number[]>) => {
+		list = value13;
 	});
 	if (true && patternValue5.v !== null && (values = patternValue5.v, true)) {
 		Vec.push(values, 2);
@@ -1669,18 +1653,10 @@ export function bindings(): undefined {
 	let inner!: Ref<number>;
 	let patternValue6: Ref<OptionType<[number, OptionType<number>]>> = ref(() => {
 		return nested;
-	}, (value17: OptionType<[number, OptionType<number>]>) => {
-		nested = value17;
+	}, (value14: OptionType<[number, OptionType<number>]>) => {
+		nested = value14;
 	});
-	if (true && patternValue6.v !== null && true && (outer = ref(() => {
-		return unwrapSome(patternValue6.v)[0];
-	}, (value18: number) => {
-		return unwrapSome(patternValue6.v)[0] = value18;
-	}), true) && true && patternValue6.v[1] !== null && (inner = ref(() => {
-		return unwrapSome(unwrapSome(patternValue6.v)[1]);
-	}, (value19: number) => {
-		return unwrapSome(patternValue6.v)[1] = some(value19);
-	}), true)) {
+	if (true && patternValue6.v !== null && true && (outer = fieldRef(patternValue6.v, 0), true) && true && patternValue6.v[1] !== null && (inner = Option.payloadRef<number>(fieldRef(patternValue6.v, 1)), true)) {
 		outer.v = I32.mul(outer.v, 10, panicSite41);
 		inner.v = I32.mul(inner.v, 20, panicSite42);
 	}
@@ -1828,22 +1804,22 @@ export function borrowed<T>(value: T, dictionary1: {
 	}
 }
 export function mutated<T>(value: T, dictionary1: {
-	"asMut"(value: T | Ref<T>): number[] | SliceMut<number>;
+	"asMut"(value: T | Ref<T>): (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>;
 }, drop0?: (value: T) => void): undefined {
 	{
 		let unwound = false;
 		try {
-			Vec.setIndex(dictionary1.asMut(ref(() => {
+			Vec.setIndex(derefPlace<number[] | SliceMut<number>>((dictionary1.asMut(ref(() => {
 				return value;
 			}, (value2: T) => {
 				value = value2;
-			})), IntegerCrossing.narrowHybrid(0), 9, panicSite43);
+			})) as unknown) as number[] | SliceMut<number>), IntegerCrossing.narrowHybrid(0), 9, panicSite43);
 			let v!: Arguments;
-			const args: [number[] | SliceMut<number>] = [dictionary1.asMut(ref(() => {
+			const args: [number[] | SliceMut<number>] = [derefPlace<number[] | SliceMut<number>>((dictionary1.asMut(ref(() => {
 				return value;
 			}, (value3: T) => {
 				value = value3;
-			}))] satisfies [number[] | SliceMut<number>];
+			})) as unknown) as number[] | SliceMut<number>)] satisfies [number[] | SliceMut<number>];
 			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 			v = Fmt.compose(["", "\n"], args2, [{
 				arg: 0,
@@ -1876,24 +1852,24 @@ export function mutated<T>(value: T, dictionary1: {
 	}
 }
 export function borrowedMut<T>(value: T, dictionary1: {
-	"borrowMut"(value: T | Ref<T>): number[] | SliceMut<number>;
+	"borrowMut"(value: T | Ref<T>): (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>;
 }, dictionary2: {
 	"borrow"(value: T): number[] | SliceMut<number>;
 }, drop0?: (value: T) => void): undefined {
 	{
 		let unwound = false;
 		try {
-			Vec.setIndex(dictionary1.borrowMut(ref(() => {
+			Vec.setIndex(derefPlace<number[] | SliceMut<number>>((dictionary1.borrowMut(ref(() => {
 				return value;
 			}, (value2: T) => {
 				value = value2;
-			})), IntegerCrossing.narrowHybrid(0), 7, panicSite44);
+			})) as unknown) as number[] | SliceMut<number>), IntegerCrossing.narrowHybrid(0), 7, panicSite44);
 			let v!: Arguments;
-			const args: [number[] | SliceMut<number>] = [dictionary1.borrowMut(ref(() => {
+			const args: [number[] | SliceMut<number>] = [derefPlace<number[] | SliceMut<number>>((dictionary1.borrowMut(ref(() => {
 				return value;
 			}, (value3: T) => {
 				value = value3;
-			}))] satisfies [number[] | SliceMut<number>];
+			})) as unknown) as number[] | SliceMut<number>)] satisfies [number[] | SliceMut<number>];
 			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
 			v = Fmt.compose(["", "\n"], args2, [{
 				arg: 0,

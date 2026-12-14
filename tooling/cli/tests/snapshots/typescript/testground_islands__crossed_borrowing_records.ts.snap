@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { I32, U8, U16, U32, Usize, IntegerCrossing, Str, Fmt, Formatter, print, Island, Vec, panicLiteral, Option, deref } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, Handle, LocationType } from "@rydshift/mirror";
+import { I32, U8, U16, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, print, Island, Vec, panicLiteral, Option, deref } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, Handle, LocationType } from "@rydshift/mirror";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
@@ -58,12 +58,12 @@ export function fmt<T>(self: Reference<T>, f: FormatterType, dictionary1: {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function readText(input: string, scratch: Ref<string>): Reference<string> {
+export function readText(input: string, scratch: Ref<RustStringType>): Reference<string> {
 	const call = Island.begin();
 	Island.text.encode(call, input);
-	Island.string.encode(call, scratch.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1631", call, (changed) => {
-		scratch.v = Island.string.decode(changed);
+	Island.rustString.encode(call, scratch.v);
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1662", call, (changed) => {
+		scratch.v = Island.rustString.decode(changed);
 	});
 	const value = islandCodec0.decode(answer);
 	Island.finish(answer);
@@ -113,10 +113,10 @@ export function clone2(self: Labelled): Labelled {
 }
 export type Pair = {
 	left: string;
-	right: string[] | SliceMut<string>;
+	right: RustStringType[] | SliceMut<RustStringType>;
 };
 export function fmt4(self: Pair, f: FormatterType): ResultType<undefined, FmtErrorType> {
-	return Fmt.debugStructFieldsFinish(f, "Pair", ["left", "right"], [self.left, self.right], [Str.Debug, Vec.Debug(Str.Debug)]);
+	return Fmt.debugStructFieldsFinish(f, "Pair", ["left", "right"], [self.left, self.right], [Str.Debug, Vec.Debug(RustString.Debug)]);
 }
 export type Shape = {
 	readonly tag: "Empty";
@@ -155,11 +155,11 @@ export type Measured<U> = {
 };
 export type Metres = {};
 export type Limits = {
-	names: string[];
+	names: RustStringType[];
 	cap: number;
 };
 export function fmt6(self: Limits, f: FormatterType): ResultType<undefined, FmtErrorType> {
-	return Fmt.debugStructFieldsFinish(f, "Limits", ["names", "cap"], [self.names, self.cap], [Vec.Debug(Str.Debug), U32.Debug]);
+	return Fmt.debugStructFieldsFinish(f, "Limits", ["names", "cap"], [self.names, self.cap], [Vec.Debug(RustString.Debug), U32.Debug]);
 }
 export function drop(self: Limits): undefined {
 	let v!: Arguments;
@@ -180,11 +180,11 @@ export function drop(self: Limits): undefined {
 	return;
 }
 export type Finding = {
-	field: string;
+	field: RustStringType;
 	kind: string;
 };
 export function fmt7(self: Finding, f: FormatterType): ResultType<undefined, FmtErrorType> {
-	return Fmt.debugStructFieldsFinish(f, "Finding", ["field", "kind"], [self.field, self.kind], [Str.Debug, Str.Debug]);
+	return Fmt.debugStructFieldsFinish(f, "Finding", ["field", "kind"], [self.field, self.kind], [RustString.Debug, Str.Debug]);
 }
 export type Table<Cells> = {
 	cells: Cells;
@@ -201,7 +201,7 @@ export type Indices = Handle;
 export function indices(text: string): Indices {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1680", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1711", call);
 	const value = Island.handle.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -209,7 +209,7 @@ export function indices(text: string): Indices {
 export function next(self: Indices): OptionType<[number | bigint, string]> {
 	const call = Island.begin();
 	Island.handle.encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1683", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1714", call);
 	const value = Island.option(Island.of<[number | bigint, string]>({
 		encode: (writer, value2) => {
 			Island.usize.encode(writer, value2[0]);
@@ -225,13 +225,13 @@ export function next(self: Indices): OptionType<[number | bigint, string]> {
 export function remaining(indices2: Indices): number | bigint {
 	const call = Island.begin();
 	Island.handle.encode(call, indices2);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1684", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1715", call);
 	const value = Island.usize.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function main(): undefined {
-	Island.call(island, "rydshift:lib:testground_islands:island:1685");
+	Island.call(island, "rydshift:lib:testground_islands:island:1716");
 }
 export function impl0<T>(dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;

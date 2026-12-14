@@ -7,61 +7,61 @@ import type { OptionType, Arguments, Argument, RustStringType } from "@rydshift/
 import "./island_errors.ts";
 import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
-function joined(base: number[], name: string): number[] {
+export function joined(base: number[], name: string): number[] {
 	const call = Island.begin();
 	Island.osBytes.encode(call, base);
 	Island.text.encode(call, name);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1770", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2578", call);
 	const value = Island.osBuffer.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function extensionOf(path: number[]): OptionType<RustStringType> {
+export function extensionOf(path: number[]): OptionType<RustStringType> {
 	const call = Island.begin();
 	Island.osBytes.encode(call, path);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1771", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2579", call);
 	const value = Island.option(Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function parentOf(path: number[]): OptionType<number[]> {
+export function parentOf(path: number[]): OptionType<number[]> {
 	const call = Island.begin();
 	Island.osBytes.encode(call, path);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1772", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2580", call);
 	const value = Island.option(Island.osBytes).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function renamed(path: number[], extension: string): boolean {
+export function renamed(path: number[], extension: string): boolean {
 	const call = Island.begin();
 	Island.osBuffer.encode(call, path);
 	Island.text.encode(call, extension);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1773", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:2581", call, (changed) => {
 		assignInPlace(path, Island.osBuffer.decode(changed));
 	});
 	const value = Island.bool.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function named(text: number[]): number[] {
+export function named(text: number[]): number[] {
 	const call = Island.begin();
 	Island.osBytes.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1774", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2582", call);
 	const value = Island.osBuffer.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function components(path: number[]): RustStringType[] {
+export function components(path: number[]): RustStringType[] {
 	const call = Island.begin();
 	Island.osBuffer.encode(call, path);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1775", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2583", call);
 	const value = Island.ownedVec(Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function unspoken(): number[] {
+export function unspoken(): number[] {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1776", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2584", call);
 	const value = Island.osBuffer.decode(answer);
 	Island.finish(answer);
 	return value;

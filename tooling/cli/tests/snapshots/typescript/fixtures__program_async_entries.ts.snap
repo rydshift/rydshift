@@ -13,7 +13,7 @@ const panicSite5 = Location.at("tooling/fixtures/src/program_async_entries.rs", 
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -34,7 +34,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Later = {
+export type Later = {
 	remaining: number;
 	polls: number;
 };
@@ -52,13 +52,13 @@ export function poll(self: Later, context: ContextType): PollType<number> {
 		return { tag: "Pending" };
 	}
 }
-function later(remaining: number): Later {
+export function later(remaining: number): Later {
 	return {
 		remaining,
 		polls: 0
 	} satisfies Later;
 }
-function doubled(value: number): FutureType<number> {
+export function doubled(value: number): FutureType<number> {
 	const value2: number = value;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
 		const value3: number = value2;
@@ -250,7 +250,7 @@ export function mainFuture(): FutureType<undefined> {
 								polled3[0];
 							}
 							if (!matched3) {
-								panicLiteral("internal error: entered unreachable code: no match arm matched");
+								return panicLiteral("internal error: entered unreachable code: no match arm matched");
 							}
 							return IntegerCrossing.wideHybrid(Str.len(inner[0]));
 						} catch (thrown2) {
@@ -409,7 +409,7 @@ export function panicCaseAfterAnAwaitFuture(): FutureType<undefined> {
 						precision: null,
 						debugHex: null
 					}]);
-					panicArguments(v2, panicSite5);
+					return panicArguments(v2, panicSite5);
 				}
 				return;
 			} catch (thrown) {

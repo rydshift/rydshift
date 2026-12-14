@@ -5,7 +5,7 @@ import "./fixtures.std-locations.ts";
 import { U8, Usize, IntegerCrossing, Str, Fmt, print, unwinding, Option, Tuple, Range, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, RangeType, Ref, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/trusted_len_bound.rs", 11, 11);
-function counted<
+export function counted<
 	Items,
 	Associated0 = unknown
 >(items: Items, dictionary1: {
@@ -57,7 +57,7 @@ function counted<
 		}
 	}
 }
-function frozen<Value>(value: Value, dictionary2: {
+export function frozen<Value>(value: Value, dictionary2: {
 	readonly clone: (value: Value) => Value;
 }, dictionary3: {
 	readonly clone: (value: Value, at?: LocationType) => Value;
@@ -66,7 +66,7 @@ function frozen<Value>(value: Value, dictionary2: {
 }): [Value, Value] {
 	return [dictionary2.clone(value), dictionary2.clone(value)] satisfies [Value, Value];
 }
-function tupleBound<Value>(_value: Value, drop0?: (value: Value) => void): string {
+export function tupleBound<Value>(_value: Value, drop0?: (value: Value) => void): string {
 	{
 		let unwound = false;
 		try {

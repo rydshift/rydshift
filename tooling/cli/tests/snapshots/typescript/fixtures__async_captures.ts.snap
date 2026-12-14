@@ -8,7 +8,7 @@ const panicSite0 = Location.at("tooling/fixtures/src/async_captures.rs", 17, 53)
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -29,7 +29,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function blockOn<
+export function blockOn<
 	F,
 	Associated0 = unknown
 >(future: F, dictionary1: {
@@ -130,7 +130,7 @@ function blockOn<
 		}
 	}
 }
-function takes(value: Noisy): FutureType<number | bigint> {
+export function takes(value: Noisy): FutureType<number | bigint> {
 	let live = true;
 	{
 		let unwound3 = false;
@@ -213,7 +213,7 @@ function takes(value: Noisy): FutureType<number | bigint> {
 		}
 	}
 }
-function make(label: string): FutureType<number | bigint> {
+export function make(label: string): FutureType<number | bigint> {
 	const captured: Noisy = { 0: label } satisfies Noisy;
 	{
 		let unwound2 = false;

@@ -16,7 +16,7 @@ const panicSite8 = Location.at("tooling/fixtures/src/mutable_bindings.rs", 72, 3
 const panicSite9 = Location.at("tooling/fixtures/src/mutable_bindings.rs", 92, 5);
 const panicSite10 = Location.at("tooling/fixtures/src/mutable_bindings.rs", 109, 9);
 const panicSite11 = Location.at("tooling/fixtures/src/mutable_bindings.rs", 110, 9);
-type Shape = {
+export type Shape = {
 	readonly tag: "Circle";
 	radius: number;
 } | {
@@ -26,7 +26,7 @@ type Shape = {
 } | {
 	readonly tag: "Empty";
 };
-const Shape = { grow: function(self: Shape, by: number): undefined {
+export const Shape = { grow: function(self: Shape, by: number): undefined {
 	let matched: boolean = false;
 	let radius!: Ref<number>;
 	if (!matched && true && self.tag === "Circle" && (radius = fieldRef(self, "radius"), true)) {
@@ -67,20 +67,16 @@ export function fmt(self: Shape, f: FormatterType): ResultType<undefined, FmtErr
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Point = {
+export type Point = {
 	x: number;
 	y: number;
 };
 export function fmt2(self: Point, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Point", ["x", "y"], [self.x, self.y], [I32.Debug, I32.Debug]);
 }
-function bump(slot: Ref<OptionType<number>>): undefined {
+export function bump(slot: Ref<OptionType<number>>): undefined {
 	let value!: Ref<number>;
-	if (true && slot.v !== null && (value = ref(() => {
-		return unwrapSome<number>(slot.v);
-	}, (value2: number) => {
-		return slot.v = some(value2);
-	}), true)) {
+	if (true && slot.v !== null && (value = Option.payloadRef<number>(slot), true)) {
 		value.v = I32.add(value.v, 100, panicSite3);
 		return;
 	}
@@ -163,23 +159,19 @@ export function main(): undefined {
 	}, (value5: OptionType<number>) => {
 		count = value5;
 	});
-	if (true && patternValue2.v !== null && (value4 = ref(() => {
-		return unwrapSome<number>(patternValue2.v);
-	}, (value6: number) => {
-		return patternValue2.v = some(value6);
-	}), true)) {
+	if (true && patternValue2.v !== null && (value4 = Option.payloadRef<number>(patternValue2), true)) {
 		value4.v = I32.add(value4.v, 1, panicSite6);
 	}
 	bump(ref(() => {
 		return count;
-	}, (value7: OptionType<number>) => {
-		count = value7;
+	}, (value6: OptionType<number>) => {
+		count = value6;
 	}));
 	let missing: OptionType<number> = null;
 	bump(ref(() => {
 		return missing;
-	}, (value8: OptionType<number>) => {
-		missing = value8;
+	}, (value7: OptionType<number>) => {
+		missing = value7;
 	}));
 	let v4!: Arguments;
 	const args7: [OptionType<number>, OptionType<number>] = [count, missing] satisfies [OptionType<number>, OptionType<number>];
@@ -212,31 +204,31 @@ export function main(): undefined {
 	print(v4);
 	let owned: OptionType<number> = some(10);
 	let matched: boolean = false;
-	let value9!: Ref<number>;
-	if (!matched && true && owned !== null && (value9 = ref(() => {
-		return unwrapSome<number>(owned);
-	}, (value10: number) => {
-		return owned = some(value10);
+	let value8!: Ref<number>;
+	if (!matched && true && owned !== null && (value8 = ref(() => {
+		return unwrapSome(owned);
+	}, (value9: number) => {
+		return owned = some(value9);
 	}), true)) {
-		if (value9.v > 5) {
+		if (value8.v > 5) {
 			matched = true;
-			value9.v = I32.sub(value9.v, 5, panicSite7);
+			value8.v = I32.sub(value8.v, 5, panicSite7);
 		}
 	}
-	let value11!: Ref<number>;
-	if (!matched && true && owned !== null && (value11 = ref(() => {
-		return unwrapSome<number>(owned);
-	}, (value12: number) => {
-		return owned = some(value12);
+	let value10!: Ref<number>;
+	if (!matched && true && owned !== null && (value10 = ref(() => {
+		return unwrapSome(owned);
+	}, (value11: number) => {
+		return owned = some(value11);
 	}), true)) {
 		matched = true;
-		value11.v = I32.add(value11.v, 5, panicSite8);
+		value10.v = I32.add(value10.v, 5, panicSite8);
 	}
 	if (!matched && true && owned === null) {
 		matched = true;
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let v5!: Arguments;
 	const args9: [OptionType<number>] = [owned] satisfies [OptionType<number>];
@@ -317,18 +309,10 @@ export function main(): undefined {
 	let second!: Ref<number>;
 	let patternValue3: Ref<[number, number]> = ref(() => {
 		return pair;
-	}, (value13: [number, number]) => {
-		pair = value13;
+	}, (value12: [number, number]) => {
+		pair = value12;
 	});
-	true && (first = ref(() => {
-		return patternValue3.v[0];
-	}, (value14: number) => {
-		return patternValue3.v[0] = value14;
-	}), true) && (second = ref(() => {
-		return patternValue3.v[1];
-	}, (value15: number) => {
-		return patternValue3.v[1] = value15;
-	}), true);
+	true && (first = fieldRef(patternValue3.v, 0), true) && (second = fieldRef(patternValue3.v, 1), true);
 	first.v = I32.add(first.v, second.v, panicSite9);
 	second.v = 0;
 	let v7!: Arguments;
@@ -396,8 +380,8 @@ export function main(): undefined {
 	let values!: number[];
 	let patternValue5: Ref<OptionType<number[]>> = ref(() => {
 		return list;
-	}, (value16: OptionType<number[]>) => {
-		list = value16;
+	}, (value13: OptionType<number[]>) => {
+		list = value13;
 	});
 	if (true && patternValue5.v !== null && (values = patternValue5.v, true)) {
 		Vec.push(values, 2);
@@ -422,18 +406,10 @@ export function main(): undefined {
 	let inner!: Ref<number>;
 	let patternValue6: Ref<OptionType<[number, OptionType<number>]>> = ref(() => {
 		return nested;
-	}, (value17: OptionType<[number, OptionType<number>]>) => {
-		nested = value17;
+	}, (value14: OptionType<[number, OptionType<number>]>) => {
+		nested = value14;
 	});
-	if (true && patternValue6.v !== null && true && (outer = ref(() => {
-		return unwrapSome<[number, OptionType<number>]>(patternValue6.v)[0];
-	}, (value18: number) => {
-		return unwrapSome<[number, OptionType<number>]>(patternValue6.v)[0] = value18;
-	}), true) && true && patternValue6.v[1] !== null && (inner = ref(() => {
-		return unwrapSome<number>(unwrapSome<[number, OptionType<number>]>(patternValue6.v)[1]);
-	}, (value19: number) => {
-		return unwrapSome<[number, OptionType<number>]>(patternValue6.v)[1] = some(value19);
-	}), true)) {
+	if (true && patternValue6.v !== null && true && (outer = fieldRef(patternValue6.v, 0), true) && true && patternValue6.v[1] !== null && (inner = Option.payloadRef<number>(fieldRef(patternValue6.v, 1)), true)) {
 		outer.v = I32.mul(outer.v, 10, panicSite10);
 		inner.v = I32.mul(inner.v, 20, panicSite11);
 	}

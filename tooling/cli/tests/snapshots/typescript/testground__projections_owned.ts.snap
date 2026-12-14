@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, U64, IntegerCrossing, Bool, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, ref, fieldRef, deref, Discriminant, Iter, Location, Future, Waker, Context, Hasher, BuildHasherDefault } from "@rydshift/mirror";
+import { U8, U32, U64, IntegerCrossing, Bool, Fmt, print, Vec, some, unwrapSome, panicArguments, unwinding, continued, continueUnwinding, Option, ref, fieldRef, deref, lent, lentField, Discriminant, Iter, Location, Future, Waker, Context, Hasher, BuildHasherDefault } from "@rydshift/mirror";
 import type { DynBound, OptionType, Arguments, Argument, Ref, SliceMut, HasherType, BuildHasherDefaultType, BuildHasher, FutureType, ContextType, PollType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/projections_owned.rs", 38, 53);
 const panicSite1 = Location.at("tooling/testground/src/projections_owned.rs", 56, 9);
@@ -290,7 +290,11 @@ export function firstLeft<
 	{
 		let unwound2 = false;
 		try {
-			const first: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(iterator, dictionary1));
+			const first: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return iterator;
+			}, (value: I) => {
+				iterator = value;
+			})), dictionary1));
 			{
 				let unwound = false;
 				try {
@@ -1061,7 +1065,7 @@ export const Holder = {
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	}, drop0?: (value: I) => void): undefined {
-		const value: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(self.source, dictionary1));
+		const value: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(lentField(self, "source"), dictionary1));
 		const old: OptionType<Associated0> = self.item;
 		self.item = value;
 		dropGlue3(old, dictionary1.Item_drop);

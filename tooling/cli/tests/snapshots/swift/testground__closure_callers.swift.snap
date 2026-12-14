@@ -1,0 +1,14 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum closure_callers {
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try crate.closure_callers.mapped.main()
+            try crate.closure_callers.relayed.main()
+            return
+        }
+    }
+}

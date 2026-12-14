@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -290,23 +290,19 @@ extension crate {
             var second: Swift.Optional<crate.enum_copies.Point> = first
             block: do {
                 block_1: do {
-                    let called_closure_0: () -> Swift.Optional<crate.enum_copies.Point> = { () -> Swift.Optional<crate.enum_copies.Point> in
+                    let value: RydshiftMirror.MutRef<Swift.Optional<crate.enum_copies.Point>> = RydshiftMirror.MutRef(get: { () -> Swift.Optional<crate.enum_copies.Point> in
                         return second
-                    }
-                    let called_closure_1: (Swift.Optional<crate.enum_copies.Point>) -> () = { (written: Swift.Optional<crate.enum_copies.Point>) -> () in
+                    }, set: { (written: Swift.Optional<crate.enum_copies.Point>) -> () in
                         second = written
-                    }
-                    let value: RydshiftMirror.MutRef<Swift.Optional<crate.enum_copies.Point>> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+                    })
                     if !(value.value != nil) {
                         break block_1
                     }
-                    let called_closure_2: () -> crate.enum_copies.Point = { () -> crate.enum_copies.Point in
+                    let point: RydshiftMirror.MutRef<crate.enum_copies.Point> = RydshiftMirror.MutRef(get: { () -> crate.enum_copies.Point in
                         return value.value!
-                    }
-                    let called_closure_3: (crate.enum_copies.Point) -> () = { (written_1: crate.enum_copies.Point) -> () in
+                    }, set: { (written_1: crate.enum_copies.Point) -> () in
                         value.value! = written_1
-                    }
-                    let point: RydshiftMirror.MutRef<crate.enum_copies.Point> = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3)
+                    })
                     do {
                         let value_1 = point
                         value_1.value.x = (10 as Swift.Int32)
@@ -318,15 +314,15 @@ extension crate {
                 var value_2: RydshiftMirror.Arguments
                 let args: (Swift.Optional<crate.enum_copies.Point>, Swift.Optional<crate.enum_copies.Point>) = (first, second)
                 let value_3: Swift.Optional<crate.enum_copies.Point> = args.0
-                let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<crate.enum_copies.Point>.Debug<crate.enum_copies.impl0>.fmt(value_3, formatter)
                 }
-                let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_4)
+                let value_5: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
                 let value_4: Swift.Optional<crate.enum_copies.Point> = args.1
-                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<crate.enum_copies.Point>.Debug<crate.enum_copies.impl0>.fmt(value_4, formatter_1)
                 }
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_5, RydshiftMirror.Argument(called_closure_5)]
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_5, RydshiftMirror.Argument(called_closure_1)]
                 value_2 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("option = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value_2)
             }
@@ -334,23 +330,19 @@ extension crate {
             var other: RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32> = good
             block_2: do {
                 block_3: do {
-                    let called_closure_6: () -> RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32> = { () -> RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32> in
+                    let value_6: RydshiftMirror.MutRef<RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32>> = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32> in
                         return other
-                    }
-                    let called_closure_7: (RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32>) -> () = { (written_2: RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32>) -> () in
+                    }, set: { (written_2: RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32>) -> () in
                         other = written_2
-                    }
-                    let value_6: RydshiftMirror.MutRef<RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32>> = RydshiftMirror.MutRef(get: called_closure_6, set: called_closure_7)
+                    })
                     if !value_6.value.isOk {
                         break block_3
                     }
-                    let called_closure_8: () -> crate.enum_copies.Point = { () -> crate.enum_copies.Point in
+                    let point_1: RydshiftMirror.MutRef<crate.enum_copies.Point> = RydshiftMirror.MutRef(get: { () -> crate.enum_copies.Point in
                         return value_6.value.okValue
-                    }
-                    let called_closure_9: (crate.enum_copies.Point) -> () = { (written_3: crate.enum_copies.Point) -> () in
+                    }, set: { (written_3: crate.enum_copies.Point) -> () in
                         value_6.value.okValue = written_3
-                    }
-                    let point_1: RydshiftMirror.MutRef<crate.enum_copies.Point> = RydshiftMirror.MutRef(get: called_closure_8, set: called_closure_9)
+                    })
                     do {
                         let value_7 = point_1
                         value_7.value.y = (40 as Swift.Int32)
@@ -362,15 +354,15 @@ extension crate {
                 var value_8: RydshiftMirror.Arguments
                 let args_2: (RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32>, RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32>) = (good, other)
                 let value_9: RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32> = args_2.0
-                let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32>.Debug<crate.enum_copies.impl0, RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_9, formatter_2)
                 }
-                let value_11: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_10)
+                let value_11: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
                 let value_10: RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32> = args_2.1
-                let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32>.Debug<crate.enum_copies.impl0, RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_10, formatter_3)
                 }
-                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_11, RydshiftMirror.Argument(called_closure_11)]
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_11, RydshiftMirror.Argument(called_closure_3)]
                 value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("result = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_8)
             }
@@ -378,13 +370,11 @@ extension crate {
             var changed: crate.enum_copies.Tracked = tracked
             block_4: do {
                 block_5: do {
-                    let called_closure_12: () -> Swift.Optional<crate.enum_copies.Point> = { () -> Swift.Optional<crate.enum_copies.Point> in
+                    let value_12: Swift.Optional<RydshiftMirror.MutRef<crate.enum_copies.Point>> = RydshiftMirror.MutRef(get: { () -> Swift.Optional<crate.enum_copies.Point> in
                         return changed.last
-                    }
-                    let called_closure_13: (Swift.Optional<crate.enum_copies.Point>) -> () = { (written_4: Swift.Optional<crate.enum_copies.Point>) -> () in
+                    }, set: { (written_4: Swift.Optional<crate.enum_copies.Point>) -> () in
                         changed.last = written_4
-                    }
-                    let value_12: Swift.Optional<RydshiftMirror.MutRef<crate.enum_copies.Point>> = RydshiftMirror.MutRef(get: called_closure_12, set: called_closure_13).asMut()
+                    }).asMut()
                     if !(value_12 != nil) {
                         break block_5
                     }
@@ -398,13 +388,11 @@ extension crate {
             }
             block_6: do {
                 block_7: do {
-                    let called_closure_14: () -> RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32> = { () -> RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32> in
+                    let value_14: RydshiftMirror.RustResult<RydshiftMirror.MutRef<crate.enum_copies.Point>, RydshiftMirror.MutRef<Swift.Int32>> = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32> in
                         return changed.outcome
-                    }
-                    let called_closure_15: (RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32>) -> () = { (written_5: RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32>) -> () in
+                    }, set: { (written_5: RydshiftMirror.RustResult<crate.enum_copies.Point, Swift.Int32>) -> () in
                         changed.outcome = written_5
-                    }
-                    let value_14: RydshiftMirror.RustResult<RydshiftMirror.MutRef<crate.enum_copies.Point>, RydshiftMirror.MutRef<Swift.Int32>> = RydshiftMirror.MutRef(get: called_closure_14, set: called_closure_15).asMut()
+                    }).asMut()
                     if !value_14.isOk {
                         break block_7
                     }
@@ -420,15 +408,15 @@ extension crate {
                 var value_16: RydshiftMirror.Arguments
                 let args_4: (crate.enum_copies.Tracked, crate.enum_copies.Tracked) = (tracked, changed)
                 let value_17: crate.enum_copies.Tracked = args_4.0
-                let called_closure_16: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try crate.enum_copies.impl12.fmt(value_17, formatter_4)
                 }
-                let value_19: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_16)
+                let value_19: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_4)
                 let value_18: crate.enum_copies.Tracked = args_4.1
-                let called_closure_17: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try crate.enum_copies.impl12.fmt(value_18, formatter_5)
                 }
-                let args_5: Swift.Array<RydshiftMirror.Argument> = [value_19, RydshiftMirror.Argument(called_closure_17)]
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [value_19, RydshiftMirror.Argument(called_closure_5)]
                 value_16 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("tracked = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_16)
             }
@@ -436,23 +424,19 @@ extension crate {
             var pair_copy: (Swift.Optional<crate.enum_copies.Point>, Swift.Int32) = pair
             block_8: do {
                 block_9: do {
-                    let called_closure_18: () -> Swift.Optional<crate.enum_copies.Point> = { () -> Swift.Optional<crate.enum_copies.Point> in
+                    let value_20: RydshiftMirror.MutRef<Swift.Optional<crate.enum_copies.Point>> = RydshiftMirror.MutRef(get: { () -> Swift.Optional<crate.enum_copies.Point> in
                         return pair_copy.0
-                    }
-                    let called_closure_19: (Swift.Optional<crate.enum_copies.Point>) -> () = { (written_6: Swift.Optional<crate.enum_copies.Point>) -> () in
+                    }, set: { (written_6: Swift.Optional<crate.enum_copies.Point>) -> () in
                         pair_copy.0 = written_6
-                    }
-                    let value_20: RydshiftMirror.MutRef<Swift.Optional<crate.enum_copies.Point>> = RydshiftMirror.MutRef(get: called_closure_18, set: called_closure_19)
+                    })
                     if !(value_20.value != nil) {
                         break block_9
                     }
-                    let called_closure_20: () -> crate.enum_copies.Point = { () -> crate.enum_copies.Point in
+                    let point_4: RydshiftMirror.MutRef<crate.enum_copies.Point> = RydshiftMirror.MutRef(get: { () -> crate.enum_copies.Point in
                         return value_20.value!
-                    }
-                    let called_closure_21: (crate.enum_copies.Point) -> () = { (written_7: crate.enum_copies.Point) -> () in
+                    }, set: { (written_7: crate.enum_copies.Point) -> () in
                         value_20.value! = written_7
-                    }
-                    let point_4: RydshiftMirror.MutRef<crate.enum_copies.Point> = RydshiftMirror.MutRef(get: called_closure_20, set: called_closure_21)
+                    })
                     do {
                         let value_21 = point_4
                         value_21.value.x = (50 as Swift.Int32)
@@ -464,15 +448,15 @@ extension crate {
                 var value_22: RydshiftMirror.Arguments
                 let args_6: ((Swift.Optional<crate.enum_copies.Point>, Swift.Int32), (Swift.Optional<crate.enum_copies.Point>, Swift.Int32)) = (pair, pair_copy)
                 let value_23: (Swift.Optional<crate.enum_copies.Point>, Swift.Int32) = args_6.0
-                let called_closure_22: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.TupleDebug<RydshiftMirror.Option<crate.enum_copies.Point>.Debug<crate.enum_copies.impl0>, RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_23, formatter_6)
                 }
-                let value_25: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_22)
+                let value_25: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_6)
                 let value_24: (Swift.Optional<crate.enum_copies.Point>, Swift.Int32) = args_6.1
-                let called_closure_23: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.TupleDebug<RydshiftMirror.Option<crate.enum_copies.Point>.Debug<crate.enum_copies.impl0>, RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_24, formatter_7)
                 }
-                let args_7: Swift.Array<RydshiftMirror.Argument> = [value_25, RydshiftMirror.Argument(called_closure_23)]
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [value_25, RydshiftMirror.Argument(called_closure_7)]
                 value_22 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("pair = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                 try RydshiftMirror.Io.print(value_22)
             }
@@ -480,23 +464,19 @@ extension crate {
             var nested_copy: Swift.Optional<Swift.Optional<crate.enum_copies.Point>> = nested
             block_10: do {
                 block_11: do {
-                    let called_closure_24: () -> Swift.Optional<Swift.Optional<crate.enum_copies.Point>> = { () -> Swift.Optional<Swift.Optional<crate.enum_copies.Point>> in
+                    let value_26: RydshiftMirror.MutRef<Swift.Optional<Swift.Optional<crate.enum_copies.Point>>> = RydshiftMirror.MutRef(get: { () -> Swift.Optional<Swift.Optional<crate.enum_copies.Point>> in
                         return nested_copy
-                    }
-                    let called_closure_25: (Swift.Optional<Swift.Optional<crate.enum_copies.Point>>) -> () = { (written_8: Swift.Optional<Swift.Optional<crate.enum_copies.Point>>) -> () in
+                    }, set: { (written_8: Swift.Optional<Swift.Optional<crate.enum_copies.Point>>) -> () in
                         nested_copy = written_8
-                    }
-                    let value_26: RydshiftMirror.MutRef<Swift.Optional<Swift.Optional<crate.enum_copies.Point>>> = RydshiftMirror.MutRef(get: called_closure_24, set: called_closure_25)
+                    })
                     if !((value_26.value != nil) && (value_26.value! != nil)) {
                         break block_11
                     }
-                    let called_closure_26: () -> crate.enum_copies.Point = { () -> crate.enum_copies.Point in
+                    let point_5: RydshiftMirror.MutRef<crate.enum_copies.Point> = RydshiftMirror.MutRef(get: { () -> crate.enum_copies.Point in
                         return value_26.value!!
-                    }
-                    let called_closure_27: (crate.enum_copies.Point) -> () = { (written_9: crate.enum_copies.Point) -> () in
+                    }, set: { (written_9: crate.enum_copies.Point) -> () in
                         value_26.value!! = written_9
-                    }
-                    let point_5: RydshiftMirror.MutRef<crate.enum_copies.Point> = RydshiftMirror.MutRef(get: called_closure_26, set: called_closure_27)
+                    })
                     do {
                         let value_27 = point_5
                         value_27.value.x = (60 as Swift.Int32)
@@ -508,15 +488,15 @@ extension crate {
                 var value_28: RydshiftMirror.Arguments
                 let args_8: (Swift.Optional<Swift.Optional<crate.enum_copies.Point>>, Swift.Optional<Swift.Optional<crate.enum_copies.Point>>) = (nested, nested_copy)
                 let value_29: Swift.Optional<Swift.Optional<crate.enum_copies.Point>> = args_8.0
-                let called_closure_28: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<Swift.Optional<crate.enum_copies.Point>>.Debug<RydshiftMirror.Option<crate.enum_copies.Point>.Debug<crate.enum_copies.impl0>>.fmt(value_29, formatter_8)
                 }
-                let value_31: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_28)
+                let value_31: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_8)
                 let value_30: Swift.Optional<Swift.Optional<crate.enum_copies.Point>> = args_8.1
-                let called_closure_29: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<Swift.Optional<crate.enum_copies.Point>>.Debug<RydshiftMirror.Option<crate.enum_copies.Point>.Debug<crate.enum_copies.impl0>>.fmt(value_30, formatter_9)
                 }
-                let args_9: Swift.Array<RydshiftMirror.Argument> = [value_31, RydshiftMirror.Argument(called_closure_29)]
+                let args_9: Swift.Array<RydshiftMirror.Argument> = [value_31, RydshiftMirror.Argument(called_closure_9)]
                 value_28 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("nested = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_9)
                 try RydshiftMirror.Io.print(value_28)
             }
@@ -908,23 +888,19 @@ extension crate {
             var first: crate.enum_copies.Slot = value.elements[value_1]
             block: do {
                 block_1: do {
-                    let called_closure_0: () -> crate.enum_copies.Slot = { () -> crate.enum_copies.Slot in
+                    let value_2: RydshiftMirror.MutRef<crate.enum_copies.Slot> = RydshiftMirror.MutRef(get: { () -> crate.enum_copies.Slot in
                         return first
-                    }
-                    let called_closure_1: (crate.enum_copies.Slot) -> () = { (written: crate.enum_copies.Slot) -> () in
+                    }, set: { (written: crate.enum_copies.Slot) -> () in
                         first = written
-                    }
-                    let value_2: RydshiftMirror.MutRef<crate.enum_copies.Slot> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+                    })
                     if !((value_2.value._variant == (1 as Swift.Int)) && (value_2.value._Holding_0 != nil)) {
                         break block_1
                     }
-                    let called_closure_2: () -> crate.enum_copies.Point = { () -> crate.enum_copies.Point in
+                    let point: RydshiftMirror.MutRef<crate.enum_copies.Point> = RydshiftMirror.MutRef(get: { () -> crate.enum_copies.Point in
                         return value_2.value._Holding_0!
-                    }
-                    let called_closure_3: (crate.enum_copies.Point) -> () = { (written_1: crate.enum_copies.Point) -> () in
+                    }, set: { (written_1: crate.enum_copies.Point) -> () in
                         value_2.value._Holding_0! = written_1
-                    }
-                    let point: RydshiftMirror.MutRef<crate.enum_copies.Point> = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3)
+                    })
                     do {
                         let value_3 = point
                         value_3.value.x = (100 as Swift.Int32)
@@ -937,23 +913,19 @@ extension crate {
             var second: crate.enum_copies.Slot = value_4.elements[value_5]
             block_2: do {
                 block_3: do {
-                    let called_closure_4: () -> crate.enum_copies.Slot = { () -> crate.enum_copies.Slot in
+                    let value_6: RydshiftMirror.MutRef<crate.enum_copies.Slot> = RydshiftMirror.MutRef(get: { () -> crate.enum_copies.Slot in
                         return second
-                    }
-                    let called_closure_5: (crate.enum_copies.Slot) -> () = { (written_2: crate.enum_copies.Slot) -> () in
+                    }, set: { (written_2: crate.enum_copies.Slot) -> () in
                         second = written_2
-                    }
-                    let value_6: RydshiftMirror.MutRef<crate.enum_copies.Slot> = RydshiftMirror.MutRef(get: called_closure_4, set: called_closure_5)
+                    })
                     if !(value_6.value._variant == (2 as Swift.Int)) {
                         break block_3
                     }
-                    let called_closure_6: () -> crate.enum_copies.Point = { () -> crate.enum_copies.Point in
+                    let left: RydshiftMirror.MutRef<crate.enum_copies.Point> = RydshiftMirror.MutRef(get: { () -> crate.enum_copies.Point in
                         return value_6.value._Pair_0
-                    }
-                    let called_closure_7: (crate.enum_copies.Point) -> () = { (written_3: crate.enum_copies.Point) -> () in
+                    }, set: { (written_3: crate.enum_copies.Point) -> () in
                         value_6.value._Pair_0 = written_3
-                    }
-                    let left: RydshiftMirror.MutRef<crate.enum_copies.Point> = RydshiftMirror.MutRef(get: called_closure_6, set: called_closure_7)
+                    })
                     do {
                         let value_7 = left
                         value_7.value.y = (200 as Swift.Int32)
@@ -965,10 +937,10 @@ extension crate {
                 var value_8: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<RydshiftMirror.Vec<crate.enum_copies.Slot>> = RydshiftMirror.Tuple1(slots)
                 let value_9: RydshiftMirror.Vec<crate.enum_copies.Slot> = args._0
-                let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Vec<crate.enum_copies.Slot>.Debug<crate.enum_copies.impl16>.fmt(value_9, formatter)
                 }
-                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_8)]
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
                 value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("slots = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                 try RydshiftMirror.Io.print(value_8)
             }
@@ -978,20 +950,20 @@ extension crate {
                 let value_12 = try RydshiftMirror.Bounds.checked((2 as Swift.UInt), value_11.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/enum_copies.rs", line: (130 as Swift.UInt32), column: (57 as Swift.UInt32)))
                 let args_2: (crate.enum_copies.Slot, crate.enum_copies.Slot, crate.enum_copies.Slot) = (value_11.elements[value_12], first, second)
                 let value_13: crate.enum_copies.Slot = args_2.1
-                let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try crate.enum_copies.impl16.fmt(value_13, formatter_1)
                 }
-                let value_15: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_9)
+                let value_15: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_1)
                 let value_14: crate.enum_copies.Slot = args_2.2
-                let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try crate.enum_copies.impl16.fmt(value_14, formatter_2)
                 }
-                let value_17: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_10)
+                let value_17: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
                 let value_16: crate.enum_copies.Slot = args_2.0
-                let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try crate.enum_copies.impl16.fmt(value_16, formatter_3)
                 }
-                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_15, value_17, RydshiftMirror.Argument(called_closure_11)]
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_15, value_17, RydshiftMirror.Argument(called_closure_3)]
                 value_10 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("copies = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_10)
             }
@@ -999,13 +971,11 @@ extension crate {
             var picked: Swift.Optional<crate.enum_copies.Point> = try crate.enum_copies.pick(options[...], (0 as Swift.UInt), crate.enum_copies.impl3.self, crate.enum_copies.impl2.self)
             block_4: do {
                 block_5: do {
-                    let called_closure_12: () -> Swift.Optional<crate.enum_copies.Point> = { () -> Swift.Optional<crate.enum_copies.Point> in
+                    let value_18: Swift.Optional<RydshiftMirror.MutRef<crate.enum_copies.Point>> = RydshiftMirror.MutRef(get: { () -> Swift.Optional<crate.enum_copies.Point> in
                         return picked
-                    }
-                    let called_closure_13: (Swift.Optional<crate.enum_copies.Point>) -> () = { (written_4: Swift.Optional<crate.enum_copies.Point>) -> () in
+                    }, set: { (written_4: Swift.Optional<crate.enum_copies.Point>) -> () in
                         picked = written_4
-                    }
-                    let value_18: Swift.Optional<RydshiftMirror.MutRef<crate.enum_copies.Point>> = RydshiftMirror.MutRef(get: called_closure_12, set: called_closure_13).asMut()
+                    }).asMut()
                     if !(value_18 != nil) {
                         break block_5
                     }
@@ -1021,20 +991,20 @@ extension crate {
                 var value_20: RydshiftMirror.Arguments
                 let args_4: (Swift.Optional<crate.enum_copies.Point>, Swift.Array<Swift.Optional<crate.enum_copies.Point>>, Swift.Optional<crate.enum_copies.Point>) = (try crate.enum_copies.pick(options[...], (1 as Swift.UInt), crate.enum_copies.impl3.self, crate.enum_copies.impl2.self), options, picked)
                 let value_21: Swift.Array<Swift.Optional<crate.enum_copies.Point>> = args_4.1
-                let called_closure_14: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Arrays<Swift.Optional<crate.enum_copies.Point>>.Debug<RydshiftMirror.Option<crate.enum_copies.Point>.Debug<crate.enum_copies.impl0>>.fmt(value_21, formatter_4)
                 }
-                let value_23: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_14)
+                let value_23: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_4)
                 let value_22: Swift.Optional<crate.enum_copies.Point> = args_4.2
-                let called_closure_15: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_5: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<crate.enum_copies.Point>.Debug<crate.enum_copies.impl0>.fmt(value_22, formatter_5)
                 }
-                let value_25: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_15)
+                let value_25: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_5)
                 let value_24: Swift.Optional<crate.enum_copies.Point> = args_4.0
-                let called_closure_16: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<crate.enum_copies.Point>.Debug<crate.enum_copies.impl0>.fmt(value_24, formatter_6)
                 }
-                let args_5: Swift.Array<RydshiftMirror.Argument> = [value_23, value_25, RydshiftMirror.Argument(called_closure_16)]
+                let args_5: Swift.Array<RydshiftMirror.Argument> = [value_23, value_25, RydshiftMirror.Argument(called_closure_6)]
                 value_20 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("picked = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                 try RydshiftMirror.Io.print(value_20)
             }
@@ -1052,25 +1022,25 @@ extension crate {
                 var value_29: RydshiftMirror.Arguments
                 let args_6: (Swift.Optional<()>, Swift.Optional<()>, Swift.Array<Swift.Array<Swift.Optional<Swift.Int64>>>, Swift.Array<Swift.Array<Swift.Optional<Swift.Int64>>>) = (unit_option, unit_copy, grid, grid_copy)
                 let value_30: Swift.Optional<()> = args_6.0
-                let called_closure_17: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<()>.Debug<RydshiftMirror.Unit.Debug>.fmt(value_30, formatter_7)
                 }
-                let value_32: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_17)
+                let value_32: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_7)
                 let value_31: Swift.Optional<()> = args_6.1
-                let called_closure_18: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Option<()>.Debug<RydshiftMirror.Unit.Debug>.fmt(value_31, formatter_8)
                 }
-                let value_34: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_18)
+                let value_34: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_8)
                 let value_33: Swift.Array<Swift.Array<Swift.Optional<Swift.Int64>>> = args_6.2
-                let called_closure_19: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_9: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Arrays<Swift.Array<Swift.Optional<Swift.Int64>>>.Debug<RydshiftMirror.Arrays<Swift.Optional<Swift.Int64>>.Debug<RydshiftMirror.Option<Swift.Int64>.Debug<RydshiftMirror.Integer<Swift.Int64>.Debug>>>.fmt(value_33, formatter_9)
                 }
-                let value_36: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_19)
+                let value_36: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_9)
                 let value_35: Swift.Array<Swift.Array<Swift.Optional<Swift.Int64>>> = args_6.3
-                let called_closure_20: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_10: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_10: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Arrays<Swift.Array<Swift.Optional<Swift.Int64>>>.Debug<RydshiftMirror.Arrays<Swift.Optional<Swift.Int64>>.Debug<RydshiftMirror.Option<Swift.Int64>.Debug<RydshiftMirror.Integer<Swift.Int64>.Debug>>>.fmt(value_35, formatter_10)
                 }
-                let args_7: Swift.Array<RydshiftMirror.Argument> = [value_32, value_34, value_36, RydshiftMirror.Argument(called_closure_20)]
+                let args_7: Swift.Array<RydshiftMirror.Argument> = [value_32, value_34, value_36, RydshiftMirror.Argument(called_closure_10)]
                 value_29 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("misc = "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (3 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_7)
                 try RydshiftMirror.Io.print(value_29)
             }

@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U32, Bool, Str, Fmt, Closure, print, LocalKey, Island, panicArguments, unwinding, Result, Cell, RefCell, BorrowRef, Never, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, CellType, RefCellType, BorrowRefType, LocalKeyType, LocationType } from "@rydshift/mirror";
+import type { Arguments, Argument, Ref, CellType, RefCellType, BorrowRefType, LocalKeyType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/thread_local_drops.rs", 13, 54);
 const panicSite1 = Location.at("tooling/fixtures/src/thread_local_drops.rs", 58, 50);
 const panicSite2 = Location.at("tooling/fixtures/src/thread_local_drops.rs", 59, 53);
@@ -28,7 +28,7 @@ function dropGlue3(value: Late): void {
 function dropGlue4(value: Capture): void {
 	drop_2(value);
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -88,7 +88,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Capture = {
+export type Capture = {
 	0: string;
 };
 export function drop_2(self: Capture): undefined {
@@ -109,12 +109,12 @@ export function drop_2(self: Capture): undefined {
 	print(v);
 	return;
 }
-type Late = {};
+export type Late = {};
 export function drop_3(self: Late): undefined {
 	print(Fmt.compose(["drop late\n"], [], []));
 	return;
 }
-type Maker = {};
+export type Maker = {};
 export function drop_4(self: Maker): undefined {
 	print(Fmt.compose(["drop maker\n"], [], []));
 	LocalKey.with(LATE(), (_: Late): undefined => {
@@ -126,7 +126,7 @@ export function drop_4(self: Maker): undefined {
 var FIRSTCell: {
 	v: LocalKeyType<RefCellType<Noisy>>;
 } | undefined;
-function FIRST(): LocalKeyType<RefCellType<Noisy>> {
+export function FIRST(): LocalKeyType<RefCellType<Noisy>> {
 	if (FIRSTCell === void 0) {
 		FIRSTCell = { v: LocalKey.new((): RefCellType<Noisy> => {
 			let v!: RefCellType<Noisy>;
@@ -139,7 +139,7 @@ function FIRST(): LocalKeyType<RefCellType<Noisy>> {
 var SECONDCell: {
 	v: LocalKeyType<RefCellType<Noisy>>;
 } | undefined;
-function SECOND(): LocalKeyType<RefCellType<Noisy>> {
+export function SECOND(): LocalKeyType<RefCellType<Noisy>> {
 	if (SECONDCell === void 0) {
 		SECONDCell = { v: LocalKey.new((): RefCellType<Noisy> => {
 			let v!: RefCellType<Noisy>;
@@ -152,7 +152,7 @@ function SECOND(): LocalKeyType<RefCellType<Noisy>> {
 var MAKERCell: {
 	v: LocalKeyType<Maker>;
 } | undefined;
-function MAKER(): LocalKeyType<Maker> {
+export function MAKER(): LocalKeyType<Maker> {
 	if (MAKERCell === void 0) {
 		MAKERCell = { v: LocalKey.new((): Maker => {
 			let v!: Maker;
@@ -165,7 +165,7 @@ function MAKER(): LocalKeyType<Maker> {
 var LATECell: {
 	v: LocalKeyType<Late>;
 } | undefined;
-function LATE(): LocalKeyType<Late> {
+export function LATE(): LocalKeyType<Late> {
 	if (LATECell === void 0) {
 		LATECell = { v: LocalKey.newConstant((): Late => {
 			let v!: Late;
@@ -178,7 +178,7 @@ function LATE(): LocalKeyType<Late> {
 var COUNTCell: {
 	v: LocalKeyType<CellType<number>>;
 } | undefined;
-function COUNT(): LocalKeyType<CellType<number>> {
+export function COUNT(): LocalKeyType<CellType<number>> {
 	if (COUNTCell === void 0) {
 		COUNTCell = { v: LocalKey.new((): CellType<number> => {
 			let v!: CellType<number>;
@@ -368,7 +368,7 @@ export function main(): undefined {
 							const capture6: Capture = capture5;
 							let owned3 = true;
 							const closure3: {
-								"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): undefined;
+								"call"(arg0: Noisy | Ref<Noisy>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 							}["call"] = Closure.owning((first3: Noisy): undefined => {
 								first3[0] = "changed";
 								return;
@@ -540,8 +540,7 @@ export function panicCaseDroppedAfterAPanic(): undefined {
 		}
 		return;
 	});
-	panicArguments(Fmt.compose(["the entry panics"], [], []), panicSite5);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["the entry panics"], [], []), panicSite5);
 }
 export function panicCaseUpdateDropsClosure(): undefined {
 	const capture: Capture = { 0: "update panic" } satisfies Capture;
@@ -556,7 +555,7 @@ export function panicCaseUpdateDropsClosure(): undefined {
 			const closure: {
 				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = Closure.owning((_count: number): never => {
-				panicArguments(Fmt.compose(["update closure panics"], [], []), panicSite6);
+				return panicArguments(Fmt.compose(["update closure panics"], [], []), panicSite6);
 			}, (): void => {
 				if (owned) {
 					dropGlue4(capture2);
@@ -610,7 +609,7 @@ export function panicCaseWithBorrowDropsClosure(): undefined {
 			const closure: {
 				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): never;
 			}["call"] = Closure.owning((_first: Noisy): never => {
-				panicArguments(Fmt.compose(["with_borrow closure panics"], [], []), panicSite7);
+				return panicArguments(Fmt.compose(["with_borrow closure panics"], [], []), panicSite7);
 			}, (): void => {
 				if (owned) {
 					dropGlue4(capture2);
@@ -663,9 +662,9 @@ export function panicCaseWithBorrowMutDropsClosure(): undefined {
 			const capture2: Capture = capture;
 			let owned = true;
 			const closure: {
-				"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): never;
+				"call"(arg0: Noisy | Ref<Noisy>, caller0?: LocationType, traitCaller?: LocationType): never;
 			}["call"] = Closure.owning((_first: Noisy): never => {
-				panicArguments(Fmt.compose(["with_borrow_mut closure panics"], [], []), panicSite8);
+				return panicArguments(Fmt.compose(["with_borrow_mut closure panics"], [], []), panicSite8);
 			}, (): void => {
 				if (owned) {
 					dropGlue4(capture2);
@@ -707,8 +706,8 @@ export function panicCaseWithBorrowMutDropsClosure(): undefined {
 	}
 	return Never.unreachable();
 }
-Island.registerValue("[crate]:9730", FIRST());
-Island.registerValue("[crate]:9731", SECOND());
-Island.registerValue("[crate]:9732", MAKER());
-Island.registerValue("[crate]:9733", LATE());
-Island.registerValue("[crate]:9734", COUNT());
+Island.registerValue("[crate]:10934", FIRST());
+Island.registerValue("[crate]:10935", SECOND());
+Island.registerValue("[crate]:10936", MAKER());
+Island.registerValue("[crate]:10937", LATE());
+Island.registerValue("[crate]:10938", COUNT());

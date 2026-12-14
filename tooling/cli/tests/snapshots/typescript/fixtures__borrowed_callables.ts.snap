@@ -1,0 +1,1460 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, U32, IntegerCrossing, Char, Str, RustString, Fmt, Closure, print, Island, Vec, some, unwinding, Option, Tuple, Range, ref, cell, fieldRef, RefRecord, deref, assignThrough, Discriminant, HashMap, Iter, Location } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, RangeType, Ref, OrderingType, SliceMut, HashMapType, RustStringType, RandomStateType, MapIter, Remade, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 18, 5);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 18, 19);
+const panicSite2 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 22, 5);
+const stdSite1 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 27, 5);
+const panicSite4 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 38, 5);
+const panicSite5 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 45, 9);
+const panicSite6 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 56, 9);
+const panicSite7 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 64, 9);
+const panicSite8 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 65, 9);
+const panicSite9 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 69, 45);
+const panicSite10 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 74, 9);
+const panicSite11 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 89, 32);
+const stdSite2 = Location.librarySite("library/core/src/clone.rs", 236, 5);
+const panicSite12 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 104, 25);
+const panicSite13 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 115, 9);
+const panicSite14 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 140, 9);
+const panicSite15 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 149, 65);
+const panicSite16 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 156, 46);
+const panicSite17 = Location.at("tooling/fixtures/src/borrowed_callables.rs", 165, 31);
+function dropGlue0(value: Noisy): void {
+	drop(value);
+}
+export type Noisy = {
+	0: string;
+};
+export function drop(self: Noisy): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export function applied<F extends {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(callable: F, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return U32.add(deref(ref(() => {
+				return callable;
+			}, (value: F) => {
+				callable = value;
+			}))(4, panicSite0, Location.stdAt(stdSite0)), deref(ref(() => {
+				return callable;
+			}, (value2: F) => {
+				callable = value2;
+			}))(5, panicSite1, Location.stdAt(stdSite0)), panicSite0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(callable);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(callable);
+				}
+			}
+		}
+	}
+}
+export function shared<F extends {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(callable: F, drop0?: (value: F) => void): number {
+	{
+		let unwound = false;
+		try {
+			return callable(4, panicSite2, Location.stdAt(stdSite1));
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(callable);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(callable);
+				}
+			}
+		}
+	}
+}
+export function lent<F extends {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(callable: F | Ref<F>, drop0?: (value: F) => void): number {
+	let again: F | Ref<F> = callable;
+	return U32.add(applied<F>(deref(ref(() => {
+		return again;
+	}, (value: F | Ref<F>) => {
+		again = value;
+	}).v)), applied<F>(deref(again)), panicSite3);
+}
+export function visited<F extends {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
+}["call"]>(visitor: F | Ref<F>, drop0?: (value: F) => void): undefined {
+	Iter.forEach(Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional"), deref(visitor));
+	Iter.forEach(Vec.intoIter<number>([3] satisfies number[], void 0, "positional"), deref(visitor));
+	print(Fmt.compose(["\n"], [], []));
+	return;
+}
+export function each<
+	I,
+	F extends {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]
+>(items: I, visitor: F, dictionary2: {
+	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
+	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: I, caller0?: LocationType) => OptionType<number>) | undefined;
+	readonly nth?: ((iterator: I, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+	"fold"?<Folded>(iterator: I, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: I, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"rfind"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"position"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: I, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"maxBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"minBy"?(iterator: I, value: unknown, caller0?: LocationType): OptionType<number>;
+	"nthBack"?(iterator: I, index: number | bigint, caller0?: LocationType): OptionType<number>;
+	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, drop0?: (value: I) => void, drop1?: (value: F) => void): undefined {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					Iter.forEach(Iter.fromRecordHybrid(items, dictionary2, drop0), visitor);
+					deref(ref(() => {
+						return visitor;
+					}, (value: F) => {
+						visitor = value;
+					}))(9, panicSite4, Location.stdAt(stdSite0));
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop1 !== void 0) {
+							drop1(visitor);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop1 !== void 0) {
+							drop1(visitor);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(items);
+					}
+				}
+			}
+		}
+	}
+}
+export type Held<F> = {
+	0: F;
+};
+export const Held = { run: function<F extends {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>(self: Held<F>, drop0?: (value: F) => void): number {
+	return deref(fieldRef(self, 0))(1, panicSite5, Location.stdAt(stdSite0));
+} };
+export function mapped(items: number[] | SliceMut<number>, callable: Ref<Ref<{
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>>): number[] {
+	return Iter.collectVec(Iter.map(Iter.copied(Vec.iter(items)), callable.v.v), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+export function iterators(): undefined {
+	let total: number = 0;
+	let adds: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = (item: number): number => {
+		total = U32.add(total, item, panicSite6);
+		return total;
+	};
+	let v!: Arguments;
+	const args: [OptionType<number>] = [Option.map(some(3), adds)] satisfies [OptionType<number>];
+	const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const sums: number[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional"), adds), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v2!: Arguments;
+	const args3: [number[]] = [sums] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let seen: number = 0;
+	let odd: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+	}["call"] = (item2: number): boolean => {
+		seen = I32.add(seen, 1, panicSite7);
+		return U32.rem(item2, 2, panicSite8) === 1;
+	};
+	const kept: number[] = Iter.collectVec(Iter.filter(Vec.intoIter<number>([
+		1,
+		2,
+		3
+	] satisfies number[], void 0, "positional"), odd), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v3!: Arguments;
+	const args5: [number[]] = [kept] satisfies [number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let joins: {
+		"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = (left: number, right: number): number => {
+		return U32.add(U32.mul(left, 10, panicSite9), right, panicSite9);
+	};
+	let v4!: Arguments;
+	const args7: [number] = [Iter.fold(Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional"), 0, joins)] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [OptionType<number>] = [Iter.reduce(Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional"), joins)] satisfies [OptionType<number>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let counts: number = 0;
+	let counted: {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
+	}["call"] = (): OptionType<number> => {
+		counts = U32.add(counts, 1, panicSite10);
+		return counts < 3 ? some(counts) : null;
+	};
+	const listed: number[] = Iter.collectVec(Iter.fromFn(counted), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v6!: Arguments;
+	const args11: [OptionType<number>, number[]] = [ref(() => {
+		return counted;
+	}, (value: {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): OptionType<number>;
+	}["call"]) => {
+		counted = value;
+	}).v(), listed] satisfies [OptionType<number>, number[]];
+	const args12: Argument[] = [Fmt.arg(args11[1], Vec.Debug(U32.Debug).fmt), Fmt.arg(args11[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let borrow: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"] = (item3: number): undefined => {
+		let v7!: Arguments;
+		const args13: [number] = [item3] satisfies [number];
+		const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt)] satisfies Argument[];
+		v7 = Fmt.compose(["", " "], args14, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v7);
+		return;
+	};
+	visited<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]>(ref(() => {
+		return borrow;
+	}, (value2: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]) => {
+		borrow = value2;
+	}));
+	each<RangeType<number>, {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]>(Range.new<number>(1, 3), (item4: number): undefined => {
+		let v8!: Arguments;
+		const args15: [number] = [item4] satisfies [number];
+		const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
+		v8 = Fmt.compose(["each ", "\n"], args16, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v8);
+		return;
+	}, {
+		next: (iterator: RangeType<number>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: RangeType<number>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	});
+	let v9!: Arguments;
+	const args17: [number] = [seen] satisfies [number];
+	const args18: Argument[] = [Fmt.arg(args17[0], I32.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	return;
+}
+export function collections(): undefined {
+	let odd: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+	}["call"] = (item: number): boolean => {
+		return U32.rem(item, 2, panicSite11) === 1;
+	};
+	let items: number[] = Vec.made([
+		1,
+		2,
+		3
+	] satisfies number[], {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.retain(items, odd);
+	let v!: Arguments;
+	const args: [number[]] = [items] satisfies [number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let compares: {
+		"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
+	}["call"] = (left: number, right: number): OrderingType => {
+		return U32.Ord.cmp(right, left);
+	};
+	Vec.sortBy(items, compares, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v2!: Arguments;
+	const args3: [number[]] = [items] satisfies [number[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const s: MapIter<number, number> = Iter.copied(Vec.iter(items));
+	const make = (): Remade<{
+		"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
+	}["call"]> => {
+		return Closure.remade((left2: number, right2: number): OrderingType => {
+			return compares(left2, right2);
+		}, (): Remade<{
+			"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
+		}["call"]> => {
+			const made: [] = Tuple.Clone<[]>([], [], Location.stdAt(stdSite2)).clone([]);
+			return make();
+		});
+	};
+	const args5: [OptionType<number>] = [Iter.maxBy(s, make())] satisfies [OptionType<number>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let makes: {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = (): number => {
+		return 4;
+	};
+	let v4!: Arguments;
+	const args7: [number] = [Option.unwrapOrElse(null, makes, panicSite12)] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], I32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let map: HashMapType<number, number, RandomStateType> = HashMap.new(I32.Hash, {
+		...I32.PartialEq,
+		isEq: true
+	}, {
+		size: 8,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "(i32, i32)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, HashMap.WIDE) satisfies HashMapType<number, number, RandomStateType>;
+	let v5!: Arguments;
+	const args9: [Ref<number>] = [HashMap.orInsertWith(HashMap.entry(map, 1), makes)] satisfies [Ref<number>];
+	const args10: Argument[] = [Fmt.arg(args9[0], RustString.unspecialized(RefRecord.fmt(I32.Display)).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let splits: {
+		"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
+	}["call"] = (letter: string): boolean => {
+		return {
+			...Char.PartialEq,
+			isEq: true
+		}.eq(letter, ",");
+	};
+	const parts: string[] = Iter.collectVec(Str.split("a,b", ref(() => {
+		return splits;
+	}, (value2: {
+		"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
+	}["call"]) => {
+		splits = value2;
+	}).v, "predicate"), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "&str",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v6!: Arguments;
+	const args11: [string[]] = [parts] satisfies [string[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+export function nested(): undefined {
+	let total: number = 0;
+	let adds: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = (item: number): number => {
+		total = U32.add(total, item, panicSite13);
+		return total;
+	};
+	let one: Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]> = ref(() => {
+		return adds;
+	}, (value: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]) => {
+		adds = value;
+	});
+	let v!: Arguments;
+	const args: [number] = [applied<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>(ref(() => {
+		return one;
+	}, (value2: Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>) => {
+		one = value2;
+	}).v.v)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let two: Ref<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>> = ref(() => {
+		return one;
+	}, (value3: Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>) => {
+		one = value3;
+	});
+	let v2!: Arguments;
+	const args3: [number] = [applied<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>(ref(() => {
+		return two;
+	}, (value4: Ref<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>) => {
+		two = value4;
+	}).v.v.v)] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const lent2: Ref<Ref<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>> = ref(() => {
+		return two;
+	}, (value5: Ref<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>) => {
+		two = value5;
+	});
+	const args5: [number] = [(((lent as unknown) as (handed0: unknown) => unknown)(ref(() => {
+		return ((current: Ref<Ref<{
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"]>>) => {
+			return Closure.borrowed(current);
+		})(deref(lent2));
+	}, (written) => {
+		return assignThrough(lent2, Closure.heldBy(written));
+	})) as unknown) as number] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const lent3: Held<Ref<Ref<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>>> = { 0: ref(() => {
+		return two;
+	}, (value6: Ref<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>) => {
+		two = value6;
+	}) } satisfies Held<Ref<Ref<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>>>;
+	lent3[0] = (Closure.borrowed(lent3[0]) as unknown) as Ref<Ref<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>>;
+	let given!: number;
+	{
+		let unwound = false;
+		try {
+			given = (((Held.run as unknown) as (handed0: unknown) => unknown)(lent3) as unknown) as number;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				lent3[0] = ((Closure.heldBy(lent3[0]) as Ref<Ref<Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>>>) as unknown) as Ref<Ref<Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>>>;
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				lent3[0] = ((Closure.heldBy(lent3[0]) as Ref<Ref<Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>>>) as unknown) as Ref<Ref<Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>>>;
+			}
+		}
+	}
+	const args7: [number] = [given] satisfies [number];
+	const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [OptionType<number>] = [Option.map(some(3), ref(() => {
+		return two;
+	}, (value7: Ref<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>) => {
+		two = value7;
+	}).v.v.v)] satisfies [OptionType<number>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const sums: number[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([1, 2] satisfies number[], void 0, "positional"), ref(() => {
+		return two;
+	}, (value8: Ref<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>) => {
+		two = value8;
+	}).v.v.v), void 0, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let v6!: Arguments;
+	const args11: [number[], number] = [sums, total] satisfies [number[], number];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U32.Debug).fmt), Fmt.arg(args11[1], U32.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+export function objects(): undefined {
+	let total: number = 0;
+	let adds: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = (item: number): number => {
+		total = U32.add(total, item, panicSite14);
+		return total;
+	};
+	let held: Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]> = ref(() => {
+		return adds;
+	}, (value: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]) => {
+		adds = value;
+	});
+	let v!: Arguments;
+	const args: [number] = [applied<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>(ref(() => {
+		return held;
+	}, (value2: Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>) => {
+		held = value2;
+	}).v.v)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const lent2: Ref<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>> = ref(() => {
+		return held;
+	}, (value3: Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>) => {
+		held = value3;
+	});
+	const args3: [number] = [(((lent as unknown) as (handed0: unknown) => unknown)(ref(() => {
+		return ((current: Ref<{
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+		}["call"]>) => {
+			return Closure.borrowed(current);
+		})(deref(lent2));
+	}, (written) => {
+		return assignThrough(lent2, Closure.heldBy(written));
+	})) as unknown) as number] satisfies [number];
+	const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const lent3: Held<Ref<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>> = { 0: ref(() => {
+		return held;
+	}, (value4: Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>) => {
+		held = value4;
+	}) } satisfies Held<Ref<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>>;
+	lent3[0] = (Closure.borrowed(lent3[0]) as unknown) as Ref<Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>>;
+	let given!: number;
+	{
+		let unwound = false;
+		try {
+			given = (((Held.run as unknown) as (handed0: unknown) => unknown)(lent3) as unknown) as number;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				lent3[0] = ((Closure.heldBy(lent3[0]) as Ref<Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>>) as unknown) as Ref<Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>>;
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				lent3[0] = ((Closure.heldBy(lent3[0]) as Ref<Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>>) as unknown) as Ref<Ref<{
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+				}["call"]>>;
+			}
+		}
+	}
+	const args5: [number] = [given] satisfies [number];
+	const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [number[]] = [mapped([1, 2] satisfies number[], ref(() => {
+		return held;
+	}, (value5: Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>) => {
+		held = value5;
+	}))] satisfies [number[]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [OptionType<number>] = [Option.map(some(1), held.v)] satisfies [OptionType<number>];
+	const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let boxed: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = (item2: number): number => {
+		return U32.add(item2, 1, panicSite15);
+	};
+	{
+		let unwound2 = false;
+		try {
+			let v6!: Arguments;
+			const args11: [number, number] = [applied<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>(ref(() => {
+				return boxed;
+			}, (value6: {
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]) => {
+				boxed = value6;
+			}).v), applied<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>(cell(ref(() => {
+				return boxed;
+			}, (value7: {
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]) => {
+				boxed = value7;
+			})).v.v)] satisfies [number, number];
+			const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt), Fmt.arg(args11[1], U32.Display.fmt)] satisfies Argument[];
+			v6 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v6);
+			let v7!: Arguments;
+			const args13: [OptionType<number>, OptionType<number>] = [Option.map(some(1), boxed), Option.map(some(2), boxed)] satisfies [OptionType<number>, OptionType<number>];
+			const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args13[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v7 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args14, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v7);
+			let pointer: {
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"] = pointed$[crate]_36273;
+			let v8!: Arguments;
+			const args15: [number, number] = [applied<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>(ref(() => {
+				return pointer;
+			}, (value8: {
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]) => {
+				pointer = value8;
+			}).v), applied<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>(cell(ref(() => {
+				return pointer;
+			}, (value9: {
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]) => {
+				pointer = value9;
+			})).v.v)] satisfies [number, number];
+			const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt), Fmt.arg(args15[1], U32.Display.fmt)] satisfies Argument[];
+			v8 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args16, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v8);
+			let v9!: Arguments;
+			const args17: [OptionType<number>, OptionType<number>] = [Option.map(some(5), pointer), Option.map(some(6), pointer)] satisfies [OptionType<number>, OptionType<number>];
+			const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args17[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v9 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args18, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v9);
+			let nested2: Ref<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]> = ref(() => {
+				return pointer;
+			}, (value10: {
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]) => {
+				pointer = value10;
+			});
+			let v10!: Arguments;
+			const args19: [OptionType<number>] = [Option.map(some(7), ref(() => {
+				return nested2;
+			}, (value11: Ref<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>) => {
+				nested2 = value11;
+			}).v.v)] satisfies [OptionType<number>];
+			const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v10 = Fmt.compose(["", "\n"], args20, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v10);
+			const doubles: {
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"] = (item4: number): number => {
+				return U32.mul(item4, 2, panicSite17);
+			};
+			let v11!: Arguments;
+			const args21: [number, number] = [shared<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>(doubles), shared<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>(doubles)] satisfies [number, number];
+			const args22: Argument[] = [Fmt.arg(args21[0], U32.Display.fmt), Fmt.arg(args21[1], U32.Display.fmt)] satisfies Argument[];
+			v11 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args22, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v11);
+			const held2: {
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"] = doubles;
+			let v12!: Arguments;
+			const args23: [number, number] = [shared<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>(held2), shared<{
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+			}["call"]>(held2)] satisfies [number, number];
+			const args24: Argument[] = [Fmt.arg(args23[0], U32.Display.fmt), Fmt.arg(args23[1], U32.Display.fmt)] satisfies Argument[];
+			v12 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args24, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v12);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				Closure.drop(boxed);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				Closure.drop(boxed);
+			}
+		}
+	}
+}
+export function owning(): undefined {
+	const noisy: Noisy = { 0: "owned" } satisfies Noisy;
+	{
+		let unwound = false;
+		try {
+			const noisy2: string = noisy[0];
+			let named: {
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+			}["call"] = (item: number): RustStringType => {
+				let v!: RustStringType;
+				let v2!: Arguments;
+				const args: [string, number] = [noisy2, item] satisfies [string, number];
+				const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+				v2 = Fmt.compose([
+					"",
+					" ",
+					""
+				], args2, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}, {
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				v = RustString.format(v2);
+				return v;
+			};
+			let v3!: Arguments;
+			const args3: [OptionType<RustStringType>] = [Option.map(some(1), named)] satisfies [OptionType<RustStringType>];
+			const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			const names: RustStringType[] = Iter.collectVec(Iter.map(Vec.intoIter<number>([2, 3] satisfies number[], void 0, "positional"), named), void 0, {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				dropFree: false,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let v4!: Arguments;
+			const args5: [RustStringType[]] = [names] satisfies [RustStringType[]];
+			const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			let v5!: Arguments;
+			const args7: [RustStringType] = [named(4)] satisfies [RustStringType];
+			const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
+			v5 = Fmt.compose(["", "\n"], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue0(noisy);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue0(noisy);
+			}
+		}
+	}
+}
+export function main(): undefined {
+	iterators();
+	collections();
+	nested();
+	objects();
+	owning();
+	return;
+}
+const pointed$[crate]_36273: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"] = (item3: number): number => {
+	return U32.mul(item3, 3, panicSite16);
+};
+Island.registerValue("[crate]:36273", pointed$[crate]_36273);

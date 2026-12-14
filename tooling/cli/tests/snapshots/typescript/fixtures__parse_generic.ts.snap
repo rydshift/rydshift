@@ -24,7 +24,7 @@ function dropGlue0<
 		}
 	}
 }
-type Point = {
+export type Point = {
 	x: number;
 	y: number;
 };
@@ -80,7 +80,7 @@ export function fromStr(text: string): ResultType<Point, RustStringType> {
 		y: y2
 	} satisfies Point);
 }
-function read<
+export function read<
 	T,
 	Associated0 = unknown
 >(text: string, dictionary1: {
@@ -122,7 +122,7 @@ function read<
 	}
 	return v;
 }
-function readAll<
+export function readAll<
 	T,
 	Associated0 = unknown
 >(texts: string[] | SliceMut<string>, dictionary1: {
@@ -134,7 +134,7 @@ function readAll<
 		return dictionary1.fromStr(text);
 	}), drop0, layout0);
 }
-function described<
+export function described<
 	T,
 	Associated0 = unknown
 >(text: string, dictionary1: {
@@ -584,7 +584,7 @@ export function main(): undefined {
 		print(v20);
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let error2!: ParseCharErrorType;
 	let patternValue2: ResultType<string, ParseCharErrorType> = Char.FromStr.fromStr("");

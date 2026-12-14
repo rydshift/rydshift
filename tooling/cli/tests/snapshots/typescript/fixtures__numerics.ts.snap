@@ -24,7 +24,7 @@ export function arithmetic(left: number, right: number): [number, number, number
 		I32.remEuclid(left, right, panicSite2)
 	] satisfies [number, number, number];
 }
-function pointedValue(): number {
+export function pointedValue(): number {
 	return 3;
 }
 export function panicCaseAddOverflow(): undefined {
@@ -65,7 +65,7 @@ export function panicCaseDivisionByZero(): undefined {
 	print(v);
 	return;
 }
-function genericAddress<T>(function_: {
+export function genericAddress<T>(function_: {
 	"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): T;
 }["call"], drop0?: (value: T) => void): [boolean, boolean, boolean] {
 	const same: {
@@ -77,7 +77,7 @@ function genericAddress<T>(function_: {
 		Mem.functionAddress(function_) === Mem.functionAddress(same)
 	] satisfies [boolean, boolean, boolean];
 }
-function kept<T>(value: T, drop0?: (value: T) => void): T {
+export function kept<T>(value: T, drop0?: (value: T) => void): T {
 	let live = true;
 	{
 		let unwound = false;
@@ -153,7 +153,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [[boolean, boolean, boolean]] = [genericAddress<number>(pointed$[crate]_214060)] satisfies [[boolean, boolean, boolean]];
+	const args5: [[boolean, boolean, boolean]] = [genericAddress<number>(pointed$[crate]_237395)] satisfies [[boolean, boolean, boolean]];
 	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[boolean, boolean, boolean]>([
 		Bool.Debug,
 		Bool.Debug,
@@ -171,12 +171,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	loop: for (const item of [
+	const items: [number, number][] = [
 		[7, 2] satisfies [number, number],
 		[-7, 2] satisfies [number, number],
 		[7, -2] satisfies [number, number]
-	] satisfies [number, number][]) {
-		const pair: [number, number] = item;
+	] satisfies [number, number][];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const pair: [number, number] = items[i] as [number, number];
 		let v4!: Arguments;
 		const args7: [[number, number, number], [number, number]] = [arithmetic(pair[0], pair[1]), pair] satisfies [[number, number, number], [number, number]];
 		const args8: Argument[] = [Fmt.arg(args7[1], Tuple.Debug<[number, number]>([I32.Debug, I32.Debug]).fmt), Fmt.arg(args7[0], Tuple.Debug<[number, number, number]>([
@@ -850,7 +852,7 @@ export function main(): undefined {
 	}]);
 	print(v40);
 	let v41!: Arguments;
-	const args79: [number] = [U8.bitAnd(12, 10)] satisfies [number];
+	const args79: [number] = [12 & 10] satisfies [number];
 	const args80: Argument[] = [Fmt.arg(args79[0], U8.Debug.fmt)] satisfies Argument[];
 	v41 = Fmt.compose(["bit and = ", "\n"], args80, [{
 		arg: 0,
@@ -865,7 +867,7 @@ export function main(): undefined {
 	}]);
 	print(v41);
 	let v42!: Arguments;
-	const args81: [number] = [U8.bitOr(12, 3)] satisfies [number];
+	const args81: [number] = [12 | 3] satisfies [number];
 	const args82: Argument[] = [Fmt.arg(args81[0], U8.Debug.fmt)] satisfies Argument[];
 	v42 = Fmt.compose(["bit or = ", "\n"], args82, [{
 		arg: 0,
@@ -880,7 +882,7 @@ export function main(): undefined {
 	}]);
 	print(v42);
 	let v43!: Arguments;
-	const args83: [number] = [U8.bitXor(12, 10)] satisfies [number];
+	const args83: [number] = [12 ^ 10] satisfies [number];
 	const args84: Argument[] = [Fmt.arg(args83[0], U8.Debug.fmt)] satisfies Argument[];
 	v43 = Fmt.compose(["bit xor = ", "\n"], args84, [{
 		arg: 0,
@@ -895,7 +897,7 @@ export function main(): undefined {
 	}]);
 	print(v43);
 	let v44!: Arguments;
-	const args85: [number] = [U8.not(240)] satisfies [number];
+	const args85: [number] = [~240 & 255] satisfies [number];
 	const args86: Argument[] = [Fmt.arg(args85[0], U8.Debug.fmt)] satisfies Argument[];
 	v44 = Fmt.compose(["bit not = ", "\n"], args86, [{
 		arg: 0,
@@ -1092,7 +1094,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v55);
-	loop2: for (const item2 of [
+	const items2: number[] = [
 		1,
 		.1,
 		1e21,
@@ -1102,8 +1104,10 @@ export function main(): undefined {
 		-0,
 		Number.NaN,
 		Number.POSITIVE_INFINITY
-	] satisfies number[]) {
-		const value: number = item2;
+	] satisfies number[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const value: number = items2[i2] as number;
 		let v56!: Arguments;
 		const args109: [number, number] = [value, value] satisfies [number, number];
 		const args110: Argument[] = [Fmt.arg(args109[0], F64.Display.fmt), Fmt.arg(args109[1], F64.Debug.fmt)] satisfies Argument[];
@@ -1456,10 +1460,10 @@ export function main(): undefined {
 	print(v73);
 	return;
 }
-Island.registerValue("[crate]:6062", pointedValue);
-const pointed$[crate]_214060: {
+Island.registerValue("[crate]:6910", pointedValue);
+const pointed$[crate]_237395: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0: number): number => {
 	return kept<number>(argument0);
 };
-Island.registerValue("[crate]:214060", pointed$[crate]_214060);
+Island.registerValue("[crate]:237395", pointed$[crate]_237395);

@@ -8,16 +8,16 @@ extension crate {
         public protocol Combined {
             associatedtype Value
 
-            static func __Associated909_Output_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
+            static func __Associated1007_Output_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0
 
             static func _shim_combined<U, DropU: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ required0: Required0.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> Swift.UInt where DropU.Value == U
 
             static func combined<U, DropU: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ required0: Required0.Type, _ dropU: DropU.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt where DropU.Value == U
         }
 
-        public enum Combined__Associated909_Output_Glue<Witness1: Combined, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
+        public enum Combined__Associated1007_Output_Glue<Witness1: Combined, _Own0, Drop_Own0: RydshiftMirror.DropGlue>: RydshiftMirror.ErasedGlue where Drop_Own0.Value == _Own0 {
             public static var erased: any RydshiftMirror.DropGlue.Type {
-                    return Witness1.__Associated909_Output_glue(Drop_Own0.self)
+                    return Witness1.__Associated1007_Output_glue(Drop_Own0.self)
             }
         }
 
@@ -36,7 +36,7 @@ extension crate {
         public enum impl0<T, Layout0: RydshiftMirror.TypeLayoutKind, DropT: RydshiftMirror.DropGlue>: crate.associated_through_parameters.Combined where DropT.Value == T {
             public typealias Value = crate.associated_through_parameters.Holder<T>
 
-            public static func __Associated909_Output_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
+            public static func __Associated1007_Output_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
                 return crate.associated_through_parameters.drop_glue_0<T, DropT, _Own0, Drop_Own0>.self
             }
 
@@ -64,13 +64,13 @@ extension crate {
                 let result: Any = value
                 if RydshiftMirror.Live.holds(live_value) {
                     live_value = false
-                    try crate.associated_through_parameters.Combined__Associated909_Output_Glue<Witness1, Swift.UInt8, RydshiftMirror.NoGlue<Swift.UInt8>>.drop(value)
+                    try crate.associated_through_parameters.Combined__Associated1007_Output_Glue<Witness1, Swift.UInt8, RydshiftMirror.NoGlue<Swift.UInt8>>.drop(value)
                 }
                 return result
             } catch let panic {
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_value) {
-                        try crate.associated_through_parameters.Combined__Associated909_Output_Glue<Witness1, Swift.UInt8, RydshiftMirror.NoGlue<Swift.UInt8>>.drop(value)
+                        try crate.associated_through_parameters.Combined__Associated1007_Output_Glue<Witness1, Swift.UInt8, RydshiftMirror.NoGlue<Swift.UInt8>>.drop(value)
                     }
                 }
                 RydshiftMirror.Panics.unwinding(panic, called_closure_0)

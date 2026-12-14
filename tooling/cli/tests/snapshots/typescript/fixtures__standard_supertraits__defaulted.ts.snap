@@ -16,26 +16,7 @@ export type MarkedRecord<Self> = {
 		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
 	};
 };
-export type MarkedObjectRecord<Self> = {
-	"mark"(arg0: Self): number;
-	readonly Clone: {
-		readonly clone: (value: Self, at?: LocationType) => Self;
-	} & {
-		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
-	};
-};
 export type PairsRecord<
-	Self,
-	Other
-> = {
-	"pairs"(arg0: Self, arg1: Other): [Self, Other];
-	readonly Clone: {
-		readonly clone: (value: Self, at?: LocationType) => Self;
-	} & {
-		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
-	};
-};
-export type PairsObjectRecord<
 	Self,
 	Other
 > = {
@@ -88,7 +69,7 @@ export function pairs<
 	}
 	return [held, s] satisfies [Self, Other];
 }
-type Loud = {
+export type Loud = {
 	0: number;
 };
 export function fmt(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -98,7 +79,7 @@ export function clone(self: Loud): Loud {
 	print(Fmt.compose(["loud\n"], [], []));
 	return { 0: U32.add(self[0], 1, panicSite2) } satisfies Loud;
 }
-type Soft = {
+export type Soft = {
 	0: number;
 };
 export function fmt2(self: Soft, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -114,7 +95,7 @@ export function mark(self: Loud): number {
 export function run(): undefined {
 	let loud!: Loud;
 	let soft!: Soft;
-	const patternValue = pairs<Loud, Soft>({ 0: 1 } satisfies Loud, { 0: 2 } satisfies Soft, impl1, impl3, impl5(impl1));
+	const patternValue = pairs<Loud, Soft>({ 0: 1 } satisfies Loud, { 0: 2 } satisfies Soft, impl1, impl3, impl5);
 	true && (loud = patternValue[0], true) && (soft = patternValue[1], true);
 	let v!: Arguments;
 	const args: [number, number, Loud, Soft] = [
@@ -196,43 +177,15 @@ export const impl2 = { fmt: (arg0: Soft, arg1: FormatterType): ResultType<undefi
 export const impl3 = { clone: (arg0: Soft, _at?: LocationType): Soft => {
 	return clone2(arg0);
 } };
-export function impl4(supertrait0: {
-	readonly clone: (value: Loud, at?: LocationType) => Loud;
-} & {
-	"cloneFrom"?(target: Loud, source: Loud, at?: LocationType): undefined;
-}): {
-	"mark"(arg0: Loud): number;
-	readonly Clone: {
-		readonly clone: (value: Loud, at?: LocationType) => Loud;
-	} & {
-		"cloneFrom"?(target: Loud, source: Loud, at?: LocationType): undefined;
-	};
-} {
-	const record = {
-		mark: (arg0: Loud): number => {
-			return mark(arg0);
-		},
-		Clone: supertrait0
-	};
-	return record;
-}
-export function impl5(supertrait0: {
-	readonly clone: (value: Loud, at?: LocationType) => Loud;
-} & {
-	"cloneFrom"?(target: Loud, source: Loud, at?: LocationType): undefined;
-}): {
-	"pairs"(arg0: Loud, arg1: Soft): [Loud, Soft];
-	readonly Clone: {
-		readonly clone: (value: Loud, at?: LocationType) => Loud;
-	} & {
-		"cloneFrom"?(target: Loud, source: Loud, at?: LocationType): undefined;
-	};
-} {
-	const record2 = {
-		pairs: (arg0: Loud, arg1: Soft): [Loud, Soft] => {
-			return pairs<Loud, Soft>(arg0, arg1, supertrait0, impl3, record2);
-		},
-		Clone: supertrait0
-	};
-	return record2;
-}
+export const impl4 = {
+	mark: (arg0: Loud): number => {
+		return mark(arg0);
+	},
+	Clone: impl1
+};
+export const impl5 = {
+	pairs: (arg0: Loud, arg1: Soft): [Loud, Soft] => {
+		return pairs<Loud, Soft>(arg0, arg1, impl1, impl3, impl5);
+	},
+	Clone: impl1
+};

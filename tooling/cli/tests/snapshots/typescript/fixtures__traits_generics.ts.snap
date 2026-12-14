@@ -342,17 +342,12 @@ export function apply(function_: {
 export function makeAdder(amount: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_346387(amount);
+	return closureOf$[crate]_378588(amount);
+}
+export interface SequenceTypes {
+	readonly A0: unknown;
 }
 export type SequenceRecord<
-	Self,
-	Associated0
-> = {
-	"first"(arg0: Self, caller0?: LocationType): Associated0;
-	readonly START: () => number;
-	readonly Item_drop?: ((value: Associated0) => void) | undefined;
-};
-export type SequenceObjectRecord<
 	Self,
 	Associated0
 > = {
@@ -868,7 +863,8 @@ export function main(): undefined {
 	{
 		let unwound4 = false;
 		try {
-			loop: for (const item of shapes) {
+			const len = shapes.length;
+			loop: for (let i = 0; i < len; i = i + 1) {
 				const shape: DynType<{
 					"area"(arg0: unknown, caller0?: LocationType): number;
 				} & {
@@ -879,7 +875,17 @@ export function main(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}> = item;
+				}> = shapes[i] as DynType<{
+					"area"(arg0: unknown, caller0?: LocationType): number;
+				} & {
+					readonly Shape: {
+						"area"(arg0: unknown, caller0?: LocationType): number;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>;
 				let v14!: Arguments;
 				const dyn: DynType<{
 					"area"(arg0: unknown, caller0?: LocationType): number;
@@ -1045,12 +1051,14 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v20);
-			loop2: for (const item2 of [
+			const items: number[] = [
 				0,
 				7,
 				-2
-			] satisfies number[]) {
-				const value2: number = item2;
+			] satisfies number[];
+			const len2 = items.length;
+			loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+				const value2: number = items[i2] as number;
 				let v21!: Arguments;
 				const args41: [RustStringType] = [describe<number>(value2, impl23)] satisfies [RustStringType];
 				const args42: Argument[] = [Fmt.arg(args41[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -1067,12 +1075,14 @@ export function main(): undefined {
 				}]);
 				print(v21);
 			}
-			loop3: for (const item3 of [
+			const items2: number[] = [
 				0,
 				7,
 				255
-			] satisfies number[]) {
-				const value3: number = item3;
+			] satisfies number[];
+			const len3 = items2.length;
+			loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+				const value3: number = items2[i3] as number;
 				let v22!: Arguments;
 				const args43: [RustStringType] = [describe<number>(value3, impl24)] satisfies [RustStringType];
 				const args44: Argument[] = [Fmt.arg(args43[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -1163,10 +1173,11 @@ export function main(): undefined {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			});
-			loop4: for (const item4 of ranked) {
-				const item5: Ranked = item4;
+			const len4 = ranked.length;
+			loop4: for (let i4 = 0; i4 < len4; i4 = i4 + 1) {
+				const item: Ranked = ranked[i4] as Ranked;
 				let v24!: Arguments;
-				const args47: [Ranked] = [item5] satisfies [Ranked];
+				const args47: [Ranked] = [item] satisfies [Ranked];
 				const args48: Argument[] = [Fmt.arg(args47[0], impl26.fmt)] satisfies Argument[];
 				v24 = Fmt.compose(["ranked item = ", "\n"], args48, [{
 					arg: 0,
@@ -1182,7 +1193,7 @@ export function main(): undefined {
 				print(v24);
 			}
 			live2 = false;
-			const items: DynType<{
+			const items3: DynType<{
 				"area"(arg0: unknown, caller0?: LocationType): number;
 			} & {
 				readonly Shape: {
@@ -1197,7 +1208,7 @@ export function main(): undefined {
 			{
 				let unwound3 = false;
 				try {
-					loop5: for (const item6 of items) {
+					loop5: for (const item2 of items3) {
 						taken = taken + 1;
 						const shape2: DynType<{
 							"area"(arg0: unknown, caller0?: LocationType): number;
@@ -1209,7 +1220,7 @@ export function main(): undefined {
 							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
-						}> = item6;
+						}> = item2;
 						{
 							let unwound2 = false;
 							try {
@@ -1255,26 +1266,28 @@ export function main(): undefined {
 				} catch (thrown3) {
 					unwound3 = true;
 					unwinding(thrown3, () => {
-						Vec.dropEach(items.slice(taken), (rest) => {
+						Vec.dropEach(items3.slice(taken), (rest) => {
 							Dyn.drop(rest);
 						});
 					});
 					throw thrown3;
 				} finally {
 					if (!unwound3) {
-						Vec.dropEach(items.slice(taken), (rest) => {
+						Vec.dropEach(items3.slice(taken), (rest) => {
 							Dyn.drop(rest);
 						});
 					}
 				}
 			}
-			loop6: for (const item7 of [
+			const items4: number[] = [
 				0,
 				1,
 				10,
 				-2
-			] satisfies number[]) {
-				const amount: number = item7;
+			] satisfies number[];
+			const len5 = items4.length;
+			loop6: for (let i5 = 0; i5 < len5; i5 = i5 + 1) {
+				const amount: number = items4[i5] as number;
 				let v26!: Arguments;
 				const args51: [number, number] = [makeAdder(amount)(3, panicSite17, Location.stdAt(stdSite0)), amount] satisfies [number, number];
 				const args52: Argument[] = [Fmt.arg(args51[1], I32.Display.fmt), Fmt.arg(args51[0], I32.Debug.fmt)] satisfies Argument[];
@@ -1305,12 +1318,14 @@ export function main(): undefined {
 				}]);
 				print(v26);
 			}
-			loop7: for (const item8 of [
+			const items5: [Scalar, Scalar][] = [
 				[{ 0: 1 } satisfies Scalar, { 0: 2 } satisfies Scalar] satisfies [Scalar, Scalar],
 				[{ 0: -3 } satisfies Scalar, { 0: 3 } satisfies Scalar] satisfies [Scalar, Scalar],
 				[{ 0: 9 } satisfies Scalar, { 0: 0 } satisfies Scalar] satisfies [Scalar, Scalar]
-			] satisfies [Scalar, Scalar][]) {
-				const pair: [Scalar, Scalar] = item8;
+			] satisfies [Scalar, Scalar][];
+			const len6 = items5.length;
+			loop7: for (let i6 = 0; i6 < len6; i6 = i6 + 1) {
+				const pair: [Scalar, Scalar] = items5[i6] as [Scalar, Scalar];
 				let v27!: Arguments;
 				const copy: Scalar = pair[0];
 				const s3: Scalar = { 0: copy[0] } satisfies Scalar;
@@ -1470,19 +1485,19 @@ export const impl37 = { partialCmp: (arg0: Priority, arg1: Priority, _at?: Locat
 export const impl34 = { cmp: (arg0: Priority, arg1: Priority): OrderingType => {
 	return cmp2(arg0, arg1);
 } };
-const closureOf$[crate]_346387 = (amount2: number): {
+const closureOf$[crate]_378588 = (amount2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const amount3: number = amount2;
-	return Island.closureMade("[crate]:346387", [amount2], (value: number): number => {
+	return Island.closureMade("[crate]:378588", [amount2], (value: number): number => {
 		return I32.add(value, amount3, panicSite12);
 	});
 };
-Island.registerClosure("[crate]:346387", Island.of<[number]>({
+Island.registerClosure("[crate]:378588", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.i32.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_346387);
+}), closureOf$[crate]_378588);

@@ -4,10 +4,10 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, U16, Usize, Fmt, print, Island, Option } from "@rydshift/mirror";
 import type { Arguments, Argument, LocationType } from "@rydshift/mirror";
-type Selected<T> = {
+export type Selected<T> = {
 	0: T;
 };
-const Selected = {
+export const Selected = {
 	incremented: function(self: Selected<number>): number {
 		return Option.unwrapOr(U8.checkedAdd(self[0], INCREMENT()), 0);
 	},
@@ -15,8 +15,8 @@ const Selected = {
 		return Option.unwrapOr(U16.checkedAdd(self[0], INCREMENT2()), 0);
 	}
 };
-type ConstSelected = {};
-const ConstSelected = {
+export type ConstSelected = {};
+export const ConstSelected = {
 	output: function(): number | bigint {
 		return OUTPUT();
 	},
@@ -186,4 +186,4 @@ export function main(): undefined {
 	print(v8);
 	return;
 }
-Island.registerValue("[crate]:8496", Selected.incremented);
+Island.registerValue("[crate]:9700", Selected.incremented);

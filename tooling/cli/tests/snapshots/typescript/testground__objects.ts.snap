@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, some, ok, err, panicLiteral, unwinding, continued, continueUnwinding, Option, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Ptr, some, ok, err, panicLiteral, unwinding, continued, continueUnwinding, Option, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, ErrorVtable, OptionType, ResultType, Arguments, Argument, ErasedIteratorRecord, Ref, RcType, RefCellType, BorrowRefType, BorrowRefMutType, ParseIntErrorType, FormatterType, SliceMut, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/objects.rs", 69, 9);
 const panicSite1 = Location.at("tooling/testground/src/objects.rs", 181, 26);
@@ -953,6 +953,8 @@ export function check(value: number): ResultType<number, DynType<ErrorVtable>> {
 	return ok(parsed);
 }
 export function upcasts(): undefined {
+	const stepsAddress = Ptr.storage(0n);
+	const countdownAddress = Ptr.storage(0n);
 	const vt = impl3;
 	const greeter: DynType<{
 		"greet"(arg0: unknown): RustStringType;
@@ -2020,6 +2022,7 @@ export function upcasts(): undefined {
 	}
 }
 export function shared(): undefined {
+	const borrowedAddress = Ptr.storage(0n);
 	const concrete: RcType<RefCellType<Steps>> = Rc.new(RefCell.new({
 		label: "walk",
 		count: 0
@@ -4532,7 +4535,7 @@ export const impl22 = { description: (arg0: {
 }["call"]): string => {
 	return description(arg0);
 } };
-Island.registerValue("[crate]:6011", answer);
+Island.registerValue("[crate]:6560", answer);
 Dyn.textErrorLayout({
 	size: 24,
 	align: 8,

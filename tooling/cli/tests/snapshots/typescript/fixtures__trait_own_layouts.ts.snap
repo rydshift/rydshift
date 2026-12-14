@@ -18,7 +18,7 @@ const panicSite8 = Location.at("tooling/fixtures/src/trait_own_layouts.rs", 108,
 const panicSite9 = Location.at("tooling/fixtures/src/trait_own_layouts.rs", 112, 43);
 const panicSite10 = Location.at("tooling/fixtures/src/trait_own_layouts.rs", 117, 42);
 const panicSite11 = Location.at("tooling/fixtures/src/trait_own_layouts.rs", 128, 47);
-type Logged = {
+export type Logged = {
 	0: number;
 };
 export function fmt(self: Logged, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -184,13 +184,13 @@ export function ranked<
 		}
 	}
 }
-type Plain = {
+export type Plain = {
 	0: number[];
 };
 export function values(self: Plain): number[] {
 	return Vec.Clone(U32.Clone, void 0, Location.stdAt(stdSite1)).clone(self[0]);
 }
-type Overriding = {
+export type Overriding = {
 	0: number[];
 };
 export function values2(self: Overriding): number[] {
@@ -293,7 +293,7 @@ export function ranked2<
 		}
 	}
 }
-function throughBound<R>(ranking: R, dictionary1: RankingRecord<R>, layout0: SortLayout, drop0?: (value: R) => void): [Logged, number][] {
+export function throughBound<R>(ranking: R, dictionary1: RankingRecord<R>, layout0: SortLayout, drop0?: (value: R) => void): [Logged, number][] {
 	return dictionary1.ranked(ranking, (value: number): Logged => {
 		return { 0: U32.rem(value, 7, panicSite4) } satisfies Logged;
 	}, impl8, impl7, {
@@ -317,7 +317,7 @@ function throughBound<R>(ranking: R, dictionary1: RankingRecord<R>, layout0: Sor
 		">::{{closure}}"
 	]), "[identity]", [layout0]), panicSite5);
 }
-function handedOn<
+export function handedOn<
 	R,
 	K,
 	Parameter2 extends {
@@ -374,10 +374,10 @@ function handedOn<
 		}
 	}
 }
-function bySix(value: number): Logged {
+export function bySix(value: number): Logged {
 	return { 0: U32.rem(value, 6, panicSite7) } satisfies Logged;
 }
-function values3(): number[] {
+export function values3(): number[] {
 	return Vec.made([
 		17,
 		3,
@@ -585,7 +585,7 @@ export function main(): undefined {
 		"call"(arg0: Plain, arg1: {
 			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Logged;
 		}["call"], caller0?: LocationType, traitCaller?: LocationType): [Logged, number][];
-	}["call"] = pointed$[crate]_345417;
+	}["call"] = pointed$[crate]_377618;
 	let v6!: Arguments;
 	const args11: [[Logged, number][]] = [taken(plain, bySix)] satisfies [[Logged, number][]];
 	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(Tuple.Debug<[Logged, number]>([impl0, U32.Debug])).fmt)] satisfies Argument[];
@@ -726,8 +726,8 @@ export const impl10 = {
 		return ranked2(arg0, arg1, dictionary2, dictionary3, dictionary4, dictionary5, dictionary6, dictionary7, required0, drop0);
 	}
 };
-Island.registerValue("[crate]:10175", bySix);
-const pointed$[crate]_345417: {
+Island.registerValue("[crate]:11393", bySix);
+const pointed$[crate]_377618: {
 	"call"(arg0: Plain, arg1: {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Logged;
 	}["call"], caller0?: LocationType, traitCaller?: LocationType): [Logged, number][];
@@ -763,4 +763,4 @@ const pointed$[crate]_345417: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, void 0);
 };
-Island.registerValue("[crate]:345417", pointed$[crate]_345417);
+Island.registerValue("[crate]:377618", pointed$[crate]_377618);

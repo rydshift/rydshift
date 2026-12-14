@@ -1,0 +1,62 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.module_homes {
+    public enum errors {
+        public struct Error {
+            public var inner: RydshiftMirror.Box<crate.module_homes.errors.ErrorImpl>
+
+            public init(inner: RydshiftMirror.Box<crate.module_homes.errors.ErrorImpl>) {
+                self.inner = inner
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                try crate.module_homes.errors.ErrorImpl._drop(value.inner.value)
+            }
+        }
+
+        public struct ErrorImpl {
+            public var line: Swift.UInt
+
+            public init(line: Swift.UInt) {
+                self.line = line
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                var place: Self = value
+                try crate.module_homes.errors.impl0.drop(&place)
+            }
+        }
+
+        public enum impl0 {
+            public typealias Value = crate.module_homes.errors.ErrorImpl
+
+            public static func drop(_ this: inout crate.module_homes.errors.ErrorImpl) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    var value: RydshiftMirror.Arguments
+                    let args: RydshiftMirror.Tuple1<Swift.UInt> = RydshiftMirror.Tuple1(this.line)
+                    let value_1: Swift.UInt = args._0
+                    let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_1, formatter)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_0)]
+                    value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("drop error at line "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value)
+                }
+                return
+            }
+        }
+    }
+}
+
+extension crate.module_homes.errors.Error {
+    public static func at(_ line: Swift.UInt) throws(RydshiftMirror.Panic) -> crate.module_homes.errors.Error {
+        return crate.module_homes.errors.Error(inner: RydshiftMirror.Box<crate.module_homes.errors.ErrorImpl>(crate.module_homes.errors.ErrorImpl(line: line)))
+    }
+
+    public static func line(_ this: crate.module_homes.errors.Error) throws(RydshiftMirror.Panic) -> Swift.UInt {
+        return this.inner.value.line
+    }
+}

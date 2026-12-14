@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -380,9 +380,9 @@ extension crate {
                                                 RydshiftMirror.Panics.unwinding(panic_6, called_closure_14)
                                                 throw panic_6
                                             }
-                                            let operand_19: Swift.Optional<crate.std_drop_fallbacks.Noisy> = .`some`(value_38)
+                                            let operand_19: crate.std_drop_fallbacks.Noisy = value_38
                                             let value_41 = operand_18!
-                                            let value_42 = operand_19!
+                                            let value_42 = operand_19
                                             let value_43 = { (value_39: crate.std_drop_fallbacks.Noisy) throws(RydshiftMirror.Panic) -> crate.std_drop_fallbacks.Noisy in
                                                 var live_value_39: Swift.Bool = true
                                                 do throws(RydshiftMirror.Panic) {
@@ -451,9 +451,9 @@ extension crate {
                                                     RydshiftMirror.Panics.unwinding(panic_9, called_closure_17)
                                                     throw panic_9
                                                 }
-                                                let operand_21: Swift.Optional<crate.std_drop_fallbacks.Noisy> = .`some`(value_46)
+                                                let operand_21: crate.std_drop_fallbacks.Noisy = value_46
                                                 let value_48 = operand_20!
-                                                let value_49 = operand_21!
+                                                let value_49 = operand_21
                                                 let value_50 = { (value_47: crate.std_drop_fallbacks.Noisy) throws(RydshiftMirror.Panic) -> crate.std_drop_fallbacks.Noisy in
                                                     var live_value_47: Swift.Bool = true
                                                     do throws(RydshiftMirror.Panic) {
@@ -671,8 +671,8 @@ extension crate {
         }
 
         public static func parts() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<Swift.Optional<crate.std_drop_fallbacks.Noisy>> = .`some`(try crate.std_drop_fallbacks.`some`(RydshiftMirror.Str("filter kept")))
-            let value_1 = operand!
+            let operand: Swift.Optional<crate.std_drop_fallbacks.Noisy> = try crate.std_drop_fallbacks.`some`(RydshiftMirror.Str("filter kept"))
+            let value_1 = operand
             let value_2 = { (value: crate.std_drop_fallbacks.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 return value.name.endsWith(RydshiftMirror.Str("kept"))
             }
@@ -708,8 +708,8 @@ extension crate {
                     value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("filter gave "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                     try RydshiftMirror.Io.print(value_3)
                 }
-                let operand_2: Swift.Optional<Swift.Optional<crate.std_drop_fallbacks.Noisy>> = .`some`(try crate.std_drop_fallbacks.`some`(RydshiftMirror.Str("filter rejected")))
-                let value_6 = operand_2!
+                let operand_2: Swift.Optional<crate.std_drop_fallbacks.Noisy> = try crate.std_drop_fallbacks.`some`(RydshiftMirror.Str("filter rejected"))
+                let value_6 = operand_2
                 let value_7 = { (value_5: crate.std_drop_fallbacks.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
                     return value_5.name.endsWith(RydshiftMirror.Str("kept"))
                 }
@@ -1093,8 +1093,8 @@ extension crate {
                         try crate.std_drop_fallbacks.Noisy._drop(payload.1)
                     }
                 }
-                let operand_2: Swift.Optional<Swift.Optional<crate.std_drop_fallbacks.Noisy>> = .`some`(try crate.std_drop_fallbacks.`some`(RydshiftMirror.Str("zip alone left")))
-                let value_6 = operand_2!
+                let operand_2: Swift.Optional<crate.std_drop_fallbacks.Noisy> = try crate.std_drop_fallbacks.`some`(RydshiftMirror.Str("zip alone left"))
+                let value_6 = operand_2
                 let value_7 = Swift.Optional<crate.std_drop_fallbacks.Noisy>.none
                 if case .none = value_7 {
                     if case .`some`(let payload_2) = value_6 {
@@ -1162,8 +1162,8 @@ extension crate {
                             value_13 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("zip gave a pair "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_5)
                             try RydshiftMirror.Io.print(value_13)
                         }
-                        let operand_6: Swift.Optional<Swift.Optional<crate.std_drop_fallbacks.Noisy>> = .`some`(try crate.std_drop_fallbacks.`some`(RydshiftMirror.Str("xor only")))
-                        let value_15 = operand_6!
+                        let operand_6: Swift.Optional<crate.std_drop_fallbacks.Noisy> = try crate.std_drop_fallbacks.`some`(RydshiftMirror.Str("xor only"))
+                        let value_15 = operand_6
                         let value_16 = Swift.Optional<crate.std_drop_fallbacks.Noisy>.none
                         if case .`some`(let first) = value_15 {
                             if case .`some`(let second) = value_16 {
@@ -1486,7 +1486,7 @@ extension crate {
                 let other: crate.std_drop_fallbacks.Held = crate.std_drop_fallbacks.Held(RydshiftMirror.Str("map_or_else map"))
                 var live_other: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let operand: Swift.Optional<RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy>> = .`some`(try crate.std_drop_fallbacks.ok(RydshiftMirror.Str("map_or_else value")))
+                    let operand: RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy> = try crate.std_drop_fallbacks.ok(RydshiftMirror.Str("map_or_else value"))
                     live_held = false
                     let held_1: crate.std_drop_fallbacks.Held = held
                     var owned_held_1: Swift.Bool = true
@@ -1517,7 +1517,7 @@ extension crate {
                             try crate.std_drop_fallbacks.Held._drop(held_1)
                         }
                     }
-                    let operand_1: Swift.Optional<RydshiftMirror.Owning<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy>> = .`some`(RydshiftMirror.Owning(value, drop: called_closure_0))
+                    let operand_1: RydshiftMirror.Owning<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy> = RydshiftMirror.Owning(value, drop: called_closure_0)
                     live_other = false
                     let other_1: crate.std_drop_fallbacks.Held = other
                     var owned_other_1: Swift.Bool = true
@@ -1542,8 +1542,8 @@ extension crate {
                             throw panic_1
                         }
                     }
-                    let value_3 = operand!
-                    let value_4 = operand_1!
+                    let value_3 = operand
+                    let value_4 = operand_1
                     let value_5 = { (argument: crate.std_drop_fallbacks.Noisy) throws(RydshiftMirror.Panic) -> crate.std_drop_fallbacks.Noisy in
                         let called_closure_0: () throws(RydshiftMirror.Panic) -> crate.std_drop_fallbacks.Noisy = { () throws(RydshiftMirror.Panic) -> crate.std_drop_fallbacks.Noisy in
                             return try value_4.call(argument)
@@ -1601,7 +1601,7 @@ extension crate {
                         let held_2: crate.std_drop_fallbacks.Held = crate.std_drop_fallbacks.Held(RydshiftMirror.Str("unwrap_or_else uncalled"))
                         var live_held_2: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
-                            let operand_3: Swift.Optional<RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy>> = .`some`(try crate.std_drop_fallbacks.ok(RydshiftMirror.Str("unwrap_or_else value")))
+                            let operand_3: RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy> = try crate.std_drop_fallbacks.ok(RydshiftMirror.Str("unwrap_or_else value"))
                             live_held_2 = false
                             let held_3: crate.std_drop_fallbacks.Held = held_2
                             var owned_held_3: Swift.Bool = true
@@ -1626,7 +1626,7 @@ extension crate {
                                     throw panic_2
                                 }
                             }
-                            let value_11 = operand_3!
+                            let value_11 = operand_3
                             let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                 if RydshiftMirror.Live.holds(owned_held_3) {
                                     owned_held_3 = false
@@ -1666,7 +1666,7 @@ extension crate {
                                 let held_4: crate.std_drop_fallbacks.Held = crate.std_drop_fallbacks.Held(RydshiftMirror.Str("unwrap_or_else called"))
                                 var live_held_4: Swift.Bool = true
                                 do throws(RydshiftMirror.Panic) {
-                                    let operand_5: Swift.Optional<RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy>> = .`some`(try crate.std_drop_fallbacks.err(RydshiftMirror.Str("unwrap_or_else error")))
+                                    let operand_5: RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy> = try crate.std_drop_fallbacks.err(RydshiftMirror.Str("unwrap_or_else error"))
                                     live_held_4 = false
                                     let held_5: crate.std_drop_fallbacks.Held = held_4
                                     var owned_held_5: Swift.Bool = true
@@ -1701,7 +1701,7 @@ extension crate {
                                             throw panic_3
                                         }
                                     }
-                                    let value_19 = operand_5!
+                                    let value_19 = operand_5
                                     let called_closure_9: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                         if RydshiftMirror.Live.holds(owned_held_5) {
                                             owned_held_5 = false
@@ -1741,7 +1741,7 @@ extension crate {
                                         let held_6: crate.std_drop_fallbacks.Held = crate.std_drop_fallbacks.Held(RydshiftMirror.Str("inspect"))
                                         var live_held_6: Swift.Bool = true
                                         do throws(RydshiftMirror.Panic) {
-                                            let operand_7: Swift.Optional<Swift.Optional<crate.std_drop_fallbacks.Noisy>> = .`some`(try crate.std_drop_fallbacks.`some`(RydshiftMirror.Str("inspected")))
+                                            let operand_7: Swift.Optional<crate.std_drop_fallbacks.Noisy> = try crate.std_drop_fallbacks.`some`(RydshiftMirror.Str("inspected"))
                                             live_held_6 = false
                                             let held_7: crate.std_drop_fallbacks.Held = held_6
                                             var owned_held_7: Swift.Bool = true
@@ -1760,7 +1760,7 @@ extension crate {
                                                 }
                                                 return
                                             }
-                                            let value_28 = operand_7!
+                                            let value_28 = operand_7
                                             let called_closure_13: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                                 if RydshiftMirror.Live.holds(owned_held_7) {
                                                     owned_held_7 = false
@@ -1801,7 +1801,7 @@ extension crate {
                                                 let held_8: crate.std_drop_fallbacks.Held = crate.std_drop_fallbacks.Held(RydshiftMirror.Str("inspect uncalled"))
                                                 var live_held_8: Swift.Bool = true
                                                 do throws(RydshiftMirror.Panic) {
-                                                    let operand_10: Swift.Optional<Swift.Optional<crate.std_drop_fallbacks.Noisy>> = .`some`(Swift.Optional<crate.std_drop_fallbacks.Noisy>.none)
+                                                    let operand_10: Swift.Optional<crate.std_drop_fallbacks.Noisy> = Swift.Optional<crate.std_drop_fallbacks.Noisy>.none
                                                     live_held_8 = false
                                                     let held_9: crate.std_drop_fallbacks.Held = held_8
                                                     var owned_held_9: Swift.Bool = true
@@ -1820,7 +1820,7 @@ extension crate {
                                                         }
                                                         return
                                                     }
-                                                    let value_36 = operand_10!
+                                                    let value_36 = operand_10
                                                     let called_closure_17: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                                         if RydshiftMirror.Live.holds(owned_held_9) {
                                                             owned_held_9 = false
@@ -1861,7 +1861,7 @@ extension crate {
                                                         let held_10: crate.std_drop_fallbacks.Held = crate.std_drop_fallbacks.Held(RydshiftMirror.Str("result inspect"))
                                                         var live_held_10: Swift.Bool = true
                                                         do throws(RydshiftMirror.Panic) {
-                                                            let operand_13: Swift.Optional<RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy>> = .`some`(try crate.std_drop_fallbacks.ok(RydshiftMirror.Str("result inspected")))
+                                                            let operand_13: RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy> = try crate.std_drop_fallbacks.ok(RydshiftMirror.Str("result inspected"))
                                                             live_held_10 = false
                                                             let held_11: crate.std_drop_fallbacks.Held = held_10
                                                             var owned_held_11: Swift.Bool = true
@@ -1880,7 +1880,7 @@ extension crate {
                                                                 }
                                                                 return
                                                             }
-                                                            let value_44 = operand_13!
+                                                            let value_44 = operand_13
                                                             let called_closure_21: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                                                 if RydshiftMirror.Live.holds(owned_held_11) {
                                                                     owned_held_11 = false
@@ -1920,7 +1920,7 @@ extension crate {
                                                                 let held_12: crate.std_drop_fallbacks.Held = crate.std_drop_fallbacks.Held(RydshiftMirror.Str("inspect_err uncalled"))
                                                                 var live_held_12: Swift.Bool = true
                                                                 do throws(RydshiftMirror.Panic) {
-                                                                    let operand_15: Swift.Optional<RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy>> = .`some`(try crate.std_drop_fallbacks.ok(RydshiftMirror.Str("inspect_err value")))
+                                                                    let operand_15: RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy> = try crate.std_drop_fallbacks.ok(RydshiftMirror.Str("inspect_err value"))
                                                                     live_held_12 = false
                                                                     let held_13: crate.std_drop_fallbacks.Held = held_12
                                                                     var owned_held_13: Swift.Bool = true
@@ -1939,7 +1939,7 @@ extension crate {
                                                                         }
                                                                         return
                                                                     }
-                                                                    let value_51 = operand_15!
+                                                                    let value_51 = operand_15
                                                                     let called_closure_25: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                                                         if RydshiftMirror.Live.holds(owned_held_13) {
                                                                             owned_held_13 = false
@@ -1979,7 +1979,7 @@ extension crate {
                                                                         let held_14: crate.std_drop_fallbacks.Held = crate.std_drop_fallbacks.Held(RydshiftMirror.Str("is_ok_and"))
                                                                         var live_held_14: Swift.Bool = true
                                                                         do throws(RydshiftMirror.Panic) {
-                                                                            let operand_17: Swift.Optional<RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy>> = .`some`(try crate.std_drop_fallbacks.ok(RydshiftMirror.Str("is_ok_and value")))
+                                                                            let operand_17: RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy> = try crate.std_drop_fallbacks.ok(RydshiftMirror.Str("is_ok_and value"))
                                                                             live_held_14 = false
                                                                             let held_15: crate.std_drop_fallbacks.Held = held_14
                                                                             var owned_held_15: Swift.Bool = true
@@ -2003,7 +2003,7 @@ extension crate {
                                                                                     throw panic_4
                                                                                 }
                                                                             }
-                                                                            let value_57 = operand_17!
+                                                                            let value_57 = operand_17
                                                                             let called_closure_29: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                                                                 if RydshiftMirror.Live.holds(owned_held_15) {
                                                                                     owned_held_15 = false
@@ -2051,7 +2051,7 @@ extension crate {
                                                                             let held_16: crate.std_drop_fallbacks.Held = crate.std_drop_fallbacks.Held(RydshiftMirror.Str("is_ok_and uncalled"))
                                                                             var live_held_16: Swift.Bool = true
                                                                             do throws(RydshiftMirror.Panic) {
-                                                                                let operand_19: Swift.Optional<RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy>> = .`some`(try crate.std_drop_fallbacks.err(RydshiftMirror.Str("is_ok_and error")))
+                                                                                let operand_19: RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy> = try crate.std_drop_fallbacks.err(RydshiftMirror.Str("is_ok_and error"))
                                                                                 live_held_16 = false
                                                                                 let held_17: crate.std_drop_fallbacks.Held = held_16
                                                                                 var owned_held_17: Swift.Bool = true
@@ -2075,7 +2075,7 @@ extension crate {
                                                                                         throw panic_5
                                                                                     }
                                                                                 }
-                                                                                let value_64 = operand_19!
+                                                                                let value_64 = operand_19
                                                                                 let called_closure_32: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                                                                     if RydshiftMirror.Live.holds(owned_held_17) {
                                                                                         owned_held_17 = false
@@ -2123,7 +2123,7 @@ extension crate {
                                                                                 let held_18: crate.std_drop_fallbacks.Held = crate.std_drop_fallbacks.Held(RydshiftMirror.Str("filter predicate"))
                                                                                 var live_held_18: Swift.Bool = true
                                                                                 do throws(RydshiftMirror.Panic) {
-                                                                                    let operand_21: Swift.Optional<Swift.Optional<crate.std_drop_fallbacks.Noisy>> = .`some`(try crate.std_drop_fallbacks.`some`(RydshiftMirror.Str("filter by owning closure")))
+                                                                                    let operand_21: Swift.Optional<crate.std_drop_fallbacks.Noisy> = try crate.std_drop_fallbacks.`some`(RydshiftMirror.Str("filter by owning closure"))
                                                                                     live_held_18 = false
                                                                                     let held_19: crate.std_drop_fallbacks.Held = held_18
                                                                                     var owned_held_19: Swift.Bool = true
@@ -2131,7 +2131,7 @@ extension crate {
                                                                                         _ = held_19
                                                                                         return value_69.name.isEmpty
                                                                                     }
-                                                                                    let value_71 = operand_21!
+                                                                                    let value_71 = operand_21
                                                                                     let called_closure_35: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                                                                                         if RydshiftMirror.Live.holds(owned_held_19) {
                                                                                             owned_held_19 = false
@@ -2776,9 +2776,9 @@ extension crate {
                 RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                 throw panic
             }
-            let operand_1: Swift.Optional<crate.std_drop_fallbacks.Noisy> = .`some`(value)
+            let operand_1: crate.std_drop_fallbacks.Noisy = value
             let value_1 = operand!
-            let value_2 = operand_1!
+            let value_2 = operand_1
             let value_3 = { (ignored: crate.std_drop_fallbacks.Noisy) throws(RydshiftMirror.Panic) -> crate.std_drop_fallbacks.Noisy in
                 do throws(RydshiftMirror.Panic) {
                     try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("map_or closure panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_fallbacks.rs", line: (243 as Swift.UInt32), column: (9 as Swift.UInt32)))
@@ -2839,9 +2839,9 @@ extension crate {
                 RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                 throw panic
             }
-            let operand_1: Swift.Optional<crate.std_drop_fallbacks.Noisy> = .`some`(value)
+            let operand_1: crate.std_drop_fallbacks.Noisy = value
             let value_2 = operand!
-            let value_3 = operand_1!
+            let value_3 = operand_1
             let value_4 = { (value_1: crate.std_drop_fallbacks.Noisy) throws(RydshiftMirror.Panic) -> crate.std_drop_fallbacks.Noisy in
                 var live_value_1: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
@@ -2895,8 +2895,8 @@ extension crate {
         }
 
         public static func panic_case_filter_rejected_drop_panics() throws(RydshiftMirror.Panic) -> () {
-            let operand_1: Swift.Optional<Swift.Optional<crate.std_drop_fallbacks.Noisy>> = .`some`(Swift.Optional<crate.std_drop_fallbacks.Noisy>.`some`(try crate.std_drop_fallbacks.Noisy.panicking(RydshiftMirror.Str("filter rejected panics"))))
-            let value = operand_1!
+            let operand_1: Swift.Optional<crate.std_drop_fallbacks.Noisy> = Swift.Optional<crate.std_drop_fallbacks.Noisy>.`some`(try crate.std_drop_fallbacks.Noisy.panicking(RydshiftMirror.Str("filter rejected panics")))
+            let value = operand_1
             let value_1 = { (ignored: crate.std_drop_fallbacks.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
                 return false
             }
@@ -2944,7 +2944,7 @@ extension crate {
             let held: crate.std_drop_fallbacks.Held = crate.std_drop_fallbacks.Held(RydshiftMirror.Str("filter predicate panicking"))
             var live_held: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let operand: Swift.Optional<Swift.Optional<crate.std_drop_fallbacks.Noisy>> = .`some`(try crate.std_drop_fallbacks.`some`(RydshiftMirror.Str("filter value held")))
+                let operand: Swift.Optional<crate.std_drop_fallbacks.Noisy> = try crate.std_drop_fallbacks.`some`(RydshiftMirror.Str("filter value held"))
                 live_held = false
                 let held_1: crate.std_drop_fallbacks.Held = held
                 var owned_held_1: Swift.Bool = true
@@ -2952,7 +2952,7 @@ extension crate {
                     _ = held_1
                     try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("filter predicate panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_fallbacks.rs", line: (268 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
-                let value_1 = operand!
+                let value_1 = operand
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(owned_held_1) {
                         owned_held_1 = false
@@ -3213,8 +3213,8 @@ extension crate {
         }
 
         public static func panic_case_zip_alone_drop_panics() throws(RydshiftMirror.Panic) -> () {
-            let operand_1: Swift.Optional<Swift.Optional<crate.std_drop_fallbacks.Noisy>> = .`some`(Swift.Optional<crate.std_drop_fallbacks.Noisy>.`some`(try crate.std_drop_fallbacks.Noisy.panicking(RydshiftMirror.Str("zip alone panics"))))
-            let value = operand_1!
+            let operand_1: Swift.Optional<crate.std_drop_fallbacks.Noisy> = Swift.Optional<crate.std_drop_fallbacks.Noisy>.`some`(try crate.std_drop_fallbacks.Noisy.panicking(RydshiftMirror.Str("zip alone panics")))
+            let value = operand_1
             let value_1 = Swift.Optional<crate.std_drop_fallbacks.Noisy>.none
             if case .none = value_1 {
                 if case .`some`(let payload) = value {
@@ -3327,7 +3327,7 @@ extension crate {
             let held: crate.std_drop_fallbacks.Held = crate.std_drop_fallbacks.Held(RydshiftMirror.Str("unwrap_or_else panicking"))
             var live_held: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let operand: Swift.Optional<RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy>> = .`some`(try crate.std_drop_fallbacks.err(RydshiftMirror.Str("unwrap_or_else error handed")))
+                let operand: RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy> = try crate.std_drop_fallbacks.err(RydshiftMirror.Str("unwrap_or_else error handed"))
                 live_held = false
                 let held_1: crate.std_drop_fallbacks.Held = held
                 var owned_held_1: Swift.Bool = true
@@ -3343,7 +3343,7 @@ extension crate {
                         throw panic
                     }
                 }
-                let value_1 = operand!
+                let value_1 = operand
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(owned_held_1) {
                         owned_held_1 = false
@@ -3405,7 +3405,7 @@ extension crate {
                 let other: crate.std_drop_fallbacks.Held = crate.std_drop_fallbacks.Held(RydshiftMirror.Str("map_or_else map panicking"))
                 var live_other: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
-                    let operand: Swift.Optional<RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy>> = .`some`(try crate.std_drop_fallbacks.ok(RydshiftMirror.Str("map_or_else value handed")))
+                    let operand: RydshiftMirror.RustResult<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy> = try crate.std_drop_fallbacks.ok(RydshiftMirror.Str("map_or_else value handed"))
                     live_held = false
                     let held_1: crate.std_drop_fallbacks.Held = held
                     var owned_held_1: Swift.Bool = true
@@ -3436,7 +3436,7 @@ extension crate {
                             try crate.std_drop_fallbacks.Held._drop(held_1)
                         }
                     }
-                    let operand_1: Swift.Optional<RydshiftMirror.Owning<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy>> = .`some`(RydshiftMirror.Owning(value, drop: called_closure_0))
+                    let operand_1: RydshiftMirror.Owning<crate.std_drop_fallbacks.Noisy, crate.std_drop_fallbacks.Noisy> = RydshiftMirror.Owning(value, drop: called_closure_0)
                     live_other = false
                     let other_1: crate.std_drop_fallbacks.Held = other
                     var owned_other_1: Swift.Bool = true
@@ -3452,8 +3452,8 @@ extension crate {
                             throw panic_1
                         }
                     }
-                    let value_2 = operand!
-                    let value_3 = operand_1!
+                    let value_2 = operand
+                    let value_3 = operand_1
                     let value_4 = { (argument: crate.std_drop_fallbacks.Noisy) throws(RydshiftMirror.Panic) -> crate.std_drop_fallbacks.Noisy in
                         let called_closure_0: () throws(RydshiftMirror.Panic) -> crate.std_drop_fallbacks.Noisy = { () throws(RydshiftMirror.Panic) -> crate.std_drop_fallbacks.Noisy in
                             return try value_3.call(argument)

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, RustString, Fmt, Dyn, Closure, print, Island, Vec, Mem, ok, err, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, deref, Rc, Weak, Cell, RefCell, OnceCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, PoisonError, Discriminant, HashMap, BTreeMap, LinkedList, Reverse, AssertUnwindSafe, RangeTo, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, RustString, Fmt, Dyn, Closure, print, Island, Vec, Mem, Ptr, ok, err, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, Range, deref, Rc, Weak, Cell, RefCell, OnceCell, BorrowRef, BorrowRefMut, Mutex, MutexGuard, RwLock, RwLockReadGuard, PoisonError, Discriminant, HashMap, BTreeMap, LinkedList, Reverse, AssertUnwindSafe, RangeTo, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument, ErasedIteratorRecord, RangeType, Ref, RcType, WeakType, CellType, RefCellType, OnceCellType, BorrowRefType, BorrowRefMutType, MutexType, MutexGuardType, RwLockType, RwLockReadGuardType, PoisonErrorType, SliceMut, HashMapType, BTreeMapType, LinkedListType, RustStringType, ReverseType, AssertUnwindSafeType, RangeToType, RandomStateType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/held_standards.rs", 25, 13);
 const panicSite1 = Location.at("tooling/testground/src/held_standards.rs", 34, 6);
@@ -204,7 +204,7 @@ export function drop(self: Noisy): undefined {
 export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_137595(base, by);
+	return closureOf$[crate]_143175(base, by);
 }
 export function noisy(label: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
@@ -213,7 +213,7 @@ export function noisy(label: number): {
 	{
 		let unwound = false;
 		try {
-			return closureOf$[crate]_137605(held[0]);
+			return closureOf$[crate]_143185(held[0]);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -2176,6 +2176,7 @@ export function sinkOf<F extends {
 	return v;
 }
 export function objects(): undefined {
+	const functionsAddress = Ptr.storage(0n);
 	const base: number = 40;
 	let v!: Arguments;
 	const vt = {
@@ -2466,16 +2467,16 @@ export function main(): undefined {
 	print(Fmt.compose(["end\n"], [], []));
 	return;
 }
-const closureOf$[crate]_137595 = (base2: number, by2: number): {
+const closureOf$[crate]_143175 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:137595", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:143175", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:137595", Island.of<[number, number]>({
+Island.registerClosure("[crate]:143175", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -2483,20 +2484,20 @@ Island.registerClosure("[crate]:137595", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_137595);
-const closureOf$[crate]_137605 = (held2: number): {
+}), closureOf$[crate]_143175);
+const closureOf$[crate]_143185 = (held2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const held3: number = held2;
-	return Island.closureMade("[crate]:137605", [held2], (): number => {
+	return Island.closureMade("[crate]:143185", [held2], (): number => {
 		return held3;
 	});
 };
-Island.registerClosure("[crate]:137605", Island.of<[number]>({
+Island.registerClosure("[crate]:143185", Island.of<[number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 	},
 	decode: (reader) => {
 		return [Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_137605);
+}), closureOf$[crate]_143185);

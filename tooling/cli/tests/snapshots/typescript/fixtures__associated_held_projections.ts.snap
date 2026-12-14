@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, IntegerCrossing, RustString, Fmt, Closure, print, Island, Vec, unwrapSome, unwinding, Option, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, IntegerCrossing, RustString, Fmt, Closure, print, Island, Vec, unwrapSome, unwinding, Option, Tuple, ref, deref, lentField, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, FormatterType, TypeLambda, Applied, RustStringType, ArrayIter, Remade, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/associated_held_projections.rs", 33, 48);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
@@ -18,6 +18,16 @@ function dropGlue0<F>(value: OptionType<F>, drop0?: (value: F) => void): void {
 		}
 	}
 }
+function dropGlue2<U>(value: U[], drop0?: (value: U) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue1<U>(value: [RustStringType, U[]], drop0?: (value: U) => void): void {
+	dropGlue2(value[1], drop0);
+}
 export type ShapedRecord<
 	Self,
 	Associated0 extends TypeLambda
@@ -31,29 +41,16 @@ export type ShapedRecord<
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
+	readonly Shape_drop?: (<U>(drop0?: (value: U) => void) => ((value: Applied<Associated0, [U]>) => void) | undefined) | undefined;
 };
-export type ShapedObjectRecord<
-	Self,
-	Associated0 extends TypeLambda
-> = {
-	readonly shape_0: <U>(dictionary1: {
-		"fmt"(value: U, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}) => {
-		"fmt"(value: Applied<Associated0, [U]>, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-};
-type Boxy = {};
+export type Boxy = {};
 export type AdvanceRecord<Self> = {
 	"advance"(arg0: Self | Ref<Self>): OptionType<RustStringType>;
 };
 export type AdvanceObjectRecord<Self> = {
 	"advance"(arg0: Self | Ref<Self>): OptionType<RustStringType>;
 };
-type Packed<
+export type Packed<
 	I,
 	S,
 	Associated0
@@ -91,7 +88,7 @@ export function advance<
 } & {
 	readonly Item_drop?: ((value: F) => void) | undefined;
 }, dictionary5: ShapedRecord<S, Associated0>, drop0?: (value: I) => void, drop1?: (value: F) => void, drop2?: (value: S) => void): OptionType<RustStringType> {
-	const held: OptionType<F> = Iter.next(Iter.fromRecordHybrid(self[0], dictionary1));
+	const held: OptionType<F> = Iter.next(Iter.fromRecordHybrid(lentField(self, 0), dictionary1));
 	let s!: Remade<{
 		"call"(arg0: F, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"]>;
@@ -181,15 +178,15 @@ export function advance<
 	}
 	return Option.map(held, s);
 }
-function offset(base: number, by: number): {
+export function offset(base: number, by: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_20178(base, by);
+	return closureOf$[crate]_22380(base, by);
 }
-function advanced<T>(value: T | Ref<T>, dictionary1: AdvanceRecord<T>, drop0?: (value: T) => void): OptionType<RustStringType> {
+export function advanced<T>(value: T | Ref<T>, dictionary1: AdvanceRecord<T>, drop0?: (value: T) => void): OptionType<RustStringType> {
 	return dictionary1.advance(value);
 }
-function dropped<T>(value: T, dictionary1: AdvanceRecord<T>, drop0?: (value: T) => void): OptionType<RustStringType> {
+export function dropped<T>(value: T, dictionary1: AdvanceRecord<T>, drop0?: (value: T) => void): OptionType<RustStringType> {
 	{
 		let unwound = false;
 		try {
@@ -250,7 +247,11 @@ export function main(): undefined {
 	let v!: Arguments;
 	const args: [OptionType<RustStringType>] = [advanced<Packed<ArrayIter<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>, Boxy, [RustStringType, number[]]>>(packed, impl1({
+	}["call"]>, Boxy, [RustStringType, number[]]>>(packed, impl1<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"], Boxy, impl0_Shape>({
 		next: (iterator: ArrayIter<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
@@ -284,7 +285,11 @@ export function main(): undefined {
 	let v2!: Arguments;
 	const args3: [OptionType<RustStringType>, OptionType<RustStringType>] = [advanced<Packed<ArrayIter<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>, Boxy, [RustStringType, number[]]>>(packed, impl1({
+	}["call"]>, Boxy, [RustStringType, number[]]>>(packed, impl1<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"], Boxy, impl0_Shape>({
 		next: (iterator: ArrayIter<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
@@ -384,7 +389,11 @@ export function main(): undefined {
 	let v3!: Arguments;
 	const args5: [OptionType<RustStringType>] = [dropped<Packed<ArrayIter<{
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"]>, Boxy, [RustStringType, number[]]>>(moved, impl1({
+	}["call"]>, Boxy, [RustStringType, number[]]>>(moved, impl1<ArrayIter<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"], Boxy, impl0_Shape>({
 		next: (iterator: ArrayIter<{
 			"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 		}["call"]>) => {
@@ -420,17 +429,24 @@ export function main(): undefined {
 export interface impl0_Shape extends TypeLambda {
 	readonly target: [RustStringType, this["arguments"][0][]];
 }
-export const impl0 = { shape_0: <U>(dictionary1: {
-	"fmt"(value: U, formatter: FormatterType): unknown;
-} & {
-	readonly trustedRandomAccess?: boolean | undefined;
-}): {
-	"fmt"(value: [RustStringType, U[]], formatter: FormatterType): unknown;
-} & {
-	readonly trustedRandomAccess?: boolean | undefined;
-} => {
-	return Tuple.Debug<[RustStringType, U[]]>([RustString.Debug, Vec.Debug(dictionary1)]);
-} };
+export const impl0 = {
+	Shape_drop: <U>(drop?: (value: U) => void): ((value: [RustStringType, U[]]) => void) | undefined => {
+		return (value: [RustStringType, U[]]): void => {
+			dropGlue1(value, drop);
+		};
+	},
+	shape_0: <U>(dictionary1: {
+		"fmt"(value: U, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}): {
+		"fmt"(value: [RustStringType, U[]], formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	} => {
+		return Tuple.Debug<[RustStringType, U[]]>([RustString.Debug, Vec.Debug(dictionary1)]);
+	}
+};
 export function impl1<
 	I,
 	F extends {
@@ -467,16 +483,16 @@ export function impl1<
 	} };
 	return record;
 }
-const closureOf$[crate]_20178 = (base2: number, by2: number): {
+const closureOf$[crate]_22380 = (base2: number, by2: number): {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const base3: number = base2;
 	const by3: number = by2;
-	return Island.closureMade("[crate]:20178", [base2, by2], (): number => {
+	return Island.closureMade("[crate]:22380", [base2, by2], (): number => {
 		return I32.add(base3, by3, panicSite1);
 	});
 };
-Island.registerClosure("[crate]:20178", Island.of<[number, number]>({
+Island.registerClosure("[crate]:22380", Island.of<[number, number]>({
 	encode: (writer, value) => {
 		Island.i32.encode(writer, value[0]);
 		Island.i32.encode(writer, value[1]);
@@ -484,4 +500,4 @@ Island.registerClosure("[crate]:20178", Island.of<[number, number]>({
 	decode: (reader) => {
 		return [Island.i32.decode(reader), Island.i32.decode(reader)];
 	}
-}), closureOf$[crate]_20178);
+}), closureOf$[crate]_22380);

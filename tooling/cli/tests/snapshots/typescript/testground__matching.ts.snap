@@ -378,10 +378,7 @@ export function number_(value: number): string {
 		return "negative special";
 	}
 	if (!matched && value === 4) {
-		if (false) {
-			matched = true;
-			return "never";
-		}
+		{}
 	}
 	if (!matched && true && 1 <= value && value <= 5) {
 		matched = true;
@@ -582,7 +579,7 @@ export function paired(value: [OptionType<number>, Shape]): number {
 	let matched: boolean = false;
 	let number_2!: number;
 	let radius!: number;
-	if (!matched && true && true && value[0] !== null && (number_2 = unwrapSome<number>(value[0]), true) && true && value[1].tag === "Circle" && (radius = value[1][0], true)) {
+	if (!matched && true && true && value[0] !== null && (number_2 = value[0], true) && true && value[1].tag === "Circle" && (radius = value[1][0], true)) {
 		matched = true;
 		return I32.add(number_2, radius, panicSite3);
 	}
@@ -597,7 +594,7 @@ export function paired(value: [OptionType<number>, Shape]): number {
 		return I32.mul(width, height, panicSite4);
 	}
 	let number_3!: number;
-	if (!matched && true && true && value[0] !== null && (number_3 = unwrapSome<number>(value[0]), true) && (false || true && value[1].tag === "Empty" || true && value[1].tag === "Named" && true)) {
+	if (!matched && true && true && value[0] !== null && (number_3 = value[0], true) && (false || true && value[1].tag === "Empty" || true && value[1].tag === "Named" && true)) {
 		matched = true;
 		return number_3;
 	}

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Str, Fmt, print, Island, Vec, some, unwrapSome, panicArguments, unwinding, Option, Range, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Str, Fmt, print, Island, Vec, some, unwrapSome, panicArguments, unwinding, Option, Range, ref, deref, lent, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, SliceMut, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 import { drop as drop_2, drop_4, ticks } from "./kit.ts";
 import type { Loud, Tick } from "./kit.ts";
@@ -238,7 +238,11 @@ export function fromIter4<
 			{
 				let unwound = false;
 				try {
-					return { 0: Option.unwrapOr(Iter.next(Iter.fromRecordHybrid(made, dictionary1.intoIter_0)), 0) } satisfies Head;
+					return { 0: Option.unwrapOr(Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return made;
+					}, (value: Associated0) => {
+						made = value;
+					})), dictionary1.intoIter_0)), 0) } satisfies Head;
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -556,7 +560,7 @@ export function lengths(names: Loud[]): MapIter<Loud, number | bigint> {
 			{
 				let unwound2 = false;
 				try {
-					s = closureOf$[crate]_65706();
+					s = closureOf$[crate]_68595();
 					live2 = false;
 				} catch (thrown2) {
 					unwound2 = true;
@@ -1945,10 +1949,10 @@ export const impl9 = {
 	IntoIter_drop: dropGlue3,
 	intoIter_0: impl7
 };
-const closureOf$[crate]_65706 = (): {
+const closureOf$[crate]_68595 = (): {
 	"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] => {
-	return Island.closureMade("[crate]:65706", [], (loud: Loud): number | bigint => {
+	return Island.closureMade("[crate]:68595", [], (loud: Loud): number | bigint => {
 		{
 			let unwound = false;
 			try {
@@ -1967,9 +1971,9 @@ const closureOf$[crate]_65706 = (): {
 		}
 	});
 };
-Island.registerClosure("[crate]:65706", Island.of<[]>({
+Island.registerClosure("[crate]:68595", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_65706);
+}), closureOf$[crate]_68595);

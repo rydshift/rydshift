@@ -22,7 +22,7 @@ function dropGlue2(value: Noisy[]): void {
 		dropGlue0(element);
 	});
 }
-type Noisy = {
+export type Noisy = {
 	0: number;
 };
 export function drop(self: Noisy): undefined {
@@ -45,7 +45,7 @@ export function drop(self: Noisy): undefined {
 }
 export function clone(self: Noisy): Noisy {
 	if (self[0] === 0) {
-		panicArguments(Fmt.compose(["no clone of 0"], [], []), panicSite0);
+		return panicArguments(Fmt.compose(["no clone of 0"], [], []), panicSite0);
 	}
 	let v!: Arguments;
 	const args: [number] = [self[0]] satisfies [number];
@@ -64,7 +64,7 @@ export function clone(self: Noisy): Noisy {
 	print(v);
 	return { 0: U32.add(self[0], 100, panicSite1) } satisfies Noisy;
 }
-function duplicate<Value>(value: Value, dictionary1: {
+export function duplicate<Value>(value: Value, dictionary1: {
 	readonly clone: (value: Value, at?: LocationType) => Value;
 } & {
 	"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
@@ -72,32 +72,7 @@ function duplicate<Value>(value: Value, dictionary1: {
 	return dictionary1.clone(value, panicSite2);
 }
 export function main(): undefined {
-	const s2: unknown = Vec.new() satisfies unknown;
-	const held: Noisy = { 0: 1 } satisfies Noisy;
-	let s!: Noisy;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: 2 } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
-	const original: Noisy[] = Vec.made([held, s] satisfies Noisy[], {
+	const original: Noisy[] = Vec.made([{ 0: 1 } satisfies Noisy, { 0: 2 } satisfies Noisy] satisfies Noisy[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -107,14 +82,14 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	let live2 = true;
+	let live = true;
 	{
-		let unwound10 = false;
+		let unwound9 = false;
 		try {
 			const copied: Noisy[] = Vec.Clone(impl1, dropGlue0, Location.stdAt(stdSite0)).clone(original);
-			let live3 = true;
+			let live2 = true;
 			{
-				let unwound9 = false;
+				let unwound8 = false;
 				try {
 					let v!: Arguments;
 					const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(copied))] satisfies [number | bigint];
@@ -132,9 +107,9 @@ export function main(): undefined {
 					}]);
 					print(v);
 					const generic: Noisy[] = duplicate<Noisy[]>(original, Vec.Clone(impl1, dropGlue0, Location.stdAt(stdSite0)), dropGlue1);
-					let live4 = true;
+					let live3 = true;
 					{
-						let unwound8 = false;
+						let unwound7 = false;
 						try {
 							let v2!: Arguments;
 							const args3: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(generic))] satisfies [number | bigint];
@@ -151,37 +126,37 @@ export function main(): undefined {
 								debugHex: null
 							}]);
 							print(v2);
-							live4 = false;
-							dropGlue1(generic);
 							live3 = false;
-							dropGlue1(copied);
+							dropGlue1(generic);
 							live2 = false;
+							dropGlue1(copied);
+							live = false;
 							dropGlue1(original);
-							const held2: Noisy = { 0: 3 } satisfies Noisy;
-							let s3!: number;
-							let live5 = true;
+							const held: Noisy = { 0: 3 } satisfies Noisy;
+							let s!: number;
+							let live4 = true;
 							{
-								let unwound2 = false;
+								let unwound = false;
 								try {
-									s3 = IntegerCrossing.narrowHybrid(3);
-									live5 = false;
-								} catch (thrown2) {
-									unwound2 = true;
-									unwinding(thrown2, () => {
-										if (live5) {
-											dropGlue0(held2);
+									s = IntegerCrossing.narrowHybrid(3);
+									live4 = false;
+								} catch (thrown) {
+									unwound = true;
+									unwinding(thrown, () => {
+										if (live4) {
+											dropGlue0(held);
 										}
 									});
-									throw thrown2;
+									throw thrown;
 								} finally {
-									if (!unwound2) {
-										if (live5) {
-											dropGlue0(held2);
+									if (!unwound) {
+										if (live4) {
+											dropGlue0(held);
 										}
 									}
 								}
 							}
-							const repeated: Noisy[] = Vec.made(Vec.fromElem(held2, s3, impl1, dropGlue0), {
+							const repeated: Noisy[] = Vec.made(Vec.fromElem(held, s, impl1, dropGlue0), {
 								size: 4,
 								align: 4,
 								copy: false,
@@ -191,9 +166,9 @@ export function main(): undefined {
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
-							let live6 = true;
+							let live5 = true;
 							{
-								let unwound7 = false;
+								let unwound6 = false;
 								try {
 									let v3!: Arguments;
 									const args5: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(repeated))] satisfies [number | bigint];
@@ -210,33 +185,33 @@ export function main(): undefined {
 										debugHex: null
 									}]);
 									print(v3);
-									live6 = false;
+									live5 = false;
 									dropGlue1(repeated);
-									const held3: Noisy = { 0: 4 } satisfies Noisy;
-									let s4!: number;
-									let live7 = true;
+									const held2: Noisy = { 0: 4 } satisfies Noisy;
+									let s2!: number;
+									let live6 = true;
 									{
-										let unwound3 = false;
+										let unwound2 = false;
 										try {
-											s4 = IntegerCrossing.narrowHybrid(0);
-											live7 = false;
-										} catch (thrown3) {
-											unwound3 = true;
-											unwinding(thrown3, () => {
-												if (live7) {
-													dropGlue0(held3);
+											s2 = IntegerCrossing.narrowHybrid(0);
+											live6 = false;
+										} catch (thrown2) {
+											unwound2 = true;
+											unwinding(thrown2, () => {
+												if (live6) {
+													dropGlue0(held2);
 												}
 											});
-											throw thrown3;
+											throw thrown2;
 										} finally {
-											if (!unwound3) {
-												if (live7) {
-													dropGlue0(held3);
+											if (!unwound2) {
+												if (live6) {
+													dropGlue0(held2);
 												}
 											}
 										}
 									}
-									const none: Noisy[] = Vec.made(Vec.fromElem(held3, s4, impl1, dropGlue0), {
+									const none: Noisy[] = Vec.made(Vec.fromElem(held2, s2, impl1, dropGlue0), {
 										size: 4,
 										align: 4,
 										copy: false,
@@ -247,7 +222,7 @@ export function main(): undefined {
 										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 									});
 									{
-										let unwound6 = false;
+										let unwound5 = false;
 										try {
 											let v4!: Arguments;
 											const args7: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(none))] satisfies [number | bigint];
@@ -267,7 +242,7 @@ export function main(): undefined {
 											let v5!: Noisy[];
 											let tmp!: Noisy[] | undefined;
 											{
-												let unwound4 = false;
+												let unwound3 = false;
 												try {
 													const t: Noisy[] = [{ 0: 5 } satisfies Noisy] satisfies Noisy[];
 													tmp = t;
@@ -281,16 +256,16 @@ export function main(): undefined {
 														identity: "[identity]",
 														discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 													});
-												} catch (thrown4) {
-													unwound4 = true;
-													unwinding(thrown4, () => {
+												} catch (thrown3) {
+													unwound3 = true;
+													unwinding(thrown3, () => {
 														if (tmp !== void 0) {
 															dropGlue2(tmp);
 														}
 													});
-													throw thrown4;
+													throw thrown3;
 												} finally {
-													if (!unwound4) {
+													if (!unwound3) {
 														if (tmp !== void 0) {
 															dropGlue2(tmp);
 														}
@@ -298,9 +273,9 @@ export function main(): undefined {
 												}
 											}
 											const sliced: Noisy[] = v5;
-											let live8 = true;
+											let live7 = true;
 											{
-												let unwound5 = false;
+												let unwound4 = false;
 												try {
 													let v6!: Arguments;
 													const args9: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(sliced))] satisfies [number | bigint];
@@ -317,97 +292,97 @@ export function main(): undefined {
 														debugHex: null
 													}]);
 													print(v6);
-													live8 = false;
+													live7 = false;
 													dropGlue1(sliced);
 													print(Fmt.compose(["end\n"], [], []));
 													return;
-												} catch (thrown5) {
-													unwound5 = true;
-													unwinding(thrown5, () => {
-														if (live8) {
+												} catch (thrown4) {
+													unwound4 = true;
+													unwinding(thrown4, () => {
+														if (live7) {
 															dropGlue1(sliced);
 														}
 													});
-													throw thrown5;
+													throw thrown4;
 												} finally {
-													if (!unwound5) {
-														if (live8) {
+													if (!unwound4) {
+														if (live7) {
 															dropGlue1(sliced);
 														}
 													}
 												}
 											}
-										} catch (thrown6) {
-											unwound6 = true;
-											unwinding(thrown6, () => {
+										} catch (thrown5) {
+											unwound5 = true;
+											unwinding(thrown5, () => {
 												dropGlue1(none);
 											});
-											throw thrown6;
+											throw thrown5;
 										} finally {
-											if (!unwound6) {
+											if (!unwound5) {
 												dropGlue1(none);
 											}
 										}
 									}
-								} catch (thrown7) {
-									unwound7 = true;
-									unwinding(thrown7, () => {
-										if (live6) {
+								} catch (thrown6) {
+									unwound6 = true;
+									unwinding(thrown6, () => {
+										if (live5) {
 											dropGlue1(repeated);
 										}
 									});
-									throw thrown7;
+									throw thrown6;
 								} finally {
-									if (!unwound7) {
-										if (live6) {
+									if (!unwound6) {
+										if (live5) {
 											dropGlue1(repeated);
 										}
 									}
 								}
 							}
-						} catch (thrown8) {
-							unwound8 = true;
-							unwinding(thrown8, () => {
-								if (live4) {
+						} catch (thrown7) {
+							unwound7 = true;
+							unwinding(thrown7, () => {
+								if (live3) {
 									dropGlue1(generic);
 								}
 							});
-							throw thrown8;
+							throw thrown7;
 						} finally {
-							if (!unwound8) {
-								if (live4) {
+							if (!unwound7) {
+								if (live3) {
 									dropGlue1(generic);
 								}
 							}
 						}
 					}
-				} catch (thrown9) {
-					unwound9 = true;
-					unwinding(thrown9, () => {
-						if (live3) {
+				} catch (thrown8) {
+					unwound8 = true;
+					unwinding(thrown8, () => {
+						if (live2) {
 							dropGlue1(copied);
 						}
 					});
-					throw thrown9;
+					throw thrown8;
 				} finally {
-					if (!unwound9) {
-						if (live3) {
+					if (!unwound8) {
+						if (live2) {
 							dropGlue1(copied);
 						}
 					}
 				}
 			}
-		} catch (thrown10) {
-			unwound10 = true;
-			unwinding(thrown10, () => {
-				if (live2) {
+		} catch (thrown9) {
+			unwound9 = true;
+			unwinding(thrown9, () => {
+				if (live) {
 					dropGlue1(original);
 				}
 			});
-			throw thrown10;
+			throw thrown9;
 		} finally {
-			if (!unwound10) {
-				if (live2) {
+			if (!unwound9) {
+				if (live) {
 					dropGlue1(original);
 				}
 			}
@@ -415,61 +390,10 @@ export function main(): undefined {
 	}
 }
 export function panicCaseVecClone(): undefined {
-	const s4: unknown = Vec.new() satisfies unknown;
-	const held2: Noisy = { 0: 1 } satisfies Noisy;
-	let s2!: Noisy;
-	let s3!: Noisy;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			const held: Noisy = { 0: 0 } satisfies Noisy;
-			let s!: Noisy;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: 2 } satisfies Noisy;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue0(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue0(held);
-						}
-					}
-				}
-			}
-			s2 = held;
-			s3 = s;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			}
-		}
-	}
 	const original: Noisy[] = Vec.made([
-		held2,
-		s2,
-		s3
+		{ 0: 1 } satisfies Noisy,
+		{ 0: 0 } satisfies Noisy,
+		{ 0: 2 } satisfies Noisy
 	] satisfies Noisy[], {
 		size: 4,
 		align: 4,
@@ -481,11 +405,11 @@ export function panicCaseVecClone(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
-		let unwound4 = false;
+		let unwound2 = false;
 		try {
 			const copied: Noisy[] = Vec.Clone(impl1, dropGlue0, Location.stdAt(stdSite0)).clone(original);
 			{
-				let unwound3 = false;
+				let unwound = false;
 				try {
 					let v!: Arguments;
 					const args: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(copied))] satisfies [number | bigint];
@@ -503,87 +427,36 @@ export function panicCaseVecClone(): undefined {
 					}]);
 					print(v);
 					return;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						dropGlue1(copied);
 					});
-					throw thrown3;
+					throw thrown;
 				} finally {
-					if (!unwound3) {
+					if (!unwound) {
 						dropGlue1(copied);
 					}
 				}
 			}
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				dropGlue1(original);
 			});
-			throw thrown4;
+			throw thrown2;
 		} finally {
-			if (!unwound4) {
+			if (!unwound2) {
 				dropGlue1(original);
 			}
 		}
 	}
 }
 export function panicCaseGenericVecClone(): undefined {
-	const s4: unknown = Vec.new() satisfies unknown;
-	const held2: Noisy = { 0: 1 } satisfies Noisy;
-	let s2!: Noisy;
-	let s3!: Noisy;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			const held: Noisy = { 0: 0 } satisfies Noisy;
-			let s!: Noisy;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: 2 } satisfies Noisy;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue0(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue0(held);
-						}
-					}
-				}
-			}
-			s2 = held;
-			s3 = s;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue0(held2);
-				}
-			}
-		}
-	}
 	const original: Noisy[] = Vec.made([
-		held2,
-		s2,
-		s3
+		{ 0: 1 } satisfies Noisy,
+		{ 0: 0 } satisfies Noisy,
+		{ 0: 2 } satisfies Noisy
 	] satisfies Noisy[], {
 		size: 4,
 		align: 4,
@@ -595,33 +468,33 @@ export function panicCaseGenericVecClone(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
-		let unwound4 = false;
+		let unwound2 = false;
 		try {
 			const _copied: Noisy[] = duplicate<Noisy[]>(original, Vec.Clone(impl1, dropGlue0, Location.stdAt(stdSite0)), dropGlue1);
 			{
-				let unwound3 = false;
+				let unwound = false;
 				try {
 					return;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
 						dropGlue1(_copied);
 					});
-					throw thrown3;
+					throw thrown;
 				} finally {
-					if (!unwound3) {
+					if (!unwound) {
 						dropGlue1(_copied);
 					}
 				}
 			}
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				dropGlue1(original);
 			});
-			throw thrown4;
+			throw thrown2;
 		} finally {
-			if (!unwound4) {
+			if (!unwound2) {
 				dropGlue1(original);
 			}
 		}

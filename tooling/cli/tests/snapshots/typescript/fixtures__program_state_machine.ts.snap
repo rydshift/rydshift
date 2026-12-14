@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, Str, RustString, Fmt, Formatter, Dyn, print, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, ref, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, Str, RustString, Fmt, Formatter, Dyn, print, Vec, some, ok, err, panicLiteral, unwinding, Option, Result, Tuple, fieldRef, RefRecord, deref, Rc, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, RcType, RefCellType, BorrowRefType, BorrowRefMutType, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/program_state_machine.rs", 27, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/program_state_machine.rs", 95, 22);
@@ -80,7 +80,7 @@ export type ObserverRecord<Self> = {
 export type ObserverObjectRecord<Self> = {
 	"update"(arg0: Self | Ref<Self>, arg1: string, arg2: string): undefined;
 };
-type EventLog = {
+export type EventLog = {
 	messages: RustStringType[];
 };
 export function fmt(self: EventLog, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -139,7 +139,7 @@ export function update(self: EventLog, machine: string, transition: string): und
 	Vec.push(s, v);
 	return;
 }
-type EventCounter = {
+export type EventCounter = {
 	count: number | bigint;
 };
 export function fmt2(self: EventCounter, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -152,7 +152,7 @@ export function update2(self: EventCounter, _machine: string, _transition: strin
 	self.count = Usize.add(self.count, 1, panicSite0);
 	return;
 }
-type SharedObserver = DynType<{
+export type SharedObserver = DynType<{
 	"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 } & {
 	readonly Observer: {
@@ -163,7 +163,7 @@ type SharedObserver = DynType<{
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }, RcType<RefCellType<unknown>>>;
-type TrafficState = "Red" | "Green" | "Yellow" | "Flashing";
+export type TrafficState = "Red" | "Green" | "Yellow" | "Flashing";
 export function fmt3(self: TrafficState, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const s: FormatterType = f;
 	let v!: string;
@@ -226,7 +226,7 @@ export function fmt4(self: TrafficState, formatter: FormatterType): ResultType<u
 	const name: string = v;
 	return Formatter.writeStr(formatter, name);
 }
-type TrafficEvent = "Timer" | "Emergency" | "Reset";
+export type TrafficEvent = "Timer" | "Emergency" | "Reset";
 export function fmt5(self: TrafficEvent, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const s: FormatterType = f;
 	let v!: string;
@@ -251,14 +251,14 @@ export function fmt5(self: TrafficEvent, f: FormatterType): ResultType<undefined
 export function clone2(self: TrafficEvent): TrafficEvent {
 	return self;
 }
-type History = {
+export type History = {
 	description: RustStringType;
 	previous: OptionType<History>;
 };
 export function fmt6(self: History, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "History", ["description", "previous"], [self.description, self.previous], [RustString.Debug, Option.Debug(impl19)]);
 }
-type TrafficLight = {
+export type TrafficLight = {
 	state: TrafficState;
 	history: OptionType<History>;
 	observers: DynType<{
@@ -273,7 +273,7 @@ type TrafficLight = {
 		readonly [Dyn.PLACED]?: boolean;
 	}, RcType<RefCellType<unknown>>>[];
 };
-const TrafficLight = {
+export const TrafficLight = {
 	subscribe: function(self: TrafficLight, observer: DynType<{
 		"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 	} & {
@@ -408,18 +408,24 @@ const TrafficLight = {
 		]);
 		v2 = RustString.format(v3);
 		const description: RustStringType = v2;
-		const s: RustStringType = RustString.Clone.clone(description);
-		const place: TrafficLight = self;
-		const value2: OptionType<History> = some({
-			description: s,
-			previous: Option.take(ref(() => {
-				return place.history;
-			}, (value: OptionType<History>) => {
-				place.history = value;
-			}))
+		const value: OptionType<History> = some({
+			description: RustString.Clone.clone(description),
+			previous: Option.take(fieldRef(self, "history"))
 		} satisfies History);
-		self.history = value2;
-		loop: for (const item of self.observers) {
+		self.history = value;
+		const items: DynType<{
+			"update"(arg0: unknown, arg1: string, arg2: string): undefined;
+		} & {
+			readonly Observer: {
+				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}, RcType<RefCellType<unknown>>>[] = self.observers;
+		const len = items.length;
+		loop: for (let i = 0; i < len; i = i + 1) {
 			const observer: DynType<{
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 			} & {
@@ -430,7 +436,17 @@ const TrafficLight = {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}, RcType<RefCellType<unknown>>> = item;
+			}, RcType<RefCellType<unknown>>> = items[i] as DynType<{
+				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
+			} & {
+				readonly Observer: {
+					"update"(arg0: unknown, arg1: string, arg2: string): undefined;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}, RcType<RefCellType<unknown>>>;
 			let tmp!: DynType<{
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 			} & {
@@ -606,7 +622,7 @@ export function default_4(): TrafficLight {
 		}, RcType<RefCellType<unknown>>>[]
 	} satisfies TrafficLight;
 }
-type VendingState = {
+export type VendingState = {
 	readonly tag: "Idle";
 } | {
 	readonly tag: "HasCredit";
@@ -729,7 +745,7 @@ export function eq2(self: VendingState, other: VendingState): boolean {
 export function assertFieldsAreEq(self: VendingState): undefined {
 	return;
 }
-type VendingEvent = {
+export type VendingEvent = {
 	readonly tag: "Insert";
 	0: number;
 } | {
@@ -776,7 +792,7 @@ export function fmt8(self: VendingEvent, f: FormatterType): ResultType<undefined
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type VendingError = {
+export type VendingError = {
 	readonly tag: "InsertMoney";
 } | {
 	readonly tag: "NotEnough";
@@ -852,7 +868,7 @@ export function eq3(self: VendingError, other: VendingError): boolean {
 export function assertFieldsAreEq2(self: VendingError): undefined {
 	return;
 }
-type VendingMachine = {
+export type VendingMachine = {
 	state: VendingState;
 	sales: [RustStringType, number][];
 	observers: DynType<{
@@ -867,7 +883,7 @@ type VendingMachine = {
 		readonly [Dyn.PLACED]?: boolean;
 	}, RcType<RefCellType<unknown>>>[];
 };
-const VendingMachine = {
+export const VendingMachine = {
 	subscribe: function(self: VendingMachine, observer: DynType<{
 		"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 	} & {
@@ -1029,7 +1045,19 @@ const VendingMachine = {
 		}]);
 		v2 = RustString.format(v3);
 		const description: RustStringType = v2;
-		loop: for (const item2 of self.observers) {
+		const items: DynType<{
+			"update"(arg0: unknown, arg1: string, arg2: string): undefined;
+		} & {
+			readonly Observer: {
+				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}, RcType<RefCellType<unknown>>>[] = self.observers;
+		const len = items.length;
+		loop: for (let i = 0; i < len; i = i + 1) {
 			const observer: DynType<{
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 			} & {
@@ -1040,7 +1068,17 @@ const VendingMachine = {
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}, RcType<RefCellType<unknown>>> = item2;
+			}, RcType<RefCellType<unknown>>> = items[i] as DynType<{
+				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
+			} & {
+				readonly Observer: {
+					"update"(arg0: unknown, arg1: string, arg2: string): undefined;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}, RcType<RefCellType<unknown>>>;
 			let tmp!: DynType<{
 				"update"(arg0: unknown, arg1: string, arg2: string): undefined;
 			} & {
@@ -1258,14 +1296,16 @@ export function main(): undefined {
 									Observer: vt2
 								}
 							});
-							loop: for (const item of [
+							const items: TrafficEvent[] = [
 								("Timer" satisfies TrafficEvent) as TrafficEvent,
 								("Timer" satisfies TrafficEvent) as TrafficEvent,
 								("Emergency" satisfies TrafficEvent) as TrafficEvent,
 								("Timer" satisfies TrafficEvent) as TrafficEvent,
 								("Reset" satisfies TrafficEvent) as TrafficEvent
-							] satisfies TrafficEvent[]) {
-								const event: TrafficEvent = item;
+							] satisfies TrafficEvent[];
+							const len = items.length;
+							loop: for (let i = 0; i < len; i = i + 1) {
+								const event: TrafficEvent = items[i] as TrafficEvent;
 								TrafficLight.dispatch(traffic, event);
 							}
 							let v!: Arguments;

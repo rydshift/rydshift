@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Island, Vec, some, unwinding, Tuple, RangeInclusive, Range, RangeFrom, ref, deref, asRef, RangeFull, Discriminant, RangeTo, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Island, Vec, Ptr, some, unwinding, Tuple, RangeInclusive, Range, RangeFrom, ref, derefPlace, asRef, RangeFull, Discriminant, RangeTo, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
 import type { DynType, OptionType, Arguments, Argument, RangeType, Ref, SliceMut, BoundType, SliceIndexRecord, SortLayout } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/slice_index_objects.rs", 58, 40);
 const panicSite1 = Location.at("tooling/fixtures/src/slice_index_objects.rs", 58, 52);
@@ -39,7 +39,7 @@ function dropGlue2(value: DynType<{
 function dropGlue3(value: Named): void {
 	Dyn.drop(value.index);
 }
-function measured<
+export function measured<
 	I,
 	Associated0 = unknown
 >(index: I, dictionary1: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, I, Associated0, Associated0 | Ref<Associated0>> & {
@@ -47,7 +47,7 @@ function measured<
 }, layout0: SortLayout, drop0?: (value: I) => void): number | bigint {
 	return Dyn.layoutOfValue(layout0, index).size;
 }
-function otherwise<
+export function otherwise<
 	I,
 	Associated0 = unknown
 >(_index: I, fallback: Associated0, dictionary1: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, I, Associated0, Associated0 | Ref<Associated0>> & {
@@ -55,7 +55,7 @@ function otherwise<
 }, drop0?: (value: I) => void): Associated0 {
 	return fallback;
 }
-function lent<
+export function lent<
 	I,
 	Associated0 = unknown
 >(_index: I, place: Associated0 | Ref<Associated0>, dictionary1: SliceIndexRecord<number[] | SliceMut<number>, number[] | SliceMut<number>, I, Associated0, Associated0 | Ref<Associated0>> & {
@@ -65,7 +65,7 @@ function lent<
 	v = place;
 	return v;
 }
-function textOtherwise<
+export function textOtherwise<
 	I,
 	Associated0 = unknown
 >(index: I, fallback: Associated0, dictionary1: SliceIndexRecord<string, Ref<string>, I, Associated0, Associated0 | Ref<Associated0>> & {
@@ -73,7 +73,7 @@ function textOtherwise<
 }, layout0: SortLayout, drop0?: (value: I) => void): [number | bigint, Associated0] {
 	return [Dyn.layoutOfValue(layout0, index).size, fallback] satisfies [number | bigint, Associated0];
 }
-type Named = {
+export type Named = {
 	name: string;
 	index: DynType<{
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -81,7 +81,8 @@ type Named = {
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
 };
-function ranges(): undefined {
+export function ranges(): undefined {
+	const heldAddress = Ptr.storage(0n);
 	const s22: unknown = Vec.new() satisfies unknown;
 	const held6: DynType<{
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -616,7 +617,7 @@ function ranges(): undefined {
 				2,
 				3
 			] satisfies number[];
-			Vec.fill(deref(lent<DynType<{
+			Vec.fill(derefPlace<number[] | SliceMut<number>>((lent<DynType<{
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
@@ -639,7 +640,7 @@ function ranges(): undefined {
 				readonly [Dyn.PLACED]?: boolean;
 			}>): void => {
 				Dyn.drop(value);
-			})), 7, U32.Clone);
+			}) as unknown) as number[] | SliceMut<number>), 7, U32.Clone);
 			let v3!: Arguments;
 			const args5: [number | bigint, number[]] = [IntegerCrossing.wideHybrid(Vec.len(ranges2)), window] satisfies [number | bigint, number[]];
 			const args6: Argument[] = [Fmt.arg(args5[1], Vec.Debug(U32.Debug).fmt), Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
@@ -769,7 +770,7 @@ function ranges(): undefined {
 		}
 	}
 }
-function positions(): undefined {
+export function positions(): undefined {
 	const position: DynType<{
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
@@ -997,7 +998,7 @@ function positions(): undefined {
 		}
 	}
 }
-function text(): undefined {
+export function text(): undefined {
 	const word: DynType<{
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
@@ -1203,12 +1204,17 @@ function text(): undefined {
 	{
 		let unwound4 = false;
 		try {
-			loop: for (const item of words) {
+			const len = words.length;
+			loop: for (let i = 0; i < len; i = i + 1) {
 				const each: DynType<{
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}> = item;
+				}> = words[i] as DynType<{
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>;
 				let v2!: Arguments;
 				const args3: [[number | bigint, string]] = [textOtherwise<DynType<{
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -1273,7 +1279,7 @@ function text(): undefined {
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 				},
-				vtable: { [Dyn.COPY_KEY]: "[crate]:288275" }
+				vtable: { [Dyn.COPY_KEY]: "[crate]:319686" }
 			});
 			{
 				let unwound3 = false;
@@ -1458,8 +1464,8 @@ export function main(): undefined {
 		}
 	}
 }
-Island.registerObject("[crate]:288275", Island.rangeFull, () => {
-	return { [Dyn.COPY_KEY]: "[crate]:288275" };
+Island.registerObject("[crate]:319686", Island.rangeFull, () => {
+	return { [Dyn.COPY_KEY]: "[crate]:319686" };
 }, {
 	size: 0,
 	align: 1,

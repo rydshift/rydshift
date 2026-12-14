@@ -510,10 +510,11 @@ extension crate {
                     let args_23: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_23)]
                     value_56 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil))], args_23)
                     let value_61: RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> = try value_58.writeFmt(value_56)
-                    let value_60 = unsized_sink.value
+                    let value_60 = unsized_sink
                     let args_24: (crate.format_writers.Clock, RydshiftMirror.RustResult<(), RydshiftMirror.FmtError>, RydshiftMirror.RustResult<(), RydshiftMirror.FmtError>) = (value_59, value_61, try crate.format_writers.write_hundreds(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.DynFmtWrite in
-                        return value_60
+                        return value_60.value
                     }, set: { (written_10: RydshiftMirror.DynFmtWrite) -> () in
+                        value_60.value = written_10
                     }), (42 as Swift.UInt8), RydshiftMirror.DynFmtWrite.Write.self, crate.format_writers.drop_glue_0.self))
                     let value_62: crate.format_writers.Clock = args_24.0
                     let called_closure_24: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_24: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -1215,7 +1216,7 @@ extension crate {
             }
 
             public static func id() -> RydshiftMirror.TypeId {
-                return RydshiftMirror.TypeId(low: 5958343831353128447, high: 10432323820903828832)
+                return RydshiftMirror.TypeId(low: 6848404215313073076, high: 13811343143194804795)
             }
         }
 

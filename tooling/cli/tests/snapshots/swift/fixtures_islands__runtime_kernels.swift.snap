@@ -20,7 +20,7 @@ extension crate {
                 let provided: RydshiftMirror.MapIter<T, RydshiftMirror.RustString>
                 if Witness3.owns(.map) {
                     live_values = false
-                    let operand_1: Swift.Optional<T1> = .`some`(values)
+                    let operand_1: T1 = values
                     let called_closure_0: (T) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (value_4: T) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
                         var live_value_4: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
@@ -52,14 +52,14 @@ extension crate {
                     }
                     let value_8 = RydshiftMirror.Owning(called_closure_0, drop: nil)
                     let called_closure_1: (RydshiftMirror.Owning<T, RydshiftMirror.RustString>) -> (T, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { (adapted: RydshiftMirror.Owning<T, RydshiftMirror.RustString>) -> (T, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
-                        return { (argument: T, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
-                            return try adapted.call(argument)
+                        return { (argument_1: T, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                            return try adapted.call(argument_1)
                         }
                     }
-                    provided = try Witness3.map(operand_1!, value_8.adapted(called_closure_1), RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self, RydshiftMirror.Location(file: "tooling/fixtures/islands/src/runtime_kernels.rs", line: (35 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                    provided = try Witness3.map(operand_1, value_8.adapted(called_closure_1), RydshiftMirror.NoGlue<RydshiftMirror.RustString>.self, RydshiftMirror.Location(file: "tooling/fixtures/islands/src/runtime_kernels.rs", line: (35 as Swift.UInt32), column: (10 as Swift.UInt32)))
                 } else {
                     live_values = false
-                    let operand: Swift.Optional<T1> = .`some`(values)
+                    let operand: T1 = values
                     let called_closure_2: (T1) throws(RydshiftMirror.Panic) -> () = { (dropped: T1) throws(RydshiftMirror.Panic) -> () in
                         try DropT1.drop(dropped)
                     }
@@ -95,7 +95,7 @@ extension crate {
                             throw panic
                         }
                     }
-                    provided = RydshiftMirror.SteppedOwning<Witness3>(operand!, called_closure_2).dropping(called_closure_3).map(called_closure_4)
+                    provided = RydshiftMirror.SteppedOwning<Witness3>(operand, called_closure_2).dropping(called_closure_3).map(called_closure_4)
                 }
                 let temporary: RydshiftMirror.Vec<RydshiftMirror.RustString> = try provided.collectVec(RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
                 let result_2: RydshiftMirror.RustString = try RydshiftMirror.Str.join(temporary.elements[...], RydshiftMirror.Str(" "))
@@ -121,62 +121,62 @@ extension crate {
             let closure: (Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float = { (argument0: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float in
                 return RydshiftMirror.Floating<Swift.Float>.acos(argument0)
             }
-            let value_2: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(6827072172574459112), index: 35780 }", []), closure))
+            let value_2: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(17879916991021826995), index: 53809 }", []), closure))
             let value_1: RydshiftMirror.Str = RydshiftMirror.Str("atan")
             let closure_1: (Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float = { (argument0_1: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float in
                 return RydshiftMirror.Floating<Swift.Float>.atan(argument0_1)
             }
-            let value_4: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_1, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(6827072172574459112), index: 35787 }", []), closure_1))
+            let value_4: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_1, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(17879916991021826995), index: 53816 }", []), closure_1))
             let value_3: RydshiftMirror.Str = RydshiftMirror.Str("sinh")
             let closure_2: (Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float = { (argument0_2: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float in
                 return RydshiftMirror.Floating<Swift.Float>.sinh(argument0_2)
             }
-            let value_6: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_3, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(6827072172574459112), index: 35794 }", []), closure_2))
+            let value_6: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_3, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(17879916991021826995), index: 53823 }", []), closure_2))
             let value_5: RydshiftMirror.Str = RydshiftMirror.Str("cosh")
             let closure_3: (Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float = { (argument0_3: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float in
                 return RydshiftMirror.Floating<Swift.Float>.cosh(argument0_3)
             }
-            let value_8: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_5, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(6827072172574459112), index: 35801 }", []), closure_3))
+            let value_8: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_5, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(17879916991021826995), index: 53830 }", []), closure_3))
             let value_7: RydshiftMirror.Str = RydshiftMirror.Str("tanh")
             let closure_4: (Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float = { (argument0_4: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float in
                 return RydshiftMirror.Floating<Swift.Float>.tanh(argument0_4)
             }
-            let value_10: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_7, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(6827072172574459112), index: 35808 }", []), closure_4))
+            let value_10: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_7, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(17879916991021826995), index: 53837 }", []), closure_4))
             let value_9: RydshiftMirror.Str = RydshiftMirror.Str("asinh")
             let closure_5: (Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float = { (argument0_5: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float in
                 return RydshiftMirror.Floating<Swift.Float>.asinh(argument0_5)
             }
-            let value_12: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_9, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(6827072172574459112), index: 35815 }", []), closure_5))
+            let value_12: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_9, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(17879916991021826995), index: 53844 }", []), closure_5))
             let value_11: RydshiftMirror.Str = RydshiftMirror.Str("atanh")
             let closure_6: (Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float = { (argument0_6: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float in
                 return RydshiftMirror.Floating<Swift.Float>.atanh(argument0_6)
             }
-            let value_14: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_11, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(6827072172574459112), index: 35822 }", []), closure_6))
+            let value_14: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_11, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(17879916991021826995), index: 53851 }", []), closure_6))
             let value_13: RydshiftMirror.Str = RydshiftMirror.Str("exp")
             let closure_7: (Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float = { (argument0_7: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float in
                 return RydshiftMirror.Floating<Swift.Float>.exp(argument0_7)
             }
-            let value_16: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_13, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(6827072172574459112), index: 35829 }", []), closure_7))
+            let value_16: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_13, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(17879916991021826995), index: 53858 }", []), closure_7))
             let value_15: RydshiftMirror.Str = RydshiftMirror.Str("exp_m1")
             let closure_8: (Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float = { (argument0_8: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float in
                 return RydshiftMirror.Floating<Swift.Float>.expM1(argument0_8)
             }
-            let value_18: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_15, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(6827072172574459112), index: 35836 }", []), closure_8))
+            let value_18: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_15, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(17879916991021826995), index: 53865 }", []), closure_8))
             let value_17: RydshiftMirror.Str = RydshiftMirror.Str("ln_1p")
             let closure_9: (Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float = { (argument0_9: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float in
                 return RydshiftMirror.Floating<Swift.Float>.ln1p(argument0_9)
             }
-            let value_20: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_17, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(6827072172574459112), index: 35843 }", []), closure_9))
+            let value_20: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_17, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(17879916991021826995), index: 53872 }", []), closure_9))
             let value_19: RydshiftMirror.Str = RydshiftMirror.Str("log2")
             let closure_10: (Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float = { (argument0_10: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float in
                 return RydshiftMirror.Floating<Swift.Float>.log2(argument0_10)
             }
-            let value_22: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_19, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(6827072172574459112), index: 35850 }", []), closure_10))
+            let value_22: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) = (value_19, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(17879916991021826995), index: 53879 }", []), closure_10))
             let value_21: RydshiftMirror.Str = RydshiftMirror.Str("log10")
             let closure_11: (Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float = { (argument0_11: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float in
                 return RydshiftMirror.Floating<Swift.Float>.log10(argument0_11)
             }
-            let unary: Swift.Array<(RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>)> = [value_2, value_4, value_6, value_8, value_10, value_12, value_14, value_16, value_18, value_20, value_22, (value_21, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(6827072172574459112), index: 35857 }", []), closure_11))]
+            let unary: Swift.Array<(RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>)> = [value_2, value_4, value_6, value_8, value_10, value_12, value_14, value_16, value_18, value_20, value_22, (value_21, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(17879916991021826995), index: 53886 }", []), closure_11))]
             block: for item: (RydshiftMirror.Str, RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float>) in unary {
                 let name: RydshiftMirror.Str = item.0
                 let function: RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float> = item.1
@@ -202,19 +202,19 @@ extension crate {
                     try RydshiftMirror.Io.print(value_23)
                 }
             }
-            let operand_1: Swift.Optional<RydshiftMirror.StepByIter<Swift.Float>> = .`some`(try RydshiftMirror.Elements(values.elements[...], .coercible).stepBy((5 as Swift.UInt)))
+            let operand_1: RydshiftMirror.StepByIter<Swift.Float> = try RydshiftMirror.Elements(values.elements[...], .coercible).stepBy((5 as Swift.UInt))
             let called_closure_3: (Swift.Float) throws(RydshiftMirror.Panic) -> RydshiftMirror.MapIter<Swift.Float, (Swift.Float, Swift.Float)> = { (value_29: Swift.Float) throws(RydshiftMirror.Panic) -> RydshiftMirror.MapIter<Swift.Float, (Swift.Float, Swift.Float)> in
-                let operand_2: Swift.Optional<RydshiftMirror.StepByIter<Swift.Float>> = .`some`(try RydshiftMirror.Elements(values.elements[...], .coercible).stepBy((7 as Swift.UInt)))
+                let operand_2: RydshiftMirror.StepByIter<Swift.Float> = try RydshiftMirror.Elements(values.elements[...], .coercible).stepBy((7 as Swift.UInt))
                 let value_30: Swift.Float = value_29
                 let value_31 = { (other: Swift.Float) throws(RydshiftMirror.Panic) -> (Swift.Float, Swift.Float) in
                     return (value_30, other)
                 }
-                return operand_2!.map(value_31)
+                return operand_2.map(value_31)
             }
             let called_closure_4: (RydshiftMirror.MapIter<Swift.Float, (Swift.Float, Swift.Float)>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<(Swift.Float, Swift.Float)> = { (inner: RydshiftMirror.MapIter<Swift.Float, (Swift.Float, Swift.Float)>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<(Swift.Float, Swift.Float)> in
                 return inner
             }
-            let pairs: RydshiftMirror.Vec<(Swift.Float, Swift.Float)> = try operand_1!.flatMap(called_closure_3, called_closure_4, RydshiftMirror.Holds.many, keeps: true).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
+            let pairs: RydshiftMirror.Vec<(Swift.Float, Swift.Float)> = try operand_1.flatMap(called_closure_3, called_closure_4, RydshiftMirror.Holds.many, keeps: true).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_32: RydshiftMirror.Arguments
                 let temporary_1: RydshiftMirror.RustString = try crate.runtime_kernels.shown(RydshiftMirror.Elements(pairs.elements[...], .coercible).map({ (parameter: (Swift.Float, Swift.Float)) throws(RydshiftMirror.Panic) -> Swift.Float in
@@ -284,11 +284,11 @@ extension crate {
             }
             do {
                 var value_45: RydshiftMirror.Arguments
-                let operand_7: Swift.Optional<RydshiftMirror.StepByIter<Swift.Double>> = .`some`(try RydshiftMirror.Elements(wide.elements[...], .coercible).stepBy((3 as Swift.UInt)))
+                let operand_7: RydshiftMirror.StepByIter<Swift.Double> = try RydshiftMirror.Elements(wide.elements[...], .coercible).stepBy((3 as Swift.UInt))
                 let called_closure_11: (Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double = { (value_46: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double in
                     return RydshiftMirror.Floating<Swift.Double>.mulAdd(value_46, (1.0 as Swift.Double) / (3.0 as Swift.Double), (-0.1 as Swift.Double))
                 }
-                let temporary_5: RydshiftMirror.RustString = try crate.runtime_kernels.shown(operand_7!.map(called_closure_11), RydshiftMirror.Floating<Swift.Double>.LowerExp.self, RydshiftMirror.IteratingAs<Swift.Double, RydshiftMirror.MapIter<Swift.Double, Swift.Double>>.self, RydshiftMirror.NoGlue<Swift.Double>.self, crate.runtime_kernels.drop_glue_3.self)
+                let temporary_5: RydshiftMirror.RustString = try crate.runtime_kernels.shown(operand_7.map(called_closure_11), RydshiftMirror.Floating<Swift.Double>.LowerExp.self, RydshiftMirror.IteratingAs<Swift.Double, RydshiftMirror.MapIter<Swift.Double, Swift.Double>>.self, RydshiftMirror.NoGlue<Swift.Double>.self, crate.runtime_kernels.drop_glue_3.self)
                 let args_10: RydshiftMirror.Tuple1<RydshiftMirror.RustString> = RydshiftMirror.Tuple1(temporary_5)
                 let value_47: RydshiftMirror.RustString = args_10._0
                 let called_closure_12: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -301,7 +301,7 @@ extension crate {
             let closure_12: (Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float = { (argument0_12: Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float in
                 return RydshiftMirror.Floating<Swift.Float>.tanh(argument0_12)
             }
-            let tanh: RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(6827072172574459112), index: 36167 }", []), closure_12)
+            let tanh: RydshiftMirror.FnPointer<(Swift.Float) throws(RydshiftMirror.Panic) -> Swift.Float> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("closure SpanId { krate: CrateKey(17879916991021826995), index: 54196 }", []), closure_12)
             do {
                 var value_48: RydshiftMirror.Arguments
                 let temporary_6: RydshiftMirror.RustString = try crate.runtime_kernels.shown(RydshiftMirror.Elements(try [(0.25 as Swift.Float), (3.0 as Swift.Float)].map(tanh.function), .positional), RydshiftMirror.Floating<Swift.Float>.LowerExp.self, RydshiftMirror.IteratingAs<Swift.Float, RydshiftMirror.Elements<Swift.Float>>.self, RydshiftMirror.NoGlue<Swift.Float>.self, crate.runtime_kernels.drop_glue_4.self)

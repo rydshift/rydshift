@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, I64, I128, U8, U32, U64, U128, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, eprint, Island, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, RefRecord, deref as mirrorDeref, asRef, Rc, Never, Discriminant, HashMap, HashSet, BTreeMap, VecDeque, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, RcType, ParseIntErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashMapType, HashSetType, BTreeMapType, VecDequeType, RustStringType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
+import { I32, I64, I128, U8, U32, U64, U128, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, eprint, Island, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, RangeInclusive, RefRecord, deref as mirrorDeref, asRef, lent, Rc, Discriminant, HashMap, HashSet, BTreeMap, VecDeque, Iter, Layouts, Location, Hasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, ParseIntErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashMapType, HashSetType, BTreeMapType, VecDequeType, RustStringType, HasherType, HasherRecord, RandomStateType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/hyper_complex.rs", 33, 15);
 const panicSite1 = Location.at("tooling/fixtures/src/hyper_complex.rs", 37, 10);
 const panicSite2 = Location.at("tooling/fixtures/src/hyper_complex.rs", 37, 24);
@@ -41,7 +41,7 @@ function dropGlue1(value: RcType<User>): void {
 var ANSWERCell: {
 	v: number;
 } | undefined;
-function ANSWER(): number {
+export function ANSWER(): number {
 	if (ANSWERCell === void 0) {
 		ANSWERCell = { v: 42 };
 	}
@@ -50,7 +50,7 @@ function ANSWER(): number {
 var PLANCKCell: {
 	v: number;
 } | undefined;
-function PLANCK(): number {
+export function PLANCK(): number {
 	if (PLANCKCell === void 0) {
 		PLANCKCell = { v: 662607015e-42 };
 	}
@@ -59,7 +59,7 @@ function PLANCK(): number {
 var FLAGCell: {
 	v: boolean;
 } | undefined;
-function FLAG(): boolean {
+export function FLAG(): boolean {
 	if (FLAGCell === void 0) {
 		FLAGCell = { v: true };
 	}
@@ -68,13 +68,13 @@ function FLAG(): boolean {
 var EMOJICell: {
 	v: string;
 } | undefined;
-function EMOJI(): string {
+export function EMOJI(): string {
 	if (EMOJICell === void 0) {
 		EMOJICell = { v: "🦀" };
 	}
 	return EMOJICell.v;
 }
-type UserId = bigint;
+export type UserId = bigint;
 export type Cents = {
 	0: bigint;
 };
@@ -94,8 +94,8 @@ export function partialCmp(self: Cents, other: Cents): OptionType<OrderingType> 
 export function cmp(self: Cents, other: Cents): OrderingType {
 	return U64.Ord.cmp(self[0], other[0]);
 }
-export function hash<__H>(self: Cents, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	return U64.Hash.hash(self[0], state);
+export function hash<__H>(self: Cents, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	return U64.Hash.hash(self[0], Hasher.ofHybrid(state, dictionary1));
 }
 export function fmt(self: Cents, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Cents", [self[0]], [U64.Debug]);
@@ -180,11 +180,11 @@ export function assertFieldsAreEq2<T>(self: Tagged<T>, dictionary2: {
 export function hash2<
 	T,
 	__H
->(self: Tagged<T>, state: HasherType, dictionary1: {
+>(self: Tagged<T>, state: __H, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
-}, drop0?: (value: T) => void, drop1?: (value: HasherType) => void): undefined {
-	dictionary1.hash(self[0], state);
-	return Str.Hash.hash(self[1], state);
+}, dictionary3: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: T) => void, drop1?: (value: __H) => void): undefined {
+	dictionary1.hash(self[0], Hasher.ofHybrid(state, dictionary3));
+	return Str.Hash.hash(self[1], Hasher.ofHybrid(state, dictionary3));
 }
 export type SummarizeRecord<Self> = {
 	"summary"(arg0: Self, caller0?: LocationType): RustStringType;
@@ -192,6 +192,9 @@ export type SummarizeRecord<Self> = {
 export type SummarizeObjectRecord<Self> = {
 	"summary"(arg0: Self, caller0?: LocationType): RustStringType;
 };
+export interface ContainerTypes {
+	readonly A0: unknown;
+}
 export type ContainerRecord<
 	Self,
 	Associated0
@@ -216,12 +219,6 @@ export type MathyRecord<
 > = {
 	"addThree"(arg0: T, arg1: T, arg2: T, caller0?: LocationType): T;
 };
-export type MathyObjectRecord<
-	Self,
-	T
-> = {
-	"addThree"(arg0: T, arg1: T, arg2: T, caller0?: LocationType): T;
-};
 export function addThree<
 	Self,
 	T
@@ -239,15 +236,37 @@ export function addThree<
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}, dictionary6: DynBound<Self, MathyObjectRecord<Self, T>, MathyRecord<Self, T>>, drop0?: (value: Self) => void): T {
+}, dictionary6: MathyRecord<Self, T>, layout0: SortLayout, drop0?: (value: Self) => void): T {
 	let patternValue: T = dictionary2.add(dictionary2.add(dictionary3.clone(a), dictionary3.clone(b), panicSite3), dictionary3.clone(c), panicSite3);
 	let matched: boolean = false;
 	let tmp!: T;
 	if (!matched && (tmp = dictionary3.clone(patternValue), true)) {
 		matched = true;
 		let v!: Arguments;
-		const args: [T] = [tmp] satisfies [unknown];
-		const args2: Argument[] = [Fmt.arg(args[0], dictionary5.fmt)] satisfies Argument[];
+		const vt = dictionary5;
+		const args: [unknown] = [{
+			data: tmp,
+			layout: Layouts.laid({
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				}
+			}, true, true, true, ["&", layout0]),
+			vtable: {
+				...vt,
+				Debug: vt,
+				[Dyn.PLACED]: true
+			}
+		}] satisfies [unknown];
+		const args2: Argument[] = [Fmt.arg(args[0], (Dyn.Debug as {
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}).fmt)] satisfies Argument[];
 		v = Fmt.compose(["[tooling/fixtures/src/hyper_complex.rs:59:9] a + b + c = ", "\n"], args2, [{
 			arg: 0,
 			fill: " ",
@@ -330,7 +349,7 @@ export function index<T>(self: Matrix<T>, idx: [number | bigint, number | bigint
 }
 export function indexMut<T>(self: Matrix<T>, idx: [number | bigint, number | bigint], R: number | bigint, C: number | bigint, caller0: LocationType, drop0?: (value: T) => void): T | Ref<T> {
 	let v!: T | Ref<T>;
-	v = Vec.indexMut(Vec.indexMut(self[0], IntegerCrossing.narrowHybrid(idx[0]), caller0).v, IntegerCrossing.narrowHybrid(idx[1]), caller0);
+	v = Vec.indexMut(Vec.index(self[0], IntegerCrossing.narrowHybrid(idx[0]), caller0), IntegerCrossing.narrowHybrid(idx[1]), caller0);
 	return v;
 }
 export type User = {
@@ -581,7 +600,7 @@ export function fmt6(self: Unit, f: FormatterType): ResultType<undefined, FmtErr
 export function eq6(self: Unit, other: Unit): boolean {
 	return true;
 }
-export function hash3<__H>(self: Unit, state: HasherType, drop0?: (value: HasherType) => void): undefined {
+export function hash3<__H>(self: Unit, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
 	return;
 }
 export function summary(self: User): RustStringType {
@@ -1040,15 +1059,37 @@ export function addGeneric<T>(a: T, b: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}): T {
+}, layout0: SortLayout): T {
 	let patternValue: T = dictionary1.add(dictionary2.clone(a), dictionary2.clone(b), panicSite4);
 	let matched: boolean = false;
 	let tmp!: T;
 	if (!matched && (tmp = dictionary2.clone(patternValue), true)) {
 		matched = true;
 		let v!: Arguments;
-		const args: [T] = [tmp] satisfies [unknown];
-		const args2: Argument[] = [Fmt.arg(args[0], dictionary4.fmt)] satisfies Argument[];
+		const vt = dictionary4;
+		const args: [unknown] = [{
+			data: tmp,
+			layout: Layouts.laid({
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				}
+			}, true, true, true, ["&", layout0]),
+			vtable: {
+				...vt,
+				Debug: vt,
+				[Dyn.PLACED]: true
+			}
+		}] satisfies [unknown];
+		const args2: Argument[] = [Fmt.arg(args[0], (Dyn.Debug as {
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}).fmt)] satisfies Argument[];
 		v = Fmt.compose(["[tooling/fixtures/src/hyper_complex.rs:188:5] a + b = ", "\n"], args2, [{
 			arg: 0,
 			fill: " ",
@@ -1388,13 +1429,15 @@ export function collectionsLab(): [VecDequeType<number>, HashSetType<RustStringT
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashSetType<RustStringType, RandomStateType>;
-	loop: for (const item of [
+	const items: string[] = [
 		"a",
 		"b",
 		"c",
 		"a"
-	] satisfies string[]) {
-		const s: string = item;
+	] satisfies string[];
+	const len2 = items.length;
+	loop: for (let i = 0; i < len2; i = i + 1) {
+		const s: string = items[i] as string;
 		HashSet.insert(set, RustString.toString(s, Str.Display));
 	}
 	let map: HashMapType<RustStringType, bigint, RandomStateType> = HashMap.new(RustString.Hash, {
@@ -1416,15 +1459,17 @@ export function collectionsLab(): [VecDequeType<number>, HashSetType<RustStringT
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMapType<RustStringType, bigint, RandomStateType>;
-	loop2: for (const item2 of [
+	const items2: [string, bigint][] = [
 		["x", 1n] satisfies [string, bigint],
 		["y", 2n] satisfies [string, bigint],
 		["z", 3n] satisfies [string, bigint]
-	] satisfies [string, bigint][]) {
-		const item3: [string, bigint] = item2;
+	] satisfies [string, bigint][];
+	const len3 = items2.length;
+	loop2: for (let i2 = 0; i2 < len3; i2 = i2 + 1) {
+		const item: [string, bigint] = items2[i2] as [string, bigint];
 		let k!: string;
 		let v!: bigint;
-		const patternValue = item3;
+		const patternValue = item;
 		true && (k = patternValue[0], true) && (v = patternValue[1], true);
 		HashMap.insert(map, RustString.toString(k, Str.Display), v);
 	}
@@ -1629,7 +1674,7 @@ export function main(): undefined {
 		})
 	} satisfies User;
 	if (!(u.age > 18)) {
-		panicArguments(Fmt.compose(["must be adult"], [], []), panicSite13);
+		return panicArguments(Fmt.compose(["must be adult"], [], []), panicSite13);
 	}
 	let v3!: Arguments;
 	const args5: [RustStringType] = [summary(u)] satisfies [RustStringType];
@@ -1668,7 +1713,16 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [number] = [addGeneric<number>(2, 3, I32.Add, I32.Clone, I32.Clone, I32.Debug)] satisfies [number];
+	const args9: [number] = [addGeneric<number>(2, 3, I32.Add, I32.Clone, I32.Clone, I32.Debug, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "i32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number];
 	const args10: Argument[] = [Fmt.arg(args9[0], I32.Debug.fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["add_generic(2, 3) = ", "\n"], args10, [{
 		arg: 0,
@@ -1683,7 +1737,25 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const args11: [number] = [addThree<undefined, number>(1, 2, 3, I32.Add, I32.Clone, I32.Clone, I32.Debug, impl42(I32.Add, I32.Clone, I32.Clone, I32.Debug))] satisfies [number];
+	const args11: [number] = [addThree<undefined, number>(1, 2, 3, I32.Add, I32.Clone, I32.Clone, I32.Debug, impl42<number>(I32.Add, I32.Clone, I32.Clone, I32.Debug, {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "i32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), {
+		size: 4,
+		align: 4,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "i32",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number];
 	const args12: Argument[] = [Fmt.arg(args11[0], I32.Debug.fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["Mathy::add_three(1, 2, 3) = ", "\n"], args12, [{
 		arg: 0,
@@ -1744,8 +1816,36 @@ export function main(): undefined {
 	if (!matched && (tmp = patternValue, true)) {
 		matched = true;
 		let v8!: Arguments;
-		const args15: [RefHolder] = [tmp] satisfies [unknown];
-		const args16: Argument[] = [Fmt.arg(args15[0], impl57.fmt)] satisfies Argument[];
+		const vt = impl57;
+		const args15: [unknown] = [{
+			data: tmp,
+			layout: {
+				size: 8,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "&&fixtures::hyper_complex::RefHolder<'_>",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt,
+				Debug: vt,
+				[Dyn.PLACED]: true
+			}
+		}] satisfies [unknown];
+		const args16: Argument[] = [Fmt.arg(args15[0], (Dyn.Debug as {
+			"fmt"(value: unknown, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		}).fmt)] satisfies Argument[];
 		v8 = Fmt.compose(["[tooling/fixtures/src/hyper_complex.rs:356:5] &holder = ", "\n"], args16, [{
 			arg: 0,
 			fill: " ",
@@ -1760,7 +1860,7 @@ export function main(): undefined {
 		eprint(v8);
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const maybe: OptionType<number> = firstEven([
 		1,
@@ -1825,7 +1925,7 @@ export function main(): undefined {
 		eprint(v11);
 	}
 	if (!matched2) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	const nums: bigint[] = Iter.collectVec(RangeInclusive.new<bigint>(0n, 20n, I64), void 0, {
 		size: 8,
@@ -2117,7 +2217,7 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v22);
-			loop2: for (const item3 of [
+			const items: Message[] = [
 				({ tag: "Quit" } satisfies Message) as Message,
 				({
 					tag: "Move",
@@ -2149,8 +2249,10 @@ export function main(): undefined {
 					1: 20,
 					2: 30
 				} satisfies Message) as Message
-			] satisfies Message[]) {
-				const msg: Message = item3;
+			] satisfies Message[];
+			const len2 = items.length;
+			loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+				const msg: Message = items[i2] as Message;
 				let v23!: Arguments;
 				const args43: [RustStringType] = [handleMessage(msg)] satisfies [RustStringType];
 				const args44: Argument[] = [Fmt.arg(args43[0], RustString.Display.fmt)] satisfies Argument[];
@@ -2254,7 +2356,7 @@ export function main(): undefined {
 			}, HashMap.WIDE) satisfies HashMapType<bigint, User, RandomStateType>;
 			HashMap.insert(usersById, Vec.index(users, 0, panicSite14).id, impl25.clone(Vec.index(users, 0, panicSite15)));
 			let v26!: Arguments;
-			const args49: [ResultType<RustStringType, AppError>] = [Result.map(lookupUser(usersById, 7n), pointed$[crate]_136807)] satisfies [ResultType<RustStringType, AppError>];
+			const args49: [ResultType<RustStringType, AppError>] = [Result.map(lookupUser(usersById, 7n), pointed$[crate]_149472)] satisfies [ResultType<RustStringType, AppError>];
 			const args50: Argument[] = [Fmt.arg(args49[0], Result.Debug(RustString.Debug, impl52).fmt)] satisfies Argument[];
 			v26 = Fmt.compose(["lookup_user(existing) = ", "\n"], args50, [{
 				arg: 0,
@@ -2269,7 +2371,7 @@ export function main(): undefined {
 			}]);
 			print(v26);
 			let v27!: Arguments;
-			const args51: [ResultType<RustStringType, AppError>] = [Result.map(lookupUser(usersById, 8n), pointed$[crate]_136837)] satisfies [ResultType<RustStringType, AppError>];
+			const args51: [ResultType<RustStringType, AppError>] = [Result.map(lookupUser(usersById, 8n), pointed$[crate]_149502)] satisfies [ResultType<RustStringType, AppError>];
 			const args52: Argument[] = [Fmt.arg(args51[0], Result.Debug(RustString.Debug, impl52).fmt)] satisfies Argument[];
 			v27 = Fmt.compose(["lookup_user(missing) = ", "\n"], args52, [{
 				arg: 0,
@@ -2383,15 +2485,14 @@ export function main(): undefined {
 		}
 	}
 }
-function first<
+export function first<
 	C,
 	Associated0 = unknown
 >(c: C, dictionary1: ContainerRecord<C, Associated0>, drop0?: (value: C) => void): OptionType<Associated0> {
 	return dictionary1.get(c, 0, panicSite16);
 }
 export function panicCaseUnreachableSanity(): undefined {
-	panicArguments(Fmt.compose(["internal error: entered unreachable code: matrix sum cannot be negative"], [], []), panicSite17);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["internal error: entered unreachable code: matrix sum cannot be negative"], [], []), panicSite17);
 }
 export const impl1 = { clone: (arg0: Cents, _at?: LocationType): Cents => {
 	return clone(arg0);
@@ -2409,8 +2510,8 @@ export const impl6 = { partialCmp: (arg0: Cents, arg1: Cents, _at?: LocationType
 export const impl7 = { cmp: (arg0: Cents, arg1: Cents): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl8 = { hash: <__H>(arg0: Cents, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl8 = { hash: <__H>(arg0: Cents, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
 export const impl9 = { fmt: (arg0: Cents, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
@@ -2470,8 +2571,8 @@ export function impl17<T>(dictionary1: {
 }, drop0?: (value: T) => void): {
 	"hash"(value: Tagged<T>, right: HasherType): undefined;
 } {
-	const record4 = { hash: <__H>(arg0: Tagged<T>, arg1: HasherType, drop1?: (value: HasherType) => void): undefined => {
-		return hash2(arg0, arg1, dictionary1, drop0, drop1);
+	const record4 = { hash: <__H>(arg0: Tagged<T>, arg1: HasherType): undefined => {
+		return hash2(arg0, lent(arg1), dictionary1, Hasher.record, drop0);
 	} };
 	return record4;
 }
@@ -2570,8 +2671,8 @@ export const impl35 = { fmt: (arg0: Unit, arg1: FormatterType): ResultType<undef
 export const impl37 = { eq: (arg0: Unit, arg1: Unit, _at?: LocationType): boolean => {
 	return eq6(arg0, arg1);
 } };
-export const impl39 = { hash: <__H>(arg0: Unit, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash3(arg0, arg1, drop0);
+export const impl39 = { hash: <__H>(arg0: Unit, arg1: HasherType): undefined => {
+	return hash3(arg0, lent(arg1), Hasher.record);
 } };
 export const impl40 = { summary: (arg0: User, caller0?: LocationType): RustStringType => {
 	return summary(arg0);
@@ -2603,11 +2704,11 @@ export function impl42<T>(dictionary0: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
-}): {
+}, layout0: SortLayout): {
 	"addThree"(arg0: T, arg1: T, arg2: T, caller0?: LocationType): T;
 } {
 	const record10 = { addThree: (arg0: T, arg1: T, arg2: T, caller0?: LocationType): T => {
-		return addThree<undefined, T>(arg0, arg1, arg2, dictionary0, dictionary2, dictionary3, dictionary4, record10);
+		return addThree<undefined, T>(arg0, arg1, arg2, dictionary0, dictionary2, dictionary3, dictionary4, record10, layout0);
 	} };
 	return record10;
 }
@@ -2709,15 +2810,15 @@ export function impl63<T>(dictionary1: {
 	} };
 	return record14;
 }
-const pointed$[crate]_136807: {
+const pointed$[crate]_149472: {
 	"call"(arg0: User, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0: User): RustStringType => {
 	return impl40.summary(argument0, void 0);
 };
-Island.registerValue("[crate]:136807", pointed$[crate]_136807);
-const pointed$[crate]_136837: {
+Island.registerValue("[crate]:149472", pointed$[crate]_149472);
+const pointed$[crate]_149502: {
 	"call"(arg0: User, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0: User): RustStringType => {
 	return impl40.summary(argument0, void 0);
 };
-Island.registerValue("[crate]:136837", pointed$[crate]_136837);
+Island.registerValue("[crate]:149502", pointed$[crate]_149502);

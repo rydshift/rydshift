@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -117,10 +117,10 @@ extension crate {
                 }
                 do {
                     let value_5: Swift.Optional<Swift.UInt32> = try crate.peek_mut.PANICKING.get()
-                    let `self`: crate.peek_mut.Ranked = this
+                    let this_1: crate.peek_mut.Ranked = this
                     let other_1: crate.peek_mut.Ranked = other
                     let value_4 = { (rank: Swift.UInt32) throws(RydshiftMirror.Panic) -> Swift.Bool in
-                        return (rank == `self`._0) || (rank == other_1._0)
+                        return (rank == this_1._0) || (rank == other_1._0)
                     }
                     if try value_5.isSomeAnd(value_4) {
                         do {
@@ -299,11 +299,11 @@ extension crate {
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
             let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.peek_mut.Ranked>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.peek_mut.Ranked>>>(nil)
-            let operand: Swift.Optional<crate.peek_mut.Ranked> = .`some`(crate.peek_mut.Ranked((5 as Swift.UInt32), RydshiftMirror.Str("e")))
-            let operand_1: Swift.Optional<crate.peek_mut.Ranked> = .`some`(crate.peek_mut.Ranked((3 as Swift.UInt32), RydshiftMirror.Str("c")))
-            let operand_2: Swift.Optional<crate.peek_mut.Ranked> = .`some`(crate.peek_mut.Ranked((4 as Swift.UInt32), RydshiftMirror.Str("d")))
-            let operand_3: Swift.Optional<crate.peek_mut.Ranked> = .`some`(crate.peek_mut.Ranked((1 as Swift.UInt32), RydshiftMirror.Str("a")))
-            let smallest: RydshiftMirror.Vec<crate.peek_mut.Ranked> = try crate.peek_mut.k_smallest((2 as Swift.UInt), RydshiftMirror.Vec<crate.peek_mut.Ranked>(elements: [operand!, operand_1!, operand_2!, operand_3!, crate.peek_mut.Ranked((2 as Swift.UInt32), RydshiftMirror.Str("b"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
+            let operand: crate.peek_mut.Ranked = crate.peek_mut.Ranked((5 as Swift.UInt32), RydshiftMirror.Str("e"))
+            let operand_1: crate.peek_mut.Ranked = crate.peek_mut.Ranked((3 as Swift.UInt32), RydshiftMirror.Str("c"))
+            let operand_2: crate.peek_mut.Ranked = crate.peek_mut.Ranked((4 as Swift.UInt32), RydshiftMirror.Str("d"))
+            let operand_3: crate.peek_mut.Ranked = crate.peek_mut.Ranked((1 as Swift.UInt32), RydshiftMirror.Str("a"))
+            let smallest: RydshiftMirror.Vec<crate.peek_mut.Ranked> = try crate.peek_mut.k_smallest((2 as Swift.UInt), RydshiftMirror.Vec<crate.peek_mut.Ranked>(elements: [operand, operand_1, operand_2, operand_3, crate.peek_mut.Ranked((2 as Swift.UInt32), RydshiftMirror.Str("b"))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int))))
             var live_smallest: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -345,11 +345,11 @@ extension crate {
                     }
                     do {
                         var value_6: RydshiftMirror.Arguments
-                        let operand_7: Swift.Optional<RydshiftMirror.Iter<crate.peek_mut.Ranked>> = .`some`(changed.iter())
+                        let operand_7: RydshiftMirror.Iter<crate.peek_mut.Ranked> = changed.iter()
                         let called_closure_2: (crate.peek_mut.Ranked) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (ranked: crate.peek_mut.Ranked) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                             return ranked._0
                         }
-                        let temporary: RydshiftMirror.Vec<Swift.UInt32> = try operand_7!.map(called_closure_2).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                        let temporary: RydshiftMirror.Vec<Swift.UInt32> = try operand_7.map(called_closure_2).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                         let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary)
                         let value_7: RydshiftMirror.Vec<Swift.UInt32> = args_2._0
                         let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -391,11 +391,11 @@ extension crate {
                     }
                     do {
                         var value_11: RydshiftMirror.Arguments
-                        let operand_8: Swift.Optional<RydshiftMirror.Iter<crate.peek_mut.Ranked>> = .`some`(changed.iter())
+                        let operand_8: RydshiftMirror.Iter<crate.peek_mut.Ranked> = changed.iter()
                         let called_closure_6: (crate.peek_mut.Ranked) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (ranked_1: crate.peek_mut.Ranked) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                             return ranked_1._0
                         }
-                        let temporary_1: RydshiftMirror.Vec<Swift.UInt32> = try operand_8!.map(called_closure_6).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                        let temporary_1: RydshiftMirror.Vec<Swift.UInt32> = try operand_8.map(called_closure_6).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                         let args_6: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary_1)
                         let value_12: RydshiftMirror.Vec<Swift.UInt32> = args_6._0
                         let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
@@ -465,11 +465,11 @@ extension crate {
                     }
                     do {
                         var value_19: RydshiftMirror.Arguments
-                        let operand_10: Swift.Optional<RydshiftMirror.Iter<crate.peek_mut.Ranked>> = .`some`(changed.iter())
+                        let operand_10: RydshiftMirror.Iter<crate.peek_mut.Ranked> = changed.iter()
                         let called_closure_13: (crate.peek_mut.Ranked) throws(RydshiftMirror.Panic) -> Swift.UInt32 = { (ranked_2: crate.peek_mut.Ranked) throws(RydshiftMirror.Panic) -> Swift.UInt32 in
                             return ranked_2._0
                         }
-                        let temporary_2: RydshiftMirror.Vec<Swift.UInt32> = try operand_10!.map(called_closure_13).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                        let temporary_2: RydshiftMirror.Vec<Swift.UInt32> = try operand_10.map(called_closure_13).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                         let args_10: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(temporary_2)
                         let value_20: RydshiftMirror.Vec<Swift.UInt32> = args_10._0
                         let called_closure_14: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in

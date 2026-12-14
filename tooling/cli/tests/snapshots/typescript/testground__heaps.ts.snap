@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, LocalKey, Island, Vec, Mem, Cmp, some, panicArguments, unwinding, Option, Result, Range, Cell, Discriminant, BinaryHeap, PeekMut, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, Fmt, print, LocalKey, Island, Vec, Mem, Cmp, some, panicArguments, unwinding, Option, Result, Range, derefPlace, Cell, Discriminant, BinaryHeap, PeekMut, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, CellType, LocalKeyType, FormatterType, OrderingType, SliceMut, FmtErrorType, BinaryHeapType, PeekMutType, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/heaps.rs", 56, 13);
 const panicSite1 = Location.at("tooling/testground/src/heaps.rs", 60, 17);
@@ -334,7 +334,7 @@ export function kSmallest(k: number | bigint, items: Ranked[]): Ranked[] {
 																{
 																	let unwound2 = false;
 																	try {
-																		const place: Ranked = PeekMut.place(greatest2).v;
+																		const place: Ranked = derefPlace<Ranked>((PeekMut.place(greatest2).v as unknown) as Ranked);
 																		live5 = false;
 																		{
 																			let unwound = false;
@@ -1043,7 +1043,7 @@ export function guards(): undefined {
 						{
 							let unwound = false;
 							try {
-								PeekMut.place(greatest).v[0] = 1;
+								derefPlace<Ranked>((PeekMut.place(greatest).v as unknown) as Ranked)[0] = 1;
 							} catch (thrown) {
 								unwound = true;
 								unwinding(thrown, () => {
@@ -1128,7 +1128,7 @@ export function guards(): undefined {
 						{
 							let unwound4 = false;
 							try {
-								PeekMut.place(greatest3).v[0] = 0;
+								derefPlace<Ranked>((PeekMut.place(greatest3).v as unknown) as Ranked)[0] = 0;
 								live3 = false;
 								const popped: Ranked = PeekMut.pop(greatest3, dropGlue0);
 								{
@@ -1257,7 +1257,7 @@ export function guards(): undefined {
 								{
 									let unwound6 = false;
 									try {
-										PeekMut.place(greatest4).v[0] = 8;
+										derefPlace<Ranked>((PeekMut.place(greatest4).v as unknown) as Ranked)[0] = 8;
 									} catch (thrown6) {
 										unwound6 = true;
 										unwinding(thrown6, () => {
@@ -1424,7 +1424,7 @@ export function guards(): undefined {
 												{
 													let unwound9 = false;
 													try {
-														PeekMut.place(greatest6).v[0] = 1;
+														derefPlace<Ranked>((PeekMut.place(greatest6).v as unknown) as Ranked)[0] = 1;
 														live5 = false;
 													} catch (thrown9) {
 														unwound9 = true;
@@ -1553,7 +1553,7 @@ export function panicCaseGuardSift(): undefined {
 				{
 					let unwound = false;
 					try {
-						PeekMut.place(greatest).v[0] = 1;
+						derefPlace<Ranked>((PeekMut.place(greatest).v as unknown) as Ranked)[0] = 1;
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -1786,5 +1786,5 @@ export const impl9 = { partialCmp: (arg0: Tagged, arg1: Tagged, _at?: LocationTy
 export const impl10 = { cmp: (arg0: Tagged, arg1: Tagged): OrderingType => {
 	return cmp2(arg0, arg1);
 } };
-Island.registerValue("[crate]:4316", PANICKING());
-Island.registerValue("[crate]:4317", BUDGET());
+Island.registerValue("[crate]:4452", PANICKING());
+Island.registerValue("[crate]:4453", BUDGET());

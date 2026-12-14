@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, RefRecord, Rc, Ordering, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, RangeTo, Iter, Location, RandomState, BuildHasherDefault } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, RustStringType, ReverseType, HasherType, RandomStateType, BuildHasherDefaultType, LocationType } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, RangeInclusive, Range, RefRecord, lent, Rc, Ordering, RangeFull, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Reverse, RangeTo, Iter, Location, Hasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, RustStringType, ReverseType, HasherType, HasherRecord, RandomStateType, BuildHasherDefaultType, LocationType } from "@rydshift/mirror";
 import { impl33, drop_4 } from "./kit.ts";
 import type { Tick } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/collections_tour.rs", 58, 10);
@@ -92,9 +92,9 @@ export function fmt(self: Key, f: FormatterType): ResultType<undefined, FmtError
 export function assertFieldsAreEq(self: Key): undefined {
 	return;
 }
-export function hash<__H>(self: Key, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	I32.Hash.hash(self.group, state);
-	return I32.Hash.hash(self.item, state);
+export function hash<__H>(self: Key, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	I32.Hash.hash(self.group, Hasher.ofHybrid(state, dictionary1));
+	return I32.Hash.hash(self.item, Hasher.ofHybrid(state, dictionary1));
 }
 export function cmp(self: Key, other: Key): OrderingType {
 	let patternValue: OrderingType = I32.Ord.cmp(self.group, other.group);
@@ -2971,8 +2971,8 @@ export const impl2 = { fmt: (arg0: Key, arg1: FormatterType): ResultType<undefin
 export const impl7 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl4 = { hash: <__H>(arg0: Key, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl4 = { hash: <__H>(arg0: Key, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
 export const impl8 = { partialCmp: (arg0: Key, arg1: Key, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);

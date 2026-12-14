@@ -13,10 +13,10 @@ const panicSite5 = Location.at("tooling/fixtures/src/poll_values.rs", 49, 41);
 const panicSite6 = Location.at("tooling/fixtures/src/poll_values.rs", 61, 42);
 const panicSite7 = Location.at("tooling/fixtures/src/poll_values.rs", 67, 39);
 const panicSite8 = Location.at("tooling/fixtures/src/poll_values.rs", 74, 29);
-type Failure = {
+export type Failure = {
 	0: number;
 };
-const Failure = { code: function(self: Failure): number {
+export const Failure = { code: function(self: Failure): number {
 	return self[0];
 } };
 export function fmt(self: Failure, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -25,7 +25,7 @@ export function fmt(self: Failure, f: FormatterType): ResultType<undefined, FmtE
 export function from(code: number): Failure {
 	return { 0: code } satisfies Failure;
 }
-function readyValue(polled: PollType<ResultType<number, number>>): PollType<ResultType<number, Failure>> {
+export function readyValue(polled: PollType<ResultType<number, number>>): PollType<ResultType<number, Failure>> {
 	const try_: PollType<ResultType<number, number>> = polled;
 	const failure: OptionType<number> = Poll.resultError(try_);
 	if (failure !== null) {
@@ -36,7 +36,7 @@ function readyValue(polled: PollType<ResultType<number, number>>): PollType<Resu
 		return ok(U16.mul(U16.cast(value2, "u8"), 10, panicSite0));
 	});
 }
-function streamed(polled: PollType<OptionType<ResultType<number, RustStringType>>>): PollType<OptionType<ResultType<number | bigint, RustStringType>>> {
+export function streamed(polled: PollType<OptionType<ResultType<number, RustStringType>>>): PollType<OptionType<ResultType<number | bigint, RustStringType>>> {
 	const try_: PollType<OptionType<ResultType<number, RustStringType>>> = polled;
 	const failure: OptionType<RustStringType> = Poll.optionResultError(try_);
 	if (failure !== null) {
@@ -49,7 +49,7 @@ function streamed(polled: PollType<OptionType<ResultType<number, RustStringType>
 		});
 	});
 }
-function inResult(polled: PollType<ResultType<number, RustStringType>>): ResultType<boolean, RustStringType> {
+export function inResult(polled: PollType<ResultType<number, RustStringType>>): ResultType<boolean, RustStringType> {
 	const try_: PollType<ResultType<number, RustStringType>> = polled;
 	const failure: OptionType<RustStringType> = Poll.resultError(try_);
 	if (failure !== null) {
@@ -58,7 +58,7 @@ function inResult(polled: PollType<ResultType<number, RustStringType>>): ResultT
 	const value: PollType<number> = Poll.resultOutput(try_);
 	return ok(deref(value).tag === "Ready");
 }
-function resultInPoll(value: ResultType<number, number>): PollType<ResultType<number, Failure>> {
+export function resultInPoll(value: ResultType<number, number>): PollType<ResultType<number, Failure>> {
 	const try_: ResultType<number, number> = value;
 	if (!try_.ok) {
 		return Poll.readyErr(impl2.from(try_.error));
@@ -70,7 +70,7 @@ function resultInPoll(value: ResultType<number, number>): PollType<ResultType<nu
 	};
 	return variant;
 }
-function resultInStream(value: ResultType<number, RustStringType>): PollType<OptionType<ResultType<number, RustStringType>>> {
+export function resultInStream(value: ResultType<number, RustStringType>): PollType<OptionType<ResultType<number, RustStringType>>> {
 	const try_: ResultType<number, RustStringType> = value;
 	if (!try_.ok) {
 		return Poll.readySomeErr(try_.error);

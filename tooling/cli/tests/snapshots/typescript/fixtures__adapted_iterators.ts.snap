@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Dyn, print, Island, Vec, some, unwinding, Option, Result, Tuple, Unit, RangeFrom, ref, RefRecord, deref, FmtError, Discriminant, BTreeMap, RangeTo, RangeToInclusive, Iter, Location, Future, Waker, Context, Poll, Bound } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, F64, Bool, Char, Str, RustString, Fmt, Dyn, print, Island, Vec, some, unwinding, Option, Result, Tuple, Unit, RangeFrom, ref, RefRecord, deref, lent, FmtError, Discriminant, BTreeMap, RangeTo, RangeToInclusive, Iter, Location, Future, Waker, Context, Poll, Bound } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, SliceMut, FmtErrorType, BTreeMapType, WriteRecord, FutureType, ContextType, PollType, BoundType, ArrayIter, FilterIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/adapted_iterators.rs", 22, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/adapted_iterators.rs", 34, 33);
@@ -25,7 +25,7 @@ function dropGlue0(value: DynType<{
 		Dyn.drop(element);
 	});
 }
-type Countdown = {
+export type Countdown = {
 	0: number;
 };
 export function next(self: Countdown): OptionType<number> {
@@ -44,7 +44,7 @@ export function nextBack(self: Countdown): OptionType<number> {
 		return U8.add(value, 100, panicSite1);
 	});
 }
-function back<
+export function back<
 	I,
 	Associated0 = unknown
 >(iterator: I, dictionary1: {
@@ -74,7 +74,11 @@ function back<
 	{
 		let unwound = false;
 		try {
-			return Iter.nextBack(Iter.fromRecordHybrid(iterator, {
+			return Iter.nextBack(Iter.fromRecordHybrid(lent(ref(() => {
+				return iterator;
+			}, (value: I) => {
+				iterator = value;
+			})), {
 				...dictionary2,
 				...dictionary1
 			}));
@@ -95,7 +99,7 @@ function back<
 		}
 	}
 }
-function length<
+export function length<
 	I,
 	Associated0 = unknown
 >(iterator: I, dictionary1: {
@@ -148,7 +152,7 @@ function length<
 		}
 	}
 }
-function polled<
+export function polled<
 	F,
 	Associated0 = unknown
 >(future: F | Ref<F>, dictionary1: {
@@ -158,7 +162,7 @@ function polled<
 }, drop0?: (value: F) => void): PollType<Associated0> {
 	return dictionary1.poll(future, Context.fromWaker(Waker.noop()), panicSite2);
 }
-function boxed(value: number): DynType<{
+export function boxed(value: number): DynType<{
 	"poll"(value: unknown, right: ContextType): PollType<number>;
 } & {
 	readonly Future: {
@@ -206,10 +210,10 @@ function boxed(value: number): DynType<{
 	};
 	return v;
 }
-type Held<F> = {
+export type Held<F> = {
 	filtered: FilterIter<number>;
 };
-function held(threshold: number): Held<{
+export function held(threshold: number): Held<{
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"]> {
 	return { filtered: Iter.filter(Vec.intoIter<number>(Vec.made([
@@ -226,11 +230,11 @@ function held(threshold: number): Held<{
 		name: "u32",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), void 0, "positional"), closureOf$[crate]_10816(threshold)) } satisfies Held<{
+	}), void 0, "positional"), closureOf$[crate]_12059(threshold)) } satisfies Held<{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]>;
 }
-function heldAdapters(): undefined {
+export function heldAdapters(): undefined {
 	let held2: Held<{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 	}["call"]> = held(9);
@@ -1162,8 +1166,14 @@ export function main(): undefined {
 									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
-								}>, operand: string) => {
-									return writer.vtable.FmtWrite.writeStr(Dyn.place(writer), operand);
+								}> | Ref<DynType<{
+									readonly FmtWrite: WriteRecord<unknown>;
+								} & {
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
+								}>>, operand: string) => {
+									return deref(writer).vtable.FmtWrite.writeStr(Dyn.place(deref(writer)), operand);
 								},
 								writeChar: (writer: DynType<{
 									readonly FmtWrite: WriteRecord<unknown>;
@@ -1171,8 +1181,14 @@ export function main(): undefined {
 									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
-								}>, operand: string) => {
-									return writer.vtable.FmtWrite.writeChar(Dyn.place(writer), operand);
+								}> | Ref<DynType<{
+									readonly FmtWrite: WriteRecord<unknown>;
+								} & {
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
+								}>>, operand: string) => {
+									return deref(writer).vtable.FmtWrite.writeChar(Dyn.place(deref(writer)), operand);
 								},
 								writeFmt: (writer: DynType<{
 									readonly FmtWrite: WriteRecord<unknown>;
@@ -1180,8 +1196,14 @@ export function main(): undefined {
 									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 									readonly [Dyn.COPY_KEY]?: string;
 									readonly [Dyn.PLACED]?: boolean;
-								}>, operand: Arguments) => {
-									return writer.vtable.FmtWrite.writeFmt(Dyn.place(writer), operand);
+								}> | Ref<DynType<{
+									readonly FmtWrite: WriteRecord<unknown>;
+								} & {
+									readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+									readonly [Dyn.COPY_KEY]?: string;
+									readonly [Dyn.PLACED]?: boolean;
+								}>>, operand: Arguments) => {
+									return deref(writer).vtable.FmtWrite.writeFmt(Dyn.place(deref(writer)), operand);
 								}
 							}.writeFmt(s15, v7);
 							let v8!: Arguments;
@@ -1249,19 +1271,19 @@ export const impl1 = { nextBack: (arg0: Countdown | Ref<Countdown>): OptionType<
 	return nextBack(deref(arg0));
 } };
 export const impl2 = {};
-const closureOf$[crate]_10816 = (threshold2: number): {
+const closureOf$[crate]_12059 = (threshold2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] => {
 	const threshold3: number = threshold2;
-	return Island.closureMade("[crate]:10816", [threshold2], (value: number): boolean => {
+	return Island.closureMade("[crate]:12059", [threshold2], (value: number): boolean => {
 		return value > threshold3;
 	});
 };
-Island.registerClosure("[crate]:10816", Island.of<[number]>({
+Island.registerClosure("[crate]:12059", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u32.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u32.decode(reader)];
 	}
-}), closureOf$[crate]_10816);
+}), closureOf$[crate]_12059);

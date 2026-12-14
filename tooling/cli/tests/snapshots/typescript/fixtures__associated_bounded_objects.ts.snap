@@ -102,6 +102,14 @@ function dropGlue2<V>(value: DynType<{
 		Dyn.drop(element);
 	});
 }
+function dropGlue3<V>(value: Frame<V>, drop0?: (value: V) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
 export type LabelledRecord<Self> = {
 	"label"(arg0: Self): RustStringType;
 };
@@ -205,7 +213,7 @@ export type ShowerObjectRecord<
 	}): P;
 	"labelled"(arg0: Self, arg1: P, dictionary3: LabelledRecord<P>): RustStringType;
 };
-type Plain = {};
+export type Plain = {};
 export function show<P>(self: Plain, part2: P, dictionary1: {
 	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
@@ -397,7 +405,7 @@ export function labelled<P>(self: Plain, part2: P, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-type Fancy = {
+export type Fancy = {
 	0: number;
 };
 export function show2<P>(self: Fancy, part2: P, dictionary1: {
@@ -675,6 +683,9 @@ export function labelled2<P>(self: Fancy, part2: P, dictionary1: {
 	}]);
 	v = RustString.format(v2);
 	return v;
+}
+export interface FramedTypes {
+	readonly A0: unknown;
 }
 export type FramedRecord<
 	Self,
@@ -1101,8 +1112,9 @@ export type FramerRecord<
 	}, dictionary3: {
 		readonly default: () => V;
 	}, required0: SortLayout) => DynBound<Applied<Associated1, [V]>, FramedObjectRecord<Applied<Associated1, [V]>, Applied<Associated0, [V]>>, FramedRecord<Applied<Associated1, [V]>, Applied<Associated0, [V]>>>;
+	readonly Frame_drop?: (<V>(drop0?: (value: V) => void) => ((value: Applied<Associated1, [V]>) => void) | undefined) | undefined;
 };
-type Frame<V> = {
+export type Frame<V> = {
 	0: V;
 	1: number;
 };
@@ -2544,7 +2556,7 @@ export function all<V>(self: Frame<V>, showers: DynType<{
 		}
 	}
 }
-type Framing = {
+export type Framing = {
 	0: number;
 };
 export function frame<V>(self: Framing, value: V, dictionary1: {
@@ -2616,7 +2628,7 @@ export function frame<V>(self: Framing, value: V, dictionary1: {
 		}
 	}
 }
-function frames<
+export function frames<
 	F,
 	Associated0 extends TypeLambda = TypeLambda,
 	Associated1 extends TypeLambda = TypeLambda
@@ -2624,124 +2636,239 @@ function frames<
 	const frame2: Applied<Associated1, [string]> = dictionary1.frame(framer, "tile", Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
 		return "";
 	} });
-	const s: Applied<Associated1, [string]> = frame2;
-	const vt = impl1<Applied<Associated0, [string]>>(dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
-		return "";
-	} }, {
-		size: 16,
-		align: 8,
-		niche: {
-			offset: 0,
-			bytes: 8,
-			start: 1n,
-			end: 18446744073709551615n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "&str",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).part_0);
-	const framed2: RustStringType = dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
-		return "";
-	} }, {
-		size: 16,
-		align: 8,
-		niche: {
-			offset: 0,
-			bytes: 8,
-			start: 1n,
-			end: 18446744073709551615n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "&str",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).framed(s, {
-		data: {} satisfies Plain,
-		layout: {
-			size: 0,
-			align: 1,
-			copy: false,
-			freeze: true,
-			dropFree: true,
-			name: "fixtures::associated_bounded_objects::Plain",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		},
-		vtable: {
-			...vt,
-			Shower: vt
-		}
-	});
-	let v!: RustStringType;
-	let tmp!: DynType<{
-		"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
-		"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-			readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-		} & {
-			"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-		}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
-		"fresh"(arg0: unknown, dictionary3: {
-			readonly default: () => Applied<Associated0, [string]>;
-		}, dictionary4: {
-			"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		}): RustStringType;
-		"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-			readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-		} & {
-			readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-		}, dictionary4: {
-			readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
-		}, dictionary5: {
-			readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-		} & {
-			"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-		}): Applied<Associated0, [string]>;
-		"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
-	} & {
-		readonly Shower: {
-			"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
-			"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-				readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-			} & {
-				"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-			}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
-			"fresh"(arg0: unknown, dictionary3: {
-				readonly default: () => Applied<Associated0, [string]>;
-			}, dictionary4: {
-				"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
-			} & {
-				readonly trustedRandomAccess?: boolean | undefined;
-			}): RustStringType;
-			"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-				readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-			} & {
-				readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-			}, dictionary4: {
-				readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
-			}, dictionary5: {
-				readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-			} & {
-				"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-			}): Applied<Associated0, [string]>;
-			"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
-		};
-	} & {
-		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-		readonly [Dyn.COPY_KEY]?: string;
-		readonly [Dyn.PLACED]?: boolean;
-	}> | undefined;
 	{
-		let unwound = false;
+		let unwound5 = false;
 		try {
-			const s2: Applied<Associated1, [string]> = frame2;
-			const t: DynType<{
+			const s: Applied<Associated1, [string]> = frame2;
+			const vt = impl1<Applied<Associated0, [string]>>(dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
+				return "";
+			} }, {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).part_0);
+			const framed2: RustStringType = dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
+				return "";
+			} }, {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).framed(s, {
+				data: {} satisfies Plain,
+				layout: {
+					size: 0,
+					align: 1,
+					copy: false,
+					freeze: true,
+					dropFree: true,
+					name: "fixtures::associated_bounded_objects::Plain",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt,
+					Shower: vt
+				}
+			});
+			let v!: RustStringType;
+			let tmp!: DynType<{
+				"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
+				"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+				} & {
+					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+				}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
+				"fresh"(arg0: unknown, dictionary3: {
+					readonly default: () => Applied<Associated0, [string]>;
+				}, dictionary4: {
+					"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
+				} & {
+					readonly trustedRandomAccess?: boolean | undefined;
+				}): RustStringType;
+				"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+					readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+				} & {
+					readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+				}, dictionary4: {
+					readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
+				}, dictionary5: {
+					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+				} & {
+					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+				}): Applied<Associated0, [string]>;
+				"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
+			} & {
+				readonly Shower: {
+					"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
+					"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+					} & {
+						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+					}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
+					"fresh"(arg0: unknown, dictionary3: {
+						readonly default: () => Applied<Associated0, [string]>;
+					}, dictionary4: {
+						"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
+					} & {
+						readonly trustedRandomAccess?: boolean | undefined;
+					}): RustStringType;
+					"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+						readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+					} & {
+						readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+					}, dictionary4: {
+						readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
+					}, dictionary5: {
+						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+					} & {
+						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+					}): Applied<Associated0, [string]>;
+					"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> | undefined;
+			{
+				let unwound = false;
+				try {
+					const s2: Applied<Associated1, [string]> = frame2;
+					const t: DynType<{
+						"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
+						"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+							readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+						}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
+						"fresh"(arg0: unknown, dictionary3: {
+							readonly default: () => Applied<Associated0, [string]>;
+						}, dictionary4: {
+							"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						}): RustStringType;
+						"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+							readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+						}, dictionary4: {
+							readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
+						}, dictionary5: {
+							readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+						}): Applied<Associated0, [string]>;
+						"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
+					} & {
+						readonly Shower: {
+							"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
+							"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+								readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+							}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
+							"fresh"(arg0: unknown, dictionary3: {
+								readonly default: () => Applied<Associated0, [string]>;
+							}, dictionary4: {
+								"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
+							} & {
+								readonly trustedRandomAccess?: boolean | undefined;
+							}): RustStringType;
+							"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+								readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+							}, dictionary4: {
+								readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
+							}, dictionary5: {
+								readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+							}): Applied<Associated0, [string]>;
+							"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
+						return "";
+					} }, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).shower(frame2);
+					tmp = t;
+					v = dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
+						return "";
+					} }, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).framed(s2, t);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							Dyn.drop(tmp);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							Dyn.drop(tmp);
+						}
+					}
+				}
+			}
+			const boxed: RustStringType = v;
+			const shower2: DynType<{
 				"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
 				"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
 					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
@@ -2817,496 +2944,169 @@ function frames<
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}).shower(frame2);
-			tmp = t;
-			v = dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
-				return "";
-			} }, {
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: true,
-				freeze: true,
-				dropFree: true,
-				name: "&str",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).framed(s2, t);
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (tmp !== void 0) {
-					Dyn.drop(tmp);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (tmp !== void 0) {
-					Dyn.drop(tmp);
-				}
-			}
-		}
-	}
-	const boxed: RustStringType = v;
-	const shower2: DynType<{
-		"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
-		"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-			readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-		} & {
-			"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-		}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
-		"fresh"(arg0: unknown, dictionary3: {
-			readonly default: () => Applied<Associated0, [string]>;
-		}, dictionary4: {
-			"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		}): RustStringType;
-		"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-			readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-		} & {
-			readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-		}, dictionary4: {
-			readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
-		}, dictionary5: {
-			readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-		} & {
-			"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-		}): Applied<Associated0, [string]>;
-		"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
-	} & {
-		readonly Shower: {
-			"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
-			"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-				readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-			} & {
-				"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-			}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
-			"fresh"(arg0: unknown, dictionary3: {
-				readonly default: () => Applied<Associated0, [string]>;
-			}, dictionary4: {
-				"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
-			} & {
-				readonly trustedRandomAccess?: boolean | undefined;
-			}): RustStringType;
-			"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-				readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-			} & {
-				readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-			}, dictionary4: {
-				readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
-			}, dictionary5: {
-				readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-			} & {
-				"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-			}): Applied<Associated0, [string]>;
-			"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
-		};
-	} & {
-		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-		readonly [Dyn.COPY_KEY]?: string;
-		readonly [Dyn.PLACED]?: boolean;
-	}> = dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
-		return "";
-	} }, {
-		size: 16,
-		align: 8,
-		niche: {
-			offset: 0,
-			bytes: 8,
-			start: 1n,
-			end: 18446744073709551615n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "&str",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).shower(frame2);
-	{
-		let unwound4 = false;
-		try {
-			const dyn: DynType<{
-				"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
-				"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-				}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
-				"fresh"(arg0: unknown, dictionary3: {
-					readonly default: () => Applied<Associated0, [string]>;
-				}, dictionary4: {
-					"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
-				} & {
-					readonly trustedRandomAccess?: boolean | undefined;
-				}): RustStringType;
-				"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-					readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-				}, dictionary4: {
-					readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
-				}, dictionary5: {
-					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-				}): Applied<Associated0, [string]>;
-				"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
-			} & {
-				readonly Shower: {
-					"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
-					"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-					}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
-					"fresh"(arg0: unknown, dictionary3: {
-						readonly default: () => Applied<Associated0, [string]>;
-					}, dictionary4: {
-						"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
-					} & {
-						readonly trustedRandomAccess?: boolean | undefined;
-					}): RustStringType;
-					"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-						readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-					}, dictionary4: {
-						readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
-					}, dictionary5: {
-						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-					}): Applied<Associated0, [string]>;
-					"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
-				};
-			} & {
-				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-				readonly [Dyn.COPY_KEY]?: string;
-				readonly [Dyn.PLACED]?: boolean;
-			}> = deref(shower2);
-			let left!: Applied<Associated0, [string]>;
-			let right!: Applied<Associated0, [string]>;
-			const patternValue = dyn.vtable.twice(dyn.data, dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
-				return "";
-			} }, {
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: true,
-				freeze: true,
-				dropFree: true,
-				name: "&str",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part(frame2), dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
-				return "";
-			} }, {
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: true,
-				freeze: true,
-				dropFree: true,
-				name: "&str",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part_1);
-			true && (left = patternValue[0], true) && (right = patternValue[1], true);
-			const dyn2: DynType<{
-				"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
-				"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-				}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
-				"fresh"(arg0: unknown, dictionary3: {
-					readonly default: () => Applied<Associated0, [string]>;
-				}, dictionary4: {
-					"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
-				} & {
-					readonly trustedRandomAccess?: boolean | undefined;
-				}): RustStringType;
-				"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-					readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-				}, dictionary4: {
-					readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
-				}, dictionary5: {
-					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-				}): Applied<Associated0, [string]>;
-				"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
-			} & {
-				readonly Shower: {
-					"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
-					"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-					}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
-					"fresh"(arg0: unknown, dictionary3: {
-						readonly default: () => Applied<Associated0, [string]>;
-					}, dictionary4: {
-						"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
-					} & {
-						readonly trustedRandomAccess?: boolean | undefined;
-					}): RustStringType;
-					"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-						readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-					}, dictionary4: {
-						readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
-					}, dictionary5: {
-						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-					}): Applied<Associated0, [string]>;
-					"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
-				};
-			} & {
-				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-				readonly [Dyn.COPY_KEY]?: string;
-				readonly [Dyn.PLACED]?: boolean;
-			}> = deref(shower2);
-			const shown: RustStringType = dyn2.vtable.show(dyn2.data, left);
-			const s7: Applied<Associated1, [string]> = frame2;
-			const s6: unknown = Vec.new() satisfies unknown;
-			const vt2 = impl1<Applied<Associated0, [string]>>(dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
-				return "";
-			} }, {
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: true,
-				freeze: true,
-				dropFree: true,
-				name: "&str",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part_0);
-			const held2: DynType<{
-				"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
-				"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-				}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
-				"fresh"(arg0: unknown, dictionary3: {
-					readonly default: () => Applied<Associated0, [string]>;
-				}, dictionary4: {
-					"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
-				} & {
-					readonly trustedRandomAccess?: boolean | undefined;
-				}): RustStringType;
-				"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-					readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-				}, dictionary4: {
-					readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
-				}, dictionary5: {
-					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-				}): Applied<Associated0, [string]>;
-				"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
-			} & {
-				readonly Shower: {
-					"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
-					"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-					}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
-					"fresh"(arg0: unknown, dictionary3: {
-						readonly default: () => Applied<Associated0, [string]>;
-					}, dictionary4: {
-						"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
-					} & {
-						readonly trustedRandomAccess?: boolean | undefined;
-					}): RustStringType;
-					"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-						readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-					}, dictionary4: {
-						readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
-					}, dictionary5: {
-						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-					}): Applied<Associated0, [string]>;
-					"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
-				};
-			} & {
-				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-				readonly [Dyn.COPY_KEY]?: string;
-				readonly [Dyn.PLACED]?: boolean;
-			}> = {
-				data: {} satisfies Plain,
-				layout: {
-					size: 0,
-					align: 1,
-					copy: false,
-					freeze: true,
-					dropFree: true,
-					name: "fixtures::associated_bounded_objects::Plain",
-					identity: "[identity]",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				},
-				vtable: {
-					...vt2,
-					Shower: vt2
-				}
-			};
-			let s4!: DynType<{
-				"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
-				"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-				}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
-				"fresh"(arg0: unknown, dictionary3: {
-					readonly default: () => Applied<Associated0, [string]>;
-				}, dictionary4: {
-					"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
-				} & {
-					readonly trustedRandomAccess?: boolean | undefined;
-				}): RustStringType;
-				"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-					readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-				}, dictionary4: {
-					readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
-				}, dictionary5: {
-					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-				}): Applied<Associated0, [string]>;
-				"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
-			} & {
-				readonly Shower: {
-					"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
-					"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-					}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
-					"fresh"(arg0: unknown, dictionary3: {
-						readonly default: () => Applied<Associated0, [string]>;
-					}, dictionary4: {
-						"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
-					} & {
-						readonly trustedRandomAccess?: boolean | undefined;
-					}): RustStringType;
-					"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-						readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-					}, dictionary4: {
-						readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
-					}, dictionary5: {
-						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-					}): Applied<Associated0, [string]>;
-					"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
-				};
-			} & {
-				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-				readonly [Dyn.COPY_KEY]?: string;
-				readonly [Dyn.PLACED]?: boolean;
-			}>;
-			let s5!: DynType<{
-				"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
-				"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-				}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
-				"fresh"(arg0: unknown, dictionary3: {
-					readonly default: () => Applied<Associated0, [string]>;
-				}, dictionary4: {
-					"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
-				} & {
-					readonly trustedRandomAccess?: boolean | undefined;
-				}): RustStringType;
-				"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-					readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-				}, dictionary4: {
-					readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
-				}, dictionary5: {
-					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-				}): Applied<Associated0, [string]>;
-				"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
-			} & {
-				readonly Shower: {
-					"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
-					"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-					}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
-					"fresh"(arg0: unknown, dictionary3: {
-						readonly default: () => Applied<Associated0, [string]>;
-					}, dictionary4: {
-						"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
-					} & {
-						readonly trustedRandomAccess?: boolean | undefined;
-					}): RustStringType;
-					"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-						readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-					}, dictionary4: {
-						readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
-					}, dictionary5: {
-						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-					}): Applied<Associated0, [string]>;
-					"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
-				};
-			} & {
-				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-				readonly [Dyn.COPY_KEY]?: string;
-				readonly [Dyn.PLACED]?: boolean;
-			}>;
-			let live2 = true;
 			{
-				let unwound3 = false;
+				let unwound4 = false;
 				try {
-					const vt3 = impl2<Applied<Associated0, [string]>>(dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
+					const dyn: DynType<{
+						"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
+						"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+							readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+						}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
+						"fresh"(arg0: unknown, dictionary3: {
+							readonly default: () => Applied<Associated0, [string]>;
+						}, dictionary4: {
+							"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						}): RustStringType;
+						"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+							readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+						}, dictionary4: {
+							readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
+						}, dictionary5: {
+							readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+						}): Applied<Associated0, [string]>;
+						"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
+					} & {
+						readonly Shower: {
+							"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
+							"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+								readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+							}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
+							"fresh"(arg0: unknown, dictionary3: {
+								readonly default: () => Applied<Associated0, [string]>;
+							}, dictionary4: {
+								"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
+							} & {
+								readonly trustedRandomAccess?: boolean | undefined;
+							}): RustStringType;
+							"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+								readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+							}, dictionary4: {
+								readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
+							}, dictionary5: {
+								readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+							}): Applied<Associated0, [string]>;
+							"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(shower2);
+					let left!: Applied<Associated0, [string]>;
+					let right!: Applied<Associated0, [string]>;
+					const patternValue = dyn.vtable.twice(dyn.data, dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
+						return "";
+					} }, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part(frame2), dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
+						return "";
+					} }, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part_1);
+					true && (left = patternValue[0], true) && (right = patternValue[1], true);
+					const dyn2: DynType<{
+						"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
+						"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+							readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+						}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
+						"fresh"(arg0: unknown, dictionary3: {
+							readonly default: () => Applied<Associated0, [string]>;
+						}, dictionary4: {
+							"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						}): RustStringType;
+						"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+							readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+						}, dictionary4: {
+							readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
+						}, dictionary5: {
+							readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+						}): Applied<Associated0, [string]>;
+						"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
+					} & {
+						readonly Shower: {
+							"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
+							"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+								readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+							}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
+							"fresh"(arg0: unknown, dictionary3: {
+								readonly default: () => Applied<Associated0, [string]>;
+							}, dictionary4: {
+								"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
+							} & {
+								readonly trustedRandomAccess?: boolean | undefined;
+							}): RustStringType;
+							"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+								readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+							}, dictionary4: {
+								readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
+							}, dictionary5: {
+								readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+							}): Applied<Associated0, [string]>;
+							"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(shower2);
+					const shown: RustStringType = dyn2.vtable.show(dyn2.data, left);
+					const s7: Applied<Associated1, [string]> = frame2;
+					const s6: unknown = Vec.new() satisfies unknown;
+					const vt2 = impl1<Applied<Associated0, [string]>>(dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
 						return "";
 					} }, {
 						size: 16,
@@ -3324,7 +3124,7 @@ function frames<
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}).part_0);
-					const held: DynType<{
+					const held2: DynType<{
 						"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
 						"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
 							readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
@@ -3383,23 +3183,23 @@ function frames<
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = {
-						data: { 0: 7 } satisfies Fancy,
+						data: {} satisfies Plain,
 						layout: {
-							size: 1,
+							size: 0,
 							align: 1,
 							copy: false,
 							freeze: true,
 							dropFree: true,
-							name: "fixtures::associated_bounded_objects::Fancy",
+							name: "fixtures::associated_bounded_objects::Plain",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
 						vtable: {
-							...vt3,
-							Shower: vt3
+							...vt2,
+							Shower: vt2
 						}
 					};
-					let s3!: DynType<{
+					let s4!: DynType<{
 						"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
 						"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
 							readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
@@ -3458,11 +3258,70 @@ function frames<
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}>;
-					let live = true;
+					let s5!: DynType<{
+						"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
+						"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+							readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+						}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
+						"fresh"(arg0: unknown, dictionary3: {
+							readonly default: () => Applied<Associated0, [string]>;
+						}, dictionary4: {
+							"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						}): RustStringType;
+						"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+							readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+						}, dictionary4: {
+							readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
+						}, dictionary5: {
+							readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+						}): Applied<Associated0, [string]>;
+						"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
+					} & {
+						readonly Shower: {
+							"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
+							"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+								readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+							}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
+							"fresh"(arg0: unknown, dictionary3: {
+								readonly default: () => Applied<Associated0, [string]>;
+							}, dictionary4: {
+								"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
+							} & {
+								readonly trustedRandomAccess?: boolean | undefined;
+							}): RustStringType;
+							"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+								readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+							}, dictionary4: {
+								readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
+							}, dictionary5: {
+								readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+							}): Applied<Associated0, [string]>;
+							"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>;
+					let live2 = true;
 					{
-						let unwound2 = false;
+						let unwound3 = false;
 						try {
-							s3 = dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
+							const vt3 = impl2<Applied<Associated0, [string]>>(dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
 								return "";
 							} }, {
 								size: 16,
@@ -3479,318 +3338,437 @@ function frames<
 								name: "&str",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-							}).shower(frame2);
-							live = false;
-						} catch (thrown2) {
-							unwound2 = true;
-							unwinding(thrown2, () => {
-								if (live) {
-									Dyn.drop(held);
+							}).part_0);
+							const held: DynType<{
+								"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
+								"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+									readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+								} & {
+									"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+								}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
+								"fresh"(arg0: unknown, dictionary3: {
+									readonly default: () => Applied<Associated0, [string]>;
+								}, dictionary4: {
+									"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
+								} & {
+									readonly trustedRandomAccess?: boolean | undefined;
+								}): RustStringType;
+								"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+									readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+								} & {
+									readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+								}, dictionary4: {
+									readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
+								}, dictionary5: {
+									readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+								} & {
+									"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+								}): Applied<Associated0, [string]>;
+								"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
+							} & {
+								readonly Shower: {
+									"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
+									"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+										readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+									} & {
+										"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+									}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
+									"fresh"(arg0: unknown, dictionary3: {
+										readonly default: () => Applied<Associated0, [string]>;
+									}, dictionary4: {
+										"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
+									} & {
+										readonly trustedRandomAccess?: boolean | undefined;
+									}): RustStringType;
+									"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+										readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+									} & {
+										readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+									}, dictionary4: {
+										readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
+									}, dictionary5: {
+										readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+									} & {
+										"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+									}): Applied<Associated0, [string]>;
+									"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
+								};
+							} & {
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}> = {
+								data: { 0: 7 } satisfies Fancy,
+								layout: {
+									size: 1,
+									align: 1,
+									copy: false,
+									freeze: true,
+									dropFree: true,
+									name: "fixtures::associated_bounded_objects::Fancy",
+									identity: "[identity]",
+									discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+								},
+								vtable: {
+									...vt3,
+									Shower: vt3
+								}
+							};
+							let s3!: DynType<{
+								"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
+								"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+									readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+								} & {
+									"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+								}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
+								"fresh"(arg0: unknown, dictionary3: {
+									readonly default: () => Applied<Associated0, [string]>;
+								}, dictionary4: {
+									"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
+								} & {
+									readonly trustedRandomAccess?: boolean | undefined;
+								}): RustStringType;
+								"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+									readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+								} & {
+									readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+								}, dictionary4: {
+									readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
+								}, dictionary5: {
+									readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+								} & {
+									"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+								}): Applied<Associated0, [string]>;
+								"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
+							} & {
+								readonly Shower: {
+									"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
+									"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+										readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+									} & {
+										"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+									}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
+									"fresh"(arg0: unknown, dictionary3: {
+										readonly default: () => Applied<Associated0, [string]>;
+									}, dictionary4: {
+										"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
+									} & {
+										readonly trustedRandomAccess?: boolean | undefined;
+									}): RustStringType;
+									"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+										readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+									} & {
+										readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+									}, dictionary4: {
+										readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
+									}, dictionary5: {
+										readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+									} & {
+										"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+									}): Applied<Associated0, [string]>;
+									"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
+								};
+							} & {
+								readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+								readonly [Dyn.COPY_KEY]?: string;
+								readonly [Dyn.PLACED]?: boolean;
+							}>;
+							let live = true;
+							{
+								let unwound2 = false;
+								try {
+									s3 = dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
+										return "";
+									} }, {
+										size: 16,
+										align: 8,
+										niche: {
+											offset: 0,
+											bytes: 8,
+											start: 1n,
+											end: 18446744073709551615n
+										},
+										copy: true,
+										freeze: true,
+										dropFree: true,
+										name: "&str",
+										identity: "[identity]",
+										discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+									}).shower(frame2);
+									live = false;
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
+										if (live) {
+											Dyn.drop(held);
+										}
+									});
+									throw thrown2;
+								} finally {
+									if (!unwound2) {
+										if (live) {
+											Dyn.drop(held);
+										}
+									}
+								}
+							}
+							s4 = held;
+							s5 = s3;
+							live2 = false;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live2) {
+									Dyn.drop(held2);
 								}
 							});
-							throw thrown2;
+							throw thrown3;
 						} finally {
-							if (!unwound2) {
-								if (live) {
-									Dyn.drop(held);
+							if (!unwound3) {
+								if (live2) {
+									Dyn.drop(held2);
 								}
 							}
 						}
 					}
-					s4 = held;
-					s5 = s3;
-					live2 = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live2) {
-							Dyn.drop(held2);
+					const all2: RustStringType[] = dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
+						return "";
+					} }, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).all(s7, Vec.made([
+						held2,
+						s4,
+						s5
+					] satisfies DynType<{
+						"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
+						"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+							readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+						}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
+						"fresh"(arg0: unknown, dictionary3: {
+							readonly default: () => Applied<Associated0, [string]>;
+						}, dictionary4: {
+							"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						}): RustStringType;
+						"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+							readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+						}, dictionary4: {
+							readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
+						}, dictionary5: {
+							readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+						}): Applied<Associated0, [string]>;
+						"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
+					} & {
+						readonly Shower: {
+							"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
+							"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+								readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+							}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
+							"fresh"(arg0: unknown, dictionary3: {
+								readonly default: () => Applied<Associated0, [string]>;
+							}, dictionary4: {
+								"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
+							} & {
+								readonly trustedRandomAccess?: boolean | undefined;
+							}): RustStringType;
+							"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
+								readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
+							}, dictionary4: {
+								readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
+							}, dictionary5: {
+								readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
+							}): Applied<Associated0, [string]>;
+							"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>[], Layouts.laid({
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
 						}
+					}, false, true, false, [
+						"alloc::boxed::Box<dyn fixtures::associated_bounded_objects::Shower<",
+						layout0,
+						">>"
+					])));
+					let v2!: RustStringType;
+					let v3!: Arguments;
+					const args: [RustStringType, RustStringType, RustStringType, Applied<Associated0, [string]>, RustStringType[]] = [
+						framed2,
+						boxed,
+						shown,
+						right,
+						all2
+					] satisfies [RustStringType, RustStringType, RustStringType, Applied<Associated0, [string]>, RustStringType[]];
+					const args2: Argument[] = [
+						Fmt.arg(args[0], RustString.Display.fmt),
+						Fmt.arg(args[1], RustString.Display.fmt),
+						Fmt.arg(args[2], RustString.Display.fmt),
+						Fmt.arg(args[3], dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
+							return "";
+						} }, {
+							size: 16,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: true,
+							freeze: true,
+							dropFree: true,
+							name: "&str",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}).part_0.fmt),
+						Fmt.arg(args[4], Vec.Debug(RustString.Debug).fmt)
+					] satisfies Argument[];
+					v3 = Fmt.compose([
+						"",
+						" | ",
+						" | ",
+						" ",
+						" | ",
+						""
+					], args2, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 3,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 4,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					v2 = RustString.format(v3);
+					return v2;
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						Dyn.drop(shower2);
 					});
-					throw thrown3;
+					throw thrown4;
 				} finally {
-					if (!unwound3) {
-						if (live2) {
-							Dyn.drop(held2);
-						}
+					if (!unwound4) {
+						Dyn.drop(shower2);
 					}
 				}
 			}
-			const all2: RustStringType[] = dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
-				return "";
-			} }, {
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: true,
-				freeze: true,
-				dropFree: true,
-				name: "&str",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).all(s7, Vec.made([
-				held2,
-				s4,
-				s5
-			] satisfies DynType<{
-				"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
-				"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-				}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
-				"fresh"(arg0: unknown, dictionary3: {
-					readonly default: () => Applied<Associated0, [string]>;
-				}, dictionary4: {
-					"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
-				} & {
-					readonly trustedRandomAccess?: boolean | undefined;
-				}): RustStringType;
-				"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-					readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-				}, dictionary4: {
-					readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
-				}, dictionary5: {
-					readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-				}): Applied<Associated0, [string]>;
-				"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
-			} & {
-				readonly Shower: {
-					"show"(arg0: unknown, arg1: Applied<Associated0, [string]>): RustStringType;
-					"twice"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-					}): [Applied<Associated0, [string]>, Applied<Associated0, [string]>];
-					"fresh"(arg0: unknown, dictionary3: {
-						readonly default: () => Applied<Associated0, [string]>;
-					}, dictionary4: {
-						"fmt"(value: Applied<Associated0, [string]>, formatter: FormatterType): unknown;
-					} & {
-						readonly trustedRandomAccess?: boolean | undefined;
-					}): RustStringType;
-					"summed"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: {
-						readonly add: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						readonly Output_drop?: ((value: Applied<Associated0, [string]>) => void) | undefined;
-					}, dictionary4: {
-						readonly clone: (value: Applied<Associated0, [string]>) => Applied<Associated0, [string]>;
-					}, dictionary5: {
-						readonly clone: (value: Applied<Associated0, [string]>, at?: LocationType) => Applied<Associated0, [string]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [string]> | Ref<Applied<Associated0, [string]>>, source: Applied<Associated0, [string]>, at?: LocationType): undefined;
-					}): Applied<Associated0, [string]>;
-					"labelled"(arg0: unknown, arg1: Applied<Associated0, [string]>, dictionary3: DynBound<Applied<Associated0, [string]>, LabelledObjectRecord<Applied<Associated0, [string]>>, LabelledRecord<Applied<Associated0, [string]>>>): RustStringType;
-				};
-			} & {
-				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-				readonly [Dyn.COPY_KEY]?: string;
-				readonly [Dyn.PLACED]?: boolean;
-			}>[], Layouts.laid({
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				{
+					const glue = dictionary1.Frame_drop?.(void 0);
+					if (glue !== void 0) {
+						glue(frame2);
+					}
 				}
-			}, false, true, false, [
-				"alloc::boxed::Box<dyn fixtures::associated_bounded_objects::Shower<",
-				layout0,
-				">>"
-			])));
-			let v2!: RustStringType;
-			let v3!: Arguments;
-			const args: [RustStringType, RustStringType, RustStringType, Applied<Associated0, [string]>, RustStringType[]] = [
-				framed2,
-				boxed,
-				shown,
-				right,
-				all2
-			] satisfies [RustStringType, RustStringType, RustStringType, Applied<Associated0, [string]>, RustStringType[]];
-			const args2: Argument[] = [
-				Fmt.arg(args[0], RustString.Display.fmt),
-				Fmt.arg(args[1], RustString.Display.fmt),
-				Fmt.arg(args[2], RustString.Display.fmt),
-				Fmt.arg(args[3], dictionary1.frame_0(Str.Debug, RefRecord.cloneShared<string>(), { default: () => {
-					return "";
-				} }, {
-					size: 16,
-					align: 8,
-					niche: {
-						offset: 0,
-						bytes: 8,
-						start: 1n,
-						end: 18446744073709551615n
-					},
-					copy: true,
-					freeze: true,
-					dropFree: true,
-					name: "&str",
-					identity: "[identity]",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}).part_0.fmt),
-				Fmt.arg(args[4], Vec.Debug(RustString.Debug).fmt)
-			] satisfies Argument[];
-			v3 = Fmt.compose([
-				"",
-				" | ",
-				" | ",
-				" ",
-				" | ",
-				""
-			], args2, [
-				{
-					arg: 0,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				},
-				{
-					arg: 1,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				},
-				{
-					arg: 2,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				},
-				{
-					arg: 3,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				},
-				{
-					arg: 4,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				}
-			]);
-			v2 = RustString.format(v3);
-			return v2;
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
-				Dyn.drop(shower2);
 			});
-			throw thrown4;
+			throw thrown5;
 		} finally {
-			if (!unwound4) {
-				Dyn.drop(shower2);
+			if (!unwound5) {
+				{
+					const glue = dictionary1.Frame_drop?.(void 0);
+					if (glue !== void 0) {
+						glue(frame2);
+					}
+				}
 			}
 		}
 	}
 }
-function numbers<
+export function numbers<
 	F,
 	Associated0 extends TypeLambda = TypeLambda,
 	Associated1 extends TypeLambda = TypeLambda
 >(framer: F, dictionary1: FramerRecord<F, Associated0, Associated1>, drop0?: (value: F) => void): RustStringType {
 	const frame2: Applied<Associated1, [number]> = dictionary1.frame(framer, 3, U16.Debug, U16.Clone, U16.Default);
-	let v!: [Applied<Associated0, [number]>, Applied<Associated0, [number]>];
-	let tmp!: DynType<{
-		"show"(arg0: unknown, arg1: Applied<Associated0, [number]>): RustStringType;
-		"twice"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: {
-			readonly clone: (value: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
-		} & {
-			"cloneFrom"?(target: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>, source: Applied<Associated0, [number]>, at?: LocationType): undefined;
-		}): [Applied<Associated0, [number]>, Applied<Associated0, [number]>];
-		"fresh"(arg0: unknown, dictionary3: {
-			readonly default: () => Applied<Associated0, [number]>;
-		}, dictionary4: {
-			"fmt"(value: Applied<Associated0, [number]>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		}): RustStringType;
-		"summed"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: {
-			readonly add: (left: Applied<Associated0, [number]>, right: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
-		} & {
-			readonly Output_drop?: ((value: Applied<Associated0, [number]>) => void) | undefined;
-		}, dictionary4: {
-			readonly clone: (value: Applied<Associated0, [number]>) => Applied<Associated0, [number]>;
-		}, dictionary5: {
-			readonly clone: (value: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
-		} & {
-			"cloneFrom"?(target: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>, source: Applied<Associated0, [number]>, at?: LocationType): undefined;
-		}): Applied<Associated0, [number]>;
-		"labelled"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: DynBound<Applied<Associated0, [number]>, LabelledObjectRecord<Applied<Associated0, [number]>>, LabelledRecord<Applied<Associated0, [number]>>>): RustStringType;
-	} & {
-		readonly Shower: {
-			"show"(arg0: unknown, arg1: Applied<Associated0, [number]>): RustStringType;
-			"twice"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: {
-				readonly clone: (value: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
-			} & {
-				"cloneFrom"?(target: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>, source: Applied<Associated0, [number]>, at?: LocationType): undefined;
-			}): [Applied<Associated0, [number]>, Applied<Associated0, [number]>];
-			"fresh"(arg0: unknown, dictionary3: {
-				readonly default: () => Applied<Associated0, [number]>;
-			}, dictionary4: {
-				"fmt"(value: Applied<Associated0, [number]>, formatter: FormatterType): unknown;
-			} & {
-				readonly trustedRandomAccess?: boolean | undefined;
-			}): RustStringType;
-			"summed"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: {
-				readonly add: (left: Applied<Associated0, [number]>, right: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
-			} & {
-				readonly Output_drop?: ((value: Applied<Associated0, [number]>) => void) | undefined;
-			}, dictionary4: {
-				readonly clone: (value: Applied<Associated0, [number]>) => Applied<Associated0, [number]>;
-			}, dictionary5: {
-				readonly clone: (value: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
-			} & {
-				"cloneFrom"?(target: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>, source: Applied<Associated0, [number]>, at?: LocationType): undefined;
-			}): Applied<Associated0, [number]>;
-			"labelled"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: DynBound<Applied<Associated0, [number]>, LabelledObjectRecord<Applied<Associated0, [number]>>, LabelledRecord<Applied<Associated0, [number]>>>): RustStringType;
-		};
-	} & {
-		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-		readonly [Dyn.COPY_KEY]?: string;
-		readonly [Dyn.PLACED]?: boolean;
-	}> | undefined;
 	{
-		let unwound = false;
+		let unwound2 = false;
 		try {
-			const t: DynType<{
+			let v!: [Applied<Associated0, [number]>, Applied<Associated0, [number]>];
+			let tmp!: DynType<{
 				"show"(arg0: unknown, arg1: Applied<Associated0, [number]>): RustStringType;
 				"twice"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: {
 					readonly clone: (value: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
@@ -3848,7 +3826,180 @@ function numbers<
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}> = dictionary1.frame_0(U16.Debug, U16.Clone, U16.Default, {
+			}> | undefined;
+			{
+				let unwound = false;
+				try {
+					const t: DynType<{
+						"show"(arg0: unknown, arg1: Applied<Associated0, [number]>): RustStringType;
+						"twice"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: {
+							readonly clone: (value: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>, source: Applied<Associated0, [number]>, at?: LocationType): undefined;
+						}): [Applied<Associated0, [number]>, Applied<Associated0, [number]>];
+						"fresh"(arg0: unknown, dictionary3: {
+							readonly default: () => Applied<Associated0, [number]>;
+						}, dictionary4: {
+							"fmt"(value: Applied<Associated0, [number]>, formatter: FormatterType): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						}): RustStringType;
+						"summed"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: {
+							readonly add: (left: Applied<Associated0, [number]>, right: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
+						} & {
+							readonly Output_drop?: ((value: Applied<Associated0, [number]>) => void) | undefined;
+						}, dictionary4: {
+							readonly clone: (value: Applied<Associated0, [number]>) => Applied<Associated0, [number]>;
+						}, dictionary5: {
+							readonly clone: (value: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>, source: Applied<Associated0, [number]>, at?: LocationType): undefined;
+						}): Applied<Associated0, [number]>;
+						"labelled"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: DynBound<Applied<Associated0, [number]>, LabelledObjectRecord<Applied<Associated0, [number]>>, LabelledRecord<Applied<Associated0, [number]>>>): RustStringType;
+					} & {
+						readonly Shower: {
+							"show"(arg0: unknown, arg1: Applied<Associated0, [number]>): RustStringType;
+							"twice"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: {
+								readonly clone: (value: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>, source: Applied<Associated0, [number]>, at?: LocationType): undefined;
+							}): [Applied<Associated0, [number]>, Applied<Associated0, [number]>];
+							"fresh"(arg0: unknown, dictionary3: {
+								readonly default: () => Applied<Associated0, [number]>;
+							}, dictionary4: {
+								"fmt"(value: Applied<Associated0, [number]>, formatter: FormatterType): unknown;
+							} & {
+								readonly trustedRandomAccess?: boolean | undefined;
+							}): RustStringType;
+							"summed"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: {
+								readonly add: (left: Applied<Associated0, [number]>, right: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
+							} & {
+								readonly Output_drop?: ((value: Applied<Associated0, [number]>) => void) | undefined;
+							}, dictionary4: {
+								readonly clone: (value: Applied<Associated0, [number]>) => Applied<Associated0, [number]>;
+							}, dictionary5: {
+								readonly clone: (value: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>, source: Applied<Associated0, [number]>, at?: LocationType): undefined;
+							}): Applied<Associated0, [number]>;
+							"labelled"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: DynBound<Applied<Associated0, [number]>, LabelledObjectRecord<Applied<Associated0, [number]>>, LabelledRecord<Applied<Associated0, [number]>>>): RustStringType;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = dictionary1.frame_0(U16.Debug, U16.Clone, U16.Default, {
+						size: 2,
+						align: 2,
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "u16",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).shower(frame2);
+					tmp = t;
+					const dyn: DynType<{
+						"show"(arg0: unknown, arg1: Applied<Associated0, [number]>): RustStringType;
+						"twice"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: {
+							readonly clone: (value: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>, source: Applied<Associated0, [number]>, at?: LocationType): undefined;
+						}): [Applied<Associated0, [number]>, Applied<Associated0, [number]>];
+						"fresh"(arg0: unknown, dictionary3: {
+							readonly default: () => Applied<Associated0, [number]>;
+						}, dictionary4: {
+							"fmt"(value: Applied<Associated0, [number]>, formatter: FormatterType): unknown;
+						} & {
+							readonly trustedRandomAccess?: boolean | undefined;
+						}): RustStringType;
+						"summed"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: {
+							readonly add: (left: Applied<Associated0, [number]>, right: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
+						} & {
+							readonly Output_drop?: ((value: Applied<Associated0, [number]>) => void) | undefined;
+						}, dictionary4: {
+							readonly clone: (value: Applied<Associated0, [number]>) => Applied<Associated0, [number]>;
+						}, dictionary5: {
+							readonly clone: (value: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
+						} & {
+							"cloneFrom"?(target: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>, source: Applied<Associated0, [number]>, at?: LocationType): undefined;
+						}): Applied<Associated0, [number]>;
+						"labelled"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: DynBound<Applied<Associated0, [number]>, LabelledObjectRecord<Applied<Associated0, [number]>>, LabelledRecord<Applied<Associated0, [number]>>>): RustStringType;
+					} & {
+						readonly Shower: {
+							"show"(arg0: unknown, arg1: Applied<Associated0, [number]>): RustStringType;
+							"twice"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: {
+								readonly clone: (value: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>, source: Applied<Associated0, [number]>, at?: LocationType): undefined;
+							}): [Applied<Associated0, [number]>, Applied<Associated0, [number]>];
+							"fresh"(arg0: unknown, dictionary3: {
+								readonly default: () => Applied<Associated0, [number]>;
+							}, dictionary4: {
+								"fmt"(value: Applied<Associated0, [number]>, formatter: FormatterType): unknown;
+							} & {
+								readonly trustedRandomAccess?: boolean | undefined;
+							}): RustStringType;
+							"summed"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: {
+								readonly add: (left: Applied<Associated0, [number]>, right: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
+							} & {
+								readonly Output_drop?: ((value: Applied<Associated0, [number]>) => void) | undefined;
+							}, dictionary4: {
+								readonly clone: (value: Applied<Associated0, [number]>) => Applied<Associated0, [number]>;
+							}, dictionary5: {
+								readonly clone: (value: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
+							} & {
+								"cloneFrom"?(target: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>, source: Applied<Associated0, [number]>, at?: LocationType): undefined;
+							}): Applied<Associated0, [number]>;
+							"labelled"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: DynBound<Applied<Associated0, [number]>, LabelledObjectRecord<Applied<Associated0, [number]>>, LabelledRecord<Applied<Associated0, [number]>>>): RustStringType;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(t);
+					v = dyn.vtable.twice(dyn.data, dictionary1.frame_0(U16.Debug, U16.Clone, U16.Default, {
+						size: 2,
+						align: 2,
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "u16",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part(frame2), dictionary1.frame_0(U16.Debug, U16.Clone, U16.Default, {
+						size: 2,
+						align: 2,
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "u16",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part_1);
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (tmp !== void 0) {
+							Dyn.drop(tmp);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (tmp !== void 0) {
+							Dyn.drop(tmp);
+						}
+					}
+				}
+			}
+			let twice3!: Applied<Associated0, [number]>;
+			const patternValue = v;
+			true && true && (twice3 = patternValue[1], true);
+			let v2!: RustStringType;
+			let v3!: Arguments;
+			const s: Applied<Associated1, [number]> = frame2;
+			const vt = impl2<Applied<Associated0, [number]>>(dictionary1.frame_0(U16.Debug, U16.Clone, U16.Default, {
 				size: 2,
 				align: 2,
 				copy: true,
@@ -3857,68 +4008,8 @@ function numbers<
 				name: "u16",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).shower(frame2);
-			tmp = t;
-			const dyn: DynType<{
-				"show"(arg0: unknown, arg1: Applied<Associated0, [number]>): RustStringType;
-				"twice"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: {
-					readonly clone: (value: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>, source: Applied<Associated0, [number]>, at?: LocationType): undefined;
-				}): [Applied<Associated0, [number]>, Applied<Associated0, [number]>];
-				"fresh"(arg0: unknown, dictionary3: {
-					readonly default: () => Applied<Associated0, [number]>;
-				}, dictionary4: {
-					"fmt"(value: Applied<Associated0, [number]>, formatter: FormatterType): unknown;
-				} & {
-					readonly trustedRandomAccess?: boolean | undefined;
-				}): RustStringType;
-				"summed"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: {
-					readonly add: (left: Applied<Associated0, [number]>, right: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
-				} & {
-					readonly Output_drop?: ((value: Applied<Associated0, [number]>) => void) | undefined;
-				}, dictionary4: {
-					readonly clone: (value: Applied<Associated0, [number]>) => Applied<Associated0, [number]>;
-				}, dictionary5: {
-					readonly clone: (value: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
-				} & {
-					"cloneFrom"?(target: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>, source: Applied<Associated0, [number]>, at?: LocationType): undefined;
-				}): Applied<Associated0, [number]>;
-				"labelled"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: DynBound<Applied<Associated0, [number]>, LabelledObjectRecord<Applied<Associated0, [number]>>, LabelledRecord<Applied<Associated0, [number]>>>): RustStringType;
-			} & {
-				readonly Shower: {
-					"show"(arg0: unknown, arg1: Applied<Associated0, [number]>): RustStringType;
-					"twice"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: {
-						readonly clone: (value: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>, source: Applied<Associated0, [number]>, at?: LocationType): undefined;
-					}): [Applied<Associated0, [number]>, Applied<Associated0, [number]>];
-					"fresh"(arg0: unknown, dictionary3: {
-						readonly default: () => Applied<Associated0, [number]>;
-					}, dictionary4: {
-						"fmt"(value: Applied<Associated0, [number]>, formatter: FormatterType): unknown;
-					} & {
-						readonly trustedRandomAccess?: boolean | undefined;
-					}): RustStringType;
-					"summed"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: {
-						readonly add: (left: Applied<Associated0, [number]>, right: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
-					} & {
-						readonly Output_drop?: ((value: Applied<Associated0, [number]>) => void) | undefined;
-					}, dictionary4: {
-						readonly clone: (value: Applied<Associated0, [number]>) => Applied<Associated0, [number]>;
-					}, dictionary5: {
-						readonly clone: (value: Applied<Associated0, [number]>, at?: LocationType) => Applied<Associated0, [number]>;
-					} & {
-						"cloneFrom"?(target: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>, source: Applied<Associated0, [number]>, at?: LocationType): undefined;
-					}): Applied<Associated0, [number]>;
-					"labelled"(arg0: unknown, arg1: Applied<Associated0, [number]>, dictionary3: DynBound<Applied<Associated0, [number]>, LabelledObjectRecord<Applied<Associated0, [number]>>, LabelledRecord<Applied<Associated0, [number]>>>): RustStringType;
-				};
-			} & {
-				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-				readonly [Dyn.COPY_KEY]?: string;
-				readonly [Dyn.PLACED]?: boolean;
-			}> = deref(t);
-			v = dyn.vtable.twice(dyn.data, dictionary1.frame_0(U16.Debug, U16.Clone, U16.Default, {
+			}).part_0);
+			const args: [RustStringType, Applied<Associated0, [number]>] = [dictionary1.frame_0(U16.Debug, U16.Clone, U16.Default, {
 				size: 2,
 				align: 2,
 				copy: true,
@@ -3927,7 +4018,24 @@ function numbers<
 				name: "u16",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part(frame2), dictionary1.frame_0(U16.Debug, U16.Clone, U16.Default, {
+			}).framed(s, {
+				data: { 0: 4 } satisfies Fancy,
+				layout: {
+					size: 1,
+					align: 1,
+					copy: false,
+					freeze: true,
+					dropFree: true,
+					name: "fixtures::associated_bounded_objects::Fancy",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt,
+					Shower: vt
+				}
+			}), twice3] satisfies [RustStringType, Applied<Associated0, [number]>];
+			const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], dictionary1.frame_0(U16.Debug, U16.Clone, U16.Default, {
 				size: 2,
 				align: 2,
 				copy: true,
@@ -3936,102 +4044,56 @@ function numbers<
 				name: "u16",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part_1);
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (tmp !== void 0) {
-					Dyn.drop(tmp);
+			}).part_0.fmt)] satisfies Argument[];
+			v3 = Fmt.compose([
+				"",
+				" | ",
+				""
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v2 = RustString.format(v3);
+			return v2;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				{
+					const glue = dictionary1.Frame_drop?.(void 0);
+					if (glue !== void 0) {
+						glue(frame2);
+					}
 				}
 			});
-			throw thrown;
+			throw thrown2;
 		} finally {
-			if (!unwound) {
-				if (tmp !== void 0) {
-					Dyn.drop(tmp);
+			if (!unwound2) {
+				{
+					const glue = dictionary1.Frame_drop?.(void 0);
+					if (glue !== void 0) {
+						glue(frame2);
+					}
 				}
 			}
 		}
 	}
-	let twice3!: Applied<Associated0, [number]>;
-	const patternValue = v;
-	true && true && (twice3 = patternValue[1], true);
-	let v2!: RustStringType;
-	let v3!: Arguments;
-	const s: Applied<Associated1, [number]> = frame2;
-	const vt = impl2<Applied<Associated0, [number]>>(dictionary1.frame_0(U16.Debug, U16.Clone, U16.Default, {
-		size: 2,
-		align: 2,
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "u16",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).part_0);
-	const args: [RustStringType, Applied<Associated0, [number]>] = [dictionary1.frame_0(U16.Debug, U16.Clone, U16.Default, {
-		size: 2,
-		align: 2,
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "u16",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).framed(s, {
-		data: { 0: 4 } satisfies Fancy,
-		layout: {
-			size: 1,
-			align: 1,
-			copy: false,
-			freeze: true,
-			dropFree: true,
-			name: "fixtures::associated_bounded_objects::Fancy",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		},
-		vtable: {
-			...vt,
-			Shower: vt
-		}
-	}), twice3] satisfies [RustStringType, Applied<Associated0, [number]>];
-	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], dictionary1.frame_0(U16.Debug, U16.Clone, U16.Default, {
-		size: 2,
-		align: 2,
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "u16",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).part_0.fmt)] satisfies Argument[];
-	v3 = Fmt.compose([
-		"",
-		" | ",
-		""
-	], args2, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	v2 = RustString.format(v3);
-	return v2;
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -4731,6 +4793,11 @@ export const impl5 = {
 	}, drop0?: (value: V) => void): Frame<V> => {
 		return frame(arg0, arg1, dictionary1, dictionary2, dictionary3, drop0);
 	},
+	Frame_drop: <V>(drop?: (value: V) => void): ((value: Frame<V>) => void) | undefined => {
+		return (value: Frame<V>): void => {
+			dropGlue3(value, drop);
+		};
+	},
 	frame_0: <V>(dictionary1: {
 		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
@@ -4936,16 +5003,7 @@ export const impl5 = {
 			"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 		};
 		readonly Part_drop?: ((value: [V, number]) => void) | undefined;
-	} & {
-		readonly Debug: {
-			"fmt"(value: Frame<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl4<V>(dictionary1, dictionary2, dictionary3, impl3<V>(dictionary1), required0),
-			Debug: impl3<V>(dictionary1)
-		};
+		return impl4<V>(dictionary1, dictionary2, dictionary3, impl3<V>(dictionary1), required0);
 	}
 };

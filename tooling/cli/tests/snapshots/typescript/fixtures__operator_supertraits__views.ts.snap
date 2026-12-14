@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../fixtures.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, unwinding, Tuple, Discriminant } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, Ptr, unwinding, Tuple, Discriminant } from "@rydshift/mirror";
 import type { DynType, DynBound, Arguments, Argument, SliceMut, RustStringType } from "@rydshift/mirror";
 export type NamedRecord<Self> = {
 	readonly AsRef: {
@@ -34,7 +34,7 @@ export function length<Self>(self: Self, dictionary1: DynBound<Self, NamedObject
 	const text2: string = dictionary2.asRef(self);
 	return IntegerCrossing.wideHybrid(Str.len(text2));
 }
-type Words = {
+export type Words = {
 	0: RustStringType;
 	1: number[];
 };
@@ -44,27 +44,27 @@ export function asRef(self: Words): string {
 export function asRef2(self: Words): number[] | SliceMut<number> {
 	return self[1];
 }
-function bytes<Value>(value: Value, dictionary1: {
+export function bytes<Value>(value: Value, dictionary1: {
 	"asRef"(value: Value): number[] | SliceMut<number>;
 }, drop0?: (value: Value) => void): number | bigint {
 	return IntegerCrossing.wideHybrid(Vec.len(dictionary1.asRef(value)));
 }
-function text<Value>(value: Value, dictionary1: {
+export function text<Value>(value: Value, dictionary1: {
 	"asRef"(value: Value): string;
 }, drop0?: (value: Value) => void): number | bigint {
 	return IntegerCrossing.wideHybrid(Str.len(dictionary1.asRef(value)));
 }
-function all<Value>(value: Value, dictionary1: DynBound<Value, TextObjectRecord<Value>, TextRecord<Value>>, drop0?: (value: Value) => void): [number | bigint, number | bigint, number | bigint] {
+export function all<Value>(value: Value, dictionary1: DynBound<Value, TextObjectRecord<Value>, TextRecord<Value>>, drop0?: (value: Value) => void): [number | bigint, number | bigint, number | bigint] {
 	return [
 		bytes<Value>(value, dictionary1.named.AsRef, drop0),
 		text<Value>(value, dictionary1.AsRef, drop0),
 		dictionary1.length(value)
 	] satisfies [number | bigint, number | bigint, number | bigint];
 }
-function named<Value>(value: Value, dictionary1: DynBound<Value, NamedObjectRecord<Value>, NamedRecord<Value>>, drop0?: (value: Value) => void): number | bigint {
+export function named<Value>(value: Value, dictionary1: DynBound<Value, NamedObjectRecord<Value>, NamedRecord<Value>>, drop0?: (value: Value) => void): number | bigint {
 	return bytes<Value>(value, dictionary1.AsRef, drop0);
 }
-function words(text2: string): Words {
+export function words(text2: string): Words {
 	return {
 		0: RustString.from(text2),
 		1: Vec.made(Vec.fromElem(7, IntegerCrossing.narrowHybrid(2), U8.Clone), {
@@ -80,9 +80,10 @@ function words(text2: string): Words {
 	} satisfies Words;
 }
 export function run(): undefined {
+	const madeAddress = Ptr.storage(0n);
 	const made: Words = words("héllo");
 	let v!: Arguments;
-	const args: [[number | bigint, number | bigint, number | bigint], number | bigint] = [all<Words>(made, impl3(impl2(impl1), impl0)), named<Words>(made, impl2(impl1))] satisfies [[number | bigint, number | bigint, number | bigint], number | bigint];
+	const args: [[number | bigint, number | bigint, number | bigint], number | bigint] = [all<Words>(made, impl3), named<Words>(made, impl2)] satisfies [[number | bigint, number | bigint, number | bigint], number | bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number | bigint, number | bigint, number | bigint]>([
 		Usize.Debug,
 		Usize.Debug,
@@ -114,7 +115,7 @@ export function run(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const vt = impl3(impl2(impl1), impl0);
+	const vt = impl3;
 	const object_: DynType<{
 		"length"(arg0: unknown): number | bigint;
 	} & {
@@ -153,7 +154,7 @@ export function run(): undefined {
 		vtable: {
 			...vt,
 			Text: vt,
-			Named: impl2(impl1),
+			Named: impl2,
 			AsRef: impl1,
 			AsRef$1: impl0
 		}
@@ -595,7 +596,7 @@ export function run(): undefined {
 		debugHex: null
 	}]);
 	print(v3);
-	const vt2 = impl3(impl2(impl1), impl0);
+	const vt2 = impl3;
 	const boxed: DynType<{
 		"length"(arg0: unknown): number | bigint;
 	} & {
@@ -634,7 +635,7 @@ export function run(): undefined {
 		vtable: {
 			...vt2,
 			Text: vt2,
-			Named: impl2(impl1),
+			Named: impl2,
 			AsRef: impl1,
 			AsRef$1: impl0
 		}
@@ -743,39 +744,11 @@ export const impl0 = { asRef: (arg0: Words): string => {
 export const impl1 = { asRef: (arg0: Words): number[] | SliceMut<number> => {
 	return asRef2(arg0);
 } };
-export function impl2(supertrait0: {
-	"asRef"(value: Words): number[] | SliceMut<number>;
-}): {
-	readonly AsRef: {
-		"asRef"(value: Words): number[] | SliceMut<number>;
-	};
-} {
-	const record = { AsRef: supertrait0 };
-	return record;
-}
-export function impl3(supertrait0: {
-	readonly AsRef: {
-		"asRef"(value: Words): number[] | SliceMut<number>;
-	};
-}, supertrait1: {
-	"asRef"(value: Words): string;
-}): {
-	"length"(arg0: Words): number | bigint;
-	readonly named: {
-		readonly AsRef: {
-			"asRef"(value: Words): number[] | SliceMut<number>;
-		};
-	};
-	readonly AsRef: {
-		"asRef"(value: Words): string;
-	};
-} {
-	const record2 = {
-		length: (arg0: Words): number | bigint => {
-			return length<Words>(arg0, supertrait0, supertrait1, record2);
-		},
-		named: supertrait0,
-		AsRef: supertrait1
-	};
-	return record2;
-}
+export const impl2 = { AsRef: impl1 };
+export const impl3 = {
+	length: (arg0: Words): number | bigint => {
+		return length<Words>(arg0, impl2, impl0, impl3);
+	},
+	named: impl2,
+	AsRef: impl0
+};

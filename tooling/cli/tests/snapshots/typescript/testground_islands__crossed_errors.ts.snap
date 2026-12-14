@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, Bool, Str, Fmt, Formatter, Dyn, format, print, Io, Island, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, FromUtf8Error, Discriminant } from "@rydshift/mirror";
-import type { DynType, ErrorVtable, ErrorKind, IoError, OptionType, ResultType, Arguments, Argument, Ref, FromUtf8ErrorType, FormatterType, FmtErrorType, BTreeMapType, Handle, LocationType } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, Bool, Str, RustString, Fmt, Formatter, Dyn, print, Io, Island, Vec, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, FromUtf8Error, Discriminant } from "@rydshift/mirror";
+import type { DynType, ErrorVtable, ErrorKind, IoError, OptionType, ResultType, Arguments, Argument, Ref, FromUtf8ErrorType, FormatterType, FmtErrorType, BTreeMapType, RustStringType, Handle, LocationType } from "@rydshift/mirror";
 import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
 function dropGlue0(value: Loud): void {
@@ -31,7 +31,7 @@ function dropGlue4(value: ResultType<number, Wrapped>): void {
 	}
 }
 function dropGlue6(value: Journal): void {
-	Island.release(island, "rydshift:lib:testground_islands:drop:1812", value);
+	Island.release(island, "rydshift:lib:testground_islands:drop:1843", value);
 }
 const islandCodec0 = Island.lazy<Cause>(() => {
 	return Island.of<Cause>({
@@ -44,12 +44,12 @@ const islandCodec0 = Island.lazy<Cause>(() => {
 const islandCodec1 = Island.lazy<Loud>(() => {
 	return Island.of<Loud>({
 		encode: (writer21, value22) => {
-			Island.string.encode(writer21, value22.name);
+			Island.rustString.encode(writer21, value22.name);
 			islandCodec0.encode(writer21, value22.cause);
 		},
 		decode: (reader21) => {
 			return {
-				name: Island.string.decode(reader21),
+				name: Island.rustString.decode(reader21),
 				cause: islandCodec0.decode(reader21)
 			};
 		}
@@ -63,24 +63,24 @@ export function fmt2(self: Cause, formatter: FormatterType): ResultType<undefine
 	return Formatter.writeStr(formatter, "the cause");
 }
 export type Loud = {
-	name: string;
+	name: RustStringType;
 	cause: Cause;
 };
 export const Loud = { make: function(name: string): Loud {
 	return {
-		name,
+		name: RustString.from(name),
 		cause: {} satisfies Cause
 	} satisfies Loud;
 } };
 export function fmt3(self: Loud, f: FormatterType): ResultType<undefined, FmtErrorType> {
-	return Fmt.debugStructFieldsFinish(f, "Loud", ["name", "cause"], [self.name, self.cause], [Str.Debug, impl0]);
+	return Fmt.debugStructFieldsFinish(f, "Loud", ["name", "cause"], [self.name, self.cause], [RustString.Debug, impl0]);
 }
 export function fmt4(self: Loud, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	const s: FormatterType = formatter;
-	let v!: string;
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [string] = [self.name] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustStringType] = [self.name] satisfies [RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["loud ", ""], args2, [{
 		arg: 0,
 		fill: " ",
@@ -92,8 +92,8 @@ export function fmt4(self: Loud, formatter: FormatterType): ResultType<undefined
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
-	return Formatter.pad(s, v);
+	v = RustString.format(v2);
+	return Formatter.pad(s, v.text);
 }
 export function source(self: Loud): OptionType<DynType<ErrorVtable>> {
 	const vt = impl2;
@@ -119,8 +119,8 @@ export function source(self: Loud): OptionType<DynType<ErrorVtable>> {
 }
 export function drop(self: Loud): undefined {
 	let v!: Arguments;
-	const args: [string] = [self.name] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	const args: [RustStringType] = [self.name] satisfies [RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["dropping ", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -140,7 +140,7 @@ export type Wrapped = {
 	0: IoError;
 } | {
 	readonly tag: "Plain";
-	0: string;
+	0: RustStringType;
 };
 export function fmt5(self: Wrapped, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	let matched: boolean = false;
@@ -149,10 +149,10 @@ export function fmt5(self: Wrapped, f: FormatterType): ResultType<undefined, Fmt
 		matched = true;
 		return Fmt.debugTupleFieldsFinish(f, "Io", [__self0], [Io.Debug]);
 	}
-	let __self0_2!: string;
+	let __self0_2!: RustStringType;
 	if (!matched && true && self.tag === "Plain" && (__self0_2 = self[0], true)) {
 		matched = true;
-		return Fmt.debugTupleFieldsFinish(f, "Plain", [__self0_2], [Str.Debug]);
+		return Fmt.debugTupleFieldsFinish(f, "Plain", [__self0_2], [RustString.Debug]);
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
@@ -164,7 +164,7 @@ export function fmt6(self: Wrapped, formatter: FormatterType): ResultType<undefi
 		const s: FormatterType = formatter;
 		let v!: Arguments;
 		const args: [IoError] = [error] satisfies [IoError];
-		const args2: Argument[] = [Fmt.arg(args[0], Io.Display.fmt)] satisfies Argument[];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(Io.Display).fmt)] satisfies Argument[];
 		v = Fmt.compose(["wrapped io: ", ""], args2, [{
 			arg: 0,
 			fill: " ",
@@ -178,13 +178,13 @@ export function fmt6(self: Wrapped, formatter: FormatterType): ResultType<undefi
 		}]);
 		return Formatter.writeFmt(s, v);
 	}
-	let text!: string;
+	let text!: RustStringType;
 	if (!matched && true && self.tag === "Plain" && (text = self[0], true)) {
 		matched = true;
 		const s2: FormatterType = formatter;
 		let v2!: Arguments;
-		const args3: [string] = [text] satisfies [string];
-		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		const args3: [RustStringType] = [text] satisfies [RustStringType];
+		const args4: Argument[] = [Fmt.arg(args3[0], RustString.unspecialized(RustString.Display).fmt)] satisfies Argument[];
 		v2 = Fmt.compose(["wrapped ", ""], args4, [{
 			arg: 0,
 			fill: " ",
@@ -252,7 +252,7 @@ export function source2(self: Wrapped): OptionType<DynType<ErrorVtable>> {
 export function wrapped(inner: boolean): ResultType<number, Wrapped> {
 	const call = Island.begin();
 	Island.bool.encode(call, inner);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1792", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1823", call);
 	const value = Island.result(Island.u8, Island.of<Wrapped>({
 		encode: (writer, value2) => {
 			if (value2.tag === "Io") {
@@ -260,7 +260,7 @@ export function wrapped(inner: boolean): ResultType<number, Wrapped> {
 				Island.islandIoError(island).encode(writer, value2[0]);
 			} else {
 				Island.writeVariant(writer, 1);
-				Island.string.encode(writer, value2[0]);
+				Island.rustString.encode(writer, value2[0]);
 			}
 		},
 		decode: (reader) => {
@@ -272,7 +272,7 @@ export function wrapped(inner: boolean): ResultType<number, Wrapped> {
 			}, (reader3) => {
 				return {
 					tag: "Plain",
-					0: Island.string.decode(reader3)
+					0: Island.rustString.decode(reader3)
 				};
 			}]);
 		}
@@ -289,7 +289,7 @@ export function rewrapped(error: Wrapped): IoError {
 				Island.islandIoError(island).encode(writer, value[0]);
 			} else {
 				Island.writeVariant(writer, 1);
-				Island.string.encode(writer, value[0]);
+				Island.rustString.encode(writer, value[0]);
 			}
 		},
 		decode: (reader) => {
@@ -301,12 +301,12 @@ export function rewrapped(error: Wrapped): IoError {
 			}, (reader3) => {
 				return {
 					tag: "Plain",
-					0: Island.string.decode(reader3)
+					0: Island.rustString.decode(reader3)
 				};
 			}]);
 		}
 	}).encode(call, error);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1793", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1824", call);
 	const value2 = Island.islandIoError(island).decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -314,21 +314,21 @@ export function rewrapped(error: Wrapped): IoError {
 export function osError(code: number): IoError {
 	const call = Island.begin();
 	Island.i32.encode(call, code);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1794", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1825", call);
 	const value = Island.islandIoError(island).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function kindError(): IoError {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1795", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1826", call);
 	const value = Island.islandIoError(island).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function libraryError(): IoError {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1796", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1827", call);
 	const value = Island.islandIoError(island).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -336,7 +336,7 @@ export function libraryError(): IoError {
 export function textError(text: string): IoError {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1797", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1828", call);
 	const value = Island.islandIoError(island).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -344,31 +344,31 @@ export function textError(text: string): IoError {
 export function loudError(name: string): IoError {
 	const call = Island.begin();
 	Island.text.encode(call, name);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1798", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1829", call);
 	const value = Island.islandIoError(island).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export function described(error: IoError): string {
+export function described(error: IoError): RustStringType {
 	const call = Island.begin();
 	Island.islandIoError(island).encode(call, error);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1799", call);
-	const value = Island.string.decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1830", call);
+	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export function taken(error: IoError): string {
+export function taken(error: IoError): RustStringType {
 	const call = Island.begin();
 	Island.islandIoError(island).encode(call, error);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1800", call);
-	const value = Island.string.decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1831", call);
+	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function reworded(error: Ref<IoError>): undefined {
 	const call = Island.begin();
 	Island.islandIoError(island).encode(call, error.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1801", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:testground_islands:island:1832", call, (changed) => {
 		error.v = Island.islandIoError(island).decode(changed);
 	});
 	Island.finish(answer);
@@ -376,23 +376,23 @@ export function reworded(error: Ref<IoError>): undefined {
 export function passed(error: IoError): IoError {
 	const call = Island.begin();
 	Island.islandIoError(island).encode(call, error);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1802", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1833", call);
 	const value = Island.islandIoError(island).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export function decoded(bytes: number[]): ResultType<string, FromUtf8ErrorType> {
+export function decoded(bytes: number[]): ResultType<RustStringType, FromUtf8ErrorType> {
 	const call = Island.begin();
 	Island.ownedVec(Island.u8).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1803", call);
-	const value = Island.result(Island.string, Island.islandFromUtf8Error).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1834", call);
+	const value = Island.result(Island.rustString, Island.islandFromUtf8Error).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function undone(error: FromUtf8ErrorType): [number | bigint, OptionType<number | bigint>, number[]] {
 	const call = Island.begin();
 	Island.islandFromUtf8Error.encode(call, error);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1804", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1835", call);
 	const value = Island.of<[number | bigint, OptionType<number | bigint>, number[]]>({
 		encode: (writer, value2) => {
 			Island.usize.encode(writer, value2[0]);
@@ -413,7 +413,7 @@ export function undone(error: FromUtf8ErrorType): [number | bigint, OptionType<n
 export function cause(deep: boolean): OptionType<DynType<ErrorVtable>> {
 	const call = Island.begin();
 	Island.bool.encode(call, deep);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1805", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1836", call);
 	const value = Island.option(Island.islandErrorObject(island)).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -428,7 +428,7 @@ export function fmt7(self: Failure, f: FormatterType): ResultType<undefined, Fmt
 export function failed(at: number): Failure {
 	const call = Island.begin();
 	Island.u32.encode(call, at);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1809", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1840", call);
 	const value = Island.of<Failure>({
 		encode: (writer, value2) => {
 			Island.u32.encode(writer, value2.at);
@@ -447,14 +447,14 @@ export function failed(at: number): Failure {
 export function maybe(failing: boolean): OptionType<IoError> {
 	const call = Island.begin();
 	Island.bool.encode(call, failing);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1810", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1841", call);
 	const value = Island.option(Island.islandIoError(island)).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function mapped(): BTreeMapType<number, IoError> {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1811", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1842", call);
 	const value = Island.btreeMap(Island.u8, Island.islandIoError(island), U8.Ord).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -463,7 +463,7 @@ export type Journal = Handle;
 export const Journal = {
 	make: function(): Journal {
 		const call = Island.begin();
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1814", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1845", call);
 		const value = Island.handle.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -472,13 +472,13 @@ export const Journal = {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
 		Island.islandIoError(island).encode(call, error);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1815", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1846", call);
 		Island.finish(answer);
 	},
 	last: function(self: Journal): OptionType<IoError> {
 		const call = Island.begin();
 		Island.handle.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1816", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:1847", call);
 		const value = Island.option(Island.islandIoError(island)).decode(answer);
 		Island.finish(answer);
 		return value;
@@ -487,7 +487,7 @@ export const Journal = {
 export function shown(error: IoError): undefined {
 	let v!: Arguments;
 	const args: [IoError] = [error] satisfies [IoError];
-	const args2: Argument[] = [Fmt.arg(args[0], Io.Display.fmt)] satisfies Argument[];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(Io.Display).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -517,7 +517,7 @@ export function shown(error: IoError): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [IoError] = [error] satisfies [IoError];
-	const args6: Argument[] = [Fmt.arg(args5[0], Io.Display.fmt)] satisfies Argument[];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.unspecialized(Io.Display).fmt)] satisfies Argument[];
 	v3 = Fmt.compose([
 		"[",
 		"] [",
@@ -573,7 +573,7 @@ export function shown(error: IoError): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const source4: OptionType<string> = Option.map({
+	const source4: OptionType<RustStringType> = Option.map({
 		source: (value: IoError) => {
 			return Io.source(value);
 		},
@@ -583,11 +583,11 @@ export function shown(error: IoError): undefined {
 		cause: (value: IoError) => {
 			return Io.cause(value);
 		}
-	}.source(error), (source3: DynType<ErrorVtable>): string => {
-		let v5!: string;
+	}.source(error), (source3: DynType<ErrorVtable>): RustStringType => {
+		let v5!: RustStringType;
 		let v6!: Arguments;
 		const args9: [DynType<ErrorVtable>] = [source3] satisfies [DynType<ErrorVtable>];
-		const args10: Argument[] = [Fmt.arg(args9[0], (Dyn.Display as {
+		const args10: Argument[] = [Fmt.arg(args9[0], RustString.unspecialized(Dyn.Display as {
 			"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 		}).fmt), Fmt.arg(args9[0], (Dyn.Debug as {
 			"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
@@ -619,12 +619,12 @@ export function shown(error: IoError): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		v5 = format(v6);
+		v5 = RustString.format(v6);
 		return v5;
 	});
 	let v7!: Arguments;
-	const args11: [OptionType<string>] = [source4] satisfies [OptionType<string>];
-	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	const args11: [OptionType<RustStringType>] = [source4] satisfies [OptionType<RustStringType>];
+	const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
@@ -772,8 +772,8 @@ export function main(): undefined {
 		try {
 			shown(island2);
 			let v!: Arguments;
-			const args: [string] = [described(island2)] satisfies [string];
-			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+			const args: [RustStringType] = [described(island2)] satisfies [RustStringType];
+			const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 			v = Fmt.compose(["", "\n"], args2, [{
 				arg: 0,
 				fill: " ",
@@ -793,8 +793,8 @@ export function main(): undefined {
 					let v2!: Arguments;
 					const t5: IoError = Io.fromRawOsError(2);
 					tmp5 = t5;
-					const args3: [string] = [described(t5)] satisfies [string];
-					const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+					const args3: [RustStringType] = [described(t5)] satisfies [RustStringType];
+					const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 					v2 = Fmt.compose(["", "\n"], args4, [{
 						arg: 0,
 						fill: " ",
@@ -830,8 +830,8 @@ export function main(): undefined {
 					let v3!: Arguments;
 					const t6: IoError = Io.fromKind("NotFound");
 					tmp6 = t6;
-					const args5: [string] = [described(t6)] satisfies [string];
-					const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+					const args5: [RustStringType] = [described(t6)] satisfies [RustStringType];
+					const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 					v3 = Fmt.compose(["", "\n"], args6, [{
 						arg: 0,
 						fill: " ",
@@ -884,8 +884,8 @@ export function main(): undefined {
 						});
 					} }.from("text of the program's"));
 					tmp7 = t7;
-					const args7: [string] = [described(t7)] satisfies [string];
-					const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+					const args7: [RustStringType] = [described(t7)] satisfies [RustStringType];
+					const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt)] satisfies Argument[];
 					v4 = Fmt.compose(["", "\n"], args8, [{
 						arg: 0,
 						fill: " ",
@@ -940,7 +940,7 @@ export function main(): undefined {
 						Debug: impl3,
 						Display: impl5,
 						[Dyn.DROP_GLUE]: dropGlue0,
-						[Dyn.COPY_KEY]: "[crate]:25055"
+						[Dyn.COPY_KEY]: "[crate]:21737"
 					}
 				};
 			} }.from(Loud.make("program")));
@@ -949,8 +949,8 @@ export function main(): undefined {
 				let unwound20 = false;
 				try {
 					let v5!: Arguments;
-					const args9: [string] = [described(program)] satisfies [string];
-					const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+					const args9: [RustStringType] = [described(program)] satisfies [RustStringType];
+					const args10: Argument[] = [Fmt.arg(args9[0], RustString.Display.fmt)] satisfies Argument[];
 					v5 = Fmt.compose(["", "\n"], args10, [{
 						arg: 0,
 						fill: " ",
@@ -965,8 +965,8 @@ export function main(): undefined {
 					print(v5);
 					let v6!: Arguments;
 					live2 = false;
-					const args11: [string] = [taken(program)] satisfies [string];
-					const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+					const args11: [RustStringType] = [taken(program)] satisfies [RustStringType];
+					const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
 					v6 = Fmt.compose(["", "\n"], args12, [{
 						arg: 0,
 						fill: " ",
@@ -981,8 +981,8 @@ export function main(): undefined {
 					print(v6);
 					let v7!: Arguments;
 					live = false;
-					const args13: [string] = [taken(island2)] satisfies [string];
-					const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+					const args13: [RustStringType] = [taken(island2)] satisfies [RustStringType];
+					const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
 					v7 = Fmt.compose(["", "\n"], args14, [{
 						arg: 0,
 						fill: " ",
@@ -1021,7 +1021,7 @@ export function main(): undefined {
 								Debug: impl3,
 								Display: impl5,
 								[Dyn.DROP_GLUE]: dropGlue0,
-								[Dyn.COPY_KEY]: "[crate]:25137"
+								[Dyn.COPY_KEY]: "[crate]:21819"
 							}
 						};
 					} }.from(Loud.make("changed")));
@@ -1060,7 +1060,7 @@ export function main(): undefined {
 										Debug: impl3,
 										Display: impl5,
 										[Dyn.DROP_GLUE]: dropGlue0,
-										[Dyn.COPY_KEY]: "[crate]:25154"
+										[Dyn.COPY_KEY]: "[crate]:21836"
 									}
 								};
 							} }.from(Loud.make("round trip"))));
@@ -1081,7 +1081,7 @@ export function main(): undefined {
 											live4 = false;
 											Io.dropError(kept);
 											print(Fmt.compose(["after the kept one\n"], [], []));
-											let patternValue: ResultType<string, FromUtf8ErrorType> = decoded(Vec.made([
+											let patternValue: ResultType<RustStringType, FromUtf8ErrorType> = decoded(Vec.made([
 												111,
 												107,
 												240,
@@ -1097,12 +1097,12 @@ export function main(): undefined {
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 											}));
 											let matched: boolean = false;
-											let text!: string;
+											let text!: RustStringType;
 											if (!matched && true && patternValue.ok && (text = patternValue.value, true)) {
 												matched = true;
 												let v8!: Arguments;
-												const args15: [string] = [text] satisfies [string];
-												const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+												const args15: [RustStringType] = [text] satisfies [RustStringType];
+												const args16: Argument[] = [Fmt.arg(args15[0], RustString.Display.fmt)] satisfies Argument[];
 												v8 = Fmt.compose(["", "\n"], args16, [{
 													arg: 0,
 													fill: " ",
@@ -1172,7 +1172,7 @@ export function main(): undefined {
 												return panicLiteral("internal error: entered unreachable code: no match arm matched");
 											}
 											let v11!: Arguments;
-											const args21: [ResultType<string, FromUtf8ErrorType>] = [decoded(Vec.made(Vec.toVec(Str.asBytes("fine"), U8.Clone), {
+											const args21: [ResultType<RustStringType, FromUtf8ErrorType>] = [decoded(Vec.made(Vec.toVec(Str.asBytes("fine"), U8.Clone), {
 												size: 1,
 												align: 1,
 												copy: true,
@@ -1181,8 +1181,8 @@ export function main(): undefined {
 												name: "u8",
 												identity: "[identity]",
 												discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-											}))] satisfies [ResultType<string, FromUtf8ErrorType>];
-											const args22: Argument[] = [Fmt.arg(args21[0], Result.Debug(Str.Debug, FromUtf8Error.Debug).fmt)] satisfies Argument[];
+											}))] satisfies [ResultType<RustStringType, FromUtf8ErrorType>];
+											const args22: Argument[] = [Fmt.arg(args21[0], Result.Debug(RustString.Debug, FromUtf8Error.Debug).fmt)] satisfies Argument[];
 											v11 = Fmt.compose(["", "\n"], args22, [{
 												arg: 0,
 												fill: " ",
@@ -1213,7 +1213,7 @@ export function main(): undefined {
 													}
 												}.source(found)), found] satisfies [boolean, DynType<ErrorVtable>];
 												const args24: Argument[] = [
-													Fmt.arg(args23[1], (Dyn.Display as {
+													Fmt.arg(args23[1], RustString.unspecialized(Dyn.Display as {
 														"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 													}).fmt),
 													Fmt.arg(args23[1], (Dyn.Debug as {
@@ -1634,12 +1634,12 @@ export function main(): undefined {
 														try {
 															shown(rewrapped2);
 															let v18!: Arguments;
-															const args35: [OptionType<string>] = [Option.map(Option.andThen(Io.getRef(rewrapped2), (payload: DynType<ErrorVtable>): OptionType<Wrapped> => {
+															const args35: [OptionType<RustStringType>] = [Option.map(Option.andThen(Io.getRef(rewrapped2), (payload: DynType<ErrorVtable>): OptionType<Wrapped> => {
 																const object_: DynType<ErrorVtable> = payload;
 																const identity = "[identity]";
 																return Dyn.holdsError<Wrapped>(object_.data, object_.layout, identity) ? some(object_.data) : null;
-															}), pointed$[crate]_25563)] satisfies [OptionType<string>];
-															const args36: Argument[] = [Fmt.arg(args35[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+															}), pointed$[crate]_22245)] satisfies [OptionType<RustStringType>];
+															const args36: Argument[] = [Fmt.arg(args35[0], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 															v18 = Fmt.compose(["", "\n"], args36, [{
 																arg: 0,
 																fill: " ",
@@ -1699,7 +1699,7 @@ export function main(): undefined {
 																				Debug: impl3,
 																				Display: impl5,
 																				[Dyn.DROP_GLUE]: dropGlue0,
-																				[Dyn.COPY_KEY]: "[crate]:25622"
+																				[Dyn.COPY_KEY]: "[crate]:22304"
 																			}
 																		};
 																	} }.from(Loud.make("journaled"))));
@@ -1735,7 +1735,7 @@ export function main(): undefined {
 																				Debug: impl3,
 																				Display: impl5,
 																				[Dyn.DROP_GLUE]: dropGlue0,
-																				[Dyn.COPY_KEY]: "[crate]:25643"
+																				[Dyn.COPY_KEY]: "[crate]:22325"
 																			}
 																		};
 																	} }.from(Loud.make("the program's"))));
@@ -1939,9 +1939,9 @@ Dyn.textErrorLayout({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:25055", Island.of<Loud>({
+Island.registerObject("[crate]:21737", Island.of<Loud>({
 	encode: (writer, value) => {
-		Island.string.encode(writer, value.name);
+		Island.rustString.encode(writer, value.name);
 		Island.of<Cause>({
 			encode: (writer2, value2) => {},
 			decode: (reader2) => {
@@ -1951,7 +1951,7 @@ Island.registerObject("[crate]:25055", Island.of<Loud>({
 	},
 	decode: (reader) => {
 		return {
-			name: Island.string.decode(reader),
+			name: Island.rustString.decode(reader),
 			cause: Island.of<Cause>({
 				encode: (writer3, value3) => {},
 				decode: (reader3) => {
@@ -1968,7 +1968,7 @@ Island.registerObject("[crate]:25055", Island.of<Loud>({
 		Debug: impl3,
 		Display: impl5,
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "[crate]:25055"
+		[Dyn.COPY_KEY]: "[crate]:21737"
 	};
 }, {
 	size: 24,
@@ -1986,9 +1986,9 @@ Island.registerObject("[crate]:25055", Island.of<Loud>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:25137", Island.of<Loud>({
+Island.registerObject("[crate]:21819", Island.of<Loud>({
 	encode: (writer4, value4) => {
-		Island.string.encode(writer4, value4.name);
+		Island.rustString.encode(writer4, value4.name);
 		Island.of<Cause>({
 			encode: (writer5, value5) => {},
 			decode: (reader5) => {
@@ -1998,7 +1998,7 @@ Island.registerObject("[crate]:25137", Island.of<Loud>({
 	},
 	decode: (reader4) => {
 		return {
-			name: Island.string.decode(reader4),
+			name: Island.rustString.decode(reader4),
 			cause: Island.of<Cause>({
 				encode: (writer6, value6) => {},
 				decode: (reader6) => {
@@ -2015,7 +2015,7 @@ Island.registerObject("[crate]:25137", Island.of<Loud>({
 		Debug: impl3,
 		Display: impl5,
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "[crate]:25137"
+		[Dyn.COPY_KEY]: "[crate]:21819"
 	};
 }, {
 	size: 24,
@@ -2033,9 +2033,9 @@ Island.registerObject("[crate]:25137", Island.of<Loud>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:25154", Island.of<Loud>({
+Island.registerObject("[crate]:21836", Island.of<Loud>({
 	encode: (writer7, value8) => {
-		Island.string.encode(writer7, value8.name);
+		Island.rustString.encode(writer7, value8.name);
 		Island.of<Cause>({
 			encode: (writer8, value9) => {},
 			decode: (reader8) => {
@@ -2045,7 +2045,7 @@ Island.registerObject("[crate]:25154", Island.of<Loud>({
 	},
 	decode: (reader7) => {
 		return {
-			name: Island.string.decode(reader7),
+			name: Island.rustString.decode(reader7),
 			cause: Island.of<Cause>({
 				encode: (writer9, value10) => {},
 				decode: (reader9) => {
@@ -2062,7 +2062,7 @@ Island.registerObject("[crate]:25154", Island.of<Loud>({
 		Debug: impl3,
 		Display: impl5,
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "[crate]:25154"
+		[Dyn.COPY_KEY]: "[crate]:21836"
 	};
 }, {
 	size: 24,
@@ -2080,15 +2080,15 @@ Island.registerObject("[crate]:25154", Island.of<Loud>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-const pointed$[crate]_25563: {
-	"call"(arg0: Wrapped, caller0?: LocationType, traitCaller?: LocationType): string;
-}["call"] = (argument0_: Wrapped): string => {
-	return Fmt.display(argument0_, impl9.fmt);
+const pointed$[crate]_22245: {
+	"call"(arg0: Wrapped, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+}["call"] = (argument0_: Wrapped): RustStringType => {
+	return RustString.toString(argument0_, impl9);
 };
-Island.registerValue("[crate]:25563", pointed$[crate]_25563);
-Island.registerObject("[crate]:25622", Island.of<Loud>({
+Island.registerValue("[crate]:22245", pointed$[crate]_22245);
+Island.registerObject("[crate]:22304", Island.of<Loud>({
 	encode: (writer10, value11) => {
-		Island.string.encode(writer10, value11.name);
+		Island.rustString.encode(writer10, value11.name);
 		Island.of<Cause>({
 			encode: (writer11, value12) => {},
 			decode: (reader11) => {
@@ -2098,7 +2098,7 @@ Island.registerObject("[crate]:25622", Island.of<Loud>({
 	},
 	decode: (reader10) => {
 		return {
-			name: Island.string.decode(reader10),
+			name: Island.rustString.decode(reader10),
 			cause: Island.of<Cause>({
 				encode: (writer12, value13) => {},
 				decode: (reader12) => {
@@ -2115,7 +2115,7 @@ Island.registerObject("[crate]:25622", Island.of<Loud>({
 		Debug: impl3,
 		Display: impl5,
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "[crate]:25622"
+		[Dyn.COPY_KEY]: "[crate]:22304"
 	};
 }, {
 	size: 24,
@@ -2133,9 +2133,9 @@ Island.registerObject("[crate]:25622", Island.of<Loud>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:25643", Island.of<Loud>({
+Island.registerObject("[crate]:22325", Island.of<Loud>({
 	encode: (writer13, value14) => {
-		Island.string.encode(writer13, value14.name);
+		Island.rustString.encode(writer13, value14.name);
 		Island.of<Cause>({
 			encode: (writer14, value15) => {},
 			decode: (reader14) => {
@@ -2145,7 +2145,7 @@ Island.registerObject("[crate]:25643", Island.of<Loud>({
 	},
 	decode: (reader13) => {
 		return {
-			name: Island.string.decode(reader13),
+			name: Island.rustString.decode(reader13),
 			cause: Island.of<Cause>({
 				encode: (writer15, value16) => {},
 				decode: (reader15) => {
@@ -2162,7 +2162,7 @@ Island.registerObject("[crate]:25643", Island.of<Loud>({
 		Debug: impl3,
 		Display: impl5,
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "[crate]:25643"
+		[Dyn.COPY_KEY]: "[crate]:22325"
 	};
 }, {
 	size: 24,
@@ -2180,7 +2180,7 @@ Island.registerObject("[crate]:25643", Island.of<Loud>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:43040", Island.of<Cause>({
+Island.registerObject("[crate]:43711", Island.of<Cause>({
 	encode: (writer16, value17) => {},
 	decode: (reader16) => {
 		return {};
@@ -2192,7 +2192,7 @@ Island.registerObject("[crate]:43040", Island.of<Cause>({
 		Error: vt11,
 		Debug: impl0,
 		Display: impl1,
-		[Dyn.COPY_KEY]: "[crate]:43040"
+		[Dyn.COPY_KEY]: "[crate]:43711"
 	};
 }, {
 	size: 0,
@@ -2211,7 +2211,7 @@ Island.registerPayload("[identity]", islandCodec0, () => {
 		Error: vt12,
 		Debug: impl0,
 		Display: impl1,
-		[Dyn.COPY_KEY]: "[crate]:43040"
+		[Dyn.COPY_KEY]: "[crate]:43711"
 	};
 }, {
 	size: 0,
@@ -2223,9 +2223,9 @@ Island.registerPayload("[identity]", islandCodec0, () => {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:43041", Island.of<Loud>({
+Island.registerObject("[crate]:43712", Island.of<Loud>({
 	encode: (writer18, value19) => {
-		Island.string.encode(writer18, value19.name);
+		Island.rustString.encode(writer18, value19.name);
 		Island.of<Cause>({
 			encode: (writer19, value20) => {},
 			decode: (reader19) => {
@@ -2235,7 +2235,7 @@ Island.registerObject("[crate]:43041", Island.of<Loud>({
 	},
 	decode: (reader18) => {
 		return {
-			name: Island.string.decode(reader18),
+			name: Island.rustString.decode(reader18),
 			cause: Island.of<Cause>({
 				encode: (writer20, value21) => {},
 				decode: (reader20) => {
@@ -2252,7 +2252,7 @@ Island.registerObject("[crate]:43041", Island.of<Loud>({
 		Debug: impl3,
 		Display: impl5,
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "[crate]:43041"
+		[Dyn.COPY_KEY]: "[crate]:43712"
 	};
 }, {
 	size: 24,
@@ -2278,7 +2278,7 @@ Island.registerPayload("[identity]", islandCodec1, () => {
 		Debug: impl3,
 		Display: impl5,
 		[Dyn.DROP_GLUE]: dropGlue0,
-		[Dyn.COPY_KEY]: "[crate]:43041"
+		[Dyn.COPY_KEY]: "[crate]:43712"
 	};
 }, {
 	size: 24,
@@ -2296,7 +2296,7 @@ Island.registerPayload("[identity]", islandCodec1, () => {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:43042", Island.of<Wrapped>({
+Island.registerObject("[crate]:43713", Island.of<Wrapped>({
 	encode: (writer22, value23) => {
 		if (value23.tag === "Io") {
 			Island.writeVariant(writer22, 0);
@@ -2343,7 +2343,7 @@ Island.registerObject("[crate]:43042", Island.of<Wrapped>({
 			])).encode(writer22, value23[0]);
 		} else {
 			Island.writeVariant(writer22, 1);
-			Island.string.encode(writer22, value23[0]);
+			Island.rustString.encode(writer22, value23[0]);
 		}
 	},
 	decode: (reader22) => {
@@ -2395,7 +2395,7 @@ Island.registerObject("[crate]:43042", Island.of<Wrapped>({
 		}, (reader24) => {
 			return {
 				tag: "Plain",
-				0: Island.string.decode(reader24)
+				0: Island.rustString.decode(reader24)
 			};
 		}]);
 	}
@@ -2407,7 +2407,7 @@ Island.registerObject("[crate]:43042", Island.of<Wrapped>({
 		Debug: impl8,
 		Display: impl9,
 		[Dyn.DROP_GLUE]: dropGlue5,
-		[Dyn.COPY_KEY]: "[crate]:43042"
+		[Dyn.COPY_KEY]: "[crate]:43713"
 	};
 }, {
 	size: 24,
@@ -2438,7 +2438,7 @@ Island.registerPayload("[identity]", Island.of<Wrapped>({
 			Island.islandIoError(island).encode(writer23, value24[0]);
 		} else {
 			Island.writeVariant(writer23, 1);
-			Island.string.encode(writer23, value24[0]);
+			Island.rustString.encode(writer23, value24[0]);
 		}
 	},
 	decode: (reader25) => {
@@ -2450,7 +2450,7 @@ Island.registerPayload("[identity]", Island.of<Wrapped>({
 		}, (reader27) => {
 			return {
 				tag: "Plain",
-				0: Island.string.decode(reader27)
+				0: Island.rustString.decode(reader27)
 			};
 		}]);
 	}
@@ -2462,7 +2462,7 @@ Island.registerPayload("[identity]", Island.of<Wrapped>({
 		Debug: impl8,
 		Display: impl9,
 		[Dyn.DROP_GLUE]: dropGlue5,
-		[Dyn.COPY_KEY]: "[crate]:43042"
+		[Dyn.COPY_KEY]: "[crate]:43713"
 	};
 }, {
 	size: 24,

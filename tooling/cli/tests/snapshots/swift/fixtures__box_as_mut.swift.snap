@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -10,13 +10,11 @@ extension crate {
             var live_value_1: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
-                    let called_closure_0: () -> T = { () -> T in
+                    let value_2 = try Witness1.asMut(RydshiftMirror.MutRef(get: { () -> T in
                         return value_1
-                    }
-                    let called_closure_1: (T) -> () = { (written: T) -> () in
+                    }, set: { (written: T) -> () in
                         value_1 = written
-                    }
-                    let value_2 = try Witness1.asMut(RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1))
+                    }))
                     value_2.value = try RydshiftMirror.Integer<Swift.UInt32>.add(value_2.value, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/box_as_mut.rs", line: (4 as Swift.UInt32), column: (5 as Swift.UInt32)))
                 }
                 live_value_1 = false
@@ -27,12 +25,12 @@ extension crate {
                 }
                 return result
             } catch let panic {
-                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(live_value_1) {
                         try DropT.drop(value_1)
                     }
                 }
-                RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
                 throw panic
             }
         }

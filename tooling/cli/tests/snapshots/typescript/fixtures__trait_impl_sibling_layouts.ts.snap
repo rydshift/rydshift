@@ -18,14 +18,7 @@ export type ValuesRecord<
 	"sorted"(arg0: T[]): T[];
 	"label"(): string;
 };
-export type ValuesObjectRecord<
-	Self,
-	T
-> = {
-	"sorted"(arg0: T[]): T[];
-	"label"(): string;
-};
-type Sorter<T> = {
+export type Sorter<T> = {
 	0: undefined;
 };
 export function sorted<T>(values: T[], dictionary1: {
@@ -74,7 +67,7 @@ export function label<T>(dictionary1: {
 }, drop0?: (value: T) => void): string {
 	return "sorted";
 }
-function label2<T>(dictionary1: {
+export function label2<T>(dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;

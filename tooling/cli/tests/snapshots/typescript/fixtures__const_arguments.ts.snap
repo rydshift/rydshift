@@ -1,44 +1,44 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I16, I32, I128, U8, U16, U64, Bool, Char, Str, Fmt, print, Tuple, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/const_arguments.rs", 10, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/const_arguments.rs", 43, 5);
-type Scaled = {};
-const Scaled = { apply: function(self: Scaled, value: number, FACTOR: number): number {
+export type Scaled = {};
+export const Scaled = { apply: function(self: Scaled, value: number, FACTOR: number): number {
 	return I32.mul(value, I32.cast(FACTOR, "i8"), panicSite0);
 } };
-function byte(N: number): number {
+export function byte(N: number): number {
 	return N;
 }
-function signed(N: number): number {
+export function signed(N: number): number {
 	return N;
 }
-function wide(N: bigint): bigint {
+export function wide(N: bigint): bigint {
 	return N;
 }
-function widest(N: bigint): bigint {
+export function widest(N: bigint): bigint {
 	return N;
 }
-function flag(ON: boolean): string {
+export function flag(ON: boolean): string {
 	if (ON) {
 		return "on";
 	} else {
 		return "off";
 	}
 }
-function letter(C: string): string {
+export function letter(C: string): string {
 	return C;
 }
-function text(TEXT: string): string {
+export function text(TEXT: string): string {
 	return TEXT;
 }
-function forwarded(N: number): number {
+export function forwarded(N: number): number {
 	return U16.add(U16.cast(byte(N), "u8"), 1, panicSite1);
 }
-function assumed(ASSUMPTIONS: [boolean, boolean, boolean, boolean]): [boolean, boolean, boolean, boolean] {
+export function assumed(ASSUMPTIONS: [boolean, boolean, boolean, boolean]): [boolean, boolean, boolean, boolean] {
 	return [
 		ASSUMPTIONS[0],
 		ASSUMPTIONS[1],

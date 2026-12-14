@@ -11,7 +11,7 @@ function dropGlue1(value: Loud): void {
 function dropGlue0(value: Holder): void {
 	dropGlue1(value[0]);
 }
-type Loud = {
+export type Loud = {
 	name: string;
 	panics: boolean;
 };
@@ -67,10 +67,10 @@ export function drop(self: Loud): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite0);
+		return panicArguments(v2, panicSite0);
 	}
 }
-type Holder = {
+export type Holder = {
 	0: Loud;
 };
 export function clone2(self: Holder): Holder {

@@ -31,25 +31,7 @@ export type CellRecord<Self> = {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 };
-export type CellObjectRecord<Self> = {
-	"bump"(arg0: Self): Self;
-	readonly Copy: {
-		readonly clone: (value: Self, at?: LocationType) => Self;
-	} & {
-		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
-	};
-	readonly Clone: {
-		readonly clone: (value: Self, at?: LocationType) => Self;
-	} & {
-		"cloneFrom"?(target: Self | Ref<Self>, source: Self, at?: LocationType): undefined;
-	};
-	readonly Debug: {
-		"fmt"(value: Self, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-};
-type Tally<T> = {
+export type Tally<T> = {
 	0: T;
 	1: number;
 };
@@ -104,7 +86,7 @@ export function bump(self: Tally<number>): Tally<number> {
 		1: self[1]
 	} satisfies Tally<number>;
 }
-type Wrapper<T> = {
+export type Wrapper<T> = {
 	0: T;
 	1: T[];
 };
@@ -153,7 +135,7 @@ export function fmt2<T>(self: Wrapper<T>, f: FormatterType, dictionary1: {
 }, drop0?: (value: T) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Wrapper", [self[0], self[1]], [dictionary1, Vec.Debug(dictionary1)]);
 }
-type Holder<T> = {
+export type Holder<T> = {
 	0: T;
 	1: [T, number];
 };
@@ -164,7 +146,11 @@ export function fmt3<T>(self: Holder<T>, f: FormatterType, dictionary1: {
 }, drop0?: (value: T) => void): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Holder", [self[0], self[1]], [dictionary1, Tuple.Debug<[T, number]>([dictionary1, I32.Debug])]);
 }
-export function clone3<T>(self: Holder<T>, dictionary1: CellRecord<T>): Holder<T> {
+export function clone3<T>(self: Holder<T>, dictionary1: CellRecord<T>, dictionary2: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}): Holder<T> {
 	const copy: Holder<T> = self;
 	const copy2: [T, number] = copy[1];
 	return {
@@ -172,14 +158,14 @@ export function clone3<T>(self: Holder<T>, dictionary1: CellRecord<T>): Holder<T
 		1: [dictionary1.Copy.clone(copy2[0]), copy2[1]] as [T, number]
 	} satisfies Holder<T>;
 }
-function duplicate<V>(value: V, dictionary1: {
+export function duplicate<V>(value: V, dictionary1: {
 	readonly clone: (value: V, at?: LocationType) => V;
 } & {
 	"cloneFrom"?(target: V | Ref<V>, source: V, at?: LocationType): undefined;
 }, drop0?: (value: V) => void): V {
 	return dictionary1.clone(value, panicSite4);
 }
-function copied<T>(value: T, dictionary1: {
+export function copied<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -188,7 +174,7 @@ function copied<T>(value: T, dictionary1: {
 }): [T, T] {
 	return [dictionary1.clone(value), dictionary1.clone(value)] satisfies [T, T];
 }
-function cloned<T>(value: T, dictionary1: {
+export function cloned<T>(value: T, dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
 	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
@@ -223,7 +209,7 @@ function cloned<T>(value: T, dictionary1: {
 	}
 	return [held, s] satisfies [T, T];
 }
-function throughCopy<T>(value: T, dictionary1: {
+export function throughCopy<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -232,24 +218,32 @@ function throughCopy<T>(value: T, dictionary1: {
 }): [T, T] {
 	return [dictionary1.clone(value), duplicate<T>(value, dictionary2)] satisfies [T, T];
 }
-function throughCell<T>(value: T, dictionary1: CellRecord<T>): [T, T, [T, T]] {
+export function throughCell<T>(value: T, dictionary1: CellRecord<T>, dictionary2: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}): [T, T, [T, T]] {
 	const pair: [T, T] = [dictionary1.Copy.clone(value), dictionary1.bump(dictionary1.Copy.clone(value))] satisfies [T, T];
 	return [
 		dictionary1.Copy.clone(value),
-		duplicate<T>(value, dictionary1.Clone),
-		duplicate<[T, T]>(pair, Tuple.Clone<[T, T]>([dictionary1.Clone, dictionary1.Clone]))
+		duplicate<T>(value, dictionary2),
+		duplicate<[T, T]>(pair, Tuple.Clone<[T, T]>([dictionary2, dictionary2]))
 	] satisfies [T, T, [T, T]];
 }
-function throughWrapper<T>(wrapper: Wrapper<T>, dictionary1: CellRecord<T>): [Wrapper<T>, Wrapper<T>] {
+export function throughWrapper<T>(wrapper: Wrapper<T>, dictionary1: CellRecord<T>, dictionary2: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}): [Wrapper<T>, Wrapper<T>] {
 	const copy: Wrapper<T> = wrapper;
 	return [{
 		0: dictionary1.Copy.clone(copy[0]),
 		1: copy[1].map((element: T): T => {
 			return dictionary1.Copy.clone(element);
 		})
-	} satisfies Wrapper<T>, duplicate<Wrapper<T>>(wrapper, impl4<T>(dictionary1.Clone))] satisfies [Wrapper<T>, Wrapper<T>];
+	} satisfies Wrapper<T>, duplicate<Wrapper<T>>(wrapper, impl4<T>(dictionary2))] satisfies [Wrapper<T>, Wrapper<T>];
 }
-function throughOption<T>(value: OptionType<T>, dictionary1: {
+export function throughOption<T>(value: OptionType<T>, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -259,11 +253,19 @@ function throughOption<T>(value: OptionType<T>, dictionary1: {
 	const copy: OptionType<T> = value;
 	return [copy === null ? null : some(dictionary1.clone(unwrapSome(copy) as T)), duplicate<OptionType<T>>(value, Option.Clone(dictionary2))] satisfies [OptionType<T>, OptionType<T>];
 }
-function pairCopied<T>(pair: [T, T], dictionary1: CellRecord<T>): [T, T] {
+export function pairCopied<T>(pair: [T, T], dictionary1: CellRecord<T>, dictionary2: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}): [T, T] {
 	const copy: [T, T] = pair;
 	return [dictionary1.Copy.clone(copy[0]), dictionary1.Copy.clone(copy[1])] as [T, T];
 }
-function holderTwice<T>(holder: Holder<T>, dictionary1: CellRecord<T>): Holder<T>[] {
+export function holderTwice<T>(holder: Holder<T>, dictionary1: CellRecord<T>, dictionary2: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}): Holder<T>[] {
 	const copy: Holder<T> = holder;
 	const copy2: [T, number] = copy[1];
 	let changed: Holder<T> = {
@@ -303,10 +305,16 @@ export function main(): undefined {
 		direct,
 		duplicate<Tally<number>>(tally, impl1<number>(I32.Clone))
 	] satisfies [Tally<number>, Tally<number>, Tally<number>];
+	const record = impl0<number>(I32.Debug);
+	const s: Argument = Fmt.arg(args[0], record.fmt);
+	const record2 = impl0<number>(I32.Debug);
+	const s2: Argument = s;
+	const s3: Argument = Fmt.arg(args[1], record2.fmt);
+	const record3 = impl0<number>(I32.Debug);
 	const args2: Argument[] = [
-		Fmt.arg(args[0], impl0<number>(I32.Debug).fmt),
-		Fmt.arg(args[1], impl0<number>(I32.Debug).fmt),
-		Fmt.arg(args[2], impl0<number>(I32.Debug).fmt)
+		s2,
+		s3,
+		Fmt.arg(args[2], record3.fmt)
 	] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -351,7 +359,10 @@ export function main(): undefined {
 	print(v);
 	let v2!: Arguments;
 	const args3: [[Tally<number>, Tally<number>], [Tally<number>, Tally<number>]] = [copied<Tally<number>>(tally, impl2<number>(I32.Clone, I32.Clone), impl1<number>(I32.Clone)), cloned<Tally<number>>(tally, impl1<number>(I32.Clone))] satisfies [[Tally<number>, Tally<number>], [Tally<number>, Tally<number>]];
-	const args4: Argument[] = [Fmt.arg(args3[0], Tuple.Debug<[Tally<number>, Tally<number>]>([impl0<number>(I32.Debug), impl0<number>(I32.Debug)]).fmt), Fmt.arg(args3[1], Tuple.Debug<[Tally<number>, Tally<number>]>([impl0<number>(I32.Debug), impl0<number>(I32.Debug)]).fmt)] satisfies Argument[];
+	const record4 = impl0<number>(I32.Debug);
+	const s4: Argument = Fmt.arg(args3[0], Tuple.Debug<[Tally<number>, Tally<number>]>([record4, record4]).fmt);
+	const record5 = impl0<number>(I32.Debug);
+	const args4: Argument[] = [s4, Fmt.arg(args3[1], Tuple.Debug<[Tally<number>, Tally<number>]>([record5, record5]).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		" ",
@@ -380,7 +391,8 @@ export function main(): undefined {
 	print(v2);
 	let v3!: Arguments;
 	const args5: [[Tally<number>, Tally<number>]] = [throughCopy<Tally<number>>(tally, impl2<number>(I32.Clone, I32.Clone), impl1<number>(I32.Clone))] satisfies [[Tally<number>, Tally<number>]];
-	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[Tally<number>, Tally<number>]>([impl0<number>(I32.Debug), impl0<number>(I32.Debug)]).fmt)] satisfies Argument[];
+	const record6 = impl0<number>(I32.Debug);
+	const args6: Argument[] = [Fmt.arg(args5[0], Tuple.Debug<[Tally<number>, Tally<number>]>([record6, record6]).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -394,11 +406,12 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [[Tally<number>, Tally<number>, [Tally<number>, Tally<number>]]] = [throughCell<Tally<number>>(tally, impl3(impl2<number>(I32.Clone, I32.Clone), impl1<number>(I32.Clone), impl0<number>(I32.Debug)))] satisfies [[Tally<number>, Tally<number>, [Tally<number>, Tally<number>]]];
+	const args7: [[Tally<number>, Tally<number>, [Tally<number>, Tally<number>]]] = [throughCell<Tally<number>>(tally, impl3, impl1<number>(I32.Clone))] satisfies [[Tally<number>, Tally<number>, [Tally<number>, Tally<number>]]];
+	const record7 = impl0<number>(I32.Debug);
 	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[Tally<number>, Tally<number>, [Tally<number>, Tally<number>]]>([
-		impl0<number>(I32.Debug),
-		impl0<number>(I32.Debug),
-		Tuple.Debug<[Tally<number>, Tally<number>]>([impl0<number>(I32.Debug), impl0<number>(I32.Debug)])
+		record7,
+		record7,
+		Tuple.Debug<[Tally<number>, Tally<number>]>([record7, record7])
 	]).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["", "\n"], args8, [{
 		arg: 0,
@@ -425,8 +438,10 @@ export function main(): undefined {
 			0: 4,
 			1: 4
 		} satisfies Tally<number>] satisfies Tally<number>[]
-	} satisfies Wrapper<Tally<number>>, impl3(impl2<number>(I32.Clone, I32.Clone), impl1<number>(I32.Clone), impl0<number>(I32.Debug)))] satisfies [[Wrapper<Tally<number>>, Wrapper<Tally<number>>]];
-	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[Wrapper<Tally<number>>, Wrapper<Tally<number>>]>([impl6<Tally<number>>(impl0<number>(I32.Debug)), impl6<Tally<number>>(impl0<number>(I32.Debug))]).fmt)] satisfies Argument[];
+	} satisfies Wrapper<Tally<number>>, impl3, impl1<number>(I32.Clone))] satisfies [[Wrapper<Tally<number>>, Wrapper<Tally<number>>]];
+	const record8 = impl0<number>(I32.Debug);
+	const record9 = impl6<Tally<number>>(record8);
+	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[Wrapper<Tally<number>>, Wrapper<Tally<number>>]>([record9, record9]).fmt)] satisfies Argument[];
 	v5 = Fmt.compose(["", "\n"], args10, [{
 		arg: 0,
 		fill: " ",
@@ -444,7 +459,8 @@ export function main(): undefined {
 		0: 5,
 		1: 5
 	} satisfies Tally<number>), impl2<number>(I32.Clone, I32.Clone), impl1<number>(I32.Clone))] satisfies [[OptionType<Tally<number>>, OptionType<Tally<number>>]];
-	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[OptionType<Tally<number>>, OptionType<Tally<number>>]>([Option.Debug(impl0<number>(I32.Debug)), Option.Debug(impl0<number>(I32.Debug))]).fmt)] satisfies Argument[];
+	const record10 = impl0<number>(I32.Debug);
+	const args12: Argument[] = [Fmt.arg(args11[0], Tuple.Debug<[OptionType<Tally<number>>, OptionType<Tally<number>>]>([Option.Debug(record10), Option.Debug(record10)]).fmt)] satisfies Argument[];
 	v6 = Fmt.compose(["", "\n"], args12, [{
 		arg: 0,
 		fill: " ",
@@ -458,11 +474,14 @@ export function main(): undefined {
 	}]);
 	print(v6);
 	let v7!: Arguments;
+	const record11 = impl2<number>(I32.Clone, I32.Clone);
+	const record12 = impl1<number>(I32.Clone);
 	const args13: [[[Tally<number>, number], [Tally<number>, number]]] = [throughCopy<[Tally<number>, number]>([{
 		0: 6,
 		1: 6
-	} satisfies Tally<number>, 7] satisfies [Tally<number>, number], Tuple.Clone<[Tally<number>, number]>([impl2<number>(I32.Clone, I32.Clone), I32.Clone]), Tuple.Clone<[Tally<number>, number]>([impl1<number>(I32.Clone), I32.Clone]))] satisfies [[[Tally<number>, number], [Tally<number>, number]]];
-	const args14: Argument[] = [Fmt.arg(args13[0], Tuple.Debug<[[Tally<number>, number], [Tally<number>, number]]>([Tuple.Debug<[Tally<number>, number]>([impl0<number>(I32.Debug), I32.Debug]), Tuple.Debug<[Tally<number>, number]>([impl0<number>(I32.Debug), I32.Debug])]).fmt)] satisfies Argument[];
+	} satisfies Tally<number>, 7] satisfies [Tally<number>, number], Tuple.Clone<[Tally<number>, number]>([record11, I32.Clone]), Tuple.Clone<[Tally<number>, number]>([record12, I32.Clone]))] satisfies [[[Tally<number>, number], [Tally<number>, number]]];
+	const record13 = impl0<number>(I32.Debug);
+	const args14: Argument[] = [Fmt.arg(args13[0], Tuple.Debug<[[Tally<number>, number], [Tally<number>, number]]>([Tuple.Debug<[Tally<number>, number]>([record13, I32.Debug]), Tuple.Debug<[Tally<number>, number]>([record13, I32.Debug])]).fmt)] satisfies Argument[];
 	v7 = Fmt.compose(["", "\n"], args14, [{
 		arg: 0,
 		fill: " ",
@@ -476,14 +495,17 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
+	const record14 = impl2<number>(I32.Clone, I32.Clone);
+	const record15 = impl1<number>(I32.Clone);
 	const args15: [[Tally<number>[], Tally<number>[]]] = [throughCopy<Tally<number>[]>([{
 		0: 8,
 		1: 8
 	} satisfies Tally<number>, {
 		0: 9,
 		1: 9
-	} satisfies Tally<number>] satisfies Tally<number>[], Vec.Clone(impl2<number>(I32.Clone, I32.Clone)), Vec.Clone(impl1<number>(I32.Clone), void 0, Location.stdAt(stdSite0)))] satisfies [[Tally<number>[], Tally<number>[]]];
-	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[Tally<number>[], Tally<number>[]]>([Vec.Debug(impl0<number>(I32.Debug)), Vec.Debug(impl0<number>(I32.Debug))]).fmt)] satisfies Argument[];
+	} satisfies Tally<number>] satisfies Tally<number>[], Vec.Clone(record14), Vec.Clone(record15, void 0, Location.stdAt(stdSite0)))] satisfies [[Tally<number>[], Tally<number>[]]];
+	const record16 = impl0<number>(I32.Debug);
+	const args16: Argument[] = [Fmt.arg(args15[0], Tuple.Debug<[Tally<number>[], Tally<number>[]]>([Vec.Debug(record16), Vec.Debug(record16)]).fmt)] satisfies Argument[];
 	v8 = Fmt.compose(["", "\n"], args16, [{
 		arg: 0,
 		fill: " ",
@@ -503,8 +525,9 @@ export function main(): undefined {
 	} satisfies Tally<number>, {
 		0: 11,
 		1: 11
-	} satisfies Tally<number>] satisfies [Tally<number>, Tally<number>], impl3(impl2<number>(I32.Clone, I32.Clone), impl1<number>(I32.Clone), impl0<number>(I32.Debug)))] satisfies [[Tally<number>, Tally<number>]];
-	const args18: Argument[] = [Fmt.arg(args17[0], Tuple.Debug<[Tally<number>, Tally<number>]>([impl0<number>(I32.Debug), impl0<number>(I32.Debug)]).fmt)] satisfies Argument[];
+	} satisfies Tally<number>] satisfies [Tally<number>, Tally<number>], impl3, impl1<number>(I32.Clone))] satisfies [[Tally<number>, Tally<number>]];
+	const record17 = impl0<number>(I32.Debug);
+	const args18: Argument[] = [Fmt.arg(args17[0], Tuple.Debug<[Tally<number>, Tally<number>]>([record17, record17]).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
 		fill: " ",
@@ -527,8 +550,9 @@ export function main(): undefined {
 			0: 13,
 			1: 13
 		} satisfies Tally<number>, 14] satisfies [Tally<number>, number]
-	} satisfies Holder<Tally<number>>, impl3(impl2<number>(I32.Clone, I32.Clone), impl1<number>(I32.Clone), impl0<number>(I32.Debug)))] satisfies [Holder<Tally<number>>[]];
-	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(impl7<Tally<number>>(impl0<number>(I32.Debug))).fmt)] satisfies Argument[];
+	} satisfies Holder<Tally<number>>, impl3, impl1<number>(I32.Clone))] satisfies [Holder<Tally<number>>[]];
+	const record18 = impl0<number>(I32.Debug);
+	const args20: Argument[] = [Fmt.arg(args19[0], Vec.Debug(impl7<Tally<number>>(record18)).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
 		fill: " ",
@@ -542,14 +566,18 @@ export function main(): undefined {
 	}]);
 	print(v10);
 	let v11!: Arguments;
+	const record19 = impl2<number>(I32.Clone, I32.Clone);
+	const record20 = impl1<number>(I32.Clone);
 	const args21: [[Tally<Tally<number>>, Tally<Tally<number>>]] = [copied<Tally<Tally<number>>>({
 		0: {
 			0: 15,
 			1: 15
 		} satisfies Tally<number>,
 		1: 16
-	} satisfies Tally<Tally<number>>, impl2<Tally<number>>(impl2<number>(I32.Clone, I32.Clone), impl1<number>(I32.Clone)), impl1<Tally<number>>(impl1<number>(I32.Clone)))] satisfies [[Tally<Tally<number>>, Tally<Tally<number>>]];
-	const args22: Argument[] = [Fmt.arg(args21[0], Tuple.Debug<[Tally<Tally<number>>, Tally<Tally<number>>]>([impl0<Tally<number>>(impl0<number>(I32.Debug)), impl0<Tally<number>>(impl0<number>(I32.Debug))]).fmt)] satisfies Argument[];
+	} satisfies Tally<Tally<number>>, impl2<Tally<number>>(record19, record20), impl1<Tally<number>>(record20))] satisfies [[Tally<Tally<number>>, Tally<Tally<number>>]];
+	const record21 = impl0<number>(I32.Debug);
+	const record22 = impl0<Tally<number>>(record21);
+	const args22: Argument[] = [Fmt.arg(args21[0], Tuple.Debug<[Tally<Tally<number>>, Tally<Tally<number>>]>([record22, record22]).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["", "\n"], args22, [{
 		arg: 0,
 		fill: " ",
@@ -563,14 +591,17 @@ export function main(): undefined {
 	}]);
 	print(v11);
 	let v12!: Arguments;
+	const record23 = impl1<number>(I32.Clone);
 	const args23: [[Tally<Tally<number>>, Tally<Tally<number>>]] = [cloned<Tally<Tally<number>>>({
 		0: {
 			0: 17,
 			1: 17
 		} satisfies Tally<number>,
 		1: 18
-	} satisfies Tally<Tally<number>>, impl1<Tally<number>>(impl1<number>(I32.Clone)))] satisfies [[Tally<Tally<number>>, Tally<Tally<number>>]];
-	const args24: Argument[] = [Fmt.arg(args23[0], Tuple.Debug<[Tally<Tally<number>>, Tally<Tally<number>>]>([impl0<Tally<number>>(impl0<number>(I32.Debug)), impl0<Tally<number>>(impl0<number>(I32.Debug))]).fmt)] satisfies Argument[];
+	} satisfies Tally<Tally<number>>, impl1<Tally<number>>(record23))] satisfies [[Tally<Tally<number>>, Tally<Tally<number>>]];
+	const record24 = impl0<number>(I32.Debug);
+	const record25 = impl0<Tally<number>>(record24);
+	const args24: Argument[] = [Fmt.arg(args23[0], Tuple.Debug<[Tally<Tally<number>>, Tally<Tally<number>>]>([record25, record25]).fmt)] satisfies Argument[];
 	v12 = Fmt.compose(["", "\n"], args24, [{
 		arg: 0,
 		fill: " ",
@@ -594,10 +625,10 @@ export function impl0<T>(dictionary1: {
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record = { fmt: (arg0: Tally<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	const record26 = { fmt: (arg0: Tally<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt<T>(arg0, arg1, dictionary1, drop0);
 	} };
-	return record;
+	return record26;
 }
 export function impl1<T>(dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -608,10 +639,10 @@ export function impl1<T>(dictionary1: {
 } & {
 	"cloneFrom"?(target: Tally<T>, source: Tally<T>, at?: LocationType): undefined;
 } {
-	const record2 = { clone: (arg0: Tally<T>, _at?: LocationType): Tally<T> => {
+	const record27 = { clone: (arg0: Tally<T>, _at?: LocationType): Tally<T> => {
 		return clone<T>(arg0, dictionary1, drop0);
 	} };
-	return record2;
+	return record27;
 }
 export function impl2<T>(dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -626,55 +657,23 @@ export function impl2<T>(dictionary1: {
 } & {
 	"cloneFrom"?(target: Tally<T>, source: Tally<T>, at?: LocationType): undefined;
 } {
-	const record3 = { clone: (value: Tally<T>): Tally<T> => {
+	const record28 = { clone: (value: Tally<T>): Tally<T> => {
 		const copy2: Tally<T> = value;
 		return {
 			0: dictionary1.clone(copy2[0]),
 			1: copy2[1]
 		} satisfies Tally<T>;
 	} };
-	return record3;
+	return record28;
 }
-export function impl3(supertrait0: {
-	readonly clone: (value: Tally<number>, at?: LocationType) => Tally<number>;
-} & {
-	"cloneFrom"?(target: Tally<number>, source: Tally<number>, at?: LocationType): undefined;
-}, supertrait1: {
-	readonly clone: (value: Tally<number>, at?: LocationType) => Tally<number>;
-} & {
-	"cloneFrom"?(target: Tally<number>, source: Tally<number>, at?: LocationType): undefined;
-}, supertrait2: {
-	"fmt"(value: Tally<number>, formatter: FormatterType): unknown;
-} & {
-	readonly trustedRandomAccess?: boolean | undefined;
-}): {
-	"bump"(arg0: Tally<number>): Tally<number>;
-	readonly Copy: {
-		readonly clone: (value: Tally<number>, at?: LocationType) => Tally<number>;
-	} & {
-		"cloneFrom"?(target: Tally<number>, source: Tally<number>, at?: LocationType): undefined;
-	};
-	readonly Clone: {
-		readonly clone: (value: Tally<number>, at?: LocationType) => Tally<number>;
-	} & {
-		"cloneFrom"?(target: Tally<number>, source: Tally<number>, at?: LocationType): undefined;
-	};
-	readonly Debug: {
-		"fmt"(value: Tally<number>, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-} {
-	const record4 = {
-		bump: (arg0: Tally<number>): Tally<number> => {
-			return bump(arg0);
-		},
-		Copy: supertrait0,
-		Clone: supertrait1,
-		Debug: supertrait2
-	};
-	return record4;
-}
+export const impl3 = {
+	bump: (arg0: Tally<number>): Tally<number> => {
+		return bump(arg0);
+	},
+	Copy: impl2<number>(I32.Clone, I32.Clone),
+	Clone: impl1<number>(I32.Clone),
+	Debug: impl0<number>(I32.Debug)
+};
 export function impl4<T>(dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
 } & {
@@ -684,10 +683,10 @@ export function impl4<T>(dictionary1: {
 } & {
 	"cloneFrom"?(target: Wrapper<T>, source: Wrapper<T>, at?: LocationType): undefined;
 } {
-	const record5 = { clone: (arg0: Wrapper<T>, _at?: LocationType): Wrapper<T> => {
+	const record29 = { clone: (arg0: Wrapper<T>, _at?: LocationType): Wrapper<T> => {
 		return clone2<T>(arg0, dictionary1, drop0);
 	} };
-	return record5;
+	return record29;
 }
 export function impl5<T>(dictionary1: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -702,7 +701,7 @@ export function impl5<T>(dictionary1: {
 } & {
 	"cloneFrom"?(target: Wrapper<T>, source: Wrapper<T>, at?: LocationType): undefined;
 } {
-	const record6 = { clone: (value: Wrapper<T>): Wrapper<T> => {
+	const record30 = { clone: (value: Wrapper<T>): Wrapper<T> => {
 		const copy3: Wrapper<T> = value;
 		return {
 			0: dictionary1.clone(copy3[0]),
@@ -711,7 +710,7 @@ export function impl5<T>(dictionary1: {
 			})
 		} satisfies Wrapper<T>;
 	} };
-	return record6;
+	return record30;
 }
 export function impl6<T>(dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
@@ -722,10 +721,10 @@ export function impl6<T>(dictionary1: {
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record7 = { fmt: (arg0: Wrapper<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	const record31 = { fmt: (arg0: Wrapper<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt2<T>(arg0, arg1, dictionary1, drop0);
 	} };
-	return record7;
+	return record31;
 }
 export function impl7<T>(dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
@@ -736,27 +735,35 @@ export function impl7<T>(dictionary1: {
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
 } {
-	const record8 = { fmt: (arg0: Holder<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	const record32 = { fmt: (arg0: Holder<T>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 		return fmt3<T>(arg0, arg1, dictionary1, drop0);
 	} };
-	return record8;
+	return record32;
 }
-export function impl8<T>(dictionary1: CellRecord<T>): {
+export function impl8<T>(dictionary1: CellRecord<T>, dictionary2: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}): {
 	readonly clone: (value: Holder<T>, at?: LocationType) => Holder<T>;
 } & {
 	"cloneFrom"?(target: Holder<T>, source: Holder<T>, at?: LocationType): undefined;
 } {
-	const record9 = { clone: (arg0: Holder<T>, _at?: LocationType): Holder<T> => {
-		return clone3<T>(arg0, dictionary1);
+	const record33 = { clone: (arg0: Holder<T>, _at?: LocationType): Holder<T> => {
+		return clone3<T>(arg0, dictionary1, dictionary2);
 	} };
-	return record9;
+	return record33;
 }
-export function impl9<T>(dictionary1: CellRecord<T>): {
+export function impl9<T>(dictionary1: CellRecord<T>, dictionary2: {
+	readonly clone: (value: T, at?: LocationType) => T;
+} & {
+	"cloneFrom"?(target: T | Ref<T>, source: T, at?: LocationType): undefined;
+}): {
 	readonly clone: (value: Holder<T>, at?: LocationType) => Holder<T>;
 } & {
 	"cloneFrom"?(target: Holder<T>, source: Holder<T>, at?: LocationType): undefined;
 } {
-	const record10 = { clone: (value: Holder<T>): Holder<T> => {
+	const record34 = { clone: (value: Holder<T>): Holder<T> => {
 		const copy4: Holder<T> = value;
 		const copy5: [T, number] = copy4[1];
 		return {
@@ -764,5 +771,5 @@ export function impl9<T>(dictionary1: CellRecord<T>): {
 			1: [dictionary1.Copy.clone(copy5[0]), copy5[1]] as [T, number]
 		} satisfies Holder<T>;
 	} };
-	return record10;
+	return record34;
 }

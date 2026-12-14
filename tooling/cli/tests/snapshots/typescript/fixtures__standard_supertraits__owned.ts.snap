@@ -3,23 +3,11 @@ source: tooling/cli/tests/generated.rs
 ---
 import "../fixtures.std-locations.ts";
 import { RustString, Fmt, print, unwinding } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, RustStringType } from "@rydshift/mirror";
+import type { Arguments, Argument, RustStringType } from "@rydshift/mirror";
+export interface SnakeTypes {
+	readonly A0: unknown;
+}
 export type SnakeRecord<
-	Self,
-	Associated0
-> = {
-	"snake"(arg0: Self): Associated0;
-	readonly ToOwned: ({
-		readonly toOwned: (value: Self) => Associated0;
-	} & {
-		readonly owned_0: {
-			"borrow"(value: Associated0): Self;
-		};
-	}) & {
-		readonly Owned_drop?: ((value: Associated0) => void) | undefined;
-	};
-};
-export type SnakeObjectRecord<
 	Self,
 	Associated0
 > = {
@@ -37,22 +25,10 @@ export type SnakeObjectRecord<
 export function snake(self: string): RustStringType {
 	return RustString.toLowercase(self);
 }
+export interface SnekTypes {
+	readonly A0: unknown;
+}
 export type SnekRecord<
-	Self,
-	Associated0
-> = {
-	"snek"(arg0: Self): Associated0;
-	readonly ToOwned: ({
-		readonly toOwned: (value: Self) => Associated0;
-	} & {
-		readonly owned_0: {
-			"borrow"(value: Associated0): Self;
-		};
-	}) & {
-		readonly Owned_drop?: ((value: Associated0) => void) | undefined;
-	};
-};
-export type SnekObjectRecord<
 	Self,
 	Associated0
 > = {
@@ -70,13 +46,13 @@ export type SnekObjectRecord<
 export function snek<
 	Value,
 	Associated0 = unknown
->(self: Value, dictionary1: DynBound<Value, SnakeObjectRecord<Value, Associated0>, SnakeRecord<Value, Associated0>>, drop0?: (value: Value) => void): Associated0 {
+>(self: Value, dictionary1: SnakeRecord<Value, Associated0>, drop0?: (value: Value) => void): Associated0 {
 	return dictionary1.snake(self);
 }
-function both<
+export function both<
 	Value,
 	Associated0 = unknown
->(value: Value, dictionary1: DynBound<Value, SnakeObjectRecord<Value, Associated0>, SnakeRecord<Value, Associated0>>, drop0?: (value: Value) => void): [Associated0, Associated0] {
+>(value: Value, dictionary1: SnakeRecord<Value, Associated0>, drop0?: (value: Value) => void): [Associated0, Associated0] {
 	const held: Associated0 = dictionary1.ToOwned.toOwned(value);
 	let s!: Associated0;
 	let live = true;
@@ -106,6 +82,10 @@ function both<
 		}
 	}
 	return [held, s] satisfies [Associated0, Associated0];
+}
+export interface SourceTypes {
+	readonly A0: unknown;
+	readonly A1: unknown;
 }
 export type SourceRecord<
 	Self,
@@ -141,11 +121,11 @@ export type SourceObjectRecord<
 	};
 	readonly Text_drop?: ((value: Associated1) => void) | undefined;
 };
-type Fixed = {};
+export type Fixed = {};
 export function text(self: Fixed): string {
 	return "fixed";
 }
-function kept<
+export function kept<
 	Value,
 	Associated0 = unknown,
 	Associated1 = unknown
@@ -187,25 +167,11 @@ function kept<
 export function run(): undefined {
 	let whole!: RustStringType;
 	let lowered!: RustStringType;
-	const patternValue = both<string, RustStringType>("AbC", impl0({
-		toOwned: (value: string) => {
-			return RustString.from(value);
-		},
-		owned_0: { borrow: (value: RustStringType) => {
-			return value.text;
-		} }
-	}));
+	const patternValue = both<string, RustStringType>("AbC", impl0);
 	true && (whole = patternValue[0], true) && (lowered = patternValue[1], true);
 	let v!: Arguments;
 	const args: [RustStringType, RustStringType, RustStringType, RustStringType] = [
-		snek<string, RustStringType>("XyZ", impl0({
-			toOwned: (value: string) => {
-				return RustString.from(value);
-			},
-			owned_0: { borrow: (value: RustStringType) => {
-				return value.text;
-			} }
-		})),
+		snek<string, RustStringType>("XyZ", impl0),
 		kept<Fixed, RustStringType, string>({} satisfies Fixed, impl2),
 		whole,
 		lowered
@@ -271,17 +237,18 @@ export function run(): undefined {
 	print(v);
 	return;
 }
-export function impl0(supertrait0: ({
-	readonly toOwned: (value: string) => RustStringType;
-} & {
-	readonly owned_0: {
-		"borrow"(value: RustStringType): string;
-	};
-}) & {
-	readonly Owned_drop?: ((value: RustStringType) => void) | undefined;
-}): {
-	"snake"(arg0: string): RustStringType;
-	readonly ToOwned: ({
+export const impl0 = {
+	snake: (arg0: string): RustStringType => {
+		return snake(arg0);
+	},
+	ToOwned: ({
+		toOwned: (value: string) => {
+			return RustString.from(value);
+		},
+		owned_0: { borrow: (value: RustStringType) => {
+			return value.text;
+		} }
+	} satisfies ({
 		readonly toOwned: (value: string) => RustStringType;
 	} & {
 		readonly owned_0: {
@@ -289,20 +256,20 @@ export function impl0(supertrait0: ({
 		};
 	}) & {
 		readonly Owned_drop?: ((value: RustStringType) => void) | undefined;
-	};
-} {
-	const record = {
-		snake: (arg0: string): RustStringType => {
-			return snake(arg0);
-		},
-		ToOwned: supertrait0
-	};
-	return record;
-}
+	}) as ({
+		readonly toOwned: (value: string) => RustStringType;
+	} & {
+		readonly owned_0: {
+			"borrow"(value: RustStringType): string;
+		};
+	}) & {
+		readonly Owned_drop?: ((value: RustStringType) => void) | undefined;
+	}
+};
 export function impl1<
 	Value,
 	Associated0 = unknown
->(dictionary1: DynBound<Value, SnakeObjectRecord<Value, Associated0>, SnakeRecord<Value, Associated0>>, supertrait0: ({
+>(dictionary1: SnakeRecord<Value, Associated0>, supertrait0: ({
 	readonly toOwned: (value: Value) => Associated0;
 } & {
 	readonly owned_0: {
@@ -310,14 +277,14 @@ export function impl1<
 	};
 }) & {
 	readonly Owned_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: Value) => void): DynBound<Value, SnekObjectRecord<Value, Associated0>, SnekRecord<Value, Associated0>> {
-	const record2 = {
+}, drop0?: (value: Value) => void): SnekRecord<Value, Associated0> {
+	const record = {
 		snek: (arg0: Value): Associated0 => {
 			return snek(arg0, dictionary1, drop0);
 		},
 		ToOwned: supertrait0
 	};
-	return record2;
+	return record;
 }
 export const impl2 = {
 	text: (arg0: Fixed): string => {

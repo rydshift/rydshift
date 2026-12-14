@@ -209,11 +209,11 @@ export function increment<T>(value3: T, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			const place: Ref<number> = dictionary1.asMut(ref(() => {
+			const place: Ref<number> = (dictionary1.asMut(ref(() => {
 				return value3;
 			}, (value4: T) => {
 				value3 = value4;
-			}));
+			})) as unknown) as Ref<number>;
 			place.v = U32.add(place.v, 1, panicSite1);
 			live = false;
 			return value3;

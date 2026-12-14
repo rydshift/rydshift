@@ -8,13 +8,13 @@ extension crate.program_values {
         public protocol Described {
             associatedtype Value
 
-            associatedtype _Associated6643_Part
+            associatedtype _Associated7557_Part
 
-            associatedtype _Associated6643_PartBound0: RydshiftMirror.DebugWitness where _Associated6643_PartBound0.Value == Self._Associated6643_Part
+            associatedtype _Associated7557_PartBound0: RydshiftMirror.DebugWitness where _Associated7557_PartBound0.Value == Self._Associated7557_Part
 
             associatedtype Bound1: RydshiftMirror.DebugWitness where Bound1.Value == Value
 
-            static func _drop_Associated6643_Part(_ param0: _Associated6643_Part) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated7557_Part(_ param0: _Associated7557_Part) throws(RydshiftMirror.Panic) -> ()
 
             static func _dropValue(_ param0: Value) throws(RydshiftMirror.Panic) -> ()
 
@@ -22,7 +22,7 @@ extension crate.program_values {
 
             static func described(_ param0: Value) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString
 
-            static func part(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated6643_Part
+            static func part(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated7557_Part
 
             static func bumped(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> ()
 
@@ -41,22 +41,22 @@ extension crate.program_values {
             }
         }
 
-        public enum Described__Associated6643_Part_Glue<Witness: Described>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated6643_Part
+        public enum Described__Associated7557_Part_Glue<Witness: Described>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated7557_Part
 
-            public static func drop(_ value: Witness._Associated6643_Part) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated6643_Part(value)
+            public static func drop(_ value: Witness._Associated7557_Part) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated7557_Part(value)
             }
         }
 
         public enum impl0: crate.program_values.described.Described {
             public typealias Value = crate.program_values.Adder
 
-            public typealias _Associated6643_Part = Swift.UInt32
+            public typealias _Associated7557_Part = Swift.UInt32
 
-            public typealias _Associated6643_PartBound0 = RydshiftMirror.Integer<Swift.UInt32>.Debug
+            public typealias _Associated7557_PartBound0 = RydshiftMirror.Integer<Swift.UInt32>.Debug
 
-            public static func _drop_Associated6643_Part(_ dropped: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated7557_Part(_ dropped: Swift.UInt32) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound1 = crate.program_values.impl1
@@ -410,16 +410,16 @@ extension crate.program_values {
                     function_1 = written
                 }))
                 var value: RydshiftMirror.RustString
-                var temporary_1: Swift.Optional<Witness2._Associated6643_Part> = nil
+                var temporary_1: Swift.Optional<Witness2._Associated7557_Part> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value_1: RydshiftMirror.Arguments
                     let value_2: RydshiftMirror.Str = try Witness2.KIND()
                     let temporary: RydshiftMirror.RustString = try Witness2.described(function_1)
                     let value_3: RydshiftMirror.RustString = temporary
                     temporary_1 = .`some`(try Witness2.part(function_1))
-                    let value_4: Witness2._Associated6643_Part = temporary_1!
+                    let value_4: Witness2._Associated7557_Part = temporary_1!
                     let temporary_2: RydshiftMirror.RustString = try Witness2.labelled(function_1)
-                    let args: (RydshiftMirror.Str, RydshiftMirror.RustString, Witness2._Associated6643_Part, RydshiftMirror.RustString) = (value_2, value_3, value_4, temporary_2)
+                    let args: (RydshiftMirror.Str, RydshiftMirror.RustString, Witness2._Associated7557_Part, RydshiftMirror.RustString) = (value_2, value_3, value_4, temporary_2)
                     let value_5: RydshiftMirror.Str = args.0
                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try RydshiftMirror.Str.Display.fmt(value_5, formatter)
@@ -430,9 +430,9 @@ extension crate.program_values {
                         return try RydshiftMirror.RustString.Display.fmt(value_6, formatter_1)
                     }
                     let value_9: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_1)
-                    let value_8: Witness2._Associated6643_Part = args.2
+                    let value_8: Witness2._Associated7557_Part = args.2
                     let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                        return try Witness2._Associated6643_PartBound0.fmt(value_8, formatter_2)
+                        return try Witness2._Associated7557_PartBound0.fmt(value_8, formatter_2)
                     }
                     let value_11: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
                     let value_10: RydshiftMirror.RustString = args.3
@@ -446,7 +446,7 @@ extension crate.program_values {
                     let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = temporary_1 {
                             temporary_1 = nil
-                            try Witness2._drop_Associated6643_Part(dropped)
+                            try Witness2._drop_Associated7557_Part(dropped)
                         }
                     }
                     RydshiftMirror.Panics.unwinding(panic, called_closure_4)
@@ -454,7 +454,7 @@ extension crate.program_values {
                 }
                 if case .`some`(let dropped) = temporary_1 {
                     temporary_1 = nil
-                    try Witness2._drop_Associated6643_Part(dropped)
+                    try Witness2._drop_Associated7557_Part(dropped)
                 }
                 let text: RydshiftMirror.RustString = value
                 let operand: RydshiftMirror.Owning<Swift.UInt32, RydshiftMirror.Location, RydshiftMirror.Location, Swift.UInt32> = function_1
@@ -593,14 +593,14 @@ extension crate.program_values {
         public enum ProgramForwarded0<Impl: crate.program_values.described.Described, Held: RydshiftMirror.ProgramHolder, Making: RydshiftMirror.ProgramMaking>: crate.program_values.described.Described where Making.Held == Held, Making.Program == Impl.Value {
             public typealias Value = Held
 
-            public typealias _Associated6643_Part = Impl._Associated6643_Part
+            public typealias _Associated7557_Part = Impl._Associated7557_Part
 
-            public typealias _Associated6643_PartBound0 = Impl._Associated6643_PartBound0
+            public typealias _Associated7557_PartBound0 = Impl._Associated7557_PartBound0
 
             public typealias Bound1 = RydshiftMirror.ProgramDebug<Impl.Bound1, Held>
 
-            public static func _drop_Associated6643_Part(_ param0: _Associated6643_Part) throws(RydshiftMirror.Panic) -> () {
-                return try Impl._drop_Associated6643_Part(param0)
+            public static func _drop_Associated7557_Part(_ param0: _Associated7557_Part) throws(RydshiftMirror.Panic) -> () {
+                return try Impl._drop_Associated7557_Part(param0)
             }
 
             public static func _dropValue(_ param0: Value) throws(RydshiftMirror.Panic) -> () {
@@ -615,7 +615,7 @@ extension crate.program_values {
                 return try Impl.described(param0.programValue(Impl.Value.self))
             }
 
-            public static func part(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated6643_Part {
+            public static func part(_ param0: Value) throws(RydshiftMirror.Panic) -> Self._Associated7557_Part {
                 return try Impl.part(param0.programValue(Impl.Value.self))
             }
 

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, Isize, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, err, unwinding, continued, continueUnwinding, Option, Result, Tuple, deref, Discriminant, BTreeSet, Iter, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, print, Island, Vec, some, ok, err, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, deref, lent, Discriminant, BTreeSet, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, IterType, Ref, FormatterType, SliceMut, FmtErrorType, BTreeSetType, RustStringType, ArrayIter, LocationType } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
 function dropGlue0(value: Noisy): void {
@@ -402,8 +402,16 @@ export function fromIter2<
 			{
 				let unwound = false;
 				try {
-					const first: OptionType<number> = Iter.next(Iter.fromRecordHybrid(items2, dictionary1.intoIter_0));
-					const second: OptionType<number> = Iter.next(Iter.fromRecordHybrid(items2, dictionary1.intoIter_0));
+					const first: OptionType<number> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return items2;
+					}, (value: Associated0) => {
+						items2 = value;
+					})), dictionary1.intoIter_0));
+					const second: OptionType<number> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return items2;
+					}, (value2: Associated0) => {
+						items2 = value2;
+					})), dictionary1.intoIter_0));
 					let v!: Arguments;
 					const args: [[number | bigint, OptionType<number | bigint>], OptionType<number>, OptionType<number>] = [
 						IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(items2, dictionary1.intoIter_0)), (crossed) => {
@@ -562,7 +570,7 @@ export function fromIter3<
 }
 export function noisy(values: ResultType<number, string>[] | SliceMut<ResultType<number, string>>): ResultType<Noisy, RustStringType>[] {
 	return Iter.collectVec(Iter.map(Vec.iter(values), (value: ResultType<number, string>): ResultType<Noisy, RustStringType> => {
-		return Result.mapErr(Result.map(value, pointed$[crate]_263432), pointed$[crate]_263437);
+		return Result.mapErr(Result.map(value, pointed$[crate]_288762), pointed$[crate]_288767);
 	}), dropGlue2, {
 		size: 24,
 		align: 8,
@@ -2212,15 +2220,15 @@ export const impl8 = { fromIter: <
 }, caller0?: LocationType, drop0?: (value: I) => void): Blank => {
 	return fromIter3(arg0, dictionary1, drop0);
 } };
-const pointed$[crate]_263432: {
+const pointed$[crate]_288762: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Noisy;
 }["call"] = (argument0: number) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:263432", pointed$[crate]_263432);
-const pointed$[crate]_263437: {
+Island.registerValue("[crate]:288762", pointed$[crate]_288762);
+const pointed$[crate]_288767: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_: string): RustStringType => {
 	return RustString.from(argument0_);
 };
-Island.registerValue("[crate]:263437", pointed$[crate]_263437);
+Island.registerValue("[crate]:288767", pointed$[crate]_288767);

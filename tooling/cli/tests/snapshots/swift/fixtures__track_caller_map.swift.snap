@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -16,16 +16,16 @@ extension crate {
                 }
                 return value
             }
-            let operand: Swift.Optional<RydshiftMirror.Elements<Swift.UInt8>>
+            let operand: RydshiftMirror.Elements<Swift.UInt8>
             var temporary: Swift.Optional<RydshiftMirror.MapIter<Swift.UInt8, Swift.UInt8>> = nil
             do throws(RydshiftMirror.Panic) {
-                operand = .`some`(RydshiftMirror.Elements([(1 as Swift.UInt8)], .positional))
-                let value_1 = operand!
+                operand = RydshiftMirror.Elements([(1 as Swift.UInt8)], .positional)
+                let value_1 = operand
                 let value_2 = tracked
-                let called_closure_0: (Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument: Swift.UInt8) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
-                    return try value_2(argument, RydshiftMirror.StdLocations.current.iterators.mapClosureCall, RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+                let called_closure_0: (Swift.UInt8, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 = { (argument: Swift.UInt8, caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.UInt8 in
+                    return try value_2(argument, caller_1, trait_caller_1)
                 }
-                temporary = .`some`(value_1.map(called_closure_0))
+                temporary = .`some`(value_1.map(located: called_closure_0))
                 _ = try temporary!.next()
             } catch let panic {
                 let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in

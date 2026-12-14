@@ -26,7 +26,7 @@ const islandCodec0 = Island.lazy<Accumulator>(() => {
 export function checksum(bytes: number[] | SliceMut<number>): number {
 	const call = Island.begin();
 	Island.vec(Island.u8).encode(call, bytes);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1264", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1991", call);
 	const value = Island.u32.decode(answer);
 	Island.finish(answer);
 	return value;
@@ -46,7 +46,7 @@ export const Accumulator = {
 		const call = Island.begin();
 		islandCodec0.encode(call, self);
 		Island.u32.encode(call, value);
-		const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1268", call, (changed) => {
+		const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1995", call, (changed) => {
 			assignInPlace(self, islandCodec0.decode(changed));
 		});
 		const value3 = Island.u64.decode(answer);
@@ -170,12 +170,14 @@ export function main(): undefined {
 	}]);
 	print(v5);
 	let accumulator: Accumulator = Accumulator.empty();
-	loop: for (const item of [
+	const items: number[] = [
 		3,
 		4,
 		5
-	] satisfies number[]) {
-		const value: number = item;
+	] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: number = items[i] as number;
 		let v6!: Arguments;
 		const args11: [bigint] = [Accumulator.add(accumulator, value)] satisfies [bigint];
 		const args12: Argument[] = [Fmt.arg(args11[0], U64.Display.fmt)] satisfies Argument[];

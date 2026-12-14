@@ -1,23 +1,23 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { U32, Fmt, print, unwinding, ref, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/box_as_mut.rs", 4, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/box_as_mut.rs", 10, 5);
-function increment<T>(value: T, dictionary1: {
+export function increment<T>(value: T, dictionary1: {
 	"asMut"(value: T | Ref<T>): Ref<number>;
 }, drop0?: (value: T) => void): T {
 	let live = true;
 	{
 		let unwound = false;
 		try {
-			const place: Ref<number> = dictionary1.asMut(ref(() => {
+			const place: Ref<number> = (dictionary1.asMut(ref(() => {
 				return value;
 			}, (value2: T) => {
 				value = value2;
-			}));
+			})) as unknown) as Ref<number>;
 			place.v = U32.add(place.v, 1, panicSite0);
 			live = false;
 			return value;

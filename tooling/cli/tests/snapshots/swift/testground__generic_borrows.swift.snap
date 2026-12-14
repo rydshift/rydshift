@@ -1,0 +1,2636 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate {
+    public enum generic_borrows {
+        public struct Counter {
+            public var count: Swift.Int32
+
+            public init(count: Swift.Int32) {
+                self.count = count
+            }
+        }
+
+        public enum impl0: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.generic_borrows.Counter
+
+            public static func fmt(_ this: crate.generic_borrows.Counter, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: Swift.Int32 = this.count
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Debug.fmt(value, formatter)
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Counter"), [(RydshiftMirror.Str("count"), RydshiftMirror.DynDebug(called_closure_0))])
+            }
+        }
+
+        public enum impl1: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.generic_borrows.Counter
+
+            public static func clone(_ this: crate.generic_borrows.Counter, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.generic_borrows.Counter {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.generic_borrows.Counter) throws(RydshiftMirror.Panic) -> crate.generic_borrows.Counter {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.generic_borrows.Counter, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.generic_borrows.Counter {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.generic_borrows.Counter) throws(RydshiftMirror.Panic) -> crate.generic_borrows.Counter {
+                return crate.generic_borrows.Counter(count: try RydshiftMirror.Integer<Swift.Int32>.Clone.clone(this.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (17 as Swift.UInt32), column: (17 as Swift.UInt32))))
+            }
+        }
+
+        public enum impl3: RydshiftMirror.PartialEqWitness {
+            public typealias Value = crate.generic_borrows.Counter
+
+            public typealias Other = crate.generic_borrows.Counter
+
+            public static func eq(_ this: crate.generic_borrows.Counter, _ other: crate.generic_borrows.Counter, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try Self.eq(this, other)
+            }
+
+            public static func eq(_ this: crate.generic_borrows.Counter, _ other: crate.generic_borrows.Counter) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return this.count == other.count
+            }
+        }
+
+        public struct Named<Value_1> {
+            public var place: RydshiftMirror.MutRef<Value_1>
+
+            public var also: Swift.Optional<RydshiftMirror.MutRef<Value_1>>
+
+            public init(place: RydshiftMirror.MutRef<Value_1>, also: Swift.Optional<RydshiftMirror.MutRef<Value_1>>) {
+                self.place = place
+                self.also = also
+            }
+        }
+
+        public enum Either<Value_1> {
+            case Place(RydshiftMirror.MutRef<Value_1>)
+            case Both(RydshiftMirror.MutRef<Value_1>, RydshiftMirror.MutRef<Value_1>)
+
+            public var _variant: Swift.Int {
+                get {
+                    if case .Place = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Both = self {
+                        return (1 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _discriminant: Swift.Int {
+                get {
+                    if case .Place = self {
+                        return (0 as Swift.Int)
+                    }
+                    if case .Both = self {
+                        return (1 as Swift.Int)
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+            }
+
+            public var _Place_0: RydshiftMirror.MutRef<Value_1> {
+                get {
+                    if case .Place(let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Place(_) = self {
+                        self = .Place(newValue)
+                    }
+                }
+            }
+
+            public var _Both_0: RydshiftMirror.MutRef<Value_1> {
+                get {
+                    if case .Both(let field, _) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Both(_, let field1) = self {
+                        self = .Both(newValue, field1)
+                    }
+                }
+            }
+
+            public var _Both_1: RydshiftMirror.MutRef<Value_1> {
+                get {
+                    if case .Both(_, let field) = self {
+                        return field
+                    }
+                    RydshiftMirror.Panics.unmatched()
+                }
+                set {
+                    if case .Both(let field0, _) = self {
+                        self = .Both(field0, newValue)
+                    }
+                }
+            }
+        }
+
+        public static func named_of<Value_0, DropValue_0: RydshiftMirror.DropGlue>(_ pair: RydshiftMirror.MutRef<(Value_0, Value_0)>, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> crate.generic_borrows.Named<Value_0> where DropValue_0.Value == Value_0 {
+            let value: RydshiftMirror.MutRef<(Value_0, Value_0)> = pair
+            let first: RydshiftMirror.MutRef<Value_0> = RydshiftMirror.MutRef(get: { () -> Value_0 in
+                return value.value.0
+            }, set: { (written: Value_0) -> () in
+                value.value.0 = written
+            })
+            let second: RydshiftMirror.MutRef<Value_0> = RydshiftMirror.MutRef(get: { () -> Value_0 in
+                return value.value.1
+            }, set: { (written_1: Value_0) -> () in
+                value.value.1 = written_1
+            })
+            return crate.generic_borrows.Named<Value_0>(place: first, also: Swift.Optional<RydshiftMirror.MutRef<Value_0>>.`some`(second))
+        }
+
+        public static func either_of<Value_0, DropValue_0: RydshiftMirror.DropGlue>(_ pair: RydshiftMirror.MutRef<(Value_0, Value_0)>, _ both: Swift.Bool, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> crate.generic_borrows.Either<Value_0> where DropValue_0.Value == Value_0 {
+            let value: RydshiftMirror.MutRef<(Value_0, Value_0)> = pair
+            let first: RydshiftMirror.MutRef<Value_0> = RydshiftMirror.MutRef(get: { () -> Value_0 in
+                return value.value.0
+            }, set: { (written: Value_0) -> () in
+                value.value.0 = written
+            })
+            let second: RydshiftMirror.MutRef<Value_0> = RydshiftMirror.MutRef(get: { () -> Value_0 in
+                return value.value.1
+            }, set: { (written_1: Value_0) -> () in
+                value.value.1 = written_1
+            })
+            if both {
+                return crate.generic_borrows.Either<Value_0>.Both(first, second)
+            } else {
+                return crate.generic_borrows.Either<Value_0>.Place(second)
+            }
+        }
+
+        public static func fields() throws(RydshiftMirror.Panic) -> () {
+            var counters: (crate.generic_borrows.Counter, crate.generic_borrows.Counter) = (crate.generic_borrows.Counter(count: (1 as Swift.Int32)), crate.generic_borrows.Counter(count: (2 as Swift.Int32)))
+            do {
+                let named: crate.generic_borrows.Named<crate.generic_borrows.Counter> = try crate.generic_borrows.named_of(RydshiftMirror.MutRef(get: { () -> (crate.generic_borrows.Counter, crate.generic_borrows.Counter) in
+                    return counters
+                }, set: { (written: (crate.generic_borrows.Counter, crate.generic_borrows.Counter)) -> () in
+                    counters = written
+                }), RydshiftMirror.NoGlue<crate.generic_borrows.Counter>.self)
+                do {
+                    let value = named.place
+                    value.value.count = try RydshiftMirror.Integer<Swift.Int32>.sub(value.value.count, (7 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (53 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                }
+                block: do {
+                    block_1: do {
+                        let value_1: Swift.Optional<RydshiftMirror.MutRef<crate.generic_borrows.Counter>> = named.also
+                        if !(value_1 != nil) {
+                            break block_1
+                        }
+                        let also: RydshiftMirror.MutRef<crate.generic_borrows.Counter> = value_1!
+                        do {
+                            let value_2: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.neg(also.value.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (55 as Swift.UInt32), column: (26 as Swift.UInt32)))
+                            let value_3 = also
+                            value_3.value.count = value_2
+                        }
+                        break block
+                    }
+                }
+            }
+            block_2: do {
+                block_3: do {
+                    let value_4: crate.generic_borrows.Either<crate.generic_borrows.Counter> = try crate.generic_borrows.either_of(RydshiftMirror.MutRef(get: { () -> (crate.generic_borrows.Counter, crate.generic_borrows.Counter) in
+                        return counters
+                    }, set: { (written_1: (crate.generic_borrows.Counter, crate.generic_borrows.Counter)) -> () in
+                        counters = written_1
+                    }), false, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>.self)
+                    if !(value_4._variant == (0 as Swift.Int)) {
+                        break block_3
+                    }
+                    let place: RydshiftMirror.MutRef<crate.generic_borrows.Counter> = value_4._Place_0
+                    do {
+                        let value_5 = place
+                        value_5.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_5.value.count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (59 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    }
+                    break block_2
+                }
+            }
+            block_4: do {
+                block_5: do {
+                    let value_6: crate.generic_borrows.Either<crate.generic_borrows.Counter> = try crate.generic_borrows.either_of(RydshiftMirror.MutRef(get: { () -> (crate.generic_borrows.Counter, crate.generic_borrows.Counter) in
+                        return counters
+                    }, set: { (written_2: (crate.generic_borrows.Counter, crate.generic_borrows.Counter)) -> () in
+                        counters = written_2
+                    }), true, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>.self)
+                    if !(value_6._variant == (1 as Swift.Int)) {
+                        break block_5
+                    }
+                    let left: RydshiftMirror.MutRef<crate.generic_borrows.Counter> = value_6._Both_0
+                    let right: RydshiftMirror.MutRef<crate.generic_borrows.Counter> = value_6._Both_1
+                    do {
+                        let value_7 = left
+                        let value_8 = right
+                        RydshiftMirror.Memory.swap(&value_7.value, &value_8.value)
+                    }
+                    do {
+                        let value_9 = left
+                        value_9.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_9.value.count, (1000 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (63 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    }
+                    do {
+                        let value_10: crate.generic_borrows.Counter = crate.generic_borrows.Counter(count: (0 as Swift.Int32))
+                        let value_11 = right
+                        value_11.value = value_10
+                    }
+                    break block_4
+                }
+            }
+            var numbers: (Swift.Int32, Swift.Int32) = ((1 as Swift.Int32), (2 as Swift.Int32))
+            do {
+                let named_1: crate.generic_borrows.Named<Swift.Int32> = try crate.generic_borrows.named_of(RydshiftMirror.MutRef(get: { () -> (Swift.Int32, Swift.Int32) in
+                    return numbers
+                }, set: { (written_3: (Swift.Int32, Swift.Int32)) -> () in
+                    numbers = written_3
+                }), RydshiftMirror.NoGlue<Swift.Int32>.self)
+                do {
+                    let value_12 = named_1.place
+                    value_12.value = try RydshiftMirror.Integer<Swift.Int32>.sub(value_12.value, (7 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (69 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                }
+                block_6: do {
+                    block_7: do {
+                        let value_13: Swift.Optional<RydshiftMirror.MutRef<Swift.Int32>> = named_1.also
+                        if !(value_13 != nil) {
+                            break block_7
+                        }
+                        let also_1: RydshiftMirror.MutRef<Swift.Int32> = value_13!
+                        do {
+                            let value_14: Swift.Int32 = try RydshiftMirror.Integer<Swift.Int32>.neg(also_1.value, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (71 as Swift.UInt32), column: (21 as Swift.UInt32)))
+                            let value_15 = also_1
+                            value_15.value = value_14
+                        }
+                        break block_6
+                    }
+                }
+            }
+            block_8: do {
+                block_9: do {
+                    let value_16: crate.generic_borrows.Either<Swift.Int32> = try crate.generic_borrows.either_of(RydshiftMirror.MutRef(get: { () -> (Swift.Int32, Swift.Int32) in
+                        return numbers
+                    }, set: { (written_4: (Swift.Int32, Swift.Int32)) -> () in
+                        numbers = written_4
+                    }), true, RydshiftMirror.NoGlue<Swift.Int32>.self)
+                    if !(value_16._variant == (1 as Swift.Int)) {
+                        break block_9
+                    }
+                    let left_1: RydshiftMirror.MutRef<Swift.Int32> = value_16._Both_0
+                    let right_1: RydshiftMirror.MutRef<Swift.Int32> = value_16._Both_1
+                    do {
+                        let value_17 = left_1
+                        let value_18 = right_1
+                        RydshiftMirror.Memory.swap(&value_17.value, &value_18.value)
+                    }
+                    break block_8
+                }
+            }
+            var vectors: (RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>) = (RydshiftMirror.Vec<Swift.UInt8>(elements: [(1 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))), RydshiftMirror.Vec<Swift.UInt8>(elements: [(2 as Swift.UInt8), (3 as Swift.UInt8)], growth: RydshiftMirror.VecGrowth(size: (1 as Swift.Int), align: (1 as Swift.Int))))
+            block_10: do {
+                block_11: do {
+                    let value_19: Swift.Optional<RydshiftMirror.Vec<Swift.UInt8>> = (try crate.generic_borrows.named_of(RydshiftMirror.MutRef(get: { () -> (RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>) in
+                        return vectors
+                    }, set: { (written_5: (RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>)) -> () in
+                        vectors = written_5
+                    }), RydshiftMirror.NoGlue<RydshiftMirror.Vec<Swift.UInt8>>.self)).also.map({ (crossing: RydshiftMirror.MutRef<RydshiftMirror.Vec<Swift.UInt8>>) -> RydshiftMirror.Vec<Swift.UInt8> in
+                        let crossed: RydshiftMirror.Vec<Swift.UInt8> = crossing.value
+                        return crossed
+                    })
+                    if !(value_19 != nil) {
+                        break block_11
+                    }
+                    let also_2: RydshiftMirror.Vec<Swift.UInt8> = value_19!
+                    try also_2.push((1 as Swift.UInt8))
+                    do {
+                        let value_20 = also_2
+                        let value_21 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_20.elements.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (80 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        let value_22 = RydshiftMirror.MutRef(get: { () -> Swift.UInt8 in
+                            return value_20.elements[value_21]
+                        }, set: { (written_6: Swift.UInt8) -> () in
+                            value_20.elements[value_21] = written_6
+                        })
+                        value_22.value = (77 as Swift.UInt8)
+                    }
+                    break block_10
+                }
+            }
+            do {
+                var value_23: RydshiftMirror.Arguments
+                let args: ((crate.generic_borrows.Counter, crate.generic_borrows.Counter), (Swift.Int32, Swift.Int32), (RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>)) = (counters, numbers, vectors)
+                let value_24: (crate.generic_borrows.Counter, crate.generic_borrows.Counter) = args.0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.TupleDebug<crate.generic_borrows.impl0, crate.generic_borrows.impl0>.fmt(value_24, formatter)
+                }
+                let value_26: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                let value_25: (Swift.Int32, Swift.Int32) = args.1
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.TupleDebug<RydshiftMirror.Integer<Swift.Int32>.Debug, RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_25, formatter_1)
+                }
+                let value_28: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_1)
+                let value_27: (RydshiftMirror.Vec<Swift.UInt8>, RydshiftMirror.Vec<Swift.UInt8>) = args.2
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.TupleDebug<RydshiftMirror.Vec<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>, RydshiftMirror.Vec<Swift.UInt8>.Debug<RydshiftMirror.Integer<Swift.UInt8>.Debug>>.fmt(value_27, formatter_2)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_26, value_28, RydshiftMirror.Argument(called_closure_2)]
+                value_23 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value_23)
+            }
+            return
+        }
+
+        public struct Walk<Value_1> {
+            public var rest: RydshiftMirror.Elements<RydshiftMirror.MutRef<Value_1>>
+
+            public init(rest: RydshiftMirror.Elements<RydshiftMirror.MutRef<Value_1>>) {
+                self.rest = rest
+            }
+        }
+
+        public enum impl4<Value_1, DropValue_1: RydshiftMirror.DropGlue>: RydshiftMirror.IteratorImplWitness where DropValue_1.Value == Value_1 {
+            public typealias Value = crate.generic_borrows.Walk<Value_1>
+
+            public typealias Item = RydshiftMirror.MutRef<Value_1>
+
+            public static func _dropItem(_ dropped: RydshiftMirror.MutRef<Value_1>) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public static func _dropValue(_ dropped: crate.generic_borrows.Walk<Value_1>) throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public static func next(_ this_place: RydshiftMirror.MutRef<crate.generic_borrows.Walk<Value_1>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.MutRef<Value_1>> {
+                return try Self.next(&this_place.value)
+            }
+
+            public static func next(_ this_place: inout crate.generic_borrows.Walk<Value_1>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.MutRef<Value_1>> {
+                var this_held: crate.generic_borrows.Walk<Value_1> = this_place
+                defer {
+                    this_place = this_held
+                }
+                let this: RydshiftMirror.MutRef<crate.generic_borrows.Walk<Value_1>> = RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Walk<Value_1> in
+                    return this_held
+                }, set: { (written: crate.generic_borrows.Walk<Value_1>) -> () in
+                    this_held = written
+                })
+                return try this.value.rest.next()
+            }
+        }
+
+        public static func boxed<Value_0, DropValue_0: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ list: RydshiftMirror.MutSlice<Value_0>, _ layout0: Layout0.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<RydshiftMirror.Iter<RydshiftMirror.MutRef<Value_0>>> where DropValue_0.Value == Value_0 {
+            var value: RydshiftMirror.Box<RydshiftMirror.Iter<RydshiftMirror.MutRef<Value_0>>>
+            value = RydshiftMirror.Box<RydshiftMirror.Iter<RydshiftMirror.MutRef<Value_0>>>(RydshiftMirror.Box<RydshiftMirror.Elements<RydshiftMirror.MutRef<Value_0>>>(RydshiftMirror.Elements(list.places(), .coercible)).value)
+            return value
+        }
+
+        public static func opaque<Value_0, DropValue_0: RydshiftMirror.DropGlue>(_ list: RydshiftMirror.MutSlice<Value_0>, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RevIter<RydshiftMirror.MutRef<Value_0>> where DropValue_0.Value == Value_0 {
+            return RydshiftMirror.Elements(list.places(), .coercible).rev()
+        }
+
+        public static func keyed<Value_0, DropValue_0: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TypeLayoutKind>(_ list: RydshiftMirror.MutSlice<Value_0>, _ layout0: Layout0.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.BTreeMap<Swift.UInt, RydshiftMirror.MutRef<Value_0>> where DropValue_0.Value == Value_0 {
+            return try RydshiftMirror.BTreeMap<Swift.UInt, RydshiftMirror.MutRef<Value_0>>.gathered(RydshiftMirror.Elements(list.places(), .coercible).enumerate(), RydshiftMirror.Integer<Swift.UInt>.Ord.self, RydshiftMirror.EqPartialEq<RydshiftMirror.Integer<Swift.UInt>.PartialEq>.self, crate.generic_borrows._Composed0<Layout0>.layout)
+        }
+
+        public static func tried<Value_0, DropValue_0: RydshiftMirror.DropGlue>(_ list: RydshiftMirror.MutSlice<Value_0>, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<RydshiftMirror.MutRef<Value_0>, RydshiftMirror.RustString> where DropValue_0.Value == Value_0 {
+            let called_closure_0: () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString in
+                return RydshiftMirror.RustString(RydshiftMirror.Str("none"))
+            }
+            return try list.firstMut().okOrElse(called_closure_0)
+        }
+
+        public static func each<Value_0, DropValue_0: RydshiftMirror.DropGlue>(_ list_place: inout RydshiftMirror.MutSlice<Value_0>, _ change: RydshiftMirror.Owning<(Swift.UInt, RydshiftMirror.MutRef<Value_0>), RydshiftMirror.Location, RydshiftMirror.Location, ()>, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> () where DropValue_0.Value == Value_0 {
+            let list: RydshiftMirror.MutSlice<Value_0> = list_place
+            var live_change: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let value = RydshiftMirror.Elements(list.places(), .coercible).enumerate()
+                do throws(RydshiftMirror.Panic) {
+                    block: while let pair: (Swift.UInt, RydshiftMirror.MutRef<Value_0>) = try value.next() {
+                        do {
+                            let operand: RydshiftMirror.Owning<(Swift.UInt, RydshiftMirror.MutRef<Value_0>), RydshiftMirror.Location, RydshiftMirror.Location, ()> = change
+                            try operand.call(pair, RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (115 as Swift.UInt32), column: (9 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnMutCallMut)
+                        }
+                    }
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        try value.drop()
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+                try value.drop()
+                if RydshiftMirror.Live.holds(live_change) {
+                    live_change = false
+                    try change.drop()
+                }
+                return
+            } catch let panic_1 {
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_change) {
+                        try change.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
+                throw panic_1
+            }
+        }
+
+        public static func lent<Value_0, DropValue_0: RydshiftMirror.DropGlue, Layout0: RydshiftMirror.TableItemsKind>(_ list_place: inout RydshiftMirror.MutSlice<Value_0>, _ change: RydshiftMirror.Owning<RydshiftMirror.Vec<RydshiftMirror.MutRef<Value_0>>, RydshiftMirror.Location, RydshiftMirror.Location, ()>, _ layout0: Layout0.Type, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> () where DropValue_0.Value == Value_0 {
+            let list: RydshiftMirror.MutSlice<Value_0> = list_place
+            var live_change: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let held: RydshiftMirror.Vec<RydshiftMirror.MutRef<Value_0>> = try RydshiftMirror.Elements(list.places(), .coercible).collectVec(RydshiftMirror.VecGrowth(crate.generic_borrows._Composed1<Layout0>.self))
+                do {
+                    let operand: RydshiftMirror.Owning<RydshiftMirror.Vec<RydshiftMirror.MutRef<Value_0>>, RydshiftMirror.Location, RydshiftMirror.Location, ()> = change
+                    try operand.call(held, RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (121 as Swift.UInt32), column: (5 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnCall)
+                }
+                if RydshiftMirror.Live.holds(live_change) {
+                    live_change = false
+                    try change.drop()
+                }
+                return
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_change) {
+                        try change.drop()
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+        }
+
+        public static func containers() throws(RydshiftMirror.Panic) -> () {
+            let list: RydshiftMirror.Vec<crate.generic_borrows.Counter> = RydshiftMirror.Vec<crate.generic_borrows.Counter>(elements: [crate.generic_borrows.Counter(count: (1 as Swift.Int32)), crate.generic_borrows.Counter(count: (2 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            do {
+                let value = (try crate.generic_borrows.boxed(RydshiftMirror.MutSlice(vector: list), crate.generic_borrows._Layout0.self, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>.self)).value
+                do throws(RydshiftMirror.Panic) {
+                    block: while let item: RydshiftMirror.MutRef<crate.generic_borrows.Counter> = try value.next() {
+                        do {
+                            let value_1 = item
+                            value_1.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value.count, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (127 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        }
+                        do {
+                            let value_2: crate.generic_borrows.Counter = crate.generic_borrows.Counter(count: try RydshiftMirror.Integer<Swift.Int32>.mul(item.value.count, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (129 as Swift.UInt32), column: (20 as Swift.UInt32))))
+                            let value_3 = item
+                            value_3.value = value_2
+                        }
+                    }
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        try value.drop()
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+                try value.drop()
+            }
+            do {
+                let value_4 = try crate.generic_borrows.opaque(RydshiftMirror.MutSlice(vector: list), RydshiftMirror.NoGlue<crate.generic_borrows.Counter>.self)
+                do throws(RydshiftMirror.Panic) {
+                    block_1: while let item_1: RydshiftMirror.MutRef<crate.generic_borrows.Counter> = try value_4.next() {
+                        do {
+                            let value_5 = item_1
+                            value_5.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_5.value.count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (133 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        }
+                    }
+                } catch let panic_1 {
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        try value_4.drop()
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
+                    throw panic_1
+                }
+                try value_4.drop()
+            }
+            do {
+                var iterator: crate.generic_borrows.Walk<crate.generic_borrows.Counter> = crate.generic_borrows.Walk<crate.generic_borrows.Counter>(rest: RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: list).places(), .coercible))
+                block_2: while let item_2: RydshiftMirror.MutRef<crate.generic_borrows.Counter> = try crate.generic_borrows.impl4<crate.generic_borrows.Counter, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>.next(RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Walk<crate.generic_borrows.Counter> in
+                    return iterator
+                }, set: { (written: crate.generic_borrows.Walk<crate.generic_borrows.Counter>) -> () in
+                    iterator = written
+                })) {
+                    do {
+                        let value_6 = item_2
+                        value_6.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_6.value.count, (1000 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (138 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    }
+                }
+            }
+            do {
+                let value_7 = (try crate.generic_borrows.keyed(RydshiftMirror.MutSlice(vector: list), crate.generic_borrows._Layout0.self, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>.self)).intoIter()
+                block_3: while let item_3: (Swift.UInt, RydshiftMirror.MutRef<crate.generic_borrows.Counter>) = try value_7.next() {
+                    let index: Swift.UInt = item_3.0
+                    let item_4: RydshiftMirror.MutRef<crate.generic_borrows.Counter> = item_3.1
+                    do {
+                        var value_8: Swift.Int32
+                        if index == (0 as Swift.UInt) {
+                            value_8 = (3 as Swift.Int32)
+                        } else {
+                            value_8 = (4 as Swift.Int32)
+                        }
+                        let value_9 = value_8
+                        let value_10 = item_4
+                        value_10.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_10.value.count, value_9, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (141 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    }
+                }
+            }
+            block_4: do {
+                block_5: do {
+                    let value_11: RydshiftMirror.RustResult<RydshiftMirror.MutRef<crate.generic_borrows.Counter>, RydshiftMirror.RustString> = try crate.generic_borrows.tried(RydshiftMirror.MutSlice(vector: list), RydshiftMirror.NoGlue<crate.generic_borrows.Counter>.self)
+                    if !value_11.isOk {
+                        break block_5
+                    }
+                    let first: RydshiftMirror.MutRef<crate.generic_borrows.Counter> = value_11.okValue
+                    do {
+                        let value_12 = first
+                        value_12.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_12.value.count, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (144 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    }
+                    break block_4
+                }
+            }
+            do {
+                var `inout` = RydshiftMirror.MutSlice(vector: list)
+                let value_16 = RydshiftMirror.Owning({ (argument: (Swift.UInt, RydshiftMirror.MutRef<crate.generic_borrows.Counter>)) throws(RydshiftMirror.Panic) -> () in
+                    return try { (parameter: (Swift.UInt, RydshiftMirror.MutRef<crate.generic_borrows.Counter>)) throws(RydshiftMirror.Panic) -> () in
+                        let index_1: Swift.UInt = parameter.0
+                        let item_5: RydshiftMirror.MutRef<crate.generic_borrows.Counter> = parameter.1
+                        do {
+                            var value_13: Swift.Int32
+                            if index_1 == (0 as Swift.UInt) {
+                                value_13 = (100 as Swift.Int32)
+                            } else {
+                                value_13 = (200 as Swift.Int32)
+                            }
+                            let value_14 = value_13
+                            let value_15 = item_5
+                            value_15.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_15.value.count, value_14, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (147 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        }
+                        return
+                    }(argument)
+                }, drop: nil)
+                try crate.generic_borrows.each(&`inout`, value_16.adapted({ (adapted: RydshiftMirror.Owning<(Swift.UInt, RydshiftMirror.MutRef<crate.generic_borrows.Counter>), ()>) -> ((Swift.UInt, RydshiftMirror.MutRef<crate.generic_borrows.Counter>), RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                    return { (argument_1: (Swift.UInt, RydshiftMirror.MutRef<crate.generic_borrows.Counter>), caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                        return try adapted.call(argument_1)
+                    }
+                }), RydshiftMirror.NoGlue<crate.generic_borrows.Counter>.self)
+            }
+            do {
+                var inout_1 = RydshiftMirror.MutSlice(vector: list)
+                let called_closure_2: (RydshiftMirror.Vec<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>) throws(RydshiftMirror.Panic) -> () = { (held: RydshiftMirror.Vec<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>) throws(RydshiftMirror.Panic) -> () in
+                    try RydshiftMirror.MutSlice(vector: held).swap((0 as Swift.UInt), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (150 as Swift.UInt32), column: (14 as Swift.UInt32)))
+                    do {
+                        let value_17 = held
+                        let value_18 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_17.elements.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (151 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                        let value_19 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<crate.generic_borrows.Counter> in
+                            return value_17.elements[value_18]
+                        }, set: { (written_1: RydshiftMirror.MutRef<crate.generic_borrows.Counter>) -> () in
+                            value_17.elements[value_18] = written_1
+                        }).value
+                        value_19.value.count = try RydshiftMirror.Integer<Swift.Int32>.mul(value_19.value.count, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (151 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    }
+                    return
+                }
+                let value_20 = RydshiftMirror.Owning(called_closure_2, drop: nil)
+                let called_closure_3: (RydshiftMirror.Owning<RydshiftMirror.Vec<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>, ()>) -> (RydshiftMirror.Vec<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = { (adapted_1: RydshiftMirror.Owning<RydshiftMirror.Vec<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>, ()>) -> (RydshiftMirror.Vec<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                    return { (argument_3: RydshiftMirror.Vec<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>, caller_1: RydshiftMirror.Location, trait_caller_1: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                        return try adapted_1.call(argument_3)
+                    }
+                }
+                try crate.generic_borrows.lent(&inout_1, value_20.adapted(called_closure_3), RydshiftMirror.TableItems.Of<crate.generic_borrows._Layout0>.self, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>.self)
+            }
+            let numbers: RydshiftMirror.Vec<Swift.Int32> = RydshiftMirror.Vec<Swift.Int32>(elements: [(1 as Swift.Int32), (2 as Swift.Int32)], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            do {
+                let value_21 = try crate.generic_borrows.opaque(RydshiftMirror.MutSlice(vector: numbers), RydshiftMirror.NoGlue<Swift.Int32>.self)
+                do throws(RydshiftMirror.Panic) {
+                    block_6: while let number: RydshiftMirror.MutRef<Swift.Int32> = try value_21.next() {
+                        do {
+                            let value_22 = number
+                            value_22.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_22.value, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (155 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        }
+                    }
+                } catch let panic_2 {
+                    let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        try value_21.drop()
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_2, called_closure_4)
+                    throw panic_2
+                }
+                try value_21.drop()
+            }
+            do {
+                var inout_2 = RydshiftMirror.MutSlice(vector: numbers)
+                let value_24 = RydshiftMirror.Owning({ (argument_4: (Swift.UInt, RydshiftMirror.MutRef<Swift.Int32>)) throws(RydshiftMirror.Panic) -> () in
+                    return try { (parameter_1: (Swift.UInt, RydshiftMirror.MutRef<Swift.Int32>)) throws(RydshiftMirror.Panic) -> () in
+                        let number_1: RydshiftMirror.MutRef<Swift.Int32> = parameter_1.1
+                        let value_23 = number_1
+                        value_23.value = try RydshiftMirror.Integer<Swift.Int32>.mul(value_23.value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (157 as Swift.UInt32), column: (38 as Swift.UInt32)))
+                        return
+                    }(argument_4)
+                }, drop: nil)
+                try crate.generic_borrows.each(&inout_2, value_24.adapted({ (adapted_2: RydshiftMirror.Owning<(Swift.UInt, RydshiftMirror.MutRef<Swift.Int32>), ()>) -> ((Swift.UInt, RydshiftMirror.MutRef<Swift.Int32>), RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                    return { (argument_5: (Swift.UInt, RydshiftMirror.MutRef<Swift.Int32>), caller_2: RydshiftMirror.Location, trait_caller_2: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                        return try adapted_2.call(argument_5)
+                    }
+                }), RydshiftMirror.NoGlue<Swift.Int32>.self)
+            }
+            do {
+                var inout_3 = RydshiftMirror.MutSlice(vector: numbers)
+                let called_closure_5: (RydshiftMirror.Vec<RydshiftMirror.MutRef<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () = { (held_1: RydshiftMirror.Vec<RydshiftMirror.MutRef<Swift.Int32>>) throws(RydshiftMirror.Panic) -> () in
+                    try RydshiftMirror.MutSlice(vector: held_1).swap((0 as Swift.UInt), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (159 as Swift.UInt32), column: (14 as Swift.UInt32)))
+                    do {
+                        let value_25 = held_1
+                        let value_26 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_25.elements.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (160 as Swift.UInt32), column: (14 as Swift.UInt32)))
+                        let value_27 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<Swift.Int32> in
+                            return value_25.elements[value_26]
+                        }, set: { (written_2: RydshiftMirror.MutRef<Swift.Int32>) -> () in
+                            value_25.elements[value_26] = written_2
+                        }).value
+                        value_27.value = (9 as Swift.Int32)
+                    }
+                    return
+                }
+                let value_28 = RydshiftMirror.Owning(called_closure_5, drop: nil)
+                let called_closure_6: (RydshiftMirror.Owning<RydshiftMirror.Vec<RydshiftMirror.MutRef<Swift.Int32>>, ()>) -> (RydshiftMirror.Vec<RydshiftMirror.MutRef<Swift.Int32>>, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () = { (adapted_3: RydshiftMirror.Owning<RydshiftMirror.Vec<RydshiftMirror.MutRef<Swift.Int32>>, ()>) -> (RydshiftMirror.Vec<RydshiftMirror.MutRef<Swift.Int32>>, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                    return { (argument_7: RydshiftMirror.Vec<RydshiftMirror.MutRef<Swift.Int32>>, caller_3: RydshiftMirror.Location, trait_caller_3: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> () in
+                        return try adapted_3.call(argument_7)
+                    }
+                }
+                try crate.generic_borrows.lent(&inout_3, value_28.adapted(called_closure_6), RydshiftMirror.TableItems.Of<crate.generic_borrows._Layout1>.self, RydshiftMirror.NoGlue<Swift.Int32>.self)
+            }
+            do {
+                var value_29: RydshiftMirror.Arguments
+                let args: (RydshiftMirror.Vec<crate.generic_borrows.Counter>, RydshiftMirror.Vec<Swift.Int32>) = (list, numbers)
+                let value_30: RydshiftMirror.Vec<crate.generic_borrows.Counter> = args.0
+                let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<crate.generic_borrows.Counter>.Debug<crate.generic_borrows.impl0>.fmt(value_30, formatter)
+                }
+                let value_32: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_7)
+                let value_31: RydshiftMirror.Vec<Swift.Int32> = args.1
+                let called_closure_8: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<Swift.Int32>.Debug<RydshiftMirror.Integer<Swift.Int32>.Debug>.fmt(value_31, formatter_1)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_32, RydshiftMirror.Argument(called_closure_8)]
+                value_29 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value_29)
+            }
+            return
+        }
+
+        public struct Guard<Value_0> {
+            public var cells: RydshiftMirror.Vec<Value_0>
+
+            public init(cells: RydshiftMirror.Vec<Value_0>) {
+                self.cells = cells
+            }
+
+            public static func _drop<DropValue_0: RydshiftMirror.DropGlue>(_ value: Self, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> () where DropValue_0.Value == Value_0 {
+                let called_closure_0: (Value_0) throws(RydshiftMirror.Panic) -> () = { (element: Value_0) throws(RydshiftMirror.Panic) -> () in
+                    try DropValue_0.drop(element)
+                }
+                try RydshiftMirror.Panics.dropAll(value.cells.elements, called_closure_0)
+            }
+        }
+
+        public enum impl5<Value_0, DropValue_0: RydshiftMirror.DropGlue>: RydshiftMirror.IndexWitness where DropValue_0.Value == Value_0 {
+            public typealias Value = crate.generic_borrows.Guard<Value_0>
+
+            public typealias Idx = Swift.UInt
+
+            public typealias Output = Value_0
+
+            public static func index(_ this: crate.generic_borrows.Guard<Value_0>, _ index: Swift.UInt, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Value_0 {
+                let value = this.cells
+                let value_1 = try RydshiftMirror.Bounds.checked(index, value.elements.count, at: caller)
+                return value.elements[value_1]
+            }
+        }
+
+        public enum impl6<Value_0, DropValue_0: RydshiftMirror.DropGlue>: RydshiftMirror.IndexMutWitness where DropValue_0.Value == Value_0 {
+            public typealias Value = crate.generic_borrows.Guard<Value_0>
+
+            public typealias Idx = Swift.UInt
+
+            public typealias Lent = RydshiftMirror.MutRef<Value_0>
+
+            public typealias Bound0 = crate.generic_borrows.impl5<Value_0, DropValue_0>
+
+            public static func indexMut(_ this: RydshiftMirror.MutRef<crate.generic_borrows.Guard<Value_0>>, _ index: Swift.UInt, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Value_0> {
+                var value: RydshiftMirror.MutRef<Value_0>
+                let value_1 = this.value.cells
+                let value_2 = try RydshiftMirror.Bounds.checked(index, value_1.elements.count, at: caller)
+                value = RydshiftMirror.MutRef(get: { () -> Value_0 in
+                    return value_1.elements[value_2]
+                }, set: { (written: Value_0) -> () in
+                    value_1.elements[value_2] = written
+                })
+                return value
+            }
+        }
+
+        public enum impl7<Value_0, DropValue_0: RydshiftMirror.DropGlue>: RydshiftMirror.DerefWitness where DropValue_0.Value == Value_0 {
+            public typealias Value = crate.generic_borrows.Guard<Value_0>
+
+            public typealias Target = Value_0
+
+            public static func deref(_ this: crate.generic_borrows.Guard<Value_0>) throws(RydshiftMirror.Panic) -> Value_0 {
+                let value = this.cells
+                let value_1 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value.elements.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (187 as Swift.UInt32), column: (20 as Swift.UInt32)))
+                return value.elements[value_1]
+            }
+        }
+
+        public enum impl8<Value_0, DropValue_0: RydshiftMirror.DropGlue>: RydshiftMirror.DerefMutWitness where DropValue_0.Value == Value_0 {
+            public typealias Value = crate.generic_borrows.Guard<Value_0>
+
+            public typealias Lent = RydshiftMirror.MutRef<Value_0>
+
+            public typealias Bound0 = crate.generic_borrows.impl7<Value_0, DropValue_0>
+
+            public static func derefMut(_ this: RydshiftMirror.MutRef<crate.generic_borrows.Guard<Value_0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Value_0> {
+                var value: RydshiftMirror.MutRef<Value_0>
+                let value_1 = this.value.cells
+                let value_2 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_1.elements.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (193 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                value = RydshiftMirror.MutRef(get: { () -> Value_0 in
+                    return value_1.elements[value_2]
+                }, set: { (written: Value_0) -> () in
+                    value_1.elements[value_2] = written
+                })
+                return value
+            }
+        }
+
+        public protocol Keep {
+            associatedtype Value
+
+            associatedtype Value_1
+
+            static func keep(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Value_1>
+
+            static func take(_ param0: RydshiftMirror.MutRef<Value>, _ param1: (RydshiftMirror.MutRef<Value_1>, Swift.Int32)) throws(RydshiftMirror.Panic) -> ()
+        }
+
+        public protocol Object_Keep<Value_1>: RydshiftMirror.DynamicLayout {
+            associatedtype Value_1
+
+            func testground_generic_borrows_Keep_keep() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Value_1>
+
+            func testground_generic_borrows_Keep_take(_ param0: (RydshiftMirror.MutRef<Value_1>, Swift.Int32)) throws(RydshiftMirror.Panic) -> ()
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Keep {
+            public struct Boxed<ObjectImplWitness: crate.generic_borrows.Keep>: Object_Keep {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Value_1 = ObjectImplWitness.Value_1
+
+                public func testground_generic_borrows_Keep_keep() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Value_1> {
+                    return try ObjectImplWitness.keep(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
+                        return self.value.value
+                    }, set: { (newValue: ObjectImplWitness.Value) -> () in
+                        self.value.value = newValue
+                    }))
+                }
+
+                public func testground_generic_borrows_Keep_take(_ param0: (RydshiftMirror.MutRef<Value_1>, Swift.Int32)) throws(RydshiftMirror.Panic) -> () {
+                    return try ObjectImplWitness.take(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
+                        return self.value.value
+                    }, set: { (newValue: ObjectImplWitness.Value) -> () in
+                        self.value.value = newValue
+                    }), param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.generic_borrows.Keep>: Object_Keep {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                    self.placeAddress = nil
+                }
+
+                public typealias Value_1 = ObjectImplWitness.Value_1
+
+                public func testground_generic_borrows_Keep_keep() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Value_1> {
+                    return try ObjectImplWitness.keep(self.value)
+                }
+
+                public func testground_generic_borrows_Keep_take(_ param0: (RydshiftMirror.MutRef<Value_1>, Swift.Int32)) throws(RydshiftMirror.Panic) -> () {
+                    return try ObjectImplWitness.take(self.value, param0)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.generic_borrows.Keep>: Object_Keep {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                    self.placeAddress = nil
+                }
+
+                public typealias Value_1 = ObjectImplWitness.Value_1
+
+                public func testground_generic_borrows_Keep_keep() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Value_1> {
+                    Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
+                }
+
+                public func testground_generic_borrows_Keep_take(_ param0: (RydshiftMirror.MutRef<Value_1>, Swift.Int32)) throws(RydshiftMirror.Panic) -> () {
+                    Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public enum Witness<ObjectAssociated0>: crate.generic_borrows.Keep {
+                public typealias Value = any crate.generic_borrows.Object_Keep<ObjectAssociated0>
+
+                public typealias Value_1 = ObjectAssociated0
+
+                public static func keep(_ param0: RydshiftMirror.MutRef<any crate.generic_borrows.Object_Keep<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<ObjectAssociated0> {
+                    return try param0.value.testground_generic_borrows_Keep_keep()
+                }
+
+                public static func take(_ param0: RydshiftMirror.MutRef<any crate.generic_borrows.Object_Keep<ObjectAssociated0>>, _ param1: (RydshiftMirror.MutRef<ObjectAssociated0>, Swift.Int32)) throws(RydshiftMirror.Panic) -> () {
+                    return try param0.value.testground_generic_borrows_Keep_take(param1)
+                }
+            }
+        }
+
+        public enum impl9<Value_0, DropValue_0: RydshiftMirror.DropGlue>: crate.generic_borrows.Keep where DropValue_0.Value == Value_0 {
+            public typealias Value = crate.generic_borrows.Guard<Value_0>
+
+            public typealias Value_1 = Value_0
+
+            public static func keep(_ this: RydshiftMirror.MutRef<crate.generic_borrows.Guard<Value_0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Value_0> {
+                var value: RydshiftMirror.MutRef<Value_0>
+                let value_1 = this.value.cells
+                let value_2 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_1.elements.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (204 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                value = RydshiftMirror.MutRef(get: { () -> Value_0 in
+                    return value_1.elements[value_2]
+                }, set: { (written: Value_0) -> () in
+                    value_1.elements[value_2] = written
+                })
+                return value
+            }
+
+            public static func take(_ this: RydshiftMirror.MutRef<crate.generic_borrows.Guard<Value_0>>, _ pair: (RydshiftMirror.MutRef<Value_0>, Swift.Int32)) throws(RydshiftMirror.Panic) -> () {
+                let value = (0 as Swift.Int32)
+                let value_1 = pair.1
+                if value < value_1 {
+                    block: for _ in value ..< value_1 {
+                        do {
+                            let value_2 = this.value.cells
+                            let value_3 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_2.elements.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (209 as Swift.UInt32), column: (43 as Swift.UInt32)))
+                            RydshiftMirror.MutRef(get: { () -> Value_0 in
+                                return value_2.elements[value_3]
+                            }, set: { (written: Value_0) -> () in
+                                value_2.elements[value_3] = written
+                            }).swap(with: pair.0)
+                        }
+                    }
+                }
+                return
+            }
+        }
+
+        public struct Plain {
+            public var _0: crate.generic_borrows.Counter
+
+            public init(_ _0: crate.generic_borrows.Counter) {
+                self._0 = _0
+            }
+        }
+
+        public enum impl10: crate.generic_borrows.Keep {
+            public typealias Value = crate.generic_borrows.Plain
+
+            public typealias Value_1 = crate.generic_borrows.Counter
+
+            public static func keep(_ this: RydshiftMirror.MutRef<crate.generic_borrows.Plain>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.generic_borrows.Counter> {
+                var value: RydshiftMirror.MutRef<crate.generic_borrows.Counter>
+                let value_1 = this
+                value = RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Counter in
+                    return value_1.value._0
+                }, set: { (written: crate.generic_borrows.Counter) -> () in
+                    value_1.value._0 = written
+                })
+                return value
+            }
+
+            public static func take(_ this: RydshiftMirror.MutRef<crate.generic_borrows.Plain>, _ pair: (RydshiftMirror.MutRef<crate.generic_borrows.Counter>, Swift.Int32)) throws(RydshiftMirror.Panic) -> () {
+                do {
+                    let value = pair.1
+                    let value_1 = pair.0
+                    value_1.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value.count, value, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (222 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                }
+                return
+            }
+        }
+
+        public static func hand<Value_0, T1, Witness2: crate.generic_borrows.Keep, DropValue_0: RydshiftMirror.DropGlue, DropT1: RydshiftMirror.DropGlue>(_ keeper: RydshiftMirror.MutRef<T1>, _ spare: RydshiftMirror.MutRef<Value_0>, _ witness2: Witness2.Type, _ dropValue_0: DropValue_0.Type, _ dropT1: DropT1.Type) throws(RydshiftMirror.Panic) -> () where Witness2.Value == T1, Witness2.Value_1 == Value_0, DropValue_0.Value == Value_0, DropT1.Value == T1 {
+            try Witness2.take(keeper, (spare, (1 as Swift.Int32)))
+            return
+        }
+
+        public static func traits() throws(RydshiftMirror.Panic) -> () {
+            var `guard`: crate.generic_borrows.Guard<crate.generic_borrows.Counter> = crate.generic_borrows.Guard<crate.generic_borrows.Counter>(cells: RydshiftMirror.Vec<crate.generic_borrows.Counter>(elements: [crate.generic_borrows.Counter(count: (1 as Swift.Int32)), crate.generic_borrows.Counter(count: (2 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
+            do {
+                let value = try crate.generic_borrows.impl6<crate.generic_borrows.Counter, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>.indexMut(RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Guard<crate.generic_borrows.Counter> in
+                    return `guard`
+                }, set: { (written: crate.generic_borrows.Guard<crate.generic_borrows.Counter>) -> () in
+                    `guard` = written
+                }), (0 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (234 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                value.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value.value.count, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (234 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+            do {
+                let value_1: crate.generic_borrows.Counter = crate.generic_borrows.Counter(count: (5 as Swift.Int32))
+                let value_2 = try crate.generic_borrows.impl6<crate.generic_borrows.Counter, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>.indexMut(RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Guard<crate.generic_borrows.Counter> in
+                    return `guard`
+                }, set: { (written_1: crate.generic_borrows.Guard<crate.generic_borrows.Counter>) -> () in
+                    `guard` = written_1
+                }), (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (235 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                value_2.value = value_1
+            }
+            do {
+                let value_3 = try crate.generic_borrows.impl8<crate.generic_borrows.Counter, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>.derefMut(RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Guard<crate.generic_borrows.Counter> in
+                    return `guard`
+                }, set: { (written_2: crate.generic_borrows.Guard<crate.generic_borrows.Counter>) -> () in
+                    `guard` = written_2
+                }))
+                value_3.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_3.value.count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (236 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+            do {
+                let value_4: crate.generic_borrows.Counter = crate.generic_borrows.Counter(count: try RydshiftMirror.Integer<Swift.Int32>.mul((try crate.generic_borrows.impl7<crate.generic_borrows.Counter, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>.deref(`guard`)).count, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (238 as Swift.UInt32), column: (16 as Swift.UInt32))))
+                let value_5 = try crate.generic_borrows.impl8<crate.generic_borrows.Counter, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>.derefMut(RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Guard<crate.generic_borrows.Counter> in
+                    return `guard`
+                }, set: { (written_3: crate.generic_borrows.Guard<crate.generic_borrows.Counter>) -> () in
+                    `guard` = written_3
+                }))
+                value_5.value = value_4
+            }
+            var spare: crate.generic_borrows.Counter = crate.generic_borrows.Counter(count: (50 as Swift.Int32))
+            try crate.generic_borrows.hand(RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Guard<crate.generic_borrows.Counter> in
+                return `guard`
+            }, set: { (written_4: crate.generic_borrows.Guard<crate.generic_borrows.Counter>) -> () in
+                `guard` = written_4
+            }), RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Counter in
+                return spare
+            }, set: { (written_5: crate.generic_borrows.Counter) -> () in
+                spare = written_5
+            }), crate.generic_borrows.impl9<crate.generic_borrows.Counter, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>.self, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>.self, RydshiftMirror.NoGlue<crate.generic_borrows.Guard<crate.generic_borrows.Counter>>.self)
+            do {
+                var borrowed: crate.generic_borrows.Plain = crate.generic_borrows.Plain(crate.generic_borrows.Counter(count: (0 as Swift.Int32)))
+                try crate.generic_borrows.hand(RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Plain in
+                    return borrowed
+                }, set: { (written_6: crate.generic_borrows.Plain) -> () in
+                    borrowed = written_6
+                }), RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Counter in
+                    return spare
+                }, set: { (written_7: crate.generic_borrows.Counter) -> () in
+                    spare = written_7
+                }), crate.generic_borrows.impl10.self, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>.self, RydshiftMirror.NoGlue<crate.generic_borrows.Plain>.self)
+            }
+            let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<RydshiftMirror.Box<any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter>>>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<RydshiftMirror.Box<any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter>>>>>(nil)
+            let value_6: RydshiftMirror.Box<crate.generic_borrows.Guard<crate.generic_borrows.Counter>> = RydshiftMirror.Box<crate.generic_borrows.Guard<crate.generic_borrows.Counter>>(`guard`)
+            let value_7 = { () throws(RydshiftMirror.Panic) -> () in
+            }
+            let operand: RydshiftMirror.Box<any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter>> = RydshiftMirror.Box<any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter>>((crate.generic_borrows.Dyn_Keep.Boxed<crate.generic_borrows.impl9<crate.generic_borrows.Counter, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>>(value_6, crate.generic_borrows._Layout2.rust, value_7) as any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter>))
+            let value_8: RydshiftMirror.Box<crate.generic_borrows.Plain> = RydshiftMirror.Box<crate.generic_borrows.Plain>(crate.generic_borrows.Plain(crate.generic_borrows.Counter(count: (7 as Swift.Int32))))
+            let value_9 = { () throws(RydshiftMirror.Panic) -> () in
+            }
+            let keepers: RydshiftMirror.Vec<RydshiftMirror.Box<any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter>>> = RydshiftMirror.Vec<RydshiftMirror.Box<any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter>>>(elements: [operand, RydshiftMirror.Box<any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter>>((crate.generic_borrows.Dyn_Keep.Boxed<crate.generic_borrows.impl10>(value_8, crate.generic_borrows._Layout3.rust, value_9) as any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter>))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+            var live_keepers: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                block: for keeper: RydshiftMirror.Box<any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter>> in keepers.elements {
+                    do {
+                        let value_11 = keeper
+                        let value_12 = try RydshiftMirror.MutRef(get: { () -> any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter> in
+                            return value_11.value
+                        }, set: { (written_8: any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter>) -> () in
+                            value_11.value = written_8
+                        }).value.testground_generic_borrows_Keep_keep()
+                        value_12.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_12.value.count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (246 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                    }
+                    do {
+                        let value_13 = keeper
+                        try RydshiftMirror.MutRef(get: { () -> any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter> in
+                            return value_13.value
+                        }, set: { (written_9: any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter>) -> () in
+                            value_13.value = written_9
+                        }).value.testground_generic_borrows_Keep_take((RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Counter in
+                            return spare
+                        }, set: { (written_10: crate.generic_borrows.Counter) -> () in
+                            spare = written_10
+                        }), (1 as Swift.Int32)))
+                    }
+                    do {
+                        var value_14: RydshiftMirror.Arguments
+                        let value_15 = keeper
+                        let args: (RydshiftMirror.MutRef<crate.generic_borrows.Counter>, crate.generic_borrows.Counter) = (try RydshiftMirror.MutRef(get: { () -> any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter> in
+                            return value_15.value
+                        }, set: { (written_11: any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter>) -> () in
+                            value_15.value = written_11
+                        }).value.testground_generic_borrows_Keep_keep(), spare)
+                        let value_16: RydshiftMirror.MutRef<crate.generic_borrows.Counter> = args.0
+                        let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try RydshiftMirror.MutRef<crate.generic_borrows.Counter>.Debug<crate.generic_borrows.impl0>.fmt(value_16, formatter)
+                        }
+                        let value_18: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                        let value_17: crate.generic_borrows.Counter = args.1
+                        let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                            return try crate.generic_borrows.impl0.fmt(value_17, formatter_1)
+                        }
+                        let args_1: Swift.Array<RydshiftMirror.Argument> = [value_18, RydshiftMirror.Argument(called_closure_1)]
+                        value_14 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                        try RydshiftMirror.Io.print(value_14)
+                    }
+                }
+                if RydshiftMirror.Live.holds(live_keepers) {
+                    live_keepers = false
+                    let called_closure_2: (RydshiftMirror.Box<any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter>>) throws(RydshiftMirror.Panic) -> () = { (element: RydshiftMirror.Box<any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter>>) throws(RydshiftMirror.Panic) -> () in
+                        try element.value.drop()
+                    }
+                    try RydshiftMirror.Panics.dropAll(keepers.elements, called_closure_2)
+                }
+                return
+            } catch let panic {
+                let called_closure_3: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_keepers) {
+                        let called_closure_0: (RydshiftMirror.Box<any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter>>) throws(RydshiftMirror.Panic) -> () = { (element: RydshiftMirror.Box<any crate.generic_borrows.Object_Keep<crate.generic_borrows.Counter>>) throws(RydshiftMirror.Panic) -> () in
+                            try element.value.drop()
+                        }
+                        try RydshiftMirror.Panics.dropAll(keepers.elements, called_closure_0)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_3)
+                throw panic
+            }
+        }
+
+        public static func first<Value_0, DropValue_0: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.MutSlice<Value_0>, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Future<RydshiftMirror.MutRef<Value_0>> where DropValue_0.Value == Value_0 {
+            let values_1: RydshiftMirror.MutSlice<Value_0> = values
+            return crate.generic_borrows.Future_0(values, dropValue_0, values_1)
+        }
+
+        public static func finished<Output, T1, Witness2: RydshiftMirror.FutureWitness, DropOutput: RydshiftMirror.DropGlue, DropT1: RydshiftMirror.DropGlue>(_ future: T1, _ witness2: Witness2.Type, _ dropOutput: DropOutput.Type, _ dropT1: DropT1.Type) throws(RydshiftMirror.Panic) -> Output where Witness2.Value == T1, Witness2.Output == Output, DropOutput.Value == Output, DropT1.Value == T1 {
+            var live_future: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                var value: RydshiftMirror.MutRef<T1>
+                live_future = false
+                var pinned: T1 = future
+                value = RydshiftMirror.MutRef(get: { () -> T1 in
+                    return pinned
+                }, set: { (written: T1) -> () in
+                    pinned = written
+                })
+                var future_1: RydshiftMirror.MutRef<T1> = value
+                var live_pinned: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    let context: RydshiftMirror.Context = RydshiftMirror.Context(fromWaker: RydshiftMirror.Waker.noop)
+                    block: while true {
+                        block_1: do {
+                            block_2: do {
+                                let value_1: RydshiftMirror.Poll<Output> = try Witness2.pollInPlace(&RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<T1> in
+                                    return future_1
+                                }, set: { (written_1: RydshiftMirror.MutRef<T1>) -> () in
+                                    future_1 = written_1
+                                }).value.value, context, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (260 as Swift.UInt32), column: (54 as Swift.UInt32)))
+                                if !value_1.isReady {
+                                    break block_2
+                                }
+                                let output: Output = value_1.readyValue
+                                var live_output: Swift.Bool = true
+                                do throws(RydshiftMirror.Panic) {
+                                    do {
+                                        live_output = false
+                                        let result: Output = output
+                                        if RydshiftMirror.Live.holds(live_output) {
+                                            live_output = false
+                                            try DropOutput.drop(output)
+                                        }
+                                        if RydshiftMirror.Live.holds(live_pinned) {
+                                            live_pinned = false
+                                            try DropT1.drop(pinned)
+                                        }
+                                        if RydshiftMirror.Live.holds(live_future) {
+                                            live_future = false
+                                            try DropT1.drop(future)
+                                        }
+                                        return result
+                                    }
+                                } catch let panic {
+                                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                        if RydshiftMirror.Live.holds(live_output) {
+                                            try DropOutput.drop(output)
+                                        }
+                                    }
+                                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                                    throw panic
+                                }
+                            }
+                        }
+                    }
+                } catch let panic_1 {
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_pinned) {
+                            try DropT1.drop(pinned)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
+                    throw panic_1
+                }
+            } catch let panic_2 {
+                let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_future) {
+                        try DropT1.drop(future)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_2, called_closure_2)
+                throw panic_2
+            }
+        }
+
+        public static func head<Value_0, DropValue_0: RydshiftMirror.DropGlue>(_ values: RydshiftMirror.Vec<Value_0>, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Value_0> where DropValue_0.Value == Value_0 {
+            var value: RydshiftMirror.MutRef<Value_0>
+            let value_1 = values
+            let value_2 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_1.elements.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (268 as Swift.UInt32), column: (16 as Swift.UInt32)))
+            value = RydshiftMirror.MutRef(get: { () -> Value_0 in
+                return value_1.elements[value_2]
+            }, set: { (written: Value_0) -> () in
+                value_1.elements[value_2] = written
+            })
+            return value
+        }
+
+        public static func bump(_ counter: inout crate.generic_borrows.Counter) throws(RydshiftMirror.Panic) -> Swift.Int32 {
+            counter.count = try RydshiftMirror.Integer<Swift.Int32>.add(counter.count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (272 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            return counter.count
+        }
+
+        public static func through<Value_0, DropValue_0: RydshiftMirror.DropGlue>(_ value: RydshiftMirror.MutRef<Value_0>, _ change: RydshiftMirror.FnPointer<(RydshiftMirror.MutRef<Value_0>) throws(RydshiftMirror.Panic) -> Swift.Int32>, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> Swift.Int32 where DropValue_0.Value == Value_0 {
+            let value_1 = change.function
+            let value_3: Swift.Int32 = try value_1(value)
+            let value_2 = change.function
+            return try RydshiftMirror.Integer<Swift.Int32>.add(value_3, try value_2(value), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (277 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        }
+
+        public static func futures_and_functions() throws(RydshiftMirror.Panic) -> () {
+            let rows: RydshiftMirror.Vec<RydshiftMirror.Vec<crate.generic_borrows.Counter>> = RydshiftMirror.Vec<RydshiftMirror.Vec<crate.generic_borrows.Counter>>(elements: [RydshiftMirror.Vec<crate.generic_borrows.Counter>(elements: [crate.generic_borrows.Counter(count: (1 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))), RydshiftMirror.Vec<crate.generic_borrows.Counter>(elements: [crate.generic_borrows.Counter(count: (2 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))], growth: RydshiftMirror.VecGrowth(size: (24 as Swift.Int), align: (8 as Swift.Int)))
+            do {
+                let rows_1: RydshiftMirror.Vec<RydshiftMirror.Vec<crate.generic_borrows.Counter>> = rows
+                try crate.generic_borrows.finished(crate.generic_borrows.Future_1(rows_1), RydshiftMirror.Polled<()>.self, RydshiftMirror.NoGlue<()>.self, RydshiftMirror.NoGlue<RydshiftMirror.Future<()>>.self)
+            }
+            do {
+                let value_8 = rows
+                let value_9 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_8.elements.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (285 as Swift.UInt32), column: (29 as Swift.UInt32)))
+                let value_10 = try crate.generic_borrows.finished(try crate.generic_borrows.first(RydshiftMirror.MutSlice(vector: value_8.elements[value_9]), RydshiftMirror.NoGlue<crate.generic_borrows.Counter>.self), RydshiftMirror.Polled<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>.self, RydshiftMirror.NoGlue<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>.self, RydshiftMirror.NoGlue<RydshiftMirror.Future<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>>.self)
+                value_10.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_10.value.count, (7 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (285 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+            do {
+                let called_closure_0: (RydshiftMirror.Vec<crate.generic_borrows.Counter>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.generic_borrows.Counter> = { (argument: RydshiftMirror.Vec<crate.generic_borrows.Counter>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.generic_borrows.Counter> in
+                    return try crate.generic_borrows.head(argument, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>.self)
+                }
+                let value_11 = RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: rows).shared, .coercible).map(called_closure_0)
+                do throws(RydshiftMirror.Panic) {
+                    block_4: while let counter: RydshiftMirror.MutRef<crate.generic_borrows.Counter> = try value_11.next() {
+                        do {
+                            let value_12 = counter
+                            value_12.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_12.value.count, (100 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (287 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                        }
+                    }
+                } catch let panic_1 {
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        try value_11.drop()
+                    }
+                    RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
+                    throw panic_1
+                }
+                try value_11.drop()
+            }
+            let closure: (RydshiftMirror.Vec<crate.generic_borrows.Counter>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.generic_borrows.Counter> = { (argument_1: RydshiftMirror.Vec<crate.generic_borrows.Counter>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.generic_borrows.Counter> in
+                return try crate.generic_borrows.head(argument_1, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>.self)
+            }
+            let of_head: RydshiftMirror.FnPointer<(RydshiftMirror.Vec<crate.generic_borrows.Counter>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.generic_borrows.Counter>> = RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("function Function(SymbolId { krate: CrateKey(3671837561249577021), index: 3990 })", [crate.generic_borrows.Counter.self]), closure)
+            do {
+                let value_15: RydshiftMirror.FnPointer<(RydshiftMirror.Vec<crate.generic_borrows.Counter>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.generic_borrows.Counter>> = of_head
+                let value_13 = rows
+                let value_14 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_13.elements.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (290 as Swift.UInt32), column: (22 as Swift.UInt32)))
+                let value_16 = value_15.function
+                let value_17 = try value_16(value_13.elements[value_14])
+                value_17.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_17.value.count, (1000 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (290 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+            do {
+                var value_18: RydshiftMirror.Arguments
+                let value_19 = rows
+                let value_20 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_19.elements.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (291 as Swift.UInt32), column: (46 as Swift.UInt32)))
+                let value_21 = value_19.elements[value_20]
+                let value_22 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_21.elements.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (291 as Swift.UInt32), column: (49 as Swift.UInt32)))
+                let value_23: RydshiftMirror.MutRef<crate.generic_borrows.Counter> = RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Counter in
+                    return value_21.elements[value_22]
+                }, set: { (written_1: crate.generic_borrows.Counter) -> () in
+                    value_21.elements[value_22] = written_1
+                })
+                let closure_1: (RydshiftMirror.MutRef<crate.generic_borrows.Counter>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (argument_2: RydshiftMirror.MutRef<crate.generic_borrows.Counter>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                    return try crate.generic_borrows.bump(&argument_2.value)
+                }
+                let args: (Swift.Int32, RydshiftMirror.Vec<RydshiftMirror.Vec<crate.generic_borrows.Counter>>) = (try crate.generic_borrows.through(value_23, RydshiftMirror.FnPointer(RydshiftMirror.FnAddresses.address("item SymbolId { krate: CrateKey(3671837561249577021), index: 3991 }", []), closure_1), RydshiftMirror.NoGlue<crate.generic_borrows.Counter>.self), rows)
+                let value_24: Swift.Int32 = args.0
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_24, formatter)
+                }
+                let value_26: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
+                let value_25: RydshiftMirror.Vec<RydshiftMirror.Vec<crate.generic_borrows.Counter>> = args.1
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<RydshiftMirror.Vec<crate.generic_borrows.Counter>>.Debug<RydshiftMirror.Vec<crate.generic_borrows.Counter>.Debug<crate.generic_borrows.impl0>>.fmt(value_25, formatter_1)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_26, RydshiftMirror.Argument(called_closure_3)]
+                value_18 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value_18)
+            }
+            return
+        }
+
+        public static func advance(_ slot: inout RydshiftMirror.MutRef<crate.generic_borrows.Counter>, _ next: RydshiftMirror.MutRef<crate.generic_borrows.Counter>) -> () {
+            do {
+                let value: RydshiftMirror.MutRef<crate.generic_borrows.Counter> = next
+                slot = value
+            }
+            return
+        }
+
+        public static func slots() throws(RydshiftMirror.Panic) -> () {
+            var first: crate.generic_borrows.Counter = crate.generic_borrows.Counter(count: (1 as Swift.Int32))
+            var second: crate.generic_borrows.Counter = crate.generic_borrows.Counter(count: (2 as Swift.Int32))
+            var third: crate.generic_borrows.Counter = crate.generic_borrows.Counter(count: (3 as Swift.Int32))
+            do {
+                var held: RydshiftMirror.MutRef<crate.generic_borrows.Counter> = RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Counter in
+                    return first
+                }, set: { (written: crate.generic_borrows.Counter) -> () in
+                    first = written
+                })
+                do {
+                    let value = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<crate.generic_borrows.Counter> in
+                        return held
+                    }, set: { (written_1: RydshiftMirror.MutRef<crate.generic_borrows.Counter>) -> () in
+                        held = written_1
+                    })
+                    crate.generic_borrows.advance(&value.value, RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Counter in
+                        return second
+                    }, set: { (written_2: crate.generic_borrows.Counter) -> () in
+                        second = written_2
+                    }))
+                }
+                do {
+                    let value_1 = held
+                    value_1.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_1.value.count, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (309 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                }
+                let value_2 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<crate.generic_borrows.Counter> in
+                    return held
+                }, set: { (written_3: RydshiftMirror.MutRef<crate.generic_borrows.Counter>) -> () in
+                    held = written_3
+                })
+                let old: RydshiftMirror.MutRef<crate.generic_borrows.Counter> = RydshiftMirror.Memory.replace(&value_2.value, RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Counter in
+                    return third
+                }, set: { (written_4: crate.generic_borrows.Counter) -> () in
+                    third = written_4
+                }))
+                do {
+                    let value_3 = old
+                    value_3.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_3.value.count, (100 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (311 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                }
+                do {
+                    let value_4 = held
+                    value_4.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_4.value.count, (1000 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (312 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                }
+            }
+            do {
+                var value_5: RydshiftMirror.Arguments
+                let args: (crate.generic_borrows.Counter, crate.generic_borrows.Counter, crate.generic_borrows.Counter) = (first, second, third)
+                let value_6: crate.generic_borrows.Counter = args.0
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.generic_borrows.impl0.fmt(value_6, formatter)
+                }
+                let value_8: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_0)
+                let value_7: crate.generic_borrows.Counter = args.1
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.generic_borrows.impl0.fmt(value_7, formatter_1)
+                }
+                let value_10: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_1)
+                let value_9: crate.generic_borrows.Counter = args.2
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.generic_borrows.impl0.fmt(value_9, formatter_2)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_8, value_10, RydshiftMirror.Argument(called_closure_2)]
+                value_5 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (2 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value_5)
+            }
+            var list: Swift.Array<crate.generic_borrows.Counter> = [crate.generic_borrows.Counter(count: (1 as Swift.Int32)), crate.generic_borrows.Counter(count: (2 as Swift.Int32))]
+            do {
+                let references: RydshiftMirror.Vec<RydshiftMirror.MutRef<crate.generic_borrows.Counter>> = try RydshiftMirror.Elements(RydshiftMirror.MutSlice(array: RydshiftMirror.MutRef(get: { () -> Swift.Array<crate.generic_borrows.Counter> in
+                    return list
+                }, set: { (written_5: Swift.Array<crate.generic_borrows.Counter>) -> () in
+                    list = written_5
+                })).places(), .coercible).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+                block: do {
+                    block_1: do {
+                        let value_11: Swift.Optional<RydshiftMirror.MutRef<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>> = try RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: references).places(), .coercible).next()
+                        if !(value_11 != nil) {
+                            break block_1
+                        }
+                        let reference: RydshiftMirror.MutRef<RydshiftMirror.MutRef<crate.generic_borrows.Counter>> = value_11!
+                        do {
+                            let value_12: RydshiftMirror.MutRef<crate.generic_borrows.Counter> = RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Counter in
+                                return first
+                            }, set: { (written_6: crate.generic_borrows.Counter) -> () in
+                                first = written_6
+                            })
+                            let value_13 = reference
+                            value_13.value = value_12
+                        }
+                        break block
+                    }
+                }
+                do {
+                    let value_14 = references
+                    let value_15 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_14.elements.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (321 as Swift.UInt32), column: (19 as Swift.UInt32)))
+                    let value_16 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<crate.generic_borrows.Counter> in
+                        return value_14.elements[value_15]
+                    }, set: { (written_7: RydshiftMirror.MutRef<crate.generic_borrows.Counter>) -> () in
+                        value_14.elements[value_15] = written_7
+                    }).value
+                    value_16.value.count = (77 as Swift.Int32)
+                }
+            }
+            do {
+                var value_17: RydshiftMirror.Arguments
+                let args_2: (Swift.Array<crate.generic_borrows.Counter>, crate.generic_borrows.Counter) = (list, first)
+                let value_18: Swift.Array<crate.generic_borrows.Counter> = args_2.0
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Arrays<crate.generic_borrows.Counter>.Debug<crate.generic_borrows.impl0>.fmt(value_18, formatter_3)
+                }
+                let value_20: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_3)
+                let value_19: crate.generic_borrows.Counter = args_2.1
+                let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try crate.generic_borrows.impl0.fmt(value_19, formatter_4)
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_20, RydshiftMirror.Argument(called_closure_4)]
+                value_17 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_17)
+            }
+            return
+        }
+
+        public enum impl11<Value_0, DropValue_0: RydshiftMirror.DropGlue>: RydshiftMirror.AsMutWitness where DropValue_0.Value == Value_0 {
+            public typealias Value = crate.generic_borrows.Guard<Value_0>
+
+            public typealias Lent = RydshiftMirror.MutRef<Value_0>
+
+            public static func asMut(_ this: RydshiftMirror.MutRef<crate.generic_borrows.Guard<Value_0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<Value_0> {
+                var value: RydshiftMirror.MutRef<Value_0>
+                let value_1 = this.value.cells
+                let value_2 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_1.elements.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (328 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                value = RydshiftMirror.MutRef(get: { () -> Value_0 in
+                    return value_1.elements[value_2]
+                }, set: { (written: Value_0) -> () in
+                    value_1.elements[value_2] = written
+                })
+                return value
+            }
+        }
+
+        public enum impl12<Value_0, DropValue_0: RydshiftMirror.DropGlue>: RydshiftMirror.BorrowWitness where DropValue_0.Value == Value_0 {
+            public typealias Value = crate.generic_borrows.Guard<Value_0>
+
+            public typealias Borrowed = RydshiftMirror.Vec<Value_0>
+
+            public static func borrow(_ this: crate.generic_borrows.Guard<Value_0>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Value_0> {
+                return this.cells
+            }
+        }
+
+        public enum impl13<Value_0, DropValue_0: RydshiftMirror.DropGlue>: RydshiftMirror.BorrowMutWitness where DropValue_0.Value == Value_0 {
+            public typealias Value = crate.generic_borrows.Guard<Value_0>
+
+            public typealias Lent = RydshiftMirror.Vec<Value_0>
+
+            public typealias Bound0 = crate.generic_borrows.impl12<Value_0, DropValue_0>
+
+            public static func borrowMut(_ this: RydshiftMirror.MutRef<crate.generic_borrows.Guard<Value_0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Value_0> {
+                var value: RydshiftMirror.Vec<Value_0>
+                value = this.value.cells
+                return value
+            }
+        }
+
+        public protocol Slot {
+            associatedtype Value
+
+            associatedtype _Associated4003_Out
+
+            static func _drop_Associated4003_Out(_ param0: _Associated4003_Out) throws(RydshiftMirror.Panic) -> ()
+
+            static func _dropValue(_ param0: Value) throws(RydshiftMirror.Panic) -> ()
+
+            static func slots(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.MutRef<Self._Associated4003_Out>>
+
+            static func maybe(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.MutRef<Self._Associated4003_Out>>
+        }
+
+        public enum Slot_Glue<Witness: Slot>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness.Value
+
+            public static func drop(_ value: Witness.Value) throws(RydshiftMirror.Panic) -> () {
+                try Witness._dropValue(value)
+            }
+        }
+
+        public enum Slot__Associated4003_Out_Glue<Witness: Slot>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated4003_Out
+
+            public static func drop(_ value: Witness._Associated4003_Out) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated4003_Out(value)
+            }
+        }
+
+        public protocol Object_Slot<_Associated4003_Out>: RydshiftMirror.DynamicLayout {
+            associatedtype _Associated4003_Out
+
+            func testground_generic_borrows_Slot_slots() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.MutRef<_Associated4003_Out>>
+
+            func testground_generic_borrows_Slot_maybe() throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.MutRef<_Associated4003_Out>>
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Slot {
+            public struct Boxed<ObjectImplWitness: crate.generic_borrows.Slot>: Object_Slot {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias _Associated4003_Out = ObjectImplWitness._Associated4003_Out
+
+                public func testground_generic_borrows_Slot_slots() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.MutRef<_Associated4003_Out>> {
+                    return try ObjectImplWitness.slots(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
+                        return self.value.value
+                    }, set: { (newValue: ObjectImplWitness.Value) -> () in
+                        self.value.value = newValue
+                    }))
+                }
+
+                public func testground_generic_borrows_Slot_maybe() throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.MutRef<_Associated4003_Out>> {
+                    return try ObjectImplWitness.maybe(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
+                        return self.value.value
+                    }, set: { (newValue: ObjectImplWitness.Value) -> () in
+                        self.value.value = newValue
+                    }))
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.generic_borrows.Slot>: Object_Slot {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                    self.placeAddress = nil
+                }
+
+                public typealias _Associated4003_Out = ObjectImplWitness._Associated4003_Out
+
+                public func testground_generic_borrows_Slot_slots() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.MutRef<_Associated4003_Out>> {
+                    return try ObjectImplWitness.slots(self.value)
+                }
+
+                public func testground_generic_borrows_Slot_maybe() throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.MutRef<_Associated4003_Out>> {
+                    return try ObjectImplWitness.maybe(self.value)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.generic_borrows.Slot>: Object_Slot {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                    self.placeAddress = nil
+                }
+
+                public typealias _Associated4003_Out = ObjectImplWitness._Associated4003_Out
+
+                public func testground_generic_borrows_Slot_slots() throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.MutRef<_Associated4003_Out>> {
+                    Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
+                }
+
+                public func testground_generic_borrows_Slot_maybe() throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.MutRef<_Associated4003_Out>> {
+                    Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public enum Witness<ObjectAssociated0, ObjectAssociatedDrop0: RydshiftMirror.DropGlue>: crate.generic_borrows.Slot where ObjectAssociatedDrop0.Value == ObjectAssociated0 {
+                public typealias Value = any crate.generic_borrows.Object_Slot<ObjectAssociated0>
+
+                public typealias _Associated4003_Out = ObjectAssociated0
+
+                public static func _drop_Associated4003_Out(_ param0: _Associated4003_Out) throws(RydshiftMirror.Panic) -> () {
+                    try ObjectAssociatedDrop0.drop(param0)
+                }
+
+                public static func slots(_ param0: RydshiftMirror.MutRef<any crate.generic_borrows.Object_Slot<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.MutRef<ObjectAssociated0>> {
+                    return try param0.value.testground_generic_borrows_Slot_slots()
+                }
+
+                public static func maybe(_ param0: RydshiftMirror.MutRef<any crate.generic_borrows.Object_Slot<ObjectAssociated0>>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.MutRef<ObjectAssociated0>> {
+                    return try param0.value.testground_generic_borrows_Slot_maybe()
+                }
+
+                public static func _dropValue(_ dropped: any crate.generic_borrows.Object_Slot<ObjectAssociated0>) throws(RydshiftMirror.Panic) -> () {
+                    try dropped.drop()
+                }
+            }
+        }
+
+        public enum impl14<Value_0, Layout0: RydshiftMirror.TableItemsKind, DropValue_0: RydshiftMirror.DropGlue>: crate.generic_borrows.Slot where DropValue_0.Value == Value_0 {
+            public typealias Value = crate.generic_borrows.Guard<Value_0>
+
+            public typealias _Associated4003_Out = Value_0
+
+            public static func _drop_Associated4003_Out(_ dropped: Value_0) throws(RydshiftMirror.Panic) -> () {
+                try DropValue_0.drop(dropped)
+            }
+
+            public static func _dropValue(_ dropped: crate.generic_borrows.Guard<Value_0>) throws(RydshiftMirror.Panic) -> () {
+                try crate.generic_borrows.Guard<Value_0>._drop(dropped, DropValue_0.self)
+            }
+
+            public static func slots(_ this: RydshiftMirror.MutRef<crate.generic_borrows.Guard<Value_0>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<RydshiftMirror.MutRef<Value_0>> {
+                return try RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: this.value.cells).places(), .coercible).collectVec(RydshiftMirror.VecGrowth(crate.generic_borrows._Composed1<Layout0>.self))
+            }
+        }
+
+        public protocol Reached {
+            associatedtype Value
+
+            associatedtype Bound1: RydshiftMirror.AsMutWitness where Bound1.Value == Value, Bound1.Lent == RydshiftMirror.MutRef<crate.generic_borrows.Counter>
+
+            associatedtype Bound2: RydshiftMirror.DerefMutWitness where Bound2.Value == Value, Bound2.Lent == RydshiftMirror.MutRef<crate.generic_borrows.Counter>, Bound2.Bound0.Target == crate.generic_borrows.Counter, Bound2.Bound0 == Bound3
+
+            associatedtype Bound3: RydshiftMirror.DerefWitness where Bound3.Value == Value, Bound3.Target == crate.generic_borrows.Counter
+
+            static func _dropValue(_ param0: Value) throws(RydshiftMirror.Panic) -> ()
+
+            static func twice(_ param0: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.generic_borrows.Counter>
+        }
+
+        public enum Reached_Glue<Witness: Reached>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness.Value
+
+            public static func drop(_ value: Witness.Value) throws(RydshiftMirror.Panic) -> () {
+                try Witness._dropValue(value)
+            }
+        }
+
+        public protocol Object_Reached<Target>: RydshiftMirror.DynamicLayout {
+            associatedtype Target
+
+            func testground_generic_borrows_Reached_twice() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.generic_borrows.Counter>
+
+            func testground_generic_borrows_Reached_viewedBound1() -> RydshiftMirror.DynAsMut<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>
+
+            func testground_generic_borrows_Reached_viewedBound2() -> RydshiftMirror.DynDerefMut<Target, RydshiftMirror.MutRef<Target>>
+
+            func drop() throws(RydshiftMirror.Panic) -> ()
+
+            func rustLayout() -> RydshiftMirror.RustLayout
+        }
+
+        public enum Dyn_Reached {
+            public struct Boxed<ObjectImplWitness: crate.generic_borrows.Reached>: Object_Reached {
+                public var value: RydshiftMirror.Box<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.Box<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                }
+
+                public typealias Target = ObjectImplWitness.Bound2.Bound0.Target
+
+                public func testground_generic_borrows_Reached_twice() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.generic_borrows.Counter> {
+                    return try ObjectImplWitness.twice(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Value in
+                        return self.value.value
+                    }, set: { (newValue: ObjectImplWitness.Value) -> () in
+                        self.value.value = newValue
+                    }))
+                }
+
+                public func testground_generic_borrows_Reached_viewedBound1() -> RydshiftMirror.DynAsMut<RydshiftMirror.MutRef<crate.generic_borrows.Counter>> {
+                    return RydshiftMirror.DynAsMut(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Bound1.Value in
+                        return self.value.value
+                    }, set: { (newValue: ObjectImplWitness.Bound1.Value) -> () in
+                        self.value.value = newValue
+                    }), ObjectImplWitness.Bound1.self, self.glue, self.layout)
+                }
+
+                public func testground_generic_borrows_Reached_viewedBound2() -> RydshiftMirror.DynDerefMut<Target, RydshiftMirror.MutRef<Target>> {
+                    return RydshiftMirror.DynDerefMut(RydshiftMirror.MutRef(get: { () -> ObjectImplWitness.Bound2.Value in
+                        return self.value.value
+                    }, set: { (newValue: ObjectImplWitness.Bound2.Value) -> () in
+                        self.value.value = newValue
+                    }), ObjectImplWitness.Bound2.self, self.glue, self.layout)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public struct Placed<ObjectImplWitness: crate.generic_borrows.Reached>: Object_Reached {
+                public var value: RydshiftMirror.MutRef<ObjectImplWitness.Value>
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: RydshiftMirror.MutRef<ObjectImplWitness.Value>, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                    self.placeAddress = nil
+                }
+
+                public typealias Target = ObjectImplWitness.Bound2.Bound0.Target
+
+                public func testground_generic_borrows_Reached_twice() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.generic_borrows.Counter> {
+                    return try ObjectImplWitness.twice(self.value)
+                }
+
+                public func testground_generic_borrows_Reached_viewedBound1() -> RydshiftMirror.DynAsMut<RydshiftMirror.MutRef<crate.generic_borrows.Counter>> {
+                    return RydshiftMirror.DynAsMut(self.value, ObjectImplWitness.Bound1.self, self.glue, self.layout)
+                }
+
+                public func testground_generic_borrows_Reached_viewedBound2() -> RydshiftMirror.DynDerefMut<Target, RydshiftMirror.MutRef<Target>> {
+                    return RydshiftMirror.DynDerefMut(self.value, ObjectImplWitness.Bound2.self, self.glue, self.layout)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public struct Lent<ObjectImplWitness: crate.generic_borrows.Reached>: Object_Reached {
+                public var value: ObjectImplWitness.Value
+
+                public var glue: () throws(RydshiftMirror.Panic) -> ()
+
+                public var layout: RydshiftMirror.RustLayout
+
+                public init(_ value: ObjectImplWitness.Value, _ rustLayout: RydshiftMirror.RustLayout, _ glue: @escaping () throws(RydshiftMirror.Panic) -> ()) {
+                    self.value = value
+                    self.layout = rustLayout
+                    self.glue = glue
+                    self.placeAddress = nil
+                }
+
+                public typealias Target = ObjectImplWitness.Bound2.Bound0.Target
+
+                public func testground_generic_borrows_Reached_twice() throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.generic_borrows.Counter> {
+                    Swift.fatalError("a method called through a trait object that cannot hand it its receiver")
+                }
+
+                public func testground_generic_borrows_Reached_viewedBound1() -> RydshiftMirror.DynAsMut<RydshiftMirror.MutRef<crate.generic_borrows.Counter>> {
+                    return RydshiftMirror.DynAsMut.shared(self.value, ObjectImplWitness.Bound1.self, self.glue, self.layout)
+                }
+
+                public func testground_generic_borrows_Reached_viewedBound2() -> RydshiftMirror.DynDerefMut<Target, RydshiftMirror.MutRef<Target>> {
+                    return RydshiftMirror.DynDerefMut.shared(self.value, ObjectImplWitness.Bound2.self, self.glue, self.layout)
+                }
+
+                public func drop() throws(RydshiftMirror.Panic) -> () {
+                    try self.glue()
+                }
+
+                public func rustLayout() -> RydshiftMirror.RustLayout {
+                    return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
+            }
+
+            public enum View_testground_generic_borrows_Reached_Bound1<Target>: RydshiftMirror.ObjectView {
+                public typealias Value = any crate.generic_borrows.Object_Reached<Target>
+
+                public typealias ViewedObject = RydshiftMirror.DynAsMut<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>
+
+                public static func view(_ object: any crate.generic_borrows.Object_Reached<Target>) -> RydshiftMirror.DynAsMut<RydshiftMirror.MutRef<crate.generic_borrows.Counter>> {
+                    return object.testground_generic_borrows_Reached_viewedBound1()
+                }
+            }
+
+            public enum View_testground_generic_borrows_Reached_Bound2<Target>: RydshiftMirror.ObjectView {
+                public typealias Value = any crate.generic_borrows.Object_Reached<Target>
+
+                public typealias ViewedObject = RydshiftMirror.DynDerefMut<Target, RydshiftMirror.MutRef<Target>>
+
+                public static func view(_ object: any crate.generic_borrows.Object_Reached<Target>) -> RydshiftMirror.DynDerefMut<Target, RydshiftMirror.MutRef<Target>> {
+                    return object.testground_generic_borrows_Reached_viewedBound2()
+                }
+            }
+        }
+
+        public enum impl15: crate.generic_borrows.Reached {
+            public typealias Value = crate.generic_borrows.Guard<crate.generic_borrows.Counter>
+
+            public typealias Bound1 = crate.generic_borrows.impl11<crate.generic_borrows.Counter, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>
+
+            public typealias Bound2 = crate.generic_borrows.impl8<crate.generic_borrows.Counter, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>
+
+            public typealias Bound3 = crate.generic_borrows.impl7<crate.generic_borrows.Counter, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>
+
+            public static func _dropValue(_ dropped: crate.generic_borrows.Guard<crate.generic_borrows.Counter>) throws(RydshiftMirror.Panic) -> () {
+            }
+        }
+
+        public static func bounded<Held, Witness1: crate.generic_borrows.Slot, Witness2: RydshiftMirror.IndexMutWitness, Witness3: RydshiftMirror.IndexWitness, Witness4: RydshiftMirror.BorrowMutWitness, Witness5: RydshiftMirror.BorrowWitness, DropHeld: RydshiftMirror.DropGlue>(_ held: RydshiftMirror.MutRef<Held>, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ dropHeld: DropHeld.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == Held, Witness1._Associated4003_Out == crate.generic_borrows.Counter, Witness2.Value == Held, Witness2.Idx == Swift.UInt, Witness2.Lent == RydshiftMirror.MutRef<crate.generic_borrows.Counter>, Witness2.Bound0.Output == crate.generic_borrows.Counter, Witness3.Value == Held, Witness3.Idx == Swift.UInt, Witness3.Output == crate.generic_borrows.Counter, Witness4.Value == Held, Witness4.Lent == RydshiftMirror.Vec<crate.generic_borrows.Counter>, Witness4.Bound0.Borrowed == RydshiftMirror.Vec<crate.generic_borrows.Counter>, Witness5.Value == Held, Witness5.Borrowed == RydshiftMirror.Vec<crate.generic_borrows.Counter>, Witness2.Bound0 == Witness3, Witness4.Bound0 == Witness5, DropHeld.Value == Held {
+            block: for counter: RydshiftMirror.MutRef<crate.generic_borrows.Counter> in (try Witness1.slots(held)).elements {
+                do {
+                    let value = counter
+                    value.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value.value.count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (376 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                }
+            }
+            let called_closure_0: (RydshiftMirror.MutRef<crate.generic_borrows.Counter>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (argument: RydshiftMirror.MutRef<crate.generic_borrows.Counter>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                return try crate.generic_borrows.bump(&argument.value)
+            }
+            _ = try (try Witness1.maybe(held)).map(called_closure_0)
+            do {
+                let value_1 = try Witness2.indexMut(held, (0 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (379 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                value_1.value.count = try RydshiftMirror.Integer<Swift.Int32>.mul(value_1.value.count, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (379 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+            try (try Witness4.borrowMut(held)).push(crate.generic_borrows.Counter(count: (9 as Swift.Int32)))
+            return
+        }
+
+        public static func share<Value_0, DropValue_0: RydshiftMirror.DropGlue>(_ cell: RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.MutRef<Value_0>>>, _ list: RydshiftMirror.MutSlice<Value_0>, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> () where DropValue_0.Value == Value_0 {
+            let value = RydshiftMirror.Elements(list.places(), .coercible)
+            block: while let value_1: RydshiftMirror.MutRef<Value_0> = try value.next() {
+                do {
+                    var temporary: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.MutRef<Value_0>>>> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        temporary = .`some`(try cell.borrowMut(at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (385 as Swift.UInt32), column: (14 as Swift.UInt32))))
+                        try RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.MutRef<Value_0>>> in
+                            return temporary!
+                        }, set: { (written: RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.MutRef<Value_0>>>) -> () in
+                            temporary! = written
+                        }).value.value.push(value_1)
+                    } catch let panic {
+                        let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped) = temporary {
+                                temporary = nil
+                                dropped.drop()
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                        throw panic
+                    }
+                    if case .`some`(let dropped) = temporary {
+                        temporary = nil
+                        dropped.drop()
+                    }
+                }
+            }
+            return
+        }
+
+        public static func in_box<Value_0, DropValue_0: RydshiftMirror.DropGlue>(_ value: RydshiftMirror.MutRef<Value_0>, _ dropValue_0: DropValue_0.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Box<RydshiftMirror.MutRef<Value_0>> where DropValue_0.Value == Value_0 {
+            return RydshiftMirror.Box<RydshiftMirror.MutRef<Value_0>>(value)
+        }
+
+        public struct Counted {
+            public var rest: RydshiftMirror.Elements<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>
+
+            public init(rest: RydshiftMirror.Elements<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>) {
+                self.rest = rest
+            }
+        }
+
+        public static func bounds() throws(RydshiftMirror.Panic) -> () {
+            let guardAddress = RydshiftMirror.RawPointers.storage(0)
+            var `guard`: crate.generic_borrows.Guard<crate.generic_borrows.Counter> = crate.generic_borrows.Guard<crate.generic_borrows.Counter>(cells: RydshiftMirror.Vec<crate.generic_borrows.Counter>(elements: [crate.generic_borrows.Counter(count: (1 as Swift.Int32)), crate.generic_borrows.Counter(count: (2 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))))
+            try crate.generic_borrows.bounded(RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Guard<crate.generic_borrows.Counter> in
+                return `guard`
+            }, set: { (written: crate.generic_borrows.Guard<crate.generic_borrows.Counter>) -> () in
+                `guard` = written
+            }), crate.generic_borrows.impl14<crate.generic_borrows.Counter, RydshiftMirror.TableItems.Of<crate.generic_borrows._Layout0>, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>.self, crate.generic_borrows.impl6<crate.generic_borrows.Counter, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>.self, crate.generic_borrows.impl5<crate.generic_borrows.Counter, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>.self, crate.generic_borrows.impl13<crate.generic_borrows.Counter, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>.self, crate.generic_borrows.impl12<crate.generic_borrows.Counter, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>.self, RydshiftMirror.NoGlue<crate.generic_borrows.Guard<crate.generic_borrows.Counter>>.self)
+            do {
+                let value: RydshiftMirror.MutRef<crate.generic_borrows.Guard<crate.generic_borrows.Counter>> = RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Guard<crate.generic_borrows.Counter> in
+                    return `guard`
+                }, set: { (written_1: crate.generic_borrows.Guard<crate.generic_borrows.Counter>) -> () in
+                    `guard` = written_1
+                })
+                let value_1 = { () throws(RydshiftMirror.Panic) -> () in
+                }
+                let value_2 = (crate.generic_borrows.Dyn_Slot.Placed<crate.generic_borrows.impl14<crate.generic_borrows.Counter, RydshiftMirror.TableItems.Of<crate.generic_borrows._Layout0>, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>>(value, crate.generic_borrows._Layout2.rust, value_1).placed(at: guardAddress) as any crate.generic_borrows.Object_Slot<crate.generic_borrows.Counter>)
+                let object: RydshiftMirror.MutRef<any crate.generic_borrows.Object_Slot<crate.generic_borrows.Counter>> = RydshiftMirror.MutRef(get: { () -> any crate.generic_borrows.Object_Slot<crate.generic_borrows.Counter> in
+                    return value_2
+                }, set: { (_: any crate.generic_borrows.Object_Slot<crate.generic_borrows.Counter>) -> () in
+                })
+                let called_closure_0: (RydshiftMirror.MutRef<crate.generic_borrows.Counter>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (argument: RydshiftMirror.MutRef<crate.generic_borrows.Counter>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                    return try crate.generic_borrows.bump(&argument.value)
+                }
+                _ = try (try object.value.testground_generic_borrows_Slot_maybe()).map(called_closure_0)
+                let value_3: RydshiftMirror.MutRef<crate.generic_borrows.Guard<crate.generic_borrows.Counter>> = RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Guard<crate.generic_borrows.Counter> in
+                    return `guard`
+                }, set: { (written_2: crate.generic_borrows.Guard<crate.generic_borrows.Counter>) -> () in
+                    `guard` = written_2
+                })
+                let value_4 = { () throws(RydshiftMirror.Panic) -> () in
+                }
+                let value_5 = (crate.generic_borrows.Dyn_Reached.Placed<crate.generic_borrows.impl15>(value_3, crate.generic_borrows._Layout2.rust, value_4).placed(at: guardAddress) as any crate.generic_borrows.Object_Reached<crate.generic_borrows.Counter>)
+                let object_1: RydshiftMirror.MutRef<any crate.generic_borrows.Object_Reached<crate.generic_borrows.Counter>> = RydshiftMirror.MutRef(get: { () -> any crate.generic_borrows.Object_Reached<crate.generic_borrows.Counter> in
+                    return value_5
+                }, set: { (_: any crate.generic_borrows.Object_Reached<crate.generic_borrows.Counter>) -> () in
+                })
+                do {
+                    let value_6 = try object_1.value.testground_generic_borrows_Reached_twice()
+                    value_6.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_6.value.count, (1 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (407 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                }
+                do {
+                    let value_7 = try RydshiftMirror.ViewedDerefMut<crate.generic_borrows.Dyn_Reached.View_testground_generic_borrows_Reached_Bound2<crate.generic_borrows.Counter>, RydshiftMirror.DynDerefMut<crate.generic_borrows.Counter, RydshiftMirror.MutRef<crate.generic_borrows.Counter>>.DerefMut>.derefMut(object_1)
+                    _ = try crate.generic_borrows.bump(&value_7.value)
+                }
+                let value_8: RydshiftMirror.MutRef<crate.generic_borrows.Guard<crate.generic_borrows.Counter>> = RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Guard<crate.generic_borrows.Counter> in
+                    return `guard`
+                }, set: { (written_3: crate.generic_borrows.Guard<crate.generic_borrows.Counter>) -> () in
+                    `guard` = written_3
+                })
+                let value_9 = { () throws(RydshiftMirror.Panic) -> () in
+                }
+                let value_10 = RydshiftMirror.DynIndexMut(value_8, crate.generic_borrows.impl6<crate.generic_borrows.Counter, RydshiftMirror.NoGlue<crate.generic_borrows.Counter>>.self, value_9, crate.generic_borrows._Layout2.rust)
+                let object_2: RydshiftMirror.MutRef<RydshiftMirror.DynIndexMut<Swift.UInt, crate.generic_borrows.Counter, RydshiftMirror.MutRef<crate.generic_borrows.Counter>>> = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.DynIndexMut<Swift.UInt, crate.generic_borrows.Counter, RydshiftMirror.MutRef<crate.generic_borrows.Counter>> in
+                    return value_10
+                }, set: { (_: RydshiftMirror.DynIndexMut<Swift.UInt, crate.generic_borrows.Counter, RydshiftMirror.MutRef<crate.generic_borrows.Counter>>) -> () in
+                })
+                do {
+                    let value_11 = try RydshiftMirror.DynIndexMut<Swift.UInt, crate.generic_borrows.Counter, RydshiftMirror.MutRef<crate.generic_borrows.Counter>>.IndexMut.indexMut(object_2, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (410 as Swift.UInt32), column: (15 as Swift.UInt32)))
+                    value_11.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_11.value.count, (7 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (410 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                }
+                do {
+                    let value_12 = try RydshiftMirror.DynIndexMut<Swift.UInt, crate.generic_borrows.Counter, RydshiftMirror.MutRef<crate.generic_borrows.Counter>>.IndexMut.indexMut(object_2, (2 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (411 as Swift.UInt32), column: (25 as Swift.UInt32)))
+                    _ = try crate.generic_borrows.bump(&value_12.value)
+                }
+            }
+            do {
+                let cell: RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>> = RydshiftMirror.RefCell<RydshiftMirror.Vec<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>>(RydshiftMirror.Vec<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>(growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))))
+                try crate.generic_borrows.share(cell, RydshiftMirror.MutSlice(vector: `guard`.cells), RydshiftMirror.NoGlue<crate.generic_borrows.Counter>.self)
+                do {
+                    var temporary: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>>> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        temporary = .`some`(try cell.borrowMut(at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (416 as Swift.UInt32), column: (29 as Swift.UInt32))))
+                        let value_13 = RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>> in
+                            return temporary!
+                        }, set: { (written_4: RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>>) -> () in
+                            temporary! = written_4
+                        }).value.value).places(), .coercible)
+                        block: while let counter: RydshiftMirror.MutRef<RydshiftMirror.MutRef<crate.generic_borrows.Counter>> = try value_13.next() {
+                            do {
+                                let value_14 = counter.value
+                                value_14.value.count = try RydshiftMirror.Integer<Swift.Int32>.mul(value_14.value.count, (3 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (417 as Swift.UInt32), column: (13 as Swift.UInt32)))
+                            }
+                        }
+                    } catch let panic {
+                        let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped) = temporary {
+                                temporary = nil
+                                dropped.drop()
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic, called_closure_1)
+                        throw panic
+                    }
+                    if case .`some`(let dropped) = temporary {
+                        temporary = nil
+                        dropped.drop()
+                    }
+                }
+                do {
+                    var temporary_1: Swift.Optional<RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>>> = nil
+                    do throws(RydshiftMirror.Panic) {
+                        temporary_1 = .`some`(try cell.borrowMut(at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (419 as Swift.UInt32), column: (19 as Swift.UInt32))))
+                        let value_15 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>> in
+                            return temporary_1!
+                        }, set: { (written_5: RydshiftMirror.RefMut<RydshiftMirror.Vec<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>>) -> () in
+                            temporary_1! = written_5
+                        }).value.value
+                        let value_16 = try RydshiftMirror.Bounds.checked((1 as Swift.UInt), value_15.elements.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (419 as Swift.UInt32), column: (31 as Swift.UInt32)))
+                        let value_17 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<crate.generic_borrows.Counter> in
+                            return value_15.elements[value_16]
+                        }, set: { (written_6: RydshiftMirror.MutRef<crate.generic_borrows.Counter>) -> () in
+                            value_15.elements[value_16] = written_6
+                        }).value
+                        _ = try crate.generic_borrows.bump(&value_17.value)
+                    } catch let panic_1 {
+                        let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                            if case .`some`(let dropped_1) = temporary_1 {
+                                temporary_1 = nil
+                                dropped_1.drop()
+                            }
+                        }
+                        RydshiftMirror.Panics.unwinding(panic_1, called_closure_2)
+                        throw panic_1
+                    }
+                    if case .`some`(let dropped_1) = temporary_1 {
+                        temporary_1 = nil
+                        dropped_1.drop()
+                    }
+                }
+            }
+            do {
+                let value_18 = `guard`.cells
+                let value_19 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_18.elements.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (421 as Swift.UInt32), column: (28 as Swift.UInt32)))
+                let temporary_2: RydshiftMirror.Box<RydshiftMirror.MutRef<crate.generic_borrows.Counter>> = try crate.generic_borrows.in_box(RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Counter in
+                    return value_18.elements[value_19]
+                }, set: { (written_7: crate.generic_borrows.Counter) -> () in
+                    value_18.elements[value_19] = written_7
+                }), RydshiftMirror.NoGlue<crate.generic_borrows.Counter>.self)
+                let value_20 = temporary_2.value
+                value_20.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_20.value.count, (6 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (421 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+            var number: Swift.Int32 = (4 as Swift.Int32)
+            do {
+                let temporary_3: RydshiftMirror.Box<RydshiftMirror.MutRef<Swift.Int32>> = try crate.generic_borrows.in_box(RydshiftMirror.MutRef(get: { () -> Swift.Int32 in
+                    return number
+                }, set: { (written_8: Swift.Int32) -> () in
+                    number = written_8
+                }), RydshiftMirror.NoGlue<Swift.Int32>.self)
+                let value_21 = temporary_3.value
+                value_21.value = try RydshiftMirror.Integer<Swift.Int32>.add(value_21.value, (10 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (423 as Swift.UInt32), column: (5 as Swift.UInt32)))
+            }
+            let counted: crate.generic_borrows.Counted = crate.generic_borrows.Counted(rest: RydshiftMirror.Elements(RydshiftMirror.MutSlice(vector: `guard`.cells).places(), .coercible))
+            let called_closure_3: (RydshiftMirror.MutRef<crate.generic_borrows.Counter>) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (argument_1: RydshiftMirror.MutRef<crate.generic_borrows.Counter>) throws(RydshiftMirror.Panic) -> Swift.Int32 in
+                return try crate.generic_borrows.bump(&argument_1.value)
+            }
+            _ = try (try counted.rest.next()).map(called_closure_3)
+            do {
+                var value_22: RydshiftMirror.Arguments
+                let args: (RydshiftMirror.Elements<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>, Swift.Int32) = (counted.rest, number)
+                let value_23: RydshiftMirror.Elements<RydshiftMirror.MutRef<crate.generic_borrows.Counter>> = args.0
+                let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.TrustedDebug<RydshiftMirror.Elements<RydshiftMirror.MutRef<crate.generic_borrows.Counter>>.SliceIterMutDebug<crate.generic_borrows.impl0>>.fmt(value_23, formatter)
+                }
+                let value_25: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_4)
+                let value_24: Swift.Int32 = args.1
+                let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_24, formatter_1)
+                }
+                let args_1: Swift.Array<RydshiftMirror.Argument> = [value_25, RydshiftMirror.Argument(called_closure_5)]
+                value_22 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                try RydshiftMirror.Io.print(value_22)
+            }
+            do {
+                var value_26: RydshiftMirror.Arguments
+                let args_2: RydshiftMirror.Tuple1<RydshiftMirror.Vec<crate.generic_borrows.Counter>> = RydshiftMirror.Tuple1(`guard`.cells)
+                let value_27: RydshiftMirror.Vec<crate.generic_borrows.Counter> = args_2._0
+                let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<crate.generic_borrows.Counter>.Debug<crate.generic_borrows.impl0>.fmt(value_27, formatter_2)
+                }
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_6)]
+                value_26 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                try RydshiftMirror.Io.print(value_26)
+            }
+            return
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try crate.generic_borrows.bounds()
+            try crate.generic_borrows.fields()
+            try crate.generic_borrows.containers()
+            try crate.generic_borrows.traits()
+            try crate.generic_borrows.futures_and_functions()
+            try crate.generic_borrows.slots()
+            return
+        }
+
+        public enum _Layout0: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("testground::generic_borrows::Counter")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 9576166834748245063, high: 2941752540048387009)
+            }
+        }
+
+        public enum _Layout1: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("i32")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 5472693621608081120, high: 12065267397806158608)
+            }
+        }
+
+        public enum _Layout2: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (24 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (0 as Swift.UInt128), end: (9223372036854775807 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return false
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("testground::generic_borrows::Guard<testground::generic_borrows::Counter>")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 15826267925595076634, high: 13698234219709337762)
+            }
+        }
+
+        public enum _Layout3: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (4 as Swift.Int), align: (4 as Swift.Int))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.Str("testground::generic_borrows::Plain")
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                return RydshiftMirror.TypeId(low: 17003565007575258513, high: 12817604173734734698)
+            }
+        }
+
+        public enum _Composed0<Part0: RydshiftMirror.TypeLayoutKind>: RydshiftMirror.TypeLayoutKind {
+            public static var rust: RydshiftMirror.RustLayout {
+                    return RydshiftMirror.RustLayout(size: (16 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (8 as Swift.Int), bytes: (8 as Swift.Int), start: (1 as Swift.UInt128), end: (18446744073709551615 as Swift.UInt128)))
+            }
+
+            public static var layout: RydshiftMirror.SortLayout {
+                    return RydshiftMirror.SortLayout(size: rust.size, copy: false, freeze: true)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
+            public static var discriminant: RydshiftMirror.DiscriminantLayout {
+                    return RydshiftMirror.DiscriminantLayout.zero
+            }
+
+            public static func name() -> RydshiftMirror.Str {
+                return RydshiftMirror.SortLayout.joinedName([RydshiftMirror.Str("(usize, &mut "), Part0.name(), RydshiftMirror.Str(")")])
+            }
+
+            public static func id() -> RydshiftMirror.TypeId {
+                Swift.fatalError("rydshift: the identity of a composed type no generic code reads")
+            }
+        }
+
+        public enum _Composed1<Part0: RydshiftMirror.TableItemsKind>: RydshiftMirror.TableItemsKind {
+            public static var rust: Swift.Optional<RydshiftMirror.RustLayout> {
+                    if case .`some`(_) = Part0.rust {
+                        return RydshiftMirror.RustLayout(size: (8 as Swift.Int), align: (8 as Swift.Int), niche: RydshiftMirror.LayoutNiche(offset: (0 as Swift.Int), bytes: (8 as Swift.Int), start: (1 as Swift.UInt128), end: (18446744073709551615 as Swift.UInt128)))
+                    }
+                    return nil
+            }
+        }
+
+        public final class Future_0<Value_0, DropValue_0: RydshiftMirror.DropGlue>: RydshiftMirror.Future<RydshiftMirror.MutRef<Value_0>> where DropValue_0.Value == Value_0 {
+            public var state: Swift.UInt32
+
+            public var resumed: Swift.Optional<RydshiftMirror.Resumption>
+
+            public var values_1: Swift.Optional<RydshiftMirror.MutSlice<Value_0>>
+
+            public init(_ values: RydshiftMirror.MutSlice<Value_0>, _ dropValue_0: DropValue_0.Type, _ values_1: RydshiftMirror.MutSlice<Value_0>) {
+                self.values_1 = values_1
+                self.resumed = nil
+                self.state = (0 as Swift.UInt32)
+                super.init()
+            }
+
+            private func resume_0() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<RydshiftMirror.MutRef<Value_0>> {
+                _ = try self.resumed!.polled()
+                var value: Swift.Optional<RydshiftMirror.MutRef<Value_0>> = nil
+                let values_2: RydshiftMirror.MutSlice<Value_0> = self.values_1!
+                var value_1: Swift.Optional<RydshiftMirror.MutRef<Value_0>> = nil
+                let value_2 = values_2
+                let value_3 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_2.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (253 as Swift.UInt32), column: (10 as Swift.UInt32)))
+                value_1 = RydshiftMirror.MutRef(get: { () -> Value_0 in
+                    return value_2[value_3]
+                }, set: { (written: Value_0) -> () in
+                    value_2[value_3] = written
+                })
+                value = value_1!
+                return RydshiftMirror.StepEnd<RydshiftMirror.MutRef<Value_0>>.ready(value!)
+            }
+
+            private func drop_owned() throws(RydshiftMirror.Panic) -> () {
+            }
+
+            public override func step(_ resumption: RydshiftMirror.Resumption) throws(RydshiftMirror.Panic) -> RydshiftMirror.Poll<RydshiftMirror.MutRef<Value_0>> {
+                self.resumed = resumption
+                var ended: Swift.Optional<RydshiftMirror.StepEnd<RydshiftMirror.MutRef<Value_0>>> = nil
+                do throws(RydshiftMirror.Panic) {
+                    switch self.state {
+                        case 0:
+                            ended = try self.resume_0()
+                        default:
+                            Swift.fatalError("an async machine resumed from an unknown state")
+                    }
+                } catch let panic {
+                    throw RydshiftMirror.Panics.unwound(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        try self.drop_owned()
+                    })
+                }
+                if case .ready(let value_4) = ended! {
+                    try self.drop_owned()
+                    return RydshiftMirror.Poll<RydshiftMirror.MutRef<Value_0>>.ready(value_4)
+                }
+                if case .pending = ended! {
+                    return RydshiftMirror.Poll<RydshiftMirror.MutRef<Value_0>>.pending
+                }
+                Swift.fatalError("an async machine resumed from an unknown state")
+            }
+        }
+
+        public final class Future_1: RydshiftMirror.Future<()> {
+            public var state: Swift.UInt32
+
+            public var __awaitee: Swift.Optional<RydshiftMirror.Future<RydshiftMirror.Vec<crate.generic_borrows.Counter>>>
+
+            public var _task_context: Swift.Optional<RydshiftMirror.Context>
+
+            public var polled: Swift.Optional<Swift.Optional<RydshiftMirror.Context>>
+
+            public var resumed: Swift.Optional<RydshiftMirror.Resumption>
+
+            public var rows_1: Swift.Optional<RydshiftMirror.Vec<RydshiftMirror.Vec<crate.generic_borrows.Counter>>>
+
+            public var value: Swift.Optional<Swift.Optional<RydshiftMirror.Vec<crate.generic_borrows.Counter>>>
+
+            public init(_ rows_1: RydshiftMirror.Vec<RydshiftMirror.Vec<crate.generic_borrows.Counter>>) {
+                self.rows_1 = rows_1
+                self.__awaitee = nil
+                self._task_context = nil
+                self.polled = nil
+                self.resumed = nil
+                self.value = nil
+                self.state = (0 as Swift.UInt32)
+                super.init()
+            }
+
+            private func resume_0() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                self._task_context = try self.resumed!.polled()
+                let ended_5: RydshiftMirror.StepEnd<()>
+                ended_5 = try part()
+                if case .fell = ended_5 {
+                    return try after()
+                }
+                return ended_5
+            }
+
+            private func resume_1() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                let ended_2: RydshiftMirror.StepEnd<()>
+                ended_2 = try inner_2()
+                if case .fell = ended_2 {
+                    return try after()
+                }
+                return ended_2
+            }
+
+            private func drop_owned() throws(RydshiftMirror.Panic) -> () {
+            }
+
+            private func after() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                return RydshiftMirror.StepEnd<()>.ready(())
+            }
+
+            private func part() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                self.value = nil
+                self.__awaitee = (try crate.generic_borrows.first(RydshiftMirror.MutSlice(vector: self.rows_1!), RydshiftMirror.NoGlue<RydshiftMirror.Vec<crate.generic_borrows.Counter>>.self)).crossed({ (crossing: RydshiftMirror.MutRef<RydshiftMirror.Vec<crate.generic_borrows.Counter>>) -> RydshiftMirror.Vec<crate.generic_borrows.Counter> in
+                    let crossed: RydshiftMirror.Vec<crate.generic_borrows.Counter> = crossing.value
+                    return crossed
+                })
+                return try again()
+            }
+
+            private func inner_2() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                let ended_1: RydshiftMirror.StepEnd<()> = try inner_1()
+                if case .again = ended_1 {
+                    return try again()
+                }
+                return ended_1
+            }
+
+            private func after_1() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                let value_4 = self.value!!
+                let value_5 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_4.elements.count, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (283 as Swift.UInt32), column: (31 as Swift.UInt32)))
+                let value_6 = RydshiftMirror.MutRef(get: { () -> crate.generic_borrows.Counter in
+                    return value_4.elements[value_5]
+                }, set: { (written: crate.generic_borrows.Counter) -> () in
+                    value_4.elements[value_5] = written
+                })
+                value_6.value.count = try RydshiftMirror.Integer<Swift.Int32>.add(value_6.value.count, (5 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (283 as Swift.UInt32), column: (9 as Swift.UInt32)))
+                return RydshiftMirror.StepEnd<()>.fell
+            }
+
+            private func iteration() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                do {
+                    var value_1: Swift.Optional<RydshiftMirror.Poll<RydshiftMirror.Vec<crate.generic_borrows.Counter>>> = nil
+                    value_1 = try self.__awaitee!.poll(self._task_context!, at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (283 as Swift.UInt32), column: (26 as Swift.UInt32)))
+                    let value_2: RydshiftMirror.Poll<RydshiftMirror.Vec<crate.generic_borrows.Counter>> = value_1!
+                    block_1: do {
+                        block_2: do {
+                            if !value_2.isReady {
+                                break block_2
+                            }
+                            let result: RydshiftMirror.Vec<crate.generic_borrows.Counter> = value_2.readyValue
+                            self.value = result
+                            return try after_1()
+                        }
+                        block_3: do {
+                            if !value_2.isPending {
+                                break block_3
+                            }
+                            break block_1
+                        }
+                        RydshiftMirror.Panics.unmatched()
+                    }
+                }
+                let ended_3: RydshiftMirror.StepEnd<()>
+                ended_3 = try part_1()
+                if case .fell = ended_3 {
+                    return try after_2()
+                }
+                return ended_3
+            }
+
+            private func again() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                while true {
+                    let ended_4: RydshiftMirror.StepEnd<()> = try iteration()
+                    if case .again = ended_4 {
+                        continue
+                    }
+                    return ended_4
+                }
+            }
+
+            private func inner_1() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                let ended: RydshiftMirror.StepEnd<()>
+                ended = try inner()
+                if case .fell = ended {
+                    return try after_2()
+                }
+                return ended
+            }
+
+            private func after_2() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                return RydshiftMirror.StepEnd<()>.again
+            }
+
+            private func part_1() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                self.polled = nil
+                self.state = (1 as Swift.UInt32)
+                return RydshiftMirror.StepEnd<()>.pending
+            }
+
+            private func inner() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
+                self.polled = try self.resumed!.polled()
+                let value_3: RydshiftMirror.Context = self.polled!!
+                self._task_context = value_3
+                return RydshiftMirror.StepEnd<()>.fell
+            }
+
+            public override func step(_ resumption: RydshiftMirror.Resumption) throws(RydshiftMirror.Panic) -> RydshiftMirror.Poll<()> {
+                self.resumed = resumption
+                var ended_6: Swift.Optional<RydshiftMirror.StepEnd<()>> = nil
+                do throws(RydshiftMirror.Panic) {
+                    switch self.state {
+                        case 0:
+                            ended_6 = try self.resume_0()
+                        case 1:
+                            ended_6 = try self.resume_1()
+                        default:
+                            Swift.fatalError("an async machine resumed from an unknown state")
+                    }
+                } catch let panic {
+                    throw RydshiftMirror.Panics.unwound(panic, { () throws(RydshiftMirror.Panic) -> () in
+                        try self.drop_owned()
+                    })
+                }
+                if case .ready(let value_7) = ended_6! {
+                    try self.drop_owned()
+                    return RydshiftMirror.Poll<()>.ready(value_7)
+                }
+                if case .pending = ended_6! {
+                    return RydshiftMirror.Poll<()>.pending
+                }
+                Swift.fatalError("an async machine resumed from an unknown state")
+            }
+        }
+    }
+}
+
+extension crate.generic_borrows.Slot {
+    public static func maybe(_ this: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> Swift.Optional<RydshiftMirror.MutRef<Self._Associated4003_Out>> {
+        let temporary: RydshiftMirror.Vec<RydshiftMirror.MutRef<Self._Associated4003_Out>> = try Self.slots(this)
+        return temporary.pop()
+    }
+}
+
+extension crate.generic_borrows.Reached {
+    public static func twice(_ this: RydshiftMirror.MutRef<Value>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutRef<crate.generic_borrows.Counter> {
+        var value: RydshiftMirror.MutRef<crate.generic_borrows.Counter>
+        do {
+            let value_1 = try Self.Bound1.asMut(this)
+            value_1.value.count = try RydshiftMirror.Integer<Swift.Int32>.mul(value_1.value.count, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/testground/src/generic_borrows.rs", line: (364 as Swift.UInt32), column: (9 as Swift.UInt32)))
+        }
+        value = try Self.Bound1.asMut(this)
+        return value
+    }
+}

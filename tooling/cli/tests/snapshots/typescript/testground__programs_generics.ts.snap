@@ -980,10 +980,10 @@ export function longest(first: string, second: string): string {
 	}
 }
 export function evenStrings(values: RustStringType[]): FilterIter<RustStringType> {
-	return Iter.filter(Vec.intoIter<RustStringType>(values), closureOf$[crate]_238475());
+	return Iter.filter(Vec.intoIter<RustStringType>(values), closureOf$[crate]_259634());
 }
 export function evenNumbers(values: number[]): FilterIter<number> {
-	return Iter.filter(Vec.intoIter<number>(values, void 0, "positional"), closureOf$[crate]_238495());
+	return Iter.filter(Vec.intoIter<number>(values, void 0, "positional"), closureOf$[crate]_259654());
 }
 export type Tracker = {
 	label: string;
@@ -2671,29 +2671,29 @@ export function impl15<T>(dictionary0: {
 	} };
 	return record11;
 }
-const closureOf$[crate]_238475 = (): {
+const closureOf$[crate]_259634 = (): {
 	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:238475", [], (value: RustStringType): boolean => {
+	return Island.closureMade("[crate]:259634", [], (value: RustStringType): boolean => {
 		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, RustString.Display))), 2, panicSite5) === 0;
 	});
 };
-Island.registerClosure("[crate]:238475", Island.of<[]>({
+Island.registerClosure("[crate]:259634", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_238475);
-const closureOf$[crate]_238495 = (): {
+}), closureOf$[crate]_259634);
+const closureOf$[crate]_259654 = (): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] => {
-	return Island.closureMade("[crate]:238495", [], (value: number): boolean => {
+	return Island.closureMade("[crate]:259654", [], (value: number): boolean => {
 		return Usize.rem(IntegerCrossing.wideHybrid(RustString.len(RustString.toString(value, I32.Display))), 2, panicSite6) === 0;
 	});
 };
-Island.registerClosure("[crate]:238495", Island.of<[]>({
+Island.registerClosure("[crate]:259654", Island.of<[]>({
 	encode: (writer, value2) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_238495);
+}), closureOf$[crate]_259654);

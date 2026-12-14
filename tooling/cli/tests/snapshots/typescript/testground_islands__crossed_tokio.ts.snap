@@ -1,0 +1,99 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground_islands.std-locations.ts";
+import { U64, RustString, Fmt, print, Io, Island, Vec, panicLiteral, unwinding } from "@rydshift/mirror";
+import type { ErrorKind, IoError, ResultType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
+import "./crossed_errors.ts";
+import "./crossed_writers.ts";
+import { island } from "./testground_islands.island.ts";
+export function echoed(): ResultType<[RustStringType, bigint[]], IoError> {
+	const call = Island.begin();
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2411", call);
+	const value = Island.result(Island.of<[RustStringType, bigint[]]>({
+		encode: (writer, value2) => {
+			Island.rustString.encode(writer, value2[0]);
+			Island.ownedVec(Island.u64).encode(writer, value2[1]);
+		},
+		decode: (reader) => {
+			return [Island.rustString.decode(reader), Island.ownedVec(Island.u64).decode(reader)];
+		}
+	}), Island.islandIoError(island)).decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function main(): undefined {
+	let patternValue: ResultType<[RustStringType, bigint[]], IoError> = echoed();
+	let matched: boolean = false;
+	let answer!: RustStringType;
+	let joined!: bigint[];
+	if (!matched && true && patternValue.ok && true && (answer = patternValue.value[0], true) && (joined = patternValue.value[1], true)) {
+		matched = true;
+		let v!: Arguments;
+		const args: [RustStringType, bigint[]] = [answer, joined] satisfies [RustStringType, bigint[]];
+		const args2: Argument[] = [Fmt.arg(args[0], RustString.Debug.fmt), Fmt.arg(args[1], Vec.Debug(U64.Debug).fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"echoed ",
+			", joined ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		return;
+	}
+	let error!: IoError;
+	if (!matched && true && !patternValue.ok && (error = patternValue.error, true)) {
+		{
+			let unwound = false;
+			try {
+				matched = true;
+				let v2!: Arguments;
+				const args3: [ErrorKind] = [Io.kind(error)] satisfies [ErrorKind];
+				const args4: Argument[] = [Fmt.arg(args3[0], Io.ErrorKindDebug.fmt)] satisfies Argument[];
+				v2 = Fmt.compose(["failed: ", "\n"], args4, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v2);
+				return;
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					Io.dropError(error);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					Io.dropError(error);
+				}
+			}
+		}
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}

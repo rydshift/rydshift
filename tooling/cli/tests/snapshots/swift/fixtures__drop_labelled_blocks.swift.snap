@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -46,35 +46,35 @@ extension crate {
                     do {
                         let value_1 = (0 as Swift.UInt32)
                         let value_2 = (3 as Swift.UInt32)
-                        var next: Swift.Optional<Swift.UInt32> = RydshiftMirror.Integer<Swift.UInt32>.rangeStart(value_1, value_2)
-                        block_1: while let index: Swift.UInt32 = next {
-                            next = RydshiftMirror.Integer<Swift.UInt32>.rangeNext(index, value_2)
-                            let _b: crate.drop_labelled_blocks.Noisy = crate.drop_labelled_blocks.Noisy(try RydshiftMirror.Integer<Swift.UInt32>.add((10 as Swift.UInt32), index, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_labelled_blocks.rs", line: (15 as Swift.UInt32), column: (28 as Swift.UInt32))))
-                            var live__b: Swift.Bool = true
-                            do throws(RydshiftMirror.Panic) {
-                                if index == (1 as Swift.UInt32) {
-                                    value = try RydshiftMirror.Integer<Swift.UInt32>.mul(index, (100 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_labelled_blocks.rs", line: (17 as Swift.UInt32), column: (30 as Swift.UInt32)))
-                                    if RydshiftMirror.Live.holds(live__b) {
-                                        live__b = false
-                                        try crate.drop_labelled_blocks.Noisy._drop(_b)
+                        if value_1 < value_2 {
+                            block_1: for index: Swift.UInt32 in value_1 ..< value_2 {
+                                let _b: crate.drop_labelled_blocks.Noisy = crate.drop_labelled_blocks.Noisy(try RydshiftMirror.Integer<Swift.UInt32>.add((10 as Swift.UInt32), index, at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_labelled_blocks.rs", line: (15 as Swift.UInt32), column: (28 as Swift.UInt32))))
+                                var live__b: Swift.Bool = true
+                                do throws(RydshiftMirror.Panic) {
+                                    if index == (1 as Swift.UInt32) {
+                                        value = try RydshiftMirror.Integer<Swift.UInt32>.mul(index, (100 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/drop_labelled_blocks.rs", line: (17 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                                        if RydshiftMirror.Live.holds(live__b) {
+                                            live__b = false
+                                            try crate.drop_labelled_blocks.Noisy._drop(_b)
+                                        }
+                                        if RydshiftMirror.Live.holds(live__a) {
+                                            live__a = false
+                                            try crate.drop_labelled_blocks.Noisy._drop(_a)
+                                        }
+                                        break block
                                     }
-                                    if RydshiftMirror.Live.holds(live__a) {
-                                        live__a = false
-                                        try crate.drop_labelled_blocks.Noisy._drop(_a)
+                                } catch let panic {
+                                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                                        if RydshiftMirror.Live.holds(live__b) {
+                                            try crate.drop_labelled_blocks.Noisy._drop(_b)
+                                        }
                                     }
-                                    break block
+                                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                                    throw panic
                                 }
-                            } catch let panic {
-                                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
-                                    if RydshiftMirror.Live.holds(live__b) {
-                                        try crate.drop_labelled_blocks.Noisy._drop(_b)
-                                    }
+                                if RydshiftMirror.Live.holds(live__b) {
+                                    try crate.drop_labelled_blocks.Noisy._drop(_b)
                                 }
-                                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
-                                throw panic
-                            }
-                            if RydshiftMirror.Live.holds(live__b) {
-                                try crate.drop_labelled_blocks.Noisy._drop(_b)
                             }
                         }
                     }

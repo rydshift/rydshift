@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, Closure, print, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, ref, RefRecord, deref, Rc, Weak, RefCell, BorrowRef, Mutex, MutexGuard, PoisonError, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, LinkedList, BinaryHeap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, WeakType, RefCellType, BorrowRefType, MutexType, MutexGuardType, PoisonErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, LinkedListType, BinaryHeapType, RustStringType, ReverseType, HasherType, RandomStateType, SortLayout, LocationType } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, Closure, print, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, ref, RefRecord, deref, lent, Rc, Weak, RefCell, BorrowRef, Mutex, MutexGuard, PoisonError, Ordering, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, LinkedList, BinaryHeap, Reverse, Iter, Location, Hasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, WeakType, RefCellType, BorrowRefType, MutexType, MutexGuardType, PoisonErrorType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, LinkedListType, BinaryHeapType, RustStringType, ReverseType, HasherType, HasherRecord, RandomStateType, SortLayout, LocationType } from "@rydshift/mirror";
 import { heldByBounded, copiedThroughGenericCode } from "./program_values/bounded.ts";
 import { madeAndConverted } from "./program_values/conversions.ts";
 import { boundByCrateTraits, boundByOperators } from "./program_values/described.ts";
@@ -230,9 +230,9 @@ export function eq(self: Adder, other: Adder): boolean {
 export function assertFieldsAreEq(self: Adder): undefined {
 	return;
 }
-export function hash<__H>(self: Adder, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	U32.Hash.hash(self.step, state);
-	return U32.Hash.hash(self.calls, state);
+export function hash<__H>(self: Adder, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	U32.Hash.hash(self.step, Hasher.ofHybrid(state, dictionary1));
+	return U32.Hash.hash(self.calls, Hasher.ofHybrid(state, dictionary1));
 }
 export function partialCmp(self: Adder, other: Adder): OptionType<OrderingType> {
 	return some(cmp(self, other));
@@ -712,16 +712,16 @@ export function handedInside(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	const lent: Adder = {
+	const lent2: Adder = {
 		step: 7,
 		calls: 0
 	} satisfies Adder;
 	let v5!: Arguments;
-	const held8: Adder = lent;
+	const held8: Adder = lent2;
 	const callable7 = Closure.callable((argument0: number) => {
 		return call(held8, [argument0]);
 	}, held8);
-	const args9: [number, number] = [(((appliedBorrowed as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable7, 0) as unknown) as number, lent.step] satisfies [number, number];
+	const args9: [number, number] = [(((appliedBorrowed as unknown) as (handed0: unknown, handed1: unknown) => unknown)(callable7, 0) as unknown) as number, lent2.step] satisfies [number, number];
 	const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt), Fmt.arg(args9[1], U32.Display.fmt)] satisfies Argument[];
 	v5 = Fmt.compose([
 		"",
@@ -1237,26 +1237,26 @@ export function heldInFields(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const lent: Holder<Adder> = holder2;
-	const held3: Adder = lent.step;
+	const lent2: Holder<Adder> = holder2;
+	const held3: Adder = lent2.step;
 	const callable2 = Closure.callable((argument0: number) => {
 		return call(held3, [argument0]);
 	}, held3);
-	lent.step = (callable2 as unknown) as Adder;
+	lent2.step = (callable2 as unknown) as Adder;
 	let given3!: number;
 	{
 		let unwound = false;
 		try {
-			given3 = (((appliedLent as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent, 10) as unknown) as number;
+			given3 = (((appliedLent as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent2, 10) as unknown) as number;
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
-				lent.step = ((Closure.heldBy(lent.step) as Adder) as unknown) as Adder;
+				lent2.step = ((Closure.heldBy(lent2.step) as Adder) as unknown) as Adder;
 			});
 			throw thrown;
 		} finally {
 			if (!unwound) {
-				lent.step = ((Closure.heldBy(lent.step) as Adder) as unknown) as Adder;
+				lent2.step = ((Closure.heldBy(lent2.step) as Adder) as unknown) as Adder;
 			}
 		}
 	}
@@ -1275,46 +1275,46 @@ export function heldInFields(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const lent2: Either<Adder> = ({
+	const lent3: Either<Adder> = ({
 		tag: "First",
 		0: {
 			step: 2,
 			calls: 0
 		} satisfies Adder
 	} satisfies Either<Adder>) as Either<Adder>;
-	if (lent2.tag === "First") {
-		const held4: Adder = lent2[0];
+	if (lent3.tag === "First") {
+		const held4: Adder = lent3[0];
 		const callable3 = Closure.callable((argument0: number) => {
 			return call(held4, [argument0]);
 		}, held4);
-		lent2[0] = (callable3 as unknown) as Adder;
+		lent3[0] = (callable3 as unknown) as Adder;
 	}
-	if (lent2.tag === "Second") {
-		const held5: Adder = lent2[1];
+	if (lent3.tag === "Second") {
+		const held5: Adder = lent3[1];
 		const callable4 = Closure.callable((argument0: number) => {
 			return call(held5, [argument0]);
 		}, held5);
-		lent2[1] = (callable4 as unknown) as Adder;
+		lent3[1] = (callable4 as unknown) as Adder;
 	}
 	let given4!: number;
 	{
 		let unwound2 = false;
 		try {
-			given4 = (((appliedEither as unknown) as (handed0: unknown) => unknown)(lent2) as unknown) as number;
+			given4 = (((appliedEither as unknown) as (handed0: unknown) => unknown)(lent3) as unknown) as number;
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
 				let failure!: unknown;
 				try {
-					if (lent2.tag === "First") {
-						lent2[0] = ((Closure.heldBy(lent2[0]) as Adder) as unknown) as Adder;
+					if (lent3.tag === "First") {
+						lent3[0] = ((Closure.heldBy(lent3[0]) as Adder) as unknown) as Adder;
 					}
 				} catch (error) {
 					failure = continued(failure, error);
 				}
 				try {
-					if (lent2.tag === "Second") {
-						lent2[1] = ((Closure.heldBy(lent2[1]) as Adder) as unknown) as Adder;
+					if (lent3.tag === "Second") {
+						lent3[1] = ((Closure.heldBy(lent3[1]) as Adder) as unknown) as Adder;
 					}
 				} catch (error2) {
 					failure = continued(failure, error2);
@@ -1328,15 +1328,15 @@ export function heldInFields(): undefined {
 			if (!unwound2) {
 				let failure!: unknown;
 				try {
-					if (lent2.tag === "First") {
-						lent2[0] = ((Closure.heldBy(lent2[0]) as Adder) as unknown) as Adder;
+					if (lent3.tag === "First") {
+						lent3[0] = ((Closure.heldBy(lent3[0]) as Adder) as unknown) as Adder;
 					}
 				} catch (error) {
 					failure = continued(failure, error);
 				}
 				try {
-					if (lent2.tag === "Second") {
-						lent2[1] = ((Closure.heldBy(lent2[1]) as Adder) as unknown) as Adder;
+					if (lent3.tag === "Second") {
+						lent3[1] = ((Closure.heldBy(lent3[1]) as Adder) as unknown) as Adder;
 					}
 				} catch (error2) {
 					failure = continued(failure, error2);
@@ -1362,7 +1362,7 @@ export function heldInFields(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const lent3: Either<Adder> = ({
+	const lent4: Either<Adder> = ({
 		tag: "Second",
 		0: 40,
 		1: {
@@ -1370,39 +1370,39 @@ export function heldInFields(): undefined {
 			calls: 0
 		} satisfies Adder
 	} satisfies Either<Adder>) as Either<Adder>;
-	if (lent3.tag === "First") {
-		const held6: Adder = lent3[0];
+	if (lent4.tag === "First") {
+		const held6: Adder = lent4[0];
 		const callable5 = Closure.callable((argument0: number) => {
 			return call(held6, [argument0]);
 		}, held6);
-		lent3[0] = (callable5 as unknown) as Adder;
+		lent4[0] = (callable5 as unknown) as Adder;
 	}
-	if (lent3.tag === "Second") {
-		const held7: Adder = lent3[1];
+	if (lent4.tag === "Second") {
+		const held7: Adder = lent4[1];
 		const callable6 = Closure.callable((argument0: number) => {
 			return call(held7, [argument0]);
 		}, held7);
-		lent3[1] = (callable6 as unknown) as Adder;
+		lent4[1] = (callable6 as unknown) as Adder;
 	}
 	let given5!: number;
 	{
 		let unwound3 = false;
 		try {
-			given5 = (((appliedEither as unknown) as (handed0: unknown) => unknown)(lent3) as unknown) as number;
+			given5 = (((appliedEither as unknown) as (handed0: unknown) => unknown)(lent4) as unknown) as number;
 		} catch (thrown3) {
 			unwound3 = true;
 			unwinding(thrown3, () => {
 				let failure2!: unknown;
 				try {
-					if (lent3.tag === "First") {
-						lent3[0] = ((Closure.heldBy(lent3[0]) as Adder) as unknown) as Adder;
+					if (lent4.tag === "First") {
+						lent4[0] = ((Closure.heldBy(lent4[0]) as Adder) as unknown) as Adder;
 					}
 				} catch (error3) {
 					failure2 = continued(failure2, error3);
 				}
 				try {
-					if (lent3.tag === "Second") {
-						lent3[1] = ((Closure.heldBy(lent3[1]) as Adder) as unknown) as Adder;
+					if (lent4.tag === "Second") {
+						lent4[1] = ((Closure.heldBy(lent4[1]) as Adder) as unknown) as Adder;
 					}
 				} catch (error4) {
 					failure2 = continued(failure2, error4);
@@ -1416,15 +1416,15 @@ export function heldInFields(): undefined {
 			if (!unwound3) {
 				let failure2!: unknown;
 				try {
-					if (lent3.tag === "First") {
-						lent3[0] = ((Closure.heldBy(lent3[0]) as Adder) as unknown) as Adder;
+					if (lent4.tag === "First") {
+						lent4[0] = ((Closure.heldBy(lent4[0]) as Adder) as unknown) as Adder;
 					}
 				} catch (error3) {
 					failure2 = continued(failure2, error3);
 				}
 				try {
-					if (lent3.tag === "Second") {
-						lent3[1] = ((Closure.heldBy(lent3[1]) as Adder) as unknown) as Adder;
+					if (lent4.tag === "Second") {
+						lent4[1] = ((Closure.heldBy(lent4[1]) as Adder) as unknown) as Adder;
 					}
 				} catch (error4) {
 					failure2 = continued(failure2, error4);
@@ -1473,8 +1473,8 @@ export function heldInFields(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v5!: Arguments;
-	const lent4: Adder[] = steps;
-	Closure.mapInPlace(lent4, (element: Adder) => {
+	const lent5: Adder[] = steps;
+	Closure.mapInPlace(lent5, (element: Adder) => {
 		const held8: Adder = element;
 		const callable7 = Closure.callable((argument0: number) => {
 			return call(held8, [argument0]);
@@ -1485,18 +1485,18 @@ export function heldInFields(): undefined {
 	{
 		let unwound4 = false;
 		try {
-			given6 = (((appliedBorrowedEach as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent4, 0) as unknown) as number;
+			given6 = (((appliedBorrowedEach as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent5, 0) as unknown) as number;
 		} catch (thrown4) {
 			unwound4 = true;
 			unwinding(thrown4, () => {
-				Closure.mapInPlace(lent4, (element2) => {
+				Closure.mapInPlace(lent5, (element2) => {
 					return Closure.heldBy(element2) as Adder;
 				});
 			});
 			throw thrown4;
 		} finally {
 			if (!unwound4) {
-				Closure.mapInPlace(lent4, (element2) => {
+				Closure.mapInPlace(lent5, (element2) => {
 					return Closure.heldBy(element2) as Adder;
 				});
 			}
@@ -1517,8 +1517,8 @@ export function heldInFields(): undefined {
 	}]);
 	print(v5);
 	let v6!: Arguments;
-	const lent5: Adder[] = steps;
-	Closure.mapInPlace(lent5, (element3: Adder) => {
+	const lent6: Adder[] = steps;
+	Closure.mapInPlace(lent6, (element3: Adder) => {
 		const held9: Adder = element3;
 		const callable8 = Closure.callable((argument0: number) => {
 			return call(held9, [argument0]);
@@ -1529,18 +1529,18 @@ export function heldInFields(): undefined {
 	{
 		let unwound5 = false;
 		try {
-			given7 = (((reordered as unknown) as (handed0: unknown) => unknown)(lent5) as unknown) as number;
+			given7 = (((reordered as unknown) as (handed0: unknown) => unknown)(lent6) as unknown) as number;
 		} catch (thrown5) {
 			unwound5 = true;
 			unwinding(thrown5, () => {
-				Closure.mapInPlace(lent5, (element4) => {
+				Closure.mapInPlace(lent6, (element4) => {
 					return Closure.heldBy(element4) as Adder;
 				});
 			});
 			throw thrown5;
 		} finally {
 			if (!unwound5) {
-				Closure.mapInPlace(lent5, (element4) => {
+				Closure.mapInPlace(lent6, (element4) => {
 					return Closure.heldBy(element4) as Adder;
 				});
 			}
@@ -1601,8 +1601,8 @@ export function heldInFields(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const lent6: Adder[] = steps;
-	Closure.mapSliceInPlace(lent6, (element5: Adder) => {
+	const lent7: Adder[] = steps;
+	Closure.mapSliceInPlace(lent7, (element5: Adder) => {
 		const held10: Adder = element5;
 		const callable9 = Closure.callable((argument0: number) => {
 			return call(held10, [argument0]);
@@ -1613,18 +1613,18 @@ export function heldInFields(): undefined {
 	{
 		let unwound6 = false;
 		try {
-			given8 = (((appliedSlice as unknown) as (handed0: unknown) => unknown)(lent6) as unknown) as number;
+			given8 = (((appliedSlice as unknown) as (handed0: unknown) => unknown)(lent7) as unknown) as number;
 		} catch (thrown6) {
 			unwound6 = true;
 			unwinding(thrown6, () => {
-				Closure.mapSliceInPlace(lent6, (element6) => {
+				Closure.mapSliceInPlace(lent7, (element6) => {
 					return Closure.heldBy(element6) as Adder;
 				});
 			});
 			throw thrown6;
 		} finally {
 			if (!unwound6) {
-				Closure.mapSliceInPlace(lent6, (element6) => {
+				Closure.mapSliceInPlace(lent7, (element6) => {
 					return Closure.heldBy(element6) as Adder;
 				});
 			}
@@ -1806,7 +1806,7 @@ export function heldInChains(): undefined {
 		} satisfies Chain<Adder>)
 	} satisfies Chain<Adder>;
 	let v!: Arguments;
-	const lent: Chain<Adder> = chain;
+	const lent2: Chain<Adder> = chain;
 	{
 		const converted = (value: Chain<Adder>): undefined => {
 			const held3: Adder = value.step;
@@ -1820,13 +1820,13 @@ export function heldInChains(): undefined {
 				return moved2;
 			}) as unknown) as OptionType<Chain<Adder>>;
 		};
-		converted(lent);
+		converted(lent2);
 	}
 	let given3!: number;
 	{
 		let unwound = false;
 		try {
-			given3 = (((appliedChain as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent, 0) as unknown) as number;
+			given3 = (((appliedChain as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent2, 0) as unknown) as number;
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -1839,7 +1839,7 @@ export function heldInChains(): undefined {
 							return given2 as Chain<Adder>;
 						}) as unknown) as OptionType<Chain<Adder>>;
 					};
-					converted2(lent);
+					converted2(lent2);
 				}
 			});
 			throw thrown;
@@ -1854,7 +1854,7 @@ export function heldInChains(): undefined {
 							return given2 as Chain<Adder>;
 						}) as unknown) as OptionType<Chain<Adder>>;
 					};
-					converted2(lent);
+					converted2(lent2);
 				}
 			}
 		}
@@ -1923,7 +1923,7 @@ export function heldInChains(): undefined {
 		}
 	}
 	let v2!: Arguments;
-	const lent2: Chain<Adder> = chain2;
+	const lent3: Chain<Adder> = chain2;
 	{
 		const converted5 = (value5: Chain<Adder>): undefined => {
 			const held7: Adder = value5.step;
@@ -1937,13 +1937,13 @@ export function heldInChains(): undefined {
 				return moved7;
 			}) as unknown) as OptionType<Chain<Adder>>;
 		};
-		converted5(lent2);
+		converted5(lent3);
 	}
 	let given9!: number;
 	{
 		let unwound2 = false;
 		try {
-			given9 = (((appliedChain as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent2, 5) as unknown) as number;
+			given9 = (((appliedChain as unknown) as (handed0: unknown, handed1: unknown) => unknown)(lent3, 5) as unknown) as number;
 		} catch (thrown2) {
 			unwound2 = true;
 			unwinding(thrown2, () => {
@@ -1956,7 +1956,7 @@ export function heldInChains(): undefined {
 							return given8 as Chain<Adder>;
 						}) as unknown) as OptionType<Chain<Adder>>;
 					};
-					converted6(lent2);
+					converted6(lent3);
 				}
 			});
 			throw thrown2;
@@ -1971,7 +1971,7 @@ export function heldInChains(): undefined {
 							return given8 as Chain<Adder>;
 						}) as unknown) as OptionType<Chain<Adder>>;
 					};
-					converted6(lent2);
+					converted6(lent3);
 				}
 			}
 		}
@@ -3913,8 +3913,8 @@ export const impl1 = { fmt: (arg0: Adder, arg1: FormatterType): ResultType<undef
 export const impl3 = { eq: (arg0: Adder, arg1: Adder, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl5 = { hash: <__H>(arg0: Adder, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl5 = { hash: <__H>(arg0: Adder, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
 export const impl6 = { partialCmp: (arg0: Adder, arg1: Adder, _at?: LocationType): OptionType<OrderingType> => {
 	return partialCmp(arg0, arg1);

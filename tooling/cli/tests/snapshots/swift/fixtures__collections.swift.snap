@@ -335,8 +335,8 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     do {
                         let value_4: RydshiftMirror.BTreeMap<crate.collections.Dropped, crate.collections.Dropped> = map
-                        let operand: Swift.Optional<crate.collections.Dropped> = .`some`(crate.collections.Dropped((1 as Swift.Int32)))
-                        let discarded: Swift.Optional<crate.collections.Dropped> = try value_4.insert(operand!, crate.collections.Dropped((10 as Swift.Int32)))
+                        let operand: crate.collections.Dropped = crate.collections.Dropped((1 as Swift.Int32))
+                        let discarded: Swift.Optional<crate.collections.Dropped> = try value_4.insert(operand, crate.collections.Dropped((10 as Swift.Int32)))
                         if case .`some`(let payload) = discarded {
                             try crate.collections.Dropped._drop(payload)
                         }

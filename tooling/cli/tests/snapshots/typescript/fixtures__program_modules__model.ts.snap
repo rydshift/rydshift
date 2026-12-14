@@ -52,10 +52,6 @@ export type SummaryRecord<Self> = {
 	"summary"(arg0: Self): RustStringType;
 	readonly KIND: () => string;
 };
-export type SummaryObjectRecord<Self> = {
-	"summary"(arg0: Self): RustStringType;
-	readonly KIND: () => string;
-};
 export type Reading = {
 	name: RustStringType;
 	value: number;

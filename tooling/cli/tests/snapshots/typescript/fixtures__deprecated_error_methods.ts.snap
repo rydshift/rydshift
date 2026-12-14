@@ -35,14 +35,14 @@ function dropGlue3(value: TryLockErrorType<MutexGuardType<number>>): void {
 		dropGlue1(value[0]);
 	}
 }
-type Plain = {};
+export type Plain = {};
 export function fmt(self: Plain, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(f, "Plain");
 }
 export function fmt2(self: Plain, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Formatter.writeStr(formatter, "plain");
 }
-type Wrapping = {
+export type Wrapping = {
 	0: Plain;
 };
 export function fmt3(self: Wrapping, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -73,7 +73,7 @@ export function source(self: Wrapping): OptionType<DynType<ErrorVtable>> {
 		}
 	});
 }
-type Old = {
+export type Old = {
 	0: Plain;
 };
 export function fmt5(self: Old, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -108,7 +108,7 @@ export function cause(self: Old): OptionType<DynType<ErrorVtable>> {
 		}
 	});
 }
-function report<E>(label: string, error: E, dictionary1: {
+export function report<E>(label: string, error: E, dictionary1: {
 	readonly source: (value: E) => OptionType<DynType<ErrorVtable>>;
 } & {
 	readonly description: (value: E) => string;
@@ -197,10 +197,10 @@ function report<E>(label: string, error: E, dictionary1: {
 	print(v);
 	return;
 }
-function concrete(): undefined {
+export function concrete(): undefined {
 	const old: Old = { 0: {} satisfies Plain } satisfies Old;
 	let v!: Arguments;
-	const args: [string, OptionType<RustStringType>] = [description(old), Option.map(cause(old), pointed$[crate]_82932)] satisfies [string, OptionType<RustStringType>];
+	const args: [string, OptionType<RustStringType>] = [description(old), Option.map(cause(old), pointed$[crate]_94574)] satisfies [string, OptionType<RustStringType>];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"",
@@ -230,7 +230,7 @@ function concrete(): undefined {
 	print(v);
 	const wrapping: Wrapping = { 0: {} satisfies Plain } satisfies Wrapping;
 	let v2!: Arguments;
-	const args3: [string, OptionType<RustStringType>] = [impl5.description(wrapping), Option.map(impl5.cause(wrapping), pointed$[crate]_82974)] satisfies [string, OptionType<RustStringType>];
+	const args3: [string, OptionType<RustStringType>] = [impl5.description(wrapping), Option.map(impl5.cause(wrapping), pointed$[crate]_94616)] satisfies [string, OptionType<RustStringType>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Option.Debug(RustString.Debug).fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -260,7 +260,7 @@ function concrete(): undefined {
 	print(v2);
 	return;
 }
-function poisoned(mutex: MutexType<number>): undefined {
+export function poisoned(mutex: MutexType<number>): undefined {
 	const hook: {
 		"call"(arg0: PanicHookInfo, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"] = Unwind.takeHook() satisfies {
@@ -289,7 +289,7 @@ function poisoned(mutex: MutexType<number>): undefined {
 				{
 					let unwound = false;
 					try {
-						panicArguments(Fmt.compose(["poisons the mutex"], [], []), panicSite0);
+						return panicArguments(Fmt.compose(["poisons the mutex"], [], []), panicSite0);
 					} catch (thrown) {
 						unwound = true;
 						unwinding(thrown, () => {
@@ -485,7 +485,7 @@ export function main(): undefined {
 					Error: vt3,
 					Debug: impl3,
 					Display: impl4,
-					[Dyn.COPY_KEY]: "[crate]:83131"
+					[Dyn.COPY_KEY]: "[crate]:94773"
 				}
 			};
 			{
@@ -533,7 +533,7 @@ export function main(): undefined {
 										Error: vt5,
 										Debug: impl6,
 										Display: impl7,
-										[Dyn.COPY_KEY]: "[crate]:83144"
+										[Dyn.COPY_KEY]: "[crate]:94786"
 									}
 								};
 							} }.from({ 0: {} satisfies Plain } satisfies Old));
@@ -590,7 +590,7 @@ export function main(): undefined {
 										Error: vt7,
 										Debug: impl3,
 										Display: impl4,
-										[Dyn.COPY_KEY]: "[crate]:83155"
+										[Dyn.COPY_KEY]: "[crate]:94797"
 									}
 								};
 							} }.from({ 0: {} satisfies Plain } satisfies Wrapping));
@@ -823,7 +823,7 @@ export function main(): undefined {
 						}
 					}
 					if (!matched) {
-						panicLiteral("internal error: entered unreachable code: no match arm matched");
+						return panicLiteral("internal error: entered unreachable code: no match arm matched");
 					}
 					concrete();
 					return;
@@ -903,23 +903,23 @@ export const impl8 = {
 		return null;
 	}
 };
-const pointed$[crate]_82932: {
+const pointed$[crate]_94574: {
 	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_, Dyn.Display as {
 		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:82932", pointed$[crate]_82932);
-const pointed$[crate]_82974: {
+Island.registerValue("[crate]:94574", pointed$[crate]_94574);
+const pointed$[crate]_94616: {
 	"call"(arg0: DynType<ErrorVtable>, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_2: DynType<ErrorVtable>): RustStringType => {
 	return RustString.toString(argument0_2, Dyn.Display as {
 		"fmt"(value: DynType<ErrorVtable>, formatter: FormatterType): unknown;
 	});
 };
-Island.registerValue("[crate]:82974", pointed$[crate]_82974);
-Island.registerObject("[crate]:83131", Island.of<Wrapping>({
+Island.registerValue("[crate]:94616", pointed$[crate]_94616);
+Island.registerObject("[crate]:94773", Island.of<Wrapping>({
 	encode: (writer, value) => {
 		Island.of<Plain>({
 			encode: (writer2, value2) => {},
@@ -943,7 +943,7 @@ Island.registerObject("[crate]:83131", Island.of<Wrapping>({
 		Error: vt2,
 		Debug: impl3,
 		Display: impl4,
-		[Dyn.COPY_KEY]: "[crate]:83131"
+		[Dyn.COPY_KEY]: "[crate]:94773"
 	};
 }, {
 	size: 0,
@@ -955,7 +955,7 @@ Island.registerObject("[crate]:83131", Island.of<Wrapping>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:83144", Island.of<Old>({
+Island.registerObject("[crate]:94786", Island.of<Old>({
 	encode: (writer4, value4) => {
 		Island.of<Plain>({
 			encode: (writer5, value5) => {},
@@ -979,7 +979,7 @@ Island.registerObject("[crate]:83144", Island.of<Old>({
 		Error: vt4,
 		Debug: impl6,
 		Display: impl7,
-		[Dyn.COPY_KEY]: "[crate]:83144"
+		[Dyn.COPY_KEY]: "[crate]:94786"
 	};
 }, {
 	size: 0,
@@ -991,7 +991,7 @@ Island.registerObject("[crate]:83144", Island.of<Old>({
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:83155", Island.of<Wrapping>({
+Island.registerObject("[crate]:94797", Island.of<Wrapping>({
 	encode: (writer7, value7) => {
 		Island.of<Plain>({
 			encode: (writer8, value8) => {},
@@ -1015,7 +1015,7 @@ Island.registerObject("[crate]:83155", Island.of<Wrapping>({
 		Error: vt6,
 		Debug: impl3,
 		Display: impl4,
-		[Dyn.COPY_KEY]: "[crate]:83155"
+		[Dyn.COPY_KEY]: "[crate]:94797"
 	};
 }, {
 	size: 0,

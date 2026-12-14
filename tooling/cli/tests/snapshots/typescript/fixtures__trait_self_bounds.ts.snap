@@ -28,15 +28,17 @@ export function compare<
 	const c: boolean = dictionary2.area(self) >= dictionary4.area(other);
 	let v3!: string;
 	if (c) {
-		v3 = ">=";
+		let v!: string;
+		v = ">=";
+		v3 = v;
 	} else {
-		let v4!: string;
-		v4 = "<";
-		v3 = v4;
+		let v2!: string;
+		v2 = "<";
+		v3 = v2;
 	}
 	const order: string = v3;
-	let v5!: RustStringType;
-	let v6!: Arguments;
+	let v4!: RustStringType;
+	let v5!: Arguments;
 	const args: [RustStringType, RustStringType, string] = [
 		dictionary2.name(self),
 		dictionary4.name(other),
@@ -47,7 +49,7 @@ export function compare<
 		Fmt.arg(args[2], Str.Display.fmt),
 		Fmt.arg(args[1], RustString.Display.fmt)
 	] satisfies Argument[];
-	v6 = Fmt.compose([
+	v5 = Fmt.compose([
 		"",
 		" ",
 		" ",
@@ -87,8 +89,8 @@ export function compare<
 			debugHex: null
 		}
 	]);
-	v5 = RustString.format(v6);
-	return v5;
+	v4 = RustString.format(v5);
+	return v4;
 }
 export function twice<
 	Self,
@@ -130,13 +132,13 @@ export function twice<
 	v = RustString.format(v2);
 	return v;
 }
-type Square = {
+export type Square = {
 	0: number;
 };
 export function clone(self: Square): Square {
 	return { 0: U32.Clone.clone(self[0]) } satisfies Square;
 }
-type Rectangle = {
+export type Rectangle = {
 	0: number;
 	1: number;
 };
@@ -204,10 +206,10 @@ export function name2(self: Rectangle): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-type Labelled<T> = {
+export type Labelled<T> = {
 	0: T;
 };
-const Labelled = { with_: function<
+export const Labelled = { with_: function<
 	T,
 	Other
 >(self: Labelled<T>, other: Other, dictionary1: {
@@ -247,7 +249,7 @@ const Labelled = { with_: function<
 	v = RustString.format(v2);
 	return v;
 } };
-function describe<
+export function describe<
 	First,
 	Second
 >(first: First, second: Second, dictionary2: ShapeRecord<First>, dictionary3: ShapeRecord<Second>, drop0?: (value: First) => void, drop1?: (value: Second) => void): RustStringType {
@@ -258,7 +260,7 @@ export function main(): undefined {
 	const args: [RustStringType] = [compare<Square, Rectangle>({ 0: 3 } satisfies Square, {
 		0: 2,
 		1: 4
-	} satisfies Rectangle, impl0, impl2(impl0), impl3(impl1))] satisfies [RustStringType];
+	} satisfies Rectangle, impl0, impl2, impl3)] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -276,7 +278,7 @@ export function main(): undefined {
 	const args3: [RustStringType] = [describe<Rectangle, Square>({
 		0: 1,
 		1: 1
-	} satisfies Rectangle, { 0: 2 } satisfies Square, impl3(impl1), impl2(impl0))] satisfies [RustStringType];
+	} satisfies Rectangle, { 0: 2 } satisfies Square, impl3, impl2)] satisfies [RustStringType];
 	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
@@ -291,7 +293,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [RustStringType] = [describe<Square, Square>({ 0: 5 } satisfies Square, { 0: 5 } satisfies Square, impl2(impl0), impl2(impl0))] satisfies [RustStringType];
+	const args5: [RustStringType] = [describe<Square, Square>({ 0: 5 } satisfies Square, { 0: 5 } satisfies Square, impl2, impl2)] satisfies [RustStringType];
 	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
@@ -328,67 +330,33 @@ export const impl0 = { clone: (arg0: Square, _at?: LocationType): Square => {
 export const impl1 = { clone: (arg0: Rectangle, _at?: LocationType): Rectangle => {
 	return clone2(arg0);
 } };
-export function impl2(supertrait0: {
-	readonly clone: (value: Square, at?: LocationType) => Square;
-} & {
-	"cloneFrom"?(target: Square, source: Square, at?: LocationType): undefined;
-}): {
-	"area"(arg0: Square): number;
-	"name"(arg0: Square): RustStringType;
-	"compare"<Other>(arg0: Square, arg1: Other, dictionary4: ShapeRecord<Other>, drop1?: (value: Other) => void): RustStringType;
-	"twice"<Other>(arg0: Square, arg1: Other, dictionary4: ShapeRecord<Other>, drop1?: (value: Other) => void): RustStringType;
-	readonly Clone: {
-		readonly clone: (value: Square, at?: LocationType) => Square;
-	} & {
-		"cloneFrom"?(target: Square, source: Square, at?: LocationType): undefined;
-	};
-} {
-	const record = {
-		area: (arg0: Square): number => {
-			return area(arg0);
-		},
-		name: (arg0: Square): RustStringType => {
-			return name(arg0);
-		},
-		compare: <Other>(arg0: Square, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
-			return compare<Square, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
-		},
-		twice: <Other>(arg0: Square, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
-			return twice<Square, Other>(arg0, arg1, supertrait0, record, dictionary1, void 0, drop0);
-		},
-		Clone: supertrait0
-	};
-	return record;
-}
-export function impl3(supertrait0: {
-	readonly clone: (value: Rectangle, at?: LocationType) => Rectangle;
-} & {
-	"cloneFrom"?(target: Rectangle, source: Rectangle, at?: LocationType): undefined;
-}): {
-	"area"(arg0: Rectangle): number;
-	"name"(arg0: Rectangle): RustStringType;
-	"compare"<Other>(arg0: Rectangle, arg1: Other, dictionary4: ShapeRecord<Other>, drop1?: (value: Other) => void): RustStringType;
-	"twice"<Other>(arg0: Rectangle, arg1: Other, dictionary4: ShapeRecord<Other>, drop1?: (value: Other) => void): RustStringType;
-	readonly Clone: {
-		readonly clone: (value: Rectangle, at?: LocationType) => Rectangle;
-	} & {
-		"cloneFrom"?(target: Rectangle, source: Rectangle, at?: LocationType): undefined;
-	};
-} {
-	const record2 = {
-		area: (arg0: Rectangle): number => {
-			return area2(arg0);
-		},
-		name: (arg0: Rectangle): RustStringType => {
-			return name2(arg0);
-		},
-		compare: <Other>(arg0: Rectangle, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
-			return compare<Rectangle, Other>(arg0, arg1, supertrait0, record2, dictionary1, void 0, drop0);
-		},
-		twice: <Other>(arg0: Rectangle, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
-			return twice<Rectangle, Other>(arg0, arg1, supertrait0, record2, dictionary1, void 0, drop0);
-		},
-		Clone: supertrait0
-	};
-	return record2;
-}
+export const impl2 = {
+	area: (arg0: Square): number => {
+		return area(arg0);
+	},
+	name: (arg0: Square): RustStringType => {
+		return name(arg0);
+	},
+	compare: <Other>(arg0: Square, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
+		return compare<Square, Other>(arg0, arg1, impl0, impl2, dictionary1, void 0, drop0);
+	},
+	twice: <Other>(arg0: Square, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
+		return twice<Square, Other>(arg0, arg1, impl0, impl2, dictionary1, void 0, drop0);
+	},
+	Clone: impl0
+};
+export const impl3 = {
+	area: (arg0: Rectangle): number => {
+		return area2(arg0);
+	},
+	name: (arg0: Rectangle): RustStringType => {
+		return name2(arg0);
+	},
+	compare: <Other>(arg0: Rectangle, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
+		return compare<Rectangle, Other>(arg0, arg1, impl1, impl3, dictionary1, void 0, drop0);
+	},
+	twice: <Other>(arg0: Rectangle, arg1: Other, dictionary1: ShapeRecord<Other>, drop0?: (value: Other) => void): RustStringType => {
+		return twice<Rectangle, Other>(arg0, arg1, impl1, impl3, dictionary1, void 0, drop0);
+	},
+	Clone: impl1
+};

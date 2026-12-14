@@ -71,6 +71,14 @@ function dropGlue10<V>(value: HashMapType<number, [V, number], RandomStateType>[
 		dropGlue11(element, drop0);
 	});
 }
+function dropGlue12<V>(value: Holder<V>, drop0?: (value: V) => void): void {
+	{
+		const dropped = value[0];
+		if (drop0 !== void 0) {
+			drop0(dropped);
+		}
+	}
+}
 export type CharterRecord<
 	Self,
 	P
@@ -105,7 +113,7 @@ export type CharterObjectRecord<
 		"assertReceiverIsTotalEq"?(value: P): undefined;
 	}): undefined;
 };
-type Plain = {};
+export type Plain = {};
 export function chart<P>(self: Plain, charts: HashMapType<number, P, RandomStateType>[], part2: P, more: P, dictionary1: {
 	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
@@ -450,7 +458,7 @@ export function sort<P>(self: Plain, sets: BTreeSetType<P>[], part2: P, more: P,
 		}
 	}
 }
-function charted<P>(charts: HashMapType<number, P, RandomStateType>[] | SliceMut<HashMapType<number, P, RandomStateType>>, dictionary1: {
+export function charted<P>(charts: HashMapType<number, P, RandomStateType>[] | SliceMut<HashMapType<number, P, RandomStateType>>, dictionary1: {
 	"fmt"(value: P, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -521,6 +529,9 @@ function charted<P>(charts: HashMapType<number, P, RandomStateType>[] | SliceMut
 	}]);
 	v = RustString.format(v2);
 	return v;
+}
+export interface FiledTypes {
+	readonly A0: unknown;
 }
 export type FiledRecord<
 	Self,
@@ -763,8 +774,9 @@ export type FilingRecord<
 		readonly isEq?: boolean | undefined;
 		"assertReceiverIsTotalEq"?(value: V): undefined;
 	}, required0: SortLayout) => DynBound<Applied<Associated1, [V]>, FiledObjectRecord<Applied<Associated1, [V]>, Applied<Associated0, [V]>>, FiledRecord<Applied<Associated1, [V]>, Applied<Associated0, [V]>>>;
+	readonly Held_drop?: (<V>(drop0?: (value: V) => void) => ((value: Applied<Associated1, [V]>) => void) | undefined) | undefined;
 };
-type Holder<V> = {
+export type Holder<V> = {
 	0: V;
 };
 export function fmt<V>(self: Holder<V>, f: FormatterType, dictionary1: {
@@ -1563,7 +1575,7 @@ export function charter<V>(self: Holder<V>, dictionary1: {
 	};
 	return v;
 }
-type Holding = {};
+export type Holding = {};
 export function hold<V>(self: Holding, value: V, dictionary1: {
 	"fmt"(value: V, formatter: FormatterType): unknown;
 } & {
@@ -1609,7 +1621,7 @@ export function hold<V>(self: Holding, value: V, dictionary1: {
 		}
 	}
 }
-function filed2<
+export function filed2<
 	S,
 	Associated0 extends TypeLambda = TypeLambda,
 	Associated1 extends TypeLambda = TypeLambda
@@ -1621,125 +1633,11 @@ function filed2<
 		}),
 		isEq: true
 	});
-	const s: Applied<Associated1, [string]> = held;
-	const vt = impl0<Applied<Associated0, [string]>>(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
-		...RefRecord.sharedPartialEq({
-			...Str.PartialEq,
-			isEq: true
-		}),
-		isEq: true
-	}, {
-		size: 16,
-		align: 8,
-		niche: {
-			offset: 0,
-			bytes: 8,
-			start: 1n,
-			end: 18446744073709551615n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "&str",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).part_0, layout0);
-	const inside: RustStringType = dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
-		...RefRecord.sharedPartialEq({
-			...Str.PartialEq,
-			isEq: true
-		}),
-		isEq: true
-	}, {
-		size: 16,
-		align: 8,
-		niche: {
-			offset: 0,
-			bytes: 8,
-			start: 1n,
-			end: 18446744073709551615n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "&str",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).filed(s, {
-		data: {} satisfies Plain,
-		layout: {
-			size: 0,
-			align: 1,
-			copy: false,
-			freeze: true,
-			dropFree: true,
-			name: "fixtures::associated_charted_places::Plain",
-			identity: "[identity]",
-			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-		},
-		vtable: {
-			...vt,
-			Charter: vt
-		}
-	});
-	const charter2: DynType<{
-		"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-		"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-		"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
-			readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
-		}, dictionary4: {
-			readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
-		}, dictionary5: {
-			readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
-		} & {
-			readonly isEq?: boolean | undefined;
-			"assertReceiverIsTotalEq"?(value: Applied<Associated0, [string]>): undefined;
-		}): undefined;
-	} & {
-		readonly Charter: {
-			"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-			"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-			"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
-				readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
-			}, dictionary4: {
-				readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
-			}, dictionary5: {
-				readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
-			} & {
-				readonly isEq?: boolean | undefined;
-				"assertReceiverIsTotalEq"?(value: Applied<Associated0, [string]>): undefined;
-			}): undefined;
-		};
-	} & {
-		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-		readonly [Dyn.COPY_KEY]?: string;
-		readonly [Dyn.PLACED]?: boolean;
-	}> = dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
-		...RefRecord.sharedPartialEq({
-			...Str.PartialEq,
-			isEq: true
-		}),
-		isEq: true
-	}, {
-		size: 16,
-		align: 8,
-		niche: {
-			offset: 0,
-			bytes: 8,
-			start: 1n,
-			end: 18446744073709551615n
-		},
-		copy: true,
-		freeze: true,
-		dropFree: true,
-		name: "&str",
-		identity: "[identity]",
-		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}).charter(held);
 	{
-		let unwound = false;
+		let unwound2 = false;
 		try {
-			let charts: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[] = Vec.made([HashMap.from([[0, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+			const s: Applied<Associated1, [string]> = held;
+			const vt = impl0<Applied<Associated0, [string]>>(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
 				...RefRecord.sharedPartialEq({
 					...Str.PartialEq,
 					isEq: true
@@ -1760,45 +1658,46 @@ function filed2<
 				name: "&str",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part(held, 12)] satisfies [number, Applied<Associated0, [string]>]] satisfies [number, Applied<Associated0, [string]>][], U8.Hash, {
-				...U8.PartialEq,
+			}).part_0, layout0);
+			const inside: RustStringType = dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+				...RefRecord.sharedPartialEq({
+					...Str.PartialEq,
+					isEq: true
+				}),
 				isEq: true
-			}, Layouts.tuple([{
-				size: 1,
-				align: 1,
-				copy: true,
-				freeze: true,
-				dropFree: true,
-				name: "u8",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, layout0]), HashMap.WIDE), HashMap.new(U8.Hash, {
-				...U8.PartialEq,
-				isEq: true
-			}, Layouts.tuple([{
-				size: 1,
-				align: 1,
-				copy: true,
-				freeze: true,
-				dropFree: true,
-				name: "u8",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}, layout0]), HashMap.WIDE) satisfies HashMapType<number, Applied<Associated0, [string]>, RandomStateType>] satisfies HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], Layouts.laid({
-				size: 48,
+			}, {
+				size: 16,
 				align: 8,
 				niche: {
 					offset: 0,
 					bytes: 8,
 					start: 1n,
 					end: 18446744073709551615n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "&str",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}).filed(s, {
+				data: {} satisfies Plain,
+				layout: {
+					size: 0,
+					align: 1,
+					copy: false,
+					freeze: true,
+					dropFree: true,
+					name: "fixtures::associated_charted_places::Plain",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt,
+					Charter: vt
 				}
-			}, false, true, false, [
-				"std::collections::hash::map::HashMap<u8, ",
-				layout0,
-				">"
-			]));
-			const dyn: DynType<{
+			});
+			const charter2: DynType<{
 				"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
 				"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
 				"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
@@ -1830,8 +1729,7 @@ function filed2<
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
-			}> = deref(charter2);
-			dyn.vtable.chart(dyn.data, charts, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+			}> = dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
 				...RefRecord.sharedPartialEq({
 					...Str.PartialEq,
 					isEq: true
@@ -1852,442 +1750,581 @@ function filed2<
 				name: "&str",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part(held, 13), dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
-				...RefRecord.sharedPartialEq({
-					...Str.PartialEq,
-					isEq: true
-				}),
-				isEq: true
-			}, {
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: true,
-				freeze: true,
-				dropFree: true,
-				name: "&str",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part(held, 14));
-			let last!: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>;
-			let patternValue: OptionType<HashMapType<number, Applied<Associated0, [string]>, RandomStateType>> = Vec.last(charts);
-			if (true && patternValue !== null && (last = patternValue, true)) {
-				HashMap.insert(last, 2, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
-					...RefRecord.sharedPartialEq({
-						...Str.PartialEq,
+			}).charter(held);
+			{
+				let unwound = false;
+				try {
+					let charts: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[] = Vec.made([HashMap.from([[0, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+						...RefRecord.sharedPartialEq({
+							...Str.PartialEq,
+							isEq: true
+						}),
 						isEq: true
-					}),
-					isEq: true
-				}, {
-					size: 16,
-					align: 8,
-					niche: {
-						offset: 0,
-						bytes: 8,
-						start: 1n,
-						end: 18446744073709551615n
-					},
-					copy: true,
-					freeze: true,
-					dropFree: true,
-					name: "&str",
-					identity: "[identity]",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}).part(held, 15));
+					}, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part(held, 12)] satisfies [number, Applied<Associated0, [string]>]] satisfies [number, Applied<Associated0, [string]>][], U8.Hash, {
+						...U8.PartialEq,
+						isEq: true
+					}, Layouts.tuple([{
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "u8",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, layout0]), HashMap.WIDE), HashMap.new(U8.Hash, {
+						...U8.PartialEq,
+						isEq: true
+					}, Layouts.tuple([{
+						size: 1,
+						align: 1,
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "u8",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}, layout0]), HashMap.WIDE) satisfies HashMapType<number, Applied<Associated0, [string]>, RandomStateType>] satisfies HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], Layouts.laid({
+						size: 48,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						}
+					}, false, true, false, [
+						"std::collections::hash::map::HashMap<u8, ",
+						layout0,
+						">"
+					]));
+					const dyn: DynType<{
+						"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+						"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+						"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
+							readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
+						}, dictionary4: {
+							readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
+						}, dictionary5: {
+							readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
+						} & {
+							readonly isEq?: boolean | undefined;
+							"assertReceiverIsTotalEq"?(value: Applied<Associated0, [string]>): undefined;
+						}): undefined;
+					} & {
+						readonly Charter: {
+							"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+							"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+							"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
+								readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
+							}, dictionary4: {
+								readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
+							}, dictionary5: {
+								readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
+							} & {
+								readonly isEq?: boolean | undefined;
+								"assertReceiverIsTotalEq"?(value: Applied<Associated0, [string]>): undefined;
+							}): undefined;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(charter2);
+					dyn.vtable.chart(dyn.data, charts, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+						...RefRecord.sharedPartialEq({
+							...Str.PartialEq,
+							isEq: true
+						}),
+						isEq: true
+					}, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part(held, 13), dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+						...RefRecord.sharedPartialEq({
+							...Str.PartialEq,
+							isEq: true
+						}),
+						isEq: true
+					}, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part(held, 14));
+					let last!: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>;
+					let patternValue: OptionType<HashMapType<number, Applied<Associated0, [string]>, RandomStateType>> = Vec.last(charts);
+					if (true && patternValue !== null && (last = patternValue, true)) {
+						HashMap.insert(last, 2, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+							...RefRecord.sharedPartialEq({
+								...Str.PartialEq,
+								isEq: true
+							}),
+							isEq: true
+						}, {
+							size: 16,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: true,
+							freeze: true,
+							dropFree: true,
+							name: "&str",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}).part(held, 15));
+					}
+					let files: BTreeMapType<number, Applied<Associated0, [string]>[]> = BTreeMap.new(U8.Ord) satisfies BTreeMapType<number, Applied<Associated0, [string]>[]>;
+					const dyn2: DynType<{
+						"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+						"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+						"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
+							readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
+						}, dictionary4: {
+							readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
+						}, dictionary5: {
+							readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
+						} & {
+							readonly isEq?: boolean | undefined;
+							"assertReceiverIsTotalEq"?(value: Applied<Associated0, [string]>): undefined;
+						}): undefined;
+					} & {
+						readonly Charter: {
+							"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+							"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+							"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
+								readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
+							}, dictionary4: {
+								readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
+							}, dictionary5: {
+								readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
+							} & {
+								readonly isEq?: boolean | undefined;
+								"assertReceiverIsTotalEq"?(value: Applied<Associated0, [string]>): undefined;
+							}): undefined;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(charter2);
+					dyn2.vtable.file(dyn2.data, files, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+						...RefRecord.sharedPartialEq({
+							...Str.PartialEq,
+							isEq: true
+						}),
+						isEq: true
+					}, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part(held, 16), dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+						...RefRecord.sharedPartialEq({
+							...Str.PartialEq,
+							isEq: true
+						}),
+						isEq: true
+					}, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part(held, 17));
+					let sets: BTreeSetType<Applied<Associated0, [string]>>[] = Vec.made([BTreeSet.new(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+						...RefRecord.sharedPartialEq({
+							...Str.PartialEq,
+							isEq: true
+						}),
+						isEq: true
+					}, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part_2) satisfies BTreeSetType<Applied<Associated0, [string]>>] satisfies BTreeSetType<Applied<Associated0, [string]>>[], Layouts.laid({
+						size: 24,
+						align: 8
+					}, false, true, false, [
+						"alloc::collections::btree::set::BTreeSet<",
+						layout0,
+						">"
+					]));
+					const dyn3: DynType<{
+						"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+						"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+						"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
+							readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
+						}, dictionary4: {
+							readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
+						}, dictionary5: {
+							readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
+						} & {
+							readonly isEq?: boolean | undefined;
+							"assertReceiverIsTotalEq"?(value: Applied<Associated0, [string]>): undefined;
+						}): undefined;
+					} & {
+						readonly Charter: {
+							"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+							"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
+							"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
+								readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
+							}, dictionary4: {
+								readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
+							}, dictionary5: {
+								readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
+							} & {
+								readonly isEq?: boolean | undefined;
+								"assertReceiverIsTotalEq"?(value: Applied<Associated0, [string]>): undefined;
+							}): undefined;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(charter2);
+					dyn3.vtable.sort(dyn3.data, sets, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+						...RefRecord.sharedPartialEq({
+							...Str.PartialEq,
+							isEq: true
+						}),
+						isEq: true
+					}, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part(held, 18), dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+						...RefRecord.sharedPartialEq({
+							...Str.PartialEq,
+							isEq: true
+						}),
+						isEq: true
+					}, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part(held, 19), dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+						...RefRecord.sharedPartialEq({
+							...Str.PartialEq,
+							isEq: true
+						}),
+						isEq: true
+					}, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part_2, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+						...RefRecord.sharedPartialEq({
+							...Str.PartialEq,
+							isEq: true
+						}),
+						isEq: true
+					}, {
+						size: 16,
+						align: 8,
+						niche: {
+							offset: 0,
+							bytes: 8,
+							start: 1n,
+							end: 18446744073709551615n
+						},
+						copy: true,
+						freeze: true,
+						dropFree: true,
+						name: "&str",
+						identity: "[identity]",
+						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+					}).part_3, {
+						...dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+							...RefRecord.sharedPartialEq({
+								...Str.PartialEq,
+								isEq: true
+							}),
+							isEq: true
+						}, {
+							size: 16,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: true,
+							freeze: true,
+							dropFree: true,
+							name: "&str",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}).part_4,
+						isEq: true
+					});
+					let v!: RustStringType;
+					let v2!: Arguments;
+					const args: [RustStringType, RustStringType, BTreeMapType<number, Applied<Associated0, [string]>[]>, BTreeSetType<Applied<Associated0, [string]>>[]] = [
+						charted<Applied<Associated0, [string]>>(charts, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+							...RefRecord.sharedPartialEq({
+								...Str.PartialEq,
+								isEq: true
+							}),
+							isEq: true
+						}, {
+							size: 16,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: true,
+							freeze: true,
+							dropFree: true,
+							name: "&str",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}).part_0, layout0),
+						inside,
+						files,
+						sets
+					] satisfies [RustStringType, RustStringType, BTreeMapType<number, Applied<Associated0, [string]>[]>, BTreeSetType<Applied<Associated0, [string]>>[]];
+					const args2: Argument[] = [
+						Fmt.arg(args[1], RustString.Display.fmt),
+						Fmt.arg(args[0], RustString.Display.fmt),
+						Fmt.arg(args[2], BTreeMap.Debug(U8.Debug, Vec.Debug(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+							...RefRecord.sharedPartialEq({
+								...Str.PartialEq,
+								isEq: true
+							}),
+							isEq: true
+						}, {
+							size: 16,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: true,
+							freeze: true,
+							dropFree: true,
+							name: "&str",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}).part_0)).fmt),
+						Fmt.arg(args[3], Vec.Debug(BTreeSet.Debug(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
+							...RefRecord.sharedPartialEq({
+								...Str.PartialEq,
+								isEq: true
+							}),
+							isEq: true
+						}, {
+							size: 16,
+							align: 8,
+							niche: {
+								offset: 0,
+								bytes: 8,
+								start: 1n,
+								end: 18446744073709551615n
+							},
+							copy: true,
+							freeze: true,
+							dropFree: true,
+							name: "&str",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						}).part_0)).fmt)
+					] satisfies Argument[];
+					v2 = Fmt.compose([
+						"",
+						" | ",
+						" | ",
+						" | ",
+						""
+					], args2, [
+						{
+							arg: 0,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 1,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 2,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						},
+						{
+							arg: 3,
+							fill: " ",
+							align: null,
+							sign: null,
+							alternate: false,
+							zeroPad: false,
+							width: null,
+							precision: null,
+							debugHex: null
+						}
+					]);
+					v = RustString.format(v2);
+					return v;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Dyn.drop(charter2);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Dyn.drop(charter2);
+					}
+				}
 			}
-			let files: BTreeMapType<number, Applied<Associated0, [string]>[]> = BTreeMap.new(U8.Ord) satisfies BTreeMapType<number, Applied<Associated0, [string]>[]>;
-			const dyn2: DynType<{
-				"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-				"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-				"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
-					readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
-				}, dictionary4: {
-					readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
-				}, dictionary5: {
-					readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
-				} & {
-					readonly isEq?: boolean | undefined;
-					"assertReceiverIsTotalEq"?(value: Applied<Associated0, [string]>): undefined;
-				}): undefined;
-			} & {
-				readonly Charter: {
-					"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-					"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-					"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
-						readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
-					}, dictionary4: {
-						readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
-					}, dictionary5: {
-						readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
-					} & {
-						readonly isEq?: boolean | undefined;
-						"assertReceiverIsTotalEq"?(value: Applied<Associated0, [string]>): undefined;
-					}): undefined;
-				};
-			} & {
-				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-				readonly [Dyn.COPY_KEY]?: string;
-				readonly [Dyn.PLACED]?: boolean;
-			}> = deref(charter2);
-			dyn2.vtable.file(dyn2.data, files, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
-				...RefRecord.sharedPartialEq({
-					...Str.PartialEq,
-					isEq: true
-				}),
-				isEq: true
-			}, {
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: true,
-				freeze: true,
-				dropFree: true,
-				name: "&str",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part(held, 16), dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
-				...RefRecord.sharedPartialEq({
-					...Str.PartialEq,
-					isEq: true
-				}),
-				isEq: true
-			}, {
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: true,
-				freeze: true,
-				dropFree: true,
-				name: "&str",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part(held, 17));
-			let sets: BTreeSetType<Applied<Associated0, [string]>>[] = Vec.made([BTreeSet.new(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
-				...RefRecord.sharedPartialEq({
-					...Str.PartialEq,
-					isEq: true
-				}),
-				isEq: true
-			}, {
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: true,
-				freeze: true,
-				dropFree: true,
-				name: "&str",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part_2) satisfies BTreeSetType<Applied<Associated0, [string]>>] satisfies BTreeSetType<Applied<Associated0, [string]>>[], Layouts.laid({
-				size: 24,
-				align: 8
-			}, false, true, false, [
-				"alloc::collections::btree::set::BTreeSet<",
-				layout0,
-				">"
-			]));
-			const dyn3: DynType<{
-				"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-				"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-				"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
-					readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
-				}, dictionary4: {
-					readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
-				}, dictionary5: {
-					readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
-				} & {
-					readonly isEq?: boolean | undefined;
-					"assertReceiverIsTotalEq"?(value: Applied<Associated0, [string]>): undefined;
-				}): undefined;
-			} & {
-				readonly Charter: {
-					"chart"(arg0: unknown, arg1: HashMapType<number, Applied<Associated0, [string]>, RandomStateType>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-					"file"(arg0: unknown, arg1: BTreeMapType<number, Applied<Associated0, [string]>[]>, arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>): undefined;
-					"sort"(arg0: unknown, arg1: BTreeSetType<Applied<Associated0, [string]>>[], arg2: Applied<Associated0, [string]>, arg3: Applied<Associated0, [string]>, dictionary3: {
-						readonly cmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>) => OrderingType;
-					}, dictionary4: {
-						readonly partialCmp: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => OptionType<OrderingType>;
-					}, dictionary5: {
-						readonly eq: (left: Applied<Associated0, [string]>, right: Applied<Associated0, [string]>, at?: LocationType) => boolean;
-					} & {
-						readonly isEq?: boolean | undefined;
-						"assertReceiverIsTotalEq"?(value: Applied<Associated0, [string]>): undefined;
-					}): undefined;
-				};
-			} & {
-				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
-				readonly [Dyn.COPY_KEY]?: string;
-				readonly [Dyn.PLACED]?: boolean;
-			}> = deref(charter2);
-			dyn3.vtable.sort(dyn3.data, sets, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
-				...RefRecord.sharedPartialEq({
-					...Str.PartialEq,
-					isEq: true
-				}),
-				isEq: true
-			}, {
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: true,
-				freeze: true,
-				dropFree: true,
-				name: "&str",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part(held, 18), dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
-				...RefRecord.sharedPartialEq({
-					...Str.PartialEq,
-					isEq: true
-				}),
-				isEq: true
-			}, {
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: true,
-				freeze: true,
-				dropFree: true,
-				name: "&str",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part(held, 19), dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
-				...RefRecord.sharedPartialEq({
-					...Str.PartialEq,
-					isEq: true
-				}),
-				isEq: true
-			}, {
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: true,
-				freeze: true,
-				dropFree: true,
-				name: "&str",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part_2, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
-				...RefRecord.sharedPartialEq({
-					...Str.PartialEq,
-					isEq: true
-				}),
-				isEq: true
-			}, {
-				size: 16,
-				align: 8,
-				niche: {
-					offset: 0,
-					bytes: 8,
-					start: 1n,
-					end: 18446744073709551615n
-				},
-				copy: true,
-				freeze: true,
-				dropFree: true,
-				name: "&str",
-				identity: "[identity]",
-				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-			}).part_3, {
-				...dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
-					...RefRecord.sharedPartialEq({
-						...Str.PartialEq,
-						isEq: true
-					}),
-					isEq: true
-				}, {
-					size: 16,
-					align: 8,
-					niche: {
-						offset: 0,
-						bytes: 8,
-						start: 1n,
-						end: 18446744073709551615n
-					},
-					copy: true,
-					freeze: true,
-					dropFree: true,
-					name: "&str",
-					identity: "[identity]",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}).part_4,
-				isEq: true
-			});
-			let v!: RustStringType;
-			let v2!: Arguments;
-			const args: [RustStringType, RustStringType, BTreeMapType<number, Applied<Associated0, [string]>[]>, BTreeSetType<Applied<Associated0, [string]>>[]] = [
-				charted<Applied<Associated0, [string]>>(charts, dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
-					...RefRecord.sharedPartialEq({
-						...Str.PartialEq,
-						isEq: true
-					}),
-					isEq: true
-				}, {
-					size: 16,
-					align: 8,
-					niche: {
-						offset: 0,
-						bytes: 8,
-						start: 1n,
-						end: 18446744073709551615n
-					},
-					copy: true,
-					freeze: true,
-					dropFree: true,
-					name: "&str",
-					identity: "[identity]",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}).part_0, layout0),
-				inside,
-				files,
-				sets
-			] satisfies [RustStringType, RustStringType, BTreeMapType<number, Applied<Associated0, [string]>[]>, BTreeSetType<Applied<Associated0, [string]>>[]];
-			const args2: Argument[] = [
-				Fmt.arg(args[1], RustString.Display.fmt),
-				Fmt.arg(args[0], RustString.Display.fmt),
-				Fmt.arg(args[2], BTreeMap.Debug(U8.Debug, Vec.Debug(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
-					...RefRecord.sharedPartialEq({
-						...Str.PartialEq,
-						isEq: true
-					}),
-					isEq: true
-				}, {
-					size: 16,
-					align: 8,
-					niche: {
-						offset: 0,
-						bytes: 8,
-						start: 1n,
-						end: 18446744073709551615n
-					},
-					copy: true,
-					freeze: true,
-					dropFree: true,
-					name: "&str",
-					identity: "[identity]",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}).part_0)).fmt),
-				Fmt.arg(args[3], Vec.Debug(BTreeSet.Debug(dictionary1.held_0(Str.Debug, RefRecord.cloneShared<string>(), Str.Ord, RefRecord.sharedPartialOrd(Str.PartialOrd), {
-					...RefRecord.sharedPartialEq({
-						...Str.PartialEq,
-						isEq: true
-					}),
-					isEq: true
-				}, {
-					size: 16,
-					align: 8,
-					niche: {
-						offset: 0,
-						bytes: 8,
-						start: 1n,
-						end: 18446744073709551615n
-					},
-					copy: true,
-					freeze: true,
-					dropFree: true,
-					name: "&str",
-					identity: "[identity]",
-					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}).part_0)).fmt)
-			] satisfies Argument[];
-			v2 = Fmt.compose([
-				"",
-				" | ",
-				" | ",
-				" | ",
-				""
-			], args2, [
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				{
-					arg: 0,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				},
-				{
-					arg: 1,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				},
-				{
-					arg: 2,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
-				},
-				{
-					arg: 3,
-					fill: " ",
-					align: null,
-					sign: null,
-					alternate: false,
-					zeroPad: false,
-					width: null,
-					precision: null,
-					debugHex: null
+					const glue = dictionary1.Held_drop?.(void 0);
+					if (glue !== void 0) {
+						glue(held);
+					}
 				}
-			]);
-			v = RustString.format(v2);
-			return v;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				Dyn.drop(charter2);
 			});
-			throw thrown;
+			throw thrown2;
 		} finally {
-			if (!unwound) {
-				Dyn.drop(charter2);
+			if (!unwound2) {
+				{
+					const glue = dictionary1.Held_drop?.(void 0);
+					if (glue !== void 0) {
+						glue(held);
+					}
+				}
 			}
 		}
 	}
@@ -2712,6 +2749,11 @@ export const impl3 = {
 	}, drop0?: (value: V) => void): Holder<V> => {
 		return hold(arg0, arg1, dictionary1, dictionary2, dictionary3, dictionary4, dictionary5, drop0);
 	},
+	Held_drop: <V>(drop?: (value: V) => void): ((value: Holder<V>) => void) | undefined => {
+		return (value: Holder<V>): void => {
+			dropGlue12(value, drop);
+		};
+	},
 	held_0: <V>(dictionary1: {
 		"fmt"(value: V, formatter: FormatterType): unknown;
 	} & {
@@ -2825,19 +2867,10 @@ export const impl3 = {
 			"assertReceiverIsTotalEq"?(value: [V, number]): undefined;
 		};
 		readonly Part_drop?: ((value: [V, number]) => void) | undefined;
-	} & {
-		readonly Debug: {
-			"fmt"(value: Holder<V>, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
 	} => {
-		return {
-			...impl2<V>(dictionary1, dictionary2, dictionary3, dictionary4, {
-				...dictionary5,
-				isEq: true
-			}, impl1<V>(dictionary1), required0),
-			Debug: impl1<V>(dictionary1)
-		};
+		return impl2<V>(dictionary1, dictionary2, dictionary3, dictionary4, {
+			...dictionary5,
+			isEq: true
+		}, impl1<V>(dictionary1), required0);
 	}
 };

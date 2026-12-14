@@ -1,0 +1,39 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./reaching_tool.std-locations.ts";
+import { U8, Island, Discriminant, Layouts } from "@rydshift/mirror";
+Layouts.setTabled([[
+	"[identity]",
+	["[identity]"],
+	{
+		size: 4,
+		align: 2,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "(u16, u8)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}
+], [
+	"[identity]",
+	["[identity]"],
+	{
+		size: 8,
+		align: 4,
+		niche: {
+			offset: 0,
+			bytes: 4,
+			start: 0n,
+			end: 1114111n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "(char, u8)",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}
+]]);
+Island.setTabledCodecs([]);

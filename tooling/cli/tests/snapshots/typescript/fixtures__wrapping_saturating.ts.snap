@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I16, I32, I64, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, some, panicLiteral, unwinding, Option, ref, Ordering, Discriminant, HashMap, HashSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, HashSetType, RustStringType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
+import { I8, I16, I32, I64, U8, U16, U32, U64, Usize, IntegerCrossing, Bool, RustString, Fmt, print, Vec, Cmp, some, panicLiteral, unwinding, Option, ref, lent, Ordering, Discriminant, HashMap, HashSet, Iter, Location, Hasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, HashSetType, RustStringType, HasherType, HasherRecord, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/wrapping_saturating.rs", 19, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/wrapping_saturating.rs", 23, 5);
 const stdSite0 = Location.librarySite("library/core/src/num/wrapping.rs", 566, 1);
@@ -12,7 +12,7 @@ const panicSite2 = Location.at("tooling/fixtures/src/wrapping_saturating.rs", 78
 const panicSite3 = Location.at("tooling/fixtures/src/wrapping_saturating.rs", 80, 5);
 const stdSite2 = Location.librarySite("library/core/src/num/saturating.rs", 555, 1);
 const stdSite3 = Location.librarySite("library/core/src/num/saturating.rs", 555, 1);
-type Counters = {
+export type Counters = {
 	turns: number;
 	level: number;
 };
@@ -55,9 +55,9 @@ export function cmp(self: Counters, other: Counters): OrderingType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-export function hash<__H>(self: Counters, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	U8.Hash.hash(self.turns, state);
-	return I8.Hash.hash(self.level, state);
+export function hash<__H>(self: Counters, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	U8.Hash.hash(self.turns, Hasher.ofHybrid(state, dictionary1));
+	return I8.Hash.hash(self.level, Hasher.ofHybrid(state, dictionary1));
 }
 export function default_(): Counters {
 	return {
@@ -65,7 +65,7 @@ export function default_(): Counters {
 		level: I8.Default.default() satisfies number
 	} satisfies Counters;
 }
-function doubled<T>(value: T, dictionary1: {
+export function doubled<T>(value: T, dictionary1: {
 	readonly add: (left: T, right: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -78,7 +78,7 @@ function doubled<T>(value: T, dictionary1: {
 }): T {
 	return dictionary1.add(dictionary2.clone(value), dictionary2.clone(value), panicSite0);
 }
-function negated<T>(value: T, dictionary1: {
+export function negated<T>(value: T, dictionary1: {
 	readonly neg: (value: T, at?: LocationType) => T;
 } & {
 	readonly Output_drop?: ((value: T) => void) | undefined;
@@ -110,7 +110,7 @@ function negated<T>(value: T, dictionary1: {
 		}
 	}
 }
-function shown<T>(value: T, dictionary1: {
+export function shown<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 }, drop0?: (value: T) => void): RustStringType {
 	{
@@ -150,7 +150,7 @@ function shown<T>(value: T, dictionary1: {
 		}
 	}
 }
-function wrapping(): undefined {
+export function wrapping(): undefined {
 	const big: number = 250;
 	const small: number = 10;
 	let v!: Arguments;
@@ -639,7 +639,7 @@ function wrapping(): undefined {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function saturating(): undefined {
+export function saturating(): undefined {
 	const big: number = 120;
 	const small: number = -100;
 	let v!: Arguments;
@@ -1286,7 +1286,7 @@ function saturating(): undefined {
 	print(v13);
 	return;
 }
-function formats(): undefined {
+export function formats(): undefined {
 	const value: number = -42;
 	let v!: Arguments;
 	const args: [number] = [value] satisfies [number];
@@ -1582,7 +1582,7 @@ function formats(): undefined {
 	print(v6);
 	return;
 }
-function values(): undefined {
+export function values(): undefined {
 	let sorted: number[] = Vec.made([
 		3,
 		1,
@@ -2183,8 +2183,8 @@ export const impl7 = { partialCmp: (arg0: Counters, arg1: Counters, _at?: Locati
 export const impl8 = { cmp: (arg0: Counters, arg1: Counters): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl9 = { hash: <__H>(arg0: Counters, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl9 = { hash: <__H>(arg0: Counters, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
 export const impl10 = { default: (): Counters => {
 	return default_();

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Bool, Str, Fmt, print, some, ok, err, panicArguments, unwinding, Option, Result, ref, Never, Iter, Location } from "@rydshift/mirror";
+import { Bool, Str, Fmt, print, some, ok, err, panicArguments, unwinding, Option, Result, ref, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, FormatterType, FmtErrorType, ArrayIter } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_drop_options.rs", 24, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/std_drop_options.rs", 40, 9);
@@ -50,11 +50,11 @@ function dropGlue4(value: ResultType<PanickingDefault, Noisy>): void {
 		dropGlue1(value.error);
 	}
 }
-type Noisy = {
+export type Noisy = {
 	name: string;
 	panic: boolean;
 };
-const Noisy = {
+export const Noisy = {
 	quiet: function(name: string): Noisy {
 		return {
 			name,
@@ -102,19 +102,18 @@ export function drop(self: Noisy): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite0);
+		return panicArguments(v2, panicSite0);
 	}
 }
 export function default_(): Noisy {
 	print(Fmt.compose(["make default\n"], [], []));
 	return Noisy.quiet("default value");
 }
-type PanickingDefault = {};
+export type PanickingDefault = {};
 export function default_2(): PanickingDefault {
-	panicArguments(Fmt.compose(["making the default panics"], [], []), panicSite1);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["making the default panics"], [], []), panicSite1);
 }
-function unwrapDefault<
+export function unwrapDefault<
 	Value,
 	Parameter1
 >(result: ResultType<Value, Parameter1>, dictionary2: {
@@ -175,7 +174,7 @@ function unwrapDefault<
 		}
 	}
 }
-function failed(error: Noisy): ResultType<Noisy, Noisy> {
+export function failed(error: Noisy): ResultType<Noisy, Noisy> {
 	let live = true;
 	{
 		let unwound = false;
@@ -199,7 +198,7 @@ function failed(error: Noisy): ResultType<Noisy, Noisy> {
 		}
 	}
 }
-function succeeded(value: Noisy): ResultType<Noisy, Noisy> {
+export function succeeded(value: Noisy): ResultType<Noisy, Noisy> {
 	let live = true;
 	{
 		let unwound = false;

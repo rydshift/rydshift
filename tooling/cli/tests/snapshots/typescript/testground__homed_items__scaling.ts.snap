@@ -8,21 +8,21 @@ const panicSite0 = Location.at("tooling/testground/src/homed_items.rs", 64, 22);
 export function scaler(factor: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_140032(factor);
+	return closureOf$[crate]_146911(factor);
 }
-const closureOf$[crate]_140032 = (factor2: number): {
+const closureOf$[crate]_146911 = (factor2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const factor3: number = factor2;
-	return Island.closureMade("[crate]:140032", [factor2], (value: number): number => {
+	return Island.closureMade("[crate]:146911", [factor2], (value: number): number => {
 		return U32.mul(value, factor3, panicSite0);
 	});
 };
-Island.registerClosure("[crate]:140032", Island.of<[number]>({
+Island.registerClosure("[crate]:146911", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u32.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u32.decode(reader)];
 	}
-}), closureOf$[crate]_140032);
+}), closureOf$[crate]_146911);

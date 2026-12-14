@@ -1,9 +1,9 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_threads.std-locations.ts";
-import { U8, U32, Bool, Str, Fmt, Dyn, print, Island, some, ok, err, panicLiteral, unwinding, Option, Result, Never, Discriminant, Unwind, Location } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
+import { U8, U32, Bool, Str, Fmt, Dyn, print, Island, some, ok, err, panicLiteral, unwinding, Option, Result, Discriminant, Unwind, Location } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument } from "@rydshift/mirror";
 import { island } from "./fixtures_threads.island.ts";
 const panicSite0 = Location.at("tooling/fixtures/threads/src/threads_payloads.rs", 44, 50);
 const panicSite1 = Location.at("tooling/fixtures/threads/src/threads_payloads.rs", 55, 51);
@@ -17,14 +17,14 @@ const panicSite8 = Location.at("tooling/fixtures/threads/src/threads_payloads.rs
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-function dropGlue1(value: Result<number, Dyn<{
+function dropGlue1(value: ResultType<number, DynType<{
 	readonly typeId: string;
 } & {
 	readonly Any: {
 		readonly typeId: string;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>>): void {
@@ -32,7 +32,7 @@ function dropGlue1(value: Result<number, Dyn<{
 		Dyn.drop(value.error);
 	}
 }
-type Noisy = {
+export type Noisy = {
 	0: number;
 };
 export function drop(self: Noisy): undefined {
@@ -54,14 +54,14 @@ export function drop(self: Noisy): undefined {
 	return;
 }
 export function droppedPayload(): boolean {
-	const caught: Result<number, Dyn<{
+	const caught: ResultType<number, DynType<{
 		readonly typeId: string;
 	} & {
 		readonly Any: {
 			readonly typeId: string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>> = Unwind.catchUnwind((): number => {
@@ -79,6 +79,7 @@ export function droppedPayload(): boolean {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&str",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -94,6 +95,7 @@ export function droppedPayload(): boolean {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::string::String",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -103,6 +105,7 @@ export function droppedPayload(): boolean {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "fixtures_threads::threads_payloads::Noisy",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -121,6 +124,7 @@ export function droppedPayload(): boolean {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -136,6 +140,7 @@ export function droppedPayload(): boolean {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -169,14 +174,14 @@ export function droppedPayload(): boolean {
 	}
 }
 export function downcastPayload(): number {
-	const payload: Dyn<{
+	const payload: DynType<{
 		readonly typeId: string;
 	} & {
 		readonly Any: {
 			readonly typeId: string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
@@ -194,6 +199,7 @@ export function downcastPayload(): number {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&str",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -209,6 +215,7 @@ export function downcastPayload(): number {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::string::String",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -218,6 +225,7 @@ export function downcastPayload(): number {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "fixtures_threads::threads_payloads::Noisy",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -236,6 +244,7 @@ export function downcastPayload(): number {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -251,6 +260,7 @@ export function downcastPayload(): number {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -262,26 +272,26 @@ export function downcastPayload(): number {
 		try {
 			let v!: number;
 			live = false;
-			const object_: Dyn<{
+			const object_: DynType<{
 				readonly typeId: string;
 			} & {
 				readonly Any: {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = payload;
 			const identity = "[identity]";
-			let patternValue: Result<Noisy, Dyn<{
+			let patternValue: ResultType<Noisy, DynType<{
 				readonly typeId: string;
 			} & {
 				readonly Any: {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>> = Dyn.holds<Noisy>(object_.data, object_.vtable, identity) ? ok(object_.data) : err(object_);
@@ -321,14 +331,14 @@ export function downcastPayload(): number {
 					}
 				}
 			}
-			let other!: Dyn<{
+			let other!: DynType<{
 				readonly typeId: string;
 			} & {
 				readonly Any: {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>;
@@ -338,14 +348,14 @@ export function downcastPayload(): number {
 					try {
 						matched = true;
 						let v3!: Arguments;
-						const object_2: Dyn<{
+						const object_2: DynType<{
 							readonly typeId: string;
 						} & {
 							readonly Any: {
 								readonly typeId: string;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = other;
@@ -402,14 +412,14 @@ export function downcastPayload(): number {
 	}
 }
 export function failedDowncast(): boolean {
-	const payload: Dyn<{
+	const payload: DynType<{
 		readonly typeId: string;
 	} & {
 		readonly Any: {
 			readonly typeId: string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
@@ -427,6 +437,7 @@ export function failedDowncast(): boolean {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&str",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -442,6 +453,7 @@ export function failedDowncast(): boolean {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::string::String",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -451,6 +463,7 @@ export function failedDowncast(): boolean {
 			align: 4,
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "fixtures_threads::threads_payloads::Noisy",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -469,6 +482,7 @@ export function failedDowncast(): boolean {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -484,6 +498,7 @@ export function failedDowncast(): boolean {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -494,26 +509,26 @@ export function failedDowncast(): boolean {
 		let unwound2 = false;
 		try {
 			live = false;
-			const object_: Dyn<{
+			const object_: DynType<{
 				readonly typeId: string;
 			} & {
 				readonly Any: {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = payload;
 			const identity = "[identity]";
-			let patternValue: Result<string, Dyn<{
+			let patternValue: ResultType<string, DynType<{
 				readonly typeId: string;
 			} & {
 				readonly Any: {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>> = Dyn.holds<string>(object_.data, object_.vtable, identity) ? ok(object_.data) : err(object_);
@@ -538,14 +553,14 @@ export function failedDowncast(): boolean {
 				print(v);
 				return false;
 			}
-			let payload2!: Dyn<{
+			let payload2!: DynType<{
 				readonly typeId: string;
 			} & {
 				readonly Any: {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>;
@@ -555,23 +570,23 @@ export function failedDowncast(): boolean {
 					let unwound = false;
 					try {
 						matched = true;
-						const object_2: Dyn<{
+						const object_2: DynType<{
 							readonly typeId: string;
 						} & {
 							readonly Any: {
 								readonly typeId: string;
 							};
 						} & {
-							[Dyn.DROP_GLUE]?(value: unknown): void;
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
 						}> = payload2;
 						const identity2 = "[identity]";
-						const held: Option<number> = Option.map(Dyn.holds<Noisy>(object_2.data, object_2.vtable, identity2) ? some(object_2.data) : null, (noisy: Noisy): number => {
+						const held: OptionType<number> = Option.map(Dyn.holds<Noisy>(object_2.data, object_2.vtable, identity2) ? some(object_2.data) : null, (noisy: Noisy): number => {
 							return noisy[0];
 						});
 						let v2!: Arguments;
-						const args3: [Option<number>] = [held] satisfies [Option<number>];
+						const args3: [OptionType<number>] = [held] satisfies [OptionType<number>];
 						const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 						v2 = Fmt.compose(["given back holding noisy ", "\n"], args4, [{
 							arg: 0,
@@ -624,26 +639,26 @@ export function failedDowncast(): boolean {
 		}
 	}
 }
-export function resumed(): Option<number> {
-	const second: Dyn<{
+export function resumed(): OptionType<number> {
+	const second: DynType<{
 		readonly typeId: string;
 	} & {
 		readonly Any: {
 			readonly typeId: string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
-		const first: Dyn<{
+		const first: DynType<{
 			readonly typeId: string;
 		} & {
 			readonly Any: {
 				readonly typeId: string;
 			};
 		} & {
-			[Dyn.DROP_GLUE]?(value: unknown): void;
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}> = Result.unwrapErr(Unwind.catchUnwind((): number => {
@@ -661,6 +676,7 @@ export function resumed(): Option<number> {
 					},
 					copy: true,
 					freeze: true,
+					dropFree: true,
 					name: "&str",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -676,6 +692,7 @@ export function resumed(): Option<number> {
 					},
 					copy: false,
 					freeze: true,
+					dropFree: false,
 					name: "alloc::string::String",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -685,6 +702,7 @@ export function resumed(): Option<number> {
 				align: 4,
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "fixtures_threads::threads_payloads::Noisy",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -703,6 +721,7 @@ export function resumed(): Option<number> {
 				},
 				copy: true,
 				freeze: true,
+				dropFree: true,
 				name: "&str",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -718,6 +737,7 @@ export function resumed(): Option<number> {
 				},
 				copy: false,
 				freeze: true,
+				dropFree: false,
 				name: "alloc::string::String",
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -743,6 +763,7 @@ export function resumed(): Option<number> {
 						},
 						copy: true,
 						freeze: true,
+						dropFree: true,
 						name: "&str",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -758,6 +779,7 @@ export function resumed(): Option<number> {
 						},
 						copy: false,
 						freeze: true,
+						dropFree: false,
 						name: "alloc::string::String",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -793,6 +815,7 @@ export function resumed(): Option<number> {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -808,6 +831,7 @@ export function resumed(): Option<number> {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -817,19 +841,19 @@ export function resumed(): Option<number> {
 	{
 		let unwound2 = false;
 		try {
-			const object_: Dyn<{
+			const object_: DynType<{
 				readonly typeId: string;
 			} & {
 				readonly Any: {
 					readonly typeId: string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = second;
 			const identity = "[identity]";
-			const held: Option<number> = Option.map(Dyn.holds<Noisy>(object_.data, object_.vtable, identity) ? some(object_.data) : null, (noisy: Noisy): number => {
+			const held: OptionType<number> = Option.map(Dyn.holds<Noisy>(object_.data, object_.vtable, identity) ? some(object_.data) : null, (noisy: Noisy): number => {
 				return noisy[0];
 			});
 			print(Fmt.compose(["caught noisy 4 again\n"], [], []));
@@ -907,7 +931,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [Option<number>] = [resumed()] satisfies [Option<number>];
+	const args7: [OptionType<number>] = [resumed()] satisfies [OptionType<number>];
 	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 	v4 = Fmt.compose(["resumed held ", "\n"], args8, [{
 		arg: 0,
@@ -955,7 +979,7 @@ export function main(): undefined {
 }
 export function panicCaseUncaught(): undefined {
 	print(Fmt.compose(["panicking with noisy 8\n"], [], []));
-	Unwind.panicAny({ 0: 8 } satisfies Noisy, "[identity]", {
+	return Unwind.panicAny({ 0: 8 } satisfies Noisy, "[identity]", {
 		literal: "[identity]",
 		formatted: "[identity]",
 		literalLayout: {
@@ -969,6 +993,7 @@ export function panicCaseUncaught(): undefined {
 			},
 			copy: true,
 			freeze: true,
+			dropFree: true,
 			name: "&str",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -984,6 +1009,7 @@ export function panicCaseUncaught(): undefined {
 			},
 			copy: false,
 			freeze: true,
+			dropFree: false,
 			name: "alloc::string::String",
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -993,9 +1019,9 @@ export function panicCaseUncaught(): undefined {
 		align: 4,
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "fixtures_threads::threads_payloads::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, dropGlue0);
-	return Never.unreachable();
 }

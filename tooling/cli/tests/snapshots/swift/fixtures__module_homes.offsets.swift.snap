@@ -1,0 +1,48 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.module_homes {
+    public enum offsets {
+        public struct OffsetFormat {
+            public var hours: Swift.Int8
+
+            public init(hours: Swift.Int8) {
+                self.hours = hours
+            }
+        }
+
+        public enum impl1: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.module_homes.offsets.OffsetFormat
+
+            public static func clone(_ this: crate.module_homes.offsets.OffsetFormat, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.module_homes.offsets.OffsetFormat {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.module_homes.offsets.OffsetFormat) throws(RydshiftMirror.Panic) -> crate.module_homes.offsets.OffsetFormat {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.module_homes.offsets.OffsetFormat, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.module_homes.offsets.OffsetFormat {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.module_homes.offsets.OffsetFormat) throws(RydshiftMirror.Panic) -> crate.module_homes.offsets.OffsetFormat {
+                return this
+            }
+        }
+
+        public enum impl2: RydshiftMirror.CopyWitness {
+            public typealias Value = crate.module_homes.offsets.OffsetFormat
+
+            public static func copy(_ value: crate.module_homes.offsets.OffsetFormat) -> crate.module_homes.offsets.OffsetFormat {
+                return crate.module_homes.offsets.OffsetFormat(hours: value.hours)
+            }
+        }
+
+        public static func written(_ format: crate.module_homes.offsets.OffsetFormat) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString {
+            return try crate.module_homes.offsets.OffsetFormat.format(format)
+        }
+    }
+}

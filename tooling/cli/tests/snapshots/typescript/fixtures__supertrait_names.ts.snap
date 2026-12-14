@@ -43,7 +43,7 @@ export function draw<Self>(self: Self, dictionary1: DynBound<Self, DrawObjectRec
 	v = RustString.format(v2);
 	return v;
 }
-type Value = {};
+export type Value = {};
 export function name(self: Value): RustStringType {
 	return RustString.from("value");
 }
@@ -59,7 +59,7 @@ export function two(self: Value): number {
 export function shared2(self: Value): number {
 	return 4;
 }
-function show<Given>(given: Given, dictionary1: DynBound<Given, ShowObjectRecord<Given>, ShowRecord<Given>>, drop0?: (value: Given) => void): RustStringType {
+export function show<Given>(given: Given, dictionary1: DynBound<Given, ShowObjectRecord<Given>, ShowRecord<Given>>, drop0?: (value: Given) => void): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [RustStringType, RustStringType, number, number, number, number] = [
@@ -159,7 +159,7 @@ function show<Given>(given: Given, dictionary1: DynBound<Given, ShowObjectRecord
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [RustStringType] = [show<Value>({} satisfies Value, impl3(impl0, impl1, impl2))] satisfies [RustStringType];
+	const args: [RustStringType] = [show<Value>({} satisfies Value, impl3)] satisfies [RustStringType];
 	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
@@ -173,7 +173,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const vt = impl3(impl0, impl1, impl2);
+	const vt = impl3;
 	const object_: DynType<{
 		"draw"(arg0: unknown): RustStringType;
 	} & {
@@ -678,35 +678,11 @@ export const impl2 = {
 		return shared2(arg0);
 	}
 };
-export function impl3(supertrait0: {
-	"name"(arg0: Value): RustStringType;
-}, supertrait1: {
-	"one"(arg0: Value): number;
-	"shared"(arg0: Value): number;
-}, supertrait2: {
-	"two"(arg0: Value): number;
-	"shared"(arg0: Value): number;
-}): {
-	"draw"(arg0: Value): RustStringType;
-	readonly draw_0: {
-		"name"(arg0: Value): RustStringType;
-	};
-	readonly conv: {
-		"one"(arg0: Value): number;
-		"shared"(arg0: Value): number;
-	};
-	readonly conv_2: {
-		"two"(arg0: Value): number;
-		"shared"(arg0: Value): number;
-	};
-} {
-	const record = {
-		draw: (arg0: Value): RustStringType => {
-			return draw<Value>(arg0, supertrait0, supertrait1, supertrait2, record);
-		},
-		draw_0: supertrait0,
-		conv: supertrait1,
-		conv_2: supertrait2
-	};
-	return record;
-}
+export const impl3 = {
+	draw: (arg0: Value): RustStringType => {
+		return draw<Value>(arg0, impl0, impl1, impl2, impl3);
+	},
+	draw_0: impl0,
+	conv: impl1,
+	conv_2: impl2
+};

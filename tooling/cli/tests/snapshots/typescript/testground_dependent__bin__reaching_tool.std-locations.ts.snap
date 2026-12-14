@@ -1,6 +1,22 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
-import { Location } from "@rydshift/mirror";
+import "./reaching_tool.tabled-layouts.ts";
+import { Location, TypeId } from "@rydshift/mirror";
 
 Location.setStd("[rust-src]/");
+TypeId.setComposed([
+	["[identity]", ["[identity]"], "[identity]"],
+	["[identity]", ["[identity]"], "[identity]"],
+	["[identity]", ["[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+	["[identity]", ["[identity]"], "[identity]"],
+	["[identity]", ["[identity]"], "[identity]"],
+	["[identity]", ["[identity]"], "[identity]"],
+	["[identity]", ["[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+	["[identity]", ["[identity]", "[identity]"], "[identity]"],
+]);

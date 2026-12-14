@@ -1,15 +1,15 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_dependent.std-locations.ts";
 import { U8, U32, U64, Usize, IntegerCrossing, F64, Bool, Str, Fmt, Dyn, format, print, Island, Vec, panicLiteral, unwinding, Option, RefRecord, deref, Discriminant, BTreeSet, Iter, Location } from "@rydshift/mirror";
-import type { Arguments, Argument, MapIter } from "@rydshift/mirror";
+import type { DynType, OptionType, Arguments, Argument, BTreeSetType, MapIter, LocationType } from "@rydshift/mirror";
 import { Either as Either2 } from "./deps/either-2.0.0-[crate]/index.ts";
-import { Either } from "./deps/either-1.19.0-[crate]/index.ts";
 import { drop, shout, Counter, built, widened, total } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
 import { Shape } from "./deps/fixtures_dependency_base-0.1.0-[crate]/shapes.ts";
 import { impl3, impl4, impl6, eq, impl8, impl9, add, impl12, from, next } from "./deps/fixtures_dependency_base-0.1.0-[crate]/values.ts";
 import { impl0 as impl0_2, describeAll, impl1 as impl1_2, boxedNamed } from "./deps/fixtures_dependency-0.1.0-[crate]/index.ts";
+import { Either } from "./deps/either-1.19.0-[crate]/index.ts";
 import type { Loud } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
 import type { Point, Countdown } from "./deps/fixtures_dependency_base-0.1.0-[crate]/values.ts";
 import type { Named, Tagged } from "./deps/fixtures_dependency-0.1.0-[crate]/index.ts";
@@ -17,16 +17,16 @@ const panicSite0 = Location.at("tooling/fixtures/dependent/src/published_forms.r
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
-function dropGlue1(value: Dyn<{
-	"describe"(arg0: unknown, caller0?: Location): string;
-	"shout"(arg0: unknown, caller0?: Location): string;
+function dropGlue1(value: DynType<{
+	"describe"(arg0: unknown, caller0?: LocationType): string;
+	"shout"(arg0: unknown, caller0?: LocationType): string;
 } & {
 	readonly Describe: {
-		"describe"(arg0: unknown, caller0?: Location): string;
-		"shout"(arg0: unknown, caller0?: Location): string;
+		"describe"(arg0: unknown, caller0?: LocationType): string;
+		"shout"(arg0: unknown, caller0?: LocationType): string;
 	};
 } & {
-	[Dyn.DROP_GLUE]?(value: unknown): void;
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
 	readonly [Dyn.PLACED]?: boolean;
 }>[]): void {
@@ -34,15 +34,15 @@ function dropGlue1(value: Dyn<{
 		Dyn.drop(element);
 	});
 }
-type Plain = {};
+export type Plain = {};
 export function describe(self: Plain): string {
 	return "derived Plain";
 }
-type Choice = "Only";
+export type Choice = "Only";
 export function describe2(self: Choice): string {
 	return "derived Choice";
 }
-function sided(value: number): Either<number, string> {
+export function sided(value: number): Either<number, string> {
 	if (U8.isMultipleOf(value, 2)) {
 		return ({
 			tag: "Left",
@@ -106,7 +106,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v2);
-	const loud: Loud = { 0: widened<number>(7, { into: (value: number, at?: Location) => {
+	const loud: Loud = { 0: widened<number>(7, { into: (value: number, at?: LocationType) => {
 		return U64.cast(value, "u8");
 	} }) } satisfies Loud;
 	{
@@ -205,7 +205,7 @@ export function main(): undefined {
 		1,
 		2,
 		3
-	] satisfies number[], U8.Clone, U8.Clone, { into: (value: number, at?: Location) => {
+	] satisfies number[], U8.Clone, U8.Clone, { into: (value: number, at?: LocationType) => {
 		return U64.cast(value, "u8");
 	} })] satisfies [bigint];
 	const args14: Argument[] = [Fmt.arg(args13[0], U64.Display.fmt)] satisfies Argument[];
@@ -222,7 +222,7 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let v8!: Arguments;
-	const args15: [bigint] = [total<number>([7e4, 1] satisfies number[], U32.Clone, U32.Clone, { into: (value: number, at?: Location) => {
+	const args15: [bigint] = [total<number>([7e4, 1] satisfies number[], U32.Clone, U32.Clone, { into: (value: number, at?: LocationType) => {
 		return U64.cast(value, "u32");
 	} })] satisfies [bigint];
 	const args16: Argument[] = [Fmt.arg(args15[0], U64.Display.fmt)] satisfies Argument[];
@@ -238,8 +238,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	loop: for (const item of [4, 5] satisfies number[]) {
-		const value: number = item;
+	const items: number[] = [4, 5] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: number = items[i] as number;
 		let patternValue2: Either<number, string> = sided(value);
 		let matched: boolean = false;
 		let even!: number;
@@ -281,11 +283,11 @@ export function main(): undefined {
 			print(v10);
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let v11!: Arguments;
-	const args21: [Option<string>] = [Either.left<string, number>(Either.flip<number, string>(sided(6)))] satisfies [Option<string>];
+	const args21: [OptionType<string>] = [Either.left<string, number>(Either.flip<number, string>(sided(6)))] satisfies [OptionType<string>];
 	const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 	v11 = Fmt.compose(["flipped ", "\n"], args22, [{
 		arg: 0,
@@ -417,6 +419,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures_dependency_base::values::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -426,12 +429,13 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures_dependency_base::values::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	let v15!: Arguments;
-	const args29: [Option<Point>, Point[]] = [Iter.max(Vec.iter(points), impl9, RefRecord.sharedPartialOrd(impl8)), points] satisfies [Option<Point>, Point[]];
+	const args29: [OptionType<Point>, Point[]] = [Iter.max(Vec.iter(points), impl9, RefRecord.sharedPartialOrd(impl8)), points] satisfies [OptionType<Point>, Point[]];
 	const args30: Argument[] = [Fmt.arg(args29[1], Vec.Debug(impl3).fmt), Fmt.arg(args29[0], Option.Debug(impl3).fmt)] satisfies Argument[];
 	v15 = Fmt.compose([
 		"",
@@ -467,7 +471,7 @@ export function main(): undefined {
 		} satisfies Point;
 	});
 	const copy3: Point = moved;
-	const unique: BTreeSet<Point> = Iter.collectBTreeSet(Iter.chain(s4, [{
+	const unique: BTreeSetType<Point> = Iter.collectBTreeSet(Iter.chain(s4, [{
 		x: copy3.x,
 		y: copy3.y
 	} satisfies Point] satisfies Point[], void 0, "positional"), impl9, impl8, {
@@ -478,6 +482,7 @@ export function main(): undefined {
 		align: 4,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "fixtures_dependency_base::values::Point",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -521,6 +526,7 @@ export function main(): undefined {
 		align: 1,
 		copy: true,
 		freeze: true,
+		dropFree: true,
 		name: "u8",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -539,10 +545,10 @@ export function main(): undefined {
 	}]);
 	print(v18);
 	const iterator: Countdown = { 0: 2 } satisfies Countdown;
-	loop2: for (const item2 of Iter.fromRecordHybrid(iterator, { next: (iterator: Countdown) => {
+	loop2: for (const item of Iter.fromRecordHybrid(iterator, { next: (iterator: Countdown) => {
 		return next(iterator);
 	} })) {
-		const value3: number = item2;
+		const value3: number = item;
 		let v19!: Arguments;
 		const args37: [number] = [value3] satisfies [number];
 		const args38: Argument[] = [Fmt.arg(args37[0], U8.Display.fmt)] satisfies Argument[];
@@ -562,7 +568,7 @@ export function main(): undefined {
 	let v20!: Arguments;
 	const args39: [number] = [Iter.sum(Iter.map(Iter.fromRecordHybrid({ 0: 4 } satisfies Countdown, { next: (iterator: Countdown) => {
 		return next(iterator);
-	} }), pointed$[crate]_1796), U32)] satisfies [number];
+	} }), pointed$[crate]_2043), U32)] satisfies [number];
 	const args40: Argument[] = [Fmt.arg(args39[0], U32.Display.fmt)] satisfies Argument[];
 	v20 = Fmt.compose(["", "\n"], args40, [{
 		arg: 0,
@@ -577,42 +583,42 @@ export function main(): undefined {
 	}]);
 	print(v20);
 	const s8: unknown = Vec.new() satisfies unknown;
-	const held2: Dyn<{
-		"describe"(arg0: unknown, caller0?: Location): string;
-		"shout"(arg0: unknown, caller0?: Location): string;
+	const held2: DynType<{
+		"describe"(arg0: unknown, caller0?: LocationType): string;
+		"shout"(arg0: unknown, caller0?: LocationType): string;
 	} & {
 		readonly Describe: {
-			"describe"(arg0: unknown, caller0?: Location): string;
-			"shout"(arg0: unknown, caller0?: Location): string;
+			"describe"(arg0: unknown, caller0?: LocationType): string;
+			"shout"(arg0: unknown, caller0?: LocationType): string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}> = boxedNamed("bo");
-	let s6!: Dyn<{
-		"describe"(arg0: unknown, caller0?: Location): string;
-		"shout"(arg0: unknown, caller0?: Location): string;
+	let s6!: DynType<{
+		"describe"(arg0: unknown, caller0?: LocationType): string;
+		"shout"(arg0: unknown, caller0?: LocationType): string;
 	} & {
 		readonly Describe: {
-			"describe"(arg0: unknown, caller0?: Location): string;
-			"shout"(arg0: unknown, caller0?: Location): string;
+			"describe"(arg0: unknown, caller0?: LocationType): string;
+			"shout"(arg0: unknown, caller0?: LocationType): string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
-	let s7!: Dyn<{
-		"describe"(arg0: unknown, caller0?: Location): string;
-		"shout"(arg0: unknown, caller0?: Location): string;
+	let s7!: DynType<{
+		"describe"(arg0: unknown, caller0?: LocationType): string;
+		"shout"(arg0: unknown, caller0?: LocationType): string;
 	} & {
 		readonly Describe: {
-			"describe"(arg0: unknown, caller0?: Location): string;
-			"shout"(arg0: unknown, caller0?: Location): string;
+			"describe"(arg0: unknown, caller0?: LocationType): string;
+			"shout"(arg0: unknown, caller0?: LocationType): string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>;
@@ -621,16 +627,16 @@ export function main(): undefined {
 		let unwound3 = false;
 		try {
 			const vt = impl0;
-			const held: Dyn<{
-				"describe"(arg0: unknown, caller0?: Location): string;
-				"shout"(arg0: unknown, caller0?: Location): string;
+			const held: DynType<{
+				"describe"(arg0: unknown, caller0?: LocationType): string;
+				"shout"(arg0: unknown, caller0?: LocationType): string;
 			} & {
 				readonly Describe: {
-					"describe"(arg0: unknown, caller0?: Location): string;
-					"shout"(arg0: unknown, caller0?: Location): string;
+					"describe"(arg0: unknown, caller0?: LocationType): string;
+					"shout"(arg0: unknown, caller0?: LocationType): string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}> = {
@@ -640,6 +646,7 @@ export function main(): undefined {
 					align: 1,
 					copy: false,
 					freeze: true,
+					dropFree: true,
 					name: "fixtures_dependent::published_forms::Plain",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -649,16 +656,16 @@ export function main(): undefined {
 					Describe: vt
 				}
 			};
-			let s5!: Dyn<{
-				"describe"(arg0: unknown, caller0?: Location): string;
-				"shout"(arg0: unknown, caller0?: Location): string;
+			let s5!: DynType<{
+				"describe"(arg0: unknown, caller0?: LocationType): string;
+				"shout"(arg0: unknown, caller0?: LocationType): string;
 			} & {
 				readonly Describe: {
-					"describe"(arg0: unknown, caller0?: Location): string;
-					"shout"(arg0: unknown, caller0?: Location): string;
+					"describe"(arg0: unknown, caller0?: LocationType): string;
+					"shout"(arg0: unknown, caller0?: LocationType): string;
 				};
 			} & {
-				[Dyn.DROP_GLUE]?(value: unknown): void;
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
 			}>;
@@ -674,6 +681,7 @@ export function main(): undefined {
 							align: 1,
 							copy: false,
 							freeze: true,
+							dropFree: true,
 							name: "fixtures_dependency::Tagged",
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -719,32 +727,32 @@ export function main(): undefined {
 			}
 		}
 	}
-	const described: Dyn<{
-		"describe"(arg0: unknown, caller0?: Location): string;
-		"shout"(arg0: unknown, caller0?: Location): string;
+	const described: DynType<{
+		"describe"(arg0: unknown, caller0?: LocationType): string;
+		"shout"(arg0: unknown, caller0?: LocationType): string;
 	} & {
 		readonly Describe: {
-			"describe"(arg0: unknown, caller0?: Location): string;
-			"shout"(arg0: unknown, caller0?: Location): string;
+			"describe"(arg0: unknown, caller0?: LocationType): string;
+			"shout"(arg0: unknown, caller0?: LocationType): string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>[] = Vec.made([
 		held2,
 		s6,
 		s7
-	] satisfies Dyn<{
-		"describe"(arg0: unknown, caller0?: Location): string;
-		"shout"(arg0: unknown, caller0?: Location): string;
+	] satisfies DynType<{
+		"describe"(arg0: unknown, caller0?: LocationType): string;
+		"shout"(arg0: unknown, caller0?: LocationType): string;
 	} & {
 		readonly Describe: {
-			"describe"(arg0: unknown, caller0?: Location): string;
-			"shout"(arg0: unknown, caller0?: Location): string;
+			"describe"(arg0: unknown, caller0?: LocationType): string;
+			"shout"(arg0: unknown, caller0?: LocationType): string;
 		};
 	} & {
-		[Dyn.DROP_GLUE]?(value: unknown): void;
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 		readonly [Dyn.COPY_KEY]?: string;
 		readonly [Dyn.PLACED]?: boolean;
 	}>[], {
@@ -758,6 +766,7 @@ export function main(): undefined {
 		},
 		copy: false,
 		freeze: true,
+		dropFree: false,
 		name: "alloc::boxed::Box<dyn fixtures_dependency_base::Describe>",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
@@ -765,48 +774,61 @@ export function main(): undefined {
 	{
 		let unwound4 = false;
 		try {
-			loop3: for (const item3 of described) {
-				const item4: Dyn<{
-					"describe"(arg0: unknown, caller0?: Location): string;
-					"shout"(arg0: unknown, caller0?: Location): string;
+			const len2 = described.length;
+			loop3: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+				const item2: DynType<{
+					"describe"(arg0: unknown, caller0?: LocationType): string;
+					"shout"(arg0: unknown, caller0?: LocationType): string;
 				} & {
 					readonly Describe: {
-						"describe"(arg0: unknown, caller0?: Location): string;
-						"shout"(arg0: unknown, caller0?: Location): string;
+						"describe"(arg0: unknown, caller0?: LocationType): string;
+						"shout"(arg0: unknown, caller0?: LocationType): string;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}> = item3;
+				}> = described[i2] as DynType<{
+					"describe"(arg0: unknown, caller0?: LocationType): string;
+					"shout"(arg0: unknown, caller0?: LocationType): string;
+				} & {
+					readonly Describe: {
+						"describe"(arg0: unknown, caller0?: LocationType): string;
+						"shout"(arg0: unknown, caller0?: LocationType): string;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>;
 				let v21!: Arguments;
-				const dyn: Dyn<{
-					"describe"(arg0: unknown, caller0?: Location): string;
-					"shout"(arg0: unknown, caller0?: Location): string;
+				const dyn: DynType<{
+					"describe"(arg0: unknown, caller0?: LocationType): string;
+					"shout"(arg0: unknown, caller0?: LocationType): string;
 				} & {
 					readonly Describe: {
-						"describe"(arg0: unknown, caller0?: Location): string;
-						"shout"(arg0: unknown, caller0?: Location): string;
+						"describe"(arg0: unknown, caller0?: LocationType): string;
+						"shout"(arg0: unknown, caller0?: LocationType): string;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}> = deref(item4);
+				}> = deref(item2);
 				const s9: string = dyn.vtable.describe(dyn.data, void 0);
-				const dyn2: Dyn<{
-					"describe"(arg0: unknown, caller0?: Location): string;
-					"shout"(arg0: unknown, caller0?: Location): string;
+				const dyn2: DynType<{
+					"describe"(arg0: unknown, caller0?: LocationType): string;
+					"shout"(arg0: unknown, caller0?: LocationType): string;
 				} & {
 					readonly Describe: {
-						"describe"(arg0: unknown, caller0?: Location): string;
-						"shout"(arg0: unknown, caller0?: Location): string;
+						"describe"(arg0: unknown, caller0?: LocationType): string;
+						"shout"(arg0: unknown, caller0?: LocationType): string;
 					};
 				} & {
-					[Dyn.DROP_GLUE]?(value: unknown): void;
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}> = deref(item4);
+				}> = deref(item2);
 				const args41: [string, string] = [s9, dyn2.vtable.shout(dyn2.data, void 0)] satisfies [string, string];
 				const args42: Argument[] = [Fmt.arg(args41[0], Str.Display.fmt), Fmt.arg(args41[1], Str.Display.fmt)] satisfies Argument[];
 				v21 = Fmt.compose([
@@ -866,24 +888,24 @@ export function main(): undefined {
 	}
 }
 export const impl0 = {
-	describe: (arg0: Plain, caller0?: Location) => {
+	describe: (arg0: Plain, caller0?: LocationType): string => {
 		return describe(arg0);
 	},
-	shout: (arg0: Plain, caller0?: Location) => {
+	shout: (arg0: Plain, caller0?: LocationType): string => {
 		return shout<Plain>(arg0, impl0);
 	}
 };
 export const impl1 = {
-	describe: (arg0: Choice, caller0?: Location) => {
+	describe: (arg0: Choice, caller0?: LocationType): string => {
 		return describe2(arg0);
 	},
-	shout: (arg0: Choice, caller0?: Location) => {
+	shout: (arg0: Choice, caller0?: LocationType): string => {
 		return shout<Choice>(arg0, impl1);
 	}
 };
-const pointed$[crate]_1796: {
-	"call"(arg0: number, caller0?: Location, traitCaller?: Location): number;
+const pointed$[crate]_2043: {
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_: number): number => {
 	return U32.cast(argument0_, "u8");
 };
-Island.registerValue("[crate]:1796", pointed$[crate]_1796);
+Island.registerValue("[crate]:2043", pointed$[crate]_2043);

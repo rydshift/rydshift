@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -478,10 +478,10 @@ extension crate {
                 try RydshiftMirror.Io.print(value_48)
             }
             let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.vec_slices.Noisy>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.vec_slices.Noisy>>>(nil)
-            let operand: Swift.Optional<crate.vec_slices.Noisy> = .`some`(crate.vec_slices.Noisy(RydshiftMirror.Str("a")))
-            let operand_1: Swift.Optional<crate.vec_slices.Noisy> = .`some`(crate.vec_slices.Noisy(RydshiftMirror.Str("b")))
-            let operand_2: Swift.Optional<crate.vec_slices.Noisy> = .`some`(crate.vec_slices.Noisy(RydshiftMirror.Str("c")))
-            let noisy: RydshiftMirror.Vec<crate.vec_slices.Noisy> = RydshiftMirror.Vec<crate.vec_slices.Noisy>(elements: [operand!, operand_1!, operand_2!, crate.vec_slices.Noisy(RydshiftMirror.Str("d"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+            let operand: crate.vec_slices.Noisy = crate.vec_slices.Noisy(RydshiftMirror.Str("a"))
+            let operand_1: crate.vec_slices.Noisy = crate.vec_slices.Noisy(RydshiftMirror.Str("b"))
+            let operand_2: crate.vec_slices.Noisy = crate.vec_slices.Noisy(RydshiftMirror.Str("c"))
+            let noisy: RydshiftMirror.Vec<crate.vec_slices.Noisy> = RydshiftMirror.Vec<crate.vec_slices.Noisy>(elements: [operand, operand_1, operand_2, crate.vec_slices.Noisy(RydshiftMirror.Str("d"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
             var live_noisy: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let called_closure_28: (crate.vec_slices.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool = { (item: crate.vec_slices.Noisy) throws(RydshiftMirror.Panic) -> Swift.Bool in
@@ -565,9 +565,9 @@ extension crate {
                         try RydshiftMirror.Io.print(value_61)
                     }
                     let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.vec_slices.Noisy>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.vec_slices.Noisy>>>(nil)
-                    let operand_5: Swift.Optional<crate.vec_slices.Noisy> = .`some`(crate.vec_slices.Noisy(RydshiftMirror.Str("x")))
-                    let operand_6: Swift.Optional<crate.vec_slices.Noisy> = .`some`(crate.vec_slices.Noisy(RydshiftMirror.Str("y")))
-                    let more: RydshiftMirror.Vec<crate.vec_slices.Noisy> = RydshiftMirror.Vec<crate.vec_slices.Noisy>(elements: [operand_5!, operand_6!, crate.vec_slices.Noisy(RydshiftMirror.Str("z"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+                    let operand_5: crate.vec_slices.Noisy = crate.vec_slices.Noisy(RydshiftMirror.Str("x"))
+                    let operand_6: crate.vec_slices.Noisy = crate.vec_slices.Noisy(RydshiftMirror.Str("y"))
+                    let more: RydshiftMirror.Vec<crate.vec_slices.Noisy> = RydshiftMirror.Vec<crate.vec_slices.Noisy>(elements: [operand_5, operand_6, crate.vec_slices.Noisy(RydshiftMirror.Str("z"))], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                     var live_more: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         do {

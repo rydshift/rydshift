@@ -1,11 +1,11 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
 extension crate.name_collisions {
     public enum helpers {
-        public static func helper() throws(RydshiftMirror.Panic) -> Swift.Int32 {
+        public static func helper() -> Swift.Int32 {
             return (7 as Swift.Int32)
         }
 

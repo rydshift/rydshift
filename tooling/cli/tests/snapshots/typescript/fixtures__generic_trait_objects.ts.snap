@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, U64, Str, RustString, Fmt, Dyn, print, Vec, unwinding, Tuple, deref, Discriminant, Location } from "@rydshift/mirror";
+import { U8, U32, U64, Str, RustString, Fmt, Dyn, print, Vec, Ptr, unwinding, Tuple, deref, Discriminant, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, Arguments, Argument, Ref, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/generic_trait_objects.rs", 58, 27);
 const panicSite1 = Location.at("tooling/fixtures/src/generic_trait_objects.rs", 71, 5);
@@ -101,6 +101,9 @@ export function pair<
 	}
 	return [held, s] satisfies [T, T];
 }
+export interface KeyedTypes {
+	readonly A0: unknown;
+}
 export type KeyedRecord<
 	Self,
 	K,
@@ -117,7 +120,7 @@ export type KeyedObjectRecord<
 	"get"(arg0: Self, arg1: K): Associated0;
 	readonly Value_drop?: ((value: Associated0) => void) | undefined;
 };
-type Seven = {};
+export type Seven = {};
 export function convert(self: Seven): bigint {
 	return 7n;
 }
@@ -127,7 +130,7 @@ export function convert2(self: Seven): number {
 export function name2(self: Seven): RustStringType {
 	return RustString.from("byte");
 }
-type Label = {
+export type Label = {
 	0: string;
 };
 export function convert3(self: Label): RustStringType {
@@ -149,7 +152,7 @@ export function convert3(self: Label): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-type Table = {
+export type Table = {
 	offset: number;
 };
 export function get(self: Table, key: number): RustStringType {
@@ -171,7 +174,7 @@ export function get(self: Table, key: number): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-function wide(value: DynType<{
+export function wide(value: DynType<{
 	"convert"(arg0: unknown): bigint;
 	"name"(arg0: unknown): RustStringType;
 	"pair"(arg0: unknown): [bigint, bigint];
@@ -203,7 +206,7 @@ function wide(value: DynType<{
 	}> = deref(value);
 	return dyn.vtable.convert(dyn.data);
 }
-function narrow(value: DynType<{
+export function narrow(value: DynType<{
 	"convert"(arg0: unknown): number;
 	"name"(arg0: unknown): RustStringType;
 	"pair"(arg0: unknown): [number, number];
@@ -250,7 +253,7 @@ function narrow(value: DynType<{
 		}
 	}
 }
-function through<C>(value: C, dictionary1: DynBound<C, {
+export function through<C>(value: C, dictionary1: DynBound<C, {
 	"convert"(arg0: C): bigint;
 	"name"(arg0: C): RustStringType;
 	"pair"(arg0: C): [bigint, bigint];
@@ -261,7 +264,7 @@ function through<C>(value: C, dictionary1: DynBound<C, {
 }>, drop0?: (value: C) => void): bigint {
 	return U64.add(dictionary1.convert(value), 1n, panicSite1);
 }
-function lookup<
+export function lookup<
 	K,
 	T,
 	Associated0 = unknown
@@ -275,6 +278,7 @@ function lookup<
 	return dictionary4.get(table, dictionary2.clone(key));
 }
 export function main(): undefined {
+	const sevenAddress = Ptr.storage(0n);
 	const seven: Seven = {} satisfies Seven;
 	let v!: Arguments;
 	const vt = impl0;
@@ -474,8 +478,9 @@ export function main(): undefined {
 	{
 		let unwound5 = false;
 		try {
-			loop: for (const item of objects) {
-				const item2: DynType<{
+			const len = objects.length;
+			loop: for (let i = 0; i < len; i = i + 1) {
+				const item: DynType<{
 					"convert"(arg0: unknown): bigint;
 					"name"(arg0: unknown): RustStringType;
 					"pair"(arg0: unknown): [bigint, bigint];
@@ -489,7 +494,21 @@ export function main(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}> = item;
+				}> = objects[i] as DynType<{
+					"convert"(arg0: unknown): bigint;
+					"name"(arg0: unknown): RustStringType;
+					"pair"(arg0: unknown): [bigint, bigint];
+				} & {
+					readonly Convert: {
+						"convert"(arg0: unknown): bigint;
+						"name"(arg0: unknown): RustStringType;
+						"pair"(arg0: unknown): [bigint, bigint];
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>;
 				let v3!: Arguments;
 				const dyn: DynType<{
 					"convert"(arg0: unknown): bigint;
@@ -505,7 +524,7 @@ export function main(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}> = deref(item2);
+				}> = deref(item);
 				const s3: RustStringType = dyn.vtable.name(dyn.data);
 				const dyn2: DynType<{
 					"convert"(arg0: unknown): bigint;
@@ -521,7 +540,7 @@ export function main(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}> = deref(item2);
+				}> = deref(item);
 				const s4: RustStringType = s3;
 				const s5: bigint = dyn2.vtable.convert(dyn2.data);
 				const dyn3: DynType<{
@@ -538,7 +557,7 @@ export function main(): undefined {
 					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 					readonly [Dyn.COPY_KEY]?: string;
 					readonly [Dyn.PLACED]?: boolean;
-				}> = deref(item2);
+				}> = deref(item);
 				const args5: [RustStringType, bigint, [bigint, bigint]] = [
 					s4,
 					s5,
@@ -966,7 +985,8 @@ export function main(): undefined {
 			{
 				let unwound4 = false;
 				try {
-					loop2: for (const item3 of labels) {
+					const len2 = labels.length;
+					loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
 						const label: DynType<{
 							"convert"(arg0: unknown): RustStringType;
 							"name"(arg0: unknown): RustStringType;
@@ -981,7 +1001,21 @@ export function main(): undefined {
 							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 							readonly [Dyn.COPY_KEY]?: string;
 							readonly [Dyn.PLACED]?: boolean;
-						}> = item3;
+						}> = labels[i2] as DynType<{
+							"convert"(arg0: unknown): RustStringType;
+							"name"(arg0: unknown): RustStringType;
+							"pair"(arg0: unknown): [RustStringType, RustStringType];
+						} & {
+							readonly Convert: {
+								"convert"(arg0: unknown): RustStringType;
+								"name"(arg0: unknown): RustStringType;
+								"pair"(arg0: unknown): [RustStringType, RustStringType];
+							};
+						} & {
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}>;
 						const dyn7: DynType<{
 							"convert"(arg0: unknown): RustStringType;
 							"name"(arg0: unknown): RustStringType;

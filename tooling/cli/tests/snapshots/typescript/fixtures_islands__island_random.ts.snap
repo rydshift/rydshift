@@ -10,7 +10,7 @@ import { island } from "./fixtures_islands.island.ts";
 export function wordCounts(text: string): [RustStringType, number][] {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1808", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2629", call);
 	const value = Island.ownedVec(Island.of<[RustStringType, number]>({
 		encode: (writer, value2) => {
 			Island.rustString.encode(writer, value2[0]);
@@ -26,7 +26,7 @@ export function wordCounts(text: string): [RustStringType, number][] {
 export function fillTwo(length: number | bigint): ResultType<boolean, RustStringType> {
 	const call = Island.begin();
 	Island.usize.encode(call, length);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1810", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2631", call);
 	const value = Island.result(Island.bool, Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -34,7 +34,7 @@ export function fillTwo(length: number | bigint): ResultType<boolean, RustString
 export function fillThree(length: number | bigint): ResultType<boolean, RustStringType> {
 	const call = Island.begin();
 	Island.usize.encode(call, length);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1811", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2632", call);
 	const value = Island.result(Island.bool, Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -42,14 +42,14 @@ export function fillThree(length: number | bigint): ResultType<boolean, RustStri
 export function fillFour(length: number | bigint): ResultType<boolean, RustStringType> {
 	const call = Island.begin();
 	Island.usize.encode(call, length);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1812", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2633", call);
 	const value = Island.result(Island.bool, Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function wordsFour(): ResultType<boolean, RustStringType> {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1813", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2634", call);
 	const value = Island.result(Island.bool, Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
@@ -70,12 +70,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	loop: for (const item of [
+	const items: (number | bigint)[] = [
 		0,
 		64,
 		1e5
-	] satisfies (number | bigint)[]) {
-		const length: number | bigint = item;
+	] satisfies (number | bigint)[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const length: number | bigint = items[i] as number | bigint;
 		let v2!: Arguments;
 		const args3: [ResultType<boolean, RustStringType>, ResultType<boolean, RustStringType>, ResultType<boolean, RustStringType>, number | bigint] = [
 			Result.map(fillTwo(length), (filled: boolean): boolean => {

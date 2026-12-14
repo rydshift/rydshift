@@ -10,41 +10,41 @@ extension crate {
 
             associatedtype Request
 
-            associatedtype _Associated6264_Response
+            associatedtype _Associated7178_Response
 
-            associatedtype _Associated6265_Future
+            associatedtype _Associated7179_Future
 
-            static func _drop_Associated6264_Response(_ param0: _Associated6264_Response) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated7178_Response(_ param0: _Associated7178_Response) throws(RydshiftMirror.Panic) -> ()
 
-            static func _drop_Associated6265_Future(_ param0: _Associated6265_Future) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated7179_Future(_ param0: _Associated7179_Future) throws(RydshiftMirror.Panic) -> ()
 
-            static func call(_ param0: Value, _ param1: Request) throws(RydshiftMirror.Panic) -> Self._Associated6265_Future
+            static func call(_ param0: Value, _ param1: Request) throws(RydshiftMirror.Panic) -> Self._Associated7179_Future
         }
 
-        public enum Service__Associated6264_Response_Glue<Witness: Service>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated6264_Response
+        public enum Service__Associated7178_Response_Glue<Witness: Service>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated7178_Response
 
-            public static func drop(_ value: Witness._Associated6264_Response) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated6264_Response(value)
+            public static func drop(_ value: Witness._Associated7178_Response) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated7178_Response(value)
             }
         }
 
-        public enum Service__Associated6265_Future_Glue<Witness: Service>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated6265_Future
+        public enum Service__Associated7179_Future_Glue<Witness: Service>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated7179_Future
 
-            public static func drop(_ value: Witness._Associated6265_Future) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated6265_Future(value)
+            public static func drop(_ value: Witness._Associated7179_Future) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated7179_Future(value)
             }
         }
 
-        public protocol Object_Service<Request, _Associated6264_Response, _Associated6265_Future>: RydshiftMirror.DynamicLayout {
+        public protocol Object_Service<Request, _Associated7178_Response, _Associated7179_Future>: RydshiftMirror.DynamicLayout {
             associatedtype Request
 
-            associatedtype _Associated6264_Response
+            associatedtype _Associated7178_Response
 
-            associatedtype _Associated6265_Future
+            associatedtype _Associated7179_Future
 
-            func Service_call(_ param0: Request) throws(RydshiftMirror.Panic) -> _Associated6265_Future
+            func testground_pinned_projections_Service_call(_ param0: Request) throws(RydshiftMirror.Panic) -> _Associated7179_Future
 
             func drop() throws(RydshiftMirror.Panic) -> ()
 
@@ -67,11 +67,11 @@ extension crate {
 
                 public typealias Request = ObjectImplWitness.Request
 
-                public typealias _Associated6264_Response = ObjectImplWitness._Associated6264_Response
+                public typealias _Associated7178_Response = ObjectImplWitness._Associated7178_Response
 
-                public typealias _Associated6265_Future = ObjectImplWitness._Associated6265_Future
+                public typealias _Associated7179_Future = ObjectImplWitness._Associated7179_Future
 
-                public func Service_call(_ param0: Request) throws(RydshiftMirror.Panic) -> _Associated6265_Future {
+                public func testground_pinned_projections_Service_call(_ param0: Request) throws(RydshiftMirror.Panic) -> _Associated7179_Future {
                     return try ObjectImplWitness.call(self.value.value, param0)
                 }
 
@@ -81,6 +81,18 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress> {
+                    get {
+                        return RydshiftMirror.PlaceAddress(self.value)
+                    }
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -95,15 +107,16 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Request = ObjectImplWitness.Request
 
-                public typealias _Associated6264_Response = ObjectImplWitness._Associated6264_Response
+                public typealias _Associated7178_Response = ObjectImplWitness._Associated7178_Response
 
-                public typealias _Associated6265_Future = ObjectImplWitness._Associated6265_Future
+                public typealias _Associated7179_Future = ObjectImplWitness._Associated7179_Future
 
-                public func Service_call(_ param0: Request) throws(RydshiftMirror.Panic) -> _Associated6265_Future {
+                public func testground_pinned_projections_Service_call(_ param0: Request) throws(RydshiftMirror.Panic) -> _Associated7179_Future {
                     return try ObjectImplWitness.call(self.value.value, param0)
                 }
 
@@ -113,6 +126,20 @@ extension crate {
 
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
+                }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
                 }
             }
 
@@ -127,15 +154,16 @@ extension crate {
                     self.value = value
                     self.layout = rustLayout
                     self.glue = glue
+                    self.placeAddress = nil
                 }
 
                 public typealias Request = ObjectImplWitness.Request
 
-                public typealias _Associated6264_Response = ObjectImplWitness._Associated6264_Response
+                public typealias _Associated7178_Response = ObjectImplWitness._Associated7178_Response
 
-                public typealias _Associated6265_Future = ObjectImplWitness._Associated6265_Future
+                public typealias _Associated7179_Future = ObjectImplWitness._Associated7179_Future
 
-                public func Service_call(_ param0: Request) throws(RydshiftMirror.Panic) -> _Associated6265_Future {
+                public func testground_pinned_projections_Service_call(_ param0: Request) throws(RydshiftMirror.Panic) -> _Associated7179_Future {
                     return try ObjectImplWitness.call(self.value, param0)
                 }
 
@@ -146,6 +174,20 @@ extension crate {
                 public func rustLayout() -> RydshiftMirror.RustLayout {
                     return self.layout
                 }
+
+                public var placeAddress: Swift.Optional<RydshiftMirror.PlaceAddress>
+
+                public func placed(at address: Swift.Optional<RydshiftMirror.PlaceAddress>) -> `Self` {
+                    var placed = self
+                    placed.placeAddress = address
+                    return placed
+                }
+
+                public var rustVtable: Swift.UInt {
+                    get {
+                        return Swift.UInt(bitPattern: Swift.ObjectIdentifier(ObjectImplWitness.self))
+                    }
+                }
             }
 
             public enum Witness<ObjectAssociated0, ObjectAssociated1, ObjectAssociated2, ObjectAssociatedDrop1: RydshiftMirror.DropGlue, ObjectAssociatedDrop2: RydshiftMirror.DropGlue>: crate.pinned_projections.Service where ObjectAssociatedDrop1.Value == ObjectAssociated1, ObjectAssociatedDrop2.Value == ObjectAssociated2 {
@@ -153,20 +195,20 @@ extension crate {
 
                 public typealias Request = ObjectAssociated0
 
-                public typealias _Associated6264_Response = ObjectAssociated1
+                public typealias _Associated7178_Response = ObjectAssociated1
 
-                public static func _drop_Associated6264_Response(_ param0: _Associated6264_Response) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated7178_Response(_ param0: _Associated7178_Response) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop1.drop(param0)
                 }
 
-                public typealias _Associated6265_Future = ObjectAssociated2
+                public typealias _Associated7179_Future = ObjectAssociated2
 
-                public static func _drop_Associated6265_Future(_ param0: _Associated6265_Future) throws(RydshiftMirror.Panic) -> () {
+                public static func _drop_Associated7179_Future(_ param0: _Associated7179_Future) throws(RydshiftMirror.Panic) -> () {
                     try ObjectAssociatedDrop2.drop(param0)
                 }
 
                 public static func call(_ param0: any crate.pinned_projections.Object_Service<ObjectAssociated0, ObjectAssociated1, ObjectAssociated2>, _ param1: ObjectAssociated0) throws(RydshiftMirror.Panic) -> ObjectAssociated2 {
-                    return try param0.Service_call(param1)
+                    return try param0.testground_pinned_projections_Service_call(param1)
                 }
             }
         }
@@ -193,14 +235,14 @@ extension crate {
 
             public typealias Request = Swift.UInt8
 
-            public typealias _Associated6264_Response = crate.pinned_projections.Response<Swift.UInt16>
+            public typealias _Associated7178_Response = crate.pinned_projections.Response<Swift.UInt16>
 
-            public static func _drop_Associated6264_Response(_ dropped: crate.pinned_projections.Response<Swift.UInt16>) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated7178_Response(_ dropped: crate.pinned_projections.Response<Swift.UInt16>) throws(RydshiftMirror.Panic) -> () {
             }
 
-            public typealias _Associated6265_Future = crate.pinned_projections.Response<Swift.UInt16>
+            public typealias _Associated7179_Future = crate.pinned_projections.Response<Swift.UInt16>
 
-            public static func _drop_Associated6265_Future(_ dropped: crate.pinned_projections.Response<Swift.UInt16>) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated7179_Future(_ dropped: crate.pinned_projections.Response<Swift.UInt16>) throws(RydshiftMirror.Panic) -> () {
             }
 
             public static func call(_ this: crate.pinned_projections.Inner, _ request: Swift.UInt8) throws(RydshiftMirror.Panic) -> crate.pinned_projections.Response<Swift.UInt16> {
@@ -232,20 +274,20 @@ extension crate {
             }
         }
 
-        public enum impl1<S, Body, Witness0: crate.pinned_projections.Service, DropS: RydshiftMirror.DropGlue, DropBody: RydshiftMirror.DropGlue>: crate.pinned_projections.Service where Witness0.Value == S, Witness0.Request == Swift.UInt8, Witness0._Associated6264_Response == crate.pinned_projections.Response<Body>, Witness0._Associated6265_Future == crate.pinned_projections.Response<Body>, DropS.Value == S, DropBody.Value == Body {
+        public enum impl1<S, Body, Witness0: crate.pinned_projections.Service, DropS: RydshiftMirror.DropGlue, DropBody: RydshiftMirror.DropGlue>: crate.pinned_projections.Service where Witness0.Value == S, Witness0.Request == Swift.UInt8, Witness0._Associated7178_Response == crate.pinned_projections.Response<Body>, Witness0._Associated7179_Future == crate.pinned_projections.Response<Body>, DropS.Value == S, DropBody.Value == Body {
             public typealias Value = crate.pinned_projections.Follow<S>
 
             public typealias Request = Swift.UInt8
 
-            public typealias _Associated6264_Response = Body
+            public typealias _Associated7178_Response = Body
 
-            public static func _drop_Associated6264_Response(_ dropped: Body) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated7178_Response(_ dropped: Body) throws(RydshiftMirror.Panic) -> () {
                 try DropBody.drop(dropped)
             }
 
-            public typealias _Associated6265_Future = crate.pinned_projections.Ready<Body>
+            public typealias _Associated7179_Future = crate.pinned_projections.Ready<Body>
 
-            public static func _drop_Associated6265_Future(_ dropped: crate.pinned_projections.Ready<Body>) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated7179_Future(_ dropped: crate.pinned_projections.Ready<Body>) throws(RydshiftMirror.Panic) -> () {
                 try crate.pinned_projections.Ready<Body>._drop(dropped, DropBody.self)
             }
 

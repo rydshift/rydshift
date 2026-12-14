@@ -11,7 +11,7 @@ const panicSite1 = Location.at("tooling/fixtures/src/program_modules.rs", 78, 13
 var SCALECell: {
 	v: number;
 } | undefined;
-function SCALE(): number {
+export function SCALE(): number {
 	if (SCALECell === void 0) {
 		SCALECell = { v: 10 };
 	}

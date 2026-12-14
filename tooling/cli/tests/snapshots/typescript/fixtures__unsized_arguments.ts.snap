@@ -1,0 +1,379 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Str, Fmt, print, Island, Vec, Cmp, some, panicLiteral, unwinding, Option, Result, RangeFrom, RefRecord, Discriminant, Layouts, Location, Browser } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, FormatterType, SliceMut, FmtErrorType, SortLayout, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/unsized_arguments.rs", 31, 16);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
+const panicSite1 = Location.at("tooling/fixtures/src/unsized_arguments.rs", 34, 30);
+const panicSite2 = Location.at("tooling/fixtures/src/unsized_arguments.rs", 36, 5);
+export type Either<Held> = {
+	readonly tag: "Borrowed";
+	0: Held;
+} | {
+	readonly tag: "Copied";
+	0: Held;
+};
+export function fmt<Held>(self: Either<Held>, f: FormatterType, dictionary1: {
+	"fmt"(value: Held, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Held) => void): ResultType<undefined, FmtErrorType> {
+	let matched: boolean = false;
+	let __self0!: Held;
+	if (!matched && true && self.tag === "Borrowed" && (__self0 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Borrowed", [__self0], [dictionary1]);
+	}
+	let __self0_2!: Held;
+	if (!matched && true && self.tag === "Copied" && (__self0_2 = self[0], true)) {
+		matched = true;
+		return Fmt.debugTupleFieldsFinish(f, "Copied", [__self0_2], [dictionary1]);
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function deref<Held>(self: Either<Held>, drop0?: (value: Held) => void): Held {
+	let matched: boolean = false;
+	let held!: Held;
+	if (!matched && (false || true && self.tag === "Borrowed" && (held = self[0], true) || true && self.tag === "Copied" && (held = self[0], true))) {
+		matched = true;
+		return held;
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function readEither<
+	Held,
+	Parameter1 extends {
+		"call"(arg0: number[] | SliceMut<number>, caller0?: LocationType, traitCaller?: LocationType): OptionType<Held>;
+	}["call"]
+>(input: number[] | SliceMut<number>, scratch: number[], made: Parameter1, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Held) => void, drop1?: (value: Parameter1) => void): OptionType<Either<Held>> {
+	{
+		let unwound = false;
+		try {
+			if (Cmp.ne({
+				...Option.PartialEq({
+					...RefRecord.sharedPartialEq({
+						...U8.PartialEq,
+						isEq: true
+					}),
+					isEq: true
+				}),
+				isEq: true
+			}, Vec.first(input), some(33))) {
+				return Option.map(made(input, panicSite0, Location.stdAt(stdSite0)), (Island.instanceValue("[crate]:385081:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+					return (argument0: Held) => {
+						return {
+							tag: "Borrowed",
+							0: argument0
+						};
+					};
+				}) as unknown) as {
+					"call"(arg0: Held, caller0?: LocationType, traitCaller?: LocationType): Either<Held>;
+				}["call"]);
+			}
+			Vec.extendFromSlice(scratch, input, U8.Clone);
+			const copied: number[] | SliceMut<number> = Vec.indexMutRange(scratch, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite1);
+			Vec.reverse(copied);
+			return Option.map(made(copied, panicSite2, Location.stdAt(stdSite0)), (Island.instanceValue("[crate]:385112:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+				return (argument0: Held) => {
+					return {
+						tag: "Copied",
+						0: argument0
+					};
+				};
+			}) as unknown) as {
+				"call"(arg0: Held, caller0?: LocationType, traitCaller?: LocationType): Either<Held>;
+			}["call"]);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop1 !== void 0) {
+					drop1(made);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop1 !== void 0) {
+					drop1(made);
+				}
+			}
+		}
+	}
+}
+export function readBytes(input: number[] | SliceMut<number>, scratch: number[]): OptionType<Either<number[] | SliceMut<number>>> {
+	return readEither<number[] | SliceMut<number>, {
+		"call"(arg0: number[] | SliceMut<number>, caller0?: LocationType, traitCaller?: LocationType): OptionType<number[] | SliceMut<number>>;
+	}["call"]>(input, scratch, (bytes: number[] | SliceMut<number>): OptionType<number[] | SliceMut<number>> => {
+		return some(bytes);
+	}, {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "[u8]",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		size: 0,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::unsized_arguments::read_bytes::{{closure}}",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+}
+export function main(): undefined {
+	const items: number[][] = [[
+		97,
+		98,
+		99
+	], [
+		33,
+		100,
+		101
+	]] satisfies number[][];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const input: number[] = items[i] as number[];
+		let v!: Arguments;
+		const args: [OptionType<Either<number[] | SliceMut<number>>>] = [readBytes(input, Vec.made(Vec.new(), {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[])] satisfies [OptionType<Either<number[] | SliceMut<number>>>];
+		const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(impl0<number[] | SliceMut<number>>(Vec.Debug(U8.Debug))).fmt)] satisfies Argument[];
+		v = Fmt.compose(["", "\n"], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		let scratch: number[] = Vec.made(Vec.new(), {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) satisfies number[];
+		const length: OptionType<number | bigint> = Option.map(readBytes(input, scratch), (read: Either<number[] | SliceMut<number>>): number | bigint => {
+			return IntegerCrossing.wideHybrid(Vec.len(deref<number[] | SliceMut<number>>(read)));
+		});
+		const text: OptionType<Either<string>> = readEither<string, {
+			"call"(arg0: number[] | SliceMut<number>, caller0?: LocationType, traitCaller?: LocationType): OptionType<string>;
+		}["call"]>(input, scratch, (bytes: number[] | SliceMut<number>): OptionType<string> => {
+			return Result.ok(Str.fromUtf8Str(bytes));
+		}, {
+			size: 0,
+			align: 1,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, {
+			size: 0,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "fixtures::unsized_arguments::main::{{closure}}",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		let v2!: Arguments;
+		const args3: [OptionType<number | bigint>, OptionType<Either<string>>] = [length, text] satisfies [OptionType<number | bigint>, OptionType<Either<string>>];
+		const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Usize.Debug).fmt), Fmt.arg(args3[1], Option.Debug(impl0<string>(Str.Debug)).fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	return;
+}
+export function impl0<Held>(dictionary1: {
+	"fmt"(value: Held, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Held) => void): {
+	"fmt"(value: Either<Held>, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record = { fmt: (arg0: Either<Held>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+		return fmt<Held>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record;
+}
+export function impl1<Held>(drop0?: (value: Held) => void): {
+	"deref"(value: Either<Held>): Held;
+} & {
+	readonly Target_drop?: ((value: Held) => void) | undefined;
+} {
+	const record2 = {
+		deref: (arg0: Either<Held>): Held => {
+			return deref<Held>(arg0, drop0);
+		},
+		Target_drop: drop0
+	};
+	return record2;
+}
+(function<
+	Held,
+	Parameter1 extends {
+		"call"(arg0: number[] | SliceMut<number>, caller0?: LocationType, traitCaller?: LocationType): OptionType<Held>;
+	}["call"]
+>(input: number[] | SliceMut<number>, scratch: number[], made: Parameter1, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Held) => void, drop1?: (value: Parameter1) => void): unknown {
+	return [(Island.instanceValue("[crate]:385081:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0: Held) => {
+			return {
+				tag: "Borrowed",
+				0: argument0
+			};
+		};
+	}) as unknown) as {
+		"call"(arg0: Held, caller0?: LocationType, traitCaller?: LocationType): Either<Held>;
+	}["call"], (Island.instanceValue("[crate]:385112:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0: Held) => {
+			return {
+				tag: "Copied",
+				0: argument0
+			};
+		};
+	}) as unknown) as {
+		"call"(arg0: Held, caller0?: LocationType, traitCaller?: LocationType): Either<Held>;
+	}["call"]];
+})<string, {
+	"call"(arg0: number[] | SliceMut<number>, caller0?: LocationType, traitCaller?: LocationType): OptionType<string>;
+}["call"]>(void 0 as never, void 0 as never, void 0 as never, {
+	size: 0,
+	align: 1,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "str",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+}, {
+	size: 0,
+	align: 1,
+	copy: true,
+	freeze: true,
+	dropFree: true,
+	name: "fixtures::unsized_arguments::main::{{closure}}",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+(function<
+	Held,
+	Parameter1 extends {
+		"call"(arg0: number[] | SliceMut<number>, caller0?: LocationType, traitCaller?: LocationType): OptionType<Held>;
+	}["call"]
+>(input: number[] | SliceMut<number>, scratch: number[], made: Parameter1, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Held) => void, drop1?: (value: Parameter1) => void): unknown {
+	return [(Island.instanceValue("[crate]:385081:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0: Held) => {
+			return {
+				tag: "Borrowed",
+				0: argument0
+			};
+		};
+	}) as unknown) as {
+		"call"(arg0: Held, caller0?: LocationType, traitCaller?: LocationType): Either<Held>;
+	}["call"], (Island.instanceValue("[crate]:385112:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0: Held) => {
+			return {
+				tag: "Copied",
+				0: argument0
+			};
+		};
+	}) as unknown) as {
+		"call"(arg0: Held, caller0?: LocationType, traitCaller?: LocationType): Either<Held>;
+	}["call"]];
+})<number[] | SliceMut<number>, {
+	"call"(arg0: number[] | SliceMut<number>, caller0?: LocationType, traitCaller?: LocationType): OptionType<number[] | SliceMut<number>>;
+}["call"]>(void 0 as never, void 0 as never, void 0 as never, {
+	size: 0,
+	align: 1,
+	copy: false,
+	freeze: true,
+	dropFree: true,
+	name: "[u8]",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+}, {
+	size: 0,
+	align: 1,
+	copy: true,
+	freeze: true,
+	dropFree: true,
+	name: "fixtures::unsized_arguments::read_bytes::{{closure}}",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:[crate]:11739", function<
+	Held,
+	Parameter1 extends {
+		"call"(arg0: number[] | SliceMut<number>, caller0?: LocationType, traitCaller?: LocationType): OptionType<Held>;
+	}["call"]
+>(input: number[] | SliceMut<number>, scratch: number[], made: Parameter1, layout0: SortLayout, layout1: SortLayout, drop0?: (value: Held) => void, drop1?: (value: Parameter1) => void): unknown {
+	return [(Island.instanceValue("[crate]:385081:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0: Held) => {
+			return {
+				tag: "Borrowed",
+				0: argument0
+			};
+		};
+	}) as unknown) as {
+		"call"(arg0: Held, caller0?: LocationType, traitCaller?: LocationType): Either<Held>;
+	}["call"], (Island.instanceValue("[crate]:385112:" + Browser.instanceKey([Layouts.identityOf(layout0), Layouts.identityOf(layout1)], []), () => {
+		return (argument0: Held) => {
+			return {
+				tag: "Copied",
+				0: argument0
+			};
+		};
+	}) as unknown) as {
+		"call"(arg0: Held, caller0?: LocationType, traitCaller?: LocationType): Either<Held>;
+	}["call"]];
+} as never);

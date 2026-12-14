@@ -39,10 +39,10 @@ const panicSite30 = Location.at("tooling/fixtures/src/program_graph.rs", 146, 9)
 const panicSite31 = Location.at("tooling/fixtures/src/program_graph.rs", 154, 19);
 const panicSite32 = Location.at("tooling/fixtures/src/program_graph.rs", 157, 41);
 const panicSite33 = Location.at("tooling/fixtures/src/program_graph.rs", 173, 13);
-type Graph = {
+export type Graph = {
 	adjacency: [number | bigint, bigint][][];
 };
-const Graph = {
+export const Graph = {
 	fromEdges: function(nodeCount: number | bigint, edges: [number | bigint, number | bigint, bigint][] | SliceMut<[number | bigint, number | bigint, bigint]>): Graph {
 		let adjacency: [number | bigint, bigint][][] = Vec.made(Vec.fromElem(Vec.made(Vec.new(), {
 			size: 16,
@@ -173,10 +173,12 @@ const Graph = {
 			let patternValue: OptionType<number | bigint> = VecDeque.popFront(queue);
 			if (true && patternValue !== null && (node = patternValue, true)) {
 				Vec.push(order, node);
-				loop2: for (const item of Vec.index(self.adjacency, node, panicSite2)) {
-					const item2: [number | bigint, bigint] = item;
+				const items: [number | bigint, bigint][] = Vec.index(self.adjacency, node, panicSite2);
+				const len = items.length;
+				loop2: for (let i = 0; i < len; i = i + 1) {
+					const item: [number | bigint, bigint] = items[i] as [number | bigint, bigint];
 					let neighbor!: number | bigint;
-					const patternValue2 = item2;
+					const patternValue2 = item;
 					true && (neighbor = patternValue2[0], true) && true;
 					if (!Vec.index(visited, neighbor, panicSite3)) {
 						Vec.indexMut(visited, neighbor, panicSite4).v = true;
@@ -230,12 +232,15 @@ const Graph = {
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		});
-		loop: for (const item of self.adjacency) {
-			const neighbors: [number | bigint, bigint][] = item;
-			loop2: for (const item2 of neighbors) {
-				const item3: [number | bigint, bigint] = item2;
+		const items: [number | bigint, bigint][][] = self.adjacency;
+		const len = items.length;
+		loop: for (let i = 0; i < len; i = i + 1) {
+			const neighbors: [number | bigint, bigint][] = items[i] as [number | bigint, bigint][];
+			const len2 = neighbors.length;
+			loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+				const item: [number | bigint, bigint] = neighbors[i2] as [number | bigint, bigint];
 				let neighbor!: number | bigint;
-				const patternValue = item3;
+				const patternValue = item;
 				true && (neighbor = patternValue[0], true) && true;
 				const place: Ref<number> = Vec.indexMut(incoming, neighbor, panicSite5);
 				place.v = I32.add(place.v, 1, panicSite6);
@@ -251,15 +256,15 @@ const Graph = {
 			identity: "[identity]",
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies BinaryHeapType<ReverseType<number | bigint>>;
-		loop3: for (const item4 of IntegerCrossing.iterator(Iter.enumerate(Vec.iter(incoming)), (crossed) => {
+		loop3: for (const item2 of IntegerCrossing.iterator(Iter.enumerate(Vec.iter(incoming)), (crossed) => {
 			return IntegerCrossing.pair(crossed, (crossed2) => {
 				return IntegerCrossing.wideHybrid(crossed2);
 			}, IntegerCrossing.same);
 		})) {
-			const item5: [number | bigint, number] = item4;
+			const item3: [number | bigint, number] = item2;
 			let node!: number | bigint;
 			let degree!: number;
-			const patternValue2 = item5;
+			const patternValue2 = item3;
 			true && (node = patternValue2[0], true) && (degree = patternValue2[1], true);
 			if (degree === 0) {
 				BinaryHeap.push(ready, Reverse.new(node));
@@ -280,10 +285,12 @@ const Graph = {
 			let patternValue3: OptionType<ReverseType<number | bigint>> = BinaryHeap.pop(ready);
 			if (true && patternValue3 !== null && true && true && (node2 = patternValue3[0], true)) {
 				Vec.push(order, node2);
-				loop5: for (const item6 of Vec.index(self.adjacency, node2, panicSite7)) {
-					const item7: [number | bigint, bigint] = item6;
+				const items2: [number | bigint, bigint][] = Vec.index(self.adjacency, node2, panicSite7);
+				const len3 = items2.length;
+				loop5: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+					const item4: [number | bigint, bigint] = items2[i3] as [number | bigint, bigint];
 					let neighbor2!: number | bigint;
-					const patternValue4 = item7;
+					const patternValue4 = item4;
 					true && (neighbor2 = patternValue4[0], true) && true;
 					const place2: Ref<number> = Vec.indexMut(incoming, neighbor2, panicSite8);
 					place2.v = I32.sub(place2.v, 1, panicSite9);
@@ -343,11 +350,13 @@ const Graph = {
 				})) {
 					continue loop;
 				}
-				loop2: for (const item of Vec.index(self.adjacency, node, panicSite13)) {
-					const item2: [number | bigint, bigint] = item;
+				const items: [number | bigint, bigint][] = Vec.index(self.adjacency, node, panicSite13);
+				const len = items.length;
+				loop2: for (let i = 0; i < len; i = i + 1) {
+					const item: [number | bigint, bigint] = items[i] as [number | bigint, bigint];
 					let neighbor!: number | bigint;
 					let weight!: bigint;
-					const patternValue2 = item2;
+					const patternValue2 = item;
 					true && (neighbor = patternValue2[0], true) && (weight = patternValue2[1], true);
 					const candidate: bigint = U64.add(distance, weight, panicSite14);
 					if (Option.isNoneOr(Vec.index(distances, neighbor, panicSite15), (known2: bigint): boolean => {
@@ -371,27 +380,29 @@ export function fmt(self: Graph, f: FormatterType): ResultType<undefined, FmtErr
 export function clone(self: Graph): Graph {
 	return { adjacency: Vec.Clone(Vec.Clone(Tuple.Clone<[number | bigint, bigint]>([Usize.Clone, U64.Clone]), void 0, Location.stdAt(stdSite0)), void 0, Location.stdAt(stdSite0)).clone(self.adjacency) } satisfies Graph;
 }
-function visit(graph: Graph, node: number | bigint, visited: boolean[] | SliceMut<boolean>, order: (number | bigint)[]): undefined {
+export function visit(graph: Graph, node: number | bigint, visited: boolean[] | SliceMut<boolean>, order: (number | bigint)[]): undefined {
 	if (Vec.index(visited, IntegerCrossing.narrowHybrid(node), panicSite17)) {
 		return;
 	}
-	Vec.indexMut(visited, IntegerCrossing.narrowHybrid(node), panicSite18).v = true;
+	Vec.setIndex(visited, IntegerCrossing.narrowHybrid(node), true, panicSite18);
 	Vec.push(order, node);
-	loop: for (const item of Vec.index(graph.adjacency, node, panicSite19)) {
-		const item2: [number | bigint, bigint] = item;
+	const items: [number | bigint, bigint][] = Vec.index(graph.adjacency, node, panicSite19);
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const item: [number | bigint, bigint] = items[i] as [number | bigint, bigint];
 		let neighbor!: number | bigint;
-		const patternValue = item2;
+		const patternValue = item;
 		true && (neighbor = patternValue[0], true) && true;
 		visit(graph, neighbor, visited, order);
 	}
 	return;
 }
-type UnionFind = {
+export type UnionFind = {
 	parent: (number | bigint)[];
 	size: (number | bigint)[];
 	components: number | bigint;
 };
-const UnionFind = {
+export const UnionFind = {
 	make: function(count: number | bigint): UnionFind {
 		return {
 			parent: Iter.collectVec(Range.new<number | bigint>(0, count), void 0, {
@@ -518,7 +529,7 @@ export function fmt2(self: UnionFind, f: FormatterType): ResultType<undefined, F
 		Usize.Debug
 	]);
 }
-function minimumSpanningForest(nodeCount: number | bigint, edges: [number | bigint, number | bigint, bigint][] | SliceMut<[number | bigint, number | bigint, bigint]>): [bigint, [number | bigint, number | bigint, bigint][]] {
+export function minimumSpanningForest(nodeCount: number | bigint, edges: [number | bigint, number | bigint, bigint][] | SliceMut<[number | bigint, number | bigint, bigint]>): [bigint, [number | bigint, number | bigint, bigint][]] {
 	let sorted: [number | bigint, number | bigint, bigint][] = Vec.made(Vec.toVec(edges, Tuple.Clone<[number | bigint, number | bigint, bigint]>([
 		Usize.Clone,
 		Usize.Clone,
@@ -570,12 +581,13 @@ function minimumSpanningForest(nodeCount: number | bigint, edges: [number | bigi
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies [number | bigint, number | bigint, bigint][];
 	let total: bigint = 0n;
-	loop: for (const item of sorted) {
-		const item2: [number | bigint, number | bigint, bigint] = item;
+	const len = sorted.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const item: [number | bigint, number | bigint, bigint] = sorted[i] as [number | bigint, number | bigint, bigint];
 		let left2!: number | bigint;
 		let right2!: number | bigint;
 		let weight2!: bigint;
-		const patternValue2 = item2;
+		const patternValue2 = item;
 		true && (left2 = patternValue2[0], true) && (right2 = patternValue2[1], true) && (weight2 = patternValue2[2], true);
 		if (UnionFind.union(sets, left2, right2)) {
 			total = U64.add(total, weight2, panicSite33);
@@ -817,17 +829,19 @@ export function main(): undefined {
 	}]);
 	print(v7);
 	let sets: UnionFind = UnionFind.make(8);
-	loop: for (const item of [
+	const items: [number | bigint, number | bigint][] = [
 		[0, 1] satisfies [number | bigint, number | bigint],
 		[1, 2] satisfies [number | bigint, number | bigint],
 		[3, 4] satisfies [number | bigint, number | bigint],
 		[6, 7] satisfies [number | bigint, number | bigint],
 		[4, 5] satisfies [number | bigint, number | bigint]
-	] satisfies [number | bigint, number | bigint][]) {
-		const item2: [number | bigint, number | bigint] = item;
+	] satisfies [number | bigint, number | bigint][];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const item: [number | bigint, number | bigint] = items[i] as [number | bigint, number | bigint];
 		let left!: number | bigint;
 		let right!: number | bigint;
-		const patternValue = item2;
+		const patternValue = item;
 		true && (left = patternValue[0], true) && (right = patternValue[1], true);
 		let v8!: Arguments;
 		const args15: [boolean, number | bigint, number | bigint] = [

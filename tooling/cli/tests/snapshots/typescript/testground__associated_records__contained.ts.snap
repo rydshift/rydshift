@@ -938,7 +938,7 @@ export type ContainedRecord<
 		"copies"(arg0: unknown, arg1: Associated0, dictionary3: {
 			readonly clone: (value: Associated0, at?: LocationType) => Associated0;
 		} & {
-			"cloneFrom"?(target: Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+			"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
 		}): [Associated0, Associated0];
 		"blank"(arg0: unknown, dictionary3: {
 			readonly default: () => Associated0;
@@ -962,7 +962,7 @@ export type ContainedRecord<
 			"copies"(arg0: unknown, arg1: Associated0, dictionary3: {
 				readonly clone: (value: Associated0, at?: LocationType) => Associated0;
 			} & {
-				"cloneFrom"?(target: Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+				"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
 			}): [Associated0, Associated0];
 			"blank"(arg0: unknown, dictionary3: {
 				readonly default: () => Associated0;
@@ -1342,7 +1342,7 @@ export type ContainedObjectRecord<
 		"copies"(arg0: unknown, arg1: Associated0, dictionary3: {
 			readonly clone: (value: Associated0, at?: LocationType) => Associated0;
 		} & {
-			"cloneFrom"?(target: Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+			"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
 		}): [Associated0, Associated0];
 		"blank"(arg0: unknown, dictionary3: {
 			readonly default: () => Associated0;
@@ -1366,7 +1366,7 @@ export type ContainedObjectRecord<
 			"copies"(arg0: unknown, arg1: Associated0, dictionary3: {
 				readonly clone: (value: Associated0, at?: LocationType) => Associated0;
 			} & {
-				"cloneFrom"?(target: Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
+				"cloneFrom"?(target: Associated0 | Ref<Associated0>, source: Associated0, at?: LocationType): undefined;
 			}): [Associated0, Associated0];
 			"blank"(arg0: unknown, dictionary3: {
 				readonly default: () => Associated0;
@@ -7651,7 +7651,7 @@ export function impl11<V>(dictionary1: {
 		"copies"(arg0: unknown, arg1: [V, number], dictionary3: {
 			readonly clone: (value: [V, number], at?: LocationType) => [V, number];
 		} & {
-			"cloneFrom"?(target: Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
+			"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 		}): [[V, number], [V, number]];
 		"blank"(arg0: unknown, dictionary3: {
 			readonly default: () => [V, number];
@@ -7675,7 +7675,7 @@ export function impl11<V>(dictionary1: {
 			"copies"(arg0: unknown, arg1: [V, number], dictionary3: {
 				readonly clone: (value: [V, number], at?: LocationType) => [V, number];
 			} & {
-				"cloneFrom"?(target: Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
+				"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 			}): [[V, number], [V, number]];
 			"blank"(arg0: unknown, dictionary3: {
 				readonly default: () => [V, number];
@@ -8536,7 +8536,7 @@ export const impl12 = {
 			"copies"(arg0: unknown, arg1: [V, number], dictionary3: {
 				readonly clone: (value: [V, number], at?: LocationType) => [V, number];
 			} & {
-				"cloneFrom"?(target: Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
+				"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 			}): [[V, number], [V, number]];
 			"blank"(arg0: unknown, dictionary3: {
 				readonly default: () => [V, number];
@@ -8560,7 +8560,7 @@ export const impl12 = {
 				"copies"(arg0: unknown, arg1: [V, number], dictionary3: {
 					readonly clone: (value: [V, number], at?: LocationType) => [V, number];
 				} & {
-					"cloneFrom"?(target: Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
+					"cloneFrom"?(target: [V, number] | Ref<[V, number]>, source: [V, number], at?: LocationType): undefined;
 				}): [[V, number], [V, number]];
 				"blank"(arg0: unknown, dictionary3: {
 					readonly default: () => [V, number];

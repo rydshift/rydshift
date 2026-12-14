@@ -3,12 +3,12 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { Str, Fmt, print, panicArguments, unwinding, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument } from "@rydshift/mirror";
+import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/trait_default_generic_drop.rs", 16, 13);
 function dropGlue0(value: Loud): void {
 	drop(value);
 }
-type Loud = {
+export type Loud = {
 	0: string;
 };
 export function drop(self: Loud): undefined {
@@ -35,23 +35,17 @@ export type RunRecord<
 > = {
 	"run"(arg0: Item, arg1: boolean): undefined;
 };
-export type RunObjectRecord<
-	Self,
-	Item
-> = {
-	"run"(arg0: Item, arg1: boolean): undefined;
-};
 export function run<
 	Self,
 	Item
->(item: Item, panicFirst: boolean, dictionary2: DynBound<Self, RunObjectRecord<Self, Item>, RunRecord<Self, Item>>, drop0?: (value: Self) => void, drop1?: (value: Item) => void): undefined {
+>(item: Item, panicFirst: boolean, dictionary2: RunRecord<Self, Item>, drop0?: (value: Self) => void, drop1?: (value: Item) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			print(Fmt.compose(["run\n"], [], []));
 			if (panicFirst) {
-				panicArguments(Fmt.compose(["default panics"], [], []), panicSite0);
+				return panicArguments(Fmt.compose(["default panics"], [], []), panicSite0);
 			}
 			live = false;
 			if (drop1 !== void 0) {

@@ -21,7 +21,7 @@ function dropGlue2(value: Loud[]): void {
 		dropGlue0(element);
 	});
 }
-type Loud = {
+export type Loud = {
 	0: number | bigint;
 };
 export function drop(self: Loud): undefined {
@@ -42,7 +42,7 @@ export function drop(self: Loud): undefined {
 	print(v);
 	return;
 }
-function doubled(N: number | bigint): (number | bigint)[] {
+export function doubled(N: number | bigint): (number | bigint)[] {
 	return Vec.fromFn(IntegerCrossing.narrowHybrid(N), Closure.crossed((index: number | bigint): number | bigint => {
 		return Usize.mul(index, 2, panicSite0);
 	}, (call) => {
@@ -228,7 +228,7 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v8);
-			const louds: Loud[] = Vec.fromFn(3, Closure.crossed(pointed$[crate]_13038, (call4) => {
+			const louds: Loud[] = Vec.fromFn(3, Closure.crossed(pointed$[crate]_14282, (call4) => {
 				return (argument_4) => {
 					return call4(IntegerCrossing.wideHybrid(argument_4));
 				};
@@ -288,7 +288,7 @@ export function main(): undefined {
 export function panicCaseDropsWhatWasMade(): undefined {
 	const _louds: Loud[] = Vec.fromFn(4, Closure.crossed((index: number | bigint): Loud => {
 		if (index === 2) {
-			panicArguments(Fmt.compose(["the third"], [], []), panicSite3);
+			return panicArguments(Fmt.compose(["the third"], [], []), panicSite3);
 		}
 		return { 0: index } satisfies Loud;
 	}, (call) => {
@@ -313,9 +313,9 @@ export function panicCaseDropsWhatWasMade(): undefined {
 		}
 	}
 }
-const pointed$[crate]_13038: {
+const pointed$[crate]_14282: {
 	"call"(arg0: number | bigint, caller0?: LocationType, traitCaller?: LocationType): Loud;
 }["call"] = (argument0: number | bigint) => {
 	return { 0: argument0 };
 };
-Island.registerValue("[crate]:13038", pointed$[crate]_13038);
+Island.registerValue("[crate]:14282", pointed$[crate]_14282);

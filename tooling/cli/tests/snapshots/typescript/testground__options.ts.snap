@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, some, ok, err, unwrapSome, panicLiteral, Option, Result, Tuple, Unit, ref, fieldRef, deref as mirrorDeref, ParseIntError, Ordering, Discriminant, Iter, Location, Cow, Hasher, DefaultHasher } from "@rydshift/mirror";
+import { I32, U8, U32, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Island, Vec, Cmp, some, ok, err, panicLiteral, Option, Result, Tuple, Unit, ref, fieldRef, deref as mirrorDeref, ParseIntError, Ordering, Discriminant, Iter, Location, Cow, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, OrderingType, SliceMut, RustStringType, HasherType, DefaultHasherType, CowType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/options.rs", 38, 9);
 const panicSite1 = Location.at("tooling/testground/src/options.rs", 153, 26);
@@ -102,7 +102,7 @@ export function both(first: OptionType<number>, second: OptionType<RustStringTyp
 	let matched2: boolean = false;
 	let number_!: number;
 	let text!: RustStringType;
-	if (!matched2 && true && true && patternValue[0] !== null && (number_ = unwrapSome<number>(patternValue[0]), true) && true && patternValue[1] !== null && (text = unwrapSome<RustStringType>(patternValue[1]), true)) {
+	if (!matched2 && true && true && patternValue[0] !== null && (number_ = patternValue[0], true) && true && patternValue[1] !== null && (text = patternValue[1], true)) {
 		matched2 = true;
 		let v!: RustStringType;
 		let v2!: Arguments;
@@ -137,7 +137,7 @@ export function both(first: OptionType<number>, second: OptionType<RustStringTyp
 		return v;
 	}
 	let number_2!: number;
-	if (!matched2 && true && true && patternValue[0] !== null && (number_2 = unwrapSome<number>(patternValue[0]), true) && true && patternValue[1] === null) {
+	if (!matched2 && true && true && patternValue[0] !== null && (number_2 = patternValue[0], true) && true && patternValue[1] === null) {
 		matched2 = true;
 		let v3!: RustStringType;
 		let v4!: Arguments;
@@ -158,7 +158,7 @@ export function both(first: OptionType<number>, second: OptionType<RustStringTyp
 		return v3;
 	}
 	let text2!: RustStringType;
-	if (!matched2 && true && true && patternValue[0] === null && true && patternValue[1] !== null && (text2 = unwrapSome<RustStringType>(patternValue[1]), true)) {
+	if (!matched2 && true && true && patternValue[0] === null && true && patternValue[1] !== null && (text2 = patternValue[1], true)) {
 		matched2 = true;
 		let v5!: RustStringType;
 		let v6!: Arguments;
@@ -1332,7 +1332,7 @@ export function owned(): undefined {
 				return RustString.toUppercase(text.text);
 			}),
 			Option.andThen(Option.Clone(RustString.Clone).clone(value), (text2: RustStringType): OptionType<RustStringType> => {
-				return Option.map(Str.stripPrefix(text2.text, "r"), pointed$[crate]_209412);
+				return Option.map(Str.stripPrefix(text2.text, "r"), pointed$[crate]_229567);
 			}),
 			Option.filter(Option.Clone(RustString.Clone).clone(value), (text3: RustStringType): boolean => {
 				return IntegerCrossing.wideHybrid(RustString.len(text3)) === 4;
@@ -2319,9 +2319,9 @@ export const impl0 = { deref: (arg0: Wrapped): number => {
 export const impl1 = { derefMut: (arg0: Wrapped | Ref<Wrapped>): Ref<number> => {
 	return derefMut(mirrorDeref(arg0));
 } };
-const pointed$[crate]_209412: {
+const pointed$[crate]_229567: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 }["call"] = (argument0_: string): RustStringType => {
 	return RustString.from(argument0_);
 };
-Island.registerValue("[crate]:209412", pointed$[crate]_209412);
+Island.registerValue("[crate]:229567", pointed$[crate]_229567);

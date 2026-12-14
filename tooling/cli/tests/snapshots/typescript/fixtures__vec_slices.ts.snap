@@ -26,7 +26,7 @@ function dropGlue3(value: Noisy[]): void {
 		dropGlue1(element);
 	});
 }
-type Point = {
+export type Point = {
 	x: number;
 	y: number;
 };
@@ -42,7 +42,7 @@ export function clone(self: Point): Point {
 export function eq(self: Point, other: Point): boolean {
 	return self.x === other.x && self.y === other.y;
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -63,7 +63,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type SearchKey = {
+export type SearchKey = {
 	0: number;
 };
 export function assertFieldsAreEq(self: SearchKey): undefined {
@@ -338,7 +338,7 @@ export function main(): undefined {
 		return IntegerCrossing.narrowHybrid(crossed);
 	}));
 	if (true && patternValue2 !== null && (middle = patternValue2, true)) {
-		Vec.indexMut(middle, IntegerCrossing.narrowHybrid(0), panicSite3).v.x = 20;
+		Vec.index(middle, IntegerCrossing.narrowHybrid(0), panicSite3).x = 20;
 	}
 	let v9!: Arguments;
 	const args17: [Point[]] = [points] satisfies [Point[]];
@@ -600,90 +600,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v17);
-	const s8: unknown = Vec.new() satisfies unknown;
-	const held3: Noisy = { 0: "a" } satisfies Noisy;
-	let s5!: Noisy;
-	let s6!: Noisy;
-	let s7!: Noisy;
-	let live3 = true;
-	{
-		let unwound4 = false;
-		try {
-			const held2: Noisy = { 0: "b" } satisfies Noisy;
-			let s3!: Noisy;
-			let s4!: Noisy;
-			let live2 = true;
-			{
-				let unwound3 = false;
-				try {
-					const held: Noisy = { 0: "c" } satisfies Noisy;
-					let s2!: Noisy;
-					let live = true;
-					{
-						let unwound2 = false;
-						try {
-							s2 = { 0: "d" } satisfies Noisy;
-							live = false;
-						} catch (thrown2) {
-							unwound2 = true;
-							unwinding(thrown2, () => {
-								if (live) {
-									dropGlue1(held);
-								}
-							});
-							throw thrown2;
-						} finally {
-							if (!unwound2) {
-								if (live) {
-									dropGlue1(held);
-								}
-							}
-						}
-					}
-					s3 = held;
-					s4 = s2;
-					live2 = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live2) {
-							dropGlue1(held2);
-						}
-					});
-					throw thrown3;
-				} finally {
-					if (!unwound3) {
-						if (live2) {
-							dropGlue1(held2);
-						}
-					}
-				}
-			}
-			s5 = held2;
-			s6 = s3;
-			s7 = s4;
-			live3 = false;
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
-				if (live3) {
-					dropGlue1(held3);
-				}
-			});
-			throw thrown4;
-		} finally {
-			if (!unwound4) {
-				if (live3) {
-					dropGlue1(held3);
-				}
-			}
-		}
-	}
 	let noisy: Noisy[] = Vec.made([
-		held3,
-		s5,
-		s6,
-		s7
+		{ 0: "a" } satisfies Noisy,
+		{ 0: "b" } satisfies Noisy,
+		{ 0: "c" } satisfies Noisy,
+		{ 0: "d" } satisfies Noisy
 	] satisfies Noisy[], {
 		size: 16,
 		align: 8,
@@ -701,7 +622,7 @@ export function main(): undefined {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 	{
-		let unwound10 = false;
+		let unwound5 = false;
 		try {
 			Vec.retain(noisy, (item3: Noisy): boolean => {
 				return Cmp.ne({
@@ -762,13 +683,13 @@ export function main(): undefined {
 			}]);
 			print(v20);
 			let drained: IterType<Noisy> = Vec.drain(noisy, RangeFull.new(), dropGlue1);
-			let live4 = true;
+			let live = true;
 			{
-				let unwound9 = false;
+				let unwound4 = false;
 				try {
 					print(Fmt.compose(["draining\n"], [], []));
 					dropGlue2(Iter.next(drained));
-					live4 = false;
+					live = false;
 					Iter.drop(drained);
 					let v21!: Arguments;
 					const args41: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(noisy))] satisfies [number | bigint];
@@ -785,61 +706,10 @@ export function main(): undefined {
 						debugHex: null
 					}]);
 					print(v21);
-					const s12: unknown = Vec.new() satisfies unknown;
-					const held5: Noisy = { 0: "x" } satisfies Noisy;
-					let s10!: Noisy;
-					let s11!: Noisy;
-					let live6 = true;
-					{
-						let unwound6 = false;
-						try {
-							const held4: Noisy = { 0: "y" } satisfies Noisy;
-							let s9!: Noisy;
-							let live5 = true;
-							{
-								let unwound5 = false;
-								try {
-									s9 = { 0: "z" } satisfies Noisy;
-									live5 = false;
-								} catch (thrown5) {
-									unwound5 = true;
-									unwinding(thrown5, () => {
-										if (live5) {
-											dropGlue1(held4);
-										}
-									});
-									throw thrown5;
-								} finally {
-									if (!unwound5) {
-										if (live5) {
-											dropGlue1(held4);
-										}
-									}
-								}
-							}
-							s10 = held4;
-							s11 = s9;
-							live6 = false;
-						} catch (thrown6) {
-							unwound6 = true;
-							unwinding(thrown6, () => {
-								if (live6) {
-									dropGlue1(held5);
-								}
-							});
-							throw thrown6;
-						} finally {
-							if (!unwound6) {
-								if (live6) {
-									dropGlue1(held5);
-								}
-							}
-						}
-					}
 					let more: Noisy[] = Vec.made([
-						held5,
-						s10,
-						s11
+						{ 0: "x" } satisfies Noisy,
+						{ 0: "y" } satisfies Noisy,
+						{ 0: "z" } satisfies Noisy
 					] satisfies Noisy[], {
 						size: 16,
 						align: 8,
@@ -857,26 +727,26 @@ export function main(): undefined {
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
 					{
-						let unwound8 = false;
+						let unwound3 = false;
 						try {
 							let tmp2!: SpliceIter<Noisy> | undefined;
 							{
-								let unwound7 = false;
+								let unwound2 = false;
 								try {
 									const t2: SpliceIter<Noisy> = Vec.splice(more, IntegerCrossing.range(Range.new<number | bigint>(0, 2), (crossed6) => {
 										return IntegerCrossing.narrowHybrid(crossed6);
 									}), [{ 0: "w" } satisfies Noisy] satisfies Noisy[], dropGlue1);
 									tmp2 = t2;
-								} catch (thrown7) {
-									unwound7 = true;
-									unwinding(thrown7, () => {
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
 										if (tmp2 !== void 0) {
 											Iter.drop(tmp2);
 										}
 									});
-									throw thrown7;
+									throw thrown2;
 								} finally {
-									if (!unwound7) {
+									if (!unwound2) {
 										if (tmp2 !== void 0) {
 											Iter.drop(tmp2);
 										}
@@ -901,42 +771,42 @@ export function main(): undefined {
 							Vec.clear(more, dropGlue1);
 							print(Fmt.compose(["end\n"], [], []));
 							return;
-						} catch (thrown8) {
-							unwound8 = true;
-							unwinding(thrown8, () => {
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
 								dropGlue3(more);
 							});
-							throw thrown8;
+							throw thrown3;
 						} finally {
-							if (!unwound8) {
+							if (!unwound3) {
 								dropGlue3(more);
 							}
 						}
 					}
-				} catch (thrown9) {
-					unwound9 = true;
-					unwinding(thrown9, () => {
-						if (live4) {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live) {
 							Iter.drop(drained);
 						}
 					});
-					throw thrown9;
+					throw thrown4;
 				} finally {
-					if (!unwound9) {
-						if (live4) {
+					if (!unwound4) {
+						if (live) {
 							Iter.drop(drained);
 						}
 					}
 				}
 			}
-		} catch (thrown10) {
-			unwound10 = true;
-			unwinding(thrown10, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				dropGlue3(noisy);
 			});
-			throw thrown10;
+			throw thrown5;
 		} finally {
-			if (!unwound10) {
+			if (!unwound5) {
 				dropGlue3(noisy);
 			}
 		}

@@ -12,7 +12,7 @@ export function panicCaseTrackCallerMap(): undefined {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = (value: number, caller0: LocationType, traitCaller: LocationType): number => {
 		if (value === 1) {
-			panicArguments(Fmt.compose(["tracked map"], [], []), caller0);
+			return panicArguments(Fmt.compose(["tracked map"], [], []), caller0);
 		}
 		return value;
 	};

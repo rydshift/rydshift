@@ -389,10 +389,10 @@ export function borrowed(): ResultType<undefined, IoError> {
 	}]);
 	print(v7);
 	const repeat4: number = ((void 0 as unknown) as number) satisfies number;
-	let lent: number[] = Array.from({ length: 5 }, () => {
+	let lent2: number[] = Array.from({ length: 5 }, () => {
 		return repeat4;
 	});
-	let honest: BorrowedBufType<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(lent, RangeFull.new(), panicSite7));
+	let honest: BorrowedBufType<number> = BorrowedBuf.fromUninit(Vec.indexMutRange(lent2, RangeFull.new(), panicSite7));
 	const try_5: ResultType<undefined, IoError> = Io.readBuf({ claimed: 2 } satisfies Lying, impl0, BorrowedBuf.unfilled(honest));
 	if (!try_5.ok) {
 		return err(try_5.error);

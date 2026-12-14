@@ -1,0 +1,740 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../testground_dependent.std-locations.ts";
+import { I32, U8, U32, IntegerCrossing, Str, Fmt, Formatter, Dyn, format, print, LocalKey, Island, Vec, Mem, Ptr, panicLiteral, unwinding, ref, deref, Cell, Discriminant, Location, Future } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, CellType, LocalKeyType, FormatterType, OrderingType, FmtErrorType, FutureType, ContextType, PollType, SortLayout, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/dependent/src/reexports_beside.rs", 22, 13);
+const panicSite1 = Location.at("tooling/testground/dependent/src/reexports_beside.rs", 86, 43);
+const panicSite2 = Location.at("tooling/testground/dependent/src/reexports_beside.rs", 97, 9);
+const panicSite3 = Location.at("tooling/testground/dependent/src/reexports_beside.rs", 119, 59);
+const panicSite4 = Location.at("tooling/testground/dependent/src/reexports_beside.rs", 120, 18);
+const panicSite5 = Location.at("tooling/testground/dependent/src/reexports_beside.rs", 122, 18);
+const panicSite6 = Location.at("tooling/testground/dependent/src/reexports_beside.rs", 128, 24);
+function dropGlue0<Item>(value: Item[], drop0?: (value: Item) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+export type Tally = {
+	count: number;
+};
+export const Tally = { advance: function(self: Tally): number {
+	const value: number = STEP();
+	self.count = U32.add(self.count, value, panicSite0);
+	return self.count;
+} };
+export function fmt(self: Tally, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Tally", ["count"], [self.count], [U32.Debug]);
+}
+export function default_(): Tally {
+	return { count: U32.Default.default() } satisfies Tally;
+}
+var STEPCell: {
+	v: number;
+} | undefined;
+export function STEP(): number {
+	if (STEPCell === void 0) {
+		STEPCell = { v: 3 };
+	}
+	return STEPCell.v;
+}
+export type Level = "Low" | "High";
+export function fmt2(self: Level, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = f;
+	let v!: string;
+	let matched: boolean = false;
+	if (!matched && self === "Low") {
+		matched = true;
+		v = "Low";
+	}
+	if (!matched && self === "High") {
+		matched = true;
+		v = "High";
+	}
+	if (!matched) {
+		v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	return Formatter.writeStr(s, v);
+}
+export function clone(self: Level): Level {
+	return self;
+}
+export function eq(self: Level, other: Level): boolean {
+	const enum_: Level = self;
+	const s: number | bigint = enum_ === "Low" ? 0 : 1;
+	const enum_2: Level = other;
+	return s === (enum_2 === "Low" ? 0 : 1);
+}
+export type Pair<
+	First,
+	Second
+> = {
+	first: First;
+	second: Second;
+};
+export function fmt3<
+	First,
+	Second
+>(self: Pair<First, Second>, f: FormatterType, dictionary2: {
+	"fmt"(value: First, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary3: {
+	"fmt"(value: Second, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: First) => void, drop1?: (value: Second) => void): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Pair", ["first", "second"], [self.first, self.second], [dictionary2, dictionary3]);
+}
+export type Same<Part> = Pair<Part, Part>;
+export interface NamedTypes {
+	readonly A0: unknown;
+}
+export type NamedRecord<
+	Self,
+	Associated0
+> = {
+	"label"(arg0: Self, caller0?: LocationType): Associated0;
+	readonly KIND: () => string;
+	readonly label_0: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	};
+	readonly Label_drop?: ((value: Associated0) => void) | undefined;
+};
+export function label(self: Level): string {
+	let matched: boolean = false;
+	if (!matched && self === "Low") {
+		matched = true;
+		return "low";
+	}
+	if (!matched && self === "High") {
+		matched = true;
+		return "high";
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+var KINDCell: {
+	v: string;
+} | undefined;
+export function KIND(): string {
+	if (KINDCell === void 0) {
+		KINDCell = { v: "level" };
+	}
+	return KINDCell.v;
+}
+export type SpokenRecord<Self> = {
+	"spoken"(arg0: Self, caller0?: LocationType): string;
+};
+export type SpokenObjectRecord<Self> = {
+	"spoken"(arg0: Self, caller0?: LocationType): string;
+};
+export function spoken(self: Tally): string {
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number] = [self.count] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["tallied ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	return v;
+}
+var LIMITCell: {
+	v: number;
+} | undefined;
+export function LIMIT(): number {
+	if (LIMITCell === void 0) {
+		LIMITCell = { v: 9 };
+	}
+	return LIMITCell.v;
+}
+export function EMPTY(): number[] {
+	return Vec.made(Vec.new(), {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies number[];
+}
+var TITLECell: {
+	v: string;
+} | undefined;
+export function TITLE(): string {
+	if (TITLECell === void 0) {
+		TITLECell = { v: "declared" };
+	}
+	return TITLECell.v;
+}
+var WRITTENCell: {
+	v: number;
+} | undefined;
+export function WRITTEN(): {
+	v: number;
+} {
+	if (WRITTENCell === void 0) {
+		WRITTENCell = { v: 1 };
+	}
+	return WRITTENCell;
+}
+var SEENCell: {
+	v: LocalKeyType<CellType<number>>;
+} | undefined;
+export function SEEN(): LocalKeyType<CellType<number>> {
+	if (SEENCell === void 0) {
+		SEENCell = { v: LocalKey.new((): CellType<number> => {
+			let v!: CellType<number>;
+			v = Cell.new(0);
+			return v;
+		}) };
+	}
+	return SEENCell.v;
+}
+export function replaced<Value>(place: Value | Ref<Value>, value: Value, dictionary1: {
+	"fmt"(value: Value, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Value) => void): Value {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: Value | Ref<Value> = place;
+			live = false;
+			return Mem.replaceThrough(s, value);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function named<
+	Item,
+	Associated0 = unknown
+>(item: Item, dictionary1: NamedRecord<Item, Associated0>, drop0?: (value: Item) => void): string {
+	let v!: string;
+	let tmp!: Associated0 | undefined;
+	{
+		let unwound = false;
+		try {
+			let v2!: Arguments;
+			const s: string = dictionary1.KIND();
+			const t: Associated0 = dictionary1.label(item, panicSite1);
+			tmp = t;
+			const args: [string, Associated0] = [s, t] satisfies [string, Associated0];
+			const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], dictionary1.label_0.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				""
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			v = format(v2);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (tmp !== void 0) {
+					if (dictionary1.Label_drop !== void 0) {
+						dictionary1.Label_drop(tmp);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (tmp !== void 0) {
+					if (dictionary1.Label_drop !== void 0) {
+						dictionary1.Label_drop(tmp);
+					}
+				}
+			}
+		}
+	}
+	return v;
+}
+export function sorted<Item>(items: Item[], COUNT: number | bigint, dictionary1: {
+	readonly cmp: (left: Item, right: Item) => OrderingType;
+}, dictionary2: {
+	readonly partialCmp: (left: Item, right: Item, at?: LocationType) => OptionType<OrderingType>;
+}, dictionary3: {
+	readonly eq: (left: Item, right: Item, at?: LocationType) => boolean;
+} & {
+	readonly isEq?: boolean | undefined;
+	"assertReceiverIsTotalEq"?(value: Item): undefined;
+}, dictionary4: {
+	"fmt"(value: Item, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, layout0: SortLayout, drop0?: (value: Item) => void): Item[] {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const slice: Item[] = items;
+			Vec.sortUnstable(Vec.sliceMut(slice, 0, Vec.len(slice)), dictionary2, layout0);
+			live = false;
+			return items;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(items, drop0);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(items, drop0);
+				}
+			}
+		}
+	}
+}
+export function awaitedFuture(value: number): FutureType<number> {
+	const value2: number = value;
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, number, ContextType> {
+		const value3: number = value2;
+		return U32.add(value3, 1, panicSite2);
+	});
+}
+export function awaited(value: number): Promise<number> {
+	return Future.promise(awaitedFuture(value));
+}
+export function located(index: number | bigint, caller0: LocationType): number {
+	return Vec.index([1, 2] satisfies number[], IntegerCrossing.narrowHybrid(index), caller0);
+}
+export function mainFuture(): FutureType<undefined> {
+	const tallyAddress = Ptr.storage(0n);
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
+		let tally: Tally = impl1.default();
+		Tally.advance(tally);
+		let v!: Arguments;
+		const args: [number, Tally] = [Tally.advance(tally), tally] satisfies [number, Tally];
+		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], impl0.fmt)] satisfies Argument[];
+		v = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args2, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v);
+		let v2!: Arguments;
+		const args3: [string, string] = [named<Level, string>(("High" satisfies Level) as Level, impl10), named<Level, string>(("Low" satisfies Level) as Level, impl10)] satisfies [string, string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+		const vt = impl11;
+		const spoken2: DynType<{
+			"spoken"(arg0: unknown, caller0?: LocationType): string;
+		} & {
+			readonly Spoken: {
+				"spoken"(arg0: unknown, caller0?: LocationType): string;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}> = {
+			data: tally,
+			layout: {
+				size: 4,
+				align: 4,
+				copy: false,
+				freeze: true,
+				dropFree: true,
+				name: "testground_dependent::reexports_beside::declared::Tally",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			},
+			vtable: {
+				...vt,
+				Spoken: vt
+			}
+		};
+		let v3!: Arguments;
+		const dyn: DynType<{
+			"spoken"(arg0: unknown, caller0?: LocationType): string;
+		} & {
+			readonly Spoken: {
+				"spoken"(arg0: unknown, caller0?: LocationType): string;
+			};
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}> = deref(spoken2);
+		const args5: [string] = [dyn.vtable.spoken(dyn.data, void 0)] satisfies [string];
+		const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+		v3 = Fmt.compose(["", "\n"], args6, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v3);
+		const pair: Pair<number, number> = {
+			first: 1,
+			second: LIMIT()
+		} satisfies Pair<number, number>;
+		let v4!: Arguments;
+		const args7: [number[], Pair<number, number>, string] = [
+			EMPTY(),
+			pair,
+			TITLE()
+		] satisfies [number[], Pair<number, number>, string];
+		const args8: Argument[] = [
+			Fmt.arg(args7[1], impl9<number, number>(U8.Debug, U8.Debug).fmt),
+			Fmt.arg(args7[0], Vec.Debug(U8.Debug).fmt),
+			Fmt.arg(args7[2], Str.Display.fmt)
+		] satisfies Argument[];
+		v4 = Fmt.compose([
+			"",
+			" ",
+			" ",
+			"\n"
+		], args8, [
+			{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			},
+			{
+				arg: 2,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}
+		]);
+		print(v4);
+		let held: string = "old";
+		let v5!: Arguments;
+		const args9: [string, string] = [replaced<string>(ref(() => {
+			return held;
+		}, (value: string) => {
+			held = value;
+		}), "new", Str.Debug), held] satisfies [string, string];
+		const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt), Fmt.arg(args9[1], Str.Display.fmt)] satisfies Argument[];
+		v5 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args10, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v5);
+		let v6!: Arguments;
+		const s: number[] = sorted<number>([
+			3,
+			1,
+			2
+		] satisfies number[], 3, I32.Ord, I32.PartialOrd, {
+			...I32.PartialEq,
+			isEq: true
+		}, I32.Debug, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "i32",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		let v7!: number;
+		let patternValue: FutureType<number> = awaitedFuture(4);
+		let matched: boolean = false;
+		let __awaitee!: FutureType<number>;
+		if (!matched && (__awaitee = patternValue, true)) {
+			matched = true;
+			let polled!: PollType<number>;
+			while (true) {
+				polled = { poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
+					return Future.Future.poll(value, deref(right), at);
+				} }.poll(ref(() => {
+					return __awaitee;
+				}, (value2: FutureType<number>) => {
+					__awaitee = value2;
+				}), _taskContext, panicSite3);
+				if (polled.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v7 = polled[0];
+		}
+		if (!matched) {
+			v7 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		const args11: [number[], number] = [s, v7] satisfies [number[], number];
+		const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(I32.Debug).fmt), Fmt.arg(args11[1], U32.Display.fmt)] satisfies Argument[];
+		v6 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args12, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v6);
+		LocalKey.setCell(SEEN(), U32.add(LocalKey.get(SEEN()), 1, panicSite4));
+		WRITTEN().v = U32.add(WRITTEN().v, 1, panicSite5);
+		let v8!: Arguments;
+		const s2: number = LocalKey.get(SEEN());
+		let v9!: number;
+		v9 = WRITTEN().v;
+		const args13: [number, number] = [s2, v9] satisfies [number, number];
+		const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt), Fmt.arg(args13[1], U32.Display.fmt)] satisfies Argument[];
+		v8 = Fmt.compose([
+			"",
+			" ",
+			"\n"
+		], args14, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}, {
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v8);
+		return;
+	});
+}
+export function main(): Promise<undefined> {
+	return Future.promise(mainFuture());
+}
+export function panicCaseReexported(): undefined {
+	let v!: Arguments;
+	const args: [number] = [located(2, panicSite6)] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export const impl0 = { fmt: (arg0: Tally, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { default: (): Tally => {
+	return default_();
+} };
+export const impl3 = { fmt: (arg0: Level, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt2(arg0, arg1);
+} };
+export const impl5 = { clone: (arg0: Level, _at?: LocationType): Level => {
+	return clone(arg0);
+} };
+export const impl6 = { clone: (value: Level): Level => {
+	return value;
+} };
+export const impl8 = { eq: (arg0: Level, arg1: Level, _at?: LocationType): boolean => {
+	return eq(arg0, arg1);
+} };
+export function impl9<
+	First,
+	Second
+>(dictionary2: {
+	"fmt"(value: First, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, dictionary3: {
+	"fmt"(value: Second, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: First) => void, drop1?: (value: Second) => void): {
+	"fmt"(value: Pair<First, Second>, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record = { fmt: (arg0: Pair<First, Second>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+		return fmt3<First, Second>(arg0, arg1, dictionary2, dictionary3, drop0, drop1);
+	} };
+	return record;
+}
+export const impl10 = {
+	label: (arg0: Level, caller0?: LocationType): string => {
+		return label(arg0);
+	},
+	KIND,
+	label_0: Str.Display
+};
+export const impl11 = { spoken: (arg0: Tally, caller0?: LocationType): string => {
+	return spoken(arg0);
+} };
+Island.registerValue("[crate]:85", SEEN());

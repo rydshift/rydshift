@@ -2,7 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../../../testground_islands.std-locations.ts";
-import { Island } from "@rydshift/mirror";
+import { RustString, Island } from "@rydshift/mirror";
+import type { RustStringType } from "@rydshift/mirror";
 import { described } from "../../methods.ts";
 import type { Meter } from "../inner.ts";
 import "../../../crossed_errors.ts";
@@ -21,13 +22,13 @@ const islandCodec0 = Island.lazy<Meter>(() => {
 export function area(self: Meter): number {
 	const call = Island.begin();
 	islandCodec0.encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2662", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2882", call);
 	const value2 = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-export function name(self: Meter): string {
-	return "meter";
+export function name(self: Meter): RustStringType {
+	return RustString.from("meter");
 }
 export function sides(): number {
 	return 1;
@@ -36,13 +37,13 @@ export const impl1 = {
 	area: (arg0: Meter): number => {
 		return area(arg0);
 	},
-	name: (arg0: Meter): string => {
+	name: (arg0: Meter): RustStringType => {
 		return name(arg0);
 	},
 	sides: (): number => {
 		return sides();
 	},
-	described: (arg0: Meter): string => {
+	described: (arg0: Meter): RustStringType => {
 		return described<Meter>(arg0, impl1);
 	}
 };

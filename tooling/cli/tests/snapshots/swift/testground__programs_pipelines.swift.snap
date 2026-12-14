@@ -463,8 +463,8 @@ extension crate {
                     }
                     let value = RydshiftMirror.Owning(called_closure_0, drop: nil)
                     let called_closure_1: (RydshiftMirror.Owning<RydshiftMirror.Str, Swift.Optional<Swift.Unicode.Scalar>>) -> (RydshiftMirror.Str, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Unicode.Scalar> = { (adapted: RydshiftMirror.Owning<RydshiftMirror.Str, Swift.Optional<Swift.Unicode.Scalar>>) -> (RydshiftMirror.Str, RydshiftMirror.Location, RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Unicode.Scalar> in
-                        return { (argument: RydshiftMirror.Str, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Unicode.Scalar> in
-                            return try adapted.call(argument)
+                        return { (argument_1: RydshiftMirror.Str, caller: RydshiftMirror.Location, trait_caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Optional<Swift.Unicode.Scalar> in
+                            return try adapted.call(argument_1)
                         }
                     }
                     provided = try Witness1.filterMap(operand_1, value.adapted(called_closure_1), RydshiftMirror.NoGlue<Swift.Unicode.Scalar>.self, RydshiftMirror.Location(file: "tooling/testground/src/programs_pipelines.rs", line: (176 as Swift.UInt32), column: (24 as Swift.UInt32)))

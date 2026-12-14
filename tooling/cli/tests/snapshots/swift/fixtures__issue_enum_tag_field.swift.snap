@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -296,23 +296,19 @@ extension crate {
             var changed: crate.issue_enum_tag_field.Event = try crate.issue_enum_tag_field.impl1.clone(value_4.elements[value_5], at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_enum_tag_field.rs", line: (29 as Swift.UInt32), column: (33 as Swift.UInt32)))
             block_1: do {
                 block_2: do {
-                    let called_closure_2: () -> crate.issue_enum_tag_field.Event = { () -> crate.issue_enum_tag_field.Event in
+                    let value_6: RydshiftMirror.MutRef<crate.issue_enum_tag_field.Event> = RydshiftMirror.MutRef(get: { () -> crate.issue_enum_tag_field.Event in
                         return changed
-                    }
-                    let called_closure_3: (crate.issue_enum_tag_field.Event) -> () = { (written: crate.issue_enum_tag_field.Event) -> () in
+                    }, set: { (written: crate.issue_enum_tag_field.Event) -> () in
                         changed = written
-                    }
-                    let value_6: RydshiftMirror.MutRef<crate.issue_enum_tag_field.Event> = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3)
+                    })
                     if !(value_6.value._variant == (0 as Swift.Int)) {
                         break block_2
                     }
-                    let called_closure_4: () -> Swift.UInt32 = { () -> Swift.UInt32 in
+                    let tag: RydshiftMirror.MutRef<Swift.UInt32> = RydshiftMirror.MutRef(get: { () -> Swift.UInt32 in
                         return value_6.value._Click_tag
-                    }
-                    let called_closure_5: (Swift.UInt32) -> () = { (written_1: Swift.UInt32) -> () in
+                    }, set: { (written_1: Swift.UInt32) -> () in
                         value_6.value._Click_tag = written_1
-                    }
-                    let tag: RydshiftMirror.MutRef<Swift.UInt32> = RydshiftMirror.MutRef(get: called_closure_4, set: called_closure_5)
+                    })
                     do {
                         let value_7 = tag
                         value_7.value = try RydshiftMirror.Integer<Swift.UInt32>.add(value_7.value, (1 as Swift.UInt32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_enum_tag_field.rs", line: (31 as Swift.UInt32), column: (9 as Swift.UInt32)))
@@ -328,15 +324,15 @@ extension crate {
                 let value_10 = try RydshiftMirror.Bounds.checked((0 as Swift.UInt), value_9.elements.count, at: RydshiftMirror.Location(file: "tooling/fixtures/src/issue_enum_tag_field.rs", line: (33 as Swift.UInt32), column: (51 as Swift.UInt32)))
                 let args_2: (crate.issue_enum_tag_field.Event, Swift.Bool) = (value_12, try crate.issue_enum_tag_field.impl3.eq(value_11, value_9.elements[value_10]))
                 let value_13: crate.issue_enum_tag_field.Event = args_2.0
-                let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try crate.issue_enum_tag_field.impl0.fmt(value_13, formatter_2)
                 }
-                let value_15: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_6)
+                let value_15: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
                 let value_14: Swift.Bool = args_2.1
-                let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_14, formatter_3)
                 }
-                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_15, RydshiftMirror.Argument(called_closure_7)]
+                let args_3: Swift.Array<RydshiftMirror.Argument> = [value_15, RydshiftMirror.Argument(called_closure_3)]
                 value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                 try RydshiftMirror.Io.print(value_8)
             }

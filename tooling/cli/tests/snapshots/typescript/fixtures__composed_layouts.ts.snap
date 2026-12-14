@@ -209,7 +209,7 @@ function dropGlue14<
 		}
 	}
 }
-type Logged = {
+export type Logged = {
 	0: number;
 };
 export function fmt(self: Logged, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -260,7 +260,7 @@ export function cmp(self: Logged, other: Logged): OrderingType {
 	print(v);
 	return U32.Ord.cmp(self[0], other[0]);
 }
-type Wide = {
+export type Wide = {
 	0: bigint;
 	1: bigint[];
 };
@@ -320,7 +320,7 @@ export function cmp2(self: Wide, other: Wide): OrderingType {
 	print(v);
 	return U64.Ord.cmp(self[0], other[0]);
 }
-type Counted = {
+export type Counted = {
 	0: number;
 	1: CellType<number>;
 };
@@ -372,7 +372,7 @@ export function cmp3(self: Counted, other: Counted): OrderingType {
 	print(v);
 	return U32.Ord.cmp(self[0], other[0]);
 }
-type Tagged<T> = {
+export type Tagged<T> = {
 	tag: boolean;
 	value: T;
 };
@@ -453,7 +453,7 @@ export function cmp4<T>(self: Tagged<T>, other: Tagged<T>, dictionary1: {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Either<
+export type Either<
 	L,
 	R
 > = {
@@ -732,7 +732,7 @@ export function cmp5<
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function keys<
+export function keys<
 	K,
 	Parameter1 extends {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): K;
@@ -787,7 +787,7 @@ function keys<
 		}
 	}
 }
-function built<
+export function built<
 	K,
 	V
 >(keys2: K[] | SliceMut<K>, values: V[] | SliceMut<V>, dictionary2: {
@@ -1423,7 +1423,7 @@ export function arrangeWith<
 	print(v);
 	return;
 }
-function arranged<
+export function arranged<
 	A,
 	U
 >(arranging: A | Ref<A>, extra: U[] | SliceMut<U>, dictionary2: ArrangeRecord<A>, dictionary3: {
@@ -1461,7 +1461,7 @@ export function namedWith<
 >(self: T[], layout0: SortLayout, layout1: SortLayout, drop0?: (value: T) => void, drop1?: (value: U) => void): string {
 	return Layouts.identityOf(Layouts.identified(Layouts.tuple([layout0, layout1]), "[identity]", [layout0, layout1]));
 }
-function named<N>(named2: N, dictionary1: NamedRecord<N>, drop0?: (value: N) => void): string {
+export function named<N>(named2: N, dictionary1: NamedRecord<N>, drop0?: (value: N) => void): string {
 	return dictionary1.namedWith(named2, {
 		size: 1,
 		align: 1,
@@ -1473,54 +1473,10 @@ function named<N>(named2: N, dictionary1: NamedRecord<N>, drop0?: (value: N) => 
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
+export interface RankedTypes {
+	readonly A0: unknown;
+}
 export type RankedRecord<
-	Self,
-	Associated0
-> = {
-	"sortedItems"(arg0: Self, dictionary3: {
-		readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
-	}, dictionary4: {
-		readonly partialCmp: (left: Associated0, right: Associated0, at?: LocationType) => OptionType<OrderingType>;
-	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-		"assertReceiverIsTotalEq"?(value: Associated0): undefined;
-	}): Associated0[];
-	"sortedPositions"(arg0: Self, dictionary3: {
-		readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
-	}, dictionary4: {
-		readonly partialCmp: (left: Associated0, right: Associated0, at?: LocationType) => OptionType<OrderingType>;
-	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-		"assertReceiverIsTotalEq"?(value: Associated0): undefined;
-	}): [number | bigint, Associated0][];
-	readonly Iterator: {
-		readonly next: (iterator: Self, caller0?: LocationType) => OptionType<Associated0>;
-		readonly sizeHint?: ((iterator: Self, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Self, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: Self, caller0?: LocationType) => OptionType<Associated0>) | undefined;
-		readonly nth?: ((iterator: Self, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
-		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-		"any"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"rfind"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"position"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: Self, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"maxBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"minBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"nthBack"?(iterator: Self, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
-		"findMap"?<Mapped>(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-	} & {
-		readonly Item_drop?: ((value: Associated0) => void) | undefined;
-	};
-};
-export type RankedObjectRecord<
 	Self,
 	Associated0
 > = {
@@ -1638,7 +1594,7 @@ export function sortedItems<
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: Associated0) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): Associated0[] => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): Associated0[] => {
 					return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), dictionary1.Item_drop, layout0);
 				} }, panicSite16, (value: Associated0[]): void => {
 					dropGlue13(value, dictionary1.Item_drop);
@@ -1729,7 +1685,7 @@ export function sortedPositions<
 }, layout0: SortLayout, drop0?: (value: Self) => void): [number | bigint, Associated0][] {
 	let live = true;
 	{
-		let unwound4 = false;
+		let unwound3 = false;
 		try {
 			const impl = dictionary1;
 			let provided!: EnumerateIter<Associated0>;
@@ -1741,100 +1697,74 @@ export function sortedPositions<
 				live = false;
 				provided = Iter.enumerate(Iter.fromRecordHybrid(self, dictionary1, drop0));
 			}
-			const held: MapIter<[number, Associated0], [number | bigint, Associated0]> = IntegerCrossing.iterator(provided, (crossed) => {
+			return sortedItems<MapIter<[number | bigint, Associated0], [number | bigint, Associated0]>, [number | bigint, Associated0]>(Iter.map(IntegerCrossing.iterator(provided, (crossed) => {
 				return IntegerCrossing.pair(crossed, (crossed2) => {
 					return IntegerCrossing.wideHybrid(crossed2);
 				}, IntegerCrossing.same);
-			});
-			let s2!: {
-				"call"(arg0: [number | bigint, Associated0], caller0?: LocationType, traitCaller?: LocationType): [number | bigint, Associated0];
-			}["call"];
-			let live3 = true;
-			{
-				let unwound3 = false;
-				try {
-					s2 = (parameter: [number | bigint, Associated0]): [number | bigint, Associated0] => {
-						let moved = false;
-						moved = true;
-						let index!: number | bigint;
-						let item!: Associated0;
-						let live2 = false;
-						const patternValue = parameter;
-						true && (index = patternValue[0], true) && (item = patternValue[1], live2 = true, true);
+			}), (parameter: [number | bigint, Associated0]): [number | bigint, Associated0] => {
+				let moved = false;
+				moved = true;
+				let index!: number | bigint;
+				let item!: Associated0;
+				let live2 = false;
+				const patternValue = parameter;
+				true && (index = patternValue[0], true) && (item = patternValue[1], live2 = true, true);
+				{
+					let unwound2 = false;
+					try {
 						{
-							let unwound2 = false;
+							let unwound = false;
 							try {
-								{
-									let unwound = false;
-									try {
-										const s: number | bigint = Usize.rem(index, 3, panicSite18);
-										live2 = false;
-										return [s, item] satisfies [number | bigint, Associated0];
-									} catch (thrown) {
-										unwound = true;
-										unwinding(thrown, () => {
-											if (live2) {
-												if (dictionary1.Item_drop !== void 0) {
-													dictionary1.Item_drop(item);
-												}
-											}
-										});
-										throw thrown;
-									} finally {
-										if (!unwound) {
-											if (live2) {
-												if (dictionary1.Item_drop !== void 0) {
-													dictionary1.Item_drop(item);
-												}
-											}
-										}
-									}
-								}
-							} catch (thrown2) {
-								unwound2 = true;
-								unwinding(thrown2, () => {
-									if (!moved) {
-										{
-											const dropped2 = parameter[1];
-											if (dictionary1.Item_drop !== void 0) {
-												dictionary1.Item_drop(dropped2);
-											}
+								const s: number | bigint = Usize.rem(index, 3, panicSite18);
+								live2 = false;
+								return [s, item] satisfies [number | bigint, Associated0];
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (live2) {
+										if (dictionary1.Item_drop !== void 0) {
+											dictionary1.Item_drop(item);
 										}
 									}
 								});
-								throw thrown2;
+								throw thrown;
 							} finally {
-								if (!unwound2) {
-									if (!moved) {
-										{
-											const dropped2 = parameter[1];
-											if (dictionary1.Item_drop !== void 0) {
-												dictionary1.Item_drop(dropped2);
-											}
+								if (!unwound) {
+									if (live2) {
+										if (dictionary1.Item_drop !== void 0) {
+											dictionary1.Item_drop(item);
 										}
 									}
 								}
 							}
 						}
-					};
-					live3 = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live3) {
-							Iter.drop(held);
-						}
-					});
-					throw thrown3;
-				} finally {
-					if (!unwound3) {
-						if (live3) {
-							Iter.drop(held);
+					} catch (thrown2) {
+						unwound2 = true;
+						unwinding(thrown2, () => {
+							if (!moved) {
+								{
+									const dropped2 = parameter[1];
+									if (dictionary1.Item_drop !== void 0) {
+										dictionary1.Item_drop(dropped2);
+									}
+								}
+							}
+						});
+						throw thrown2;
+					} finally {
+						if (!unwound2) {
+							if (!moved) {
+								{
+									const dropped2 = parameter[1];
+									if (dictionary1.Item_drop !== void 0) {
+										dictionary1.Item_drop(dropped2);
+									}
+								}
+							}
 						}
 					}
 				}
-			}
-			return sortedItems<MapIter<[number | bigint, Associated0], [number | bigint, Associated0]>, [number | bigint, Associated0]>(Iter.map(held, s2), {
+			}), {
 				next: (iterator: MapIter<[number | bigint, Associated0], [number | bigint, Associated0]>) => {
 					return Iter.next(iterator);
 				},
@@ -1914,18 +1844,18 @@ export function sortedPositions<
 			}, layout0]), (value: MapIter<[number | bigint, Associated0], [number | bigint, Associated0]>): void => {
 				Iter.drop(value);
 			});
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(self);
 					}
 				}
 			});
-			throw thrown4;
+			throw thrown3;
 		} finally {
-			if (!unwound4) {
+			if (!unwound3) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(self);
@@ -1935,7 +1865,7 @@ export function sortedPositions<
 		}
 	}
 }
-function sorted<T>(values: T[] | SliceMut<T>, dictionary1: {
+export function sorted<T>(values: T[] | SliceMut<T>, dictionary1: {
 	readonly cmp: (left: T, right: T) => OrderingType;
 }, dictionary2: {
 	readonly partialCmp: (left: T, right: T, at?: LocationType) => OptionType<OrderingType>;
@@ -1999,13 +1929,9 @@ export function main(): undefined {
 	const wide: Wide[] = keys<Wide, {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Wide;
 	}["call"]>((value2: number): Wide => {
-		const s: bigint = U64.cast(U32.rem(value2, 6, panicSite20), "u32");
-		const repeat: bigint = U64.cast(value2, "u32");
 		return {
-			0: s,
-			1: Array.from({ length: 6 }, () => {
-				return repeat;
-			})
+			0: U64.cast(U32.rem(value2, 6, panicSite20), "u32"),
+			1: Array<bigint>(6).fill(U64.cast(value2, "u32"))
 		} satisfies Wide;
 	}, {
 		size: 56,
@@ -2279,7 +2205,7 @@ export function main(): undefined {
 	print(v2);
 	let numbers: bigint[] = keys<bigint, {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): bigint;
-	}["call"]>(pointed$[crate]_72273, {
+	}["call"]>(pointed$[crate]_81019, {
 		size: 8,
 		align: 8,
 		copy: true,
@@ -2422,13 +2348,9 @@ export function main(): undefined {
 	const args7: [OptionType<[number | bigint, Wide]>] = [Vec.first(sortedPositions<ArrayIter<Wide>, Wide>(Vec.intoIter<Wide>(keys<Wide, {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Wide;
 	}["call"]>((value9: number): Wide => {
-		const s2: bigint = U64.cast(U32.rem(value9, 4, panicSite28), "u32");
-		const repeat2: bigint = 0n;
 		return {
-			0: s2,
-			1: Array.from({ length: 6 }, () => {
-				return repeat2;
-			})
+			0: U64.cast(U32.rem(value9, 4, panicSite28), "u32"),
+			1: Array<bigint>(6).fill(0n)
 		} satisfies Wide;
 	}, {
 		size: 56,
@@ -2910,9 +2832,9 @@ export function impl38<
 	};
 	return record13;
 }
-const pointed$[crate]_72273: {
+const pointed$[crate]_81019: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): bigint;
 }["call"] = (argument0_: number): bigint => {
 	return U64.cast(argument0_, "u32");
 };
-Island.registerValue("[crate]:72273", pointed$[crate]_72273);
+Island.registerValue("[crate]:81019", pointed$[crate]_81019);

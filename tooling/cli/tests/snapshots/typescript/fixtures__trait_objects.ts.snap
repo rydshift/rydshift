@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, some, ok, err, panicLiteral, unwinding, Option, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, Ptr, some, ok, err, panicLiteral, unwinding, Option, deref, Rc, RefCell, BorrowRef, BorrowRefMut, ParseIntError, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, ErrorVtable, OptionType, ResultType, Arguments, Argument, ErasedIteratorRecord, Ref, RcType, RefCellType, BorrowRefType, BorrowRefMutType, ParseIntErrorType, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/trait_objects.rs", 13, 34);
 const panicSite1 = Location.at("tooling/fixtures/src/trait_objects.rs", 89, 9);
@@ -233,7 +233,7 @@ export function drop(self: Person): undefined {
 	print(v);
 	return;
 }
-function show(named: DynType<{
+export function show(named: DynType<{
 	"name"(arg0: unknown, caller0?: LocationType): RustStringType;
 } & {
 	readonly Named: {
@@ -257,7 +257,7 @@ function show(named: DynType<{
 	}> = deref(named);
 	return dyn.vtable.name(dyn.data, void 0);
 }
-function display(value: unknown): RustStringType {
+export function display(value: unknown): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [unknown] = [value] satisfies [unknown];
@@ -278,8 +278,8 @@ function display(value: unknown): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-function upcasts(): undefined {
-	const vt = impl3(impl0, impl1);
+export function upcasts(): undefined {
+	const vt = impl3;
 	const greeter: DynType<{
 		"greet"(arg0: unknown, caller0?: LocationType): RustStringType;
 	} & {
@@ -562,8 +562,8 @@ function upcasts(): undefined {
 		}
 	}
 }
-function countedUpcasts(): undefined {
-	const vt = impl3(impl0, impl1);
+export function countedUpcasts(): undefined {
+	const vt = impl3;
 	const greeter: DynType<{
 		"greet"(arg0: unknown, caller0?: LocationType): RustStringType;
 	} & {
@@ -891,7 +891,7 @@ export function bump(self: Steps): number {
 export function total(self: Steps): number {
 	return self.count;
 }
-function genericDebug<Value>(value: Value, dictionary1: {
+export function genericDebug<Value>(value: Value, dictionary1: {
 	"fmt"(value: Value, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -914,7 +914,8 @@ function genericDebug<Value>(value: Value, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function transitiveFormatting(): undefined {
+export function transitiveFormatting(): undefined {
+	const stepsAddress = Ptr.storage(0n);
 	const steps: Steps = {
 		label: RustString.toString("traced", Str.Display),
 		count: 5
@@ -922,7 +923,7 @@ function transitiveFormatting(): undefined {
 	{
 		let unwound = false;
 		try {
-			const vt = impl6(impl5(impl4));
+			const vt = impl6;
 			const traced: DynType<{} & {
 				readonly TracedCounter: {};
 				readonly Counter: {
@@ -959,7 +960,7 @@ function transitiveFormatting(): undefined {
 				vtable: {
 					...vt,
 					TracedCounter: vt,
-					Counter: impl5(impl4),
+					Counter: impl5,
 					Debug: impl4
 				}
 			};
@@ -1043,6 +1044,7 @@ function transitiveFormatting(): undefined {
 		}
 	}
 }
+export interface SourceTypes {}
 export type SourceRecord<Self> = {
 	"sourceName"(arg0: Self): string;
 	readonly Iterator: {
@@ -1093,19 +1095,14 @@ export type SourceObjectRecord<Self> = {
 		readonly Item_drop?: ((value: number) => void) | undefined;
 	};
 };
-export type LayeredSourceRecord<
-	Self,
-	Associated0
-> = {
+export interface LayeredSourceTypes {}
+export type LayeredSourceRecord<Self> = {
 	readonly source: DynBound<Self, SourceObjectRecord<Self>, SourceRecord<Self>>;
 };
-export type LayeredSourceObjectRecord<
-	Self,
-	Associated0
-> = {
+export type LayeredSourceObjectRecord<Self> = {
 	readonly source: DynBound<Self, SourceObjectRecord<Self>, SourceRecord<Self>>;
 };
-type Countdown = {
+export type Countdown = {
 	0: number;
 };
 export function next(self: Countdown): OptionType<number> {
@@ -1117,9 +1114,10 @@ export function next(self: Countdown): OptionType<number> {
 export function sourceName(self: Countdown): string {
 	return "countdown";
 }
-function iteratorSupertrait(): undefined {
+export function iteratorSupertrait(): undefined {
+	const countdownAddress = Ptr.storage(0n);
 	let countdown: Countdown = { 0: 3 } satisfies Countdown;
-	const vt = impl9(impl8(impl7));
+	const vt = impl9;
 	const layered: DynType<{} & {
 		readonly LayeredSource: {};
 		readonly Source: {
@@ -1174,7 +1172,7 @@ function iteratorSupertrait(): undefined {
 		vtable: {
 			...vt,
 			LayeredSource: vt,
-			Source: impl8(impl7),
+			Source: impl8,
 			Iterator: impl7
 		}
 	};
@@ -1400,7 +1398,7 @@ export function drop_2(self: Steps): undefined {
 	print(v);
 	return;
 }
-function sharedTraitObjects(): undefined {
+export function sharedTraitObjects(): undefined {
 	const concrete: RcType<RefCellType<Steps>> = Rc.new(RefCell.new({
 		label: RustString.toString("walk", Str.Display),
 		count: 0
@@ -1409,7 +1407,7 @@ function sharedTraitObjects(): undefined {
 	{
 		let unwound8 = false;
 		try {
-			const vt = impl5(impl4);
+			const vt = impl5;
 			const shared: DynType<{
 				"bump"(arg0: unknown, caller0?: LocationType): number;
 				"total"(arg0: unknown, caller0?: LocationType): number;
@@ -2249,9 +2247,10 @@ function sharedTraitObjects(): undefined {
 		}
 	}
 }
-function boxedDropOrder(): undefined {
+export function boxedDropOrder(): undefined {
+	const borrowedAddress = Ptr.storage(0n);
 	const s2: unknown = Vec.new() satisfies unknown;
-	const vt = impl5(impl4);
+	const vt = impl5;
 	const held: DynType<{
 		"bump"(arg0: unknown, caller0?: LocationType): number;
 		"total"(arg0: unknown, caller0?: LocationType): number;
@@ -2319,7 +2318,7 @@ function boxedDropOrder(): undefined {
 	{
 		let unwound = false;
 		try {
-			const vt2 = impl5(impl4);
+			const vt2 = impl5;
 			s = {
 				data: {
 					label: RustString.toString("second", Str.Display),
@@ -2487,7 +2486,7 @@ function boxedDropOrder(): undefined {
 			{
 				let unwound4 = false;
 				try {
-					const vt3 = impl5(impl4);
+					const vt3 = impl5;
 					const counter2: DynType<{
 						"bump"(arg0: unknown, caller0?: LocationType): number;
 						"total"(arg0: unknown, caller0?: LocationType): number;
@@ -2553,7 +2552,7 @@ function boxedDropOrder(): undefined {
 						debugHex: null
 					}]);
 					print(v2);
-					const vt4 = impl5(impl4);
+					const vt4 = impl5;
 					const counter3: DynType<{
 						"bump"(arg0: unknown, caller0?: LocationType): number;
 						"total"(arg0: unknown, caller0?: LocationType): number;
@@ -2720,10 +2719,10 @@ export function description(self: {
 }["call"]): string {
 	return "function";
 }
-function answer(): number {
+export function answer(): number {
 	return 42;
 }
-function boxedFunction(): undefined {
+export function boxedFunction(): undefined {
 	const function_: {
 		"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"] = answer;
@@ -2819,7 +2818,7 @@ function boxedFunction(): undefined {
 		}
 	}
 }
-function check(value: number): ResultType<number, DynType<ErrorVtable>> {
+export function check(value: number): ResultType<number, DynType<ErrorVtable>> {
 	if (value < 0) {
 		const vt = impl13;
 		return err({
@@ -2921,13 +2920,15 @@ function check(value: number): ResultType<number, DynType<ErrorVtable>> {
 	const parsed: number = try_.value;
 	return ok(parsed);
 }
-function boxedErrors(): undefined {
-	loop: for (const item of [
+export function boxedErrors(): undefined {
+	const items: number[] = [
 		4,
 		0,
 		-3
-	] satisfies number[]) {
-		const value: number = item;
+	] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: number = items[i] as number;
 		let patternValue: ResultType<number, DynType<ErrorVtable>> = check(value);
 		let matched: boolean = false;
 		let checked!: number;
@@ -3037,7 +3038,7 @@ function boxedErrors(): undefined {
 			}
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	return;
@@ -3059,188 +3060,36 @@ export const impl0 = { name: (arg0: Person, caller0?: LocationType): RustStringT
 export const impl1 = { fmt: (arg0: Person, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export function impl3(supertrait0: {
-	"name"(arg0: Person, caller0?: LocationType): RustStringType;
-}, supertrait1: {
-	"fmt"(value: Person, formatter: FormatterType): unknown;
-}): {
-	"greet"(arg0: Person, caller0?: LocationType): RustStringType;
-	readonly named: {
-		"name"(arg0: Person, caller0?: LocationType): RustStringType;
-	};
-	readonly Display: {
-		"fmt"(value: Person, formatter: FormatterType): unknown;
-	};
-} {
-	const record = {
-		greet: (arg0: Person, caller0?: LocationType): RustStringType => {
-			return greet<Person>(arg0, supertrait0, supertrait1, record, dropGlue0);
-		},
-		named: supertrait0,
-		Display: supertrait1
-	};
-	return record;
-}
+export const impl3 = {
+	greet: (arg0: Person, caller0?: LocationType): RustStringType => {
+		return greet<Person>(arg0, impl0, impl1, impl3, dropGlue0);
+	},
+	named: impl0,
+	Display: impl1
+};
 export const impl4 = { fmt: (arg0: Steps, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt2(arg0, arg1);
 } };
-export function impl5(supertrait0: {
-	"fmt"(value: Steps, formatter: FormatterType): unknown;
-} & {
-	readonly trustedRandomAccess?: boolean | undefined;
-}): {
-	"bump"(arg0: Steps | Ref<Steps>, caller0?: LocationType): number;
-	"total"(arg0: Steps, caller0?: LocationType): number;
-	readonly Debug: {
-		"fmt"(value: Steps, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-} {
-	const record2 = {
-		bump: (arg0: Steps | Ref<Steps>, caller0?: LocationType): number => {
-			return bump(deref(arg0));
-		},
-		total: (arg0: Steps, caller0?: LocationType): number => {
-			return total(arg0);
-		},
-		Debug: supertrait0
-	};
-	return record2;
-}
-export function impl6(supertrait0: {
-	"bump"(arg0: Steps | Ref<Steps>, caller0?: LocationType): number;
-	"total"(arg0: Steps, caller0?: LocationType): number;
-	readonly Debug: {
-		"fmt"(value: Steps, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-}): {
-	readonly counter: {
-		"bump"(arg0: Steps | Ref<Steps>, caller0?: LocationType): number;
-		"total"(arg0: Steps, caller0?: LocationType): number;
-		readonly Debug: {
-			"fmt"(value: Steps, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-	};
-} {
-	const record3 = { counter: supertrait0 };
-	return record3;
-}
+export const impl5 = {
+	bump: (arg0: Steps | Ref<Steps>, caller0?: LocationType): number => {
+		return bump(deref(arg0));
+	},
+	total: (arg0: Steps, caller0?: LocationType): number => {
+		return total(arg0);
+	},
+	Debug: impl4
+};
+export const impl6 = { counter: impl5 };
 export const impl7 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return next(deref(arg0));
 } };
-export function impl8(supertrait0: {
-	readonly next: (iterator: Countdown, caller0?: LocationType) => OptionType<number>;
-	readonly sizeHint?: ((iterator: Countdown, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-	readonly count?: ((iterator: Countdown, caller0?: LocationType) => number | bigint) | undefined;
-	readonly last?: ((iterator: Countdown, caller0?: LocationType) => OptionType<number>) | undefined;
-	readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-	"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-	"any"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-	"all"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-	"find"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"rfind"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"position"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"rposition"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"forEach"?(iterator: Countdown, value: unknown, caller0?: LocationType): undefined;
-	"reduce"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"maxBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"minBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: LocationType): OptionType<number>;
-	"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-} & {
-	readonly Item_drop?: ((value: number) => void) | undefined;
-}): {
-	"sourceName"(arg0: Countdown): string;
-	readonly Iterator: {
-		readonly next: (iterator: Countdown, caller0?: LocationType) => OptionType<number>;
-		readonly sizeHint?: ((iterator: Countdown, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Countdown, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: Countdown, caller0?: LocationType) => OptionType<number>) | undefined;
-		readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-		"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-		"any"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"rfind"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"position"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: Countdown, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"maxBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"minBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: LocationType): OptionType<number>;
-		"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-	} & {
-		readonly Item_drop?: ((value: number) => void) | undefined;
-	};
-} {
-	const record4 = {
-		sourceName: (arg0: Countdown): string => {
-			return sourceName(arg0);
-		},
-		Iterator: supertrait0
-	};
-	return record4;
-}
-export function impl9(supertrait0: {
-	"sourceName"(arg0: Countdown): string;
-	readonly Iterator: {
-		readonly next: (iterator: Countdown, caller0?: LocationType) => OptionType<number>;
-		readonly sizeHint?: ((iterator: Countdown, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Countdown, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: Countdown, caller0?: LocationType) => OptionType<number>) | undefined;
-		readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-		"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-		"any"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"rfind"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"position"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: Countdown, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"maxBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"minBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: LocationType): OptionType<number>;
-		"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-	} & {
-		readonly Item_drop?: ((value: number) => void) | undefined;
-	};
-}): {
-	readonly source: {
-		"sourceName"(arg0: Countdown): string;
-		readonly Iterator: {
-			readonly next: (iterator: Countdown, caller0?: LocationType) => OptionType<number>;
-			readonly sizeHint?: ((iterator: Countdown, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: Countdown, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: Countdown, caller0?: LocationType) => OptionType<number>) | undefined;
-			readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-			"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-			"any"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-			"rfind"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-			"position"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: Countdown, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-			"maxBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-			"minBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-			"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: LocationType): OptionType<number>;
-			"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-		} & {
-			readonly Item_drop?: ((value: number) => void) | undefined;
-		};
-	};
-} {
-	const record5 = { source: supertrait0 };
-	return record5;
-}
+export const impl8 = {
+	sourceName: (arg0: Countdown): string => {
+		return sourceName(arg0);
+	},
+	Iterator: impl7
+};
+export const impl9 = { source: impl8 };
 export const impl11 = { fmt: (arg0: Rejected, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);
 } };
@@ -3263,7 +3112,7 @@ export const impl14 = { description: (arg0: {
 }["call"]): string => {
 	return description(arg0);
 } };
-Island.registerValue("[crate]:10109", answer);
+Island.registerValue("[crate]:11327", answer);
 Dyn.textErrorLayout({
 	size: 24,
 	align: 8,

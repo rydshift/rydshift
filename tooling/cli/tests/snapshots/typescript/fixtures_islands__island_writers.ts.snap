@@ -2,9 +2,9 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, Dyn, print, Io, Island, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, ref, deref, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, Dyn, print, Io, Island, Vec, some, err, panicLiteral, unwinding, continued, continueUnwinding, Option, ref, deref, lent, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
 import type { DynType, DynBound, ErrorVtable, IoError, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
-import { drop as drop_2, impl1 as impl1_2, drop_67, impl174, impl176 } from "./__rydshift_island_values.ts";
+import { drop as drop_2, impl1 as impl1_2, drop_110, impl280, impl282 } from "./__rydshift_island_values.ts";
 import type { __RydshiftIslandValue037eb22ec301e442, __RydshiftIslandValue036673069139a870, __RydshiftIslandValuef7cd1a69adb332ef } from "./__rydshift_island_values.ts";
 import "./island_errors.ts";
 import { island } from "./fixtures_islands.island.ts";
@@ -12,30 +12,17 @@ const panicSite0 = Location.at("tooling/fixtures/islands/src/island_writers.rs",
 const panicSite1 = Location.at("tooling/fixtures/islands/src/island_writers.rs", 54, 44);
 const panicSite2 = Location.at("tooling/fixtures/islands/src/island_writers.rs", 57, 29);
 const panicSite3 = Location.at("tooling/fixtures/islands/src/island_writers.rs", 63, 18);
-const panicSite4 = Location.at("tooling/fixtures/islands/src/island_writers.rs", 152, 1);
+const panicSite4 = Location.at("tooling/fixtures/islands/src/island_writers.rs", 154, 1);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
-const panicSite5 = Location.at("tooling/fixtures/islands/src/island_writers.rs", 191, 50);
-const panicSite6 = Location.at("tooling/fixtures/islands/src/island_writers.rs", 193, 14);
-const panicSite7 = Location.at("tooling/fixtures/islands/src/island_writers.rs", 195, 36);
-const panicSite8 = Location.at("tooling/fixtures/islands/src/island_writers.rs", 198, 46);
-const panicSite9 = Location.at("tooling/fixtures/islands/src/island_writers.rs", 219, 1);
+const panicSite5 = Location.at("tooling/fixtures/islands/src/island_writers.rs", 193, 50);
+const panicSite6 = Location.at("tooling/fixtures/islands/src/island_writers.rs", 195, 14);
+const panicSite7 = Location.at("tooling/fixtures/islands/src/island_writers.rs", 197, 36);
+const panicSite8 = Location.at("tooling/fixtures/islands/src/island_writers.rs", 200, 46);
+const panicSite9 = Location.at("tooling/fixtures/islands/src/island_writers.rs", 221, 1);
 function dropGlue0(value: __RydshiftIslandValue037eb22ec301e442): void {
 	drop_2(value);
 }
 function dropGlue1<
-	Items,
-	Associated0
->(value: OptionType<Associated0>, drop0?: (value: Associated0) => void): void {
-	if (value !== null) {
-		{
-			const dropped = unwrapSome(value) as Associated0;
-			if (drop0 !== void 0) {
-				drop0(dropped);
-			}
-		}
-	}
-}
-function dropGlue2<
 	Items,
 	Associated0
 >(value: Associated0[], drop0?: (value: Associated0) => void): void {
@@ -45,8 +32,8 @@ function dropGlue2<
 		}
 	});
 }
-function dropGlue3(value: __RydshiftIslandValuef7cd1a69adb332ef): void {
-	drop_67(value);
+function dropGlue2(value: __RydshiftIslandValuef7cd1a69adb332ef): void {
+	drop_110(value);
 }
 const islandCodec0 = Island.lazy<__RydshiftIslandValue037eb22ec301e442>(() => {
 	return Island.of<__RydshiftIslandValue037eb22ec301e442>({
@@ -122,48 +109,111 @@ export type NamedObjectRecord<Self> = {
 		readonly cause: (value: Self) => OptionType<DynType<ErrorVtable>>;
 	};
 };
+export interface WriterNested {
+	readonly N0: SequenceWriterTypes;
+}
+export interface WriterTypes {
+	readonly A0: unknown;
+	readonly A1: unknown;
+	readonly N: WriterNested;
+}
 export type WriterRecord<
 	Self,
 	Associated0,
-	Associated1
+	Associated1,
+	Nested0 extends WriterNested = WriterNested
 > = {
 	"begin"(arg0: Self, arg1: number | bigint, caller0?: LocationType): ResultType<Associated1, Associated0>;
 	readonly error_0: DynBound<Associated0, NamedObjectRecord<Associated0>, NamedRecord<Associated0>>;
+	readonly error_1: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	};
+	readonly error_2: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
 	readonly sequence_0: DynBound<Associated1, {
 		"element"(arg0: Associated1 | Ref<Associated1>, arg1: number, caller0?: LocationType): ResultType<undefined, Associated0>;
 		"end"(arg0: Associated1, caller0?: LocationType): ResultType<RustStringType, Associated0>;
 		readonly error_0: DynBound<Associated0, NamedObjectRecord<Associated0>, NamedRecord<Associated0>>;
+		readonly error_1: {
+			"fmt"(value: Associated0, formatter: FormatterType): unknown;
+		};
+		readonly error_2: {
+			"fmt"(value: Associated0, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
 		readonly Error_drop?: ((value: Associated0) => void) | undefined;
 	}, {
 		"element"(arg0: Associated1 | Ref<Associated1>, arg1: number, caller0?: LocationType): ResultType<undefined, Associated0>;
 		"end"(arg0: Associated1, caller0?: LocationType): ResultType<RustStringType, Associated0>;
 		readonly error_0: DynBound<Associated0, NamedObjectRecord<Associated0>, NamedRecord<Associated0>>;
+		readonly error_1: {
+			"fmt"(value: Associated0, formatter: FormatterType): unknown;
+		};
+		readonly error_2: {
+			"fmt"(value: Associated0, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
 		readonly Error_drop?: ((value: Associated0) => void) | undefined;
 	}>;
 	readonly Error_drop?: ((value: Associated0) => void) | undefined;
 	readonly Sequence_drop?: ((value: Associated1) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
 };
 export type WriterObjectRecord<
 	Self,
 	Associated0,
-	Associated1
+	Associated1,
+	Nested0 extends WriterNested = WriterNested
 > = {
 	"begin"(arg0: Self, arg1: number | bigint, caller0?: LocationType): ResultType<Associated1, Associated0>;
 	readonly error_0: DynBound<Associated0, NamedObjectRecord<Associated0>, NamedRecord<Associated0>>;
+	readonly error_1: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	};
+	readonly error_2: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
 	readonly sequence_0: DynBound<Associated1, {
 		"element"(arg0: Associated1 | Ref<Associated1>, arg1: number, caller0?: LocationType): ResultType<undefined, Associated0>;
 		"end"(arg0: Associated1, caller0?: LocationType): ResultType<RustStringType, Associated0>;
 		readonly error_0: DynBound<Associated0, NamedObjectRecord<Associated0>, NamedRecord<Associated0>>;
+		readonly error_1: {
+			"fmt"(value: Associated0, formatter: FormatterType): unknown;
+		};
+		readonly error_2: {
+			"fmt"(value: Associated0, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
 		readonly Error_drop?: ((value: Associated0) => void) | undefined;
 	}, {
 		"element"(arg0: Associated1 | Ref<Associated1>, arg1: number, caller0?: LocationType): ResultType<undefined, Associated0>;
 		"end"(arg0: Associated1, caller0?: LocationType): ResultType<RustStringType, Associated0>;
 		readonly error_0: DynBound<Associated0, NamedObjectRecord<Associated0>, NamedRecord<Associated0>>;
+		readonly error_1: {
+			"fmt"(value: Associated0, formatter: FormatterType): unknown;
+		};
+		readonly error_2: {
+			"fmt"(value: Associated0, formatter: FormatterType): unknown;
+		} & {
+			readonly trustedRandomAccess?: boolean | undefined;
+		};
 		readonly Error_drop?: ((value: Associated0) => void) | undefined;
 	}>;
 	readonly Error_drop?: ((value: Associated0) => void) | undefined;
 	readonly Sequence_drop?: ((value: Associated1) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
 };
+export interface SequenceWriterTypes {
+	readonly A0: unknown;
+}
 export type SequenceWriterRecord<
 	Self,
 	Associated0
@@ -171,6 +221,14 @@ export type SequenceWriterRecord<
 	"element"(arg0: Self | Ref<Self>, arg1: number, caller0?: LocationType): ResultType<undefined, Associated0>;
 	"end"(arg0: Self, caller0?: LocationType): ResultType<RustStringType, Associated0>;
 	readonly error_0: DynBound<Associated0, NamedObjectRecord<Associated0>, NamedRecord<Associated0>>;
+	readonly error_1: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	};
+	readonly error_2: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
 	readonly Error_drop?: ((value: Associated0) => void) | undefined;
 };
 export type SequenceWriterObjectRecord<
@@ -180,6 +238,14 @@ export type SequenceWriterObjectRecord<
 	"element"(arg0: Self | Ref<Self>, arg1: number, caller0?: LocationType): ResultType<undefined, Associated0>;
 	"end"(arg0: Self, caller0?: LocationType): ResultType<RustStringType, Associated0>;
 	readonly error_0: DynBound<Associated0, NamedObjectRecord<Associated0>, NamedRecord<Associated0>>;
+	readonly error_1: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	};
+	readonly error_2: {
+		"fmt"(value: Associated0, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	};
 	readonly Error_drop?: ((value: Associated0) => void) | undefined;
 };
 export type WrittenRecord<Self> = {
@@ -187,8 +253,8 @@ export type WrittenRecord<Self> = {
 		Writing,
 		Associated0 = unknown,
 		Associated1 = unknown,
-		Associated2 = unknown
-	>(arg0: Self, arg1: Writing, dictionary3: DynBound<Writing, WriterObjectRecord<Writing, Associated0, Associated1>, WriterRecord<Writing, Associated0, Associated1>>, required0: SortLayout, caller0?: LocationType, drop1?: (value: Writing) => void): ResultType<RustStringType, Associated0>;
+		Nested0 extends WriterNested = WriterNested
+	>(arg0: Self, arg1: Writing, dictionary3: WriterRecord<Writing, Associated0, Associated1, Nested0>, required0: SortLayout, caller0?: LocationType, drop1?: (value: Writing) => void): ResultType<RustStringType, Associated0>;
 };
 export type Numbers = {
 	0: number[];
@@ -196,8 +262,9 @@ export type Numbers = {
 export function writeTo<
 	Writing,
 	Associated0 = unknown,
-	Associated1 = unknown
->(self: Numbers, writer: Writing, dictionary1: WriterRecord<Writing, Associated0, Associated1>, drop0?: (value: Writing) => void): ResultType<RustStringType, Associated0> {
+	Associated1 = unknown,
+	Nested0 extends WriterNested = WriterNested
+>(self: Numbers, writer: Writing, dictionary1: WriterRecord<Writing, Associated0, Associated1, Nested0>, drop0?: (value: Writing) => void): ResultType<RustStringType, Associated0> {
 	let live = true;
 	{
 		let unwound4 = false;
@@ -240,8 +307,10 @@ export function writeTo<
 			{
 				let unwound3 = false;
 				try {
-					loop: for (const item of self[0]) {
-						const number_: number = item;
+					const items: number[] = self[0];
+					const len = items.length;
+					loop: for (let i = 0; i < len; i = i + 1) {
+						const number_: number = items[i] as number;
 						let failure!: Associated0;
 						let live4 = false;
 						let patternValue: ResultType<undefined, Associated0> = dictionary1.sequence_0.element(ref(() => {
@@ -414,57 +483,12 @@ export function source(self: Failure): OptionType<DynType<ErrorVtable>> {
 export function name(self: Failure): string {
 	return self.name.text;
 }
-type Text = {};
-type TextSequence = {
+export type Text = {};
+export type TextSequence = {
 	written: RustStringType[];
 	room: number | bigint;
 };
-export function element(self: TextSequence, value: number): ResultType<undefined, Failure> {
-	if (value === 13) {
-		return err({
-			name: RustString.from("unlucky"),
-			cause: some({ 0: value } satisfies Cause)
-		} satisfies Failure);
-	}
-	Vec.push(self.written, RustString.toString(value, U32.Display));
-	return ok(void 0);
-}
-export function end(self: TextSequence): ResultType<RustStringType, Failure> {
-	let v!: RustStringType;
-	let v2!: Arguments;
-	const args: [RustStringType, number | bigint] = [RustString.joinBorrowed(self.written, ", ", { borrow: (value: RustStringType) => {
-		return value.text;
-	} }), self.room] satisfies [RustStringType, number | bigint];
-	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
-	v2 = Fmt.compose([
-		"[",
-		"] of ",
-		""
-	], args2, [{
-		arg: 0,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}, {
-		arg: 1,
-		fill: " ",
-		align: null,
-		sign: null,
-		alternate: false,
-		zeroPad: false,
-		width: null,
-		precision: null,
-		debugHex: null
-	}]);
-	v = RustString.format(v2);
-	return ok(v);
-}
-function written<Writing>(value: Writing, dictionary1: WrittenRecord<Writing>, drop0?: (value: Writing) => void): RustStringType {
+export function written<Writing>(value: Writing, dictionary1: WrittenRecord<Writing>, drop0?: (value: Writing) => void): RustStringType {
 	const forwarded = (argument0_: Writing, argument1_: __RydshiftIslandValue037eb22ec301e442): ResultType<RustStringType, __RydshiftIslandValue036673069139a870> => {
 		let live = true;
 		{
@@ -520,7 +544,7 @@ function written<Writing>(value: Writing, dictionary1: WrittenRecord<Writing>, d
 		const call = Island.begin();
 		Island.proxyTypes(proxies, call);
 		Island.proxyShared(held, call, value);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2132", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:3124", call);
 		const value5 = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value5;
@@ -568,8 +592,8 @@ export type SequencerRecord<Self> = {
 		readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
 	}, dictionary4: DynBound<Associated1, LabelledObjectRecord<Associated1>, LabelledRecord<Associated1>>, required0: SortLayout, required1: SortLayout, caller0?: LocationType, drop1?: (value: Items) => void): RustStringType;
 };
-function labels<Item>(items: Item[] | SliceMut<Item>, dictionary1: LabelledRecord<Item>, layout0: SortLayout, drop0?: (value: Item) => void): RustStringType {
-	return RustString.joinBorrowed(Iter.collectVec(Iter.mapTracked(Vec.iter(items), (Island.instanceValue("[crate]:35746:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+export function labels<Item>(items: Item[] | SliceMut<Item>, dictionary1: LabelledRecord<Item>, layout0: SortLayout, drop0?: (value: Item) => void): RustStringType {
+	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(items), (Island.instanceValue("[crate]:53327:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
 		return (argument0: Item): RustStringType => {
 			return dictionary1.label(argument0, Location.stdAt(stdSite0));
 		};
@@ -629,13 +653,13 @@ export function sequence<
 }, dictionary2: DynBound<Associated1, LabelledObjectRecord<Associated1>, LabelledRecord<Associated1>>, layout0: SortLayout, drop0?: (value: Items) => void): RustStringType {
 	let live = true;
 	{
-		let unwound7 = false;
+		let unwound5 = false;
 		try {
 			live = false;
 			let items2: Associated0 = dictionary1.intoIter(items);
 			let live2 = true;
 			{
-				let unwound6 = false;
+				let unwound4 = false;
 				try {
 					let lower!: number | bigint;
 					let patternValue: [number | bigint, OptionType<number | bigint>] = IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(items2, dictionary1.intoIter_0)), (crossed) => {
@@ -646,61 +670,47 @@ export function sequence<
 						});
 					});
 					true && (lower = patternValue[0], true) && true;
-					const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(items2, dictionary1.intoIter_0));
-					let s!: {
-						"call"(arg0: Associated1, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-					}["call"];
-					let live3 = true;
-					{
-						let unwound2 = false;
-						try {
-							s = (item: Associated1): RustStringType => {
-								{
-									let unwound = false;
-									try {
-										return dictionary2.label(item, panicSite5);
-									} catch (thrown) {
-										unwound = true;
-										unwinding(thrown, () => {
-											if (dictionary1.Item_drop !== void 0) {
-												dictionary1.Item_drop(item);
-											}
-										});
-										throw thrown;
-									} finally {
-										if (!unwound) {
-											if (dictionary1.Item_drop !== void 0) {
-												dictionary1.Item_drop(item);
-											}
-										}
+					const first: OptionType<RustStringType> = Option.map(Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return items2;
+					}, (value: Associated0) => {
+						items2 = value;
+					})), dictionary1.intoIter_0)), (item: Associated1): RustStringType => {
+						{
+							let unwound = false;
+							try {
+								return dictionary2.label(item, panicSite5);
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (dictionary1.Item_drop !== void 0) {
+										dictionary1.Item_drop(item);
 									}
-								}
-							};
-							live3 = false;
-						} catch (thrown2) {
-							unwound2 = true;
-							unwinding(thrown2, () => {
-								if (live3) {
-									dropGlue1(held, dictionary1.Item_drop);
-								}
-							});
-							throw thrown2;
-						} finally {
-							if (!unwound2) {
-								if (live3) {
-									dropGlue1(held, dictionary1.Item_drop);
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (dictionary1.Item_drop !== void 0) {
+										dictionary1.Item_drop(item);
+									}
 								}
 							}
 						}
-					}
-					const first: OptionType<RustStringType> = Option.map(held, s);
+					});
 					const impl = dictionary1.intoIter_0;
 					let provided!: Associated0;
 					const own = Reflect.get(impl, "byRef");
 					if (own !== void 0) {
-						provided = own(items2, panicSite6);
+						provided = own(lent(ref(() => {
+							return items2;
+						}, (value3: Associated0) => {
+							items2 = value3;
+						})), panicSite6);
 					} else {
-						provided = items2;
+						provided = lent(ref(() => {
+							return items2;
+						}, (value2: Associated0) => {
+							items2 = value2;
+						}));
 					}
 					let long!: Associated1[];
 					let short!: Associated1[];
@@ -709,7 +719,7 @@ export function sequence<
 					}, dictionary1.Item_drop, layout0);
 					true && (long = patternValue2[0], true) && (short = patternValue2[1], true);
 					{
-						let unwound5 = false;
+						let unwound3 = false;
 						try {
 							let v!: Arguments;
 							const args: [RustStringType, RustStringType] = [labels<Associated1>(long, dictionary2, layout0, dictionary1.Item_drop), labels<Associated1>(short, dictionary2, layout0, dictionary1.Item_drop)] satisfies [RustStringType, RustStringType];
@@ -757,58 +767,28 @@ export function sequence<
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							}) satisfies RustStringType[];
 							live2 = false;
-							const held2: Associated0 = items2;
-							let s2!: {
-								"call"(arg0: Associated1, caller0?: LocationType, traitCaller?: LocationType): undefined;
-							}["call"];
-							let live4 = true;
-							{
-								let unwound4 = false;
-								try {
-									s2 = (item3: Associated1): undefined => {
-										{
-											let unwound3 = false;
-											try {
-												return Vec.push(rest, dictionary2.label(item3, panicSite8));
-											} catch (thrown3) {
-												unwound3 = true;
-												unwinding(thrown3, () => {
-													if (dictionary1.Item_drop !== void 0) {
-														dictionary1.Item_drop(item3);
-													}
-												});
-												throw thrown3;
-											} finally {
-												if (!unwound3) {
-													if (dictionary1.Item_drop !== void 0) {
-														dictionary1.Item_drop(item3);
-													}
-												}
+							Iter.forEach(Iter.fromRecordHybrid(items2, dictionary1.intoIter_0, dictionary1.IntoIter_drop), (item3: Associated1): undefined => {
+								{
+									let unwound2 = false;
+									try {
+										return Vec.push(rest, dictionary2.label(item3, panicSite8));
+									} catch (thrown2) {
+										unwound2 = true;
+										unwinding(thrown2, () => {
+											if (dictionary1.Item_drop !== void 0) {
+												dictionary1.Item_drop(item3);
 											}
-										}
-									};
-									live4 = false;
-								} catch (thrown4) {
-									unwound4 = true;
-									unwinding(thrown4, () => {
-										if (live4) {
-											if (dictionary1.IntoIter_drop !== void 0) {
-												dictionary1.IntoIter_drop(held2);
-											}
-										}
-									});
-									throw thrown4;
-								} finally {
-									if (!unwound4) {
-										if (live4) {
-											if (dictionary1.IntoIter_drop !== void 0) {
-												dictionary1.IntoIter_drop(held2);
+										});
+										throw thrown2;
+									} finally {
+										if (!unwound2) {
+											if (dictionary1.Item_drop !== void 0) {
+												dictionary1.Item_drop(item3);
 											}
 										}
 									}
 								}
-							}
-							Iter.forEach(Iter.fromRecordHybrid(held2, dictionary1.intoIter_0, dictionary1.IntoIter_drop), s2);
+							});
 							let v2!: RustStringType;
 							let v3!: Arguments;
 							const args3: [number | bigint, OptionType<RustStringType>, RustStringType[]] = [
@@ -863,17 +843,17 @@ export function sequence<
 							]);
 							v2 = RustString.format(v3);
 							return v2;
-						} catch (thrown5) {
-							unwound5 = true;
-							unwinding(thrown5, () => {
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
 								let failure!: unknown;
 								try {
-									dropGlue2(short, dictionary1.Item_drop);
+									dropGlue1(short, dictionary1.Item_drop);
 								} catch (error) {
 									failure = continued(failure, error);
 								}
 								try {
-									dropGlue2(long, dictionary1.Item_drop);
+									dropGlue1(long, dictionary1.Item_drop);
 								} catch (error2) {
 									failure = continued(failure, error2);
 								}
@@ -881,17 +861,17 @@ export function sequence<
 									throw continueUnwinding(failure);
 								}
 							});
-							throw thrown5;
+							throw thrown3;
 						} finally {
-							if (!unwound5) {
+							if (!unwound3) {
 								let failure!: unknown;
 								try {
-									dropGlue2(short, dictionary1.Item_drop);
+									dropGlue1(short, dictionary1.Item_drop);
 								} catch (error) {
 									failure = continued(failure, error);
 								}
 								try {
-									dropGlue2(long, dictionary1.Item_drop);
+									dropGlue1(long, dictionary1.Item_drop);
 								} catch (error2) {
 									failure = continued(failure, error2);
 								}
@@ -901,18 +881,18 @@ export function sequence<
 							}
 						}
 					}
-				} catch (thrown6) {
-					unwound6 = true;
-					unwinding(thrown6, () => {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
 						if (live2) {
 							if (dictionary1.IntoIter_drop !== void 0) {
 								dictionary1.IntoIter_drop(items2);
 							}
 						}
 					});
-					throw thrown6;
+					throw thrown4;
 				} finally {
-					if (!unwound6) {
+					if (!unwound4) {
 						if (live2) {
 							if (dictionary1.IntoIter_drop !== void 0) {
 								dictionary1.IntoIter_drop(items2);
@@ -921,18 +901,18 @@ export function sequence<
 					}
 				}
 			}
-		} catch (thrown7) {
-			unwound7 = true;
-			unwinding(thrown7, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
 					}
 				}
 			});
-			throw thrown7;
+			throw thrown5;
 		} finally {
-			if (!unwound7) {
+			if (!unwound5) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(items);
@@ -942,7 +922,7 @@ export function sequence<
 		}
 	}
 }
-type Word = {
+export type Word = {
 	0: string;
 };
 export function drop(self: Word): undefined {
@@ -963,7 +943,7 @@ export function drop(self: Word): undefined {
 	print(v);
 	return;
 }
-function sequenced<Sequencing>(sequencer: Sequencing | Ref<Sequencing>, dictionary1: SequencerRecord<Sequencing>, drop0?: (value: Sequencing) => void): RustStringType {
+export function sequenced<Sequencing>(sequencer: Sequencing | Ref<Sequencing>, dictionary1: SequencerRecord<Sequencing>, drop0?: (value: Sequencing) => void): RustStringType {
 	const forwarded = (argument0_: Sequencing | Ref<Sequencing>, argument1_: __RydshiftIslandValuef7cd1a69adb332ef): RustStringType => {
 		let live = true;
 		{
@@ -971,7 +951,7 @@ function sequenced<Sequencing>(sequencer: Sequencing | Ref<Sequencing>, dictiona
 			try {
 				const s: Sequencing | Ref<Sequencing> = argument0_;
 				live = false;
-				return dictionary1.sequence(s, argument1_, impl174, impl176, {
+				return dictionary1.sequence(s, argument1_, impl280, impl282, {
 					size: 8,
 					align: 8,
 					copy: false,
@@ -989,19 +969,19 @@ function sequenced<Sequencing>(sequencer: Sequencing | Ref<Sequencing>, dictiona
 					name: "fixtures_islands::__rydshift_island_values::__RydshiftIslandValueb1808e680122d884",
 					identity: "[identity]",
 					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-				}, panicSite9, dropGlue3);
+				}, panicSite9, dropGlue2);
 			} catch (thrown) {
 				unwound = true;
 				unwinding(thrown, () => {
 					if (live) {
-						dropGlue3(argument1_);
+						dropGlue2(argument1_);
 					}
 				});
 				throw thrown;
 			} finally {
 				if (!unwound) {
 					if (live) {
-						dropGlue3(argument1_);
+						dropGlue2(argument1_);
 					}
 				}
 			}
@@ -1028,7 +1008,7 @@ function sequenced<Sequencing>(sequencer: Sequencing | Ref<Sequencing>, dictiona
 		const call = Island.begin();
 		Island.proxyTypes(proxies, call);
 		Island.proxyMutable(held, call, sequencer);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2146", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:3138", call);
 		const value3 = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value3;
@@ -1036,17 +1016,19 @@ function sequenced<Sequencing>(sequencer: Sequencing | Ref<Sequencing>, dictiona
 		Island.proxiesEnd(proxies);
 	}
 }
-function counted(count: number): ResultType<number, IoError> {
+export function counted(count: number): ResultType<number, IoError> {
 	const call = Island.begin();
 	Island.u32.encode(call, count);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2147", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:3139", call);
 	const value = Island.result(Island.u32, Island.islandIoError(island)).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function main(): undefined {
-	loop: for (const item of [0, 3] satisfies number[]) {
-		const count: number = item;
+	const items: number[] = [0, 3] satisfies number[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const count: number = items[i] as number;
 		let patternValue: ResultType<number, IoError> = counted(count);
 		let matched: boolean = false;
 		let count2!: number;
@@ -1079,7 +1061,7 @@ export function main(): undefined {
 						const object_: DynType<ErrorVtable> = payload;
 						const identity = "[identity]";
 						return Dyn.holdsError<Failure>(object_.data, object_.layout, identity) ? some(object_.data) : null;
-					}), pointed$[crate]_35974), error] satisfies [OptionType<string>, IoError];
+					}), pointed$[crate]_53555), error] satisfies [OptionType<string>, IoError];
 					const args4: Argument[] = [Fmt.arg(args3[1], Io.Display.fmt), Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 					v2 = Fmt.compose([
 						"",
@@ -1121,7 +1103,7 @@ export function main(): undefined {
 			}
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let v3!: Arguments;
@@ -1231,8 +1213,8 @@ export const impl0 = { writeTo: <
 	Writing,
 	Associated0 = unknown,
 	Associated1 = unknown,
-	Associated2 = unknown
->(arg0: Numbers, arg1: Writing, dictionary1: DynBound<Writing, WriterObjectRecord<Writing, Associated0, Associated1>, WriterRecord<Writing, Associated0, Associated1>>, required0: SortLayout, caller0?: LocationType, drop0?: (value: Writing) => void): ResultType<RustStringType, Associated0> => {
+	Nested0 extends WriterNested = WriterNested
+>(arg0: Numbers, arg1: Writing, dictionary1: WriterRecord<Writing, Associated0, Associated1, Nested0>, required0: SortLayout, caller0?: LocationType, drop0?: (value: Writing) => void): ResultType<RustStringType, Associated0> => {
 	return writeTo(arg0, arg1, dictionary1, drop0);
 } };
 export const impl1 = { fmt: (arg0: Failure, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
@@ -1269,75 +1251,11 @@ export const impl6 = {
 		return impl6.source(value);
 	}
 };
-export function impl7(supertrait0: {
-	readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-} & {
-	readonly description: (value: Failure) => string;
-} & {
-	readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-}): {
-	"name"(arg0: Failure, caller0?: LocationType): string;
-	readonly Error: {
-		readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-	} & {
-		readonly description: (value: Failure) => string;
-	} & {
-		readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-	};
-} {
-	const record = {
-		name: (arg0: Failure, caller0?: LocationType): string => {
-			return name(arg0);
-		},
-		Error: supertrait0
-	};
-	return record;
-}
-export const impl9 = {
-	element: (arg0: TextSequence | Ref<TextSequence>, arg1: number, caller0?: LocationType): ResultType<undefined, Failure> => {
-		return element(deref(arg0), arg1);
+export const impl7 = {
+	name: (arg0: Failure, caller0?: LocationType): string => {
+		return name(arg0);
 	},
-	end: (arg0: TextSequence, caller0?: LocationType): ResultType<RustStringType, Failure> => {
-		return end(arg0);
-	},
-	error_0: ({
-		...impl7(impl6),
-		Error: impl6
-	} satisfies {
-		"name"(arg0: Failure, caller0?: LocationType): string;
-		readonly Error: {
-			readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		} & {
-			readonly description: (value: Failure) => string;
-		} & {
-			readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		};
-	} & {
-		readonly Error: {
-			readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		} & {
-			readonly description: (value: Failure) => string;
-		} & {
-			readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		};
-	}) as {
-		"name"(arg0: Failure, caller0?: LocationType): string;
-		readonly Error: {
-			readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		} & {
-			readonly description: (value: Failure) => string;
-		} & {
-			readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		};
-	} & {
-		readonly Error: {
-			readonly source: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		} & {
-			readonly description: (value: Failure) => string;
-		} & {
-			readonly cause: (value: Failure) => OptionType<DynType<ErrorVtable>>;
-		};
-	}
+	Error: impl6
 };
 export const impl10 = { sequence: <
 	Items,
@@ -1373,22 +1291,45 @@ export const impl10 = { sequence: <
 }, dictionary2: DynBound<Associated1, LabelledObjectRecord<Associated1>, LabelledRecord<Associated1>>, required0: SortLayout, required1: SortLayout, caller0?: LocationType, drop0?: (value: Items) => void): RustStringType => {
 	return sequence(deref(arg0), arg1, dictionary1, dictionary2, required1, drop0);
 } };
-Island.registerMaker("values:[crate]:2137", function<Item>(items: Item[] | SliceMut<Item>, dictionary1: LabelledRecord<Item>, layout0: SortLayout, drop0?: (value: Item) => void): unknown {
-	return [(Island.instanceValue("[crate]:35746:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: Item): RustStringType => {
-			return dictionary1.label(argument0, Location.stdAt(stdSite0));
-		};
-	}) as unknown) as {
-		"call"(arg0: Item, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-	}["call"]];
+Island.registerMaker("values:[crate]:3129", function<Item>(items: Item[] | SliceMut<Item>, dictionary1: LabelledRecord<Item>, layout0: SortLayout, drop0?: (value: Item) => void): unknown {
+	return [
+		(Island.instanceValue("[crate]:53327:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Item): RustStringType => {
+				return dictionary1.label(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: Item, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:53327:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Item): RustStringType => {
+				return dictionary1.label(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: Item, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:53327:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Item): RustStringType => {
+				return dictionary1.label(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: Item, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:53327:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Item): RustStringType => {
+				return dictionary1.label(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: Item, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"]
+	];
 } as never);
-const pointed$[crate]_35974: {
+const pointed$[crate]_53555: {
 	"call"(arg0: Failure, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0: Failure): string => {
-	return impl7(impl6).name(argument0, void 0);
+	return impl7.name(argument0, void 0);
 };
-Island.registerValue("[crate]:35974", pointed$[crate]_35974);
-Island.registerObject("[crate]:36652", Island.of<Failure>({
+Island.registerValue("[crate]:53555", pointed$[crate]_53555);
+Island.registerObject("[crate]:54280", Island.of<Failure>({
 	encode: (writer, value) => {
 		Island.rustString.encode(writer, value.name);
 		Island.option(Island.of<Cause>({
@@ -1420,7 +1361,7 @@ Island.registerObject("[crate]:36652", Island.of<Failure>({
 		Error: vt,
 		Debug: impl1,
 		Display: impl5,
-		[Dyn.COPY_KEY]: "[crate]:36652"
+		[Dyn.COPY_KEY]: "[crate]:54280"
 	};
 }, {
 	size: 32,
@@ -1445,7 +1386,7 @@ Island.registerPayload("[identity]", islandCodec4, () => {
 		Error: vt2,
 		Debug: impl1,
 		Display: impl5,
-		[Dyn.COPY_KEY]: "[crate]:36652"
+		[Dyn.COPY_KEY]: "[crate]:54280"
 	};
 }, {
 	size: 32,
@@ -1463,7 +1404,7 @@ Island.registerPayload("[identity]", islandCodec4, () => {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerObject("[crate]:36653", Island.of<Cause>({
+Island.registerObject("[crate]:54281", Island.of<Cause>({
 	encode: (writer6, value6) => {
 		Island.u32.encode(writer6, value6[0]);
 	},
@@ -1477,7 +1418,7 @@ Island.registerObject("[crate]:36653", Island.of<Cause>({
 		Error: vt3,
 		Debug: impl2,
 		Display: impl3,
-		[Dyn.COPY_KEY]: "[crate]:36653"
+		[Dyn.COPY_KEY]: "[crate]:54281"
 	};
 }, {
 	size: 4,
@@ -1496,7 +1437,7 @@ Island.registerPayload("[identity]", islandCodec3, () => {
 		Error: vt4,
 		Debug: impl2,
 		Display: impl3,
-		[Dyn.COPY_KEY]: "[crate]:36653"
+		[Dyn.COPY_KEY]: "[crate]:54281"
 	};
 }, {
 	size: 4,

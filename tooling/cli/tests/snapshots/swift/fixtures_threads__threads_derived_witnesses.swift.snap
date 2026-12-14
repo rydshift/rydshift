@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -172,7 +172,7 @@ extension crate {
                     let lock: RydshiftMirror.Mutex<Swift.Int32> = RydshiftMirror.Mutex<Swift.Int32>((1 as Swift.Int32))
                     do {
                         var value_20: RydshiftMirror.Arguments
-                        let operand: Swift.Optional<RydshiftMirror.RustResult<RydshiftMirror.MutexGuard<Swift.Int32>, RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>>> = .`some`(try lock.lock())
+                        let operand: RydshiftMirror.RustResult<RydshiftMirror.MutexGuard<Swift.Int32>, RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>> = try lock.lock()
                         let called_closure_6: (RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutexGuard<Swift.Int32> = { (poisoned: RydshiftMirror.PoisonError<RydshiftMirror.MutexGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.MutexGuard<Swift.Int32> in
                             var live_poisoned: Swift.Bool = true
                             live_poisoned = false
@@ -183,7 +183,7 @@ extension crate {
                             }
                             return result
                         }
-                        let args_6: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.threads_derived_witnesses.read(try operand!.unwrapOrElse(called_closure_6), RydshiftMirror.MutexGuard<Swift.Int32>.Deref.self, crate.threads_derived_witnesses.drop_glue_0.self))
+                        let args_6: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.threads_derived_witnesses.read(try operand.unwrapOrElse(called_closure_6), RydshiftMirror.MutexGuard<Swift.Int32>.Deref.self, crate.threads_derived_witnesses.drop_glue_0.self))
                         let value_21: Swift.Int32 = args_6._0
                         let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_21, formatter_6)
@@ -195,7 +195,7 @@ extension crate {
                     let shared: RydshiftMirror.RwLock<Swift.Int32> = RydshiftMirror.RwLock<Swift.Int32>((2 as Swift.Int32))
                     do {
                         var value_22: RydshiftMirror.Arguments
-                        let operand_3: Swift.Optional<RydshiftMirror.RustResult<RydshiftMirror.RwLockReadGuard<Swift.Int32>, RydshiftMirror.PoisonError<RydshiftMirror.RwLockReadGuard<Swift.Int32>>>> = .`some`(try shared.read())
+                        let operand_3: RydshiftMirror.RustResult<RydshiftMirror.RwLockReadGuard<Swift.Int32>, RydshiftMirror.PoisonError<RydshiftMirror.RwLockReadGuard<Swift.Int32>>> = try shared.read()
                         let called_closure_8: (RydshiftMirror.PoisonError<RydshiftMirror.RwLockReadGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RwLockReadGuard<Swift.Int32> = { (poisoned_1: RydshiftMirror.PoisonError<RydshiftMirror.RwLockReadGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RwLockReadGuard<Swift.Int32> in
                             var live_poisoned_1: Swift.Bool = true
                             live_poisoned_1 = false
@@ -206,7 +206,7 @@ extension crate {
                             }
                             return result_1
                         }
-                        let args_8: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.threads_derived_witnesses.read(try operand_3!.unwrapOrElse(called_closure_8), RydshiftMirror.RwLockReadGuard<Swift.Int32>.Deref.self, crate.threads_derived_witnesses.drop_glue_1.self))
+                        let args_8: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.threads_derived_witnesses.read(try operand_3.unwrapOrElse(called_closure_8), RydshiftMirror.RwLockReadGuard<Swift.Int32>.Deref.self, crate.threads_derived_witnesses.drop_glue_1.self))
                         let value_23: Swift.Int32 = args_8._0
                         let called_closure_9: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_23, formatter_7)
@@ -217,7 +217,7 @@ extension crate {
                     }
                     do {
                         var value_24: RydshiftMirror.Arguments
-                        let operand_6: Swift.Optional<RydshiftMirror.RustResult<RydshiftMirror.RwLockWriteGuard<Swift.Int32>, RydshiftMirror.PoisonError<RydshiftMirror.RwLockWriteGuard<Swift.Int32>>>> = .`some`(try shared.write())
+                        let operand_6: RydshiftMirror.RustResult<RydshiftMirror.RwLockWriteGuard<Swift.Int32>, RydshiftMirror.PoisonError<RydshiftMirror.RwLockWriteGuard<Swift.Int32>>> = try shared.write()
                         let called_closure_10: (RydshiftMirror.PoisonError<RydshiftMirror.RwLockWriteGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RwLockWriteGuard<Swift.Int32> = { (poisoned_2: RydshiftMirror.PoisonError<RydshiftMirror.RwLockWriteGuard<Swift.Int32>>) throws(RydshiftMirror.Panic) -> RydshiftMirror.RwLockWriteGuard<Swift.Int32> in
                             var live_poisoned_2: Swift.Bool = true
                             live_poisoned_2 = false
@@ -228,7 +228,7 @@ extension crate {
                             }
                             return result_2
                         }
-                        let args_10: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.threads_derived_witnesses.read(try operand_6!.unwrapOrElse(called_closure_10), RydshiftMirror.RwLockWriteGuard<Swift.Int32>.Deref.self, crate.threads_derived_witnesses.drop_glue_2.self))
+                        let args_10: RydshiftMirror.Tuple1<Swift.Int32> = RydshiftMirror.Tuple1(try crate.threads_derived_witnesses.read(try operand_6.unwrapOrElse(called_closure_10), RydshiftMirror.RwLockWriteGuard<Swift.Int32>.Deref.self, crate.threads_derived_witnesses.drop_glue_2.self))
                         let value_25: Swift.Int32 = args_10._0
                         let called_closure_11: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_8: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                             return try RydshiftMirror.Integer<Swift.Int32>.Display.fmt(value_25, formatter_8)

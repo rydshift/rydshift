@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, Isize, U8, U32, U64, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, some, ok, unwrapSome, unwinding, Option, Result, Tuple, Range, RangeFrom, ref, deref, Duration, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
+import { I32, Isize, U8, U32, U64, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, Ptr, some, ok, unwrapSome, unwinding, Option, Result, Tuple, Range, RangeFrom, ref, deref, derefPlace, lent, Duration, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument, IterType, ErasedIteratorRecord, Ref, DurationType, SliceMut, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, RandomStateType, SortLayout, ArrayIter, MapIter, RevIter, LocationType } from "@rydshift/mirror";
 import { drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -477,7 +477,11 @@ export function firsts<I>(iterator: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.next(Iter.fromRecordHybrid(iterator, dictionary1));
+			return Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return iterator;
+			}, (value: I) => {
+				iterator = value;
+			})), dictionary1));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -520,14 +524,22 @@ export function bounded<I>(iterator: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			const iterator2: I = iterator;
+			const iterator2: I = derefPlace<I>((lent(ref(() => {
+				return iterator;
+			}, (value: I) => {
+				iterator = value;
+			})) as unknown) as I);
 			loop: for (const item of Iter.fromRecordHybrid(iterator2, Iter.mutRefRecord(dictionary1, true))) {
 				const item2: number = item;
 				if (item2 === 2) {
 					break loop;
 				}
 			}
-			return Iter.next(Iter.fromRecordHybrid(iterator, dictionary1));
+			return Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return iterator;
+			}, (value2: I) => {
+				iterator = value2;
+			})), dictionary1));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -568,7 +580,7 @@ export function twiceBorrowed<I>(iterator: I, dictionary1: {
 	readonly Item_drop?: ((value: number) => void) | undefined;
 }, drop0?: (value: I) => void): undefined {
 	let borrowed: I = iterator;
-	const iterator2: I = borrowed;
+	const iterator2: I = derefPlace<I>(derefPlace<I>((borrowed as unknown) as I));
 	loop: for (const item of Iter.fromRecordHybrid(iterator2, Iter.mutRefRecord(Iter.mutRefRecord(dictionary1, true), true))) {
 		const item2: number = item;
 		let v!: Arguments;
@@ -590,6 +602,7 @@ export function twiceBorrowed<I>(iterator: I, dictionary1: {
 	return;
 }
 export function boxes(): undefined {
+	const concreteAddress = Ptr.storage(0n);
 	let boxed: Countdown = { 0: 5 } satisfies Countdown;
 	let v!: Arguments;
 	const args: [OptionType<number>, OptionType<number>, [number | bigint, OptionType<number | bigint>]] = [
@@ -956,7 +969,7 @@ export function boxes(): undefined {
 	};
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound3 = false;
 		try {
 			const vt2 = {
 				next: (iterator: MapIter<number, number>) => {
@@ -999,7 +1012,7 @@ export function boxes(): undefined {
 			};
 			let live2 = true;
 			{
-				let unwound = false;
+				let unwound2 = false;
 				try {
 					let v7!: Arguments;
 					live = false;
@@ -1140,20 +1153,47 @@ export function boxes(): undefined {
 					let source: Countdown = { 0: 5 } satisfies Countdown;
 					let borrowed: Countdown = source;
 					let v9!: Arguments;
-					const args17: [OptionType<number>, number] = [next(borrowed), folded<Countdown>(borrowed, Iter.mutRefRecord(Iter.mutRefRecord({
-						next: (iterator: Countdown) => {
-							return next(iterator);
-						},
-						sizeHint: (iterator: Countdown) => {
-							return sizeHint(iterator);
-						},
-						nth: (iterator: Countdown, index: number | bigint) => {
-							return nth(iterator, index);
-						},
-						fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: LocationType): Folded => {
-							return fold(iterator, initial, folder);
+					const s2: OptionType<number> = next(borrowed);
+					const lent2: Ref<Countdown> = ref(() => {
+						return borrowed;
+					}, (value4: Countdown) => {
+						borrowed = value4;
+					});
+					let given!: number;
+					{
+						let unwound = false;
+						try {
+							given = folded<Ref<Countdown>>(lent2, Iter.mutRefRecord(Iter.borrowedRecord(Iter.mutRefRecord({
+								next: (iterator: Countdown) => {
+									return next(iterator);
+								},
+								sizeHint: (iterator: Countdown) => {
+									return sizeHint(iterator);
+								},
+								nth: (iterator: Countdown, index: number | bigint) => {
+									return nth(iterator, index);
+								},
+								fold: <Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded, foldCodecs?: unknown, at?: LocationType): Folded => {
+									return fold(iterator, initial, folder);
+								}
+							}, true)), true));
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								{
+									lent2.v = derefPlace<Countdown>(lent2.v);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								{
+									lent2.v = derefPlace<Countdown>(lent2.v);
+								}
+							}
 						}
-					}, true), true))] satisfies [OptionType<number>, number];
+					}
+					const args17: [OptionType<number>, number] = [s2, given] satisfies [OptionType<number>, number];
 					const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args17[1], U32.Display.fmt)] satisfies Argument[];
 					v9 = Fmt.compose([
 						"",
@@ -1307,7 +1347,7 @@ export function boxes(): undefined {
 						}
 					};
 					let v12!: Arguments;
-					const s2: OptionType<number> = back<DynType<{
+					const s3: OptionType<number> = back<DynType<{
 						"nextBack"(iterator: unknown): OptionType<number>;
 					} & {
 						readonly Iterator: ErasedIteratorRecord<number, number | bigint>;
@@ -1372,7 +1412,7 @@ export function boxes(): undefined {
 						readonly [Dyn.COPY_KEY]?: string;
 						readonly [Dyn.PLACED]?: boolean;
 					}> = deref(ends);
-					const args23: [OptionType<number>, OptionType<number>] = [s2, Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator, dyn.vtable.DoubleEndedIterator)))] satisfies [OptionType<number>, OptionType<number>];
+					const args23: [OptionType<number>, OptionType<number>] = [s3, Iter.next(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.objectMembers(dyn.vtable.Iterator, dyn.vtable.DoubleEndedIterator)))] satisfies [OptionType<number>, OptionType<number>];
 					const args24: Argument[] = [Fmt.arg(args23[0], Option.Debug(U32.Debug).fmt), Fmt.arg(args23[1], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v12 = Fmt.compose([
 						"",
@@ -1401,32 +1441,32 @@ export function boxes(): undefined {
 					}]);
 					print(v12);
 					return;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						if (live2) {
 							Dyn.drop(mapped);
 						}
 					});
-					throw thrown;
+					throw thrown2;
 				} finally {
-					if (!unwound) {
+					if (!unwound2) {
 						if (live2) {
 							Dyn.drop(mapped);
 						}
 					}
 				}
 			}
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					Dyn.drop(object_);
 				}
 			});
-			throw thrown2;
+			throw thrown3;
 		} finally {
-			if (!unwound2) {
+			if (!unwound3) {
 				if (live) {
 					Dyn.drop(object_);
 				}
@@ -1648,7 +1688,7 @@ export function loops(): undefined {
 				print(v5);
 			}
 			let held: Countdown = { 0: 3 } satisfies Countdown;
-			const iterator3: Countdown = held;
+			const iterator3: Countdown = derefPlace<Countdown>((held as unknown) as Countdown);
 			loop6: for (const item7 of Iter.fromRecordHybrid(iterator3, Iter.mutRefRecord(Iter.boxedRecord({
 				next: (iterator: Countdown) => {
 					return next(iterator);
@@ -1760,7 +1800,12 @@ export function first<
 					live = false;
 					const t: Associated0 = dictionary1.intoIter(values);
 					tmp = t;
-					return Iter.next(Iter.fromRecordHybrid(t, dictionary1.intoIter_0));
+					let borrow: Associated0 = t;
+					return Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: Associated0) => {
+						borrow = value;
+					})), dictionary1.intoIter_0));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {

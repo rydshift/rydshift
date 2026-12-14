@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -38,8 +38,8 @@ extension crate {
         }
 
         public static func pair(_ left: Swift.UInt8, _ right: Swift.UInt8) throws(RydshiftMirror.Panic) -> (crate.drop_temporary_parts.Noisy, crate.drop_temporary_parts.Noisy) {
-            let operand: Swift.Optional<crate.drop_temporary_parts.Noisy> = .`some`(crate.drop_temporary_parts.Noisy(left))
-            return (operand!, crate.drop_temporary_parts.Noisy(right))
+            let operand: crate.drop_temporary_parts.Noisy = crate.drop_temporary_parts.Noisy(left)
+            return (operand, crate.drop_temporary_parts.Noisy(right))
         }
 
         public static func maybe(_ value: Swift.UInt8) throws(RydshiftMirror.Panic) -> (Swift.Optional<crate.drop_temporary_parts.Noisy>, crate.drop_temporary_parts.Noisy) {
@@ -555,8 +555,8 @@ extension crate {
         }
 
         public static func boxes() throws(RydshiftMirror.Panic) -> () {
-            let operand_1: Swift.Optional<RydshiftMirror.Box<crate.drop_temporary_parts.Noisy>> = .`some`(RydshiftMirror.Box<crate.drop_temporary_parts.Noisy>(crate.drop_temporary_parts.Noisy((11 as Swift.UInt8))))
-            let holder: crate.drop_temporary_parts.Holder = crate.drop_temporary_parts.Holder(inner: operand_1!, other: crate.drop_temporary_parts.Noisy((12 as Swift.UInt8)))
+            let operand_1: RydshiftMirror.Box<crate.drop_temporary_parts.Noisy> = RydshiftMirror.Box<crate.drop_temporary_parts.Noisy>(crate.drop_temporary_parts.Noisy((11 as Swift.UInt8)))
+            let holder: crate.drop_temporary_parts.Holder = crate.drop_temporary_parts.Holder(inner: operand_1, other: crate.drop_temporary_parts.Noisy((12 as Swift.UInt8)))
             var holds_part: Swift.Bool = true
             var live_holder: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -580,8 +580,8 @@ extension crate {
                         value = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("inner "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" beside "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
                         try RydshiftMirror.Io.print(value)
                     }
-                    let operand_4: Swift.Optional<RydshiftMirror.Box<crate.drop_temporary_parts.Noisy>> = .`some`(RydshiftMirror.Box<crate.drop_temporary_parts.Noisy>(crate.drop_temporary_parts.Noisy((13 as Swift.UInt8))))
-                    let pair: (RydshiftMirror.Box<crate.drop_temporary_parts.Noisy>, crate.drop_temporary_parts.Noisy) = (operand_4!, crate.drop_temporary_parts.Noisy((14 as Swift.UInt8)))
+                    let operand_4: RydshiftMirror.Box<crate.drop_temporary_parts.Noisy> = RydshiftMirror.Box<crate.drop_temporary_parts.Noisy>(crate.drop_temporary_parts.Noisy((13 as Swift.UInt8)))
+                    let pair: (RydshiftMirror.Box<crate.drop_temporary_parts.Noisy>, crate.drop_temporary_parts.Noisy) = (operand_4, crate.drop_temporary_parts.Noisy((14 as Swift.UInt8)))
                     var holds_part_1: Swift.Bool = true
                     var live_pair: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
@@ -600,8 +600,8 @@ extension crate {
                                 value_4 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("first "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
                                 try RydshiftMirror.Io.print(value_4)
                             }
-                            let operand_6: Swift.Optional<crate.drop_temporary_parts.Noisy> = .`some`(crate.drop_temporary_parts.Noisy((15 as Swift.UInt8)))
-                            let poll: RydshiftMirror.Poll<(crate.drop_temporary_parts.Noisy, crate.drop_temporary_parts.Noisy)> = RydshiftMirror.Poll<(crate.drop_temporary_parts.Noisy, crate.drop_temporary_parts.Noisy)>.ready((operand_6!, crate.drop_temporary_parts.Noisy((16 as Swift.UInt8))))
+                            let operand_6: crate.drop_temporary_parts.Noisy = crate.drop_temporary_parts.Noisy((15 as Swift.UInt8))
+                            let poll: RydshiftMirror.Poll<(crate.drop_temporary_parts.Noisy, crate.drop_temporary_parts.Noisy)> = RydshiftMirror.Poll<(crate.drop_temporary_parts.Noisy, crate.drop_temporary_parts.Noisy)>.ready((operand_6, crate.drop_temporary_parts.Noisy((16 as Swift.UInt8))))
                             var holds_part_2: Swift.Bool = true
                             var live_poll: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {

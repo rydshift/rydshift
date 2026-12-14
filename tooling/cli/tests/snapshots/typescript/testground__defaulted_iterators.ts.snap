@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, unwrapSome, unwinding, Option, Tuple, RefRecord, Iter, IterDebug, Location, OsStr } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, unwrapSome, unwinding, Option, Tuple, ref, RefRecord, lent, Iter, IterDebug, Location, OsStr } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, IterType, Ref, FormatterType, RustStringType, ArrayIter, UncountedIter, RepeatNIter, MapIter, ChainIter, RevIter, FlattenIter, FuseIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/defaulted_iterators.rs", 31, 40);
 function dropGlue0<
@@ -69,7 +69,11 @@ export function stepped<
 					return IntegerCrossing.wideHybrid(crossed3);
 				});
 			});
-			const first: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(iterator, dictionary1));
+			const first: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return iterator;
+			}, (value: I) => {
+				iterator = value;
+			})), dictionary1));
 			{
 				let unwound = false;
 				try {

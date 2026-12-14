@@ -2,8 +2,9 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, IntegerCrossing, Str, RustString, Fmt, print, Vec, unwinding, Option, Tuple, deref, Discriminant, BinaryHeap, Iter, Cow } from "@rydshift/mirror";
+import { I32, U8, IntegerCrossing, Str, RustString, Fmt, print, Vec, unwinding, Option, Tuple, deref, Discriminant, BinaryHeap, Iter, Location, Cow } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, SliceMut, BinaryHeapType, RustStringType, CowType, ArrayIter, LocationType } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
 function dropGlue0<Item>(value: Item[], drop0?: (value: Item) => void): void {
 	Vec.dropEach(value, (element) => {
 		if (drop0 !== void 0) {
@@ -11,7 +12,7 @@ function dropGlue0<Item>(value: Item[], drop0?: (value: Item) => void): void {
 		}
 	});
 }
-function gathered<
+export function gathered<
 	Item,
 	Collection
 >(values: Item[], dictionary2: {
@@ -43,7 +44,7 @@ function gathered<
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: Item) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): Collection;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): Collection;
 }, drop0?: (value: Item) => void, drop1?: (value: Collection) => void): Collection {
 	let live = true;
 	{
@@ -73,7 +74,7 @@ function gathered<
 					Iter.drop(value);
 				},
 				Item_drop: drop0
-			}, (value: ArrayIter<Item>): void => {
+			}, Location.stdAt(stdSite0), (value: ArrayIter<Item>): void => {
 				Iter.drop(value);
 			});
 		} catch (thrown) {
@@ -137,7 +138,7 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: string) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): string => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): string => {
 		return RustString.collectStrs(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop)).text;
 	} });
 	let v!: Arguments;
@@ -196,7 +197,7 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): BinaryHeapType<number> => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): BinaryHeapType<number> => {
 		return Iter.collectBinaryHeap(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), I32.PartialOrd, {
 			size: 4,
 			align: 4,
@@ -260,7 +261,7 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: [number, number]) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): [number[], number[]] => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): [number[], number[]] => {
 		return Iter.collectTuple<[number[], number[]], [number, number]>(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), [Vec.Default<number>({
 			size: 4,
 			align: 4,
@@ -308,7 +309,7 @@ export function main(): undefined {
 				};
 				readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 				readonly Item_drop?: ((value: number) => void) | undefined;
-			}, dropTaken?: (value: Taken) => void): undefined => {
+			}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 				Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 			},
 			extendReserve: (value: number[], additional: number | bigint) => {
@@ -343,7 +344,7 @@ export function main(): undefined {
 				};
 				readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 				readonly Item_drop?: ((value: number) => void) | undefined;
-			}, dropTaken?: (value: Taken) => void): undefined => {
+			}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined => {
 				Vec.extend(deref(value), Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 			},
 			extendReserve: (value: number[], additional: number | bigint) => {
@@ -403,7 +404,7 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): CowType<number[] | SliceMut<number>, number[]> => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): CowType<number[] | SliceMut<number>, number[]> => {
 		return {
 			tag: "Owned",
 			0: Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
@@ -483,7 +484,7 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: string) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): RustStringType => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): RustStringType => {
 		return RustString.collectBoxes(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop));
 	} });
 	let v5!: Arguments;
@@ -538,7 +539,7 @@ export function main(): undefined {
 		};
 		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 		readonly Item_drop?: ((value: number) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): number[] => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): number[] => {
 		return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), void 0, {
 			size: 4,
 			align: 4,

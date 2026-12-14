@@ -7,7 +7,7 @@ import type { OptionType, Arguments, Argument, FormatterType, OrderingType, Sort
 function dropGlue0(value: Sorted<number>): void {
 	drop(value, value[Destructor.RECORDS][0], value[Destructor.RECORDS][1], value[Destructor.RECORDS][2], value[Destructor.RECORDS][3], value[Destructor.LAYOUTS][0]);
 }
-type Sorted<T> = {
+export type Sorted<T> = {
 	0: T[];
 	readonly [Destructor.RECORDS]: [{
 		"fmt"(value: T, formatter: FormatterType): unknown;

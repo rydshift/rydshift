@@ -5,7 +5,7 @@ import "./fixtures.std-locations.ts";
 import { U8, U32, Fmt, Closure, print, unwinding, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, SortLayout, LocationType } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
-function boxedOf<F extends {
+export function boxedOf<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(function_: F, layout0: SortLayout, drop0?: (value: F) => void): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
@@ -66,7 +66,7 @@ function boxedOf<F extends {
 		}
 	}
 }
-function calledThrough<F extends {
+export function calledThrough<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 }["call"]>(function_: F, layout0: SortLayout, drop0?: (value: F) => void): undefined {
 	const object_: {

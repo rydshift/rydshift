@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -115,7 +115,7 @@ extension crate {
             }
         }
 
-        public static func pair_twice<T, Witness1: crate.copy_shapes.Cell>(_ pair: (T, T), _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> ((T, T), (T, T)) where Witness1.Value == T {
+        public static func pair_twice<T, Witness1: crate.copy_shapes.Cell, Witness2: RydshiftMirror.CloneWitness>(_ pair: (T, T), _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> ((T, T), (T, T)) where Witness1.Value == T, Witness2.Value == T {
             let value = pair
             var changed: (T, T) = (Witness1.Bound1.copy(value.0), Witness1.Bound1.copy(value.1))
             do {
@@ -129,7 +129,7 @@ extension crate {
             return (value_5, (Witness1.Bound1.copy(value_4.0), Witness1.Bound1.copy(value_4.1)))
         }
 
-        public static func row_twice<T, Witness1: crate.copy_shapes.Cell>(_ row: Swift.Array<T>, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> (Swift.Array<T>, Swift.Array<T>) where Witness1.Value == T {
+        public static func row_twice<T, Witness1: crate.copy_shapes.Cell, Witness2: RydshiftMirror.CloneWitness>(_ row: Swift.Array<T>, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> (Swift.Array<T>, Swift.Array<T>) where Witness1.Value == T, Witness2.Value == T {
             let called_closure_0: (T) throws(RydshiftMirror.Panic) -> T = { (copying: T) throws(RydshiftMirror.Panic) -> T in
                 return Witness1.Bound1.copy(copying)
             }
@@ -153,37 +153,31 @@ extension crate {
             return (try row.map(called_closure_2), try changed.map(called_closure_3))
         }
 
-        public static func maybe_twice<T, Witness1: crate.copy_shapes.Cell>(_ held: Swift.Optional<(T, Swift.Int32)>, _ witness1: Witness1.Type) throws(RydshiftMirror.Panic) -> Swift.Array<Swift.Optional<(T, Swift.Int32)>> where Witness1.Value == T {
+        public static func maybe_twice<T, Witness1: crate.copy_shapes.Cell, Witness2: RydshiftMirror.CloneWitness>(_ held: Swift.Optional<(T, Swift.Int32)>, _ witness1: Witness1.Type, _ witness2: Witness2.Type) throws(RydshiftMirror.Panic) -> Swift.Array<Swift.Optional<(T, Swift.Int32)>> where Witness1.Value == T, Witness2.Value == T {
             var changed: Swift.Optional<(T, Swift.Int32)> = try held.map({ (copying: (T, Swift.Int32)) throws(RydshiftMirror.Panic) -> (T, Swift.Int32) in
                 let value = copying
                 return (Witness1.Bound1.copy(value.0), value.1)
             })
             block: do {
                 block_1: do {
-                    let called_closure_0: () -> Swift.Optional<(T, Swift.Int32)> = { () -> Swift.Optional<(T, Swift.Int32)> in
+                    let value_1: RydshiftMirror.MutRef<Swift.Optional<(T, Swift.Int32)>> = RydshiftMirror.MutRef(get: { () -> Swift.Optional<(T, Swift.Int32)> in
                         return changed
-                    }
-                    let called_closure_1: (Swift.Optional<(T, Swift.Int32)>) -> () = { (written: Swift.Optional<(T, Swift.Int32)>) -> () in
+                    }, set: { (written: Swift.Optional<(T, Swift.Int32)>) -> () in
                         changed = written
-                    }
-                    let value_1: RydshiftMirror.MutRef<Swift.Optional<(T, Swift.Int32)>> = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+                    })
                     if !(value_1.value != nil) {
                         break block_1
                     }
-                    let called_closure_2: () -> T = { () -> T in
+                    let cell: RydshiftMirror.MutRef<T> = RydshiftMirror.MutRef(get: { () -> T in
                         return value_1.value!.0
-                    }
-                    let called_closure_3: (T) -> () = { (written_1: T) -> () in
+                    }, set: { (written_1: T) -> () in
                         value_1.value!.0 = written_1
-                    }
-                    let cell: RydshiftMirror.MutRef<T> = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3)
-                    let called_closure_4: () -> Swift.Int32 = { () -> Swift.Int32 in
+                    })
+                    let count: RydshiftMirror.MutRef<Swift.Int32> = RydshiftMirror.MutRef(get: { () -> Swift.Int32 in
                         return value_1.value!.1
-                    }
-                    let called_closure_5: (Swift.Int32) -> () = { (written_2: Swift.Int32) -> () in
+                    }, set: { (written_2: Swift.Int32) -> () in
                         value_1.value!.1 = written_2
-                    }
-                    let count: RydshiftMirror.MutRef<Swift.Int32> = RydshiftMirror.MutRef(get: called_closure_4, set: called_closure_5)
+                    })
                     do {
                         let value_2: T = try Witness1.bump(Witness1.Bound1.copy(cell.value))
                         let value_3 = cell
@@ -205,12 +199,12 @@ extension crate {
             })]
         }
 
-        public static func same_key<K, Witness1: crate.copy_shapes.Key, DropK: RydshiftMirror.DropGlue>(_ left: K, _ right: K, _ witness1: Witness1.Type, _ dropK: DropK.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness1.Value == K, DropK.Value == K {
-            return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<K, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<Witness1.Bound2>>>.eq(left, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_shapes.rs", line: (51 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        public static func same_key<K, Witness1: crate.copy_shapes.Key, Witness2: RydshiftMirror.PartialEqWitness, DropK: RydshiftMirror.DropGlue>(_ left: K, _ right: K, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropK: DropK.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness1.Value == K, Witness2.Value == K, Witness2.Other == K, DropK.Value == K {
+            return try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<K, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<Witness2>>>.eq(left, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_shapes.rs", line: (51 as Swift.UInt32), column: (5 as Swift.UInt32)))
         }
 
-        public static func keys_match<K, Witness1: crate.copy_shapes.Key, DropK: RydshiftMirror.DropGlue>(_ left: (K, K), _ right: (K, K), _ witness1: Witness1.Type, _ dropK: DropK.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness1.Value == K, DropK.Value == K {
-            var decided: Swift.Bool = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<(K, K), RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.TuplePartialEq<RydshiftMirror.EqPartialEq<Witness1.Bound2>, RydshiftMirror.EqPartialEq<Witness1.Bound2>>>>>.eq(left, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_shapes.rs", line: (55 as Swift.UInt32), column: (5 as Swift.UInt32)))
+        public static func keys_match<K, Witness1: crate.copy_shapes.Key, Witness2: RydshiftMirror.PartialEqWitness, DropK: RydshiftMirror.DropGlue>(_ left: (K, K), _ right: (K, K), _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropK: DropK.Type) throws(RydshiftMirror.Panic) -> Swift.Bool where Witness1.Value == K, Witness2.Value == K, Witness2.Other == K, DropK.Value == K {
+            var decided: Swift.Bool = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<(K, K), RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.TuplePartialEq<RydshiftMirror.EqPartialEq<Witness2>, RydshiftMirror.EqPartialEq<Witness2>>>>>.eq(left, right, at: RydshiftMirror.Location(file: "tooling/fixtures/src/copy_shapes.rs", line: (55 as Swift.UInt32), column: (5 as Swift.UInt32)))
             if decided {
                 decided = (try Witness1.code(left.0)) == (try Witness1.code(right.0))
             }
@@ -220,7 +214,7 @@ extension crate {
         public static func main() throws(RydshiftMirror.Panic) -> () {
             do {
                 var value: RydshiftMirror.Arguments
-                let args: RydshiftMirror.Tuple1<((crate.copy_shapes.Count, crate.copy_shapes.Count), (crate.copy_shapes.Count, crate.copy_shapes.Count))> = RydshiftMirror.Tuple1(try crate.copy_shapes.pair_twice((crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.Count((2 as Swift.Int32))), crate.copy_shapes.impl7.self))
+                let args: RydshiftMirror.Tuple1<((crate.copy_shapes.Count, crate.copy_shapes.Count), (crate.copy_shapes.Count, crate.copy_shapes.Count))> = RydshiftMirror.Tuple1(try crate.copy_shapes.pair_twice((crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.Count((2 as Swift.Int32))), crate.copy_shapes.impl7.self, crate.copy_shapes.impl1.self))
                 let value_1: ((crate.copy_shapes.Count, crate.copy_shapes.Count), (crate.copy_shapes.Count, crate.copy_shapes.Count)) = args._0
                 let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.TupleDebug<RydshiftMirror.TupleDebug<crate.copy_shapes.impl3, crate.copy_shapes.impl3>, RydshiftMirror.TupleDebug<crate.copy_shapes.impl3, crate.copy_shapes.impl3>>.fmt(value_1, formatter)
@@ -231,7 +225,7 @@ extension crate {
             }
             do {
                 var value_2: RydshiftMirror.Arguments
-                let args_2: RydshiftMirror.Tuple1<(Swift.Array<crate.copy_shapes.Count>, Swift.Array<crate.copy_shapes.Count>)> = RydshiftMirror.Tuple1(try crate.copy_shapes.row_twice([crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.Count((2 as Swift.Int32)), crate.copy_shapes.Count((3 as Swift.Int32))], crate.copy_shapes.impl7.self))
+                let args_2: RydshiftMirror.Tuple1<(Swift.Array<crate.copy_shapes.Count>, Swift.Array<crate.copy_shapes.Count>)> = RydshiftMirror.Tuple1(try crate.copy_shapes.row_twice([crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.Count((2 as Swift.Int32)), crate.copy_shapes.Count((3 as Swift.Int32))], crate.copy_shapes.impl7.self, crate.copy_shapes.impl1.self))
                 let value_3: (Swift.Array<crate.copy_shapes.Count>, Swift.Array<crate.copy_shapes.Count>) = args_2._0
                 let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.TupleDebug<RydshiftMirror.Arrays<crate.copy_shapes.Count>.Debug<crate.copy_shapes.impl3>, RydshiftMirror.Arrays<crate.copy_shapes.Count>.Debug<crate.copy_shapes.impl3>>.fmt(value_3, formatter_1)
@@ -242,7 +236,7 @@ extension crate {
             }
             do {
                 var value_4: RydshiftMirror.Arguments
-                let args_4: RydshiftMirror.Tuple1<Swift.Array<Swift.Optional<(crate.copy_shapes.Count, Swift.Int32)>>> = RydshiftMirror.Tuple1(try crate.copy_shapes.maybe_twice(Swift.Optional<(crate.copy_shapes.Count, Swift.Int32)>.`some`((crate.copy_shapes.Count((4 as Swift.Int32)), (0 as Swift.Int32))), crate.copy_shapes.impl7.self))
+                let args_4: RydshiftMirror.Tuple1<Swift.Array<Swift.Optional<(crate.copy_shapes.Count, Swift.Int32)>>> = RydshiftMirror.Tuple1(try crate.copy_shapes.maybe_twice(Swift.Optional<(crate.copy_shapes.Count, Swift.Int32)>.`some`((crate.copy_shapes.Count((4 as Swift.Int32)), (0 as Swift.Int32))), crate.copy_shapes.impl7.self, crate.copy_shapes.impl1.self))
                 let value_5: Swift.Array<Swift.Optional<(crate.copy_shapes.Count, Swift.Int32)>> = args_4._0
                 let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Arrays<Swift.Optional<(crate.copy_shapes.Count, Swift.Int32)>>.Debug<RydshiftMirror.Option<(crate.copy_shapes.Count, Swift.Int32)>.Debug<RydshiftMirror.TupleDebug<crate.copy_shapes.impl3, RydshiftMirror.Integer<Swift.Int32>.Debug>>>.fmt(value_5, formatter_2)
@@ -253,7 +247,7 @@ extension crate {
             }
             do {
                 var value_6: RydshiftMirror.Arguments
-                let args_6: RydshiftMirror.Tuple1<Swift.Array<Swift.Optional<(crate.copy_shapes.Count, Swift.Int32)>>> = RydshiftMirror.Tuple1(try crate.copy_shapes.maybe_twice(Swift.Optional<(crate.copy_shapes.Count, Swift.Int32)>.none, crate.copy_shapes.impl7.self))
+                let args_6: RydshiftMirror.Tuple1<Swift.Array<Swift.Optional<(crate.copy_shapes.Count, Swift.Int32)>>> = RydshiftMirror.Tuple1(try crate.copy_shapes.maybe_twice(Swift.Optional<(crate.copy_shapes.Count, Swift.Int32)>.none, crate.copy_shapes.impl7.self, crate.copy_shapes.impl1.self))
                 let value_7: Swift.Array<Swift.Optional<(crate.copy_shapes.Count, Swift.Int32)>> = args_6._0
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Arrays<Swift.Optional<(crate.copy_shapes.Count, Swift.Int32)>>.Debug<RydshiftMirror.Option<(crate.copy_shapes.Count, Swift.Int32)>.Debug<RydshiftMirror.TupleDebug<crate.copy_shapes.impl3, RydshiftMirror.Integer<Swift.Int32>.Debug>>>.fmt(value_7, formatter_3)
@@ -264,7 +258,7 @@ extension crate {
             }
             do {
                 var value_8: RydshiftMirror.Arguments
-                let args_8: (Swift.Bool, Swift.Bool) = (try crate.copy_shapes.same_key(crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.impl8.self, RydshiftMirror.NoGlue<crate.copy_shapes.Count>.self), try crate.copy_shapes.same_key(crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.Count((2 as Swift.Int32)), crate.copy_shapes.impl8.self, RydshiftMirror.NoGlue<crate.copy_shapes.Count>.self))
+                let args_8: (Swift.Bool, Swift.Bool) = (try crate.copy_shapes.same_key(crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.impl8.self, RydshiftMirror.EqPartialEq<crate.copy_shapes.impl5>.self, RydshiftMirror.NoGlue<crate.copy_shapes.Count>.self), try crate.copy_shapes.same_key(crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.Count((2 as Swift.Int32)), crate.copy_shapes.impl8.self, RydshiftMirror.EqPartialEq<crate.copy_shapes.impl5>.self, RydshiftMirror.NoGlue<crate.copy_shapes.Count>.self))
                 let value_9: Swift.Bool = args_8.0
                 let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_4: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_9, formatter_4)
@@ -280,7 +274,7 @@ extension crate {
             }
             do {
                 var value_12: RydshiftMirror.Arguments
-                let args_10: (Swift.Bool, Swift.Bool) = (try crate.copy_shapes.keys_match((crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.Count((2 as Swift.Int32))), (crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.Count((2 as Swift.Int32))), crate.copy_shapes.impl8.self, RydshiftMirror.NoGlue<crate.copy_shapes.Count>.self), try crate.copy_shapes.keys_match((crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.Count((2 as Swift.Int32))), (crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.Count((3 as Swift.Int32))), crate.copy_shapes.impl8.self, RydshiftMirror.NoGlue<crate.copy_shapes.Count>.self))
+                let args_10: (Swift.Bool, Swift.Bool) = (try crate.copy_shapes.keys_match((crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.Count((2 as Swift.Int32))), (crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.Count((2 as Swift.Int32))), crate.copy_shapes.impl8.self, RydshiftMirror.EqPartialEq<crate.copy_shapes.impl5>.self, RydshiftMirror.NoGlue<crate.copy_shapes.Count>.self), try crate.copy_shapes.keys_match((crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.Count((2 as Swift.Int32))), (crate.copy_shapes.Count((1 as Swift.Int32)), crate.copy_shapes.Count((3 as Swift.Int32))), crate.copy_shapes.impl8.self, RydshiftMirror.EqPartialEq<crate.copy_shapes.impl5>.self, RydshiftMirror.NoGlue<crate.copy_shapes.Count>.self))
                 let value_13: Swift.Bool = args_10.0
                 let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_6: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Boolean.Display.fmt(value_13, formatter_6)

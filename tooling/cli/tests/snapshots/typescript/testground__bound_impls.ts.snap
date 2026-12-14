@@ -1050,7 +1050,7 @@ export function boundConversions(): undefined {
 									{
 										let unwound4 = false;
 										try {
-											const lent: OptionType<number> = made<OptionType<number>, OptionType<number>>(some(6), { from: (value: OptionType<number>) => {
+											const lent2: OptionType<number> = made<OptionType<number>, OptionType<number>>(some(6), { from: (value: OptionType<number>) => {
 												return Option.asRef(value);
 											} });
 											let held: OptionType<number> = some(7);
@@ -1120,7 +1120,7 @@ export function boundConversions(): undefined {
 														v7,
 														option,
 														counted,
-														lent,
+														lent2,
 														held
 													] satisfies [number, BorrowRefType<number>, number, OptionType<number>, RcType<number>, OptionType<number>, OptionType<number>];
 													const args8: Argument[] = [
@@ -1538,7 +1538,7 @@ export function triedByInto(): undefined {
 	}), void 0, "positional"), Location.stdAt(stdSite2)));
 	let v!: Arguments;
 	const args: [ResultType<number, never>, ResultType<RustStringType, never>, ResultType<number[], never>, ResultType<string, never>] = [
-		Result.map(iterator, pointed$[crate]_30802),
+		Result.map(iterator, pointed$[crate]_31574),
 		text,
 		itself,
 		boxedText
@@ -2876,9 +2876,9 @@ export function main(): undefined {
 	boundViews();
 	return;
 }
-const pointed$[crate]_30802: {
+const pointed$[crate]_31574: {
 	"call"(arg0: ArrayIter<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0_: ArrayIter<number>): number => {
 	return Iter.sum(argument0_, U8);
 };
-Island.registerValue("[crate]:30802", pointed$[crate]_30802);
+Island.registerValue("[crate]:31574", pointed$[crate]_31574);

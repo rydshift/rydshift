@@ -7,7 +7,7 @@ import type { Arguments, Argument, Ref, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/builtin_copy_witnesses.rs", 10, 33);
 const panicSite1 = Location.at("tooling/fixtures/src/builtin_copy_witnesses.rs", 13, 43);
 const panicSite2 = Location.at("tooling/fixtures/src/builtin_copy_witnesses.rs", 24, 23);
-function twice<T>(value: T, dictionary1: {
+export function twice<T>(value: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -73,7 +73,7 @@ export function main(): undefined {
 	print(v);
 	const pointer: {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-	}["call"] = pointed$[crate]_42883;
+	}["call"] = pointed$[crate]_49995;
 	let third!: {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"];
@@ -124,14 +124,14 @@ export function main(): undefined {
 	return;
 }
 export function panicCaseNeverCopied(): undefined {
-	panicArguments(Fmt.compose(["never copied"], [], []), panicSite2);
+	return panicArguments(Fmt.compose(["never copied"], [], []), panicSite2);
 	void 0;
 	const _pair: [never, never] = twice(Never.unreachable(), Never.Clone, Never.Clone);
 	return Never.unreachable();
 }
-const pointed$[crate]_42883: {
+const pointed$[crate]_49995: {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (value2: number): number => {
 	return U32.mul(value2, 3, panicSite1);
 };
-Island.registerValue("[crate]:42883", pointed$[crate]_42883);
+Island.registerValue("[crate]:49995", pointed$[crate]_49995);

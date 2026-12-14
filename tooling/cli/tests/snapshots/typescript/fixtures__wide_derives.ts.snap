@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I8, I16, I32, Isize, U8, U16, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Vec, some, panicLiteral, Option, Tuple, Discriminant, Layouts } from "@rydshift/mirror";
+import { I8, I16, I32, Isize, U8, U16, F32, F64, Bool, Char, Str, RustString, Fmt, Formatter, Dyn, print, Vec, Ptr, some, panicLiteral, Option, Tuple, Discriminant, Layouts } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, FormatterType, SliceMut, FmtErrorType, RustStringType, SortLayout } from "@rydshift/mirror";
 export type Celsius = {
 	0: number;
@@ -404,6 +404,8 @@ export type Event = {
 	5: Celsius;
 };
 export function fmt4(self: Event, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	const __self5Address = Ptr.storage(0n);
+	const __self5Address2 = Ptr.storage(0n);
 	let matched: boolean = false;
 	if (!matched && true && self.tag === "Quiet") {
 		matched = true;
@@ -548,7 +550,7 @@ export function fmt4(self: Event, f: FormatterType): ResultType<undefined, FmtEr
 			s13,
 			s14,
 			s15,
-			{
+			Ptr.dynPlaced({
 				data: __self5,
 				layout: {
 					size: 8,
@@ -571,7 +573,7 @@ export function fmt4(self: Event, f: FormatterType): ResultType<undefined, FmtEr
 					Debug: vt6,
 					[Dyn.PLACED]: true
 				}
-			}
+			}, __self5Address)
 		] satisfies unknown[];
 		return Formatter.debugStructFieldsFinish(f, "Storm", names, values);
 	}
@@ -695,7 +697,7 @@ export function fmt4(self: Event, f: FormatterType): ResultType<undefined, FmtEr
 			s28,
 			s29,
 			s30,
-			{
+			Ptr.dynPlaced({
 				data: __self5_2,
 				layout: {
 					size: 8,
@@ -718,7 +720,7 @@ export function fmt4(self: Event, f: FormatterType): ResultType<undefined, FmtEr
 					Debug: vt12,
 					[Dyn.PLACED]: true
 				}
-			}
+			}, __self5Address2)
 		] satisfies unknown[];
 		return Formatter.debugTupleFieldsFinish(f, "Front", values2);
 	}
@@ -958,7 +960,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v4);
-	loop: for (const item of [
+	const items: Event[] = [
 		({ tag: "Quiet" } satisfies Event) as Event,
 		({
 			tag: "Storm",
@@ -987,8 +989,10 @@ export function main(): undefined {
 			4: 5,
 			5: { 0: 18 } satisfies Celsius
 		} satisfies Event) as Event
-	] satisfies Event[]) {
-		const event: Event = item;
+	] satisfies Event[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const event: Event = items[i] as Event;
 		let v5!: Arguments;
 		const args9: [Event] = [event] satisfies [Event];
 		const args10: Argument[] = [Fmt.arg(args9[0], impl3.fmt)] satisfies Argument[];

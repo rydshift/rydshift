@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./binary_drop_panic.std-locations.ts";
 import { Str, Fmt, print, Process, panicArguments, unwinding, Location } from "@rydshift/mirror";
@@ -8,7 +8,7 @@ const panicSite0 = Location.at("tooling/fixtures/src/bin/binary_drop_panic.rs", 
 function dropGlue0(value: Guard): void {
 	drop(value);
 }
-type Guard = {
+export type Guard = {
 	name: string;
 	explode: boolean;
 };
@@ -43,7 +43,7 @@ export function drop(self: Guard): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite0);
+		return panicArguments(v2, panicSite0);
 	}
 }
 function main(): undefined {

@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 import fixtures_dependency_base_0_1_0_[crate]
@@ -70,13 +70,13 @@ extension crate {
                 return try Self.hold(this, value, required0, dropV)
             }
 
-            public static func hold<V, DropV: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ param1: V, _ required0: Required0.Type, _ dropV: DropV.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Any where DropV.Value == V {
-                let given: crate.across_associated.Tagged<(V, Swift.UInt8)> = try Self.hold(param0, param1, required0, dropV)
+            @_disfavoredOverload public static func hold<LentV, LentDropV: RydshiftMirror.DropGlue, LentRequired0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ param1: LentV, _ required0: LentRequired0.Type, _ dropV: LentDropV.Type, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Any where LentDropV.Value == LentV {
+                let given: crate.across_associated.Tagged<(LentV, Swift.UInt8)> = try Self.hold(param0, param1, required0, dropV)
                 return given
             }
 
-            public static func _shim_hold<V, DropV: RydshiftMirror.DropGlue, Required0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ param1: V, _ required0: Required0.Type, _ dropV: DropV.Type) throws(RydshiftMirror.Panic) -> Any where DropV.Value == V {
-                let given: crate.across_associated.Tagged<(V, Swift.UInt8)> = try Self.hold(param0, param1, required0, dropV)
+            @_disfavoredOverload public static func _shim_hold<LentV, LentDropV: RydshiftMirror.DropGlue, LentRequired0: RydshiftMirror.TypeLayoutKind>(_ param0: Value, _ param1: LentV, _ required0: LentRequired0.Type, _ dropV: LentDropV.Type) throws(RydshiftMirror.Panic) -> Any where LentDropV.Value == LentV {
+                let given: crate.across_associated.Tagged<(LentV, Swift.UInt8)> = try Self.hold(param0, param1, required0, dropV)
                 return given
             }
 
@@ -84,8 +84,8 @@ extension crate {
                 var live_value: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     live_value = false
-                    let operand: Swift.Optional<V> = .`some`(value)
-                    let result: crate.across_associated.Tagged<(V, Swift.UInt8)> = crate.across_associated.Tagged<(V, Swift.UInt8)>((operand!, (3 as Swift.UInt8)))
+                    let operand: V = value
+                    let result: crate.across_associated.Tagged<(V, Swift.UInt8)> = crate.across_associated.Tagged<(V, Swift.UInt8)>((operand, (3 as Swift.UInt8)))
                     if RydshiftMirror.Live.holds(live_value) {
                         live_value = false
                         try DropV.drop(value)
@@ -155,6 +155,10 @@ extension crate {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: true, freeze: true)
             }
 
+            public static var dropFree: Swift.Bool {
+                    return true
+            }
+
             public static var discriminant: RydshiftMirror.DiscriminantLayout {
                     return RydshiftMirror.DiscriminantLayout(kind: "u8", names: [], magnitudes: [], negatives: [])
             }
@@ -175,6 +179,10 @@ extension crate {
 
             public static var layout: RydshiftMirror.SortLayout {
                     return RydshiftMirror.SortLayout(size: rust.size, copy: RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 2489645641006390341, high: 13492833272909622604), [Part0.id()]).copy, freeze: RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 2489645641006390341, high: 13492833272909622604), [Part0.id()]).freeze)
+            }
+
+            public static var dropFree: Swift.Bool {
+                    return RydshiftMirror.TabledLayouts.entry(RydshiftMirror.TypeId(low: 2489645641006390341, high: 13492833272909622604), [Part0.id()]).dropFree
             }
 
             public static var discriminant: RydshiftMirror.DiscriminantLayout {

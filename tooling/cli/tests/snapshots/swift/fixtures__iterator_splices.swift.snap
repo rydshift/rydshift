@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -333,9 +333,9 @@ extension crate {
 
         public static func dropped() throws(RydshiftMirror.Panic) -> () {
             let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.iterator_splices.Loud>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.iterator_splices.Loud>>>(nil)
-            let operand: Swift.Optional<crate.iterator_splices.Loud> = .`some`(crate.iterator_splices.Loud((1 as Swift.Int32)))
-            let operand_1: Swift.Optional<crate.iterator_splices.Loud> = .`some`(crate.iterator_splices.Loud((2 as Swift.Int32)))
-            let values: RydshiftMirror.Vec<crate.iterator_splices.Loud> = RydshiftMirror.Vec<crate.iterator_splices.Loud>(elements: [operand!, operand_1!, crate.iterator_splices.Loud((3 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            let operand: crate.iterator_splices.Loud = crate.iterator_splices.Loud((1 as Swift.Int32))
+            let operand_1: crate.iterator_splices.Loud = crate.iterator_splices.Loud((2 as Swift.Int32))
+            let values: RydshiftMirror.Vec<crate.iterator_splices.Loud> = RydshiftMirror.Vec<crate.iterator_splices.Loud>(elements: [operand, operand_1, crate.iterator_splices.Loud((3 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let value_1 = [crate.iterator_splices.Loud((4 as Swift.Int32))]
@@ -459,11 +459,11 @@ extension crate {
                 let called_closure_0: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (value: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                     return try RydshiftMirror.Integer<Swift.Int32>.mul(value, (2 as Swift.Int32), at: RydshiftMirror.Location(file: "tooling/fixtures/src/iterator_splices.rs", line: (95 as Swift.UInt32), column: (26 as Swift.UInt32)))
                 }
-                let operand: Swift.Optional<RydshiftMirror.MapIter<Swift.Int32, Swift.Int32>> = .`some`(RydshiftMirror.Elements(source.elements[...], .coercible).map(called_closure_0))
+                let operand: RydshiftMirror.MapIter<Swift.Int32, Swift.Int32> = RydshiftMirror.Elements(source.elements[...], .coercible).map(called_closure_0)
                 let called_closure_1: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool = { (value_1: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Bool in
                     return value_1 > (10 as Swift.Int32)
                 }
-                let value_4 = operand!.filter(called_closure_1)
+                let value_4 = operand.filter(called_closure_1)
                 let called_closure_2: () throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Int32> = { () throws(RydshiftMirror.Panic) -> RydshiftMirror.Iter<Swift.Int32> in
                     return value_4
                 }
@@ -505,9 +505,9 @@ extension crate {
 
         public static func panic_case_replacement_panics() throws(RydshiftMirror.Panic) -> () {
             let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.iterator_splices.Loud>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.iterator_splices.Loud>>>(nil)
-            let operand: Swift.Optional<crate.iterator_splices.Loud> = .`some`(crate.iterator_splices.Loud((1 as Swift.Int32)))
-            let operand_1: Swift.Optional<crate.iterator_splices.Loud> = .`some`(crate.iterator_splices.Loud((2 as Swift.Int32)))
-            let values: RydshiftMirror.Vec<crate.iterator_splices.Loud> = RydshiftMirror.Vec<crate.iterator_splices.Loud>(elements: [operand!, operand_1!, crate.iterator_splices.Loud((3 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            let operand: crate.iterator_splices.Loud = crate.iterator_splices.Loud((1 as Swift.Int32))
+            let operand_1: crate.iterator_splices.Loud = crate.iterator_splices.Loud((2 as Swift.Int32))
+            let values: RydshiftMirror.Vec<crate.iterator_splices.Loud> = RydshiftMirror.Vec<crate.iterator_splices.Loud>(elements: [operand, operand_1, crate.iterator_splices.Loud((3 as Swift.Int32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 var made: Swift.Int32 = (10 as Swift.Int32)

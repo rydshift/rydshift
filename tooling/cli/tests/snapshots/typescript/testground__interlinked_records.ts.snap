@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, unwinding, Result, deref, Discriminant, Iter } from "@rydshift/mirror";
+import { U8, U32, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, Ptr, unwinding, Result, deref, Discriminant, Iter } from "@rydshift/mirror";
 import type { DynType, DynBound, Arguments, Argument, Ref, SliceMut, RustStringType } from "@rydshift/mirror";
 import { visited } from "./interlinked_records/family.ts";
 import type { EncoderRecord, EncodeRecord, FieldsRecord, VisitorRecord, TagRecord, ReportRecord, ReportObjectRecord } from "./interlinked_records/family.ts";
@@ -469,6 +469,8 @@ export function weighed<R>(item: R, dictionary1: DynBound<R, ReportObjectRecord<
 	return dictionary1.weight(item);
 }
 export function main(): undefined {
+	const lineAddress = Ptr.storage(0n);
+	const totalAddress = Ptr.storage(0n);
 	const point: Point = {
 		x: 3,
 		y: 4

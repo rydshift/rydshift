@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, U64, Usize, IntegerCrossing, Bool, Fmt, print, Vec, unwrapSome, panicArguments, unwinding, Option, ref, deref, Never, Discriminant, Iter, Location, Future, Waker, Context, Hasher, BuildHasherDefault } from "@rydshift/mirror";
+import { U8, U32, U64, Usize, IntegerCrossing, Bool, Fmt, print, Vec, unwrapSome, panicArguments, unwinding, Option, ref, deref, lent, Never, Discriminant, Iter, Location, Future, Waker, Context, Hasher, BuildHasherDefault } from "@rydshift/mirror";
 import type { DynBound, OptionType, Arguments, Argument, Ref, SliceMut, HasherType, BuildHasherDefaultType, BuildHasher, FutureType, ContextType, PollType, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/projected_drops.rs", 41, 53);
 const panicSite1 = Location.at("tooling/fixtures/src/projected_drops.rs", 50, 9);
@@ -34,7 +34,7 @@ function dropGlue2(value: Noisy[]): void {
 function dropGlue3(value: NoisyHasher): void {
 	dropGlue1(value[0]);
 }
-type Noisy = {
+export type Noisy = {
 	0: number;
 };
 export function default_(): Noisy {
@@ -61,7 +61,7 @@ export function drop(self: Noisy): undefined {
 export function clone(self: Noisy): Noisy {
 	return { 0: self[0] } satisfies Noisy;
 }
-type NoisyHasher = {
+export type NoisyHasher = {
 	0: Noisy;
 };
 export function default_2(): NoisyHasher {
@@ -73,7 +73,7 @@ export function finish(self: NoisyHasher): bigint {
 export function write(self: NoisyHasher, _bytes: number[] | SliceMut<number>): undefined {
 	return;
 }
-function blockOn<
+export function blockOn<
 	F,
 	Associated0 = unknown
 >(future: F, dictionary1: {
@@ -174,7 +174,7 @@ function blockOn<
 		}
 	}
 }
-function count<
+export function count<
 	I,
 	Associated0 = unknown
 >(iterator: I, dictionary1: {
@@ -285,7 +285,7 @@ function count<
 		}
 	}
 }
-function firstLeft<
+export function firstLeft<
 	I,
 	Associated0 = unknown
 >(iterator: I, dictionary1: {
@@ -313,7 +313,11 @@ function firstLeft<
 	{
 		let unwound2 = false;
 		try {
-			const first: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(iterator, dictionary1));
+			const first: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return iterator;
+			}, (value: I) => {
+				iterator = value;
+			})), dictionary1));
 			{
 				let unwound = false;
 				try {
@@ -362,7 +366,7 @@ function firstLeft<
 		}
 	}
 }
-function awaitedThenLeft<
+export function awaitedThenLeft<
 	F,
 	Associated0 = unknown
 >(future: F, dictionary1: {
@@ -418,7 +422,7 @@ function awaitedThenLeft<
 		}
 	}
 }
-function leftWhilePanicking<
+export function leftWhilePanicking<
 	F,
 	Associated0 = unknown
 >(future: F, dictionary1: {
@@ -435,7 +439,7 @@ function leftWhilePanicking<
 			{
 				let unwound = false;
 				try {
-					panicArguments(Fmt.compose(["after the output"], [], []), panicSite2);
+					return panicArguments(Fmt.compose(["after the output"], [], []), panicSite2);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -474,7 +478,7 @@ function leftWhilePanicking<
 	}
 	return Never.unreachable();
 }
-function derefTargetLeft<
+export function derefTargetLeft<
 	Value,
 	Associated0 = unknown
 >(value: Associated0, dictionary1: {
@@ -513,7 +517,7 @@ function derefTargetLeft<
 		}
 	}
 }
-function ownedLeft<
+export function ownedLeft<
 	Value,
 	Associated0 = unknown
 >(value: Associated0, dictionary1: ({
@@ -556,7 +560,7 @@ function ownedLeft<
 		}
 	}
 }
-function indexedLeft<
+export function indexedLeft<
 	Value,
 	Associated0 = unknown
 >(value: Associated0, dictionary1: {
@@ -595,7 +599,7 @@ function indexedLeft<
 		}
 	}
 }
-function hasherLeft<State>(value: HasherType, dictionary1: BuildHasher<State> & {
+export function hasherLeft<State>(value: HasherType, dictionary1: BuildHasher<State> & {
 	readonly Hasher_drop?: ((value: HasherType) => void) | undefined;
 }, drop0?: (value: State) => void): undefined {
 	let live = true;
@@ -629,7 +633,7 @@ function hasherLeft<State>(value: HasherType, dictionary1: BuildHasher<State> & 
 		}
 	}
 }
-function derefTargetWhilePanicking<
+export function derefTargetWhilePanicking<
 	Value,
 	Associated0 = unknown
 >(value: Associated0, dictionary1: {
@@ -646,7 +650,7 @@ function derefTargetWhilePanicking<
 			{
 				let unwound = false;
 				try {
-					panicArguments(Fmt.compose(["after the deref target"], [], []), panicSite3);
+					return panicArguments(Fmt.compose(["after the deref target"], [], []), panicSite3);
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -685,12 +689,15 @@ function derefTargetWhilePanicking<
 	}
 	return Never.unreachable();
 }
-function made(value: number): FutureType<Noisy> {
+export function made(value: number): FutureType<Noisy> {
 	const value2: number = value;
 	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, Noisy, ContextType> {
 		const value3: number = value2;
 		return { 0: value3 } satisfies Noisy;
 	});
+}
+export interface MoreTypes {
+	readonly A0: unknown;
 }
 export type MoreRecord<
 	Self,
@@ -746,7 +753,7 @@ export type MoreObjectRecord<
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	};
 };
-function throughSupertrait<
+export function throughSupertrait<
 	Parameter0,
 	Associated0 = unknown
 >(iter2: Parameter0, panicFirst: boolean, dictionary1: MoreRecord<Parameter0, Associated0>, drop0?: (value: Parameter0) => void): undefined {
@@ -767,7 +774,7 @@ function throughSupertrait<
 							try {
 								print(Fmt.compose(["super item\n"], [], []));
 								if (panicFirst) {
-									panicArguments(Fmt.compose(["supertrait item"], [], []), panicSite4);
+									return panicArguments(Fmt.compose(["supertrait item"], [], []), panicSite4);
 								}
 								live2 = false;
 								if (dictionary1.Iterator.Item_drop !== void 0) {
@@ -831,6 +838,10 @@ function throughSupertrait<
 			}
 		}
 	}
+}
+export interface AssociatedSourceTypes {
+	readonly A0: unknown;
+	readonly A1: unknown;
 }
 export type AssociatedSourceRecord<
 	Self,
@@ -916,7 +927,7 @@ export function iter(self: Noisy[]): ArrayIter<Noisy> {
 		}
 	}
 }
-function throughIterator<
+export function throughIterator<
 	Parameter0,
 	Associated0 = unknown
 >(iter2: Parameter0, panicFirst: boolean, dictionary1: {
@@ -958,7 +969,7 @@ function throughIterator<
 							try {
 								print(Fmt.compose(["associated item\n"], [], []));
 								if (panicFirst) {
-									panicArguments(Fmt.compose(["associated-bound item"], [], []), panicSite5);
+									return panicArguments(Fmt.compose(["associated-bound item"], [], []), panicSite5);
 								}
 								live2 = false;
 								if (dictionary1.Item_drop !== void 0) {
@@ -1023,7 +1034,7 @@ function throughIterator<
 		}
 	}
 }
-function throughAssociated<
+export function throughAssociated<
 	Source,
 	Associated0 = unknown,
 	Associated1 = unknown
@@ -1056,23 +1067,32 @@ function throughAssociated<
 		}
 	}
 }
+export interface AssociatedMoreSourceNested {
+	readonly N0: MoreTypes;
+}
+export interface AssociatedMoreSourceTypes {
+	readonly A0: unknown;
+	readonly N: AssociatedMoreSourceNested;
+}
 export type AssociatedMoreSourceRecord<
 	Self,
 	Associated0,
-	Associated1
+	Nested0 extends AssociatedMoreSourceNested = AssociatedMoreSourceNested
 > = {
-	"more"(arg0: Self): Associated1;
-	readonly iter_0: DynBound<Associated1, MoreObjectRecord<Associated1, Associated0>, MoreRecord<Associated1, Associated0>>;
-	readonly Iter_drop?: ((value: Associated1) => void) | undefined;
+	"more"(arg0: Self): Associated0;
+	readonly iter_0: DynBound<Associated0, MoreObjectRecord<Associated0, Nested0["N0"]["A0"]>, MoreRecord<Associated0, Nested0["N0"]["A0"]>>;
+	readonly Iter_drop?: ((value: Associated0) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
 };
 export type AssociatedMoreSourceObjectRecord<
 	Self,
 	Associated0,
-	Associated1
+	Nested0 extends AssociatedMoreSourceNested = AssociatedMoreSourceNested
 > = {
-	"more"(arg0: Self): Associated1;
-	readonly iter_0: DynBound<Associated1, MoreObjectRecord<Associated1, Associated0>, MoreRecord<Associated1, Associated0>>;
-	readonly Iter_drop?: ((value: Associated1) => void) | undefined;
+	"more"(arg0: Self): Associated0;
+	readonly iter_0: DynBound<Associated0, MoreObjectRecord<Associated0, Nested0["N0"]["A0"]>, MoreRecord<Associated0, Nested0["N0"]["A0"]>>;
+	readonly Iter_drop?: ((value: Associated0) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
 };
 export function more(self: Noisy[]): ArrayIter<Noisy> {
 	let live = true;
@@ -1098,17 +1118,17 @@ export function more(self: Noisy[]): ArrayIter<Noisy> {
 		}
 	}
 }
-function throughAssociatedSupertrait<
+export function throughAssociatedSupertrait<
 	Source,
 	Associated0 = unknown,
-	Associated1 = unknown
->(source: Source, panicFirst: boolean, dictionary1: AssociatedMoreSourceRecord<Source, Associated0, Associated1>, drop0?: (value: Source) => void): undefined {
+	Nested0 extends AssociatedMoreSourceNested = AssociatedMoreSourceNested
+>(source: Source, panicFirst: boolean, dictionary1: AssociatedMoreSourceRecord<Source, Associated0, Nested0>, drop0?: (value: Source) => void): undefined {
 	let live = true;
 	{
 		let unwound = false;
 		try {
 			live = false;
-			throughIterator<Associated1, Associated0>(dictionary1.more(source), panicFirst, dictionary1.iter_0.Iterator, dictionary1.Iter_drop);
+			throughIterator(dictionary1.more(source), panicFirst, dictionary1.iter_0.Iterator, dictionary1.Iter_drop);
 			return;
 		} catch (thrown) {
 			unwound = true;
@@ -1133,32 +1153,7 @@ function throughAssociatedSupertrait<
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const s2: unknown = Vec.new() satisfies unknown;
-	const held: Noisy = { 0: 1 } satisfies Noisy;
-	let s!: Noisy;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: 2 } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue1(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue1(held);
-				}
-			}
-		}
-	}
-	const args: [number | bigint] = [count(Vec.intoIter<Noisy>(Vec.made([held, s] satisfies Noisy[], {
+	const args: [number | bigint] = [count(Vec.intoIter<Noisy>(Vec.made([{ 0: 1 } satisfies Noisy, { 0: 2 } satisfies Noisy] satisfies Noisy[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -1197,32 +1192,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	const s4: unknown = Vec.new() satisfies unknown;
-	const held2: Noisy = { 0: 3 } satisfies Noisy;
-	let s3!: Noisy;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			s3 = { 0: 4 } satisfies Noisy;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue1(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue1(held2);
-				}
-			}
-		}
-	}
-	firstLeft(Vec.intoIter<Noisy>(Vec.made([held2, s3] satisfies Noisy[], {
+	firstLeft(Vec.intoIter<Noisy>(Vec.made([{ 0: 3 } satisfies Noisy, { 0: 4 } satisfies Noisy] satisfies Noisy[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -1248,7 +1218,7 @@ export function main(): undefined {
 	}, (value: ArrayIter<Noisy>): void => {
 		Iter.drop(value);
 	});
-	awaitedThenLeft(made(5), {
+	awaitedThenLeft<FutureType<Noisy>, Noisy>(made(5), {
 		...{ poll: (value: FutureType<Noisy> | Ref<FutureType<Noisy>>, right: ContextType, at?: LocationType) => {
 			return Future.Future.poll(value, deref(right), at);
 		} },
@@ -1261,7 +1231,7 @@ export function main(): undefined {
 		Output_drop: dropGlue1
 	});
 	{
-		let unwound6 = false;
+		let unwound = false;
 		try {
 			let v2!: Arguments;
 			const args3: [number] = [kept[0]] satisfies [number];
@@ -1278,32 +1248,7 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v2);
-			const s6: unknown = Vec.new() satisfies unknown;
-			const held3: Noisy = { 0: 8 } satisfies Noisy;
-			let s5!: Noisy;
-			let live3 = true;
-			{
-				let unwound3 = false;
-				try {
-					s5 = { 0: 9 } satisfies Noisy;
-					live3 = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live3) {
-							dropGlue1(held3);
-						}
-					});
-					throw thrown3;
-				} finally {
-					if (!unwound3) {
-						if (live3) {
-							dropGlue1(held3);
-						}
-					}
-				}
-			}
-			throughSupertrait(Vec.intoIter<Noisy>(Vec.made([held3, s5] satisfies Noisy[], {
+			throughSupertrait(Vec.intoIter<Noisy>(Vec.made([{ 0: 8 } satisfies Noisy, { 0: 9 } satisfies Noisy] satisfies Noisy[], {
 				size: 4,
 				align: 4,
 				copy: false,
@@ -1345,32 +1290,7 @@ export function main(): undefined {
 			}), (value: ArrayIter<Noisy>): void => {
 				Iter.drop(value);
 			});
-			const s8: unknown = Vec.new() satisfies unknown;
-			const held4: Noisy = { 0: 12 } satisfies Noisy;
-			let s7!: Noisy;
-			let live4 = true;
-			{
-				let unwound4 = false;
-				try {
-					s7 = { 0: 13 } satisfies Noisy;
-					live4 = false;
-				} catch (thrown4) {
-					unwound4 = true;
-					unwinding(thrown4, () => {
-						if (live4) {
-							dropGlue1(held4);
-						}
-					});
-					throw thrown4;
-				} finally {
-					if (!unwound4) {
-						if (live4) {
-							dropGlue1(held4);
-						}
-					}
-				}
-			}
-			throughAssociated(Vec.made([held4, s7] satisfies Noisy[], {
+			throughAssociated(Vec.made([{ 0: 12 } satisfies Noisy, { 0: 13 } satisfies Noisy] satisfies Noisy[], {
 				size: 4,
 				align: 4,
 				copy: false,
@@ -1380,32 +1300,7 @@ export function main(): undefined {
 				identity: "[identity]",
 				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 			}), false, impl6, dropGlue2);
-			const s10: unknown = Vec.new() satisfies unknown;
-			const held5: Noisy = { 0: 16 } satisfies Noisy;
-			let s9!: Noisy;
-			let live5 = true;
-			{
-				let unwound5 = false;
-				try {
-					s9 = { 0: 17 } satisfies Noisy;
-					live5 = false;
-				} catch (thrown5) {
-					unwound5 = true;
-					unwinding(thrown5, () => {
-						if (live5) {
-							dropGlue1(held5);
-						}
-					});
-					throw thrown5;
-				} finally {
-					if (!unwound5) {
-						if (live5) {
-							dropGlue1(held5);
-						}
-					}
-				}
-			}
-			throughAssociatedSupertrait(Vec.made([held5, s9] satisfies Noisy[], {
+			throughAssociatedSupertrait<Noisy[], ArrayIter<Noisy>, impl7Types["N"]>(Vec.made([{ 0: 16 } satisfies Noisy, { 0: 17 } satisfies Noisy] satisfies Noisy[], {
 				size: 4,
 				align: 4,
 				copy: false,
@@ -1443,26 +1338,26 @@ export function main(): undefined {
 					return Hasher.ofHybrid(impl3.default(), impl4);
 				}),
 				Hasher_drop: (value: HasherType): void => {
-					return dropGlue3(Hasher.original<NoisyHasher>(value));
+					return dropGlue3?.(Hasher.original<NoisyHasher>(value));
 				}
 			});
 			print(Fmt.compose(["end\n"], [], []));
 			return;
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				dropGlue1(kept);
 			});
-			throw thrown6;
+			throw thrown;
 		} finally {
-			if (!unwound6) {
+			if (!unwound) {
 				dropGlue1(kept);
 			}
 		}
 	}
 }
 export function panicCaseOutputDroppedAsItUnwinds(): undefined {
-	leftWhilePanicking(made(7), {
+	leftWhilePanicking<FutureType<Noisy>, Noisy>(made(7), {
 		...{ poll: (value: FutureType<Noisy> | Ref<FutureType<Noisy>>, right: ContextType, at?: LocationType) => {
 			return Future.Future.poll(value, deref(right), at);
 		} },
@@ -1471,32 +1366,7 @@ export function panicCaseOutputDroppedAsItUnwinds(): undefined {
 	return;
 }
 export function panicCaseSupertraitItemDroppedAsItUnwinds(): undefined {
-	const s2: unknown = Vec.new() satisfies unknown;
-	const held: Noisy = { 0: 10 } satisfies Noisy;
-	let s!: Noisy;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: 11 } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue1(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue1(held);
-				}
-			}
-		}
-	}
-	throughSupertrait(Vec.intoIter<Noisy>(Vec.made([held, s] satisfies Noisy[], {
+	throughSupertrait(Vec.intoIter<Noisy>(Vec.made([{ 0: 10 } satisfies Noisy, { 0: 11 } satisfies Noisy] satisfies Noisy[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -1541,32 +1411,7 @@ export function panicCaseSupertraitItemDroppedAsItUnwinds(): undefined {
 	return;
 }
 export function panicCaseAssociatedBoundItemDroppedAsItUnwinds(): undefined {
-	const s2: unknown = Vec.new() satisfies unknown;
-	const held: Noisy = { 0: 14 } satisfies Noisy;
-	let s!: Noisy;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: 15 } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue1(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue1(held);
-				}
-			}
-		}
-	}
-	throughAssociated(Vec.made([held, s] satisfies Noisy[], {
+	throughAssociated(Vec.made([{ 0: 14 } satisfies Noisy, { 0: 15 } satisfies Noisy] satisfies Noisy[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -1579,32 +1424,7 @@ export function panicCaseAssociatedBoundItemDroppedAsItUnwinds(): undefined {
 	return;
 }
 export function panicCaseAssociatedSupertraitItemDroppedAsItUnwinds(): undefined {
-	const s2: unknown = Vec.new() satisfies unknown;
-	const held: Noisy = { 0: 18 } satisfies Noisy;
-	let s!: Noisy;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s = { 0: 19 } satisfies Noisy;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue1(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue1(held);
-				}
-			}
-		}
-	}
-	throughAssociatedSupertrait(Vec.made([held, s] satisfies Noisy[], {
+	throughAssociatedSupertrait<Noisy[], ArrayIter<Noisy>, impl7Types["N"]>(Vec.made([{ 0: 18 } satisfies Noisy, { 0: 19 } satisfies Noisy] satisfies Noisy[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -1758,61 +1578,17 @@ export const impl6 = {
 		readonly Item_drop?: ((value: Noisy) => void) | undefined;
 	}
 };
-export const impl7 = {
-	more: (arg0: Noisy[]): ArrayIter<Noisy> => {
-		return more(arg0);
-	},
-	Iter_drop: (value: ArrayIter<Noisy>): void => {
-		Iter.drop(value);
-	},
-	iter_0: ({
-		...impl5({
-			next: (iterator: ArrayIter<Noisy>) => {
-				return Iter.next(iterator);
-			},
-			sizeHint: (iterator: ArrayIter<Noisy>) => {
-				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
-					return IntegerCrossing.wideHybrid(crossed4);
-				}, (crossed5) => {
-					return Option.map(crossed5, (crossed6) => {
-						return IntegerCrossing.wideHybrid(crossed6);
-					});
-				});
-			},
-			Item_drop: dropGlue1
-		}, {
-			next: (iterator: ArrayIter<Noisy>) => {
-				return Iter.next(iterator);
-			},
-			sizeHint: (iterator: ArrayIter<Noisy>) => {
-				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
-					return IntegerCrossing.wideHybrid(crossed7);
-				}, (crossed8) => {
-					return Option.map(crossed8, (crossed9) => {
-						return IntegerCrossing.wideHybrid(crossed9);
-					});
-				});
-			},
-			Item_drop: dropGlue1
-		}, (value: ArrayIter<Noisy>): void => {
-			Iter.drop(value);
-		}),
-		Iterator: {
-			next: (iterator: ArrayIter<Noisy>) => {
-				return Iter.next(iterator);
-			},
-			sizeHint: (iterator: ArrayIter<Noisy>) => {
-				return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed10) => {
-					return IntegerCrossing.wideHybrid(crossed10);
-				}, (crossed11) => {
-					return Option.map(crossed11, (crossed12) => {
-						return IntegerCrossing.wideHybrid(crossed12);
-					});
-				});
-			},
-			Item_drop: dropGlue1
-		}
-	} satisfies {
+export interface impl7Types extends AssociatedMoreSourceTypes {
+	readonly A0: ArrayIter<Noisy>;
+	readonly N: {
+		readonly N0: {
+			readonly A0: Noisy;
+		};
+	};
+}
+export const impl7: {
+	"more"(arg0: Noisy[]): ArrayIter<Noisy>;
+	readonly iter_0: DynBound<ArrayIter<Noisy>, {
 		readonly Iterator: {
 			readonly next: (iterator: ArrayIter<Noisy>, caller0?: LocationType) => OptionType<Noisy>;
 			readonly sizeHint?: ((iterator: ArrayIter<Noisy>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
@@ -1835,7 +1611,70 @@ export const impl7 = {
 		} & {
 			readonly Item_drop?: ((value: Noisy) => void) | undefined;
 		};
-	} & {
+	}, {
+		readonly Iterator: {
+			readonly next: (iterator: ArrayIter<Noisy>, caller0?: LocationType) => OptionType<Noisy>;
+			readonly sizeHint?: ((iterator: ArrayIter<Noisy>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: ArrayIter<Noisy>, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: ArrayIter<Noisy>, caller0?: LocationType) => OptionType<Noisy>) | undefined;
+			readonly nth?: ((iterator: ArrayIter<Noisy>, index: number | bigint, caller0?: LocationType) => OptionType<Noisy>) | undefined;
+			"fold"?<Folded>(iterator: ArrayIter<Noisy>, initial: Folded, folder: (accumulated: Folded, value: Noisy) => Folded): Folded;
+			"any"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+			"rfind"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+			"position"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+			"maxBy"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+			"minBy"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): OptionType<Noisy>;
+			"nthBack"?(iterator: ArrayIter<Noisy>, index: number | bigint, caller0?: LocationType): OptionType<Noisy>;
+			"findMap"?<Mapped>(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		} & {
+			readonly Item_drop?: ((value: Noisy) => void) | undefined;
+		};
+	}>;
+	readonly Iter_drop?: ((value: ArrayIter<Noisy>) => void) | undefined;
+	readonly "#nested"?: impl7Types["N"] | undefined;
+} = {
+	more: (arg0: Noisy[]): ArrayIter<Noisy> => {
+		return more(arg0);
+	},
+	Iter_drop: (value: ArrayIter<Noisy>): void => {
+		Iter.drop(value);
+	},
+	iter_0: (impl5({
+		next: (iterator: ArrayIter<Noisy>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<Noisy>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+				return IntegerCrossing.wideHybrid(crossed4);
+			}, (crossed5) => {
+				return Option.map(crossed5, (crossed6) => {
+					return IntegerCrossing.wideHybrid(crossed6);
+				});
+			});
+		},
+		Item_drop: dropGlue1
+	}, {
+		next: (iterator: ArrayIter<Noisy>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<Noisy>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed7) => {
+				return IntegerCrossing.wideHybrid(crossed7);
+			}, (crossed8) => {
+				return Option.map(crossed8, (crossed9) => {
+					return IntegerCrossing.wideHybrid(crossed9);
+				});
+			});
+		},
+		Item_drop: dropGlue1
+	}, (value: ArrayIter<Noisy>): void => {
+		Iter.drop(value);
+	}) satisfies {
 		readonly Iterator: {
 			readonly next: (iterator: ArrayIter<Noisy>, caller0?: LocationType) => OptionType<Noisy>;
 			readonly sizeHint?: ((iterator: ArrayIter<Noisy>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
@@ -1859,29 +1698,6 @@ export const impl7 = {
 			readonly Item_drop?: ((value: Noisy) => void) | undefined;
 		};
 	}) as {
-		readonly Iterator: {
-			readonly next: (iterator: ArrayIter<Noisy>, caller0?: LocationType) => OptionType<Noisy>;
-			readonly sizeHint?: ((iterator: ArrayIter<Noisy>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-			readonly count?: ((iterator: ArrayIter<Noisy>, caller0?: LocationType) => number | bigint) | undefined;
-			readonly last?: ((iterator: ArrayIter<Noisy>, caller0?: LocationType) => OptionType<Noisy>) | undefined;
-			readonly nth?: ((iterator: ArrayIter<Noisy>, index: number | bigint, caller0?: LocationType) => OptionType<Noisy>) | undefined;
-			"fold"?<Folded>(iterator: ArrayIter<Noisy>, initial: Folded, folder: (accumulated: Folded, value: Noisy) => Folded): Folded;
-			"any"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): boolean;
-			"all"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): boolean;
-			"find"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): OptionType<Noisy>;
-			"rfind"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): OptionType<Noisy>;
-			"position"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"rposition"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-			"forEach"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): undefined;
-			"reduce"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): OptionType<Noisy>;
-			"maxBy"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): OptionType<Noisy>;
-			"minBy"?(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): OptionType<Noisy>;
-			"nthBack"?(iterator: ArrayIter<Noisy>, index: number | bigint, caller0?: LocationType): OptionType<Noisy>;
-			"findMap"?<Mapped>(iterator: ArrayIter<Noisy>, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-		} & {
-			readonly Item_drop?: ((value: Noisy) => void) | undefined;
-		};
-	} & {
 		readonly Iterator: {
 			readonly next: (iterator: ArrayIter<Noisy>, caller0?: LocationType) => OptionType<Noisy>;
 			readonly sizeHint?: ((iterator: ArrayIter<Noisy>, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;

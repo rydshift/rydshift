@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -136,7 +136,7 @@ extension crate {
                     let capture_2: crate.std_drop_cells.Loud = try crate.std_drop_cells.Loud.new(RydshiftMirror.Str("ref mut map closure"), false)
                     var live_capture_2: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
-                        let operand_3: Swift.Optional<RydshiftMirror.RefMut<(Swift.UInt8, Swift.UInt8)>> = .`some`(try value_9.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_cells.rs", line: (42 as Swift.UInt32), column: (36 as Swift.UInt32))))
+                        let operand_3: RydshiftMirror.RefMut<(Swift.UInt8, Swift.UInt8)> = try value_9.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_cells.rs", line: (42 as Swift.UInt32), column: (36 as Swift.UInt32)))
                         live_capture_2 = false
                         let capture_3: crate.std_drop_cells.Loud = capture_2
                         var owned_capture_3: Swift.Bool = true
@@ -144,16 +144,14 @@ extension crate {
                             var value_10: RydshiftMirror.MutRef<Swift.UInt8>
                             _ = capture_3
                             let value_11 = held_1
-                            let called_closure_0: () -> Swift.UInt8 = { () -> Swift.UInt8 in
+                            value_10 = RydshiftMirror.MutRef(get: { () -> Swift.UInt8 in
                                 return value_11.value.1
-                            }
-                            let called_closure_1: (Swift.UInt8) -> () = { (written: Swift.UInt8) -> () in
+                            }, set: { (written: Swift.UInt8) -> () in
                                 value_11.value.1 = written
-                            }
-                            value_10 = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1)
+                            })
                             return value_10
                         }
-                        let value_13 = operand_3!
+                        let value_13 = operand_3
                         let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                             if RydshiftMirror.Live.holds(owned_capture_3) {
                                 owned_capture_3 = false
@@ -327,7 +325,7 @@ extension crate {
             let capture: crate.std_drop_cells.Loud = try crate.std_drop_cells.Loud.new(RydshiftMirror.Str("ref mut map panic closure"), false)
             var live_capture: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
-                let operand: Swift.Optional<RydshiftMirror.RefMut<(Swift.UInt8, Swift.UInt8)>> = .`some`(try value.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_cells.rs", line: (67 as Swift.UInt32), column: (53 as Swift.UInt32))))
+                let operand: RydshiftMirror.RefMut<(Swift.UInt8, Swift.UInt8)> = try value.borrowMut(at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_cells.rs", line: (67 as Swift.UInt32), column: (53 as Swift.UInt32)))
                 live_capture = false
                 let capture_1: crate.std_drop_cells.Loud = capture
                 var owned_capture_1: Swift.Bool = true
@@ -335,7 +333,7 @@ extension crate {
                     _ = capture_1
                     try RydshiftMirror.Panics.raise(RydshiftMirror.Arguments(text: RydshiftMirror.Str("ref mut map closure panics")), at: RydshiftMirror.Location(file: "tooling/fixtures/src/std_drop_cells.rs", line: (69 as Swift.UInt32), column: (9 as Swift.UInt32)))
                 }
-                let value_2 = operand!
+                let value_2 = operand
                 let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                     if RydshiftMirror.Live.holds(owned_capture_1) {
                         owned_capture_1 = false

@@ -2,9 +2,38 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U16, Usize, Char, RustString, Fmt, print, Tuple, Discriminant, Location } from "@rydshift/mirror";
+import { U8, U16, Usize, Char, RustString, Fmt, print, continued, continueUnwinding, Tuple, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, FormatterType, TypeLambda, Applied, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/associated_default_bounds.rs", 22, 16);
+function dropGlue0<
+	Name,
+	Value
+>(value: [Name, Value], drop0?: (value: Name) => void, drop1?: (value: Value) => void): void {
+	let failure!: unknown;
+	try {
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped2 = value[1];
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
 export type LabelledRecord<
 	Self,
 	Tag,
@@ -37,39 +66,7 @@ export type LabelledRecord<
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
-};
-export type LabelledObjectRecord<
-	Self,
-	Tag,
-	Associated0 extends TypeLambda
-> = {
-	"tag"(arg0: Self, caller0?: LocationType): Tag;
-	readonly pair_0: <Value>(dictionary1: {
-		readonly clone: (value: Value, at?: LocationType) => Value;
-	} & {
-		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
-	}, dictionary2: {
-		"fmt"(value: Value, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, required0: SortLayout) => {
-		readonly clone: (value: Applied<Associated0, [Value]>, at?: LocationType) => Applied<Associated0, [Value]>;
-	} & {
-		"cloneFrom"?(target: Applied<Associated0, [Value]> | Ref<Applied<Associated0, [Value]>>, source: Applied<Associated0, [Value]>, at?: LocationType): undefined;
-	};
-	readonly pair_1: <Value>(dictionary1: {
-		readonly clone: (value: Value, at?: LocationType) => Value;
-	} & {
-		"cloneFrom"?(target: Value | Ref<Value>, source: Value, at?: LocationType): undefined;
-	}, dictionary2: {
-		"fmt"(value: Value, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	}, required0: SortLayout) => {
-		"fmt"(value: Applied<Associated0, [Value]>, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
+	readonly Pair_drop?: (<Value>(drop0?: (value: Value) => void) => ((value: Applied<Associated0, [Value]>) => void) | undefined) | undefined;
 };
 export type Tagged<
 	Name,
@@ -92,10 +89,10 @@ export function tag<
 }, drop0?: (value: Name) => void, drop1?: (value: Count) => void): Name {
 	return dictionary2.clone(self[0], panicSite0);
 }
-function pairOf(tagged: Tagged<RustStringType, number>, value: string): [RustStringType, string] {
+export function pairOf(tagged: Tagged<RustStringType, number>, value: string): [RustStringType, string] {
 	return [tag<RustStringType, number>(tagged, RustString.Clone, RustString.Debug), value] satisfies [RustStringType, string];
 }
-function pairSize<
+export function pairSize<
 	Paired,
 	Tag,
 	Associated0 extends TypeLambda = TypeLambda
@@ -239,10 +236,16 @@ export function impl0<
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
+	readonly Pair_drop?: (<Value>(drop0?: (value: Value) => void) => ((value: [Name, Value]) => void) | undefined) | undefined;
 } {
 	const record = {
 		tag: (arg0: Tagged<Name, Count>, caller0?: LocationType): Name => {
 			return tag<Name, Count>(arg0, dictionary2, dictionary3, drop0, drop1);
+		},
+		Pair_drop: <Value>(drop?: (value: Value) => void): ((value: [Name, Value]) => void) | undefined => {
+			return (value: [Name, Value]): void => {
+				dropGlue0(value, drop0, drop);
+			};
 		},
 		pair_0: <Value>(dictionary5: {
 			readonly clone: (value: Value, at?: LocationType) => Value;

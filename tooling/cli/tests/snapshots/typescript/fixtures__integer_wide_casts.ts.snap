@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, I64, I128, U64, U128, F32, F64, Fmt, print, Location } from "@rydshift/mirror";
@@ -18,7 +18,7 @@ const panicSite10 = Location.at("tooling/fixtures/src/integer_wide_casts.rs", 13
 const panicSite11 = Location.at("tooling/fixtures/src/integer_wide_casts.rs", 13, 31);
 const panicSite12 = Location.at("tooling/fixtures/src/integer_wide_casts.rs", 22, 26);
 const panicSite13 = Location.at("tooling/fixtures/src/integer_wide_casts.rs", 22, 39);
-function toF32(): undefined {
+export function toF32(): undefined {
 	const pastTie: bigint = U64.add(U64.add(U64.shl(1n, 60, panicSite0), U64.shl(1n, 36, panicSite1), panicSite0), 1n, panicSite0);
 	let v!: Arguments;
 	const args: [number, bigint] = [F32.fromBigInt(pastTie), pastTie] satisfies [number, bigint];
@@ -201,7 +201,7 @@ function toF32(): undefined {
 	print(v8);
 	return;
 }
-function toF64(): undefined {
+export function toF64(): undefined {
 	const pastTie: bigint = U128.add(U128.add(U128.shl(1n, 100, panicSite12), U128.shl(1n, 47, panicSite13), panicSite12), 1n, panicSite12);
 	let v!: Arguments;
 	const args: [number, bigint] = [F64.fromBigInt(pastTie), pastTie] satisfies [number, bigint];
@@ -279,10 +279,10 @@ function toF64(): undefined {
 	print(v4);
 	return;
 }
-function toI32(value: number): number {
+export function toI32(value: number): number {
 	return I32.cast(value, "f64");
 }
-function fromFloats(): undefined {
+export function fromFloats(): undefined {
 	let v!: Arguments;
 	const args: [bigint] = [U64.cast(0x56bc7600000000000, "f32")] satisfies [bigint];
 	const args2: Argument[] = [Fmt.arg(args[0], U64.Display.fmt)] satisfies Argument[];

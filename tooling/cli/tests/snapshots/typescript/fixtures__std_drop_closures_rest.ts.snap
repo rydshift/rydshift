@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Usize, IntegerCrossing, Char, Str, Fmt, Closure, print, Vec, panicArguments, unwinding, Option, Result, Tuple, ref, RefCell, BorrowRef, BorrowRefMut, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, Usize, IntegerCrossing, Char, Str, Fmt, Closure, print, Vec, panicArguments, unwinding, Option, Result, Tuple, fieldRef, RefCell, BorrowRef, BorrowRefMut, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, RefCellType, BorrowRefType, BorrowRefMutType, OrderingType, SliceMut, HashMapType, HashSetType, BTreeMapType, BTreeSetType, VecDequeType, BinaryHeapType, EntryType, BTreeEntryType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_drop_closures_rest.rs", 32, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/std_drop_closures_rest.rs", 37, 9);
@@ -36,7 +36,7 @@ const panicSite28 = Location.at("tooling/fixtures/src/std_drop_closures_rest.rs"
 function dropGlue0(value: Held): void {
 	drop(value);
 }
-type Held = {
+export type Held = {
 	0: string;
 };
 export function drop(self: Held): undefined {
@@ -57,7 +57,7 @@ export function drop(self: Held): undefined {
 	print(v);
 	return;
 }
-function entries(): undefined {
+export function entries(): undefined {
 	let tree: BTreeMapType<number, number> = BTreeMap.new(I32.Ord) satisfies BTreeMapType<number, number>;
 	const held: Held = { 0: "tree or_insert_with" } satisfies Held;
 	let live = true;
@@ -464,7 +464,7 @@ function entries(): undefined {
 		}
 	}
 }
-function retains(): undefined {
+export function retains(): undefined {
 	let deque: VecDequeType<number> = VecDeque.from([
 		1,
 		2,
@@ -1020,7 +1020,7 @@ function retains(): undefined {
 		}
 	}
 }
-function cellsAndSlices(): undefined {
+export function cellsAndSlices(): undefined {
 	const cell2: RefCellType<number> = RefCell.new(1);
 	const held: Held = { 0: "replace_with" } satisfies Held;
 	let live = true;
@@ -1212,12 +1212,7 @@ function cellsAndSlices(): undefined {
 											let owned3 = true;
 											s3 = Closure.owning((pair2: Ref<[number, number]>): Ref<number> => {
 												let v6!: Ref<number>;
-												const place: [number, number] = pair2.v;
-												v6 = ref(() => {
-													return place[1];
-												}, (value2: number) => {
-													place[1] = value2;
-												});
+												v6 = fieldRef(pair2.v, 1);
 												return v6;
 											}, (): void => {
 												if (owned3) {
@@ -1323,8 +1318,8 @@ function cellsAndSlices(): undefined {
 													let owned4 = true;
 													const closure4: {
 														"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
-													}["call"] = Closure.owning((value3: number): OrderingType => {
-														return I32.Ord.cmp(value3, 5);
+													}["call"] = Closure.owning((value2: number): OrderingType => {
+														return I32.Ord.cmp(value2, 5);
 													}, (): void => {
 														if (owned4) {
 															dropGlue0(held10);
@@ -1378,8 +1373,8 @@ function cellsAndSlices(): undefined {
 															let owned5 = true;
 															const closure5: {
 																"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-															}["call"] = Closure.owning((value4: number): number => {
-																return value4;
+															}["call"] = Closure.owning((value3: number): number => {
+																return value3;
 															}, (): void => {
 																if (owned5) {
 																	dropGlue0(held12);
@@ -1422,10 +1417,7 @@ function cellsAndSlices(): undefined {
 																debugHex: null
 															}]);
 															print(v12);
-															const repeat: number = 0;
-															let filled: number[] = Array.from({ length: 3 }, () => {
-																return repeat;
-															});
+															let filled: number[] = Array<number>(3).fill(0);
 															const held13: Held = { 0: "fill_with" } satisfies Held;
 															let live10 = true;
 															{
@@ -1549,8 +1541,8 @@ function cellsAndSlices(): undefined {
 																					let owned8 = true;
 																					const closure8: {
 																						"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-																					}["call"] = Closure.owning((value5: number): number => {
-																						return I32.add(value5, 1, panicSite20);
+																					}["call"] = Closure.owning((value4: number): number => {
+																						return I32.add(value4, 1, panicSite20);
 																					}, (): void => {
 																						if (owned8) {
 																							dropGlue0(held18);
@@ -1751,7 +1743,7 @@ function cellsAndSlices(): undefined {
 		}
 	}
 }
-function text(): undefined {
+export function text(): undefined {
 	const held: Held = { 0: "str find" } satisfies Held;
 	let live = true;
 	{
@@ -1973,7 +1965,7 @@ export function panicCaseTreeOrInsertWithPanics(): undefined {
 			const closure: {
 				"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = Closure.owning((): number => {
-				panicArguments(Fmt.compose(["or_insert_with panics"], [], []), panicSite21);
+				return panicArguments(Fmt.compose(["or_insert_with panics"], [], []), panicSite21);
 			}, (): void => {
 				if (owned) {
 					dropGlue0(held2);
@@ -2040,7 +2032,7 @@ export function panicCaseAndModifyPanics(): undefined {
 			const closure: {
 				"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): undefined;
 			}["call"] = Closure.owning((_: Ref<number>): undefined => {
-				panicArguments(Fmt.compose(["and_modify panics"], [], []), panicSite22);
+				return panicArguments(Fmt.compose(["and_modify panics"], [], []), panicSite22);
 			}, (): void => {
 				if (owned) {
 					dropGlue0(held2);
@@ -2095,7 +2087,7 @@ export function panicCaseReplaceWithPanics(): undefined {
 			const closure: {
 				"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = Closure.owning((_: Ref<number>): number => {
-				panicArguments(Fmt.compose(["replace_with panics"], [], []), panicSite23);
+				return panicArguments(Fmt.compose(["replace_with panics"], [], []), panicSite23);
 			}, (): void => {
 				if (owned) {
 					dropGlue0(held2);
@@ -2153,7 +2145,7 @@ export function panicCaseBinarySearchByPanics(): undefined {
 			const closure: {
 				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 			}["call"] = Closure.owning((_: number): OrderingType => {
-				panicArguments(Fmt.compose(["binary_search_by panics"], [], []), panicSite25);
+				return panicArguments(Fmt.compose(["binary_search_by panics"], [], []), panicSite25);
 			}, (): void => {
 				if (owned) {
 					dropGlue0(held2);
@@ -2212,7 +2204,7 @@ export function panicCaseFromFnPanics(): undefined {
 				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 			}["call"] = Closure.crossed(Closure.owning((index: number | bigint): number | bigint => {
 				if (index === 1) {
-					panicArguments(Fmt.compose(["from_fn panics"], [], []), panicSite26);
+					return panicArguments(Fmt.compose(["from_fn panics"], [], []), panicSite26);
 				}
 				return index;
 			}, (): void => {
@@ -2270,7 +2262,7 @@ export function panicCaseStrSplitPanics(): undefined {
 			const held2: Held = held;
 			let owned = true;
 			const _parts: string[] = Iter.collectVec(Str.split("ab", Closure.owning((_: string): boolean => {
-				panicArguments(Fmt.compose(["split panics"], [], []), panicSite27);
+				return panicArguments(Fmt.compose(["split panics"], [], []), panicSite27);
 			}, (): void => {
 				if (owned) {
 					dropGlue0(held2);
@@ -2332,7 +2324,7 @@ export function panicCaseDequeRetainPanics(): undefined {
 			const closure: {
 				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
 			}["call"] = Closure.owning((_: number): boolean => {
-				panicArguments(Fmt.compose(["deque retain panics"], [], []), panicSite28);
+				return panicArguments(Fmt.compose(["deque retain panics"], [], []), panicSite28);
 			}, (): void => {
 				if (owned) {
 					dropGlue0(held2);

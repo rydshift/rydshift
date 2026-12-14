@@ -10,7 +10,7 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.text.encode(text, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1264()
+                rydshift_lib_testground_islands_island_2110()
             })
             let value: RydshiftMirror.Vec<(RydshiftMirror.RustString, Swift.UInt32)> = try RydshiftMirror.IslandCodecs.vec(RydshiftMirror.IslandCodecs.tuple(RydshiftMirror.IslandCodecs.string, RydshiftMirror.IslandCodecs.u32)).decode(&reader)
             try reader.finish()
@@ -21,7 +21,7 @@ extension crate {
             var writer = RydshiftMirror.Island.begin()
             try RydshiftMirror.IslandCodecs.usize.encode(length, &writer)
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1266()
+                rydshift_lib_testground_islands_island_2112()
             })
             let value: Swift.Array<RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.RustString>> = try RydshiftMirror.IslandCodecs.array(RydshiftMirror.IslandCodecs.result(RydshiftMirror.IslandCodecs.bool, RydshiftMirror.IslandCodecs.string), length: (3 as Swift.Int)).decode(&reader)
             try reader.finish()
@@ -31,7 +31,7 @@ extension crate {
         public static func words() throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.RustString> {
             let writer = RydshiftMirror.Island.begin()
             var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                rydshift_lib_testground_islands_island_1267()
+                rydshift_lib_testground_islands_island_2113()
             })
             let value: RydshiftMirror.RustResult<Swift.Bool, RydshiftMirror.RustString> = try RydshiftMirror.IslandCodecs.result(RydshiftMirror.IslandCodecs.bool, RydshiftMirror.IslandCodecs.string).decode(&reader)
             try reader.finish()

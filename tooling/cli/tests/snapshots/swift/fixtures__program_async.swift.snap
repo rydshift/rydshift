@@ -45,13 +45,11 @@ extension crate {
                     return RydshiftMirror.Poll<RydshiftMirror.RustString>.ready(value)
                 } else {
                     do {
-                        let called_closure_2: () -> RydshiftMirror.MutRef<crate.program_async.Countdown> = { () -> RydshiftMirror.MutRef<crate.program_async.Countdown> in
+                        let value_5 = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<crate.program_async.Countdown> in
                             return this_1
-                        }
-                        let called_closure_3: (RydshiftMirror.MutRef<crate.program_async.Countdown>) -> () = { (written: RydshiftMirror.MutRef<crate.program_async.Countdown>) -> () in
+                        }, set: { (written: RydshiftMirror.MutRef<crate.program_async.Countdown>) -> () in
                             this_1 = written
-                        }
-                        let value_5 = RydshiftMirror.MutRef(get: called_closure_2, set: called_closure_3).value
+                        }).value
                         value_5.value.remaining = try RydshiftMirror.Integer<Swift.UInt>.sub(value_5.value.remaining, (1 as Swift.UInt), at: RydshiftMirror.Location(file: "tooling/fixtures/src/program_async.rs", line: (30 as Swift.UInt32), column: (13 as Swift.UInt32)))
                     }
                     context.waker.wake()
@@ -87,13 +85,11 @@ extension crate {
                     return RydshiftMirror.Poll<()>.ready(())
                 } else {
                     do {
-                        let called_closure_0: () -> RydshiftMirror.MutRef<crate.program_async.YieldNow> = { () -> RydshiftMirror.MutRef<crate.program_async.YieldNow> in
+                        let value = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<crate.program_async.YieldNow> in
                             return this_1
-                        }
-                        let called_closure_1: (RydshiftMirror.MutRef<crate.program_async.YieldNow>) -> () = { (written: RydshiftMirror.MutRef<crate.program_async.YieldNow>) -> () in
+                        }, set: { (written: RydshiftMirror.MutRef<crate.program_async.YieldNow>) -> () in
                             this_1 = written
-                        }
-                        let value = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1).value
+                        }).value
                         value.value.yielded = true
                     }
                     context.waker.wake()
@@ -351,9 +347,9 @@ extension crate {
                     try RydshiftMirror.Io.print(value_3)
                 }
                 let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>>>>(nil)
-                let operand_5: Swift.Optional<RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>> = .`some`(RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>(try crate.program_async.pipeline((3 as Swift.Int32))))
-                let operand_6: Swift.Optional<RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>> = .`some`(RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>(crate.program_async.Future_4()))
-                let programs: RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>> = RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>>(elements: [operand_5!, operand_6!, RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>(crate.program_async.Future_5())], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+                let operand_5: RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>> = RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>(try crate.program_async.pipeline((3 as Swift.Int32)))
+                let operand_6: RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>> = RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>(crate.program_async.Future_4())
+                let programs: RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>> = RydshiftMirror.Vec<RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>>(elements: [operand_5, operand_6, RydshiftMirror.Box<RydshiftMirror.Future<RydshiftMirror.RustString>>(crate.program_async.Future_5())], growth: RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
                 var live_programs: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
@@ -1611,9 +1607,9 @@ extension crate {
                 var live_right_3: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     self.live_left_3!.value = false
-                    let operand_2: Swift.Optional<Witness2.Output> = .`some`(self.left_3!.value)
+                    let operand_2: Witness2.Output = self.left_3!.value
                     live_right_3 = false
-                    let result_2: (Witness2.Output, Witness3.Output) = (operand_2!, right_3)
+                    let result_2: (Witness2.Output, Witness3.Output) = (operand_2, right_3)
                     if RydshiftMirror.Live.holds(live_right_3) {
                         live_right_3 = false
                         try DropOutput3.drop(right_3)

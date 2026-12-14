@@ -14,7 +14,7 @@ function dropGlue0<Value>(value: OptionType<Value>, drop0?: (value: Value) => vo
 		}
 	}
 }
-function sourceIsNone<Value>(error: OptionType<Value>, dictionary1: {
+export function sourceIsNone<Value>(error: OptionType<Value>, dictionary1: {
 	readonly source: (value: Value) => OptionType<DynType<ErrorVtable>>;
 } & {
 	readonly description: (value: Value) => string;

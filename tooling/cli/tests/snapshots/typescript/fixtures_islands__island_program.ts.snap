@@ -7,7 +7,7 @@ import type { Arguments, Argument, AtomicType } from "@rydshift/mirror";
 var TICKETSCell: {
 	v: AtomicType<number>;
 } | undefined;
-function TICKETS(): AtomicType<number> {
+export function TICKETS(): AtomicType<number> {
 	if (TICKETSCell === void 0) {
 		TICKETSCell = { v: Atomic.new(0, U32) };
 	}

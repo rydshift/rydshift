@@ -88,8 +88,7 @@ export const UserAccount = {
 		return;
 	},
 	upgradeToPremium: function(self: UserAccount): undefined {
-		const value: AccountType = ("PremiumUser" satisfies AccountType) as AccountType;
-		self.accountType = value;
+		self.accountType = ("PremiumUser" satisfies AccountType) as AccountType;
 		return;
 	},
 	deactivateAccount: function(self: UserAccount): undefined {
@@ -445,13 +444,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	loop: for (const item of [
+	const items: AccountType[] = [
 		("FreeUser" satisfies AccountType) as AccountType,
 		("PremiumUser" satisfies AccountType) as AccountType,
 		("AdminUser" satisfies AccountType) as AccountType,
 		("GuestUser" satisfies AccountType) as AccountType
-	] satisfies AccountType[]) {
-		const accountType: AccountType = item;
+	] satisfies AccountType[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const accountType: AccountType = items[i] as AccountType;
 		user.accountType = accountType;
 		let v9!: Arguments;
 		const args17: [RustStringType] = [UserAccount.getAccountStatus(user)] satisfies [RustStringType];
@@ -469,12 +470,14 @@ export function main(): undefined {
 		}]);
 		print(v9);
 	}
-	loop2: for (const item2 of [
+	const items2: ThemeType[] = [
 		("LightMode" satisfies ThemeType) as ThemeType,
 		("DarkMode" satisfies ThemeType) as ThemeType,
 		("SystemDefault" satisfies ThemeType) as ThemeType
-	] satisfies ThemeType[]) {
-		const theme: ThemeType = item2;
+	] satisfies ThemeType[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const theme: ThemeType = items2[i2] as ThemeType;
 		UserPreferences.updateThemePreference(preferences, theme);
 		let v10!: Arguments;
 		const args19: [RustStringType] = [generateUserSummary(user, preferences)] satisfies [RustStringType];
@@ -492,12 +495,14 @@ export function main(): undefined {
 		}]);
 		print(v10);
 	}
-	loop3: for (const item3 of [
+	const items3: PrivacyLevel[] = [
 		("PublicProfile" satisfies PrivacyLevel) as PrivacyLevel,
 		("FriendsOnly" satisfies PrivacyLevel) as PrivacyLevel,
 		("PrivateProfile" satisfies PrivacyLevel) as PrivacyLevel
-	] satisfies PrivacyLevel[]) {
-		const privacy: PrivacyLevel = item3;
+	] satisfies PrivacyLevel[];
+	const len3 = items3.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const privacy: PrivacyLevel = items3[i3] as PrivacyLevel;
 		UserPreferences.setPrivacyLevel(preferences, privacy);
 		let v11!: Arguments;
 		const args21: [RustStringType] = [preferences.languageCode] satisfies [RustStringType];
@@ -542,8 +547,9 @@ export function main(): undefined {
 			passwordHash: RustString.toString("hash", Str.Display)
 		} satisfies UserAction) as UserAction
 	] satisfies UserAction[];
-	loop4: for (const item4 of actions) {
-		const action: UserAction = item4;
+	const len4 = actions.length;
+	loop4: for (let i4 = 0; i4 < len4; i4 = i4 + 1) {
+		const action: UserAction = actions[i4] as UserAction;
 		let v12!: RustStringType;
 		let matched: boolean = false;
 		let userData!: UserAccount;

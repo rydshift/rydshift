@@ -16,7 +16,7 @@ const panicSite7 = Location.at("tooling/fixtures/src/issue_value_semantics.rs", 
 const panicSite8 = Location.at("tooling/fixtures/src/issue_value_semantics.rs", 95, 20);
 const panicSite9 = Location.at("tooling/fixtures/src/issue_value_semantics.rs", 96, 17);
 const panicSite10 = Location.at("tooling/fixtures/src/issue_value_semantics.rs", 104, 29);
-type Counter = {
+export type Counter = {
 	value: number;
 };
 export function clone(self: Counter): Counter {
@@ -29,7 +29,7 @@ export function fmt(self: Counter, f: FormatterType): ResultType<undefined, FmtE
 export function eq(self: Counter, other: Counter): boolean {
 	return self.value === other.value;
 }
-type Pair = {
+export type Pair = {
 	left: Counter;
 	right: Counter;
 };
@@ -48,16 +48,16 @@ export function fmt2(self: Pair, f: FormatterType): ResultType<undefined, FmtErr
 export function eq2(self: Pair, other: Pair): boolean {
 	return eq(self.left, other.left) && eq(self.right, other.right);
 }
-function increment(value: Ref<number>): undefined {
+export function increment(value: Ref<number>): undefined {
 	value.v = I32.add(value.v, 1, panicSite0);
 	return;
 }
-function copiedThenMutated(counter: Counter): Counter {
+export function copiedThenMutated(counter: Counter): Counter {
 	counter.value = 99;
 	const copy: Counter = counter;
 	return { value: copy.value } satisfies Counter;
 }
-function mutateCopyArgument(counter: Counter): undefined {
+export function mutateCopyArgument(counter: Counter): undefined {
 	counter.value = 77;
 	let v!: Arguments;
 	const args: [Counter] = [counter] satisfies [Counter];
@@ -166,7 +166,7 @@ export function main(): undefined {
 	let array: Counter[] = [{ value: 1 } satisfies Counter, { value: 2 } satisfies Counter] satisfies Counter[];
 	const copy3: Counter = Vec.index(array, IntegerCrossing.narrowHybrid(0), panicSite2);
 	const first: Counter = { value: copy3.value } satisfies Counter;
-	Vec.indexMut(array, IntegerCrossing.narrowHybrid(0), panicSite3).v.value = 9;
+	Vec.index(array, IntegerCrossing.narrowHybrid(0), panicSite3).value = 9;
 	let v5!: Arguments;
 	const args9: [Counter, Counter[]] = [first, array] satisfies [Counter, Counter[]];
 	const args10: Argument[] = [Fmt.arg(args9[0], impl3.fmt), Fmt.arg(args9[1], Vec.Debug(impl3).fmt)] satisfies Argument[];

@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, F32, F64, Bool, Fmt, print, Vec, Range, Discriminant, Location } from "@rydshift/mirror";
+import { U8, U32, F32, F64, Bool, Fmt, print, Vec, Discriminant, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/float_single_precision.rs", 22, 46);
 const panicSite1 = Location.at("tooling/fixtures/src/float_single_precision.rs", 22, 58);
@@ -22,7 +22,7 @@ const panicSite14 = Location.at("tooling/fixtures/src/float_single_precision.rs"
 const panicSite15 = Location.at("tooling/fixtures/src/float_single_precision.rs", 62, 16);
 const panicSite16 = Location.at("tooling/fixtures/src/float_single_precision.rs", 62, 29);
 const panicSite17 = Location.at("tooling/fixtures/src/float_single_precision.rs", 63, 22);
-function values(): number[] {
+export function values(): number[] {
 	return Vec.made([
 		.10000000149011612,
 		.20000000298023224,
@@ -163,8 +163,8 @@ export function main(): undefined {
 	]);
 	print(v2);
 	let total: number = 0;
-	loop: for (const item of Range.new<number>(0, 10)) {
-		const _: number = item;
+	loop: for (let i = 0; i < 10; i = i + 1) {
+		const _: number = i;
 		total = Math.fround(total + tenth);
 	}
 	let v3!: Arguments;

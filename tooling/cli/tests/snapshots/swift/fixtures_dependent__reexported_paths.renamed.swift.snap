@@ -1,0 +1,8 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.reexported_paths {
+    public typealias renamed = crate.reexported_paths.outer
+}

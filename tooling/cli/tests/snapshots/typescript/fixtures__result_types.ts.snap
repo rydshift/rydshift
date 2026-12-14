@@ -719,8 +719,9 @@ export function testResultIsOkErr(result: ResultType<number, RustStringType>): [
 	return [isOk, isErr] satisfies [boolean, boolean];
 }
 export function testResultEarlyReturn(values: number[]): ResultType<number, RustStringType> {
-	loop: for (const item of values) {
-		const value: number = item;
+	const len = values.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: number = values[i] as number;
 		if (value < 0) {
 			return err(RustString.toString("Negative value found", Str.Display));
 		}
@@ -825,8 +826,10 @@ export type ErrorData = {
 	description: RustStringType;
 };
 export function main(): undefined {
-	loop: for (const item of [ok(42), err(RustString.toString("failed", Str.Display))] satisfies ResultType<number, RustStringType>[]) {
-		const result: ResultType<number, RustStringType> = item;
+	const items: ResultType<number, RustStringType>[] = [ok(42), err(RustString.toString("failed", Str.Display))] satisfies ResultType<number, RustStringType>[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const result: ResultType<number, RustStringType> = items[i] as ResultType<number, RustStringType>;
 		let v!: Arguments;
 		const args: [RustStringType] = [testBasicIfLetOk(Result.Clone(I32.Clone, RustString.Clone).clone(result))] satisfies [RustStringType];
 		const args2: Argument[] = [Fmt.arg(args[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -948,14 +951,16 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v8);
-	loop2: for (const item2 of [
+	const items2: ResultType<number, RustStringType>[] = [
 		ok(-1),
 		ok(0),
 		ok(50),
 		ok(150),
 		err(RustString.toString("bad", Str.Display))
-	] satisfies ResultType<number, RustStringType>[]) {
-		const result2: ResultType<number, RustStringType> = item2;
+	] satisfies ResultType<number, RustStringType>[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const result2: ResultType<number, RustStringType> = items2[i2] as ResultType<number, RustStringType>;
 		let v9!: Arguments;
 		const args17: [RustStringType] = [testMatchResultWithGuards(result2)] satisfies [RustStringType];
 		const args18: Argument[] = [Fmt.arg(args17[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -972,12 +977,14 @@ export function main(): undefined {
 		}]);
 		print(v9);
 	}
-	loop3: for (const item3 of [
+	const items3: ResultType<ResultType<number, RustStringType>, RustStringType>[] = [
 		ok(ok(10)),
 		ok(err(RustString.toString("inner", Str.Display))),
 		err(RustString.toString("outer", Str.Display))
-	] satisfies ResultType<ResultType<number, RustStringType>, RustStringType>[]) {
-		const result3: ResultType<ResultType<number, RustStringType>, RustStringType> = item3;
+	] satisfies ResultType<ResultType<number, RustStringType>, RustStringType>[];
+	const len3 = items3.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const result3: ResultType<ResultType<number, RustStringType>, RustStringType> = items3[i3] as ResultType<ResultType<number, RustStringType>, RustStringType>;
 		let v10!: Arguments;
 		const args19: [RustStringType] = [testNestedResult(result3)] satisfies [RustStringType];
 		const args20: Argument[] = [Fmt.arg(args19[0], RustString.Debug.fmt)] satisfies Argument[];
@@ -1132,12 +1139,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v19);
-	loop4: for (const item4 of [
+	const items4: ResultType<number, RustStringType>[] = [
 		ok(2),
 		ok(-1),
 		err(RustString.toString("bad", Str.Display))
-	] satisfies ResultType<number, RustStringType>[]) {
-		const result4: ResultType<number, RustStringType> = item4;
+	] satisfies ResultType<number, RustStringType>[];
+	const len4 = items4.length;
+	loop4: for (let i4 = 0; i4 < len4; i4 = i4 + 1) {
+		const result4: ResultType<number, RustStringType> = items4[i4] as ResultType<number, RustStringType>;
 		let v20!: Arguments;
 		const args39: [ResultType<RustStringType, RustStringType>] = [testResultAndThenLike(result4)] satisfies [ResultType<RustStringType, RustStringType>];
 		const args40: Argument[] = [Fmt.arg(args39[0], Result.Debug(RustString.Debug, RustString.Debug).fmt)] satisfies Argument[];
@@ -1154,12 +1163,14 @@ export function main(): undefined {
 		}]);
 		print(v20);
 	}
-	loop5: for (const item5 of [
+	const items5: ResultType<OptionType<number>, RustStringType>[] = [
 		ok(some(3)),
 		ok(null),
 		err(RustString.toString("bad", Str.Display))
-	] satisfies ResultType<OptionType<number>, RustStringType>[]) {
-		const result5: ResultType<OptionType<number>, RustStringType> = item5;
+	] satisfies ResultType<OptionType<number>, RustStringType>[];
+	const len5 = items5.length;
+	loop5: for (let i5 = 0; i5 < len5; i5 = i5 + 1) {
+		const result5: ResultType<OptionType<number>, RustStringType> = items5[i5] as ResultType<OptionType<number>, RustStringType>;
 		let v21!: Arguments;
 		const args41: [RustStringType] = [testResultWithOption(result5)] satisfies [RustStringType];
 		const args42: Argument[] = [Fmt.arg(args41[0], RustString.Debug.fmt)] satisfies Argument[];

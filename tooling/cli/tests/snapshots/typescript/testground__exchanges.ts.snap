@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Atomic, AtomicOrdering, Str, RustString, Fmt, Formatter, DebugStruct, DebugTuple, DebugList, DebugMap, Dyn, print, Vec, Mem, err, unwrapSome, unwinding, continued, continueUnwinding, Option, Result, ref, deref, asRef, Rc, Cell, RefCell, BorrowRef, Mutex, MutexGuard, RwLock, RwLockReadGuard, PoisonError, Discriminant, BinaryHeap, PeekMut, Iter, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Atomic, AtomicOrdering, Str, RustString, Fmt, Formatter, DebugStruct, DebugTuple, DebugList, DebugMap, Dyn, print, Vec, Mem, err, unwinding, continued, continueUnwinding, Option, Result, ref, deref, derefPlace, asRef, Rc, Cell, RefCell, BorrowRef, Mutex, MutexGuard, RwLock, RwLockReadGuard, PoisonError, Discriminant, BinaryHeap, PeekMut, Iter, Location, Future, Waker, Context, Poll } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, RcType, CellType, RefCellType, BorrowRefType, MutexType, MutexGuardType, RwLockType, RwLockReadGuardType, PoisonErrorType, FormatterType, DebugStructType, DebugTupleType, DebugListType, DebugMapType, FmtErrorType, BinaryHeapType, PeekMutType, RustStringType, FutureType, ContextType, WakerType, PollType, AtomicType, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/exchanges.rs", 92, 33);
 const panicSite1 = Location.at("tooling/testground/src/exchanges.rs", 92, 50);
@@ -76,26 +76,26 @@ export function lent<T>(value: T | Ref<T>, drop0?: (value: T) => void): T | Ref<
 	return v;
 }
 export function swapWakers(first: WakerType, second: WakerType): undefined {
-	swapped<WakerType>(deref(lent<WakerType>(first)), deref(lent<WakerType>(second)));
+	swapped<WakerType>(derefPlace<WakerType>((lent<WakerType>(first) as unknown) as WakerType), derefPlace<WakerType>((lent<WakerType>(second) as unknown) as WakerType));
 	return;
 }
 export function swapFormatters(first: FormatterType, second: FormatterType): undefined {
-	swapped<FormatterType>(deref(lent<FormatterType>(first)), deref(lent<FormatterType>(second)));
+	swapped<FormatterType>((lent<FormatterType>(first) as unknown) as FormatterType, (lent<FormatterType>(second) as unknown) as FormatterType);
 	return;
 }
 export function swapBuilders(structs: [DebugStructType, DebugStructType], tuples: [DebugTupleType, DebugTupleType], lists: [DebugListType, DebugListType], sets: [DebugListType, DebugListType], maps: [DebugMapType, DebugMapType]): undefined {
-	Mem.swapObjects(deref(lent<DebugStructType>(structs[0])), deref(lent<DebugStructType>(structs[1])));
-	Mem.swapObjects(deref(lent<DebugTupleType>(tuples[0])), deref(lent<DebugTupleType>(tuples[1])));
-	Mem.swapObjects(deref(lent<DebugListType>(lists[0])), deref(lent<DebugListType>(lists[1])));
-	Mem.swapObjects(deref(lent<DebugListType>(sets[0])), deref(lent<DebugListType>(sets[1])));
-	Mem.swapObjects(deref(lent<DebugMapType>(maps[0])), deref(lent<DebugMapType>(maps[1])));
+	Mem.swapObjects((lent<DebugStructType>(structs[0]) as unknown) as DebugStructType, (lent<DebugStructType>(structs[1]) as unknown) as DebugStructType);
+	Mem.swapObjects((lent<DebugTupleType>(tuples[0]) as unknown) as DebugTupleType, (lent<DebugTupleType>(tuples[1]) as unknown) as DebugTupleType);
+	Mem.swapObjects((lent<DebugListType>(lists[0]) as unknown) as DebugListType, (lent<DebugListType>(lists[1]) as unknown) as DebugListType);
+	Mem.swapObjects((lent<DebugListType>(sets[0]) as unknown) as DebugListType, (lent<DebugListType>(sets[1]) as unknown) as DebugListType);
+	Mem.swapObjects((lent<DebugMapType>(maps[0]) as unknown) as DebugMapType, (lent<DebugMapType>(maps[1]) as unknown) as DebugMapType);
 	return;
 }
 export type Built = {};
 export function fmt(self: Built, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
-	deref(lent<FormatterType>(formatter));
+	(lent<FormatterType>(formatter) as unknown) as FormatterType;
 	let structure: DebugStructType = Formatter.debugStruct(formatter, "Built");
-	deref(lent<DebugStructType>(structure));
+	(lent<DebugStructType>(structure) as unknown) as DebugStructType;
 	const s: DebugStructType = structure;
 	const vt = I32.Debug;
 	const try_: ResultType<undefined, FmtErrorType> = DebugStruct.finish(DebugStruct.field(s, "number", {
@@ -121,7 +121,7 @@ export function fmt(self: Built, formatter: FormatterType): ResultType<undefined
 	}
 	try_.value;
 	let tuple: DebugTupleType = Formatter.debugTuple(formatter, "Tuple");
-	deref(lent<DebugTupleType>(tuple));
+	(lent<DebugTupleType>(tuple) as unknown) as DebugTupleType;
 	const s2: DebugTupleType = tuple;
 	const vt2 = I32.Debug;
 	const try_2: ResultType<undefined, FmtErrorType> = DebugTuple.finish(DebugTuple.field(s2, {
@@ -147,7 +147,7 @@ export function fmt(self: Built, formatter: FormatterType): ResultType<undefined
 	}
 	try_2.value;
 	let list: DebugListType = Formatter.debugList(formatter);
-	deref(lent<DebugListType>(list));
+	(lent<DebugListType>(list) as unknown) as DebugListType;
 	const s3: DebugListType = list;
 	const vt3 = I32.Debug;
 	const try_3: ResultType<undefined, FmtErrorType> = DebugList.finish(DebugList.entry(s3, {
@@ -173,7 +173,7 @@ export function fmt(self: Built, formatter: FormatterType): ResultType<undefined
 	}
 	try_3.value;
 	let set: DebugListType = Formatter.debugSet(formatter);
-	deref(lent<DebugListType>(set));
+	(lent<DebugListType>(set) as unknown) as DebugListType;
 	const s4: DebugListType = set;
 	const vt4 = I32.Debug;
 	const try_4: ResultType<undefined, FmtErrorType> = DebugList.finish(DebugList.entry(s4, {
@@ -199,7 +199,7 @@ export function fmt(self: Built, formatter: FormatterType): ResultType<undefined
 	}
 	try_4.value;
 	let map: DebugMapType = Formatter.debugMap(formatter);
-	deref(lent<DebugMapType>(map));
+	(lent<DebugMapType>(map) as unknown) as DebugMapType;
 	const s5: DebugMapType = map;
 	const vt5 = Str.Debug;
 	const s6: DebugMapType = s5;
@@ -970,7 +970,7 @@ export function runtimeObjects(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), void 0, "positional");
-	let previous: ArrayIter<number> = Mem.replaceObject(deref(lent<ArrayIter<number>>(current)), Vec.intoIter<number>(Vec.made([7, 8] satisfies number[], {
+	let previous: ArrayIter<number> = Mem.replaceObject(derefPlace<ArrayIter<number>>((lent<ArrayIter<number>>(current) as unknown) as ArrayIter<number>), Vec.intoIter<number>(Vec.made([7, 8] satisfies number[], {
 		size: 4,
 		align: 4,
 		copy: true,
@@ -1009,7 +1009,7 @@ export function runtimeObjects(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	Mem.swapObjects(deref(lent<ArrayIter<number>>(current)), deref(lent<ArrayIter<number>>(previous)));
+	Mem.swapObjects(derefPlace<ArrayIter<number>>((lent<ArrayIter<number>>(current) as unknown) as ArrayIter<number>), derefPlace<ArrayIter<number>>((lent<ArrayIter<number>>(previous) as unknown) as ArrayIter<number>));
 	let v2!: Arguments;
 	const args3: [OptionType<number>, OptionType<number>] = [Iter.next(previous), Iter.next(current)] satisfies [OptionType<number>, OptionType<number>];
 	const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(I32.Debug).fmt), Fmt.arg(args3[1], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -1086,15 +1086,15 @@ export function runtimeObjects(): undefined {
 		}
 	}
 	let patternValue: [OptionType<PeekMutType<number>>, OptionType<PeekMutType<number>>] = [held, s] satisfies [OptionType<PeekMutType<number>>, OptionType<PeekMutType<number>>];
-	if (true && true && patternValue[0] !== null && (leftPeak = unwrapSome<PeekMutType<number>>(patternValue[0]), true) && true && patternValue[1] !== null && (rightPeak = unwrapSome<PeekMutType<number>>(patternValue[1]), true)) {
+	if (true && true && patternValue[0] !== null && (leftPeak = patternValue[0], true) && true && patternValue[1] !== null && (rightPeak = patternValue[1], true)) {
 		{
 			let unwound2 = false;
 			try {
-				Mem.swapObjects(lent<PeekMutType<number>>(leftPeak, (value: PeekMutType<number>): void => {
+				Mem.swapObjects(derefPlace<PeekMutType<number>>((lent<PeekMutType<number>>(leftPeak, (value: PeekMutType<number>): void => {
 					PeekMut.drop(value);
-				}), lent<PeekMutType<number>>(rightPeak, (value: PeekMutType<number>): void => {
+				}) as unknown) as PeekMutType<number>), derefPlace<PeekMutType<number>>((lent<PeekMutType<number>>(rightPeak, (value: PeekMutType<number>): void => {
 					PeekMut.drop(value);
-				}));
+				}) as unknown) as PeekMutType<number>));
 				const place: Ref<number> = PeekMut.place(leftPeak);
 				place.v = I32.add(place.v, 10, panicSite2);
 				const place2: Ref<number> = PeekMut.place(rightPeak);
@@ -1175,7 +1175,7 @@ export function runtimeObjects(): undefined {
 	}))), Future.ready(22));
 	let firstContext: ContextType = Context.fromWaker(Waker.noop());
 	let secondContext: ContextType = Context.fromWaker(Waker.noop());
-	Mem.swapObjects(deref(lent<ContextType>(firstContext)), deref(lent<ContextType>(secondContext)));
+	Mem.swapObjects((lent<ContextType>(firstContext) as unknown) as ContextType, (lent<ContextType>(secondContext) as unknown) as ContextType);
 	let v4!: Arguments;
 	const args7: [PollType<number>, PollType<number>] = [{ poll: (value: FutureType<number> | Ref<FutureType<number>>, right: ContextType, at?: LocationType) => {
 		return Future.Future.poll(value, deref(right), at);

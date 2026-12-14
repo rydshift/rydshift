@@ -4,6 +4,9 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, Fmt, Dyn, print, deref, Discriminant } from "@rydshift/mirror";
 import type { DynType, Arguments, Argument } from "@rydshift/mirror";
+export interface VisibleTypes {
+	readonly A0: unknown;
+}
 export type VisibleRecord<
 	Self,
 	Associated0
@@ -18,13 +21,13 @@ export type VisibleObjectRecord<
 	"value"(arg0: Self): number;
 	readonly Hidden_drop?: ((value: Associated0) => void) | undefined;
 };
-type Number_ = {
+export type Number_ = {
 	0: number;
 };
 export function value(self: Number_): number {
 	return self[0];
 }
-function read(value2: DynType<{
+export function read(value2: DynType<{
 	"value"(arg0: unknown): number;
 } & {
 	readonly Visible: {

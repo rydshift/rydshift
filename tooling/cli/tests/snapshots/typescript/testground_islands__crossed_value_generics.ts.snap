@@ -2,30 +2,31 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Str, Fmt, Closure, format, print, Island, Vec, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, fieldRef, deref, Cell, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
-import type { DynBound, OptionType, Arguments, Argument, IterType, Ref, CellType, OrderingType, SliceMut, SortLayout, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
-import { drop as drop_2, impl1 as impl1_2, drop_13, impl29, impl30, drop_16, impl36, drop_19, impl43, drop_28, callMut7, drop_30, impl69, impl70, impl71, drop_31, impl74, impl75, drop_33, impl80, impl81, impl82, drop_34, callMut10, drop_40, callMut12, drop_44, callMut15, drop_49, impl125, impl126, drop_59, callMut22, drop_66, callMut23, drop_69, callMut25, drop_73, impl185, drop_75, impl190, drop_80, impl202, drop_88, callMut36, drop_89, callMut37, drop_96, impl245, drop_102, impl258, impl259, drop_104, impl264 } from "./__rydshift_island_values.ts";
-import type { __RydshiftIslandValue02f7ad187f713788, __RydshiftIslandValue1d86023237eab6c2, __RydshiftIslandValue2221f73dc96a82a0, __RydshiftIslandValue2ed1e70252d9919a, __RydshiftIslandValue4206f485f94844b6, __RydshiftIslandValue46c26336b0cfc720, __RydshiftIslandValue4d30faf2a1b6b824, __RydshiftIslandValue586c36ca7d07ad32, __RydshiftIslandValue5898fed0fd3f3126, __RydshiftIslandValue60b4c3f9d93d1d2c, __RydshiftIslandValue67fb32a0c0ae25da, __RydshiftIslandValue68ddb67518d11340, __RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue78b86fe93e7efe21, __RydshiftIslandValue88c19a767f84148d, __RydshiftIslandValue8af85cecbe09e575, __RydshiftIslandValue8dfc06b3ff9c62a2, __RydshiftIslandValue9339f07f343b7bf7, __RydshiftIslandValuea847994522b5a2d5, __RydshiftIslandValuec153c6a2def6fde2, __RydshiftIslandValuec3f250df26e9933d, __RydshiftIslandValued5a7bc7a98460bc2, __RydshiftIslandValuedc881425fdff22a4, __RydshiftIslandValuee4c7d9a38492e18f } from "./__rydshift_island_values.ts";
+import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, Closure, print, Island, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, fieldRef, deref, Cell, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
+import type { DynBound, OptionType, ResultType, Arguments, Argument, IterType, Ref, CellType, FormatterType, OrderingType, SliceMut, FmtErrorType, RustStringType, SortLayout, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
+import { drop as drop_2, impl1 as impl1_2, drop_13, impl29, impl30, drop_16, impl36, drop_19, impl43, drop_28, callMut7, drop_30, impl69, impl70, impl71, drop_31, impl74, impl75, drop_33, impl80, impl81, impl82, drop_34, callMut10, drop_40, callMut12, drop_44, callMut15, drop_49, impl125, impl126, drop_59, callMut22, drop_66, callMut23, drop_69, callMut25, drop_73, impl185, drop_75, impl190, drop_80, impl202, drop_88, callMut36, drop_89, callMut37, drop_96, impl245, drop_102, impl258, impl259, drop_104, impl264, drop_106, impl268 } from "./__rydshift_island_values.ts";
+import type { __RydshiftIslandValue02f7ad187f713788, __RydshiftIslandValue1d86023237eab6c2, __RydshiftIslandValue2221f73dc96a82a0, __RydshiftIslandValue2ed1e70252d9919a, __RydshiftIslandValue4206f485f94844b6, __RydshiftIslandValue46c26336b0cfc720, __RydshiftIslandValue4d30faf2a1b6b824, __RydshiftIslandValue586c36ca7d07ad32, __RydshiftIslandValue5898fed0fd3f3126, __RydshiftIslandValue60b4c3f9d93d1d2c, __RydshiftIslandValue67fb32a0c0ae25da, __RydshiftIslandValue68ddb67518d11340, __RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue78b86fe93e7efe21, __RydshiftIslandValue88c19a767f84148d, __RydshiftIslandValue8af85cecbe09e575, __RydshiftIslandValue8dfc06b3ff9c62a2, __RydshiftIslandValue9339f07f343b7bf7, __RydshiftIslandValuea847994522b5a2d5, __RydshiftIslandValuec153c6a2def6fde2, __RydshiftIslandValuec3f250df26e9933d, __RydshiftIslandValued5a7bc7a98460bc2, __RydshiftIslandValuedc881425fdff22a4, __RydshiftIslandValuee3957e64bb5becd9, __RydshiftIslandValuef24939aff9ecf2ea, __RydshiftIslandValuee4c7d9a38492e18f } from "./__rydshift_island_values.ts";
 import type { Setting } from "./crossed_value_generics/hidden.ts";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
+export type { Setting } from "./crossed_value_generics/hidden.ts";
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
-const panicSite0 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 123, 39);
-const panicSite1 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 123, 59);
-const panicSite2 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 124, 9);
-const panicSite3 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 128, 54);
-const panicSite4 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 128, 69);
-const panicSite5 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 133, 13);
-const panicSite6 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 139, 20);
-const panicSite7 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 140, 21);
-const panicSite8 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 141, 44);
-const panicSite9 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 146, 1);
-const panicSite10 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 166, 18);
-const panicSite11 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 167, 18);
-const panicSite12 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 174, 1);
-const panicSite13 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 198, 18);
-const panicSite14 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 207, 1);
+const panicSite0 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 125, 39);
+const panicSite1 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 125, 59);
+const panicSite2 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 126, 9);
+const panicSite3 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 130, 54);
+const panicSite4 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 130, 69);
+const panicSite5 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 135, 13);
+const panicSite6 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 141, 20);
+const panicSite7 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 142, 21);
+const panicSite8 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 143, 44);
+const panicSite9 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 148, 1);
+const panicSite10 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 168, 18);
+const panicSite11 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 169, 18);
+const panicSite12 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 176, 1);
+const panicSite13 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 200, 18);
+const panicSite14 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 209, 1);
 const panicSite15 = Location.at("[rust-src]/library/core/src/iter/traits/iterator.rs", 1964, 5);
 const stdSite1 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
 const panicSite16 = Location.at("[rust-src]/library/core/src/iter/traits/iterator.rs", 2281, 5);
@@ -39,6 +40,10 @@ const stdSite6 = Location.librarySite("library/core/src/iter/traits/iterator.rs"
 const panicSite19 = Location.at("[rust-src]/library/core/src/iter/traits/iterator.rs", 3743, 5);
 const stdSite7 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 4152, 14);
 const panicSite20 = Location.at("[rust-src]/library/core/src/iter/traits/iterator.rs", 4146, 5);
+const panicSite21 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 300, 23);
+const panicSite22 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 300, 38);
+const panicSite23 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 302, 49);
+const panicSite24 = Location.at("tooling/testground/islands/src/crossed_value_generics.rs", 308, 1);
 function dropGlue0<
 	Key,
 	Value
@@ -92,7 +97,7 @@ function dropGlue5(value: __RydshiftIslandValue2ed1e70252d9919a): void {
 	drop_19(value);
 }
 function dropGlue6(value: __RydshiftIslandValuee4c7d9a38492e18f): void {
-	drop_104(value);
+	drop_106(value);
 }
 function dropGlue7(value: __RydshiftIslandValue4d30faf2a1b6b824): void {
 	drop_31(value);
@@ -198,6 +203,9 @@ function dropGlue26(value: __RydshiftIslandValue88c19a767f84148d): void {
 }
 function dropGlue27(value: __RydshiftIslandValue1d86023237eab6c2): void {
 	drop_13(value);
+}
+function dropGlue28(value: __RydshiftIslandValuee3957e64bb5becd9): void {
+	drop_104(value);
 }
 const islandCodec0 = Island.lazy<__RydshiftIslandValue2ed1e70252d9919a>(() => {
 	return Island.of<__RydshiftIslandValue2ed1e70252d9919a>({
@@ -393,6 +401,34 @@ const islandCodec18 = Island.lazy<__RydshiftIslandValue88c19a767f84148d>(() => {
 		}
 	});
 });
+const islandCodec19 = Island.lazy<__RydshiftIslandValuee3957e64bb5becd9>(() => {
+	return Island.of<__RydshiftIslandValuee3957e64bb5becd9>({
+		encode: (writer, value) => {
+			Island.u64.encode(writer, value[0]);
+			Island.unit.encode(writer, value[1]);
+		},
+		decode: (reader) => {
+			return {
+				0: Island.u64.decode(reader),
+				1: Island.unit.decode(reader)
+			};
+		}
+	});
+});
+const islandCodec20 = Island.lazy<__RydshiftIslandValuef24939aff9ecf2ea>(() => {
+	return Island.of<__RydshiftIslandValuef24939aff9ecf2ea>({
+		encode: (writer2, value2) => {
+			Island.u64.encode(writer2, value2[0]);
+			Island.unit.encode(writer2, value2[1]);
+		},
+		decode: (reader2) => {
+			return {
+				0: Island.u64.decode(reader2),
+				1: Island.unit.decode(reader2)
+			};
+		}
+	});
+});
 export type CollectorRecord<Self> = {
 	"collect"<
 		Key,
@@ -426,26 +462,26 @@ export type CollectorRecord<Self> = {
 	} & {
 		readonly Item_drop?: ((value: [Key, Value]) => void) | undefined;
 		readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-	}, required0: SortLayout, required1: SortLayout, required2: SortLayout, caller0?: LocationType, drop1?: (value: Key) => void, drop2?: (value: Value) => void, drop3?: (value: Pairs) => void): string;
-	"noted"<Value>(arg0: Self, arg1: Value, dictionary3: TaggedRecord<Value>, required0: SortLayout, caller0?: LocationType, drop1?: (value: Value) => void): string;
+	}, required0: SortLayout, required1: SortLayout, required2: SortLayout, caller0?: LocationType, drop1?: (value: Key) => void, drop2?: (value: Value) => void, drop3?: (value: Pairs) => void): RustStringType;
+	"noted"<Value>(arg0: Self, arg1: Value, dictionary3: TaggedRecord<Value>, required0: SortLayout, caller0?: LocationType, drop1?: (value: Value) => void): RustStringType;
 };
 export type TaggedRecord<Self> = {
-	"label"(arg0: Self, caller0?: LocationType): string;
-	"labels"(arg0: Self[] | SliceMut<Self>, caller0?: LocationType): string;
+	"label"(arg0: Self, caller0?: LocationType): RustStringType;
+	"labels"(arg0: Self[] | SliceMut<Self>, caller0?: LocationType): RustStringType;
 	"raise"(arg0: Self[] | SliceMut<Self>, caller0?: LocationType): undefined;
 };
 export type TaggedObjectRecord<Self> = {
-	"label"(arg0: Self, caller0?: LocationType): string;
-	"labels"(arg0: Self[] | SliceMut<Self>, caller0?: LocationType): string;
+	"label"(arg0: Self, caller0?: LocationType): RustStringType;
+	"labels"(arg0: Self[] | SliceMut<Self>, caller0?: LocationType): RustStringType;
 	"raise"(arg0: Self[] | SliceMut<Self>, caller0?: LocationType): undefined;
 };
-export function labels<Self>(values: Self[] | SliceMut<Self>, dictionary1: TaggedRecord<Self>, layout0: SortLayout, drop0?: (value: Self) => void): string {
-	return Str.joinBorrowed(Iter.collectVec(Iter.mapTracked(Vec.iter(values), (Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-		return (argument0: Self): string => {
+export function labels<Self>(values: Self[] | SliceMut<Self>, dictionary1: TaggedRecord<Self>, layout0: SortLayout, drop0?: (value: Self) => void): RustStringType {
+	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (Island.instanceValue("[crate]:36492:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: Self): RustStringType => {
 			return dictionary1.label(argument0, Location.stdAt(stdSite0));
 		};
 	}) as unknown) as {
-		"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): string;
+		"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
 	}["call"]), void 0, {
 		size: 24,
 		align: 8,
@@ -461,18 +497,18 @@ export function labels<Self>(values: Self[] | SliceMut<Self>, dictionary1: Tagge
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), "+", { borrow: (value: string) => {
-		return value;
+	}), "+", { borrow: (value: RustStringType) => {
+		return value.text;
 	} });
 }
 export function raise<Self>(_values: Self[] | SliceMut<Self>, dictionary1: TaggedRecord<Self>, drop0?: (value: Self) => void): undefined {
 	return;
 }
-export function label(self: number): string {
-	let v!: string;
+export function label(self: number): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [self] satisfies [number];
-	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U32.Display).fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["#", ""], args2, [{
 		arg: 0,
 		fill: " ",
@@ -484,17 +520,17 @@ export function label(self: number): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 export type Word = {
 	0: string;
 };
-export function label2(self: Word): string {
-	return self[0];
+export function label2(self: Word): RustStringType {
+	return RustString.from(self[0]);
 }
-export function labels2(values: Word[] | SliceMut<Word>): string {
-	return Str.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (word: Word): string => {
+export function labels2(values: Word[] | SliceMut<Word>): RustStringType {
+	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (word: Word): string => {
 		return word[0];
 	}), void 0, {
 		size: 16,
@@ -561,8 +597,8 @@ export function drop(self: Word): undefined {
 export type Count = {
 	0: CellType<number>;
 };
-export function label3(self: Count): string {
-	let v!: string;
+export function label3(self: Count): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [number] = [Cell.get(self[0])] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -577,13 +613,13 @@ export function label3(self: Count): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
-export function labels3(values: Count[] | SliceMut<Count>): string {
-	return Str.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (count: Count): string => {
+export function labels3(values: Count[] | SliceMut<Count>): RustStringType {
+	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (count: Count): RustStringType => {
 		Cell.set(count[0], U32.saturatingAdd(Cell.get(count[0]), 1));
-		return Fmt.display(Cell.get(count[0]), U32.Display.fmt);
+		return RustString.toString(Cell.get(count[0]), U32.Display);
 	}), void 0, {
 		size: 24,
 		align: 8,
@@ -599,8 +635,8 @@ export function labels3(values: Count[] | SliceMut<Count>): string {
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), "+", { borrow: (value: string) => {
-		return value;
+	}), "+", { borrow: (value: RustStringType) => {
+		return value.text;
 	} });
 }
 export type Listing = {
@@ -638,7 +674,7 @@ export function collect<
 } & {
 	readonly Item_drop?: ((value: [Key, Value]) => void) | undefined;
 	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-}, layout0: SortLayout | undefined, layout1: SortLayout | undefined, drop0?: (value: Key) => void, drop1?: (value: Value) => void, drop2?: (value: Pairs) => void): string {
+}, layout0: SortLayout | undefined, layout1: SortLayout | undefined, drop0?: (value: Key) => void, drop1?: (value: Value) => void, drop2?: (value: Pairs) => void): RustStringType {
 	let live = true;
 	{
 		let unwound6 = false;
@@ -799,10 +835,10 @@ export function collect<
 									}
 								}
 							}
-							let v!: string;
+							let v!: RustStringType;
 							let v2!: Arguments;
-							const args: [string, string] = [dictionary3.labels(keys, panicSite0), dictionary4.labels(values, panicSite1)] satisfies [string, string];
-							const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+							const args: [RustStringType, RustStringType] = [dictionary3.labels(keys, panicSite0), dictionary4.labels(values, panicSite1)] satisfies [RustStringType, RustStringType];
+							const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
 							v2 = Fmt.compose([
 								"",
 								" ",
@@ -828,18 +864,18 @@ export function collect<
 								precision: null,
 								debugHex: null
 							}]);
-							v = format(v2);
-							const before: string = v;
+							v = RustString.format(v2);
+							const before: RustStringType = v;
 							dictionary4.raise(values, panicSite2);
-							const written: string[] = Iter.collectVec(Iter.map(Iter.zip(Vec.iter(keys), values, void 0, "coercible"), (parameter: [Key, Value]): string => {
+							const written: RustStringType[] = Iter.collectVec(Iter.map(Iter.zip(Vec.iter(keys), values, void 0, "coercible"), (parameter: [Key, Value]): RustStringType => {
 								let key2!: Key;
 								let value3!: Value;
 								const patternValue2 = parameter;
 								true && (key2 = patternValue2[0], true) && (value3 = patternValue2[1], true);
-								let v3!: string;
+								let v3!: RustStringType;
 								let v4!: Arguments;
-								const args3: [string, string] = [dictionary3.label(key2, panicSite3), dictionary4.label(value3, panicSite4)] satisfies [string, string];
-								const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt), Fmt.arg(args3[1], Str.Display.fmt)] satisfies Argument[];
+								const args3: [RustStringType, RustStringType] = [dictionary3.label(key2, panicSite3), dictionary4.label(value3, panicSite4)] satisfies [RustStringType, RustStringType];
+								const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
 								v4 = Fmt.compose([
 									"",
 									"=",
@@ -865,7 +901,7 @@ export function collect<
 									precision: null,
 									debugHex: null
 								}]);
-								v3 = format(v4);
+								v3 = RustString.format(v4);
 								return v3;
 							}), void 0, {
 								size: 24,
@@ -883,19 +919,19 @@ export function collect<
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 							});
-							let v5!: string;
+							let v5!: RustStringType;
 							let v6!: Arguments;
-							const args5: [string, string, string] = [
-								Str.joinBorrowed(written, ", ", { borrow: (value: string) => {
-									return value;
+							const args5: [RustStringType, RustStringType, RustStringType] = [
+								RustString.joinBorrowed(written, ", ", { borrow: (value: RustStringType) => {
+									return value.text;
 								} }),
 								dictionary4.labels(values, panicSite5),
 								before
-							] satisfies [string, string, string];
+							] satisfies [RustStringType, RustStringType, RustStringType];
 							const args6: Argument[] = [
-								Fmt.arg(args5[0], Str.Display.fmt),
-								Fmt.arg(args5[2], Str.Display.fmt),
-								Fmt.arg(args5[1], Str.Display.fmt)
+								Fmt.arg(args5[0], RustString.Display.fmt),
+								Fmt.arg(args5[2], RustString.Display.fmt),
+								Fmt.arg(args5[1], RustString.Display.fmt)
 							] satisfies Argument[];
 							v6 = Fmt.compose([
 								"",
@@ -937,7 +973,7 @@ export function collect<
 									debugHex: null
 								}
 							]);
-							v5 = format(v6);
+							v5 = RustString.format(v6);
 							return v5;
 						} catch (thrown4) {
 							unwound4 = true;
@@ -984,20 +1020,20 @@ export function collect<
 		}
 	}
 }
-export function noted<Value>(self: Listing, value: Value, dictionary1: TaggedRecord<Value>, drop0?: (value: Value) => void): string {
-	const once: string = dictionary1.labels(Vec.fromRef(value), panicSite6);
-	const twice: string = dictionary1.labels(Vec.fromRef(value), panicSite7);
-	let v!: string;
+export function noted<Value>(self: Listing, value: Value, dictionary1: TaggedRecord<Value>, drop0?: (value: Value) => void): RustStringType {
+	const once: RustStringType = dictionary1.labels(Vec.fromRef(value), panicSite6);
+	const twice: RustStringType = dictionary1.labels(Vec.fromRef(value), panicSite7);
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [string, string, string] = [
+	const args: [RustStringType, RustStringType, RustStringType] = [
 		dictionary1.label(value, panicSite8),
 		once,
 		twice
-	] satisfies [string, string, string];
+	] satisfies [RustStringType, RustStringType, RustStringType];
 	const args2: Argument[] = [
-		Fmt.arg(args[1], Str.Display.fmt),
-		Fmt.arg(args[2], Str.Display.fmt),
-		Fmt.arg(args[0], Str.Display.fmt)
+		Fmt.arg(args[1], RustString.Display.fmt),
+		Fmt.arg(args[2], RustString.Display.fmt),
+		Fmt.arg(args[0], RustString.Display.fmt)
 	] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
@@ -1039,11 +1075,11 @@ export function noted<Value>(self: Listing, value: Value, dictionary1: TaggedRec
 			debugHex: null
 		}
 	]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
-export function collected<Collecting>(collector: Collecting | Ref<Collecting>, dictionary1: CollectorRecord<Collecting>, drop0?: (value: Collecting) => void): string {
-	const forwarded = (argument0_: Collecting | Ref<Collecting>, argument1_: __RydshiftIslandValue2ed1e70252d9919a): string => {
+export function collected<Collecting>(collector: Collecting | Ref<Collecting>, dictionary1: CollectorRecord<Collecting>, drop0?: (value: Collecting) => void): RustStringType {
+	const forwarded = (argument0_: Collecting | Ref<Collecting>, argument1_: __RydshiftIslandValue2ed1e70252d9919a): RustStringType => {
 		let live = true;
 		{
 			let unwound = false;
@@ -1095,8 +1131,8 @@ export function collected<Collecting>(collector: Collecting | Ref<Collecting>, d
 			}
 		}
 	};
-	const forwarded2 = (argument0_3: Collecting, argument1_3: __RydshiftIslandValuee4c7d9a38492e18f): string => {
-		return dictionary1.noted(argument0_3, argument1_3, impl264, {
+	const forwarded2 = (argument0_3: Collecting, argument1_3: __RydshiftIslandValuee4c7d9a38492e18f): RustStringType => {
+		return dictionary1.noted(argument0_3, argument1_3, impl268, {
 			size: 8,
 			align: 8,
 			copy: false,
@@ -1111,13 +1147,13 @@ export function collected<Collecting>(collector: Collecting | Ref<Collecting>, d
 		const argument0_2 = Island.proxyChanged(held, receiver);
 		const argument1_2 = islandCodec0.decode(input);
 		Island.finish(input);
-		Island.string.encode(output, forwarded(argument0_2, argument1_2));
+		Island.rustString.encode(output, forwarded(argument0_2, argument1_2));
 		return void 0;
 	}, (receiver2, input2, output2) => {
 		const argument0_4 = Island.proxyRead(held, receiver2);
 		const argument1_4 = islandCodec1.decode(input2);
 		Island.finish(input2);
-		Island.string.encode(output2, forwarded2(argument0_4, argument1_4));
+		Island.rustString.encode(output2, forwarded2(argument0_4, argument1_4));
 		return void 0;
 	}]);
 	const held = Island.proxySlot<Collecting, Collecting | Ref<Collecting>>(proxies, (get, set) => {
@@ -1134,8 +1170,8 @@ export function collected<Collecting>(collector: Collecting | Ref<Collecting>, d
 		const call = Island.begin();
 		Island.proxyTypes(proxies, call);
 		Island.proxyMutable(held, call, collector);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2352", call);
-		const value4 = Island.string.decode(answer);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2549", call);
+		const value4 = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value4;
 	} finally {
@@ -1180,7 +1216,7 @@ export type GathererRecord<Self> = {
 	}, required0: SortLayout, caller0?: LocationType, drop1?: (value: Gathered) => void): Gathered;
 };
 export type Roster = {
-	0: string[];
+	0: RustStringType[];
 };
 export function gather<Gathered>(self: Roster, dictionary1: {
 	readonly default: () => Gathered;
@@ -1226,17 +1262,17 @@ export function gather<Gathered>(self: Roster, dictionary1: {
 				return gathered2;
 			}, (value: Gathered) => {
 				gathered2 = value;
-			}), Iter.map(Vec.iter(self[0]), (argument0_: string): string => {
-				return argument0_;
+			}), Iter.map(Vec.iter(self[0]), (argument0_: RustStringType): string => {
+				return argument0_.text;
 			}), {
-				intoIter: (value: MapIter<string, string>) => {
+				intoIter: (value: MapIter<RustStringType, string>) => {
 					return value;
 				},
 				intoIter_0: {
-					next: (iterator: MapIter<string, string>) => {
+					next: (iterator: MapIter<RustStringType, string>) => {
 						return Iter.next(iterator);
 					},
-					sizeHint: (iterator: MapIter<string, string>) => {
+					sizeHint: (iterator: MapIter<RustStringType, string>) => {
 						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
 							return IntegerCrossing.wideHybrid(crossed);
 						}, (crossed2) => {
@@ -1293,7 +1329,7 @@ export function gather<Gathered>(self: Roster, dictionary1: {
 		}
 	}
 }
-export function gathered<Gathering>(gatherer: Gathering, dictionary1: GathererRecord<Gathering>, drop0?: (value: Gathering) => void): string {
+export function gathered<Gathering>(gatherer: Gathering, dictionary1: GathererRecord<Gathering>, drop0?: (value: Gathering) => void): RustStringType {
 	const forwarded = (argument0_: Gathering): __RydshiftIslandValue4d30faf2a1b6b824 => {
 		return dictionary1.gather(argument0_, impl75, impl74, {
 			size: 8,
@@ -1326,8 +1362,8 @@ export function gathered<Gathering>(gatherer: Gathering, dictionary1: GathererRe
 		const call = Island.begin();
 		Island.proxyTypes(proxies, call);
 		Island.proxyShared(held, call, gatherer);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2358", call);
-		const value3 = Island.string.decode(answer);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2555", call);
+		const value3 = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value3;
 	} finally {
@@ -1415,17 +1451,17 @@ export function settings<Gathered>(self: Roster, dictionary1: {
 				return gathered2;
 			}, (value: Gathered) => {
 				gathered2 = value;
-			}), Iter.map(Vec.iter(self[0]), (name: string): Setting => {
-				return { level: Result.unwrapOr(U8.tryCast(IntegerCrossing.wideHybrid(Str.len(name)), "usize"), 255) } satisfies Setting;
+			}), Iter.map(Vec.iter(self[0]), (name: RustStringType): Setting => {
+				return { level: Result.unwrapOr(U8.tryCast(IntegerCrossing.wideHybrid(RustString.len(name)), "usize"), 255) } satisfies Setting;
 			}), {
-				intoIter: (value: MapIter<string, Setting>) => {
+				intoIter: (value: MapIter<RustStringType, Setting>) => {
 					return value;
 				},
 				intoIter_0: {
-					next: (iterator: MapIter<string, Setting>) => {
+					next: (iterator: MapIter<RustStringType, Setting>) => {
 						return Iter.next(iterator);
 					},
-					sizeHint: (iterator: MapIter<string, Setting>) => {
+					sizeHint: (iterator: MapIter<RustStringType, Setting>) => {
 						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
 							return IntegerCrossing.wideHybrid(crossed);
 						}, (crossed2) => {
@@ -1459,7 +1495,7 @@ export function settings<Gathered>(self: Roster, dictionary1: {
 		}
 	}
 }
-export function settled<Settled>(settings2: Settled, dictionary1: SettingsRecord<Settled>, drop0?: (value: Settled) => void): string {
+export function settled<Settled>(settings2: Settled, dictionary1: SettingsRecord<Settled>, drop0?: (value: Settled) => void): RustStringType {
 	const forwarded = (argument0_: Settled): __RydshiftIslandValuedc881425fdff22a4 => {
 		return dictionary1.settings(argument0_, impl259, impl258, {
 			size: 8,
@@ -1492,8 +1528,8 @@ export function settled<Settled>(settings2: Settled, dictionary1: SettingsRecord
 		const call = Island.begin();
 		Island.proxyTypes(proxies, call);
 		Island.proxyShared(held, call, settings2);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2363", call);
-		const value3 = Island.string.decode(answer);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2560", call);
+		const value3 = Island.rustString.decode(answer);
 		Island.finish(answer);
 		return value3;
 	} finally {
@@ -2086,9 +2122,9 @@ export function splitWalk<Walking>(walking: Walking, dictionary1: {
 				{
 					let unwound20 = false;
 					try {
-						const impl10 = dictionary1;
+						const impl12 = dictionary1;
 						let provided4!: OptionType<number>;
-						const own14 = Reflect.get(impl10, "maxByKey");
+						const own14 = Reflect.get(impl12, "maxByKey");
 						if (own14 !== void 0) {
 							live12 = false;
 							const s10: Walking = argument0_27;
@@ -2098,7 +2134,7 @@ export function splitWalk<Walking>(walking: Walking, dictionary1: {
 								isEq: true
 							}, panicSite17, dropGlue18, dropGlue17);
 						} else {
-							const own13 = Reflect.get(impl10, "map");
+							const own13 = Reflect.get(impl12, "map");
 							if (own13 !== void 0) {
 								live12 = false;
 								const s9: Walking = argument0_27;
@@ -2225,9 +2261,9 @@ export function splitWalk<Walking>(walking: Walking, dictionary1: {
 				{
 					let unwound24 = false;
 					try {
-						const impl11 = dictionary1;
+						const impl13 = dictionary1;
 						let provided5!: OptionType<number>;
-						const own17 = Reflect.get(impl11, "minByKey");
+						const own17 = Reflect.get(impl13, "minByKey");
 						if (own17 !== void 0) {
 							live15 = false;
 							const s13: Walking = argument0_30;
@@ -2237,7 +2273,7 @@ export function splitWalk<Walking>(walking: Walking, dictionary1: {
 								isEq: true
 							}, panicSite18, dropGlue21, dropGlue20);
 						} else {
-							const own16 = Reflect.get(impl11, "map");
+							const own16 = Reflect.get(impl13, "map");
 							if (own16 !== void 0) {
 								live15 = false;
 								const s12: Walking = argument0_30;
@@ -2360,9 +2396,9 @@ export function splitWalk<Walking>(walking: Walking, dictionary1: {
 		{
 			let unwound26 = false;
 			try {
-				const impl12 = dictionary1;
+				const impl14 = dictionary1;
 				let provided6!: __RydshiftIslandValuea847994522b5a2d5;
-				const own19 = Reflect.get(impl12, "sum");
+				const own19 = Reflect.get(impl14, "sum");
 				if (own19 !== void 0) {
 					live18 = false;
 					provided6 = own19(argument0_33, impl202, Location.stdAt(stdSite4), dropGlue23);
@@ -2397,9 +2433,9 @@ export function splitWalk<Walking>(walking: Walking, dictionary1: {
 		{
 			let unwound27 = false;
 			try {
-				const impl13 = dictionary1;
+				const impl15 = dictionary1;
 				let provided7!: __RydshiftIslandValue2221f73dc96a82a0;
-				const own21 = Reflect.get(impl13, "product");
+				const own21 = Reflect.get(impl15, "product");
 				if (own21 !== void 0) {
 					live19 = false;
 					provided7 = own21(argument0_35, impl36, Location.stdAt(stdSite5), dropGlue24);
@@ -2438,9 +2474,9 @@ export function splitWalk<Walking>(walking: Walking, dictionary1: {
 				{
 					let unwound29 = false;
 					try {
-						const impl14 = dictionary1;
+						const impl16 = dictionary1;
 						let provided8!: OrderingType;
-						const own24 = Reflect.get(impl14, "cmp");
+						const own24 = Reflect.get(impl16, "cmp");
 						if (own24 !== void 0) {
 							live20 = false;
 							const s16: Walking = argument0_37;
@@ -2450,7 +2486,7 @@ export function splitWalk<Walking>(walking: Walking, dictionary1: {
 								isEq: true
 							}, panicSite19, dropGlue25);
 						} else {
-							const own23 = Reflect.get(impl14, "cmpBy");
+							const own23 = Reflect.get(impl16, "cmpBy");
 							if (own23 !== void 0) {
 								live20 = false;
 								const s15: Walking = argument0_37;
@@ -2541,9 +2577,9 @@ export function splitWalk<Walking>(walking: Walking, dictionary1: {
 				{
 					let unwound33 = false;
 					try {
-						const impl15 = dictionary1;
+						const impl17 = dictionary1;
 						let provided9!: boolean;
-						const own27 = Reflect.get(impl15, "isSortedByKey");
+						const own27 = Reflect.get(impl17, "isSortedByKey");
 						if (own27 !== void 0) {
 							live23 = false;
 							const s19: Walking = argument0_39;
@@ -2553,7 +2589,7 @@ export function splitWalk<Walking>(walking: Walking, dictionary1: {
 								isEq: false
 							}, panicSite20, dropGlue26, dropGlue27);
 						} else {
-							const own26 = Reflect.get(impl15, "map");
+							const own26 = Reflect.get(impl17, "map");
 							if (own26 !== void 0) {
 								live23 = false;
 								const s18: Walking = argument0_39;
@@ -2810,7 +2846,7 @@ export function splitWalk<Walking>(walking: Walking, dictionary1: {
 		const call = Island.begin();
 		Island.proxyTypes(proxies, call);
 		Island.proxyOwned(held, call, walking);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2369", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2566", call);
 		const value19 = Island.of<[number[], number[]]>({
 			encode: (writer18, value20) => {
 				Island.ownedVec(Island.u32).encode(writer18, value20[0]);
@@ -2826,11 +2862,206 @@ export function splitWalk<Walking>(walking: Walking, dictionary1: {
 		Island.proxiesEnd(proxies);
 	}
 }
+export interface SourceTypes {
+	readonly A0: unknown;
+}
+export type SourceRecord<
+	Self,
+	Associated0
+> = {
+	"word"(arg0: Self | Ref<Self>, caller0?: LocationType): OptionType<string>;
+	"stopped"(arg0: Self, caller0?: LocationType): Associated0;
+	readonly fault_0: DynBound<Associated0, FaultyObjectRecord<Associated0>, FaultyRecord<Associated0>>;
+	readonly Fault_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SourceObjectRecord<
+	Self,
+	Associated0
+> = {
+	"word"(arg0: Self | Ref<Self>, caller0?: LocationType): OptionType<string>;
+	"stopped"(arg0: Self, caller0?: LocationType): Associated0;
+	readonly fault_0: DynBound<Associated0, FaultyObjectRecord<Associated0>, FaultyRecord<Associated0>>;
+	readonly Fault_drop?: ((value: Associated0) => void) | undefined;
+};
+export type FaultyRecord<Self> = {
+	"describe"(arg0: Self, caller0?: LocationType): RustStringType;
+};
+export type FaultyObjectRecord<Self> = {
+	"describe"(arg0: Self, caller0?: LocationType): RustStringType;
+};
+export type ParsedRecord<Self> = {
+	"parsed"<
+		Reading,
+		Associated0 = unknown
+	>(arg0: Reading, dictionary3: SourceRecord<Reading, Associated0>, required0: SortLayout, caller0?: LocationType, drop1?: (value: Reading) => void): ResultType<Self, Associated0>;
+};
+export type Words = {
+	0: IterType<string>;
+};
+export type Exhausted = {};
+export type Pair = {
+	0: string;
+	1: string;
+};
+export function fmt(self: Pair, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
+	let v!: Arguments;
+	const args: [string, string] = [self[0], self[1]] satisfies [string, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" then ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+export function parsed<
+	Reading,
+	Associated0 = unknown
+>(source: Reading, dictionary1: SourceRecord<Reading, Associated0>, drop0?: (value: Reading) => void): ResultType<Pair, Associated0> {
+	{
+		let unwound = false;
+		try {
+			let patternValue: [OptionType<string>, OptionType<string>] = [dictionary1.word(ref(() => {
+				return source;
+			}, (value: Reading) => {
+				source = value;
+			}), panicSite21), dictionary1.word(ref(() => {
+				return source;
+			}, (value2: Reading) => {
+				source = value2;
+			}), panicSite22)] satisfies [OptionType<string>, OptionType<string>];
+			let matched: boolean = false;
+			let first!: string;
+			let second!: string;
+			if (!matched && true && true && patternValue[0] !== null && (first = patternValue[0], true) && true && patternValue[1] !== null && (second = patternValue[1], true)) {
+				matched = true;
+				return ok({
+					0: first,
+					1: second
+				} satisfies Pair);
+			}
+			if (!matched && (false || true && true && patternValue[0] === null && true || true && true && true && patternValue[1] === null)) {
+				matched = true;
+				return err(dictionary1.stopped(source, panicSite23));
+			}
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(source);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(source);
+				}
+			}
+		}
+	}
+}
+export function parse<Parsing>(text: string, dictionary1: ParsedRecord<Parsing>, dictionary2: {
+	"fmt"(value: Parsing, formatter: FormatterType): unknown;
+}, drop0?: (value: Parsing) => void): RustStringType {
+	const forwarded = (argument0_: Parsing, argument1_: FormatterType): ResultType<undefined, FmtErrorType> => {
+		return Fmt.outcome(dictionary2.fmt(argument0_, argument1_));
+	};
+	const forwarded2 = (argument0_3: __RydshiftIslandValuee3957e64bb5becd9): ResultType<Parsing, __RydshiftIslandValuef24939aff9ecf2ea> => {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				live = false;
+				return dictionary1.parsed(argument0_3, impl264, {
+					size: 8,
+					align: 8,
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "testground_islands::__rydshift_island_values::__RydshiftIslandValuee3957e64bb5becd9<'_>",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}, panicSite24, dropGlue28);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						dropGlue28(argument0_3);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						dropGlue28(argument0_3);
+					}
+				}
+			}
+		}
+	};
+	const proxies = Island.proxies(island, [(receiver, input, output) => {
+		const argument0_2 = Island.proxyRead(held, receiver);
+		const argument1_2 = Island.lentFormatter.decode(input);
+		Island.finish(input);
+		Island.result(Island.unit, Island.fmtError).encode(output, forwarded(argument0_2, argument1_2));
+		Island.lentFormatter.encode(output, argument1_2);
+		return void 0;
+	}, (receiver2, input2, output2) => {
+		const argument0_4 = islandCodec19.decode(input2);
+		Island.finish(input2);
+		Island.result(held.moving, islandCodec20).encode(output2, forwarded2(argument0_4));
+		return void 0;
+	}]);
+	const held = Island.proxySlot<Parsing, Parsing | Ref<Parsing>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value3) => {
+		if (drop0 !== void 0) {
+			drop0(value3);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.text.encode(call, text);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2588", call);
+		const value4 = Island.rustString.decode(answer);
+		Island.finish(answer);
+		return value4;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
 export function main(): undefined {
 	let listing: Listing = { collected: 0 } satisfies Listing;
 	let v!: Arguments;
-	const args: [string, number | bigint] = [collected<Listing>(listing, impl4), listing.collected] satisfies [string, number | bigint];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	const args: [RustStringType, number | bigint] = [collected<Listing>(listing, impl4), listing.collected] satisfies [RustStringType, number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose([
 		"collected ",
 		" in ",
@@ -2858,7 +3089,7 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string] = [gathered<Roster>({ 0: Vec.made(["ada", "grace"] satisfies string[], {
+	const args3: [RustStringType] = [gathered<Roster>({ 0: Vec.made([RustString.from("ada"), RustString.from("grace")] satisfies RustStringType[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -2873,8 +3104,8 @@ export function main(): undefined {
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) } satisfies Roster, impl5)] satisfies [string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	}) } satisfies Roster, impl5)] satisfies [RustStringType];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["gathered ", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -2888,7 +3119,7 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [string] = [settled<Roster>({ 0: Vec.made(["ada"] satisfies string[], {
+	const args5: [RustStringType] = [settled<Roster>({ 0: Vec.made([RustString.from("ada")] satisfies RustStringType[], {
 		size: 24,
 		align: 8,
 		niche: {
@@ -2903,8 +3134,8 @@ export function main(): undefined {
 		name: "alloc::string::String",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) } satisfies Roster, impl6)] satisfies [string];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	}) } satisfies Roster, impl6)] satisfies [RustStringType];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["settled ", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -2961,13 +3192,43 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
+	let v6!: Arguments;
+	const args11: [RustStringType] = [parse<Pair>("left right", impl11, impl10)] satisfies [RustStringType];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["parsed ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [RustStringType] = [parse<Pair>("alone", impl11, impl10)] satisfies [RustStringType];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["parsed ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
 	return;
 }
 export const impl0 = {
-	label: (arg0: number, caller0?: LocationType): string => {
+	label: (arg0: number, caller0?: LocationType): RustStringType => {
 		return label(arg0);
 	},
-	labels: (arg0: number[] | SliceMut<number>, caller0?: LocationType): string => {
+	labels: (arg0: number[] | SliceMut<number>, caller0?: LocationType): RustStringType => {
 		return labels<number>(arg0, impl0, {
 			size: 4,
 			align: 4,
@@ -2984,10 +3245,10 @@ export const impl0 = {
 	}
 };
 export const impl1 = {
-	label: (arg0: Word, caller0?: LocationType): string => {
+	label: (arg0: Word, caller0?: LocationType): RustStringType => {
 		return label2(arg0);
 	},
-	labels: (arg0: Word[] | SliceMut<Word>, caller0?: LocationType): string => {
+	labels: (arg0: Word[] | SliceMut<Word>, caller0?: LocationType): RustStringType => {
 		return labels2(arg0);
 	},
 	raise: (arg0: Word[] | SliceMut<Word>, caller0?: LocationType): undefined => {
@@ -2995,10 +3256,10 @@ export const impl1 = {
 	}
 };
 export const impl3 = {
-	label: (arg0: Count, caller0?: LocationType): string => {
+	label: (arg0: Count, caller0?: LocationType): RustStringType => {
 		return label3(arg0);
 	},
-	labels: (arg0: Count[] | SliceMut<Count>, caller0?: LocationType): string => {
+	labels: (arg0: Count[] | SliceMut<Count>, caller0?: LocationType): RustStringType => {
 		return labels3(arg0);
 	},
 	raise: (arg0: Count[] | SliceMut<Count>, caller0?: LocationType): undefined => {
@@ -3038,10 +3299,10 @@ export const impl4 = {
 	} & {
 		readonly Item_drop?: ((value: [Key, Value]) => void) | undefined;
 		readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
-	}, required0: SortLayout, required1: SortLayout, required2: SortLayout, caller0?: LocationType, drop0?: (value: Key) => void, drop1?: (value: Value) => void, drop2?: (value: Pairs) => void): string => {
+	}, required0: SortLayout, required1: SortLayout, required2: SortLayout, caller0?: LocationType, drop0?: (value: Key) => void, drop1?: (value: Value) => void, drop2?: (value: Pairs) => void): RustStringType => {
 		return collect(deref(arg0), arg1, dictionary3, dictionary4, dictionary5, required0, required1, drop0, drop1, drop2);
 	},
-	noted: <Value>(arg0: Listing, arg1: Value, dictionary1: TaggedRecord<Value>, required0: SortLayout, caller0?: LocationType, drop0?: (value: Value) => void): string => {
+	noted: <Value>(arg0: Listing, arg1: Value, dictionary1: TaggedRecord<Value>, required0: SortLayout, caller0?: LocationType, drop0?: (value: Value) => void): RustStringType => {
 		return noted(arg0, arg1, dictionary1, drop0);
 	}
 };
@@ -3127,37 +3388,23 @@ export const impl7 = {
 		return byRef(deref(arg0));
 	}
 };
+export const impl10 = { fmt: (arg0: Pair, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl11 = { parsed: <
+	Reading,
+	Associated0 = unknown
+>(arg0: Reading, dictionary1: SourceRecord<Reading, Associated0>, required0: SortLayout, caller0?: LocationType, drop0?: (value: Reading) => void): ResultType<Pair, Associated0> => {
+	return parsed(arg0, dictionary1, drop0);
+} };
 (function<Self>(values: Self[] | SliceMut<Self>, dictionary1: TaggedRecord<Self>, layout0: SortLayout, drop0?: (value: Self) => void): unknown {
-	return [
-		(Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Self): string => {
-				return dictionary1.label(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): string;
-		}["call"],
-		(Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Self): string => {
-				return dictionary1.label(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): string;
-		}["call"],
-		(Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Self): string => {
-				return dictionary1.label(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): string;
-		}["call"],
-		(Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Self): string => {
-				return dictionary1.label(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): string;
-		}["call"]
-	];
+	return [(Island.instanceValue("[crate]:36492:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: Self): RustStringType => {
+			return dictionary1.label(argument0, Location.stdAt(stdSite0));
+		};
+	}) as unknown) as {
+		"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"]];
 })<number>(void 0 as never, impl0, {
 	size: 4,
 	align: 4,
@@ -3168,35 +3415,12 @@ export const impl7 = {
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
-Island.registerMaker("values:[crate]:2333", function<Self>(values: Self[] | SliceMut<Self>, dictionary1: TaggedRecord<Self>, layout0: SortLayout, drop0?: (value: Self) => void): unknown {
-	return [
-		(Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Self): string => {
-				return dictionary1.label(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): string;
-		}["call"],
-		(Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Self): string => {
-				return dictionary1.label(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): string;
-		}["call"],
-		(Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Self): string => {
-				return dictionary1.label(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): string;
-		}["call"],
-		(Island.instanceValue("[crate]:36431:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
-			return (argument0: Self): string => {
-				return dictionary1.label(argument0, Location.stdAt(stdSite0));
-			};
-		}) as unknown) as {
-			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): string;
-		}["call"]
-	];
+Island.registerMaker("values:[crate]:2530", function<Self>(values: Self[] | SliceMut<Self>, dictionary1: TaggedRecord<Self>, layout0: SortLayout, drop0?: (value: Self) => void): unknown {
+	return [(Island.instanceValue("[crate]:36492:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: Self): RustStringType => {
+			return dictionary1.label(argument0, Location.stdAt(stdSite0));
+		};
+	}) as unknown) as {
+		"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"]];
 } as never);

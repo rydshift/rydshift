@@ -1,0 +1,16 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "../../fixtures_dependent.std-locations.ts";
+var DEPTHCell: {
+	v: number;
+} | undefined;
+export function DEPTH(): number {
+	if (DEPTHCell === void 0) {
+		DEPTHCell = { v: 2 };
+	}
+	return DEPTHCell.v;
+}
+export function depth(): number {
+	return DEPTH();
+}

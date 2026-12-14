@@ -2,9 +2,9 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, IntegerCrossing, Str, Fmt, format, print, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
-import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, SortLayout, LocationType } from "@rydshift/mirror";
-const panicSite0 = Location.at("tooling/fixtures/src/associated_chained_equalities.rs", 115, 43);
+import { U8, U32, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, Option, Result, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import type { DynBound, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/associated_chained_equalities.rs", 118, 43);
 function dropGlue0<
 	Source,
 	Associated0
@@ -29,7 +29,7 @@ function dropGlue1<
 	}
 }
 export type FailingRecord<Self> = {
-	"reason"(arg0: Self): string;
+	"reason"(arg0: Self): RustStringType;
 	readonly Debug: {
 		"fmt"(value: Self, formatter: FormatterType): unknown;
 	} & {
@@ -37,61 +37,76 @@ export type FailingRecord<Self> = {
 	};
 };
 export type FailingObjectRecord<Self> = {
-	"reason"(arg0: Self): string;
+	"reason"(arg0: Self): RustStringType;
 	readonly Debug: {
 		"fmt"(value: Self, formatter: FormatterType): unknown;
 	} & {
 		readonly trustedRandomAccess?: boolean | undefined;
 	};
 };
+export interface WriterNested {
+	readonly N0: SequenceWriterTypes;
+}
+export interface WriterTypes {
+	readonly A0: unknown;
+	readonly A1: unknown;
+	readonly N: WriterNested;
+}
 export type WriterRecord<
 	Self,
 	Associated0,
-	Associated1
+	Associated1,
+	Nested0 extends WriterNested = WriterNested
 > = {
 	"begin"(arg0: Self, arg1: number | bigint): ResultType<Associated1, Associated0>;
 	readonly error_0: DynBound<Associated0, FailingObjectRecord<Associated0>, FailingRecord<Associated0>>;
 	readonly sequence_0: DynBound<Associated1, {
 		"element"(arg0: Associated1 | Ref<Associated1>, arg1: number): ResultType<undefined, Associated0>;
-		"end"(arg0: Associated1): ResultType<string, Associated0>;
+		"end"(arg0: Associated1): ResultType<RustStringType, Associated0>;
 		readonly error_0: DynBound<Associated0, FailingObjectRecord<Associated0>, FailingRecord<Associated0>>;
 		readonly Error_drop?: ((value: Associated0) => void) | undefined;
 	}, {
 		"element"(arg0: Associated1 | Ref<Associated1>, arg1: number): ResultType<undefined, Associated0>;
-		"end"(arg0: Associated1): ResultType<string, Associated0>;
+		"end"(arg0: Associated1): ResultType<RustStringType, Associated0>;
 		readonly error_0: DynBound<Associated0, FailingObjectRecord<Associated0>, FailingRecord<Associated0>>;
 		readonly Error_drop?: ((value: Associated0) => void) | undefined;
 	}>;
 	readonly Error_drop?: ((value: Associated0) => void) | undefined;
 	readonly Sequence_drop?: ((value: Associated1) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
 };
 export type WriterObjectRecord<
 	Self,
 	Associated0,
-	Associated1
+	Associated1,
+	Nested0 extends WriterNested = WriterNested
 > = {
 	"begin"(arg0: Self, arg1: number | bigint): ResultType<Associated1, Associated0>;
 	readonly error_0: DynBound<Associated0, FailingObjectRecord<Associated0>, FailingRecord<Associated0>>;
 	readonly sequence_0: DynBound<Associated1, {
 		"element"(arg0: Associated1 | Ref<Associated1>, arg1: number): ResultType<undefined, Associated0>;
-		"end"(arg0: Associated1): ResultType<string, Associated0>;
+		"end"(arg0: Associated1): ResultType<RustStringType, Associated0>;
 		readonly error_0: DynBound<Associated0, FailingObjectRecord<Associated0>, FailingRecord<Associated0>>;
 		readonly Error_drop?: ((value: Associated0) => void) | undefined;
 	}, {
 		"element"(arg0: Associated1 | Ref<Associated1>, arg1: number): ResultType<undefined, Associated0>;
-		"end"(arg0: Associated1): ResultType<string, Associated0>;
+		"end"(arg0: Associated1): ResultType<RustStringType, Associated0>;
 		readonly error_0: DynBound<Associated0, FailingObjectRecord<Associated0>, FailingRecord<Associated0>>;
 		readonly Error_drop?: ((value: Associated0) => void) | undefined;
 	}>;
 	readonly Error_drop?: ((value: Associated0) => void) | undefined;
 	readonly Sequence_drop?: ((value: Associated1) => void) | undefined;
+	readonly "#nested"?: Nested0 | undefined;
 };
+export interface SequenceWriterTypes {
+	readonly A0: unknown;
+}
 export type SequenceWriterRecord<
 	Self,
 	Associated0
 > = {
 	"element"(arg0: Self | Ref<Self>, arg1: number): ResultType<undefined, Associated0>;
-	"end"(arg0: Self): ResultType<string, Associated0>;
+	"end"(arg0: Self): ResultType<RustStringType, Associated0>;
 	readonly error_0: DynBound<Associated0, FailingObjectRecord<Associated0>, FailingRecord<Associated0>>;
 	readonly Error_drop?: ((value: Associated0) => void) | undefined;
 };
@@ -100,10 +115,13 @@ export type SequenceWriterObjectRecord<
 	Associated0
 > = {
 	"element"(arg0: Self | Ref<Self>, arg1: number): ResultType<undefined, Associated0>;
-	"end"(arg0: Self): ResultType<string, Associated0>;
+	"end"(arg0: Self): ResultType<RustStringType, Associated0>;
 	readonly error_0: DynBound<Associated0, FailingObjectRecord<Associated0>, FailingRecord<Associated0>>;
 	readonly Error_drop?: ((value: Associated0) => void) | undefined;
 };
+export interface CountingTypes {
+	readonly A0: unknown;
+}
 export type CountingRecord<
 	Self,
 	Associated0
@@ -219,15 +237,15 @@ export function firstCount<
 }, dictionary2: DynBound<Self, CountingObjectRecord<Self, Associated0>, CountingRecord<Self, Associated0>>, drop0?: (value: Self) => void): OptionType<Associated0> {
 	return Iter.next(Iter.fromRecordHybrid(self, dictionary1));
 }
-type Refused = {
+export type Refused = {
 	0: string;
 	1: number;
 };
 export function fmt(self: Refused, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Refused", [self[0], self[1]], [Str.Debug, U32.Debug]);
 }
-export function reason(self: Refused): string {
-	let v!: string;
+export function reason(self: Refused): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [string, number] = [self[0], self[1]] satisfies [string, number];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -256,12 +274,12 @@ export function reason(self: Refused): string {
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
-type Text = {};
-type TextSequence = {
-	0: string[];
+export type Text = {};
+export type TextSequence = {
+	0: RustStringType[];
 };
 export function begin(self: Text, length: number | bigint): ResultType<TextSequence, Refused> {
 	if (length > 3) {
@@ -294,19 +312,20 @@ export function element(self: TextSequence, value: number): ResultType<undefined
 			1: value
 		} satisfies Refused);
 	}
-	Vec.push(self[0], Fmt.display(value, U32.Display.fmt));
+	Vec.push(self[0], RustString.toString(value, U32.Display));
 	return ok(void 0);
 }
-export function end(self: TextSequence): ResultType<string, Refused> {
-	return ok(Str.joinBorrowed(self[0], " ", { borrow: (value: string) => {
-		return value;
+export function end(self: TextSequence): ResultType<RustStringType, Refused> {
+	return ok(RustString.joinBorrowed(self[0], " ", { borrow: (value: RustStringType) => {
+		return value.text;
 	} }));
 }
-function written<
+export function written<
 	Writing,
 	Associated0 = unknown,
-	Associated1 = unknown
->(writer: Writing, numbers: number[] | SliceMut<number>, dictionary1: WriterRecord<Writing, Associated0, Associated1>, drop0?: (value: Writing) => void): ResultType<string, Associated0> {
+	Associated1 = unknown,
+	Nested0 extends WriterNested = WriterNested
+>(writer: Writing, numbers: number[] | SliceMut<number>, dictionary1: WriterRecord<Writing, Associated0, Associated1, Nested0>, drop0?: (value: Writing) => void): ResultType<RustStringType, Associated0> {
 	let live = true;
 	{
 		let unwound3 = false;
@@ -404,19 +423,20 @@ function written<
 		}
 	}
 }
-function described<
+export function described<
 	Writing,
 	Associated0 = unknown,
-	Associated1 = unknown
->(writer: Writing, numbers: number[] | SliceMut<number>, dictionary1: WriterRecord<Writing, Associated0, Associated1>, drop0?: (value: Writing) => void): string {
+	Associated1 = unknown,
+	Nested0 extends WriterNested = WriterNested
+>(writer: Writing, numbers: number[] | SliceMut<number>, dictionary1: WriterRecord<Writing, Associated0, Associated1, Nested0>, drop0?: (value: Writing) => void): RustStringType {
 	let live = true;
 	{
 		let unwound2 = false;
 		try {
 			live = false;
-			let patternValue: ResultType<string, Associated0> = written<Writing, Associated0, Associated1>(writer, numbers, dictionary1, drop0);
+			let patternValue: ResultType<RustStringType, Associated0> = written<Writing, Associated0, Associated1, Nested0>(writer, numbers, dictionary1, drop0);
 			let matched: boolean = false;
-			let text!: string;
+			let text!: RustStringType;
 			if (!matched && true && patternValue.ok && (text = patternValue.value, true)) {
 				matched = true;
 				return text;
@@ -427,10 +447,10 @@ function described<
 					let unwound = false;
 					try {
 						matched = true;
-						let v!: string;
+						let v!: RustStringType;
 						let v2!: Arguments;
-						const args: [string, Associated0] = [dictionary1.error_0.reason(failure), failure] satisfies [string, Associated0];
-						const args2: Argument[] = [Fmt.arg(args[1], dictionary1.error_0.Debug.fmt), Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+						const args: [RustStringType, Associated0] = [dictionary1.error_0.reason(failure), failure] satisfies [RustStringType, Associated0];
+						const args2: Argument[] = [Fmt.arg(args[1], dictionary1.error_0.Debug.fmt), Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 						v2 = Fmt.compose([
 							"",
 							": ",
@@ -456,7 +476,7 @@ function described<
 							precision: null,
 							debugHex: null
 						}]);
-						v = format(v2);
+						v = RustString.format(v2);
 						return v;
 					} catch (thrown) {
 						unwound = true;
@@ -497,7 +517,7 @@ function described<
 		}
 	}
 }
-type Countdown = {
+export type Countdown = {
 	0: number;
 };
 export function next(self: Countdown): OptionType<number> {
@@ -509,7 +529,7 @@ export function next(self: Countdown): OptionType<number> {
 	self[0] = value;
 	return some(self[0]);
 }
-function counts<
+export function counts<
 	Source,
 	Associated0 = unknown
 >(source: Source, dictionary1: CountingRecord<Source, Associated0>, layout0: SortLayout | undefined, drop0?: (value: Source) => void): [OptionType<Associated0>, Associated0[]] {
@@ -558,7 +578,7 @@ function counts<
 							};
 							readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 							readonly Item_drop?: ((value: Associated0) => void) | undefined;
-						}, dropTaken?: (value: Taken) => void): Associated0[] => {
+						}, at?: LocationType, dropTaken?: (value: Taken) => void): Associated0[] => {
 							return Iter.collectVec(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), dictionary1.Count_drop, layout0);
 						} }, panicSite0, (value: Associated0[]): void => {
 							dropGlue0(value, dictionary1.Count_drop);
@@ -627,12 +647,12 @@ function counts<
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [string] = [described<Text, Refused, TextSequence>({} satisfies Text, [
+	const args: [RustStringType] = [described<Text, Refused, TextSequence, impl2Types["N"]>({} satisfies Text, [
 		1,
 		2,
 		3
-	] satisfies number[], impl2)] satisfies [string];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	] satisfies number[], impl2)] satisfies [RustStringType];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -646,8 +666,8 @@ export function main(): undefined {
 	}]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [string] = [described<Text, Refused, TextSequence>({} satisfies Text, [4, 13] satisfies number[], impl2)] satisfies [string];
-	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	const args3: [RustStringType] = [described<Text, Refused, TextSequence, impl2Types["N"]>({} satisfies Text, [4, 13] satisfies number[], impl2)] satisfies [RustStringType];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose(["", "\n"], args4, [{
 		arg: 0,
 		fill: " ",
@@ -661,13 +681,13 @@ export function main(): undefined {
 	}]);
 	print(v2);
 	let v3!: Arguments;
-	const args5: [string] = [described<Text, Refused, TextSequence>({} satisfies Text, [
+	const args5: [RustStringType] = [described<Text, Refused, TextSequence, impl2Types["N"]>({} satisfies Text, [
 		1,
 		2,
 		3,
 		4
-	] satisfies number[], impl2)] satisfies [string];
-	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	] satisfies number[], impl2)] satisfies [RustStringType];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["", "\n"], args6, [{
 		arg: 0,
 		fill: " ",
@@ -681,7 +701,7 @@ export function main(): undefined {
 	}]);
 	print(v3);
 	let v4!: Arguments;
-	const args7: [[OptionType<number>, number[]]] = [counts<Countdown, number>({ 0: 4 } satisfies Countdown, impl5(impl4), {
+	const args7: [[OptionType<number>, number[]]] = [counts<Countdown, number>({ 0: 4 } satisfies Countdown, impl5, {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -705,7 +725,7 @@ export function main(): undefined {
 	}]);
 	print(v4);
 	let v5!: Arguments;
-	const args9: [[OptionType<number>, number[]]] = [counts<Countdown, number>({ 0: 0 } satisfies Countdown, impl5(impl4), {
+	const args9: [[OptionType<number>, number[]]] = [counts<Countdown, number>({ 0: 0 } satisfies Countdown, impl5, {
 		size: 1,
 		align: 1,
 		copy: true,
@@ -733,173 +753,63 @@ export function main(): undefined {
 export const impl0 = { fmt: (arg0: Refused, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
 } };
-export function impl1(supertrait0: {
-	"fmt"(value: Refused, formatter: FormatterType): unknown;
-} & {
-	readonly trustedRandomAccess?: boolean | undefined;
-}): {
-	"reason"(arg0: Refused): string;
-	readonly Debug: {
-		"fmt"(value: Refused, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-} {
-	const record = {
-		reason: (arg0: Refused): string => {
-			return reason(arg0);
-		},
-		Debug: supertrait0
-	};
-	return record;
-}
+export const impl1 = {
+	reason: (arg0: Refused): RustStringType => {
+		return reason(arg0);
+	},
+	Debug: impl0
+};
 export const impl3 = {
 	element: (arg0: TextSequence | Ref<TextSequence>, arg1: number): ResultType<undefined, Refused> => {
 		return element(deref(arg0), arg1);
 	},
-	end: (arg0: TextSequence): ResultType<string, Refused> => {
+	end: (arg0: TextSequence): ResultType<RustStringType, Refused> => {
 		return end(arg0);
 	},
-	error_0: ({
-		...impl1(impl0),
-		Debug: impl0
-	} satisfies {
-		"reason"(arg0: Refused): string;
-		readonly Debug: {
-			"fmt"(value: Refused, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-	} & {
-		readonly Debug: {
-			"fmt"(value: Refused, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-	}) as {
-		"reason"(arg0: Refused): string;
-		readonly Debug: {
-			"fmt"(value: Refused, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-	} & {
-		readonly Debug: {
-			"fmt"(value: Refused, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-	}
+	error_0: impl1
 };
-export const impl2 = {
+export interface impl2Types extends WriterTypes {
+	readonly A0: Refused;
+	readonly A1: TextSequence;
+	readonly N: {
+		readonly N0: {
+			readonly A0: Refused;
+		};
+	};
+}
+export const impl2: {
+	"begin"(arg0: Text, arg1: number | bigint): ResultType<TextSequence, Refused>;
+	readonly error_0: DynBound<Refused, FailingObjectRecord<Refused>, FailingRecord<Refused>>;
+	readonly sequence_0: DynBound<TextSequence, {
+		"element"(arg0: TextSequence | Ref<TextSequence>, arg1: number): ResultType<undefined, Refused>;
+		"end"(arg0: TextSequence): ResultType<RustStringType, Refused>;
+		readonly error_0: DynBound<Refused, FailingObjectRecord<Refused>, FailingRecord<Refused>>;
+		readonly Error_drop?: ((value: Refused) => void) | undefined;
+	}, {
+		"element"(arg0: TextSequence | Ref<TextSequence>, arg1: number): ResultType<undefined, Refused>;
+		"end"(arg0: TextSequence): ResultType<RustStringType, Refused>;
+		readonly error_0: DynBound<Refused, FailingObjectRecord<Refused>, FailingRecord<Refused>>;
+		readonly Error_drop?: ((value: Refused) => void) | undefined;
+	}>;
+	readonly Error_drop?: ((value: Refused) => void) | undefined;
+	readonly Sequence_drop?: ((value: TextSequence) => void) | undefined;
+	readonly "#nested"?: impl2Types["N"] | undefined;
+} = {
 	begin: (arg0: Text, arg1: number | bigint): ResultType<TextSequence, Refused> => {
 		return begin(arg0, arg1);
 	},
-	error_0: ({
-		...impl1(impl0),
-		Debug: impl0
-	} satisfies {
-		"reason"(arg0: Refused): string;
-		readonly Debug: {
-			"fmt"(value: Refused, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-	} & {
-		readonly Debug: {
-			"fmt"(value: Refused, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-	}) as {
-		"reason"(arg0: Refused): string;
-		readonly Debug: {
-			"fmt"(value: Refused, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-	} & {
-		readonly Debug: {
-			"fmt"(value: Refused, formatter: FormatterType): unknown;
-		} & {
-			readonly trustedRandomAccess?: boolean | undefined;
-		};
-	},
+	error_0: impl1,
 	sequence_0: impl3
 };
 export const impl4 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return next(deref(arg0));
 } };
-export function impl5(supertrait0: {
-	readonly next: (iterator: Countdown, caller0?: LocationType) => OptionType<number>;
-	readonly sizeHint?: ((iterator: Countdown, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-	readonly count?: ((iterator: Countdown, caller0?: LocationType) => number | bigint) | undefined;
-	readonly last?: ((iterator: Countdown, caller0?: LocationType) => OptionType<number>) | undefined;
-	readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-	"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-	"any"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-	"all"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-	"find"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"rfind"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"position"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"rposition"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-	"forEach"?(iterator: Countdown, value: unknown, caller0?: LocationType): undefined;
-	"reduce"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"maxBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"minBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-	"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: LocationType): OptionType<number>;
-	"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-} & {
-	readonly Item_drop?: ((value: number) => void) | undefined;
-}): {
-	"firstCount"(arg0: Countdown | Ref<Countdown>): OptionType<number>;
-	readonly Iterator: {
-		readonly next: (iterator: Countdown, caller0?: LocationType) => OptionType<number>;
-		readonly sizeHint?: ((iterator: Countdown, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Countdown, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: Countdown, caller0?: LocationType) => OptionType<number>) | undefined;
-		readonly nth?: ((iterator: Countdown, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
-		"fold"?<Folded>(iterator: Countdown, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
-		"any"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: Countdown, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"rfind"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"position"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: Countdown, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"maxBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"minBy"?(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<number>;
-		"nthBack"?(iterator: Countdown, index: number | bigint, caller0?: LocationType): OptionType<number>;
-		"findMap"?<Mapped>(iterator: Countdown, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-	} & {
-		readonly Item_drop?: ((value: number) => void) | undefined;
-	};
-	readonly count_0: {
-		"fmt"(value: number, formatter: FormatterType): unknown;
-	} & {
-		readonly trustedRandomAccess?: boolean | undefined;
-	};
-	readonly count_1: {
-		readonly clone: (value: number, at?: LocationType) => number;
-	} & {
-		"cloneFrom"?(target: number | Ref<number>, source: number, at?: LocationType): undefined;
-	};
-	readonly count_2: {
-		readonly clone: (value: number, at?: LocationType) => number;
-	} & {
-		"cloneFrom"?(target: number | Ref<number>, source: number, at?: LocationType): undefined;
-	};
-	readonly Count_drop?: ((value: number) => void) | undefined;
-} {
-	const record2 = {
-		firstCount: (arg0: Countdown): OptionType<number> => {
-			return firstCount<Countdown, number>(arg0, supertrait0, record2);
-		},
-		count_0: U8.Debug,
-		count_1: U8.Clone,
-		count_2: U8.Clone,
-		Iterator: supertrait0
-	};
-	return record2;
-}
+export const impl5 = {
+	firstCount: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
+		return firstCount<Countdown, number>(arg0, impl4, impl5);
+	},
+	count_0: U8.Debug,
+	count_1: U8.Clone,
+	count_2: U8.Clone,
+	Iterator: impl4
+};

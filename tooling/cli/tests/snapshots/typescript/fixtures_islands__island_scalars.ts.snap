@@ -2,96 +2,112 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_islands.std-locations.ts";
-import { I8, I16, I32, U8, U16, U32, Bool, Char, Fmt, print, Island, Option } from "@rydshift/mirror";
+import { I8, I16, I32, U8, U16, U32, Bool, Char, Fmt, print, Island, Option, ExitCode } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument } from "@rydshift/mirror";
 import "./island_errors.ts";
 import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
-function flip(flag: boolean): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1827", Island.bool.lower(flag)));
+export function flip(flag: boolean): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2651", Island.bool.lower(flag)));
 }
-function scalarOf(letter: string): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1828", Island.char.lower(letter)));
+export function scalarOf(letter: string): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2652", Island.char.lower(letter)));
 }
-function letterOf(scalar: number): string {
-	return Island.char.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1829", Island.u32.lower(scalar)));
+export function letterOf(scalar: number): string {
+	return Island.char.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2653", Island.u32.lower(scalar)));
 }
-function nextLetter(letter: string): string {
-	return Island.char.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1830", Island.char.lower(letter)));
+export function nextLetter(letter: string): string {
+	return Island.char.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2654", Island.char.lower(letter)));
 }
-function bumpI8(value: number): number {
-	return Island.i8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1831", Island.i8.lower(value)));
+export function bumpI8(value: number): number {
+	return Island.i8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2655", Island.i8.lower(value)));
 }
-function bumpU8(value: number): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1832", Island.u8.lower(value)));
+export function bumpU8(value: number): number {
+	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2656", Island.u8.lower(value)));
 }
-function bumpI16(value: number): number {
-	return Island.i16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1833", Island.i16.lower(value)));
+export function bumpI16(value: number): number {
+	return Island.i16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2657", Island.i16.lower(value)));
 }
-function bumpU16(value: number): number {
-	return Island.u16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1834", Island.u16.lower(value)));
+export function bumpU16(value: number): number {
+	return Island.u16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2658", Island.u16.lower(value)));
 }
-function bumpI32(value: number): number {
-	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1835", Island.i32.lower(value)));
+export function bumpI32(value: number): number {
+	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2659", Island.i32.lower(value)));
 }
-function bumpU32(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1836", Island.u32.lower(value)));
+export function bumpU32(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2660", Island.u32.lower(value)));
 }
-function isLarge(value: number): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1837", Island.u8.lower(value)));
+export function isLarge(value: number): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2661", Island.u8.lower(value)));
 }
-function isNegative(value: number): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1838", Island.i8.lower(value)));
+export function isNegative(value: number): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2662", Island.i8.lower(value)));
 }
-function isFar(value: number): boolean {
-	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1839", Island.u16.lower(value)));
+export function isFar(value: number): boolean {
+	return Island.bool.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2663", Island.u16.lower(value)));
 }
-function widen(value: number): number {
-	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1840", Island.i8.lower(value)));
+export function widen(value: number): number {
+	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2664", Island.i8.lower(value)));
 }
-function widenUnsigned(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1841", Island.u16.lower(value)));
+export function widenUnsigned(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2665", Island.u16.lower(value)));
 }
-function lowByte(value: number): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1842", Island.u32.lower(value)));
+export function lowByte(value: number): number {
+	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2666", Island.u32.lower(value)));
 }
-function lowSignedByte(value: number): number {
-	return Island.i8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1843", Island.i32.lower(value)));
+export function lowSignedByte(value: number): number {
+	return Island.i8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2667", Island.i32.lower(value)));
 }
-function lowHalf(value: number): number {
-	return Island.u16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1844", Island.u32.lower(value)));
+export function lowHalf(value: number): number {
+	return Island.u16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2668", Island.u32.lower(value)));
 }
-function lowSignedHalf(value: number): number {
-	return Island.i16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1845", Island.i32.lower(value)));
+export function lowSignedHalf(value: number): number {
+	return Island.i16.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2669", Island.i32.lower(value)));
 }
-function highBit(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1846"));
+export function highBit(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2670"));
 }
-function allBits(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1847"));
+export function allBits(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2671"));
 }
-function lowest(): number {
-	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1848"));
+export function lowest(): number {
+	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2672"));
 }
-function nothing(): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:1849");
+export function nothing(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:2673");
 }
-function blendNarrow(flag: boolean, letter: string, small: number, byte: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1850", Island.bool.lower(flag), Island.char.lower(letter), Island.i8.lower(small), Island.u8.lower(byte)));
+export function blendNarrow(flag: boolean, letter: string, small: number, byte: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2674", Island.bool.lower(flag), Island.char.lower(letter), Island.i8.lower(small), Island.u8.lower(byte)));
 }
-function blendWide(short: number, half: number, whole: number, word: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1851", Island.i16.lower(short), Island.u16.lower(half), Island.i32.lower(whole), Island.u32.lower(word)));
+export function blendWide(short: number, half: number, whole: number, word: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2675", Island.i16.lower(short), Island.u16.lower(half), Island.i32.lower(whole), Island.u32.lower(word)));
 }
-function secondOfTwo(_: number, value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1852", Island.u32.lower(_), Island.u32.lower(value)));
+export function secondOfTwo(_: number, value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2676", Island.u32.lower(_), Island.u32.lower(value)));
 }
-function rebound(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1853", Island.u32.lower(value)));
+export function rebound(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2677", Island.u32.lower(value)));
 }
-function halved(value: number): OptionType<number> {
+export function exitOf(status: number): number {
+	const call = Island.begin();
+	Island.u8.encode(call, status);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2678", call);
+	const value = Island.i32.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function sameExit(code: number): number {
+	const call = Island.begin();
+	Island.i32.encode(call, code);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2679", call);
+	const value = Island.i32.decode(answer);
+	Island.finish(answer);
+	return value;
+}
+export function halved(value: number): OptionType<number> {
 	const call = Island.begin();
 	Island.i32.encode(call, value);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1854", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2680", call);
 	const value2 = Island.option(Island.i32).decode(answer);
 	Island.finish(answer);
 	return value2;
@@ -126,7 +142,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v);
-	loop: for (const item of [
+	const items: string[] = [
 		"a",
 		"\0",
 		"é",
@@ -134,8 +150,10 @@ export function main(): undefined {
 		"",
 		"😀",
 		"􏿿"
-	] satisfies string[]) {
-		const letter: string = item;
+	] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const letter: string = items[i] as string;
 		let v2!: Arguments;
 		const args3: [string, number, string] = [
 			letter,
@@ -189,7 +207,7 @@ export function main(): undefined {
 		]);
 		print(v2);
 	}
-	loop2: for (const item2 of [
+	const items2: number[] = [
 		65,
 		233,
 		128512,
@@ -198,8 +216,10 @@ export function main(): undefined {
 		1114111,
 		1114112,
 		4294967295
-	] satisfies number[]) {
-		const scalar: number = item2;
+	] satisfies number[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const scalar: number = items2[i2] as number;
 		let v3!: Arguments;
 		const args5: [number, string] = [scalar, letterOf(scalar)] satisfies [number, string];
 		const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], Char.Debug.fmt)] satisfies Argument[];
@@ -230,14 +250,16 @@ export function main(): undefined {
 		}]);
 		print(v3);
 	}
-	loop3: for (const item3 of [
+	const items3: number[] = [
 		-128,
 		-1,
 		0,
 		1,
 		127
-	] satisfies number[]) {
-		const value: number = item3;
+	] satisfies number[];
+	const len3 = items3.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const value: number = items3[i3] as number;
 		let v4!: Arguments;
 		const args7: [number, number, boolean, number] = [
 			value,
@@ -305,7 +327,7 @@ export function main(): undefined {
 		]);
 		print(v4);
 	}
-	loop4: for (const item4 of [
+	const items4: number[] = [
 		0,
 		1,
 		127,
@@ -313,8 +335,10 @@ export function main(): undefined {
 		200,
 		201,
 		255
-	] satisfies number[]) {
-		const value2: number = item4;
+	] satisfies number[];
+	const len4 = items4.length;
+	loop4: for (let i4 = 0; i4 < len4; i4 = i4 + 1) {
+		const value2: number = items4[i4] as number;
 		let v5!: Arguments;
 		const args9: [number, number, boolean] = [
 			value2,
@@ -368,14 +392,16 @@ export function main(): undefined {
 		]);
 		print(v5);
 	}
-	loop5: for (const item5 of [
+	const items5: number[] = [
 		-32768,
 		-1,
 		0,
 		1,
 		32767
-	] satisfies number[]) {
-		const value3: number = item5;
+	] satisfies number[];
+	const len5 = items5.length;
+	loop5: for (let i5 = 0; i5 < len5; i5 = i5 + 1) {
+		const value3: number = items5[i5] as number;
 		let v6!: Arguments;
 		const args11: [number, number] = [value3, bumpI16(value3)] satisfies [number, number];
 		const args12: Argument[] = [Fmt.arg(args11[0], I16.Display.fmt), Fmt.arg(args11[1], I16.Display.fmt)] satisfies Argument[];
@@ -406,7 +432,7 @@ export function main(): undefined {
 		}]);
 		print(v6);
 	}
-	loop6: for (const item6 of [
+	const items6: number[] = [
 		0,
 		1,
 		32767,
@@ -414,8 +440,10 @@ export function main(): undefined {
 		4e4,
 		40001,
 		65535
-	] satisfies number[]) {
-		const value4: number = item6;
+	] satisfies number[];
+	const len6 = items6.length;
+	loop6: for (let i6 = 0; i6 < len6; i6 = i6 + 1) {
+		const value4: number = items6[i6] as number;
 		let v7!: Arguments;
 		const args13: [number, number, boolean, number] = [
 			value4,
@@ -483,14 +511,16 @@ export function main(): undefined {
 		]);
 		print(v7);
 	}
-	loop7: for (const item7 of [
+	const items7: number[] = [
 		-2147483648,
 		-1,
 		0,
 		1,
 		2147483647
-	] satisfies number[]) {
-		const value5: number = item7;
+	] satisfies number[];
+	const len7 = items7.length;
+	loop7: for (let i7 = 0; i7 < len7; i7 = i7 + 1) {
+		const value5: number = items7[i7] as number;
 		let v8!: Arguments;
 		const args15: [number, number, number, number] = [
 			value5,
@@ -558,7 +588,7 @@ export function main(): undefined {
 		]);
 		print(v8);
 	}
-	loop8: for (const item8 of [
+	const items8: number[] = [
 		0,
 		1,
 		255,
@@ -567,8 +597,10 @@ export function main(): undefined {
 		2147483648,
 		4294967168,
 		4294967295
-	] satisfies number[]) {
-		const value6: number = item8;
+	] satisfies number[];
+	const len8 = items8.length;
+	loop8: for (let i8 = 0; i8 < len8; i8 = i8 + 1) {
+		const value6: number = items8[i8] as number;
 		let v9!: Arguments;
 		const args17: [number, number, number, number] = [
 			value6,
@@ -777,13 +809,15 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v14);
-	loop9: for (const item9 of [
+	const items9: number[] = [
 		-2147483648,
 		-3,
 		1,
 		9
-	] satisfies number[]) {
-		const value7: number = item9;
+	] satisfies number[];
+	const len9 = items9.length;
+	loop9: for (let i9 = 0; i9 < len9; i9 = i9 + 1) {
+		const value7: number = items9[i9] as number;
 		let v15!: Arguments;
 		const args29: [OptionType<OptionType<number>>, number] = [Option.map(((value: number): OptionType<number> => {
 			return value === 0 ? null : value;
@@ -816,5 +850,77 @@ export function main(): undefined {
 		}]);
 		print(v15);
 	}
+	let v16!: Arguments;
+	const args31: [number, number, boolean, boolean] = [
+		exitOf(3),
+		sameExit(1),
+		{
+			...ExitCode.PartialEq,
+			isEq: false
+		}.eq(sameExit(exitOf(255)), 255),
+		{
+			...ExitCode.PartialEq,
+			isEq: false
+		}.eq(sameExit(0), exitOf(1))
+	] satisfies [number, number, boolean, boolean];
+	const args32: Argument[] = [
+		Fmt.arg(args31[0], ExitCode.DebugUnix.fmt),
+		Fmt.arg(args31[1], ExitCode.DebugUnix.fmt),
+		Fmt.arg(args31[2], Bool.Display.fmt),
+		Fmt.arg(args31[3], Bool.Display.fmt)
+	] satisfies Argument[];
+	v16 = Fmt.compose([
+		"exit codes: ",
+		" ",
+		" ",
+		" ",
+		"\n"
+	], args32, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 3,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v16);
 	return;
 }

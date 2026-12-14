@@ -2,14 +2,14 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Fmt, Dyn, print, Vec, some, unwinding, Option, Range, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Fmt, Dyn, print, Vec, Ptr, some, unwinding, Option, Range, ref, deref, derefPlace, lent, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { DynType, OptionType, Arguments, Argument, ErasedIteratorRecord, Ref, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/forwarded_iterator_witnesses.rs", 13, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/forwarded_iterator_witnesses.rs", 22, 9);
 const panicSite2 = Location.at("tooling/fixtures/src/forwarded_iterator_witnesses.rs", 28, 14);
 const panicSite3 = Location.at("tooling/fixtures/src/forwarded_iterator_witnesses.rs", 32, 34);
 const panicSite4 = Location.at("tooling/fixtures/src/forwarded_iterator_witnesses.rs", 48, 81);
-type Countdown = {
+export type Countdown = {
 	0: number;
 };
 export function next(self: Countdown): OptionType<number> {
@@ -20,7 +20,7 @@ export function next(self: Countdown): OptionType<number> {
 		return some(self[0]);
 	}
 }
-function total<I>(iterator: I, dictionary1: {
+export function total<I>(iterator: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -94,7 +94,7 @@ function total<I>(iterator: I, dictionary1: {
 		}
 	}
 }
-function counted<I>(iterator: I, dictionary1: {
+export function counted<I>(iterator: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -143,7 +143,7 @@ function counted<I>(iterator: I, dictionary1: {
 		}
 	}
 }
-function folded<I>(iterator: I, dictionary1: {
+export function folded<I>(iterator: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -167,54 +167,24 @@ function folded<I>(iterator: I, dictionary1: {
 }, drop0?: (value: I) => void): number {
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound = false;
 		try {
 			live = false;
-			const held: I = iterator;
-			let s!: {
-				"call"(arg0: number, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
-			}["call"];
-			let live2 = true;
-			{
-				let unwound = false;
-				try {
-					s = (sum: number, item: number): number => {
-						return U32.add(U32.mul(sum, 10, panicSite3), item, panicSite3);
-					};
-					live2 = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live2) {
-							if (drop0 !== void 0) {
-								drop0(held);
-							}
-						}
-					}
-				}
-			}
-			return Iter.fold(Iter.fromRecordHybrid(held, dictionary1, drop0), 0, s);
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+			return Iter.fold(Iter.fromRecordHybrid(iterator, dictionary1, drop0), 0, (sum: number, item: number): number => {
+				return U32.add(U32.mul(sum, 10, panicSite3), item, panicSite3);
+			});
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(iterator);
 					}
 				}
 			});
-			throw thrown2;
+			throw thrown;
 		} finally {
-			if (!unwound2) {
+			if (!unwound) {
 				if (live) {
 					if (drop0 !== void 0) {
 						drop0(iterator);
@@ -224,7 +194,7 @@ function folded<I>(iterator: I, dictionary1: {
 		}
 	}
 }
-function back<I>(iterator: I, dictionary1: {
+export function back<I>(iterator: I, dictionary1: {
 	"nextBack"(iterator: I): OptionType<number>;
 }, dictionary2: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
@@ -253,7 +223,7 @@ function back<I>(iterator: I, dictionary1: {
 		...dictionary1
 	}));
 }
-function firsts<I>(iterator: I, dictionary1: {
+export function firsts<I>(iterator: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -278,7 +248,11 @@ function firsts<I>(iterator: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.next(Iter.fromRecordHybrid(iterator, dictionary1));
+			return Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return iterator;
+			}, (value: I) => {
+				iterator = value;
+			})), dictionary1));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -297,6 +271,7 @@ function firsts<I>(iterator: I, dictionary1: {
 	}
 }
 export function main(): undefined {
+	const concreteAddress = Ptr.storage(0n);
 	let v!: Arguments;
 	const args: [number] = [total<Countdown>({ 0: 4 } satisfies Countdown, Iter.boxedRecord({ next: (iterator: Countdown) => {
 		return next(iterator);
@@ -381,7 +356,7 @@ export function main(): undefined {
 	};
 	let live = true;
 	{
-		let unwound2 = false;
+		let unwound3 = false;
 		try {
 			let v3!: Arguments;
 			live = false;
@@ -464,7 +439,7 @@ export function main(): undefined {
 			};
 			let live2 = true;
 			{
-				let unwound = false;
+				let unwound2 = false;
 				try {
 					let v4!: Arguments;
 					live2 = false;
@@ -559,9 +534,35 @@ export function main(): undefined {
 					}]);
 					print(v7);
 					let v8!: Arguments;
-					const args15: [number] = [folded<Countdown>(borrowed, Iter.mutRefRecord(Iter.mutRefRecord({ next: (iterator: Countdown) => {
-						return next(iterator);
-					} }, true), true))] satisfies [number];
+					const lent2: Ref<Countdown> = ref(() => {
+						return borrowed;
+					}, (value2: Countdown) => {
+						borrowed = value2;
+					});
+					let given!: number;
+					{
+						let unwound = false;
+						try {
+							given = folded<Ref<Countdown>>(lent2, Iter.mutRefRecord(Iter.borrowedRecord(Iter.mutRefRecord({ next: (iterator: Countdown) => {
+								return next(iterator);
+							} }, true)), true));
+						} catch (thrown) {
+							unwound = true;
+							unwinding(thrown, () => {
+								{
+									lent2.v = derefPlace<Countdown>(lent2.v);
+								}
+							});
+							throw thrown;
+						} finally {
+							if (!unwound) {
+								{
+									lent2.v = derefPlace<Countdown>(lent2.v);
+								}
+							}
+						}
+					}
+					const args15: [number] = [given] satisfies [number];
 					const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
 					v8 = Fmt.compose(["", "\n"], args16, [{
 						arg: 0,
@@ -785,32 +786,32 @@ export function main(): undefined {
 					}]);
 					print(v13);
 					return;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
 						if (live2) {
 							Dyn.drop(mapped);
 						}
 					});
-					throw thrown;
+					throw thrown2;
 				} finally {
-					if (!unwound) {
+					if (!unwound2) {
 						if (live2) {
 							Dyn.drop(mapped);
 						}
 					}
 				}
 			}
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (live) {
 					Dyn.drop(object_);
 				}
 			});
-			throw thrown2;
+			throw thrown3;
 		} finally {
-			if (!unwound2) {
+			if (!unwound3) {
 				if (live) {
 					Dyn.drop(object_);
 				}

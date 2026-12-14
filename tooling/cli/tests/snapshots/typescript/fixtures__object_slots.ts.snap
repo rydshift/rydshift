@@ -1,0 +1,2759 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, Isize, U8, U32, F64, Char, Str, RustString, Fmt, Dyn, print, Vec, Mem, Ptr, some, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Unit, ref, cell, deref, derefPlace, FmtError, Discriminant, Location } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, FmtErrorType, RustStringType, WriteRecord, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/object_slots.rs", 26, 9);
+const panicSite1 = Location.at("tooling/fixtures/src/object_slots.rs", 30, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/object_slots.rs", 65, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/object_slots.rs", 97, 9);
+function dropGlue0(value: Square): void {
+	drop(value);
+}
+export type ShapeRecord<Self> = {
+	"area"(arg0: Self): number;
+	"grow"(arg0: Self | Ref<Self>): number;
+};
+export type ShapeObjectRecord<Self> = {
+	"area"(arg0: Self): number;
+	"grow"(arg0: Self | Ref<Self>): number;
+};
+export type Square = {
+	0: number;
+};
+export function area(self: Square): number {
+	return U32.mul(self[0], self[0], panicSite0);
+}
+export function grow(self: Square): number {
+	self[0] = U32.add(self[0], 1, panicSite1);
+	return self[0];
+}
+export function drop(self: Square): undefined {
+	let v!: Arguments;
+	const args: [number] = [self[0]] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["drop ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export type Holder<T> = {
+	item: T | Ref<T>;
+	count: number;
+};
+export function boxed(side: number): DynType<{
+	"area"(arg0: unknown): number;
+	"grow"(arg0: unknown): number;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}> {
+	let v!: DynType<{
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"grow"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	const vt = impl0;
+	v = {
+		data: { 0: side } satisfies Square,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "fixtures::object_slots::Square",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Shape: vt,
+			[Dyn.DROP_GLUE]: dropGlue0
+		}
+	};
+	return v;
+}
+export function pointed(slot: Ref<DynType<{
+	"area"(arg0: unknown): number;
+	"grow"(arg0: unknown): number;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>>, other: DynType<{
+	"area"(arg0: unknown): number;
+	"grow"(arg0: unknown): number;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>): undefined {
+	slot.v = other;
+	return;
+}
+export function lent(slot: Ref<DynType<{
+	"area"(arg0: unknown): number;
+	"grow"(arg0: unknown): number;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>>, other: DynType<{
+	"area"(arg0: unknown): number;
+	"grow"(arg0: unknown): number;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>): undefined {
+	const dyn: DynType<{
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"grow"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(slot.v);
+	dyn.vtable.grow(Dyn.place(dyn));
+	slot.v = other;
+	const dyn2: DynType<{
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"grow"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = deref(slot.v);
+	dyn2.vtable.grow(Dyn.place(dyn2));
+	return;
+}
+export function replaced<T>(slot: T | Ref<T>, other: T, drop0?: (value: T) => void): T {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: T | Ref<T> = slot;
+			live = false;
+			return Mem.replaceThrough(s, other);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(other);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(other);
+					}
+				}
+			}
+		}
+	}
+}
+export function called(slot: Ref<Ref<{
+	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+}["call"]>>): number {
+	return U32.add(U32.add(slot.v.v(1, Location.stdAt(stdSite0), Location.stdAt(stdSite0)), slot.v.v(2, Location.stdAt(stdSite0), Location.stdAt(stdSite0)), panicSite2), slot.v.v(3, Location.stdAt(stdSite0), Location.stdAt(stdSite0)), panicSite2);
+}
+export function same<T>(value: T, drop0?: (value: T) => void): T {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			live = false;
+			return value;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function inner(shape: DynType<{
+	"area"(arg0: unknown): number;
+	"grow"(arg0: unknown): number;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>): DynType<{
+	"area"(arg0: unknown): number;
+	"grow"(arg0: unknown): number;
+} & {
+	readonly Shape: {
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}> {
+	let v!: DynType<{
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"grow"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	v = shape;
+	return v;
+}
+export function slots(): undefined {
+	const squareAddress = Ptr.storage(0n);
+	const otherAddress = Ptr.storage(0n);
+	const oneAddress = Ptr.storage(0n);
+	const twoAddress = Ptr.storage(0n);
+	let square!: Square;
+	let other!: Square;
+	const patternValue = [{ 0: 3 } satisfies Square, { 0: 2 } satisfies Square] satisfies [Square, Square];
+	true && (square = patternValue[0], true) && (other = patternValue[1], true);
+	{
+		let unwound2 = false;
+		try {
+			const vt = impl0;
+			let held2: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = {
+				data: square,
+				layout: {
+					size: 4,
+					align: 4,
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "fixtures::object_slots::Square",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt,
+					Shape: vt
+				}
+			};
+			let v!: Arguments;
+			const dyn: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(held2);
+			const args: [number] = [dyn.vtable.area(dyn.data)] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			const s: Ref<DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>> = ref(() => {
+				return held2;
+			}, (value: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>) => {
+				held2 = value;
+			});
+			const vt2 = impl0;
+			pointed(s, {
+				data: other,
+				layout: {
+					size: 4,
+					align: 4,
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "fixtures::object_slots::Square",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt2,
+					Shape: vt2
+				}
+			});
+			let v2!: Arguments;
+			const dyn2: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(held2);
+			const args3: [number] = [dyn2.vtable.area(dyn2.data)] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			const s2: Ref<DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>> = ref(() => {
+				return held2;
+			}, (value2: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>) => {
+				held2 = value2;
+			});
+			const vt3 = impl0;
+			const before: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = replaced<DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>(s2, {
+				data: square,
+				layout: {
+					size: 4,
+					align: 4,
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "fixtures::object_slots::Square",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt3,
+					Shape: vt3
+				}
+			});
+			let v3!: Arguments;
+			const dyn3: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(before);
+			const s3: number = dyn3.vtable.area(dyn3.data);
+			const dyn4: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(held2);
+			const args5: [number, number] = [s3, dyn4.vtable.area(dyn4.data)] satisfies [number, number];
+			const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt), Fmt.arg(args5[1], U32.Display.fmt)] satisfies Argument[];
+			v3 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			let one!: Square;
+			let two!: Square;
+			const patternValue2 = [{ 0: 10 } satisfies Square, { 0: 20 } satisfies Square] satisfies [Square, Square];
+			true && (one = patternValue2[0], true) && (two = patternValue2[1], true);
+			{
+				let unwound = false;
+				try {
+					const vt4 = impl0;
+					let held3: DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = {
+						data: one,
+						layout: {
+							size: 4,
+							align: 4,
+							copy: false,
+							freeze: true,
+							dropFree: false,
+							name: "fixtures::object_slots::Square",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt4,
+							Shape: vt4
+						}
+					};
+					const s4: Ref<DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>> = ref(() => {
+						return held3;
+					}, (value3: DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>) => {
+						held3 = value3;
+					});
+					const vt5 = impl0;
+					lent(s4, {
+						data: two,
+						layout: {
+							size: 4,
+							align: 4,
+							copy: false,
+							freeze: true,
+							dropFree: false,
+							name: "fixtures::object_slots::Square",
+							identity: "[identity]",
+							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+						},
+						vtable: {
+							...vt5,
+							Shape: vt5
+						}
+					});
+					const again: Ref<DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>> = ref(() => {
+						return held3;
+					}, (value4: DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>) => {
+						held3 = value4;
+					});
+					let v4!: Arguments;
+					const dyn5: DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(again.v);
+					const args7: [number] = [dyn5.vtable.grow(Dyn.place(dyn5))] satisfies [number];
+					const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["", "\n"], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					const deeper: Ref<Ref<DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>>> = cell(ref(() => {
+						return held3;
+					}, (value5: DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}>) => {
+						held3 = value5;
+					}));
+					let v5!: Arguments;
+					const dyn6: DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(deeper.v.v);
+					const args9: [number] = [dyn6.vtable.grow(Dyn.place(dyn6))] satisfies [number];
+					const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					let v6!: Arguments;
+					const args11: [number, number] = [area(one), area(two)] satisfies [number, number];
+					const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt), Fmt.arg(args11[1], U32.Display.fmt)] satisfies Argument[];
+					v6 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args12, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v6);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						let failure!: unknown;
+						try {
+							dropGlue0(two);
+						} catch (error) {
+							failure = continued(failure, error);
+						}
+						try {
+							dropGlue0(one);
+						} catch (error2) {
+							failure = continued(failure, error2);
+						}
+						if (failure !== void 0) {
+							throw continueUnwinding(failure);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						let failure!: unknown;
+						try {
+							dropGlue0(two);
+						} catch (error) {
+							failure = continued(failure, error);
+						}
+						try {
+							dropGlue0(one);
+						} catch (error2) {
+							failure = continued(failure, error2);
+						}
+						if (failure !== void 0) {
+							throw continueUnwinding(failure);
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				let failure2!: unknown;
+				try {
+					dropGlue0(other);
+				} catch (error3) {
+					failure2 = continued(failure2, error3);
+				}
+				try {
+					dropGlue0(square);
+				} catch (error4) {
+					failure2 = continued(failure2, error4);
+				}
+				if (failure2 !== void 0) {
+					throw continueUnwinding(failure2);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				let failure2!: unknown;
+				try {
+					dropGlue0(other);
+				} catch (error3) {
+					failure2 = continued(failure2, error3);
+				}
+				try {
+					dropGlue0(square);
+				} catch (error4) {
+					failure2 = continued(failure2, error4);
+				}
+				if (failure2 !== void 0) {
+					throw continueUnwinding(failure2);
+				}
+			}
+		}
+	}
+}
+export function standard(): undefined {
+	const textAddress = Ptr.storage(0n);
+	let total: number = 0;
+	let adds: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = (item: number): number => {
+		total = U32.add(total, item, panicSite3);
+		return total;
+	};
+	let held2: Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]> = ref(() => {
+		return adds;
+	}, (value: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]) => {
+		adds = value;
+	});
+	let v!: Arguments;
+	const args: [number, number] = [called(ref(() => {
+		return held2;
+	}, (value2: Ref<{
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]>) => {
+		held2 = value2;
+	})), held2.v(5, Location.stdAt(stdSite0), Location.stdAt(stdSite0))] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let text: RustStringType = RustString.new();
+	const vt = RustString.FmtWrite;
+	let written: DynType<{
+		readonly FmtWrite: WriteRecord<unknown>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = Ptr.dynPlaced(Dyn.lent(ref(() => {
+		return text;
+	}, (value3: RustStringType) => {
+		text = value3;
+	}), {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}, {
+		...vt,
+		FmtWrite: vt,
+		[Dyn.PLACED]: true
+	}), textAddress);
+	let v2!: Arguments;
+	const args3: [ResultType<undefined, FmtErrorType>] = [{
+		writeStr: (writer: DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}> | Ref<DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: string) => {
+			return deref(writer).vtable.FmtWrite.writeStr(Dyn.place(deref(writer)), operand);
+		},
+		writeChar: (writer: DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}> | Ref<DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: string) => {
+			return deref(writer).vtable.FmtWrite.writeChar(Dyn.place(deref(writer)), operand);
+		},
+		writeFmt: (writer: DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}> | Ref<DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: Arguments) => {
+			return deref(writer).vtable.FmtWrite.writeFmt(Dyn.place(deref(writer)), operand);
+		}
+	}.writeStr(ref(() => {
+		return written;
+	}, (value4: DynType<{
+		readonly FmtWrite: WriteRecord<unknown>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		written = value4;
+	}).v, "ab")] satisfies [ResultType<undefined, FmtErrorType>];
+	const args4: Argument[] = [Fmt.arg(args3[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [ResultType<undefined, FmtErrorType>, RustStringType] = [{
+		writeStr: (writer: DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}> | Ref<DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: string) => {
+			return deref(writer).vtable.FmtWrite.writeStr(Dyn.place(deref(writer)), operand);
+		},
+		writeChar: (writer: DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}> | Ref<DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: string) => {
+			return deref(writer).vtable.FmtWrite.writeChar(Dyn.place(deref(writer)), operand);
+		},
+		writeFmt: (writer: DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}> | Ref<DynType<{
+			readonly FmtWrite: WriteRecord<unknown>;
+		} & {
+			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+			readonly [Dyn.COPY_KEY]?: string;
+			readonly [Dyn.PLACED]?: boolean;
+		}>>, operand: Arguments) => {
+			return deref(writer).vtable.FmtWrite.writeFmt(Dyn.place(deref(writer)), operand);
+		}
+	}.writeFmt(written, Fmt.compose(["5"], [], [])), text] satisfies [ResultType<undefined, FmtErrorType>, RustStringType];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Unit.Debug, FmtError.Debug).fmt), Fmt.arg(args5[1], RustString.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const vt2 = { typeId: "[identity]" };
+	let any_: DynType<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: 3,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "i32",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Any: vt2,
+			[Dyn.PLACED]: true
+		}
+	};
+	const slot: Ref<DynType<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>> = ref(() => {
+		return any_;
+	}, (value5: DynType<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		any_ = value5;
+	});
+	const vt3 = { typeId: "[identity]" };
+	const value6: DynType<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: "text",
+		layout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt3,
+			Any: vt3,
+			[Dyn.PLACED]: true
+		}
+	};
+	slot.v = value6;
+	let v4!: Arguments;
+	const object_: DynType<{
+		readonly typeId: string;
+	} & {
+		readonly Any: {
+			readonly typeId: string;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = any_;
+	const identity = "[identity]";
+	const args7: [OptionType<string>] = [Dyn.holds<string>(object_.data, object_.vtable, identity) ? some(object_.data) : null] satisfies [OptionType<string>];
+	const args8: Argument[] = [Fmt.arg(args7[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
+export function bound(): undefined {
+	let first: DynType<{
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"grow"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = boxed(100);
+	{
+		let unwound2 = false;
+		try {
+			const borrowed: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = first;
+			let v!: Arguments;
+			const dyn: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(borrowed);
+			const args: [number] = [dyn.vtable.grow(Dyn.place(dyn))] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			let second: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = boxed(200);
+			{
+				let unwound = false;
+				try {
+					let borrowed2: DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = second;
+					let v2!: Arguments;
+					const dyn2: DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(borrowed2);
+					const args3: [number] = [dyn2.vtable.grow(Dyn.place(dyn2))] satisfies [number];
+					const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+					v2 = Fmt.compose(["", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v2);
+					borrowed2 = first;
+					let v3!: Arguments;
+					const dyn3: DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(borrowed2);
+					const args5: [number] = [dyn3.vtable.grow(Dyn.place(dyn3))] satisfies [number];
+					const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+					v3 = Fmt.compose(["", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v3);
+					const typed: DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = second;
+					let v4!: Arguments;
+					const dyn4: DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(typed);
+					const args7: [number] = [dyn4.vtable.grow(Dyn.place(dyn4))] satisfies [number];
+					const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["", "\n"], args8, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					const reborrowed: DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = second;
+					const again: DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = reborrowed;
+					let v5!: Arguments;
+					const dyn5: DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = deref(again);
+					const args9: [number] = [dyn5.vtable.area(dyn5.data)] satisfies [number];
+					const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					const moved: DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = first;
+					const moved2: DynType<{
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					} & {
+						readonly Shape: {
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						};
+					} & {
+						readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+						readonly [Dyn.COPY_KEY]?: string;
+						readonly [Dyn.PLACED]?: boolean;
+					}> = moved;
+					let grow2: {
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+					}["call"] = (): number => {
+						const dyn6: DynType<{
+							"area"(arg0: unknown): number;
+							"grow"(arg0: unknown): number;
+						} & {
+							readonly Shape: {
+								"area"(arg0: unknown): number;
+								"grow"(arg0: unknown): number;
+							};
+						} & {
+							readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+							readonly [Dyn.COPY_KEY]?: string;
+							readonly [Dyn.PLACED]?: boolean;
+						}> = deref(moved2);
+						return dyn6.vtable.grow(Dyn.place(dyn6));
+					};
+					let v6!: Arguments;
+					const args11: [number, number] = [ref(() => {
+						return grow2;
+					}, (value: {
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+					}["call"]) => {
+						grow2 = value;
+					}).v(), ref(() => {
+						return grow2;
+					}, (value2: {
+						"call"(caller0?: LocationType, traitCaller?: LocationType): number;
+					}["call"]) => {
+						grow2 = value2;
+					}).v()] satisfies [number, number];
+					const args12: Argument[] = [Fmt.arg(args11[0], U32.Display.fmt), Fmt.arg(args11[1], U32.Display.fmt)] satisfies Argument[];
+					v6 = Fmt.compose([
+						"",
+						" ",
+						"\n"
+					], args12, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}, {
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v6);
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						Dyn.drop(second);
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						Dyn.drop(second);
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				Dyn.drop(first);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				Dyn.drop(first);
+			}
+		}
+	}
+}
+export function held(): undefined {
+	let shape: DynType<{
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"grow"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = boxed(300);
+	{
+		let unwound = false;
+		try {
+			const pair: [DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>, number] = [shape, 1] satisfies [DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>, number];
+			let v!: Arguments;
+			const dyn: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(pair[0]);
+			const args: [number, number] = [dyn.vtable.grow(Dyn.place(dyn)), pair[1]] satisfies [number, number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+			v = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v);
+			let first!: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>;
+			let second!: number;
+			const patternValue = [shape, 2] satisfies [DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>, number];
+			true && (first = patternValue[0], true) && (second = patternValue[1], true);
+			let v2!: Arguments;
+			const dyn2: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(first);
+			const args3: [number, number] = [dyn2.vtable.grow(Dyn.place(dyn2)), second] satisfies [number, number];
+			const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt), Fmt.arg(args3[1], I32.Display.fmt)] satisfies Argument[];
+			v2 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v2);
+			let optional: OptionType<DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>> = some(shape);
+			let v3!: Arguments;
+			const args5: [OptionType<number>] = [Option.map(Option.asMut(ref(() => {
+				return optional;
+			}, (value: OptionType<DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>) => {
+				optional = value;
+			}), true), (shape2: Ref<DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>): number => {
+				const dyn3: DynType<{
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				} & {
+					readonly Shape: {
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}> = deref(shape2.v);
+				return dyn3.vtable.grow(Dyn.place(dyn3));
+			})] satisfies [OptionType<number>];
+			const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v3 = Fmt.compose(["", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			const items: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>[] = [shape] satisfies DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>[];
+			const len = items.length;
+			loop: for (let i = 0; i < len; i = i + 1) {
+				const each: DynType<{
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				} & {
+					readonly Shape: {
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}> = items[i] as DynType<{
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				} & {
+					readonly Shape: {
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>;
+				let v4!: Arguments;
+				const dyn4: DynType<{
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				} & {
+					readonly Shape: {
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}> = deref(each);
+				const args7: [number] = [dyn4.vtable.grow(Dyn.place(dyn4))] satisfies [number];
+				const args8: Argument[] = [Fmt.arg(args7[0], U32.Display.fmt)] satisfies Argument[];
+				v4 = Fmt.compose(["", "\n"], args8, [{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}]);
+				print(v4);
+			}
+			const holder: Holder<DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>> = {
+				item: shape,
+				count: 1
+			} satisfies Holder<DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>;
+			let v5!: Arguments;
+			const dyn5: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(derefPlace<DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>((holder.item as unknown) as DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>));
+			const args9: [number, number] = [dyn5.vtable.grow(Dyn.place(dyn5)), holder.count] satisfies [number, number];
+			const args10: Argument[] = [Fmt.arg(args9[0], U32.Display.fmt), Fmt.arg(args9[1], U32.Display.fmt)] satisfies Argument[];
+			v5 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args10, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v5);
+			let shapes: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>[] = Vec.made(Vec.new(), {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				},
+				copy: false,
+				freeze: true,
+				dropFree: true,
+				name: "&mut dyn fixtures::object_slots::Shape",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) satisfies DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>[];
+			Vec.push(shapes, shape);
+			let v6!: Arguments;
+			const args11: [OptionType<number>] = [Option.map(Vec.firstMut(shapes), (shape3: Ref<DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>): number => {
+				const dyn6: DynType<{
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				} & {
+					readonly Shape: {
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}> = deref(shape3.v);
+				return dyn6.vtable.grow(Dyn.place(dyn6));
+			})] satisfies [OptionType<number>];
+			const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
+			v6 = Fmt.compose(["", "\n"], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v6);
+			let v7!: Arguments;
+			const dyn7: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(derefPlace<DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>(same<DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>>(shape)));
+			const args13: [number] = [dyn7.vtable.grow(Dyn.place(dyn7))] satisfies [number];
+			const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt)] satisfies Argument[];
+			v7 = Fmt.compose(["", "\n"], args14, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v7);
+			let v8!: Arguments;
+			const dyn8: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(shape);
+			const args15: [number] = [dyn8.vtable.grow(Dyn.place(dyn8))] satisfies [number];
+			const args16: Argument[] = [Fmt.arg(args15[0], U32.Display.fmt)] satisfies Argument[];
+			v8 = Fmt.compose(["", "\n"], args16, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v8);
+			let v9!: Arguments;
+			const dyn9: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(inner(shape));
+			const args17: [number] = [dyn9.vtable.grow(Dyn.place(dyn9))] satisfies [number];
+			const args18: Argument[] = [Fmt.arg(args17[0], U32.Display.fmt)] satisfies Argument[];
+			v9 = Fmt.compose(["", "\n"], args18, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v9);
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				Dyn.drop(shape);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				Dyn.drop(shape);
+			}
+		}
+	}
+}
+export function chosen(which: boolean): undefined {
+	const held2: DynType<{
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"grow"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = boxed(400);
+	let s!: DynType<{
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"grow"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = boxed(500);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Dyn.drop(held2);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Dyn.drop(held2);
+				}
+			}
+		}
+	}
+	let one!: DynType<{
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"grow"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	let two!: DynType<{
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"grow"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	const patternValue = [held2, s] satisfies [DynType<{
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"grow"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>, DynType<{
+		"area"(arg0: unknown): number;
+		"grow"(arg0: unknown): number;
+	} & {
+		readonly Shape: {
+			"area"(arg0: unknown): number;
+			"grow"(arg0: unknown): number;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>];
+	true && (one = patternValue[0], true) && (two = patternValue[1], true);
+	{
+		let unwound2 = false;
+		try {
+			const c: boolean = which;
+			let v3!: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>;
+			if (c) {
+				let v!: DynType<{
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				} & {
+					readonly Shape: {
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>;
+				v = one;
+				v3 = v;
+			} else {
+				let v2!: DynType<{
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				} & {
+					readonly Shape: {
+						"area"(arg0: unknown): number;
+						"grow"(arg0: unknown): number;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}>;
+				v2 = two;
+				v3 = v2;
+			}
+			const picked: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = v3;
+			let v4!: Arguments;
+			const dyn: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(picked);
+			const args: [number] = [dyn.vtable.grow(Dyn.place(dyn))] satisfies [number];
+			const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+			v4 = Fmt.compose(["", "\n"], args2, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			let v5!: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>;
+			let matched: boolean = false;
+			if (!matched && which === true) {
+				matched = true;
+				v5 = one;
+			}
+			if (!matched && which === false) {
+				matched = true;
+				v5 = two;
+			}
+			if (!matched) {
+				v5 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+			}
+			const matched2: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = v5;
+			let v6!: Arguments;
+			const dyn2: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(matched2);
+			const args3: [number] = [dyn2.vtable.grow(Dyn.place(dyn2))] satisfies [number];
+			const args4: Argument[] = [Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];
+			v6 = Fmt.compose(["", "\n"], args4, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v6);
+			let v7!: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}>;
+			v7 = one;
+			const blocked: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = v7;
+			let v8!: Arguments;
+			const dyn3: DynType<{
+				"area"(arg0: unknown): number;
+				"grow"(arg0: unknown): number;
+			} & {
+				readonly Shape: {
+					"area"(arg0: unknown): number;
+					"grow"(arg0: unknown): number;
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = deref(blocked);
+			const args5: [number] = [dyn3.vtable.grow(Dyn.place(dyn3))] satisfies [number];
+			const args6: Argument[] = [Fmt.arg(args5[0], U32.Display.fmt)] satisfies Argument[];
+			v8 = Fmt.compose(["", "\n"], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v8);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				let failure!: unknown;
+				try {
+					Dyn.drop(two);
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					Dyn.drop(one);
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				let failure!: unknown;
+				try {
+					Dyn.drop(two);
+				} catch (error) {
+					failure = continued(failure, error);
+				}
+				try {
+					Dyn.drop(one);
+				} catch (error2) {
+					failure = continued(failure, error2);
+				}
+				if (failure !== void 0) {
+					throw continueUnwinding(failure);
+				}
+			}
+		}
+	}
+}
+export function expanded(): undefined {
+	const vt = I32.Debug;
+	const seven: unknown = {
+		data: 7,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "i32",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Debug: vt,
+			[Dyn.PLACED]: true
+		}
+	};
+	let v!: Arguments;
+	const vt2 = Str.Debug;
+	const args: [unknown, unknown] = [{
+		data: "text",
+		layout: {
+			size: 16,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 1n,
+				end: 18446744073709551615n
+			},
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "&str",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Debug: vt2,
+			[Dyn.PLACED]: true
+		}
+	}, seven] satisfies [unknown, unknown];
+	const args2: Argument[] = [Fmt.arg(args[1], (Dyn.Debug as {
+		"fmt"(value: unknown, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}).fmt), Fmt.arg(args[0], (Dyn.Debug as {
+		"fmt"(value: unknown, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const vt3 = Char.Debug;
+	const s: unknown = {
+		data: "c",
+		layout: {
+			size: 4,
+			align: 4,
+			niche: {
+				offset: 0,
+				bytes: 4,
+				start: 0n,
+				end: 1114111n
+			},
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "char",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt3,
+			Debug: vt3,
+			[Dyn.PLACED]: true
+		}
+	};
+	const s2: unknown = seven;
+	const vt4 = Option.Debug(F64.Debug);
+	const held2: unknown[] = [
+		s,
+		s2,
+		{
+			data: some(1.5),
+			layout: {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 1n
+				},
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "core::option::Option<f64>",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([{
+					name: "None",
+					value: 0
+				}, {
+					name: "Some",
+					value: 1
+				}], Isize.Debug, Isize.Hash)
+			},
+			vtable: {
+				...vt4,
+				Debug: vt4,
+				[Dyn.PLACED]: true
+			}
+		}
+	] satisfies unknown[];
+	let v2!: Arguments;
+	const args3: [unknown[]] = [held2] satisfies [unknown[]];
+	const args4: Argument[] = [Fmt.arg(args3[0], Vec.Debug(Dyn.Debug as {
+		"fmt"(value: unknown, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let first!: unknown;
+	let second!: number;
+	const vt5 = I32.Debug;
+	let patternValue: [unknown, number] = [{
+		data: 2,
+		layout: {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "i32",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt5,
+			Debug: vt5,
+			[Dyn.PLACED]: true
+		}
+	}, 3] satisfies [unknown, number];
+	true && (first = patternValue[0], true) && (second = patternValue[1], true);
+	let v3!: Arguments;
+	const args5: [unknown, number] = [first, second] satisfies [unknown, number];
+	const args6: Argument[] = [Fmt.arg(args5[0], (Dyn.Debug as {
+		"fmt"(value: unknown, formatter: FormatterType): unknown;
+	} & {
+		readonly trustedRandomAccess?: boolean | undefined;
+	}).fmt), Fmt.arg(args5[1], I32.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export function main(): undefined {
+	slots();
+	standard();
+	expanded();
+	bound();
+	held();
+	chosen(true);
+	chosen(false);
+	return;
+}
+export const impl0 = {
+	area: (arg0: Square): number => {
+		return area(arg0);
+	},
+	grow: (arg0: Square | Ref<Square>): number => {
+		return grow(deref(arg0));
+	}
+};

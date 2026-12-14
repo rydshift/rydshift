@@ -8,7 +8,7 @@ const panicSite0 = Location.at("tooling/fixtures/src/program_iterator_arguments.
 function dropGlue0(value: Countdown): void {
 	drop(value);
 }
-type Countdown = {
+export type Countdown = {
 	left: number;
 };
 export function clone(self: Countdown): Countdown {
@@ -41,7 +41,7 @@ export function drop(self: Countdown): undefined {
 	print(v);
 	return;
 }
-function chained<J>(other: J, dictionary1: {
+export function chained<J>(other: J, dictionary1: {
 	readonly next: (iterator: J, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: J, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: J, caller0?: LocationType) => number | bigint) | undefined;
@@ -108,7 +108,7 @@ function chained<J>(other: J, dictionary1: {
 		}
 	}
 }
-function zipped<J>(other: J, dictionary1: {
+export function zipped<J>(other: J, dictionary1: {
 	readonly next: (iterator: J, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: J, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: J, caller0?: LocationType) => number | bigint) | undefined;
@@ -175,7 +175,7 @@ function zipped<J>(other: J, dictionary1: {
 		}
 	}
 }
-function cycled<I>(iterator: I, dictionary1: {
+export function cycled<I>(iterator: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -435,31 +435,6 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const s4: unknown = Vec.new() satisfies unknown;
-	const held: Countdown = { left: 1 } satisfies Countdown;
-	let s3!: Countdown;
-	let live = true;
-	{
-		let unwound = false;
-		try {
-			s3 = { left: 2 } satisfies Countdown;
-			live = false;
-		} catch (thrown) {
-			unwound = true;
-			unwinding(thrown, () => {
-				if (live) {
-					dropGlue0(held);
-				}
-			});
-			throw thrown;
-		} finally {
-			if (!unwound) {
-				if (live) {
-					dropGlue0(held);
-				}
-			}
-		}
-	}
 	const iterable4 = {
 		intoIter: (value: Countdown) => {
 			return value;
@@ -469,7 +444,7 @@ export function main(): undefined {
 		} },
 		IntoIter_drop: dropGlue0
 	};
-	const nested: number[] = Iter.collectVec(Iter.flattenInto<Countdown, number>(Vec.intoIter<Countdown>(Vec.made([held, s3] satisfies Countdown[], {
+	const nested: number[] = Iter.collectVec(Iter.flattenInto<Countdown, number>(Vec.intoIter<Countdown>(Vec.made([{ left: 1 } satisfies Countdown, { left: 2 } satisfies Countdown] satisfies Countdown[], {
 		size: 4,
 		align: 4,
 		copy: false,
@@ -519,9 +494,9 @@ export function main(): undefined {
 	}, "keeps", (value: Countdown) => {
 		return Iter.fromRecordHybrid(iterable5.intoIter(value), iterable5.intoIter_0, dropGlue0);
 	});
-	let live2 = true;
+	let live = true;
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
 			let v8!: Arguments;
 			const args15: [OptionType<number>] = [Iter.next(partly)] satisfies [OptionType<number>];
@@ -541,13 +516,13 @@ export function main(): undefined {
 			const copy: FlatMapIter<number, Countdown, number> = Iter.cloneFlatMap<number, Countdown, number>(Range.Clone(U32.Clone), Closure.cloneShared<{
 				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): Countdown;
 			}["call"]>(), Iter.cloneRecord(impl0)).clone(partly);
-			let live3 = true;
+			let live2 = true;
 			{
-				let unwound2 = false;
+				let unwound = false;
 				try {
 					let v9!: Arguments;
-					live2 = false;
-					const s5: number[] = Iter.collectVec(partly, void 0, {
+					live = false;
+					const s3: number[] = Iter.collectVec(partly, void 0, {
 						size: 4,
 						align: 4,
 						copy: true,
@@ -557,8 +532,8 @@ export function main(): undefined {
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					});
-					live3 = false;
-					const args17: [number[], number[]] = [s5, Iter.collectVec(copy, void 0, {
+					live2 = false;
+					const args17: [number[], number[]] = [s3, Iter.collectVec(copy, void 0, {
 						size: 4,
 						align: 4,
 						copy: true,
@@ -639,33 +614,33 @@ export function main(): undefined {
 					}]);
 					print(v11);
 					return;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live3) {
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
 							Iter.drop(copy);
 						}
 					});
-					throw thrown2;
+					throw thrown;
 				} finally {
-					if (!unwound2) {
-						if (live3) {
+					if (!unwound) {
+						if (live2) {
 							Iter.drop(copy);
 						}
 					}
 				}
 			}
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
-				if (live2) {
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
 					Iter.drop(partly);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
-				if (live2) {
+			if (!unwound2) {
+				if (live) {
 					Iter.drop(partly);
 				}
 			}

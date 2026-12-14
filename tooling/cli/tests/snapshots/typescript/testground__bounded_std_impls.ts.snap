@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, I64, U8, U64, Usize, IntegerCrossing, F32, F64, Bool, Atomic, Char, Str, RustString, Fmt, Dyn, print, Io, Ipv4Addr, Vec, Cmp, panicLiteral, unwinding, Option, Result, Tuple, Range, RangeFrom, ref, RefRecord, deref, assignThrough, assignInPlace, Cell, Ordering, RangeFull, FmtError, Discriminant, HashMap, BTreeMap, BinaryHeap, Iter, Location, Cow } from "@rydshift/mirror";
+import { I32, I64, U8, U64, Usize, IntegerCrossing, F32, F64, Bool, Atomic, Char, Str, RustString, Fmt, Dyn, print, Io, Ipv4Addr, Vec, Cmp, panicLiteral, unwinding, Option, Result, Tuple, Range, RangeFrom, ref, RefRecord, deref, derefPlace, assignThrough, assignInPlace, lent, Cell, Ordering, RangeFull, FmtError, Discriminant, HashMap, BTreeMap, BinaryHeap, Iter, Location, Cow } from "@rydshift/mirror";
 import type { DynType, ErrorVtable, IoError, Ipv4AddrType, OptionType, ResultType, Arguments, Argument, Ref, CellType, FormatterType, OrderingType, SliceMut, FmtErrorType, HashMapType, BTreeMapType, BinaryHeapType, RustStringType, IoReadRecord, BufReadRecord, RandomStateType, Peekable, CowType, AtomicType, ArrayIter, UncountedIter, TextIter, MapIter, StepByIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/bounded_std_impls.rs", 17, 5);
 const panicSite1 = Location.at("tooling/testground/src/bounded_std_impls.rs", 21, 21);
@@ -294,9 +294,11 @@ export function conversions(): undefined {
 	let v9!: Arguments;
 	const slice: number[] = numbers;
 	const slice2: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
-	const args17: [OptionType<number[]>] = [tried(Vec.sliceMut(slice2, 0, Vec.len(slice2)), { tryFrom: (value: number[] | SliceMut<number>) => {
+	const args17: [OptionType<number[]>] = [Option.map(tried(Vec.sliceMut(slice2, 0, Vec.len(slice2)), { tryFrom: (value: number[] | SliceMut<number>) => {
 		return Vec.arrayMutOfSlice(value, 2);
-	} })] satisfies [OptionType<number[]>];
+	} }), (element: number[] | Ref<number[]>) => {
+		return derefPlace<number[]>((element as unknown) as number[]);
+	})] satisfies [OptionType<number[]>];
 	const args18: Argument[] = [Fmt.arg(args17[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v9 = Fmt.compose(["", "\n"], args18, [{
 		arg: 0,
@@ -313,9 +315,11 @@ export function conversions(): undefined {
 	let v10!: Arguments;
 	const slice3: number[] = numbers;
 	const slice4: number[] | SliceMut<number> = Vec.sliceMut(slice3, 0, Vec.len(slice3));
-	const args19: [OptionType<number[]>] = [tried(Vec.sliceMut(slice4, 0, Vec.len(slice4)), { tryFrom: (value: number[] | SliceMut<number>) => {
+	const args19: [OptionType<number[]>] = [Option.map(tried(Vec.sliceMut(slice4, 0, Vec.len(slice4)), { tryFrom: (value: number[] | SliceMut<number>) => {
 		return Vec.arrayMutOfSlice(value, 3);
-	} })] satisfies [OptionType<number[]>];
+	} }), (element2: number[] | Ref<number[]>) => {
+		return derefPlace<number[]>((element2 as unknown) as number[]);
+	})] satisfies [OptionType<number[]>];
 	const args20: Argument[] = [Fmt.arg(args19[0], Option.Debug(Vec.Debug(I32.Debug)).fmt)] satisfies Argument[];
 	v10 = Fmt.compose(["", "\n"], args20, [{
 		arg: 0,
@@ -367,14 +371,16 @@ export function conversions(): undefined {
 		debugHex: null
 	}]);
 	print(v12);
-	let lent!: number[];
+	let lent2!: number[];
 	const slice9: number[] = numbers;
 	const slice10: number[] | SliceMut<number> = Vec.sliceMut(slice9, 0, Vec.len(slice9));
-	let patternValue: OptionType<number[]> = tried(Vec.sliceMut(slice10, 0, Vec.len(slice10)), { tryFrom: (value: number[] | SliceMut<number>) => {
+	let patternValue: OptionType<number[]> = Option.map(tried(Vec.sliceMut(slice10, 0, Vec.len(slice10)), { tryFrom: (value: number[] | SliceMut<number>) => {
 		return Vec.arrayMutOfSlice(value, 2);
-	} });
-	if (true && patternValue !== null && (lent = patternValue, true)) {
-		Vec.setIndex(lent, IntegerCrossing.narrowHybrid(0), 7, panicSite3);
+	} }), (element3: number[] | Ref<number[]>) => {
+		return derefPlace<number[]>((element3 as unknown) as number[]);
+	});
+	if (true && patternValue !== null && (lent2 = patternValue, true)) {
+		Vec.setIndex(lent2, IntegerCrossing.narrowHybrid(0), 7, panicSite3);
 	}
 	let v13!: Arguments;
 	const args25: [number[]] = [numbers] satisfies [number[]];
@@ -1198,7 +1204,11 @@ export function fromBack<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			const first: OptionType<number> = Iter.next(Iter.fromRecordHybrid(items, {
+			const first: OptionType<number> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), {
 				...dictionary2,
 				...dictionary1
 			}));
@@ -2206,26 +2216,26 @@ export function viewed<S>(source: S, dictionary1: {
 	}
 }
 export function changed<S>(source: S, dictionary1: {
-	"asMut"(value: S | Ref<S>): number[] | SliceMut<number>;
+	"asMut"(value: S | Ref<S>): (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>;
 }, drop0?: (value: S) => void): number | bigint {
 	{
 		let unwound = false;
 		try {
 			let first!: Ref<number>;
-			let patternValue: OptionType<Ref<number>> = Vec.firstMut(dictionary1.asMut(ref(() => {
+			let patternValue: OptionType<Ref<number>> = Vec.firstMut(derefPlace<number[] | SliceMut<number>>((dictionary1.asMut(ref(() => {
 				return source;
 			}, (value: S) => {
 				source = value;
-			})));
+			})) as unknown) as number[] | SliceMut<number>));
 			if (true && patternValue !== null && (first = patternValue, true)) {
 				const value2: number = I32.saturatingAdd(first.v, 10);
 				first.v = value2;
 			}
-			return IntegerCrossing.wideHybrid(Vec.len(dictionary1.asMut(ref(() => {
+			return IntegerCrossing.wideHybrid(Vec.len(derefPlace<number[] | SliceMut<number>>((dictionary1.asMut(ref(() => {
 				return source;
 			}, (value3: S) => {
 				source = value3;
-			}))));
+			})) as unknown) as number[] | SliceMut<number>)));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {

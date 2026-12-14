@@ -13,7 +13,7 @@ const panicSite5 = Location.at("tooling/fixtures/src/option_result_rest.rs", 37,
 const panicSite6 = Location.at("tooling/fixtures/src/option_result_rest.rs", 57, 38);
 const panicSite7 = Location.at("tooling/fixtures/src/option_result_rest.rs", 77, 19);
 const panicSite8 = Location.at("tooling/fixtures/src/option_result_rest.rs", 82, 19);
-function parse(text: string): ResultType<number, RustStringType> {
+export function parse(text: string): ResultType<number, RustStringType> {
 	return Result.mapErr(I32.fromStr(text), (error: ParseIntErrorType): RustStringType => {
 		let v!: RustStringType;
 		let v2!: Arguments;

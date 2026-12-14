@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I64, Isize, U8, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Formatter, Dyn, print, Vec, ok, err, panicArguments, panicLiteral, Option, Result, Range, RefRecord, Never, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
+import { I64, Isize, U8, Usize, IntegerCrossing, Char, Str, RustString, Fmt, Formatter, Dyn, print, Vec, ok, err, panicArguments, panicLiteral, Option, Result, Range, RefRecord, Discriminant, HashMap, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, ParseIntErrorType, FormatterType, FmtErrorType, HashMapType, RustStringType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/program_tokenizer.rs", 62, 28);
 const panicSite1 = Location.at("tooling/fixtures/src/program_tokenizer.rs", 64, 13);
@@ -24,7 +24,7 @@ const panicSite15 = Location.at("tooling/fixtures/src/program_tokenizer.rs", 219
 const panicSite16 = Location.at("tooling/fixtures/src/program_tokenizer.rs", 220, 22);
 const panicSite17 = Location.at("tooling/fixtures/src/program_tokenizer.rs", 253, 51);
 const panicSite18 = Location.at("tooling/fixtures/src/program_tokenizer.rs", 254, 5);
-type Token = {
+export type Token = {
 	readonly tag: "Number";
 	0: bigint;
 } | {
@@ -449,7 +449,7 @@ export function fmt3(self: ParseError, formatter: FormatterType): ResultType<und
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function tokenName(token: Token): RustStringType {
+export function tokenName(token: Token): RustStringType {
 	let matched: boolean = false;
 	let value!: bigint;
 	if (!matched && true && token.tag === "Number" && (value = token[0], true)) {
@@ -487,7 +487,7 @@ function tokenName(token: Token): RustStringType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function lex(source: string): ResultType<Token[], ParseError> {
+export function lex(source: string): ResultType<Token[], ParseError> {
 	const characters: string[] = Iter.collectVec(Str.chars(source), void 0, {
 		size: 4,
 		align: 4,
@@ -650,7 +650,7 @@ function lex(source: string): ResultType<Token[], ParseError> {
 	}
 	return ok(tokens);
 }
-type Expr = {
+export type Expr = {
 	readonly tag: "Number";
 	0: bigint;
 } | {
@@ -842,11 +842,11 @@ export function eq3(self: Expr, other: Expr): boolean {
 	}
 	return b;
 }
-type Parser = {
+export type Parser = {
 	tokens: Token[];
 	position: number | bigint;
 };
-const Parser = {
+export const Parser = {
 	make: function(tokens: Token[]): Parser {
 		return {
 			tokens,
@@ -1055,7 +1055,7 @@ const Parser = {
 		return token;
 	}
 };
-function evaluate(expression: Expr, environment: HashMapType<RustStringType, bigint, RandomStateType>): ResultType<bigint, ParseError> {
+export function evaluate(expression: Expr, environment: HashMapType<RustStringType, bigint, RandomStateType>): ResultType<bigint, ParseError> {
 	let matched: boolean = false;
 	let value!: bigint;
 	if (!matched && true && expression.tag === "Number" && (value = expression[0], true)) {
@@ -1128,13 +1128,13 @@ function evaluate(expression: Expr, environment: HashMapType<RustStringType, big
 		}
 		if (!matched2 && true) {
 			matched2 = true;
-			panicArguments(Fmt.compose(["internal error: entered unreachable code: parser only builds binary operator nodes"], [], []), panicSite16);
+			return panicArguments(Fmt.compose(["internal error: entered unreachable code: parser only builds binary operator nodes"], [], []), panicSite16);
 		}
 		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function calculate(source: string, environment: HashMapType<RustStringType, bigint, RandomStateType>): ResultType<bigint, ParseError> {
+export function calculate(source: string, environment: HashMapType<RustStringType, bigint, RandomStateType>): ResultType<bigint, ParseError> {
 	const try_: ResultType<Token[], ParseError> = lex(source);
 	if (!try_.ok) {
 		return err(try_.error);
@@ -1170,14 +1170,16 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE);
-	loop: for (const item of [
+	const items: string[] = [
 		"2 + 3 * 4",
 		"(2 + 3) * 4",
 		"apples / boxes + tax",
 		"-apples + boxes * 5",
 		"2 * (tax + boxes) - 1"
-	] satisfies string[]) {
-		const source: string = item;
+	] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const source: string = items[i] as string;
 		let v!: Arguments;
 		const args: [ResultType<bigint, ParseError>, string] = [calculate(source, environment), source] satisfies [ResultType<bigint, ParseError>, string];
 		const args2: Argument[] = [Fmt.arg(args[1], Str.Debug.fmt), Fmt.arg(args[0], Result.Debug(I64.Debug, impl4).fmt)] satisfies Argument[];
@@ -1208,14 +1210,16 @@ export function main(): undefined {
 		}]);
 		print(v);
 	}
-	loop2: for (const item2 of [
+	const items2: string[] = [
 		"missing + 1",
 		"8 / (3 - 3)",
 		"1 +",
 		"2 3",
 		"1 @ 2"
-	] satisfies string[]) {
-		const source2: string = item2;
+	] satisfies string[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const source2: string = items2[i2] as string;
 		let v2!: Arguments;
 		const args3: [ResultType<bigint, ParseError>, string] = [calculate(source2, environment), source2] satisfies [ResultType<bigint, ParseError>, string];
 		const args4: Argument[] = [Fmt.arg(args3[1], Str.Debug.fmt), Fmt.arg(args3[0], Result.Debug(I64.Debug, impl4).fmt)] satisfies Argument[];
@@ -1283,8 +1287,7 @@ export function panicCaseParseError(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, panicSite18);
-	return Never.unreachable();
+	return panicArguments(v, panicSite18);
 }
 export const impl0 = { fmt: (arg0: Token, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);

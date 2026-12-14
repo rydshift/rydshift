@@ -1,12 +1,12 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./binary_process_abort.std-locations.ts";
 import { Fmt, print, eprint, Io, Process, unwinding, Never } from "@rydshift/mirror";
 function dropGlue0(value: Guard): void {
 	drop(value);
 }
-type Guard = {};
+export type Guard = {};
 export function drop(self: Guard): undefined {
 	print(Fmt.compose(["dropped the guard\n"], [], []));
 	return;
@@ -19,7 +19,7 @@ function main(): undefined {
 			print(Fmt.compose(["a whole line\n"], [], []));
 			eprint(Fmt.compose(["to stderr\n"], [], []));
 			print(Fmt.compose(["a line never ended"], [], []));
-			Io.abort();
+			return Io.abort();
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {

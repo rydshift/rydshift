@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, EntryType, BTreeEntryType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, some, panicArguments, unwinding, continued, continueUnwinding, Option, lent, Discriminant, HashMap, HashSet, BTreeMap, BTreeSet, Iter, Location, Hasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, FormatterType, OrderingType, FmtErrorType, HashMapType, HashSetType, BTreeMapType, BTreeSetType, EntryType, BTreeEntryType, HasherType, HasherRecord, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_drop_keyed.rs", 27, 13);
 function dropGlue0(value: Noisy): void {
 	drop(value);
@@ -95,7 +95,7 @@ function dropGlue10(value: HashMapType<Noisy, Noisy, RandomStateType>): void {
 		}
 	}
 }
-type Noisy = {
+export type Noisy = {
 	name: string;
 	key: number;
 	panic: boolean;
@@ -115,7 +115,7 @@ export function fmt(self: Noisy, f: FormatterType): ResultType<undefined, FmtErr
 		Bool.Debug
 	]);
 }
-function noisy(name: string, key: number): Noisy {
+export function noisy(name: string, key: number): Noisy {
 	return {
 		name,
 		key,
@@ -153,7 +153,7 @@ export function drop(self: Noisy): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite0);
+		return panicArguments(v2, panicSite0);
 	}
 }
 export function eq(self: Noisy, other: Noisy): boolean {
@@ -165,11 +165,11 @@ export function partialCmp(self: Noisy, other: Noisy): OptionType<OrderingType> 
 export function cmp(self: Noisy, other: Noisy): OrderingType {
 	return U8.Ord.cmp(self.key, other.key);
 }
-export function hash<H>(self: Noisy, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	U8.Hash.hash(self.key, state);
+export function hash<H>(self: Noisy, state: H, dictionary1: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: H) => void): undefined {
+	U8.Hash.hash(self.key, Hasher.ofHybrid(state, dictionary1));
 	return;
 }
-function trees(): undefined {
+export function trees(): undefined {
 	let tree: BTreeMapType<Noisy, Noisy> = BTreeMap.new(impl5) satisfies BTreeMapType<Noisy, Noisy>;
 	{
 		let unwound20 = false;
@@ -849,7 +849,7 @@ function trees(): undefined {
 		}
 	}
 }
-function hashed(): undefined {
+export function hashed(): undefined {
 	let map: HashMapType<Noisy, Noisy, RandomStateType> = HashMap.new(impl6, {
 		...impl2,
 		isEq: true
@@ -1576,6 +1576,6 @@ export const impl4 = { partialCmp: (arg0: Noisy, arg1: Noisy, _at?: LocationType
 export const impl5 = { cmp: (arg0: Noisy, arg1: Noisy): OrderingType => {
 	return cmp(arg0, arg1);
 } };
-export const impl6 = { hash: <H>(arg0: Noisy, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl6 = { hash: <H>(arg0: Noisy, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };

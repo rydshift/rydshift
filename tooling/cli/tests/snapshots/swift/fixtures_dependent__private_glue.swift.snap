@@ -1,0 +1,128 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import fixtures_dependency_0_1_0_[crate]
+import fixtures_dependency_constant_0_1_0_[crate]
+
+extension crate {
+    public enum private_glue {
+        public struct Outcome {
+            public var reports: RydshiftMirror.Vec<fixtures_dependency_0_1_0_[crate].crate.Report>
+
+            public var last: Swift.Optional<fixtures_dependency_0_1_0_[crate].crate.Report>
+
+            public init(reports: RydshiftMirror.Vec<fixtures_dependency_0_1_0_[crate].crate.Report>, last: Swift.Optional<fixtures_dependency_0_1_0_[crate].crate.Report>) {
+                self.reports = reports
+                self.last = last
+            }
+
+            public static func _drop(_ value: Self) throws(RydshiftMirror.Panic) -> () {
+                do throws(RydshiftMirror.Panic) {
+                    let called_closure_0: (fixtures_dependency_0_1_0_[crate].crate.Report) throws(RydshiftMirror.Panic) -> () = { (element: fixtures_dependency_0_1_0_[crate].crate.Report) throws(RydshiftMirror.Panic) -> () in
+                        try fixtures_dependency_0_1_0_[crate].crate.Report._drop(element)
+                    }
+                    try RydshiftMirror.Panics.dropAll(value.reports.elements, called_closure_0)
+                } catch let dropping {
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if case .`some`(let payload) = value.last {
+                            try fixtures_dependency_0_1_0_[crate].crate.Report._drop(payload)
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(dropping, called_closure_1)
+                    throw dropping
+                }
+                if case .`some`(let payload) = value.last {
+                    try fixtures_dependency_0_1_0_[crate].crate.Report._drop(payload)
+                }
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<fixtures_dependency_0_1_0_[crate].crate.Report>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<fixtures_dependency_0_1_0_[crate].crate.Report>>>(nil)
+            var operand: Swift.Optional<fixtures_dependency_0_1_0_[crate].crate.Report> = .`some`(try fixtures_dependency_0_1_0_[crate].crate.Report.new(RydshiftMirror.Str("first")))
+            var value: fixtures_dependency_0_1_0_[crate].crate.Report
+            do throws(RydshiftMirror.Panic) {
+                value = try fixtures_dependency_0_1_0_[crate].crate.Report.new(RydshiftMirror.Str("second"))
+            } catch let panic {
+                let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped) = operand {
+                        operand = nil
+                        try fixtures_dependency_0_1_0_[crate].crate.Report._drop(dropped)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                throw panic
+            }
+            var operand_3: Swift.Optional<RydshiftMirror.Vec<fixtures_dependency_0_1_0_[crate].crate.Report>> = .`some`(RydshiftMirror.Vec<fixtures_dependency_0_1_0_[crate].crate.Report>(elements: [operand!, value], growth: RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int))))
+            var value_2: Swift.Optional<fixtures_dependency_0_1_0_[crate].crate.Report>
+            do throws(RydshiftMirror.Panic) {
+                value_2 = Swift.Optional<fixtures_dependency_0_1_0_[crate].crate.Report>.`some`(try fixtures_dependency_0_1_0_[crate].crate.Report.new(RydshiftMirror.Str("last")))
+            } catch let panic_1 {
+                let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if case .`some`(let dropped_1) = operand_3 {
+                        operand_3 = nil
+                        let called_closure_0: (fixtures_dependency_0_1_0_[crate].crate.Report) throws(RydshiftMirror.Panic) -> () = { (element: fixtures_dependency_0_1_0_[crate].crate.Report) throws(RydshiftMirror.Panic) -> () in
+                            try fixtures_dependency_0_1_0_[crate].crate.Report._drop(element)
+                        }
+                        try RydshiftMirror.Panics.dropAll(dropped_1.elements, called_closure_0)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_1, called_closure_1)
+                throw panic_1
+            }
+            let outcome: crate.private_glue.Outcome = crate.private_glue.Outcome(reports: operand_3!, last: value_2)
+            var live_outcome: Swift.Bool = true
+            do throws(RydshiftMirror.Panic) {
+                let called_closure_2: (fixtures_dependency_0_1_0_[crate].crate.Report) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str = fixtures_dependency_0_1_0_[crate].crate.Report.message
+                let messages: RydshiftMirror.Vec<RydshiftMirror.Str> = try RydshiftMirror.Elements(outcome.reports.elements[...], .coercible).map(called_closure_2).collectVec(RydshiftMirror.VecGrowth(size: (16 as Swift.Int), align: (8 as Swift.Int)))
+                do {
+                    var value_3: RydshiftMirror.Arguments
+                    let called_closure_3: (fixtures_dependency_0_1_0_[crate].crate.Report) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str = fixtures_dependency_0_1_0_[crate].crate.Report.message
+                    let args: (Swift.Optional<RydshiftMirror.Str>, RydshiftMirror.Vec<RydshiftMirror.Str>) = (try outcome.last.map(called_closure_3), messages)
+                    let value_4: RydshiftMirror.Vec<RydshiftMirror.Str> = args.1
+                    let called_closure_4: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Vec<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_4, formatter)
+                    }
+                    let value_6: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_4)
+                    let value_5: Swift.Optional<RydshiftMirror.Str> = args.0
+                    let called_closure_5: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Option<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_5, formatter_1)
+                    }
+                    let args_1: Swift.Array<RydshiftMirror.Argument> = [value_6, RydshiftMirror.Argument(called_closure_5)]
+                    value_3 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_1)
+                    try RydshiftMirror.Io.print(value_3)
+                }
+                do {
+                    live_outcome = false
+                    let value_7: crate.private_glue.Outcome = outcome
+                    try crate.private_glue.Outcome._drop(value_7)
+                }
+                do {
+                    var value_8: RydshiftMirror.Arguments
+                    let args_2: RydshiftMirror.Tuple1<Swift.UInt8> = RydshiftMirror.Tuple1(fixtures_dependency_constant_0_1_0_[crate].crate.LIMIT)
+                    let value_9: Swift.UInt8 = args_2._0
+                    let called_closure_6: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                        return try RydshiftMirror.Integer<Swift.UInt8>.Display.fmt(value_9, formatter_2)
+                    }
+                    let args_3: Swift.Array<RydshiftMirror.Argument> = [RydshiftMirror.Argument(called_closure_6)]
+                    value_8 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("limit "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_3)
+                    try RydshiftMirror.Io.print(value_8)
+                }
+                if RydshiftMirror.Live.holds(live_outcome) {
+                    live_outcome = false
+                    try crate.private_glue.Outcome._drop(outcome)
+                }
+                return
+            } catch let panic_2 {
+                let called_closure_7: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                    if RydshiftMirror.Live.holds(live_outcome) {
+                        try crate.private_glue.Outcome._drop(outcome)
+                    }
+                }
+                RydshiftMirror.Panics.unwinding(panic_2, called_closure_7)
+                throw panic_2
+            }
+        }
+    }
+}

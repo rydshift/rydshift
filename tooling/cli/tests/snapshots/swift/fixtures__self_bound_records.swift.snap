@@ -8,15 +8,15 @@ extension crate {
         public protocol Shape {
             associatedtype Value
 
-            associatedtype _Associated1_Next
+            associatedtype _Associated9356_Next
 
-            associatedtype _Associated1_NextBound0: crate.self_bound_records.Shape where _Associated1_NextBound0.Value == Self._Associated1_Next
+            associatedtype _Associated9356_NextBound0: crate.self_bound_records.Shape where _Associated9356_NextBound0.Value == Self._Associated9356_Next
 
             associatedtype Bound1: RydshiftMirror.DebugWitness where Bound1.Value == Value
 
             associatedtype Bound2: RydshiftMirror.DefaultWitness where Bound2.Value == Value
 
-            static func _drop_Associated1_Next(_ param0: _Associated1_Next) throws(RydshiftMirror.Panic) -> ()
+            static func _drop_Associated9356_Next(_ param0: _Associated9356_Next) throws(RydshiftMirror.Panic) -> ()
 
             static func _dropValue(_ param0: Value) throws(RydshiftMirror.Panic) -> ()
 
@@ -24,7 +24,7 @@ extension crate {
 
             static func next_rank() throws(RydshiftMirror.Panic) -> Swift.UInt
 
-            static func next() throws(RydshiftMirror.Panic) -> Self._Associated1_Next
+            static func next() throws(RydshiftMirror.Panic) -> Self._Associated9356_Next
         }
 
         public enum Shape_Glue<Witness: Shape>: RydshiftMirror.DropGlue {
@@ -35,11 +35,11 @@ extension crate {
             }
         }
 
-        public enum Shape__Associated1_Next_Glue<Witness: Shape>: RydshiftMirror.DropGlue {
-            public typealias Value = Witness._Associated1_Next
+        public enum Shape__Associated9356_Next_Glue<Witness: Shape>: RydshiftMirror.DropGlue {
+            public typealias Value = Witness._Associated9356_Next
 
-            public static func drop(_ value: Witness._Associated1_Next) throws(RydshiftMirror.Panic) -> () {
-                try Witness._drop_Associated1_Next(value)
+            public static func drop(_ value: Witness._Associated9356_Next) throws(RydshiftMirror.Panic) -> () {
+                try Witness._drop_Associated9356_Next(value)
             }
         }
 
@@ -67,11 +67,11 @@ extension crate {
         public enum impl2<ConstN: RydshiftMirror.ConstValue>: crate.self_bound_records.Shape where ConstN.Value == Swift.UInt {
             public typealias Value = crate.self_bound_records.Fixed
 
-            public typealias _Associated1_Next = crate.self_bound_records.Fixed
+            public typealias _Associated9356_Next = crate.self_bound_records.Fixed
 
-            public typealias _Associated1_NextBound0 = crate.self_bound_records.impl2<crate.self_bound_records.const_value_0>
+            public typealias _Associated9356_NextBound0 = crate.self_bound_records.impl2<crate.self_bound_records.const_value_0>
 
-            public static func _drop_Associated1_Next(_ dropped: crate.self_bound_records.Fixed) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated9356_Next(_ dropped: crate.self_bound_records.Fixed) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound1 = crate.self_bound_records.impl0<ConstN>
@@ -110,11 +110,11 @@ extension crate {
         public enum impl5<ConstN: RydshiftMirror.ConstValue>: crate.self_bound_records.Shape where ConstN.Value == Swift.UInt {
             public typealias Value = crate.self_bound_records.Same
 
-            public typealias _Associated1_Next = crate.self_bound_records.Same
+            public typealias _Associated9356_Next = crate.self_bound_records.Same
 
-            public typealias _Associated1_NextBound0 = crate.self_bound_records.impl5<ConstN>
+            public typealias _Associated9356_NextBound0 = crate.self_bound_records.impl5<ConstN>
 
-            public static func _drop_Associated1_Next(_ dropped: crate.self_bound_records.Same) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated9356_Next(_ dropped: crate.self_bound_records.Same) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound1 = crate.self_bound_records.impl3<ConstN>
@@ -164,12 +164,12 @@ extension crate {
         public enum impl8<T, Witness1: crate.self_bound_records.Shape, DropT: RydshiftMirror.DropGlue>: crate.self_bound_records.Shape where Witness1.Value == T, DropT.Value == T {
             public typealias Value = crate.self_bound_records.Wrapped<T>
 
-            public typealias _Associated1_Next = crate.self_bound_records.Wrapped<Witness1._Associated1_Next>
+            public typealias _Associated9356_Next = crate.self_bound_records.Wrapped<Witness1._Associated9356_Next>
 
-            public typealias _Associated1_NextBound0 = crate.self_bound_records.impl8<Witness1._Associated1_Next, Witness1._Associated1_NextBound0, crate.self_bound_records.Shape__Associated1_Next_Glue<Witness1>>
+            public typealias _Associated9356_NextBound0 = crate.self_bound_records.impl8<Witness1._Associated9356_Next, Witness1._Associated9356_NextBound0, crate.self_bound_records.Shape__Associated9356_Next_Glue<Witness1>>
 
-            public static func _drop_Associated1_Next(_ dropped: crate.self_bound_records.Wrapped<Witness1._Associated1_Next>) throws(RydshiftMirror.Panic) -> () {
-                try crate.self_bound_records.Wrapped<Witness1._Associated1_Next>._drop(dropped, crate.self_bound_records.Shape__Associated1_Next_Glue<Witness1>.self)
+            public static func _drop_Associated9356_Next(_ dropped: crate.self_bound_records.Wrapped<Witness1._Associated9356_Next>) throws(RydshiftMirror.Panic) -> () {
+                try crate.self_bound_records.Wrapped<Witness1._Associated9356_Next>._drop(dropped, crate.self_bound_records.Shape__Associated9356_Next_Glue<Witness1>.self)
             }
 
             public typealias Bound1 = crate.self_bound_records.impl6<T, Witness1.Bound1, DropT>
@@ -209,11 +209,11 @@ extension crate {
         public enum impl11: crate.self_bound_records.Shape {
             public typealias Value = crate.self_bound_records.Dynamic
 
-            public typealias _Associated1_Next = crate.self_bound_records.Dynamic
+            public typealias _Associated9356_Next = crate.self_bound_records.Dynamic
 
-            public typealias _Associated1_NextBound0 = crate.self_bound_records.impl11
+            public typealias _Associated9356_NextBound0 = crate.self_bound_records.impl11
 
-            public static func _drop_Associated1_Next(_ dropped: crate.self_bound_records.Dynamic) throws(RydshiftMirror.Panic) -> () {
+            public static func _drop_Associated9356_Next(_ dropped: crate.self_bound_records.Dynamic) throws(RydshiftMirror.Panic) -> () {
             }
 
             public typealias Bound1 = crate.self_bound_records.impl9
@@ -231,14 +231,14 @@ extension crate {
         public static func describe<S, Witness1: crate.self_bound_records.Shape, DropS: RydshiftMirror.DropGlue>(_ witness1: Witness1.Type, _ dropS: DropS.Type) throws(RydshiftMirror.Panic) -> () where Witness1.Value == S, DropS.Value == S {
             do {
                 var temporary: Swift.Optional<S> = nil
-                var temporary_1: Swift.Optional<Witness1._Associated1_Next> = nil
+                var temporary_1: Swift.Optional<Witness1._Associated9356_Next> = nil
                 do throws(RydshiftMirror.Panic) {
                     var value: RydshiftMirror.Arguments
                     temporary = .`some`(try Witness1.Bound2.`default`())
                     let value_1: S = temporary!
                     let value_2: Swift.UInt = try Witness1.rank()
                     temporary_1 = .`some`(try Witness1.next())
-                    let args: (S, Swift.UInt, Witness1._Associated1_Next, Swift.UInt) = (value_1, value_2, temporary_1!, try Witness1.next_rank())
+                    let args: (S, Swift.UInt, Witness1._Associated9356_Next, Swift.UInt) = (value_1, value_2, temporary_1!, try Witness1.next_rank())
                     let value_3: S = args.0
                     let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                         return try Witness1.Bound1.fmt(value_3, formatter)
@@ -249,9 +249,9 @@ extension crate {
                         return try RydshiftMirror.Integer<Swift.UInt>.Display.fmt(value_4, formatter_1)
                     }
                     let value_7: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_1)
-                    let value_6: Witness1._Associated1_Next = args.2
+                    let value_6: Witness1._Associated9356_Next = args.2
                     let called_closure_2: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_2: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
-                        return try Witness1._Associated1_NextBound0.Bound1.fmt(value_6, formatter_2)
+                        return try Witness1._Associated9356_NextBound0.Bound1.fmt(value_6, formatter_2)
                     }
                     let value_9: RydshiftMirror.Argument = RydshiftMirror.Argument(called_closure_2)
                     let value_8: Swift.UInt = args.3
@@ -265,7 +265,7 @@ extension crate {
                     let called_closure_4: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
                         if case .`some`(let dropped) = temporary_1 {
                             temporary_1 = nil
-                            try Witness1._drop_Associated1_Next(dropped)
+                            try Witness1._drop_Associated9356_Next(dropped)
                         }
                         if case .`some`(let dropped_1) = temporary {
                             temporary = nil
@@ -278,7 +278,7 @@ extension crate {
                 do throws(RydshiftMirror.Panic) {
                     if case .`some`(let dropped) = temporary_1 {
                         temporary_1 = nil
-                        try Witness1._drop_Associated1_Next(dropped)
+                        try Witness1._drop_Associated9356_Next(dropped)
                     }
                 } catch let dropping {
                     let called_closure_5: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
@@ -352,10 +352,10 @@ extension crate {
 
 extension crate.self_bound_records.Shape {
     public static func next_rank() throws(RydshiftMirror.Panic) -> Swift.UInt {
-        return try Self._Associated1_NextBound0.rank()
+        return try Self._Associated9356_NextBound0.rank()
     }
 
-    public static func next() throws(RydshiftMirror.Panic) -> Self._Associated1_Next {
-        return try Self._Associated1_NextBound0.Bound2.`default`()
+    public static func next() throws(RydshiftMirror.Panic) -> Self._Associated9356_Next {
+        return try Self._Associated9356_NextBound0.Bound2.`default`()
     }
 }

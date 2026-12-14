@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, RefRecord, deref, Discriminant, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
+import { U8, U16, U32, U64, Usize, IntegerCrossing, Bool, Str, Fmt, Dyn, print, Vec, panicArguments, unwinding, continued, continueUnwinding, Option, Tuple, Range, RefRecord, deref, lent, Discriminant, HashMap, HashSet, Iter, Location, Hasher, DefaultHasher, RandomState, BuildHasherDefault } from "@rydshift/mirror";
 import type { DynType, OptionType, ResultType, Arguments, Argument, Ref, FormatterType, SliceMut, FmtErrorType, HashMapType, HashSetType, HasherType, HasherRecord, DefaultHasherType, RandomStateType, BuildHasherDefaultType, BuildHasher, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 import { Brittle, drop_2 as drop_2_2 } from "./kit.ts";
 const panicSite0 = Location.at("tooling/testground/src/hash_tables.rs", 28, 20);
@@ -295,9 +295,9 @@ export function eq(self: Counted, other: Counted): boolean {
 	COMPARISONS().v = U32.add(COMPARISONS().v, 1, panicSite4);
 	return self.at === other.at;
 }
-export function hash<H>(self: Counted, state: HasherType, drop0?: (value: HasherType) => void): undefined {
+export function hash<H>(self: Counted, state: H, dictionary1: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: H) => void): undefined {
 	hashed();
-	Hasher.writeU64(state, self.at);
+	Hasher.writeU64(Hasher.ofHybrid(state, dictionary1), self.at);
 	return;
 }
 export function drop_3(self: Counted): undefined {
@@ -396,7 +396,7 @@ export function fingerprint<S>(map: HashMapType<number, number, S>, drop0?: (val
 		return U64.wrappingAdd(U64.wrappingMul(acc, 31n), U64.add(U64.mul(U64.cast(key, "u32"), 7n, panicSite5), U64.cast(value, "u32"), panicSite5));
 	});
 }
-export function returned<H>(hasher: HasherType, drop0?: (value: HasherType) => void): HasherType {
+export function returned<H>(hasher: H, dictionary1: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: H) => void): H {
 	let live = true;
 	{
 		let unwound = false;
@@ -424,8 +424,8 @@ export function returned<H>(hasher: HasherType, drop0?: (value: HasherType) => v
 		}
 	}
 }
-export function hashDynamically(hasher: DynType<HasherRecord<unknown> & {
-	readonly Hasher: HasherRecord<unknown>;
+export function hashDynamically(hasher: DynType<HasherRecord<unknown, number | bigint> & {
+	readonly Hasher: HasherRecord<unknown, number | bigint>;
 } & {
 	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 	readonly [Dyn.COPY_KEY]?: string;
@@ -557,7 +557,7 @@ export function states(): undefined {
 		debugHex: null
 	}]);
 	print(v5);
-	let returned2: Identity = Hasher.original<Identity>(returned<Identity>(Hasher.ofHybrid(impl3.default(), impl4)));
+	let returned2: Identity = returned<Identity>(impl3.default(), impl4);
 	writeU64(returned2, 42n);
 	let v6!: Arguments;
 	const s: bigint = finish(returned2);
@@ -2960,8 +2960,8 @@ export const impl16 = { fmt: (arg0: Counted, arg1: FormatterType): ResultType<un
 export const impl17 = { eq: (arg0: Counted, arg1: Counted, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl19 = { hash: <H>(arg0: Counted, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl19 = { hash: <H>(arg0: Counted, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
 export const impl21 = { fmt: (arg0: Value, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt3(arg0, arg1);

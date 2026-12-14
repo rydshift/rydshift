@@ -4,7 +4,7 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, panicLiteral, unwinding, Option, RangeInclusive, Iter, Waker, Context } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, FormatterType, RustStringType, ContextType, WakerType } from "@rydshift/mirror";
-function shown<T>(value: T, dictionary1: {
+export function shown<T>(value: T, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -46,7 +46,7 @@ function shown<T>(value: T, dictionary1: {
 		}
 	}
 }
-function pointer(text: string): boolean {
+export function pointer(text: string): boolean {
 	return Option.isSomeAnd(Str.stripPrefix(text, "0x"), (digits: string): boolean => {
 		return !Str.isEmpty(digits) && Iter.all(Str.chars(digits), (digit: string): boolean => {
 			return Char.isAsciiDigit(digit) || RangeInclusive.containsWith(RangeInclusive.chars("a", "f"), digit, Char.PartialOrd);
@@ -128,7 +128,7 @@ export function main(): undefined {
 		print(v5);
 	}
 	if (!matched) {
-		panicLiteral("internal error: entered unreachable code: no match arm matched");
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
 	}
 	let v6!: RustStringType;
 	let v7!: Arguments;
@@ -203,7 +203,7 @@ export function main(): undefined {
 			print(v9);
 		}
 		if (!matched2) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let v10!: RustStringType;

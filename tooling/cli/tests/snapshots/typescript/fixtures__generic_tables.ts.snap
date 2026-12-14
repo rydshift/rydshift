@@ -166,7 +166,7 @@ function dropGlue13<
 		dropGlue10(entry[0], drop0);
 	}
 }
-function grown<
+export function grown<
 	K,
 	V
 >(keys: K[] | SliceMut<K>, value: V, dictionary2: {
@@ -510,7 +510,7 @@ function grown<
 		}
 	}
 }
-type Index<K> = {
+export type Index<K> = {
 	seen: HashMapType<K, undefined, RandomStateType>;
 };
 export function default_<K>(dictionary1: {
@@ -535,7 +535,7 @@ export function default_<K>(dictionary1: {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}]), HashMap.WIDE).default() satisfies HashMapType<K, undefined, RandomStateType> } satisfies Index<K>;
 }
-function indexed<K>(keys: K[] | SliceMut<K>, dictionary1: {
+export function indexed<K>(keys: K[] | SliceMut<K>, dictionary1: {
 	"hash"(value: K, right: HasherType): undefined;
 }, dictionary3: {
 	readonly eq: (left: K, right: K, at?: LocationType) => boolean;
@@ -580,62 +580,10 @@ function indexed<K>(keys: K[] | SliceMut<K>, dictionary1: {
 		}
 	}
 }
+export interface TalliedTypes {
+	readonly A0: unknown;
+}
 export type TalliedRecord<
-	Self,
-	Associated0
-> = {
-	"distinct"(arg0: Self, dictionary3: {
-		"hash"(value: Associated0, right: HasherType): undefined;
-	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-		"assertReceiverIsTotalEq"?(value: Associated0): undefined;
-	}): HashSetType<Associated0, RandomStateType>;
-	"tallied"(arg0: Self, dictionary3: {
-		"hash"(value: Associated0, right: HasherType): undefined;
-	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-		"assertReceiverIsTotalEq"?(value: Associated0): undefined;
-	}): HashMapType<Associated0, number | bigint, RandomStateType>;
-	"talliedPositions"(arg0: Self, dictionary3: {
-		"hash"(value: Associated0, right: HasherType): undefined;
-	}, dictionary5: {
-		readonly eq: (left: Associated0, right: Associated0, at?: LocationType) => boolean;
-	} & {
-		readonly isEq?: boolean | undefined;
-		"assertReceiverIsTotalEq"?(value: Associated0): undefined;
-	}, dictionary6: {
-		readonly cmp: (left: Associated0, right: Associated0) => OrderingType;
-	}, dictionary7: {
-		readonly partialCmp: (left: Associated0, right: Associated0, at?: LocationType) => OptionType<OrderingType>;
-	}): [[number | bigint, Associated0], number | bigint][];
-	readonly Iterator: {
-		readonly next: (iterator: Self, caller0?: LocationType) => OptionType<Associated0>;
-		readonly sizeHint?: ((iterator: Self, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Self, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: Self, caller0?: LocationType) => OptionType<Associated0>) | undefined;
-		readonly nth?: ((iterator: Self, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
-		"fold"?<Folded>(iterator: Self, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-		"any"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: Self, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"rfind"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"position"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: Self, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"maxBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"minBy"?(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"nthBack"?(iterator: Self, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
-		"findMap"?<Mapped>(iterator: Self, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-	} & {
-		readonly Item_drop?: ((value: Associated0) => void) | undefined;
-	};
-};
-export type TalliedObjectRecord<
 	Self,
 	Associated0
 > = {
@@ -759,7 +707,7 @@ export function distinct<
 					};
 					readonly IntoIter_drop?: ((value: Made) => void) | undefined;
 					readonly Item_drop?: ((value: Associated0) => void) | undefined;
-				}, dropTaken?: (value: Taken) => void): HashSetType<Associated0, RandomStateType> => {
+				}, at?: LocationType, dropTaken?: (value: Taken) => void): HashSetType<Associated0, RandomStateType> => {
 					return Iter.collectHashSet(Iter.fromRecordHybrid(takenRecord.intoIter(iterator), takenRecord.intoIter_0, takenRecord.IntoIter_drop), dictionary3, {
 						...dictionary5,
 						isEq: true
@@ -1193,7 +1141,7 @@ export function talliedPositions<
 		}
 	}
 }
-function talliedOne<T>(item: T, dictionary1: {
+export function talliedOne<T>(item: T, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
 }, dictionary3: {
 	readonly eq: (left: T, right: T, at?: LocationType) => boolean;
@@ -1484,11 +1432,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const s: number[] | SliceMut<number> = pairs;
-	const repeat: number = 0;
-	grown<number, number[]>(s, Array.from({ length: 2 }, () => {
-		return repeat;
-	}), U16.Hash, {
+	grown<number, number[]>(pairs, Array<number>(2).fill(0), U16.Hash, {
 		...U16.PartialEq,
 		isEq: true
 	}, U16.Clone, U16.Ord, U16.PartialOrd, U16.Debug, Vec.Clone(U8.Clone, void 0, Location.stdAt(stdSite0)), Vec.Debug(U8.Debug), {
@@ -1680,10 +1624,7 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
-	const repeat2: number = 7;
-	talliedOne<number[]>(Array.from({ length: 3 }, () => {
-		return repeat2;
-	}), Vec.Hash(U8.Hash), {
+	talliedOne<number[]>(Array<number>(3).fill(7), Vec.Hash(U8.Hash), {
 		...Vec.PartialEq({
 			...U8.PartialEq,
 			isEq: true

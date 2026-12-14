@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, unwinding, Option, Tuple, Range, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, Ptr, unwinding, Option, Tuple, Range, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, OptionType, Arguments, Argument, ErasedIteratorRecord, RangeType, Ref, RustStringType, ArrayIter, LocationType } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 const panicSite0 = Location.at("tooling/testground/src/object_steps.rs", 54, 11);
@@ -550,6 +550,7 @@ export function both(): undefined {
 	}
 }
 export function indexed(): undefined {
+	const valuesAddress = Ptr.storage(0n);
 	let values: number[] = Vec.made([
 		10,
 		20,
@@ -567,7 +568,7 @@ export function indexed(): undefined {
 	const vt = { indexMut: (left: number[], right: number | bigint, at?: LocationType) => {
 		return Vec.indexMut(deref(left), right, at);
 	} };
-	const lent: DynType<{
+	const lent2: DynType<{
 		"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Ref<number>;
 	} & {
 		readonly IndexMut: {
@@ -606,7 +607,7 @@ export function indexed(): undefined {
 			} }
 		}
 	};
-	const place: Ref<number> = Dyn.objectIndexMut((value: DynType<{
+	const place: Ref<number> = (Dyn.objectIndexMut((value: DynType<{
 		"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Ref<number>;
 	} & {
 		readonly IndexMut: {
@@ -621,9 +622,9 @@ export function indexed(): undefined {
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable;
-	}).indexMut(lent, 1, panicSite0);
+	}).indexMut(lent2, 1, panicSite0) as unknown) as Ref<number>;
 	place.v = U8.add(place.v, 5, panicSite1);
-	const dyn = lent;
+	const dyn = lent2;
 	const shared: DynType<{
 		"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 	} & {
@@ -761,6 +762,7 @@ export function measured<I>(items: I, dictionary2: {
 	});
 }
 export function markers(): undefined {
+	const rangeAddress = Ptr.storage(0n);
 	const vt = {
 		next: (iterator: ArrayIter<number>) => {
 			return Iter.next(iterator);

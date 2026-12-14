@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Str, Fmt, Closure, print, panicArguments, unwinding, ref, Cell, RefCell, BorrowRef, BorrowRefMut, Location } from "@rydshift/mirror";
+import { U8, Str, Fmt, Closure, print, panicArguments, unwinding, fieldRef, Cell, RefCell, BorrowRef, BorrowRefMut, Location } from "@rydshift/mirror";
 import type { Arguments, Argument, Ref, CellType, RefCellType, BorrowRefType, BorrowRefMutType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/std_drop_cells.rs", 21, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/std_drop_cells.rs", 34, 26);
@@ -18,11 +18,11 @@ function dropGlue0(value: Loud): void {
 function dropGlue1(value: CellType<Loud>): void {
 	dropGlue0(Cell.intoInner(value));
 }
-type Loud = {
+export type Loud = {
 	name: string;
 	panics: boolean;
 };
-const Loud = { make: function(name: string, panics: boolean): Loud {
+export const Loud = { make: function(name: string, panics: boolean): Loud {
 	return {
 		name,
 		panics
@@ -59,7 +59,7 @@ export function drop(self: Loud): undefined {
 			precision: null,
 			debugHex: null
 		}]);
-		panicArguments(v2, panicSite0);
+		return panicArguments(v2, panicSite0);
 	}
 }
 export function main(): undefined {
@@ -177,12 +177,7 @@ export function main(): undefined {
 									let owned2 = true;
 									s2 = Closure.owning((held2: Ref<[number, number]>): Ref<number> => {
 										let v3!: Ref<number>;
-										const place: [number, number] = held2.v;
-										v3 = ref(() => {
-											return place[1];
-										}, (value4: number) => {
-											place[1] = value4;
-										});
+										v3 = fieldRef(held2.v, 1);
 										return v3;
 									}, (): void => {
 										if (owned2) {
@@ -338,7 +333,7 @@ export function panicCaseRefcellReplaceWithDropsClosure(): undefined {
 			const closure: {
 				"call"(arg0: Ref<number>, caller0?: LocationType, traitCaller?: LocationType): number;
 			}["call"] = Closure.owning((_held: Ref<number>): never => {
-				panicArguments(Fmt.compose(["replace_with closure panics"], [], []), panicSite4);
+				return panicArguments(Fmt.compose(["replace_with closure panics"], [], []), panicSite4);
 			}, (): void => {
 				if (owned) {
 					dropGlue0(capture2);
@@ -399,7 +394,7 @@ export function panicCaseRefMutMapDropsClosure(): undefined {
 					const capture2: Loud = capture;
 					let owned = true;
 					s = Closure.owning((_held: Ref<[number, number]>): never => {
-						panicArguments(Fmt.compose(["ref mut map closure panics"], [], []), panicSite7);
+						return panicArguments(Fmt.compose(["ref mut map closure panics"], [], []), panicSite7);
 					}, (): void => {
 						if (owned) {
 							dropGlue0(capture2);

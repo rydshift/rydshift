@@ -1,14 +1,111 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Usize, Str, Fmt, print, unwinding } from "@rydshift/mirror";
-import type { Arguments, Argument } from "@rydshift/mirror";
-function dropGlue0(value: Buffer, const0: number | bigint): void {
-	drop(value, const0);
+import { I32, U8, Usize, Str, Fmt, print, Vec, some, unwinding, continued, continueUnwinding, Layouts, Location } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/const_destructor.rs", 59, 9);
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
+function dropGlue0(value: Buffer, N: number | bigint): void {
+	drop(value, N);
 }
-function dropGlue1(value: Buffer, const0: number | bigint): void {
-	drop(value, const0);
+function dropGlue2(value: [Buffer, Buffer], const0: number | bigint, const1: number | bigint): void {
+	let failure!: unknown;
+	try {
+		dropGlue0(value[0], const0);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue0(value[1], const1);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue1(value: OptionType<[Buffer, Buffer]>, const0: number | bigint, const1: number | bigint): void {
+	if (value !== null) {
+		dropGlue2(value, const0, const1);
+	}
+}
+function dropGlue3(value: Buffer[], const0: number | bigint): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue0(element, const0);
+	});
+}
+function dropGlue4(value: Buffer[][], const0: number | bigint): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue3(element, const0);
+	});
+}
+function dropGlue6(value: [Buffer, Buffer], const0: number | bigint): void {
+	let failure2!: unknown;
+	try {
+		dropGlue0(value[0], const0);
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		dropGlue0(value[1], 7);
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+function dropGlue5(value: Cased<[Buffer, Buffer]>, N: number | bigint, const0: number | bigint): void {
+	let failure3!: unknown;
+	try {
+		dropGlue0(value._buffer, N);
+	} catch (error5) {
+		failure3 = continued(failure3, error5);
+	}
+	try {
+		dropGlue6(value._held, const0);
+	} catch (error6) {
+		failure3 = continued(failure3, error6);
+	}
+	if (failure3 !== void 0) {
+		throw continueUnwinding(failure3);
+	}
+}
+function dropGlue7(value: Span, FROM: number, TO: number): void {
+	drop_2(value, TO, FROM);
+}
+function dropGlue8(value: [Span, number | bigint]): void {
+	dropGlue7(value[0], 3, 4);
+}
+function dropGlue9(value: [Buffer, number], const0: number | bigint): void {
+	dropGlue0(value[0], const0);
+}
+function dropGlue10<Held>(value: [Buffer, Held], const0: number | bigint, drop0?: (value: Held) => void): void {
+	let failure!: unknown;
+	try {
+		dropGlue0(value[0], const0);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped = value[1];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue11(value: [Buffer, {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+}["call"]], const0: number | bigint): void {
+	dropGlue0(value[0], const0);
 }
 export type Buffer = {
 	label: string;
@@ -45,8 +142,420 @@ export function drop(self: Buffer, N: number | bigint): undefined {
 	print(v);
 	return;
 }
-function make(label: string, N: number | bigint): Buffer {
+export function make(label: string, N: number | bigint): Buffer {
 	return { label } satisfies Buffer;
+}
+export type Span = {};
+export function drop_2(self: Span, END: number, START: number): undefined {
+	let v!: Arguments;
+	const args: [number, number] = [START, END] satisfies [number, number];
+	const args2: Argument[] = [Fmt.arg(args[0], U8.Display.fmt), Fmt.arg(args[1], I32.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"drop ",
+		" to ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export type Cased<Held> = {
+	_buffer: Buffer;
+	_held: Held;
+};
+export function nested(N: number | bigint, M: number | bigint): undefined {
+	const held: Buffer = make("first of two", N);
+	let s!: Buffer;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = make("second of two", M);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue0(held, N);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue0(held, N);
+				}
+			}
+		}
+	}
+	const pair: [Buffer, Buffer] = [held, s] satisfies [Buffer, Buffer];
+	let live2 = true;
+	{
+		let unwound5 = false;
+		try {
+			live2 = false;
+			dropGlue1(some(pair), N, M);
+			const s3: unknown = Vec.new() satisfies unknown;
+			const held2: Buffer[] = [make("in an array", M)] satisfies Buffer[];
+			let s2!: Buffer[];
+			let live3 = true;
+			{
+				let unwound2 = false;
+				try {
+					s2 = [make("beside it", M)] satisfies Buffer[];
+					live3 = false;
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (live3) {
+							dropGlue3(held2, M);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (live3) {
+							dropGlue3(held2, M);
+						}
+					}
+				}
+			}
+			dropGlue4(Vec.made([held2, s2] satisfies Buffer[][], Layouts.laid({
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 1n,
+					end: 18446744073709551615n
+				}
+			}, false, true, false, ["[fixtures::const_destructor::Buffer<M>; 1]"])), M);
+			const held4: Buffer = make("own", N);
+			let s5!: [Buffer, Buffer];
+			let live5 = true;
+			{
+				let unwound4 = false;
+				try {
+					const held3: Buffer = make("held", M);
+					let s4!: Buffer;
+					let live4 = true;
+					{
+						let unwound3 = false;
+						try {
+							s4 = make("fixed", 7);
+							live4 = false;
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (live4) {
+									dropGlue0(held3, M);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (live4) {
+									dropGlue0(held3, M);
+								}
+							}
+						}
+					}
+					s5 = [held3, s4] satisfies [Buffer, Buffer];
+					live5 = false;
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (live5) {
+							dropGlue0(held4, N);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (live5) {
+							dropGlue0(held4, N);
+						}
+					}
+				}
+			}
+			dropGlue5({
+				_buffer: held4,
+				_held: s5
+			} satisfies Cased<[Buffer, Buffer]>, N, M);
+			dropGlue7({} satisfies Span, 1, -2);
+			dropGlue8([{} satisfies Span, N] satisfies [Span, number | bigint]);
+			return;
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (live2) {
+					dropGlue2(pair, N, M);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (live2) {
+					dropGlue2(pair, N, M);
+				}
+			}
+		}
+	}
+}
+export type KeptRecord<Self> = {
+	"kept"(arg0: Self): string;
+};
+export type KeptObjectRecord<Self> = {
+	"kept"(arg0: Self): string;
+};
+export function kept(self: [Buffer, number], N: number | bigint): string {
+	{
+		let unwound = false;
+		try {
+			return self[0].label;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue9(self, N);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue9(self, N);
+			}
+		}
+	}
+}
+export function kept2<Held extends {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+}["call"]>(self: [Buffer, Held], N: number | bigint, drop0?: (value: Held) => void): string {
+	let moved = false;
+	{
+		let unwound2 = false;
+		try {
+			moved = true;
+			const once: Held = self[1];
+			{
+				let unwound = false;
+				try {
+					once(panicSite0, Location.stdAt(stdSite0));
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (drop0 !== void 0) {
+							drop0(once);
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (drop0 !== void 0) {
+							drop0(once);
+						}
+					}
+				}
+			}
+			return self[0].label;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				{
+					dropGlue0(self[0], N);
+					if (!moved) {
+						{
+							const dropped2 = self[1];
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
+						}
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				{
+					dropGlue0(self[0], N);
+					if (!moved) {
+						{
+							const dropped2 = self[1];
+							if (drop0 !== void 0) {
+								drop0(dropped2);
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+export function keep<Value>(value: Value, unused: Value, dictionary1: KeptRecord<Value>, drop0?: (value: Value) => void): undefined {
+	let live = true;
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			{
+				let unwound = false;
+				try {
+					live = false;
+					const kept3: string = dictionary1.kept(value);
+					let v!: Arguments;
+					const args: [string] = [kept3] satisfies [string];
+					const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["kept ", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v);
+					live2 = false;
+					if (drop0 !== void 0) {
+						drop0(unused);
+					}
+					return;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(unused);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(unused);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(value);
+					}
+				}
+			}
+		}
+	}
+}
+export function keptAt(N: number | bigint): undefined {
+	const held: [Buffer, number] = [make("kept", N), 1] satisfies [Buffer, number];
+	let s!: [Buffer, number];
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s = [make("unused", N), 2] satisfies [Buffer, number];
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					dropGlue9(held, N);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					dropGlue9(held, N);
+				}
+			}
+		}
+	}
+	keep<[Buffer, number]>(held, s, impl2(N), (value: [Buffer, number]): void => {
+		dropGlue9(value, N);
+	});
+	const said: {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"] = (): undefined => {
+		print(Fmt.compose(["said\n"], [], []));
+		return;
+	};
+	const held2: [Buffer, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]] = [make("called", N), said] satisfies [Buffer, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]];
+	let s2!: [Buffer, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]];
+	let live2 = true;
+	{
+		let unwound2 = false;
+		try {
+			s2 = [make("uncalled", N), said] satisfies [Buffer, {
+				"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+			}["call"]];
+			live2 = false;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live2) {
+					dropGlue11(held2, N);
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live2) {
+					dropGlue11(held2, N);
+				}
+			}
+		}
+	}
+	keep<[Buffer, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]]>(held2, s2, impl3<{
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]>(N), (value: [Buffer, {
+		"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]]): void => {
+		dropGlue11(value, N);
+	});
+	return;
 }
 export function main(): undefined {
 	const small: Buffer = make("small", 3);
@@ -62,20 +571,22 @@ export function main(): undefined {
 					live = false;
 					dropGlue0(small, 3);
 					live2 = false;
-					dropGlue1(large, 64);
+					dropGlue0(large, 64);
+					nested(5, 6);
+					keptAt(8);
 					return;
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
 						if (live2) {
-							dropGlue1(large, 64);
+							dropGlue0(large, 64);
 						}
 					});
 					throw thrown;
 				} finally {
 					if (!unwound) {
 						if (live2) {
-							dropGlue1(large, 64);
+							dropGlue0(large, 64);
 						}
 					}
 				}
@@ -96,4 +607,22 @@ export function main(): undefined {
 			}
 		}
 	}
+}
+export function impl2(N: number | bigint): {
+	"kept"(arg0: [Buffer, number]): string;
+} {
+	const record = { kept: (arg0: [Buffer, number]): string => {
+		return kept(arg0, N);
+	} };
+	return record;
+}
+export function impl3<Held extends {
+	"call"(caller0?: LocationType, traitCaller?: LocationType): undefined;
+}["call"]>(N: number | bigint, drop0?: (value: Held) => void): {
+	"kept"(arg0: [Buffer, Held]): string;
+} {
+	const record2 = { kept: (arg0: [Buffer, Held]): string => {
+		return kept2<Held>(arg0, N, drop0);
+	} };
+	return record2;
 }

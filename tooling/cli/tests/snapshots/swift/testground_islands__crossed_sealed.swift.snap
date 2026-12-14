@@ -1,0 +1,137 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+import RydshiftIsland_testground_islands
+
+extension crate {
+    public enum crossed_sealed {
+        public struct Tagged {
+            public var tag: RydshiftMirror.Str
+
+            public var count: Swift.UInt32
+
+            public init(tag: RydshiftMirror.Str, count: Swift.UInt32) {
+                self.tag = tag
+                self.count = count
+            }
+        }
+
+        public enum impl2: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.crossed_sealed.Tagged
+
+            public static func clone(_ this: crate.crossed_sealed.Tagged, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.crossed_sealed.Tagged {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.crossed_sealed.Tagged) throws(RydshiftMirror.Panic) -> crate.crossed_sealed.Tagged {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.crossed_sealed.Tagged, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.crossed_sealed.Tagged {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.crossed_sealed.Tagged) throws(RydshiftMirror.Panic) -> crate.crossed_sealed.Tagged {
+                return this
+            }
+        }
+
+        public enum impl3: RydshiftMirror.CopyWitness {
+            public typealias Value = crate.crossed_sealed.Tagged
+
+            public static func copy(_ value: crate.crossed_sealed.Tagged) -> crate.crossed_sealed.Tagged {
+                return crate.crossed_sealed.Tagged(tag: value.tag, count: value.count)
+            }
+        }
+
+        public enum impl5: RydshiftMirror.PartialEqWitness {
+            public typealias Value = crate.crossed_sealed.Tagged
+
+            public typealias Other = crate.crossed_sealed.Tagged
+
+            public static func eq(_ this: crate.crossed_sealed.Tagged, _ other: crate.crossed_sealed.Tagged, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try Self.eq(this, other)
+            }
+
+            public static func eq(_ this: crate.crossed_sealed.Tagged, _ other: crate.crossed_sealed.Tagged) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                var decided: Swift.Bool = this.count == other.count
+                if decided {
+                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>.eq(this.tag, other.tag, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_sealed.rs", line: (86 as Swift.UInt32), column: (30 as Swift.UInt32)))
+                }
+                return decided
+            }
+        }
+
+        public struct Finding {
+            public var name: RydshiftMirror.RustString
+
+            public var dropped: RydshiftMirror.Vec<RydshiftMirror.Str>
+
+            public init(name: RydshiftMirror.RustString, dropped: RydshiftMirror.Vec<RydshiftMirror.Str>) {
+                self.name = name
+                self.dropped = dropped
+            }
+        }
+
+        public enum impl6: RydshiftMirror.DebugWitness {
+            public typealias Value = crate.crossed_sealed.Finding
+
+            public static func fmt(_ this: crate.crossed_sealed.Finding, _ f: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
+                let value: RydshiftMirror.RustString = this.name
+                let value_1: RydshiftMirror.Vec<RydshiftMirror.Str> = this.dropped
+                let called_closure_0: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.RustString.Debug.fmt(value, formatter)
+                }
+                let called_closure_1: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_1: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
+                    return try RydshiftMirror.Vec<RydshiftMirror.Str>.Debug<RydshiftMirror.Str.Debug>.fmt(value_1, formatter_1)
+                }
+                return try RydshiftMirror.Formatter.debugStruct(f, RydshiftMirror.Str("Finding"), [(RydshiftMirror.Str("name"), RydshiftMirror.DynDebug(called_closure_0)), (RydshiftMirror.Str("dropped"), RydshiftMirror.DynDebug(called_closure_1))])
+            }
+        }
+
+        public enum impl7: RydshiftMirror.CloneWitness {
+            public typealias Value = crate.crossed_sealed.Finding
+
+            public static func clone(_ this: crate.crossed_sealed.Finding, _ caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.crossed_sealed.Finding {
+                return try Self.clone(this)
+            }
+
+            public static func _shim_clone(_ this: crate.crossed_sealed.Finding) throws(RydshiftMirror.Panic) -> crate.crossed_sealed.Finding {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.crossed_sealed.Finding, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> crate.crossed_sealed.Finding {
+                return try Self.clone(this)
+            }
+
+            public static func clone(_ this: crate.crossed_sealed.Finding) throws(RydshiftMirror.Panic) -> crate.crossed_sealed.Finding {
+                return crate.crossed_sealed.Finding(name: try RydshiftMirror.RustString.Clone.clone(this.name, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_sealed.rs", line: (124 as Swift.UInt32), column: (17 as Swift.UInt32))), dropped: try RydshiftMirror.Vec<RydshiftMirror.Str>.Clone<RydshiftMirror.Copied<RydshiftMirror.Str>>.clone(this.dropped, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_sealed.rs", line: (124 as Swift.UInt32), column: (17 as Swift.UInt32))))
+            }
+        }
+
+        public enum impl9: RydshiftMirror.PartialEqWitness {
+            public typealias Value = crate.crossed_sealed.Finding
+
+            public typealias Other = crate.crossed_sealed.Finding
+
+            public static func eq(_ this: crate.crossed_sealed.Finding, _ other: crate.crossed_sealed.Finding, at caller: RydshiftMirror.Location) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                return try Self.eq(this, other)
+            }
+
+            public static func eq(_ this: crate.crossed_sealed.Finding, _ other: crate.crossed_sealed.Finding) throws(RydshiftMirror.Panic) -> Swift.Bool {
+                var decided: Swift.Bool = try RydshiftMirror.EqPartialEq<RydshiftMirror.RustString.PartialEq>.eq(this.name, other.name, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_sealed.rs", line: (124 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                if decided {
+                    decided = try RydshiftMirror.EqPartialEq<RydshiftMirror.Vec<RydshiftMirror.Str>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Referred<RydshiftMirror.Str, RydshiftMirror.SharedReference>.PartialEq<RydshiftMirror.EqPartialEq<RydshiftMirror.Primitive<RydshiftMirror.Str>>>>>>.eq(this.dropped, other.dropped, at: RydshiftMirror.Location(file: "tooling/testground/islands/src/crossed_sealed.rs", line: (124 as Swift.UInt32), column: (24 as Swift.UInt32)))
+                }
+                return decided
+            }
+        }
+
+        public static func main() throws(RydshiftMirror.Panic) -> () {
+            try RydshiftMirror.Island.call(crate._islandEntries, { () -> () in
+                rydshift_lib_testground_islands_island_2222()
+            })
+        }
+    }
+}

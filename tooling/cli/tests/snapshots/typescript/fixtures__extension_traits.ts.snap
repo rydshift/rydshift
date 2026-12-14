@@ -2,8 +2,9 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, Closure, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, ref, RefRecord, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, Closure, print, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, Option, ref, RefRecord, deref, lent, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, IterType, Ref, FormatterType, OrderingType, SliceMut, FmtErrorType, RustStringType, SortLayout, ArrayIter, MapIter, EnumerateIter, ChainIter, LocationType } from "@rydshift/mirror";
+const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3694, 9);
 const panicSite0 = Location.at("tooling/fixtures/src/extension_traits.rs", 61, 35);
 const panicSite1 = Location.at("tooling/fixtures/src/extension_traits.rs", 80, 30);
 const panicSite2 = Location.at("tooling/fixtures/src/extension_traits.rs", 109, 31);
@@ -46,28 +47,15 @@ function dropGlue2<
 		}
 	}
 }
-function dropGlue3<
-	I,
-	Associated0
->(value: OptionType<Associated0>, drop0?: (value: Associated0) => void): void {
-	if (value !== null) {
-		{
-			const dropped = unwrapSome(value) as Associated0;
-			if (drop0 !== void 0) {
-				drop0(dropped);
-			}
-		}
-	}
-}
-function dropGlue4(value: Noisy): void {
+function dropGlue3(value: Noisy): void {
 	drop(value);
 }
-function dropGlue5(value: OptionType<Noisy>): void {
+function dropGlue4(value: OptionType<Noisy>): void {
 	if (value !== null) {
-		dropGlue4(value);
+		dropGlue3(value);
 	}
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -106,6 +94,9 @@ export function fmt(self: Noisy, formatter: FormatterType): ResultType<undefined
 	}]);
 	return Formatter.writeFmt(s, v);
 }
+export interface ExtraTypes {
+	readonly A0: unknown;
+}
 export type ExtraRecord<
 	Self,
 	Associated0
@@ -140,7 +131,7 @@ export type ExtraRecord<
 			"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
 			"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 			readonly Item_drop?: ((value: Associated0) => void) | undefined;
-		}, dropTaken?: (value: Taken) => void): S;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): S;
 	}, required0: SortLayout, caller0?: LocationType, drop1?: (value: S) => void): OptionType<S>;
 	"joined"(arg0: Self, arg1: string, dictionary4: {
 		"fmt"(value: Associated0, formatter: FormatterType): unknown;
@@ -301,7 +292,11 @@ export function itemAt<
 	{
 		let unwound = false;
 		try {
-			return Iter.nth(Iter.fromRecordHybrid(self, dictionary1), IntegerCrossing.narrowHybrid(index), dictionary1.Item_drop);
+			return Iter.nth(Iter.fromRecordHybrid(lent(ref(() => {
+				return self;
+			}, (value: Self) => {
+				self = value;
+			})), dictionary1), IntegerCrossing.narrowHybrid(index), dictionary1.Item_drop);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -365,13 +360,17 @@ export function sum1<
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): S;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): S;
 }, drop0?: (value: Self) => void, drop1?: (value: S) => void): OptionType<S> {
 	let live = true;
 	{
 		let unwound5 = false;
 		try {
-			const held2: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(self, dictionary1));
+			const held2: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return self;
+			}, (value: Self) => {
+				self = value;
+			})), dictionary1));
 			let s2!: {
 				"call"(arg0: Associated0, caller0?: LocationType, traitCaller?: LocationType): S;
 			}["call"];
@@ -435,7 +434,7 @@ export function sum1<
 										});
 									},
 									Item_drop: dictionary1.Item_drop
-								}, (value: ChainIter<Associated0>): void => {
+								}, Location.stdAt(stdSite0), (value: ChainIter<Associated0>): void => {
 									Iter.drop(value);
 								});
 							} catch (thrown2) {
@@ -679,7 +678,7 @@ export function joined<
 		}
 	}
 }
-function largest<
+export function largest<
 	I,
 	Associated0 = unknown,
 	Associated1 = unknown
@@ -926,7 +925,7 @@ export function eq(self: Noisy, other: Noisy): boolean {
 export function partialCmp(self: Noisy, other: Noisy): OptionType<OrderingType> {
 	return Str.PartialOrd.partialCmp(self[0], other[0]);
 }
-type Names = {
+export type Names = {
 	0: string[];
 };
 export function next(self: Names): OptionType<Noisy> {
@@ -976,66 +975,44 @@ export function pick<
 	"fmt"(value: Associated0, formatter: FormatterType): unknown;
 }, drop0?: (value: I) => void): OptionType<RustStringType> {
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
-			const held: OptionType<Associated0> = Iter.nth(Iter.fromRecordHybrid(iterator, dictionary1), IntegerCrossing.narrowHybrid(self), dictionary1.Item_drop);
-			let s!: {
-				"call"(arg0: Associated0, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
-			}["call"];
-			let live = true;
-			{
-				let unwound2 = false;
-				try {
-					s = (item: Associated0): RustStringType => {
-						{
-							let unwound = false;
-							try {
-								return RustString.toString(item, dictionary2);
-							} catch (thrown) {
-								unwound = true;
-								unwinding(thrown, () => {
-									if (dictionary1.Item_drop !== void 0) {
-										dictionary1.Item_drop(item);
-									}
-								});
-								throw thrown;
-							} finally {
-								if (!unwound) {
-									if (dictionary1.Item_drop !== void 0) {
-										dictionary1.Item_drop(item);
-									}
-								}
+			return Option.map(Iter.nth(Iter.fromRecordHybrid(lent(ref(() => {
+				return iterator;
+			}, (value: I) => {
+				iterator = value;
+			})), dictionary1), IntegerCrossing.narrowHybrid(self), dictionary1.Item_drop), (item: Associated0): RustStringType => {
+				{
+					let unwound = false;
+					try {
+						return RustString.toString(item, dictionary2);
+					} catch (thrown) {
+						unwound = true;
+						unwinding(thrown, () => {
+							if (dictionary1.Item_drop !== void 0) {
+								dictionary1.Item_drop(item);
 							}
-						}
-					};
-					live = false;
-				} catch (thrown2) {
-					unwound2 = true;
-					unwinding(thrown2, () => {
-						if (live) {
-							dropGlue3(held, dictionary1.Item_drop);
-						}
-					});
-					throw thrown2;
-				} finally {
-					if (!unwound2) {
-						if (live) {
-							dropGlue3(held, dictionary1.Item_drop);
+						});
+						throw thrown;
+					} finally {
+						if (!unwound) {
+							if (dictionary1.Item_drop !== void 0) {
+								dictionary1.Item_drop(item);
+							}
 						}
 					}
 				}
-			}
-			return Option.map(held, s);
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
+			});
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
 				if (drop0 !== void 0) {
 					drop0(iterator);
 				}
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
+			if (!unwound2) {
 				if (drop0 !== void 0) {
 					drop0(iterator);
 				}
@@ -1043,77 +1020,14 @@ export function pick<
 		}
 	}
 }
+export interface SourceTypes {
+	readonly A0: unknown;
+}
 export type SourceRecord<
 	Self,
-	Associated0,
-	Associated1
+	Associated0
 > = {
-	"bytes"(arg0: Self, caller0?: LocationType): Associated1;
-	readonly bytes_0: {
-		readonly next: (iterator: Associated1, caller0?: LocationType) => OptionType<Associated0>;
-		readonly sizeHint?: ((iterator: Associated1, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Associated1, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: Associated1, caller0?: LocationType) => OptionType<Associated0>) | undefined;
-		readonly nth?: ((iterator: Associated1, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
-		"fold"?<Folded>(iterator: Associated1, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-		"any"?(iterator: Associated1, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: Associated1, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"rfind"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"position"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: Associated1, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"maxBy"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"minBy"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"nthBack"?(iterator: Associated1, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
-		"findMap"?<Mapped>(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-	} & {
-		readonly Item_drop?: ((value: Associated0) => void) | undefined;
-	};
-	readonly Bytes_drop?: ((value: Associated1) => void) | undefined;
-};
-export type SourceObjectRecord<
-	Self,
-	Associated0,
-	Associated1
-> = {
-	"bytes"(arg0: Self, caller0?: LocationType): Associated1;
-	readonly bytes_0: {
-		readonly next: (iterator: Associated1, caller0?: LocationType) => OptionType<Associated0>;
-		readonly sizeHint?: ((iterator: Associated1, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
-		readonly count?: ((iterator: Associated1, caller0?: LocationType) => number | bigint) | undefined;
-		readonly last?: ((iterator: Associated1, caller0?: LocationType) => OptionType<Associated0>) | undefined;
-		readonly nth?: ((iterator: Associated1, index: number | bigint, caller0?: LocationType) => OptionType<Associated0>) | undefined;
-		"fold"?<Folded>(iterator: Associated1, initial: Folded, folder: (accumulated: Folded, value: Associated0) => Folded): Folded;
-		"any"?(iterator: Associated1, value: unknown, caller0?: LocationType): boolean;
-		"all"?(iterator: Associated1, value: unknown, caller0?: LocationType): boolean;
-		"find"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"rfind"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"position"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"rposition"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
-		"forEach"?(iterator: Associated1, value: unknown, caller0?: LocationType): undefined;
-		"reduce"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"maxBy"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"minBy"?(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Associated0>;
-		"nthBack"?(iterator: Associated1, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
-		"findMap"?<Mapped>(iterator: Associated1, value: unknown, caller0?: LocationType): OptionType<Mapped>;
-	} & {
-		readonly Item_drop?: ((value: Associated0) => void) | undefined;
-	};
-	readonly Bytes_drop?: ((value: Associated1) => void) | undefined;
-};
-type Held = {
-	0: number[];
-};
-export function bytes(self: Held): MapIter<number, number> {
-	return Iter.copied(Vec.iter(self[0]));
-}
-function total<
-	S,
-	Associated0 = unknown
->(source: S, dictionary1: {
-	"bytes"(arg0: S, caller0?: LocationType): Associated0;
+	"bytes"(arg0: Self, caller0?: LocationType): Associated0;
 	readonly bytes_0: {
 		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<number>;
 		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
@@ -1137,85 +1051,35 @@ function total<
 		readonly Item_drop?: ((value: number) => void) | undefined;
 	};
 	readonly Bytes_drop?: ((value: Associated0) => void) | undefined;
-}, drop0?: (value: S) => void): number {
+};
+export type Held = {
+	0: number[];
+};
+export function bytes(self: Held): MapIter<number, number> {
+	return Iter.copied(Vec.iter(self[0]));
+}
+export function total<
+	S,
+	Associated0 = unknown
+>(source: S, dictionary1: SourceRecord<S, Associated0>, drop0?: (value: S) => void): number {
 	const impl = dictionary1.bytes_0;
 	let provided!: MapIter<number, number>;
 	const own = Reflect.get(impl, "map");
 	if (own !== void 0) {
-		const held2: Associated0 = dictionary1.bytes(source, panicSite3);
-		let s2!: {
-			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"];
-		let live2 = true;
-		{
-			let unwound2 = false;
-			try {
-				s2 = (argument0_2: number): number => {
-					return U32.cast(argument0_2, "u8");
-				};
-				live2 = false;
-			} catch (thrown2) {
-				unwound2 = true;
-				unwinding(thrown2, () => {
-					if (live2) {
-						if (dictionary1.Bytes_drop !== void 0) {
-							dictionary1.Bytes_drop(held2);
-						}
-					}
-				});
-				throw thrown2;
-			} finally {
-				if (!unwound2) {
-					if (live2) {
-						if (dictionary1.Bytes_drop !== void 0) {
-							dictionary1.Bytes_drop(held2);
-						}
-					}
-				}
-			}
-		}
-		provided = own(held2, s2, panicSite4);
+		provided = own(dictionary1.bytes(source, panicSite3), (argument0_2: number): number => {
+			return U32.cast(argument0_2, "u8");
+		}, panicSite4);
 	} else {
-		const held: Associated0 = dictionary1.bytes(source, panicSite3);
-		let s!: {
-			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
-		}["call"];
-		let live = true;
-		{
-			let unwound = false;
-			try {
-				s = (argument0_: number): number => {
-					return U32.cast(argument0_, "u8");
-				};
-				live = false;
-			} catch (thrown) {
-				unwound = true;
-				unwinding(thrown, () => {
-					if (live) {
-						if (dictionary1.Bytes_drop !== void 0) {
-							dictionary1.Bytes_drop(held);
-						}
-					}
-				});
-				throw thrown;
-			} finally {
-				if (!unwound) {
-					if (live) {
-						if (dictionary1.Bytes_drop !== void 0) {
-							dictionary1.Bytes_drop(held);
-						}
-					}
-				}
-			}
-		}
-		provided = Iter.map(Iter.fromRecordHybrid(held, dictionary1.bytes_0, dictionary1.Bytes_drop), s);
+		provided = Iter.map(Iter.fromRecordHybrid(dictionary1.bytes(source, panicSite3), dictionary1.bytes_0, dictionary1.Bytes_drop), (argument0_: number): number => {
+			return U32.cast(argument0_, "u8");
+		});
 	}
 	return Iter.sum(provided, U32);
 }
-function noisy(names: string[] | SliceMut<string>): ArrayIter<Noisy> {
+export function noisy(names: string[] | SliceMut<string>): ArrayIter<Noisy> {
 	return Vec.intoIter<Noisy>(Iter.collectVec(Iter.map(Vec.iter(names), (name: string): Noisy => {
 		return { 0: name } satisfies Noisy;
-	}), dropGlue4, {
+	}), dropGlue3, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -1230,7 +1094,7 @@ function noisy(names: string[] | SliceMut<string>): ArrayIter<Noisy> {
 		name: "fixtures::extension_traits::Noisy",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}), dropGlue4);
+	}), dropGlue3);
 }
 export function main(): undefined {
 	let v!: Arguments;
@@ -1311,7 +1175,7 @@ export function main(): undefined {
 				});
 			});
 		},
-		Item_drop: dropGlue4
+		Item_drop: dropGlue3
 	}, impl2({
 		next: (iterator: ArrayIter<Noisy>) => {
 			return Iter.next(iterator);
@@ -1325,7 +1189,7 @@ export function main(): undefined {
 				});
 			});
 		},
-		Item_drop: dropGlue4
+		Item_drop: dropGlue3
 	}, {
 		next: (iterator: ArrayIter<Noisy>) => {
 			return Iter.next(iterator);
@@ -1339,7 +1203,7 @@ export function main(): undefined {
 				});
 			});
 		},
-		Item_drop: dropGlue4
+		Item_drop: dropGlue3
 	}, (value: ArrayIter<Noisy>): void => {
 		Iter.drop(value);
 	}), impl4, {
@@ -1370,7 +1234,7 @@ export function main(): undefined {
 			}]);
 			print(v2);
 			live = false;
-			dropGlue5(largest2);
+			dropGlue4(largest2);
 			const at: OptionType<Noisy> = itemAt<ArrayIter<Noisy>, Noisy>(noisy([
 				"x",
 				"y",
@@ -1388,7 +1252,7 @@ export function main(): undefined {
 						});
 					});
 				},
-				Item_drop: dropGlue4
+				Item_drop: dropGlue3
 			}, impl2({
 				next: (iterator: ArrayIter<Noisy>) => {
 					return Iter.next(iterator);
@@ -1402,7 +1266,7 @@ export function main(): undefined {
 						});
 					});
 				},
-				Item_drop: dropGlue4
+				Item_drop: dropGlue3
 			}, {
 				next: (iterator: ArrayIter<Noisy>) => {
 					return Iter.next(iterator);
@@ -1416,7 +1280,7 @@ export function main(): undefined {
 						});
 					});
 				},
-				Item_drop: dropGlue4
+				Item_drop: dropGlue3
 			}, (value: ArrayIter<Noisy>): void => {
 				Iter.drop(value);
 			}), (value: ArrayIter<Noisy>): void => {
@@ -1444,7 +1308,7 @@ export function main(): undefined {
 					}]);
 					print(v3);
 					live2 = false;
-					dropGlue5(at);
+					dropGlue4(at);
 					let v4!: Arguments;
 					const args7: [RustStringType] = [joined(noisy(["p", "q"] satisfies string[]), ", ", {
 						next: (iterator: ArrayIter<Noisy>) => {
@@ -1459,7 +1323,7 @@ export function main(): undefined {
 								});
 							});
 						},
-						Item_drop: dropGlue4
+						Item_drop: dropGlue3
 					}, impl2({
 						next: (iterator: ArrayIter<Noisy>) => {
 							return Iter.next(iterator);
@@ -1473,7 +1337,7 @@ export function main(): undefined {
 								});
 							});
 						},
-						Item_drop: dropGlue4
+						Item_drop: dropGlue3
 					}, {
 						next: (iterator: ArrayIter<Noisy>) => {
 							return Iter.next(iterator);
@@ -1487,7 +1351,7 @@ export function main(): undefined {
 								});
 							});
 						},
-						Item_drop: dropGlue4
+						Item_drop: dropGlue3
 					}, (value: ArrayIter<Noisy>): void => {
 						Iter.drop(value);
 					}), impl1, (value: ArrayIter<Noisy>): void => {
@@ -1570,7 +1434,7 @@ export function main(): undefined {
 						"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 						"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 						readonly Item_drop?: ((value: number) => void) | undefined;
-					}, dropTaken?: (value: Taken) => void): number => {
+					}, at?: LocationType, dropTaken?: (value: Taken) => void): number => {
 						return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), U32);
 					} })] satisfies [OptionType<number>];
 					const args10: Argument[] = [Fmt.arg(args9[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -1646,7 +1510,7 @@ export function main(): undefined {
 						"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number>;
 						"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 						readonly Item_drop?: ((value: number) => void) | undefined;
-					}, dropTaken?: (value: Taken) => void): number => {
+					}, at?: LocationType, dropTaken?: (value: Taken) => void): number => {
 						return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), U32);
 					} })] satisfies [OptionType<number>];
 					const args12: Argument[] = [Fmt.arg(args11[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
@@ -1682,7 +1546,7 @@ export function main(): undefined {
 						next: (iterator: Names) => {
 							return next(iterator);
 						},
-						Item_drop: dropGlue4
+						Item_drop: dropGlue3
 					}), (item3: Noisy): number | bigint => {
 						{
 							let unwound = false;
@@ -1691,12 +1555,12 @@ export function main(): undefined {
 							} catch (thrown) {
 								unwound = true;
 								unwinding(thrown, () => {
-									dropGlue4(item3);
+									dropGlue3(item3);
 								});
 								throw thrown;
 							} finally {
 								if (!unwound) {
-									dropGlue4(item3);
+									dropGlue3(item3);
 								}
 							}
 						}
@@ -1759,7 +1623,7 @@ export function main(): undefined {
 						"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number | bigint>;
 						"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 						readonly Item_drop?: ((value: number | bigint) => void) | undefined;
-					}, dropTaken?: (value: Taken) => void): number | bigint => {
+					}, at?: LocationType, dropTaken?: (value: Taken) => void): number | bigint => {
 						return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), Usize);
 					} })] satisfies [OptionType<number | bigint>];
 					const args14: Argument[] = [Fmt.arg(args13[0], Option.Debug(Usize.Debug).fmt)] satisfies Argument[];
@@ -1794,7 +1658,7 @@ export function main(): undefined {
 						name: "&str",
 						identity: "[identity]",
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-					}) } satisfies Names, 2, impl5, impl2(impl5, impl5));
+					}) } satisfies Names, 2, impl5, impl2<Names, Noisy>(impl5, impl5));
 					let live3 = true;
 					{
 						let unwound2 = false;
@@ -1817,7 +1681,7 @@ export function main(): undefined {
 							}]);
 							print(v8);
 							live3 = false;
-							dropGlue5(own);
+							dropGlue4(own);
 							let v9!: Arguments;
 							const args17: [RustStringType] = [joined<Names, Noisy>({ 0: Vec.made(["k", "j"] satisfies string[], {
 								size: 16,
@@ -1834,7 +1698,7 @@ export function main(): undefined {
 								name: "&str",
 								identity: "[identity]",
 								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-							}) } satisfies Names, "+", impl5, impl2(impl5, impl5), impl1)] satisfies [RustStringType];
+							}) } satisfies Names, "+", impl5, impl2<Names, Noisy>(impl5, impl5), impl1)] satisfies [RustStringType];
 							const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt)] satisfies Argument[];
 							v9 = Fmt.compose(["", "\n"], args18, [{
 								arg: 0,
@@ -1866,7 +1730,7 @@ export function main(): undefined {
 										});
 									});
 								},
-								Item_drop: dropGlue4
+								Item_drop: dropGlue3
 							}, impl1, (value: ArrayIter<Noisy>): void => {
 								Iter.drop(value);
 							})] satisfies [OptionType<RustStringType>];
@@ -1917,14 +1781,14 @@ export function main(): undefined {
 							unwound2 = true;
 							unwinding(thrown2, () => {
 								if (live3) {
-									dropGlue5(own);
+									dropGlue4(own);
 								}
 							});
 							throw thrown2;
 						} finally {
 							if (!unwound2) {
 								if (live3) {
-									dropGlue5(own);
+									dropGlue4(own);
 								}
 							}
 						}
@@ -1933,14 +1797,14 @@ export function main(): undefined {
 					unwound3 = true;
 					unwinding(thrown3, () => {
 						if (live2) {
-							dropGlue5(at);
+							dropGlue4(at);
 						}
 					});
 					throw thrown3;
 				} finally {
 					if (!unwound3) {
 						if (live2) {
-							dropGlue5(at);
+							dropGlue4(at);
 						}
 					}
 				}
@@ -1949,14 +1813,14 @@ export function main(): undefined {
 			unwound4 = true;
 			unwinding(thrown4, () => {
 				if (live) {
-					dropGlue5(largest2);
+					dropGlue4(largest2);
 				}
 			});
 			throw thrown4;
 		} finally {
 			if (!unwound4) {
 				if (live) {
-					dropGlue5(largest2);
+					dropGlue4(largest2);
 				}
 			}
 		}
@@ -2046,7 +1910,7 @@ export function impl2<
 				"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<Associated0>;
 				"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 				readonly Item_drop?: ((value: Associated0) => void) | undefined;
-			}, dropTaken?: (value: Taken) => void): S;
+			}, at?: LocationType, dropTaken?: (value: Taken) => void): S;
 		}, required0: SortLayout, caller0?: LocationType, drop1?: (value: S) => void): OptionType<S> => {
 			return sum1<I, S, Associated0>(arg0, supertrait0, record, dictionary4, drop0, drop1);
 		},
@@ -2069,7 +1933,7 @@ export const impl5 = {
 	next: (arg0: Names | Ref<Names>): OptionType<Noisy> => {
 		return next(deref(arg0));
 	},
-	Item_drop: dropGlue4
+	Item_drop: dropGlue3
 };
 export function impl6<
 	I,

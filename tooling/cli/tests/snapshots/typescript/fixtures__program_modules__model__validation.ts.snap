@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "../../fixtures.std-locations.ts";
 import { I32, panicLiteral, Location } from "@rydshift/mirror";
@@ -8,7 +8,7 @@ const panicSite0 = Location.at("tooling/fixtures/src/program_modules.rs", 46, 25
 var LIMITCell: {
 	v: number;
 } | undefined;
-function LIMIT(): number {
+export function LIMIT(): number {
 	if (LIMITCell === void 0) {
 		LIMITCell = { v: 100 };
 	}

@@ -39,7 +39,7 @@ function dropGlue2<F>(value: VecDequeType<F>, drop0?: (value: F) => void): void 
 function dropGlue3(value: Noisy): void {
 	drop(value);
 }
-type Noisy = {
+export type Noisy = {
 	0: number;
 };
 export function drop(self: Noisy): undefined {
@@ -60,7 +60,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function each<F extends {
+export function each<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: F[], drop0?: (value: F) => void): [number, number | bigint] {
 	{
@@ -82,7 +82,7 @@ function each<F extends {
 		}
 	}
 }
-function boxed<F extends {
+export function boxed<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, drop0?: (value: F) => void): number {
 	{
@@ -106,7 +106,7 @@ function boxed<F extends {
 		}
 	}
 }
-function keyed<F extends {
+export function keyed<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: HashMapType<number, F, RandomStateType>, drop0?: (value: F) => void): number {
 	{
@@ -128,13 +128,13 @@ function keyed<F extends {
 		}
 	}
 }
-function queued<F extends {
+export function queued<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(functions: VecDequeType<F>, drop0?: (value: F) => void): number {
 	{
 		let unwound = false;
 		try {
-			return Iter.sum(Iter.map(VecDeque.iterMut(functions), (function_: F | Ref<F>): number => {
+			return Iter.sum(Iter.map<F | Ref<F>, number>(VecDeque.iterMut(functions), (function_: F | Ref<F>): number => {
 				return deref(function_)(panicSite3, Location.stdAt(stdSite1));
 			}), U8);
 		} catch (thrown) {
@@ -150,7 +150,7 @@ function queued<F extends {
 		}
 	}
 }
-function handedBack<F extends {
+export function handedBack<F extends {
 	"call"(caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): F[] {
 	let live = true;

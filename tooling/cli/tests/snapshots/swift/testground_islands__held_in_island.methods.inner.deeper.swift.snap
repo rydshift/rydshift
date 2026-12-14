@@ -16,7 +16,7 @@ extension crate.held_in_island.methods.inner {
                 var writer = RydshiftMirror.Island.begin()
                 try crate.held_in_island.methods.inner.Meter._islandCodec().encode(this, &writer)
                 var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-                    rydshift_lib_testground_islands_island_1894()
+                    rydshift_lib_testground_islands_island_2882()
                 })
                 let value: Swift.Double = try RydshiftMirror.IslandCodecs.f64.decode(&reader)
                 try reader.finish()
@@ -39,7 +39,7 @@ extension crate.held_in_island.methods.inner.Meter {
         var writer = RydshiftMirror.Island.begin()
         try crate.held_in_island.methods.inner.Meter._islandCodec().encode(this, &writer)
         var reader = try RydshiftMirror.Island.send(crate._islandEntries, writer, { () -> () in
-            rydshift_lib_testground_islands_island_1892()
+            rydshift_lib_testground_islands_island_2880()
         })
         let value: Swift.Int64 = try RydshiftMirror.IslandCodecs.i64.decode(&reader)
         try reader.finish()

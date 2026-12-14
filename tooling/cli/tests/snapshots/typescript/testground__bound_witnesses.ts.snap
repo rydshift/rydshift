@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Island, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, deref, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
+import { I32, U8, U16, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Formatter, Dyn, Closure, print, Island, Vec, Cmp, some, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, deref, lent, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
 import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, IterType, Ref, FormatterType, OrderingType, SliceMut, FmtErrorType, RustStringType, SortLayout, ArrayIter, MapIter, EnumerateIter, ChainIter, LocationType } from "@rydshift/mirror";
 import { impl6 as impl6_2, impl7 as impl7_2, drop } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -629,7 +629,7 @@ export function shape2<
 	T,
 	Associated0 = unknown
 >(self: T[], N: number | bigint, dictionary1: ShapedRecord<T, Associated0>, layout0: SortLayout, drop0?: (value: T) => void): [number | bigint, OptionType<Associated0>] {
-	return [N, Option.map(Vec.first(self), (Island.instanceValue("[crate]:34405:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+	return [N, Option.map(Vec.first(self), (Island.instanceValue("[crate]:35177:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
@@ -841,7 +841,12 @@ export function first<
 		try {
 			const t: Associated0 = dictionary1.bytes(source, panicSite9);
 			tmp = t;
-			return Iter.next(Iter.fromRecordHybrid(t, dictionary1.bytes_0));
+			let borrow: Associated0 = t;
+			return Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return borrow;
+			}, (value4: Associated0) => {
+				borrow = value4;
+			})), dictionary1.bytes_0));
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -1241,7 +1246,11 @@ export function itemAt<
 	{
 		let unwound = false;
 		try {
-			return Iter.nth(Iter.fromRecordHybrid(self, dictionary1), IntegerCrossing.narrowHybrid(index), dictionary1.Item_drop);
+			return Iter.nth(Iter.fromRecordHybrid(lent(ref(() => {
+				return self;
+			}, (value4: Self) => {
+				self = value4;
+			})), dictionary1), IntegerCrossing.narrowHybrid(index), dictionary1.Item_drop);
 		} catch (thrown) {
 			unwound = true;
 			unwinding(thrown, () => {
@@ -1311,7 +1320,11 @@ export function sum1<
 	{
 		let unwound5 = false;
 		try {
-			const held2: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(self, dictionary1));
+			const held2: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return self;
+			}, (value4: Self) => {
+				self = value4;
+			})), dictionary1));
 			let s2!: {
 				"call"(arg0: Associated0, caller0?: LocationType, traitCaller?: LocationType): S;
 			}["call"];
@@ -1689,7 +1702,11 @@ export function pick<
 	{
 		let unwound2 = false;
 		try {
-			return Option.map(Iter.nth(Iter.fromRecordHybrid(iterator, dictionary1), IntegerCrossing.narrowHybrid(self), dictionary1.Item_drop), (item: Associated0): RustStringType => {
+			return Option.map(Iter.nth(Iter.fromRecordHybrid(lent(ref(() => {
+				return iterator;
+			}, (value4: I) => {
+				iterator = value4;
+			})), dictionary1), IntegerCrossing.narrowHybrid(self), dictionary1.Item_drop), (item: Associated0): RustStringType => {
 				{
 					let unwound = false;
 					try {
@@ -3037,7 +3054,7 @@ export function main(): undefined {
 							print(v14);
 							const taken: {
 								"call"(arg0: Plain, caller0?: LocationType, traitCaller?: LocationType): number;
-							}["call"] = pointed$[crate]_35595;
+							}["call"] = pointed$[crate]_36367;
 							const increased: Increased = { 0: 7 } satisfies Increased;
 							let v15!: Arguments;
 							const args29: [number, number, number, number] = [
@@ -3642,28 +3659,7 @@ export function impl29<
 	T,
 	Associated0 = unknown
 >(self: T[], N: number | bigint, dictionary1: ShapedRecord<T, Associated0>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:34405:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
-		return (argument0: T): Associated0 => {
-			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
-		};
-	}) as unknown) as {
-		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
-	}["call"]];
-})<number, number>(void 0 as never, 1, impl13, {
-	size: 1,
-	align: 1,
-	copy: true,
-	freeze: true,
-	dropFree: true,
-	name: "u8",
-	identity: "[identity]",
-	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-});
-(function<
-	T,
-	Associated0 = unknown
->(self: T[], N: number | bigint, dictionary1: ShapedRecord<T, Associated0>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:34405:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+	return [(Island.instanceValue("[crate]:35177:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
@@ -3684,7 +3680,7 @@ export function impl29<
 	T,
 	Associated0 = unknown
 >(self: T[], N: number | bigint, dictionary1: ShapedRecord<T, Associated0>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:34405:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+	return [(Island.instanceValue("[crate]:35177:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
@@ -3701,11 +3697,32 @@ export function impl29<
 	identity: "[identity]",
 	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 });
+(function<
+	T,
+	Associated0 = unknown
+>(self: T[], N: number | bigint, dictionary1: ShapedRecord<T, Associated0>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
+	return [(Island.instanceValue("[crate]:35177:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+		return (argument0: T): Associated0 => {
+			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
+		};
+	}) as unknown) as {
+		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
+	}["call"]];
+})<number, number>(void 0 as never, 1, impl13, {
+	size: 1,
+	align: 1,
+	copy: true,
+	freeze: true,
+	dropFree: true,
+	name: "u8",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
 Island.registerMaker("values:[crate]:1217", function<
 	T,
 	Associated0 = unknown
 >(self: T[], N: number | bigint, dictionary1: ShapedRecord<T, Associated0>, layout0: SortLayout, drop0?: (value: T) => void): unknown {
-	return [(Island.instanceValue("[crate]:34405:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
+	return [(Island.instanceValue("[crate]:35177:" + Browser.instanceKey([Layouts.identityOf(layout0)], [N]), () => {
 		return (argument0: T): Associated0 => {
 			return dictionary1.shape(argument0, Location.stdAt(stdSite0));
 		};
@@ -3713,9 +3730,9 @@ Island.registerMaker("values:[crate]:1217", function<
 		"call"(arg0: T, caller0?: LocationType, traitCaller?: LocationType): Associated0;
 	}["call"]];
 } as never);
-const pointed$[crate]_35595: {
+const pointed$[crate]_36367: {
 	"call"(arg0: Plain, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] = (argument0: Plain): number => {
 	return impl26.scaled(argument0, 4);
 };
-Island.registerValue("[crate]:35595", pointed$[crate]_35595);
+Island.registerValue("[crate]:36367", pointed$[crate]_36367);

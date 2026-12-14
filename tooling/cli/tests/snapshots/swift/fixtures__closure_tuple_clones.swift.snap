@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -105,9 +105,9 @@ extension crate {
         }
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.closure_tuple_clones.Loud> = .`some`(crate.closure_tuple_clones.Loud((1 as Swift.UInt8)))
-            let operand_1: Swift.Optional<crate.closure_tuple_clones.Loud> = .`some`(crate.closure_tuple_clones.Loud((2 as Swift.UInt8)))
-            let values: (crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud) = (operand!, operand_1!, crate.closure_tuple_clones.Loud((3 as Swift.UInt8)))
+            let operand: crate.closure_tuple_clones.Loud = crate.closure_tuple_clones.Loud((1 as Swift.UInt8))
+            let operand_1: crate.closure_tuple_clones.Loud = crate.closure_tuple_clones.Loud((2 as Swift.UInt8))
+            let values: (crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud) = (operand, operand_1, crate.closure_tuple_clones.Loud((3 as Swift.UInt8)))
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_values = false
@@ -174,10 +174,9 @@ extension crate {
                         let cloned_3: (crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud) = (cloned, cloned_1, cloned_2)
                         return make(cloned_3)
                     }
-                    let called_closure_3: () -> RydshiftMirror.Owning<Swift.UInt8> = { () -> RydshiftMirror.Owning<Swift.UInt8> in
+                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<Swift.UInt8> in
                         return make(values_1)
-                    }
-                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                    })
                 }
                 let closure: RydshiftMirror.Owning<Swift.UInt8> = make(values)
                 var live_closure: Swift.Bool = true
@@ -293,9 +292,9 @@ extension crate {
         }
 
         public static func panic_case_tuple_capture_clone_panics() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.closure_tuple_clones.Loud> = .`some`(crate.closure_tuple_clones.Loud((1 as Swift.UInt8)))
-            let operand_1: Swift.Optional<crate.closure_tuple_clones.Loud> = .`some`(crate.closure_tuple_clones.Loud((2 as Swift.UInt8)))
-            let values: (crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud) = (operand!, operand_1!, crate.closure_tuple_clones.Loud((3 as Swift.UInt8)))
+            let operand: crate.closure_tuple_clones.Loud = crate.closure_tuple_clones.Loud((1 as Swift.UInt8))
+            let operand_1: crate.closure_tuple_clones.Loud = crate.closure_tuple_clones.Loud((2 as Swift.UInt8))
+            let values: (crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud) = (operand, operand_1, crate.closure_tuple_clones.Loud((3 as Swift.UInt8)))
             var live_values: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_values = false
@@ -362,10 +361,9 @@ extension crate {
                         let cloned_3: (crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud, crate.closure_tuple_clones.Loud) = (cloned, cloned_1, cloned_2)
                         return make(cloned_3)
                     }
-                    let called_closure_3: () -> RydshiftMirror.Owning<Swift.UInt8> = { () -> RydshiftMirror.Owning<Swift.UInt8> in
+                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: { () -> RydshiftMirror.Owning<Swift.UInt8> in
                         return make(values_1)
-                    }
-                    return RydshiftMirror.Owning(called_closure_0, drop: called_closure_1, cloned: called_closure_2, copied: called_closure_3)
+                    })
                 }
                 let closure: RydshiftMirror.Owning<Swift.UInt8> = make(values)
                 var live_closure: Swift.Bool = true

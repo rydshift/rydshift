@@ -1,0 +1,2837 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground.std-locations.ts";
+import { U8, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Dyn, Closure, print, Island, Vec, Mem, Ptr, some, ok, err, unwrapSome, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Range, RangeFrom, ref, fieldRef, RefRecord, deref as mirrorDeref, derefPlace, mappedRef, asRef, RangeFull, Discriminant, Iter, Location, Future } from "@rydshift/mirror";
+import type { DynType, OptionType, ResultType, Arguments, Argument, ErasedIteratorRecord, RangeFromType, Ref, FormatterType, SliceMut, TypeLambda, Applied, FmtErrorType, BTreeMapType, VecDequeType, RustStringType, FutureType, ContextType, PollType, ArrayIter, MapIter, ZipIter, SkipIter, FuseIter, LocationType } from "@rydshift/mirror";
+import { finished, drop, poll, asyncLocals } from "./lent_objects/async_locals.ts";
+import { reversed, keyed, each, skipping, counted, paired as paired3, chained, boxed, stepped, lent as lent2 } from "./lent_objects/elements.ts";
+import type { Noisy, Later } from "./lent_objects/async_locals.ts";
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
+const panicSite0 = Location.at("tooling/testground/src/lent_objects.rs", 126, 18);
+const panicSite1 = Location.at("tooling/testground/src/lent_objects.rs", 138, 19);
+const panicSite2 = Location.at("tooling/testground/src/lent_objects.rs", 156, 9);
+const panicSite3 = Location.at("tooling/testground/src/lent_objects.rs", 258, 10);
+const panicSite4 = Location.at("tooling/testground/src/lent_objects.rs", 266, 5);
+const panicSite5 = Location.at("tooling/testground/src/lent_objects.rs", 281, 53);
+const panicSite6 = Location.at("tooling/testground/src/lent_objects.rs", 319, 9);
+const panicSite7 = Location.at("tooling/testground/src/lent_objects.rs", 320, 9);
+const panicSite8 = Location.at("tooling/testground/src/lent_objects.rs", 321, 25);
+const panicSite9 = Location.at("tooling/testground/src/lent_objects.rs", 411, 30);
+const panicSite10 = Location.at("tooling/testground/src/lent_objects.rs", 411, 5);
+const panicSite11 = Location.at("tooling/testground/src/lent_objects.rs", 445, 18);
+const panicSite12 = Location.at("tooling/testground/src/lent_objects.rs", 446, 17);
+const panicSite13 = Location.at("tooling/testground/src/lent_objects.rs", 447, 18);
+const panicSite14 = Location.at("tooling/testground/src/lent_objects.rs", 456, 26);
+const panicSite15 = Location.at("tooling/testground/src/lent_objects.rs", 457, 47);
+const panicSite16 = Location.at("tooling/testground/src/lent_objects.rs", 464, 21);
+const panicSite17 = Location.at("tooling/testground/src/lent_objects.rs", 468, 35);
+const panicSite18 = Location.at("tooling/testground/src/lent_objects.rs", 492, 9);
+const panicSite19 = Location.at("tooling/testground/src/lent_objects.rs", 24, 5);
+const panicSite20 = Location.at("tooling/testground/src/lent_objects.rs", 30, 5);
+function dropGlue0(value: DynType<{
+	"keep"(arg0: unknown): number[] | Ref<number[]>;
+	"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+	"change"(arg0: unknown, arg1: Ref<{
+		"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]>): undefined;
+	"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+} & {
+	readonly Keep: {
+		"keep"(arg0: unknown): number[] | Ref<number[]>;
+		"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+		"change"(arg0: unknown, arg1: Ref<{
+			"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+		}["call"]>): undefined;
+		"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+	};
+} & {
+	readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+	readonly [Dyn.COPY_KEY]?: string;
+	readonly [Dyn.PLACED]?: boolean;
+}>[]): void {
+	Vec.dropEach(value, (element) => {
+		Dyn.drop(element);
+	});
+}
+function dropGlue2(value: Noisy): void {
+	drop(value);
+}
+function dropGlue1(value: Noisy[]): void {
+	Vec.dropEach(value, (element) => {
+		dropGlue2(element);
+	});
+}
+function dropGlue3<Extra>(value: Extra[], drop0?: (value: Extra) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+export type Grid<Value> = {
+	cells: Value[];
+};
+export function index<Value>(self: Grid<Value>, index2: number | bigint, caller0: LocationType, drop0?: (value: Value) => void): Value {
+	return Vec.index(self.cells, index2, caller0);
+}
+export function indexMut<Value>(self: Grid<Value>, index2: number | bigint, caller0: LocationType, drop0?: (value: Value) => void): Value | Ref<Value> {
+	let v!: Value | Ref<Value>;
+	v = Vec.indexMut(self.cells, index2, caller0);
+	return v;
+}
+export type Guard<Value> = {
+	held: Value;
+};
+export function fmt<Value>(self: Guard<Value>, f: FormatterType, dictionary1: {
+	"fmt"(value: Value, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Value) => void): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Guard", ["held"], [self.held], [dictionary1]);
+}
+export function deref<Value>(self: Guard<Value>, drop0?: (value: Value) => void): Value {
+	return self.held;
+}
+export function derefMut<Value>(self: Guard<Value>, drop0?: (value: Value) => void): Value | Ref<Value> {
+	let v!: Value | Ref<Value>;
+	v = fieldRef(self, "held");
+	return v;
+}
+export function asMut<Value>(self: Guard<Value>, drop0?: (value: Value) => void): Value | Ref<Value> {
+	let v!: Value | Ref<Value>;
+	v = fieldRef(self, "held");
+	return v;
+}
+export type KeepRecord<
+	Self,
+	Value
+> = {
+	"keep"(arg0: Self | Ref<Self>): Value | Ref<Value>;
+	"maybe"(arg0: Self | Ref<Self>, arg1: boolean): OptionType<Value | Ref<Value>>;
+	"change"(arg0: Self | Ref<Self>, arg1: Ref<{
+		"call"(arg0: Value | Ref<Value>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]>): undefined;
+	"take"(arg0: Self | Ref<Self>, arg1: [Value | Ref<Value>, number | bigint]): undefined;
+};
+export type KeepObjectRecord<
+	Self,
+	Value
+> = {
+	"keep"(arg0: Self | Ref<Self>): Value | Ref<Value>;
+	"maybe"(arg0: Self | Ref<Self>, arg1: boolean): OptionType<Value | Ref<Value>>;
+	"change"(arg0: Self | Ref<Self>, arg1: Ref<{
+		"call"(arg0: Value | Ref<Value>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]>): undefined;
+	"take"(arg0: Self | Ref<Self>, arg1: [Value | Ref<Value>, number | bigint]): undefined;
+};
+export function keep<Value>(self: Guard<Value>, drop0?: (value: Value) => void): Value | Ref<Value> {
+	let v!: Value | Ref<Value>;
+	v = fieldRef(self, "held");
+	return v;
+}
+export function maybe<Value>(self: Guard<Value>, give: boolean, drop0?: (value: Value) => void): OptionType<Value | Ref<Value>> {
+	return give ? some(fieldRef(self, "held")) : null;
+}
+export function change<Value>(self: Guard<Value>, change2: Ref<{
+	"call"(arg0: Value | Ref<Value>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+}["call"]>, drop0?: (value: Value) => void): undefined {
+	change2.v(fieldRef(self, "held"), Location.stdAt(stdSite0), Location.stdAt(stdSite0));
+	return;
+}
+export function take<Value>(self: Guard<Value>, pair: [Value | Ref<Value>, number | bigint], drop0?: (value: Value) => void): undefined {
+	loop: for (const item of Range.new<number | bigint>(0, pair[1])) {
+		const _: number | bigint = item;
+		Mem.swapThrough(fieldRef(self, "held"), pair[0]);
+	}
+	return;
+}
+export interface LendTypes {
+	readonly A0: unknown;
+}
+export type LendRecord<
+	Self,
+	Associated0
+> = {
+	"lend"(arg0: Self | Ref<Self>): Associated0 | Ref<Associated0>;
+	"fill"(arg0: Self | Ref<Self>, arg1: Associated0 | Ref<Associated0>): undefined;
+	"checked"(arg0: Self | Ref<Self>, arg1: boolean): OptionType<Associated0 | Ref<Associated0>>;
+	"paired"(arg0: Self | Ref<Self>, arg1: [Associated0 | Ref<Associated0>, number | bigint]): (Associated0 | Ref<Associated0>)[];
+	readonly Lent_drop?: ((value: Associated0) => void) | undefined;
+};
+export type LendObjectRecord<
+	Self,
+	Associated0
+> = {
+	"lend"(arg0: Self | Ref<Self>): Associated0 | Ref<Associated0>;
+	"fill"(arg0: Self | Ref<Self>, arg1: Associated0 | Ref<Associated0>): undefined;
+	"checked"(arg0: Self | Ref<Self>, arg1: boolean): OptionType<Associated0 | Ref<Associated0>>;
+	"paired"(arg0: Self | Ref<Self>, arg1: [Associated0 | Ref<Associated0>, number | bigint]): (Associated0 | Ref<Associated0>)[];
+	readonly Lent_drop?: ((value: Associated0) => void) | undefined;
+};
+export type Words = {
+	words: RustStringType[];
+};
+export function lend(self: Words): RustStringType[] {
+	let v!: RustStringType[];
+	v = self.words;
+	return v;
+}
+export function fill(self: Words, with_: RustStringType[]): undefined {
+	Vec.append(self.words, with_);
+	return;
+}
+export function checked(self: Words, give: boolean): OptionType<RustStringType[]> {
+	return give ? some(self.words) : null;
+}
+export function paired(self: Words, pair: [RustStringType[], number | bigint]): RustStringType[][] {
+	Vec.truncate(self.words, IntegerCrossing.narrowCountHybrid(pair[1]));
+	return [self.words, pair[0]] satisfies RustStringType[][];
+}
+export function lend2(self: RustStringType[]): Ref<RustStringType> {
+	let v!: Ref<RustStringType>;
+	Vec.push(self, RustString.from("lent"));
+	v = Vec.indexMut(self, 0, panicSite0);
+	return v;
+}
+export function fill2(self: RustStringType[], with_: Ref<RustStringType>): undefined {
+	Vec.push(self, Mem.replace(with_, RustString.new()));
+	return;
+}
+export function checked2(self: RustStringType[], give: boolean): OptionType<Ref<RustStringType>> {
+	if (give) {
+		return Vec.lastMut(self);
+	} else {
+		return null;
+	}
+}
+export function paired2(self: RustStringType[], pair: [Ref<RustStringType>, number | bigint]): Ref<RustStringType>[] {
+	return [Vec.indexMut(self, pair[1], panicSite1), pair[0]] satisfies Ref<RustStringType>[];
+}
+export type ShelfRecord<
+	Self,
+	Associated0 extends TypeLambda
+> = {
+	"row"<Extra>(arg0: Self | Ref<Self>, arg1: Applied<Associated0, [Extra]> | Ref<Applied<Associated0, [Extra]>>, drop1?: (value: Extra) => void): Applied<Associated0, [Extra]> | Ref<Applied<Associated0, [Extra]>>;
+	readonly Row_drop?: (<Extra>(drop0?: (value: Extra) => void) => ((value: Applied<Associated0, [Extra]>) => void) | undefined) | undefined;
+};
+export type Rows = {
+	seen: number | bigint;
+};
+export function row<Extra>(self: Rows, row2: Extra[], drop0?: (value: Extra) => void): Extra[] {
+	let v!: Extra[];
+	const value: number | bigint = IntegerCrossing.wideHybrid(Vec.len(row2));
+	self.seen = Usize.add(self.seen, value, panicSite2);
+	v = row2;
+	return v;
+}
+export type Slot<Value> = {
+	place: Value | Ref<Value>;
+	spare: OptionType<Value | Ref<Value>>;
+};
+export function slot<Value>(place: Value | Ref<Value>, spare: Value | Ref<Value>, drop0?: (value: Value) => void): Slot<Value> {
+	return {
+		place,
+		spare: some(spare)
+	} satisfies Slot<Value>;
+}
+export function kept<
+	Value,
+	Keeper
+>(keeper: Keeper | Ref<Keeper>, spare: Value | Ref<Value>, dictionary2: KeepRecord<Keeper, Value>, drop0?: (value: Value) => void, drop1?: (value: Keeper) => void): undefined {
+	dictionary2.take(keeper, [spare, 1] satisfies [Value | Ref<Value>, number | bigint]);
+	let held!: Value | Ref<Value>;
+	let patternValue: OptionType<Value | Ref<Value>> = dictionary2.maybe(keeper, true);
+	if (true && patternValue !== null && (held = unwrapSome<Value | Ref<Value>>(patternValue), true)) {
+		Mem.swapThrough(held, spare);
+	}
+	dictionary2.take(keeper, [itself<Value>(spare, drop0), 1] satisfies [Value | Ref<Value>, number | bigint]);
+	return;
+}
+export function itself<Value>(value: Value | Ref<Value>, drop0?: (value: Value) => void): Value | Ref<Value> {
+	let v!: Value | Ref<Value>;
+	v = value;
+	return v;
+}
+export function lentOf<
+	Lender,
+	Associated0 = unknown
+>(lender: Lender | Ref<Lender>, dictionary1: LendRecord<Lender, Associated0>, drop0?: (value: Lender) => void): Associated0 | Ref<Associated0> {
+	let v!: Associated0 | Ref<Associated0>;
+	v = dictionary1.lend(lender);
+	return v;
+}
+export function filled<
+	Lender,
+	Associated0 = unknown
+>(lender: Lender | Ref<Lender>, with_: Associated0 | Ref<Associated0>, dictionary1: LendRecord<Lender, Associated0>, drop0?: (value: Lender) => void): undefined {
+	dictionary1.fill(lender, with_);
+	return;
+}
+export function traded<
+	Lender,
+	Associated0 = unknown
+>(lender: Lender | Ref<Lender>, with_: Associated0 | Ref<Associated0>, dictionary1: LendRecord<Lender, Associated0>, dictionary2: {
+	readonly default: () => Associated0;
+}, drop0?: (value: Lender) => void): undefined {
+	Mem.swapThrough(dictionary1.lend(lender), with_);
+	const taken2: Associated0 = Mem.replaceThrough(with_, dictionary2.default());
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const s: Associated0 | Ref<Associated0> = dictionary1.lend(lender);
+			live = false;
+			const value: Associated0 = Mem.replaceThrough(s, taken2);
+			const old: Associated0 = Mem.replaceThrough(with_, value);
+			if (dictionary1.Lent_drop !== void 0) {
+				dictionary1.Lent_drop(old);
+			}
+			Mem.swapThrough(with_, dictionary1.lend(lender));
+			Mem.swapThrough(with_, dictionary1.lend(lender));
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (dictionary1.Lent_drop !== void 0) {
+						dictionary1.Lent_drop(taken2);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (dictionary1.Lent_drop !== void 0) {
+						dictionary1.Lent_drop(taken2);
+					}
+				}
+			}
+		}
+	}
+}
+export function shelved<
+	Shelved,
+	Associated0 extends TypeLambda = TypeLambda
+>(shelf: Shelved | Ref<Shelved>, row2: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>, dictionary1: ShelfRecord<Shelved, Associated0>, drop0?: (value: Shelved) => void): Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>> {
+	let v!: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>>;
+	const row3: Applied<Associated0, [number]> | Ref<Applied<Associated0, [number]>> = dictionary1.row(shelf, row2);
+	v = dictionary1.row(shelf, row3);
+	return v;
+}
+export function swapped<Value>(left: Value | Ref<Value>, right: Value | Ref<Value>, held: Value, drop0?: (value: Value) => void): Value {
+	let live = true;
+	{
+		let unwound2 = false;
+		try {
+			live = false;
+			let held2: Value = held;
+			let live2 = true;
+			{
+				let unwound = false;
+				try {
+					Mem.swapThrough(ref(() => {
+						return held2;
+					}, (value: Value) => {
+						held2 = value;
+					}), left);
+					Mem.swapThrough(right, ref(() => {
+						return held2;
+					}, (value2: Value) => {
+						held2 = value2;
+					}));
+					Mem.swapThrough(left, right);
+					live2 = false;
+					return held2;
+				} catch (thrown) {
+					unwound = true;
+					unwinding(thrown, () => {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held2);
+							}
+						}
+					});
+					throw thrown;
+				} finally {
+					if (!unwound) {
+						if (live2) {
+							if (drop0 !== void 0) {
+								drop0(held2);
+							}
+						}
+					}
+				}
+			}
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(held);
+					}
+				}
+			}
+		}
+	}
+}
+export function checkedPairs<
+	Lender,
+	Associated0 = unknown
+>(lender: Lender | Ref<Lender>, spare: Associated0 | Ref<Associated0>, dictionary1: LendRecord<Lender, Associated0>, dictionary2: {
+	readonly default: () => Associated0;
+}, drop0?: (value: Lender) => void): undefined {
+	let held!: Associated0 | Ref<Associated0>;
+	let patternValue: OptionType<Associated0 | Ref<Associated0>> = dictionary1.checked(lender, true);
+	if (true && patternValue !== null && (held = unwrapSome<Associated0 | Ref<Associated0>>(patternValue), true)) {
+		Mem.swapThrough(held, spare);
+	}
+	let left!: Associated0 | Ref<Associated0>;
+	let right!: Associated0 | Ref<Associated0>;
+	const patternValue2 = dictionary1.paired(lender, [spare, 1] satisfies [Associated0 | Ref<Associated0>, number | bigint]);
+	true && patternValue2.length === 2 && (left = Vec.index(patternValue2, 0), true) && (right = Vec.index(patternValue2, 1), true);
+	Mem.swapThrough(left, right);
+	const value: Associated0 = dictionary2.default();
+	const old: Associated0 = Mem.replaceThrough(right, value);
+	if (dictionary1.Lent_drop !== void 0) {
+		dictionary1.Lent_drop(old);
+	}
+	dictionary1.fill(lender, spare);
+	return;
+}
+export function rowLength(rows: Rows): number {
+	return Result.unwrapOr(U8.tryCast(rows.seen, "usize"), 255);
+}
+export function both<Value>(pair: Ref<[Value, Value]>, drop0?: (value: Value) => void): [Value | Ref<Value>, Value | Ref<Value>] {
+	return [fieldRef(pair.v, 0), fieldRef(pair.v, 1)] satisfies [Value | Ref<Value>, Value | Ref<Value>];
+}
+export function tried<Value>(value: Value | Ref<Value>, good: boolean, drop0?: (value: Value) => void): ResultType<Value | Ref<Value>, string> {
+	if (good) {
+		return ok(value);
+	} else {
+		return err("refused");
+	}
+}
+export function taken<Value>(value: OptionType<Value | Ref<Value>>, with_: Value, drop0?: (value: Value) => void): boolean {
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			let matched: boolean = false;
+			let value2!: Value | Ref<Value>;
+			if (!matched && true && value !== null && (value2 = unwrapSome<Value | Ref<Value>>(value), true)) {
+				matched = true;
+				live = false;
+				const old: Value = Mem.replaceThrough(value2, with_);
+				if (drop0 !== void 0) {
+					drop0(old);
+				}
+				return true;
+			}
+			if (!matched && true && value === null) {
+				matched = true;
+				return false;
+			}
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(with_);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(with_);
+					}
+				}
+			}
+		}
+	}
+}
+export function pinned<Value>(value: Value | Ref<Value>, drop0?: (value: Value) => void): Value | Ref<Value> {
+	let v!: Value | Ref<Value>;
+	v = value;
+	return v;
+}
+export function unsizedItself<Value>(value: Value | Ref<Value>, drop0?: (value: Value) => void): Value | Ref<Value> {
+	let v!: Value | Ref<Value>;
+	v = value;
+	return v;
+}
+export function first<Value>(values2: Value[] | SliceMut<Value>, drop0?: (value: Value) => void): FutureType<Value | Ref<Value>> {
+	const values3: Value[] | SliceMut<Value> = values2;
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, Value | Ref<Value>, ContextType> {
+		let v!: Value | Ref<Value>;
+		const values4: Value[] | SliceMut<Value> = values3;
+		let v2!: Value | Ref<Value>;
+		v2 = Vec.indexMut(values4, IntegerCrossing.narrowHybrid(0), panicSite3);
+		v = v2;
+		return v;
+	});
+}
+export function picked<Value>(values2: Value[] | SliceMut<Value>, drop0?: (value: Value) => void): FutureType<OptionType<Value | Ref<Value>>> {
+	const values3: Value[] | SliceMut<Value> = values2;
+	return Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, OptionType<Value | Ref<Value>>, ContextType> {
+		const values4: Value[] | SliceMut<Value> = values3;
+		return Vec.lastMut(values4);
+	});
+}
+export function through<Value>(value: Value | Ref<Value>, change2: {
+	"call"(arg0: Value | Ref<Value>, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
+}["call"], drop0?: (value: Value) => void): number | bigint {
+	return Usize.add(change2(value), change2(value), panicSite4);
+}
+export function grown(values2: number[]): number | bigint {
+	Vec.push(values2, 1);
+	return IntegerCrossing.wideHybrid(Vec.len(values2));
+}
+export function fields(): undefined {
+	let first2: number[] = Vec.made([1] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let second: number[] = Vec.made([2] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let third: number[] = Vec.made([3] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let held: Slot<number[]> = slot<number[]>(first2, second);
+	Vec.push(derefPlace<number[]>((held.place as unknown) as number[]), 10);
+	const value2: number[] = Iter.collectVec(Iter.map(Vec.iter(derefPlace<number[]>((held.place as unknown) as number[])), (value: number): number => {
+		return U8.add(value, 1, panicSite5);
+	}), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Mem.replaceArray(derefPlace<number[]>((held.place as unknown) as number[]), value2);
+	held.place = third;
+	Vec.push(derefPlace<number[]>((held.place as unknown) as number[]), 30);
+	let spare!: Ref<number[]>;
+	let patternValue: Ref<OptionType<number[]>> = mappedRef(fieldRef(held, "spare"), (crossed) => {
+		return Option.map((crossed as unknown) as OptionType<number[]>, (element: number[] | Ref<number[]>) => {
+			return derefPlace<number[]>((element as unknown) as number[]);
+		});
+	});
+	if (true && patternValue.v !== null && (spare = Option.payloadRef<number[]>(patternValue), true)) {
+		Vec.push(spare.v, 20);
+	}
+	let spare2!: Ref<number[]>;
+	let patternValue2: OptionType<Ref<number[]>> = Option.asMut(mappedRef(fieldRef(held, "spare"), (crossed2) => {
+		return Option.map((crossed2 as unknown) as OptionType<number[]>, (element2: number[] | Ref<number[]>) => {
+			return derefPlace<number[]>((element2 as unknown) as number[]);
+		});
+	}), true);
+	if (true && patternValue2 !== null && (spare2 = patternValue2, true)) {
+		Vec.push(spare2.v, 21);
+	}
+	let place!: Ref<number[]>;
+	let spare3!: Ref<OptionType<number[]>>;
+	let patternValue3: Slot<number[]> = held;
+	true && (place = mappedRef(fieldRef(patternValue3, "place"), (value3) => {
+		return derefPlace<number[]>((value3 as unknown) as number[]);
+	}), true) && (spare3 = mappedRef(fieldRef(patternValue3, "spare"), (value4) => {
+		return Option.map((value4 as unknown) as OptionType<number[]>, (element3: number[] | Ref<number[]>) => {
+			return derefPlace<number[]>((element3 as unknown) as number[]);
+		});
+	}), true);
+	Vec.push(place.v, 31);
+	let spare4!: Ref<number[]>;
+	if (true && spare3.v !== null && (spare4 = Option.payloadRef<number[]>(spare3), true)) {
+		const value5: number[] = Vec.made([9] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		Mem.replaceArray(spare4.v, value5);
+	}
+	held.spare = null;
+	let v!: Arguments;
+	const args: [number | bigint, boolean] = [IntegerCrossing.wideHybrid(Vec.len(derefPlace<number[]>((held.place as unknown) as number[]))), Option.isNone(Option.map((held.spare as unknown) as OptionType<number[]>, (element4: number[] | Ref<number[]>) => {
+		return derefPlace<number[]>((element4 as unknown) as number[]);
+	}))] satisfies [number | bigint, boolean];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Bool.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [number[], number[], number[]] = [
+		first2,
+		second,
+		third
+	] satisfies [number[], number[], number[]];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args3[1], Vec.Debug(U8.Debug).fmt),
+		Fmt.arg(args3[2], Vec.Debug(U8.Debug).fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v2);
+	const made: Slot<number[]> = {
+		place: first2,
+		spare: some(second)
+	} satisfies Slot<number[]>;
+	let place2!: number[];
+	let spare5!: number[];
+	if (!(true && (place2 = derefPlace<number[]>((made.place as unknown) as number[]), true) && true && Option.map((made.spare as unknown) as OptionType<number[]>, (element5: number[] | Ref<number[]>) => {
+		return derefPlace<number[]>((element5 as unknown) as number[]);
+	}) !== null && (spare5 = unwrapSome<number[]>(Option.map((made.spare as unknown) as OptionType<number[]>, (element6: number[] | Ref<number[]>) => {
+		return derefPlace<number[]>((element6 as unknown) as number[]);
+	})), true))) {
+		return;
+	}
+	Mem.swapObjects(place2, spare5);
+	Vec.push(spare5, 5);
+	let v3!: Arguments;
+	const args5: [number[], number[]] = [first2, second] satisfies [number[], number[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(U8.Debug).fmt), Fmt.arg(args5[1], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	return;
+}
+export function standardTraits(): undefined {
+	let grid: Grid<number[]> = { cells: Vec.made([Vec.made([1] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([2] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies number[][], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::vec::Vec<u8>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Grid<number[]>;
+	Vec.push(derefPlace<number[]>((indexMut<number[]>(grid, 0, panicSite6) as unknown) as number[]), 3);
+	const value: number[] = Vec.made([4, 5] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Mem.replaceArray(derefPlace<number[]>((indexMut<number[]>(grid, 1, panicSite7) as unknown) as number[]), value);
+	const cell2: number[] = derefPlace<number[]>((indexMut<number[]>(grid, 1, panicSite8) as unknown) as number[]);
+	Vec.push(cell2, 6);
+	const value3: number[] = Iter.collectVec(Iter.copied(Iter.rev(Vec.iter(cell2))), void 0, {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Mem.replaceArray(cell2, value3);
+	let v!: Arguments;
+	const args: [number[][]] = [grid.cells] satisfies [number[][]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let guard: Guard<RustStringType> = { held: RustString.from("a") } satisfies Guard<RustStringType>;
+	const string_: Ref<RustStringType> = asRef(derefMut<RustStringType>(guard));
+	string_.v = RustString.push(string_.v, "b");
+	let v2!: RustStringType;
+	let v3!: Arguments;
+	const args3: [RustStringType] = [deref<RustStringType>(guard)] satisfies [RustStringType];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "c"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v2 = RustString.format(v3);
+	asRef(derefMut<RustStringType>(guard)).v = v2;
+	const string_2: Ref<RustStringType> = asRef(asMut<RustStringType>(guard));
+	string_2.v = RustString.push(string_2.v, "d");
+	const string_3: Ref<RustStringType> = asRef(derefMut<RustStringType>(guard));
+	string_3.v = RustString.push(string_3.v, "e");
+	let v4!: Arguments;
+	const args5: [Guard<RustStringType>] = [guard] satisfies [Guard<RustStringType>];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl2<RustStringType>(RustString.Debug).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
+export function traits(): undefined {
+	const wordsAddress = Ptr.storage(0n);
+	let guard: Guard<number[]> = { held: Vec.made([1] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Guard<number[]>;
+	let spare: number[] = Vec.made([7] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	kept<number[], Guard<number[]>>(guard, spare, impl6<number[]>());
+	Vec.push(derefPlace<number[]>((keep<number[]>(guard) as unknown) as number[]), 2);
+	const s: Guard<number[]> = guard;
+	let borrow: {
+		"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"] = (handed: number[] | Ref<number[]>): undefined => {
+		const held: number[] = derefPlace<number[]>((handed as unknown) as number[]);
+		return Vec.push(held, 3);
+	};
+	change<number[]>(s, ref(() => {
+		return borrow;
+	}, (value: {
+		"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]) => {
+		borrow = value;
+	}));
+	let v!: Arguments;
+	const args: [Guard<number[]>, number[]] = [guard, spare] satisfies [Guard<number[]>, number[]];
+	const args2: Argument[] = [Fmt.arg(args[0], impl2<number[]>(Vec.Debug(U8.Debug)).fmt), Fmt.arg(args[1], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	const s3: unknown = Vec.new() satisfies unknown;
+	const vt = impl6<number[]>();
+	const held2: DynType<{
+		"keep"(arg0: unknown): number[] | Ref<number[]>;
+		"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+		"change"(arg0: unknown, arg1: Ref<{
+			"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+		}["call"]>): undefined;
+		"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+	} & {
+		readonly Keep: {
+			"keep"(arg0: unknown): number[] | Ref<number[]>;
+			"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+			"change"(arg0: unknown, arg1: Ref<{
+				"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+			}["call"]>): undefined;
+			"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: { held: Vec.made([1] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}) } satisfies Guard<number[]>,
+		layout: {
+			size: 24,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "testground::lent_objects::Guard<alloc::vec::Vec<u8>>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Keep: vt
+		}
+	};
+	let s2!: DynType<{
+		"keep"(arg0: unknown): number[] | Ref<number[]>;
+		"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+		"change"(arg0: unknown, arg1: Ref<{
+			"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+		}["call"]>): undefined;
+		"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+	} & {
+		readonly Keep: {
+			"keep"(arg0: unknown): number[] | Ref<number[]>;
+			"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+			"change"(arg0: unknown, arg1: Ref<{
+				"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+			}["call"]>): undefined;
+			"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			const vt2 = impl6<number[]>();
+			s2 = {
+				data: { held: Vec.made([2] satisfies number[], {
+					size: 1,
+					align: 1,
+					copy: true,
+					freeze: true,
+					dropFree: true,
+					name: "u8",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}) } satisfies Guard<number[]>,
+				layout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "testground::lent_objects::Guard<alloc::vec::Vec<u8>>",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt2,
+					Keep: vt2
+				}
+			};
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Dyn.drop(held2);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Dyn.drop(held2);
+				}
+			}
+		}
+	}
+	let keepers: DynType<{
+		"keep"(arg0: unknown): number[] | Ref<number[]>;
+		"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+		"change"(arg0: unknown, arg1: Ref<{
+			"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+		}["call"]>): undefined;
+		"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+	} & {
+		readonly Keep: {
+			"keep"(arg0: unknown): number[] | Ref<number[]>;
+			"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+			"change"(arg0: unknown, arg1: Ref<{
+				"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+			}["call"]>): undefined;
+			"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>[] = Vec.made([held2, s2] satisfies DynType<{
+		"keep"(arg0: unknown): number[] | Ref<number[]>;
+		"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+		"change"(arg0: unknown, arg1: Ref<{
+			"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+		}["call"]>): undefined;
+		"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+	} & {
+		readonly Keep: {
+			"keep"(arg0: unknown): number[] | Ref<number[]>;
+			"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+			"change"(arg0: unknown, arg1: Ref<{
+				"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+			}["call"]>): undefined;
+			"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::boxed::Box<dyn testground::lent_objects::Keep<alloc::vec::Vec<u8>>>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound2 = false;
+		try {
+			loop: for (const item of keepers) {
+				const keeper: DynType<{
+					"keep"(arg0: unknown): number[] | Ref<number[]>;
+					"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+					"change"(arg0: unknown, arg1: Ref<{
+						"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+					}["call"]>): undefined;
+					"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+				} & {
+					readonly Keep: {
+						"keep"(arg0: unknown): number[] | Ref<number[]>;
+						"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+						"change"(arg0: unknown, arg1: Ref<{
+							"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+						}["call"]>): undefined;
+						"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}> = item;
+				const dyn: DynType<{
+					"keep"(arg0: unknown): number[] | Ref<number[]>;
+					"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+					"change"(arg0: unknown, arg1: Ref<{
+						"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+					}["call"]>): undefined;
+					"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+				} & {
+					readonly Keep: {
+						"keep"(arg0: unknown): number[] | Ref<number[]>;
+						"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+						"change"(arg0: unknown, arg1: Ref<{
+							"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+						}["call"]>): undefined;
+						"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}> = mirrorDeref(keeper);
+				Vec.push(derefPlace<number[]>((dyn.vtable.keep(Dyn.place(dyn)) as unknown) as number[]), 1);
+				const s4: DynType<{
+					"keep"(arg0: unknown): number[] | Ref<number[]>;
+					"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+					"change"(arg0: unknown, arg1: Ref<{
+						"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+					}["call"]>): undefined;
+					"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+				} & {
+					readonly Keep: {
+						"keep"(arg0: unknown): number[] | Ref<number[]>;
+						"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+						"change"(arg0: unknown, arg1: Ref<{
+							"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+						}["call"]>): undefined;
+						"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}> = keeper;
+				let borrow2: {
+					"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+				}["call"] = (handed2: number[] | Ref<number[]>): undefined => {
+					const held3: number[] = derefPlace<number[]>((handed2 as unknown) as number[]);
+					return Vec.push(held3, 2);
+				};
+				const dyn2: DynType<{
+					"keep"(arg0: unknown): number[] | Ref<number[]>;
+					"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+					"change"(arg0: unknown, arg1: Ref<{
+						"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+					}["call"]>): undefined;
+					"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+				} & {
+					readonly Keep: {
+						"keep"(arg0: unknown): number[] | Ref<number[]>;
+						"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+						"change"(arg0: unknown, arg1: Ref<{
+							"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+						}["call"]>): undefined;
+						"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}> = mirrorDeref(s4);
+				dyn2.vtable.change(Dyn.place(dyn2), ref(() => {
+					return borrow2;
+				}, (value2: {
+					"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+				}["call"]) => {
+					borrow2 = value2;
+				}));
+				const dyn3: DynType<{
+					"keep"(arg0: unknown): number[] | Ref<number[]>;
+					"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+					"change"(arg0: unknown, arg1: Ref<{
+						"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+					}["call"]>): undefined;
+					"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+				} & {
+					readonly Keep: {
+						"keep"(arg0: unknown): number[] | Ref<number[]>;
+						"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+						"change"(arg0: unknown, arg1: Ref<{
+							"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+						}["call"]>): undefined;
+						"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}> = mirrorDeref(keeper);
+				dyn3.vtable.take(Dyn.place(dyn3), [spare, 1] satisfies [number[], number | bigint]);
+				let held4!: number[];
+				const dyn4: DynType<{
+					"keep"(arg0: unknown): number[] | Ref<number[]>;
+					"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+					"change"(arg0: unknown, arg1: Ref<{
+						"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+					}["call"]>): undefined;
+					"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+				} & {
+					readonly Keep: {
+						"keep"(arg0: unknown): number[] | Ref<number[]>;
+						"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+						"change"(arg0: unknown, arg1: Ref<{
+							"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+						}["call"]>): undefined;
+						"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}> = mirrorDeref(keeper);
+				let patternValue: OptionType<number[]> = Option.map((dyn4.vtable.maybe(Dyn.place(dyn4), true) as unknown) as OptionType<number[]>, (element: number[] | Ref<number[]>) => {
+					return derefPlace<number[]>((element as unknown) as number[]);
+				});
+				if (true && patternValue !== null && (held4 = patternValue, true)) {
+					Vec.push(held4, 3);
+				}
+				const dyn5: DynType<{
+					"keep"(arg0: unknown): number[] | Ref<number[]>;
+					"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+					"change"(arg0: unknown, arg1: Ref<{
+						"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+					}["call"]>): undefined;
+					"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+				} & {
+					readonly Keep: {
+						"keep"(arg0: unknown): number[] | Ref<number[]>;
+						"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+						"change"(arg0: unknown, arg1: Ref<{
+							"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+						}["call"]>): undefined;
+						"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}> = mirrorDeref(keeper);
+				const refused: boolean = Option.isNone(Option.map((dyn5.vtable.maybe(Dyn.place(dyn5), false) as unknown) as OptionType<number[]>, (element2: number[] | Ref<number[]>) => {
+					return derefPlace<number[]>((element2 as unknown) as number[]);
+				}));
+				let v2!: Arguments;
+				const dyn6: DynType<{
+					"keep"(arg0: unknown): number[] | Ref<number[]>;
+					"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+					"change"(arg0: unknown, arg1: Ref<{
+						"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+					}["call"]>): undefined;
+					"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+				} & {
+					readonly Keep: {
+						"keep"(arg0: unknown): number[] | Ref<number[]>;
+						"maybe"(arg0: unknown, arg1: boolean): OptionType<number[] | Ref<number[]>>;
+						"change"(arg0: unknown, arg1: Ref<{
+							"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+						}["call"]>): undefined;
+						"take"(arg0: unknown, arg1: [number[] | Ref<number[]>, number | bigint]): undefined;
+					};
+				} & {
+					readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+					readonly [Dyn.COPY_KEY]?: string;
+					readonly [Dyn.PLACED]?: boolean;
+				}> = mirrorDeref(keeper);
+				const args3: [number[], boolean, number[]] = [
+					derefPlace<number[]>((dyn6.vtable.keep(Dyn.place(dyn6)) as unknown) as number[]),
+					refused,
+					spare
+				] satisfies [number[], boolean, number[]];
+				const args4: Argument[] = [
+					Fmt.arg(args3[0], Vec.Debug(U8.Debug).fmt),
+					Fmt.arg(args3[1], Bool.Display.fmt),
+					Fmt.arg(args3[2], Vec.Debug(U8.Debug).fmt)
+				] satisfies Argument[];
+				v2 = Fmt.compose([
+					"",
+					" ",
+					" ",
+					"\n"
+				], args4, [
+					{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					},
+					{
+						arg: 1,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					},
+					{
+						arg: 2,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}
+				]);
+				print(v2);
+			}
+			let words: Words = { words: Vec.made([RustString.from("one")] satisfies RustStringType[], {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				dropFree: false,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}) } satisfies Words;
+			Vec.push(derefPlace<RustStringType[]>((lentOf<Words, RustStringType[]>(words, impl7) as unknown) as RustStringType[]), RustString.from("two"));
+			let more: RustStringType[] = Vec.made([RustString.from("three")] satisfies RustStringType[], {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				dropFree: false,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			filled<Words, RustStringType[]>(words, more, impl7);
+			const vt3 = impl7;
+			const lender: DynType<{
+				"lend"(arg0: unknown): RustStringType[] | Ref<RustStringType[]>;
+				"fill"(arg0: unknown, arg1: RustStringType[] | Ref<RustStringType[]>): undefined;
+				"checked"(arg0: unknown, arg1: boolean): OptionType<RustStringType[] | Ref<RustStringType[]>>;
+				"paired"(arg0: unknown, arg1: [RustStringType[] | Ref<RustStringType[]>, number | bigint]): (RustStringType[] | Ref<RustStringType[]>)[];
+			} & {
+				readonly Lend: {
+					"lend"(arg0: unknown): RustStringType[] | Ref<RustStringType[]>;
+					"fill"(arg0: unknown, arg1: RustStringType[] | Ref<RustStringType[]>): undefined;
+					"checked"(arg0: unknown, arg1: boolean): OptionType<RustStringType[] | Ref<RustStringType[]>>;
+					"paired"(arg0: unknown, arg1: [RustStringType[] | Ref<RustStringType[]>, number | bigint]): (RustStringType[] | Ref<RustStringType[]>)[];
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = {
+				data: words,
+				layout: {
+					size: 24,
+					align: 8,
+					niche: {
+						offset: 0,
+						bytes: 8,
+						start: 0n,
+						end: 9223372036854775807n
+					},
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "testground::lent_objects::Words",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				},
+				vtable: {
+					...vt3,
+					Lend: vt3
+				}
+			};
+			const dyn7: DynType<{
+				"lend"(arg0: unknown): RustStringType[] | Ref<RustStringType[]>;
+				"fill"(arg0: unknown, arg1: RustStringType[] | Ref<RustStringType[]>): undefined;
+				"checked"(arg0: unknown, arg1: boolean): OptionType<RustStringType[] | Ref<RustStringType[]>>;
+				"paired"(arg0: unknown, arg1: [RustStringType[] | Ref<RustStringType[]>, number | bigint]): (RustStringType[] | Ref<RustStringType[]>)[];
+			} & {
+				readonly Lend: {
+					"lend"(arg0: unknown): RustStringType[] | Ref<RustStringType[]>;
+					"fill"(arg0: unknown, arg1: RustStringType[] | Ref<RustStringType[]>): undefined;
+					"checked"(arg0: unknown, arg1: boolean): OptionType<RustStringType[] | Ref<RustStringType[]>>;
+					"paired"(arg0: unknown, arg1: [RustStringType[] | Ref<RustStringType[]>, number | bigint]): (RustStringType[] | Ref<RustStringType[]>)[];
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = mirrorDeref(lender);
+			Vec.push(derefPlace<RustStringType[]>((dyn7.vtable.lend(Dyn.place(dyn7)) as unknown) as RustStringType[]), RustString.from("four"));
+			const dyn8: DynType<{
+				"lend"(arg0: unknown): RustStringType[] | Ref<RustStringType[]>;
+				"fill"(arg0: unknown, arg1: RustStringType[] | Ref<RustStringType[]>): undefined;
+				"checked"(arg0: unknown, arg1: boolean): OptionType<RustStringType[] | Ref<RustStringType[]>>;
+				"paired"(arg0: unknown, arg1: [RustStringType[] | Ref<RustStringType[]>, number | bigint]): (RustStringType[] | Ref<RustStringType[]>)[];
+			} & {
+				readonly Lend: {
+					"lend"(arg0: unknown): RustStringType[] | Ref<RustStringType[]>;
+					"fill"(arg0: unknown, arg1: RustStringType[] | Ref<RustStringType[]>): undefined;
+					"checked"(arg0: unknown, arg1: boolean): OptionType<RustStringType[] | Ref<RustStringType[]>>;
+					"paired"(arg0: unknown, arg1: [RustStringType[] | Ref<RustStringType[]>, number | bigint]): (RustStringType[] | Ref<RustStringType[]>)[];
+				};
+			} & {
+				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+				readonly [Dyn.COPY_KEY]?: string;
+				readonly [Dyn.PLACED]?: boolean;
+			}> = mirrorDeref(lender);
+			dyn8.vtable.fill(Dyn.place(dyn8), Vec.made([RustString.from("five")] satisfies RustStringType[], {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				dropFree: false,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}));
+			let v3!: Arguments;
+			const args5: [RustStringType[], RustStringType[]] = [words.words, more] satisfies [RustStringType[], RustStringType[]];
+			const args6: Argument[] = [Fmt.arg(args5[0], Vec.Debug(RustString.Debug).fmt), Fmt.arg(args5[1], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+			v3 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args6, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v3);
+			Vec.push(more, RustString.from("six"));
+			traded<Words, RustStringType[]>(words, more, impl7, Vec.Default<RustStringType>({
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				dropFree: false,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}));
+			let v4!: Arguments;
+			const args7: [RustStringType[], RustStringType[]] = [words.words, more] satisfies [RustStringType[], RustStringType[]];
+			const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(RustString.Debug).fmt), Fmt.arg(args7[1], Vec.Debug(RustString.Debug).fmt)] satisfies Argument[];
+			v4 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args8, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v4);
+			checkedPairs<Words, RustStringType[]>(words, more, impl7, Vec.Default<RustStringType>({
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				dropFree: false,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}));
+			const refused2: boolean = Option.isNone(checked(words, false));
+			let v5!: Arguments;
+			const args9: [RustStringType[], RustStringType[], boolean] = [
+				words.words,
+				more,
+				refused2
+			] satisfies [RustStringType[], RustStringType[], boolean];
+			const args10: Argument[] = [
+				Fmt.arg(args9[0], Vec.Debug(RustString.Debug).fmt),
+				Fmt.arg(args9[1], Vec.Debug(RustString.Debug).fmt),
+				Fmt.arg(args9[2], Bool.Display.fmt)
+			] satisfies Argument[];
+			v5 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				"\n"
+			], args10, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v5);
+			let texts: RustStringType[] = Vec.made([RustString.from("a"), RustString.from("b")] satisfies RustStringType[], {
+				size: 24,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 9223372036854775807n
+				},
+				copy: false,
+				freeze: true,
+				dropFree: false,
+				name: "alloc::string::String",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let text: RustStringType = RustString.from("c");
+			filled<RustStringType[], RustStringType>(texts, ref(() => {
+				return text;
+			}, (value3: RustStringType) => {
+				text = value3;
+			}), impl8);
+			const string_: Ref<RustStringType> = asRef(lentOf<RustStringType[], RustStringType>(texts, impl8));
+			string_.v = RustString.push(string_.v, "!");
+			const string_2: Ref<RustStringType> = ref(() => {
+				return text;
+			}, (value4: RustStringType) => {
+				text = value4;
+			});
+			string_2.v = RustString.push(string_2.v, "d");
+			checkedPairs<RustStringType[], RustStringType>(texts, ref(() => {
+				return text;
+			}, (value5: RustStringType) => {
+				text = value5;
+			}), impl8, RustString.Default);
+			let v6!: Arguments;
+			const args11: [RustStringType[], RustStringType] = [texts, text] satisfies [RustStringType[], RustStringType];
+			const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(RustString.Debug).fmt), Fmt.arg(args11[1], RustString.Debug.fmt)] satisfies Argument[];
+			v6 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args12, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v6);
+			let rows: Rows = { seen: 0 } satisfies Rows;
+			let row2: number[] = Vec.made([1, 2] satisfies number[], {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			Vec.push(derefPlace<number[]>((shelved<Rows, impl9_Row>(rows, row2, impl9) as unknown) as number[]), 3);
+			Vec.push(row<number>(rows, row2), 4);
+			const value6: number[] = Vec.made([rowLength(rows)] satisfies number[], {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			Mem.replaceArray(derefPlace<number[]>((shelved<Rows, impl9_Row>(rows, row2, impl9) as unknown) as number[]), value6);
+			let v7!: Arguments;
+			const args13: [number | bigint, number[]] = [rows.seen, row2] satisfies [number | bigint, number[]];
+			const args14: Argument[] = [Fmt.arg(args13[0], Usize.Display.fmt), Fmt.arg(args13[1], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+			v7 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args14, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v7);
+			let left: number[] = Vec.made([1] satisfies number[], {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let right: number[] = Vec.made([2] satisfies number[], {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			let held5: number[] = swapped<number[]>(left, right, Vec.made([3] satisfies number[], {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			}));
+			Vec.push(left, 4);
+			Vec.push(right, 5);
+			Vec.push(held5, 6);
+			let v8!: Arguments;
+			const args15: [number[], number[], number[]] = [
+				left,
+				right,
+				held5
+			] satisfies [number[], number[], number[]];
+			const args16: Argument[] = [
+				Fmt.arg(args15[0], Vec.Debug(U8.Debug).fmt),
+				Fmt.arg(args15[1], Vec.Debug(U8.Debug).fmt),
+				Fmt.arg(args15[2], Vec.Debug(U8.Debug).fmt)
+			] satisfies Argument[];
+			v8 = Fmt.compose([
+				"",
+				" ",
+				" ",
+				"\n"
+			], args16, [
+				{
+					arg: 0,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 1,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				},
+				{
+					arg: 2,
+					fill: " ",
+					align: null,
+					sign: null,
+					alternate: false,
+					zeroPad: false,
+					width: null,
+					precision: null,
+					debugHex: null
+				}
+			]);
+			print(v8);
+			return;
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue0(keepers);
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				dropGlue0(keepers);
+			}
+		}
+	}
+}
+export function values(): undefined {
+	let pair: [number[], number[]] = [Vec.made([1] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([2] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number[], number[]];
+	let left!: number[];
+	let right!: number[];
+	const patternValue = IntegerCrossing.pair((both<number[]>(ref(() => {
+		return pair;
+	}, (value: [number[], number[]]) => {
+		pair = value;
+	})) as unknown) as [number[], number[]], (element: number[] | Ref<number[]>) => {
+		return derefPlace<number[]>((element as unknown) as number[]);
+	}, (element2: number[] | Ref<number[]>) => {
+		return derefPlace<number[]>((element2 as unknown) as number[]);
+	});
+	true && (left = patternValue[0], true) && (right = patternValue[1], true);
+	Vec.append(left, right);
+	Vec.push(right, 8);
+	let v!: Arguments;
+	const args: [[number[], number[]]] = [pair] satisfies [[number[], number[]]];
+	const args2: Argument[] = [Fmt.arg(args[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(U8.Debug), Vec.Debug(U8.Debug)]).fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let text: RustStringType = RustString.from("text");
+	let patternValue2: ResultType<Ref<RustStringType>, string> = (tried<RustStringType>(ref(() => {
+		return text;
+	}, (value2: RustStringType) => {
+		text = value2;
+	}), true) as unknown) as ResultType<Ref<RustStringType>, string>;
+	let matched: boolean = false;
+	let held!: Ref<RustStringType>;
+	if (!matched && true && patternValue2.ok && (held = patternValue2.value, true)) {
+		matched = true;
+		const string_: Ref<RustStringType> = held;
+		string_.v = RustString.push(string_.v, "!");
+	}
+	let message!: string;
+	if (!matched && true && !patternValue2.ok && (message = patternValue2.error, true)) {
+		matched = true;
+		let v2!: Arguments;
+		const args3: [string] = [message] satisfies [string];
+		const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+		v2 = Fmt.compose(["", "\n"], args4, [{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}]);
+		print(v2);
+	}
+	if (!matched) {
+		return panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	let v3!: Arguments;
+	const args5: [ResultType<Ref<RustStringType>, string>] = [(tried<RustStringType>(ref(() => {
+		return text;
+	}, (value3: RustStringType) => {
+		text = value3;
+	}), false) as unknown) as ResultType<Ref<RustStringType>, string>] satisfies [ResultType<Ref<RustStringType>, string>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(RefRecord.fmt(RustString.Debug), Str.Debug).fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const taking: boolean = taken<RustStringType>(some(ref(() => {
+		return text;
+	}, (value4: RustStringType) => {
+		text = value4;
+	})), RustString.from("new"));
+	let v4!: Arguments;
+	const args7: [boolean, RustStringType] = [taking, text] satisfies [boolean, RustStringType];
+	const args8: Argument[] = [Fmt.arg(args7[0], Bool.Display.fmt), Fmt.arg(args7[1], RustString.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [boolean] = [taken<RustStringType>(null, text)] satisfies [boolean];
+	const args10: Argument[] = [Fmt.arg(args9[0], Bool.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let bytes: number[] = Vec.made([3, 4] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	Vec.push(derefPlace<number[]>((pinned<number[]>(bytes) as unknown) as number[]), 5);
+	Vec.setIndex(derefPlace<number[] | SliceMut<number>>((unsizedItself<number[] | SliceMut<number>>(Vec.indexMutRange(bytes, RangeFull.new(), panicSite9)) as unknown) as number[] | SliceMut<number>), IntegerCrossing.narrowHybrid(0), 9, panicSite10);
+	Vec.push(derefPlace<number[]>((unsizedItself<number[]>(bytes) as unknown) as number[]), 6);
+	let v6!: Arguments;
+	const args11: [number[]] = [bytes] satisfies [number[]];
+	const args12: Argument[] = [Fmt.arg(args11[0], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	return;
+}
+export function collections(): undefined {
+	let rows: number[][] = Vec.made([
+		Vec.made([1] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made([2] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		Vec.made([3] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	] satisfies number[][], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::vec::Vec<u8>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const s: RangeFromType<number> = RangeFrom.new<number>(0, U8.MAX);
+	const held: VecDequeType<number[]> = (reversed<number[]>(rows, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::vec::Vec<u8>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) as unknown) as VecDequeType<number[]>;
+	Closure.mapDeque(held, (element: number[] | Ref<number[]>) => {
+		return derefPlace<number[]>((element as unknown) as number[]);
+	});
+	loop: for (const item of Iter.zip(s, held)) {
+		const item2: [number, number[]] = item;
+		let index2!: number;
+		let row2!: number[];
+		const patternValue = item2;
+		true && (index2 = patternValue[0], true) && (row2 = patternValue[1], true);
+		Vec.push(row2, index2);
+	}
+	const held2: BTreeMapType<number | bigint, number[]> = (keyed<number[]>(rows, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::vec::Vec<u8>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) as unknown) as BTreeMapType<number | bigint, number[]>;
+	Closure.mapTreeValues(held2, (element2: number[] | Ref<number[]>) => {
+		return derefPlace<number[]>((element2 as unknown) as number[]);
+	});
+	loop2: for (const item3 of held2) {
+		const item4: [number | bigint, number[]] = item3;
+		let index3!: number | bigint;
+		let row3!: number[];
+		const patternValue2 = item4;
+		true && (index3 = patternValue2[0], true) && (row3 = patternValue2[1], true);
+		const s2: number[] = row3;
+		const c: boolean = index3 === 0;
+		let v3!: number;
+		if (c) {
+			let v!: number;
+			v = 10;
+			v3 = v;
+		} else {
+			let v2!: number;
+			v2 = 11;
+			v3 = v2;
+		}
+		Vec.push(s2, v3);
+	}
+	Iter.forEach(Closure.mapRemaining((each<number[]>(rows) as unknown) as ArrayIter<number[]>, (element3: number[] | Ref<number[]>) => {
+		return derefPlace<number[]>((element3 as unknown) as number[]);
+	}), (row4: number[]): undefined => {
+		return Vec.push(row4, 20);
+	});
+	loop3: for (const item5 of (Closure.itemsOf((skipping<number[]>(rows) as unknown) as SkipIter<number[]>, (element4: number[] | Ref<number[]>) => {
+		return derefPlace<number[]>((element4 as unknown) as number[]);
+	}) as unknown) as SkipIter<number[]>) {
+		const row5: number[] = item5;
+		Vec.push(row5, 30);
+	}
+	loop4: for (const item6 of (Closure.itemsOf((counted<number[]>(rows) as unknown) as MapIter<[number, number[]], [number | bigint, number[]]>, (element5: [number | bigint, number[] | Ref<number[]>]) => {
+		return IntegerCrossing.pair((element5 as unknown) as [number | bigint, number[]], IntegerCrossing.same, (element6: number[] | Ref<number[]>) => {
+			return derefPlace<number[]>((element6 as unknown) as number[]);
+		});
+	}) as unknown) as MapIter<[number, number[]], [number | bigint, number[]]>) {
+		const item7: [number | bigint, number[]] = item6;
+		let index4!: number | bigint;
+		let row6!: number[];
+		const patternValue3 = item7;
+		true && (index4 = patternValue3[0], true) && (row6 = patternValue3[1], true);
+		const s3: number[] = row6;
+		const c2: boolean = index4 === 1;
+		let v6!: number;
+		if (c2) {
+			let v4!: number;
+			v4 = 70;
+			v6 = v4;
+		} else {
+			let v5!: number;
+			v5 = 71;
+			v6 = v5;
+		}
+		Vec.push(s3, v6);
+	}
+	let others: number[][] = Vec.made([Vec.made([80] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([81] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies number[][], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::vec::Vec<u8>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	loop5: for (const item8 of (Closure.itemsOf((paired3<number[]>(rows, others) as unknown) as ZipIter<number[], number[]>, (element7: [number[] | Ref<number[]>, number[] | Ref<number[]>]) => {
+		return IntegerCrossing.pair((element7 as unknown) as [number[], number[]], (element8: number[] | Ref<number[]>) => {
+			return derefPlace<number[]>((element8 as unknown) as number[]);
+		}, (element9: number[] | Ref<number[]>) => {
+			return derefPlace<number[]>((element9 as unknown) as number[]);
+		});
+	}) as unknown) as ZipIter<number[], number[]>) {
+		const item9: [number[], number[]] = item8;
+		let row7!: number[];
+		let other!: number[];
+		const patternValue4 = item9;
+		true && (row7 = patternValue4[0], true) && (other = patternValue4[1], true);
+		Mem.swapObjects(row7, other);
+		Vec.push(other, 82);
+	}
+	loop6: for (const item10 of (Closure.itemsOf((chained<number[]>(rows, others) as unknown) as FuseIter<number[]>, (element10: number[] | Ref<number[]>) => {
+		return derefPlace<number[]>((element10 as unknown) as number[]);
+	}) as unknown) as FuseIter<number[]>) {
+		const row8: number[] = item10;
+		Vec.push(row8, 90);
+	}
+	let v7!: Arguments;
+	const args: [number[][]] = [others] satisfies [number[][]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	const held3: DynType<ErasedIteratorRecord<number[], number | bigint> & {
+		readonly Iterator: ErasedIteratorRecord<number[], number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = (boxed<number[]>(rows, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::vec::Vec<u8>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) as unknown) as DynType<ErasedIteratorRecord<number[], number | bigint> & {
+		readonly Iterator: ErasedIteratorRecord<number[], number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>;
+	let s4!: number;
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			s4 = IntegerCrossing.narrowHybrid(1);
+			live = false;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					Dyn.drop(held3);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					Dyn.drop(held3);
+				}
+			}
+		}
+	}
+	const dyn: DynType<ErasedIteratorRecord<number[], number | bigint> & {
+		readonly Iterator: ErasedIteratorRecord<number[], number | bigint>;
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = mirrorDeref(held3);
+	Iter.forEach(Iter.take(Iter.fromRecordHybrid(Dyn.place(dyn), Iter.turnedRecord(Iter.objectMembers(dyn.vtable.Iterator), (element11: number[] | Ref<number[]>) => {
+		return derefPlace<number[]>((element11 as unknown) as number[]);
+	})), s4), (row9: number[]): undefined => {
+		return Vec.push(row9, 40);
+	});
+	let v8!: Arguments;
+	const args3: [number | bigint] = [stepped<number[], ArrayIter<number[]>, {
+		"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]>(Vec.iterMutObjects(rows), (handed: number[] | Ref<number[]>): undefined => {
+		const row10: number[] = derefPlace<number[]>((handed as unknown) as number[]);
+		return Vec.push(row10, 50);
+	}, {
+		next: (iterator: ArrayIter<number[]>) => {
+			return Iter.next(iterator);
+		},
+		sizeHint: (iterator: ArrayIter<number[]>) => {
+			return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+				return IntegerCrossing.wideHybrid(crossed);
+			}, (crossed2) => {
+				return Option.map(crossed2, (crossed3) => {
+					return IntegerCrossing.wideHybrid(crossed3);
+				});
+			});
+		}
+	})] satisfies [number | bigint];
+	const args4: Argument[] = [Fmt.arg(args3[0], Usize.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args5: [number | bigint] = [lent2<number[], {
+		"call"(arg0: number[][] | Ref<number[][]>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]>(rows, (handed2: number[][] | Ref<number[][]>): undefined => {
+		const given: number[][] = derefPlace<number[][]>((handed2 as unknown) as number[][]);
+		Closure.mapInPlace(given, (element12: number[] | Ref<number[]>) => {
+			return derefPlace<number[]>((element12 as unknown) as number[]);
+		});
+		const held4: number[][] = given;
+		Vec.swap(held4, IntegerCrossing.narrowHybrid(0), IntegerCrossing.narrowHybrid(2), panicSite11);
+		Vec.push(Vec.indexMut(held4, 0, panicSite12).v, 60);
+		const value: number[] = Vec.made([0] satisfies number[], {
+			size: 1,
+			align: 1,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u8",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+		Mem.replaceArray(Vec.indexMut(held4, 1, panicSite13).v, value);
+		return;
+	}, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::vec::Vec<u8>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [number | bigint];
+	const args6: Argument[] = [Fmt.arg(args5[0], Usize.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args7: [number[][]] = [rows] satisfies [number[][]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Vec.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	return;
+}
+export function futuresAndFunctions(): undefined {
+	let rows: number[][] = Vec.made([Vec.made([1] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), Vec.made([2] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies number[][], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::vec::Vec<u8>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	finished<undefined, FutureType<undefined>>(Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
+		let v!: number[];
+		let patternValue: FutureType<number[]> = (first<number[]>(rows) as unknown) as FutureType<number[]>;
+		let matched: boolean = false;
+		let __awaitee!: FutureType<number[]>;
+		if (!matched && (__awaitee = patternValue, true)) {
+			matched = true;
+			let polled!: PollType<number[]>;
+			while (true) {
+				polled = (Closure.variantOf(({ poll: (value: FutureType<number[]> | Ref<FutureType<number[]>>, right: ContextType, at?: LocationType) => {
+					return Future.Future.poll(value, mirrorDeref(right), at);
+				} }.poll(ref(() => {
+					return __awaitee;
+				}, (value: FutureType<number[]>) => {
+					__awaitee = value;
+				}), _taskContext, panicSite14) as unknown) as PollType<number[]>, (element: number[] | Ref<number[]>) => {
+					return derefPlace<number[]>((element as unknown) as number[]);
+				}) as unknown) as PollType<number[]>;
+				if (polled.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v = polled[0];
+		}
+		if (!matched) {
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		Vec.push(v, 5);
+		let last!: number[];
+		let v2!: OptionType<number[]>;
+		let patternValue3: FutureType<OptionType<number[]>> = (picked<number[]>(rows) as unknown) as FutureType<OptionType<number[]>>;
+		let matched2: boolean = false;
+		let __awaitee2!: FutureType<OptionType<number[]>>;
+		if (!matched2 && (__awaitee2 = patternValue3, true)) {
+			matched2 = true;
+			let polled2!: PollType<OptionType<number[]>>;
+			while (true) {
+				polled2 = (Closure.variantOf(({ poll: (value: FutureType<OptionType<number[]>> | Ref<FutureType<OptionType<number[]>>>, right: ContextType, at?: LocationType) => {
+					return Future.Future.poll(value, mirrorDeref(right), at);
+				} }.poll(ref(() => {
+					return __awaitee2;
+				}, (value2: FutureType<OptionType<number[]>>) => {
+					__awaitee2 = value2;
+				}), _taskContext, panicSite15) as unknown) as PollType<OptionType<number[]>>, (element2: OptionType<number[] | Ref<number[]>>) => {
+					return Option.map((element2 as unknown) as OptionType<number[]>, (element3: number[] | Ref<number[]>) => {
+						return derefPlace<number[]>((element3 as unknown) as number[]);
+					});
+				}) as unknown) as PollType<OptionType<number[]>>;
+				if (polled2.tag !== "Pending") {
+					break;
+				}
+				_taskContext = yield void 0;
+			}
+			v2 = polled2[0];
+		}
+		if (!matched2) {
+			v2 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		let patternValue2: OptionType<number[]> = v2;
+		if (true && patternValue2 !== null && (last = patternValue2, true)) {
+			Vec.push(last, 6);
+			const value4: number[] = Iter.collectVec(Iter.copied(Iter.rev(Vec.iter(last))), void 0, {
+				size: 1,
+				align: 1,
+				copy: true,
+				freeze: true,
+				dropFree: true,
+				name: "u8",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+			});
+			Mem.replaceArray(last, value4);
+			return;
+		}
+	}), { poll: (value: FutureType<undefined> | Ref<FutureType<undefined>>, right: ContextType, at?: LocationType) => {
+		return Future.Future.poll(value, mirrorDeref(right), at);
+	} });
+	Vec.push(derefPlace<number[]>(finished<number[], FutureType<number[]>>((first<number[]>(rows) as unknown) as FutureType<number[]>, { poll: (value: FutureType<number[]> | Ref<FutureType<number[]>>, right: ContextType, at?: LocationType) => {
+		return Future.Future.poll(value, mirrorDeref(right), at);
+	} })), 7);
+	const ofRow: {
+		"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): number[];
+	}["call"] = pointed$[crate]_189271;
+	Vec.push(derefPlace<number[]>((ofRow(Vec.index(rows, 1, panicSite16)) as unknown) as number[]), 8);
+	loop: for (const item of Iter.map(Vec.iterMutObjects(rows), pointed$[crate]_189295)) {
+		const row2: number[] = item;
+		Vec.push(row2, 9);
+	}
+	const length: number | bigint = through<number[]>(Vec.index(rows, 0, panicSite17), grown);
+	let v3!: Arguments;
+	const args: [number | bigint, number[][]] = [length, rows] satisfies [number | bigint, number[][]];
+	const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt), Fmt.arg(args[1], Vec.Debug(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const keep2: {
+		"call"(arg0: Guard<number[]> | Ref<Guard<number[]>>, caller0?: LocationType, traitCaller?: LocationType): number[];
+	}["call"] = pointed$[crate]_189348;
+	let guard: Guard<number[]> = { held: Vec.made([1] satisfies number[], {
+		size: 1,
+		align: 1,
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "u8",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Guard<number[]>;
+	Vec.push(derefPlace<number[]>((keep2(guard) as unknown) as number[]), 2);
+	let v4!: Arguments;
+	const args3: [Guard<number[]>] = [guard] satisfies [Guard<number[]>];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl2<number[]>(Vec.Debug(U8.Debug)).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	return;
+}
+export function main(): undefined {
+	asyncLocals();
+	fields();
+	standardTraits();
+	traits();
+	values();
+	collections();
+	futuresAndFunctions();
+	return;
+}
+export function panicCaseWhileBorrowed(): undefined {
+	let steps: Noisy[] = Vec.made([{ 0: "kept" } satisfies Noisy] satisfies Noisy[], {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "testground::lent_objects::async_locals::Noisy",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	{
+		let unwound = false;
+		try {
+			finished<undefined, FutureType<undefined>>(Future.fromCoroutine(function* (_taskContext: ContextType): Generator<undefined, undefined, ContextType> {
+				Vec.push(steps, { 0: "pushed" } satisfies Noisy);
+				let patternValue: Later = { 0: 1 } satisfies Later;
+				let matched: boolean = false;
+				let __awaitee!: Later;
+				if (!matched && (__awaitee = patternValue, true)) {
+					matched = true;
+					let polled!: PollType<undefined>;
+					while (true) {
+						polled = poll(__awaitee, _taskContext);
+						if (polled.tag !== "Pending") {
+							break;
+						}
+						_taskContext = yield void 0;
+					}
+					polled[0];
+				}
+				if (!matched) {
+					return panicLiteral("internal error: entered unreachable code: no match arm matched");
+				}
+				const limit: number | bigint = IntegerCrossing.wideHybrid(Vec.len(steps));
+				if (!(limit > 2)) {
+					let v!: Arguments;
+					const args: [number | bigint] = [limit] satisfies [number | bigint];
+					const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
+					v = Fmt.compose(["only ", ""], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					return panicArguments(v, panicSite18);
+				}
+				return;
+			}), { poll: (value: FutureType<undefined> | Ref<FutureType<undefined>>, right: ContextType, at?: LocationType) => {
+				return Future.Future.poll(value, mirrorDeref(right), at);
+			} });
+			return;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				dropGlue1(steps);
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				dropGlue1(steps);
+			}
+		}
+	}
+}
+export function impl0<Value>(drop0?: (value: Value) => void): {
+	readonly index: (left: Grid<Value>, right: number | bigint, at?: LocationType) => Value;
+} & {
+	readonly Output_drop?: ((value: Value) => void) | undefined;
+} {
+	const record = {
+		index: (arg0: Grid<Value>, arg1: number | bigint, caller0?: LocationType): Value => {
+			return index<Value>(arg0, arg1, caller0 ?? panicSite19, drop0);
+		},
+		Output_drop: drop0
+	};
+	return record;
+}
+export function impl1<Value>(drop0?: (value: Value) => void): {
+	"indexMut"(left: Grid<Value>, right: number | bigint, at?: LocationType): Value | Ref<Value>;
+} {
+	const record2 = { indexMut: (arg0: Grid<Value> | Ref<Grid<Value>>, arg1: number | bigint, caller0?: LocationType): Value | Ref<Value> => {
+		return indexMut<Value>(mirrorDeref(arg0), arg1, caller0 ?? panicSite20, drop0);
+	} };
+	return record2;
+}
+export function impl2<Value>(dictionary1: {
+	"fmt"(value: Value, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+}, drop0?: (value: Value) => void): {
+	"fmt"(value: Guard<Value>, formatter: FormatterType): unknown;
+} & {
+	readonly trustedRandomAccess?: boolean | undefined;
+} {
+	const record3 = { fmt: (arg0: Guard<Value>, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+		return fmt<Value>(arg0, arg1, dictionary1, drop0);
+	} };
+	return record3;
+}
+export function impl3<Value>(drop0?: (value: Value) => void): {
+	"deref"(value: Guard<Value>): Value;
+} & {
+	readonly Target_drop?: ((value: Value) => void) | undefined;
+} {
+	const record4 = {
+		deref: (arg0: Guard<Value>): Value => {
+			return deref<Value>(arg0, drop0);
+		},
+		Target_drop: drop0
+	};
+	return record4;
+}
+export function impl4<Value>(drop0?: (value: Value) => void): {
+	"derefMut"(value: Guard<Value>): Value | Ref<Value>;
+} {
+	const record5 = { derefMut: (arg0: Guard<Value> | Ref<Guard<Value>>): Value | Ref<Value> => {
+		return derefMut<Value>(mirrorDeref(arg0), drop0);
+	} };
+	return record5;
+}
+export function impl5<Value>(drop0?: (value: Value) => void): {
+	"asMut"(value: Guard<Value>): Value | Ref<Value>;
+} {
+	const record6 = { asMut: (arg0: Guard<Value> | Ref<Guard<Value>>): Value | Ref<Value> => {
+		return asMut<Value>(mirrorDeref(arg0), drop0);
+	} };
+	return record6;
+}
+export function impl6<Value>(drop0?: (value: Value) => void): {
+	"keep"(arg0: Guard<Value> | Ref<Guard<Value>>): Value | Ref<Value>;
+	"maybe"(arg0: Guard<Value> | Ref<Guard<Value>>, arg1: boolean): OptionType<Value | Ref<Value>>;
+	"change"(arg0: Guard<Value> | Ref<Guard<Value>>, arg1: Ref<{
+		"call"(arg0: Value | Ref<Value>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+	}["call"]>): undefined;
+	"take"(arg0: Guard<Value> | Ref<Guard<Value>>, arg1: [Value | Ref<Value>, number | bigint]): undefined;
+} {
+	const record7 = {
+		keep: (arg0: Guard<Value> | Ref<Guard<Value>>): Value | Ref<Value> => {
+			return keep<Value>(mirrorDeref(arg0), drop0);
+		},
+		maybe: (arg0: Guard<Value> | Ref<Guard<Value>>, arg1: boolean): OptionType<Value | Ref<Value>> => {
+			return maybe<Value>(mirrorDeref(arg0), arg1, drop0);
+		},
+		change: (arg0: Guard<Value> | Ref<Guard<Value>>, arg1: Ref<{
+			"call"(arg0: Value | Ref<Value>, caller0?: LocationType, traitCaller?: LocationType): undefined;
+		}["call"]>): undefined => {
+			return change<Value>(mirrorDeref(arg0), arg1, drop0);
+		},
+		take: (arg0: Guard<Value> | Ref<Guard<Value>>, arg1: [Value | Ref<Value>, number | bigint]): undefined => {
+			return take<Value>(mirrorDeref(arg0), arg1, drop0);
+		}
+	};
+	return record7;
+}
+export const impl7 = {
+	lend: (arg0: Words | Ref<Words>): RustStringType[] => {
+		return lend(mirrorDeref(arg0));
+	},
+	fill: (arg0: Words | Ref<Words>, arg1: RustStringType[] | Ref<RustStringType[]>): undefined => {
+		return fill(mirrorDeref(arg0), mirrorDeref(arg1));
+	},
+	checked: (arg0: Words | Ref<Words>, arg1: boolean): OptionType<RustStringType[]> => {
+		return checked(mirrorDeref(arg0), arg1);
+	},
+	paired: (arg0: Words | Ref<Words>, arg1: [RustStringType[] | Ref<RustStringType[]>, number | bigint]): RustStringType[][] => {
+		return paired(mirrorDeref(arg0), ((element: [RustStringType[] | Ref<RustStringType[]>, number | bigint]) => {
+			return IntegerCrossing.pair((element as unknown) as [RustStringType[], number | bigint], (element2: RustStringType[] | Ref<RustStringType[]>) => {
+				return derefPlace<RustStringType[]>((element2 as unknown) as RustStringType[]);
+			}, IntegerCrossing.same);
+		})(arg1));
+	}
+};
+export const impl8 = {
+	lend: (arg0: RustStringType[] | Ref<RustStringType[]>): Ref<RustStringType> => {
+		return lend2(mirrorDeref(arg0));
+	},
+	fill: (arg0: RustStringType[] | Ref<RustStringType[]>, arg1: Ref<RustStringType>): undefined => {
+		return fill2(mirrorDeref(arg0), arg1);
+	},
+	checked: (arg0: RustStringType[] | Ref<RustStringType[]>, arg1: boolean): OptionType<Ref<RustStringType>> => {
+		return checked2(mirrorDeref(arg0), arg1);
+	},
+	paired: (arg0: RustStringType[] | Ref<RustStringType[]>, arg1: [Ref<RustStringType>, number | bigint]): Ref<RustStringType>[] => {
+		return paired2(mirrorDeref(arg0), arg1);
+	}
+};
+export interface impl9_Row extends TypeLambda {
+	readonly target: this["arguments"][0][];
+}
+export interface impl9_Row_Item extends TypeLambda {
+	readonly target: this["arguments"][0];
+}
+export interface impl9_Row_IntoIter extends TypeLambda {
+	readonly target: ArrayIter<this["arguments"][0]>;
+}
+export const impl9 = {
+	row: <Extra>(arg0: Rows | Ref<Rows>, arg1: Extra[] | Ref<Extra[]>, drop0?: (value: Extra) => void): Extra[] => {
+		return row(mirrorDeref(arg0), mirrorDeref(arg1), drop0);
+	},
+	Row_drop: <Extra>(drop_2?: (value: Extra) => void): ((value: Extra[]) => void) | undefined => {
+		return (value: Extra[]): void => {
+			dropGlue3(value, drop_2);
+		};
+	}
+};
+Island.registerValue("[crate]:5783", grown);
+const pointed$[crate]_189271: {
+	"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): number[];
+}["call"] = Closure.adapted((argument0: number[]): number[] => {
+	return (itself<number[]>(argument0) as unknown) as number[];
+}, (function_) => {
+	return (argument0: number[] | Ref<number[]>): number[] => {
+		return derefPlace<number[]>((function_(derefPlace<number[]>((argument0 as unknown) as number[])) as unknown) as number[]);
+	};
+});
+Island.registerValue("[crate]:189271", pointed$[crate]_189271);
+const pointed$[crate]_189295: {
+	"call"(arg0: number[] | Ref<number[]>, caller0?: LocationType, traitCaller?: LocationType): number[];
+}["call"] = Closure.adapted((argument0: number[]): number[] => {
+	return (itself<number[]>(argument0) as unknown) as number[];
+}, (function_2) => {
+	return (argument0: number[] | Ref<number[]>): number[] => {
+		return derefPlace<number[]>((function_2(derefPlace<number[]>((argument0 as unknown) as number[])) as unknown) as number[]);
+	};
+});
+Island.registerValue("[crate]:189295", pointed$[crate]_189295);
+const pointed$[crate]_189348: {
+	"call"(arg0: Guard<number[]> | Ref<Guard<number[]>>, caller0?: LocationType, traitCaller?: LocationType): number[];
+}["call"] = Closure.adapted((argument0: Guard<number[]>): number[] => {
+	return (impl6<number[]>().keep(argument0) as unknown) as number[];
+}, (function_3) => {
+	return (argument0: Guard<number[]> | Ref<Guard<number[]>>): number[] => {
+		return derefPlace<number[]>((function_3(derefPlace<Guard<number[]>>((argument0 as unknown) as Guard<number[]>)) as unknown) as number[]);
+	};
+});
+Island.registerValue("[crate]:189348", pointed$[crate]_189348);

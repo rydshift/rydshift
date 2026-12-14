@@ -211,9 +211,23 @@ extension crate {
             public typealias Value = crate.exchanges.Built
 
             public static func fmt(_ this: crate.exchanges.Built, _ formatter: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustResult<(), RydshiftMirror.FmtError> {
-                let _ = formatter
+                let value = formatter
+                _ = (try crate.exchanges.lent(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.Formatter in
+                    return value
+                }, set: { (written: RydshiftMirror.Formatter) -> () in
+                    let _ = value.replace(with: written)
+                }, exchange: { (replacing: RydshiftMirror.Formatter) -> RydshiftMirror.Formatter in
+                    return value.replace(with: replacing)
+                }), RydshiftMirror.NoGlue<RydshiftMirror.Formatter>.self)).value
                 let structure: RydshiftMirror.DebugStruct = try formatter.debugStruct(RydshiftMirror.Str("Built"))
-                let _ = structure
+                let value_1 = structure
+                _ = (try crate.exchanges.lent(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.DebugStruct in
+                    return value_1
+                }, set: { (written_1: RydshiftMirror.DebugStruct) -> () in
+                    let _ = value_1.replace(with: written_1)
+                }, exchange: { (replacing_1: RydshiftMirror.DebugStruct) -> RydshiftMirror.DebugStruct in
+                    return value_1.replace(with: replacing_1)
+                }), RydshiftMirror.NoGlue<RydshiftMirror.DebugStruct>.self)).value
                 do {
                     let value_4: RydshiftMirror.DebugStruct = structure
                     let value_5: RydshiftMirror.Str = RydshiftMirror.Str("number")
@@ -229,7 +243,14 @@ extension crate {
                     }
                 }
                 let tuple: RydshiftMirror.DebugTuple = try formatter.debugTuple(RydshiftMirror.Str("Tuple"))
-                let _ = tuple
+                let value_7 = tuple
+                _ = (try crate.exchanges.lent(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.DebugTuple in
+                    return value_7
+                }, set: { (written_2: RydshiftMirror.DebugTuple) -> () in
+                    let _ = value_7.replace(with: written_2)
+                }, exchange: { (replacing_2: RydshiftMirror.DebugTuple) -> RydshiftMirror.DebugTuple in
+                    return value_7.replace(with: replacing_2)
+                }), RydshiftMirror.NoGlue<RydshiftMirror.DebugTuple>.self)).value
                 do {
                     let value_10: RydshiftMirror.DebugTuple = tuple
                     let value_8: Swift.Int32 = (2 as Swift.Int32)
@@ -244,7 +265,14 @@ extension crate {
                     }
                 }
                 let list: RydshiftMirror.DebugList = try formatter.debugList()
-                let _ = list
+                let value_12 = list
+                _ = (try crate.exchanges.lent(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.DebugList in
+                    return value_12
+                }, set: { (written_3: RydshiftMirror.DebugList) -> () in
+                    let _ = value_12.replace(with: written_3)
+                }, exchange: { (replacing_3: RydshiftMirror.DebugList) -> RydshiftMirror.DebugList in
+                    return value_12.replace(with: replacing_3)
+                }), RydshiftMirror.NoGlue<RydshiftMirror.DebugList>.self)).value
                 do {
                     let value_15: RydshiftMirror.DebugList = list
                     let value_13: Swift.Int32 = (3 as Swift.Int32)
@@ -259,7 +287,14 @@ extension crate {
                     }
                 }
                 let set: RydshiftMirror.DebugList = try formatter.debugSet()
-                let _ = set
+                let value_17 = set
+                _ = (try crate.exchanges.lent(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.DebugList in
+                    return value_17
+                }, set: { (written_4: RydshiftMirror.DebugList) -> () in
+                    let _ = value_17.replace(with: written_4)
+                }, exchange: { (replacing_4: RydshiftMirror.DebugList) -> RydshiftMirror.DebugList in
+                    return value_17.replace(with: replacing_4)
+                }), RydshiftMirror.NoGlue<RydshiftMirror.DebugList>.self)).value
                 do {
                     let value_20: RydshiftMirror.DebugList = set
                     let value_18: Swift.Int32 = (4 as Swift.Int32)
@@ -274,7 +309,14 @@ extension crate {
                     }
                 }
                 let map: RydshiftMirror.DebugMap = try formatter.debugMap()
-                let _ = map
+                let value_22 = map
+                _ = (try crate.exchanges.lent(RydshiftMirror.MutRef(get: { () -> RydshiftMirror.DebugMap in
+                    return value_22
+                }, set: { (written_5: RydshiftMirror.DebugMap) -> () in
+                    let _ = value_22.replace(with: written_5)
+                }, exchange: { (replacing_5: RydshiftMirror.DebugMap) -> RydshiftMirror.DebugMap in
+                    return value_22.replace(with: replacing_5)
+                }), RydshiftMirror.NoGlue<RydshiftMirror.DebugMap>.self)).value
                 let value_25: RydshiftMirror.DebugMap = map
                 let value_23: RydshiftMirror.Str = RydshiftMirror.Str("key")
                 let value_24 = { () throws(RydshiftMirror.Panic) -> () in

@@ -1,14 +1,14 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U32, Str, Fmt, print, panicArguments, unwinding, Never, Location } from "@rydshift/mirror";
+import { U32, Str, Fmt, print, panicArguments, unwinding, Location } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/drop_operand_panics.rs", 20, 5);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -29,7 +29,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-function make(name: string): Noisy {
+export function make(name: string): Noisy {
 	let v!: Arguments;
 	const args: [string] = [name] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -47,12 +47,11 @@ function make(name: string): Noisy {
 	print(v);
 	return { 0: name } satisfies Noisy;
 }
-function boom(): number {
+export function boom(): number {
 	print(Fmt.compose(["boom\n"], [], []));
-	panicArguments(Fmt.compose(["boom"], [], []), panicSite0);
-	return Never.unreachable();
+	return panicArguments(Fmt.compose(["boom"], [], []), panicSite0);
 }
-function chosen(value: number): boolean {
+export function chosen(value: number): boolean {
 	let v!: Arguments;
 	const args: [number] = [value] satisfies [number];
 	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -70,7 +69,7 @@ function chosen(value: number): boolean {
 	print(v);
 	return value > 1;
 }
-function take(value: Noisy, count: number): undefined {
+export function take(value: Noisy, count: number): undefined {
 	{
 		let unwound = false;
 		try {
@@ -128,9 +127,13 @@ export function main(): undefined {
 			const c: boolean = chosen(2);
 			let v3!: number;
 			if (c) {
-				v3 = 2;
+				let v!: number;
+				v = 2;
+				v3 = v;
 			} else {
-				v3 = 3;
+				let v2!: number;
+				v2 = 3;
+				v3 = v2;
 			}
 			s = v3;
 			live = false;
@@ -160,9 +163,13 @@ export function main(): undefined {
 			const c2: boolean = chosen(0);
 			let v6!: number;
 			if (c2) {
-				v6 = 4;
+				let v4!: number;
+				v4 = 4;
+				v6 = v4;
 			} else {
-				v6 = 5;
+				let v5!: number;
+				v5 = 5;
+				v6 = v5;
 			}
 			s2 = v6;
 			live2 = false;
@@ -243,9 +250,13 @@ export function panicCaseComputed(): undefined {
 					const c: boolean = chosen(2);
 					let v3!: number;
 					if (c) {
-						v3 = boom();
+						let v!: number;
+						v = boom();
+						v3 = v;
 					} else {
-						v3 = 1;
+						let v2!: number;
+						v2 = 1;
+						v3 = v2;
 					}
 					s = v3;
 					live = false;

@@ -88,7 +88,7 @@ export function clone2(self: Limits): Limits {
 		high: copy.high
 	} satisfies Limits;
 }
-function moded(MODE: Mode): RustStringType {
+export function moded(MODE: Mode): RustStringType {
 	let patternValue: Mode = MODE;
 	let matched: boolean = false;
 	if (!matched && true && patternValue.tag === "Fast") {
@@ -118,10 +118,10 @@ function moded(MODE: Mode): RustStringType {
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-function clamped(value: number, LIMITS: Limits): number {
+export function clamped(value: number, LIMITS: Limits): number {
 	return I32.clamp(value, LIMITS.low, LIMITS.high);
 }
-function paired(PAIR: [number, boolean]): RustStringType {
+export function paired(PAIR: [number, boolean]): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [[number, boolean]] = [PAIR] satisfies [[number, boolean]];
@@ -140,7 +140,7 @@ function paired(PAIR: [number, boolean]): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-function listed(LIST: number[]): number {
+export function listed(LIST: number[]): number {
 	return Iter.sum(Iter.map(Vec.iter(LIST), (value: number): number => {
 		return U32.cast(value, "u8");
 	}), U32);
@@ -161,7 +161,7 @@ export function eq3(self: Named, other: Named): boolean {
 export function assertFieldsAreEq3(self: Named): undefined {
 	return;
 }
-function named(NAMED: Named): RustStringType {
+export function named(NAMED: Named): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [string, number] = [NAMED.name, NAMED.level] satisfies [string, number];
@@ -194,15 +194,15 @@ function named(NAMED: Named): RustStringType {
 	v = RustString.format(v2);
 	return v;
 }
-function summed(BYTES: number[] | SliceMut<number>): number | bigint {
+export function summed(BYTES: number[] | SliceMut<number>): number | bigint {
 	return Usize.add(Iter.sum(Iter.map(Vec.iter(BYTES), (byte: number): number | bigint => {
 		return Usize.cast(byte, "u8");
 	}), Usize), IntegerCrossing.wideHybrid(Vec.len(BYTES)), panicSite0);
 }
-function pointed(POINTED: number): number {
+export function pointed(POINTED: number): number {
 	return POINTED;
 }
-function shown(MODE: Mode): RustStringType {
+export function shown(MODE: Mode): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [RustStringType, Mode] = [moded(MODE), MODE] satisfies [RustStringType, Mode];

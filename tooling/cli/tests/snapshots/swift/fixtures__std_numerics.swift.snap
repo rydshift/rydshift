@@ -906,16 +906,16 @@ extension crate {
                 value_250 = RydshiftMirror.Arguments([RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal(" "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (1 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_81)
                 try RydshiftMirror.Io.print(value_250)
             }
-            let operand: Swift.Optional<RydshiftMirror.CopiedIter<Swift.Double>> = .`some`(RydshiftMirror.Elements([(1.4 as Swift.Double), (2.6 as Swift.Double)][...], .coercible).copied())
+            let operand: RydshiftMirror.CopiedIter<Swift.Double> = RydshiftMirror.Elements([(1.4 as Swift.Double), (2.6 as Swift.Double)][...], .coercible).copied()
             let called_closure_130: (Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double = { (argument0: Swift.Double) throws(RydshiftMirror.Panic) -> Swift.Double in
                 return RydshiftMirror.Floating<Swift.Double>.ceil(argument0)
             }
-            let rounded: RydshiftMirror.Vec<Swift.Double> = try operand!.map(called_closure_130).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
-            let operand_1: Swift.Optional<RydshiftMirror.CopiedIter<Swift.Int32>> = .`some`(RydshiftMirror.Elements([(-1 as Swift.Int32), (2 as Swift.Int32)][...], .coercible).copied())
+            let rounded: RydshiftMirror.Vec<Swift.Double> = try operand.map(called_closure_130).collectVec(RydshiftMirror.VecGrowth(size: (8 as Swift.Int), align: (8 as Swift.Int)))
+            let operand_1: RydshiftMirror.CopiedIter<Swift.Int32> = RydshiftMirror.Elements([(-1 as Swift.Int32), (2 as Swift.Int32)][...], .coercible).copied()
             let called_closure_131: (Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 = { (argument0_1: Swift.Int32) throws(RydshiftMirror.Panic) -> Swift.Int32 in
                 return try RydshiftMirror.Integer<Swift.Int32>.abs(argument0_1)
             }
-            let magnitudes: RydshiftMirror.Vec<Swift.Int32> = try operand_1!.map(called_closure_131).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            let magnitudes: RydshiftMirror.Vec<Swift.Int32> = try operand_1.map(called_closure_131).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_255: RydshiftMirror.Arguments
                 let args_82: (RydshiftMirror.Vec<Swift.Double>, RydshiftMirror.Vec<Swift.Int32>) = (rounded, magnitudes)

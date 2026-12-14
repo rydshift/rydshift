@@ -1,0 +1,623 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, Isize, U8, F64, Str, RustString, Fmt, print, Vec, panicLiteral, RangeFull, Discriminant, Layouts, Location } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, SliceMut, RustStringType, SortLayout, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/type_names.rs", 54, 42);
+const panicSite1 = Location.at("tooling/fixtures/src/type_names.rs", 64, 31);
+export type Point<T> = {
+	x: T;
+	y: T;
+};
+export type Shape = {
+	readonly tag: "Circle";
+	0: number;
+} | {
+	readonly tag: "Square";
+	0: number;
+};
+export function generic<T>(layout0: SortLayout, drop0?: (value: T) => void): string {
+	return layout0.name;
+}
+export function ofValue<T>(value: T, layout0: SortLayout, drop0?: (value: T) => void): string {
+	return layout0.name;
+}
+export function nested<T>(layout0: SortLayout, drop0?: (value: T) => void): RustStringType {
+	let v!: RustStringType;
+	let v2!: Arguments;
+	const args: [string, string] = [layout0.name, Layouts.laid({
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		}
+	}, false, true, false, [
+		"alloc::vec::Vec<",
+		layout0,
+		">"
+	]).name] satisfies [string, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" in ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+export function counted(): number {
+	print(Fmt.compose(["evaluated\n"], [], []));
+	return 3;
+}
+export function main(): undefined {
+	let v!: Arguments;
+	const args: [string] = ["u8"] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [string] = ["str"] satisfies [string];
+	const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [string] = ["&[i64]"] satisfies [string];
+	const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let v4!: Arguments;
+	const args7: [string] = ["(bool, char)"] satisfies [string];
+	const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	let v5!: Arguments;
+	const args9: [string] = ["[u16; 4]"] satisfies [string];
+	const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [string] = ["fixtures::type_names::Point<f32>"] satisfies [string];
+	const args12: Argument[] = [Fmt.arg(args11[0], Str.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [string] = ["fixtures::type_names::Shape"] satisfies [string];
+	const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let v8!: Arguments;
+	const args15: [string] = ["std::collections::hash::map::HashMap<alloc::string::String, alloc::vec::Vec<core::option::Option<u8>>>"] satisfies [string];
+	const args16: Argument[] = [Fmt.arg(args15[0], Str.Display.fmt)] satisfies Argument[];
+	v8 = Fmt.compose(["", "\n"], args16, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v8);
+	let v9!: Arguments;
+	const args17: [string] = ["dyn core::fmt::Debug + core::marker::Send"] satisfies [string];
+	const args18: Argument[] = [Fmt.arg(args17[0], Str.Display.fmt)] satisfies Argument[];
+	v9 = Fmt.compose(["", "\n"], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let v10!: Arguments;
+	const args19: [string] = ["fn(i32) -> bool"] satisfies [string];
+	const args20: Argument[] = [Fmt.arg(args19[0], Str.Display.fmt)] satisfies Argument[];
+	v10 = Fmt.compose(["", "\n"], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let v11!: Arguments;
+	const args21: [string] = [generic<Point<bigint>>({
+		size: 16,
+		align: 8,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::type_names::Point<u64>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [string];
+	const args22: Argument[] = [Fmt.arg(args21[0], Str.Display.fmt)] satisfies Argument[];
+	v11 = Fmt.compose(["", "\n"], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let v12!: Arguments;
+	const args23: [string] = [generic<Shape>({
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "&mut fixtures::type_names::Shape",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [string];
+	const args24: Argument[] = [Fmt.arg(args23[0], Str.Display.fmt)] satisfies Argument[];
+	v12 = Fmt.compose(["", "\n"], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [RustStringType] = [nested<OptionType<RustStringType>>({
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 18446744073709551615n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "core::option::Option<alloc::string::String>",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([{
+			name: "None",
+			value: 0
+		}, {
+			name: "Some",
+			value: 1
+		}], Isize.Debug, Isize.Hash)
+	})] satisfies [RustStringType];
+	const args26: Argument[] = [Fmt.arg(args25[0], RustString.Display.fmt)] satisfies Argument[];
+	v13 = Fmt.compose(["", "\n"], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	const text: string = "hi";
+	let v14!: Arguments;
+	let v15!: string;
+	v15 = "str";
+	const args27: [string] = [v15] satisfies [string];
+	const args28: Argument[] = [Fmt.arg(args27[0], Str.Display.fmt)] satisfies Argument[];
+	v14 = Fmt.compose(["", "\n"], args28, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v14);
+	let v16!: Arguments;
+	let v17!: string;
+	v17 = "&str";
+	const args29: [string] = [v17] satisfies [string];
+	const args30: Argument[] = [Fmt.arg(args29[0], Str.Display.fmt)] satisfies Argument[];
+	v16 = Fmt.compose(["", "\n"], args30, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v16);
+	let v18!: Arguments;
+	const args31: [string] = [ofValue<number[] | SliceMut<number>>(Vec.indexRange([
+		1,
+		2,
+		3
+	] satisfies number[], RangeFull.new(), panicSite0), {
+		size: 0,
+		align: 1,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "[u8]",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	})] satisfies [string];
+	const args32: Argument[] = [Fmt.arg(args31[0], Str.Display.fmt)] satisfies Argument[];
+	v18 = Fmt.compose(["", "\n"], args32, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v18);
+	const point: Point<number> = {
+		x: 1,
+		y: 2
+	} satisfies Point<number>;
+	let v19!: Arguments;
+	const args33: [string, number, number] = [
+		ofValue<Point<number>>(point, {
+			size: 8,
+			align: 4,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "fixtures::type_names::Point<i32>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}),
+		point.x,
+		point.y
+	] satisfies [string, number, number];
+	const args34: Argument[] = [
+		Fmt.arg(args33[0], Str.Display.fmt),
+		Fmt.arg(args33[1], I32.Display.fmt),
+		Fmt.arg(args33[2], I32.Display.fmt)
+	] satisfies Argument[];
+	v19 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args34, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v19);
+	const shapes: Shape[] = [({
+		tag: "Circle",
+		0: 1.5
+	} satisfies Shape) as Shape, ({
+		tag: "Square",
+		0: 2
+	} satisfies Shape) as Shape] satisfies Shape[];
+	const len = shapes.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const shape: Shape = shapes[i] as Shape;
+		let matched: boolean = false;
+		let radius!: number;
+		if (!matched && true && shape.tag === "Circle" && (radius = shape[0], true)) {
+			matched = true;
+			let v20!: Arguments;
+			const args35: [string, number] = [ofValue<Shape>(shape, {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 1n
+				},
+				copy: false,
+				freeze: true,
+				dropFree: true,
+				name: "fixtures::type_names::Shape",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([{
+					name: "Circle",
+					value: 0
+				}, {
+					name: "Square",
+					value: 1
+				}], Isize.Debug, Isize.Hash)
+			}), radius] satisfies [string, number];
+			const args36: Argument[] = [Fmt.arg(args35[0], Str.Display.fmt), Fmt.arg(args35[1], RustString.unspecialized(F64.Display).fmt)] satisfies Argument[];
+			v20 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args36, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v20);
+		}
+		let side!: number;
+		if (!matched && true && shape.tag === "Square" && (side = shape[0], true)) {
+			matched = true;
+			let v21!: Arguments;
+			const args37: [string, number] = [ofValue<Shape>(shape, {
+				size: 16,
+				align: 8,
+				niche: {
+					offset: 0,
+					bytes: 8,
+					start: 0n,
+					end: 1n
+				},
+				copy: false,
+				freeze: true,
+				dropFree: true,
+				name: "fixtures::type_names::Shape",
+				identity: "[identity]",
+				discriminant: Discriminant.reader([{
+					name: "Circle",
+					value: 0
+				}, {
+					name: "Square",
+					value: 1
+				}], Isize.Debug, Isize.Hash)
+			}), side] satisfies [string, number];
+			const args38: Argument[] = [Fmt.arg(args37[0], Str.Display.fmt), Fmt.arg(args37[1], RustString.unspecialized(F64.Display).fmt)] satisfies Argument[];
+			v21 = Fmt.compose([
+				"",
+				" ",
+				"\n"
+			], args38, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}, {
+				arg: 1,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v21);
+		}
+		if (!matched) {
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+	}
+	const closure: {
+		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = (value: number): number => {
+		return U8.add(value, 1, panicSite1);
+	};
+	let v22!: Arguments;
+	let v23!: string;
+	v23 = "fixtures::type_names::main::{{closure}}";
+	const args39: [string, number] = [v23, closure(1)] satisfies [string, number];
+	const args40: Argument[] = [Fmt.arg(args39[0], Str.Display.fmt), Fmt.arg(args39[1], U8.Display.fmt)] satisfies Argument[];
+	v22 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args40, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v22);
+	let v24!: Arguments;
+	let v25!: string;
+	counted();
+	v25 = "u32";
+	const args41: [string] = [v25] satisfies [string];
+	const args42: Argument[] = [Fmt.arg(args41[0], Str.Display.fmt)] satisfies Argument[];
+	v24 = Fmt.compose(["", "\n"], args42, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v24);
+	return;
+}

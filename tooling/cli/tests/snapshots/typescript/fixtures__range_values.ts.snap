@@ -2,11 +2,11 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, I128, U8, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, unwinding, continued, continueUnwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, RefRecord, RangeFull, Discriminant, HashMap, RangeTo, RangeToInclusive, Iter, Location, RandomState } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, RangeInclusiveType, RangeType, RangeFromType, FormatterType, RangeFullType, FmtErrorType, HashMapType, RustStringType, RangeToType, RangeToInclusiveType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
+import { I32, I128, U8, U64, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt, print, Vec, unwinding, continued, continueUnwinding, Option, Tuple, RangeInclusive, Range, RangeFrom, ref, RefRecord, lent, RangeFull, Discriminant, HashMap, RangeTo, RangeToInclusive, Iter, Location, Hasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RangeInclusiveType, RangeType, RangeFromType, Ref, FormatterType, RangeFullType, FmtErrorType, HashMapType, RustStringType, RangeToType, RangeToInclusiveType, HasherType, HasherRecord, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/range_values.rs", 27, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/range_values.rs", 30, 5);
-const panicSite2 = Location.at("tooling/fixtures/src/range_values.rs", 173, 21);
+const panicSite2 = Location.at("tooling/fixtures/src/range_values.rs", 196, 21);
 function dropGlue0<T>(value: RangeType<T>, drop0?: (value: T) => void): void {
 	let failure!: unknown;
 	try {
@@ -67,7 +67,7 @@ function dropGlue2<T>(value: RangeFromType<T>, drop0?: (value: T) => void): void
 		}
 	}
 }
-type Span = {
+export type Span = {
 	range: RangeType<number | bigint>;
 };
 export function fmt(self: Span, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -91,13 +91,13 @@ export function eq(self: Span, other: Span): boolean {
 export function assertFieldsAreEq(self: Span): undefined {
 	return;
 }
-export function hash<__H>(self: Span, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	return Range.Hash(Usize.Hash).hash(self.range, state);
+export function hash<__H>(self: Span, state: __H, dictionary1: HasherRecord<__H | Ref<__H>, number | bigint>, drop0?: (value: __H) => void): undefined {
+	return Range.Hash(Usize.Hash).hash(self.range, Hasher.ofHybrid(state, dictionary1));
 }
 export function default_(): Span {
 	return { range: Range.Default<number | bigint>(Usize.Default).default() satisfies RangeType<number | bigint> } satisfies Span;
 }
-function genericRange<T>(range: RangeType<T>, dictionary1: {
+export function genericRange<T>(range: RangeType<T>, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -148,7 +148,7 @@ function genericRange<T>(range: RangeType<T>, dictionary1: {
 		}
 	}
 }
-function genericInclusive<T>(range: RangeInclusiveType<T>, dictionary1: {
+export function genericInclusive<T>(range: RangeInclusiveType<T>, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -199,7 +199,7 @@ function genericInclusive<T>(range: RangeInclusiveType<T>, dictionary1: {
 		}
 	}
 }
-function genericFrom<T>(range: RangeFromType<T>, dictionary1: {
+export function genericFrom<T>(range: RangeFromType<T>, dictionary1: {
 	"fmt"(value: T, formatter: FormatterType): unknown;
 } & {
 	readonly trustedRandomAccess?: boolean | undefined;
@@ -236,7 +236,7 @@ function genericFrom<T>(range: RangeFromType<T>, dictionary1: {
 		}
 	}
 }
-function fields(): undefined {
+export function fields(): undefined {
 	const span: RangeType<number> = Range.new<number>(3, 9);
 	let v!: Arguments;
 	const args: [number, number, number] = [
@@ -432,7 +432,7 @@ function fields(): undefined {
 	print(v4);
 	return;
 }
-function iterators(): undefined {
+export function iterators(): undefined {
 	let forward: RangeType<number> = Range.new<number>(1, 6);
 	let v!: Arguments;
 	const args: [OptionType<number>, RangeType<number>, number | bigint] = [
@@ -717,7 +717,7 @@ function iterators(): undefined {
 	print(v8);
 	return;
 }
-function records(): undefined {
+export function records(): undefined {
 	const original: RangeType<number> = Range.new<number>(2, 5);
 	let clone2: RangeType<number> = Range.Clone(I32.Clone).clone(original);
 	clone2.start = 3;
@@ -1050,7 +1050,7 @@ function records(): undefined {
 	print(v6);
 	return;
 }
-function elementKinds(): undefined {
+export function elementKinds(): undefined {
 	let v!: Arguments;
 	const args: [bigint[], bigint[]] = [Iter.collectVec(Range.new<bigint>(2n, 5n), void 0, {
 		size: 8,
@@ -1266,7 +1266,7 @@ function elementKinds(): undefined {
 	print(v5);
 	return;
 }
-function empties(): undefined {
+export function empties(): undefined {
 	const high: number = 4;
 	const low: number = 2;
 	let v!: Arguments;
@@ -1384,6 +1384,151 @@ function empties(): undefined {
 	print(v2);
 	return;
 }
+export function writtenOrder(): undefined {
+	let order: string[] = Vec.made(Vec.new(), {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "&str",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies string[];
+	let next: {
+		"call"(arg0: string, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"] = (name: string, value: number): number => {
+		Vec.push(order, name);
+		return value;
+	};
+	let v!: RangeType<number>;
+	const field: number = ref(() => {
+		return next;
+	}, (value2: {
+		"call"(arg0: string, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]) => {
+		next = value2;
+	}).v("end", 9);
+	const field2: number = ref(() => {
+		return next;
+	}, (value3: {
+		"call"(arg0: string, arg1: number, caller0?: LocationType, traitCaller?: LocationType): number;
+	}["call"]) => {
+		next = value3;
+	}).v("start", 2);
+	v = Range.new<number>(field2, field);
+	const range: RangeType<number> = v;
+	let v2!: Arguments;
+	const args: [RangeType<number>, string[]] = [range, order] satisfies [RangeType<number>, string[]];
+	const args2: Argument[] = [Fmt.arg(args[0], {
+		...Range.Debug(I32.Debug),
+		trustedRandomAccess: true
+	}.fmt), Fmt.arg(args[1], Vec.Debug(Str.Debug).fmt)] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	const base: RangeType<number> = Range.new<number>(1, 5);
+	let v3!: RangeType<number>;
+	const field3: number = 7;
+	v3 = Range.new<number>(base.start, field3);
+	const updated: RangeType<number> = v3;
+	let v4!: RangeType<number>;
+	const field4: number = 0;
+	const field5: RangeType<number> = Range.Clone(I32.Clone).clone(base);
+	v4 = Range.new<number>(field4, field5.end);
+	const made: RangeType<number> = v4;
+	let v5!: Arguments;
+	const args3: [RangeType<number>, RangeType<number>, RangeType<number>] = [
+		updated,
+		made,
+		base
+	] satisfies [RangeType<number>, RangeType<number>, RangeType<number>];
+	const args4: Argument[] = [
+		Fmt.arg(args3[0], {
+			...Range.Debug(I32.Debug),
+			trustedRandomAccess: true
+		}.fmt),
+		Fmt.arg(args3[1], {
+			...Range.Debug(I32.Debug),
+			trustedRandomAccess: true
+		}.fmt),
+		Fmt.arg(args3[2], {
+			...Range.Debug(I32.Debug),
+			trustedRandomAccess: true
+		}.fmt)
+	] satisfies Argument[];
+	v5 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args4, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v5);
+	return;
+}
 export function main(): undefined {
 	genericRange<RustStringType>(Range.bounds<RustStringType>(RustString.from("ant"), RustString.from("cat")), RustString.Debug);
 	genericInclusive<RustStringType>(RangeInclusive.bounds<RustStringType>(RustString.from("dog"), RustString.from("fox")), RustString.Debug);
@@ -1393,6 +1538,7 @@ export function main(): undefined {
 	records();
 	elementKinds();
 	empties();
+	writtenOrder();
 	return;
 }
 export function panicCaseRangeFromOverflow(): undefined {
@@ -1410,8 +1556,8 @@ export const impl1 = { clone: (arg0: Span, _at?: LocationType): Span => {
 export const impl3 = { eq: (arg0: Span, arg1: Span, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl5 = { hash: <__H>(arg0: Span, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl5 = { hash: <__H>(arg0: Span, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };
 export const impl6 = { default: (): Span => {
 	return default_();

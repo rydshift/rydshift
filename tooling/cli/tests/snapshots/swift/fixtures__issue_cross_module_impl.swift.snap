@@ -1,12 +1,12 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
 extension crate {
     public enum issue_cross_module_impl {
         public static func main() throws(RydshiftMirror.Panic) -> () {
-            var meter: crate.issue_cross_module_impl.shapes.Meter = try crate.issue_cross_module_impl.shapes.Meter.new((7 as Swift.Int64))
+            var meter: crate.issue_cross_module_impl.shapes.Meter = crate.issue_cross_module_impl.shapes.Meter.new((7 as Swift.Int64))
             do {
                 var value: RydshiftMirror.Arguments
                 let args: RydshiftMirror.Tuple1<Swift.Int64> = RydshiftMirror.Tuple1(try crate.issue_cross_module_impl.shapes.Meter.scaled(meter))
@@ -36,7 +36,7 @@ extension crate {
             }
             do {
                 var value_6: RydshiftMirror.Arguments
-                let args_4: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(try crate.issue_cross_module_impl.shapes.Meter.calls(meter))
+                let args_4: RydshiftMirror.Tuple1<Swift.UInt32> = RydshiftMirror.Tuple1(crate.issue_cross_module_impl.shapes.Meter.calls(meter))
                 let value_7: Swift.UInt32 = args_4._0
                 let called_closure_3: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_3: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try RydshiftMirror.Integer<Swift.UInt32>.Display.fmt(value_7, formatter_3)
@@ -82,7 +82,7 @@ extension crate {
             }
             do {
                 var value_14: RydshiftMirror.Arguments
-                let args_12: RydshiftMirror.Tuple1<crate.issue_cross_module_impl.shapes.Meter> = RydshiftMirror.Tuple1(try crate.issue_cross_module_impl.shapes.Meter.zero())
+                let args_12: RydshiftMirror.Tuple1<crate.issue_cross_module_impl.shapes.Meter> = RydshiftMirror.Tuple1(crate.issue_cross_module_impl.shapes.Meter.zero())
                 let value_15: crate.issue_cross_module_impl.shapes.Meter = args_12._0
                 let called_closure_7: (RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult = { (formatter_7: RydshiftMirror.Formatter) throws(RydshiftMirror.Panic) -> RydshiftMirror.FmtResult in
                     return try crate.issue_cross_module_impl.shapes.impl0.fmt(value_15, formatter_7)
@@ -91,7 +91,7 @@ extension crate {
                 value_14 = RydshiftMirror.Arguments([RydshiftMirror.Piece.literal("zero: "), RydshiftMirror.Piece.placeholder(RydshiftMirror.Placeholder(argument: (0 as Swift.Int), fill: " ", align: nil, signPlus: false, signMinus: false, alternate: false, zeroPad: false, debugHex: nil, width: nil, precision: nil)), RydshiftMirror.Piece.literal("\n")], args_13)
                 try RydshiftMirror.Io.print(value_14)
             }
-            let high: crate.issue_cross_module_impl.shapes.Meter = try crate.issue_cross_module_impl.shapes.Meter.new((500 as Swift.Int64))
+            let high: crate.issue_cross_module_impl.shapes.Meter = crate.issue_cross_module_impl.shapes.Meter.new((500 as Swift.Int64))
             do {
                 var value_16: RydshiftMirror.Arguments
                 let args_14: RydshiftMirror.Tuple1<Swift.Int64> = RydshiftMirror.Tuple1(try crate.issue_cross_module_impl.shapes.Meter.scaled(high))

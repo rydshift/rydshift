@@ -2,46 +2,46 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground_islands.std-locations.ts";
-import { U32, Usize, Bool, Str, Fmt, print, Island, Vec, Result, Tuple } from "@rydshift/mirror";
-import type { ResultType, Arguments, Argument } from "@rydshift/mirror";
+import { U32, Usize, Bool, RustString, Fmt, print, Island, Vec, Result, Tuple } from "@rydshift/mirror";
+import type { ResultType, Arguments, Argument, RustStringType } from "@rydshift/mirror";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
 import { island } from "./testground_islands.island.ts";
-export function wordCounts(text: string): [string, number][] {
+export function wordCounts(text: string): [RustStringType, number][] {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1976", call);
-	const value = Island.ownedVec(Island.of<[string, number]>({
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2110", call);
+	const value = Island.ownedVec(Island.of<[RustStringType, number]>({
 		encode: (writer, value2) => {
-			Island.string.encode(writer, value2[0]);
+			Island.rustString.encode(writer, value2[0]);
 			Island.u32.encode(writer, value2[1]);
 		},
 		decode: (reader) => {
-			return [Island.string.decode(reader), Island.u32.decode(reader)];
+			return [Island.rustString.decode(reader), Island.u32.decode(reader)];
 		}
 	})).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export function fillEach(length: number | bigint): ResultType<boolean, string>[] {
+export function fillEach(length: number | bigint): ResultType<boolean, RustStringType>[] {
 	const call = Island.begin();
 	Island.usize.encode(call, length);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1978", call);
-	const value = Island.array(Island.result(Island.bool, Island.string), 3).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2112", call);
+	const value = Island.array(Island.result(Island.bool, Island.rustString), 3).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-export function words(): ResultType<boolean, string> {
+export function words(): ResultType<boolean, RustStringType> {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:1979", call);
-	const value = Island.result(Island.bool, Island.string).decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2113", call);
+	const value = Island.result(Island.bool, Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function main(): undefined {
 	let v!: Arguments;
-	const args: [[string, number][]] = [wordCounts("the cat saw the other cat")] satisfies [[string, number][]];
-	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[string, number]>([Str.Debug, U32.Debug])).fmt)] satisfies Argument[];
+	const args: [[RustStringType, number][]] = [wordCounts("the cat saw the other cat")] satisfies [[RustStringType, number][]];
+	const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Tuple.Debug<[RustStringType, number]>([RustString.Debug, U32.Debug])).fmt)] satisfies Argument[];
 	v = Fmt.compose(["", "\n"], args2, [{
 		arg: 0,
 		fill: " ",
@@ -63,8 +63,8 @@ export function main(): undefined {
 	loop: for (let i = 0; i < len; i = i + 1) {
 		const length: number | bigint = items[i] as number | bigint;
 		let v2!: Arguments;
-		const args3: [ResultType<boolean, string>[], number | bigint] = [fillEach(length), length] satisfies [ResultType<boolean, string>[], number | bigint];
-		const args4: Argument[] = [Fmt.arg(args3[1], Usize.Display.fmt), Fmt.arg(args3[0], Vec.Debug(Result.Debug(Bool.Debug, Str.Debug)).fmt)] satisfies Argument[];
+		const args3: [ResultType<boolean, RustStringType>[], number | bigint] = [fillEach(length), length] satisfies [ResultType<boolean, RustStringType>[], number | bigint];
+		const args4: Argument[] = [Fmt.arg(args3[1], Usize.Display.fmt), Fmt.arg(args3[0], Vec.Debug(Result.Debug(Bool.Debug, RustString.Debug)).fmt)] satisfies Argument[];
 		v2 = Fmt.compose([
 			"",
 			" bytes: ",
@@ -93,8 +93,8 @@ export function main(): undefined {
 		print(v2);
 	}
 	let v3!: Arguments;
-	const args5: [ResultType<boolean, string>] = [words()] satisfies [ResultType<boolean, string>];
-	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Bool.Debug, Str.Debug).fmt)] satisfies Argument[];
+	const args5: [ResultType<boolean, RustStringType>] = [words()] satisfies [ResultType<boolean, RustStringType>];
+	const args6: Argument[] = [Fmt.arg(args5[0], Result.Debug(Bool.Debug, RustString.Debug).fmt)] satisfies Argument[];
 	v3 = Fmt.compose(["words: ", "\n"], args6, [{
 		arg: 0,
 		fill: " ",

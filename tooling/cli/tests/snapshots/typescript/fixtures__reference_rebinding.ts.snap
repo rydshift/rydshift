@@ -10,25 +10,25 @@ const panicSite2 = Location.at("tooling/fixtures/src/reference_rebinding.rs", 21
 const panicSite3 = Location.at("tooling/fixtures/src/reference_rebinding.rs", 22, 25);
 const panicSite4 = Location.at("tooling/fixtures/src/reference_rebinding.rs", 32, 33);
 const panicSite5 = Location.at("tooling/fixtures/src/reference_rebinding.rs", 34, 15);
-type Node = {
+export type Node = {
 	value: number;
 };
 export function fmt(self: Node, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Node", ["value"], [self.value], [U8.Debug]);
 }
-function pick(slot: Ref<Node>, other: Node): undefined {
+export function pick(slot: Ref<Node>, other: Node): undefined {
 	slot.v = other;
 	return;
 }
-function advance(input: Ref<number[] | SliceMut<number>>): number {
+export function advance(input: Ref<number[] | SliceMut<number>>): number {
 	const first: number = Vec.index(input.v, IntegerCrossing.narrowHybrid(0), panicSite0);
 	const value: number[] | SliceMut<number> = Vec.indexRange(input.v, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite1);
 	input.v = value;
 	return first;
 }
-function shrink(output: Ref<number[] | SliceMut<number>>): undefined {
+export function shrink(output: Ref<number[] | SliceMut<number>>): undefined {
 	const taken: number[] | SliceMut<number> = Mem.replace(output, []);
-	Vec.indexMut(taken, IntegerCrossing.narrowHybrid(0), panicSite2).v = 9;
+	Vec.setIndex(taken, IntegerCrossing.narrowHybrid(0), 9, panicSite2);
 	const value: number[] | SliceMut<number> = Vec.indexMutRange(taken, IntegerCrossing.narrowRangeHybrid(RangeFrom.new<number | bigint>(1, Usize.MAX)), panicSite3);
 	output.v = value;
 	return;
@@ -209,10 +209,7 @@ export function main(): undefined {
 		}
 	]);
 	print(v3);
-	const repeat: number = 0;
-	let storage: number[] = Array.from({ length: 3 }, () => {
-		return repeat;
-	});
+	let storage: number[] = Array<number>(3).fill(0);
 	const slice: number[] = storage;
 	let output: number[] | SliceMut<number> = Vec.sliceMut(slice, 0, Vec.len(slice));
 	shrink(ref(() => {

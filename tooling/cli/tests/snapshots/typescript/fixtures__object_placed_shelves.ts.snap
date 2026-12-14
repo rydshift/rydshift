@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, U32, IntegerCrossing, Fmt, Dyn, print, Island, Vec, unwrapSome, unwinding, Tuple, deref, Discriminant, HashMap, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
+import { U8, U32, IntegerCrossing, Fmt, Dyn, print, Island, Vec, Ptr, unwrapSome, unwinding, Tuple, deref, Discriminant, HashMap, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
 import type { DynType, OptionType, Arguments, Argument, Ref, SliceMut, HashMapType, RandomStateType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/object_placed_shelves.rs", 33, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/object_placed_shelves.rs", 39, 39);
@@ -83,12 +83,12 @@ function dropGlue7(value: DynType<{
 		Dyn.drop(element);
 	});
 }
-function step(by: number): {
+export function step(by: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_218840(by);
+	return closureOf$[crate]_242261(by);
 }
-type Shelf<F> = {
+export type Shelf<F> = {
 	label: number;
 	items: F[];
 };
@@ -106,7 +106,7 @@ export type TallyObjectRecord<
 	"add"(arg0: Self | Ref<Self>, arg1: F): undefined;
 	"total"(arg0: Self, arg1: number): number;
 };
-type Counter<F> = {
+export type Counter<F> = {
 	functions: F[];
 	added: number;
 };
@@ -150,7 +150,7 @@ export function total<F extends {
 		return U32.cast(function_(value, panicSite1, Location.stdAt(stdSite0)), "u8");
 	}), U32), self.added, panicSite2);
 }
-function counter<F extends {
+export function counter<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(function_: F, layout0: SortLayout, drop0?: (value: F) => void): DynType<{
 	"add"(arg0: unknown, arg1: F): undefined;
@@ -276,7 +276,7 @@ export type StockerObjectRecord<
 	}>[], arg2: F, arg3: F): undefined;
 	"first"(arg0: Self, arg1: Shelf<F>[]): OptionType<Shelf<F>>;
 };
-type Plain = {
+export type Plain = {
 	0: number;
 };
 export function stock<F extends {
@@ -756,7 +756,7 @@ export function first<F extends {
 	});
 	return Vec.first(shelves);
 }
-function shelved<F extends {
+export function shelved<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(shelves: Shelf<F>[] | SliceMut<Shelf<F>>, drop0?: (value: F) => void): [number, number[]][] {
 	return Iter.collectVec(Iter.map(Vec.iter(shelves), (shelf: Shelf<F>): [number, number[]] => {
@@ -790,7 +790,7 @@ function shelved<F extends {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function charted<F extends {
+export function charted<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(charts: HashMapType<number, F, RandomStateType>[] | SliceMut<HashMapType<number, F, RandomStateType>>, drop0?: (value: F) => void): [number, number][][] {
 	return Iter.collectVec(Iter.map(Vec.iter(charts), (chart2: HashMapType<number, F, RandomStateType>): [number, number][] => {
@@ -838,7 +838,7 @@ function charted<F extends {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function tallied<F extends {
+export function tallied<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(tallies: DynType<{
 	"add"(arg0: unknown, arg1: F): undefined;
@@ -903,7 +903,7 @@ function tallied<F extends {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function stocked<F extends {
+export function stocked<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(stocker: DynType<{
 	"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
@@ -1213,7 +1213,7 @@ function stocked<F extends {
 		}
 	}
 }
-function restocked<F extends {
+export function restocked<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(shelves: Shelf<F>[], function_: F, more: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): undefined {
 	let live = true;
@@ -1285,7 +1285,7 @@ function restocked<F extends {
 		}
 	}
 }
-function recharted<F extends {
+export function recharted<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(charts: HashMapType<number, F, RandomStateType>[], function_: F, layout0: SortLayout | undefined, drop0?: (value: F) => void): undefined {
 	let live = true;
@@ -1361,7 +1361,7 @@ function recharted<F extends {
 		}
 	}
 }
-function retallied<F extends {
+export function retallied<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(tallies: DynType<{
 	"add"(arg0: unknown, arg1: F): undefined;
@@ -1498,7 +1498,7 @@ function retallied<F extends {
 		}
 	}
 }
-function madeStocker<F extends {
+export function madeStocker<F extends {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"]>(by: number, layout0: SortLayout, drop0?: (value: F) => void): DynType<{
 	"stock"(arg0: unknown, arg1: Shelf<F>[], arg2: F, arg3: F): undefined;
@@ -1603,6 +1603,7 @@ function madeStocker<F extends {
 	return v;
 }
 export function main(): undefined {
+	const plainAddress = Ptr.storage(0n);
 	const plain: Plain = { 0: 3 } satisfies Plain;
 	let shelves: Shelf<{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -2618,19 +2619,19 @@ export function impl1<F extends {
 	};
 	return record2;
 }
-const closureOf$[crate]_218840 = (by2: number): {
+const closureOf$[crate]_242261 = (by2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const by3: number = by2;
-	return Island.closureMade("[crate]:218840", [by2], (value: number): number => {
+	return Island.closureMade("[crate]:242261", [by2], (value: number): number => {
 		return U8.wrappingAdd(value, by3);
 	});
 };
-Island.registerClosure("[crate]:218840", Island.of<[number]>({
+Island.registerClosure("[crate]:242261", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_218840);
+}), closureOf$[crate]_242261);

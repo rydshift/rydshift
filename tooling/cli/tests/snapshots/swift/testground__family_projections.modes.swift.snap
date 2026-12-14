@@ -1,0 +1,107 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import RydshiftMirror
+
+extension crate.family_projections {
+    public enum modes {
+        public struct Emit {
+            public init() {
+            }
+        }
+
+        public struct Check {
+            public init() {
+            }
+        }
+
+        public enum impl0: crate.family_projections.Mode {
+            public typealias Value = crate.family_projections.modes.Emit
+
+            public static func __Associated3572_Output_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
+                return Drop_Own0.self
+            }
+
+            @_disfavoredOverload public static func bind<LentT, LentDropT: RydshiftMirror.DropGlue>(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, LentT>, _ dropT: LentDropT.Type) throws(RydshiftMirror.Panic) -> Any where LentDropT.Value == LentT {
+                let given: LentT = try Self.bind(param0, dropT)
+                return given
+            }
+
+            public static func bind<T, DropT: RydshiftMirror.DropGlue>(_ make: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, T>, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> T where DropT.Value == T {
+                var live_make: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    live_make = false
+                    let value = make
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> T = { () throws(RydshiftMirror.Panic) -> T in
+                        return try value.call(RydshiftMirror.Location(file: "tooling/testground/src/family_projections.rs", line: (39 as Swift.UInt32), column: (13 as Swift.UInt32)), RydshiftMirror.StdLocations.current.library.fnOnceCallOnce)
+                    }
+                    let called_closure_1: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        try value.drop()
+                    }
+                    let result: T = try RydshiftMirror.Panics.withCleanup(called_closure_0, called_closure_1)
+                    if RydshiftMirror.Live.holds(live_make) {
+                        live_make = false
+                        try make.drop()
+                    }
+                    return result
+                } catch let panic {
+                    let called_closure_2: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live_make) {
+                            try make.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_2)
+                    throw panic
+                }
+            }
+
+            @_disfavoredOverload public static func describe<LentT, LentDropT: RydshiftMirror.DropGlue>(_ param0: Any, _ dropT: LentDropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str where LentDropT.Value == LentT {
+                return try Self.describe((param0 as? LentT)!, dropT)
+            }
+
+            public static func describe<T, DropT: RydshiftMirror.DropGlue>(_ _output: T, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str where DropT.Value == T {
+                return RydshiftMirror.Str("emitted")
+            }
+        }
+
+        public enum impl1: crate.family_projections.Mode {
+            public typealias Value = crate.family_projections.modes.Check
+
+            public static func __Associated3572_Output_glue<_Own0, Drop_Own0: RydshiftMirror.DropGlue>(_ drop_Own0: Drop_Own0.Type) -> any RydshiftMirror.DropGlue.Type where Drop_Own0.Value == _Own0 {
+                return RydshiftMirror.NoGlue<()>.self
+            }
+
+            @_disfavoredOverload public static func bind<LentT, LentDropT: RydshiftMirror.DropGlue>(_ param0: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, LentT>, _ dropT: LentDropT.Type) throws(RydshiftMirror.Panic) -> Any where LentDropT.Value == LentT {
+                let given: () = try Self.bind(param0, dropT)
+                return given
+            }
+
+            public static func bind<T, DropT: RydshiftMirror.DropGlue>(_ _make: RydshiftMirror.Owning<RydshiftMirror.Location, RydshiftMirror.Location, T>, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> () where DropT.Value == T {
+                var live__make: Swift.Bool = true
+                do throws(RydshiftMirror.Panic) {
+                    if RydshiftMirror.Live.holds(live__make) {
+                        live__make = false
+                        try _make.drop()
+                    }
+                    return
+                } catch let panic {
+                    let called_closure_0: () throws(RydshiftMirror.Panic) -> () = { () throws(RydshiftMirror.Panic) -> () in
+                        if RydshiftMirror.Live.holds(live__make) {
+                            try _make.drop()
+                        }
+                    }
+                    RydshiftMirror.Panics.unwinding(panic, called_closure_0)
+                    throw panic
+                }
+            }
+
+            @_disfavoredOverload public static func describe<LentT, LentDropT: RydshiftMirror.DropGlue>(_ param0: Any, _ dropT: LentDropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str where LentDropT.Value == LentT {
+                return try Self.describe((param0 as? ())!, dropT)
+            }
+
+            public static func describe<T, DropT: RydshiftMirror.DropGlue>(_ _output: (), _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Str where DropT.Value == T {
+                return RydshiftMirror.Str("checked")
+            }
+        }
+    }
+}

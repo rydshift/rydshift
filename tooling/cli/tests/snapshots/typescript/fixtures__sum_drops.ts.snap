@@ -2,12 +2,14 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Str, Fmt, print, Island, Vec, some, panicArguments, unwinding, Option, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Str, Fmt, print, Island, Vec, some, panicArguments, unwinding, Option, ref, deref, lent, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, SliceMut, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/sum_drops.rs", 26, 31);
 const panicSite1 = Location.at("tooling/fixtures/src/sum_drops.rs", 50, 20);
 const panicSite2 = Location.at("tooling/fixtures/src/sum_drops.rs", 62, 17);
 const panicSite3 = Location.at("tooling/fixtures/src/sum_drops.rs", 64, 13);
+const stdSite0 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3694, 9);
+const stdSite1 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3726, 9);
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
@@ -19,7 +21,7 @@ function dropGlue1(value: Noisy[]): void {
 function dropGlue2(value: Names): void {
 	drop_2(value);
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -40,7 +42,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Names = {
+export type Names = {
 	0: string[];
 };
 export function next(self: Names): OptionType<Noisy> {
@@ -68,7 +70,7 @@ export function drop_2(self: Names): undefined {
 	print(v);
 	return;
 }
-type First = {
+export type First = {
 	0: number | bigint;
 };
 export function sum<I>(iter: I, dictionary1: {
@@ -96,7 +98,11 @@ export function sum<I>(iter: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			const first: number | bigint = Option.unwrapOr(Iter.next(Iter.fromRecordHybrid(iter, dictionary1)), 0);
+			const first: number | bigint = Option.unwrapOr(Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return iter;
+			}, (value: I) => {
+				iter = value;
+			})), dictionary1)), 0);
 			let v!: Arguments;
 			const args: [number | bigint] = [first] satisfies [number | bigint];
 			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -179,7 +185,7 @@ export function sum2<I>(iter: I, dictionary1: {
 		}
 	}
 }
-type Checked = {
+export type Checked = {
 	0: number | bigint;
 };
 export function product<I>(iter: I, dictionary1: {
@@ -217,7 +223,7 @@ export function product<I>(iter: I, dictionary1: {
 					loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary1)) {
 						const item2: number | bigint = item;
 						if (item2 === 0) {
-							panicArguments(Fmt.compose(["a zero"], [], []), panicSite2);
+							return panicArguments(Fmt.compose(["a zero"], [], []), panicSite2);
 						}
 						total = Usize.mul(total, item2, panicSite3);
 					}
@@ -259,7 +265,7 @@ export function product<I>(iter: I, dictionary1: {
 		}
 	}
 }
-function noisy(names: string[] | SliceMut<string>): Noisy[] {
+export function noisy(names: string[] | SliceMut<string>): Noisy[] {
 	return Iter.collectVec(Iter.map(Vec.iter(names), (name: string): Noisy => {
 		return { 0: name } satisfies Noisy;
 	}), dropGlue0, {
@@ -279,7 +285,7 @@ function noisy(names: string[] | SliceMut<string>): Noisy[] {
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function lengths(names: Noisy[]): MapIter<Noisy, number | bigint> {
+export function lengths(names: Noisy[]): MapIter<Noisy, number | bigint> {
 	let live = true;
 	{
 		let unwound3 = false;
@@ -293,7 +299,7 @@ function lengths(names: Noisy[]): MapIter<Noisy, number | bigint> {
 			{
 				let unwound2 = false;
 				try {
-					s = closureOf$[crate]_328539();
+					s = closureOf$[crate]_360342();
 					live2 = false;
 				} catch (thrown2) {
 					unwound2 = true;
@@ -329,7 +335,7 @@ function lengths(names: Noisy[]): MapIter<Noisy, number | bigint> {
 		}
 	}
 }
-function summed<S>(names: Noisy[], dictionary1: {
+export function summed<S>(names: Noisy[], dictionary1: {
 	"sum"<Taken>(iterator: Taken, takenRecord: {
 		readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<number | bigint>;
 		readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
@@ -350,7 +356,7 @@ function summed<S>(names: Noisy[], dictionary1: {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number | bigint>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): S;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): S;
 }, drop0?: (value: S) => void): S {
 	let live = true;
 	{
@@ -370,7 +376,7 @@ function summed<S>(names: Noisy[], dictionary1: {
 						});
 					});
 				}
-			}, (value: MapIter<Noisy, number | bigint>): void => {
+			}, Location.stdAt(stdSite0), (value: MapIter<Noisy, number | bigint>): void => {
 				Iter.drop(value);
 			});
 		} catch (thrown) {
@@ -390,7 +396,7 @@ function summed<S>(names: Noisy[], dictionary1: {
 		}
 	}
 }
-function multiplied<P>(names: Noisy[], dictionary1: {
+export function multiplied<P>(names: Noisy[], dictionary1: {
 	"product"<Taken>(iterator: Taken, takenRecord: {
 		readonly next: (iterator: Taken, caller0?: LocationType) => OptionType<number | bigint>;
 		readonly sizeHint?: ((iterator: Taken, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
@@ -411,7 +417,7 @@ function multiplied<P>(names: Noisy[], dictionary1: {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number | bigint>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): P;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): P;
 }, drop0?: (value: P) => void): P {
 	let live = true;
 	{
@@ -431,7 +437,7 @@ function multiplied<P>(names: Noisy[], dictionary1: {
 						});
 					});
 				}
-			}, (value: MapIter<Noisy, number | bigint>): void => {
+			}, Location.stdAt(stdSite1), (value: MapIter<Noisy, number | bigint>): void => {
 				Iter.drop(value);
 			});
 		} catch (thrown) {
@@ -508,7 +514,7 @@ export function main(): undefined {
 				});
 			});
 		}
-	}, (value: MapIter<Noisy, number | bigint>): void => {
+	}, Location.stdAt(stdSite0), (value: MapIter<Noisy, number | bigint>): void => {
 		Iter.drop(value);
 	});
 	let v2!: Arguments;
@@ -566,7 +572,7 @@ export function main(): undefined {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number | bigint>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): number | bigint => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): number | bigint => {
 		return Iter.sum(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), Usize);
 	} });
 	let v4!: Arguments;
@@ -620,7 +626,7 @@ export function main(): undefined {
 		"nthBack"?(iterator: Taken, index: number | bigint, caller0?: LocationType): OptionType<number | bigint>;
 		"findMap"?<Mapped>(iterator: Taken, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 		readonly Item_drop?: ((value: number | bigint) => void) | undefined;
-	}, dropTaken?: (value: Taken) => void): number | bigint => {
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): number | bigint => {
 		return Iter.product(Iter.fromRecordHybrid(iterator, takenRecord, dropTaken), Usize);
 	} });
 	let v6!: Arguments;
@@ -638,7 +644,7 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v6);
-	const held: Names = { 0: Vec.made([
+	const first3: First = impl3.sum<MapIter<Noisy, number | bigint>>(Iter.map(Iter.fromRecordHybrid({ 0: Vec.made([
 		"m",
 		"no",
 		"pqr"
@@ -657,55 +663,29 @@ export function main(): undefined {
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) } satisfies Names;
-	let s!: {
-		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
-	}["call"];
-	let live = true;
-	{
-		let unwound2 = false;
-		try {
-			s = (noisy2: Noisy): number | bigint => {
-				{
-					let unwound = false;
-					try {
-						return IntegerCrossing.wideHybrid(Str.len(noisy2[0]));
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							dropGlue0(noisy2);
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							dropGlue0(noisy2);
-						}
-					}
-				}
-			};
-			live = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live) {
-					dropGlue2(held);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live) {
-					dropGlue2(held);
-				}
-			}
-		}
-	}
-	const first3: First = impl3.sum<MapIter<Noisy, number | bigint>>(Iter.map(Iter.fromRecordHybrid(held, {
+	}) } satisfies Names, {
 		next: (iterator: Names) => {
 			return next(iterator);
 		},
 		Item_drop: dropGlue0
-	}, dropGlue2), s), {
+	}, dropGlue2), (noisy2: Noisy): number | bigint => {
+		{
+			let unwound = false;
+			try {
+				return IntegerCrossing.wideHybrid(Str.len(noisy2[0]));
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue0(noisy2);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue0(noisy2);
+				}
+			}
+		}
+	}), {
 		next: (iterator: MapIter<Noisy, number | bigint>) => {
 			return Iter.next(iterator);
 		},
@@ -718,7 +698,7 @@ export function main(): undefined {
 				});
 			});
 		}
-	}, (value: MapIter<Noisy, number | bigint>): void => {
+	}, Location.stdAt(stdSite0), (value: MapIter<Noisy, number | bigint>): void => {
 		Iter.drop(value);
 	});
 	let v7!: Arguments;
@@ -736,11 +716,11 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v7);
-	const held2: Noisy[] = noisy(["one", "two"] satisfies string[]);
+	const held: Noisy[] = noisy(["one", "two"] satisfies string[]);
 	{
-		let unwound3 = false;
+		let unwound2 = false;
 		try {
-			const counted: First = impl4.sum<ArrayIter<Noisy>>(Vec.iter(held2), {
+			const counted: First = impl4.sum<ArrayIter<Noisy>>(Vec.iter(held), {
 				next: (iterator: ArrayIter<Noisy>) => {
 					return Iter.next(iterator);
 				},
@@ -753,7 +733,7 @@ export function main(): undefined {
 						});
 					});
 				}
-			});
+			}, Location.stdAt(stdSite0));
 			let v8!: Arguments;
 			const args15: [number | bigint] = [counted[0]] satisfies [number | bigint];
 			const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
@@ -770,21 +750,21 @@ export function main(): undefined {
 			}]);
 			print(v8);
 			return;
-		} catch (thrown3) {
-			unwound3 = true;
-			unwinding(thrown3, () => {
-				dropGlue1(held2);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				dropGlue1(held);
 			});
-			throw thrown3;
+			throw thrown2;
 		} finally {
-			if (!unwound3) {
-				dropGlue1(held2);
+			if (!unwound2) {
+				dropGlue1(held);
 			}
 		}
 	}
 }
 export function panicCaseProductPanicsHoldingTheIterator(): undefined {
-	const held: Names = { 0: Vec.made([
+	const product2: Checked = impl5.product<MapIter<Noisy, number | bigint>>(Iter.map(Iter.fromRecordHybrid({ 0: Vec.made([
 		"ab",
 		"",
 		"cd"
@@ -803,55 +783,29 @@ export function panicCaseProductPanicsHoldingTheIterator(): undefined {
 		name: "&str",
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
-	}) } satisfies Names;
-	let s!: {
-		"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
-	}["call"];
-	let live = true;
-	{
-		let unwound2 = false;
-		try {
-			s = (noisy2: Noisy): number | bigint => {
-				{
-					let unwound = false;
-					try {
-						return IntegerCrossing.wideHybrid(Str.len(noisy2[0]));
-					} catch (thrown) {
-						unwound = true;
-						unwinding(thrown, () => {
-							dropGlue0(noisy2);
-						});
-						throw thrown;
-					} finally {
-						if (!unwound) {
-							dropGlue0(noisy2);
-						}
-					}
-				}
-			};
-			live = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live) {
-					dropGlue2(held);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live) {
-					dropGlue2(held);
-				}
-			}
-		}
-	}
-	const product2: Checked = impl5.product<MapIter<Noisy, number | bigint>>(Iter.map(Iter.fromRecordHybrid(held, {
+	}) } satisfies Names, {
 		next: (iterator: Names) => {
 			return next(iterator);
 		},
 		Item_drop: dropGlue0
-	}, dropGlue2), s), {
+	}, dropGlue2), (noisy2: Noisy): number | bigint => {
+		{
+			let unwound = false;
+			try {
+				return IntegerCrossing.wideHybrid(Str.len(noisy2[0]));
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					dropGlue0(noisy2);
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					dropGlue0(noisy2);
+				}
+			}
+		}
+	}), {
 		next: (iterator: MapIter<Noisy, number | bigint>) => {
 			return Iter.next(iterator);
 		},
@@ -864,7 +818,7 @@ export function panicCaseProductPanicsHoldingTheIterator(): undefined {
 				});
 			});
 		}
-	}, (value: MapIter<Noisy, number | bigint>): void => {
+	}, Location.stdAt(stdSite1), (value: MapIter<Noisy, number | bigint>): void => {
 		Iter.drop(value);
 	});
 	let v!: Arguments;
@@ -911,7 +865,7 @@ export const impl3 = { sum: <I>(arg0: I, dictionary1: {
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
-}, drop0?: (value: I) => void): First => {
+}, caller0?: LocationType, drop0?: (value: I) => void): First => {
 	return sum(arg0, dictionary1, drop0);
 } };
 export const impl4 = { sum: <I>(arg0: I, dictionary1: {
@@ -935,7 +889,7 @@ export const impl4 = { sum: <I>(arg0: I, dictionary1: {
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: Noisy) => void) | undefined;
-}, drop0?: (value: I) => void): First => {
+}, caller0?: LocationType, drop0?: (value: I) => void): First => {
 	return sum2(arg0, dictionary1, drop0);
 } };
 export const impl5 = { product: <I>(arg0: I, dictionary1: {
@@ -959,13 +913,13 @@ export const impl5 = { product: <I>(arg0: I, dictionary1: {
 	"findMap"?<Mapped>(iterator: I, value: unknown, caller0?: LocationType): OptionType<Mapped>;
 } & {
 	readonly Item_drop?: ((value: number | bigint) => void) | undefined;
-}, drop0?: (value: I) => void): Checked => {
+}, caller0?: LocationType, drop0?: (value: I) => void): Checked => {
 	return product(arg0, dictionary1, drop0);
 } };
-const closureOf$[crate]_328539 = (): {
+const closureOf$[crate]_360342 = (): {
 	"call"(arg0: Noisy, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] => {
-	return Island.closureMade("[crate]:328539", [], (noisy2: Noisy): number | bigint => {
+	return Island.closureMade("[crate]:360342", [], (noisy2: Noisy): number | bigint => {
 		{
 			let unwound = false;
 			try {
@@ -984,9 +938,9 @@ const closureOf$[crate]_328539 = (): {
 		}
 	});
 };
-Island.registerClosure("[crate]:328539", Island.of<[]>({
+Island.registerClosure("[crate]:360342", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_328539);
+}), closureOf$[crate]_360342);

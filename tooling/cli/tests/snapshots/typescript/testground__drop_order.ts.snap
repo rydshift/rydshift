@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, unwrapSome, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Range, ref, Never, Discriminant, BTreeMap, ManuallyDrop, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, print, Vec, some, panicArguments, panicLiteral, unwinding, continued, continueUnwinding, Range, ref, Never, Discriminant, BTreeMap, ManuallyDrop, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, BTreeMapType, VecDequeType, RustStringType, PollType } from "@rydshift/mirror";
 import { drop as drop_2, Brittle, drop_2 as drop_2_2, drop_4 } from "./kit.ts";
 import type { Loud, Tick } from "./kit.ts";
@@ -1054,7 +1054,7 @@ export function temporaryParts(): undefined {
 					temporary2 = maybe(43);
 					live2 = true;
 					let patternValue: [OptionType<Tick>, Tick] = temporary2;
-					if (true && true && patternValue[0] !== null && (kept = unwrapSome<Tick>(patternValue[0]), true) && true) {
+					if (true && true && patternValue[0] !== null && (kept = patternValue[0], true) && true) {
 						{
 							let unwound2 = false;
 							try {
@@ -1093,7 +1093,7 @@ export function temporaryParts(): undefined {
 						if (live2) {
 							if (temporary2[0] !== null) {
 								if (!moved2) {
-									dropGlue1(unwrapSome<Tick>(temporary2[0]));
+									dropGlue1(temporary2[0]);
 								}
 							} else {
 								dropGlue0(temporary2[0]);
@@ -1107,7 +1107,7 @@ export function temporaryParts(): undefined {
 						if (live2) {
 							if (temporary2[0] !== null) {
 								if (!moved2) {
-									dropGlue1(unwrapSome<Tick>(temporary2[0]));
+									dropGlue1(temporary2[0]);
 								}
 							} else {
 								dropGlue0(temporary2[0]);
@@ -1129,7 +1129,7 @@ export function temporaryParts(): undefined {
 					let patternValue2: [OptionType<Tick>, Tick] = temporary3;
 					let matched: boolean = false;
 					let left!: Tick;
-					if (!matched && true && true && patternValue2[0] !== null && (left = unwrapSome<Tick>(patternValue2[0]), true) && true) {
+					if (!matched && true && true && patternValue2[0] !== null && (left = patternValue2[0], true) && true) {
 						{
 							let unwound4 = false;
 							try {
@@ -1207,7 +1207,7 @@ export function temporaryParts(): undefined {
 						if (live3) {
 							if (temporary3[0] !== null) {
 								if (!moved3) {
-									dropGlue1(unwrapSome<Tick>(temporary3[0]));
+									dropGlue1(temporary3[0]);
 								}
 							} else {
 								dropGlue0(temporary3[0]);
@@ -1223,7 +1223,7 @@ export function temporaryParts(): undefined {
 						if (live3) {
 							if (temporary3[0] !== null) {
 								if (!moved3) {
-									dropGlue1(unwrapSome<Tick>(temporary3[0]));
+									dropGlue1(temporary3[0]);
 								}
 							} else {
 								dropGlue0(temporary3[0]);

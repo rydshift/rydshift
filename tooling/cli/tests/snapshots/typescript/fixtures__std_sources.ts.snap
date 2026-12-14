@@ -9,7 +9,7 @@ const panicSite1 = Location.at("tooling/fixtures/src/std_sources.rs", 42, 9);
 const panicSite2 = Location.at("tooling/fixtures/src/std_sources.rs", 43, 31);
 const panicSite3 = Location.at("tooling/fixtures/src/std_sources.rs", 110, 5);
 const panicSite4 = Location.at("tooling/fixtures/src/std_sources.rs", 111, 5);
-type Label = {
+export type Label = {
 	0: RustStringType;
 };
 export function clone(self: Label): Label {
@@ -18,7 +18,7 @@ export function clone(self: Label): Label {
 export function fmt(self: Label, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugTupleFieldsFinish(f, "Label", [self[0]], [RustString.Debug]);
 }
-type CloneCounter = {
+export type CloneCounter = {
 	0: number;
 };
 export function fmt2(self: CloneCounter, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -33,7 +33,7 @@ export function cloneFrom(self: CloneCounter, source: CloneCounter): undefined {
 	self[0] = value;
 	return;
 }
-function cloneInto<T>(target: T | Ref<T>, source: T, dictionary1: {
+export function cloneInto<T>(target: T | Ref<T>, source: T, dictionary1: {
 	readonly clone: (value: T) => T;
 }, dictionary2: {
 	readonly clone: (value: T, at?: LocationType) => T;
@@ -55,7 +55,7 @@ function cloneInto<T>(target: T | Ref<T>, source: T, dictionary1: {
 	}
 	return;
 }
-function integerFromChar<
+export function integerFromChar<
 	T,
 	Associated0 = unknown
 >(value: string, dictionary1: {

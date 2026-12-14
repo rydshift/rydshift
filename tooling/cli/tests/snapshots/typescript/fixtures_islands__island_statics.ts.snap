@@ -20,29 +20,29 @@ const islandCodec0 = Island.lazy<Level>(() => {
 		}
 	});
 });
-function logInTheIsland(entry: string): undefined {
+export function logInTheIsland(entry: string): undefined {
 	const call = Island.begin();
 	Island.text.encode(call, entry);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1948", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2786", call);
 	Island.finish(answer);
 }
-function readInTheProgram(): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1949"));
+export function readInTheProgram(): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2787"));
 }
-function lastEntry(): RustStringType {
+export function lastEntry(): RustStringType {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1950", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2788", call);
 	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-type Tally = {
+export type Tally = {
 	0: number;
 };
 export function from(count: number): Tally {
 	return { 0: U32.mul(count, 10, panicSite0) } satisfies Tally;
 }
-function counted<Count>(dictionary1: {
+export function counted<Count>(dictionary1: {
 	readonly from: (value: number, at?: LocationType) => Count;
 }, drop0?: (value: Count) => void): Count {
 	const forwarded = (argument0_: number): Count => {
@@ -67,7 +67,7 @@ function counted<Count>(dictionary1: {
 	try {
 		const call = Island.begin();
 		Island.proxyTypes(proxies, call);
-		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1954", call);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2792", call);
 		const value2 = Island.proxyMoved(held, answer);
 		Island.finish(answer);
 		return value2;
@@ -75,11 +75,11 @@ function counted<Count>(dictionary1: {
 		Island.proxiesEnd(proxies);
 	}
 }
-type Entry = Handle;
-function holdInTheIsland(): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:1958");
+export type Entry = Handle;
+export function holdInTheIsland(): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:2796");
 }
-type Level = {
+export type Level = {
 	0: number;
 };
 export function fmt(self: Level, f: FormatterType): ResultType<undefined, FmtErrorType> {
@@ -95,7 +95,7 @@ export function eq(self: Level, other: Level): boolean {
 export function fromStr(text: string): ResultType<Level, RustStringType> {
 	const call = Island.begin();
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1971", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:2809", call);
 	const value = Island.result(islandCodec0, Island.rustString).decode(answer);
 	Island.finish(answer);
 	return value;

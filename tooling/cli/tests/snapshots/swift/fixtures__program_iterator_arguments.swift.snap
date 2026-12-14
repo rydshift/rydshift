@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -160,8 +160,8 @@ extension crate {
                     }
                     provided = try RydshiftMirror.SteppedOwning<Witness1>(iterator, called_closure_0).cycle(RydshiftMirror.SteppedClone<Swift.UInt32, Witness2>.self)
                 }
-                let operand_2: Swift.Optional<RydshiftMirror.Iter<Swift.UInt32>> = .`some`(provided)
-                let result: RydshiftMirror.Vec<Swift.UInt32> = try operand_2!.take((5 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+                let operand_2: RydshiftMirror.Iter<Swift.UInt32> = provided
+                let result: RydshiftMirror.Vec<Swift.UInt32> = try operand_2.take((5 as Swift.UInt)).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
                 if RydshiftMirror.Live.holds(live_iterator) {
                     live_iterator = false
                     try DropI.drop(iterator)
@@ -267,7 +267,7 @@ extension crate {
                 try RydshiftMirror.Io.print(value_10)
             }
             let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.program_iterator_arguments.Countdown>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.program_iterator_arguments.Countdown>>>(nil)
-            let operand_4: Swift.Optional<crate.program_iterator_arguments.Countdown> = .`some`(crate.program_iterator_arguments.Countdown(left: (1 as Swift.UInt32)))
+            let operand_4: crate.program_iterator_arguments.Countdown = crate.program_iterator_arguments.Countdown(left: (1 as Swift.UInt32))
             let called_closure_10: (crate.program_iterator_arguments.Countdown) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.program_iterator_arguments.Countdown) throws(RydshiftMirror.Panic) -> () in
                 try crate.program_iterator_arguments.Countdown._drop(dropped)
             }
@@ -277,7 +277,7 @@ extension crate {
                 }
                 return RydshiftMirror.SteppedOwning<crate.program_iterator_arguments.impl1>(inner_1, called_closure_0)
             }
-            let nested: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.Vec<crate.program_iterator_arguments.Countdown>(elements: [operand_4!, crate.program_iterator_arguments.Countdown(left: (2 as Swift.UInt32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.sequential).dropping(called_closure_10).flatten(called_closure_11, RydshiftMirror.Holds.many, keeps: true).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            let nested: RydshiftMirror.Vec<Swift.UInt32> = try RydshiftMirror.Vec<crate.program_iterator_arguments.Countdown>(elements: [operand_4, crate.program_iterator_arguments.Countdown(left: (2 as Swift.UInt32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.sequential).dropping(called_closure_10).flatten(called_closure_11, RydshiftMirror.Holds.many, keeps: true).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_13: RydshiftMirror.Arguments
                 let args_12: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.UInt32>> = RydshiftMirror.Tuple1(nested)

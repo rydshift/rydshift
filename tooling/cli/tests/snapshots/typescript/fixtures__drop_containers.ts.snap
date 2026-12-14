@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, U8, Usize, IntegerCrossing, Bool, Str, Fmt, print, Vec, Mem, some, err, unwinding, continued, continueUnwinding, Option, Result, Range, Rc, Weak, RefCell, BorrowRef, BorrowRefMut, Discriminant, Location } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, RcType, WeakType, RefCellType, BorrowRefType, BorrowRefMutType, LocationType } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, RcType, WeakType, RefCellType, BorrowRefType, BorrowRefMutType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/drop_containers.rs", 56, 30);
 const panicSite1 = Location.at("tooling/fixtures/src/drop_containers.rs", 83, 44);
 const panicSite2 = Location.at("tooling/fixtures/src/drop_containers.rs", 89, 18);
@@ -105,7 +105,7 @@ function dropGlue10(value: OptionType<RcType<Node>>): void {
 		dropGlue11(value);
 	}
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -126,7 +126,7 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Node = {
+export type Node = {
 	name: string;
 	parent: RefCellType<WeakType<Node>>;
 	children: RefCellType<RcType<Node>[]>;
@@ -149,7 +149,7 @@ export function drop_2(self: Node): undefined {
 	print(v);
 	return;
 }
-function make(name: string): Noisy {
+export function make(name: string): Noisy {
 	let v!: Arguments;
 	const args: [string] = [name] satisfies [string];
 	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
@@ -167,7 +167,7 @@ function make(name: string): Noisy {
 	print(v);
 	return { 0: name } satisfies Noisy;
 }
-function several(count: number | bigint): Noisy[] {
+export function several(count: number | bigint): Noisy[] {
 	let items: Noisy[] = Vec.made(Vec.new(), {
 		size: 16,
 		align: 8,
@@ -211,7 +211,7 @@ function several(count: number | bigint): Noisy[] {
 		}
 	}
 }
-function shapes(): undefined {
+export function shapes(): undefined {
 	const held: Noisy = make("left");
 	let s!: Noisy;
 	let live = true;
@@ -572,7 +572,7 @@ function shapes(): undefined {
 		}
 	}
 }
-function counts(): undefined {
+export function counts(): undefined {
 	const shared: RcType<Noisy> = Rc.new(make("shared"));
 	let live = true;
 	{
@@ -778,7 +778,7 @@ function counts(): undefined {
 		}
 	}
 }
-function tree(): undefined {
+export function tree(): undefined {
 	const held: RefCellType<WeakType<Node>> = RefCell.new(Weak.new() satisfies WeakType<Node>);
 	let s!: RefCellType<RcType<Node>[]>;
 	let live = true;
@@ -824,7 +824,7 @@ function tree(): undefined {
 		children: s
 	} satisfies Node);
 	{
-		let unwound12 = false;
+		let unwound11 = false;
 		try {
 			let tmp!: BorrowRefType<WeakType<Node>> | undefined;
 			let tmp2!: OptionType<RcType<Node>> | undefined;
@@ -941,7 +941,7 @@ function tree(): undefined {
 				children: s2
 			} satisfies Node);
 			{
-				let unwound11 = false;
+				let unwound10 = false;
 				try {
 					let tmp3!: BorrowRefMutType<WeakType<Node>> | undefined;
 					{
@@ -1006,55 +1006,29 @@ function tree(): undefined {
 					}
 					let tmp4!: BorrowRefType<WeakType<Node>> | undefined;
 					{
-						let unwound9 = false;
+						let unwound8 = false;
 						try {
 							let v2!: Arguments;
 							const t4: BorrowRefType<WeakType<Node>> = RefCell.borrow(leaf.value.parent, panicSite3);
 							tmp4 = t4;
-							const held3: OptionType<RcType<Node>> = Weak.upgrade(t4.v);
-							let s3!: {
-								"call"(arg0: RcType<Node>, caller0?: LocationType, traitCaller?: LocationType): string;
-							}["call"];
-							let live4 = true;
-							{
-								let unwound8 = false;
-								try {
-									s3 = (parent: RcType<Node>): string => {
-										{
-											let unwound7 = false;
-											try {
-												return parent.value.name;
-											} catch (thrown7) {
-												unwound7 = true;
-												unwinding(thrown7, () => {
-													dropGlue11(parent);
-												});
-												throw thrown7;
-											} finally {
-												if (!unwound7) {
-													dropGlue11(parent);
-												}
-											}
-										}
-									};
-									live4 = false;
-								} catch (thrown8) {
-									unwound8 = true;
-									unwinding(thrown8, () => {
-										if (live4) {
-											dropGlue10(held3);
-										}
-									});
-									throw thrown8;
-								} finally {
-									if (!unwound8) {
-										if (live4) {
-											dropGlue10(held3);
+							const args3: [OptionType<string>] = [Option.map(Weak.upgrade(t4.v), (parent: RcType<Node>): string => {
+								{
+									let unwound7 = false;
+									try {
+										return parent.value.name;
+									} catch (thrown7) {
+										unwound7 = true;
+										unwinding(thrown7, () => {
+											dropGlue11(parent);
+										});
+										throw thrown7;
+									} finally {
+										if (!unwound7) {
+											dropGlue11(parent);
 										}
 									}
 								}
-							}
-							const args3: [OptionType<string>] = [Option.map(held3, s3)] satisfies [OptionType<string>];
+							})] satisfies [OptionType<string>];
 							const args4: Argument[] = [Fmt.arg(args3[0], Option.Debug(Str.Debug).fmt)] satisfies Argument[];
 							v2 = Fmt.compose(["leaf parent ", "\n"], args4, [{
 								arg: 0,
@@ -1068,16 +1042,16 @@ function tree(): undefined {
 								debugHex: null
 							}]);
 							print(v2);
-						} catch (thrown9) {
-							unwound9 = true;
-							unwinding(thrown9, () => {
+						} catch (thrown8) {
+							unwound8 = true;
+							unwinding(thrown8, () => {
 								if (tmp4 !== void 0) {
 									BorrowRef.drop(tmp4);
 								}
 							});
-							throw thrown9;
+							throw thrown8;
 						} finally {
-							if (!unwound9) {
+							if (!unwound8) {
 								if (tmp4 !== void 0) {
 									BorrowRef.drop(tmp4);
 								}
@@ -1152,7 +1126,7 @@ function tree(): undefined {
 					print(v3);
 					let tmp5!: BorrowRefType<RcType<Node>[]> | undefined;
 					{
-						let unwound10 = false;
+						let unwound9 = false;
 						try {
 							let v4!: Arguments;
 							const t5: BorrowRefType<RcType<Node>[]> = RefCell.borrow(branch.value.children, panicSite4);
@@ -1171,16 +1145,16 @@ function tree(): undefined {
 								debugHex: null
 							}]);
 							print(v4);
-						} catch (thrown10) {
-							unwound10 = true;
-							unwinding(thrown10, () => {
+						} catch (thrown9) {
+							unwound9 = true;
+							unwinding(thrown9, () => {
 								if (tmp5 !== void 0) {
 									BorrowRef.drop(tmp5);
 								}
 							});
-							throw thrown10;
+							throw thrown9;
 						} finally {
-							if (!unwound10) {
+							if (!unwound9) {
 								if (tmp5 !== void 0) {
 									BorrowRef.drop(tmp5);
 								}
@@ -1188,26 +1162,26 @@ function tree(): undefined {
 						}
 					}
 					return;
-				} catch (thrown11) {
-					unwound11 = true;
-					unwinding(thrown11, () => {
+				} catch (thrown10) {
+					unwound10 = true;
+					unwinding(thrown10, () => {
 						dropGlue11(branch);
 					});
-					throw thrown11;
+					throw thrown10;
 				} finally {
-					if (!unwound11) {
+					if (!unwound10) {
 						dropGlue11(branch);
 					}
 				}
 			}
-		} catch (thrown12) {
-			unwound12 = true;
-			unwinding(thrown12, () => {
+		} catch (thrown11) {
+			unwound11 = true;
+			unwinding(thrown11, () => {
 				dropGlue11(leaf);
 			});
-			throw thrown12;
+			throw thrown11;
 		} finally {
-			if (!unwound12) {
+			if (!unwound11) {
 				dropGlue11(leaf);
 			}
 		}

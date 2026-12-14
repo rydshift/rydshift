@@ -1,10 +1,10 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { F32, F64, Bool, Str, Fmt, print, panicLiteral } from "@rydshift/mirror";
 import type { Arguments, Argument } from "@rydshift/mirror";
-function category(value: number): string {
+export function category(value: number): string {
 	let patternValue: string = F64.classify(value);
 	let matched: boolean = false;
 	if (!matched && true && patternValue === "Nan") {

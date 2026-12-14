@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, U32, U64, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Cmp, some, ok, err, Option, Result, Tuple, Unit, ref, deref as mirrorDeref, Ordering, Discriminant, Iter, Location, Cow, Hasher, DefaultHasher } from "@rydshift/mirror";
+import { I32, U8, U32, U64, IntegerCrossing, Bool, Str, RustString, Fmt, print, Vec, Cmp, some, ok, err, Option, Result, Tuple, Unit, ref, fieldRef, deref as mirrorDeref, Ordering, Discriminant, Iter, Location, Cow, Hasher, DefaultHasher } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, OrderingType, SliceMut, RustStringType, HasherType, DefaultHasherType, CowType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/option_result.rs", 25, 9);
 const panicSite1 = Location.at("tooling/fixtures/src/option_result.rs", 37, 23);
@@ -19,7 +19,7 @@ const panicSite11 = Location.at("tooling/fixtures/src/option_result.rs", 110, 5)
 const panicSite12 = Location.at("tooling/fixtures/src/option_result.rs", 126, 58);
 const panicSite13 = Location.at("tooling/fixtures/src/option_result.rs", 129, 48);
 const panicSite14 = Location.at("tooling/fixtures/src/option_result.rs", 198, 9);
-type Wrapped = {
+export type Wrapped = {
 	0: number;
 };
 export function deref(self: Wrapped): number {
@@ -27,15 +27,10 @@ export function deref(self: Wrapped): number {
 }
 export function derefMut(self: Wrapped): Ref<number> {
 	let v!: Ref<number>;
-	const place: Wrapped = self;
-	v = ref(() => {
-		return place[0];
-	}, (value: number) => {
-		place[0] = value;
-	});
+	v = fieldRef(self, 0);
 	return v;
 }
-function bumpDereferenced<T>(value: Ref<OptionType<T>>, dictionary1: {
+export function bumpDereferenced<T>(value: Ref<OptionType<T>>, dictionary1: {
 	"derefMut"(value: T | Ref<T>): Ref<number>;
 }, dictionary2: {
 	"deref"(value: T): number;
@@ -51,7 +46,7 @@ function bumpDereferenced<T>(value: Ref<OptionType<T>>, dictionary1: {
 		return;
 	}
 }
-function hashed<T>(value: T, dictionary1: {
+export function hashed<T>(value: T, dictionary1: {
 	"hash"(value: T, right: HasherType): undefined;
 }, drop0?: (value: T) => void): bigint {
 	let state: DefaultHasherType = DefaultHasher.new();
@@ -139,12 +134,14 @@ export function panicCaseUnwrapErr(): undefined {
 	return;
 }
 export function main(): undefined {
-	loop: for (const item of [
+	const items: OptionType<number>[] = [
 		null,
 		some(1),
 		some(2)
-	] satisfies OptionType<number>[]) {
-		const value: OptionType<number> = item;
+	] satisfies OptionType<number>[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const value: OptionType<number> = items[i] as OptionType<number>;
 		let v!: Arguments;
 		const args: [OptionType<number>, OptionType<number>] = [optionPipeline(value), value] satisfies [OptionType<number>, OptionType<number>];
 		const args2: Argument[] = [Fmt.arg(args[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -781,12 +778,14 @@ export function main(): undefined {
 		}
 	]);
 	print(v35);
-	loop2: for (const item2 of [
+	const items2: ResultType<number, string>[] = [
 		ok(2),
 		ok(-2),
 		err("bad")
-	] satisfies ResultType<number, string>[]) {
-		const value6: ResultType<number, string> = item2;
+	] satisfies ResultType<number, string>[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const value6: ResultType<number, string> = items2[i2] as ResultType<number, string>;
 		let v36!: Arguments;
 		const args71: [ResultType<number, RustStringType>, ResultType<number, string>] = [resultPipeline(value6), value6] satisfies [ResultType<number, RustStringType>, ResultType<number, string>];
 		const args72: Argument[] = [Fmt.arg(args71[1], Result.Debug(I32.Debug, Str.Debug).fmt), Fmt.arg(args71[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
@@ -864,12 +863,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v39);
-	loop3: for (const item3 of [
+	const items3: string[] = [
 		"12",
 		"bad",
 		"-3"
-	] satisfies string[]) {
-		const source: string = item3;
+	] satisfies string[];
+	const len3 = items3.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const source: string = items3[i3] as string;
 		let v40!: Arguments;
 		const args79: [number, string] = [Result.unwrapOr(I32.fromStr(source), -1), source] satisfies [number, string];
 		const args80: Argument[] = [Fmt.arg(args79[1], Str.Debug.fmt), Fmt.arg(args79[0], I32.Debug.fmt)] satisfies Argument[];
@@ -1153,12 +1154,12 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}), false), 2);
-	loop4: for (const item4 of Option.iterMut(ref(() => {
+	loop4: for (const item of Option.iterMut(ref(() => {
 		return vectors;
 	}, (value10: OptionType<number[]>) => {
 		vectors = value10;
 	}), false)) {
-		const vector: number[] = item4;
+		const vector: number[] = item;
 		Vec.push(vector, 3);
 	}
 	let v51!: Arguments;
@@ -1224,12 +1225,12 @@ export function main(): undefined {
 	if (true && patternValue3.ok && (vector2 = patternValue3.value, true)) {
 		Vec.push(vector2, 2);
 	}
-	loop5: for (const item5 of Result.iterMut(ref(() => {
+	loop5: for (const item2 of Result.iterMut(ref(() => {
 		return result;
 	}, (value13: ResultType<number[], number[]>) => {
 		result = value13;
 	}), false)) {
-		const vector3: number[] = item5;
+		const vector3: number[] = item2;
 		Vec.push(vector3, 3);
 	}
 	let v53!: Arguments;

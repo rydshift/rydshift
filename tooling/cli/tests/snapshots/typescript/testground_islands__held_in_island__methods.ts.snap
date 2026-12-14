@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground_islands.std-locations.ts";
-import { I64, U8, U32, F64, Bool, Str, Fmt, Dyn, format, print, Island, deref, Discriminant } from "@rydshift/mirror";
-import type { DynType, DynBound, ResultType, Arguments, Argument, FormatterType, FmtErrorType, LocationType } from "@rydshift/mirror";
+import { I64, U8, U32, F64, Bool, RustString, Fmt, Dyn, print, Island, deref, Discriminant } from "@rydshift/mirror";
+import type { DynType, DynBound, ResultType, Arguments, Argument, FormatterType, FmtErrorType, RustStringType, LocationType } from "@rydshift/mirror";
 import { Meter } from "./methods/inner.ts";
 import { impl1 as impl1_2 } from "./methods/inner/deeper.ts";
 import "../crossed_errors.ts";
@@ -57,7 +57,7 @@ export const Counter = {
 	startingAt: function(count: number): Counter {
 		const call = Island.begin();
 		Island.u32.encode(call, count);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2631", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2851", call);
 		const value = islandCodec0.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -77,7 +77,7 @@ export const Counter = {
 	peek: function(self: Counter): number {
 		const call = Island.begin();
 		islandCodec0.encode(call, self);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2633", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2853", call);
 		const value = Island.u32.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -86,7 +86,7 @@ export const Counter = {
 		const call = Island.begin();
 		islandCodec0.encode(call, self);
 		Island.u32.encode(call, times);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2634", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2854", call);
 		const value = islandCodec0.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -95,7 +95,7 @@ export const Counter = {
 		const call = Island.begin();
 		islandCodec0.encode(call, self);
 		islandCodec0.encode(call, other);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2635", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2855", call);
 		const value = Island.bool.decode(answer);
 		Island.finish(answer);
 		return value;
@@ -104,13 +104,13 @@ export const Counter = {
 		const call = Island.begin();
 		islandCodec0.encode(call, self);
 		Island.u32.encode(call, type);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2636", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2856", call);
 		const value = Island.bool.decode(answer);
 		Island.finish(answer);
 		return value;
 	},
-	summary: function(self: Counter): string {
-		let v!: string;
+	summary: function(self: Counter): RustStringType {
+		let v!: RustStringType;
 		let v2!: Arguments;
 		const args: [number, number] = [self.count, Counter.peek(self)] satisfies [number, number];
 		const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt), Fmt.arg(args[1], U32.Display.fmt)] satisfies Argument[];
@@ -139,7 +139,7 @@ export const Counter = {
 			precision: null,
 			debugHex: null
 		}]);
-		v = format(v2);
+		v = RustString.format(v2);
 		return v;
 	}
 };
@@ -154,21 +154,21 @@ export function fmt(self: Counter, f: FormatterType): ResultType<undefined, FmtE
 }
 export type ShapeRecord<Self> = {
 	"area"(arg0: Self): number;
-	"name"(arg0: Self): string;
+	"name"(arg0: Self): RustStringType;
 	"sides"(): number;
-	"described"(arg0: Self): string;
+	"described"(arg0: Self): RustStringType;
 };
 export type ShapeObjectRecord<Self> = {
 	"area"(arg0: Self): number;
-	"name"(arg0: Self): string;
+	"name"(arg0: Self): RustStringType;
 	"sides"(): number;
-	"described"(arg0: Self): string;
+	"described"(arg0: Self): RustStringType;
 };
-export function described<Self>(self: Self, dictionary1: DynBound<Self, ShapeObjectRecord<Self>, ShapeRecord<Self>>, drop0?: (value: Self) => void): string {
-	let v!: string;
+export function described<Self>(self: Self, dictionary1: DynBound<Self, ShapeObjectRecord<Self>, ShapeRecord<Self>>, drop0?: (value: Self) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [string, number] = [dictionary1.name(self), dictionary1.area(self)] satisfies [string, number];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], F64.Display.fmt)] satisfies Argument[];
+	const args: [RustStringType, number] = [dictionary1.name(self), dictionary1.area(self)] satisfies [RustStringType, number];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], F64.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		" of ",
@@ -194,7 +194,7 @@ export function described<Self>(self: Self, dictionary1: DynBound<Self, ShapeObj
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 export type Square = {
@@ -206,36 +206,36 @@ export type Circle = {
 export function area(self: Square): number {
 	const call = Island.begin();
 	islandCodec1.encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2646", call);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2866", call);
 	const value2 = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-export function name(self: Square): string {
-	return "square";
+export function name(self: Square): RustStringType {
+	return RustString.from("square");
 }
 export function sides(): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:2648"));
+	return Island.u8.lift(Island.call(island, "rydshift:lib:testground_islands:island:2868"));
 }
 export function area2(self: Circle): number {
 	return self.radius * self.radius * 3;
 }
-export function name2(self: Circle): string {
+export function name2(self: Circle): RustStringType {
 	const call = Island.begin();
 	islandCodec2.encode(call, self);
-	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2651", call);
-	const value2 = Island.string.decode(answer);
+	const answer = Island.send(island, "rydshift:lib:testground_islands:island:2871", call);
+	const value2 = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
 export function sides2(): number {
 	return 0;
 }
-export function measured<Measured>(shape: Measured, dictionary1: ShapeRecord<Measured>, drop0?: (value: Measured) => void): string {
-	let v!: string;
+export function measured<Measured>(shape: Measured, dictionary1: ShapeRecord<Measured>, drop0?: (value: Measured) => void): RustStringType {
+	let v!: RustStringType;
 	let v2!: Arguments;
-	const args: [string, number] = [dictionary1.described(shape), dictionary1.sides()] satisfies [string, number];
-	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
+	const args: [RustStringType, number] = [dictionary1.described(shape), dictionary1.sides()] satisfies [RustStringType, number];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], U8.Display.fmt)] satisfies Argument[];
 	v2 = Fmt.compose([
 		"",
 		" with ",
@@ -261,7 +261,7 @@ export function measured<Measured>(shape: Measured, dictionary1: ShapeRecord<Mea
 		precision: null,
 		debugHex: null
 	}]);
-	v = format(v2);
+	v = RustString.format(v2);
 	return v;
 }
 export function methods(): undefined {
@@ -348,17 +348,17 @@ export function methods(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [boolean, boolean, string, Counter, number] = [
+	const args3: [boolean, boolean, RustStringType, Counter, number] = [
 		Counter.match(later, 12),
 		Counter.match(later, 13),
 		Counter.summary(later),
 		Counter.startingAt(40),
 		Counter.width()
-	] satisfies [boolean, boolean, string, Counter, number];
+	] satisfies [boolean, boolean, RustStringType, Counter, number];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Bool.Display.fmt),
 		Fmt.arg(args3[1], Bool.Display.fmt),
-		Fmt.arg(args3[2], Str.Display.fmt),
+		Fmt.arg(args3[2], RustString.Display.fmt),
 		Fmt.arg(args3[3], impl1.fmt),
 		Fmt.arg(args3[4], U32.Display.fmt)
 	] satisfies Argument[];
@@ -429,19 +429,19 @@ export function methods(): undefined {
 	print(v2);
 	const meter: Meter = { reading: 21n } satisfies Meter;
 	let v3!: Arguments;
-	const args5: [string, string, bigint, bigint, string] = [
+	const args5: [RustStringType, RustStringType, bigint, bigint, RustStringType] = [
 		measured<Square>({ 0: 1.5 } satisfies Square, impl3),
 		measured<Circle>({ radius: 2 } satisfies Circle, impl4),
 		Meter.doubled(meter),
 		Meter.halved(meter),
 		measured<Meter>(meter, impl1_2)
-	] satisfies [string, string, bigint, bigint, string];
+	] satisfies [RustStringType, RustStringType, bigint, bigint, RustStringType];
 	const args6: Argument[] = [
-		Fmt.arg(args5[0], Str.Display.fmt),
-		Fmt.arg(args5[1], Str.Display.fmt),
+		Fmt.arg(args5[0], RustString.Display.fmt),
+		Fmt.arg(args5[1], RustString.Display.fmt),
 		Fmt.arg(args5[2], I64.Display.fmt),
 		Fmt.arg(args5[3], I64.Display.fmt),
-		Fmt.arg(args5[4], Str.Display.fmt)
+		Fmt.arg(args5[4], RustString.Display.fmt)
 	] satisfies Argument[];
 	v3 = Fmt.compose([
 		"",
@@ -511,15 +511,15 @@ export function methods(): undefined {
 	const vt = impl3;
 	const s: DynType<{
 		"area"(arg0: unknown): number;
-		"name"(arg0: unknown): string;
+		"name"(arg0: unknown): RustStringType;
 		"sides"(): number;
-		"described"(arg0: unknown): string;
+		"described"(arg0: unknown): RustStringType;
 	} & {
 		readonly Shape: {
 			"area"(arg0: unknown): number;
-			"name"(arg0: unknown): string;
+			"name"(arg0: unknown): RustStringType;
 			"sides"(): number;
-			"described"(arg0: unknown): string;
+			"described"(arg0: unknown): RustStringType;
 		};
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -545,15 +545,15 @@ export function methods(): undefined {
 	const vt2 = impl4;
 	const shapes: DynType<{
 		"area"(arg0: unknown): number;
-		"name"(arg0: unknown): string;
+		"name"(arg0: unknown): RustStringType;
 		"sides"(): number;
-		"described"(arg0: unknown): string;
+		"described"(arg0: unknown): RustStringType;
 	} & {
 		readonly Shape: {
 			"area"(arg0: unknown): number;
-			"name"(arg0: unknown): string;
+			"name"(arg0: unknown): RustStringType;
 			"sides"(): number;
-			"described"(arg0: unknown): string;
+			"described"(arg0: unknown): RustStringType;
 		};
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -577,15 +577,15 @@ export function methods(): undefined {
 		}
 	}] satisfies DynType<{
 		"area"(arg0: unknown): number;
-		"name"(arg0: unknown): string;
+		"name"(arg0: unknown): RustStringType;
 		"sides"(): number;
-		"described"(arg0: unknown): string;
+		"described"(arg0: unknown): RustStringType;
 	} & {
 		readonly Shape: {
 			"area"(arg0: unknown): number;
-			"name"(arg0: unknown): string;
+			"name"(arg0: unknown): RustStringType;
 			"sides"(): number;
-			"described"(arg0: unknown): string;
+			"described"(arg0: unknown): RustStringType;
 		};
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -594,15 +594,15 @@ export function methods(): undefined {
 	}>[];
 	const items: DynType<{
 		"area"(arg0: unknown): number;
-		"name"(arg0: unknown): string;
+		"name"(arg0: unknown): RustStringType;
 		"sides"(): number;
-		"described"(arg0: unknown): string;
+		"described"(arg0: unknown): RustStringType;
 	} & {
 		readonly Shape: {
 			"area"(arg0: unknown): number;
-			"name"(arg0: unknown): string;
+			"name"(arg0: unknown): RustStringType;
 			"sides"(): number;
-			"described"(arg0: unknown): string;
+			"described"(arg0: unknown): RustStringType;
 		};
 	} & {
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -613,15 +613,15 @@ export function methods(): undefined {
 	loop: for (let i = 0; i < len; i = i + 1) {
 		const shape: DynType<{
 			"area"(arg0: unknown): number;
-			"name"(arg0: unknown): string;
+			"name"(arg0: unknown): RustStringType;
 			"sides"(): number;
-			"described"(arg0: unknown): string;
+			"described"(arg0: unknown): RustStringType;
 		} & {
 			readonly Shape: {
 				"area"(arg0: unknown): number;
-				"name"(arg0: unknown): string;
+				"name"(arg0: unknown): RustStringType;
 				"sides"(): number;
-				"described"(arg0: unknown): string;
+				"described"(arg0: unknown): RustStringType;
 			};
 		} & {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -629,15 +629,15 @@ export function methods(): undefined {
 			readonly [Dyn.PLACED]?: boolean;
 		}> = items[i] as DynType<{
 			"area"(arg0: unknown): number;
-			"name"(arg0: unknown): string;
+			"name"(arg0: unknown): RustStringType;
 			"sides"(): number;
-			"described"(arg0: unknown): string;
+			"described"(arg0: unknown): RustStringType;
 		} & {
 			readonly Shape: {
 				"area"(arg0: unknown): number;
-				"name"(arg0: unknown): string;
+				"name"(arg0: unknown): RustStringType;
 				"sides"(): number;
-				"described"(arg0: unknown): string;
+				"described"(arg0: unknown): RustStringType;
 			};
 		} & {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -647,41 +647,41 @@ export function methods(): undefined {
 		let v4!: Arguments;
 		const dyn: DynType<{
 			"area"(arg0: unknown): number;
-			"name"(arg0: unknown): string;
+			"name"(arg0: unknown): RustStringType;
 			"sides"(): number;
-			"described"(arg0: unknown): string;
+			"described"(arg0: unknown): RustStringType;
 		} & {
 			readonly Shape: {
 				"area"(arg0: unknown): number;
-				"name"(arg0: unknown): string;
+				"name"(arg0: unknown): RustStringType;
 				"sides"(): number;
-				"described"(arg0: unknown): string;
+				"described"(arg0: unknown): RustStringType;
 			};
 		} & {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}> = deref(shape);
-		const s2: string = dyn.vtable.name(dyn.data);
+		const s2: RustStringType = dyn.vtable.name(dyn.data);
 		const dyn2: DynType<{
 			"area"(arg0: unknown): number;
-			"name"(arg0: unknown): string;
+			"name"(arg0: unknown): RustStringType;
 			"sides"(): number;
-			"described"(arg0: unknown): string;
+			"described"(arg0: unknown): RustStringType;
 		} & {
 			readonly Shape: {
 				"area"(arg0: unknown): number;
-				"name"(arg0: unknown): string;
+				"name"(arg0: unknown): RustStringType;
 				"sides"(): number;
-				"described"(arg0: unknown): string;
+				"described"(arg0: unknown): RustStringType;
 			};
 		} & {
 			readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 			readonly [Dyn.COPY_KEY]?: string;
 			readonly [Dyn.PLACED]?: boolean;
 		}> = deref(shape);
-		const args7: [string, number] = [s2, dyn2.vtable.area(dyn2.data)] satisfies [string, number];
-		const args8: Argument[] = [Fmt.arg(args7[0], Str.Display.fmt), Fmt.arg(args7[1], F64.Display.fmt)] satisfies Argument[];
+		const args7: [RustStringType, number] = [s2, dyn2.vtable.area(dyn2.data)] satisfies [RustStringType, number];
+		const args8: Argument[] = [Fmt.arg(args7[0], RustString.Display.fmt), Fmt.arg(args7[1], F64.Display.fmt)] satisfies Argument[];
 		v4 = Fmt.compose([
 			"",
 			" ",
@@ -725,13 +725,13 @@ export const impl3 = {
 	area: (arg0: Square): number => {
 		return area(arg0);
 	},
-	name: (arg0: Square): string => {
+	name: (arg0: Square): RustStringType => {
 		return name(arg0);
 	},
 	sides: (): number => {
 		return sides();
 	},
-	described: (arg0: Square): string => {
+	described: (arg0: Square): RustStringType => {
 		return described<Square>(arg0, impl3);
 	}
 };
@@ -739,13 +739,13 @@ export const impl4 = {
 	area: (arg0: Circle): number => {
 		return area2(arg0);
 	},
-	name: (arg0: Circle): string => {
+	name: (arg0: Circle): RustStringType => {
 		return name2(arg0);
 	},
 	sides: (): number => {
 		return sides2();
 	},
-	described: (arg0: Circle): string => {
+	described: (arg0: Circle): RustStringType => {
 		return described<Circle>(arg0, impl4);
 	}
 };

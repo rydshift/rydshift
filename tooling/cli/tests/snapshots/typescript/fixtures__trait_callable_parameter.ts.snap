@@ -3,7 +3,7 @@ source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
 import { I32, Str, Fmt, Closure, print, unwinding, Location } from "@rydshift/mirror";
-import type { DynBound, Arguments, Argument, LocationType } from "@rydshift/mirror";
+import type { Arguments, Argument, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/trait_callable_parameter.rs", 8, 9);
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 79, 5);
 const panicSite1 = Location.at("tooling/fixtures/src/trait_callable_parameter.rs", 29, 52);
@@ -17,18 +17,12 @@ export type ApplyRecord<
 > = {
 	"apply"(arg0: Function): number;
 };
-export type ApplyObjectRecord<
-	Self,
-	Function
-> = {
-	"apply"(arg0: Function): number;
-};
 export function apply<
 	Self,
 	Function extends {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 	}["call"]
->(function_: Function, dictionary3: DynBound<Self, ApplyObjectRecord<Self, Function>, ApplyRecord<Self, Function>>, drop0?: (value: Self) => void, drop1?: (value: Function) => void): number {
+>(function_: Function, dictionary3: ApplyRecord<Self, Function>, drop0?: (value: Self) => void, drop1?: (value: Function) => void): number {
 	{
 		let unwound = false;
 		try {
@@ -50,10 +44,10 @@ export function apply<
 		}
 	}
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
-const Noisy = { label: function(self: Noisy): string {
+export const Noisy = { label: function(self: Noisy): string {
 	return self[0];
 } };
 export function drop(self: Noisy): undefined {

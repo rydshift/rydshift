@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -87,8 +87,8 @@ extension crate {
 
         public static func main() throws(RydshiftMirror.Panic) -> () {
             let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.clone_drops.Noisy>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.clone_drops.Noisy>>>(nil)
-            let operand: Swift.Optional<crate.clone_drops.Noisy> = .`some`(crate.clone_drops.Noisy((1 as Swift.UInt32)))
-            let original: RydshiftMirror.Vec<crate.clone_drops.Noisy> = RydshiftMirror.Vec<crate.clone_drops.Noisy>(elements: [operand!, crate.clone_drops.Noisy((2 as Swift.UInt32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            let operand: crate.clone_drops.Noisy = crate.clone_drops.Noisy((1 as Swift.UInt32))
+            let original: RydshiftMirror.Vec<crate.clone_drops.Noisy> = RydshiftMirror.Vec<crate.clone_drops.Noisy>(elements: [operand, crate.clone_drops.Noisy((2 as Swift.UInt32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             var live_original: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let called_closure_0: (crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
@@ -146,11 +146,11 @@ extension crate {
                             }
                             try RydshiftMirror.Panics.dropAll(value_7.elements, called_closure_5)
                         }
-                        let operand_3: Swift.Optional<crate.clone_drops.Noisy> = .`some`(crate.clone_drops.Noisy((3 as Swift.UInt32)))
+                        let operand_3: crate.clone_drops.Noisy = crate.clone_drops.Noisy((3 as Swift.UInt32))
                         let called_closure_6: (crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                             try crate.clone_drops.Noisy._drop(dropped)
                         }
-                        let repeated: RydshiftMirror.Vec<crate.clone_drops.Noisy> = try RydshiftMirror.Vec<crate.clone_drops.Noisy>.fromElem(operand_3!, (3 as Swift.UInt), crate.clone_drops.impl1.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)), called_closure_6)
+                        let repeated: RydshiftMirror.Vec<crate.clone_drops.Noisy> = try RydshiftMirror.Vec<crate.clone_drops.Noisy>.fromElem(operand_3, (3 as Swift.UInt), crate.clone_drops.impl1.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)), called_closure_6)
                         var live_repeated: Swift.Bool = true
                         do throws(RydshiftMirror.Panic) {
                             do {
@@ -172,11 +172,11 @@ extension crate {
                                 }
                                 try RydshiftMirror.Panics.dropAll(value_10.elements, called_closure_8)
                             }
-                            let operand_4: Swift.Optional<crate.clone_drops.Noisy> = .`some`(crate.clone_drops.Noisy((4 as Swift.UInt32)))
+                            let operand_4: crate.clone_drops.Noisy = crate.clone_drops.Noisy((4 as Swift.UInt32))
                             let called_closure_9: (crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                                 try crate.clone_drops.Noisy._drop(dropped)
                             }
-                            let none: RydshiftMirror.Vec<crate.clone_drops.Noisy> = try RydshiftMirror.Vec<crate.clone_drops.Noisy>.fromElem(operand_4!, (0 as Swift.UInt), crate.clone_drops.impl1.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)), called_closure_9)
+                            let none: RydshiftMirror.Vec<crate.clone_drops.Noisy> = try RydshiftMirror.Vec<crate.clone_drops.Noisy>.fromElem(operand_4, (0 as Swift.UInt), crate.clone_drops.impl1.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)), called_closure_9)
                             var live_none: Swift.Bool = true
                             do throws(RydshiftMirror.Panic) {
                                 do {
@@ -359,9 +359,9 @@ extension crate {
 
         public static func panic_case_vec_clone() throws(RydshiftMirror.Panic) -> () {
             let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.clone_drops.Noisy>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.clone_drops.Noisy>>>(nil)
-            let operand: Swift.Optional<crate.clone_drops.Noisy> = .`some`(crate.clone_drops.Noisy((1 as Swift.UInt32)))
-            let operand_1: Swift.Optional<crate.clone_drops.Noisy> = .`some`(crate.clone_drops.Noisy((0 as Swift.UInt32)))
-            let original: RydshiftMirror.Vec<crate.clone_drops.Noisy> = RydshiftMirror.Vec<crate.clone_drops.Noisy>(elements: [operand!, operand_1!, crate.clone_drops.Noisy((2 as Swift.UInt32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            let operand: crate.clone_drops.Noisy = crate.clone_drops.Noisy((1 as Swift.UInt32))
+            let operand_1: crate.clone_drops.Noisy = crate.clone_drops.Noisy((0 as Swift.UInt32))
+            let original: RydshiftMirror.Vec<crate.clone_drops.Noisy> = RydshiftMirror.Vec<crate.clone_drops.Noisy>(elements: [operand, operand_1, crate.clone_drops.Noisy((2 as Swift.UInt32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             var live_original: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let called_closure_0: (crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
@@ -424,9 +424,9 @@ extension crate {
 
         public static func panic_case_generic_vec_clone() throws(RydshiftMirror.Panic) -> () {
             let _: RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.clone_drops.Noisy>>> = RydshiftMirror.Box<Swift.Optional<Swift.Array<crate.clone_drops.Noisy>>>(nil)
-            let operand: Swift.Optional<crate.clone_drops.Noisy> = .`some`(crate.clone_drops.Noisy((1 as Swift.UInt32)))
-            let operand_1: Swift.Optional<crate.clone_drops.Noisy> = .`some`(crate.clone_drops.Noisy((0 as Swift.UInt32)))
-            let original: RydshiftMirror.Vec<crate.clone_drops.Noisy> = RydshiftMirror.Vec<crate.clone_drops.Noisy>(elements: [operand!, operand_1!, crate.clone_drops.Noisy((2 as Swift.UInt32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            let operand: crate.clone_drops.Noisy = crate.clone_drops.Noisy((1 as Swift.UInt32))
+            let operand_1: crate.clone_drops.Noisy = crate.clone_drops.Noisy((0 as Swift.UInt32))
+            let original: RydshiftMirror.Vec<crate.clone_drops.Noisy> = RydshiftMirror.Vec<crate.clone_drops.Noisy>(elements: [operand, operand_1, crate.clone_drops.Noisy((2 as Swift.UInt32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             var live_original: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let _copied: RydshiftMirror.Vec<crate.clone_drops.Noisy> = try crate.clone_drops.duplicate(original, RydshiftMirror.Vec<crate.clone_drops.Noisy>.CloneDropping<crate.clone_drops.impl1, crate.clone_drops.drop_glue_1>.self, crate.clone_drops.drop_glue_0.self)
@@ -474,11 +474,11 @@ extension crate {
         }
 
         public static func panic_case_repeat() throws(RydshiftMirror.Panic) -> () {
-            let operand: Swift.Optional<crate.clone_drops.Noisy> = .`some`(crate.clone_drops.Noisy((0 as Swift.UInt32)))
+            let operand: crate.clone_drops.Noisy = crate.clone_drops.Noisy((0 as Swift.UInt32))
             let called_closure_0: (crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.clone_drops.Noisy._drop(dropped)
             }
-            let repeated: RydshiftMirror.Vec<crate.clone_drops.Noisy> = try RydshiftMirror.Vec<crate.clone_drops.Noisy>.fromElem(operand!, (2 as Swift.UInt), crate.clone_drops.impl1.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)), called_closure_0)
+            let repeated: RydshiftMirror.Vec<crate.clone_drops.Noisy> = try RydshiftMirror.Vec<crate.clone_drops.Noisy>.fromElem(operand, (2 as Swift.UInt), crate.clone_drops.impl1.self, RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)), called_closure_0)
             var live_repeated: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {
@@ -519,11 +519,11 @@ extension crate {
             let called_closure_0: (crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.clone_drops.Noisy._drop(dropped)
             }
-            let operand_2: Swift.Optional<RydshiftMirror.Elements<crate.clone_drops.Noisy>> = .`some`(RydshiftMirror.Vec<crate.clone_drops.Noisy>(elements: [crate.clone_drops.Noisy((1 as Swift.UInt32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.sequential).dropping(called_closure_0))
+            let operand_2: RydshiftMirror.Elements<crate.clone_drops.Noisy> = RydshiftMirror.Vec<crate.clone_drops.Noisy>(elements: [crate.clone_drops.Noisy((1 as Swift.UInt32))], growth: RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int))).intoIter(.sequential).dropping(called_closure_0)
             let called_closure_1: (crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () = { (dropped: crate.clone_drops.Noisy) throws(RydshiftMirror.Panic) -> () in
                 try crate.clone_drops.Noisy._drop(dropped)
             }
-            let stepped: RydshiftMirror.StepByIter<crate.clone_drops.Noisy> = (try operand_2!.stepBy(step)).dropping(called_closure_1)
+            let stepped: RydshiftMirror.StepByIter<crate.clone_drops.Noisy> = (try operand_2.stepBy(step)).dropping(called_closure_1)
             var live_stepped: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 do {

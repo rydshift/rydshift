@@ -4,7 +4,7 @@ source: tooling/cli/tests/generated.rs
 import "./fixtures.std-locations.ts";
 import { U8, F64, RustString, Fmt, Dyn, print, unwinding, Discriminant } from "@rydshift/mirror";
 import type { DynType, Arguments, Argument, FormatterType, RustStringType } from "@rydshift/mirror";
-function octal<Value>(value: Value, dictionary1: {
+export function octal<Value>(value: Value, dictionary1: {
 	"fmt"(value: Value, formatter: FormatterType): unknown;
 }, drop0?: (value: Value) => void): RustStringType {
 	let v!: RustStringType;
@@ -25,7 +25,7 @@ function octal<Value>(value: Value, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function lowerHex<Value>(value: Value, dictionary1: {
+export function lowerHex<Value>(value: Value, dictionary1: {
 	"fmt"(value: Value, formatter: FormatterType): unknown;
 }, drop0?: (value: Value) => void): RustStringType {
 	let v!: RustStringType;
@@ -46,7 +46,7 @@ function lowerHex<Value>(value: Value, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function upperHex<Value>(value: Value, dictionary1: {
+export function upperHex<Value>(value: Value, dictionary1: {
 	"fmt"(value: Value, formatter: FormatterType): unknown;
 }, drop0?: (value: Value) => void): RustStringType {
 	let v!: RustStringType;
@@ -67,7 +67,7 @@ function upperHex<Value>(value: Value, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function binary<Value>(value: Value, dictionary1: {
+export function binary<Value>(value: Value, dictionary1: {
 	"fmt"(value: Value, formatter: FormatterType): unknown;
 }, drop0?: (value: Value) => void): RustStringType {
 	let v!: RustStringType;
@@ -88,7 +88,7 @@ function binary<Value>(value: Value, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function lowerExp<Value>(value: Value, dictionary1: {
+export function lowerExp<Value>(value: Value, dictionary1: {
 	"fmt"(value: Value, formatter: FormatterType): unknown;
 }, drop0?: (value: Value) => void): RustStringType {
 	let v!: RustStringType;
@@ -109,7 +109,7 @@ function lowerExp<Value>(value: Value, dictionary1: {
 	v = RustString.format(v2);
 	return v;
 }
-function upperExp<Value>(value: Value, dictionary1: {
+export function upperExp<Value>(value: Value, dictionary1: {
 	"fmt"(value: Value, formatter: FormatterType): unknown;
 }, drop0?: (value: Value) => void): RustStringType {
 	let v!: RustStringType;

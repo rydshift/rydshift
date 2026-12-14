@@ -2,10 +2,10 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { I32, U8, Bool, Str, Fmt, print, Option, Discriminant, HashMap, HashSet, Location, RandomState } from "@rydshift/mirror";
-import type { OptionType, Arguments, Argument, Ref, HashMapType, HashSetType, HasherType, RandomStateType, LocationType } from "@rydshift/mirror";
+import { I32, U8, Bool, Str, Fmt, print, Option, lent, Discriminant, HashMap, HashSet, Location, Hasher, RandomState } from "@rydshift/mirror";
+import type { OptionType, Arguments, Argument, Ref, HashMapType, HashSetType, HasherType, HasherRecord, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/hash_key_comparisons.rs", 41, 5);
-type Key = {
+export type Key = {
 	value: number;
 	label: string;
 };
@@ -41,11 +41,11 @@ export function eq(self: Key, other: Key): boolean {
 	print(v);
 	return self.value === other.value;
 }
-export function hash<H>(self: Key, state: HasherType, drop0?: (value: HasherType) => void): undefined {
-	U8.Hash.hash(self.value, state);
+export function hash<H>(self: Key, state: H, dictionary1: HasherRecord<H | Ref<H>, number | bigint>, drop0?: (value: H) => void): undefined {
+	U8.Hash.hash(self.value, Hasher.ofHybrid(state, dictionary1));
 	return;
 }
-function key(label: string): Key {
+export function key(label: string): Key {
 	return {
 		value: 1,
 		label
@@ -215,6 +215,6 @@ export function main(): undefined {
 export const impl0 = { eq: (arg0: Key, arg1: Key, _at?: LocationType): boolean => {
 	return eq(arg0, arg1);
 } };
-export const impl2 = { hash: <H>(arg0: Key, arg1: HasherType, drop0?: (value: HasherType) => void): undefined => {
-	return hash(arg0, arg1, drop0);
+export const impl2 = { hash: <H>(arg0: Key, arg1: HasherType): undefined => {
+	return hash(arg0, lent(arg1), Hasher.record);
 } };

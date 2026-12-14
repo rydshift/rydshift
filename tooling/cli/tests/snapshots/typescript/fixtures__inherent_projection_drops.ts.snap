@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, IntegerCrossing, Bool, Fmt, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Option, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, IntegerCrossing, Bool, Fmt, print, Vec, some, unwrapSome, unwinding, continued, continueUnwinding, Option, fieldRef, deref, lentField, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, Ref, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/inherent_projection_drops.rs", 61, 20);
 const panicSite1 = Location.at("tooling/fixtures/src/inherent_projection_drops.rs", 72, 33);
@@ -149,7 +149,7 @@ export const Holder = {
 	} & {
 		readonly Item_drop?: ((value: Associated0) => void) | undefined;
 	}, drop0?: (value: I) => void): undefined {
-		const value: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(self.source, dictionary1));
+		const value: OptionType<Associated0> = Iter.next(Iter.fromRecordHybrid(lentField(self, "source"), dictionary1));
 		const old: OptionType<Associated0> = self.item;
 		self.item = value;
 		dropGlue0(old, dictionary1.Item_drop);
@@ -214,12 +214,7 @@ export const Holder = {
 		{
 			let unwound = false;
 			try {
-				const place: Holder<I, Associated0> = self;
-				const s: Ref<OptionType<Associated0>> = ref(() => {
-					return place.item;
-				}, (value: OptionType<Associated0>) => {
-					place.item = value;
-				});
+				const s: Ref<OptionType<Associated0>> = fieldRef(self, "item");
 				live = false;
 				return Option.replace(s, replacement);
 			} catch (thrown) {
@@ -297,6 +292,9 @@ export const Bare = { reset: function<
 	dropGlue2(old, dictionary1.IntoIter_drop);
 	return;
 } };
+export interface SourceTypes {
+	readonly A0: unknown;
+}
 export type SourceRecord<
 	Self,
 	Associated0
@@ -334,18 +332,13 @@ export const Pulled = { pull: function<
 	S,
 	Associated0 = unknown
 >(self: Pulled<S, Associated0>, dictionary1: SourceRecord<S, Associated0>, drop0?: (value: S) => void): undefined {
-	const place: Pulled<S, Associated0> = self;
-	const value2: OptionType<Associated0> = dictionary1.out(ref(() => {
-		return place.source;
-	}, (value: S) => {
-		place.source = value;
-	}), panicSite1);
+	const value: OptionType<Associated0> = dictionary1.out(fieldRef(self, "source"), panicSite1);
 	const old: OptionType<Associated0> = self.last;
-	self.last = value2;
+	self.last = value;
 	dropGlue3(old, dictionary1.Out_drop);
 	return;
 } };
-function cleared<
+export function cleared<
 	I,
 	Associated0 = unknown
 >(holder: Holder<I, Associated0>, dictionary1: {
@@ -377,62 +370,11 @@ function cleared<
 	return;
 }
 export function main(): undefined {
-	const s4: unknown = Vec.new() satisfies unknown;
-	const held2: Noisy = { 0: 1 } satisfies Noisy;
-	let s2!: Noisy;
-	let s3!: Noisy;
-	let live2 = true;
-	{
-		let unwound2 = false;
-		try {
-			const held: Noisy = { 0: 2 } satisfies Noisy;
-			let s!: Noisy;
-			let live = true;
-			{
-				let unwound = false;
-				try {
-					s = { 0: 3 } satisfies Noisy;
-					live = false;
-				} catch (thrown) {
-					unwound = true;
-					unwinding(thrown, () => {
-						if (live) {
-							dropGlue4(held);
-						}
-					});
-					throw thrown;
-				} finally {
-					if (!unwound) {
-						if (live) {
-							dropGlue4(held);
-						}
-					}
-				}
-			}
-			s2 = held;
-			s3 = s;
-			live2 = false;
-		} catch (thrown2) {
-			unwound2 = true;
-			unwinding(thrown2, () => {
-				if (live2) {
-					dropGlue4(held2);
-				}
-			});
-			throw thrown2;
-		} finally {
-			if (!unwound2) {
-				if (live2) {
-					dropGlue4(held2);
-				}
-			}
-		}
-	}
 	let holder: Holder<ArrayIter<Noisy>, Noisy> = {
 		source: Vec.intoIter<Noisy>(Vec.made([
-			held2,
-			s2,
-			s3
+			{ 0: 1 } satisfies Noisy,
+			{ 0: 2 } satisfies Noisy,
+			{ 0: 3 } satisfies Noisy
 		] satisfies Noisy[], {
 			size: 1,
 			align: 1,
@@ -446,7 +388,7 @@ export function main(): undefined {
 		item: null
 	} satisfies Holder<ArrayIter<Noisy>, Noisy>;
 	{
-		let unwound9 = false;
+		let unwound5 = false;
 		try {
 			Holder.step<ArrayIter<Noisy>, Noisy>(holder, {
 				next: (iterator: ArrayIter<Noisy>) => {
@@ -518,7 +460,7 @@ export function main(): undefined {
 				Iter.drop(value);
 			});
 			{
-				let unwound8 = false;
+				let unwound4 = false;
 				try {
 					let v!: Arguments;
 					const args: [boolean] = [Option.isNone(old)] satisfies [boolean];
@@ -552,32 +494,7 @@ export function main(): undefined {
 					}, (value: ArrayIter<Noisy>): void => {
 						Iter.drop(value);
 					});
-					const s6: unknown = Vec.new() satisfies unknown;
-					const held3: Noisy = { 0: 4 } satisfies Noisy;
-					let s5!: Noisy;
-					let live3 = true;
-					{
-						let unwound3 = false;
-						try {
-							s5 = { 0: 5 } satisfies Noisy;
-							live3 = false;
-						} catch (thrown3) {
-							unwound3 = true;
-							unwinding(thrown3, () => {
-								if (live3) {
-									dropGlue4(held3);
-								}
-							});
-							throw thrown3;
-						} finally {
-							if (!unwound3) {
-								if (live3) {
-									dropGlue4(held3);
-								}
-							}
-						}
-					}
-					let bare: Bare<Noisy[], ArrayIter<Noisy>> = { iter: some(Vec.intoIter<Noisy>(Vec.made([held3, s5] satisfies Noisy[], {
+					let bare: Bare<Noisy[], ArrayIter<Noisy>> = { iter: some(Vec.intoIter<Noisy>(Vec.made([{ 0: 4 } satisfies Noisy, { 0: 5 } satisfies Noisy] satisfies Noisy[], {
 						size: 1,
 						align: 1,
 						copy: false,
@@ -588,7 +505,7 @@ export function main(): undefined {
 						discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 					}), dropGlue4)) } satisfies Bare<Noisy[], ArrayIter<Noisy>>;
 					{
-						let unwound7 = false;
+						let unwound3 = false;
 						try {
 							Bare.reset(bare, {
 								intoIter: (value: Noisy[]) => {
@@ -614,33 +531,8 @@ export function main(): undefined {
 								},
 								Item_drop: dropGlue4
 							}, dropGlue5);
-							const s8: unknown = Vec.new() satisfies unknown;
-							const held4: Noisy = { 0: 6 } satisfies Noisy;
-							let s7!: Noisy;
-							let live4 = true;
-							{
-								let unwound4 = false;
-								try {
-									s7 = { 0: 7 } satisfies Noisy;
-									live4 = false;
-								} catch (thrown4) {
-									unwound4 = true;
-									unwinding(thrown4, () => {
-										if (live4) {
-											dropGlue4(held4);
-										}
-									});
-									throw thrown4;
-								} finally {
-									if (!unwound4) {
-										if (live4) {
-											dropGlue4(held4);
-										}
-									}
-								}
-							}
 							let drained: Holder<ArrayIter<Noisy>, Noisy> = {
-								source: Vec.intoIter<Noisy>(Vec.made([held4, s7] satisfies Noisy[], {
+								source: Vec.intoIter<Noisy>(Vec.made([{ 0: 6 } satisfies Noisy, { 0: 7 } satisfies Noisy] satisfies Noisy[], {
 									size: 1,
 									align: 1,
 									copy: false,
@@ -653,7 +545,7 @@ export function main(): undefined {
 								item: null
 							} satisfies Holder<ArrayIter<Noisy>, Noisy>;
 							{
-								let unwound6 = false;
+								let unwound2 = false;
 								try {
 									Holder.step<ArrayIter<Noisy>, Noisy>(drained, {
 										next: (iterator: ArrayIter<Noisy>) => {
@@ -688,69 +580,69 @@ export function main(): undefined {
 										last: null
 									} satisfies Pulled<Counter, Noisy>;
 									{
-										let unwound5 = false;
+										let unwound = false;
 										try {
 											Pulled.pull<Counter, Noisy>(pulled, impl4);
 											Pulled.pull<Counter, Noisy>(pulled, impl4);
 											print(Fmt.compose(["pulled\n"], [], []));
 											print(Fmt.compose(["end\n"], [], []));
 											return;
-										} catch (thrown5) {
-											unwound5 = true;
-											unwinding(thrown5, () => {
+										} catch (thrown) {
+											unwound = true;
+											unwinding(thrown, () => {
 												dropGlue6(pulled);
 											});
-											throw thrown5;
+											throw thrown;
 										} finally {
-											if (!unwound5) {
+											if (!unwound) {
 												dropGlue6(pulled);
 											}
 										}
 									}
-								} catch (thrown6) {
-									unwound6 = true;
-									unwinding(thrown6, () => {
+								} catch (thrown2) {
+									unwound2 = true;
+									unwinding(thrown2, () => {
 										dropGlue8(drained);
 									});
-									throw thrown6;
+									throw thrown2;
 								} finally {
-									if (!unwound6) {
+									if (!unwound2) {
 										dropGlue8(drained);
 									}
 								}
 							}
-						} catch (thrown7) {
-							unwound7 = true;
-							unwinding(thrown7, () => {
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
 								dropGlue9(bare);
 							});
-							throw thrown7;
+							throw thrown3;
 						} finally {
-							if (!unwound7) {
+							if (!unwound3) {
 								dropGlue9(bare);
 							}
 						}
 					}
-				} catch (thrown8) {
-					unwound8 = true;
-					unwinding(thrown8, () => {
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
 						dropGlue7(old);
 					});
-					throw thrown8;
+					throw thrown4;
 				} finally {
-					if (!unwound8) {
+					if (!unwound4) {
 						dropGlue7(old);
 					}
 				}
 			}
-		} catch (thrown9) {
-			unwound9 = true;
-			unwinding(thrown9, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				dropGlue8(holder);
 			});
-			throw thrown9;
+			throw thrown5;
 		} finally {
-			if (!unwound9) {
+			if (!unwound5) {
 				dropGlue8(holder);
 			}
 		}

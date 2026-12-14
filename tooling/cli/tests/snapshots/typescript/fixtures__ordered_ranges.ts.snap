@@ -6,7 +6,7 @@ import { I32, U8, U32, Usize, IntegerCrossing, Bool, Char, Str, RustString, Fmt,
 import type { OptionType, Arguments, Argument, RangeInclusiveType, RangeType, RangeFromType, BTreeMapType, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/ordered_ranges.rs", 31, 55);
 const panicSite1 = Location.at("tooling/fixtures/src/ordered_ranges.rs", 44, 52);
-function charRanges(): undefined {
+export function charRanges(): undefined {
 	const letters: RustStringType = RustString.collectChars(RangeInclusive.chars("a", "e"));
 	const backwards: string[] = Iter.collectVec(Iter.rev(Range.chars("a", "e")), void 0, {
 		size: 4,
@@ -125,16 +125,18 @@ function charRanges(): undefined {
 	]);
 	print(v3);
 	let ages: BTreeMapType<string, number> = BTreeMap.new(Str.Ord) satisfies BTreeMapType<string, number>;
-	loop2: for (const item2 of [
+	const items: [string, number][] = [
 		["ann", 31] satisfies [string, number],
 		["bob", 25] satisfies [string, number],
 		["cy", 40] satisfies [string, number],
 		["dee", 19] satisfies [string, number]
-	] satisfies [string, number][]) {
-		const item3: [string, number] = item2;
+	] satisfies [string, number][];
+	const len = items.length;
+	loop2: for (let i = 0; i < len; i = i + 1) {
+		const item2: [string, number] = items[i] as [string, number];
 		let name!: string;
 		let age!: number;
-		const patternValue = item3;
+		const patternValue = item2;
 		true && (name = patternValue[0], true) && (age = patternValue[1], true);
 		BTreeMap.insert(ages, name, age);
 	}
@@ -263,7 +265,7 @@ function charRanges(): undefined {
 	print(v7);
 	return;
 }
-function bounds(): undefined {
+export function bounds(): undefined {
 	const digits: RangeInclusiveType<string> = RangeInclusive.chars("0", "9");
 	let v!: Arguments;
 	const args: [boolean, boolean] = [RangeInclusive.isEmptyWith(digits, Char.PartialOrd), RangeInclusive.containsWith(digits, "5", Char.PartialOrd)] satisfies [boolean, boolean];

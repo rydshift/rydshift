@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, unwinding, Option, Tuple, Range, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Str, RustString, Fmt, Dyn, print, Vec, Ptr, unwinding, Option, Tuple, Range, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { DynType, DynBound, OptionType, Arguments, Argument, ErasedIteratorRecord, RangeType, Ref, RustStringType, ArrayIter, LocationType } from "@rydshift/mirror";
 const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 250, 5);
 const panicSite0 = Location.at("tooling/fixtures/src/object_drop_steps.rs", 53, 11);
@@ -11,7 +11,7 @@ const panicSite2 = Location.at("tooling/fixtures/src/object_drop_steps.rs", 55, 
 function dropGlue0(value: Noisy): void {
 	drop(value);
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -34,7 +34,7 @@ export function drop(self: Noisy): undefined {
 }
 export type OnceRecord<Self> = {};
 export type OnceObjectRecord<Self> = {};
-function once(): undefined {
+export function once(): undefined {
 	const noisy: Noisy = { 0: "held" } satisfies Noisy;
 	{
 		let unwound3 = false;
@@ -220,12 +220,8 @@ export type BothObjectRecord<Self> = {
 	readonly backward: DynBound<Self, BackwardObjectRecord<Self>, BackwardRecord<Self>>;
 	readonly measured: DynBound<Self, MeasuredObjectRecord<Self>, MeasuredRecord<Self>>;
 };
-function both(): undefined {
-	const vt = impl4(impl2({ nextBack: (iterator: ArrayIter<number>) => {
-		return Iter.nextBack(iterator);
-	} }), impl3({ len: (iterator: ArrayIter<number>) => {
-		return IntegerCrossing.wideHybrid(Iter.len(iterator));
-	} }));
+export function both(): undefined {
+	const vt = impl4;
 	let items: DynType<{} & {
 		readonly Both: {};
 		readonly Backward: {};
@@ -307,9 +303,7 @@ function both(): undefined {
 		vtable: {
 			...vt,
 			Both: vt,
-			Backward: impl2({ nextBack: (iterator: ArrayIter<number>) => {
-				return Iter.nextBack(iterator);
-			} }),
+			Backward: impl2,
 			DoubleEndedIterator: { nextBack: (iterator: ArrayIter<number>) => {
 				return Iter.nextBack(iterator);
 			} },
@@ -327,9 +321,7 @@ function both(): undefined {
 					});
 				}
 			},
-			Measured: impl3({ len: (iterator: ArrayIter<number>) => {
-				return IntegerCrossing.wideHybrid(Iter.len(iterator));
-			} }),
+			Measured: impl3,
 			ExactSizeIterator: { len: (iterator: ArrayIter<number>) => {
 				return IntegerCrossing.wideHybrid(Iter.len(iterator));
 			} }
@@ -557,7 +549,8 @@ function both(): undefined {
 		}
 	}
 }
-function indexed(): undefined {
+export function indexed(): undefined {
+	const valuesAddress = Ptr.storage(0n);
 	let values: number[] = Vec.made([
 		10,
 		20,
@@ -575,7 +568,7 @@ function indexed(): undefined {
 	const vt = { indexMut: (left: number[], right: number | bigint, at?: LocationType) => {
 		return Vec.indexMut(deref(left), right, at);
 	} };
-	const lent: DynType<{
+	const lent2: DynType<{
 		"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Ref<number>;
 	} & {
 		readonly IndexMut: {
@@ -614,7 +607,7 @@ function indexed(): undefined {
 			} }
 		}
 	};
-	const place: Ref<number> = Dyn.objectIndexMut((value: DynType<{
+	const place: Ref<number> = (Dyn.objectIndexMut((value: DynType<{
 		"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Ref<number>;
 	} & {
 		readonly IndexMut: {
@@ -629,9 +622,9 @@ function indexed(): undefined {
 		readonly [Dyn.PLACED]?: boolean;
 	}>) => {
 		return value.vtable;
-	}).indexMut(lent, 1, panicSite0);
+	}).indexMut(lent2, 1, panicSite0) as unknown) as Ref<number>;
 	place.v = U8.add(place.v, 5, panicSite1);
-	const dyn = lent;
+	const dyn = lent2;
 	const shared: DynType<{
 		"index"(left: unknown, right: number | bigint, at?: LocationType): number;
 	} & {
@@ -690,7 +683,7 @@ function indexed(): undefined {
 	print(v2);
 	return;
 }
-function stepped<I>(items: I, dictionary2: {
+export function stepped<I>(items: I, dictionary2: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -714,7 +707,7 @@ function stepped<I>(items: I, dictionary2: {
 }, drop0?: (value: I) => void): [OptionType<number>, OptionType<number>] {
 	return [Iter.next(Iter.fromRecordHybrid(items, dictionary2)), Iter.next(Iter.fromRecordHybrid(items, dictionary2))] satisfies [OptionType<number>, OptionType<number>];
 }
-function first<I>(items: I, dictionary1: {
+export function first<I>(items: I, dictionary1: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -738,7 +731,7 @@ function first<I>(items: I, dictionary1: {
 }, drop0?: (value: I) => void): OptionType<number> {
 	return Iter.next(Iter.fromRecordHybrid(items, dictionary1));
 }
-function measured<I>(items: I, dictionary2: {
+export function measured<I>(items: I, dictionary2: {
 	readonly next: (iterator: I, caller0?: LocationType) => OptionType<number>;
 	readonly sizeHint?: ((iterator: I, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
 	readonly count?: ((iterator: I, caller0?: LocationType) => number | bigint) | undefined;
@@ -768,7 +761,8 @@ function measured<I>(items: I, dictionary2: {
 		});
 	});
 }
-function markers(): undefined {
+export function markers(): undefined {
+	const rangeAddress = Ptr.storage(0n);
 	const vt = {
 		next: (iterator: ArrayIter<number>) => {
 			return Iter.next(iterator);
@@ -1114,57 +1108,25 @@ export function impl1<F extends {
 	const record = {};
 	return record;
 }
-export function impl2(supertrait0: {
+export const impl2 = { DoubleEndedIterator: ({ nextBack: (iterator: ArrayIter<number>) => {
+	return Iter.nextBack(iterator);
+} } satisfies {
 	"nextBack"(iterator: ArrayIter<number>): OptionType<number>;
-}): {
-	readonly DoubleEndedIterator: {
-		"nextBack"(iterator: ArrayIter<number>): OptionType<number>;
-	};
-} {
-	const record2 = { DoubleEndedIterator: supertrait0 };
-	return record2;
-}
-export function impl3(supertrait0: {
+}) as {
+	"nextBack"(iterator: ArrayIter<number>): OptionType<number>;
+} };
+export const impl3 = { ExactSizeIterator: ({ len: (iterator: ArrayIter<number>) => {
+	return IntegerCrossing.wideHybrid(Iter.len(iterator));
+} } satisfies {
 	readonly len?: {
 		"len"(iterator: ArrayIter<number>): number | bigint;
 	}["len"] | undefined;
-}): {
-	readonly ExactSizeIterator: {
-		readonly len?: {
-			"len"(iterator: ArrayIter<number>): number | bigint;
-		}["len"] | undefined;
-	};
-} {
-	const record3 = { ExactSizeIterator: supertrait0 };
-	return record3;
-}
-export function impl4(supertrait0: {
-	readonly DoubleEndedIterator: {
-		"nextBack"(iterator: ArrayIter<number>): OptionType<number>;
-	};
-}, supertrait1: {
-	readonly ExactSizeIterator: {
-		readonly len?: {
-			"len"(iterator: ArrayIter<number>): number | bigint;
-		}["len"] | undefined;
-	};
-}): {
-	readonly backward: {
-		readonly DoubleEndedIterator: {
-			"nextBack"(iterator: ArrayIter<number>): OptionType<number>;
-		};
-	};
-	readonly measured: {
-		readonly ExactSizeIterator: {
-			readonly len?: {
-				"len"(iterator: ArrayIter<number>): number | bigint;
-			}["len"] | undefined;
-		};
-	};
-} {
-	const record4 = {
-		backward: supertrait0,
-		measured: supertrait1
-	};
-	return record4;
-}
+}) as {
+	readonly len?: {
+		"len"(iterator: ArrayIter<number>): number | bigint;
+	}["len"] | undefined;
+} };
+export const impl4 = {
+	backward: impl2,
+	measured: impl3
+};

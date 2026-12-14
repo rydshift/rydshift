@@ -1,0 +1,828 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./testground_file_locks.std-locations.ts";
+import { U32, Bool, Str, Fmt, format, print, Io, Process, panicLiteral, unwinding, Result, Location, OsStr, Path, Env, Fs } from "@rydshift/mirror";
+import type { IoError, FsFileObject, FsTryLockErrorType, ResultType, Arguments, Argument } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/testground/file_locks/src/file_locks.rs", 11, 32);
+const panicSite1 = Location.at("tooling/testground/file_locks/src/file_locks.rs", 26, 35);
+const panicSite2 = Location.at("tooling/testground/file_locks/src/file_locks.rs", 27, 36);
+const panicSite3 = Location.at("tooling/testground/file_locks/src/file_locks.rs", 34, 28);
+const panicSite4 = Location.at("tooling/testground/file_locks/src/file_locks.rs", 39, 35);
+const panicSite5 = Location.at("tooling/testground/file_locks/src/file_locks.rs", 40, 36);
+const panicSite6 = Location.at("tooling/testground/file_locks/src/file_locks.rs", 48, 28);
+const panicSite7 = Location.at("tooling/testground/file_locks/src/file_locks.rs", 55, 36);
+const panicSite8 = Location.at("tooling/testground/file_locks/src/file_locks.rs", 56, 19);
+const panicSite9 = Location.at("tooling/testground/file_locks/src/file_locks.rs", 57, 26);
+const panicSite10 = Location.at("tooling/testground/file_locks/src/file_locks.rs", 58, 35);
+const panicSite11 = Location.at("tooling/testground/file_locks/src/file_locks.rs", 60, 20);
+const panicSite12 = Location.at("tooling/testground/file_locks/src/file_locks.rs", 63, 28);
+function dropGlue0(value: ResultType<undefined, IoError>): void {
+	if (value.ok) {} else {
+		Io.dropError(value.error);
+	}
+}
+function dropGlue1(value: FsFileObject): void {
+	Fs.dropFile(value);
+}
+export function path(): number[] {
+	const s: number[] = Env.tempDir();
+	let v!: string;
+	let v2!: Arguments;
+	const args: [number] = [Process.id()] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["rydshift-locks-", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = format(v2);
+	const path2: number[] = Path.join(s, OsStr.ofText(v));
+	const operand: ResultType<undefined, IoError> = Fs.write(path2, Str.asBytes("locked"));
+	let v3!: undefined;
+	{
+		let unwound = false;
+		try {
+			v3 = Result.unwrap(operand, Io.Debug, panicSite0);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			}
+		}
+	}
+	return path2;
+}
+export function tried(result: ResultType<undefined, FsTryLockErrorType>): string {
+	let matched: boolean = false;
+	if (!matched && true && result.ok) {
+		matched = true;
+		return "taken";
+	}
+	if (!matched && true && !result.ok && true && result.error.tag === "WouldBlock") {
+		matched = true;
+		return "would block";
+	}
+	if (!matched && true && !result.ok && true && result.error.tag === "Error" && true) {
+		matched = true;
+		return "error";
+	}
+	return panicLiteral("internal error: entered unreachable code: no match arm matched");
+}
+export function exclusive(): undefined {
+	const path2: number[] = path();
+	const operand: ResultType<FsFileObject, IoError> = Fs.fileOpen(path2);
+	let v!: FsFileObject;
+	{
+		let unwound = false;
+		try {
+			v = Result.unwrap(operand, Io.Debug, panicSite1);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			}
+		}
+	}
+	const first: FsFileObject = v;
+	{
+		let unwound8 = false;
+		try {
+			const operand2: ResultType<FsFileObject, IoError> = Fs.fileOpen(path2);
+			let v2!: FsFileObject;
+			{
+				let unwound2 = false;
+				try {
+					v2 = Result.unwrap(operand2, Io.Debug, panicSite2);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (!operand2.ok) {
+							Io.dropError(operand2.error);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (!operand2.ok) {
+							Io.dropError(operand2.error);
+						}
+					}
+				}
+			}
+			const second: FsFileObject = v2;
+			{
+				let unwound7 = false;
+				try {
+					let tmp!: ResultType<undefined, IoError> | undefined;
+					{
+						let unwound3 = false;
+						try {
+							let v3!: Arguments;
+							const t: ResultType<undefined, IoError> = Fs.fileLock(first);
+							tmp = t;
+							const args: [boolean] = [Result.isOk(t)] satisfies [boolean];
+							const args2: Argument[] = [Fmt.arg(args[0], Bool.Debug.fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["", "\n"], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (tmp !== void 0) {
+									dropGlue0(tmp);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (tmp !== void 0) {
+									dropGlue0(tmp);
+								}
+							}
+						}
+					}
+					let v4!: Arguments;
+					const args3: [string] = [tried(Fs.fileTryLock(second))] satisfies [string];
+					const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					let v5!: Arguments;
+					const args5: [string] = [tried(Fs.fileTryLockShared(second))] satisfies [string];
+					const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					let tmp2!: ResultType<undefined, IoError> | undefined;
+					{
+						let unwound4 = false;
+						try {
+							let v6!: Arguments;
+							const t2: ResultType<undefined, IoError> = Fs.fileUnlock(first);
+							tmp2 = t2;
+							const args7: [boolean] = [Result.isOk(t2)] satisfies [boolean];
+							const args8: Argument[] = [Fmt.arg(args7[0], Bool.Debug.fmt)] satisfies Argument[];
+							v6 = Fmt.compose(["", "\n"], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v6);
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								if (tmp2 !== void 0) {
+									dropGlue0(tmp2);
+								}
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								if (tmp2 !== void 0) {
+									dropGlue0(tmp2);
+								}
+							}
+						}
+					}
+					let v7!: Arguments;
+					const args9: [string] = [tried(Fs.fileTryLock(second))] satisfies [string];
+					const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+					v7 = Fmt.compose(["", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v7);
+					let tmp3!: ResultType<undefined, IoError> | undefined;
+					{
+						let unwound5 = false;
+						try {
+							let v8!: Arguments;
+							const t3: ResultType<undefined, IoError> = Fs.fileUnlock(second);
+							tmp3 = t3;
+							const args11: [boolean] = [Result.isOk(t3)] satisfies [boolean];
+							const args12: Argument[] = [Fmt.arg(args11[0], Bool.Debug.fmt)] satisfies Argument[];
+							v8 = Fmt.compose(["", "\n"], args12, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v8);
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								if (tmp3 !== void 0) {
+									dropGlue0(tmp3);
+								}
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								if (tmp3 !== void 0) {
+									dropGlue0(tmp3);
+								}
+							}
+						}
+					}
+					const operand3: ResultType<undefined, IoError> = Fs.removeFile(path2);
+					let v9!: undefined;
+					{
+						let unwound6 = false;
+						try {
+							v9 = Result.unwrap(operand3, Io.Debug, panicSite3);
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								if (!operand3.ok) {
+									Io.dropError(operand3.error);
+								}
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								if (!operand3.ok) {
+									Io.dropError(operand3.error);
+								}
+							}
+						}
+					}
+					return;
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						dropGlue1(second);
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						dropGlue1(second);
+					}
+				}
+			}
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				dropGlue1(first);
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				dropGlue1(first);
+			}
+		}
+	}
+}
+export function shared(): undefined {
+	const path2: number[] = path();
+	const operand: ResultType<FsFileObject, IoError> = Fs.fileOpen(path2);
+	let v!: FsFileObject;
+	{
+		let unwound = false;
+		try {
+			v = Result.unwrap(operand, Io.Debug, panicSite4);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			}
+		}
+	}
+	const first: FsFileObject = v;
+	{
+		let unwound8 = false;
+		try {
+			const operand2: ResultType<FsFileObject, IoError> = Fs.fileOpen(path2);
+			let v2!: FsFileObject;
+			{
+				let unwound2 = false;
+				try {
+					v2 = Result.unwrap(operand2, Io.Debug, panicSite5);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (!operand2.ok) {
+							Io.dropError(operand2.error);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (!operand2.ok) {
+							Io.dropError(operand2.error);
+						}
+					}
+				}
+			}
+			const second: FsFileObject = v2;
+			{
+				let unwound7 = false;
+				try {
+					let tmp!: ResultType<undefined, IoError> | undefined;
+					{
+						let unwound3 = false;
+						try {
+							let v3!: Arguments;
+							const t: ResultType<undefined, IoError> = Fs.fileLockShared(first);
+							tmp = t;
+							const args: [boolean] = [Result.isOk(t)] satisfies [boolean];
+							const args2: Argument[] = [Fmt.arg(args[0], Bool.Debug.fmt)] satisfies Argument[];
+							v3 = Fmt.compose(["", "\n"], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v3);
+						} catch (thrown3) {
+							unwound3 = true;
+							unwinding(thrown3, () => {
+								if (tmp !== void 0) {
+									dropGlue0(tmp);
+								}
+							});
+							throw thrown3;
+						} finally {
+							if (!unwound3) {
+								if (tmp !== void 0) {
+									dropGlue0(tmp);
+								}
+							}
+						}
+					}
+					let v4!: Arguments;
+					const args3: [string] = [tried(Fs.fileTryLockShared(second))] satisfies [string];
+					const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+					v4 = Fmt.compose(["", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v4);
+					let v5!: Arguments;
+					const args5: [string] = [tried(Fs.fileTryLock(second))] satisfies [string];
+					const args6: Argument[] = [Fmt.arg(args5[0], Str.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["", "\n"], args6, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					let tmp2!: ResultType<undefined, IoError> | undefined;
+					{
+						let unwound4 = false;
+						try {
+							let v6!: Arguments;
+							const t2: ResultType<undefined, IoError> = Fs.fileUnlock(second);
+							tmp2 = t2;
+							const args7: [boolean] = [Result.isOk(t2)] satisfies [boolean];
+							const args8: Argument[] = [Fmt.arg(args7[0], Bool.Debug.fmt)] satisfies Argument[];
+							v6 = Fmt.compose(["", "\n"], args8, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v6);
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								if (tmp2 !== void 0) {
+									dropGlue0(tmp2);
+								}
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								if (tmp2 !== void 0) {
+									dropGlue0(tmp2);
+								}
+							}
+						}
+					}
+					let v7!: Arguments;
+					const args9: [string] = [tried(Fs.fileTryLock(second))] satisfies [string];
+					const args10: Argument[] = [Fmt.arg(args9[0], Str.Display.fmt)] satisfies Argument[];
+					v7 = Fmt.compose(["", "\n"], args10, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v7);
+					let tmp3!: ResultType<undefined, IoError> | undefined;
+					{
+						let unwound5 = false;
+						try {
+							let v8!: Arguments;
+							const t3: ResultType<undefined, IoError> = Fs.fileUnlock(first);
+							tmp3 = t3;
+							const args11: [boolean] = [Result.isOk(t3)] satisfies [boolean];
+							const args12: Argument[] = [Fmt.arg(args11[0], Bool.Debug.fmt)] satisfies Argument[];
+							v8 = Fmt.compose(["", "\n"], args12, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							print(v8);
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								if (tmp3 !== void 0) {
+									dropGlue0(tmp3);
+								}
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								if (tmp3 !== void 0) {
+									dropGlue0(tmp3);
+								}
+							}
+						}
+					}
+					let v9!: Arguments;
+					const args13: [string] = [tried(Fs.fileTryLock(second))] satisfies [string];
+					const args14: Argument[] = [Fmt.arg(args13[0], Str.Display.fmt)] satisfies Argument[];
+					v9 = Fmt.compose(["", "\n"], args14, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v9);
+					const operand3: ResultType<undefined, IoError> = Fs.removeFile(path2);
+					let v10!: undefined;
+					{
+						let unwound6 = false;
+						try {
+							v10 = Result.unwrap(operand3, Io.Debug, panicSite6);
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								if (!operand3.ok) {
+									Io.dropError(operand3.error);
+								}
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								if (!operand3.ok) {
+									Io.dropError(operand3.error);
+								}
+							}
+						}
+					}
+					return;
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						dropGlue1(second);
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						dropGlue1(second);
+					}
+				}
+			}
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				dropGlue1(first);
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				dropGlue1(first);
+			}
+		}
+	}
+}
+export function droppedAndChanged(): undefined {
+	const path2: number[] = path();
+	const operand: ResultType<FsFileObject, IoError> = Fs.fileOpen(path2);
+	let v!: FsFileObject;
+	{
+		let unwound = false;
+		try {
+			v = Result.unwrap(operand, Io.Debug, panicSite7);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (!operand.ok) {
+					Io.dropError(operand.error);
+				}
+			}
+		}
+	}
+	const holder: FsFileObject = v;
+	let live = true;
+	{
+		let unwound8 = false;
+		try {
+			const operand2: ResultType<undefined, IoError> = Fs.fileLock(holder);
+			let v2!: undefined;
+			{
+				let unwound2 = false;
+				try {
+					v2 = Result.unwrap(operand2, Io.Debug, panicSite8);
+				} catch (thrown2) {
+					unwound2 = true;
+					unwinding(thrown2, () => {
+						if (!operand2.ok) {
+							Io.dropError(operand2.error);
+						}
+					});
+					throw thrown2;
+				} finally {
+					if (!unwound2) {
+						if (!operand2.ok) {
+							Io.dropError(operand2.error);
+						}
+					}
+				}
+			}
+			const operand3: ResultType<undefined, IoError> = Fs.fileLockShared(holder);
+			let v3!: undefined;
+			{
+				let unwound3 = false;
+				try {
+					v3 = Result.unwrap(operand3, Io.Debug, panicSite9);
+				} catch (thrown3) {
+					unwound3 = true;
+					unwinding(thrown3, () => {
+						if (!operand3.ok) {
+							Io.dropError(operand3.error);
+						}
+					});
+					throw thrown3;
+				} finally {
+					if (!unwound3) {
+						if (!operand3.ok) {
+							Io.dropError(operand3.error);
+						}
+					}
+				}
+			}
+			const operand4: ResultType<FsFileObject, IoError> = Fs.fileOpen(path2);
+			let v4!: FsFileObject;
+			{
+				let unwound4 = false;
+				try {
+					v4 = Result.unwrap(operand4, Io.Debug, panicSite10);
+				} catch (thrown4) {
+					unwound4 = true;
+					unwinding(thrown4, () => {
+						if (!operand4.ok) {
+							Io.dropError(operand4.error);
+						}
+					});
+					throw thrown4;
+				} finally {
+					if (!unwound4) {
+						if (!operand4.ok) {
+							Io.dropError(operand4.error);
+						}
+					}
+				}
+			}
+			const other: FsFileObject = v4;
+			{
+				let unwound7 = false;
+				try {
+					let v5!: Arguments;
+					const args: [string] = [tried(Fs.fileTryLockShared(other))] satisfies [string];
+					const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+					v5 = Fmt.compose(["", "\n"], args2, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v5);
+					const operand5: ResultType<undefined, IoError> = Fs.fileUnlock(other);
+					let v6!: undefined;
+					{
+						let unwound5 = false;
+						try {
+							v6 = Result.unwrap(operand5, Io.Debug, panicSite11);
+						} catch (thrown5) {
+							unwound5 = true;
+							unwinding(thrown5, () => {
+								if (!operand5.ok) {
+									Io.dropError(operand5.error);
+								}
+							});
+							throw thrown5;
+						} finally {
+							if (!unwound5) {
+								if (!operand5.ok) {
+									Io.dropError(operand5.error);
+								}
+							}
+						}
+					}
+					live = false;
+					dropGlue1(holder);
+					let v7!: Arguments;
+					const args3: [string] = [tried(Fs.fileTryLock(other))] satisfies [string];
+					const args4: Argument[] = [Fmt.arg(args3[0], Str.Display.fmt)] satisfies Argument[];
+					v7 = Fmt.compose(["", "\n"], args4, [{
+						arg: 0,
+						fill: " ",
+						align: null,
+						sign: null,
+						alternate: false,
+						zeroPad: false,
+						width: null,
+						precision: null,
+						debugHex: null
+					}]);
+					print(v7);
+					const operand6: ResultType<undefined, IoError> = Fs.removeFile(path2);
+					let v8!: undefined;
+					{
+						let unwound6 = false;
+						try {
+							v8 = Result.unwrap(operand6, Io.Debug, panicSite12);
+						} catch (thrown6) {
+							unwound6 = true;
+							unwinding(thrown6, () => {
+								if (!operand6.ok) {
+									Io.dropError(operand6.error);
+								}
+							});
+							throw thrown6;
+						} finally {
+							if (!unwound6) {
+								if (!operand6.ok) {
+									Io.dropError(operand6.error);
+								}
+							}
+						}
+					}
+					return;
+				} catch (thrown7) {
+					unwound7 = true;
+					unwinding(thrown7, () => {
+						dropGlue1(other);
+					});
+					throw thrown7;
+				} finally {
+					if (!unwound7) {
+						dropGlue1(other);
+					}
+				}
+			}
+		} catch (thrown8) {
+			unwound8 = true;
+			unwinding(thrown8, () => {
+				if (live) {
+					dropGlue1(holder);
+				}
+			});
+			throw thrown8;
+		} finally {
+			if (!unwound8) {
+				if (live) {
+					dropGlue1(holder);
+				}
+			}
+		}
+	}
+}
+export function main(): undefined {
+	exclusive();
+	shared();
+	droppedAndChanged();
+	return;
+}

@@ -9,7 +9,7 @@ const panicSite1 = Location.at("tooling/fixtures/src/atomics_one_thread.rs", 67,
 var COUNTERCell: {
 	v: AtomicType<number | bigint>;
 } | undefined;
-function COUNTER(): AtomicType<number | bigint> {
+export function COUNTER(): AtomicType<number | bigint> {
 	if (COUNTERCell === void 0) {
 		COUNTERCell = { v: Atomic.new(10, Usize) };
 	}

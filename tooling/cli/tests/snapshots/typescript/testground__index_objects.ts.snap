@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, Usize, IntegerCrossing, Str, Fmt, Dyn, print, Island, Vec, some, unwinding, Tuple, RangeInclusive, Range, RangeFrom, ref, deref, asRef, RangeFull, Discriminant, RangeTo, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
+import { U8, Usize, IntegerCrossing, Str, Fmt, Dyn, print, Island, Vec, Ptr, some, unwinding, Tuple, RangeInclusive, Range, RangeFrom, ref, derefPlace, RangeFull, Discriminant, RangeTo, RangeToInclusive, Iter, Location } from "@rydshift/mirror";
 import type { DynType, OptionType, Arguments, Argument, RangeType, Ref, SliceMut, BoundType, SliceIndexRecord, SortLayout } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/index_objects.rs", 43, 18);
 const panicSite1 = Location.at("tooling/testground/src/index_objects.rs", 43, 33);
@@ -60,6 +60,7 @@ export type Kept = {
 	}>;
 };
 export function main(): undefined {
+	const rangeAddress = Ptr.storage(0n);
 	const s22: unknown = Vec.new() satisfies unknown;
 	const held6: DynType<{
 		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
@@ -535,9 +536,7 @@ export function main(): undefined {
 				2,
 				3
 			] satisfies number[];
-			Vec.fill(((given): [number | bigint, number[] | SliceMut<number>] => {
-				return [given[0], deref(given[1])];
-			})(lent<DynType<{
+			Vec.fill(IntegerCrossing.pair((lent<DynType<{
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
@@ -569,7 +568,9 @@ export function main(): undefined {
 				readonly [Dyn.PLACED]?: boolean;
 			}>): void => {
 				Dyn.drop(value);
-			}))[1], 9, U8.Clone);
+			}) as unknown) as [number | bigint, number[] | SliceMut<number>], IntegerCrossing.same, (element: (number[] | SliceMut<number>) | Ref<number[] | SliceMut<number>>) => {
+				return derefPlace<number[] | SliceMut<number>>((element as unknown) as number[] | SliceMut<number>);
+			})[1], 9, U8.Clone);
 			let v!: Arguments;
 			const args: [(number | bigint)[], number[]] = [sizes, bytes] satisfies [(number | bigint)[], number[]];
 			const args2: Argument[] = [Fmt.arg(args[0], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args[1], Vec.Debug(U8.Debug).fmt)] satisfies Argument[];
@@ -620,9 +621,7 @@ export function main(): undefined {
 				vtable: {}
 			};
 			let byte: number = 4;
-			const place: Ref<number> = ((given2): [number | bigint, Ref<number>] => {
-				return [given2[0], asRef(given2[1])];
-			})(lent<DynType<{
+			const place: Ref<number> = ((lent<DynType<{
 				readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
 				readonly [Dyn.COPY_KEY]?: string;
 				readonly [Dyn.PLACED]?: boolean;
@@ -658,7 +657,7 @@ export function main(): undefined {
 				readonly [Dyn.PLACED]?: boolean;
 			}>): void => {
 				Dyn.drop(value);
-			}))[1];
+			}) as unknown) as [number | bigint, Ref<number>])[1];
 			place.v = U8.add(place.v, 1, panicSite2);
 			let range: RangeType<number | bigint> = Range.new<number | bigint>(0, 2);
 			const mutable: DynType<{
@@ -814,7 +813,7 @@ export function main(): undefined {
 							identity: "[identity]",
 							discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 						},
-						vtable: { [Dyn.COPY_KEY]: "[crate]:142367" }
+						vtable: { [Dyn.COPY_KEY]: "[crate]:149246" }
 					});
 					{
 						let unwound8 = false;
@@ -1038,10 +1037,10 @@ export function main(): undefined {
 		}
 	}
 }
-Island.registerObject("[crate]:142367", Island.rangeFrom(Island.usize, (start) => {
+Island.registerObject("[crate]:149246", Island.rangeFrom(Island.usize, (start) => {
 	return RangeFrom.new<number | bigint>(start, Usize.MAX);
 }), () => {
-	return { [Dyn.COPY_KEY]: "[crate]:142367" };
+	return { [Dyn.COPY_KEY]: "[crate]:149246" };
 }, {
 	size: 8,
 	align: 8,

@@ -2072,7 +2072,7 @@ export function lex(source: string): ResultType<Token[], ParseError> {
 			if (!matched && true && Char.toU32("0") <= Char.toU32(character) && Char.toU32(character) <= Char.toU32("9")) {
 				matched = true;
 				loop2: while (true) {
-					if (Option.isSomeAnd(Vec.get(characters, IntegerCrossing.narrowHybrid(position)), pointed$[crate]_249390)) {
+					if (Option.isSomeAnd(Vec.get(characters, IntegerCrossing.narrowHybrid(position)), pointed$[crate]_270549)) {
 						position = Usize.add(position, 1, panicSite14);
 					} else {
 						break loop2;
@@ -2219,7 +2219,7 @@ export type Parser = {
 };
 export const Parser = {
 	binary: function(self: Parser, operators: Token[], next4: {
-		"call"(arg0: Parser, caller0?: LocationType, traitCaller?: LocationType): ResultType<Expr, ParseError>;
+		"call"(arg0: Parser | Ref<Parser>, caller0?: LocationType, traitCaller?: LocationType): ResultType<Expr, ParseError>;
 	}["call"]): ResultType<Expr, ParseError> {
 		const try_: ResultType<Expr, ParseError> = next4(self);
 		if (!try_.ok) {
@@ -2619,11 +2619,11 @@ export const impl16 = {
 export const impl17 = { fmt: (arg0: Expr, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt4(arg0, arg1);
 } };
-Island.registerValue("[crate]:7627", Parser.term);
-Island.registerValue("[crate]:7628", Parser.unary);
-const pointed$[crate]_249390: {
+Island.registerValue("[crate]:8211", Parser.term);
+Island.registerValue("[crate]:8212", Parser.unary);
+const pointed$[crate]_270549: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isAsciiDigit(argument0_);
 };
-Island.registerValue("[crate]:249390", pointed$[crate]_249390);
+Island.registerValue("[crate]:270549", pointed$[crate]_270549);

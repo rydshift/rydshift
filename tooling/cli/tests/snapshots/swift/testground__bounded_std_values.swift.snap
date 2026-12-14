@@ -961,7 +961,7 @@ extension crate {
             }
         }
 
-        public static func cleared<T, U, Witness2: RydshiftMirror.BorrowMutWitness, Witness3: RydshiftMirror.BorrowWitness, Witness4: RydshiftMirror.DebugWitness, Witness5: RydshiftMirror.DefaultWitness, DropT: RydshiftMirror.DropGlue, DropU: RydshiftMirror.DropGlue>(_ value: T, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ dropT: DropT.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness2.Value == T, Witness2.Lent == RydshiftMirror.MutRef<U>, Witness2.Bound0.Borrowed == U, Witness2.Bound0 == Witness3, Witness3.Value == T, Witness3.Borrowed == U, Witness4.Value == U, Witness5.Value == U, DropT.Value == T, DropU.Value == U {
+        public static func cleared<T, U, Witness2: RydshiftMirror.BorrowMutWitness, Witness3: RydshiftMirror.BorrowWitness, Witness4: RydshiftMirror.DebugWitness, Witness5: RydshiftMirror.DefaultWitness, DropT: RydshiftMirror.DropGlue, DropU: RydshiftMirror.DropGlue>(_ value: T, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ witness4: Witness4.Type, _ witness5: Witness5.Type, _ dropT: DropT.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness2.Value == T, Witness2.Lent == RydshiftMirror.MutRef<U>, Witness2.Bound0.Borrowed == U, Witness3.Value == T, Witness3.Borrowed == U, Witness4.Value == U, Witness5.Value == U, Witness2.Bound0 == Witness3, DropT.Value == T, DropU.Value == U {
             var value_1: T = value
             var live_value_1: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -1024,7 +1024,7 @@ extension crate {
             }
         }
 
-        public static func shouted<T, Witness1: RydshiftMirror.BorrowMutWitness, Witness2: RydshiftMirror.BorrowWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == T, Witness1.Lent == RydshiftMirror.MutRef<RydshiftMirror.Str>, Witness1.Bound0.Borrowed == RydshiftMirror.Str, Witness1.Bound0 == Witness2, Witness2.Value == T, Witness2.Borrowed == RydshiftMirror.Str, DropT.Value == T {
+        public static func shouted<T, Witness1: RydshiftMirror.BorrowMutWitness, Witness2: RydshiftMirror.BorrowWitness, DropT: RydshiftMirror.DropGlue>(_ value: T, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropT: DropT.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.RustString where Witness1.Value == T, Witness1.Lent == RydshiftMirror.MutRef<RydshiftMirror.Str>, Witness1.Bound0.Borrowed == RydshiftMirror.Str, Witness2.Value == T, Witness2.Borrowed == RydshiftMirror.Str, Witness1.Bound0 == Witness2, DropT.Value == T {
             var value_1: T = value
             var live_value_1: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -1054,7 +1054,7 @@ extension crate {
             }
         }
 
-        public static func exchanged<T, U, Witness2: RydshiftMirror.BorrowMutWitness, Witness3: RydshiftMirror.BorrowWitness, DropT: RydshiftMirror.DropGlue, DropU: RydshiftMirror.DropGlue>(_ value: T, _ other: U, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropT: DropT.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> U where Witness2.Value == T, Witness2.Lent == RydshiftMirror.MutRef<U>, Witness2.Bound0.Borrowed == U, Witness2.Bound0 == Witness3, Witness3.Value == T, Witness3.Borrowed == U, DropT.Value == T, DropU.Value == U {
+        public static func exchanged<T, U, Witness2: RydshiftMirror.BorrowMutWitness, Witness3: RydshiftMirror.BorrowWitness, DropT: RydshiftMirror.DropGlue, DropU: RydshiftMirror.DropGlue>(_ value: T, _ other: U, _ witness2: Witness2.Type, _ witness3: Witness3.Type, _ dropT: DropT.Type, _ dropU: DropU.Type) throws(RydshiftMirror.Panic) -> U where Witness2.Value == T, Witness2.Lent == RydshiftMirror.MutRef<U>, Witness2.Bound0.Borrowed == U, Witness3.Value == T, Witness3.Borrowed == U, Witness2.Bound0 == Witness3, DropT.Value == T, DropU.Value == U {
             var value_1: T = value
             var live_value_1: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
@@ -1441,7 +1441,7 @@ extension crate {
             return temporary.len
         }
 
-        public static func hinted<I, Witness1: RydshiftMirror.ExactSizeIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue, DropItem2: RydshiftMirror.DropGlue>(_ items: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type, _ dropItem1: DropItem1.Type, _ dropItem2: DropItem2.Type) throws(RydshiftMirror.Panic) -> (Swift.UInt, (Swift.UInt, Swift.Optional<Swift.UInt>)) where Witness1.Value == I, Witness1.Bound0 == Witness2, Witness2.Value == I, DropI.Value == I, DropItem1.Value == Witness2.Item, DropItem2.Value == Witness2.Item {
+        public static func hinted<I, Witness1: RydshiftMirror.ExactSizeIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue, DropItem1: RydshiftMirror.DropGlue, DropItem2: RydshiftMirror.DropGlue>(_ items: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type, _ dropItem1: DropItem1.Type, _ dropItem2: DropItem2.Type) throws(RydshiftMirror.Panic) -> (Swift.UInt, (Swift.UInt, Swift.Optional<Swift.UInt>)) where Witness1.Value == I, Witness2.Value == I, Witness1.Bound0 == Witness2, DropI.Value == I, DropItem1.Value == Witness2.Item, DropItem2.Value == Witness2.Item {
             var live_items: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let called_closure_0: (I) throws(RydshiftMirror.Panic) -> () = { (dropped: I) throws(RydshiftMirror.Panic) -> () in
@@ -1467,7 +1467,7 @@ extension crate {
             }
         }
 
-        public static func rehinted<I, Witness1: RydshiftMirror.ExactSizeIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ items: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> (Swift.UInt, (Swift.UInt, Swift.Optional<Swift.UInt>)) where Witness1.Value == I, Witness1.Bound0.Item == RydshiftMirror.RustString, Witness1.Bound0 == Witness2, Witness2.Value == I, Witness2.Item == RydshiftMirror.RustString, DropI.Value == I {
+        public static func rehinted<I, Witness1: RydshiftMirror.ExactSizeIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ items: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> (Swift.UInt, (Swift.UInt, Swift.Optional<Swift.UInt>)) where Witness1.Value == I, Witness1.Bound0.Item == RydshiftMirror.RustString, Witness2.Value == I, Witness2.Item == RydshiftMirror.RustString, Witness1.Bound0 == Witness2, DropI.Value == I {
             var live_items: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 live_items = false
@@ -1488,7 +1488,7 @@ extension crate {
             }
         }
 
-        public static func taken_back<I, Witness1: RydshiftMirror.DoubleEndedIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ items: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt8> where Witness1.Value == I, Witness1.Bound0.Item == Swift.UInt8, Witness1.Bound0 == Witness2, Witness2.Value == I, Witness2.Item == Swift.UInt8, DropI.Value == I {
+        public static func taken_back<I, Witness1: RydshiftMirror.DoubleEndedIteratorWitness, Witness2: RydshiftMirror.IteratorWitness, DropI: RydshiftMirror.DropGlue>(_ items: I, _ witness1: Witness1.Type, _ witness2: Witness2.Type, _ dropI: DropI.Type) throws(RydshiftMirror.Panic) -> RydshiftMirror.Vec<Swift.UInt8> where Witness1.Value == I, Witness1.Bound0.Item == Swift.UInt8, Witness2.Value == I, Witness2.Item == Swift.UInt8, Witness1.Bound0 == Witness2, DropI.Value == I {
             var live_items: Swift.Bool = true
             do throws(RydshiftMirror.Panic) {
                 let provided: RydshiftMirror.RevIter<Swift.UInt8>

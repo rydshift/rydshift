@@ -1,15 +1,15 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures_dependent.std-locations.ts";
-import { Fmt, print, panicArguments, Never, Location } from "@rydshift/mirror";
+import { Fmt, print, panicArguments, Location } from "@rydshift/mirror";
+import type { LocationType } from "@rydshift/mirror";
 import { untrackedNameOf } from "./deps/fixtures_dependency_base-0.1.0-[crate]/index.ts";
 const panicSite0 = Location.at("tooling/fixtures/dependent/src/tracked_impl.rs", 19, 25);
 const panicSite1 = Location.at("tooling/fixtures/dependent/src/tracked_impl.rs", 9, 5);
-type Tracked = {};
-export function untrackedName(self: Tracked, caller0: Location): number {
-	panicArguments(Fmt.compose(["tracked dependency impl"], [], []), caller0);
-	return Never.unreachable();
+export type Tracked = {};
+export function untrackedName(self: Tracked, caller0: LocationType): number {
+	return panicArguments(Fmt.compose(["tracked dependency impl"], [], []), caller0);
 }
 export function main(): undefined {
 	print(Fmt.compose(["tracked dependency impl shims\n"], [], []));
@@ -23,6 +23,6 @@ export function panicCaseThroughDependencyBound(): undefined {
 	const _name: number = untrackedNameOf<Tracked>({} satisfies Tracked, impl0);
 	return;
 }
-export const impl0 = { untrackedName: (arg0: Tracked, caller0?: Location) => {
+export const impl0 = { untrackedName: (arg0: Tracked, caller0?: LocationType): number => {
 	return untrackedName(arg0, caller0 ?? panicSite1);
 } };

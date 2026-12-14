@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./fixtures.std-locations.ts";
-import { Isize, U8, U32, U64, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, ParseIntError, Never, Ordering, Discriminant, HashMap, BTreeMap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
+import { Isize, U8, U32, U64, Str, RustString, Fmt, Formatter, Dyn, print, Island, Vec, some, ok, err, panicArguments, panicLiteral, unwinding, Option, Result, Tuple, Unit, RefRecord, ParseIntError, Ordering, Discriminant, HashMap, BTreeMap, Reverse, Iter, Location, RandomState } from "@rydshift/mirror";
 import type { DynType, ErrorVtable, OptionType, ResultType, Arguments, Argument, Ref, ParseIntErrorType, FormatterType, OrderingType, FmtErrorType, HashMapType, BTreeMapType, RustStringType, ReverseType, RandomStateType, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/fixtures/src/program_inventory.rs", 147, 13);
 const panicSite1 = Location.at("tooling/fixtures/src/program_inventory.rs", 148, 34);
@@ -20,17 +20,12 @@ function dropGlue0(value: ResultType<bigint, DynType<ErrorVtable>>): void {
 		Dyn.drop(value.error);
 	}
 }
-function dropGlue1(value: ResultType<OrderLine[], DynType<ErrorVtable>>): void {
+function dropGlue1(value: ResultType<undefined, DynType<ErrorVtable>>): void {
 	if (value.ok) {} else {
 		Dyn.drop(value.error);
 	}
 }
-function dropGlue2(value: ResultType<undefined, DynType<ErrorVtable>>): void {
-	if (value.ok) {} else {
-		Dyn.drop(value.error);
-	}
-}
-type Product = {
+export type Product = {
 	sku: RustStringType;
 	name: RustStringType;
 	priceCents: bigint;
@@ -62,7 +57,7 @@ export function clone(self: Product): Product {
 		quantity: U32.Clone.clone(self.quantity)
 	} satisfies Product;
 }
-type OrderLine = {
+export type OrderLine = {
 	sku: RustStringType;
 	quantity: number;
 };
@@ -75,7 +70,7 @@ export function clone2(self: OrderLine): OrderLine {
 		quantity: U32.Clone.clone(self.quantity)
 	} satisfies OrderLine;
 }
-type ReceiptLine = {
+export type ReceiptLine = {
 	name: RustStringType;
 	quantity: number;
 	subtotalCents: bigint;
@@ -95,7 +90,7 @@ export function fmt3(self: ReceiptLine, f: FormatterType): ResultType<undefined,
 		U64.Debug
 	]);
 }
-type Receipt = {
+export type Receipt = {
 	number_: number;
 	lines: ReceiptLine[];
 	totalCents: bigint;
@@ -115,7 +110,7 @@ export function fmt4(self: Receipt, f: FormatterType): ResultType<undefined, Fmt
 		U64.Debug
 	]);
 }
-type InventoryError = {
+export type InventoryError = {
 	readonly tag: "DuplicateSku";
 	0: RustStringType;
 } | {
@@ -309,7 +304,7 @@ export function fmt6(self: InventoryError, formatter: FormatterType): ResultType
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type AppError = {
+export type AppError = {
 	readonly tag: "Inventory";
 	0: InventoryError;
 } | {
@@ -435,13 +430,13 @@ export function from(error: InventoryError): AppError {
 		0: error
 	} satisfies AppError) as AppError;
 }
-type Inventory = {
+export type Inventory = {
 	products: HashMapType<RustStringType, Product, RandomStateType>;
 	orders: Receipt[];
 	unitsSold: BTreeMapType<RustStringType, number>;
 	nextOrder: number;
 };
-const Inventory = {
+export const Inventory = {
 	make: function(): Inventory {
 		return {
 			products: HashMap.new(RustString.Hash, {
@@ -502,8 +497,9 @@ const Inventory = {
 		if (Vec.isEmpty(lines)) {
 			return err(({ tag: "EmptyOrder" } satisfies InventoryError) as InventoryError);
 		}
-		loop: for (const item of lines) {
-			const line: OrderLine = item;
+		const len = lines.length;
+		loop: for (let i = 0; i < len; i = i + 1) {
+			const line: OrderLine = lines[i] as OrderLine;
 			const s: OptionType<Product> = HashMap.getBorrowed(self.products, line.sku, { borrow: (value: RustStringType) => {
 				return value;
 			} }, RustString.Hash, {
@@ -547,8 +543,9 @@ const Inventory = {
 			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 		}) satisfies ReceiptLine[];
 		let totalCents: bigint = 0n;
-		loop2: for (const item2 of lines) {
-			const line3: OrderLine = item2;
+		const len2 = lines.length;
+		loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+			const line3: OrderLine = lines[i2] as OrderLine;
 			const s2: OptionType<Product> = HashMap.getBorrowed(self.products, line3.sku, { borrow: (value: RustStringType) => {
 				return value;
 			} }, RustString.Hash, {
@@ -712,7 +709,7 @@ export function fmt9(self: Inventory, f: FormatterType): ResultType<undefined, F
 		U32.Debug
 	]);
 }
-function parseOrder(source2: string): ResultType<OrderLine[], DynType<ErrorVtable>> {
+export function parseOrder(source2: string): ResultType<OrderLine[], DynType<ErrorVtable>> {
 	let lines: OrderLine[] = Vec.made(Vec.new(), {
 		size: 32,
 		align: 8,
@@ -830,13 +827,13 @@ function parseOrder(source2: string): ResultType<OrderLine[], DynType<ErrorVtabl
 	}
 	return ok(lines);
 }
-function importAndPlace(inventory: Inventory, source2: string): ResultType<bigint, DynType<ErrorVtable>> {
+export function importAndPlace(inventory: Inventory, source2: string): ResultType<bigint, DynType<ErrorVtable>> {
 	const try_: ResultType<OrderLine[], DynType<ErrorVtable>> = parseOrder(source2);
 	if (!try_.ok) {
 		return err(try_.error);
 	}
 	const lines: OrderLine[] = try_.value;
-	const try_2: ResultType<Receipt, AppError> = Result.mapErr(Inventory.placeOrder(inventory, lines), pointed$[crate]_261381);
+	const try_2: ResultType<Receipt, AppError> = Result.mapErr(Inventory.placeOrder(inventory, lines), pointed$[crate]_286779);
 	const vt = impl12;
 	if (!try_2.ok) {
 		return err({ from: (value: AppError) => {
@@ -876,7 +873,7 @@ function importAndPlace(inventory: Inventory, source2: string): ResultType<bigin
 	const receipt: Receipt = try_2.value;
 	return ok(receipt.totalCents);
 }
-function dollars(cents: bigint): RustStringType {
+export function dollars(cents: bigint): RustStringType {
 	let v!: RustStringType;
 	let v2!: Arguments;
 	const args: [bigint, bigint] = [U64.div(cents, 100n, panicSite6), U64.rem(cents, 100n, panicSite7)] satisfies [bigint, bigint];
@@ -911,7 +908,7 @@ function dollars(cents: bigint): RustStringType {
 }
 export function main(): undefined {
 	let inventory: Inventory = Inventory.make();
-	loop: for (const item of [
+	const items: Product[] = [
 		{
 			sku: RustString.from("PEN"),
 			name: RustString.from("Blue pen"),
@@ -930,8 +927,10 @@ export function main(): undefined {
 			priceCents: 1299n,
 			quantity: 3
 		} satisfies Product
-	] satisfies Product[]) {
-		const product: Product = item;
+	] satisfies Product[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const product: Product = items[i] as Product;
 		let v!: Arguments;
 		const args: [ResultType<undefined, InventoryError>] = [Inventory.addProduct(inventory, product)] satisfies [ResultType<undefined, InventoryError>];
 		const args2: Argument[] = [Fmt.arg(args[0], Result.Debug(Unit.Debug, impl6).fmt)] satisfies Argument[];
@@ -1032,38 +1031,12 @@ export function main(): undefined {
 	}
 	let tmp3!: ResultType<undefined, DynType<ErrorVtable>> | undefined;
 	{
-		let unwound4 = false;
+		let unwound3 = false;
 		try {
 			let v4!: Arguments;
-			const held: ResultType<OrderLine[], DynType<ErrorVtable>> = parseOrder("PEN:many");
-			let s!: {
-				"call"(arg0: OrderLine[], caller0?: LocationType, traitCaller?: LocationType): undefined;
-			}["call"];
-			let live = true;
-			{
-				let unwound3 = false;
-				try {
-					s = (_: OrderLine[]): undefined => {
-						return;
-					};
-					live = false;
-				} catch (thrown3) {
-					unwound3 = true;
-					unwinding(thrown3, () => {
-						if (live) {
-							dropGlue1(held);
-						}
-					});
-					throw thrown3;
-				} finally {
-					if (!unwound3) {
-						if (live) {
-							dropGlue1(held);
-						}
-					}
-				}
-			}
-			const t3: ResultType<undefined, DynType<ErrorVtable>> = Result.map(held, s);
+			const t3: ResultType<undefined, DynType<ErrorVtable>> = Result.map(parseOrder("PEN:many"), (_: OrderLine[]): undefined => {
+				return;
+			});
 			tmp3 = t3;
 			const args7: [ResultType<undefined, DynType<ErrorVtable>>] = [t3] satisfies [ResultType<undefined, DynType<ErrorVtable>>];
 			const args8: Argument[] = [Fmt.arg(args7[0], Result.Debug(Unit.Debug, Dyn.Debug as {
@@ -1083,25 +1056,25 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v4);
-		} catch (thrown4) {
-			unwound4 = true;
-			unwinding(thrown4, () => {
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
 				if (tmp3 !== void 0) {
-					dropGlue2(tmp3);
+					dropGlue1(tmp3);
 				}
 			});
-			throw thrown4;
+			throw thrown3;
 		} finally {
-			if (!unwound4) {
+			if (!unwound3) {
 				if (tmp3 !== void 0) {
-					dropGlue2(tmp3);
+					dropGlue1(tmp3);
 				}
 			}
 		}
 	}
 	let tmp4!: ResultType<bigint, DynType<ErrorVtable>> | undefined;
 	{
-		let unwound5 = false;
+		let unwound4 = false;
 		try {
 			let v5!: Arguments;
 			const t4: ResultType<bigint, DynType<ErrorVtable>> = importAndPlace(inventory, "TAPE:1");
@@ -1124,16 +1097,16 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v5);
-		} catch (thrown5) {
-			unwound5 = true;
-			unwinding(thrown5, () => {
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
 				if (tmp4 !== void 0) {
 					dropGlue0(tmp4);
 				}
 			});
-			throw thrown5;
+			throw thrown4;
 		} finally {
-			if (!unwound5) {
+			if (!unwound4) {
 				if (tmp4 !== void 0) {
 					dropGlue0(tmp4);
 				}
@@ -1142,7 +1115,7 @@ export function main(): undefined {
 	}
 	let tmp5!: ResultType<bigint, DynType<ErrorVtable>> | undefined;
 	{
-		let unwound6 = false;
+		let unwound5 = false;
 		try {
 			let v6!: Arguments;
 			const t5: ResultType<bigint, DynType<ErrorVtable>> = importAndPlace(inventory, "BAG:9");
@@ -1165,24 +1138,26 @@ export function main(): undefined {
 				debugHex: null
 			}]);
 			print(v6);
-		} catch (thrown6) {
-			unwound6 = true;
-			unwinding(thrown6, () => {
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
 				if (tmp5 !== void 0) {
 					dropGlue0(tmp5);
 				}
 			});
-			throw thrown6;
+			throw thrown5;
 		} finally {
-			if (!unwound6) {
+			if (!unwound5) {
 				if (tmp5 !== void 0) {
 					dropGlue0(tmp5);
 				}
 			}
 		}
 	}
-	loop2: for (const item2 of inventory.orders) {
-		const receipt: Receipt = item2;
+	const items2: Receipt[] = inventory.orders;
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const receipt: Receipt = items2[i2] as Receipt;
 		let v7!: Arguments;
 		const args13: [number, RustStringType] = [receipt.number_, dollars(receipt.totalCents)] satisfies [number, RustStringType];
 		const args14: Argument[] = [Fmt.arg(args13[0], U32.Display.fmt), Fmt.arg(args13[1], RustString.Display.fmt)] satisfies Argument[];
@@ -1212,8 +1187,10 @@ export function main(): undefined {
 			debugHex: null
 		}]);
 		print(v7);
-		loop3: for (const item3 of receipt.lines) {
-			const line: ReceiptLine = item3;
+		const items3: ReceiptLine[] = receipt.lines;
+		const len3 = items3.length;
+		loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+			const line: ReceiptLine = items3[i3] as ReceiptLine;
 			let v8!: Arguments;
 			const args15: [RustStringType, number, RustStringType] = [
 				line.name,
@@ -1268,8 +1245,10 @@ export function main(): undefined {
 			print(v8);
 		}
 	}
-	loop4: for (const item4 of Inventory.restockReport(inventory)) {
-		const product2: Product = item4;
+	const items4: Product[] = Inventory.restockReport(inventory);
+	const len4 = items4.length;
+	loop4: for (let i4 = 0; i4 < len4; i4 = i4 + 1) {
+		const product2: Product = items4[i4] as Product;
 		let v9!: Arguments;
 		const args17: [RustStringType, number] = [product2.sku, product2.quantity] satisfies [RustStringType, number];
 		const args18: Argument[] = [Fmt.arg(args17[0], RustString.Display.fmt), Fmt.arg(args17[1], U32.Display.fmt)] satisfies Argument[];
@@ -1318,10 +1297,10 @@ export function main(): undefined {
 	const byPrice: {
 		"call"(arg0: Product, arg1: Product, caller0?: LocationType, traitCaller?: LocationType): OrderingType;
 	}["call"] = (left: Product, right: Product): OrderingType => {
-		const s2: OrderingType = U64.Ord.cmp(left.priceCents, right.priceCents);
+		const s: OrderingType = U64.Ord.cmp(left.priceCents, right.priceCents);
 		const left2: Product = left;
 		const right2: Product = right;
-		return Ordering.thenWith(s2, (): OrderingType => {
+		return Ordering.thenWith(s, (): OrderingType => {
 			return RustString.Ord.cmp(left2.sku, right2.sku);
 		});
 	};
@@ -1415,8 +1394,7 @@ export function panicCaseDuplicateSku(): undefined {
 		precision: null,
 		debugHex: null
 	}]);
-	panicArguments(v, panicSite10);
-	return Never.unreachable();
+	return panicArguments(v, panicSite10);
 }
 export const impl0 = { fmt: (arg0: Product, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt(arg0, arg1);
@@ -1479,9 +1457,9 @@ export const impl13 = { from: (arg0: InventoryError, _at?: LocationType): AppErr
 export const impl14 = { fmt: (arg0: Inventory, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
 	return fmt9(arg0, arg1);
 } };
-const pointed$[crate]_261381: {
+const pointed$[crate]_286779: {
 	"call"(arg0: InventoryError, caller0?: LocationType, traitCaller?: LocationType): AppError;
 }["call"] = (argument0_: InventoryError): AppError => {
 	return from(argument0_);
 };
-Island.registerValue("[crate]:261381", pointed$[crate]_261381);
+Island.registerValue("[crate]:286779", pointed$[crate]_286779);

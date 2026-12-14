@@ -10,7 +10,7 @@ import { island } from "./fixtures_islands.island.ts";
 function dropGlue0(value: Guard): void {
 	drop(value);
 }
-type Guard = {
+export type Guard = {
 	0: string;
 };
 export function drop(self: Guard): undefined {
@@ -31,41 +31,41 @@ export function drop(self: Guard): undefined {
 	print(v);
 	return;
 }
-function checked(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1743", Island.u32.lower(value)));
+export function checked(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2551", Island.u32.lower(value)));
 }
-function incremented(value: number): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1744", Island.u8.lower(value)));
+export function incremented(value: number): number {
+	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2552", Island.u8.lower(value)));
 }
-function divided(dividend: number, divisor: number): number {
-	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1745", Island.i32.lower(dividend), Island.i32.lower(divisor)));
+export function divided(dividend: number, divisor: number): number {
+	return Island.i32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2553", Island.i32.lower(dividend), Island.i32.lower(divisor)));
 }
-function indexed(index: number): number {
-	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1746", Island.u32.lower(index)));
+export function indexed(index: number): number {
+	return Island.u8.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2554", Island.u32.lower(index)));
 }
-function unwrapped(present: boolean): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1747", Island.bool.lower(present)));
+export function unwrapped(present: boolean): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2555", Island.bool.lower(present)));
 }
-function parsed(valid: boolean): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1748", Island.bool.lower(valid)));
+export function parsed(valid: boolean): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2556", Island.bool.lower(valid)));
 }
-function guarded(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1749", Island.u32.lower(value)));
+export function guarded(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2557", Island.u32.lower(value)));
 }
-function plain(panics: boolean): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:1750", Island.bool.lower(panics));
+export function plain(panics: boolean): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:2558", Island.bool.lower(panics));
 }
-function withAPayload(panics: boolean): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:1751", Island.bool.lower(panics));
+export function withAPayload(panics: boolean): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:2559", Island.bool.lower(panics));
 }
-function withText(panics: boolean): undefined {
-	Island.call(island, "rydshift:lib:fixtures_islands:island:1752", Island.bool.lower(panics));
+export function withText(panics: boolean): undefined {
+	Island.call(island, "rydshift:lib:fixtures_islands:island:2560", Island.bool.lower(panics));
 }
-function halfALine(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1753", Island.u32.lower(value)));
+export function halfALine(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2561", Island.u32.lower(value)));
 }
-function caught(value: number): number {
-	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:1754", Island.u32.lower(value)));
+export function caught(value: number): number {
+	return Island.u32.lift(Island.call(island, "rydshift:lib:fixtures_islands:island:2562", Island.u32.lower(value)));
 }
 export function main(): undefined {
 	let v!: Arguments;

@@ -532,7 +532,7 @@ export function cycles(): undefined {
 	]);
 	print(v2);
 	const names: RustStringType[] = [RustString.from("ann"), RustString.from("bo")] satisfies RustStringType[];
-	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(names), Iter.cloneArray<RustStringType>()), IntegerCrossing.narrowHybrid(5)), pointed$[crate]_59597), void 0, {
+	const turns: string[] = Iter.collectVec(Iter.map(Iter.take(Iter.cycle(Vec.iter(names), Iter.cloneArray<RustStringType>()), IntegerCrossing.narrowHybrid(5)), pointed$[crate]_60662), void 0, {
 		size: 16,
 		align: 8,
 		niche: {
@@ -1835,7 +1835,7 @@ export function sources(): undefined {
 					] satisfies number[];
 					let chunks: ArrayIter<number[] | SliceMut<number>> = Vec.chunksExact(values, IntegerCrossing.narrowHybrid(2), panicSite15);
 					Iter.next(chunks);
-					let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$[crate]_60707, "predicate"), (crossed18) => {
+					let pieces: MapIter<[number, string], [number | bigint, string]> = IntegerCrossing.iterator(Str.matchIndices("a1b2", pointed$[crate]_61772, "predicate"), (crossed18) => {
 						return IntegerCrossing.pair(crossed18, (crossed19) => {
 							return IntegerCrossing.wideHybrid(crossed19);
 						}, IntegerCrossing.same);
@@ -2636,15 +2636,15 @@ export const impl4 = { clone: (arg0: Countdown, _at?: LocationType): Countdown =
 export const impl5 = { next: (arg0: Countdown | Ref<Countdown>): OptionType<number> => {
 	return next(deref(arg0));
 } };
-const pointed$[crate]_59597: {
+const pointed$[crate]_60662: {
 	"call"(arg0: RustStringType, caller0?: LocationType, traitCaller?: LocationType): string;
 }["call"] = (argument0_: RustStringType): string => {
 	return argument0_.text;
 };
-Island.registerValue("[crate]:59597", pointed$[crate]_59597);
-const pointed$[crate]_60707: {
+Island.registerValue("[crate]:60662", pointed$[crate]_60662);
+const pointed$[crate]_61772: {
 	"call"(arg0: string, caller0?: LocationType, traitCaller?: LocationType): boolean;
 }["call"] = (argument0_: string): boolean => {
 	return Char.isNumeric(argument0_);
 };
-Island.registerValue("[crate]:60707", pointed$[crate]_60707);
+Island.registerValue("[crate]:61772", pointed$[crate]_61772);

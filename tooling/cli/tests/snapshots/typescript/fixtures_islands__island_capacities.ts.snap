@@ -7,9 +7,9 @@ import type { Arguments, Argument, Ref, RustStringType } from "@rydshift/mirror"
 import "./island_errors.ts";
 import "./island_writers.ts";
 import { island } from "./fixtures_islands.island.ts";
-function roomy(): [number[], number[], undefined[], RustStringType] {
+export function roomy(): [number[], number[], undefined[], RustStringType] {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1045", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1741", call);
 	const value = Island.of<[number[], number[], undefined[], RustStringType]>({
 		encode: (writer, value2) => {
 			Island.ownedVec(Island.u32).encode(writer, value2[0]);
@@ -29,11 +29,11 @@ function roomy(): [number[], number[], undefined[], RustStringType] {
 	Island.finish(answer);
 	return value;
 }
-function capacities(words: number[], text: RustStringType): [bigint, bigint] {
+export function capacities(words: number[], text: RustStringType): [bigint, bigint] {
 	const call = Island.begin();
 	Island.ownedVec(Island.u32).encode(call, words);
 	Island.rustString.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1046", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1742", call);
 	const value = Island.of<[bigint, bigint]>({
 		encode: (writer, value2) => {
 			Island.u64.encode(writer, value2[0]);
@@ -46,11 +46,11 @@ function capacities(words: number[], text: RustStringType): [bigint, bigint] {
 	Island.finish(answer);
 	return value;
 }
-function grown(words: number[], text: Ref<RustStringType>): [bigint, bigint] {
+export function grown(words: number[], text: Ref<RustStringType>): [bigint, bigint] {
 	const call = Island.begin();
 	Island.ownedVec(Island.u32).encode(call, words);
 	Island.rustString.encode(call, text.v);
-	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1047", call, (changed) => {
+	const answer = Island.sendChanging(island, "rydshift:lib:fixtures_islands:island:1743", call, (changed) => {
 		Vec.adopt(words, Island.ownedVec(Island.u32).decode(changed));
 		text.v = Island.rustString.decode(changed);
 	});

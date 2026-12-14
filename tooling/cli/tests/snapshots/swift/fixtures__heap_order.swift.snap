@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -332,11 +332,11 @@ extension crate {
             let called_closure_15: () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.heap_order.Tagged> = { () throws(RydshiftMirror.Panic) -> Swift.Optional<crate.heap_order.Tagged> in
                 return try heap_3.pop()
             }
-            let operand: Swift.Optional<RydshiftMirror.Iter<crate.heap_order.Tagged>> = .`some`(RydshiftMirror.FromFn<crate.heap_order.Tagged>(called_closure_15))
+            let operand: RydshiftMirror.Iter<crate.heap_order.Tagged> = RydshiftMirror.FromFn<crate.heap_order.Tagged>(called_closure_15)
             let called_closure_16: (crate.heap_order.Tagged) throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar = { (tagged: crate.heap_order.Tagged) throws(RydshiftMirror.Panic) -> Swift.Unicode.Scalar in
                 return tagged._1
             }
-            let popped: RydshiftMirror.Vec<Swift.Unicode.Scalar> = try operand!.map(called_closure_16).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
+            let popped: RydshiftMirror.Vec<Swift.Unicode.Scalar> = try operand.map(called_closure_16).collectVec(RydshiftMirror.VecGrowth(size: (4 as Swift.Int), align: (4 as Swift.Int)))
             do {
                 var value_29: RydshiftMirror.Arguments
                 let args_22: RydshiftMirror.Tuple1<RydshiftMirror.Vec<Swift.Unicode.Scalar>> = RydshiftMirror.Tuple1(popped)

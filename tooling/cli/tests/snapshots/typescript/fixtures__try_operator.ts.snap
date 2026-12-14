@@ -231,13 +231,15 @@ export function nestedExpression(source: string): ResultType<number, ParseIntErr
 	return ok(I32.mul(3, v, panicSite9));
 }
 export function main(): undefined {
-	loop: for (const item of [
+	const items: string[] = [
 		"0",
 		"41",
 		"-2",
 		"bad"
-	] satisfies string[]) {
-		const source: string = item;
+	] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const source: string = items[i] as string;
 		let v!: Arguments;
 		const args: [ResultType<number, ParseIntErrorType>, string] = [parsePlusOne(source), source] satisfies [ResultType<number, ParseIntErrorType>, string];
 		const args2: Argument[] = [Fmt.arg(args[1], Str.Debug.fmt), Fmt.arg(args[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
@@ -268,12 +270,14 @@ export function main(): undefined {
 		}]);
 		print(v);
 	}
-	loop2: for (const item2 of [
+	const items2: string[] = [
 		"3",
 		"-4",
 		"x"
-	] satisfies string[]) {
-		const source2: string = item2;
+	] satisfies string[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const source2: string = items2[i2] as string;
 		let v2!: Arguments;
 		const args3: [ResultType<number, ParseIntErrorType>, string] = [parseInLet(source2), source2] satisfies [ResultType<number, ParseIntErrorType>, string];
 		const args4: Argument[] = [Fmt.arg(args3[1], Str.Debug.fmt), Fmt.arg(args3[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
@@ -304,12 +308,14 @@ export function main(): undefined {
 		}]);
 		print(v2);
 	}
-	loop3: for (const item3 of [
+	const items3: string[] = [
 		"5",
 		"-3",
 		"no"
-	] satisfies string[]) {
-		const source3: string = item3;
+	] satisfies string[];
+	const len3 = items3.length;
+	loop3: for (let i3 = 0; i3 < len3; i3 = i3 + 1) {
+		const source3: string = items3[i3] as string;
 		let v3!: Arguments;
 		const args5: [ResultType<number, ParseIntErrorType>, string] = [chained(source3), source3] satisfies [ResultType<number, ParseIntErrorType>, string];
 		const args6: Argument[] = [Fmt.arg(args5[1], Str.Debug.fmt), Fmt.arg(args5[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
@@ -340,12 +346,14 @@ export function main(): undefined {
 		}]);
 		print(v3);
 	}
-	loop4: for (const item4 of [
+	const items4: number[] = [
 		-1,
 		0,
 		7
-	] satisfies number[]) {
-		const value: number = item4;
+	] satisfies number[];
+	const len4 = items4.length;
+	loop4: for (let i4 = 0; i4 < len4; i4 = i4 + 1) {
+		const value: number = items4[i4] as number;
 		let v4!: Arguments;
 		const args7: [ResultType<number, string>, number] = [statementTry(value), value] satisfies [ResultType<number, string>, number];
 		const args8: Argument[] = [Fmt.arg(args7[1], I32.Display.fmt), Fmt.arg(args7[0], Result.Debug(I32.Debug, Str.Debug).fmt)] satisfies Argument[];
@@ -376,12 +384,14 @@ export function main(): undefined {
 		}]);
 		print(v4);
 	}
-	loop5: for (const item5 of [
+	const items5: OptionType<number>[] = [
 		null,
 		some(0),
 		some(9)
-	] satisfies OptionType<number>[]) {
-		const value2: OptionType<number> = item5;
+	] satisfies OptionType<number>[];
+	const len5 = items5.length;
+	loop5: for (let i5 = 0; i5 < len5; i5 = i5 + 1) {
+		const value2: OptionType<number> = items5[i5] as OptionType<number>;
 		let v5!: Arguments;
 		const args9: [OptionType<number>, OptionType<number>] = [optionHalf(value2), value2] satisfies [OptionType<number>, OptionType<number>];
 		const args10: Argument[] = [Fmt.arg(args9[1], Option.Debug(I32.Debug).fmt), Fmt.arg(args9[0], Option.Debug(I32.Debug).fmt)] satisfies Argument[];
@@ -518,8 +528,10 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v11);
-	loop6: for (const item6 of ["12", "bad"] satisfies string[]) {
-		const source4: string = item6;
+	const items6: string[] = ["12", "bad"] satisfies string[];
+	const len6 = items6.length;
+	loop6: for (let i6 = 0; i6 < len6; i6 = i6 + 1) {
+		const source4: string = items6[i6] as string;
 		let v12!: Arguments;
 		const args23: [ResultType<number, RustStringType>, string] = [mapped(source4), source4] satisfies [ResultType<number, RustStringType>, string];
 		const args24: Argument[] = [Fmt.arg(args23[1], Str.Debug.fmt), Fmt.arg(args23[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
@@ -550,12 +562,14 @@ export function main(): undefined {
 		}]);
 		print(v12);
 	}
-	loop7: for (const item7 of [
+	const items7: string[] = [
 		"7",
 		"-1",
 		"bad"
-	] satisfies string[]) {
-		const source5: string = item7;
+	] satisfies string[];
+	const len7 = items7.length;
+	loop7: for (let i7 = 0; i7 < len7; i7 = i7 + 1) {
+		const source5: string = items7[i7] as string;
 		let v13!: Arguments;
 		const args25: [ResultType<number, MyError>, string] = [converted(source5), source5] satisfies [ResultType<number, MyError>, string];
 		const args26: Argument[] = [Fmt.arg(args25[1], Str.Debug.fmt), Fmt.arg(args25[0], Result.Debug(I32.Debug, impl0).fmt)] satisfies Argument[];
@@ -616,12 +630,14 @@ export function main(): undefined {
 		debugHex: null
 	}]);
 	print(v15);
-	loop8: for (const item8 of [
+	const items8: [string, string][] = [
 		["2", "3"] satisfies [string, string],
 		["x", "3"] satisfies [string, string],
 		["2", "x"] satisfies [string, string]
-	] satisfies [string, string][]) {
-		const pair: [string, string] = item8;
+	] satisfies [string, string][];
+	const len8 = items8.length;
+	loop8: for (let i8 = 0; i8 < len8; i8 = i8 + 1) {
+		const pair: [string, string] = items8[i8] as [string, string];
 		let v16!: Arguments;
 		const args31: [ResultType<number, RustStringType>, [string, string]] = [twoMapped(pair[0], pair[1]), pair] satisfies [ResultType<number, RustStringType>, [string, string]];
 		const args32: Argument[] = [Fmt.arg(args31[1], Tuple.Debug<[string, string]>([Str.Debug, Str.Debug]).fmt), Fmt.arg(args31[0], Result.Debug(I32.Debug, RustString.Debug).fmt)] satisfies Argument[];
@@ -652,12 +668,14 @@ export function main(): undefined {
 		}]);
 		print(v16);
 	}
-	loop9: for (const item9 of [
+	const items9: string[] = [
 		"2",
 		"-2",
 		"x"
-	] satisfies string[]) {
-		const source6: string = item9;
+	] satisfies string[];
+	const len9 = items9.length;
+	loop9: for (let i9 = 0; i9 < len9; i9 = i9 + 1) {
+		const source6: string = items9[i9] as string;
 		let v17!: Arguments;
 		const args33: [ResultType<number, ParseIntErrorType>, string] = [nestedExpression(source6), source6] satisfies [ResultType<number, ParseIntErrorType>, string];
 		const args34: Argument[] = [Fmt.arg(args33[1], Str.Debug.fmt), Fmt.arg(args33[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];
@@ -688,7 +706,7 @@ export function main(): undefined {
 		}]);
 		print(v17);
 	}
-	loop10: for (const item10 of [
+	const items10: string[] = [
 		"",
 		" 12 ",
 		"1e3",
@@ -697,8 +715,10 @@ export function main(): undefined {
 		"+5",
 		"2147483648",
 		"-2147483649"
-	] satisfies string[]) {
-		const source7: string = item10;
+	] satisfies string[];
+	const len10 = items10.length;
+	loop10: for (let i10 = 0; i10 < len10; i10 = i10 + 1) {
+		const source7: string = items10[i10] as string;
 		let v18!: Arguments;
 		const args35: [ResultType<number, ParseIntErrorType>, string] = [I32.fromStr(source7), source7] satisfies [ResultType<number, ParseIntErrorType>, string];
 		const args36: Argument[] = [Fmt.arg(args35[1], Str.Debug.fmt), Fmt.arg(args35[0], Result.Debug(I32.Debug, ParseIntError.Debug).fmt)] satisfies Argument[];

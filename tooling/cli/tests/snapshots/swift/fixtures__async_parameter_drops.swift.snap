@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -80,13 +80,11 @@ extension crate {
                     return RydshiftMirror.Poll<()>.ready(())
                 }
                 do {
-                    let called_closure_0: () -> RydshiftMirror.MutRef<crate.async_parameter_drops.Yield> = { () -> RydshiftMirror.MutRef<crate.async_parameter_drops.Yield> in
+                    let value = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<crate.async_parameter_drops.Yield> in
                         return this_1
-                    }
-                    let called_closure_1: (RydshiftMirror.MutRef<crate.async_parameter_drops.Yield>) -> () = { (written: RydshiftMirror.MutRef<crate.async_parameter_drops.Yield>) -> () in
+                    }, set: { (written: RydshiftMirror.MutRef<crate.async_parameter_drops.Yield>) -> () in
                         this_1 = written
-                    }
-                    let value = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1).value
+                    }).value
                     value.value._0 = true
                 }
                 context.waker.wake()
@@ -1125,8 +1123,8 @@ extension crate {
             }
 
             private func after() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
-                let operand_5: Swift.Optional<crate.async_parameter_drops.Noisy> = .`some`(crate.async_parameter_drops.Noisy((3 as Swift.UInt8)))
-                self.pair = RydshiftMirror.Place(crate.async_parameter_drops.Pair(left: operand_5!, right: crate.async_parameter_drops.Noisy((4 as Swift.UInt8))))
+                let operand_5: crate.async_parameter_drops.Noisy = crate.async_parameter_drops.Noisy((3 as Swift.UInt8))
+                self.pair = RydshiftMirror.Place(crate.async_parameter_drops.Pair(left: operand_5, right: crate.async_parameter_drops.Noisy((4 as Swift.UInt8))))
                 self.live_pair = RydshiftMirror.Place(true)
                 let ended_9: RydshiftMirror.StepEnd<()>
                 do throws(RydshiftMirror.Panic) {
@@ -1143,9 +1141,9 @@ extension crate {
             private func part_4() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 self.value = nil
                 self.value_1 = nil
-                let operand: Swift.Optional<crate.async_parameter_drops.Noisy> = .`some`(crate.async_parameter_drops.Noisy((0 as Swift.UInt8)))
-                let operand_2: Swift.Optional<(crate.async_parameter_drops.Noisy, crate.async_parameter_drops.Noisy)> = .`some`((operand!, crate.async_parameter_drops.Noisy((1 as Swift.UInt8))))
-                self.__awaitee = RydshiftMirror.Place(try crate.async_parameter_drops.awaited(operand_2!, crate.async_parameter_drops.Noisy((2 as Swift.UInt8))))
+                let operand: crate.async_parameter_drops.Noisy = crate.async_parameter_drops.Noisy((0 as Swift.UInt8))
+                let operand_2: (crate.async_parameter_drops.Noisy, crate.async_parameter_drops.Noisy) = (operand, crate.async_parameter_drops.Noisy((1 as Swift.UInt8)))
+                self.__awaitee = RydshiftMirror.Place(try crate.async_parameter_drops.awaited(operand_2, crate.async_parameter_drops.Noisy((2 as Swift.UInt8))))
                 let ended_16: RydshiftMirror.StepEnd<()>
                 do throws(RydshiftMirror.Panic) {
                     ended_16 = try part_5()
@@ -1263,9 +1261,9 @@ extension crate {
 
             private func after_2() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
                 try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("unpolled\n")))
-                let operand_9: Swift.Optional<crate.async_parameter_drops.Noisy> = .`some`(crate.async_parameter_drops.Noisy((10 as Swift.UInt8)))
-                let operand_11: Swift.Optional<(crate.async_parameter_drops.Noisy, crate.async_parameter_drops.Noisy)> = .`some`((operand_9!, crate.async_parameter_drops.Noisy((11 as Swift.UInt8))))
-                let future: RydshiftMirror.Future<Swift.UInt8> = try crate.async_parameter_drops.awaited(operand_11!, crate.async_parameter_drops.Noisy((12 as Swift.UInt8)))
+                let operand_9: crate.async_parameter_drops.Noisy = crate.async_parameter_drops.Noisy((10 as Swift.UInt8))
+                let operand_11: (crate.async_parameter_drops.Noisy, crate.async_parameter_drops.Noisy) = (operand_9, crate.async_parameter_drops.Noisy((11 as Swift.UInt8)))
+                let future: RydshiftMirror.Future<Swift.UInt8> = try crate.async_parameter_drops.awaited(operand_11, crate.async_parameter_drops.Noisy((12 as Swift.UInt8)))
                 var live_future: Swift.Bool = true
                 do throws(RydshiftMirror.Panic) {
                     do {
@@ -1274,9 +1272,9 @@ extension crate {
                         try value_16.drop()
                     }
                     try RydshiftMirror.Io.print(RydshiftMirror.Arguments(text: RydshiftMirror.Str("suspended\n")))
-                    let operand_13: Swift.Optional<crate.async_parameter_drops.Noisy> = .`some`(crate.async_parameter_drops.Noisy((20 as Swift.UInt8)))
-                    let operand_15: Swift.Optional<(crate.async_parameter_drops.Noisy, crate.async_parameter_drops.Noisy)> = .`some`((operand_13!, crate.async_parameter_drops.Noisy((21 as Swift.UInt8))))
-                    let future_1: RydshiftMirror.Box<RydshiftMirror.Future<Swift.UInt8>> = RydshiftMirror.Box<RydshiftMirror.Future<Swift.UInt8>>(try crate.async_parameter_drops.awaited(operand_15!, crate.async_parameter_drops.Noisy((22 as Swift.UInt8))))
+                    let operand_13: crate.async_parameter_drops.Noisy = crate.async_parameter_drops.Noisy((20 as Swift.UInt8))
+                    let operand_15: (crate.async_parameter_drops.Noisy, crate.async_parameter_drops.Noisy) = (operand_13, crate.async_parameter_drops.Noisy((21 as Swift.UInt8)))
+                    let future_1: RydshiftMirror.Box<RydshiftMirror.Future<Swift.UInt8>> = RydshiftMirror.Box<RydshiftMirror.Future<Swift.UInt8>>(try crate.async_parameter_drops.awaited(operand_15, crate.async_parameter_drops.Noisy((22 as Swift.UInt8))))
                     var live_future_1: Swift.Bool = true
                     do throws(RydshiftMirror.Panic) {
                         let context: RydshiftMirror.Context = RydshiftMirror.Context(fromWaker: RydshiftMirror.Waker.noop)

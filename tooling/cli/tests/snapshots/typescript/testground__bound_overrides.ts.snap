@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, unfilled, fill, print, Vec, Cmp, some, ok, err, proceed, stop, Tries, unwrapSome, panicArguments, panicLiteral, unwinding, Option, Result, Unit, ref, deref, Never, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, unfilled, fill, print, Vec, Cmp, some, ok, err, proceed, stop, Tries, unwrapSome, panicArguments, panicLiteral, unwinding, Option, Result, Unit, ref, deref, lent, Never, Ordering, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, ControlFlow, TryRecord, ResidualRecord, Ref, FormatterType, OrderingType, FmtErrorType, RustStringType, ArrayIter, MapIter, ChainIter, MapWhileIter, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, next as next5, advanceBy, impl1 as impl1_2, reachedBack, impl2 as impl2_2, impl3 as impl3_2, advanced, advancedBack, unequal, keyed, reached } from "./bound_overrides/reached.ts";
 import type { Reached, Tracked } from "./bound_overrides/reached.ts";
@@ -338,7 +338,12 @@ export function partialCmp<
 					live = false;
 					const t: Associated0 = dictionary1.intoIter(other);
 					tmp = t;
-					v = Iter.next(Iter.fromRecordHybrid(t, dictionary1.intoIter_0));
+					let borrow: Associated0 = t;
+					v = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: Associated0) => {
+						borrow = value;
+					})), dictionary1.intoIter_0));
 				} catch (thrown) {
 					unwound = true;
 					unwinding(thrown, () => {
@@ -515,7 +520,12 @@ export function eq<
 					live = false;
 					const t: Associated0 = dictionary1.intoIter(other);
 					tmp = t;
-					const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(t, dictionary1.intoIter_0));
+					let borrow: Associated0 = t;
+					const held: OptionType<Associated1> = Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: Associated0) => {
+						borrow = value;
+					})), dictionary1.intoIter_0));
 					let s!: {
 						"call"(arg0: Associated1, caller0?: LocationType, traitCaller?: LocationType): boolean;
 					}["call"];
@@ -1400,7 +1410,11 @@ export function gathered<I>(items: I, dictionary1: {
 			let provided!: OptionType<number[]>;
 			const own = Reflect.get(impl, "tryCollect");
 			if (own !== void 0) {
-				provided = own(items, Tries.tryOption<number>(), Tries.residualOption<number[]>(), { fromIter: <
+				provided = own(lent(ref(() => {
+					return items;
+				}, (value2: I) => {
+					items = value2;
+				})), Tries.tryOption<number>(), Tries.residualOption<number[]>(), { fromIter: <
 					Taken,
 					Made
 				>(iterator: Taken, takenRecord: {
@@ -1441,7 +1455,11 @@ export function gathered<I>(items: I, dictionary1: {
 					});
 				} }, panicSite16);
 			} else {
-				provided = Iter.collectOptionVec(Iter.byRef(Iter.fromRecordHybrid(items, dictionary1)), void 0, {
+				provided = Iter.collectOptionVec(Iter.byRef(Iter.fromRecordHybrid(lent(ref(() => {
+					return items;
+				}, (value: I) => {
+					items = value;
+				})), dictionary1)), void 0, {
 					size: 4,
 					align: 4,
 					copy: true,
@@ -1495,8 +1513,12 @@ export function folded<I>(items: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			return Iter.tryFoldOption(Iter.fromRecordHybrid(items, dictionary1), 0, (sum2: number, value: number): OptionType<number> => {
-				return U32.checkedAdd(sum2, value);
+			return Iter.tryFoldOption(Iter.fromRecordHybrid(lent(ref(() => {
+				return items;
+			}, (value: I) => {
+				items = value;
+			})), dictionary1), 0, (sum2: number, value2: number): OptionType<number> => {
+				return U32.checkedAdd(sum2, value2);
 			});
 		} catch (thrown) {
 			unwound = true;
@@ -2787,8 +2809,13 @@ export function through<
 					let v11!: Arguments;
 					const t: I = make(panicSite43, Location.stdAt(stdSite2));
 					tmp = t;
-					const args21: [OptionType<undefined>] = [Iter.tryForEachOption(Iter.fromRecordHybrid(t, dictionary2), (value6: number): OptionType<undefined> => {
-						return value6 > 1 ? some(void 0) : null;
+					let borrow: I = t;
+					const args21: [OptionType<undefined>] = [Iter.tryForEachOption(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value6: I) => {
+						borrow = value6;
+					})), dictionary2), (value7: number): OptionType<undefined> => {
+						return value7 > 1 ? some(void 0) : null;
 					})] satisfies [OptionType<undefined>];
 					const args22: Argument[] = [Fmt.arg(args21[0], Option.Debug(Unit.Debug).fmt)] satisfies Argument[];
 					v11 = Fmt.compose(["try_for_each ", "\n"], args22, [{
@@ -2830,11 +2857,16 @@ export function through<
 				try {
 					const t2: I = make(panicSite44, Location.stdAt(stdSite2));
 					tmp2 = t2;
-					v12 = Iter.tryForEachResult(Iter.fromRecordHybrid(t2, dictionary2), (value7: number): ResultType<undefined, number> => {
-						if (value7 > 1) {
+					let borrow2: I = t2;
+					v12 = Iter.tryForEachResult(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow2;
+					}, (value8: I) => {
+						borrow2 = value8;
+					})), dictionary2), (value9: number): ResultType<undefined, number> => {
+						if (value9 > 1) {
 							return ok(void 0);
 						} else {
-							return err(value7);
+							return err(value9);
 						}
 					});
 				} catch (thrown11) {
@@ -2928,8 +2960,13 @@ export function shortCircuits<
 					let v!: Arguments;
 					const t: I = make(panicSite45, Location.stdAt(stdSite2));
 					tmp = t;
-					const args: [OptionType<OptionType<number>>] = [Iter.tryFindOption(Iter.fromRecordHybrid(t, dictionary2), (value: number): OptionType<boolean> => {
-						return value < 9 ? some(value === 2) : null;
+					let borrow: I = t;
+					const args: [OptionType<OptionType<number>>] = [Iter.tryFindOption(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: I) => {
+						borrow = value;
+					})), dictionary2), (value2: number): OptionType<boolean> => {
+						return value2 < 9 ? some(value2 === 2) : null;
 					})] satisfies [OptionType<OptionType<number>>];
 					const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(Option.Debug(U32.Debug)).fmt)] satisfies Argument[];
 					v = Fmt.compose(["try_find ", "\n"], args2, [{
@@ -2971,11 +3008,16 @@ export function shortCircuits<
 				try {
 					const t2: I = make(panicSite46, Location.stdAt(stdSite2));
 					tmp2 = t2;
-					v2 = Iter.tryFindResult(Iter.fromRecordHybrid(t2, dictionary2), (value2: number): ResultType<boolean, number> => {
-						if (value2 === 3) {
-							return err(value2);
+					let borrow2: I = t2;
+					v2 = Iter.tryFindResult(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow2;
+					}, (value3: I) => {
+						borrow2 = value3;
+					})), dictionary2), (value4: number): ResultType<boolean, number> => {
+						if (value4 === 3) {
+							return err(value4);
 						} else {
-							return ok(value2 === 1);
+							return ok(value4 === 1);
 						}
 					});
 				} catch (thrown2) {
@@ -3021,7 +3063,12 @@ export function shortCircuits<
 					let v4!: Arguments;
 					const t3: I = make(panicSite47, Location.stdAt(stdSite2));
 					tmp3 = t3;
-					const args5: [OptionType<OptionType<number>>] = [Iter.tryReduceOption(Iter.fromRecordHybrid(t3, dictionary2), (left: number, right: number): OptionType<number> => {
+					let borrow3: I = t3;
+					const args5: [OptionType<OptionType<number>>] = [Iter.tryReduceOption(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow3;
+					}, (value5: I) => {
+						borrow3 = value5;
+					})), dictionary2), (left: number, right: number): OptionType<number> => {
 						return U32.checkedAdd(left, right);
 					})] satisfies [OptionType<OptionType<number>>];
 					const args6: Argument[] = [Fmt.arg(args5[0], Option.Debug(Option.Debug(U32.Debug)).fmt)] satisfies Argument[];
@@ -3064,7 +3111,12 @@ export function shortCircuits<
 				try {
 					const t4: I = make(panicSite48, Location.stdAt(stdSite2));
 					tmp4 = t4;
-					v5 = Iter.tryReduceResult(Iter.fromRecordHybrid(t4, dictionary2), (left2: number, right2: number): ResultType<number, number> => {
+					let borrow4: I = t4;
+					v5 = Iter.tryReduceResult(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow4;
+					}, (value6: I) => {
+						borrow4 = value6;
+					})), dictionary2), (left2: number, right2: number): ResultType<number, number> => {
 						if (right2 === 2) {
 							return err(left2);
 						} else {
@@ -3111,12 +3163,12 @@ export function shortCircuits<
 			let provided!: MapIter<number, OptionType<number>>;
 			const own = Reflect.get(impl, "map");
 			if (own !== void 0) {
-				provided = own(make(panicSite50, Location.stdAt(stdSite2)), (value4: number): OptionType<number> => {
-					return value4 !== 2 ? some(value4) : null;
+				provided = own(make(panicSite50, Location.stdAt(stdSite2)), (value8: number): OptionType<number> => {
+					return value8 !== 2 ? some(value8) : null;
 				}, panicSite51);
 			} else {
-				provided = Iter.map(Iter.fromRecordHybrid(make(panicSite50, Location.stdAt(stdSite2)), dictionary2, drop0), (value3: number): OptionType<number> => {
-					return value3 !== 2 ? some(value3) : null;
+				provided = Iter.map(Iter.fromRecordHybrid(make(panicSite50, Location.stdAt(stdSite2)), dictionary2, drop0), (value7: number): OptionType<number> => {
+					return value7 !== 2 ? some(value7) : null;
 				});
 			}
 			let options: MapIter<number, OptionType<number>> = provided;
@@ -3165,19 +3217,19 @@ export function shortCircuits<
 					let provided2!: MapIter<number, ResultType<number, number>>;
 					const own2 = Reflect.get(impl9, "map");
 					if (own2 !== void 0) {
-						provided2 = own2(make(panicSite52, Location.stdAt(stdSite2)), (value6: number): ResultType<number, number> => {
-							if (value6 === 2) {
-								return err(value6);
+						provided2 = own2(make(panicSite52, Location.stdAt(stdSite2)), (value10: number): ResultType<number, number> => {
+							if (value10 === 2) {
+								return err(value10);
 							} else {
-								return ok(value6);
+								return ok(value10);
 							}
 						}, panicSite53);
 					} else {
-						provided2 = Iter.map(Iter.fromRecordHybrid(make(panicSite52, Location.stdAt(stdSite2)), dictionary2, drop0), (value5: number): ResultType<number, number> => {
-							if (value5 === 2) {
-								return err(value5);
+						provided2 = Iter.map(Iter.fromRecordHybrid(make(panicSite52, Location.stdAt(stdSite2)), dictionary2, drop0), (value9: number): ResultType<number, number> => {
+							if (value9 === 2) {
+								return err(value9);
 							} else {
-								return ok(value5);
+								return ok(value9);
 							}
 						});
 					}
@@ -3304,11 +3356,16 @@ export function fromTheBack<
 					let v!: Arguments;
 					const t: I = make(panicSite54, Location.stdAt(stdSite2));
 					tmp = t;
-					const args: [OptionType<number>] = [Iter.tryRfoldOption(Iter.fromRecordHybrid(t, {
+					let borrow: I = t;
+					const args: [OptionType<number>] = [Iter.tryRfoldOption(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow;
+					}, (value: I) => {
+						borrow = value;
+					})), {
 						...dictionary3,
 						...dictionary2
-					}), 0, (sum2: number, value: number): OptionType<number> => {
-						return U32.checkedAdd(sum2, value);
+					}), 0, (sum2: number, value2: number): OptionType<number> => {
+						return U32.checkedAdd(sum2, value2);
 					})] satisfies [OptionType<number>];
 					const args2: Argument[] = [Fmt.arg(args[0], Option.Debug(U32.Debug).fmt)] satisfies Argument[];
 					v = Fmt.compose(["try_rfold ", "\n"], args2, [{
@@ -3350,14 +3407,19 @@ export function fromTheBack<
 				try {
 					const t2: I = make(panicSite55, Location.stdAt(stdSite2));
 					tmp2 = t2;
-					v2 = Iter.tryRfoldResult(Iter.fromRecordHybrid(t2, {
+					let borrow2: I = t2;
+					v2 = Iter.tryRfoldResult(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow2;
+					}, (value3: I) => {
+						borrow2 = value3;
+					})), {
 						...dictionary3,
 						...dictionary2
-					}), 0, (sum3: number, value2: number): ResultType<number, number> => {
-						if (value2 === 2) {
+					}), 0, (sum3: number, value4: number): ResultType<number, number> => {
+						if (value4 === 2) {
 							return err(sum3);
 						} else {
-							return ok(U32.add(sum3, value2, panicSite56));
+							return ok(U32.add(sum3, value4, panicSite56));
 						}
 					});
 				} catch (thrown2) {
@@ -3403,14 +3465,19 @@ export function fromTheBack<
 				try {
 					const t3: I = make(panicSite57, Location.stdAt(stdSite2));
 					tmp3 = t3;
-					v4 = Iter.tryRfoldResult(Iter.fromRecordHybrid(t3, {
+					let borrow3: I = t3;
+					v4 = Iter.tryRfoldResult(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow3;
+					}, (value5: I) => {
+						borrow3 = value5;
+					})), {
 						...dictionary3,
 						...dictionary2
-					}), 0, (sum4: number, value3: number): ResultType<number, number> => {
-						if (value3 === 1) {
+					}), 0, (sum4: number, value6: number): ResultType<number, number> => {
+						if (value6 === 1) {
 							return err(sum4);
 						} else {
-							return ok(U32.add(sum4, value3, panicSite58));
+							return ok(U32.add(sum4, value6, panicSite58));
 						}
 					});
 				} catch (thrown3) {
@@ -3456,14 +3523,19 @@ export function fromTheBack<
 				try {
 					const t4: I = make(panicSite59, Location.stdAt(stdSite2));
 					tmp4 = t4;
-					v6 = Iter.tryFoldResult(Iter.fromRecordHybrid(t4, {
+					let borrow4: I = t4;
+					v6 = Iter.tryFoldResult(Iter.fromRecordHybrid(lent(ref(() => {
+						return borrow4;
+					}, (value7: I) => {
+						borrow4 = value7;
+					})), {
 						...dictionary3,
 						...dictionary2
-					}), 0, (sum5: number, value4: number): ResultType<number, number> => {
-						if (value4 === 3) {
+					}), 0, (sum5: number, value8: number): ResultType<number, number> => {
+						if (value8 === 3) {
 							return err(sum5);
 						} else {
-							return ok(U32.add(sum5, value4, panicSite60));
+							return ok(U32.add(sum5, value8, panicSite60));
 						}
 					});
 				} catch (thrown4) {

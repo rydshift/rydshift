@@ -1,0 +1,3472 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures_islands.std-locations.ts";
+import { U8, U32, Usize, IntegerCrossing, Str, RustString, Fmt, Formatter, Closure, print, Island, Vec, some, ok, err, unwrapSome, panicLiteral, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, fieldRef, deref, Cell, Discriminant, Iter, Layouts, Location, Browser } from "@rydshift/mirror";
+import type { DynBound, OptionType, ResultType, Arguments, Argument, IterType, Ref, CellType, FormatterType, OrderingType, SliceMut, FmtErrorType, RustStringType, SortLayout, ArrayIter, MapIter, LocationType } from "@rydshift/mirror";
+import { drop_7, impl18, drop_16, impl38, impl39, drop_17, impl41, drop_21, impl49, drop_34, callMut8, drop_35, impl83, impl84, impl85, drop_38, impl94, impl95, impl96, drop_39, callMut11, drop_41, impl104, drop_43, callMut12, drop_47, callMut15, drop_52, impl131, impl132, drop_61, callMut21, drop_66, callMut23, drop_68, callMut25, drop_72, impl183, drop_73, impl185, drop_76, impl192, drop_79, impl199, drop_82, impl206, drop_86, impl217, impl218, drop_87, callMut33, drop_88, callMut34, drop_91, impl231, impl232 } from "./__rydshift_island_values.ts";
+import type { __RydshiftIslandValue0d5ef009a3ba96fd, __RydshiftIslandValue1d86023237eab6c2, __RydshiftIslandValue1f231f875c2ba253, __RydshiftIslandValue2fdf110c14d10018, __RydshiftIslandValue2221f73dc96a82a0, __RydshiftIslandValue4206f485f94844b6, __RydshiftIslandValue46c26336b0cfc720, __RydshiftIslandValue586c36ca7d07ad32, __RydshiftIslandValue5898fed0fd3f3126, __RydshiftIslandValue5aef929e3cebc210, __RydshiftIslandValue60b4c3f9d93d1d2c, __RydshiftIslandValue67fb32a0c0ae25da, __RydshiftIslandValue68ddb67518d11340, __RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue78b86fe93e7efe21, __RydshiftIslandValue88c19a767f84148d, __RydshiftIslandValue8af85cecbe09e575, __RydshiftIslandValue8dfc06b3ff9c62a2, __RydshiftIslandValue91523ed79536fcb7, __RydshiftIslandValue9339f07f343b7bf7, __RydshiftIslandValue98c8c3c24731e0c2, __RydshiftIslandValuea847994522b5a2d5, __RydshiftIslandValuebd1ed55c627ecc43, __RydshiftIslandValuec153c6a2def6fde2, __RydshiftIslandValuec3f250df26e9933d, __RydshiftIslandValuec7092211f50a9d5b } from "./__rydshift_island_values.ts";
+import type { Setting } from "./island_value_generics/hidden.ts";
+import "./island_errors.ts";
+import "./island_writers.ts";
+import { island } from "./fixtures_islands.island.ts";
+export type { Setting } from "./island_value_generics/hidden.ts";
+const stdSite0 = Location.librarySite("library/core/src/ops/function.rs", 166, 5);
+const panicSite0 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 132, 39);
+const panicSite1 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 132, 59);
+const panicSite2 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 133, 9);
+const panicSite3 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 137, 54);
+const panicSite4 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 137, 69);
+const panicSite5 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 142, 13);
+const panicSite6 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 148, 20);
+const panicSite7 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 149, 21);
+const panicSite8 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 150, 44);
+const panicSite9 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 155, 1);
+const panicSite10 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 175, 18);
+const panicSite11 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 176, 18);
+const panicSite12 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 183, 1);
+const panicSite13 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 207, 18);
+const panicSite14 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 216, 1);
+const panicSite15 = Location.at("[rust-src]/library/core/src/iter/traits/iterator.rs", 1964, 5);
+const stdSite1 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 2100, 9);
+const panicSite16 = Location.at("[rust-src]/library/core/src/iter/traits/iterator.rs", 2281, 5);
+const stdSite2 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3334, 46);
+const panicSite17 = Location.at("[rust-src]/library/core/src/iter/traits/iterator.rs", 3320, 5);
+const stdSite3 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3401, 46);
+const panicSite18 = Location.at("[rust-src]/library/core/src/iter/traits/iterator.rs", 3387, 5);
+const stdSite4 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3694, 9);
+const stdSite5 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3726, 9);
+const stdSite6 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 3749, 14);
+const panicSite19 = Location.at("[rust-src]/library/core/src/iter/traits/iterator.rs", 3743, 5);
+const stdSite7 = Location.librarySite("library/core/src/iter/traits/iterator.rs", 4152, 14);
+const panicSite20 = Location.at("[rust-src]/library/core/src/iter/traits/iterator.rs", 4146, 5);
+const panicSite21 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 307, 23);
+const panicSite22 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 307, 38);
+const panicSite23 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 309, 49);
+const panicSite24 = Location.at("tooling/fixtures/islands/src/island_value_generics.rs", 315, 1);
+function dropGlue0<
+	Key,
+	Value
+>(value: [Key, Value], drop0?: (value: Key) => void, drop1?: (value: Value) => void): void {
+	let failure2!: unknown;
+	try {
+		{
+			const dropped = value[0];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		{
+			const dropped2 = value[1];
+			if (drop1 !== void 0) {
+				drop1(dropped2);
+			}
+		}
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+function dropGlue1<Value>(value: Value[], drop0?: (value: Value) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue2<Key>(value: Key[], drop0?: (value: Key) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue3(value: __RydshiftIslandValue0d5ef009a3ba96fd): void {
+	drop_7(value);
+}
+function dropGlue4(value: __RydshiftIslandValue5aef929e3cebc210): void {
+	drop_41(value);
+}
+function dropGlue5(value: __RydshiftIslandValue91523ed79536fcb7): void {
+	drop_73(value);
+}
+function dropGlue6(value: __RydshiftIslandValue98c8c3c24731e0c2): void {
+	drop_79(value);
+}
+function dropGlue7(value: __RydshiftIslandValuec7092211f50a9d5b): void {
+	drop_91(value);
+}
+function dropGlue8(value: __RydshiftIslandValuebd1ed55c627ecc43): void {
+	drop_86(value);
+}
+function dropGlue9(value: __RydshiftIslandValue78b86fe93e7efe21): void {
+	drop_61(value);
+}
+function dropGlue10(value: __RydshiftIslandValue8dfc06b3ff9c62a2): void {
+	drop_72(value);
+}
+function dropGlue11(value: __RydshiftIslandValue4206f485f94844b6): void {
+	drop_34(value);
+}
+function dropGlue12(value: __RydshiftIslandValue6db92bb45bd36ae5): void {
+	drop_52(value);
+}
+function dropGlue13(value: __RydshiftIslandValue8af85cecbe09e575): void {
+	drop_68(value);
+}
+function dropGlue14(value: __RydshiftIslandValue5898fed0fd3f3126): void {
+	drop_39(value);
+}
+function dropGlue15(value: __RydshiftIslandValue68ddb67518d11340): void {
+	drop_47(value);
+}
+function dropGlue16(value: __RydshiftIslandValuec153c6a2def6fde2): void {
+	drop_87(value);
+}
+function dropGlue17(value: __RydshiftIslandValuec3f250df26e9933d): void {
+	drop_88(value);
+}
+function dropGlue18(value: __RydshiftIslandValue46c26336b0cfc720): void {
+	drop_35(value);
+}
+function dropGlue19<
+	Walking,
+	Associated0
+>(value: [__RydshiftIslandValue46c26336b0cfc720, Associated0], drop0?: (value: Associated0) => void): void {
+	let failure!: unknown;
+	try {
+		dropGlue18(value[0]);
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		{
+			const dropped = value[1];
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue20(value: __RydshiftIslandValue60b4c3f9d93d1d2c): void {
+	drop_43(value);
+}
+function dropGlue21(value: __RydshiftIslandValue586c36ca7d07ad32): void {
+	drop_38(value);
+}
+function dropGlue22<
+	Walking,
+	Associated0
+>(value: [__RydshiftIslandValue586c36ca7d07ad32, Associated0], drop0?: (value: Associated0) => void): void {
+	let failure2!: unknown;
+	try {
+		dropGlue21(value[0]);
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		{
+			const dropped2 = value[1];
+			if (drop0 !== void 0) {
+				drop0(dropped2);
+			}
+		}
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+function dropGlue23(value: __RydshiftIslandValuea847994522b5a2d5): void {
+	drop_82(value);
+}
+function dropGlue24(value: __RydshiftIslandValue2221f73dc96a82a0): void {
+	drop_21(value);
+}
+function dropGlue25(value: __RydshiftIslandValue9339f07f343b7bf7): void {
+	drop_76(value);
+}
+function dropGlue26(value: __RydshiftIslandValue88c19a767f84148d): void {
+	drop_66(value);
+}
+function dropGlue27(value: __RydshiftIslandValue1d86023237eab6c2): void {
+	drop_16(value);
+}
+function dropGlue28(value: __RydshiftIslandValue1f231f875c2ba253): void {
+	drop_17(value);
+}
+const islandCodec0 = Island.lazy<__RydshiftIslandValue91523ed79536fcb7>(() => {
+	return Island.of<__RydshiftIslandValue91523ed79536fcb7>({
+		encode: (writer, value) => {
+			Island.u64.encode(writer, value[0]);
+		},
+		decode: (reader) => {
+			return { 0: Island.u64.decode(reader) };
+		}
+	});
+});
+const islandCodec1 = Island.lazy<__RydshiftIslandValue98c8c3c24731e0c2>(() => {
+	return Island.of<__RydshiftIslandValue98c8c3c24731e0c2>({
+		encode: (writer2, value2) => {
+			Island.u64.encode(writer2, value2[0]);
+		},
+		decode: (reader2) => {
+			return { 0: Island.u64.decode(reader2) };
+		}
+	});
+});
+const islandCodec2 = Island.lazy<__RydshiftIslandValuec7092211f50a9d5b>(() => {
+	return Island.of<__RydshiftIslandValuec7092211f50a9d5b>({
+		encode: (writer, value) => {
+			Island.u64.encode(writer, value[0]);
+			Island.unit.encode(writer, value[1]);
+		},
+		decode: (reader) => {
+			return {
+				0: Island.u64.decode(reader),
+				1: Island.unit.decode(reader)
+			};
+		}
+	});
+});
+const islandCodec3 = Island.lazy<__RydshiftIslandValuebd1ed55c627ecc43>(() => {
+	return Island.of<__RydshiftIslandValuebd1ed55c627ecc43>({
+		encode: (writer, value) => {
+			Island.u64.encode(writer, value[0]);
+		},
+		decode: (reader) => {
+			return { 0: Island.u64.decode(reader) };
+		}
+	});
+});
+const islandCodec4 = Island.lazy<__RydshiftIslandValue78b86fe93e7efe21>(() => {
+	return Island.of<__RydshiftIslandValue78b86fe93e7efe21>({
+		encode: (writer2, value2) => {
+			Island.u64.encode(writer2, value2[0]);
+		},
+		decode: (reader2) => {
+			return { 0: Island.u64.decode(reader2) };
+		}
+	});
+});
+const islandCodec5 = Island.lazy<__RydshiftIslandValue8dfc06b3ff9c62a2>(() => {
+	return Island.of<__RydshiftIslandValue8dfc06b3ff9c62a2>({
+		encode: (writer3, value3) => {
+			Island.u64.encode(writer3, value3[0]);
+		},
+		decode: (reader3) => {
+			return { 0: Island.u64.decode(reader3) };
+		}
+	});
+});
+const islandCodec6 = Island.lazy<__RydshiftIslandValue4206f485f94844b6>(() => {
+	return Island.of<__RydshiftIslandValue4206f485f94844b6>({
+		encode: (writer4, value4) => {
+			Island.u64.encode(writer4, value4[0]);
+		},
+		decode: (reader4) => {
+			return { 0: Island.u64.decode(reader4) };
+		}
+	});
+});
+const islandCodec7 = Island.lazy<__RydshiftIslandValue6db92bb45bd36ae5>(() => {
+	return Island.of<__RydshiftIslandValue6db92bb45bd36ae5>({
+		encode: (writer6, value6) => {
+			Island.u64.encode(writer6, value6[0]);
+		},
+		decode: (reader6) => {
+			return { 0: Island.u64.decode(reader6) };
+		}
+	});
+});
+const islandCodec8 = Island.lazy<__RydshiftIslandValue8af85cecbe09e575>(() => {
+	return Island.of<__RydshiftIslandValue8af85cecbe09e575>({
+		encode: (writer7, value7) => {
+			Island.u64.encode(writer7, value7[0]);
+		},
+		decode: (reader7) => {
+			return { 0: Island.u64.decode(reader7) };
+		}
+	});
+});
+const islandCodec9 = Island.lazy<__RydshiftIslandValue5898fed0fd3f3126>(() => {
+	return Island.of<__RydshiftIslandValue5898fed0fd3f3126>({
+		encode: (writer8, value8) => {
+			Island.u64.encode(writer8, value8[0]);
+		},
+		decode: (reader8) => {
+			return { 0: Island.u64.decode(reader8) };
+		}
+	});
+});
+const islandCodec10 = Island.lazy<__RydshiftIslandValue68ddb67518d11340>(() => {
+	return Island.of<__RydshiftIslandValue68ddb67518d11340>({
+		encode: (writer9, value9) => {
+			Island.u64.encode(writer9, value9[0]);
+		},
+		decode: (reader9) => {
+			return { 0: Island.u64.decode(reader9) };
+		}
+	});
+});
+const islandCodec11 = Island.lazy<__RydshiftIslandValue67fb32a0c0ae25da>(() => {
+	return Island.of<__RydshiftIslandValue67fb32a0c0ae25da>({
+		encode: (writer10, value10) => {
+			Island.u64.encode(writer10, value10[0]);
+		},
+		decode: (reader10) => {
+			return { 0: Island.u64.decode(reader10) };
+		}
+	});
+});
+const islandCodec12 = Island.lazy<__RydshiftIslandValuec153c6a2def6fde2>(() => {
+	return Island.of<__RydshiftIslandValuec153c6a2def6fde2>({
+		encode: (writer11, value11) => {
+			Island.u64.encode(writer11, value11[0]);
+		},
+		decode: (reader11) => {
+			return { 0: Island.u64.decode(reader11) };
+		}
+	});
+});
+const islandCodec13 = Island.lazy<__RydshiftIslandValuec3f250df26e9933d>(() => {
+	return Island.of<__RydshiftIslandValuec3f250df26e9933d>({
+		encode: (writer12, value12) => {
+			Island.u64.encode(writer12, value12[0]);
+		},
+		decode: (reader12) => {
+			return { 0: Island.u64.decode(reader12) };
+		}
+	});
+});
+const islandCodec14 = Island.lazy<__RydshiftIslandValue60b4c3f9d93d1d2c>(() => {
+	return Island.of<__RydshiftIslandValue60b4c3f9d93d1d2c>({
+		encode: (writer13, value13) => {
+			Island.u64.encode(writer13, value13[0]);
+		},
+		decode: (reader13) => {
+			return { 0: Island.u64.decode(reader13) };
+		}
+	});
+});
+const islandCodec15 = Island.lazy<__RydshiftIslandValuea847994522b5a2d5>(() => {
+	return Island.of<__RydshiftIslandValuea847994522b5a2d5>({
+		encode: (writer14, value14) => {
+			Island.u64.encode(writer14, value14[0]);
+		},
+		decode: (reader14) => {
+			return { 0: Island.u64.decode(reader14) };
+		}
+	});
+});
+const islandCodec16 = Island.lazy<__RydshiftIslandValue2221f73dc96a82a0>(() => {
+	return Island.of<__RydshiftIslandValue2221f73dc96a82a0>({
+		encode: (writer15, value15) => {
+			Island.u64.encode(writer15, value15[0]);
+		},
+		decode: (reader15) => {
+			return { 0: Island.u64.decode(reader15) };
+		}
+	});
+});
+const islandCodec17 = Island.lazy<__RydshiftIslandValue9339f07f343b7bf7>(() => {
+	return Island.of<__RydshiftIslandValue9339f07f343b7bf7>({
+		encode: (writer16, value16) => {
+			Island.u64.encode(writer16, value16[0]);
+		},
+		decode: (reader16) => {
+			return { 0: Island.u64.decode(reader16) };
+		}
+	});
+});
+const islandCodec18 = Island.lazy<__RydshiftIslandValue88c19a767f84148d>(() => {
+	return Island.of<__RydshiftIslandValue88c19a767f84148d>({
+		encode: (writer17, value17) => {
+			Island.u64.encode(writer17, value17[0]);
+		},
+		decode: (reader17) => {
+			return { 0: Island.u64.decode(reader17) };
+		}
+	});
+});
+const islandCodec19 = Island.lazy<__RydshiftIslandValue1f231f875c2ba253>(() => {
+	return Island.of<__RydshiftIslandValue1f231f875c2ba253>({
+		encode: (writer, value) => {
+			Island.u64.encode(writer, value[0]);
+			Island.unit.encode(writer, value[1]);
+		},
+		decode: (reader) => {
+			return {
+				0: Island.u64.decode(reader),
+				1: Island.unit.decode(reader)
+			};
+		}
+	});
+});
+const islandCodec20 = Island.lazy<__RydshiftIslandValue2fdf110c14d10018>(() => {
+	return Island.of<__RydshiftIslandValue2fdf110c14d10018>({
+		encode: (writer2, value2) => {
+			Island.u64.encode(writer2, value2[0]);
+			Island.unit.encode(writer2, value2[1]);
+		},
+		decode: (reader2) => {
+			return {
+				0: Island.u64.decode(reader2),
+				1: Island.unit.decode(reader2)
+			};
+		}
+	});
+});
+export type CollectorRecord<Self> = {
+	"collect"<
+		Key,
+		Value,
+		Pairs,
+		Associated0 = unknown
+	>(arg0: Self | Ref<Self>, arg1: Pairs, dictionary5: TaggedRecord<Key>, dictionary6: TaggedRecord<Value>, dictionary7: {
+		readonly intoIter: (value: Pairs) => Associated0;
+		readonly intoIter_0: {
+			readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<[Key, Value]>;
+			readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<[Key, Value]>) | undefined;
+			readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<[Key, Value]>) | undefined;
+			"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: [Key, Value]) => Folded): Folded;
+			"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<[Key, Value]>;
+			"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<[Key, Value]>;
+			"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<[Key, Value]>;
+			"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<[Key, Value]>;
+			"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<[Key, Value]>;
+			"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<[Key, Value]>;
+			"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+			readonly Item_drop?: ((value: [Key, Value]) => void) | undefined;
+		};
+		readonly Item_drop?: ((value: [Key, Value]) => void) | undefined;
+	} & {
+		readonly Item_drop?: ((value: [Key, Value]) => void) | undefined;
+		readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+	}, required0: SortLayout, required1: SortLayout, required2: SortLayout, caller0?: LocationType, drop1?: (value: Key) => void, drop2?: (value: Value) => void, drop3?: (value: Pairs) => void): RustStringType;
+	"noted"<Value>(arg0: Self, arg1: Value, dictionary3: TaggedRecord<Value>, required0: SortLayout, caller0?: LocationType, drop1?: (value: Value) => void): RustStringType;
+};
+export type TaggedRecord<Self> = {
+	"label"(arg0: Self, caller0?: LocationType): RustStringType;
+	"labels"(arg0: Self[] | SliceMut<Self>, caller0?: LocationType): RustStringType;
+	"raise"(arg0: Self[] | SliceMut<Self>, caller0?: LocationType): undefined;
+};
+export type TaggedObjectRecord<Self> = {
+	"label"(arg0: Self, caller0?: LocationType): RustStringType;
+	"labels"(arg0: Self[] | SliceMut<Self>, caller0?: LocationType): RustStringType;
+	"raise"(arg0: Self[] | SliceMut<Self>, caller0?: LocationType): undefined;
+};
+export function labels<Self>(values: Self[] | SliceMut<Self>, dictionary1: TaggedRecord<Self>, layout0: SortLayout, drop0?: (value: Self) => void): RustStringType {
+	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (Island.instanceValue("[crate]:51717:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+		return (argument0: Self): RustStringType => {
+			return dictionary1.label(argument0, Location.stdAt(stdSite0));
+		};
+	}) as unknown) as {
+		"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+	}["call"]), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), "+", { borrow: (value: RustStringType) => {
+		return value.text;
+	} });
+}
+export function raise<Self>(_values: Self[] | SliceMut<Self>, dictionary1: TaggedRecord<Self>, drop0?: (value: Self) => void): undefined {
+	return;
+}
+export function label(self: number): RustStringType {
+	let v!: RustStringType;
+	let v2!: Arguments;
+	const args: [number] = [self] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.unspecialized(U32.Display).fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["#", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+export type Word = {
+	0: string;
+};
+export function label2(self: Word): RustStringType {
+	return RustString.from(self[0]);
+}
+export function labels2(values: Word[] | SliceMut<Word>): RustStringType {
+	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (word: Word): string => {
+		return word[0];
+	}), void 0, {
+		size: 16,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: true,
+		freeze: true,
+		dropFree: true,
+		name: "&str",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), "&", { borrow: (value: string) => {
+		return value;
+	} });
+}
+export function raise2(values: Word[] | SliceMut<Word>): undefined {
+	loop: for (const item of values) {
+		const word: Word = item;
+		let v!: string;
+		let matched: boolean = false;
+		if (!matched && word[0] === "one") {
+			matched = true;
+			v = "ONE";
+		}
+		if (!matched && word[0] === "two") {
+			matched = true;
+			v = "TWO";
+		}
+		let other!: string;
+		if (!matched && (other = word[0], true)) {
+			matched = true;
+			v = other;
+		}
+		if (!matched) {
+			v = panicLiteral("internal error: entered unreachable code: no match arm matched");
+		}
+		word[0] = v;
+	}
+	return;
+}
+export function drop(self: Word): undefined {
+	let v!: Arguments;
+	const args: [string] = [self[0]] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose(["the island drops ", "\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	return;
+}
+export type Count = {
+	0: CellType<number>;
+};
+export function label3(self: Count): RustStringType {
+	let v!: RustStringType;
+	let v2!: Arguments;
+	const args: [number] = [Cell.get(self[0])] satisfies [number];
+	const args2: Argument[] = [Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["count ", ""], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	v = RustString.format(v2);
+	return v;
+}
+export function labels3(values: Count[] | SliceMut<Count>): RustStringType {
+	return RustString.joinBorrowed(Iter.collectVec(Iter.map(Vec.iter(values), (count: Count): RustStringType => {
+		Cell.set(count[0], U32.saturatingAdd(Cell.get(count[0]), 1));
+		return RustString.toString(Cell.get(count[0]), U32.Display);
+	}), void 0, {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), "+", { borrow: (value: RustStringType) => {
+		return value.text;
+	} });
+}
+export type Listing = {
+	collected: number | bigint;
+};
+export function collect<
+	Key,
+	Value,
+	Pairs,
+	Associated0 = unknown
+>(self: Listing, pairs: Pairs, dictionary3: TaggedRecord<Key>, dictionary4: TaggedRecord<Value>, dictionary5: {
+	readonly intoIter: (value: Pairs) => Associated0;
+	readonly intoIter_0: {
+		readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<[Key, Value]>;
+		readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+		readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+		readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<[Key, Value]>) | undefined;
+		readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<[Key, Value]>) | undefined;
+		"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: [Key, Value]) => Folded): Folded;
+		"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+		"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<[Key, Value]>;
+		"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<[Key, Value]>;
+		"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+		"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+		"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<[Key, Value]>;
+		"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<[Key, Value]>;
+		"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<[Key, Value]>;
+		"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<[Key, Value]>;
+		"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+		readonly Item_drop?: ((value: [Key, Value]) => void) | undefined;
+	};
+	readonly Item_drop?: ((value: [Key, Value]) => void) | undefined;
+} & {
+	readonly Item_drop?: ((value: [Key, Value]) => void) | undefined;
+	readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+}, layout0: SortLayout | undefined, layout1: SortLayout | undefined, drop0?: (value: Key) => void, drop1?: (value: Value) => void, drop2?: (value: Pairs) => void): RustStringType {
+	let live = true;
+	{
+		let unwound6 = false;
+		try {
+			let keys: Key[] = Vec.made(Vec.new(), layout0) satisfies Key[];
+			{
+				let unwound5 = false;
+				try {
+					let values: Value[] = Vec.made(Vec.new(), layout1) satisfies Value[];
+					{
+						let unwound4 = false;
+						try {
+							live = false;
+							const iterator: Associated0 = dictionary5.intoIter(pairs);
+							{
+								let unwound3 = false;
+								try {
+									loop: for (const item of Iter.fromRecordHybrid(iterator, dictionary5.intoIter_0)) {
+										const item2: [Key, Value] = item;
+										let moved = false;
+										let moved2 = false;
+										{
+											let unwound2 = false;
+											try {
+												moved = true;
+												moved2 = true;
+												let key!: Key;
+												let live2 = false;
+												let value!: Value;
+												let live3 = false;
+												const patternValue = item2;
+												true && (key = patternValue[0], live2 = true, true) && (value = patternValue[1], live3 = true, true);
+												{
+													let unwound = false;
+													try {
+														const value2: number | bigint = Usize.saturatingAdd(self.collected, 1);
+														self.collected = value2;
+														const s: Key[] = keys;
+														live2 = false;
+														Vec.push(s, key);
+														const s2: Value[] = values;
+														live3 = false;
+														Vec.push(s2, value);
+													} catch (thrown) {
+														unwound = true;
+														unwinding(thrown, () => {
+															let failure!: unknown;
+															try {
+																if (live3) {
+																	if (drop1 !== void 0) {
+																		drop1(value);
+																	}
+																}
+															} catch (error) {
+																failure = continued(failure, error);
+															}
+															try {
+																if (live2) {
+																	if (drop0 !== void 0) {
+																		drop0(key);
+																	}
+																}
+															} catch (error2) {
+																failure = continued(failure, error2);
+															}
+															if (failure !== void 0) {
+																throw continueUnwinding(failure);
+															}
+														});
+														throw thrown;
+													} finally {
+														if (!unwound) {
+															let failure!: unknown;
+															try {
+																if (live3) {
+																	if (drop1 !== void 0) {
+																		drop1(value);
+																	}
+																}
+															} catch (error) {
+																failure = continued(failure, error);
+															}
+															try {
+																if (live2) {
+																	if (drop0 !== void 0) {
+																		drop0(key);
+																	}
+																}
+															} catch (error2) {
+																failure = continued(failure, error2);
+															}
+															if (failure !== void 0) {
+																throw continueUnwinding(failure);
+															}
+														}
+													}
+												}
+											} catch (thrown2) {
+												unwound2 = true;
+												unwinding(thrown2, () => {
+													{
+														if (!moved) {
+															{
+																const dropped3 = item2[0];
+																if (drop0 !== void 0) {
+																	drop0(dropped3);
+																}
+															}
+														}
+														if (!moved2) {
+															{
+																const dropped4 = item2[1];
+																if (drop1 !== void 0) {
+																	drop1(dropped4);
+																}
+															}
+														}
+													}
+												});
+												throw thrown2;
+											} finally {
+												if (!unwound2) {
+													{
+														if (!moved) {
+															{
+																const dropped3 = item2[0];
+																if (drop0 !== void 0) {
+																	drop0(dropped3);
+																}
+															}
+														}
+														if (!moved2) {
+															{
+																const dropped4 = item2[1];
+																if (drop1 !== void 0) {
+																	drop1(dropped4);
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								} catch (thrown3) {
+									unwound3 = true;
+									unwinding(thrown3, () => {
+										if (dictionary5.IntoIter_drop !== void 0) {
+											dictionary5.IntoIter_drop(iterator);
+										}
+									});
+									throw thrown3;
+								} finally {
+									if (!unwound3) {
+										if (dictionary5.IntoIter_drop !== void 0) {
+											dictionary5.IntoIter_drop(iterator);
+										}
+									}
+								}
+							}
+							let v!: RustStringType;
+							let v2!: Arguments;
+							const args: [RustStringType, RustStringType] = [dictionary3.labels(keys, panicSite0), dictionary4.labels(values, panicSite1)] satisfies [RustStringType, RustStringType];
+							const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], RustString.Display.fmt)] satisfies Argument[];
+							v2 = Fmt.compose([
+								"",
+								" ",
+								""
+							], args2, [{
+								arg: 0,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}, {
+								arg: 1,
+								fill: " ",
+								align: null,
+								sign: null,
+								alternate: false,
+								zeroPad: false,
+								width: null,
+								precision: null,
+								debugHex: null
+							}]);
+							v = RustString.format(v2);
+							const before: RustStringType = v;
+							dictionary4.raise(values, panicSite2);
+							const written: RustStringType[] = Iter.collectVec(Iter.map(Iter.zip(Vec.iter(keys), values, void 0, "coercible"), (parameter: [Key, Value]): RustStringType => {
+								let key2!: Key;
+								let value3!: Value;
+								const patternValue2 = parameter;
+								true && (key2 = patternValue2[0], true) && (value3 = patternValue2[1], true);
+								let v3!: RustStringType;
+								let v4!: Arguments;
+								const args3: [RustStringType, RustStringType] = [dictionary3.label(key2, panicSite3), dictionary4.label(value3, panicSite4)] satisfies [RustStringType, RustStringType];
+								const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt), Fmt.arg(args3[1], RustString.Display.fmt)] satisfies Argument[];
+								v4 = Fmt.compose([
+									"",
+									"=",
+									""
+								], args4, [{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}, {
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}]);
+								v3 = RustString.format(v4);
+								return v3;
+							}), void 0, {
+								size: 24,
+								align: 8,
+								niche: {
+									offset: 0,
+									bytes: 8,
+									start: 0n,
+									end: 9223372036854775807n
+								},
+								copy: false,
+								freeze: true,
+								dropFree: false,
+								name: "alloc::string::String",
+								identity: "[identity]",
+								discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+							});
+							let v5!: RustStringType;
+							let v6!: Arguments;
+							const args5: [RustStringType, RustStringType, RustStringType] = [
+								RustString.joinBorrowed(written, ", ", { borrow: (value: RustStringType) => {
+									return value.text;
+								} }),
+								dictionary4.labels(values, panicSite5),
+								before
+							] satisfies [RustStringType, RustStringType, RustStringType];
+							const args6: Argument[] = [
+								Fmt.arg(args5[0], RustString.Display.fmt),
+								Fmt.arg(args5[2], RustString.Display.fmt),
+								Fmt.arg(args5[1], RustString.Display.fmt)
+							] satisfies Argument[];
+							v6 = Fmt.compose([
+								"",
+								" [",
+								", then ",
+								"]"
+							], args6, [
+								{
+									arg: 0,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 1,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								},
+								{
+									arg: 2,
+									fill: " ",
+									align: null,
+									sign: null,
+									alternate: false,
+									zeroPad: false,
+									width: null,
+									precision: null,
+									debugHex: null
+								}
+							]);
+							v5 = RustString.format(v6);
+							return v5;
+						} catch (thrown4) {
+							unwound4 = true;
+							unwinding(thrown4, () => {
+								dropGlue1(values, drop1);
+							});
+							throw thrown4;
+						} finally {
+							if (!unwound4) {
+								dropGlue1(values, drop1);
+							}
+						}
+					}
+				} catch (thrown5) {
+					unwound5 = true;
+					unwinding(thrown5, () => {
+						dropGlue2(keys, drop0);
+					});
+					throw thrown5;
+				} finally {
+					if (!unwound5) {
+						dropGlue2(keys, drop0);
+					}
+				}
+			}
+		} catch (thrown6) {
+			unwound6 = true;
+			unwinding(thrown6, () => {
+				if (live) {
+					if (drop2 !== void 0) {
+						drop2(pairs);
+					}
+				}
+			});
+			throw thrown6;
+		} finally {
+			if (!unwound6) {
+				if (live) {
+					if (drop2 !== void 0) {
+						drop2(pairs);
+					}
+				}
+			}
+		}
+	}
+}
+export function noted<Value>(self: Listing, value: Value, dictionary1: TaggedRecord<Value>, drop0?: (value: Value) => void): RustStringType {
+	const once: RustStringType = dictionary1.labels(Vec.fromRef(value), panicSite6);
+	const twice: RustStringType = dictionary1.labels(Vec.fromRef(value), panicSite7);
+	let v!: RustStringType;
+	let v2!: Arguments;
+	const args: [RustStringType, RustStringType, RustStringType] = [
+		dictionary1.label(value, panicSite8),
+		once,
+		twice
+	] satisfies [RustStringType, RustStringType, RustStringType];
+	const args2: Argument[] = [
+		Fmt.arg(args[1], RustString.Display.fmt),
+		Fmt.arg(args[2], RustString.Display.fmt),
+		Fmt.arg(args[0], RustString.Display.fmt)
+	] satisfies Argument[];
+	v2 = Fmt.compose([
+		"",
+		" ",
+		" ",
+		""
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	v = RustString.format(v2);
+	return v;
+}
+export function collected<Collecting>(collector: Collecting | Ref<Collecting>, dictionary1: CollectorRecord<Collecting>, drop0?: (value: Collecting) => void): RustStringType {
+	const forwarded = (argument0_: Collecting | Ref<Collecting>, argument1_: __RydshiftIslandValue91523ed79536fcb7): RustStringType => {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				const s: Collecting | Ref<Collecting> = argument0_;
+				live = false;
+				return dictionary1.collect(s, argument1_, impl18, impl104, impl185, {
+					size: 8,
+					align: 8,
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "fixtures_islands::__rydshift_island_values::__RydshiftIslandValue0d5ef009a3ba96fd",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}, {
+					size: 8,
+					align: 8,
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "fixtures_islands::__rydshift_island_values::__RydshiftIslandValue5aef929e3cebc210",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}, {
+					size: 8,
+					align: 8,
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "fixtures_islands::__rydshift_island_values::__RydshiftIslandValue91523ed79536fcb7",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}, panicSite9, dropGlue3, dropGlue4, dropGlue5);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						dropGlue5(argument1_);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						dropGlue5(argument1_);
+					}
+				}
+			}
+		}
+	};
+	const forwarded2 = (argument0_3: Collecting, argument1_3: __RydshiftIslandValue98c8c3c24731e0c2): RustStringType => {
+		return dictionary1.noted(argument0_3, argument1_3, impl199, {
+			size: 8,
+			align: 8,
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "fixtures_islands::__rydshift_island_values::__RydshiftIslandValue98c8c3c24731e0c2",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, panicSite9, dropGlue6);
+	};
+	const proxies = Island.proxies(island, [(receiver, input, output) => {
+		const argument0_2 = Island.proxyChanged(held, receiver);
+		const argument1_2 = islandCodec0.decode(input);
+		Island.finish(input);
+		Island.rustString.encode(output, forwarded(argument0_2, argument1_2));
+		return void 0;
+	}, (receiver2, input2, output2) => {
+		const argument0_4 = Island.proxyRead(held, receiver2);
+		const argument1_4 = islandCodec1.decode(input2);
+		Island.finish(input2);
+		Island.rustString.encode(output2, forwarded2(argument0_4, argument1_4));
+		return void 0;
+	}]);
+	const held = Island.proxySlot<Collecting, Collecting | Ref<Collecting>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value3) => {
+		if (drop0 !== void 0) {
+			drop0(value3);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyMutable(held, call, collector);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:3016", call);
+		const value4 = Island.rustString.decode(answer);
+		Island.finish(answer);
+		return value4;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export type GathererRecord<Self> = {
+	"gather"<Gathered>(arg0: Self, dictionary3: {
+		readonly default: () => Gathered;
+	}, dictionary4: {
+		"extend"<
+			Taken,
+			Made
+		>(value: Gathered | Ref<Gathered>, iterator: Taken, takenRecord: {
+			readonly intoIter: (value: Taken) => Made;
+			readonly intoIter_0: {
+				readonly next: (iterator: Made, caller0?: LocationType) => OptionType<string>;
+				readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+				readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+				readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<string>) | undefined;
+				readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
+				"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
+				"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+				"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+				"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+				"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+				"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+				"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+				"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+				"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+				"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+				"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+				"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<string>;
+				"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+				readonly Item_drop?: ((value: string) => void) | undefined;
+			};
+			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+			readonly Item_drop?: ((value: string) => void) | undefined;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+		"extendOne"?(value: Gathered | Ref<Gathered>, item: string, at?: LocationType): undefined;
+		"extendReserve"?(value: Gathered | Ref<Gathered>, additional: number | bigint, at?: LocationType): undefined;
+	}, required0: SortLayout, caller0?: LocationType, drop1?: (value: Gathered) => void): Gathered;
+};
+export type Roster = {
+	0: RustStringType[];
+};
+export function gather<Gathered>(self: Roster, dictionary1: {
+	readonly default: () => Gathered;
+}, dictionary2: {
+	"extend"<
+		Taken,
+		Made
+	>(value: Gathered | Ref<Gathered>, iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made, caller0?: LocationType) => OptionType<string>;
+			readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<string>) | undefined;
+			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
+			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
+			"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<string>;
+			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+			readonly Item_drop?: ((value: string) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: string) => void) | undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: Gathered | Ref<Gathered>, item: string, at?: LocationType): undefined;
+	"extendReserve"?(value: Gathered | Ref<Gathered>, additional: number | bigint, at?: LocationType): undefined;
+}, drop0?: (value: Gathered) => void): Gathered {
+	let gathered2: Gathered = dictionary1.default();
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			dictionary2.extend(ref(() => {
+				return gathered2;
+			}, (value: Gathered) => {
+				gathered2 = value;
+			}), Iter.map(Vec.iter(self[0]), (argument0_: RustStringType): string => {
+				return argument0_.text;
+			}), {
+				intoIter: (value: MapIter<RustStringType, string>) => {
+					return value;
+				},
+				intoIter_0: {
+					next: (iterator: MapIter<RustStringType, string>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: MapIter<RustStringType, string>) => {
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+							return IntegerCrossing.wideHybrid(crossed);
+						}, (crossed2) => {
+							return Option.map(crossed2, (crossed3) => {
+								return IntegerCrossing.wideHybrid(crossed3);
+							});
+						});
+					}
+				}
+			}, panicSite10);
+			dictionary2.extend(ref(() => {
+				return gathered2;
+			}, (value2: Gathered) => {
+				gathered2 = value2;
+			}), ["last"] satisfies string[], {
+				intoIter: (value: string[]) => {
+					return Vec.intoIter<string>(value, void 0, "positional");
+				},
+				intoIter_0: {
+					next: (iterator: ArrayIter<string>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: ArrayIter<string>) => {
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed4) => {
+							return IntegerCrossing.wideHybrid(crossed4);
+						}, (crossed5) => {
+							return Option.map(crossed5, (crossed6) => {
+								return IntegerCrossing.wideHybrid(crossed6);
+							});
+						});
+					}
+				}
+			}, panicSite11);
+			live = false;
+			return gathered2;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(gathered2);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(gathered2);
+					}
+				}
+			}
+		}
+	}
+}
+export function gathered<Gathering>(gatherer: Gathering, dictionary1: GathererRecord<Gathering>, drop0?: (value: Gathering) => void): RustStringType {
+	const forwarded = (argument0_: Gathering): __RydshiftIslandValuec7092211f50a9d5b => {
+		return dictionary1.gather(argument0_, impl232, impl231, {
+			size: 8,
+			align: 8,
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "fixtures_islands::__rydshift_island_values::__RydshiftIslandValuec7092211f50a9d5b<'_>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, panicSite12, dropGlue7);
+	};
+	const proxies = Island.proxies(island, [(receiver, input, output) => {
+		const argument0_2 = Island.proxyRead(held, receiver);
+		Island.finish(input);
+		islandCodec2.encode(output, forwarded(argument0_2));
+		return void 0;
+	}]);
+	const held = Island.proxySlot<Gathering, Gathering | Ref<Gathering>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value2) => {
+		if (drop0 !== void 0) {
+			drop0(value2);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyShared(held, call, gatherer);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:3022", call);
+		const value3 = Island.rustString.decode(answer);
+		Island.finish(answer);
+		return value3;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export type SettingsRecord<Self> = {
+	"settings"<Gathered>(arg0: Self, dictionary3: {
+		readonly default: () => Gathered;
+	}, dictionary4: {
+		"extend"<
+			Taken,
+			Made
+		>(value: Gathered | Ref<Gathered>, iterator: Taken, takenRecord: {
+			readonly intoIter: (value: Taken) => Made;
+			readonly intoIter_0: {
+				readonly next: (iterator: Made, caller0?: LocationType) => OptionType<Setting>;
+				readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+				readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+				readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<Setting>) | undefined;
+				readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<Setting>) | undefined;
+				"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: Setting) => Folded): Folded;
+				"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+				"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+				"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Setting>;
+				"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Setting>;
+				"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+				"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+				"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+				"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Setting>;
+				"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Setting>;
+				"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Setting>;
+				"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<Setting>;
+				"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+				readonly Item_drop?: ((value: Setting) => void) | undefined;
+			};
+			readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+			readonly Item_drop?: ((value: Setting) => void) | undefined;
+		}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+		"extendOne"?(value: Gathered | Ref<Gathered>, item: Setting, at?: LocationType): undefined;
+		"extendReserve"?(value: Gathered | Ref<Gathered>, additional: number | bigint, at?: LocationType): undefined;
+	}, required0: SortLayout, caller0?: LocationType, drop1?: (value: Gathered) => void): Gathered;
+};
+export function settings<Gathered>(self: Roster, dictionary1: {
+	readonly default: () => Gathered;
+}, dictionary2: {
+	"extend"<
+		Taken,
+		Made
+	>(value: Gathered | Ref<Gathered>, iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made, caller0?: LocationType) => OptionType<Setting>;
+			readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<Setting>) | undefined;
+			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<Setting>) | undefined;
+			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: Setting) => Folded): Folded;
+			"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Setting>;
+			"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Setting>;
+			"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Setting>;
+			"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Setting>;
+			"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Setting>;
+			"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<Setting>;
+			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+			readonly Item_drop?: ((value: Setting) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: Setting) => void) | undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: Gathered | Ref<Gathered>, item: Setting, at?: LocationType): undefined;
+	"extendReserve"?(value: Gathered | Ref<Gathered>, additional: number | bigint, at?: LocationType): undefined;
+}, drop0?: (value: Gathered) => void): Gathered {
+	let gathered2: Gathered = dictionary1.default();
+	let live = true;
+	{
+		let unwound = false;
+		try {
+			dictionary2.extend(ref(() => {
+				return gathered2;
+			}, (value: Gathered) => {
+				gathered2 = value;
+			}), Iter.map(Vec.iter(self[0]), (name: RustStringType): Setting => {
+				return { level: Result.unwrapOr(U8.tryCast(IntegerCrossing.wideHybrid(RustString.len(name)), "usize"), 255) } satisfies Setting;
+			}), {
+				intoIter: (value: MapIter<RustStringType, Setting>) => {
+					return value;
+				},
+				intoIter_0: {
+					next: (iterator: MapIter<RustStringType, Setting>) => {
+						return Iter.next(iterator);
+					},
+					sizeHint: (iterator: MapIter<RustStringType, Setting>) => {
+						return IntegerCrossing.pair(Iter.sizeHint(iterator), (crossed) => {
+							return IntegerCrossing.wideHybrid(crossed);
+						}, (crossed2) => {
+							return Option.map(crossed2, (crossed3) => {
+								return IntegerCrossing.wideHybrid(crossed3);
+							});
+						});
+					}
+				}
+			}, panicSite13);
+			live = false;
+			return gathered2;
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(gathered2);
+					}
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (live) {
+					if (drop0 !== void 0) {
+						drop0(gathered2);
+					}
+				}
+			}
+		}
+	}
+}
+export function settled<Settled>(settings2: Settled, dictionary1: SettingsRecord<Settled>, drop0?: (value: Settled) => void): RustStringType {
+	const forwarded = (argument0_: Settled): __RydshiftIslandValuebd1ed55c627ecc43 => {
+		return dictionary1.settings(argument0_, impl218, impl217, {
+			size: 8,
+			align: 8,
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "fixtures_islands::__rydshift_island_values::__RydshiftIslandValuebd1ed55c627ecc43",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		}, panicSite14, dropGlue8);
+	};
+	const proxies = Island.proxies(island, [(receiver, input, output) => {
+		const argument0_2 = Island.proxyRead(held, receiver);
+		Island.finish(input);
+		islandCodec3.encode(output, forwarded(argument0_2));
+		return void 0;
+	}]);
+	const held = Island.proxySlot<Settled, Settled | Ref<Settled>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value2) => {
+		if (drop0 !== void 0) {
+			drop0(value2);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyShared(held, call, settings2);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:3027", call);
+		const value3 = Island.rustString.decode(answer);
+		Island.finish(answer);
+		return value3;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export type Relay = {
+	name: string;
+	left: number;
+	inner: OptionType<Relay>;
+};
+export function next(self: Relay): OptionType<number> {
+	const try_: OptionType<number> = U32.checkedSub(self.left, 1);
+	if (try_ === null) {
+		return null;
+	}
+	const value: number = unwrapSome<number>(try_);
+	self.left = value;
+	return some(self.left);
+}
+export function byRef(self: Relay): Relay {
+	let v!: Relay;
+	let v2!: Arguments;
+	const args: [string] = [self.name] satisfies [string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", " lends by reference\n"], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Relay;
+	let patternValue: Ref<OptionType<Relay>> = fieldRef(self, "inner");
+	let matched: boolean = false;
+	let inner!: Relay;
+	if (!matched && true && patternValue.v !== null && (inner = patternValue.v, true)) {
+		matched = true;
+		v3 = inner;
+	}
+	if (!matched && true && patternValue.v === null) {
+		matched = true;
+		v3 = self;
+	}
+	if (!matched) {
+		v3 = panicLiteral("internal error: entered unreachable code: no match arm matched");
+	}
+	v = v3;
+	return v;
+}
+export function splitWalk<Walking>(walking: Walking, dictionary1: {
+	readonly next: (iterator: Walking, caller0?: LocationType) => OptionType<number>;
+	readonly sizeHint?: ((iterator: Walking, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+	readonly count?: ((iterator: Walking, caller0?: LocationType) => number | bigint) | undefined;
+	readonly last?: ((iterator: Walking, caller0?: LocationType) => OptionType<number>) | undefined;
+	readonly nth?: ((iterator: Walking, index: number | bigint, caller0?: LocationType) => OptionType<number>) | undefined;
+	"fold"?<Folded>(iterator: Walking, initial: Folded, folder: (accumulated: Folded, value: number) => Folded): Folded;
+	"any"?(iterator: Walking, value: unknown, caller0?: LocationType): boolean;
+	"all"?(iterator: Walking, value: unknown, caller0?: LocationType): boolean;
+	"find"?(iterator: Walking, value: unknown, caller0?: LocationType): OptionType<number>;
+	"rfind"?(iterator: Walking, value: unknown, caller0?: LocationType): OptionType<number>;
+	"position"?(iterator: Walking, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"rposition"?(iterator: Walking, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+	"forEach"?(iterator: Walking, value: unknown, caller0?: LocationType): undefined;
+	"reduce"?(iterator: Walking, value: unknown, caller0?: LocationType): OptionType<number>;
+	"maxBy"?(iterator: Walking, value: unknown, caller0?: LocationType): OptionType<number>;
+	"minBy"?(iterator: Walking, value: unknown, caller0?: LocationType): OptionType<number>;
+	"nthBack"?(iterator: Walking, index: number | bigint, caller0?: LocationType): OptionType<number>;
+	"findMap"?<Mapped>(iterator: Walking, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+} & {
+	readonly Item_drop?: ((value: number) => void) | undefined;
+}, drop0?: (value: Walking) => void): [number[], number[]] {
+	const forwarded = (argument0_: Walking): OptionType<number> => {
+		return Iter.next(Iter.fromRecordHybrid(argument0_, dictionary1));
+	};
+	const forwarded2 = (argument0_3: Walking): [number | bigint, OptionType<number | bigint>] => {
+		return IntegerCrossing.pair(Iter.sizeHint(Iter.fromRecordHybrid(argument0_3, dictionary1)), (crossed) => {
+			return IntegerCrossing.wideHybrid(crossed);
+		}, (crossed2) => {
+			return Option.map(crossed2, (crossed3) => {
+				return IntegerCrossing.wideHybrid(crossed3);
+			});
+		});
+	};
+	const forwarded3 = (argument0_5: Walking, argument1_: __RydshiftIslandValue78b86fe93e7efe21): undefined => {
+		let live = true;
+		let live2 = true;
+		{
+			let unwound4 = false;
+			try {
+				{
+					let unwound3 = false;
+					try {
+						live = false;
+						const held2: Walking = argument0_5;
+						let s!: {
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
+						}["call"];
+						let live3 = true;
+						{
+							let unwound = false;
+							try {
+								live2 = false;
+								let callable: __RydshiftIslandValue78b86fe93e7efe21 = argument1_;
+								let owned = true;
+								s = Closure.owning((argument0_6: number): undefined => {
+									return callMut21(callable, [argument0_6] satisfies [number]);
+								}, (): void => {
+									if (owned) {
+										dropGlue9(callable);
+									}
+								});
+								live3 = false;
+							} catch (thrown) {
+								unwound = true;
+								unwinding(thrown, () => {
+									if (live3) {
+										if (drop0 !== void 0) {
+											drop0(held2);
+										}
+									}
+								});
+								throw thrown;
+							} finally {
+								if (!unwound) {
+									if (live3) {
+										if (drop0 !== void 0) {
+											drop0(held2);
+										}
+									}
+								}
+							}
+						}
+						const closure: {
+							"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
+						}["call"] = s;
+						let v!: undefined;
+						{
+							let unwound2 = false;
+							try {
+								v = Iter.forEach(Iter.fromRecordHybrid(held2, dictionary1, drop0), closure);
+							} catch (thrown2) {
+								unwound2 = true;
+								unwinding(thrown2, () => {
+									Closure.drop(closure);
+								});
+								throw thrown2;
+							} finally {
+								if (!unwound2) {
+									Closure.drop(closure);
+								}
+							}
+						}
+						return;
+					} catch (thrown3) {
+						unwound3 = true;
+						unwinding(thrown3, () => {
+							if (live2) {
+								dropGlue9(argument1_);
+							}
+						});
+						throw thrown3;
+					} finally {
+						if (!unwound3) {
+							if (live2) {
+								dropGlue9(argument1_);
+							}
+						}
+					}
+				}
+			} catch (thrown4) {
+				unwound4 = true;
+				unwinding(thrown4, () => {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_5);
+						}
+					}
+				});
+				throw thrown4;
+			} finally {
+				if (!unwound4) {
+					if (live) {
+						if (drop0 !== void 0) {
+							drop0(argument0_5);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded4 = (argument0_8: Walking): Walking => {
+		const impl = dictionary1;
+		let provided!: Walking;
+		const own2 = Reflect.get(impl, "byRef");
+		if (own2 !== void 0) {
+			provided = own2(argument0_8, panicSite15);
+		} else {
+			provided = argument0_8;
+		}
+		return provided;
+	};
+	const forwarded5 = (argument0_10: Walking): __RydshiftIslandValue8dfc06b3ff9c62a2 => {
+		let live4 = true;
+		{
+			let unwound5 = false;
+			try {
+				const impl8 = dictionary1;
+				let provided2!: __RydshiftIslandValue8dfc06b3ff9c62a2;
+				const own3 = Reflect.get(impl8, "collect");
+				if (own3 !== void 0) {
+					live4 = false;
+					provided2 = own3(argument0_10, impl183, Location.stdAt(stdSite1), dropGlue10);
+				} else {
+					live4 = false;
+					provided2 = impl183.fromIter<Walking, Walking>(argument0_10, {
+						intoIter: (value: Walking) => {
+							return value;
+						},
+						intoIter_0: dictionary1,
+						IntoIter_drop: drop0,
+						Item_drop: dictionary1.Item_drop
+					}, Location.stdAt(stdSite1), drop0);
+				}
+				return provided2;
+			} catch (thrown5) {
+				unwound5 = true;
+				unwinding(thrown5, () => {
+					if (live4) {
+						if (drop0 !== void 0) {
+							drop0(argument0_10);
+						}
+					}
+				});
+				throw thrown5;
+			} finally {
+				if (!unwound5) {
+					if (live4) {
+						if (drop0 !== void 0) {
+							drop0(argument0_10);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded6 = (argument0_12: Walking, argument1_3: __RydshiftIslandValue4206f485f94844b6): [__RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue6db92bb45bd36ae5] => {
+		let live5 = true;
+		let live6 = true;
+		{
+			let unwound9 = false;
+			try {
+				{
+					let unwound8 = false;
+					try {
+						const impl9 = dictionary1;
+						let provided3!: [__RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue6db92bb45bd36ae5];
+						const own5 = Reflect.get(impl9, "partition");
+						if (own5 !== void 0) {
+							live5 = false;
+							const s3: Walking = argument0_12;
+							live6 = false;
+							provided3 = own5(s3, argument1_3, impl132, impl131, panicSite16, dropGlue12, dropGlue11);
+						} else {
+							live5 = false;
+							const held3: Walking = argument0_12;
+							let s2!: {
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+							}["call"];
+							let live7 = true;
+							{
+								let unwound6 = false;
+								try {
+									live6 = false;
+									let callable2: __RydshiftIslandValue4206f485f94844b6 = argument1_3;
+									let owned2 = true;
+									s2 = Closure.owning((argument0_13: number): boolean => {
+										return callMut8(callable2, [argument0_13] satisfies [number]);
+									}, (): void => {
+										if (owned2) {
+											dropGlue11(callable2);
+										}
+									});
+									live7 = false;
+								} catch (thrown6) {
+									unwound6 = true;
+									unwinding(thrown6, () => {
+										if (live7) {
+											if (drop0 !== void 0) {
+												drop0(held3);
+											}
+										}
+									});
+									throw thrown6;
+								} finally {
+									if (!unwound6) {
+										if (live7) {
+											if (drop0 !== void 0) {
+												drop0(held3);
+											}
+										}
+									}
+								}
+							}
+							const closure2: {
+								"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+							}["call"] = s2;
+							let v2!: [__RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue6db92bb45bd36ae5];
+							{
+								let unwound7 = false;
+								try {
+									v2 = Iter.partitionInto<[__RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue6db92bb45bd36ae5], number>(Iter.fromRecordHybrid(held3, dictionary1, drop0), closure2, [impl132.default(), impl132.default()], [impl131, impl131], dictionary1.Item_drop, dropGlue12, dropGlue12);
+								} catch (thrown7) {
+									unwound7 = true;
+									unwinding(thrown7, () => {
+										Closure.drop(closure2);
+									});
+									throw thrown7;
+								} finally {
+									if (!unwound7) {
+										Closure.drop(closure2);
+									}
+								}
+							}
+							provided3 = v2;
+						}
+						return provided3;
+					} catch (thrown8) {
+						unwound8 = true;
+						unwinding(thrown8, () => {
+							if (live6) {
+								dropGlue11(argument1_3);
+							}
+						});
+						throw thrown8;
+					} finally {
+						if (!unwound8) {
+							if (live6) {
+								dropGlue11(argument1_3);
+							}
+						}
+					}
+				}
+			} catch (thrown9) {
+				unwound9 = true;
+				unwinding(thrown9, () => {
+					if (live5) {
+						if (drop0 !== void 0) {
+							drop0(argument0_12);
+						}
+					}
+				});
+				throw thrown9;
+			} finally {
+				if (!unwound9) {
+					if (live5) {
+						if (drop0 !== void 0) {
+							drop0(argument0_12);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded7 = (argument0_15: Walking, argument1_5: __RydshiftIslandValue8af85cecbe09e575): boolean => {
+		let live8 = true;
+		{
+			let unwound11 = false;
+			try {
+				const s4: Walking = argument0_15;
+				live8 = false;
+				let callable3: __RydshiftIslandValue8af85cecbe09e575 = argument1_5;
+				let owned3 = true;
+				const closure3: {
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				}["call"] = Closure.owning((argument0_16: number): boolean => {
+					return callMut25(callable3, [argument0_16] satisfies [number]);
+				}, (): void => {
+					if (owned3) {
+						dropGlue13(callable3);
+					}
+				});
+				let v3!: boolean;
+				{
+					let unwound10 = false;
+					try {
+						v3 = Iter.any(Iter.fromRecordHybrid(s4, dictionary1), closure3);
+					} catch (thrown10) {
+						unwound10 = true;
+						unwinding(thrown10, () => {
+							Closure.drop(closure3);
+						});
+						throw thrown10;
+					} finally {
+						if (!unwound10) {
+							Closure.drop(closure3);
+						}
+					}
+				}
+				return v3;
+			} catch (thrown11) {
+				unwound11 = true;
+				unwinding(thrown11, () => {
+					if (live8) {
+						dropGlue13(argument1_5);
+					}
+				});
+				throw thrown11;
+			} finally {
+				if (!unwound11) {
+					if (live8) {
+						dropGlue13(argument1_5);
+					}
+				}
+			}
+		}
+	};
+	const forwarded8 = (argument0_18: Walking, argument1_7: __RydshiftIslandValue5898fed0fd3f3126): OptionType<number> => {
+		let live9 = true;
+		{
+			let unwound13 = false;
+			try {
+				const s5: Walking = argument0_18;
+				live9 = false;
+				let callable4: __RydshiftIslandValue5898fed0fd3f3126 = argument1_7;
+				let owned4 = true;
+				const closure4: {
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				}["call"] = Closure.owning((argument0_19: number): boolean => {
+					return callMut11(callable4, [argument0_19] satisfies [number]);
+				}, (): void => {
+					if (owned4) {
+						dropGlue14(callable4);
+					}
+				});
+				let v4!: OptionType<number>;
+				{
+					let unwound12 = false;
+					try {
+						v4 = Iter.find(Iter.fromRecordHybrid(s5, dictionary1), closure4, dictionary1.Item_drop);
+					} catch (thrown12) {
+						unwound12 = true;
+						unwinding(thrown12, () => {
+							Closure.drop(closure4);
+						});
+						throw thrown12;
+					} finally {
+						if (!unwound12) {
+							Closure.drop(closure4);
+						}
+					}
+				}
+				return v4;
+			} catch (thrown13) {
+				unwound13 = true;
+				unwinding(thrown13, () => {
+					if (live9) {
+						dropGlue14(argument1_7);
+					}
+				});
+				throw thrown13;
+			} finally {
+				if (!unwound13) {
+					if (live9) {
+						dropGlue14(argument1_7);
+					}
+				}
+			}
+		}
+	};
+	const forwarded9 = (argument0_21: Walking, argument1_9: __RydshiftIslandValue68ddb67518d11340): OptionType<__RydshiftIslandValue67fb32a0c0ae25da> => {
+		let live10 = true;
+		{
+			let unwound15 = false;
+			try {
+				const s6: Walking = argument0_21;
+				live10 = false;
+				let callable5: __RydshiftIslandValue68ddb67518d11340 = argument1_9;
+				let owned5 = true;
+				const closure5: {
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): OptionType<__RydshiftIslandValue67fb32a0c0ae25da>;
+				}["call"] = Closure.owning((argument0_22: number): OptionType<__RydshiftIslandValue67fb32a0c0ae25da> => {
+					return callMut15(callable5, [argument0_22] satisfies [number]);
+				}, (): void => {
+					if (owned5) {
+						dropGlue15(callable5);
+					}
+				});
+				let v5!: OptionType<__RydshiftIslandValue67fb32a0c0ae25da>;
+				{
+					let unwound14 = false;
+					try {
+						v5 = Iter.findMap(Iter.fromRecordHybrid(s6, dictionary1), closure5);
+					} catch (thrown14) {
+						unwound14 = true;
+						unwinding(thrown14, () => {
+							Closure.drop(closure5);
+						});
+						throw thrown14;
+					} finally {
+						if (!unwound14) {
+							Closure.drop(closure5);
+						}
+					}
+				}
+				return v5;
+			} catch (thrown15) {
+				unwound15 = true;
+				unwinding(thrown15, () => {
+					if (live10) {
+						dropGlue15(argument1_9);
+					}
+				});
+				throw thrown15;
+			} finally {
+				if (!unwound15) {
+					if (live10) {
+						dropGlue15(argument1_9);
+					}
+				}
+			}
+		}
+	};
+	const forwarded10 = (argument0_24: Walking, argument1_11: __RydshiftIslandValuec153c6a2def6fde2): OptionType<number | bigint> => {
+		let live11 = true;
+		{
+			let unwound17 = false;
+			try {
+				const s7: Walking = argument0_24;
+				live11 = false;
+				let callable6: __RydshiftIslandValuec153c6a2def6fde2 = argument1_11;
+				let owned6 = true;
+				const closure6: {
+					"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): boolean;
+				}["call"] = Closure.owning((argument0_25: number): boolean => {
+					return callMut33(callable6, [argument0_25] satisfies [number]);
+				}, (): void => {
+					if (owned6) {
+						dropGlue16(callable6);
+					}
+				});
+				let v6!: OptionType<number>;
+				{
+					let unwound16 = false;
+					try {
+						v6 = Iter.position(Iter.fromRecordHybrid(s7, dictionary1), closure6);
+					} catch (thrown16) {
+						unwound16 = true;
+						unwinding(thrown16, () => {
+							Closure.drop(closure6);
+						});
+						throw thrown16;
+					} finally {
+						if (!unwound16) {
+							Closure.drop(closure6);
+						}
+					}
+				}
+				return Option.map(v6, (crossed4) => {
+					return IntegerCrossing.wideHybrid(crossed4);
+				});
+			} catch (thrown17) {
+				unwound17 = true;
+				unwinding(thrown17, () => {
+					if (live11) {
+						dropGlue16(argument1_11);
+					}
+				});
+				throw thrown17;
+			} finally {
+				if (!unwound17) {
+					if (live11) {
+						dropGlue16(argument1_11);
+					}
+				}
+			}
+		}
+	};
+	const forwarded11 = (argument0_27: Walking, argument1_13: __RydshiftIslandValuec3f250df26e9933d): OptionType<number> => {
+		let live12 = true;
+		let live13 = true;
+		{
+			let unwound21 = false;
+			try {
+				{
+					let unwound20 = false;
+					try {
+						const impl12 = dictionary1;
+						let provided4!: OptionType<number>;
+						const own14 = Reflect.get(impl12, "maxByKey");
+						if (own14 !== void 0) {
+							live12 = false;
+							const s10: Walking = argument0_27;
+							live13 = false;
+							provided4 = own14(s10, argument1_13, impl83, impl84, {
+								...impl85,
+								isEq: true
+							}, panicSite17, dropGlue18, dropGlue17);
+						} else {
+							const own13 = Reflect.get(impl12, "map");
+							if (own13 !== void 0) {
+								live12 = false;
+								const s9: Walking = argument0_27;
+								live13 = false;
+								const held5: __RydshiftIslandValuec3f250df26e9933d = argument1_13;
+								const callable8 = Closure.callable((argument0: number) => {
+									return callMut34(held5, [argument0]);
+								}, held5, () => {
+									return dropGlue17(held5);
+								});
+								const key = callable8;
+								own13(s9, (item: never) => {
+									return [key(item), item];
+								}, Location.stdAt(stdSite2), dropGlue19, dropGlue17);
+								throw new TypeError("an impl's own map gave back a Map");
+							} else {
+								live12 = false;
+								const held4: Walking = argument0_27;
+								let s8!: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue46c26336b0cfc720;
+								}["call"];
+								let live14 = true;
+								{
+									let unwound18 = false;
+									try {
+										live13 = false;
+										let callable7: __RydshiftIslandValuec3f250df26e9933d = argument1_13;
+										let owned7 = true;
+										s8 = Closure.owning((argument0_28: number): __RydshiftIslandValue46c26336b0cfc720 => {
+											return callMut34(callable7, [argument0_28] satisfies [number]);
+										}, (): void => {
+											if (owned7) {
+												dropGlue17(callable7);
+											}
+										});
+										live14 = false;
+									} catch (thrown18) {
+										unwound18 = true;
+										unwinding(thrown18, () => {
+											if (live14) {
+												if (drop0 !== void 0) {
+													drop0(held4);
+												}
+											}
+										});
+										throw thrown18;
+									} finally {
+										if (!unwound18) {
+											if (live14) {
+												if (drop0 !== void 0) {
+													drop0(held4);
+												}
+											}
+										}
+									}
+								}
+								const closure7: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue46c26336b0cfc720;
+								}["call"] = s8;
+								let v7!: OptionType<number>;
+								{
+									let unwound19 = false;
+									try {
+										v7 = Iter.maxByKey(Iter.fromRecordHybrid(held4, dictionary1, drop0), closure7, impl83, impl84, dictionary1.Item_drop, dropGlue18);
+									} catch (thrown19) {
+										unwound19 = true;
+										unwinding(thrown19, () => {
+											Closure.drop(closure7);
+										});
+										throw thrown19;
+									} finally {
+										if (!unwound19) {
+											Closure.drop(closure7);
+										}
+									}
+								}
+								provided4 = v7;
+							}
+						}
+						return provided4;
+					} catch (thrown20) {
+						unwound20 = true;
+						unwinding(thrown20, () => {
+							if (live13) {
+								dropGlue17(argument1_13);
+							}
+						});
+						throw thrown20;
+					} finally {
+						if (!unwound20) {
+							if (live13) {
+								dropGlue17(argument1_13);
+							}
+						}
+					}
+				}
+			} catch (thrown21) {
+				unwound21 = true;
+				unwinding(thrown21, () => {
+					if (live12) {
+						if (drop0 !== void 0) {
+							drop0(argument0_27);
+						}
+					}
+				});
+				throw thrown21;
+			} finally {
+				if (!unwound21) {
+					if (live12) {
+						if (drop0 !== void 0) {
+							drop0(argument0_27);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded12 = (argument0_30: Walking, argument1_15: __RydshiftIslandValue60b4c3f9d93d1d2c): OptionType<number> => {
+		let live15 = true;
+		let live16 = true;
+		{
+			let unwound25 = false;
+			try {
+				{
+					let unwound24 = false;
+					try {
+						const impl13 = dictionary1;
+						let provided5!: OptionType<number>;
+						const own17 = Reflect.get(impl13, "minByKey");
+						if (own17 !== void 0) {
+							live15 = false;
+							const s13: Walking = argument0_30;
+							live16 = false;
+							provided5 = own17(s13, argument1_15, impl94, impl95, {
+								...impl96,
+								isEq: true
+							}, panicSite18, dropGlue21, dropGlue20);
+						} else {
+							const own16 = Reflect.get(impl13, "map");
+							if (own16 !== void 0) {
+								live15 = false;
+								const s12: Walking = argument0_30;
+								live16 = false;
+								const held7: __RydshiftIslandValue60b4c3f9d93d1d2c = argument1_15;
+								const callable10 = Closure.callable((argument0: number) => {
+									return callMut12(held7, [argument0]);
+								}, held7, () => {
+									return dropGlue20(held7);
+								});
+								const key2 = callable10;
+								own16(s12, (item: never) => {
+									return [key2(item), item];
+								}, Location.stdAt(stdSite3), dropGlue22, dropGlue20);
+								throw new TypeError("an impl's own map gave back a Map");
+							} else {
+								live15 = false;
+								const held6: Walking = argument0_30;
+								let s11!: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue586c36ca7d07ad32;
+								}["call"];
+								let live17 = true;
+								{
+									let unwound22 = false;
+									try {
+										live16 = false;
+										let callable9: __RydshiftIslandValue60b4c3f9d93d1d2c = argument1_15;
+										let owned8 = true;
+										s11 = Closure.owning((argument0_31: number): __RydshiftIslandValue586c36ca7d07ad32 => {
+											return callMut12(callable9, [argument0_31] satisfies [number]);
+										}, (): void => {
+											if (owned8) {
+												dropGlue20(callable9);
+											}
+										});
+										live17 = false;
+									} catch (thrown22) {
+										unwound22 = true;
+										unwinding(thrown22, () => {
+											if (live17) {
+												if (drop0 !== void 0) {
+													drop0(held6);
+												}
+											}
+										});
+										throw thrown22;
+									} finally {
+										if (!unwound22) {
+											if (live17) {
+												if (drop0 !== void 0) {
+													drop0(held6);
+												}
+											}
+										}
+									}
+								}
+								const closure8: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue586c36ca7d07ad32;
+								}["call"] = s11;
+								let v8!: OptionType<number>;
+								{
+									let unwound23 = false;
+									try {
+										v8 = Iter.minByKey(Iter.fromRecordHybrid(held6, dictionary1, drop0), closure8, impl94, impl95, dictionary1.Item_drop, dropGlue21);
+									} catch (thrown23) {
+										unwound23 = true;
+										unwinding(thrown23, () => {
+											Closure.drop(closure8);
+										});
+										throw thrown23;
+									} finally {
+										if (!unwound23) {
+											Closure.drop(closure8);
+										}
+									}
+								}
+								provided5 = v8;
+							}
+						}
+						return provided5;
+					} catch (thrown24) {
+						unwound24 = true;
+						unwinding(thrown24, () => {
+							if (live16) {
+								dropGlue20(argument1_15);
+							}
+						});
+						throw thrown24;
+					} finally {
+						if (!unwound24) {
+							if (live16) {
+								dropGlue20(argument1_15);
+							}
+						}
+					}
+				}
+			} catch (thrown25) {
+				unwound25 = true;
+				unwinding(thrown25, () => {
+					if (live15) {
+						if (drop0 !== void 0) {
+							drop0(argument0_30);
+						}
+					}
+				});
+				throw thrown25;
+			} finally {
+				if (!unwound25) {
+					if (live15) {
+						if (drop0 !== void 0) {
+							drop0(argument0_30);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded13 = (argument0_33: Walking): __RydshiftIslandValuea847994522b5a2d5 => {
+		let live18 = true;
+		{
+			let unwound26 = false;
+			try {
+				const impl14 = dictionary1;
+				let provided6!: __RydshiftIslandValuea847994522b5a2d5;
+				const own19 = Reflect.get(impl14, "sum");
+				if (own19 !== void 0) {
+					live18 = false;
+					provided6 = own19(argument0_33, impl206, Location.stdAt(stdSite4), dropGlue23);
+				} else {
+					live18 = false;
+					provided6 = impl206.sum<Walking>(argument0_33, dictionary1, Location.stdAt(stdSite4), drop0);
+				}
+				return provided6;
+			} catch (thrown26) {
+				unwound26 = true;
+				unwinding(thrown26, () => {
+					if (live18) {
+						if (drop0 !== void 0) {
+							drop0(argument0_33);
+						}
+					}
+				});
+				throw thrown26;
+			} finally {
+				if (!unwound26) {
+					if (live18) {
+						if (drop0 !== void 0) {
+							drop0(argument0_33);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded14 = (argument0_35: Walking): __RydshiftIslandValue2221f73dc96a82a0 => {
+		let live19 = true;
+		{
+			let unwound27 = false;
+			try {
+				const impl15 = dictionary1;
+				let provided7!: __RydshiftIslandValue2221f73dc96a82a0;
+				const own21 = Reflect.get(impl15, "product");
+				if (own21 !== void 0) {
+					live19 = false;
+					provided7 = own21(argument0_35, impl49, Location.stdAt(stdSite5), dropGlue24);
+				} else {
+					live19 = false;
+					provided7 = impl49.product<Walking>(argument0_35, dictionary1, Location.stdAt(stdSite5), drop0);
+				}
+				return provided7;
+			} catch (thrown27) {
+				unwound27 = true;
+				unwinding(thrown27, () => {
+					if (live19) {
+						if (drop0 !== void 0) {
+							drop0(argument0_35);
+						}
+					}
+				});
+				throw thrown27;
+			} finally {
+				if (!unwound27) {
+					if (live19) {
+						if (drop0 !== void 0) {
+							drop0(argument0_35);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded15 = (argument0_37: Walking, argument1_17: __RydshiftIslandValue9339f07f343b7bf7): OrderingType => {
+		let live20 = true;
+		let live21 = true;
+		{
+			let unwound30 = false;
+			try {
+				{
+					let unwound29 = false;
+					try {
+						const impl16 = dictionary1;
+						let provided8!: OrderingType;
+						const own24 = Reflect.get(impl16, "cmp");
+						if (own24 !== void 0) {
+							live20 = false;
+							const s16: Walking = argument0_37;
+							live21 = false;
+							provided8 = own24(s16, argument1_17, impl192, U32.Ord, U32.PartialOrd, {
+								...U32.PartialEq,
+								isEq: true
+							}, panicSite19, dropGlue25);
+						} else {
+							const own23 = Reflect.get(impl16, "cmpBy");
+							if (own23 !== void 0) {
+								live20 = false;
+								const s15: Walking = argument0_37;
+								live21 = false;
+								const compared = U32.Ord;
+								provided8 = own23(s15, argument1_17, (left: never, right: never) => {
+									return compared.cmp(left, right);
+								}, impl192, Location.stdAt(stdSite6), dropGlue25);
+							} else {
+								live20 = false;
+								const held8: Walking = argument0_37;
+								let s14!: IterType<number>;
+								let live22 = true;
+								{
+									let unwound28 = false;
+									try {
+										live21 = false;
+										const iterable = impl192;
+										s14 = Iter.fromRecordHybrid(iterable.intoIter(argument1_17), iterable.intoIter_0, iterable.IntoIter_drop);
+										live22 = false;
+									} catch (thrown28) {
+										unwound28 = true;
+										unwinding(thrown28, () => {
+											if (live22) {
+												if (drop0 !== void 0) {
+													drop0(held8);
+												}
+											}
+										});
+										throw thrown28;
+									} finally {
+										if (!unwound28) {
+											if (live22) {
+												if (drop0 !== void 0) {
+													drop0(held8);
+												}
+											}
+										}
+									}
+								}
+								provided8 = Iter.cmp(Iter.fromRecordHybrid(held8, dictionary1, drop0), s14, U32.Ord, dictionary1.Item_drop);
+							}
+						}
+						return provided8;
+					} catch (thrown29) {
+						unwound29 = true;
+						unwinding(thrown29, () => {
+							if (live21) {
+								dropGlue25(argument1_17);
+							}
+						});
+						throw thrown29;
+					} finally {
+						if (!unwound29) {
+							if (live21) {
+								dropGlue25(argument1_17);
+							}
+						}
+					}
+				}
+			} catch (thrown30) {
+				unwound30 = true;
+				unwinding(thrown30, () => {
+					if (live20) {
+						if (drop0 !== void 0) {
+							drop0(argument0_37);
+						}
+					}
+				});
+				throw thrown30;
+			} finally {
+				if (!unwound30) {
+					if (live20) {
+						if (drop0 !== void 0) {
+							drop0(argument0_37);
+						}
+					}
+				}
+			}
+		}
+	};
+	const forwarded16 = (argument0_39: Walking, argument1_19: __RydshiftIslandValue88c19a767f84148d): boolean => {
+		let live23 = true;
+		let live24 = true;
+		{
+			let unwound34 = false;
+			try {
+				{
+					let unwound33 = false;
+					try {
+						const impl17 = dictionary1;
+						let provided9!: boolean;
+						const own27 = Reflect.get(impl17, "isSortedByKey");
+						if (own27 !== void 0) {
+							live23 = false;
+							const s19: Walking = argument0_39;
+							live24 = false;
+							provided9 = own27(s19, argument1_19, impl38, {
+								...impl39,
+								isEq: false
+							}, panicSite20, dropGlue26, dropGlue27);
+						} else {
+							const own26 = Reflect.get(impl17, "map");
+							if (own26 !== void 0) {
+								live23 = false;
+								const s18: Walking = argument0_39;
+								live24 = false;
+								const held10: __RydshiftIslandValue88c19a767f84148d = argument1_19;
+								const callable12 = Closure.callable((argument0: number) => {
+									return callMut23(held10, [argument0]);
+								}, held10, () => {
+									return dropGlue26(held10);
+								});
+								own26(s18, callable12, Location.stdAt(stdSite7), dropGlue27, dropGlue26);
+								throw new TypeError("an impl's own map gave back a Map");
+							} else {
+								live23 = false;
+								const held9: Walking = argument0_39;
+								let s17!: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue1d86023237eab6c2;
+								}["call"];
+								let live25 = true;
+								{
+									let unwound31 = false;
+									try {
+										live24 = false;
+										let callable11: __RydshiftIslandValue88c19a767f84148d = argument1_19;
+										let owned9 = true;
+										s17 = Closure.owning((argument0_40: number): __RydshiftIslandValue1d86023237eab6c2 => {
+											return callMut23(callable11, [argument0_40] satisfies [number]);
+										}, (): void => {
+											if (owned9) {
+												dropGlue26(callable11);
+											}
+										});
+										live25 = false;
+									} catch (thrown31) {
+										unwound31 = true;
+										unwinding(thrown31, () => {
+											if (live25) {
+												if (drop0 !== void 0) {
+													drop0(held9);
+												}
+											}
+										});
+										throw thrown31;
+									} finally {
+										if (!unwound31) {
+											if (live25) {
+												if (drop0 !== void 0) {
+													drop0(held9);
+												}
+											}
+										}
+									}
+								}
+								const closure9: {
+									"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): __RydshiftIslandValue1d86023237eab6c2;
+								}["call"] = s17;
+								let v9!: boolean;
+								{
+									let unwound32 = false;
+									try {
+										v9 = Iter.isSortedByKey(Iter.fromRecordHybrid(held9, dictionary1, drop0), closure9, impl38, dropGlue27);
+									} catch (thrown32) {
+										unwound32 = true;
+										unwinding(thrown32, () => {
+											Closure.drop(closure9);
+										});
+										throw thrown32;
+									} finally {
+										if (!unwound32) {
+											Closure.drop(closure9);
+										}
+									}
+								}
+								provided9 = v9;
+							}
+						}
+						return provided9;
+					} catch (thrown33) {
+						unwound33 = true;
+						unwinding(thrown33, () => {
+							if (live24) {
+								dropGlue26(argument1_19);
+							}
+						});
+						throw thrown33;
+					} finally {
+						if (!unwound33) {
+							if (live24) {
+								dropGlue26(argument1_19);
+							}
+						}
+					}
+				}
+			} catch (thrown34) {
+				unwound34 = true;
+				unwinding(thrown34, () => {
+					if (live23) {
+						if (drop0 !== void 0) {
+							drop0(argument0_39);
+						}
+					}
+				});
+				throw thrown34;
+			} finally {
+				if (!unwound34) {
+					if (live23) {
+						if (drop0 !== void 0) {
+							drop0(argument0_39);
+						}
+					}
+				}
+			}
+		}
+	};
+	const proxies = Island.proxies(island, [
+		(receiver, input, output) => {
+			const argument0_2 = Island.proxyChanged(held, receiver);
+			Island.finish(input);
+			Island.option(Island.u32).encode(output, forwarded(argument0_2));
+			return void 0;
+		},
+		(receiver2, input2, output2) => {
+			const argument0_4 = Island.proxyRead(held, receiver2);
+			Island.finish(input2);
+			Island.of<[number | bigint, OptionType<number | bigint>]>({
+				encode: (writer, value) => {
+					Island.usize.encode(writer, value[0]);
+					Island.option(Island.usize).encode(writer, value[1]);
+				},
+				decode: (reader) => {
+					return [Island.usize.decode(reader), Island.option(Island.usize).decode(reader)];
+				}
+			}).encode(output2, forwarded2(argument0_4));
+			return void 0;
+		},
+		(receiver3, input3, output3) => {
+			const argument0_7 = Island.proxyMoved(held, receiver3);
+			const argument1_2 = islandCodec4.decode(input3);
+			Island.finish(input3);
+			Island.unit.encode(output3, forwarded3(argument0_7, argument1_2));
+			return void 0;
+		},
+		(receiver4, input4, output4) => {
+			const argument0_9 = Island.proxyChanged(held, receiver4);
+			Island.finish(input4);
+			Island.proxyReferencedMutable(held, output4, forwarded4(argument0_9), argument0_9);
+			return void 0;
+		},
+		(receiver5, input5, output5) => {
+			const argument0_11 = Island.proxyMoved(held, receiver5);
+			Island.finish(input5);
+			islandCodec5.encode(output5, forwarded5(argument0_11));
+			return void 0;
+		},
+		(receiver6, input6, output6) => {
+			const argument0_14 = Island.proxyMoved(held, receiver6);
+			const argument1_4 = islandCodec6.decode(input6);
+			Island.finish(input6);
+			Island.of<[__RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue6db92bb45bd36ae5]>({
+				encode: (writer5, value5) => {
+					islandCodec7.encode(writer5, value5[0]);
+					islandCodec7.encode(writer5, value5[1]);
+				},
+				decode: (reader5) => {
+					return [islandCodec7.decode(reader5), islandCodec7.decode(reader5)];
+				}
+			}).encode(output6, forwarded6(argument0_14, argument1_4));
+			return void 0;
+		},
+		(receiver7, input7, output7) => {
+			const argument0_17 = Island.proxyChanged(held, receiver7);
+			const argument1_6 = islandCodec8.decode(input7);
+			Island.finish(input7);
+			Island.bool.encode(output7, forwarded7(argument0_17, argument1_6));
+			return void 0;
+		},
+		(receiver8, input8, output8) => {
+			const argument0_20 = Island.proxyChanged(held, receiver8);
+			const argument1_8 = islandCodec9.decode(input8);
+			Island.finish(input8);
+			Island.option(Island.u32).encode(output8, forwarded8(argument0_20, argument1_8));
+			return void 0;
+		},
+		(receiver9, input9, output9) => {
+			const argument0_23 = Island.proxyChanged(held, receiver9);
+			const argument1_10 = islandCodec10.decode(input9);
+			Island.finish(input9);
+			Island.option(islandCodec11).encode(output9, forwarded9(argument0_23, argument1_10));
+			return void 0;
+		},
+		(receiver10, input10, output10) => {
+			const argument0_26 = Island.proxyChanged(held, receiver10);
+			const argument1_12 = islandCodec12.decode(input10);
+			Island.finish(input10);
+			Island.option(Island.usize).encode(output10, forwarded10(argument0_26, argument1_12));
+			return void 0;
+		},
+		(receiver11, input11, output11) => {
+			const argument0_29 = Island.proxyMoved(held, receiver11);
+			const argument1_14 = islandCodec13.decode(input11);
+			Island.finish(input11);
+			Island.option(Island.u32).encode(output11, forwarded11(argument0_29, argument1_14));
+			return void 0;
+		},
+		(receiver12, input12, output12) => {
+			const argument0_32 = Island.proxyMoved(held, receiver12);
+			const argument1_16 = islandCodec14.decode(input12);
+			Island.finish(input12);
+			Island.option(Island.u32).encode(output12, forwarded12(argument0_32, argument1_16));
+			return void 0;
+		},
+		(receiver13, input13, output13) => {
+			const argument0_34 = Island.proxyMoved(held, receiver13);
+			Island.finish(input13);
+			islandCodec15.encode(output13, forwarded13(argument0_34));
+			return void 0;
+		},
+		(receiver14, input14, output14) => {
+			const argument0_36 = Island.proxyMoved(held, receiver14);
+			Island.finish(input14);
+			islandCodec16.encode(output14, forwarded14(argument0_36));
+			return void 0;
+		},
+		(receiver15, input15, output15) => {
+			const argument0_38 = Island.proxyMoved(held, receiver15);
+			const argument1_18 = islandCodec17.decode(input15);
+			Island.finish(input15);
+			Island.names<OrderingType>([
+				"Less",
+				"Equal",
+				"Greater"
+			]).encode(output15, forwarded15(argument0_38, argument1_18));
+			return void 0;
+		},
+		(receiver16, input16, output16) => {
+			const argument0_41 = Island.proxyMoved(held, receiver16);
+			const argument1_20 = islandCodec18.decode(input16);
+			Island.finish(input16);
+			Island.bool.encode(output16, forwarded16(argument0_41, argument1_20));
+			return void 0;
+		}
+	]);
+	const held = Island.proxySlot<Walking, Walking>(proxies, (get, set) => {
+		return get();
+	}, (reference) => {
+		return reference;
+	}, (value18) => {
+		if (drop0 !== void 0) {
+			drop0(value18);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.proxyOwned(held, call, walking);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:3033", call);
+		const value19 = Island.of<[number[], number[]]>({
+			encode: (writer18, value20) => {
+				Island.ownedVec(Island.u32).encode(writer18, value20[0]);
+				Island.ownedVec(Island.u32).encode(writer18, value20[1]);
+			},
+			decode: (reader18) => {
+				return [Island.ownedVec(Island.u32).decode(reader18), Island.ownedVec(Island.u32).decode(reader18)];
+			}
+		}).decode(answer);
+		Island.finish(answer);
+		return value19;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export interface SourceTypes {
+	readonly A0: unknown;
+}
+export type SourceRecord<
+	Self,
+	Associated0
+> = {
+	"word"(arg0: Self | Ref<Self>, caller0?: LocationType): OptionType<string>;
+	"stopped"(arg0: Self, caller0?: LocationType): Associated0;
+	readonly fault_0: DynBound<Associated0, FaultyObjectRecord<Associated0>, FaultyRecord<Associated0>>;
+	readonly Fault_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SourceObjectRecord<
+	Self,
+	Associated0
+> = {
+	"word"(arg0: Self | Ref<Self>, caller0?: LocationType): OptionType<string>;
+	"stopped"(arg0: Self, caller0?: LocationType): Associated0;
+	readonly fault_0: DynBound<Associated0, FaultyObjectRecord<Associated0>, FaultyRecord<Associated0>>;
+	readonly Fault_drop?: ((value: Associated0) => void) | undefined;
+};
+export type FaultyRecord<Self> = {
+	"describe"(arg0: Self, caller0?: LocationType): RustStringType;
+};
+export type FaultyObjectRecord<Self> = {
+	"describe"(arg0: Self, caller0?: LocationType): RustStringType;
+};
+export type ParsedRecord<Self> = {
+	"parsed"<
+		Reading,
+		Associated0 = unknown
+	>(arg0: Reading, dictionary3: SourceRecord<Reading, Associated0>, required0: SortLayout, caller0?: LocationType, drop1?: (value: Reading) => void): ResultType<Self, Associated0>;
+};
+export type Words = {
+	0: IterType<string>;
+};
+export type Exhausted = {};
+export type Pair = {
+	0: string;
+	1: string;
+};
+export function fmt(self: Pair, formatter: FormatterType): ResultType<undefined, FmtErrorType> {
+	const s: FormatterType = formatter;
+	let v!: Arguments;
+	const args: [string, string] = [self[0], self[1]] satisfies [string, string];
+	const args2: Argument[] = [Fmt.arg(args[0], Str.Display.fmt), Fmt.arg(args[1], Str.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" then ",
+		""
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	return Formatter.writeFmt(s, v);
+}
+export function parsed<
+	Reading,
+	Associated0 = unknown
+>(source: Reading, dictionary1: SourceRecord<Reading, Associated0>, drop0?: (value: Reading) => void): ResultType<Pair, Associated0> {
+	{
+		let unwound = false;
+		try {
+			let patternValue: [OptionType<string>, OptionType<string>] = [dictionary1.word(ref(() => {
+				return source;
+			}, (value: Reading) => {
+				source = value;
+			}), panicSite21), dictionary1.word(ref(() => {
+				return source;
+			}, (value2: Reading) => {
+				source = value2;
+			}), panicSite22)] satisfies [OptionType<string>, OptionType<string>];
+			let matched: boolean = false;
+			let first!: string;
+			let second!: string;
+			if (!matched && true && true && patternValue[0] !== null && (first = patternValue[0], true) && true && patternValue[1] !== null && (second = patternValue[1], true)) {
+				matched = true;
+				return ok({
+					0: first,
+					1: second
+				} satisfies Pair);
+			}
+			if (!matched && (false || true && true && patternValue[0] === null && true || true && true && true && patternValue[1] === null)) {
+				matched = true;
+				return err(dictionary1.stopped(source, panicSite23));
+			}
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				if (drop0 !== void 0) {
+					drop0(source);
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				if (drop0 !== void 0) {
+					drop0(source);
+				}
+			}
+		}
+	}
+}
+export function parse<Parsing>(text: string, dictionary1: ParsedRecord<Parsing>, dictionary2: {
+	"fmt"(value: Parsing, formatter: FormatterType): unknown;
+}, drop0?: (value: Parsing) => void): RustStringType {
+	const forwarded = (argument0_: Parsing, argument1_: FormatterType): ResultType<undefined, FmtErrorType> => {
+		return Fmt.outcome(dictionary2.fmt(argument0_, argument1_));
+	};
+	const forwarded2 = (argument0_3: __RydshiftIslandValue1f231f875c2ba253): ResultType<Parsing, __RydshiftIslandValue2fdf110c14d10018> => {
+		let live = true;
+		{
+			let unwound = false;
+			try {
+				live = false;
+				return dictionary1.parsed(argument0_3, impl41, {
+					size: 8,
+					align: 8,
+					copy: false,
+					freeze: true,
+					dropFree: false,
+					name: "fixtures_islands::__rydshift_island_values::__RydshiftIslandValue1f231f875c2ba253<'_>",
+					identity: "[identity]",
+					discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+				}, panicSite24, dropGlue28);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (live) {
+						dropGlue28(argument0_3);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (live) {
+						dropGlue28(argument0_3);
+					}
+				}
+			}
+		}
+	};
+	const proxies = Island.proxies(island, [(receiver, input, output) => {
+		const argument0_2 = Island.proxyRead(held, receiver);
+		const argument1_2 = Island.lentFormatter.decode(input);
+		Island.finish(input);
+		Island.result(Island.unit, Island.fmtError).encode(output, forwarded(argument0_2, argument1_2));
+		Island.lentFormatter.encode(output, argument1_2);
+		return void 0;
+	}, (receiver2, input2, output2) => {
+		const argument0_4 = islandCodec19.decode(input2);
+		Island.finish(input2);
+		Island.result(held.moving, islandCodec20).encode(output2, forwarded2(argument0_4));
+		return void 0;
+	}]);
+	const held = Island.proxySlot<Parsing, Parsing | Ref<Parsing>>(proxies, (get, set) => {
+		return ref(get, set);
+	}, (reference) => {
+		return deref(reference);
+	}, (value3) => {
+		if (drop0 !== void 0) {
+			drop0(value3);
+		}
+		return void 0;
+	});
+	try {
+		const call = Island.begin();
+		Island.proxyTypes(proxies, call);
+		Island.text.encode(call, text);
+		const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:3055", call);
+		const value4 = Island.rustString.decode(answer);
+		Island.finish(answer);
+		return value4;
+	} finally {
+		Island.proxiesEnd(proxies);
+	}
+}
+export function main(): undefined {
+	let listing: Listing = { collected: 0 } satisfies Listing;
+	let v!: Arguments;
+	const args: [RustStringType, number | bigint] = [collected<Listing>(listing, impl4), listing.collected] satisfies [RustStringType, number | bigint];
+	const args2: Argument[] = [Fmt.arg(args[0], RustString.Display.fmt), Fmt.arg(args[1], Usize.Display.fmt)] satisfies Argument[];
+	v = Fmt.compose([
+		"collected ",
+		" in ",
+		" pairs\n"
+	], args2, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v);
+	let v2!: Arguments;
+	const args3: [RustStringType] = [gathered<Roster>({ 0: Vec.made([RustString.from("ada"), RustString.from("grace")] satisfies RustStringType[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Roster, impl5)] satisfies [RustStringType];
+	const args4: Argument[] = [Fmt.arg(args3[0], RustString.Display.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["gathered ", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	let v3!: Arguments;
+	const args5: [RustStringType] = [settled<Roster>({ 0: Vec.made([RustString.from("ada")] satisfies RustStringType[], {
+		size: 24,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 0n,
+			end: 9223372036854775807n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: false,
+		name: "alloc::string::String",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) } satisfies Roster, impl6)] satisfies [RustStringType];
+	const args6: Argument[] = [Fmt.arg(args5[0], RustString.Display.fmt)] satisfies Argument[];
+	v3 = Fmt.compose(["settled ", "\n"], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	const alone: Relay = {
+		name: "alone",
+		left: 5,
+		inner: null
+	} satisfies Relay;
+	let v4!: Arguments;
+	const args7: [[number[], number[]]] = [splitWalk<Relay>(alone, impl7)] satisfies [[number[], number[]]];
+	const args8: Argument[] = [Fmt.arg(args7[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(U32.Debug), Vec.Debug(U32.Debug)]).fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["split ", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const nested: Relay = {
+		name: "outer",
+		left: 3,
+		inner: some({
+			name: "inner",
+			left: 4,
+			inner: null
+		} satisfies Relay)
+	} satisfies Relay;
+	let v5!: Arguments;
+	const args9: [[number[], number[]]] = [splitWalk<Relay>(nested, impl7)] satisfies [[number[], number[]]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Tuple.Debug<[number[], number[]]>([Vec.Debug(U32.Debug), Vec.Debug(U32.Debug)]).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["split ", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	let v6!: Arguments;
+	const args11: [RustStringType] = [parse<Pair>("left right", impl11, impl10)] satisfies [RustStringType];
+	const args12: Argument[] = [Fmt.arg(args11[0], RustString.Display.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["parsed ", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	let v7!: Arguments;
+	const args13: [RustStringType] = [parse<Pair>("alone", impl11, impl10)] satisfies [RustStringType];
+	const args14: Argument[] = [Fmt.arg(args13[0], RustString.Display.fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["parsed ", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	return;
+}
+export const impl0 = {
+	label: (arg0: number, caller0?: LocationType): RustStringType => {
+		return label(arg0);
+	},
+	labels: (arg0: number[] | SliceMut<number>, caller0?: LocationType): RustStringType => {
+		return labels<number>(arg0, impl0, {
+			size: 4,
+			align: 4,
+			copy: true,
+			freeze: true,
+			dropFree: true,
+			name: "u32",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		});
+	},
+	raise: (arg0: number[] | SliceMut<number>, caller0?: LocationType): undefined => {
+		return raise<number>(arg0, impl0);
+	}
+};
+export const impl1 = {
+	label: (arg0: Word, caller0?: LocationType): RustStringType => {
+		return label2(arg0);
+	},
+	labels: (arg0: Word[] | SliceMut<Word>, caller0?: LocationType): RustStringType => {
+		return labels2(arg0);
+	},
+	raise: (arg0: Word[] | SliceMut<Word>, caller0?: LocationType): undefined => {
+		return raise2(arg0);
+	}
+};
+export const impl3 = {
+	label: (arg0: Count, caller0?: LocationType): RustStringType => {
+		return label3(arg0);
+	},
+	labels: (arg0: Count[] | SliceMut<Count>, caller0?: LocationType): RustStringType => {
+		return labels3(arg0);
+	},
+	raise: (arg0: Count[] | SliceMut<Count>, caller0?: LocationType): undefined => {
+		return raise<Count>(arg0, impl3);
+	}
+};
+export const impl4 = {
+	collect: <
+		Key,
+		Value,
+		Pairs,
+		Associated0 = unknown
+	>(arg0: Listing | Ref<Listing>, arg1: Pairs, dictionary3: TaggedRecord<Key>, dictionary4: TaggedRecord<Value>, dictionary5: {
+		readonly intoIter: (value: Pairs) => Associated0;
+		readonly intoIter_0: {
+			readonly next: (iterator: Associated0, caller0?: LocationType) => OptionType<[Key, Value]>;
+			readonly sizeHint?: ((iterator: Associated0, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Associated0, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Associated0, caller0?: LocationType) => OptionType<[Key, Value]>) | undefined;
+			readonly nth?: ((iterator: Associated0, index: number | bigint, caller0?: LocationType) => OptionType<[Key, Value]>) | undefined;
+			"fold"?<Folded>(iterator: Associated0, initial: Folded, folder: (accumulated: Folded, value: [Key, Value]) => Folded): Folded;
+			"any"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Associated0, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<[Key, Value]>;
+			"rfind"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<[Key, Value]>;
+			"position"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Associated0, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<[Key, Value]>;
+			"maxBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<[Key, Value]>;
+			"minBy"?(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<[Key, Value]>;
+			"nthBack"?(iterator: Associated0, index: number | bigint, caller0?: LocationType): OptionType<[Key, Value]>;
+			"findMap"?<Mapped>(iterator: Associated0, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+			readonly Item_drop?: ((value: [Key, Value]) => void) | undefined;
+		};
+		readonly Item_drop?: ((value: [Key, Value]) => void) | undefined;
+	} & {
+		readonly Item_drop?: ((value: [Key, Value]) => void) | undefined;
+		readonly IntoIter_drop?: ((value: Associated0) => void) | undefined;
+	}, required0: SortLayout, required1: SortLayout, required2: SortLayout, caller0?: LocationType, drop0?: (value: Key) => void, drop1?: (value: Value) => void, drop2?: (value: Pairs) => void): RustStringType => {
+		return collect(deref(arg0), arg1, dictionary3, dictionary4, dictionary5, required0, required1, drop0, drop1, drop2);
+	},
+	noted: <Value>(arg0: Listing, arg1: Value, dictionary1: TaggedRecord<Value>, required0: SortLayout, caller0?: LocationType, drop0?: (value: Value) => void): RustStringType => {
+		return noted(arg0, arg1, dictionary1, drop0);
+	}
+};
+export const impl5 = { gather: <Gathered>(arg0: Roster, dictionary1: {
+	readonly default: () => Gathered;
+}, dictionary2: {
+	"extend"<
+		Taken,
+		Made
+	>(value: Gathered | Ref<Gathered>, iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made, caller0?: LocationType) => OptionType<string>;
+			readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<string>) | undefined;
+			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<string>) | undefined;
+			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: string) => Folded): Folded;
+			"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<string>;
+			"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<string>;
+			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+			readonly Item_drop?: ((value: string) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: string) => void) | undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: Gathered | Ref<Gathered>, item: string, at?: LocationType): undefined;
+	"extendReserve"?(value: Gathered | Ref<Gathered>, additional: number | bigint, at?: LocationType): undefined;
+}, required0: SortLayout, caller0?: LocationType, drop0?: (value: Gathered) => void): Gathered => {
+	return gather(arg0, dictionary1, dictionary2, drop0);
+} };
+export const impl6 = { settings: <Gathered>(arg0: Roster, dictionary1: {
+	readonly default: () => Gathered;
+}, dictionary2: {
+	"extend"<
+		Taken,
+		Made
+	>(value: Gathered | Ref<Gathered>, iterator: Taken, takenRecord: {
+		readonly intoIter: (value: Taken) => Made;
+		readonly intoIter_0: {
+			readonly next: (iterator: Made, caller0?: LocationType) => OptionType<Setting>;
+			readonly sizeHint?: ((iterator: Made, caller0?: LocationType) => [number | bigint, OptionType<number | bigint>]) | undefined;
+			readonly count?: ((iterator: Made, caller0?: LocationType) => number | bigint) | undefined;
+			readonly last?: ((iterator: Made, caller0?: LocationType) => OptionType<Setting>) | undefined;
+			readonly nth?: ((iterator: Made, index: number | bigint, caller0?: LocationType) => OptionType<Setting>) | undefined;
+			"fold"?<Folded>(iterator: Made, initial: Folded, folder: (accumulated: Folded, value: Setting) => Folded): Folded;
+			"any"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"all"?(iterator: Made, value: unknown, caller0?: LocationType): boolean;
+			"find"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Setting>;
+			"rfind"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Setting>;
+			"position"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"rposition"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<number | bigint>;
+			"forEach"?(iterator: Made, value: unknown, caller0?: LocationType): undefined;
+			"reduce"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Setting>;
+			"maxBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Setting>;
+			"minBy"?(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Setting>;
+			"nthBack"?(iterator: Made, index: number | bigint, caller0?: LocationType): OptionType<Setting>;
+			"findMap"?<Mapped>(iterator: Made, value: unknown, caller0?: LocationType): OptionType<Mapped>;
+			readonly Item_drop?: ((value: Setting) => void) | undefined;
+		};
+		readonly IntoIter_drop?: ((value: Made) => void) | undefined;
+		readonly Item_drop?: ((value: Setting) => void) | undefined;
+	}, at?: LocationType, dropTaken?: (value: Taken) => void): undefined;
+	"extendOne"?(value: Gathered | Ref<Gathered>, item: Setting, at?: LocationType): undefined;
+	"extendReserve"?(value: Gathered | Ref<Gathered>, additional: number | bigint, at?: LocationType): undefined;
+}, required0: SortLayout, caller0?: LocationType, drop0?: (value: Gathered) => void): Gathered => {
+	return settings(arg0, dictionary1, dictionary2, drop0);
+} };
+export const impl7 = {
+	next: (arg0: Relay | Ref<Relay>): OptionType<number> => {
+		return next(deref(arg0));
+	},
+	byRef: (arg0: Relay | Ref<Relay>, caller0?: LocationType): Relay => {
+		return byRef(deref(arg0));
+	}
+};
+export const impl10 = { fmt: (arg0: Pair, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl11 = { parsed: <
+	Reading,
+	Associated0 = unknown
+>(arg0: Reading, dictionary1: SourceRecord<Reading, Associated0>, required0: SortLayout, caller0?: LocationType, drop0?: (value: Reading) => void): ResultType<Pair, Associated0> => {
+	return parsed(arg0, dictionary1, drop0);
+} };
+(function<Self>(values: Self[] | SliceMut<Self>, dictionary1: TaggedRecord<Self>, layout0: SortLayout, drop0?: (value: Self) => void): unknown {
+	return [
+		(Island.instanceValue("[crate]:51717:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Self): RustStringType => {
+				return dictionary1.label(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:51717:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Self): RustStringType => {
+				return dictionary1.label(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:51717:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Self): RustStringType => {
+				return dictionary1.label(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:51717:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Self): RustStringType => {
+				return dictionary1.label(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"]
+	];
+})<number>(void 0 as never, impl0, {
+	size: 4,
+	align: 4,
+	copy: true,
+	freeze: true,
+	dropFree: true,
+	name: "u32",
+	identity: "[identity]",
+	discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+});
+Island.registerMaker("values:[crate]:2997", function<Self>(values: Self[] | SliceMut<Self>, dictionary1: TaggedRecord<Self>, layout0: SortLayout, drop0?: (value: Self) => void): unknown {
+	return [
+		(Island.instanceValue("[crate]:51717:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Self): RustStringType => {
+				return dictionary1.label(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:51717:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Self): RustStringType => {
+				return dictionary1.label(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:51717:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Self): RustStringType => {
+				return dictionary1.label(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"],
+		(Island.instanceValue("[crate]:51717:" + Browser.instanceKey([Layouts.identityOf(layout0)], []), () => {
+			return (argument0: Self): RustStringType => {
+				return dictionary1.label(argument0, Location.stdAt(stdSite0));
+			};
+		}) as unknown) as {
+			"call"(arg0: Self, caller0?: LocationType, traitCaller?: LocationType): RustStringType;
+		}["call"]
+	];
+} as never);

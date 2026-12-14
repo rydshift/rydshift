@@ -37,6 +37,9 @@ function dropGlue2<U>(value: OptionType<U>, drop0?: (value: U) => void): void {
 		}
 	}
 }
+export interface PairTypes {
+	readonly A0: unknown;
+}
 export type PairRecord<
 	Self,
 	U,
@@ -51,6 +54,9 @@ export type PairObjectRecord<
 > = {
 	readonly Out_drop?: ((value: Associated0) => void) | undefined;
 };
+export interface GatherTypes {
+	readonly A0: unknown;
+}
 export type GatherRecord<
 	Self,
 	Associated0
@@ -144,7 +150,7 @@ export function gather<
 		}
 	}
 }
-function through<
+export function through<
 	G,
 	Associated0 = unknown,
 	Associated1 = unknown,
@@ -208,6 +214,9 @@ function through<
 	v = RustString.format(v2);
 	return v;
 }
+export interface LaneTypes {
+	readonly A0: unknown;
+}
 export type LaneRecord<
 	Self,
 	Associated0
@@ -220,14 +229,10 @@ export type LaneObjectRecord<
 > = {
 	readonly Out_drop?: ((value: Associated0) => void) | undefined;
 };
+export interface LanesTypes {
+	readonly A0: unknown;
+}
 export type LanesRecord<
-	Self,
-	Associated0
-> = {
-	"lanes"<Associated1 = unknown>(arg0: Self, N: number | bigint, dictionary2: DynBound<Associated0, LaneObjectRecord<Associated0, Associated1>, LaneRecord<Associated0, Associated1>>, required0: SortLayout, caller0?: LocationType): number | bigint;
-	readonly Inner_drop?: ((value: Associated0) => void) | undefined;
-};
-export type LanesObjectRecord<
 	Self,
 	Associated0
 > = {
@@ -240,7 +245,7 @@ export function lanes<
 >(self: Holder<T>, N: number | bigint, dictionary1: LaneRecord<T, Associated0>, layout0: SortLayout, drop0?: (value: T) => void): number | bigint {
 	return layout0.size;
 }
-function laned<
+export function laned<
 	L,
 	Associated0 = unknown,
 	Associated1 = unknown,

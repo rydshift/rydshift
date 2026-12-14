@@ -1,5 +1,5 @@
 ---
-source: tooling/tests/generated.rs
+source: tooling/cli/tests/generated.rs
 ---
 import RydshiftMirror
 
@@ -56,13 +56,11 @@ extension crate {
                     return RydshiftMirror.Poll<()>.ready(())
                 }
                 do {
-                    let called_closure_0: () -> RydshiftMirror.MutRef<crate.async_steps.Yield> = { () -> RydshiftMirror.MutRef<crate.async_steps.Yield> in
+                    let value = RydshiftMirror.MutRef(get: { () -> RydshiftMirror.MutRef<crate.async_steps.Yield> in
                         return this_1
-                    }
-                    let called_closure_1: (RydshiftMirror.MutRef<crate.async_steps.Yield>) -> () = { (written: RydshiftMirror.MutRef<crate.async_steps.Yield>) -> () in
+                    }, set: { (written: RydshiftMirror.MutRef<crate.async_steps.Yield>) -> () in
                         this_1 = written
-                    }
-                    let value = RydshiftMirror.MutRef(get: called_closure_0, set: called_closure_1).value
+                    }).value
                     value.value._0 = true
                 }
                 context.waker.wake()
@@ -1651,7 +1649,7 @@ extension crate {
             }
 
             private func part_3() throws(RydshiftMirror.Panic) -> RydshiftMirror.StepEnd<()> {
-                let value_32 = (0 as Swift.UInt32)
+                let value_32: Swift.UInt32 = (0 as Swift.UInt32)
                 self.value_33 = (3 as Swift.UInt32)
                 self.next = RydshiftMirror.Integer<Swift.UInt32>.rangeStart(value_32, self.value_33!)
                 return try again_1()

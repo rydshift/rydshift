@@ -4,7 +4,7 @@ source: tooling/cli/tests/generated.rs
 import "./testground_islands.std-locations.ts";
 import { U8, U32, IntegerCrossing, Fmt, Closure, print, Island, Vec, some, unwinding, continued, continueUnwinding, Option, Tuple, ref, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, Arguments, Argument, IterType, Ref, OrderingType, ArrayIter, LocationType } from "@rydshift/mirror";
-import { drop_4, callMut, drop_13, impl29, impl30, drop_16, impl36, drop_28, callMut7, drop_30, impl69, impl70, impl71, drop_33, impl80, impl81, impl82, drop_34, callMut10, drop_35, impl88, drop_40, callMut12, drop_41, callMut13, drop_44, callMut15, drop_45, callMut16, drop_49, impl125, impl126, drop_50, impl128, drop_53, callMut20, drop_59, callMut22, drop_60, impl153, drop_66, callMut23, drop_69, callMut25, drop_70, callMut26, drop_73, impl185, drop_74, impl187, impl188, drop_75, impl190, drop_77, callMut29, drop_80, impl202, drop_88, callMut36, drop_89, callMut37, drop_92, callMut38, drop_93, impl238, drop_97, callMut40, drop_107, callMut44 } from "./__rydshift_island_values.ts";
+import { drop_4, callMut, drop_13, impl29, impl30, drop_16, impl36, drop_28, callMut7, drop_30, impl69, impl70, impl71, drop_33, impl80, impl81, impl82, drop_34, callMut10, drop_35, impl88, drop_40, callMut12, drop_41, callMut13, drop_44, callMut15, drop_45, callMut16, drop_49, impl125, impl126, drop_50, impl128, drop_53, callMut20, drop_59, callMut22, drop_60, impl153, drop_66, callMut23, drop_69, callMut25, drop_70, callMut26, drop_73, impl185, drop_74, impl187, impl188, drop_75, impl190, drop_77, callMut29, drop_80, impl202, drop_88, callMut36, drop_89, callMut37, drop_92, callMut38, drop_93, impl238, drop_97, callMut40, drop_109, callMut44 } from "./__rydshift_island_values.ts";
 import type { __RydshiftIslandValue0a1911d90d27b3ca, __RydshiftIslandValue1d86023237eab6c2, __RydshiftIslandValue2221f73dc96a82a0, __RydshiftIslandValue4206f485f94844b6, __RydshiftIslandValue46c26336b0cfc720, __RydshiftIslandValue586c36ca7d07ad32, __RydshiftIslandValue5898fed0fd3f3126, __RydshiftIslandValue5acc0647f4790b34, __RydshiftIslandValue60b4c3f9d93d1d2c, __RydshiftIslandValue62417d9e9d90209b, __RydshiftIslandValue67fb32a0c0ae25da, __RydshiftIslandValue68ddb67518d11340, __RydshiftIslandValue6b3e854fa4aa9f40, __RydshiftIslandValue6db92bb45bd36ae5, __RydshiftIslandValue6e7840343a5dcfc1, __RydshiftIslandValue75ec57514e0cfbd0, __RydshiftIslandValue78b86fe93e7efe21, __RydshiftIslandValue7f1e8bd43c673e6c, __RydshiftIslandValue88c19a767f84148d, __RydshiftIslandValue8af85cecbe09e575, __RydshiftIslandValue8c7a309875683fe4, __RydshiftIslandValue8dfc06b3ff9c62a2, __RydshiftIslandValue925af673e6ec00b1, __RydshiftIslandValue9339f07f343b7bf7, __RydshiftIslandValue933b9fc256216f40, __RydshiftIslandValuea847994522b5a2d5, __RydshiftIslandValuec153c6a2def6fde2, __RydshiftIslandValuec3f250df26e9933d, __RydshiftIslandValuec953c4c2db72b06b, __RydshiftIslandValuecdbb8d918690ded6, __RydshiftIslandValued7500555b431b720, __RydshiftIslandValuee715abd91b3c19ba } from "./__rydshift_island_values.ts";
 import "./crossed_errors.ts";
 import "./crossed_writers.ts";
@@ -131,7 +131,7 @@ function dropGlue20(value: __RydshiftIslandValue7f1e8bd43c673e6c): void {
 	drop_60(value);
 }
 function dropGlue21(value: __RydshiftIslandValuee715abd91b3c19ba): void {
-	drop_107(value);
+	drop_109(value);
 }
 function dropGlue22(value: __RydshiftIslandValue925af673e6ec00b1): void {
 	drop_74(value);
@@ -1833,7 +1833,7 @@ export function summed<I>(items: I, dictionary1: {
 		const call = Island.begin();
 		Island.proxyTypes(proxies, call);
 		Island.proxyOwned(held, call, items);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2319", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2516", call);
 		const value19 = Island.u32.decode(answer);
 		Island.finish(answer);
 		return value19;
@@ -3140,7 +3140,7 @@ export function split<I>(items: I, dictionary1: {
 		const call = Island.begin();
 		Island.proxyTypes(proxies, call);
 		Island.proxyOwned(held, call, items);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2320", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2517", call);
 		const value22 = Island.of<[number[], number[]]>({
 			encode: (writer21, value23) => {
 				Island.ownedVec(Island.u8).encode(writer21, value23[0]);
@@ -4476,7 +4476,7 @@ export function listed<
 		const call = Island.begin();
 		Island.proxyTypes(proxies, call);
 		Island.proxyOwned(held, call, items);
-		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2326", call);
+		const answer = Island.send(island, "rydshift:lib:testground_islands:island:2523", call);
 		const value5 = Island.u32.decode(answer);
 		Island.finish(answer);
 		return value5;

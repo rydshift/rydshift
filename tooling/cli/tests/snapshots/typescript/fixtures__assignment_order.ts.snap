@@ -10,7 +10,7 @@ const panicSite2 = Location.at("tooling/fixtures/src/assignment_order.rs", 17, 5
 const stdSite0 = Location.librarySite("library/alloc/src/slice.rs", 432, 38);
 const panicSite3 = Location.at("tooling/fixtures/src/assignment_order.rs", 20, 9);
 const panicSite4 = Location.at("tooling/fixtures/src/assignment_order.rs", 20, 31);
-function step(log: CellType<number>, name: string, value: number | bigint): number | bigint {
+export function step(log: CellType<number>, name: string, value: number | bigint): number | bigint {
 	Cell.set(log, U32.add(U32.mul(Cell.get(log), 10, panicSite0), U32.cast(value, "usize"), panicSite0));
 	let v!: Arguments;
 	const args: [string] = [name] satisfies [string];
@@ -31,12 +31,9 @@ function step(log: CellType<number>, name: string, value: number | bigint): numb
 }
 export function main(): undefined {
 	const log: CellType<number> = Cell.new(0);
-	const repeat: number | bigint = 0;
-	let cells: (number | bigint)[] = Array.from({ length: 4 }, () => {
-		return repeat;
-	});
+	let cells: (number | bigint)[] = Array<number | bigint>(4).fill(0);
 	const value: number | bigint = step(log, "value", 2);
-	Vec.indexMut(cells, IntegerCrossing.narrowHybrid(step(log, "place", 1)), panicSite1).v = value;
+	Vec.setIndex(cells, IntegerCrossing.narrowHybrid(step(log, "place", 1)), value, panicSite1);
 	let v!: Arguments;
 	const args: [number, (number | bigint)[]] = [Cell.get(log), cells] satisfies [number, (number | bigint)[]];
 	const args2: Argument[] = [Fmt.arg(args[1], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args[0], U32.Display.fmt)] satisfies Argument[];
@@ -67,8 +64,8 @@ export function main(): undefined {
 	}]);
 	print(v);
 	const value2: number | bigint = step(log, "compound value", 4);
-	const index = Vec.indexMut(cells, IntegerCrossing.narrowHybrid(step(log, "compound place", 3)), panicSite2);
-	index.v = Usize.add(index.v, value2, panicSite2);
+	const idx = IntegerCrossing.narrowHybrid(step(log, "compound place", 3));
+	cells[idx] = Usize.add(Vec.index(cells, idx, panicSite2), value2, panicSite2);
 	let v2!: Arguments;
 	const args3: [number, (number | bigint)[]] = [Cell.get(log), cells] satisfies [number, (number | bigint)[]];
 	const args4: Argument[] = [Fmt.arg(args3[1], Vec.Debug(Usize.Debug).fmt), Fmt.arg(args3[0], U32.Display.fmt)] satisfies Argument[];

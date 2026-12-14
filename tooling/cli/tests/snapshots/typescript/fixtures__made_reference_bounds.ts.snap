@@ -1,0 +1,1768 @@
+---
+source: tooling/cli/tests/generated.rs
+---
+import "./fixtures.std-locations.ts";
+import { I32, U8, Usize, IntegerCrossing, Fmt, Dyn, Closure, print, Vec, Ptr, some, unwinding, continued, continueUnwinding, Option, ref, fieldRef, deref as mirrorDeref, derefPlace, RefCell, BorrowRef, BorrowRefMut, Discriminant, Iter, IterDebug, Layouts, Location } from "@rydshift/mirror";
+import type { DynType, DynBound, OptionType, ResultType, Arguments, Argument, Ref, RefCellType, BorrowRefType, BorrowRefMutType, FormatterType, SliceMut, FmtErrorType, SortLayout, ArrayIter, LocationType } from "@rydshift/mirror";
+const panicSite0 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 60, 14);
+const panicSite1 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 75, 5);
+const panicSite2 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 96, 5);
+const panicSite3 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 98, 5);
+const panicSite4 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 99, 5);
+const panicSite5 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 100, 9);
+const panicSite6 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 101, 19);
+const panicSite7 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 136, 5);
+const panicSite8 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 139, 9);
+const panicSite9 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 145, 9);
+const panicSite10 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 149, 5);
+const panicSite11 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 151, 5);
+const panicSite12 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 156, 9);
+const panicSite13 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 176, 9);
+const panicSite14 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 177, 9);
+const panicSite15 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 185, 9);
+const panicSite16 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 195, 9);
+const panicSite17 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 201, 9);
+const panicSite18 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 203, 20);
+const panicSite19 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 211, 28);
+const panicSite20 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 211, 9);
+const panicSite21 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 216, 9);
+const panicSite22 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 219, 20);
+const panicSite23 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 225, 15);
+const panicSite24 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 225, 9);
+const panicSite25 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 226, 25);
+const panicSite26 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 227, 15);
+const panicSite27 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 228, 28);
+const panicSite28 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 239, 29);
+const panicSite29 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 240, 13);
+const panicSite30 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 242, 19);
+const panicSite31 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 242, 31);
+const panicSite32 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 243, 29);
+const panicSite33 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 250, 9);
+const panicSite34 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 252, 9);
+const panicSite35 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 257, 9);
+const panicSite36 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 273, 13);
+const panicSite37 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 47, 5);
+const panicSite38 = Location.at("tooling/fixtures/src/made_reference_bounds.rs", 52, 5);
+function dropGlue1<Value>(value: Value[], drop0?: (value: Value) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue0<Value>(value: Guard<Value>, drop0?: (value: Value) => void): void {
+	let failure!: unknown;
+	try {
+		{
+			const dropped = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped);
+			}
+		}
+	} catch (error) {
+		failure = continued(failure, error);
+	}
+	try {
+		dropGlue1(value.list, drop0);
+	} catch (error2) {
+		failure = continued(failure, error2);
+	}
+	if (failure !== void 0) {
+		throw continueUnwinding(failure);
+	}
+}
+function dropGlue3<Value>(value: Value[], drop0?: (value: Value) => void): void {
+	Vec.dropEach(value, (element) => {
+		if (drop0 !== void 0) {
+			drop0(element);
+		}
+	});
+}
+function dropGlue2<Value>(value: Guard<Value>, drop0?: (value: Value) => void): void {
+	let failure2!: unknown;
+	try {
+		{
+			const dropped2 = value.value;
+			if (drop0 !== void 0) {
+				drop0(dropped2);
+			}
+		}
+	} catch (error3) {
+		failure2 = continued(failure2, error3);
+	}
+	try {
+		dropGlue3(value.list, drop0);
+	} catch (error4) {
+		failure2 = continued(failure2, error4);
+	}
+	if (failure2 !== void 0) {
+		throw continueUnwinding(failure2);
+	}
+}
+export type Counter = {
+	count: number;
+};
+export function fmt(self: Counter, f: FormatterType): ResultType<undefined, FmtErrorType> {
+	return Fmt.debugStructFieldsFinish(f, "Counter", ["count"], [self.count], [I32.Debug]);
+}
+export function clone(self: Counter): Counter {
+	return { count: I32.Clone.clone(self.count) } satisfies Counter;
+}
+export function eq(self: Counter, other: Counter): boolean {
+	return self.count === other.count;
+}
+export type Guard<Value> = {
+	value: Value;
+	list: Value[];
+};
+export function asMut<Value>(self: Guard<Value>, drop0?: (value: Value) => void): Value | Ref<Value> {
+	let v!: Value | Ref<Value>;
+	v = fieldRef(self, "value");
+	return v;
+}
+export function borrow<Value>(self: Guard<Value>, drop0?: (value: Value) => void): Value[] {
+	return self.list;
+}
+export function borrowMut<Value>(self: Guard<Value>, drop0?: (value: Value) => void): Value[] {
+	let v!: Value[];
+	v = self.list;
+	return v;
+}
+export function deref<Value>(self: Guard<Value>, drop0?: (value: Value) => void): Value {
+	return self.value;
+}
+export function derefMut<Value>(self: Guard<Value>, drop0?: (value: Value) => void): Value | Ref<Value> {
+	let v!: Value | Ref<Value>;
+	v = fieldRef(self, "value");
+	return v;
+}
+export function index<Value>(self: Guard<Value>, at: number | bigint, caller0: LocationType, drop0?: (value: Value) => void): Value {
+	return Vec.index(self.list, at, caller0);
+}
+export function indexMut<Value>(self: Guard<Value>, at: number | bigint, caller0: LocationType, drop0?: (value: Value) => void): Value | Ref<Value> {
+	let v!: Value | Ref<Value>;
+	v = Vec.indexMut(self.list, at, caller0);
+	return v;
+}
+export function share<Value>(cell2: RefCellType<(Value | Ref<Value>)[]>, list: Value[], drop0?: (value: Value) => void): undefined {
+	loop: for (const item of Vec.iterMut(list)) {
+		const value: Value | Ref<Value> = item;
+		let tmp!: BorrowRefMutType<(Value | Ref<Value>)[]> | undefined;
+		{
+			let unwound = false;
+			try {
+				const t: BorrowRefMutType<(Value | Ref<Value>)[]> = RefCell.borrowMut(cell2, panicSite0);
+				tmp = t;
+				Vec.push(t.v, value);
+			} catch (thrown) {
+				unwound = true;
+				unwinding(thrown, () => {
+					if (tmp !== void 0) {
+						BorrowRefMut.drop(tmp);
+					}
+				});
+				throw thrown;
+			} finally {
+				if (!unwound) {
+					if (tmp !== void 0) {
+						BorrowRefMut.drop(tmp);
+					}
+				}
+			}
+		}
+	}
+	return;
+}
+export function boxed<Value>(value: Value | Ref<Value>, drop0?: (value: Value) => void): Value | Ref<Value> {
+	return value;
+}
+export type Walk = {
+	rest: ArrayIter<Counter>;
+	numbers: ArrayIter<Ref<number>>;
+};
+export function bump(counter: Counter): undefined {
+	counter.count = I32.add(counter.count, 1, panicSite1);
+	return;
+}
+export function guard(): Guard<Counter> {
+	return {
+		value: { count: 1 } satisfies Counter,
+		list: Vec.made([{ count: 2 } satisfies Counter, { count: 3 } satisfies Counter] satisfies Counter[], {
+			size: 4,
+			align: 4,
+			copy: false,
+			freeze: true,
+			dropFree: true,
+			name: "fixtures::made_reference_bounds::Counter",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		})
+	} satisfies Guard<Counter>;
+}
+export function reached<Held>(held: Held | Ref<Held>, dictionary1: {
+	"asMut"(value: Held | Ref<Held>): Counter | Ref<Counter>;
+}, dictionary2: {
+	"derefMut"(value: Held | Ref<Held>): Counter | Ref<Counter>;
+}, dictionary3: {
+	"deref"(value: Held): Counter;
+} & {
+	readonly Target_drop?: ((value: Counter) => void) | undefined;
+}, dictionary4: {
+	"indexMut"(left: Held | Ref<Held>, right: number | bigint, at?: LocationType): Counter | Ref<Counter>;
+}, dictionary5: {
+	readonly index: (left: Held, right: number | bigint, at?: LocationType) => Counter;
+} & {
+	readonly Output_drop?: ((value: Counter) => void) | undefined;
+}, dictionary6: {
+	"borrowMut"(value: Held | Ref<Held>): Counter[] | Ref<Counter[]>;
+}, dictionary7: {
+	"borrow"(value: Held): Counter[];
+}, drop0?: (value: Held) => void): number {
+	const place: Counter = derefPlace<Counter>((dictionary1.asMut(held) as unknown) as Counter);
+	place.count = I32.add(place.count, 1, panicSite2);
+	bump(derefPlace<Counter>((dictionary1.asMut(held) as unknown) as Counter));
+	const place2: Counter = derefPlace<Counter>((dictionary2.derefMut(held) as unknown) as Counter);
+	place2.count = I32.add(place2.count, 1, panicSite3);
+	const place3: Counter = derefPlace<Counter>((dictionary2.derefMut(held) as unknown) as Counter);
+	place3.count = I32.add(place3.count, 1, panicSite4);
+	derefPlace<Counter>((dictionary4.indexMut(held, 0, panicSite5) as unknown) as Counter).count = 5;
+	bump(derefPlace<Counter>((dictionary4.indexMut(held, 0, panicSite6) as unknown) as Counter));
+	const list: Counter[] = derefPlace<Counter[]>((dictionary6.borrowMut(held) as unknown) as Counter[]);
+	Vec.push(list, { count: 1e3 } satisfies Counter);
+	return Iter.sum(Iter.map(Vec.iter(list), (counter: Counter): number => {
+		return counter.count;
+	}), I32);
+}
+export interface SlotTypes {
+	readonly A0: unknown;
+}
+export type SlotRecord<
+	Self,
+	Associated0
+> = {
+	"slot"(arg0: Self | Ref<Self>): Associated0 | Ref<Associated0>;
+	"slots"(arg0: Self | Ref<Self>): (Associated0 | Ref<Associated0>)[];
+	"maybe"(arg0: Self | Ref<Self>): OptionType<Associated0 | Ref<Associated0>>;
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+};
+export type SlotObjectRecord<
+	Self,
+	Associated0
+> = {
+	"slot"(arg0: Self | Ref<Self>): Associated0 | Ref<Associated0>;
+	"slots"(arg0: Self | Ref<Self>): (Associated0 | Ref<Associated0>)[];
+	"maybe"(arg0: Self | Ref<Self>): OptionType<Associated0 | Ref<Associated0>>;
+	readonly Out_drop?: ((value: Associated0) => void) | undefined;
+};
+export function maybe<
+	Self,
+	Associated0 = unknown
+>(self: Self | Ref<Self>, dictionary1: DynBound<Self, SlotObjectRecord<Self, Associated0>, SlotRecord<Self, Associated0>>, drop0?: (value: Self) => void): OptionType<Associated0 | Ref<Associated0>> {
+	return some(dictionary1.slot(self));
+}
+export function slot<Value>(self: Guard<Value>, drop0?: (value: Value) => void): Value | Ref<Value> {
+	let v!: Value | Ref<Value>;
+	v = fieldRef(self, "value");
+	return v;
+}
+export function slots<Value>(self: Guard<Value>, layout0: SortLayout | undefined, drop0?: (value: Value) => void): (Value | Ref<Value>)[] {
+	return Iter.collectVec(Vec.iterMut(self.list), void 0, Layouts.laid({
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		}
+	}, false, true, true, ["&mut ", layout0]));
+}
+export type KeepRecord<
+	Self,
+	Value
+> = {
+	"keep"(arg0: Self | Ref<Self>): Value | Ref<Value>;
+	"pair"(arg0: Self | Ref<Self>): [Value | Ref<Value>, number | bigint];
+};
+export type KeepObjectRecord<
+	Self,
+	Value
+> = {
+	"keep"(arg0: Self | Ref<Self>): Value | Ref<Value>;
+	"pair"(arg0: Self | Ref<Self>): [Value | Ref<Value>, number | bigint];
+};
+export function pair<
+	Self,
+	Value
+>(self: Self | Ref<Self>, dictionary2: DynBound<Self, KeepObjectRecord<Self, Value>, KeepRecord<Self, Value>>, drop0?: (value: Self) => void, drop1?: (value: Value) => void): [Value | Ref<Value>, number | bigint] {
+	return [dictionary2.keep(self), 7] satisfies [Value | Ref<Value>, number | bigint];
+}
+export function keep<Value>(self: Guard<Value>, drop0?: (value: Value) => void): Value | Ref<Value> {
+	let v!: Value | Ref<Value>;
+	v = fieldRef(self, "value");
+	return v;
+}
+export function slotted<Held>(held: Held | Ref<Held>, dictionary1: {
+	"slot"(arg0: Held | Ref<Held>): Counter | Ref<Counter>;
+	"slots"(arg0: Held | Ref<Held>): (Counter | Ref<Counter>)[];
+	"maybe"(arg0: Held | Ref<Held>): OptionType<Counter | Ref<Counter>>;
+	readonly Out_drop?: ((value: Counter) => void) | undefined;
+}, dictionary2: {
+	"keep"(arg0: Held | Ref<Held>): Counter | Ref<Counter>;
+	"pair"(arg0: Held | Ref<Held>): [Counter | Ref<Counter>, number | bigint];
+}, drop0?: (value: Held) => void): undefined {
+	const place: Counter = derefPlace<Counter>((dictionary1.slot(held) as unknown) as Counter);
+	place.count = I32.add(place.count, 1, panicSite7);
+	bump(derefPlace<Counter>((dictionary1.slot(held) as unknown) as Counter));
+	const items: Counter[] = Closure.callablesOf((dictionary1.slots(held) as unknown) as Counter[], (element: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element as unknown) as Counter);
+	});
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const counter: Counter = items[i] as Counter;
+		counter.count = I32.add(counter.count, 2, panicSite8);
+	}
+	const items2: Counter[] = Closure.callablesOf((dictionary1.slots(held) as unknown) as Counter[], (element2: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element2 as unknown) as Counter);
+	});
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const counter2: Counter = items2[i2] as Counter;
+		bump(counter2);
+	}
+	let counter3!: Counter;
+	let patternValue: OptionType<Counter> = Option.map((dictionary1.maybe(held) as unknown) as OptionType<Counter>, (element3: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element3 as unknown) as Counter);
+	});
+	if (true && patternValue !== null && (counter3 = patternValue, true)) {
+		counter3.count = I32.add(counter3.count, 1, panicSite9);
+	}
+	Option.map(Option.map((dictionary1.maybe(held) as unknown) as OptionType<Counter>, (element4: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element4 as unknown) as Counter);
+	}), bump);
+	bump(derefPlace<Counter>((dictionary2.keep(held) as unknown) as Counter));
+	const place2: Counter = IntegerCrossing.pair((dictionary2.pair(held) as unknown) as [Counter, number | bigint], (element5: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element5 as unknown) as Counter);
+	}, IntegerCrossing.same)[0];
+	place2.count = I32.add(place2.count, 1, panicSite10);
+	let counter4!: Counter;
+	let by!: number | bigint;
+	const patternValue2 = IntegerCrossing.pair((dictionary2.pair(held) as unknown) as [Counter, number | bigint], (element6: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element6 as unknown) as Counter);
+	}, IntegerCrossing.same);
+	true && (counter4 = patternValue2[0], true) && (by = patternValue2[1], true);
+	const value: number = I32.cast(by, "usize");
+	counter4.count = I32.add(counter4.count, value, panicSite11);
+	return;
+}
+export interface ReachedTypes {}
+export type ReachedRecord<Self> = {
+	"twice"(arg0: Self | Ref<Self>): Counter;
+	readonly AsMut: {
+		"asMut"(value: Self | Ref<Self>): Counter | Ref<Counter>;
+	};
+	readonly DerefMut: {
+		"derefMut"(value: Self | Ref<Self>): Counter | Ref<Counter>;
+	};
+};
+export type ReachedObjectRecord<Self> = {
+	"twice"(arg0: Self | Ref<Self>): Counter;
+	readonly AsMut: {
+		"asMut"(value: Self | Ref<Self>): Counter | Ref<Counter>;
+	};
+	readonly DerefMut: {
+		"derefMut"(value: Self | Ref<Self>): Counter | Ref<Counter>;
+	};
+};
+export function twice<Self>(self: Self | Ref<Self>, dictionary1: {
+	"asMut"(value: Self | Ref<Self>): Counter | Ref<Counter>;
+}, dictionary2: {
+	"derefMut"(value: Self | Ref<Self>): Counter | Ref<Counter>;
+}, dictionary3: {
+	"deref"(value: Self): Counter;
+} & {
+	readonly Target_drop?: ((value: Counter) => void) | undefined;
+}, dictionary4: DynBound<Self, ReachedObjectRecord<Self>, ReachedRecord<Self>>, drop0?: (value: Self) => void): Counter {
+	let v!: Counter;
+	const place: Counter = derefPlace<Counter>((dictionary1.asMut(self) as unknown) as Counter);
+	place.count = I32.mul(place.count, 2, panicSite12);
+	v = derefPlace<Counter>((dictionary1.asMut(self) as unknown) as Counter);
+	return v;
+}
+export function main(): undefined {
+	const secondAddress = Ptr.storage(0n);
+	const firstAddress = Ptr.storage(0n);
+	let second: Guard<Counter> = guard();
+	let v!: Arguments;
+	const args: [number, Counter, Counter[]] = [
+		reached<Guard<Counter>>(second, impl4<Counter>(), impl8<Counter>(), impl7<Counter>(), impl10<Counter>(), impl9<Counter>(), impl6<Counter>(), impl5<Counter>()),
+		second.value,
+		second.list
+	] satisfies [number, Counter, Counter[]];
+	const args2: Argument[] = [
+		Fmt.arg(args[0], I32.Display.fmt),
+		Fmt.arg(args[1], impl0.fmt),
+		Fmt.arg(args[2], Vec.Debug(impl0).fmt)
+	] satisfies Argument[];
+	v = Fmt.compose([
+		"",
+		" ",
+		" ",
+		"\n"
+	], args2, [
+		{
+			arg: 0,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 1,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		},
+		{
+			arg: 2,
+			fill: " ",
+			align: null,
+			sign: null,
+			alternate: false,
+			zeroPad: false,
+			width: null,
+			precision: null,
+			debugHex: null
+		}
+	]);
+	print(v);
+	const vt = impl13;
+	const record = impl8<Counter>();
+	const object_: DynType<{
+		"twice"(arg0: unknown): Counter;
+	} & {
+		readonly Reached: {
+			"twice"(arg0: unknown): Counter;
+		};
+		readonly AsMut: {
+			"asMut"(value: unknown): Counter | Ref<Counter>;
+		};
+		readonly DerefMut: {
+			"derefMut"(value: unknown): Counter | Ref<Counter>;
+		};
+		readonly Deref: {
+			"deref"(value: unknown): Counter;
+		} & {
+			readonly Target_drop?: ((value: Counter) => void) | undefined;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: second,
+		layout: {
+			size: 32,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "fixtures::made_reference_bounds::Guard<fixtures::made_reference_bounds::Counter>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt,
+			Reached: vt,
+			AsMut: impl4<Counter>(),
+			DerefMut: record,
+			Deref: impl7<Counter>()
+		}
+	};
+	const dyn: DynType<{
+		"twice"(arg0: unknown): Counter;
+	} & {
+		readonly Reached: {
+			"twice"(arg0: unknown): Counter;
+		};
+		readonly AsMut: {
+			"asMut"(value: unknown): Counter | Ref<Counter>;
+		};
+		readonly DerefMut: {
+			"derefMut"(value: unknown): Counter | Ref<Counter>;
+		};
+		readonly Deref: {
+			"deref"(value: unknown): Counter;
+		} & {
+			readonly Target_drop?: ((value: Counter) => void) | undefined;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = mirrorDeref(object_);
+	const place: Counter = dyn.vtable.twice(Dyn.place(dyn));
+	place.count = I32.add(place.count, 1, panicSite13);
+	const place2: Counter = derefPlace<Counter>(({ asMut: (value: DynType<{
+		"twice"(arg0: unknown): Counter;
+	} & {
+		readonly Reached: {
+			"twice"(arg0: unknown): Counter;
+		};
+		readonly AsMut: {
+			"asMut"(value: unknown): Counter | Ref<Counter>;
+		};
+		readonly DerefMut: {
+			"derefMut"(value: unknown): Counter | Ref<Counter>;
+		};
+		readonly Deref: {
+			"deref"(value: unknown): Counter;
+		} & {
+			readonly Target_drop?: ((value: Counter) => void) | undefined;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable.AsMut.asMut(Dyn.place(value));
+	} }.asMut(object_) as unknown) as Counter);
+	place2.count = I32.add(place2.count, 1, panicSite14);
+	bump(derefPlace<Counter>((Dyn.objectDerefMut((value: DynType<{
+		"twice"(arg0: unknown): Counter;
+	} & {
+		readonly Reached: {
+			"twice"(arg0: unknown): Counter;
+		};
+		readonly AsMut: {
+			"asMut"(value: unknown): Counter | Ref<Counter>;
+		};
+		readonly DerefMut: {
+			"derefMut"(value: unknown): Counter | Ref<Counter>;
+		};
+		readonly Deref: {
+			"deref"(value: unknown): Counter;
+		} & {
+			readonly Target_drop?: ((value: Counter) => void) | undefined;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable.DerefMut;
+	}).derefMut(object_) as unknown) as Counter));
+	const dyn2: DynType<{
+		"twice"(arg0: unknown): Counter;
+	} & {
+		readonly Reached: {
+			"twice"(arg0: unknown): Counter;
+		};
+		readonly AsMut: {
+			"asMut"(value: unknown): Counter | Ref<Counter>;
+		};
+		readonly DerefMut: {
+			"derefMut"(value: unknown): Counter | Ref<Counter>;
+		};
+		readonly Deref: {
+			"deref"(value: unknown): Counter;
+		} & {
+			readonly Target_drop?: ((value: Counter) => void) | undefined;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = mirrorDeref(object_);
+	bump(dyn2.vtable.twice(Dyn.place(dyn2)));
+	let v2!: Arguments;
+	const args3: [Counter] = [second.value] satisfies [Counter];
+	const args4: Argument[] = [Fmt.arg(args3[0], impl0.fmt)] satisfies Argument[];
+	v2 = Fmt.compose(["", "\n"], args4, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v2);
+	slotted<Guard<Counter>>(second, impl11<Counter>({
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::made_reference_bounds::Counter",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}), impl12<Counter>());
+	const vt2 = impl11<Counter>({
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::made_reference_bounds::Counter",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const object_2: DynType<{
+		"slot"(arg0: unknown): Counter | Ref<Counter>;
+		"slots"(arg0: unknown): (Counter | Ref<Counter>)[];
+		"maybe"(arg0: unknown): OptionType<Counter | Ref<Counter>>;
+	} & {
+		readonly Slot: {
+			"slot"(arg0: unknown): Counter | Ref<Counter>;
+			"slots"(arg0: unknown): (Counter | Ref<Counter>)[];
+			"maybe"(arg0: unknown): OptionType<Counter | Ref<Counter>>;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: second,
+		layout: {
+			size: 32,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "fixtures::made_reference_bounds::Guard<fixtures::made_reference_bounds::Counter>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt2,
+			Slot: vt2
+		}
+	};
+	const dyn3: DynType<{
+		"slot"(arg0: unknown): Counter | Ref<Counter>;
+		"slots"(arg0: unknown): (Counter | Ref<Counter>)[];
+		"maybe"(arg0: unknown): OptionType<Counter | Ref<Counter>>;
+	} & {
+		readonly Slot: {
+			"slot"(arg0: unknown): Counter | Ref<Counter>;
+			"slots"(arg0: unknown): (Counter | Ref<Counter>)[];
+			"maybe"(arg0: unknown): OptionType<Counter | Ref<Counter>>;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = mirrorDeref(object_2);
+	const place3: Counter = derefPlace<Counter>((dyn3.vtable.slot(Dyn.place(dyn3)) as unknown) as Counter);
+	place3.count = I32.add(place3.count, 1, panicSite15);
+	const dyn4: DynType<{
+		"slot"(arg0: unknown): Counter | Ref<Counter>;
+		"slots"(arg0: unknown): (Counter | Ref<Counter>)[];
+		"maybe"(arg0: unknown): OptionType<Counter | Ref<Counter>>;
+	} & {
+		readonly Slot: {
+			"slot"(arg0: unknown): Counter | Ref<Counter>;
+			"slots"(arg0: unknown): (Counter | Ref<Counter>)[];
+			"maybe"(arg0: unknown): OptionType<Counter | Ref<Counter>>;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = mirrorDeref(object_2);
+	bump(derefPlace<Counter>((dyn4.vtable.slot(Dyn.place(dyn4)) as unknown) as Counter));
+	const dyn5: DynType<{
+		"slot"(arg0: unknown): Counter | Ref<Counter>;
+		"slots"(arg0: unknown): (Counter | Ref<Counter>)[];
+		"maybe"(arg0: unknown): OptionType<Counter | Ref<Counter>>;
+	} & {
+		readonly Slot: {
+			"slot"(arg0: unknown): Counter | Ref<Counter>;
+			"slots"(arg0: unknown): (Counter | Ref<Counter>)[];
+			"maybe"(arg0: unknown): OptionType<Counter | Ref<Counter>>;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = mirrorDeref(object_2);
+	const items: Counter[] = Closure.callablesOf((dyn5.vtable.slots(Dyn.place(dyn5)) as unknown) as Counter[], (element: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element as unknown) as Counter);
+	});
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const counter: Counter = items[i] as Counter;
+		bump(counter);
+	}
+	let counter2!: Counter;
+	const dyn6: DynType<{
+		"slot"(arg0: unknown): Counter | Ref<Counter>;
+		"slots"(arg0: unknown): (Counter | Ref<Counter>)[];
+		"maybe"(arg0: unknown): OptionType<Counter | Ref<Counter>>;
+	} & {
+		readonly Slot: {
+			"slot"(arg0: unknown): Counter | Ref<Counter>;
+			"slots"(arg0: unknown): (Counter | Ref<Counter>)[];
+			"maybe"(arg0: unknown): OptionType<Counter | Ref<Counter>>;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = mirrorDeref(object_2);
+	let patternValue: OptionType<Counter> = Option.map((dyn6.vtable.maybe(Dyn.place(dyn6)) as unknown) as OptionType<Counter>, (element2: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element2 as unknown) as Counter);
+	});
+	if (true && patternValue !== null && (counter2 = patternValue, true)) {
+		bump(counter2);
+	}
+	const vt3 = impl12<Counter>();
+	const keeping: DynType<{
+		"keep"(arg0: unknown): Counter | Ref<Counter>;
+		"pair"(arg0: unknown): [Counter | Ref<Counter>, number | bigint];
+	} & {
+		readonly Keep: {
+			"keep"(arg0: unknown): Counter | Ref<Counter>;
+			"pair"(arg0: unknown): [Counter | Ref<Counter>, number | bigint];
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: second,
+		layout: {
+			size: 32,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "fixtures::made_reference_bounds::Guard<fixtures::made_reference_bounds::Counter>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt3,
+			Keep: vt3
+		}
+	};
+	const dyn7: DynType<{
+		"keep"(arg0: unknown): Counter | Ref<Counter>;
+		"pair"(arg0: unknown): [Counter | Ref<Counter>, number | bigint];
+	} & {
+		readonly Keep: {
+			"keep"(arg0: unknown): Counter | Ref<Counter>;
+			"pair"(arg0: unknown): [Counter | Ref<Counter>, number | bigint];
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = mirrorDeref(keeping);
+	bump(derefPlace<Counter>((dyn7.vtable.keep(Dyn.place(dyn7)) as unknown) as Counter));
+	const dyn8: DynType<{
+		"keep"(arg0: unknown): Counter | Ref<Counter>;
+		"pair"(arg0: unknown): [Counter | Ref<Counter>, number | bigint];
+	} & {
+		readonly Keep: {
+			"keep"(arg0: unknown): Counter | Ref<Counter>;
+			"pair"(arg0: unknown): [Counter | Ref<Counter>, number | bigint];
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = mirrorDeref(keeping);
+	const place4: Counter = IntegerCrossing.pair((dyn8.vtable.pair(Dyn.place(dyn8)) as unknown) as [Counter, number | bigint], (element3: Counter | Ref<Counter>) => {
+		return derefPlace<Counter>((element3 as unknown) as Counter);
+	}, IntegerCrossing.same)[0];
+	place4.count = I32.sub(place4.count, 1e3, panicSite16);
+	let v3!: Arguments;
+	const args5: [Counter, Counter[]] = [second.value, second.list] satisfies [Counter, Counter[]];
+	const args6: Argument[] = [Fmt.arg(args5[0], impl0.fmt), Fmt.arg(args5[1], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v3 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args6, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v3);
+	let first: Guard<Counter> = guard();
+	const vt4 = impl4<Counter>();
+	const object_3: DynType<{
+		"asMut"(left: unknown): Counter | Ref<Counter>;
+	} & {
+		readonly AsMut: {
+			"asMut"(left: unknown): Counter | Ref<Counter>;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: first,
+		layout: {
+			size: 32,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "fixtures::made_reference_bounds::Guard<fixtures::made_reference_bounds::Counter>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt4,
+			AsMut: vt4
+		}
+	};
+	const place5: Counter = derefPlace<Counter>(({ asMut: (value: DynType<{
+		"asMut"(left: unknown): Counter | Ref<Counter>;
+	} & {
+		readonly AsMut: {
+			"asMut"(left: unknown): Counter | Ref<Counter>;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable.asMut(Dyn.place(value));
+	} }.asMut(object_3) as unknown) as Counter);
+	place5.count = I32.add(place5.count, 10, panicSite17);
+	const value: Counter = { count: I32.mul(derefPlace<Counter>(({ asMut: (value: DynType<{
+		"asMut"(left: unknown): Counter | Ref<Counter>;
+	} & {
+		readonly AsMut: {
+			"asMut"(left: unknown): Counter | Ref<Counter>;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable.asMut(Dyn.place(value));
+	} }.asMut(object_3) as unknown) as Counter).count, 2, panicSite18) } satisfies Counter;
+	const place6: Counter = derefPlace<Counter>(({ asMut: (value: DynType<{
+		"asMut"(left: unknown): Counter | Ref<Counter>;
+	} & {
+		readonly AsMut: {
+			"asMut"(left: unknown): Counter | Ref<Counter>;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable.asMut(Dyn.place(value));
+	} }.asMut(object_3) as unknown) as Counter);
+	place6.count = value.count;
+	bump(derefPlace<Counter>(({ asMut: (value: DynType<{
+		"asMut"(left: unknown): Counter | Ref<Counter>;
+	} & {
+		readonly AsMut: {
+			"asMut"(left: unknown): Counter | Ref<Counter>;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable.asMut(Dyn.place(value));
+	} }.asMut(object_3) as unknown) as Counter));
+	let v4!: Arguments;
+	const args7: [Counter] = [first.value] satisfies [Counter];
+	const args8: Argument[] = [Fmt.arg(args7[0], impl0.fmt)] satisfies Argument[];
+	v4 = Fmt.compose(["", "\n"], args8, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v4);
+	const vt5 = impl6<Counter>();
+	const object_4: DynType<{
+		"borrowMut"(left: unknown): Counter[] | Ref<Counter[]>;
+	} & {
+		readonly BorrowMut: {
+			"borrowMut"(left: unknown): Counter[] | Ref<Counter[]>;
+		};
+		readonly Borrow: {
+			"borrow"(left: unknown): Counter[];
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: first,
+		layout: {
+			size: 32,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "fixtures::made_reference_bounds::Guard<fixtures::made_reference_bounds::Counter>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt5,
+			BorrowMut: vt5,
+			Borrow: impl5<Counter>()
+		}
+	};
+	Vec.push(derefPlace<Counter[]>(({ borrowMut: (value: DynType<{
+		"borrowMut"(left: unknown): Counter[] | Ref<Counter[]>;
+	} & {
+		readonly BorrowMut: {
+			"borrowMut"(left: unknown): Counter[] | Ref<Counter[]>;
+		};
+		readonly Borrow: {
+			"borrow"(left: unknown): Counter[];
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable.borrowMut(Dyn.place(value));
+	} }.borrowMut(object_4) as unknown) as Counter[]), { count: 9 } satisfies Counter);
+	const place7: Counter = Vec.index(derefPlace<Counter[]>(({ borrowMut: (value: DynType<{
+		"borrowMut"(left: unknown): Counter[] | Ref<Counter[]>;
+	} & {
+		readonly BorrowMut: {
+			"borrowMut"(left: unknown): Counter[] | Ref<Counter[]>;
+		};
+		readonly Borrow: {
+			"borrow"(left: unknown): Counter[];
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable.borrowMut(Dyn.place(value));
+	} }.borrowMut(object_4) as unknown) as Counter[]), 0, panicSite19);
+	place7.count = I32.add(place7.count, 5, panicSite20);
+	let v5!: Arguments;
+	const args9: [Counter[]] = [first.list] satisfies [Counter[]];
+	const args10: Argument[] = [Fmt.arg(args9[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v5 = Fmt.compose(["", "\n"], args10, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v5);
+	const record2 = impl8<Counter>();
+	const vt6 = record2;
+	const object_5: DynType<{
+		"derefMut"(left: unknown): Counter | Ref<Counter>;
+	} & {
+		readonly DerefMut: {
+			"derefMut"(left: unknown): Counter | Ref<Counter>;
+		};
+		readonly Deref: {
+			"deref"(left: unknown): Counter;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: first,
+		layout: {
+			size: 32,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "fixtures::made_reference_bounds::Guard<fixtures::made_reference_bounds::Counter>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt6,
+			DerefMut: vt6,
+			Deref: impl7<Counter>()
+		}
+	};
+	const place8: Counter = derefPlace<Counter>((Dyn.objectDerefMut((value: DynType<{
+		"derefMut"(left: unknown): Counter | Ref<Counter>;
+	} & {
+		readonly DerefMut: {
+			"derefMut"(left: unknown): Counter | Ref<Counter>;
+		};
+		readonly Deref: {
+			"deref"(left: unknown): Counter;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable;
+	}).derefMut(object_5) as unknown) as Counter);
+	place8.count = I32.add(place8.count, 100, panicSite21);
+	bump(derefPlace<Counter>((Dyn.objectDerefMut((value: DynType<{
+		"derefMut"(left: unknown): Counter | Ref<Counter>;
+	} & {
+		readonly DerefMut: {
+			"derefMut"(left: unknown): Counter | Ref<Counter>;
+		};
+		readonly Deref: {
+			"deref"(left: unknown): Counter;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable;
+	}).derefMut(object_5) as unknown) as Counter));
+	const value2: Counter = { count: I32.add(Dyn.objectDeref((value: DynType<{
+		"derefMut"(left: unknown): Counter | Ref<Counter>;
+	} & {
+		readonly DerefMut: {
+			"derefMut"(left: unknown): Counter | Ref<Counter>;
+		};
+		readonly Deref: {
+			"deref"(left: unknown): Counter;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable.Deref;
+	}).deref(object_5).count, 1, panicSite22) } satisfies Counter;
+	const place9: Counter = derefPlace<Counter>((Dyn.objectDerefMut((value: DynType<{
+		"derefMut"(left: unknown): Counter | Ref<Counter>;
+	} & {
+		readonly DerefMut: {
+			"derefMut"(left: unknown): Counter | Ref<Counter>;
+		};
+		readonly Deref: {
+			"deref"(left: unknown): Counter;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable;
+	}).derefMut(object_5) as unknown) as Counter);
+	place9.count = value2.count;
+	let v6!: Arguments;
+	const args11: [Counter] = [first.value] satisfies [Counter];
+	const args12: Argument[] = [Fmt.arg(args11[0], impl0.fmt)] satisfies Argument[];
+	v6 = Fmt.compose(["", "\n"], args12, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v6);
+	const vt7 = impl10<Counter>();
+	const object_6: DynType<{
+		"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Counter | Ref<Counter>;
+	} & {
+		readonly IndexMut: {
+			"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Counter | Ref<Counter>;
+		};
+		readonly Index: {
+			"index"(left: unknown, right: number | bigint, at?: LocationType): Counter;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}> = {
+		data: first,
+		layout: {
+			size: 32,
+			align: 8,
+			niche: {
+				offset: 0,
+				bytes: 8,
+				start: 0n,
+				end: 9223372036854775807n
+			},
+			copy: false,
+			freeze: true,
+			dropFree: false,
+			name: "fixtures::made_reference_bounds::Guard<fixtures::made_reference_bounds::Counter>",
+			identity: "[identity]",
+			discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+		},
+		vtable: {
+			...vt7,
+			IndexMut: vt7,
+			Index: impl9<Counter>()
+		}
+	};
+	const place10: Counter = derefPlace<Counter>((Dyn.objectIndexMut((value: DynType<{
+		"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Counter | Ref<Counter>;
+	} & {
+		readonly IndexMut: {
+			"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Counter | Ref<Counter>;
+		};
+		readonly Index: {
+			"index"(left: unknown, right: number | bigint, at?: LocationType): Counter;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable;
+	}).indexMut(object_6, 1, panicSite23) as unknown) as Counter);
+	place10.count = I32.add(place10.count, 7, panicSite24);
+	bump(derefPlace<Counter>((Dyn.objectIndexMut((value: DynType<{
+		"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Counter | Ref<Counter>;
+	} & {
+		readonly IndexMut: {
+			"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Counter | Ref<Counter>;
+		};
+		readonly Index: {
+			"index"(left: unknown, right: number | bigint, at?: LocationType): Counter;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable;
+	}).indexMut(object_6, 1, panicSite25) as unknown) as Counter));
+	const place11: Counter = derefPlace<Counter>((Dyn.objectIndexMut((value: DynType<{
+		"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Counter | Ref<Counter>;
+	} & {
+		readonly IndexMut: {
+			"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Counter | Ref<Counter>;
+		};
+		readonly Index: {
+			"index"(left: unknown, right: number | bigint, at?: LocationType): Counter;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable;
+	}).indexMut(object_6, 2, panicSite26) as unknown) as Counter);
+	const src: Counter = { count: 70 } satisfies Counter;
+	place11.count = src.count;
+	const place12: Counter = derefPlace<Counter>((Dyn.objectIndexMut((value: DynType<{
+		"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Counter | Ref<Counter>;
+	} & {
+		readonly IndexMut: {
+			"indexMut"(left: unknown, right: number | bigint, at?: LocationType): Counter | Ref<Counter>;
+		};
+		readonly Index: {
+			"index"(left: unknown, right: number | bigint, at?: LocationType): Counter;
+		};
+	} & {
+		readonly [Dyn.DROP_GLUE]?: ((value: never) => void) | undefined;
+		readonly [Dyn.COPY_KEY]?: string;
+		readonly [Dyn.PLACED]?: boolean;
+	}>) => {
+		return value.vtable;
+	}).indexMut(object_6, 0, panicSite27) as unknown) as Counter);
+	place12.count = -1;
+	let v7!: Arguments;
+	const args13: [Counter[]] = [first.list] satisfies [Counter[]];
+	const args14: Argument[] = [Fmt.arg(args13[0], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v7 = Fmt.compose(["", "\n"], args14, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v7);
+	let list: Counter[] = Vec.made([{ count: 1 } satisfies Counter, { count: 2 } satisfies Counter] satisfies Counter[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::made_reference_bounds::Counter",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	let other: Counter[] = Vec.made([{ count: 5 } satisfies Counter] satisfies Counter[], {
+		size: 4,
+		align: 4,
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "fixtures::made_reference_bounds::Counter",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	});
+	const cell2: RefCellType<Counter[]> = RefCell.new(Vec.made(Vec.new(), {
+		size: 8,
+		align: 8,
+		niche: {
+			offset: 0,
+			bytes: 8,
+			start: 1n,
+			end: 18446744073709551615n
+		},
+		copy: false,
+		freeze: true,
+		dropFree: true,
+		name: "&mut fixtures::made_reference_bounds::Counter",
+		identity: "[identity]",
+		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
+	}) satisfies Counter[]);
+	const lent2: RefCellType<Counter[]> = cell2;
+	{
+		let unwound = false;
+		try {
+			share<Counter>(lent2, list);
+		} catch (thrown) {
+			unwound = true;
+			unwinding(thrown, () => {
+				{
+					const held: RefCellType<Counter[]> = lent2;
+					Closure.mapHeld(held, (element4: (Counter | Ref<Counter>)[]) => {
+						return Closure.callablesOf((element4 as unknown) as Counter[], (element5: Counter | Ref<Counter>) => {
+							return derefPlace<Counter>((element5 as unknown) as Counter);
+						});
+					});
+				}
+			});
+			throw thrown;
+		} finally {
+			if (!unwound) {
+				{
+					const held: RefCellType<Counter[]> = lent2;
+					Closure.mapHeld(held, (element4: (Counter | Ref<Counter>)[]) => {
+						return Closure.callablesOf((element4 as unknown) as Counter[], (element5: Counter | Ref<Counter>) => {
+							return derefPlace<Counter>((element5 as unknown) as Counter);
+						});
+					});
+				}
+			}
+		}
+	}
+	const lent3: RefCellType<Counter[]> = cell2;
+	{
+		let unwound2 = false;
+		try {
+			share<Counter>(lent3, other);
+		} catch (thrown2) {
+			unwound2 = true;
+			unwinding(thrown2, () => {
+				{
+					const held2: RefCellType<Counter[]> = lent3;
+					Closure.mapHeld(held2, (element6: (Counter | Ref<Counter>)[]) => {
+						return Closure.callablesOf((element6 as unknown) as Counter[], (element7: Counter | Ref<Counter>) => {
+							return derefPlace<Counter>((element7 as unknown) as Counter);
+						});
+					});
+				}
+			});
+			throw thrown2;
+		} finally {
+			if (!unwound2) {
+				{
+					const held2: RefCellType<Counter[]> = lent3;
+					Closure.mapHeld(held2, (element6: (Counter | Ref<Counter>)[]) => {
+						return Closure.callablesOf((element6 as unknown) as Counter[], (element7: Counter | Ref<Counter>) => {
+							return derefPlace<Counter>((element7 as unknown) as Counter);
+						});
+					});
+				}
+			}
+		}
+	}
+	let tmp!: BorrowRefMutType<Counter[]> | undefined;
+	{
+		let unwound3 = false;
+		try {
+			const t: BorrowRefMutType<Counter[]> = RefCell.borrowMut(cell2, panicSite28);
+			tmp = t;
+			loop2: for (const item of Vec.iterMut(t.v)) {
+				const counter3: Ref<Counter> = item;
+				const place13: Counter = counter3.v;
+				place13.count = I32.mul(place13.count, 3, panicSite29);
+			}
+		} catch (thrown3) {
+			unwound3 = true;
+			unwinding(thrown3, () => {
+				if (tmp !== void 0) {
+					BorrowRefMut.drop(tmp);
+				}
+			});
+			throw thrown3;
+		} finally {
+			if (!unwound3) {
+				if (tmp !== void 0) {
+					BorrowRefMut.drop(tmp);
+				}
+			}
+		}
+	}
+	let tmp2!: BorrowRefMutType<Counter[]> | undefined;
+	{
+		let unwound4 = false;
+		try {
+			const t2: BorrowRefMutType<Counter[]> = RefCell.borrowMut(cell2, panicSite30);
+			tmp2 = t2;
+			bump(Vec.indexMut(t2.v, 2, panicSite31).v);
+		} catch (thrown4) {
+			unwound4 = true;
+			unwinding(thrown4, () => {
+				if (tmp2 !== void 0) {
+					BorrowRefMut.drop(tmp2);
+				}
+			});
+			throw thrown4;
+		} finally {
+			if (!unwound4) {
+				if (tmp2 !== void 0) {
+					BorrowRefMut.drop(tmp2);
+				}
+			}
+		}
+	}
+	let tmp3!: BorrowRefType<Counter[]> | undefined;
+	{
+		let unwound5 = false;
+		try {
+			let v8!: Arguments;
+			const t3: BorrowRefType<Counter[]> = RefCell.borrow(cell2, panicSite32);
+			tmp3 = t3;
+			const args15: [number | bigint] = [IntegerCrossing.wideHybrid(Vec.len(t3.v))] satisfies [number | bigint];
+			const args16: Argument[] = [Fmt.arg(args15[0], Usize.Display.fmt)] satisfies Argument[];
+			v8 = Fmt.compose(["", "\n"], args16, [{
+				arg: 0,
+				fill: " ",
+				align: null,
+				sign: null,
+				alternate: false,
+				zeroPad: false,
+				width: null,
+				precision: null,
+				debugHex: null
+			}]);
+			print(v8);
+		} catch (thrown5) {
+			unwound5 = true;
+			unwinding(thrown5, () => {
+				if (tmp3 !== void 0) {
+					BorrowRef.drop(tmp3);
+				}
+			});
+			throw thrown5;
+		} finally {
+			if (!unwound5) {
+				if (tmp3 !== void 0) {
+					BorrowRef.drop(tmp3);
+				}
+			}
+		}
+	}
+	let v9!: Arguments;
+	const args17: [Counter[], Counter[]] = [list, other] satisfies [Counter[], Counter[]];
+	const args18: Argument[] = [Fmt.arg(args17[0], Vec.Debug(impl0).fmt), Fmt.arg(args17[1], Vec.Debug(impl0).fmt)] satisfies Argument[];
+	v9 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args18, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v9);
+	let number_: number = 4;
+	let held3: Ref<number> = ref(() => {
+		return number_;
+	}, (value3: number) => {
+		number_ = value3;
+	});
+	held3.v = I32.add(held3.v, 1, panicSite33);
+	const again: Ref<Ref<number>> = (boxed<Ref<number>>(ref(() => {
+		return held3;
+	}, (value4: Ref<number>) => {
+		held3 = value4;
+	})) as unknown) as Ref<Ref<number>>;
+	const place14: Ref<number> = again.v;
+	place14.v = I32.add(place14.v, 10, panicSite34);
+	let counter4: Counter = { count: 0 } satisfies Counter;
+	const held4: Counter = derefPlace<Counter>((boxed<Counter>(counter4) as unknown) as Counter);
+	held4.count = I32.add(held4.count, 6, panicSite35);
+	bump(held4);
+	let v10!: Arguments;
+	const args19: [number, Counter] = [number_, counter4] satisfies [number, Counter];
+	const args20: Argument[] = [Fmt.arg(args19[0], I32.Display.fmt), Fmt.arg(args19[1], impl0.fmt)] satisfies Argument[];
+	v10 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args20, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v10);
+	let numbers: number[] = [
+		1,
+		2,
+		3
+	] satisfies number[];
+	const s: ArrayIter<Counter> = Vec.iterMutObjects(list);
+	const slice: number[] = numbers;
+	let walk: Walk = {
+		rest: s,
+		numbers: Vec.iterMut(Vec.sliceMut(slice, 0, Vec.len(slice)))
+	} satisfies Walk;
+	let v11!: Arguments;
+	const args21: [ArrayIter<Counter>, ArrayIter<Ref<number>>] = [walk.rest, walk.numbers] satisfies [ArrayIter<Counter>, ArrayIter<Ref<number>>];
+	const args22: Argument[] = [Fmt.arg(args21[0], {
+		...IterDebug.sliceIterMut<Counter>(impl0),
+		trustedRandomAccess: true
+	}.fmt), Fmt.arg(args21[1], {
+		...IterDebug.sliceIterMut<number>(I32.Debug),
+		trustedRandomAccess: true
+	}.fmt)] satisfies Argument[];
+	v11 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args22, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v11);
+	let counter5!: Counter;
+	let patternValue2: OptionType<Counter> = Iter.next(walk.rest);
+	if (true && patternValue2 !== null && (counter5 = patternValue2, true)) {
+		counter5.count = 40;
+	}
+	loop3: for (const item2 of Iter.take(Iter.byRef(Iter.byRef(walk.numbers)), IntegerCrossing.narrowHybrid(2))) {
+		const number_2: Ref<number> = item2;
+		number_2.v = I32.mul(number_2.v, 5, panicSite36);
+	}
+	let v12!: Arguments;
+	const args23: [Counter[] | SliceMut<Counter>, ArrayIter<Ref<number>>] = [Iter.asSlice(walk.rest), walk.numbers] satisfies [Counter[] | SliceMut<Counter>, ArrayIter<Ref<number>>];
+	const args24: Argument[] = [Fmt.arg(args23[0], Vec.Debug(impl0).fmt), Fmt.arg(args23[1], {
+		...IterDebug.sliceIterMut<number>(I32.Debug),
+		trustedRandomAccess: true
+	}.fmt)] satisfies Argument[];
+	v12 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args24, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v12);
+	let v13!: Arguments;
+	const args25: [Counter[], number[]] = [list, numbers] satisfies [Counter[], number[]];
+	const args26: Argument[] = [Fmt.arg(args25[0], Vec.Debug(impl0).fmt), Fmt.arg(args25[1], Vec.Debug(I32.Debug).fmt)] satisfies Argument[];
+	v13 = Fmt.compose([
+		"",
+		" ",
+		"\n"
+	], args26, [{
+		arg: 0,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}, {
+		arg: 1,
+		fill: " ",
+		align: null,
+		sign: null,
+		alternate: false,
+		zeroPad: false,
+		width: null,
+		precision: null,
+		debugHex: null
+	}]);
+	print(v13);
+	return;
+}
+export const impl0 = { fmt: (arg0: Counter, arg1: FormatterType): ResultType<undefined, FmtErrorType> => {
+	return fmt(arg0, arg1);
+} };
+export const impl1 = { clone: (arg0: Counter, _at?: LocationType): Counter => {
+	return clone(arg0);
+} };
+export const impl3 = { eq: (arg0: Counter, arg1: Counter, _at?: LocationType): boolean => {
+	return eq(arg0, arg1);
+} };
+export function impl4<Value>(drop0?: (value: Value) => void): {
+	"asMut"(value: Guard<Value>): Value | Ref<Value>;
+} {
+	const record3 = { asMut: (arg0: Guard<Value> | Ref<Guard<Value>>): Value | Ref<Value> => {
+		return asMut<Value>(mirrorDeref(arg0), drop0);
+	} };
+	return record3;
+}
+export function impl5<Value>(drop0?: (value: Value) => void): {
+	"borrow"(value: Guard<Value>): Value[];
+} {
+	const record4 = { borrow: (arg0: Guard<Value>): Value[] => {
+		return borrow<Value>(arg0, drop0);
+	} };
+	return record4;
+}
+export function impl6<Value>(drop0?: (value: Value) => void): {
+	"borrowMut"(value: Guard<Value>): Value[] | Ref<Value[]>;
+} {
+	const record5 = { borrowMut: (arg0: Guard<Value> | Ref<Guard<Value>>): Value[] => {
+		return borrowMut<Value>(mirrorDeref(arg0), drop0);
+	} };
+	return record5;
+}
+export function impl7<Value>(drop0?: (value: Value) => void): {
+	"deref"(value: Guard<Value>): Value;
+} & {
+	readonly Target_drop?: ((value: Value) => void) | undefined;
+} {
+	const record6 = {
+		deref: (arg0: Guard<Value>): Value => {
+			return deref<Value>(arg0, drop0);
+		},
+		Target_drop: drop0
+	};
+	return record6;
+}
+export function impl8<Value>(drop0?: (value: Value) => void): {
+	"derefMut"(value: Guard<Value>): Value | Ref<Value>;
+} {
+	const record7 = { derefMut: (arg0: Guard<Value> | Ref<Guard<Value>>): Value | Ref<Value> => {
+		return derefMut<Value>(mirrorDeref(arg0), drop0);
+	} };
+	return record7;
+}
+export function impl9<Value>(drop0?: (value: Value) => void): {
+	readonly index: (left: Guard<Value>, right: number | bigint, at?: LocationType) => Value;
+} & {
+	readonly Output_drop?: ((value: Value) => void) | undefined;
+} {
+	const record8 = {
+		index: (arg0: Guard<Value>, arg1: number | bigint, caller0?: LocationType): Value => {
+			return index<Value>(arg0, arg1, caller0 ?? panicSite37, drop0);
+		},
+		Output_drop: drop0
+	};
+	return record8;
+}
+export function impl10<Value>(drop0?: (value: Value) => void): {
+	"indexMut"(left: Guard<Value>, right: number | bigint, at?: LocationType): Value | Ref<Value>;
+} {
+	const record9 = { indexMut: (arg0: Guard<Value> | Ref<Guard<Value>>, arg1: number | bigint, caller0?: LocationType): Value | Ref<Value> => {
+		return indexMut<Value>(mirrorDeref(arg0), arg1, caller0 ?? panicSite38, drop0);
+	} };
+	return record9;
+}
+export function impl11<Value>(layout0: SortLayout | undefined, drop0?: (value: Value) => void): {
+	"slot"(arg0: Guard<Value> | Ref<Guard<Value>>): Value | Ref<Value>;
+	"slots"(arg0: Guard<Value> | Ref<Guard<Value>>): (Value | Ref<Value>)[];
+	"maybe"(arg0: Guard<Value> | Ref<Guard<Value>>): OptionType<Value | Ref<Value>>;
+	readonly Out_drop?: ((value: Value) => void) | undefined;
+} {
+	const record10 = {
+		slot: (arg0: Guard<Value> | Ref<Guard<Value>>): Value | Ref<Value> => {
+			return slot<Value>(mirrorDeref(arg0), drop0);
+		},
+		slots: (arg0: Guard<Value> | Ref<Guard<Value>>): (Value | Ref<Value>)[] => {
+			return slots<Value>(mirrorDeref(arg0), layout0, drop0);
+		},
+		maybe: (arg0: Guard<Value> | Ref<Guard<Value>>): OptionType<Value | Ref<Value>> => {
+			return maybe<Guard<Value>, Value>(arg0, record10, (value: Guard<Value>): void => {
+				dropGlue0(value, drop0);
+			});
+		},
+		Out_drop: drop0
+	};
+	return record10;
+}
+export function impl12<Value>(drop0?: (value: Value) => void): {
+	"keep"(arg0: Guard<Value> | Ref<Guard<Value>>): Value | Ref<Value>;
+	"pair"(arg0: Guard<Value> | Ref<Guard<Value>>): [Value | Ref<Value>, number | bigint];
+} {
+	const record11 = {
+		keep: (arg0: Guard<Value> | Ref<Guard<Value>>): Value | Ref<Value> => {
+			return keep<Value>(mirrorDeref(arg0), drop0);
+		},
+		pair: (arg0: Guard<Value> | Ref<Guard<Value>>): [Value | Ref<Value>, number | bigint] => {
+			return pair<Guard<Value>, Value>(arg0, record11, (value: Guard<Value>): void => {
+				dropGlue2(value, drop0);
+			}, drop0);
+		}
+	};
+	return record11;
+}
+export const impl13 = {
+	twice: (arg0: Guard<Counter> | Ref<Guard<Counter>>): Counter => {
+		return twice<Guard<Counter>>(arg0, impl4<Counter>(), impl8<Counter>(), impl7<Counter>(), impl13);
+	},
+	AsMut: impl4<Counter>(),
+	DerefMut: impl8<Counter>()
+};

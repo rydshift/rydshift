@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "./testground.std-locations.ts";
-import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Island, Vec, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, RefRecord, deref, Discriminant, Iter, Location } from "@rydshift/mirror";
+import { I32, U8, U32, Usize, IntegerCrossing, Bool, Str, RustString, Fmt, Closure, print, Island, Vec, some as mirrorSome, ok as mirrorOk, err as mirrorErr, panicArguments, unwinding, continued, continueUnwinding, Option, Result, Tuple, ref, RefRecord, deref, lent, Discriminant, Iter, Location } from "@rydshift/mirror";
 import type { OptionType, ResultType, Arguments, Argument, Ref, SliceMut, ArrayIter, MapIter, Remade, LocationType } from "@rydshift/mirror";
 import { impl0 as impl0_2, drop as drop_2 } from "./kit.ts";
 import type { Loud } from "./kit.ts";
@@ -92,7 +92,11 @@ export function sum<I>(iter: I, dictionary1: {
 	{
 		let unwound = false;
 		try {
-			const first: number | bigint = Option.unwrapOr(Iter.next(Iter.fromRecordHybrid(iter, dictionary1)), 0);
+			const first: number | bigint = Option.unwrapOr(Iter.next(Iter.fromRecordHybrid(lent(ref(() => {
+				return iter;
+			}, (value: I) => {
+				iter = value;
+			})), dictionary1)), 0);
 			let v!: Arguments;
 			const args: [number | bigint] = [first] satisfies [number | bigint];
 			const args2: Argument[] = [Fmt.arg(args[0], Usize.Display.fmt)] satisfies Argument[];
@@ -289,7 +293,7 @@ export function lengths(names: Loud[]): MapIter<Loud, number | bigint> {
 			{
 				let unwound2 = false;
 				try {
-					s = closureOf$[crate]_73991();
+					s = closureOf$[crate]_77003();
 					live2 = false;
 				} catch (thrown2) {
 					unwound2 = true;
@@ -3278,10 +3282,10 @@ export const impl4 = { product: <I>(arg0: I, dictionary1: {
 export const impl5 = { consume: (arg0: Loud): undefined => {
 	return consume<undefined, Loud>(arg0, impl5, void 0, dropGlue0);
 } };
-const closureOf$[crate]_73991 = (): {
+const closureOf$[crate]_77003 = (): {
 	"call"(arg0: Loud, caller0?: LocationType, traitCaller?: LocationType): number | bigint;
 }["call"] => {
-	return Island.closureMade("[crate]:73991", [], (loud: Loud): number | bigint => {
+	return Island.closureMade("[crate]:77003", [], (loud: Loud): number | bigint => {
 		{
 			let unwound = false;
 			try {
@@ -3300,9 +3304,9 @@ const closureOf$[crate]_73991 = (): {
 		}
 	});
 };
-Island.registerClosure("[crate]:73991", Island.of<[]>({
+Island.registerClosure("[crate]:77003", Island.of<[]>({
 	encode: (writer, value) => {},
 	decode: (reader) => {
 		return [];
 	}
-}), closureOf$[crate]_73991);
+}), closureOf$[crate]_77003);

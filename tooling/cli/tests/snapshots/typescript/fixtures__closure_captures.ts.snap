@@ -24,7 +24,7 @@ function dropGlue1(value: Bus): void {
 function dropGlue3(value: Noisy): void {
 	drop(value);
 }
-type Noisy = {
+export type Noisy = {
 	0: string;
 };
 export function drop(self: Noisy): undefined {
@@ -45,12 +45,12 @@ export function drop(self: Noisy): undefined {
 	print(v);
 	return;
 }
-type Bus = {
+export type Bus = {
 	listeners: {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"][];
 };
-const Bus = {
+export const Bus = {
 	subscribe: function<Parameter0 extends {
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
 	}["call"]>(self: Bus, listener: Parameter0, layout0: SortLayout, drop0?: (value: Parameter0) => void): undefined {
@@ -86,10 +86,16 @@ const Bus = {
 		}
 	},
 	emit: function(self: Bus, value: number): undefined {
-		loop: for (const item of self.listeners) {
+		const items: {
+			"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
+		}["call"][] = self.listeners;
+		const len = items.length;
+		loop: for (let i = 0; i < len; i = i + 1) {
 			const listener: {
 				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
-			}["call"] = item;
+			}["call"] = items[i] as {
+				"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): undefined;
+			}["call"];
 			listener(value, Location.stdAt(stdSite0), Location.stdAt(stdSite0));
 		}
 		return;

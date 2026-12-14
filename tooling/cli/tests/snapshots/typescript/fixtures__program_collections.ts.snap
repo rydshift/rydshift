@@ -15,14 +15,14 @@ const panicSite7 = Location.at("tooling/fixtures/src/program_collections.rs", 19
 const panicSite8 = Location.at("tooling/fixtures/src/program_collections.rs", 200, 24);
 const panicSite9 = Location.at("tooling/fixtures/src/program_collections.rs", 206, 38);
 const panicSite10 = Location.at("tooling/fixtures/src/program_collections.rs", 209, 18);
-type Task = {
+export type Task = {
 	name: string;
 	priority: number;
 };
 export function fmt(self: Task, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	return Fmt.debugStructFieldsFinish(f, "Task", ["name", "priority"], [self.name, self.priority], [Str.Debug, U8.Debug]);
 }
-function runQueue(): string[] {
+export function runQueue(): string[] {
 	let queue: VecDequeType<Task> = VecDeque.from([
 		{
 			name: "parse",
@@ -94,7 +94,7 @@ function runQueue(): string[] {
 	}
 	return done;
 }
-function slidingSums(values: number[] | SliceMut<number>, width: number | bigint): number[] {
+export function slidingSums(values: number[] | SliceMut<number>, width: number | bigint): number[] {
 	let window: VecDequeType<number> = VecDeque.new({
 		size: 4,
 		align: 4,
@@ -132,7 +132,7 @@ function slidingSums(values: number[] | SliceMut<number>, width: number | bigint
 	}
 	return sums;
 }
-function topK(values: number[] | SliceMut<number>, count: number | bigint): number[] {
+export function topK(values: number[] | SliceMut<number>, count: number | bigint): number[] {
 	let heap: BinaryHeapType<number> = BinaryHeap.from(Vec.made(Vec.toVec(values, I32.Clone), {
 		size: 4,
 		align: 4,
@@ -165,7 +165,7 @@ function topK(values: number[] | SliceMut<number>, count: number | bigint): numb
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	});
 }
-function mergeSorted(lists: number[][] | SliceMut<number[]>): number[] {
+export function mergeSorted(lists: number[][] | SliceMut<number[]>): number[] {
 	let heap: BinaryHeapType<ReverseType<[number, number | bigint, number | bigint]>> = BinaryHeap.new(Reverse.PartialOrd(Tuple.PartialOrd<[number, number | bigint, number | bigint]>([
 		I32.PartialOrd,
 		Usize.PartialOrd,
@@ -233,7 +233,7 @@ function mergeSorted(lists: number[][] | SliceMut<number[]>): number[] {
 	}
 	return merged;
 }
-function neighbors(grid: number[][] | SliceMut<number[]>, row: number | bigint, column: number | bigint): number[] {
+export function neighbors(grid: number[][] | SliceMut<number[]>, row: number | bigint, column: number | bigint): number[] {
 	const directions: [number, number][] = [
 		[-1, 0] satisfies [number, number],
 		[0, -1] satisfies [number, number],
@@ -250,11 +250,15 @@ function neighbors(grid: number[][] | SliceMut<number[]>, row: number | bigint, 
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}) satisfies number[];
-	loop: for (const item of directions.slice()) {
-		const item2: [number, number] = item;
+	const items: [number, number][] = directions.map((element: [number, number]): [number, number] => {
+		return [element[0], element[1]] as [number, number];
+	});
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const item: [number, number] = items[i] as [number, number];
 		let rowDelta!: number;
 		let columnDelta!: number;
-		const patternValue = item2;
+		const patternValue = item;
 		true && (rowDelta = patternValue[0], true) && (columnDelta = patternValue[1], true);
 		const nextRow: number = I32.add(I32.cast(row, "usize"), rowDelta, panicSite4);
 		const nextColumn: number = I32.add(I32.cast(column, "usize"), columnDelta, panicSite5);
@@ -1014,15 +1018,17 @@ export function main(): undefined {
 		identity: "[identity]",
 		discriminant: Discriminant.reader([], U8.Debug, U8.Hash)
 	}, HashMap.WIDE) satisfies HashMapType<string, number, RandomStateType>;
-	loop: for (const item of [
+	const items: string[] = [
 		"pear",
 		"apple",
 		"pear",
 		"plum",
 		"apple",
 		"pear"
-	] satisfies string[]) {
-		const word: string = item;
+	] satisfies string[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const word: string = items[i] as string;
 		HashMap.orInsertWith(HashMap.andModify(HashMap.entry(counts, word), (count: Ref<number>): undefined => {
 			count.v = I32.add(count.v, 1, panicSite6);
 			return;
@@ -1031,14 +1037,16 @@ export function main(): undefined {
 		});
 	}
 	let grouped: BTreeMapType<string, string[]> = BTreeMap.new(Char.Ord) satisfies BTreeMapType<string, string[]>;
-	loop2: for (const item2 of [
+	const items2: string[] = [
 		"pear",
 		"apple",
 		"plum",
 		"apricot",
 		"peach"
-	] satisfies string[]) {
-		const word2: string = item2;
+	] satisfies string[];
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const word2: string = items2[i2] as string;
 		Vec.push(BTreeMap.orDefaultValue(BTreeMap.entry(grouped, Option.unwrapOr(Iter.next(Str.chars(word2)), "")), Vec.Default<string>({
 			size: 16,
 			align: 8,

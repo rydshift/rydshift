@@ -2,8 +2,8 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground_islands.std-locations.ts";
-import { U8, U32, Usize, IntegerCrossing, Str, Fmt, print, Vec, some, ok, err, Option, Result, Tuple, Range, RangeFrom, Discriminant, Location } from "@rydshift/mirror";
-import type { OptionType, ResultType, Arguments, Argument, Ref, SliceMut } from "@rydshift/mirror";
+import { U8, U32, Usize, IntegerCrossing, RustString, Fmt, print, Vec, some, ok, err, Option, Result, Tuple, Range, RangeFrom, Discriminant, Location } from "@rydshift/mirror";
+import type { OptionType, ResultType, Arguments, Argument, Ref, SliceMut, RustStringType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/islands/src/decisions.rs", 65, 13);
 const panicSite1 = Location.at("tooling/testground/islands/src/decisions.rs", 66, 13);
 const panicSite2 = Location.at("tooling/testground/islands/src/decisions.rs", 67, 13);
@@ -69,7 +69,7 @@ export function picked(index: number | bigint): [number, number, number, number 
 		IntegerCrossing.wideHybrid(Vec.len(nested[IntegerCrossing.narrowHybrid(index)] as number[]))
 	] satisfies [number, number, number, number | bigint];
 }
-export function unwrapped(nested: OptionType<OptionType<number>>, present: OptionType<number>, parsed: ResultType<number, string>, failed: ResultType<number, string>): [number, number, string, string, number, number] {
+export function unwrapped(nested: OptionType<OptionType<number>>, present: OptionType<number>, parsed: ResultType<number, RustStringType>, failed: ResultType<number, RustStringType>): [number, number, RustStringType, RustStringType, number, number] {
 	let asked: number = 0;
 	const s: OptionType<number> = Option.unwrapUnchecked(nested);
 	let v!: string;
@@ -77,26 +77,26 @@ export function unwrapped(nested: OptionType<OptionType<number>>, present: Optio
 	v = "the inner option is there";
 	const s3: number = Option.expectUnchecked(s, v);
 	const s4: number = Option.unwrapUnchecked(present);
-	const s5: string = Result.unwrapErrUnchecked(Result.Clone(U32.Clone, Str.Clone).clone(failed));
-	const s2: ResultType<number, string> = failed;
+	const s5: RustStringType = Result.unwrapErrUnchecked(Result.Clone(U32.Clone, RustString.Clone).clone(failed));
+	const s2: ResultType<number, RustStringType> = failed;
 	let v2!: string;
 	asked = U32.add(asked, 1, panicSite6);
 	v2 = "the error is there";
 	const s7: number = s3;
 	const s8: number = s4;
-	const s9: string = s5;
-	const s10: string = Result.expectErrUnchecked(s2, v2);
-	const s6: ResultType<number, string> = parsed;
+	const s9: RustStringType = s5;
+	const s10: RustStringType = Result.expectErrUnchecked(s2, v2);
+	const s6: ResultType<number, RustStringType> = parsed;
 	let v3!: string;
 	asked = U32.add(asked, 1, panicSite7);
 	v3 = "the parse is there";
-	const unwrapped2: [number, number, string, string, number] = [
+	const unwrapped2: [number, number, RustStringType, RustStringType, number] = [
 		s7,
 		s8,
 		s9,
 		s10,
 		Result.expectUnchecked(s6, v3)
-	] satisfies [number, number, string, string, number];
+	] satisfies [number, number, RustStringType, RustStringType, number];
 	return [
 		unwrapped2[0],
 		unwrapped2[1],
@@ -104,7 +104,7 @@ export function unwrapped(nested: OptionType<OptionType<number>>, present: Optio
 		unwrapped2[3],
 		unwrapped2[4],
 		asked
-	] satisfies [number, number, string, string, number, number];
+	] satisfies [number, number, RustStringType, RustStringType, number, number];
 }
 export function checkedAgain(values: number[] | SliceMut<number>, index: number | bigint): number {
 	return Vec.index(values, IntegerCrossing.narrowHybrid(index), panicSite8);
@@ -172,11 +172,11 @@ export function run(): undefined {
 	]);
 	print(v);
 	let v2!: Arguments;
-	const args3: [[number, number, number, number | bigint], [number, number, string, string, number, number], number] = [
+	const args3: [[number, number, number, number | bigint], [number, number, RustStringType, RustStringType, number, number], number] = [
 		picked(1),
-		unwrapped(some(some(4)), some(9), ok(12), err("no number")),
+		unwrapped(some(some(4)), some(9), ok(12), err(RustString.from("no number"))),
 		checkedAgain(values, 4)
-	] satisfies [[number, number, number, number | bigint], [number, number, string, string, number, number], number];
+	] satisfies [[number, number, number, number | bigint], [number, number, RustStringType, RustStringType, number, number], number];
 	const args4: Argument[] = [
 		Fmt.arg(args3[0], Tuple.Debug<[number, number, number, number | bigint]>([
 			U32.Debug,
@@ -184,11 +184,11 @@ export function run(): undefined {
 			U32.Debug,
 			Usize.Debug
 		]).fmt),
-		Fmt.arg(args3[1], Tuple.Debug<[number, number, string, string, number, number]>([
+		Fmt.arg(args3[1], Tuple.Debug<[number, number, RustStringType, RustStringType, number, number]>([
 			U32.Debug,
 			U32.Debug,
-			Str.Debug,
-			Str.Debug,
+			RustString.Debug,
+			RustString.Debug,
 			U32.Debug,
 			U32.Debug
 		]).fmt),

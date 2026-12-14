@@ -2,7 +2,7 @@
 source: tooling/cli/tests/generated.rs
 ---
 import "../testground.std-locations.ts";
-import { U8, U32, IntegerCrossing, Fmt, Dyn, print, Island, Vec, unwrapSome, unwinding, Tuple, deref, Discriminant, HashMap, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
+import { U8, U32, IntegerCrossing, Fmt, Dyn, print, Island, Vec, Ptr, unwrapSome, unwinding, Tuple, deref, Discriminant, HashMap, Iter, Layouts, Location, RandomState } from "@rydshift/mirror";
 import type { DynType, OptionType, Arguments, Argument, Ref, SliceMut, HashMapType, RandomStateType, SortLayout, LocationType } from "@rydshift/mirror";
 const panicSite0 = Location.at("tooling/testground/src/crossed_objects/placed_shelves.rs", 33, 9);
 const panicSite1 = Location.at("tooling/testground/src/crossed_objects/placed_shelves.rs", 39, 39);
@@ -86,7 +86,7 @@ function dropGlue7(value: DynType<{
 export function step(by: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] {
-	return closureOf$[crate]_86897(by);
+	return closureOf$[crate]_89996(by);
 }
 export type Shelf<F> = {
 	label: number;
@@ -1603,6 +1603,7 @@ export function madeStocker<F extends {
 	return v;
 }
 export function placedShelves(): undefined {
+	const plainAddress = Ptr.storage(0n);
 	const plain: Plain = { 0: 3 } satisfies Plain;
 	let shelves: Shelf<{
 		"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
@@ -2618,19 +2619,19 @@ export function impl1<F extends {
 	};
 	return record2;
 }
-const closureOf$[crate]_86897 = (by2: number): {
+const closureOf$[crate]_89996 = (by2: number): {
 	"call"(arg0: number, caller0?: LocationType, traitCaller?: LocationType): number;
 }["call"] => {
 	const by3: number = by2;
-	return Island.closureMade("[crate]:86897", [by2], (value: number): number => {
+	return Island.closureMade("[crate]:89996", [by2], (value: number): number => {
 		return U8.wrappingAdd(value, by3);
 	});
 };
-Island.registerClosure("[crate]:86897", Island.of<[number]>({
+Island.registerClosure("[crate]:89996", Island.of<[number]>({
 	encode: (writer, value2) => {
 		Island.u8.encode(writer, value2[0]);
 	},
 	decode: (reader) => {
 		return [Island.u8.decode(reader)];
 	}
-}), closureOf$[crate]_86897);
+}), closureOf$[crate]_89996);

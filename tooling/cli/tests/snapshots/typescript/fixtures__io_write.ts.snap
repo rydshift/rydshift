@@ -15,7 +15,7 @@ function dropGlue0(value: ResultType<undefined, IoError>): void {
 		Io.dropError(value.error);
 	}
 }
-function report(out: Ref<undefined>, value: number): boolean {
+export function report(out: Ref<undefined>, value: number): boolean {
 	let tmp!: ResultType<undefined, IoError> | undefined;
 	{
 		let unwound = false;

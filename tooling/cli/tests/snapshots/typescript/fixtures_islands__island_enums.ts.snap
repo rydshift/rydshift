@@ -97,7 +97,7 @@ const islandCodec4 = Island.lazy<Sign>(() => {
 		}
 	});
 });
-type Direction = "North" | "East" | "South" | "West";
+export type Direction = "North" | "East" | "South" | "West";
 export function fmt(self: Direction, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const s: FormatterType = f;
 	let v!: string;
@@ -132,7 +132,7 @@ export function eq(self: Direction, other: Direction): boolean {
 	const enum_2: Direction = other;
 	return s === (enum_2 === "North" ? 0 : enum_2 === "East" ? 1 : enum_2 === "South" ? 2 : 3);
 }
-type Shape = {
+export type Shape = {
 	readonly tag: "Empty";
 } | {
 	readonly tag: "Circle";
@@ -279,7 +279,7 @@ export function eq2(self: Shape, other: Shape): boolean {
 	}
 	return b;
 }
-type Only = {
+export type Only = {
 	readonly tag: "One";
 	value: number;
 };
@@ -292,7 +292,7 @@ export function fmt3(self: Only, f: FormatterType): ResultType<undefined, FmtErr
 	}
 	return panicLiteral("internal error: entered unreachable code: no match arm matched");
 }
-type Level = "Low" | "High";
+export type Level = "Low" | "High";
 export function fmt4(self: Level, f: FormatterType): ResultType<undefined, FmtErrorType> {
 	const s: FormatterType = f;
 	let v!: string;
@@ -310,7 +310,7 @@ export function fmt4(self: Level, f: FormatterType): ResultType<undefined, FmtEr
 	}
 	return Formatter.writeStr(s, v);
 }
-type Sign = {
+export type Sign = {
 	facing: Direction;
 	shape: Shape;
 	levels: Level[];
@@ -330,103 +330,105 @@ export function fmt5(self: Sign, f: FormatterType): ResultType<undefined, FmtErr
 		Vec.Debug(impl11)
 	]);
 }
-function turned(direction: Direction): Direction {
+export function turned(direction: Direction): Direction {
 	const call = Island.begin();
 	islandCodec0.encode(call, direction);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1168", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1872", call);
 	const value = islandCodec0.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function opposite(direction: Direction): Direction {
+export function opposite(direction: Direction): Direction {
 	const call = Island.begin();
 	islandCodec0.encode(call, direction);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1169", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1873", call);
 	const value = islandCodec0.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function heading(degrees: number): OptionType<Direction> {
+export function heading(degrees: number): OptionType<Direction> {
 	const call = Island.begin();
 	Island.u16.encode(call, degrees);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1170", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1874", call);
 	const value = Island.option(islandCodec0).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function area(shape: Shape): number {
+export function area(shape: Shape): number {
 	const call = Island.begin();
 	islandCodec1.encode(call, shape);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1171", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1875", call);
 	const value2 = Island.f64.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function scaled(shape: Shape, factor: number): Shape {
+export function scaled(shape: Shape, factor: number): Shape {
 	const call = Island.begin();
 	islandCodec1.encode(call, shape);
 	Island.f32.encode(call, factor);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1172", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1876", call);
 	const value = islandCodec1.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function everyShape(): Shape[] {
+export function everyShape(): Shape[] {
 	const call = Island.begin();
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1173", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1877", call);
 	const value = Island.ownedVec(islandCodec1).decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function bumped(only: Only): Only {
+export function bumped(only: Only): Only {
 	const call = Island.begin();
 	islandCodec2.encode(call, only);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1174", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1878", call);
 	const value2 = islandCodec2.decode(answer);
 	Island.finish(answer);
 	return value2;
 }
-function raised(level: Level): Level {
+export function raised(level: Level): Level {
 	const call = Island.begin();
 	islandCodec3.encode(call, level);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1175", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1879", call);
 	const value = islandCodec3.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function numberOf(level: Level): number {
+export function numberOf(level: Level): number {
 	const call = Island.begin();
 	islandCodec3.encode(call, level);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1176", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1880", call);
 	const value = Island.u8.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function posted(facing: Direction, text: string): Sign {
+export function posted(facing: Direction, text: string): Sign {
 	const call = Island.begin();
 	islandCodec0.encode(call, facing);
 	Island.text.encode(call, text);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1177", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1881", call);
 	const value = islandCodec4.decode(answer);
 	Island.finish(answer);
 	return value;
 }
-function read(sign: Sign): RustStringType {
+export function read(sign: Sign): RustStringType {
 	const call = Island.begin();
 	islandCodec4.encode(call, sign);
-	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1178", call);
+	const answer = Island.send(island, "rydshift:lib:fixtures_islands:island:1882", call);
 	const value = Island.rustString.decode(answer);
 	Island.finish(answer);
 	return value;
 }
 export function main(): undefined {
-	loop: for (const item of [
+	const items: Direction[] = [
 		("North" satisfies Direction) as Direction,
 		("East" satisfies Direction) as Direction,
 		("South" satisfies Direction) as Direction,
 		("West" satisfies Direction) as Direction
-	] satisfies Direction[]) {
-		const direction: Direction = item;
+	] satisfies Direction[];
+	const len = items.length;
+	loop: for (let i = 0; i < len; i = i + 1) {
+		const direction: Direction = items[i] as Direction;
 		let v!: Arguments;
 		const args: [Direction, Direction, Direction] = [
 			direction,
@@ -532,8 +534,10 @@ export function main(): undefined {
 		}
 	]);
 	print(v2);
-	loop2: for (const item2 of everyShape()) {
-		const shape: Shape = item2;
+	const items2: Shape[] = everyShape();
+	const len2 = items2.length;
+	loop2: for (let i2 = 0; i2 < len2; i2 = i2 + 1) {
+		const shape: Shape = items2[i2] as Shape;
 		const twice: Shape = scaled(impl7.clone(shape), 2);
 		let v3!: Arguments;
 		const args5: [Shape, number, Shape] = [
@@ -680,7 +684,7 @@ export function main(): undefined {
 			print(v6);
 		}
 		if (!matched) {
-			panicLiteral("internal error: entered unreachable code: no match arm matched");
+			return panicLiteral("internal error: entered unreachable code: no match arm matched");
 		}
 	}
 	let value!: number;
