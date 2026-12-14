@@ -1,4 +1,4 @@
-//! Covers: fixtures_dependent::reexported_paths.
+//! Covers: fixtures_dependent::reexported_paths, fixtures_dependency::planned.
 //! What a module re-exports with `pub use`, which whoever imports its output reaches at the
 //! module's own path: this module's entries are all declared in another, as is every item beside
 //! them, of each kind and of a linked crate too. Modules are re-exported whole, one of the crate's
@@ -162,6 +162,6 @@ pub use declared::{
     named, replaced, sorted,
 };
 pub use fixtures_dependency::planned::Planned;
-pub use fixtures_dependency_base as base;
+pub use fixtures_dependency_base::shapes as base;
 pub use fixtures_dependency_base::values::Countdown as Counting;
 pub use fixtures_dependency_base::{Describe, GREETING, largest, loud, ranked};

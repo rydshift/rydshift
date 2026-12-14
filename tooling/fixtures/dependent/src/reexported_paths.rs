@@ -161,6 +161,6 @@ pub use declared::{
     named, replaced, sorted,
 };
 pub use fixtures_dependency::planned::Planned;
-pub use fixtures_dependency_base as base;
+pub use fixtures_dependency_base::shapes as base;
 pub use fixtures_dependency_base::values::Countdown as Counting;
 pub use fixtures_dependency_base::{Describe, GREETING, largest, loud, ranked};

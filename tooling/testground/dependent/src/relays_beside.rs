@@ -1,4 +1,4 @@
-//! Covers: fixtures_dependent::relayed_across.
+//! Covers: fixtures_dependent::relayed_across, fixtures_dependency::relays.
 //! Another crate's generic code handed a `#[track_caller]` closure: which line the closure reports
 //! where that code hands it on to the standard library, and where it calls it itself.
 
