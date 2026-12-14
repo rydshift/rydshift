@@ -273,7 +273,7 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
             .map(|file| file.source.as_str())
             .unwrap_or_default()
     };
-    assert_eq!(files.len(), 42);
+    assert_eq!(files.len(), 45);
     for (name, named) in [
         ("mod.rs", "pub trait Encode"),
         ("mod.rs", "pub mod cells;"),
@@ -294,6 +294,10 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
         ("interned.rs", "impl<'kept> Decode for &'kept str"),
         ("mod.rs", "pub mod proxy;"),
         ("proxy.rs", "pub struct Held"),
+        ("mod.rs", "pub mod places;"),
+        ("places.rs", "pub struct Place"),
+        ("mod.rs", "pub mod lent_out;"),
+        ("lent_out.rs", "pub struct LentOut"),
         ("mod.rs", "pub mod lend;"),
         ("lend.rs", "pub trait Lent<'held>"),
         ("mod.rs", "pub mod lent_parts;"),
@@ -302,6 +306,8 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
         ("kept.rs", "pub unsafe fn keep<"),
         ("mod.rs", "pub mod island_values;"),
         ("island_values.rs", "pub fn type_entry<"),
+        ("mod.rs", "pub mod gathered;"),
+        ("gathered.rs", "pub struct Gathered"),
         ("mod.rs", "pub trait Decode"),
         ("input.rs", "pub struct Input<"),
         ("input.rs", "pub fn finish("),

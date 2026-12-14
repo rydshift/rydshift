@@ -33,6 +33,7 @@ pub mod format;
 pub mod give;
 pub mod handle;
 // Only an island's standard library hands over how its collections are laid out.
+pub mod gathered;
 #[cfg(rydshift_tables)]
 pub mod hashed;
 pub mod held;
@@ -43,6 +44,7 @@ pub mod io;
 pub mod island_values;
 pub mod kept;
 pub mod lend;
+pub mod lent_out;
 pub mod lent_parts;
 pub mod messages;
 #[cfg(rydshift_tables)]
@@ -52,6 +54,7 @@ pub mod parts;
 #[cfg(any(unix, target_os = "wasi"))]
 pub mod paths;
 pub mod payload;
+pub mod places;
 pub mod primitive;
 pub mod proxy;
 pub mod sequences;
@@ -118,6 +121,8 @@ pub enum Malformed {
     Cell,
     /// A duration's nanoseconds beyond its seconds are a second or more.
     Nanoseconds(u32),
+    /// What the program left of a slice or a text it was lent to change is of another length.
+    Length,
 }
 
 impl Malformed {
@@ -147,6 +152,7 @@ impl Malformed {
             Malformed::Table => (18, 0),
             Malformed::Nanoseconds(count) => (19, u64::from(*count)),
             Malformed::Cell => (20, 0),
+            Malformed::Length => (22, 0),
             Malformed::Absent => (21, 0),
         }
     }
@@ -178,6 +184,7 @@ impl Malformed {
             18 => Malformed::Table,
             19 => u32::try_from(detail).map_or(unknown, Malformed::Nanoseconds),
             20 => Malformed::Cell,
+            22 => Malformed::Length,
             21 => Malformed::Absent,
             _ => unknown,
         }
@@ -227,6 +234,9 @@ impl fmt::Display for Malformed {
             Malformed::Table => {
                 formatter.write_str("a hash map's entries are not where its table has them")
             }
+            Malformed::Length => formatter.write_str(
+                "what it was lent to change came back with another length",
+            ),
             Malformed::Cell => formatter.write_str(
                 "a cell is not lent under its number, or was lent alone before the value that holds it",
             ),

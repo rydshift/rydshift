@@ -1,11 +1,11 @@
 //! A method of an island value's impl, and the island function the driver writes for it.
 
 use rydshift_ir::island::classification::proxies::Arguments;
-use rydshift_ir::island::shim::values::ALLOC;
+use rydshift_ir::island::shim::values::{ALLOC, RENEW};
 
 use super::super::signature::Signature;
 use super::super::{Family, mention_name};
-use super::{Reference, ValueReceiver, lifetime_name};
+use super::{Reference, ValueReceiver, lifetime_name, value_type};
 
 /// A method of an island value's impl, and the island function it calls.
 pub(super) fn method(
@@ -129,10 +129,29 @@ pub(super) fn method(
         }
         None => (signature.output.clone(), call),
     };
-    let body = if receiver == ValueReceiver::Moved {
+    let is_copied = |node: usize| family.nodes.get(node).is_some_and(|node| node.copied);
+    // What is changed of a copy is that copy's alone: it takes an entry of its own first.
+    let mut renewed = String::new();
+    if receiver == ValueReceiver::Mutable && is_copied(node) {
+        renewed.push_str(&format!("self.0 = {RENEW}(self.0); "));
+    }
+    for (index, ty) in inputs.iter().enumerate() {
+        let is_changed = ty.strip_prefix('&').is_some_and(|referred| {
+            let (_, held) = referred.split_once("mut ").unwrap_or_default();
+            referred.contains("mut ")
+                && (0..family.nodes.len())
+                    .any(|node| is_copied(node) && held == value_type(family, node))
+        });
+        if is_changed {
+            renewed.push_str(&format!("argument{index}.0 = {RENEW}(argument{index}.0); "));
+        }
+    }
+    let body = if receiver == ValueReceiver::Moved && !is_copied(node) {
         format!("let entry = self.0; crate::__rydshift_extern_core::mem::forget(self); {body}")
+    } else if receiver == ValueReceiver::Moved {
+        format!("let entry = self.0; {body}")
     } else {
-        body
+        format!("{renewed}{body}")
     };
     // A function trait's method takes its arguments as one tuple, which the island function
     // takes as it is.

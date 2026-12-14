@@ -3,11 +3,9 @@
 //! each value of the program's it holds through a proxy, and the program's implementation of
 //! each method a proxy forwards (`docs/whitepaper/generic-islands.md`, `island/proxies.ts`).
 
-use oxc_ast::ast::{Expression as JsExpression, Statement};
+use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::generics::Generics;
-use rydshift_ir::island::classification::crossing::{Access, Borrowed};
-use rydshift_ir::island::classification::proxies::{Answered, Handed, Receiver};
-use rydshift_ir::island::home::{Island, Proxied, ProxiedMethod};
+use rydshift_ir::island::home::{Island, Proxied};
 use rydshift_ir::item::Function;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Ty, Type};
@@ -17,9 +15,10 @@ use super::super::js::{Function as JsFunction, Param as JsParam};
 use super::super::names::value_case;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::island::IslandMember;
-use super::super::runtime::island_codecs::CodecMethod;
 use super::super::runtime::javascript::ReferenceField;
 use super::wire::untyped;
+
+mod forwarding;
 
 /// The proxies of a call of a generic export: the local they are held by, and the local of the
 /// holder of each slot's values.
@@ -171,9 +170,12 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             )),
             true,
         ));
-        for (slot, holder) in proxied.slots.iter().zip(&proxies.holders) {
-            let made = self.slot_holder(slot, &proxies.proxies);
-            body.push(self.js.let_decl(holder, None, Some(made), true));
+        for (place, holder) in proxies.holders.iter().enumerate() {
+            body.extend(self.collect(|| {
+                if let Some(made) = self.slot_holder(proxied, place, &proxies.proxies) {
+                    self.push(self.js.let_decl(holder, None, Some(made), true));
+                }
+            }));
         }
         let arguments = island
             .params
@@ -204,9 +206,16 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         }
     }
 
-    /// The holder of the values of the slot `slot`: how generated code makes a
-    /// mutable reference to one and reads what one refers to, and drops one.
-    fn slot_holder(&self, slot: &Type, proxies: &str) -> JsExpression<'a> {
+    /// The holder of the values of the slot of `proxied` at `place`: how generated code makes a
+    /// mutable reference to one, reads what one refers to, replaces it, drops a value and
+    /// copies one.
+    fn slot_holder(
+        &self,
+        proxied: &'ir Proxied,
+        place: usize,
+        proxies: &str,
+    ) -> Option<JsExpression<'a>> {
+        let slot = proxied.slots.get(place)?;
         let get = self.names.borrow_mut().fresh("get");
         let set = self.names.borrow_mut().fresh("set");
         let reference = self.names.borrow_mut().fresh("reference");
@@ -246,187 +255,38 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             )
         };
         let value = self.names.borrow_mut().fresh("value");
-        let mut arguments = vec![self.js.ident(proxies), to_reference, from_reference];
-        if let Some(dropped) = self.drop_call(slot, self.js.ident(&value)) {
-            arguments.push(self.js.arrow(
+        let replace = proxied
+            .replaces
+            .get(place)
+            .and_then(Option::as_ref)
+            .map_or_else(|| self.js.undefined(), |replace| self.compile_expr(replace));
+        let mut arguments = vec![
+            self.js.ident(proxies),
+            to_reference,
+            from_reference,
+            replace,
+        ];
+        let copied = proxied.copies.get(place).and_then(Option::as_ref);
+        match self.drop_call(slot, self.js.ident(&value)) {
+            Some(dropped) => arguments.push(self.js.arrow(
                 vec![untyped(&value)],
                 None,
                 vec![dropped, self.js.ret(Some(self.js.undefined()))],
-            ));
+            )),
+            None if copied.is_some() => arguments.push(self.js.undefined()),
+            None => {}
         }
-        self.js.call_typed(
+        if let Some(copied) = copied {
+            let copy = self.compile_expr(&copied.copy);
+            arguments.push(self.js.object(vec![
+                ("copy".to_owned(), copy),
+                ("outlasts".to_owned(), self.js.bool(copied.outlasts)),
+            ]));
+        }
+        Some(self.js.call_typed(
             self.island_member(IslandMember::ProxySlot),
             vec![self.compile_type(slot), self.compile_type(&mutable)],
             arguments,
-        )
-    }
-
-    /// The program's implementation of `method`, as the island calls it: what calls it is
-    /// declared into `body`, and what reads its arguments, calls it and writes what it gives is
-    /// the function given back.
-    fn forwarding(
-        &self,
-        method: &'ir ProxiedMethod,
-        proxies: &CallProxies<'_>,
-        span: SpanId,
-        body: &mut Vec<Statement<'a>>,
-    ) -> JsExpression<'a> {
-        let calling = self.names.borrow_mut().fresh("forwarded");
-        body.extend(self.collect(|| {
-            let closure = self.compile_expr(&method.call);
-            self.push(self.js.let_decl(&calling, None, Some(closure), true));
-        }));
-        let receiver = self.names.borrow_mut().fresh("receiver");
-        let input = self.names.borrow_mut().fresh("input");
-        let output = self.names.borrow_mut().fresh("output");
-        let mut statements = Vec::new();
-        let mut arguments = Vec::new();
-        // Each formatter the island lent, whose text goes back after the answer.
-        let mut formatters = Vec::new();
-        // What the first argument is bound to, which a reference given back may be to.
-        let mut receiver_name = None;
-        for (index, (ty, handed)) in method.inputs.iter().enumerate() {
-            let value = match handed {
-                Handed::Formatter => self.codec_call(
-                    self.island_member(IslandMember::LentFormatter),
-                    CodecMethod::Decode,
-                    [self.js.ident(&input)],
-                ),
-                Handed::Proxy { slot, access } => {
-                    let Some(holder) = proxies.holders.get(*slot) else {
-                        return self.rejected(
-                            span,
-                            "rydshift: a proxy hands a value of a slot the function does not have",
-                        );
-                    };
-                    // The receiver is the value the island calls the method on; any other is
-                    // by the entry it writes.
-                    let at = if index == 0 && method.receiver == Receiver::Taken {
-                        self.js.ident(&receiver)
-                    } else {
-                        self.js.ident(&input)
-                    };
-                    let read = match access {
-                        Access::Moved | Access::Copied => IslandMember::ProxyMoved,
-                        Access::Shared => IslandMember::ProxyRead,
-                        Access::Mutable => IslandMember::ProxyChanged,
-                    };
-                    self.js
-                        .call(self.island_member(read), [self.js.ident(holder), at])
-                }
-                // An island value is a record of the program's that holds its entry, and a value
-                // the island keeps is read as its handle.
-                Handed::Encoded | Handed::IslandValue { .. } | Handed::Kept { .. } => self
-                    .codec_call(
-                        self.wire(ty, span),
-                        CodecMethod::Decode,
-                        [self.js.ident(&input)],
-                    ),
-                // What holds a value of a slot reads it moved into the call, or where the
-                // island lends it.
-                Handed::Given | Handed::Lent => {
-                    let member = if *handed == Handed::Given {
-                        SLOT_MOVING
-                    } else {
-                        SLOT_READING
-                    };
-                    let wire = self.slot_wire(proxies, member, ty, span);
-                    self.codec_call(wire, CodecMethod::Decode, [self.js.ident(&input)])
-                }
-            };
-            let name = self.names.borrow_mut().fresh(&format!("argument{index}"));
-            if index == 0 {
-                receiver_name = Some(name.clone());
-            }
-            statements.push(self.js.let_decl(&name, None, Some(value), true));
-            arguments.push(self.js.ident(&name));
-            if *handed == Handed::Formatter {
-                formatters.push(name);
-            }
-        }
-        statements.push(self.js.expr_stmt(self.js.call(
-            self.island_member(IslandMember::Finish),
-            [self.js.ident(&input)],
-        )));
-        let given = self.js.call(self.js.ident(&calling), arguments);
-        let written = match &method.answered {
-            // Each value of a slot the answer holds is kept as a new entry, and each island
-            // value is the record of its entry.
-            Answered::Decoded => self.codec_call(
-                self.slot_wire(proxies, SLOT_MOVING, &method.output, span),
-                CodecMethod::Encode,
-                [self.js.ident(&output), given],
-            ),
-            Answered::IslandValue { .. } => self.codec_call(
-                self.wire(&method.output, span),
-                CodecMethod::Encode,
-                [self.js.ident(&output), given],
-            ),
-            Answered::Proxy { slot } => {
-                let Some(holder) = proxies.holders.get(*slot) else {
-                    return self.rejected(
-                        span,
-                        "rydshift: a proxy gives back a value of a slot the function does not have",
-                    );
-                };
-                self.js.call(
-                    self.island_member(IslandMember::ProxyOwned),
-                    [self.js.ident(holder), self.js.ident(&output), given],
-                )
-            }
-            // The receiver is what the reference may be to, where it is the slot's value
-            // borrowed as the reference is.
-            Answered::Referenced { slot, borrowed } => {
-                let Some(holder) = proxies.holders.get(*slot) else {
-                    return self.rejected(
-                        span,
-                        "rydshift: a proxy gives back a value of a slot the function does not have",
-                    );
-                };
-                let wanted = match borrowed {
-                    Borrowed::Shared => Access::Shared,
-                    Borrowed::Mutable => Access::Mutable,
-                };
-                let receiver = match (
-                    method.receiver,
-                    method.inputs.first(),
-                    receiver_name.as_ref(),
-                ) {
-                    (
-                        Receiver::Taken,
-                        Some((_, Handed::Proxy { slot: at, access })),
-                        Some(name),
-                    ) if at == slot && *access == wanted => self.js.ident(name),
-                    _ => self.js.undefined(),
-                };
-                let member = match borrowed {
-                    Borrowed::Shared => IslandMember::ProxyReferenced,
-                    Borrowed::Mutable => IslandMember::ProxyReferencedMutable,
-                };
-                self.js.call(
-                    self.island_member(member),
-                    [
-                        self.js.ident(holder),
-                        self.js.ident(&output),
-                        given,
-                        receiver,
-                    ],
-                )
-            }
-        };
-        statements.push(self.js.expr_stmt(written));
-        for formatter in &formatters {
-            statements.push(self.js.expr_stmt(self.codec_call(
-                self.island_member(IslandMember::LentFormatter),
-                CodecMethod::Encode,
-                [self.js.ident(&output), self.js.ident(formatter)],
-            )));
-        }
-        statements.push(self.js.ret(Some(self.js.undefined())));
-        self.js.arrow(
-            vec![untyped(&receiver), untyped(&input), untyped(&output)],
-            None,
-            statements,
-        )
+        ))
     }
 }

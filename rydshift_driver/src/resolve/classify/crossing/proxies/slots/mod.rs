@@ -3,6 +3,7 @@
 //! The classification and the resolver find them, and every method their proxies have, here, so
 //! both number them the same way.
 
+use rustc_attr_ir::LangItem;
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{
@@ -14,16 +15,17 @@ use rustc_type_ir::elaborate::elaborate;
 use rydshift_ir::island::classification::refusals::{CannotCross, Unproxied};
 
 use super::{
-    Declared, clauses, declared, named, names, opaque_refused, opaque_return, path_named, printed,
+    Declared, clauses, declared, named, names, opaque_refused, opaque_return, path_named,
     proxied_traits,
 };
 pub(in crate::resolve) use fixed::fixed_parameters;
-use folders::{Entries, Inferring, Settling, Writing};
+use folders::{Entries, Settling};
 use others::{of_another, other_bound};
 
 mod fixed;
 mod folders;
 mod others;
+mod writing;
 
 /// What a slot is, whatever regions it is written with.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -65,6 +67,8 @@ pub(in crate::resolve) struct Slot<'tcx> {
     path: Vec<(DefId, String, String)>,
     /// Each trait its proxy implements, supertraits among them, each once, its `Self` the slot.
     pub(in crate::resolve) traits: Vec<PolyTraitRef<'tcx>>,
+    /// Whether its bounds ask for `Copy`, which a proxy of it then is.
+    pub(in crate::resolve) copied: bool,
     /// Each associated type its bounds fix, by its definition, settled.
     pub(in crate::resolve) fixed: FxHashMap<DefId, Ty<'tcx>>,
     /// The place of the slot each associated type its bounds leave free is, by its definition.
@@ -172,6 +176,7 @@ pub(in crate::resolve) fn slots<'tcx>(
             root: parameter.index,
             path: Vec::new(),
             traits: Vec::new(),
+            copied: false,
             fixed: FxHashMap::default(),
             free: FxHashMap::default(),
             others: Vec::new(),
@@ -203,6 +208,9 @@ pub(in crate::resolve) fn slots<'tcx>(
                 _ => {}
             }
         }
+        let copied = bounds
+            .iter()
+            .any(|bound| tcx.is_lang_item(bound.def_id(), LangItem::Copy));
         let traits = proxied_traits(tcx, &bounds).map_err(|why| found.refused(at, why))?;
         for trait_ref in &traits {
             let trait_name = path_named(tcx, trait_ref.def_id());
@@ -261,6 +269,7 @@ pub(in crate::resolve) fn slots<'tcx>(
                     root,
                     path: deeper,
                     traits: Vec::new(),
+                    copied: false,
                     fixed: FxHashMap::default(),
                     free: FxHashMap::default(),
                     others: Vec::new(),
@@ -269,6 +278,7 @@ pub(in crate::resolve) fn slots<'tcx>(
         }
         if let Some(slot) = found.slots.get_mut(at) {
             slot.traits = traits;
+            slot.copied = copied;
             slot.fixed = fixed;
             slot.free = free;
         }
@@ -336,6 +346,35 @@ impl<'tcx> Slots<'tcx> {
             return None;
         };
         self.fixed_parameters.get(&parameter.index).copied()
+    }
+
+    /// Whether an island may keep a copy of a value of the slot at `place` past the call that
+    /// handed it: a bound has the slot outlive something, or the function takes or gives what is
+    /// made of the slot's type.
+    pub(in crate::resolve) fn outlasts(&self, tcx: TyCtxt<'tcx>, place: usize) -> bool {
+        let Some(slot) = self.slots.get(place) else {
+            return false;
+        };
+        let outlives = clauses(tcx, self.def.to_def_id()).any(|clause| {
+            matches!(clause.kind().skip_binder(), ClauseKind::TypeOutlives(bound)
+                if root_of(bound.0, &[slot.root]).is_some())
+        });
+        let itself = |ty: Ty<'tcx>| {
+            let held = match ty.kind() {
+                ty::Ref(_, held, _) => *held,
+                _ => ty,
+            };
+            self.place(tcx, held).is_some()
+        };
+        outlives
+            || tcx
+                .fn_sig(self.def)
+                .instantiate_identity()
+                .skip_normalization()
+                .skip_binder()
+                .inputs_and_output
+                .iter()
+                .any(|ty| names(ty, &[slot.root]) && !itself(ty))
     }
 
     /// The place of the slot `ty` is, where it is one.
@@ -421,62 +460,5 @@ impl<'tcx> Slots<'tcx> {
             }
         }
         methods
-    }
-
-    /// The proxy of the slot at `place` as the export names its type, with its lifetimes.
-    pub(in crate::resolve) fn proxy(&self, place: usize) -> String {
-        let lifetimes = self.lifetime_names();
-        if lifetimes.is_empty() {
-            proxy_name(place)
-        } else {
-            format!("{}<{}>", proxy_name(place), lifetimes.join(", "))
-        }
-    }
-
-    /// The proxy of the slot at `place` as the export names it in an expression, rustc
-    /// inferring its lifetimes.
-    pub(in crate::resolve) fn proxy_inferred(&self, place: usize) -> String {
-        if self.lifetimes.is_empty() {
-            proxy_name(place)
-        } else {
-            let elided = vec!["'_"; self.lifetimes.len()];
-            format!("{}<{}>", proxy_name(place), elided.join(", "))
-        }
-    }
-
-    /// The function's lifetimes as every proxy names them.
-    pub(in crate::resolve) fn lifetime_names(&self) -> Vec<String> {
-        (0..self.lifetimes.len()).map(lifetime_name).collect()
-    }
-
-    /// `value` as the export writes it: each slot as its proxy, and each of the function's
-    /// lifetimes by the name the proxies give it.
-    pub(in crate::resolve) fn writing<T: TypeFoldable<TyCtxt<'tcx>>>(
-        &self,
-        tcx: TyCtxt<'tcx>,
-        value: T,
-    ) -> T {
-        value.fold_with(&mut Writing { tcx, slots: self })
-    }
-
-    /// `value` printed as an expression of the export names it: each slot as its proxy, and
-    /// every lifetime left to rustc.
-    pub(in crate::resolve) fn inferred<T: TypeFoldable<TyCtxt<'tcx>> + std::fmt::Display>(
-        &self,
-        tcx: TyCtxt<'tcx>,
-        value: T,
-    ) -> String {
-        printed(
-            tcx.erase_and_anonymize_regions(value.fold_with(&mut Inferring { tcx, slots: self })),
-        )
-    }
-
-    /// `value` printed as the export writes it.
-    pub(in crate::resolve) fn written<T: TypeFoldable<TyCtxt<'tcx>> + std::fmt::Display>(
-        &self,
-        tcx: TyCtxt<'tcx>,
-        value: T,
-    ) -> String {
-        printed(self.writing(tcx, value))
     }
 }

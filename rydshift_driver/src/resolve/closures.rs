@@ -7,9 +7,10 @@ use rustc_middle::ty::{BorrowKind, Ty, UpvarArgs, UpvarCapture};
 use rustc_span::Span;
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::{Capture, ClosureKind, Expression, ExpressionKind};
+use rydshift_ir::item::Param;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::LocalId;
-use rydshift_ir::types::{Cloning, Type};
+use rydshift_ir::types::{CallerTracking, Captures, Cloning, Ty as IrTy, Type, Tys};
 
 use super::body::{BodyResolver, CaptureStep, CapturedPlace};
 use super::expr::aggregate::FieldFailure;
@@ -321,6 +322,43 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             };
         }
         Some((steps, value))
+    }
+
+    /// A closure that gives a copy of the value of `ty`, a `Copy` type, it takes.
+    pub(in crate::resolve) fn copying_closure(&mut self, ty: Ty<'tcx>, span: Span) -> Expression {
+        let held = self.ty(ty, span);
+        let at = self.resolver.span(span);
+        let local = self.declare(None, "value", held.clone(), false, span);
+        let value = Expression {
+            kind: ExpressionKind::Local(local),
+            ty: held.clone(),
+            span: at,
+        };
+        let copied = self.captured_value(value, ty, span);
+        Expression {
+            kind: ExpressionKind::Closure {
+                kind: ClosureKind::StandardFunction,
+                params: vec![Param {
+                    local,
+                    ty: held.clone(),
+                    span: at,
+                    pattern: None,
+                }],
+                body: Box::new(copied),
+                captures: Vec::new(),
+                lent: Vec::new(),
+                borrowed: Vec::new(),
+                clone: None,
+            },
+            ty: Type::Function {
+                params: Tys::new(vec![held.clone()]),
+                output: IrTy::new(held),
+                captures: Captures::None,
+                cloning: Cloning::Shares,
+                caller: CallerTracking::Own,
+            },
+            span: at,
+        }
     }
 
     /// `value`, of type `ty`, as a closure takes it: copied when it is `Copy`.

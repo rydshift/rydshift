@@ -32,6 +32,9 @@ impl Proxies {
 /// A slot of the function, instantiated at a host proxy.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct ProxySlot {
+    /// Whether the bounds ask for `Copy`: the proxy is, and its copies are of one value of the
+    /// program's until one is changed.
+    pub copied: bool,
     /// What the proxy implements, the bounds' supertraits among it.
     pub implementations: Vec<ProxyImpl>,
 }
@@ -134,6 +137,9 @@ pub struct ProxyInput {
     /// The type as the export names it, `Self` among it.
     pub ty: String,
     pub crossing: Handed,
+    /// How the island keeps what it borrows of what the program leaves of it, where it is lent
+    /// to change and borrows.
+    pub kept: Option<Kept>,
 }
 
 /// How a value a proxy's method takes reaches the program's implementation.
@@ -155,11 +161,43 @@ pub enum Handed {
     /// slot's value lent, which the program reads where it holds it.
     Lent,
     /// A value of the method's own type parameter at this place, or a reference to one: the
-    /// program holds it as an island value, by its entry.
-    IslandValue { parameter: usize, access: Access },
+    /// program holds it as an island value, by its entry. `replaced` says whether the program may
+    /// put another in its place, as it may in any place of a size it knows that it may change.
+    IslandValue {
+        parameter: usize,
+        access: Access,
+        replaced: bool,
+    },
     /// A value the island keeps, or a reference to one: the program holds it by its handle,
     /// given up to it where it is moved, and shown to it for the call where it is borrowed.
-    Kept { access: Access },
+    Kept { access: Access, replaced: bool },
+    /// A mutable reference to what crosses as bytes, moved to the program for the call and read
+    /// back as the call ends.
+    Changed(Place),
+}
+
+impl Handed {
+    /// Whether the program leaves a value in the place the island lends, which the island reads
+    /// as the call ends.
+    pub const fn left(self) -> bool {
+        match self {
+            Handed::IslandValue { replaced, .. } | Handed::Kept { replaced, .. } => replaced,
+            Handed::Changed(_) => true,
+            Handed::Formatter
+            | Handed::Proxy { .. }
+            | Handed::Encoded
+            | Handed::Given
+            | Handed::Lent => false,
+        }
+    }
+}
+
+/// What a mutable reference the island lends the program refers to.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Place {
+    Whole,
+    Elements,
+    Text,
 }
 
 /// What a proxy's method gives back.
@@ -201,6 +239,8 @@ pub enum Kept {
     Result(Box<Kept>, Box<Kept>),
     Tuple(Vec<Kept>),
     Vec(Box<Kept>),
+    /// The elements of a slice, which end where they do.
+    Slice(Box<Kept>),
 }
 
 /// For how long the island keeps what a reference of an answer borrows.

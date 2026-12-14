@@ -199,10 +199,21 @@ pub(super) fn program<'tcx>(
     for (place, node) in family.nodes.iter().enumerate() {
         let value = value_type(family, place);
         text.push_str(&format!(
-            "#[doc(hidden)] pub struct {}{declared}(pub u64{phantom}); \
-             impl{declared} crate::__rydshift_extern_core::ops::Drop for {value} {{ fn drop(&mut self) {{ {RELEASE}(self.0) }} }} ",
+            "#[doc(hidden)] pub struct {}{declared}(pub u64{phantom}); {held} ",
             node.name,
             declared = declared(family, &[]),
+            // Copies are of one entry, which the island lets go of.
+            held = if node.copied {
+                format!(
+                    "impl{} crate::__rydshift_extern_core::marker::Copy for {value}{mention_where} {{}}",
+                    declared(family, &[])
+                )
+            } else {
+                format!(
+                    "impl{} crate::__rydshift_extern_core::ops::Drop for {value} {{ fn drop(&mut self) {{ {RELEASE}(self.0) }} }}",
+                    declared(family, &[])
+                )
+            },
         ));
         for (trait_index, bounded) in node.traits.iter().enumerate() {
             // The lifetimes a bound for every lifetime binds are the impl's, and the island

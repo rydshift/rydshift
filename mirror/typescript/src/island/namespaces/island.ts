@@ -5,6 +5,7 @@ export {
   proxies,
   proxiesEnd,
   proxyChanged,
+  proxyLeft,
   proxyMoved,
   proxyMutable,
   proxyOwned,

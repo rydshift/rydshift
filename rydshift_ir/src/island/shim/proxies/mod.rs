@@ -12,7 +12,8 @@ use super::super::classification::proxies::{
 };
 use super::{SUPPORT_MODULE, WIRE_MODULE};
 use generics::{
-    Bounded, Within, declared, generics, impl_generics, made, marked, proxy_name, proxy_type,
+    Bounded, Within, copied, declared, generics, impl_generics, made, marked, proxy_name,
+    proxy_type,
 };
 use mentions::{MENTION, generic, impl_over_mentions, mention_names};
 use method::proxy_method;
@@ -123,8 +124,23 @@ pub(super) fn proxy_items(proxies: &Proxies) -> String {
             ("", String::new())
         };
         let support = format!("crate::{SUPPORT_MODULE}");
+        let released = format!(
+            "impl{generics} crate::__rydshift_extern_core::ops::Drop for {proxy} {{ fn drop(&mut self) {{ match self.0.release() {{ crate::__rydshift_extern_core::result::Result::Ok(()) => {{}} crate::__rydshift_extern_core::result::Result::Err({wire}::proxy::Called::Panicked {{ panic, message }}) => {support}::program_panicked(panic, message), crate::__rydshift_extern_core::result::Result::Err(failure) => {support}::host_broke(&failure) }} }} }} "
+        );
+        let (hold, released, moved, renewed) = if copied(proxies, index) {
+            (
+                "Shown",
+                format!(
+                    "impl{generics} crate::__rydshift_extern_core::marker::Copy for {proxy} {{}} "
+                ),
+                format!("{wire}::proxy::Held::lent(self.0.entry())"),
+                "fn renew(&mut self) { self.0.renew(); } ",
+            )
+        } else {
+            ("Held", released, "self.0.moved()".to_owned(), "")
+        };
         items.push_str(&format!(
-            "{layout}pub(crate) struct {name}{declared}(pub(crate) {wire}::proxy::Held{phantom}); impl{generics} crate::__rydshift_extern_core::ops::Drop for {proxy} {{ fn drop(&mut self) {{ match self.0.release() {{ crate::__rydshift_extern_core::result::Result::Ok(()) => {{}} crate::__rydshift_extern_core::result::Result::Err({wire}::proxy::Called::Panicked {{ panic, message }}) => {support}::program_panicked(panic, message), crate::__rydshift_extern_core::result::Result::Err(failure) => {support}::host_broke(&failure) }} }} }} "
+            "{layout}pub(crate) struct {name}{declared}(pub(crate) {wire}::proxy::{hold}{phantom}); {released}"
         ));
         // A value of the slot inside another crosses as its entry: lent where it is written,
         // given up where it is given, and owned where it is read. One inside a copy of what the
@@ -141,7 +157,7 @@ pub(super) fn proxy_items(proxies: &Proxies) -> String {
             None => "<'__rydshift_held>".to_owned(),
         };
         items.push_str(&format!(
-            "impl{generics} {wire}::Encode for {proxy} {{ fn encode(&self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {wire}::Encode::encode(&self.0.entry(), output) }} }} impl{generics} {wire}::Give for {proxy} {{ fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {wire}::Encode::encode(&self.0.into_entry(), output) }} }} impl{generics} {wire}::Decode for {proxy} {{ fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ crate::__rydshift_extern_core::result::Result::Ok({decoded}) }} }} impl{held_generics} {wire}::lend::Lent<'__rydshift_held> for {proxy} {{ fn lend(input: &mut {wire}::Input<'_>, _held: &'__rydshift_held {wire}::lend::Held) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ <Self as {wire}::Decode>::decode(input) }} }} impl{generics} {wire}::Forget for {proxy} {{ fn forget(self) {{ self.0.into_entry(); }} }} impl{generics} {wire}::proxy::Proxy for {proxy} {{ fn held(&self) -> &{wire}::proxy::Held {{ &self.0 }} fn of(held: {wire}::proxy::Held) -> Self {{ {of} }} }} "
+            "impl{generics} {wire}::Encode for {proxy} {{ fn encode(&self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {wire}::Encode::encode(&self.0.entry(), output) }} }} impl{generics} {wire}::Give for {proxy} {{ fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {wire}::Encode::encode(&self.0.into_entry(), output) }} }} impl{generics} {wire}::Decode for {proxy} {{ fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ crate::__rydshift_extern_core::result::Result::Ok({decoded}) }} }} impl{held_generics} {wire}::lend::Lent<'__rydshift_held> for {proxy} {{ fn lend(input: &mut {wire}::Input<'_>, _held: &'__rydshift_held {wire}::lend::Held) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ <Self as {wire}::Decode>::decode(input) }} }} impl{generics} {wire}::Forget for {proxy} {{ fn forget(self) {{ self.0.into_entry(); }} }} impl{generics} {wire}::proxy::Proxy for {proxy} {{ fn entry(&self) -> u64 {{ self.0.entry() }} fn into_entry(&self) -> u64 {{ self.0.into_entry() }} fn moved(&self) -> {wire}::proxy::Held {{ {moved} }} fn of(held: {wire}::proxy::Held) -> Self {{ {of} }} {renewed}}} "
         ));
         for implementation in &slot.implementations {
             items.push_str(&proxy_impl(proxies, index, implementation));
@@ -188,12 +204,13 @@ pub(super) fn proxy_argument(
                 Within::Call
             )
         ),
+        // The function may put another value in the place, which the host is told of.
         Access::Mutable => format!(
-            "&mut {}",
+            "{wire}::places::Place::of({}).lend()",
             made(
                 proxies,
                 slot,
-                &format!("{wire}::proxy::Held::lent({entry})"),
+                &format!("{wire}::proxy::Held::owned({entry})"),
                 Within::Call
             )
         ),

@@ -33,6 +33,8 @@ pub enum IslandMember {
     ProxyReferenced,
     /// A mutable reference a proxied method gives back, as `ProxyReferenced` is.
     ProxyReferencedMutable,
+    /// What a proxied method leaves of each value the island lent it to change.
+    ProxyLeft,
     /// A value of the program's a proxy gives back, by its entry or the one the island writes.
     ProxyMoved,
     /// A shared reference to a value a proxy holds.
@@ -281,6 +283,7 @@ impl IslandMember {
             Self::ProxyMutable => "proxyMutable",
             Self::ProxyReferenced => "proxyReferenced",
             Self::ProxyReferencedMutable => "proxyReferencedMutable",
+            Self::ProxyLeft => "proxyLeft",
             Self::ProxyMoved => "proxyMoved",
             Self::ProxyRead => "proxyRead",
             Self::ProxyChanged => "proxyChanged",

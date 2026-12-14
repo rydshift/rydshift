@@ -57,6 +57,8 @@ pub(in crate::resolve) struct Node<'tcx> {
     pub(super) path: Vec<Associated<'tcx>>,
     /// Whether its bounds require it to be sized.
     pub(super) sized: bool,
+    /// Whether its bounds ask for `Copy`.
+    pub(super) copied: bool,
 }
 
 /// The island values of one type parameter of a method: the parameter first.
@@ -78,6 +80,9 @@ pub(in crate::resolve) struct Family<'tcx> {
     /// The method's other own type parameters its bounds name, and theirs in turn, each an
     /// island value of its own family, which its tables are made at the island's types of.
     pub(super) siblings: Vec<Sibling<'tcx>>,
+    /// Whether the program may hold a value of the parameter past the call that hands it one, as
+    /// its bounds have it outlive something.
+    pub(super) outlasts: bool,
 }
 
 /// What the name of every island value starts with, before the hash of its key.
@@ -182,12 +187,17 @@ pub(super) fn family_within<'tcx>(
                         && tcx.is_lang_item(predicate.def_id(), rustc_attr_ir::LangItem::Sized)
                 })
             }),
+            copied: false,
         }],
         parameter: named.clone(),
         lifetimes: Vec::new(),
         mentioned: Vec::new(),
         mention_bounds: Vec::new(),
         siblings: Vec::new(),
+        outlasts: clauses.iter().any(|clause| {
+            matches!(clause.kind().skip_binder(), ClauseKind::TypeOutlives(bound)
+                if rooted(bound.0, parameter))
+        }),
     };
     let mut keys = vec![key_of(tcx, parameter)];
     let mut at = 0;
@@ -225,6 +235,9 @@ pub(super) fn family_within<'tcx>(
                 _ => {}
             }
         }
+        let copied = bounds
+            .iter()
+            .any(|bound| tcx.is_lang_item(bound.def_id(), rustc_attr_ir::LangItem::Copy));
         let traits = proxied_traits(tcx, &bounds).map_err(refused)?;
         let mut free = FxHashMap::default();
         for trait_ref in &traits {
@@ -305,6 +318,7 @@ pub(super) fn family_within<'tcx>(
                     free: FxHashMap::default(),
                     path: deeper,
                     sized,
+                    copied: false,
                 });
             }
         }
@@ -312,6 +326,7 @@ pub(super) fn family_within<'tcx>(
             node.traits = traits;
             node.fixed = fixed;
             node.free = free;
+            node.copied = copied;
         }
         at = at.saturating_add(1);
     }

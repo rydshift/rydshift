@@ -162,6 +162,8 @@ final class ThreadState: @unchecked Sendable {
     var errorText: [UInt8] = []
     /// What the program answered the island's last call of one of its methods on this thread.
     var proxyAnswer: [UInt8] = []
+    /// What the last call left of each value the island lent it to change.
+    var proxyLeft: [UInt8] = []
     /// The cells each crate's island reaches on this thread, by the crate's key.
     var islandCells: [String: IslandCells] = [:]
 

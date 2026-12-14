@@ -5,10 +5,11 @@
 
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::{self, AssocKind, Ty};
+use rustc_span::{Span, Symbol};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::island::classification::crossing::{Access, Borrowed};
-use rydshift_ir::island::classification::proxies::{Answered, Handed, Receiver};
-use rydshift_ir::island::home::{FixedParameter, Proxied, ProxiedMethod};
+use rydshift_ir::island::classification::proxies::{Answered, Handed, Place, Receiver};
+use rydshift_ir::island::home::{FixedParameter, Proxied, ProxiedMethod, SlotCopy};
 use rydshift_ir::types::Ty as IrTy;
 use rydshift_ir::types::{CallerTracking, Captures, Cloning, Type};
 
@@ -19,7 +20,26 @@ use super::super::classify::crossing::proxies::values::parameters::{
     forwarded_arguments, forwarded_objects,
 };
 use super::super::classify::crossing::std_type_of;
+use super::values::CallingClosure;
 use rydshift_ir::std_item::StdType;
+
+/// The type of `called` as a function the program's code is handed, where it is a closure.
+fn closure_type<'tcx>(
+    body: &BodyResolver<'_, 'tcx>,
+    called: &CallingClosure<'tcx>,
+    span: Span,
+) -> Option<Type> {
+    let ExpressionKind::Closure { params, .. } = &called.closure else {
+        return None;
+    };
+    Some(Type::Function {
+        params: params.iter().map(|param| param.ty.clone()).collect(),
+        output: IrTy::new(body.ty(called.output, span)),
+        captures: Captures::None,
+        cloning: Cloning::Shares,
+        caller: CallerTracking::Own,
+    })
+}
 
 /// What the proxies of `def`, a generic island function, call, or nothing where it is not
 /// generic: each method of `forwarded`, by its ordinal, in the order the island numbers them. A
@@ -124,19 +144,12 @@ pub(in crate::resolve) fn proxied<'tcx>(
                 let caller = body.call_caller(method.method, arguments, span);
                 let called =
                     body.coercing_closure(span, method.method, arguments, caller, &objects);
-                let ExpressionKind::Closure { params, .. } = &called.closure else {
+                let Some(ty) = closure_type(&body, &called, span) else {
                     resolver.error(
                         span,
                         "rydshift: an island function's proxy forwards to what is not a closure; this is a bug in rydshift",
                     );
                     return None;
-                };
-                let ty = Type::Function {
-                    params: params.iter().map(|param| param.ty.clone()).collect(),
-                    output: IrTy::new(body.ty(called.output, span)),
-                    captures: Captures::None,
-                    cloning: Cloning::Shares,
-                    caller: CallerTracking::Own,
                 };
                 (called, ty)
             }
@@ -159,7 +172,11 @@ pub(in crate::resolve) fn proxied<'tcx>(
                     let parameter = island_values.len().saturating_add(place);
                     return (
                         body.ty(source, span),
-                        Handed::IslandValue { parameter, access },
+                        Handed::IslandValue {
+                            parameter,
+                            access,
+                            replaced: false,
+                        },
                     );
                 }
                 let (held, access) = match input.kind() {
@@ -172,20 +189,30 @@ pub(in crate::resolve) fn proxied<'tcx>(
                     access == Access::Mutable && std_type_of(tcx, held) == Some(StdType::Formatter);
                 let handed = match (place_of(held), found.holds(tcx, *input), access) {
                     _ if formatter => Handed::Formatter,
-                    _ if let Some(parameter) = island_value => {
-                        Handed::IslandValue { parameter, access }
-                    }
+                    _ if let Some(parameter) = island_value => Handed::IslandValue {
+                        parameter,
+                        access,
+                        replaced: access == Access::Mutable,
+                    },
                     (Some(slot), _, _) => Handed::Proxy { slot, access },
                     // A value the island keeps reaches the program by its handle.
                     _ if let ty::Adt(adt, _) = held.kind()
                         && resolver.stays_in_island(adt.did()) =>
                     {
-                        Handed::Kept { access }
+                        Handed::Kept {
+                            access,
+                            replaced: access == Access::Mutable
+                                && held.is_sized(tcx, body.typing_env),
+                        }
                     }
+                    (None, _, Access::Mutable) => Handed::Changed(match held.kind() {
+                        ty::Str => Place::Text,
+                        ty::Slice(_) => Place::Elements,
+                        _ => Place::Whole,
+                    }),
                     (None, false, _) => Handed::Encoded,
                     (None, true, Access::Moved | Access::Copied) => Handed::Given,
-                    // The classification refused a `&mut` of a value that holds a slot's.
-                    (None, true, Access::Shared | Access::Mutable) => Handed::Lent,
+                    (None, true, Access::Shared) => Handed::Lent,
                 };
                 (body.ty(*input, span), handed)
             })
@@ -261,11 +288,38 @@ pub(in crate::resolve) fn proxied<'tcx>(
         })
         .collect();
     fixed.sort_by_key(|fixed| fixed.parameter.index);
+    let mut copies = Vec::new();
+    let mut replaces = Vec::new();
+    let replace = tcx.get_diagnostic_item(Symbol::intern("mem_replace"));
+    for (place, slot) in found.slots.iter().enumerate() {
+        copies.push(slot.copied.then(|| SlotCopy {
+            copy: body.copying_closure(slot.ty, span),
+            outlasts: found.outlasts(tcx, place),
+        }));
+        let Some(replace) = replace.filter(|_| slot.ty.is_sized(tcx, body.typing_env)) else {
+            replaces.push(None);
+            continue;
+        };
+        let arguments = tcx.mk_args(&[slot.ty.into()]);
+        let called = body.coercing_closure(span, replace, arguments, None, &[]);
+        replaces.push(closure_type(&body, &called, span).map(|ty| Expression {
+            kind: called.closure,
+            ty,
+            span: resolver.span(span),
+        }));
+    }
     // What each forwarding closure moves is recorded with the body's locals it declares.
-    let calls: Vec<&Expression> = methods.iter().map(|method| &method.call).collect();
+    let calls: Vec<&Expression> = methods
+        .iter()
+        .map(|method| &method.call)
+        .chain(copies.iter().flatten().map(|copied| &copied.copy))
+        .chain(replaces.iter().flatten())
+        .collect();
     let body = body.finish_reaching(&[], unit, &calls);
     Some(Box::new(Proxied {
         slots: slot_tys,
+        copies,
+        replaces,
         body,
         methods,
         fixed,

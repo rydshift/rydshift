@@ -106,8 +106,6 @@ pub enum Unproxied {
         name: String,
         why: Box<UnproxiedMethod>,
     },
-    /// `Copy`, which no proxy that lets the program drop its value is.
-    Copy,
     /// A function trait, which no proxy implements outside the standard library.
     FunctionTrait { trait_name: String },
     /// A trait only the compiler implements.
@@ -223,9 +221,6 @@ impl fmt::Display for Unproxied {
             } => write!(
                 formatter,
                 "is bound by `{trait_name}`, whose method `{name}` {why}"
-            ),
-            Unproxied::Copy => formatter.write_str(
-                "is bound by `Copy`, and a value of the program's is dropped by the program",
             ),
             Unproxied::FunctionTrait { trait_name } => {
                 write!(formatter, "is bound by the function trait `{trait_name}`")

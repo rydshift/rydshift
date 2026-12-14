@@ -4,24 +4,22 @@
 
 use rustc_data_structures::fx::FxHashMap;
 use rustc_hir::def_id::DefId;
-use rustc_middle::ty::{self, AssocKind, GenericArgs, PolyTraitRef, Region, Ty, TypeVisitableExt};
+use rustc_middle::ty::{self, AssocKind, GenericArgs, PolyTraitRef, Region, Ty};
 use rustc_span::Symbol;
-use rydshift_ir::island::classification::crossing::Access;
 use rydshift_ir::island::classification::homes::Safety;
 use rydshift_ir::island::classification::proxies::{
-    Arguments, Handed, IslandValueParameter, MentionedSlot, ProxyInput, ProxyMethod, ProxyOutput,
-    Receiver,
+    Arguments, IslandValueParameter, MentionedSlot, ProxyInput, ProxyMethod, ProxyOutput, Receiver,
 };
 use rydshift_ir::island::classification::refusals::{Unproxied, UnproxiedMethod};
-use rydshift_ir::std_item::StdType;
 
-use super::super::{Crosser, Refused, Walked, is_fmt_result};
+use super::super::{Crosser, Walked};
 use super::clauses::impl_arguments;
 use super::slots::{SlotMethod, Slots};
 use super::values::signature::{own_generics, stated_by_generics};
-use super::{clauses_written, names, opaque_refused, opaque_return, printed};
+use super::{clauses_written, opaque_refused, opaque_return, printed};
 
 mod defaults;
+mod inputs;
 
 /// The type an impl of a slot's is for.
 #[derive(Clone, Copy)]
@@ -348,65 +346,15 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 })
             })
             .collect::<Result<_, UnproxiedMethod>>()?;
-        let indices = slots.indices();
-        let mut inputs = Vec::new();
-        for (index, (ty, text)) in input_tys.iter().zip(&input_texts).enumerate() {
-            let ty = &self.fixed(&island_values, *ty);
-            let (held, access) = match ty.kind() {
-                ty::Ref(_, held, mutability) if mutability.is_mut() => (*held, Access::Mutable),
-                ty::Ref(_, held, _) => (*held, Access::Shared),
-                _ => (*ty, Access::Moved),
-            };
-            if access == Access::Mutable && self.std_type(held) == Some(StdType::Formatter) {
-                if !is_fmt_result(tcx, *output_ty) {
-                    return Err(UnproxiedMethod::Parameter {
-                        ty: Refused::of(*ty, None).within(*ty),
-                    });
-                }
-                inputs.push(ProxyInput {
-                    ty: text.clone(),
-                    crossing: Handed::Formatter,
-                });
-                continue;
-            }
-            let island_value = island_values.iter().position(|value| value.ty == held);
-            let crossing = match (island_value, slots.place(tcx, held)) {
-                (Some(parameter), _) => Handed::IslandValue { parameter, access },
-                (None, Some(slot)) => Handed::Proxy { slot, access },
-                (None, None)
-                    if index == 0 && has_self && matches!(implementing, Implementing::Proxy) =>
-                {
-                    return Err(UnproxiedMethod::Receiver { ty: printed(ty) });
-                }
-                // A value the island keeps reaches the program by its handle.
-                (None, None) if self.handle(held, forwarding.walked) => Handed::Kept { access },
-                (None, None) => {
-                    // A value of a slot inside another crosses as its entry.
-                    let entries = slots.as_entries(tcx, *ty);
-                    let refused = |refused: Refused| UnproxiedMethod::Parameter {
-                        ty: refused.within(*ty),
-                    };
-                    if names(entries, &indices) || entries.has_non_region_param() {
-                        return Err(refused(Refused::of(*ty, None)));
-                    }
-                    // The island writes it as it writes what an island function gives back,
-                    // for the program to read for the call.
-                    self.encoded(entries, forwarding.walked).map_err(refused)?;
-                    match (slots.holds(tcx, *ty), access) {
-                        (false, _) => Handed::Encoded,
-                        (true, Access::Moved | Access::Copied) => Handed::Given,
-                        (true, Access::Shared) => Handed::Lent,
-                        // What the program changes of a value the island holds is not written
-                        // back to it.
-                        (true, Access::Mutable) => return Err(refused(Refused::of(*ty, None))),
-                    }
-                }
-            };
-            inputs.push(ProxyInput {
-                ty: text.clone(),
-                crossing,
-            });
-        }
+        let inputs = self.inputs(
+            input_tys.into_iter().zip(input_texts),
+            (
+                *output_ty,
+                has_self && matches!(implementing, Implementing::Proxy),
+            ),
+            &island_values,
+            forwarding,
+        )?;
         let output_text = types.last().cloned().unwrap_or_else(|| "()".to_owned());
         let (crossing, kept) =
             self.answered(*output_ty, &island_values, slots, forwarding.walked)?;

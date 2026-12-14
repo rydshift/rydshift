@@ -104,6 +104,11 @@ pub(super) fn listed(parameters: &[String]) -> String {
     }
 }
 
+/// Whether the slot at `slot` is bound by `Copy`.
+pub(super) fn copied(proxies: &Proxies, slot: usize) -> bool {
+    proxies.slots.get(slot).is_some_and(|slot| slot.copied)
+}
+
 /// Whether a proxy of the slot at `slot` holds a marker of the parameters it holds nothing of.
 pub(super) fn marked(proxies: &Proxies, slot: usize) -> bool {
     !proxies.lifetimes.is_empty() || generic(proxies, slot)
@@ -117,6 +122,11 @@ pub(super) fn made(proxies: &Proxies, slot: usize, held: &str, within: Within) -
         return format!("<{MENTION}{index} as crate::{WIRE_MODULE}::proxy::Proxy>::of({held})");
     }
     let proxy = proxy_name(slot);
+    let held = if copied(proxies, slot) {
+        format!("crate::{WIRE_MODULE}::proxy::Shown::of({held})")
+    } else {
+        held.to_owned()
+    };
     if marked(proxies, slot) {
         format!("{proxy}({held}, crate::__rydshift_extern_core::marker::PhantomData)")
     } else {

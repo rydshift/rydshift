@@ -264,6 +264,8 @@ impl Island {
             Reached::Whole(_) => Vec::new(),
             Reached::Proxies { proxied, .. } => std::iter::once(&proxied.body.value)
                 .chain(proxied.methods.iter().map(|method| &method.call))
+                .chain(proxied.copies.iter().flatten().map(|copied| &copied.copy))
+                .chain(proxied.replaces.iter().flatten())
                 .collect(),
             Reached::Instances(instances) => std::iter::once(&instances.body.value)
                 .chain(instances.each.iter().map(|instance| &instance.condition))
@@ -277,6 +279,14 @@ impl Island {
             Reached::Whole(_) => Vec::new(),
             Reached::Proxies { proxied, .. } => std::iter::once(&mut proxied.body.value)
                 .chain(proxied.methods.iter_mut().map(|method| &mut method.call))
+                .chain(
+                    proxied
+                        .copies
+                        .iter_mut()
+                        .flatten()
+                        .map(|copied| &mut copied.copy),
+                )
+                .chain(proxied.replaces.iter_mut().flatten())
                 .collect(),
             Reached::Instances(instances) => std::iter::once(&mut instances.body.value)
                 .chain(
@@ -327,6 +337,11 @@ pub struct Proxied {
     /// The type of each slot, a parameter or a projection, in the order the export reads the
     /// entries of their implementations.
     pub slots: Vec<Type>,
+    /// How the program copies a value of each slot the bounds ask to be `Copy`.
+    pub copies: Vec<Option<SlotCopy>>,
+    /// A closure for each slot of a sized type that puts a value where a mutable reference says
+    /// and gives what was there, as `mem::replace` does.
+    pub replaces: Vec<Option<Expression>>,
     /// Where the locals of the methods' calls are declared.
     pub body: Body,
     /// Each method a proxy forwards, at the number the island calls it by.
@@ -334,6 +349,16 @@ pub struct Proxied {
     /// Each type parameter a bound of a type naming none of them fixes, which the island writes
     /// as that type: the records the methods' calls are handed are that type's.
     pub fixed: Vec<FixedParameter>,
+}
+
+/// How the program copies a value of a slot, whose copies in the island are of one entry.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
+pub struct SlotCopy {
+    /// A closure that gives a copy of what it takes.
+    pub copy: Expression,
+    /// Whether the island may keep a copy past the call that handed it, which the program then
+    /// holds for the rest of the run.
+    pub outlasts: bool,
 }
 
 /// A type parameter of a generic island function a bound fixes, and the type it fixes it to.

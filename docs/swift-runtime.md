@@ -286,7 +286,9 @@ A generic island function holds the program's values through `IslandProxies.swif
 code makes the call's `Proxies`, a `ProxySlot` of each slot (a type parameter, or an associated type its bounds leave free) with the glue it drops
 one by, and the program's implementation of each method they forward (`Island.proxyMethods`),
 then hands each value by its entry (`Island.proxyOwned`, `proxyShared`, `proxyMutable`); the
-island calls a method and lets go of a value through the C functions `rydshift_proxy_*`. A panic
+island calls a method and lets go of a value through the C functions `rydshift_proxy_*`. What the
+island lends a method to change is written back once the method ends, whether it returned or threw
+(`Island.proxyLeaving`, `ThreadState.proxyLeft`), for the island to read before the answer. A panic
 of the program's there is kept by a number the island unwinds with, its outcome is `.program`,
 and `Island.outcome` throws the kept panic once the island has returned; on a thread the island
 spawned the island unwinds that thread alone, as Rust's does.

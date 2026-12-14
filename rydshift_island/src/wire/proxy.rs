@@ -11,6 +11,7 @@ use crate::__rydshift_extern_std::sync::atomic::{AtomicBool, Ordering};
 use crate::__rydshift_extern_std::{convert::TryFrom, string::String, vec, vec::Vec};
 
 use super::Malformed;
+use super::places;
 
 /// A value of the program's, by its entry in the call that handed it to the island.
 pub struct Held {
@@ -68,21 +69,19 @@ impl Held {
     /// is borrowed by both until this call ends. Where the host holds neither, this still
     /// holds the value as it did.
     pub fn rehomed(&self, types: u64) -> Result<Held, Malformed> {
-        // SAFETY: the host reads the two entries and answers another, or none.
-        let entry = unsafe { host_rehome(self.entry, types) };
-        if entry == 0 {
-            return Err(Malformed::Proxy);
-        }
-        if self.owned.swap(false, Ordering::Relaxed) {
-            Ok(Held::owned(entry))
+        let owned = self.owned.load(Ordering::Relaxed);
+        let entry = rehomed(self.entry, types, owned)?;
+        Ok(if owned {
+            self.owned.store(false, Ordering::Relaxed);
+            Held::owned(entry)
         } else {
-            Ok(Held::lent(entry))
-        }
+            Held::lent(entry)
+        })
     }
 
     /// This value as another proxy holds it: the island's hold, owned or lent, moves to what this
     /// gives, and this lets go of nothing as it drops.
-    fn moved(&self) -> Held {
+    pub fn moved(&self) -> Held {
         Held {
             entry: self.entry,
             owned: AtomicBool::new(self.owned.swap(false, Ordering::Relaxed)),
@@ -94,6 +93,8 @@ impl Held {
     /// program's code panicked, which the export then unwinds through the island as the
     /// program's panic.
     pub fn call(entry: u64, method: u32, input: &[u8]) -> Result<Vec<u8>, Called> {
+        // What the program is called for may reach a place the island put another value in.
+        places::settle();
         let mut panicked = 0_u64;
         // SAFETY: the host reads `input` for the call alone and writes `panicked` before it
         // returns; it keeps what the method wrote until it is asked for it, which follows.
@@ -110,24 +111,96 @@ impl Held {
     }
 }
 
+/// What the program's method just called left of each value the island lent it to change, whether it
+/// returned or panicked.
+pub fn left() -> Vec<u8> {
+    // SAFETY: the host writes nothing where there is no room, and gives how much there is.
+    let length = unsafe { host_left(crate::__rydshift_extern_core::ptr::null_mut(), 0) };
+    // A length past the address space is of no bytes the host holds, and reads as cut short.
+    let mut written = vec![0_u8; usize::try_from(length).unwrap_or_default()];
+    // SAFETY: `written` has the room it is said to.
+    unsafe { host_left(written.as_mut_ptr(), written.len()) };
+    written
+}
+
+/// The entry of the value at `entry` in the call `types` is of, which the island owns there where
+/// it is `given`, and borrows otherwise.
+fn rehomed(entry: u64, types: u64, given: bool) -> Result<u64, Malformed> {
+    // SAFETY: the host reads the two entries and answers another, or none.
+    match unsafe { host_rehome(entry, types, u32::from(given)) } {
+        0 => Err(Malformed::Proxy),
+        entry => Ok(entry),
+    }
+}
+
+/// A value of a `Copy` type of the program's, by its entry. It has no destructor to run, so
+/// nothing is let go of: the host keeps the entry for as long as a copy of it may be read. Each
+/// copy is of the same entry until it is changed.
+#[derive(Clone, Copy)]
+pub struct Shown(u64);
+
+impl Shown {
+    pub fn of(held: Held) -> Self {
+        Shown(held.entry)
+    }
+
+    pub fn entry(&self) -> u64 {
+        self.0
+    }
+
+    /// The entry, as for `Held::into_entry`: the host gives a copy of the value.
+    pub fn into_entry(&self) -> u64 {
+        self.0
+    }
+
+    /// Makes this an entry of its own, which what changes the value changes alone.
+    pub fn renew(&mut self) {
+        // SAFETY: the host reads the entry and answers another.
+        self.0 = unsafe { host_copy(self.0) };
+    }
+}
+
 /// A proxy of a slot: what it holds, and one made of what another holds. It crosses as its entry,
 /// as every proxy does, so code generic over it crosses what holds it.
 pub trait Proxy: Sized + super::Encode + super::Decode + super::Give + super::Forget {
-    fn held(&self) -> &Held;
+    fn entry(&self) -> u64;
+    /// The entry, with the value given back to the program.
+    fn into_entry(&self) -> u64;
+    /// The island's hold of the value, which this no longer has where it owned it.
+    fn moved(&self) -> Held;
     fn of(held: Held) -> Self;
+    /// Called before what changes the value: one whose copies share an entry takes its own.
+    fn renew(&mut self) {}
 }
 
 /// `value`, a proxy of one call's slot, as the proxy of the slot whose implementations' entry is
 /// `types`.
 pub fn rehome<From: Proxy, To: Proxy>(value: &From, types: u64) -> Result<To, Malformed> {
-    value.held().rehomed(types).map(To::of)
+    let held = value.moved();
+    let entry = held.rehomed(types)?;
+    Ok(To::of(entry))
+}
+
+/// As `rehome`, for a value lent by reference, which stays where it is: the call `types` is of
+/// borrows it until this one ends.
+pub fn rehome_lent<From: Proxy, To: Proxy>(value: &From, types: u64) -> Result<To, Malformed> {
+    rehomed(value.entry(), types, false).map(|entry| To::of(Held::lent(entry)))
+}
+
+/// As `rehome_lent`, for one lent to change, whose place is given the value put in its stead.
+pub fn rehome_mut<From: Proxy, To: Proxy>(
+    value: &mut From,
+    types: u64,
+) -> Result<places::Place<To>, Malformed> {
+    value.renew();
+    rehomed(value.entry(), types, false).map(|entry| places::Place::of(To::of(Held::owned(entry))))
 }
 
 /// `value` as the proxy `To` of the same value of the program's, which the host holds in the same
 /// slot: a proxy of one call's slot as it is named generic over the slot types of the island value
 /// it is handed to, or back.
 pub fn recast<From: Proxy, To: Proxy>(value: From) -> To {
-    To::of(value.held().moved())
+    To::of(value.moved())
 }
 
 /// Holds each value the program hands the call whose slot's implementations' entry is `types`
@@ -243,10 +316,14 @@ unsafe extern "C" {
     ) -> u64;
     #[link_name = "proxy_answer"]
     fn host_answer(into: *mut u8);
+    #[link_name = "proxy_left"]
+    fn host_left(into: *mut u8, room: usize) -> u64;
     #[link_name = "proxy_release"]
     fn host_release(entry: u64, panicked: *mut u64) -> u64;
     #[link_name = "proxy_rehome"]
-    fn host_rehome(entry: u64, types: u64) -> u64;
+    fn host_rehome(entry: u64, types: u64, given: u32) -> u64;
+    #[link_name = "proxy_copy"]
+    fn host_copy(entry: u64) -> u64;
     #[link_name = "proxy_retain"]
     fn host_retain(types: u64);
     #[link_name = "proxy_alias"]
@@ -265,10 +342,14 @@ unsafe extern "C" {
     ) -> u64;
     #[link_name = "rydshift_proxy_answer"]
     fn host_answer(into: *mut u8);
+    #[link_name = "rydshift_proxy_left"]
+    fn host_left(into: *mut u8, room: usize) -> u64;
     #[link_name = "rydshift_proxy_release"]
     fn host_release(entry: u64, panicked: *mut u64) -> u64;
     #[link_name = "rydshift_proxy_rehome"]
-    fn host_rehome(entry: u64, types: u64) -> u64;
+    fn host_rehome(entry: u64, types: u64, given: u32) -> u64;
+    #[link_name = "rydshift_proxy_copy"]
+    fn host_copy(entry: u64) -> u64;
     #[link_name = "rydshift_proxy_retain"]
     fn host_retain(types: u64);
     #[link_name = "rydshift_proxy_alias"]

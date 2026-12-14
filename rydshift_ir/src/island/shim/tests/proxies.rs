@@ -8,7 +8,7 @@ use super::home;
 use crate::island::classification::crossing::{Access, Crossing, Given, Lend};
 use crate::island::classification::homes::Safety;
 use crate::island::classification::proxies::{
-    Answered, Arguments, Handed, Implemented, Proxies, ProxyImpl, ProxyInput, ProxyMethod,
+    Answered, Arguments, Handed, Implemented, Place, Proxies, ProxyImpl, ProxyInput, ProxyMethod,
     ProxyOutput, ProxySlot, Receiver,
 };
 
@@ -31,6 +31,7 @@ fn iterated() -> Proxies {
                 slot: 1,
                 access: Access::Mutable,
             },
+            kept: None,
         }],
         output: ProxyOutput {
             ty: "Option<&'__rydshift0 str>".to_owned(),
@@ -55,6 +56,7 @@ fn iterated() -> Proxies {
                 slot: 0,
                 access: Access::Moved,
             },
+            kept: None,
         }],
         output: ProxyOutput {
             ty: "__RydshiftProxy1<'__rydshift0>".to_owned(),
@@ -66,6 +68,7 @@ fn iterated() -> Proxies {
         lifetimes: vec!["'__rydshift0".to_owned()],
         slots: vec![
             ProxySlot {
+                copied: false,
                 implementations: vec![ProxyImpl {
                     trait_path: "std::iter::IntoIterator".to_owned(),
                     implemented: Implemented::Proxy,
@@ -81,6 +84,7 @@ fn iterated() -> Proxies {
                 }],
             },
             ProxySlot {
+                copied: false,
                 implementations: vec![ProxyImpl {
                     trait_path: "std::iter::Iterator".to_owned(),
                     implemented: Implemented::Proxy,
@@ -157,7 +161,7 @@ fn the_export_hands_the_function_a_proxy_with_its_lifetimes_inferred() {
     };
     assert_eq!(
         proxy_argument(&plain, 0, Access::Mutable, "held0"),
-        "&mut __RydshiftProxy0(crate::__rydshift_wire::proxy::Held::lent(held0))"
+        "crate::__rydshift_wire::places::Place::of(__RydshiftProxy0(crate::__rydshift_wire::proxy::Held::owned(held0))).lend()"
     );
     assert!(
         proxy_items(&plain).contains("struct __RydshiftProxy0(pub(crate) crate::__rydshift_wire::proxy::Held); impl crate::__rydshift_extern_core::ops::Drop for __RydshiftProxy0 { "),
@@ -271,7 +275,11 @@ fn a_generic_proxy_reaches_a_mention_s_value_through_the_proxy_trait() {
 fn a_value_the_island_keeps_is_shown_to_the_program_where_lent_and_given_where_moved() {
     let input = |ty: &str, access| ProxyInput {
         ty: ty.to_owned(),
-        crossing: Handed::Kept { access },
+        crossing: Handed::Kept {
+            access,
+            replaced: access == Access::Mutable,
+        },
+        kept: None,
     };
     let show = ProxyMethod {
         index: 0,
@@ -297,6 +305,7 @@ fn a_value_the_island_keeps_is_shown_to_the_program_where_lent_and_given_where_m
     let proxies = Proxies {
         lifetimes: Vec::new(),
         slots: vec![ProxySlot {
+            copied: false,
             implementations: vec![ProxyImpl {
                 trait_path: "super::Style".to_owned(),
                 implemented: Implemented::Proxy,
@@ -316,4 +325,112 @@ fn a_value_the_island_keeps_is_shown_to_the_program_where_lent_and_given_where_m
             "{placed} in {written}"
         );
     }
+}
+
+/// `T: Copy + Read`, whose `read` the island lends its bytes to change.
+fn reading(access: Access) -> Proxies {
+    let input = |ty: &str, crossing| ProxyInput {
+        ty: ty.to_owned(),
+        crossing,
+        kept: None,
+    };
+    let read = ProxyMethod {
+        index: 0,
+        ordinal: 0,
+        name: "read".to_owned(),
+        safety: Safety::Safe,
+        lifetimes: Vec::new(),
+        receiver: Receiver::Taken,
+        arguments: Arguments::Separate,
+        generics: String::new(),
+        where_clause: String::new(),
+        island_values: Vec::new(),
+        inputs: vec![
+            input("&mut __RydshiftProxy0", Handed::Proxy { slot: 0, access }),
+            input("&mut [u8]", Handed::Changed(Place::Elements)),
+            input("&mut Vec<u8>", Handed::Changed(Place::Whole)),
+            input("&mut str", Handed::Changed(Place::Text)),
+            input(
+                "&mut Engine",
+                Handed::Kept {
+                    access: Access::Mutable,
+                    replaced: true,
+                },
+            ),
+        ],
+        output: ProxyOutput {
+            ty: "usize".to_owned(),
+            crossing: Answered::Decoded,
+            kept: None,
+        },
+    };
+    Proxies {
+        lifetimes: Vec::new(),
+        slots: vec![ProxySlot {
+            copied: true,
+            implementations: vec![ProxyImpl {
+                trait_path: "crate::Reads".to_owned(),
+                implemented: Implemented::Proxy,
+                safety: Safety::Safe,
+                associated: Vec::new(),
+                methods: vec![read],
+            }],
+        }],
+        mentions: Vec::new(),
+    }
+}
+
+#[test]
+fn what_the_island_lends_to_change_is_read_back_before_the_answer() {
+    let written = proxy_items(&reading(Access::Mutable));
+    for (index, lent) in [
+        (
+            1,
+            "lend_slice(argument1, &mut input, |left: &mut crate::__rydshift_wire::Input<'_>| crate::__rydshift_wire::Decode::decode(left))",
+        ),
+        (
+            2,
+            "lend(argument2, &mut input, |left: &mut crate::__rydshift_wire::Input<'_>| crate::__rydshift_wire::Decode::decode(left))",
+        ),
+        (3, "lend_str(argument3, &mut input)"),
+        (4, "lend_kept(argument4, &mut input)"),
+    ] {
+        assert!(
+            written.contains(&format!(
+                "let mut lent{index} = match crate::__rydshift_wire::lent_out::{lent} {{ "
+            )),
+            "{written}"
+        );
+    }
+    let place = |text: &str| written.find(text);
+    let (called, left, answered) = (
+        place("let called = crate::__rydshift_wire::proxy::Held::call("),
+        place("let left = crate::__rydshift_wire::proxy::left(); "),
+        place("let written = match called { "),
+    );
+    assert!(
+        called.is_some() && called < left && left < answered,
+        "{written}"
+    );
+    let settled: Vec<Option<usize>> = (1..=4)
+        .map(|index| place(&format!("lent{index}.settle(&mut left)")))
+        .collect();
+    assert!(
+        settled.iter().all(Option::is_some) && settled.is_sorted(),
+        "{written}"
+    );
+}
+
+#[test]
+fn a_copied_slot_s_proxy_is_copied_and_changed_by_an_entry_of_its_own() {
+    let written = proxy_items(&reading(Access::Mutable));
+    assert!(written.contains("Copy for __RydshiftProxy0"), "{written}");
+    assert!(
+        !written.contains("ops::Drop for __RydshiftProxy0"),
+        "{written}"
+    );
+    let renewed = "crate::__rydshift_wire::proxy::Proxy::renew(&mut *self); ";
+    assert!(written.contains(renewed), "{written}");
+    let shared = proxy_items(&reading(Access::Shared));
+    assert!(!shared.contains(renewed), "{shared}");
 }

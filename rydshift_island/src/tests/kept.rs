@@ -92,7 +92,8 @@ impl crate::wire::island_values::Table for Plain {
 
 #[test]
 fn island_values_are_lent_side_by_side_and_written_back_where_changed() {
-    use crate::wire::island_values::{Gathered, Gathering, give, release, value};
+    use crate::wire::gathered::{Gathered, Gathering};
+    use crate::wire::island_values::{give, release, value};
     let entries = [give(1_u32, Plain), give(2_u32, Plain), give(3_u32, Plain)];
     {
         // SAFETY: the entries hold `u32`s of `Plain`, and nothing else reaches them here.
@@ -124,7 +125,8 @@ fn island_values_are_lent_side_by_side_and_written_back_where_changed() {
 
 #[test]
 fn a_cell_changed_through_a_shared_slice_is_written_back() {
-    use crate::wire::island_values::{Gathered, Gathering, give, release, value};
+    use crate::wire::gathered::{Gathered, Gathering};
+    use crate::wire::island_values::{give, release, value};
     let entries = [give(Cell::new(1_u8), Plain), give(Cell::new(2_u8), Plain)];
     {
         // SAFETY: the entries hold cells of `Plain`, and nothing else reaches them here.
@@ -154,7 +156,8 @@ fn a_cell_changed_through_a_shared_slice_is_written_back() {
 
 #[test]
 fn an_entry_of_another_type_is_not_gathered() {
-    use crate::wire::island_values::{Gathered, Gathering, give, release};
+    use crate::wire::gathered::{Gathered, Gathering};
+    use crate::wire::island_values::{give, release};
     let entry = give(1_u32, Plain);
     // SAFETY: the entry is read as what it is not, which the table refuses.
     let gathered = unsafe { Gathered::<u64>::of::<Plain>([entry].into_iter(), Gathering::Read) };
@@ -164,7 +167,8 @@ fn an_entry_of_another_type_is_not_gathered() {
 
 #[test]
 fn one_island_value_is_lent_where_it_is_however_it_is_held() {
-    use crate::wire::island_values::{Gathered, Gathering, lend, value};
+    use crate::wire::gathered::{Gathered, Gathering};
+    use crate::wire::island_values::{lend, value};
     let held = Cell::new(4_u8);
     let lent = lend(&held, Plain);
     {
@@ -202,4 +206,98 @@ fn a_value_that_stores_a_borrow_keeps_what_the_calls_that_lent_it_kept() {
     // SAFETY: `address` was given for this vector, and is released once.
     unsafe { release::<Vec<*const Counted>>(address) };
     assert_eq!(drops.get(), 2);
+}
+
+/// The table of a `Copy` type of the tests', whose values the program copies.
+#[derive(Clone, Copy)]
+struct Marked;
+
+impl crate::wire::island_values::Table for Marked {
+    const COPIES: crate::wire::island_values::Copies = crate::wire::island_values::Copies::ForCall;
+
+    fn same(&self, _other: &Self) -> bool {
+        true
+    }
+}
+
+#[test]
+fn copies_of_an_island_value_are_of_one_entry_until_one_is_changed() {
+    use crate::wire::island_values::{bind, give, renew, take, value, value_mut};
+    let call = bind(&[]);
+    let first = give(7_u32, Marked);
+    // Each copy gives the value, and leaves it for the others.
+    assert_eq!(take::<Marked, u32>(first), Ok(7));
+    assert_eq!(take::<Marked, u32>(first), Ok(7));
+    let changed = renew(first);
+    assert_ne!(changed, first);
+    // SAFETY: the entry holds a `u32` of `Marked`, and nothing else reaches it here.
+    if let Ok(value) = unsafe { value_mut::<Marked, u32>(changed) } {
+        *value = 9;
+    }
+    assert_eq!(take::<Marked, u32>(changed), Ok(9));
+    assert_eq!(take::<Marked, u32>(first), Ok(7));
+    drop(call);
+    // The copies went with the call they were handed in.
+    // SAFETY: an entry of nothing is refused.
+    assert!(unsafe { value::<Marked, u32>(first) }.is_err());
+    // SAFETY: as above.
+    assert!(unsafe { value::<Marked, u32>(changed) }.is_err());
+}
+
+#[test]
+fn what_the_program_leaves_of_a_place_is_there_once_its_method_returns() {
+    use crate::wire::island_values::{give, take};
+    use crate::wire::lent_out::{lend, lend_island_value, lend_slice, lend_str};
+    use crate::wire::{Decode, Encode, Input};
+    use std::borrow::ToOwned;
+    use std::boxed::Box;
+    use std::string::String;
+    use std::vec;
+    let mut bytes = vec![1_u8, 2];
+    let mut slots = [String::from("one"), String::from("two")];
+    let mut text = String::from("loud");
+    let mut held = 4_u32;
+    let mut input = Vec::new();
+    let mut left = Vec::new();
+    {
+        let lent = (
+            lend(&mut bytes, &mut input, |left: &mut Input<'_>| {
+                Vec::<u8>::decode(left)
+            }),
+            lend_slice(&mut slots, &mut input, |left: &mut Input<'_>| {
+                Box::<[String]>::decode(left)
+            }),
+            lend_str(&mut text, &mut input),
+            lend_island_value(&mut held, Plain, &mut input),
+        );
+        let (Ok(mut first), Ok(mut second), Ok(mut third), Ok(mut fourth)) = lent else {
+            panic!("each place is lent");
+        };
+        // What the program was handed, and what it leaves.
+        let mut handed = Input::new(&input);
+        assert_eq!(Vec::<u8>::decode(&mut handed), Ok(vec![1, 2]));
+        assert_eq!(
+            Box::<[String]>::decode(&mut handed),
+            Ok(Box::from(["one".to_owned(), "two".to_owned()]))
+        );
+        assert_eq!(Box::<str>::decode(&mut handed), Ok(Box::from("loud")));
+        let entry = u64::decode(&mut handed);
+        assert_eq!(entry.and_then(take::<Plain, u32>), Ok(4));
+        assert_eq!(handed.finish(), Ok(()));
+        let written = vec![3_u8, 4, 5]
+            .encode(&mut left)
+            .and_then(|()| ["new".to_owned(), "two".to_owned()][..].encode(&mut left))
+            .and_then(|()| "LOUD".encode(&mut left))
+            .and_then(|()| give(11_u32, Plain).encode(&mut left));
+        assert!(written.is_ok());
+        let mut left = Input::new(&left);
+        assert_eq!(first.settle(&mut left), Ok(()));
+        assert_eq!(second.settle(&mut left), Ok(()));
+        assert_eq!(third.settle(&mut left), Ok(()));
+        assert_eq!(fourth.settle(&mut left), Ok(()));
+    }
+    assert_eq!(bytes, [3, 4, 5]);
+    assert_eq!(slots, ["new", "two"]);
+    assert_eq!(text, "LOUD");
+    assert_eq!(held, 11);
 }

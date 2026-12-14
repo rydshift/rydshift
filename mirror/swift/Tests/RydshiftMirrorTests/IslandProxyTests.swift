@@ -57,6 +57,65 @@ private struct Calls {
         Island.proxiesEnd(calls.outer)
     }
 
+    /// The entry at which `reference`'s place is lent to `slot`.
+    private func lend<Element>(_ slot: ProxySlot<Element>, _ reference: MutRef<Element>) -> UInt64 {
+        slot.add(.mutable(ProxyPlace(reference)))
+    }
+
+    @Test func placeHoldsWhatTheIslandPutThere() throws {
+        var dropped: [Swift.String] = []
+        let calls = Calls { (value: ProgramValue) -> Void in dropped.append(value.name) }
+        var first = ProgramValue("first")
+        var second = ProgramValue("second")
+        let firstPlace = lend(
+            calls.outerSlot,
+            MutRef(get: { () -> ProgramValue in first }, set: { (value: ProgramValue) -> Void in first = value }))
+        let secondPlace = lend(
+            calls.outerSlot,
+            MutRef(get: { () -> ProgramValue in second }, set: { (value: ProgramValue) -> Void in second = value }))
+        // A swap, as the island tells of it: each place in turn.
+        rydshiftProxyPut(firstPlace, secondPlace)
+        rydshiftProxyPut(secondPlace, firstPlace)
+        #expect(first.name == "second")
+        #expect(second.name == "first")
+        let fresh = calls.outerSlot.add(.owned(ProgramValue("fresh")))
+        rydshiftProxyPut(firstPlace, fresh)
+        #expect(first.name == "fresh")
+        // What the island replaced is its own to drop.
+        try calls.outerSlot.release(secondPlace)
+        #expect(dropped == ["second"])
+        Island.proxiesEnd(calls.outer)
+        #expect(IslandProxies.shared.found(firstPlace) == nil)
+        #expect(IslandProxies.shared.place(firstPlace) == nil)
+        Island.proxiesEnd(calls.inner)
+    }
+
+    @Test func copiesOfACopyValueAreOfOneEntryUntilOneChanges() {
+        let call = Island.proxies()
+        let slot = Island.proxySlot(call, UInt32.self, nil, copied: true)
+        let entry = slot.add(.owned(7))
+        #expect(Island.proxyMoved(slot, entry) == 7)
+        #expect(Island.proxyMoved(slot, entry) == 7)
+        let own = rydshiftProxyCopy(entry)
+        Island.proxyChanged(slot, own).value = 9
+        #expect(Island.proxyRead(slot, own) == 9)
+        #expect(Island.proxyRead(slot, entry) == 7)
+        Island.proxiesEnd(call)
+        #expect(IslandProxies.shared.found(entry) == nil)
+    }
+
+    @Test func copiesOfAPlaceOutlastTheCallAsTheyWereWhenItEnded() {
+        let call = Island.proxies()
+        let slot = Island.proxySlot(call, UInt32.self, nil, copied: true, outlasts: true)
+        var value: UInt32 = 1
+        let entry = lend(slot, MutRef(get: { () -> UInt32 in value }, set: { (changed: UInt32) -> Void in value = changed }))
+        value = 2
+        Island.proxiesEnd(call)
+        value = 3
+        #expect(Island.proxyRead(slot, entry) == 2)
+        slot.forget(entry)
+    }
+
     @Test func aliasIsNoneWhereTheHostHoldsNeitherSlot() {
         let calls = Calls { (_: ProgramValue) -> Void in }
         let outerTypes = calls.outerSlot.typeEntry()

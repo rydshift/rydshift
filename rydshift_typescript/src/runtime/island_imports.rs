@@ -367,25 +367,32 @@ impl ErrorFunction {
 }
 
 /// A function of the module `rydshift` an island reaches a value of the program's through,
-/// which it holds as a proxy: calls a method of it, reads the answer, lets go of it, moves it
-/// to another call's slot, keeps a slot past its call, and points a slot at another's
-/// (`proxies.ts`).
+/// which it holds as a proxy: calls a method of it, reads the answer and
+/// what it left of what it was lent to change, lets go of it, moves it
+/// to another call's slot, copies it, puts it in a place the program lent, keeps a slot past its
+/// call, and points a slot at another's (`proxies.ts`).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum ProxyFunction {
     Call,
     Answer,
+    Left,
     Release,
     Rehome,
+    Copy,
+    Put,
     Retain,
     Alias,
 }
 
 impl ProxyFunction {
-    pub const ALL: [Self; 6] = [
+    pub const ALL: [Self; 9] = [
         Self::Call,
         Self::Answer,
+        Self::Left,
         Self::Release,
         Self::Rehome,
+        Self::Copy,
+        Self::Put,
         Self::Retain,
         Self::Alias,
     ];
@@ -394,8 +401,11 @@ impl ProxyFunction {
         match self {
             Self::Call => "proxy_call",
             Self::Answer => "proxy_answer",
+            Self::Left => "proxy_left",
             Self::Release => "proxy_release",
             Self::Rehome => "proxy_rehome",
+            Self::Copy => "proxy_copy",
+            Self::Put => "proxy_put",
             Self::Retain => "proxy_retain",
             Self::Alias => "proxy_alias",
         }

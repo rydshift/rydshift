@@ -24,6 +24,14 @@ fn tally<Held: Counter>(first: Held, second: &mut Held) -> Held {
     made.twin()
 }
 
+/// Puts what `second` was where `first` is and the other way about, then a fresh counter where
+/// `first` is, and gives what that replaced.
+fn replace<Held: Counter>(first: &mut Held, second: &mut Held) -> Held {
+    std::mem::swap(first, second);
+    first.bump(1);
+    std::mem::replace(first, Held::fresh())
+}
+
 thread_local! {
     /// The entry of the parameter's implementations in the call, which `fresh` is called by.
     static TYPES: Cell<[u64; 1]> = const { Cell::new([0; 1]) };
@@ -40,6 +48,48 @@ impl Drop for Types {
 
 /// The proxy of the parameter: a counter of the program's.
 struct Proxy(wire::proxy::Held);
+
+impl wire::Encode for Proxy {
+    fn encode(&self, output: &mut Vec<u8>) -> Result<(), wire::TooLong> {
+        wire::Encode::encode(&self.0.entry(), output)
+    }
+}
+
+impl wire::Give for Proxy {
+    fn give(self, output: &mut Vec<u8>) -> Result<(), wire::TooLong> {
+        wire::Encode::encode(&self.0.into_entry(), output)
+    }
+}
+
+impl wire::Decode for Proxy {
+    fn decode(input: &mut wire::Input<'_>) -> Result<Self, wire::Malformed> {
+        wire::Decode::decode(input).map(|entry| Proxy(wire::proxy::Held::owned(entry)))
+    }
+}
+
+impl wire::Forget for Proxy {
+    fn forget(self) {
+        self.0.into_entry();
+    }
+}
+
+impl wire::proxy::Proxy for Proxy {
+    fn entry(&self) -> u64 {
+        self.0.entry()
+    }
+
+    fn into_entry(&self) -> u64 {
+        self.0.into_entry()
+    }
+
+    fn moved(&self) -> wire::proxy::Held {
+        self.0.moved()
+    }
+
+    fn of(held: wire::proxy::Held) -> Self {
+        Proxy(held)
+    }
+}
 
 impl Drop for Proxy {
     fn drop(&mut self) {
@@ -107,7 +157,25 @@ pub extern "C" fn probe_proxied_tally() {
         input.finish()?;
         let given = tally(
             Proxy(wire::proxy::Held::owned(first)),
-            &mut Proxy(wire::proxy::Held::lent(second)),
+            wire::places::Place::of(Proxy(wire::proxy::Held::owned(second))).lend(),
+        );
+        wire::Encode::encode(&given.0.into_entry(), output)?;
+        Ok(())
+    });
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn probe_proxied_replace() {
+    support::answered(|input, output| -> Result<(), wire::Fault> {
+        let mut input = wire::Input::new(input);
+        let types: [u64; 1] = wire::Decode::decode(&mut input)?;
+        let _types = Types(TYPES.replace(types));
+        let first: u64 = wire::Decode::decode(&mut input)?;
+        let second: u64 = wire::Decode::decode(&mut input)?;
+        input.finish()?;
+        let given = replace(
+            wire::places::Place::of(Proxy(wire::proxy::Held::owned(first))).lend(),
+            wire::places::Place::of(Proxy(wire::proxy::Held::owned(second))).lend(),
         );
         wire::Encode::encode(&given.0.into_entry(), output)?;
         Ok(())

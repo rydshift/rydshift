@@ -150,6 +150,10 @@ fn method_over_mentions(proxies: &Proxies, method: &ProxyMethod) -> ProxyMethod 
             .map(|input| ProxyInput {
                 ty: over(&input.ty),
                 crossing: input.crossing,
+                kept: input
+                    .kept
+                    .as_ref()
+                    .map(|kept| kept_over_mentions(proxies, kept)),
             })
             .collect(),
         output: ProxyOutput {
@@ -186,5 +190,6 @@ fn kept_over_mentions(proxies: &Proxies, kept: &Kept) -> Kept {
                 .collect(),
         ),
         Kept::Vec(element) => Kept::Vec(inner(element)),
+        Kept::Slice(element) => Kept::Slice(inner(element)),
     }
 }

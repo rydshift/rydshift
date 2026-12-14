@@ -5,12 +5,13 @@
 
 use rustc_middle::ty::{Ty, TyCtxt, TyKind, TypeVisitableExt};
 use rydshift_ir::island::classification::crossing::Borrowed;
-use rydshift_ir::island::classification::proxies::{Answered, Kept, Lasting};
+use rydshift_ir::island::classification::proxies::{Answered, Kept, Lasting, Place};
 use rydshift_ir::island::classification::records::Ways;
 use rydshift_ir::island::classification::refusals::UnproxiedMethod;
 use rydshift_ir::island::shim::values::table_path;
 use rydshift_ir::std_item::StdType;
 
+use super::super::lending::Behind;
 use super::super::{Crosser, Refused, Walked, borrows};
 use super::names;
 use super::slots::Slots;
@@ -222,6 +223,33 @@ impl<'tcx> Crosser<'_, 'tcx> {
         }
         self.value(entries, walked, Ways::Lent).map_err(refused)?;
         Ok((Answered::Decoded, None))
+    }
+
+    /// How a value of type `ty` behind a mutable reference the island lends a method crosses: it
+    /// is moved to the program, and what the program leaves of it is read back, what that
+    /// borrows kept as the result says.
+    pub(super) fn left(
+        &mut self,
+        ty: Ty<'tcx>,
+        slots: &Slots<'tcx>,
+        walked: &mut Walked,
+    ) -> Result<(Place, Option<Kept>), Refused> {
+        let (place, held) = match ty.kind() {
+            TyKind::Str => return Ok((Place::Text, None)),
+            TyKind::Slice(element) => (Place::Elements, *element),
+            _ => (Place::Whole, ty),
+        };
+        let entries = slots.as_entries(self.tcx(), held);
+        if names(entries, &slots.indices()) || entries.has_non_region_param() {
+            return Err(Refused::of(ty, None));
+        }
+        self.where_it_is(Behind::Moved, |crosser| crosser.encoded(entries, walked))?;
+        if borrows(entries) {
+            let kept = self.kept(slots.settle(self.tcx(), held), slots, &[], walked)?;
+            return Ok((place, Some(kept)));
+        }
+        self.value(entries, walked, Ways::Both)?;
+        Ok((place, None))
     }
 }
 

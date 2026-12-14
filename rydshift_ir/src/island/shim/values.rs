@@ -37,6 +37,9 @@ pub const MODULE: &str = "__rydshift_island_values";
 /// of.
 pub const RELEASE: &str = "__rydshift_island_value_release";
 
+/// The island function that gives a copy of a value of a `Copy` type an entry of its own.
+pub const RENEW: &str = "__rydshift_island_value_renew";
+
 /// What the name of every island function an adapter calls starts with, before the number of the
 /// function adapted.
 pub const ADAPTED_PREFIX: &str = "__rydshift_adapted_";
@@ -81,7 +84,7 @@ pub fn table_path(name: &str) -> String {
 /// root: the release function, and the program's code of each family.
 pub fn program_module(families: &Families) -> String {
     let mut text = format!(
-        "\n#[doc(hidden)] pub mod {MODULE} {{ extern crate alloc as {ALLOC}; #[doc(hidden)] pub fn {RELEASE}(entry: u64) {{ let _ = (entry,); crate::__rydshift_extern_core::unreachable!() }} "
+        "\n#[doc(hidden)] pub mod {MODULE} {{ extern crate alloc as {ALLOC}; #[doc(hidden)] pub fn {RELEASE}(entry: u64) {{ let _ = (entry,); crate::__rydshift_extern_core::unreachable!() }} #[doc(hidden)] pub fn {RENEW}(entry: u64) -> u64 {{ let _ = (entry,); crate::__rydshift_extern_core::unreachable!() }} "
     );
     // Each item on a line of its own, as a diagnostic shows the whole line it points into.
     for family in families.code.values() {

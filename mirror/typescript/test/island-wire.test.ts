@@ -148,7 +148,7 @@ describe("the program's half of the byte codec", () => {
 		const list = new LinkedList<number>();
 		for (const value of [1, 2]) pushBack(list, value);
 		crosses("list", "linked_list_u8", linkedList(u8), list);
-		const order: PartialOrd<number> = { partialCmp: NumberOrd.cmp, eq: (left, right) => left === right };
+		const order: PartialOrd<number> = { partialCmp: NumberOrd.cmp };
 		const heap = new BinaryHeap(order);
 		heap.values = made([3, 1], bytes, 4);
 		crosses("heap", "binary_heap_u8", binaryHeap(u8, order), heap);

@@ -53,5 +53,8 @@ pub(super) fn read(kept: &Kept, input: &str, depth: usize) -> String {
         Kept::Vec(element) => {
             format!("{wire}::parts::take_vec({input}, {})?", reader(element))
         }
+        Kept::Slice(element) => {
+            format!("{wire}::parts::take_slice({input}, {})?", reader(element))
+        }
     }
 }

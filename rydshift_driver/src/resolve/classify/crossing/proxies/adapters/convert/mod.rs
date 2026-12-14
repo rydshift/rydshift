@@ -1,9 +1,11 @@
 //! How each value an adapter takes or gives is written: its type as the island function the
 //! adapter calls has it, and the code either side makes of it.
 
+use rustc_attr_ir::LangItem;
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::{self, Clause, GenericArg, Ty, TyCtxt, TypeFoldable, TypingEnv, Upcast};
 use rustc_span::Symbol;
+use rustc_type_ir::elaborate::supertraits;
 use rustc_type_ir::fold_regions;
 use rydshift_ir::island::classification::refusals::{CannotCross, Unproxied, UnproxiedMethod};
 
@@ -201,8 +203,12 @@ impl<'resolver, 'tcx> Converting<'resolver, 'tcx> {
         let tcx = self.tcx();
         let env = TypingEnv::post_analysis(tcx, self.def);
         let bounds: Vec<ty::PolyTraitRef<'tcx>> = traits_of(clauses);
+        let copied = bounds
+            .iter()
+            .flat_map(|bound| supertraits(tcx, *bound))
+            .filter(|bound| tcx.is_lang_item(bound.def_id(), LangItem::Copy));
         proxied_traits(tcx, &bounds).is_ok_and(|traits| {
-            traits.iter().all(|bound| {
+            traits.into_iter().chain(copied).all(|bound| {
                 let of = bound.map_bound(|trait_ref| {
                     trait_ref.fold_with(&mut Replacing {
                         tcx,

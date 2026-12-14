@@ -150,6 +150,38 @@ through the island function of an island value's method, which the driver writes
 unsized type parameter in the object's place: the program calls it at the object's type, and the
 island at the host proxy of that slot, which coerces to the object in the island.
 
+**Places.** The island may put another value where the program lent it one to change: an
+assignment through a `&mut T`, a `mem::swap`, a `mem::replace`. The proxy lent there is in a
+`wire::places::Place`, which holds the entry the program lent the place by. As the loan ends, and
+before any call of the program's code where the place was an answer kept for the call, the island
+tells the host which entry is there now (`proxy_put`). The host moves that value into the
+program's place, and what was there is held by its own entry from then on, which the island
+drops, gives back or puts elsewhere as it does any value it owns. A value the island's code drops
+or moves out of a place leaves it empty until another is put there, as in Rust.
+
+**`Copy`.** A slot bounded by `Copy` has a proxy that is `Copy` and has no destructor
+(`wire::proxy::Shown`). Its copies are of one entry, whose value the host copies each time it is
+given back (`Proxied::copies`), until one is lent to change: that one takes an entry of its own
+first (`proxy_copy`). The host lets go of the entries as the call ends. Where a bound has the type
+outlive something, or the function's signature holds the type inside another, the island may keep
+a copy past the call, so the host keeps them for the rest of the run.
+
+An island value whose family is bounded by `Copy` is a program type that is `Copy` too. Its copies
+are of one entry, which the island reads the value out of each time the program hands one back or
+calls a method that takes it. Before the program changes a copy through a `&mut` method or lends
+one to change, that copy takes an entry of its own (`island_values::renew`). The island drops the
+entries as the call that handed them out ends, or never, where a bound has the parameter outlive
+something (`Table::COPIES`).
+
+**What a method is lent to change.** A method of the program's may put another value where the
+island lends it one to change, so for the call the value is the program's: the island moves it out
+of its place and hands it over as it hands any value, an island value by its entry, a value the
+island keeps by its handle, and anything else as its bytes, the elements of a slice and the text of
+a `str` among them (`wire/lent_out.rs`). As the method returns or panics, the host writes what it
+left of each (`proxy_left`), and the island puts those values back in the places before it reads the
+answer or unwinds. A place nothing is put back into would be read after its value moved away, so
+the process ends there, as it does where the host breaks in any other way.
+
 **Formatters.** A method that takes the island's `&mut Formatter` and answers a `fmt::Result`
 (`Visitor::expecting`) hands the program the formatter's options. The program formats into text
 with a formatter of them, and the text comes back after the answer, for the island to write where
@@ -190,7 +222,7 @@ other proxy of the island function is generic over those slot types (`__Rydshift
 at its own proxy of each by default) and laid out as what it holds, so the table calls the method
 at the island value's types, a value of the method's own type parameters recast to the proxy at
 them and back, and a proxy at them makes and reads a value of a slot type through that type's
-proxy (`Proxy::of`, `Proxy::held`). What the function whose call gave the island value asks of a
+proxy (`Proxy::of`, `Proxy::entry`). What the function whose call gave the island value asks of a
 slot type the family names (`Iterator::cmp` of an iterator whose item is `Ord`) is part of the
 family, which asks it of the slot's proxy wherever the table is made, and a method whose bound
 asks a slot type for a trait the function does not ask of it is left to the default. The table of the island
@@ -289,8 +321,6 @@ driver writes their families into the crate (`proxies/values/`), analyses it aga
 writes their island half into the island's copy (`Position::IslandValues`); the registry is
 `wire/island_values.rs`. A slot whose bounds no proxy implements is refused with why (`Unproxied`):
 a generic associated type, an `async` method that is not left to the default, a method's own const
-parameter, an async function trait, `Copy`, a trait only the
-compiler implements, and a method that takes a `&mut` of a value that is not a proxy, an island
-value or a formatter. A bound for every lifetime on an island value, as `FnMut(&Item)` is, names
+parameter, an async function trait, and a trait only the compiler implements. A bound for every lifetime on an island value, as `FnMut(&Item)` is, names
 each lifetime it binds `'__rydshiftb{n}`: the island value's impl of the trait declares them,
 after the family's, and so does each island function of the impl.

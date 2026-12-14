@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { u32 } from "../src/island/codec.ts";
 import { begin, type Island, send } from "../src/island/island.ts";
+import { HostProxies, Proxies, ProxySlot, type SlotCopying } from "../src/island/proxy-slots.ts";
 import {
-	HostProxies,
-	Proxies,
-	ProxySlot,
 	proxies,
 	proxiesEnd,
 	proxyImports,
@@ -16,7 +14,7 @@ import {
 	proxyRead,
 	proxyTypes,
 } from "../src/island/proxies.ts";
-import { finish } from "../src/island/wire.ts";
+import { finish, type Writer } from "../src/island/wire.ts";
 import { RustPanic } from "../src/lang/panic.ts";
 import { probe, thrown } from "./island-probe.ts";
 
@@ -24,6 +22,14 @@ import { probe, thrown } from "./island-probe.ts";
 interface Counter {
 	name: string;
 	count: number;
+}
+
+/** What is at `place`, as a counter of its own, where `value`'s parts now are. */
+function exchanged(place: Counter, value: Counter): Counter {
+	const previous = { name: place.name, count: place.count };
+	place.name = value.name;
+	place.count = value.count;
+	return previous;
 }
 
 /** What a call of `tally` is told to do wrong, and what it saw dropped. */
@@ -39,6 +45,20 @@ interface Watched {
  * them, and the holder of the slot's values.
  */
 function tally(island: Island, first: Counter, second: Counter, watched: Watched): Counter {
+	return called(island, "probe_proxied_tally", watched, (held, writer) => {
+		proxyOwned(held, writer, first);
+		proxyMutable(held, writer, second);
+		return undefined;
+	});
+}
+
+/** Calls the export `name` with what `given` writes after the slot's entry, and gives its counter. */
+function called(
+	island: Island,
+	name: string,
+	watched: Watched,
+	given: (held: ProxySlot<Counter, Counter>, writer: Writer) => undefined,
+): Counter {
 	let held: ProxySlot<Counter, Counter> | undefined;
 	const holder = (): ProxySlot<Counter, Counter> => {
 		if (held === undefined) throw new Error("the slot's holder is made before the call");
@@ -70,7 +90,7 @@ function tally(island: Island, first: Counter, second: Counter, watched: Watched
 			return undefined;
 		},
 	]);
-	held = proxySlot<Counter, Counter>(calls, (get) => get(), (reference) => reference, (value) => {
+	held = proxySlot<Counter, Counter>(calls, (get) => get(), (reference) => reference, exchanged, (value) => {
 		if (value.name === "first" && watched.dropPanics !== undefined) throw watched.dropPanics;
 		watched.dropped.push(value.name);
 		return undefined;
@@ -78,12 +98,11 @@ function tally(island: Island, first: Counter, second: Counter, watched: Watched
 	try {
 		const writer = begin();
 		proxyTypes(calls, writer);
-		proxyOwned(held, writer, first);
-		proxyMutable(held, writer, second);
-		const answer = send(island, "probe_proxied_tally", writer);
-		const given = proxyMoved(held, answer);
+		given(held, writer);
+		const answer = send(island, name, writer);
+		const moved = proxyMoved(held, answer);
 		finish(answer);
-		return given;
+		return moved;
 	} finally {
 		proxiesEnd(calls);
 	}
@@ -127,8 +146,28 @@ describe("a generic island function", () => {
 	});
 });
 
+describe("a place the program lends a generic island function", () => {
+	it("holds what the island's code last put there", async () => {
+		const island = await probe();
+		const watched: Watched = { dropped: [] };
+		const first = { name: "first", count: 3 };
+		const second = { name: "second", count: 5 };
+		const replaced = called(island, "probe_proxied_replace", watched, (held, writer) => {
+			proxyMutable(held, writer, first);
+			proxyMutable(held, writer, second);
+			return undefined;
+		});
+		expect(replaced).toStrictEqual({ name: "second", count: 6 });
+		expect(first).toStrictEqual({ name: "fresh", count: 100 });
+		expect(second).toStrictEqual({ name: "first", count: 3 });
+		expect(watched.dropped).toStrictEqual([]);
+		expect(island.instance.host.proxies.entries.size).toBe(0);
+		expect(island.instance.host.proxies.places.size).toBe(0);
+	});
+});
+
 /** The import of `imports` called `name`, which the island calls with entries. */
-function imported(imports: WebAssembly.ModuleImports, name: string): (...entries: bigint[]) => unknown {
+function imported(imports: WebAssembly.ModuleImports, name: string): (...entries: (bigint | number)[]) => unknown {
 	const found = imports[name];
 	if (typeof found !== "function") throw new Error(`the host has no import ${name}`);
 	return (...entries) => found(...entries);
@@ -144,8 +183,8 @@ describe("a value of the program's an island value takes in another call", () =>
 			dropped.push(value.name);
 			return undefined;
 		};
-		const outerSlot = new ProxySlot<Counter, Counter>(outer, (get) => get(), (reference) => reference, drop);
-		const innerSlot = new ProxySlot<Counter, Counter>(inner, (get) => get(), (reference) => reference, drop);
+		const outerSlot = new ProxySlot<Counter, Counter>(outer, (get) => get(), (reference) => reference, exchanged, drop, undefined);
+		const innerSlot = new ProxySlot<Counter, Counter>(inner, (get) => get(), (reference) => reference, exchanged, drop, undefined);
 		const imports = proxyImports(table, () => new WebAssembly.Memory({ initial: 1 }), false);
 		return {
 			table,
@@ -165,7 +204,7 @@ describe("a value of the program's an island value takes in another call", () =>
 		const types = outerSlot.add({ kind: "type" });
 		const value = { name: "moved", count: 1 };
 		const entry = innerSlot.add({ kind: "owned", value });
-		const moved = rehome(entry, types);
+		const moved = rehome(entry, types, 1);
 		expect(typeof moved).toBe("bigint");
 		expect(table.entries.has(entry)).toBe(false);
 		if (typeof moved !== "bigint") return;
@@ -178,7 +217,7 @@ describe("a value of the program's an island value takes in another call", () =>
 		const { table, inner, outerSlot, innerSlot, rehome } = calls([]);
 		const types = outerSlot.add({ kind: "type" });
 		const entry = innerSlot.add({ kind: "shared", value: { name: "lent", count: 2 } });
-		const lent = rehome(entry, types);
+		const lent = rehome(entry, types, 0);
 		expect(typeof lent).toBe("bigint");
 		if (typeof lent !== "bigint") return;
 		expect(table.entries.has(entry) && table.entries.has(lent)).toBe(true);
@@ -190,10 +229,10 @@ describe("a value of the program's an island value takes in another call", () =>
 		const { outerSlot, innerSlot, rehome } = calls([]);
 		const types = outerSlot.add({ kind: "type" });
 		const entry = innerSlot.add({ kind: "owned", value: { name: "kept", count: 3 } });
-		expect(rehome(99n, types)).toBe(0n);
-		expect(rehome(entry, 99n)).toBe(0n);
+		expect(rehome(99n, types, 1)).toBe(0n);
+		expect(rehome(entry, 99n, 1)).toBe(0n);
 		// The entry of a slot's implementations is no value to move.
-		expect(rehome(types, types)).toBe(0n);
+		expect(rehome(types, types, 1)).toBe(0n);
 	});
 
 	it("keeps the outer call's slot past its end where the island retains it", () => {
@@ -244,5 +283,64 @@ describe("a value of the program's an island value takes in another call", () =>
 		const innerTypes = innerSlot.add({ kind: "type" });
 		expect(alias(99n, outerTypes)).toBe(0n);
 		expect(alias(innerTypes, 99n)).toBe(0n);
+	});
+});
+
+describe("a value of a `Copy` type the island holds", () => {
+	/** A slot of a `Copy` type, whose copies the island keeps past the call where it `outlasts`. */
+	function copying(outlasts: boolean) {
+		const table = new HostProxies();
+		const call = new Proxies(table, []);
+		const copied: SlotCopying<Counter> = { copy: ({ name, count }) => ({ name, count }), outlasts };
+		const slot = new ProxySlot<Counter, Counter>(call, (get) => get(), (reference) => reference, exchanged, undefined, copied);
+		const imports = proxyImports(table, () => new WebAssembly.Memory({ initial: 1 }), false);
+		return { table, call, slot, copy: imported(imports, "proxy_copy"), put: imported(imports, "proxy_put") };
+	}
+
+	it("is given back as a copy each time, and ends with the call", () => {
+		const { table, call, slot } = copying(false);
+		const entry = slot.add({ kind: "owned", value: { name: "copied", count: 1 } });
+		const first = proxyMoved(slot, entry);
+		expect(proxyMoved(slot, entry)).toStrictEqual(first);
+		expect(proxyMoved(slot, entry)).not.toBe(first);
+		proxiesEnd(call);
+		expect(table.entries.size).toBe(0);
+	});
+
+	it("is changed alone once it is copied to an entry of its own", () => {
+		const { slot, copy } = copying(false);
+		const entry = slot.add({ kind: "owned", value: { name: "copied", count: 1 } });
+		const own = copy(entry);
+		expect(typeof own).toBe("bigint");
+		if (typeof own !== "bigint") return;
+		proxyChanged(slot, own).count = 9;
+		expect(proxyRead(slot, own).count).toBe(9);
+		expect(proxyRead(slot, entry).count).toBe(1);
+	});
+
+	it("is copied into the place the program lent", () => {
+		const { slot, put } = copying(false);
+		const reference = { name: "place", count: 1 };
+		const place = slot.add({ kind: "mutable", place: { reference, resident: undefined } });
+		const entry = slot.add({ kind: "owned", value: { name: "put", count: 2 } });
+		put(place, entry);
+		expect(reference).toStrictEqual({ name: "put", count: 2 });
+		// What was there is still a value the island has by its entry.
+		expect(proxyRead(slot, place)).toStrictEqual({ name: "place", count: 1 });
+		expect(proxyRead(slot, entry)).toStrictEqual({ name: "put", count: 2 });
+	});
+
+	it("is kept as it was when the call ended where the island may keep it", () => {
+		const { call, slot } = copying(true);
+		const reference = { name: "place", count: 1 };
+		const place = slot.add({ kind: "mutable", place: { reference, resident: undefined } });
+		const shared = { name: "shared", count: 1 };
+		const entry = slot.add({ kind: "shared", value: shared });
+		reference.count = 2;
+		proxiesEnd(call);
+		reference.count = 3;
+		shared.count = 3;
+		expect(proxyRead(slot, place).count).toBe(2);
+		expect(proxyRead(slot, entry).count).toBe(1);
 	});
 });

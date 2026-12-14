@@ -44,11 +44,14 @@ island's caller, which throws it once the island has returned (`host-errors.ts`)
 
 A generic island function holds the program's values through `proxies.ts`: generated code makes
 the call's proxies with the program's implementation of each method they forward
-(`Island.proxies`), a holder of each slot's values (a type parameter, or an associated type its bounds leave free) with how it makes and reads a
-mutable reference to one and drops one (`Island.proxySlot`), and hands each value by its
+(`Island.proxies`), a holder of each slot's values (a type parameter, or an associated type its
+bounds leave free) with how it makes, reads and replaces what is behind a mutable reference to
+one, and drops and copies one (`Island.proxySlot`, `proxy-slots.ts`), and hands each value by its
 entry (`Island.proxyOwned`, `proxyShared`, `proxyMutable`), the entry of each slot's
 implementations first (`Island.proxyTypes`). The island calls a method and lets go of a value
-through the module `rydshift`'s `proxy_call`, `proxy_answer` and `proxy_release`, and moves a
+through the module `rydshift`'s `proxy_call`, `proxy_answer` and `proxy_release`, tells which
+value it put in a place it was lent through `proxy_put`, copies one through `proxy_copy`, reads what a
+method left of what it lent it to change through `proxy_left` (`Island.proxyLeft`), and moves a
 value into another call's slot, points a slot at another call's, and keeps a slot's
 implementations past its call through `proxy_rehome`, `proxy_alias` and `proxy_retain`
 (`docs/whitepaper/generic-islands.md`); what the

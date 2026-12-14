@@ -9,7 +9,7 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CRATE_DEF_ID, LocalDefId};
 use rustc_middle::ty::{self, Ty, TyCtxt, TypeFoldable, TypeVisitableExt};
 use rydshift_ir::island::shim::values::{
-    IslandModule, MODULE, RELEASE, support_path, table, wire_path,
+    IslandModule, MODULE, RELEASE, RENEW, support_path, table, wire_path,
 };
 
 use super::super::printed;
@@ -242,7 +242,7 @@ pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<Islan
     let defs = functions(tcx);
     let wire = wire_path();
     let mut text = format!(
-        "#[doc(hidden)] pub mod {MODULE} {{ #[doc(hidden)] pub fn {RELEASE}(entry: u64) {{ {wire}::island_values::release(entry) }}\n"
+        "#[doc(hidden)] pub mod {MODULE} {{ #[doc(hidden)] pub fn {RELEASE}(entry: u64) {{ {wire}::island_values::release(entry) }} #[doc(hidden)] pub fn {RENEW}(entry: u64) -> u64 {{ {wire}::island_values::renew(entry) }}\n"
     );
     let mut counter = 0_usize;
     for helper in values.adapting.helpers.values() {
@@ -379,7 +379,7 @@ pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<Islan
             text.push_str(&format!(
                 "#[doc(hidden)] pub struct {}{generics}(pub u64{phantom}); \
                  #[doc(hidden)] #[derive(Clone, Copy)] pub struct {table}{lifetimes} {{ {fields} }} \
-                 impl{lifetimes} {wire}::island_values::Table for {table}{lifetimes} {{ fn same(&self, other: &Self) -> bool {{ {same} }} {kept}}} \
+                 impl{lifetimes} {wire}::island_values::Table for {table}{lifetimes} {{ fn same(&self, other: &Self) -> bool {{ {same} }} {copies}{kept}}} \
                  impl{lifetimes} {table}{lifetimes} {{ pub fn of<{VALUE}{made_at}>({types_parameter}) -> Self where {bounds} {{ {table} {{ {filled} }} }} \
                  pub fn bind<{VALUE}{made_at}>({types_parameter}) -> {wire}::island_values::Bound where {bounds} {{ {wire}::island_values::bind(&[{bound}]) }} {given}}} ",
                 node.name,
@@ -401,6 +401,13 @@ pub(in crate::resolve) fn island_module(resolver: &Resolver<'_>) -> Option<Islan
                     .collect::<Vec<_>>()
                     .join(", "),
                 bound = bound.join(", "),
+                copies = match (node.copied, family.outlasts) {
+                    (false, _) => String::new(),
+                    (true, outlasts) => format!(
+                        "const COPIES: {wire}::island_values::Copies = {wire}::island_values::Copies::{}; ",
+                        if outlasts { "ForRun" } else { "ForCall" }
+                    ),
+                },
                 given = writer.given_whole(place, node.sized),
             ));
             text.push('\n');

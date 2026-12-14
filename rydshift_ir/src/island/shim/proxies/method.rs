@@ -4,10 +4,11 @@
 use super::super::super::classification::crossing::{Access, Borrowed};
 use super::super::super::classification::homes::Safety;
 use super::super::super::classification::proxies::{
-    Answered, Arguments, Handed, Proxies, ProxyInput, ProxyMethod, Receiver,
+    Answered, Arguments, Handed, IslandValueParameter, Kept, Place, Proxies, ProxyInput,
+    ProxyMethod, Receiver,
 };
 use super::super::{SUPPORT_MODULE, WIRE_MODULE, values};
-use super::generics::{Within, made};
+use super::generics::{Within, copied, made};
 use super::kept::read;
 use super::mentions::mention_of;
 use super::{TYPES, made_at, mentioned_types, receiver_sugar};
@@ -110,21 +111,51 @@ pub(super) fn proxy_method(
     let broke = format!("{support}::host_broke(&failure)");
     let mut written = String::new();
     let mut receiver = None;
+    // What gives each copy the program changes an entry of its own.
+    let mut renewed = String::new();
     // The text each formatter the island lent was written, read after the answer.
     let mut formatted = String::new();
+    // What reads back each value the program was lent to change.
+    let mut lent_out: Vec<(usize, String)> = Vec::new();
+    // Moves the value last lent out of its place, by its function of `wire::lent_out`.
+    let lend_out = |lent_out: &[(usize, String)]| {
+        lent_out.last().map_or_else(String::new, |(index, lent)| {
+            format!(
+                "let mut lent{index} = match {wire}::lent_out::{lent} {{ crate::__rydshift_extern_core::result::Result::Ok(lent) => lent, crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}; "
+            )
+        })
+    };
+    let bound = |index: usize, value: &IslandValueParameter| {
+        format!(
+            "let types{index} = {}::bind::<{}>({}); ",
+            values::table_path(&value.island_value),
+            made_at(value),
+            mentioned_types(value)
+        )
+    };
     for (index, (input, name)) in method.inputs.iter().zip(&names).enumerate() {
         // A mention's value is held as the mention, which reaches what it holds through `Proxy`.
-        let held = |slot: usize, place: &str| match (within, mention_of(proxies, slot)) {
-            (Within::Mentions, Some(_)) => format!("{wire}::proxy::Proxy::held({place})"),
-            (Within::Mentions | Within::Call, _) => format!("{name}.0"),
+        let held = |slot: usize, place: &str, entry: &str| match (within, mention_of(proxies, slot))
+        {
+            (Within::Mentions, Some(_)) => {
+                format!("{wire}::proxy::Proxy::{entry}({place})")
+            }
+            (Within::Mentions | Within::Call, _) => format!("{name}.0.{entry}()"),
         };
         let entry = match input.crossing {
             Handed::Proxy {
                 slot: handed,
                 access: Access::Moved | Access::Copied,
-            } => format!("{}.into_entry()", held(handed, &format!("&{name}"))),
-            Handed::Proxy { slot: handed, .. } => {
-                format!("{}.entry()", held(handed, &format!("&*{name}")))
+            } => held(handed, &format!("&{name}"), "into_entry"),
+            Handed::Proxy {
+                slot: handed,
+                access,
+            } => {
+                // What the program changes of a copy is that copy's alone.
+                if access == Access::Mutable && copied(proxies, handed) {
+                    renewed.push_str(&format!("{wire}::proxy::Proxy::renew(&mut *{name}); "));
+                }
+                held(handed, &format!("&*{name}"), "entry")
             }
             Handed::Encoded | Handed::Lent => {
                 written.push_str(&format!(
@@ -134,7 +165,58 @@ pub(super) fn proxy_method(
             }
             // A value the island keeps is written as its handle: given up where it is moved, and
             // shown for the call where it is borrowed.
-            Handed::Kept { access } => {
+            // What the program may change is moved to it, and what it left is read back.
+            Handed::Kept { replaced: true, .. } => {
+                lent_out.push((index, format!("lend_kept({name}, &mut input)")));
+                written.push_str(&lend_out(&lent_out));
+                continue;
+            }
+            Handed::IslandValue {
+                parameter,
+                replaced: true,
+                ..
+            } => {
+                if let Some(value) = method.island_values.get(parameter) {
+                    written.push_str(&bound(index, value));
+                }
+                lent_out.push((
+                    index,
+                    format!(
+                        "lend_island_value({name}, {}, &mut input)",
+                        table(parameter)
+                    ),
+                ));
+                written.push_str(&lend_out(&lent_out));
+                continue;
+            }
+            Handed::Changed(place) => {
+                let read = |kept: Option<Kept>| {
+                    let value = kept.map_or_else(
+                        || format!("{wire}::Decode::decode(left)"),
+                        |kept| {
+                            format!(
+                                "crate::__rydshift_extern_core::result::Result::Ok({})",
+                                read(&kept, "left", 0)
+                            )
+                        },
+                    );
+                    format!("|left: &mut {wire}::Input<'_>| {value}")
+                };
+                let lent = match place {
+                    Place::Whole => {
+                        format!("lend({name}, &mut input, {})", read(input.kept.clone()))
+                    }
+                    Place::Elements => format!(
+                        "lend_slice({name}, &mut input, {})",
+                        read(input.kept.clone().map(|kept| Kept::Slice(Box::new(kept))))
+                    ),
+                    Place::Text => format!("lend_str({name}, &mut input)"),
+                };
+                lent_out.push((index, lent));
+                written.push_str(&lend_out(&lent_out));
+                continue;
+            }
+            Handed::Kept { access, .. } => {
                 let placed = match access {
                     Access::Moved | Access::Copied => format!("{wire}::handle::give({name})"),
                     Access::Shared | Access::Mutable => format!("{wire}::handle::show(&*{name})"),
@@ -161,16 +243,13 @@ pub(super) fn proxy_method(
             }
             // A value of the method's own parameter is the island's, which the program holds by
             // an entry: one lent leaves the table as the call returns.
-            Handed::IslandValue { parameter, access } => {
+            Handed::IslandValue {
+                parameter, access, ..
+            } => {
                 // The types of its family are bound for the call, which a method of no value
                 // the program calls is called for.
                 if let Some(value) = method.island_values.get(parameter) {
-                    written.push_str(&format!(
-                        "let types{index} = {}::bind::<{}>({}); ",
-                        values::table_path(&value.island_value),
-                        made_at(value),
-                        mentioned_types(value)
-                    ));
+                    written.push_str(&bound(index, value));
                 }
                 let entry = match access {
                     Access::Moved | Access::Copied => {
@@ -267,11 +346,20 @@ pub(super) fn proxy_method(
             let lent = made(
                 proxies,
                 *slot,
-                &format!("{wire}::proxy::Held::lent(entry)"),
+                &match borrowed {
+                    Borrowed::Shared => format!("{wire}::proxy::Held::lent(entry)"),
+                    Borrowed::Mutable => format!("{wire}::proxy::Held::owned(entry)"),
+                },
                 within,
             );
+            // The island may put another value in the place, which the host is told of before
+            // the program's code is called again.
+            let (lent, lend) = match borrowed {
+                Borrowed::Shared => (lent, ""),
+                Borrowed::Mutable => (format!("{wire}::places::Watched::of({lent})"), ".lend()"),
+            };
             format!(
-                "match {wire}::Decode::decode(&mut answer) {{ crate::__rydshift_extern_core::result::Result::Ok(true) => {same}, crate::__rydshift_extern_core::result::Result::Ok(false) => match {wire}::Decode::decode(&mut answer) {{ crate::__rydshift_extern_core::result::Result::Ok(entry) => unsafe {{ {wire}::kept::{keep}({lent}) }}, crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}, crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}"
+                "match {wire}::Decode::decode(&mut answer) {{ crate::__rydshift_extern_core::result::Result::Ok(true) => {same}, crate::__rydshift_extern_core::result::Result::Ok(false) => match {wire}::Decode::decode(&mut answer) {{ crate::__rydshift_extern_core::result::Result::Ok(entry) => unsafe {{ {wire}::kept::{keep}({lent}) }}{lend}, crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}, crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}"
             )
         }
         (Answered::Proxy { slot }, _) => made(
@@ -283,8 +371,23 @@ pub(super) fn proxy_method(
             within,
         ),
     };
+    let left: String = lent_out
+        .iter()
+        .map(|(index, _)| {
+            format!(
+                "if let crate::__rydshift_extern_core::result::Result::Err(failure) = lent{index}.settle(&mut left) {{ {broke} }} "
+            )
+        })
+        .collect();
+    let settled = if left.is_empty() {
+        String::new()
+    } else {
+        format!(
+            "let left = {wire}::proxy::left(); let mut left = {wire}::Input::new(&left); {left}if let crate::__rydshift_extern_core::result::Result::Err(failure) = left.finish() {{ {broke} }} "
+        )
+    };
     format!(
-        "{unsafety}{abi}fn {name}{lifetimes}({declared}) -> {output}{where_clause} {{ {opened}let entry: u64 = {entry}; let mut input = crate::__rydshift_extern_std::vec::Vec::new(); {written}let written = match {wire}::proxy::Held::call(entry, {index}, &input) {{ crate::__rydshift_extern_core::result::Result::Ok(written) => written, crate::__rydshift_extern_core::result::Result::Err({wire}::proxy::Called::Panicked {{ panic, message }}) => {support}::program_panicked(panic, message), crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}; let mut answer = {wire}::Input::new(&written); let value = {answer}; {formatted}if let crate::__rydshift_extern_core::result::Result::Err(failure) = answer.finish() {{ {broke} }} value }} ",
+        "{unsafety}{abi}fn {name}{lifetimes}({declared}) -> {output}{where_clause} {{ {opened}{renewed}let entry: u64 = {entry}; let mut input = crate::__rydshift_extern_std::vec::Vec::new(); {written}let called = {wire}::proxy::Held::call(entry, {index}, &input); {settled}let written = match called {{ crate::__rydshift_extern_core::result::Result::Ok(written) => written, crate::__rydshift_extern_core::result::Result::Err({wire}::proxy::Called::Panicked {{ panic, message }}) => {support}::program_panicked(panic, message), crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}; let mut answer = {wire}::Input::new(&written); let value = {answer}; {formatted}if let crate::__rydshift_extern_core::result::Result::Err(failure) = answer.finish() {{ {broke} }} value }} ",
         name = method.name,
         output = method.output.ty,
         index = method.index,

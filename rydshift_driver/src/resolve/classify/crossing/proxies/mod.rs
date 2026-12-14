@@ -300,19 +300,22 @@ pub(super) fn proxied_traits<'tcx>(
 }
 
 /// Whether a proxy or an island value implements the trait `def` with an impl of its own, or why
-/// it cannot: a marker the compiler implements itself needs none.
+/// it cannot: a marker the compiler implements itself needs none, and `Copy` is written as the
+/// marker it is, as copies are of one entry.
 pub(super) fn implemented(tcx: TyCtxt<'_>, def: DefId) -> Result<bool, Unproxied> {
     let trait_name = path_named(tcx, def);
     let definition = tcx.trait_def(def);
     if tcx.trait_is_auto(def)
-        || [LangItem::Sized, LangItem::MetaSized, LangItem::PointeeSized]
-            .into_iter()
-            .any(|item| tcx.is_lang_item(def, item))
+        || [
+            LangItem::Copy,
+            LangItem::Sized,
+            LangItem::MetaSized,
+            LangItem::PointeeSized,
+        ]
+        .into_iter()
+        .any(|item| tcx.is_lang_item(def, item))
     {
         return Ok(false);
-    }
-    if tcx.is_lang_item(def, LangItem::Copy) {
-        return Err(Unproxied::Copy);
     }
     // `Fn`, `FnMut` and `FnOnce` are implemented as any trait, by calling the other side's
     // function; an async one answers through a future it names by a generic associated type, or
@@ -349,7 +352,10 @@ impl<'tcx> Crosser<'_, 'tcx> {
             let implementations = self
                 .implementations(&mut forwarding)
                 .map_err(|why| found.refused(place, why))?;
-            proxied.push(ProxySlot { implementations });
+            proxied.push(ProxySlot {
+                copied: found.slots.get(place).is_some_and(|slot| slot.copied),
+                implementations,
+            });
         }
         let proxies = Proxies {
             lifetimes: found.lifetime_names(),

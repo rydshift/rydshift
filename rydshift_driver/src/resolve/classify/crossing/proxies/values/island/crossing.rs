@@ -39,7 +39,7 @@ impl<'tcx> Writer<'_, 'tcx> {
             ));
         }
         if let Some(index) = mention_of(ty) {
-            return Some(rehomed(index, &format!("&{value}")));
+            return Some(rehomed("rehome", index, &format!("&{value}")));
         }
         match ty.kind() {
             // A slice of island values is lent as the values side by side (`Gathered`).
@@ -54,13 +54,16 @@ impl<'tcx> Writer<'_, 'tcx> {
                     (false, false) => ("Celled", "values"),
                 };
                 Some(format!(
-                    "(match unsafe {{ {wire}::island_values::Gathered::<{}>::of::<{}>(crate::__rydshift_extern_core::iter::Iterator::map({value}.iter(), |value| value.0), {wire}::island_values::Gathering::{gathering}) }} {{ crate::__rydshift_extern_core::result::Result::Ok(gathered) => gathered, crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}).{lent}()",
+                    "(match unsafe {{ {wire}::gathered::Gathered::<{}>::of::<{}>(crate::__rydshift_extern_core::iter::Iterator::map({value}.iter(), |value| value.0), {wire}::gathered::Gathering::{gathering}) }} {{ crate::__rydshift_extern_core::result::Result::Ok(gathered) => gathered, crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}).{lent}()",
                     valued.island, valued.table
                 ))
             }
             ty::Ref(_, held, mutability) if top && let Some(index) = mention_of(*held) => {
-                let borrow = if mutability.is_mut() { "&mut " } else { "&" };
-                Some(format!("{borrow}{}", rehomed(index, value)))
+                Some(if mutability.is_mut() {
+                    format!("{}.lend()", rehomed("rehome_mut", index, value))
+                } else {
+                    format!("&{}", rehomed("rehome_lent", index, value))
+                })
             }
             ty::Ref(_, held, mutability) if top => match self.valued(place, *held) {
                 Some(valued) => Some(read(
@@ -124,7 +127,7 @@ impl<'tcx> Writer<'_, 'tcx> {
     /// option or a result of them, part by part. Nothing where it holds another.
     fn lent_mentions(&self, ty: Ty<'tcx>, reference: &str) -> Option<String> {
         if let Some(index) = mention_of(ty) {
-            return Some(rehomed(index, reference));
+            return Some(rehomed("rehome_lent", index, reference));
         }
         // Each arm of a variant that holds a part lends it; `empty` are the arms of none.
         let matched = |arms: &[(&str, Ty<'tcx>)], empty: &str| -> Option<String> {
@@ -231,10 +234,11 @@ impl<'tcx> Writer<'_, 'tcx> {
 }
 
 /// A value of a slot type the family names, at `index`, as the island's type takes it: held by
-/// the call that gave the island value, from `proxy`, a reference to the program's proxy.
-fn rehomed(index: usize, proxy: &str) -> String {
+/// the call that gave the island value, from `proxy`, a reference to the program's proxy, moved or
+/// lent as `through`, a function of `wire::proxy`, does.
+fn rehomed(through: &str, index: usize, proxy: &str) -> String {
     format!(
-        "match {}::proxy::rehome::<_, {}>({proxy}, types[{index}]) {{ crate::__rydshift_extern_core::result::Result::Ok(value) => value, crate::__rydshift_extern_core::result::Result::Err(failure) => {}::host_broke(&failure) }}",
+        "match {}::proxy::{through}::<_, {}>({proxy}, types[{index}]) {{ crate::__rydshift_extern_core::result::Result::Ok(value) => value, crate::__rydshift_extern_core::result::Result::Err(failure) => {}::host_broke(&failure) }}",
         wire_path(),
         mention_name(index),
         support_path()

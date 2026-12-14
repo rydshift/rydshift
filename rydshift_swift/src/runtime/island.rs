@@ -96,6 +96,9 @@ pub(crate) enum IslandMember {
     ProxyReferenced,
     /// `Island.proxyReferencedMutable`: a mutable one, as `ProxyReferenced` is.
     ProxyReferencedMutable,
+    /// `Island.proxyLeaving`: a proxied method's call, with what it leaves of each value the
+    /// island lent it to change.
+    ProxyLeaving,
     /// `Island.proxyMoved`: a value the island gives back.
     ProxyMoved,
     /// `Island.proxyRead`: a shared reference to a value the island holds.
@@ -140,6 +143,7 @@ impl IslandMember {
             IslandMember::ProxyMutable => "proxyMutable",
             IslandMember::ProxyReferenced => "proxyReferenced",
             IslandMember::ProxyReferencedMutable => "proxyReferencedMutable",
+            IslandMember::ProxyLeaving => "proxyLeaving",
             IslandMember::ProxyMoved => "proxyMoved",
             IslandMember::ProxyRead => "proxyRead",
             IslandMember::ProxyChanged => "proxyChanged",

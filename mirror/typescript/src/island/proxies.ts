@@ -11,194 +11,8 @@ import { RustPanic } from "../lang/panic.ts";
 import { bool, u64 } from "./codec.ts";
 import type { Island } from "./island.ts";
 import { buffer, bytes, place } from "./memory.ts";
-import { Reader, type Wire, Writer, written } from "./wire.ts";
-
-/**
- * A method a proxy forwards: it reads its arguments from `input`, the value it is called on
- * aside, calls the program's implementation, and writes what that gives to `output`. `receiver`
- * is the entry of the value it is called on, or of the slot's implementations where it
- * has none.
- */
-export type ProxyMethod = (receiver: bigint, input: Reader, output: Writer) => undefined;
-
-/** What the table knows of a slot's values, whatever their type. */
-interface Holder {
-	/** Holds the value another slot holds at `entry`, as `ProxySlot.rehome` does. */
-	rehome(from: Holder, entry: bigint, lentTo: Proxies): bigint;
-	/** Keeps the entry of the slot's implementations at `entry` past the end of its call. */
-	retain(entry: bigint): undefined;
-	/** Holds each value it is handed from here on in `onto`, as `ProxySlot.alias` does: whether `onto` holds values of its type. */
-	alias(onto: Holder): boolean;
-	/** How the slot holds the value at `entry`, if it holds one there. */
-	heldAt(entry: bigint): unknown;
-	/** Lets go of the value at `entry`, which the program drops where the island owned it. */
-	release(entry: bigint): undefined;
-	/** Forgets the value at `entry`, which the island borrowed for a call that ended. */
-	forget(entry: bigint): undefined;
-	/** Writes the entry of the slot's implementations, which a method with no receiver is called by. */
-	writeType(writer: Writer): undefined;
-}
-
-/** A value the island holds: by entry, the holder of its slot, and the call it came with. */
-interface Entry {
-	readonly holder: Holder;
-	readonly proxies: Proxies;
-}
-
-/** The entries of the values one instance holds, and what its last call of the program answered. */
-export class HostProxies {
-	readonly entries = new Map<bigint, Entry>();
-	next = 1n;
-	/** What the program threw in a method or a drop, kept by number until the export it ran in returns. */
-	readonly thrown = new Map<bigint, unknown>();
-	nextThrown = 1n;
-	answer: Uint8Array = new Uint8Array();
-}
-
-/** What a call of a generic export hands its proxies: the program's methods and its slots' holders. */
-export class Proxies {
-	readonly slots: Holder[] = [];
-	/** The entries the island only borrows, which end with the call. */
-	readonly lent: bigint[] = [];
-
-	constructor(
-		readonly table: HostProxies,
-		readonly methods: readonly ProxyMethod[],
-	) {}
-}
-
-/** How the island holds a value of a slot, `M` being how generated code holds a mutable reference to one. */
-type Held<T, M> =
-	| { readonly kind: "owned" | "shared"; value: T }
-	| { readonly kind: "mutable"; readonly reference: M }
-	| { readonly kind: "type" };
-
-/** Whether `held` is how a slot holds a value, which is of the slot's type wherever the island's types put it in two. */
-function isHeld<T, M>(held: unknown): held is Held<T, M> {
-	if (typeof held !== "object" || held === null || !("kind" in held)) return false;
-	switch (held.kind) {
-		case "owned":
-		case "shared":
-			return "value" in held;
-		case "mutable":
-			return "reference" in held;
-		case "type":
-			return true;
-		default:
-			return false;
-	}
-}
-
-/** The values of one slot of a generic export the island holds. */
-export class ProxySlot<T, M> implements Holder {
-	readonly held = new Map<bigint, Held<T, M>>();
-	/** The slot of another call that holds each value this one is handed, as `alias` makes it. */
-	aliased: ProxySlot<T, M> | undefined = undefined;
-	/** How a value of the slot inside another crosses: given up to the program, or kept by it. */
-	readonly moving: Wire<T> = {
-		encode: (writer, value) => proxyOwned(this, writer, value),
-		decode: (reader) => proxyMoved(this, reader),
-	};
-	/** How a value of the slot inside another the island lends crosses: read where it is held. */
-	readonly reading: Wire<T> = {
-		encode: (writer, value) => proxyShared(this, writer, value),
-		decode: (reader) => proxyRead(this, reader),
-	};
-
-	constructor(
-		readonly proxies: Proxies,
-		/** A mutable reference to the place `get` reads and `set` writes. */
-		readonly toReference: (get: () => T, set: (value: T) => undefined) => M,
-		/** What a mutable reference refers to. */
-		readonly fromReference: (reference: M) => T,
-		readonly dropped: ((value: T) => undefined) | undefined,
-	) {}
-
-	add(held: Held<T, M>): bigint {
-		return this.addLent(held, this.proxies);
-	}
-
-	/** Adds `held`, which ends with the call of `lentTo` where the island only borrows it. */
-	addLent(held: Held<T, M>, lentTo: Proxies): bigint {
-		if (this.aliased !== undefined) return this.aliased.addLent(held, lentTo);
-		return this.addOwn(held, lentTo);
-	}
-
-	/** Adds `held` to this slot itself, whatever it is aliased to. */
-	addOwn(held: Held<T, M>, lentTo: Proxies): bigint {
-		const table = this.proxies.table;
-		const entry = table.next;
-		table.next += 1n;
-		table.entries.set(entry, { holder: this, proxies: this.proxies });
-		this.held.set(entry, held);
-		if (held.kind !== "owned") lentTo.lent.push(entry);
-		return entry;
-	}
-
-	/**
-	 * Holds the value another call's slot holds at `entry`, which this slot's type also is: the
-	 * program dispatches what the island calls of it through this call's methods. One the island
-	 * owns leaves the other slot; one it borrows is borrowed by both until the other call ends.
-	 */
-	rehome(from: Holder, entry: bigint, lentTo: Proxies): bigint {
-		// The two slots are one type of the program's, which the island's types agree on.
-		const held = from.heldAt(entry);
-		if (!isHeld<T, M>(held) || held.kind === "type") return 0n;
-		if (held.kind === "owned") from.forget(entry);
-		return this.addLent(held, lentTo);
-	}
-
-	heldAt(entry: bigint): unknown {
-		return this.lookup(entry);
-	}
-
-	/** How this slot holds the value at `entry`, or the slot it is aliased to does. */
-	lookup(entry: bigint): Held<T, M> | undefined {
-		return this.held.get(entry) ?? this.aliased?.lookup(entry);
-	}
-
-	/**
-	 * Holds each value it is handed from here on in `onto`, a slot of the call that gave an island
-	 * value, of the same type of the program's: the island names the two as the island value's,
-	 * whose methods it calls through that call's. What it holds already stays where it is.
-	 */
-	alias(onto: Holder): boolean {
-		if (!(onto instanceof ProxySlot)) return false;
-		if (onto !== this) this.aliased = onto;
-		return true;
-	}
-
-	/** Keeps the entry of the slot's implementations at `entry` past the end of its call. */
-	retain(entry: bigint): undefined {
-		const lent = this.proxies.lent.indexOf(entry);
-		if (lent >= 0) this.proxies.lent.splice(lent, 1);
-		return undefined;
-	}
-
-	found(entry: bigint): Held<T, M> {
-		const held = this.lookup(entry);
-		if (held === undefined) throw new Error(`the island holds no value of the program's by the entry ${entry}`);
-		return held;
-	}
-
-	release(entry: bigint): undefined {
-		const held = this.found(entry);
-		this.forget(entry);
-		if (held.kind === "owned") this.dropped?.(held.value);
-		return undefined;
-	}
-
-	forget(entry: bigint): undefined {
-		if (!this.held.has(entry)) return this.aliased?.forget(entry);
-		this.held.delete(entry);
-		this.proxies.table.entries.delete(entry);
-		return undefined;
-	}
-
-	writeType(writer: Writer): undefined {
-		u64.encode(writer, this.addOwn({ kind: "type" }, this.proxies));
-	}
-}
+import { HostProxies, Proxies, type ProxyMethod, ProxySlot, type SlotCopying } from "./proxy-slots.ts";
+import { Reader, Writer, moved, written } from "./wire.ts";
 
 /** What a call of a generic export of `island` hands its proxies, which forward `methods`. */
 export function proxies(island: Island, methods: readonly ProxyMethod[]): Proxies {
@@ -210,9 +24,11 @@ export function proxySlot<T, M>(
 	proxies: Proxies,
 	toReference: (get: () => T, set: (value: T) => undefined) => M,
 	fromReference: (reference: M) => T,
+	replace: ((reference: M, value: T) => T) | undefined,
 	dropped?: (value: T) => undefined,
+	copying?: SlotCopying<T>,
 ): ProxySlot<T, M> {
-	const slot = new ProxySlot(proxies, toReference, fromReference, dropped);
+	const slot = new ProxySlot(proxies, toReference, fromReference, replace, dropped, copying);
 	proxies.slots.push(slot);
 	return slot;
 }
@@ -235,7 +51,7 @@ export function proxyShared<T, M>(slot: ProxySlot<T, M>, writer: Writer, value: 
 
 /** Lends the island the mutable reference `reference` for the call. */
 export function proxyMutable<T, M>(slot: ProxySlot<T, M>, writer: Writer, reference: M): undefined {
-	u64.encode(writer, slot.add({ kind: "mutable", reference }));
+	u64.encode(writer, slot.add({ kind: "mutable", place: { reference, resident: undefined } }));
 }
 
 /**
@@ -266,26 +82,12 @@ function entryAt(at: bigint | Reader): bigint {
 
 /** The value at the entry `at` names, which the island gives back: it holds it no longer. */
 export function proxyMoved<T, M>(slot: ProxySlot<T, M>, at: bigint | Reader): T {
-	const entry = entryAt(at);
-	const held = slot.found(entry);
-	if (held.kind !== "owned") throw new Error(`the island gave back the value of the program's at the entry ${entry}, which it does not own`);
-	slot.forget(entry);
-	return held.value;
+	return slot.take(entryAt(at));
 }
 
 /** A shared reference to the value at the entry `at` names, which is the value. */
 export function proxyRead<T, M>(slot: ProxySlot<T, M>, at: bigint | Reader): T {
-	const entry = entryAt(at);
-	const held = slot.found(entry);
-	switch (held.kind) {
-		case "owned":
-		case "shared":
-			return held.value;
-		case "mutable":
-			return slot.fromReference(held.reference);
-		case "type":
-			throw new Error(`the island read the entry ${entry} of a slot's implementations as a value`);
-	}
+	return slot.read(entryAt(at));
 }
 
 /** A mutable reference to the value at the entry `at` names. */
@@ -294,21 +96,27 @@ export function proxyChanged<T, M>(slot: ProxySlot<T, M>, at: bigint | Reader): 
 	const held = slot.found(entry);
 	switch (held.kind) {
 		case "owned":
-			return slot.toReference(() => held.value, (value) => {
-				held.value = value;
-				return undefined;
-			});
+		case "copied":
+			return slot.reference(held);
 		case "mutable":
-			return held.reference;
+			return held.place.reference;
 		case "shared":
 		case "type":
 			throw new Error(`the island changed the value of the program's at the entry ${entry}, which it only reads`);
 	}
 }
 
+/** Keeps what `write` writes, which a method of the program's left of what the island lent it to change, for the island to read. */
+export function proxyLeft(proxies: Proxies, write: (writer: Writer) => void): undefined {
+	const writer = new Writer();
+	moved(writer, () => write(writer));
+	proxies.table.left = written(writer);
+	return undefined;
+}
+
 /** Ends the call `proxies` was made for: the island holds what it borrowed no longer. */
 export function proxiesEnd(proxies: Proxies): undefined {
-	for (const entry of proxies.lent) proxies.table.entries.get(entry)?.holder.forget(entry);
+	for (const entry of proxies.lent) proxies.table.entries.get(entry)?.holder.end(entry);
 	proxies.lent.length = 0;
 	return undefined;
 }
@@ -355,6 +163,7 @@ export function proxyImports(table: HostProxies, memory: () => WebAssembly.Memor
 	return {
 		/** Calls method `method` of the value at `entry` with the `length` bytes at `input`, and gives the length of its answer. */
 		proxy_call: (entry: bigint, method: number, input: bigint, length: bigint, panicked: bigint): bigint => answering(table, memory, spawned, panicked, () => {
+			table.left = new Uint8Array();
 			const held = table.entries.get(entry);
 			if (held === undefined) throw new Error(`the island holds no value of the program's by the entry ${entry}`);
 			const forwarded = held.proxies.methods[method];
@@ -370,15 +179,37 @@ export function proxyImports(table: HostProxies, memory: () => WebAssembly.Memor
 			table.answer = new Uint8Array();
 			return undefined;
 		},
+		/** Writes what the last call left of what it was lent to change at `into`, where the island made `room` for it, and gives its length. */
+		proxy_left: (into: bigint, room: bigint): bigint => {
+			const { left } = table;
+			if (room === BigInt(left.length) && left.length > 0) {
+				const at = place(into);
+				new Uint8Array(buffer(memory(), at + left.length), at, left.length).set(left);
+				table.left = new Uint8Array();
+			}
+			return BigInt(left.length);
+		},
 		/**
 		 * Holds the value at `entry` by the slot whose implementations' entry is `types` too, of
 		 * another call, and gives its entry there: none where the host holds neither.
 		 */
-		proxy_rehome: (entry: bigint, types: bigint): bigint => {
+		proxy_rehome: (entry: bigint, types: bigint, given: number): bigint => {
 			const from = table.entries.get(entry);
 			const to = table.entries.get(types);
 			if (from === undefined || to === undefined) return 0n;
-			return to.holder.rehome(from.holder, entry, from.proxies);
+			return to.holder.rehome(from.holder, entry, from.proxies, given === 1);
+		},
+		/** A new entry of a copy of the value at `entry`, for the island to change alone. */
+		proxy_copy: (entry: bigint): bigint => {
+			const held = table.entries.get(entry);
+			if (held === undefined) throw new Error(`the island copied no value of the program's by the entry ${entry}`);
+			return held.holder.copy(entry);
+		},
+		/** Puts the value at `value` in the place the program lent at `at`, which the island's code put it in. */
+		proxy_put: (at: bigint, value: bigint): undefined => {
+			const holder = table.places.get(at);
+			if (holder === undefined) throw new Error(`the island put a value of the program's in the place ${at}, which the program never lent it`);
+			return holder.put(at, value);
 		},
 		/** Keeps the entry of a slot's implementations at `types` past the end of its call. */
 		proxy_retain: (types: bigint): undefined => table.entries.get(types)?.holder.retain(types),

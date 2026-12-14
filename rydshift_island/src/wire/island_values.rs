@@ -9,14 +9,27 @@
 use crate::__rydshift_extern_std::any::type_name;
 use crate::__rydshift_extern_std::cell::RefCell;
 use crate::__rydshift_extern_std::collections::BTreeMap;
-use crate::__rydshift_extern_std::mem::ManuallyDrop;
 use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
 
 use super::Malformed;
 use super::kept::{self, Keeps};
 
+/// Whether the bounds of an island value's type ask for `Copy`, which the program's copies of one
+/// are all of one entry by.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Copies {
+    /// It is moved: the program holds it in one place at a time.
+    None,
+    /// The program holds its copies until the call they were handed in returns.
+    ForCall,
+    /// The program may hold a copy for the rest of the run.
+    ForRun,
+}
+
 /// The table of the functions of a type, one for each method of an island value's impls.
 pub trait Table: Copy {
+    const COPIES: Copies = Copies::None;
+
     /// Whether `other` calls the same function for every method, which makes the two one type
     /// to every call through them.
     fn same(&self, other: &Self) -> bool;
@@ -41,6 +54,8 @@ struct Registered<Kind, Value: ?Sized> {
 enum Held {
     /// The table owns it, and drops it unless it is given back.
     Owned,
+    /// The table owns it, and the program any number of copies of it.
+    Copied,
     /// It is lent for a call, which it outlives.
     Lent,
     /// It is lent to change for a call, which it outlives, and nothing else reaches it.
@@ -60,6 +75,8 @@ struct Entry {
     held: Held,
     /// What a value given may borrow of its call's arguments, dropped after the value.
     keeps: Keeps,
+    /// Makes a copy of what `at` points to, where the program copies the value.
+    copy: Option<unsafe fn(*mut ()) -> *mut ()>,
 }
 
 #[derive(Default)]
@@ -68,6 +85,8 @@ struct Values {
     entries: BTreeMap<u64, Entry>,
     /// The entry of each type: the name of its table's type, the name of the type, the entry.
     types: Vec<(&'static str, &'static str, u64)>,
+    /// The entries of values the program copies, which go with the call each was handed in.
+    copied: Vec<u64>,
 }
 
 std::thread_local! {
@@ -97,14 +116,30 @@ unsafe fn free_owned<Kind, Value>(at: *mut ()) {
     drop(unsafe { Box::from_raw(registered.value) });
 }
 
+/// A copy of what `at` points to, with a box of its own for the value.
+unsafe fn copy_of<Kind: Table, Value>(at: *mut ()) -> *mut () {
+    // SAFETY: `at` is of `Registered<Kind, Value>`, whose value is in the box the entry was made
+    // with and of a `Copy` type.
+    let (table, value) = unsafe {
+        let registered = &*at.cast::<Registered<Kind, Value>>();
+        (registered.table, registered.value.read())
+    };
+    Box::into_raw(Box::new(Registered {
+        table,
+        value: Box::into_raw(Box::new(value)),
+    }))
+    .cast::<()>()
+}
+
 fn enter<Kind: Table, Value: ?Sized>(
     table: Kind,
     value: *mut Value,
     held: Held,
     free: unsafe fn(*mut ()),
+    copy: Option<unsafe fn(*mut ()) -> *mut ()>,
 ) -> u64 {
     let (keeps, let_go): (Keeps, unsafe fn(*mut ())) = match held {
-        Held::Owned => {
+        Held::Owned | Held::Copied => {
             table.retain();
             (Keeps::now(), let_go_of::<Kind>)
         }
@@ -123,9 +158,45 @@ fn enter<Kind: Table, Value: ?Sized>(
                 held,
                 keeps,
                 let_go,
+                copy,
             },
         );
+        if held == Held::Copied && Kind::COPIES == Copies::ForCall {
+            values.copied.push(entry);
+        }
         entry
+    })
+}
+
+/// A new entry of a copy of the value at `entry`, which the program changes apart from the others.
+pub fn renew(entry: u64) -> u64 {
+    VALUES.with_borrow_mut(|values| {
+        let Some((held, copy)) = values
+            .entries
+            .get(&entry)
+            .and_then(|held| held.copy.map(|copy| (held, copy)))
+        else {
+            // The program then names an entry of no value it copies, which its use reports.
+            return entry;
+        };
+        let renewed = Entry {
+            // SAFETY: `copy` is the one made for what `at` points to.
+            at: unsafe { copy(held.at) },
+            free: held.free,
+            // The copy keeps what the first one does, which lets go of it.
+            let_go: kept_nothing,
+            value: held.value,
+            held: Held::Copied,
+            keeps: held.keeps.clone(),
+            copy: Some(copy),
+        };
+        values.next = values.next.wrapping_add(1);
+        let made = values.next;
+        values.entries.insert(made, renewed);
+        if values.copied.contains(&entry) {
+            values.copied.push(made);
+        }
+        made
     })
 }
 
@@ -161,18 +232,35 @@ pub fn lend<Kind: Table, Value: ?Sized>(value: &Value, table: Kind) -> LentEntry
     // The address is read only while the entry is in the table, which it leaves before the
     // borrow ends, and never written through.
     let address = std::ptr::from_ref(value).cast_mut();
-    LentEntry(enter(table, address, Held::Lent, free_lent::<Kind, Value>))
+    LentEntry(enter(
+        table,
+        address,
+        Held::Lent,
+        free_lent::<Kind, Value>,
+        None,
+    ))
 }
 
-/// Lends `value` to the program to change for the call the entry is dropped at the end of.
+/// Lends `value`, a trait object, to the program to change for the call the entry is dropped at the
+/// end of: the program puts no other value in its place, as it knows no size of it.
 pub fn lend_mut<Kind: Table, Value: ?Sized>(value: &mut Value, table: Kind) -> LentEntry {
-    LentEntry(enter(table, value, Held::LentMut, free_lent::<Kind, Value>))
+    LentEntry(enter(
+        table,
+        value,
+        Held::LentMut,
+        free_lent::<Kind, Value>,
+        None,
+    ))
 }
 
 /// Gives `value` to the program, which holds it until it drops it or gives it back.
 pub fn give<Kind: Table, Value>(value: Value, table: Kind) -> u64 {
     let address = Box::into_raw(Box::new(value));
-    enter(table, address, Held::Owned, free_owned::<Kind, Value>)
+    let (held, copy): (Held, Option<unsafe fn(*mut ()) -> *mut ()>) = match Kind::COPIES {
+        Copies::None => (Held::Owned, None),
+        Copies::ForCall | Copies::ForRun => (Held::Copied, Some(copy_of::<Kind, Value>)),
+    };
+    enter(table, address, held, free_owned::<Kind, Value>, copy)
 }
 
 /// The address of what the table holds at `entry`, where it holds a value of type `Value` held
@@ -189,7 +277,13 @@ fn found<Value: ?Sized>(entry: u64, allowed: &[Held]) -> Result<*mut (), Malform
 }
 
 /// The value given back at `entry`, which the program no longer holds.
-pub fn take<Kind, Value>(entry: u64) -> Result<Value, Malformed> {
+pub fn take<Kind: Table, Value>(entry: u64) -> Result<Value, Malformed> {
+    if Kind::COPIES != Copies::None {
+        let at = found::<Value>(entry, &[Held::Copied])?;
+        lent_keeps(entry);
+        // SAFETY: the name says the entry holds the address of a `Value`, of a `Copy` type.
+        return Ok(unsafe { (*at.cast::<Registered<Kind, Value>>()).value.read() });
+    }
     found::<Value>(entry, &[Held::Owned])?;
     let removed = VALUES
         .with_borrow_mut(|values| values.entries.remove(&entry))
@@ -222,7 +316,10 @@ pub fn table<Kind: Table>(entry: u64) -> Result<Kind, Malformed> {
 /// `Kind` is the table of the entry's type, and the reference is used only while the entry is
 /// in the table.
 pub unsafe fn value<'value, Kind, Value: ?Sized>(entry: u64) -> Result<&'value Value, Malformed> {
-    let at = found::<Value>(entry, &[Held::Owned, Held::Lent, Held::LentMut])?;
+    let at = found::<Value>(
+        entry,
+        &[Held::Owned, Held::Copied, Held::Lent, Held::LentMut],
+    )?;
     lent_keeps(entry);
     // SAFETY: the name says the entry holds the address of a `Value`, which lives while the
     // entry is in the table.
@@ -237,124 +334,10 @@ pub unsafe fn value<'value, Kind, Value: ?Sized>(entry: u64) -> Result<&'value V
 pub unsafe fn value_mut<'value, Kind, Value: ?Sized>(
     entry: u64,
 ) -> Result<&'value mut Value, Malformed> {
-    let at = found::<Value>(entry, &[Held::Owned, Held::LentMut])?;
+    let at = found::<Value>(entry, &[Held::Owned, Held::Copied, Held::LentMut])?;
     lent_keeps(entry);
     // SAFETY: as for `value`.
     Ok(unsafe { &mut *(*at.cast::<Registered<Kind, Value>>()).value })
-}
-
-/// How a call is lent island values side by side.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Gathering {
-    /// Through a shared slice of a type that holds no cell: nothing changes them.
-    Read,
-    /// Through a shared slice of a type that may hold a cell, which the call may change.
-    Celled,
-    /// Through a mutable slice.
-    Changed,
-}
-
-/// The values at some entries side by side, for a call that takes them as a slice. One is lent
-/// where it is. Several are copied, never dropped, and each written back over its value as the
-/// gathering is dropped where the call may change it: the program holds several side by side
-/// only by value, which it lends as Rust's borrow of the slice lets nothing else reach them.
-pub struct Gathered<Value> {
-    at: Lending<Value>,
-}
-
-enum Lending<Value> {
-    One(*mut Value),
-    Copies {
-        copies: Vec<ManuallyDrop<Value>>,
-        /// Where each copy is written back, in order: none where nothing changes them.
-        origins: Vec<*mut Value>,
-    },
-}
-
-impl<Value> Gathered<Value> {
-    /// The values at `entries`, lent as `gathering` says.
-    ///
-    /// # Safety
-    ///
-    /// `Kind` is the table of the entries' type, nothing else reaches the values while the
-    /// gathering lives, nothing the call is lent of them outlives it, and `values_mut` is called
-    /// only of one gathered `Changed`.
-    pub unsafe fn of<Kind>(
-        entries: impl ExactSizeIterator<Item = u64>,
-        gathering: Gathering,
-    ) -> Result<Gathered<Value>, Malformed> {
-        let count = entries.len();
-        let mut copies = Vec::with_capacity(count);
-        let mut origins = Vec::new();
-        for entry in entries {
-            // One value of a shared slice is lent where it is, which a cell changes in place.
-            let at: *mut Value = match (gathering, count) {
-                (Gathering::Read, _) | (Gathering::Celled, 1) => {
-                    // SAFETY: as the caller says.
-                    let value = unsafe { value::<Kind, Value>(entry)? };
-                    std::ptr::from_ref(value).cast_mut()
-                }
-                (Gathering::Changed | Gathering::Celled, _) => {
-                    // SAFETY: as the caller says.
-                    std::ptr::from_mut(unsafe { value_mut::<Kind, Value>(entry)? })
-                }
-            };
-            if count == 1 {
-                return Ok(Gathered {
-                    at: Lending::One(at),
-                });
-            }
-            if gathering != Gathering::Read {
-                origins.push(at);
-            }
-            // SAFETY: the value lives while its entry is in the table, and the copy is never
-            // dropped: it is the value again only once written back over it.
-            copies.push(ManuallyDrop::new(unsafe { at.read() }));
-        }
-        Ok(Gathered {
-            at: Lending::Copies { copies, origins },
-        })
-    }
-
-    /// The values, side by side.
-    pub fn values(&self) -> &[Value] {
-        match &self.at {
-            // SAFETY: the value lives while the gathering does, as `of`'s caller says.
-            Lending::One(at) => std::slice::from_ref(unsafe { &**at }),
-            // SAFETY: a `ManuallyDrop<Value>` is laid out as a `Value`.
-            Lending::Copies { copies, .. } => unsafe {
-                &*std::ptr::slice_from_raw_parts(copies.as_ptr().cast::<Value>(), copies.len())
-            },
-        }
-    }
-
-    /// The values, side by side, to change.
-    pub fn values_mut(&mut self) -> &mut [Value] {
-        match &mut self.at {
-            // SAFETY: as for `values`, and the value was read to change, as `of`'s caller says.
-            Lending::One(at) => std::slice::from_mut(unsafe { &mut **at }),
-            // SAFETY: as for `values`.
-            Lending::Copies { copies, .. } => unsafe {
-                &mut *std::ptr::slice_from_raw_parts_mut(
-                    copies.as_mut_ptr().cast::<Value>(),
-                    copies.len(),
-                )
-            },
-        }
-    }
-}
-
-impl<Value> Drop for Gathered<Value> {
-    fn drop(&mut self) {
-        let Lending::Copies { copies, origins } = &mut self.at else {
-            return;
-        };
-        for (copy, origin) in copies.iter_mut().zip(origins.iter()) {
-            // SAFETY: the copy is the value as the call left it, which replaces the one it was
-            // made of without dropping it: the two are one value, taken out once here.
-            unsafe { origin.write(ManuallyDrop::take(copy)) };
-        }
-    }
 }
 
 /// Hands what the value at `entry` keeps to the call it is lent to, for what the call gives
@@ -395,17 +378,30 @@ pub fn type_entry<Kind: Table, Value: ?Sized>(table: Kind) -> u64 {
         std::ptr::null_mut::<()>(),
         Held::Type,
         free_lent::<Kind, ()>,
+        None,
     );
     VALUES.with_borrow_mut(|values| values.types.push((kind, name, entry)));
     entry
 }
 
-/// The types `types` binds, until it is dropped.
-pub struct Bound(usize);
+/// The types `types` binds, until it is dropped, with how many entries of copied values there were
+/// as the call began.
+pub struct Bound {
+    types: usize,
+    copied: usize,
+}
 
 impl Drop for Bound {
     fn drop(&mut self) {
-        TYPES.with_borrow_mut(|types| types.truncate(self.0));
+        TYPES.with_borrow_mut(|types| types.truncate(self.types));
+        let over = VALUES.with_borrow_mut(|values| {
+            values
+                .copied
+                .split_off(self.copied.min(values.copied.len()))
+        });
+        for entry in over {
+            remove(entry);
+        }
     }
 }
 
@@ -413,10 +409,14 @@ impl Drop for Bound {
 /// dropped at the end of.
 pub fn bind(bound: &[(&'static str, u64)]) -> Bound {
     let depth = kept::depth();
+    let copied = VALUES.with_borrow(|values| values.copied.len());
     TYPES.with_borrow_mut(|types| {
         let start = types.len();
         types.extend(bound.iter().map(|(name, entry)| (*name, *entry, depth)));
-        Bound(start)
+        Bound {
+            types: start,
+            copied,
+        }
     })
 }
 
