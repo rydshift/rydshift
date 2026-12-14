@@ -1,5 +1,6 @@
 //! The parts of the IR's items that are reached, generated and failed on their own.
 
+pub mod instances;
 #[cfg(test)]
 mod tests;
 

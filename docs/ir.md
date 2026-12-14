@@ -61,7 +61,9 @@ the text of `rydshift_island`'s sources.
     hold, the instances of the function it makes, each with its key and the call that makes it
     (`host/web/workers.rs`: `ClosureInstances`, `ValueInstances`), and the same of a linked
     crate's generic functions, matched by item path (`LinkedClosureInstances`,
-    `LinkedValueInstances`).
+    `LinkedValueInstances`). Only what has code is listed (`reach/instances.rs`): a function
+    that failed to translate, after it was found to make such a value, is left out, and so is
+    an instance whose call names an item that failed or that only an island runs.
     An associated type's declaration lists the bounds it declares of its own parameters
     (`own_bounds`), and a proof by a bound of the type (`ProofSource::AssociatedTypeBound`) the
     proofs of those at the arguments its use gives them, of which an impl's record of the bound

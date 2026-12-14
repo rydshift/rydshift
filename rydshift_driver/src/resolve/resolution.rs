@@ -12,6 +12,7 @@ use rydshift_ir::host::web::workers::ClosureInstances;
 use rydshift_ir::island::home::IslandHome;
 use rydshift_ir::layout::IdentityEntry;
 use rydshift_ir::link::{Failure, ItemKey, ItemPath, PortableNeed, PortableTemplate, PortableType};
+use rydshift_ir::reach::instances::retain_generated_instances;
 use rydshift_ir::reexport::Reexports;
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::{Crate, CrateKind, Entry, Module, Origin, TargetFamily};
@@ -167,6 +168,46 @@ pub fn resolve_crate<'tcx>(
     let plain_values = resolver.plain_value_spans();
     let spans = resolver.spans.into_inner();
     let source_files = spans.source_files().to_vec();
+    let mut krate = Crate {
+        name: tcx.crate_name(LOCAL_CRATE).to_string(),
+        key: local_crate_key(tcx),
+        source_files,
+        std_source,
+        payload_identities,
+        composed_identities: composed_identities.into_values().collect(),
+        origin,
+        island: IslandHome::None,
+        island_payloads,
+        kind,
+        decisions,
+        program,
+        integer_sites,
+        target_family: if tcx
+            .sess
+            .target
+            .families
+            .iter()
+            .any(|family| family == "unix")
+        {
+            TargetFamily::Unix
+        } else {
+            TargetFamily::Other
+        },
+        table_group: target::table_group(tcx),
+        modules,
+        capacity,
+        held,
+        linked: resolver.linked_crates,
+        symbols: resolver.symbols.into_inner(),
+        layouts: settled.layouts,
+        crossing_closures,
+        plain_values,
+        closure_instances,
+        value_instances,
+        linked_closure_instances,
+        linked_value_instances,
+    };
+    retain_generated_instances(&mut krate);
     Resolution {
         bodies,
         failure,
@@ -178,45 +219,7 @@ pub fn resolve_crate<'tcx>(
         codec_needs: settled.codec_needs,
         identity_templates: identities.templates,
         composed_identities: identities.entries,
-        krate: Crate {
-            name: tcx.crate_name(LOCAL_CRATE).to_string(),
-            key: local_crate_key(tcx),
-            source_files,
-            std_source,
-            payload_identities,
-            composed_identities: composed_identities.into_values().collect(),
-            origin,
-            island: IslandHome::None,
-            island_payloads,
-            kind,
-            decisions,
-            program,
-            integer_sites,
-            target_family: if tcx
-                .sess
-                .target
-                .families
-                .iter()
-                .any(|family| family == "unix")
-            {
-                TargetFamily::Unix
-            } else {
-                TargetFamily::Other
-            },
-            table_group: target::table_group(tcx),
-            modules,
-            capacity,
-            held,
-            linked: resolver.linked_crates,
-            symbols: resolver.symbols.into_inner(),
-            layouts: settled.layouts,
-            crossing_closures,
-            plain_values,
-            closure_instances,
-            value_instances,
-            linked_closure_instances,
-            linked_value_instances,
-        },
+        krate,
         spans,
     }
 }

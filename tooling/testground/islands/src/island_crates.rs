@@ -23,7 +23,7 @@
 
 use crate::aside::set_aside;
 use fixtures_islands_dependency::{
-    Parcel, allocator, checksum, label, stamped, summed, tally, update,
+    Parcel, allocated_bits, allocator, checksum, label, stamped, summed, tally, update,
 };
 use fixtures_islands_handle_dependency::{
     Bag, Failure, IslandValue, Lettered, Listed, Marked, Plain, Sack, Style, fill, first_letter,
@@ -97,6 +97,12 @@ fn stamp() -> usize {
 /// Calls what the dependency could not translate, which this crate's island calls as it is.
 fn allocated_by(word: &str) -> String {
     allocator(word)
+}
+
+/// Calls generic code of the dependency that makes a function a value and fails with what it
+/// calls: the instance runs in the island, and nothing translated holds its values.
+fn allocated_width() -> String {
+    allocated_bits::<u16>()
 }
 
 /// Totals through a dependency nothing is written into, which this crate's island compiles as
@@ -381,6 +387,7 @@ pub fn main() {
     println!("{} {} {}", weigh(b"island"), weigh(&[]), inside_macro());
     println!("{} {}", weighed_in(&parcel), stamp());
     println!("{}", allocated_by("named"));
+    println!("{}", allocated_width());
     println!("{}", plain_total(vec![1, 2, 3]));
     let mut first = IslandValue::new("first");
     first.rename("renamed");

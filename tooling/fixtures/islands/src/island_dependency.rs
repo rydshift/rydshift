@@ -6,7 +6,7 @@
 //! written into, whose generic code holds only where traits are proved as stable Rust does.
 
 use fixtures_islands_dependency::{
-    Parcel, allocator, checksum, label, stamped, summed, tally, update,
+    Parcel, allocated_bits, allocator, checksum, label, stamped, summed, tally, update,
 };
 use fixtures_islands_plain_dependency::shared_total;
 
@@ -45,6 +45,12 @@ fn allocated_by(word: &str) -> String {
     allocator(word)
 }
 
+/// Calls generic code of the dependency that makes a function a value and fails with what it
+/// calls: the instance runs in the island, and nothing translated holds its values.
+fn allocated_width() -> String {
+    allocated_bits::<u16>()
+}
+
 /// Totals through a dependency nothing is written into, which this crate's island compiles as
 /// cargo asks: its generic code holds only where traits are proved as stable Rust proves them.
 fn plain_total(values: Vec<u32>) -> u32 {
@@ -70,5 +76,6 @@ pub fn main() {
     println!("{} {}", summed_bytes(b"sum"), summed_words(&[u32::MAX, 1]));
     println!("{} {}", weighed_in(&parcel), stamp());
     println!("{}", allocated_by("named"));
+    println!("{}", allocated_width());
     println!("{}", plain_total(vec![1, 2, 3]));
 }

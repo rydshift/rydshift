@@ -274,6 +274,13 @@ widths! {
     i32: i16, i32, i32, u32;
 }
 
+/// Makes a function of `Of` a value and hands what it gives to what cannot be translated, which
+/// this cannot be either: a crate that calls it does so from its island alone.
+pub fn allocated_bits<Of: Width>() -> String {
+    let bits: fn() -> u32 = Of::bits;
+    allocator(&format!("{} bits", bits()))
+}
+
 /// The width of `Of`, half it and double it.
 pub fn around<Of: Width>() -> [u32; 3] {
     [
