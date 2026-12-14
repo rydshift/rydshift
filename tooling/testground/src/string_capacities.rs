@@ -3,12 +3,15 @@
 //! reserved, exactly or not, shrunk, inserted into, cleared, cloned and given up as bytes;
 //! collected and extended from chars, `&str`s and `String`s, each `Extend` growing it its own
 //! way, in generic code too; `format!` sized by its estimate; `to_string` as the standard library
-//! specializes it at each type; what removes text, which keeps the buffer; and what makes text
-//! anew: `replace` by each pattern, `replacen`, `repeat`, case mappings, lossy decoding, joins.
+//! specializes it at each type; what removes text, which keeps the buffer; what makes text
+//! anew: `replace` by each pattern, `replacen`, `repeat`, case mappings, lossy decoding, joins;
+//! and borrowed text as the value and the key of a map whose keys are strings.
 
 use std::borrow::Cow;
+use std::collections::{BTreeMap, HashMap};
 use std::fmt::Display;
 use std::num::NonZeroU32;
+use std::ops::Bound;
 
 fn shown<T: Display>(value: T) -> usize {
     value.to_string().capacity()
@@ -234,11 +237,31 @@ fn remade() {
     );
 }
 
+/// Text kept in maps whose keys are strings: a borrowed text as the value, and as the key.
+fn owned() {
+    let project: &str = "app";
+    let mut sorted: BTreeMap<String, &str> = BTreeMap::new();
+    let mut hashed: HashMap<String, &str> = HashMap::new();
+    sorted.insert(String::from("first"), project);
+    let replaced = sorted.insert(String::from("first"), "lib");
+    hashed.insert(String::from("first"), project);
+    *sorted.entry(String::from("second")).or_insert(project) = "bin";
+    println!(
+        "{replaced:?} {sorted:?} {:?} {:?} {}",
+        hashed.get("first").map(|owner| owner.len()),
+        sorted
+            .range::<str, _>((Bound::Excluded("first"), Bound::Unbounded))
+            .next(),
+        sorted["second"].len()
+    );
+}
+
 pub fn main() {
     room();
     gathered();
     converted();
     remade();
+    owned();
 }
 
 pub fn panic_case_string_capacity_overflow() {

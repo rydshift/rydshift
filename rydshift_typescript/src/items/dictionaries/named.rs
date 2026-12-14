@@ -1,7 +1,8 @@
 //! The vtable of a trait an object of which names an object of the trait again, as one whose
 //! method returns `Box<dyn Trait>` does. TypeScript writes a type that holds itself only through
 //! a name, so such a trait declares its objects' vtable as an alias of its own name, generic over
-//! the trait's type parameters and the associated types an object fixes, and its objects name it.
+//! the trait's type parameters and the associated types an object fixes, its supertraits' among
+//! them, and its objects name it.
 
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
@@ -9,9 +10,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use oxc_ast::ast::{Statement, TSType};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::{GenericArgument, GenericParamKind, TraitRef};
-use rydshift_ir::item::{AssociatedTypeDeclaration, Trait};
+use rydshift_ir::item::Trait;
 use rydshift_ir::symbol::SymbolId;
-use rydshift_ir::types::{TraitObject, Type};
+use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
 
 use super::super::super::TsCodegen;
 use super::super::super::js::TypeParam;
@@ -20,14 +21,6 @@ use super::super::super::js::TypeParam;
 /// object fixes: no Rust parameter's name holds a `$`.
 fn associated_parameter(index: usize) -> String {
     format!("$Associated{index}")
-}
-
-/// The associated types an object of `trait_item` fixes, in the order the trait declares them.
-fn fixed_by_objects(trait_item: &Trait) -> impl Iterator<Item = &AssociatedTypeDeclaration> {
-    trait_item
-        .associated_types
-        .iter()
-        .filter(|declared| !declared.requires_sized_self)
 }
 
 /// The user traits whose objects `ty` names.
@@ -43,6 +36,41 @@ fn objects_named(ty: &Type, named: &RefCell<BTreeSet<SymbolId>>) {
 }
 
 impl<'a> TsCodegen<'_, 'a> {
+    /// The associated types an object of `trait_item` fixes, each with the trait that declares
+    /// it: the trait's own and those of its supertraits, inherited ones among them.
+    fn fixed_by_objects(&self, trait_item: &Trait) -> Vec<(TraitRef, AssociatedTypeId)> {
+        let Some(span) = self.symbol_span(trait_item.symbol) else {
+            return Vec::new();
+        };
+        let mut fixed: Vec<(TraitRef, AssociatedTypeId)> = Vec::new();
+        for (held, _) in self.vtable_members(trait_item, span).unwrap_or_default() {
+            let declared: Vec<AssociatedTypeId> = match self.index.user_trait(held.trait_id) {
+                Some(declaration) => declaration
+                    .associated_types
+                    .iter()
+                    .filter(|declared| !declared.requires_sized_self)
+                    .map(|declared| declared.id.clone())
+                    .collect(),
+                None => self
+                    .dictionary_projections(&held)
+                    .into_iter()
+                    .filter_map(|projection| {
+                        let Type::Projection { associated, .. } = projection else {
+                            return None;
+                        };
+                        Some(associated)
+                    })
+                    .collect(),
+            };
+            for id in declared {
+                if !fixed.iter().any(|(_, known)| *known == id) {
+                    fixed.push((held.clone(), id));
+                }
+            }
+        }
+        fixed
+    }
+
     /// Whether an object of the trait `symbol` names its vtable by the trait's alias: whether
     /// writing the vtable out would reach an object of the trait again.
     pub(crate) fn names_its_vtable(&self, symbol: SymbolId) -> bool {
@@ -121,22 +149,19 @@ impl<'a> TsCodegen<'_, 'a> {
             .collect();
         // Each associated type an object fixes is a projection no impl gives, which the alias
         // declares a parameter for.
-        let associated: Vec<_> = fixed_by_objects(trait_item)
+        let associated: Vec<_> = self
+            .fixed_by_objects(trait_item)
+            .into_iter()
             .enumerate()
-            .map(|(index, declared)| {
+            .map(|(index, (declaring, id))| {
                 let placeholder = Type::Projection {
                     trait_ref: Box::new(TraitRef {
-                        trait_id: TraitId::User(trait_item.symbol),
                         self_ty: Type::Unit,
-                        arguments: arguments.clone(),
+                        ..declaring
                     }),
-                    associated: declared.id.clone(),
+                    associated: id.clone(),
                 };
-                (
-                    declared.id.clone(),
-                    placeholder,
-                    associated_parameter(index),
-                )
+                (id, placeholder, associated_parameter(index))
             })
             .collect();
         let before = self.applied_names.borrow().clone();
@@ -186,16 +211,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 (GenericParamKind::Type, GenericArgument::Const(_))
                 | (GenericParamKind::Const(_), _) => None,
             });
-        let associated = fixed_by_objects(trait_item).map(|declared| {
-            object
-                .associated
-                .iter()
-                .find(|(id, _)| *id == declared.id)
-                .map_or_else(
-                    || self.js.ty_unknown(),
-                    |(_, value)| self.compile_type(value),
-                )
-        });
+        let associated = self
+            .fixed_by_objects(trait_item)
+            .into_iter()
+            .map(|(_, declared)| {
+                object
+                    .associated
+                    .iter()
+                    .find(|(id, _)| *id == declared)
+                    .map_or_else(
+                        || self.js.ty_unknown(),
+                        |(_, value)| self.compile_type(value),
+                    )
+            });
         self.js.ty_ref(
             &self.type_name(symbol, span),
             types.chain(associated).collect(),

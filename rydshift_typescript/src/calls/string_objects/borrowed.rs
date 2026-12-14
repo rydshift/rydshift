@@ -11,7 +11,8 @@ use super::super::super::runtime::crossing::CrossingMethod;
 use super::super::super::runtime::methods::StrMethod;
 
 impl<'a> TsCodegen<'_, 'a> {
-    /// The operands of a map or set call with `String` keys represented as objects.
+    /// The operands of a map or set call with `String` keys represented as objects: the key or
+    /// the range of keys it borrows follows the collection, and a value after it is its own.
     pub(crate) fn borrowed_keys(
         &self,
         values: Vec<JsExpression<'a>>,
@@ -43,28 +44,30 @@ impl<'a> TsCodegen<'_, 'a> {
         position: usize,
         arguments: &[&Expression],
     ) -> JsExpression<'a> {
+        if position != 1 {
+            return value;
+        }
         let Some(argument) = arguments.get(position) else {
             return value;
         };
-        if position > 0 && *argument.ty.peel_references() == Type::Str {
+        if *argument.ty.peel_references() == Type::Str {
             return self.js.call(
                 self.runtime_member(RuntimeValue::RustString, StrMethod::From.as_str()),
                 [value],
             );
         }
-        let text_range = position > 0
-            && matches!(
-                argument.ty.peel_references(),
-                Type::Std(
-                    StdType::Range
-                        | StdType::RangeInclusive
-                        | StdType::RangeFrom
-                        | StdType::RangeTo
-                        | StdType::RangeToInclusive
-                        | StdType::RangeView,
-                    parts,
-                ) if parts.first() == Some(&Type::Str)
-            );
+        let text_range = matches!(
+            argument.ty.peel_references(),
+            Type::Std(
+                StdType::Range
+                    | StdType::RangeInclusive
+                    | StdType::RangeFrom
+                    | StdType::RangeTo
+                    | StdType::RangeToInclusive
+                    | StdType::RangeView,
+                parts,
+            ) if parts.first() == Some(&Type::Str)
+        );
         if !text_range {
             return value;
         }

@@ -16,7 +16,7 @@ use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::host::web::workers::{ClosureInstances, ValueInstances, WorkerFunction};
 use rydshift_ir::item::{ConstantKind, Item};
 use rydshift_ir::reach::reached_dependencies;
-use rydshift_ir::references::{References, item_symbols};
+use rydshift_ir::references::{References, expression_symbols, function_symbols, item_symbols};
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 use rydshift_ir::{Module, Origin};
@@ -168,6 +168,34 @@ pub(crate) fn plain_function(index: &CrateIndex<'_>, symbol: SymbolId) -> bool {
     })
 }
 
+/// What the code generated of `item` names, of the items `items` generates: an inherent impl is
+/// reached each member on its own, and everything else whole.
+pub(super) fn generated_symbols(items: &Items, item: &Item, symbols: &mut dyn References) {
+    if !items.includes(item.symbol()) {
+        return;
+    }
+    match item {
+        Item::Impl(implementation) if implementation.trait_ref.is_none() => {
+            for function in &implementation.functions {
+                if items.includes(function.symbol) {
+                    function_symbols(function, symbols);
+                }
+            }
+            for constant in &implementation.associated_constants {
+                if items.includes(constant.symbol) {
+                    expression_symbols(&constant.body.value, symbols);
+                }
+            }
+        }
+        Item::Impl(_)
+        | Item::Adt(_)
+        | Item::TypeAlias(_)
+        | Item::Constant(_)
+        | Item::Function(_)
+        | Item::Trait(_) => item_symbols(item, symbols),
+    }
+}
+
 /// The functions `module` makes values of, of the items `items` generates, which it registers,
 /// and whether it makes a trait object a worker's message can copy, or hoists a closure made a
 /// function pointer, which it registers too.
@@ -191,11 +219,9 @@ fn function_values<'ir>(
         plain_function: false,
     };
     for item in &module.items {
-        if items.includes(item.symbol()) {
-            // What is walked outside a function is never hoisted.
-            values.plain_function = false;
-            item_symbols(item, &mut values);
-        }
+        // What is walked outside a function is never hoisted.
+        values.plain_function = false;
+        generated_symbols(items, item, &mut values);
     }
     values.found.sort();
     FoundValues {

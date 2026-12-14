@@ -8,6 +8,7 @@ use fixtures_dependency_base::{Describe, GREETING, Loud};
 
 pub mod planned;
 pub mod relays;
+pub mod unasked;
 
 pub use fixtures_dependency_base::Counter as BaseCounter;
 pub use fixtures_dependency_base::shapes;
@@ -148,5 +149,11 @@ impl Report {
 
     pub fn message(&self) -> &str {
         &self.inner.message
+    }
+
+    /// The message shouted, which no dependent asks for: a worker loads what registers a
+    /// function made a value, and nothing is generated of this one's module.
+    pub fn shouted(&self) -> Option<String> {
+        self.message().lines().map(unasked::shout).next()
     }
 }

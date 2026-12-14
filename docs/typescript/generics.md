@@ -91,8 +91,9 @@ A vtable's type is written out where the object is named, but for a trait whose 
 an object of the trait again, as one whose method returns `Box<dyn Trait>` does, or one of a trait
 whose vtable names it in turn: TypeScript writes a type that holds itself only through a name, so
 such a trait declares its objects' vtable as an alias of the trait's own name, generic over the
-trait's type parameters and a parameter for each associated type an object fixes, and an object of
-it names the alias (`items/dictionaries/named.rs`).
+trait's type parameters and a parameter for each associated type an object fixes, those its
+supertraits declare among them, and an object of it names the alias
+(`items/dictionaries/named.rs`).
 
 A record holds each supertrait's record by the supertrait's name. Where the trait has one trait as a
 supertrait at several arguments, as `From<u8> + From<bool>`, the records after the first are told

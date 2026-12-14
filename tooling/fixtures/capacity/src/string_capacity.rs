@@ -1,12 +1,15 @@
 //! A string's byte buffer capacity: empty and preallocated strings, amortized and exact
 //! reservations, pushes of each UTF-8 width, insertion, shrinking, cloning and byte buffers;
 //! `format!` sized by its estimate; `to_string` as the standard library specializes it at each
-//! type, in generic code too; what removes text, which keeps the buffer; and what makes text
-//! anew: `replace` by each pattern, `replacen`, case mappings and joins.
+//! type, in generic code too; what removes text, which keeps the buffer; what makes text
+//! anew: `replace` by each pattern, `replacen`, case mappings and joins; and borrowed text as
+//! the value and the key of a map whose keys are strings.
 
 use std::borrow::Cow;
+use std::collections::{BTreeMap, HashMap};
 use std::fmt::Display;
 use std::num::NonZeroU32;
+use std::ops::Bound;
 
 fn shown<T: Display>(value: T) -> usize {
     value.to_string().capacity()
@@ -137,6 +140,25 @@ fn print_growth(text: &str) {
     println!();
 }
 
+/// Text kept in maps whose keys are strings: a borrowed text as the value, and as the key.
+fn owned() {
+    let project: &str = "app";
+    let mut sorted: BTreeMap<String, &str> = BTreeMap::new();
+    let mut hashed: HashMap<String, &str> = HashMap::new();
+    sorted.insert(String::from("first"), project);
+    let replaced = sorted.insert(String::from("first"), "lib");
+    hashed.insert(String::from("first"), project);
+    *sorted.entry(String::from("second")).or_insert(project) = "bin";
+    println!(
+        "{replaced:?} {sorted:?} {:?} {:?} {}",
+        hashed.get("first").map(|owner| owner.len()),
+        sorted
+            .range::<str, _>((Bound::Excluded("first"), Bound::Unbounded))
+            .next(),
+        sorted["second"].len()
+    );
+}
+
 #[expect(
     clippy::single_char_add_str,
     reason = "`insert_str` reserves for the text it inserts, as `insert` of a char reserves for its own"
@@ -209,6 +231,7 @@ pub fn main() {
     converted();
     remade();
     removed();
+    owned();
 }
 
 pub fn panic_case_capacity_overflow() {

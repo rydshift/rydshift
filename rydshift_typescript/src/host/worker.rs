@@ -10,7 +10,7 @@ use std::path::PathBuf;
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{Expression as JsExpression, Program, Statement};
 use oxc_span::{SPAN, SourceType};
-use rydshift_ir::backend::{Items, OutputFile};
+use rydshift_ir::backend::OutputFile;
 use rydshift_ir::call::{Call, CallItem};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::generics::GenericParamId;
@@ -20,7 +20,6 @@ use rydshift_ir::host::web::workers::{
 use rydshift_ir::item::Code;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::references::References;
-use rydshift_ir::references::item_symbols;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
@@ -31,6 +30,7 @@ use super::super::paths::{
 };
 use super::super::{CrateContext, TsCodegen};
 use super::BrowserFunction;
+use super::functions::generated_symbols;
 
 /// What a worker runs: a function of the crate, which its module names, a closure, an instance
 /// of a generic function or `mem::drop`, which its module is written of, or a closure written in
@@ -138,14 +138,12 @@ pub(crate) fn worker_modules(context: &CrateContext<'_>) -> Vec<OutputFile> {
     let mut entries = Vec::new();
     for module in &krate.modules {
         for item in &module.items {
-            if context.items.includes(item.symbol()) || matches!(context.items, Items::All) {
-                let mut found = WorkerEntries {
-                    entries: Vec::new(),
-                    within: None,
-                };
-                item_symbols(item, &mut found);
-                entries.extend(found.entries.into_iter().map(|entry| (module, entry)));
-            }
+            let mut found = WorkerEntries {
+                entries: Vec::new(),
+                within: None,
+            };
+            generated_symbols(context.items, item, &mut found);
+            entries.extend(found.entries.into_iter().map(|entry| (module, entry)));
         }
     }
     // Every module of every crate that registers something a message can name.

@@ -1,4 +1,4 @@
-//! Covers: fixtures_dependent::private_glue.
+//! Covers: fixtures_dependent::private_glue, fixtures_dependency::unasked.
 //! A dependency's public type that holds one private to it, held and dropped in this crate's own
 //! types; and a dependency reached only for a constant, of which nothing is generated.
 
