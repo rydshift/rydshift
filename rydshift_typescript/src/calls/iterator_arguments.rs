@@ -1,5 +1,6 @@
 //! What an iterator method is handed that the runtime has to make an `Iter` of first.
 
+use crate::types::dynamic::object_behind;
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -53,9 +54,7 @@ impl<'a> TsCodegen<'_, 'a> {
         impls: &[Proof],
         span: SpanId,
     ) -> JsExpression<'a> {
-        if let Some((iterated, _)) = self
-            .dyn_tail(ty)
-            .filter(|(object, _)| object.iterator_item().is_some())
+        if let Some(iterated) = object_behind(ty).filter(|object| object.iterator_item().is_some())
         {
             // A `&mut` of the pair, or the pair a `DerefMut` reached through one, may be a
             // reference object to the place that holds it.
@@ -76,7 +75,7 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             // A double-ended or exact-size object's own methods are its principal's record's,
             // beside `Iterator`'s: of each, what the vtable reaches.
-            let principal = if let Type::TraitObject(object) = &iterated {
+            let principal = if let Type::TraitObject(object) = iterated {
                 Some(object.trait_id)
             } else {
                 None
@@ -96,7 +95,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ];
             records.extend(extension.map(|principal| self.js.member(vtable(), principal.as_str())));
             let record = self.object_members(records);
-            let record = match iterated_item(&iterated) {
+            let record = match iterated_item(iterated) {
                 Some(item) => self.items_as_held(record, None, item, span),
                 None => record,
             };

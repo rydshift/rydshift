@@ -202,15 +202,13 @@ one that keeps exact parity.
   them for the generics it declares itself. `impl Trait` is its hidden type.
   A pointer to a trait object is a fat pointer, `{ data, vtable }`, as in Rust:
   for `&dyn Trait` and `Box<dyn Trait>` the data is the concrete value, and for a
-  trait object behind `Rc`, a cell, a lock or a guard it is those wrappers, so
-  `Rc<RefCell<T>>` coerces to `Rc<RefCell<dyn Trait>>` and keeps sharing its
-  allocation, and what a lock's method gives, inside a result or a lock's error, is paired
-  with the vtable again. A struct of the crate whose last field is the trait object is such a
-  wrapper: the struct is the data, its other fields are read out of it, and its
-  last field is a pair of that field and the vtable. Its destructor receives the rebuilt
-  unsized struct before that object's field is dropped. A generic function that
-  holds a type parameter in a struct reads the struct as its own, so a trait
-  object as that parameter is rejected; one that takes `&T` is handed the object,
+  trait object behind `Rc`, a cell, a lock or a guard, or in the last field of
+  a struct, is what that holds: `Rc<RefCell<T>>` coerces to
+  `Rc<RefCell<dyn Trait>>`, which shares its allocation and its borrows, and a
+  struct to one whose last field is the object and whose other fields are those
+  of the struct it was made of. Its destructor is the one of the struct it was
+  made of, and the object drops after it. A generic function reads any of them
+  as it reads one of a sized value; one that takes `&T` is handed the object,
   and a record of `T`'s bound that calls through the object's vtable. A trait
   object names its trait's associated types (`dyn Source<Item = u8>`), which its
   vtable's methods give; a method generic of its own is bound `Self: Sized`, as

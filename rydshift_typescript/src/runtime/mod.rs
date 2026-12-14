@@ -54,6 +54,7 @@ runtime_names! {
         DebugList => "DebugList",
         DebugMap => "DebugMap",
         Dyn => "Dyn",
+        Unsized => "Unsized",
         Destructor => "Destructor",
         Closure => "Closure",
         Format => "format",

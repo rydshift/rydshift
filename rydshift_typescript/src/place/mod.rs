@@ -14,7 +14,6 @@ use crate::index::CrateIndex;
 use crate::js::Param as JsParam;
 use crate::place::nullish::may_be_nullish;
 use crate::runtime::RuntimeValue;
-use crate::runtime::dynamic::DynField;
 use crate::runtime::javascript::{ReferenceField, std_field_member};
 use crate::runtime::option_result::OptionResultMethod;
 use crate::runtime::vec::VecMethod;
@@ -93,26 +92,16 @@ impl PatternPlace {
                 variant,
                 field,
             } => match codegen.naming.fields.get(&(*symbol, *variant, *field)) {
-                // A struct that holds a trait object is the data of its pair, and the trait
-                // object a pair of its own, which is made, not placed.
-                Some(key) => match codegen.unsized_field(base.ty.peel_references()) {
-                    None => Self::of_expression(codegen, base).field(key).given(
-                        codegen,
-                        FieldPlace {
-                            symbol: *symbol,
-                            variant: *variant,
-                            field: *field,
-                        },
-                        &expression.ty,
-                        expression.span,
-                    ),
-                    Some(unsized_field) if unsized_field == expression.ty => {
-                        Self::temporary(codegen, expression)
-                    }
-                    Some(_) => Self::of_expression(codegen, base)
-                        .field(DynField::Data.as_str())
-                        .field(key),
-                },
+                Some(key) => Self::of_expression(codegen, base).field(key).given(
+                    codegen,
+                    FieldPlace {
+                        symbol: *symbol,
+                        variant: *variant,
+                        field: *field,
+                    },
+                    &expression.ty,
+                    expression.span,
+                ),
                 None => Self::temporary(codegen, expression),
             },
             ExpressionKind::Deref(inner) => {

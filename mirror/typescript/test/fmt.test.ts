@@ -103,18 +103,6 @@ describe("trait objects", () => {
 		expect(Dyn.drop(null)).toBeUndefined();
 		expect(Dyn.drop("text")).toBeUndefined();
 	});
-
-	it("drops a trait object behind its last shared pointer", () => {
-		const dropped: unknown[] = [];
-		const owning = {
-			data: newRc("shared"),
-			layout: undefined,
-			vtable: { [Dyn.DROP_GLUE]: (data: unknown) => dropped.push(data) },
-		};
-		expect(Dyn.isWrappedRc(owning)).toBe(true);
-		Dyn.dropWrappedRc(owning);
-		expect(dropped).toEqual(["shared"]);
-	});
 });
 
 describe("formatting", () => {
@@ -196,20 +184,6 @@ describe("formatting", () => {
 		const forwarded = new Formatter();
 		Dyn.Debug.fmt(dynamic, forwarded);
 		expect(toStringFormatter(forwarded)).toBe("9");
-	});
-
-	it("formats a trait object behind a wrapper through its own vtable", () => {
-		const held: DynValue<{ readonly Debug: Debug<number> }, { readonly held: unknown }> = {
-			data: { held: 9 },
-			layout: { size: 4, align: 4, copy: true, freeze: true, dropFree: true, name: "i32", identity: UNREAD_IDENTITY },
-			vtable: { Debug: I32.Debug },
-		};
-		const record = Dyn.wrapped("Debug", (inner) => ({
-			fmt: (wrapper: { readonly held: unknown }, formatter: Formatter) => inner.fmt(wrapper.held, formatter),
-		}));
-		const formatter = new Formatter();
-		record.fmt(held, formatter);
-		expect(toStringFormatter(formatter)).toBe("9");
 	});
 
 	it("matches assert_failed_inner panic messages", () => {

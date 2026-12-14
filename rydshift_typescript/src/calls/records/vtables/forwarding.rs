@@ -2,6 +2,8 @@
 //! vtable it carries holds: a view's, `ToString`'s, a compound assignment's, a future's, the
 //! runtime's forwarding objects, a trait of the crate's and a formatting supertrait's.
 
+use crate::expressions::trait_calls::counts_object;
+use crate::runtime::javascript::RcField;
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, TraitId};
@@ -241,10 +243,23 @@ impl<'a> TsCodegen<'_, 'a> {
             );
             let receiver_name = params.first()?.name.clone();
             let receiver = || js.ident(&receiver_name);
-            let holder = self.vtable_holder(receiver(), &trait_ref.self_ty, steps, span)?;
+            // A method that takes `Rc<Self>` is handed the pointer the object's was made of.
+            let counted = method.params.first().is_some_and(|receiver| {
+                counts_object(&substitute_trait_type(receiver, declaration, trait_ref))
+            });
+            let object = || {
+                if counted {
+                    js.member(receiver(), RcField::Value.as_str())
+                } else {
+                    receiver()
+                }
+            };
+            let holder = self.vtable_holder(object(), &trait_ref.self_ty, steps, span)?;
             // A method that takes the value by `&mut` is handed a place of it where the vtable
             // says a `&mut` of it is one.
-            let data = if matches!(
+            let data = if counted {
+                self.counted_value(receiver(), js.ty_unknown())
+            } else if matches!(
                 method.params.first(),
                 Some(Type::Reference { mutable: true, .. })
             ) {

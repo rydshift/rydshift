@@ -2,7 +2,6 @@
 
 mod functions;
 mod pointers;
-mod slices;
 mod tries;
 
 use rydshift_ir::call::{Proof, TraitId};
@@ -17,7 +16,9 @@ use rydshift_ir::types::Type;
 use super::Lowering;
 use crate::host::future::PolledBy;
 use crate::items::objects::ObjectMetadata;
+use crate::items::objects::made::pointer_of;
 use crate::items::objects::object_behind;
+use crate::items::objects::within::Unsizing;
 use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::{mutable_reference_is_object, runtime_future_output};
@@ -205,10 +206,10 @@ impl<'ir> Lowering<'ir, '_> {
                     SwiftExpression::Whole(Box::new(boxed.member("value"))),
                 ]))
             }
-            // An array behind pointers and cells as a slice (`slices.rs`).
-            CoercionKind::Unsize if slices::unsized_to_slice(&operand.ty, ty) => {
+            // Whatever else holds an array, as what holds a slice.
+            CoercionKind::Unsize => {
                 let value = self.value(operand, out)?;
-                self.slice_unsized(value, &operand.ty, ty, span)
+                self.unsized_pointer(value, (&operand.ty, ty), &Unsizing::Slice, span, out)
             }
             CoercionKind::FunctionTraitObject { trait_id } => {
                 self.function_object(operand, *trait_id, ty, span, out)
@@ -248,14 +249,12 @@ impl<'ir> Lowering<'ir, '_> {
             }
             // A function pointer is handed as the function it holds.
             CoercionKind::PointerFunction => Some(self.value(operand, out)?.member("function")),
-            // Stable Rust unsizes an array to a slice and a value to a trait object, each above,
-            // and reifies only what owns nothing.
-            CoercionKind::Unsize
-            | CoercionKind::ReifyFunctionPointer { .. }
+            // Rust reifies only what owns nothing.
+            CoercionKind::ReifyFunctionPointer { .. }
             | CoercionKind::ClosureFunctionPointer { .. } => {
                 self.module.error(
                     span,
-                    "rydshift: an unsizing coercion of what is no array behind a pointer, or a reified function that owns what it captures",
+                    "rydshift: a reified function that owns what it captures",
                 );
                 None
             }
@@ -300,6 +299,10 @@ impl<'ir> Lowering<'ir, '_> {
             Some(&operand.ty)
         };
         let value = self.value(operand, out)?;
+        if pointer_of(&operand.ty, ty).is_none() {
+            let types = (&operand.ty, ty);
+            return self.unsized_pointer(value, types, &Unsizing::Future(proof), span, out);
+        }
         if let Some(Type::Reference {
             mutable: true,
             pointee,
@@ -341,13 +344,10 @@ impl<'ir> Lowering<'ir, '_> {
                     .call(vec![value]),
             );
         }
-        if let Some(Type::Std(StdType::Rc | StdType::Weak, held)) = unpinned {
-            return self.future_object_shared(value, held, proof, ty, span);
-        }
         let Some(Type::Std(StdType::Box, held)) = unpinned else {
             self.module.error(
                 span,
-                "rydshift: a future-object coercion outside a box, shared pointer or reference",
+                "rydshift: a future-object coercion outside a box or reference",
             );
             return None;
         };
@@ -366,81 +366,5 @@ impl<'ir> Lowering<'ir, '_> {
             span,
         )?;
         Some(SwiftExpression::TypeName(self.ty(ty, span)?).call(vec![polled]))
-    }
-
-    /// `value`, an `Rc` of `held`, a future or a `RefCell` of one, pinned or not, as one of a
-    /// `dyn Future`: the same allocation and counts, whose object polls the value in its place
-    /// there and drops it with the allocation, and a cell's the same borrows.
-    fn future_object_shared(
-        &mut self,
-        value: SwiftExpression,
-        held: &[Type],
-        proof: &Proof,
-        ty: &Type,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let target = if let Type::Std(StdType::Pin, arguments) = ty {
-            arguments.first()
-        } else {
-            Some(ty)
-        };
-        let (Some(future), Some(Type::Std(StdType::Rc | StdType::Weak, objects))) =
-            (held.first(), target)
-        else {
-            self.module.error(
-                span,
-                "rydshift: a shared pointer to a future coerced to another kind of pointer",
-            );
-            return None;
-        };
-        let Some(object_type) = objects.first() else {
-            self.module.error(
-                span,
-                "rydshift: a shared pointer to a future object without its object type",
-            );
-            return None;
-        };
-        let making = self.future_making(future, object_type, proof, span)?;
-        Some(value.member("unsized").call(vec![making]))
-    }
-
-    /// The closure that makes the object of `object_type` of the `MutRef` of the place a value
-    /// of `held` is in: a future's object, or a cell of one made of the cell of the future.
-    fn future_making(
-        &mut self,
-        held: &Type,
-        object_type: &Type,
-        proof: &Proof,
-        span: SpanId,
-    ) -> Option<SwiftExpression> {
-        let place = self.fresh("place");
-        let object =
-            if let (Type::Std(StdType::RefCell, cells), Type::Std(StdType::RefCell, objects)) =
-                (held, object_type)
-                && let (Some(future), Some(object)) = (cells.first(), objects.first())
-            {
-                let inner = self.future_making(future, object, proof, span)?;
-                SwiftExpression::name(&place)
-                    .member("value")
-                    .member("unsized")
-                    .call(vec![inner])
-            } else if runtime_future_output(held).is_some() {
-                // A future of an async body is the runtime's future already, which the place holds.
-                SwiftExpression::name(&place).member("value")
-            } else {
-                self.future_argument(
-                    SwiftExpression::name(&place),
-                    held,
-                    std::slice::from_ref(proof),
-                    PolledBy::Placed,
-                    span,
-                )?
-            };
-        Some(SwiftExpression::Closure {
-            params: vec![(place, Runtime::MutRef.ty(vec![self.ty(held, span)?]))],
-            throws: None,
-            output: self.ty(object_type, span)?,
-            body: vec![Statement::Return(Some(object))],
-        })
     }
 }

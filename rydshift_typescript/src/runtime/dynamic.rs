@@ -1,5 +1,7 @@
 //! Members of a trait object, of its vtable, and of the runtime's `Dyn` namespace.
 
+use rydshift_ir::std_item::StdType;
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum DynField {
     Data,
@@ -207,10 +209,6 @@ impl AnyMember {
 /// The runtime function that builds the formatting record of a trait object behind wrappers.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum DynRecord {
-    Wrapped,
-    IsWrappedRc,
-    DropWrappedRc,
-    UnwrapRc,
     /// The concrete layout of a sized trait object.
     Layout,
     /// The layout of a value of a type generic code is handed the layout of, the object's own
@@ -233,10 +231,6 @@ pub enum DynRecord {
 impl DynRecord {
     pub const fn as_str(self) -> &'static str {
         match self {
-            Self::Wrapped => "wrapped",
-            Self::IsWrappedRc => "isWrappedRc",
-            Self::DropWrappedRc => "dropWrappedRc",
-            Self::UnwrapRc => "unwrapRc",
             Self::DeprecatedDescription => "DEPRECATED_DESCRIPTION",
             Self::ObjectPartialEq => "objectPartialEq",
             Self::ObjectPartialOrd => "objectPartialOrd",
@@ -252,18 +246,68 @@ impl DynRecord {
     }
 }
 
-/// What maps the guard a lock's error holds, which pairs a guard of a lock of a trait object
-/// again with the object's vtable.
+/// What the runtime's `Unsized` makes of a wrapper, or of a struct, that holds the value an object
+/// is made of.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum LockErrorMethod {
-    Map,
+pub enum UnsizedMethod {
+    Rc,
+    Weak,
+    Cell,
+    RefCell,
+    Ref,
+    RefMut,
+    Mutex,
+    MutexGuard,
+    RwLock,
+    RwLockReadGuard,
+    RwLockWriteGuard,
+    Struct,
+    /// The struct a destructor is handed of one that may hold an object, and the glue of that.
+    Source,
+    Glue,
+    /// The shared pointer a method that takes `Rc<Self>` is handed of the object's.
+    Counted,
 }
 
-impl LockErrorMethod {
+impl UnsizedMethod {
     pub const fn as_str(self) -> &'static str {
         match self {
-            Self::Map => "map",
+            Self::Rc => "rc",
+            Self::Weak => "weak",
+            Self::Cell => "cell",
+            Self::RefCell => "refCell",
+            Self::Ref => "ref",
+            Self::RefMut => "refMut",
+            Self::Mutex => "mutex",
+            Self::MutexGuard => "mutexGuard",
+            Self::RwLock => "rwLock",
+            Self::RwLockReadGuard => "rwLockReadGuard",
+            Self::RwLockWriteGuard => "rwLockWriteGuard",
+            Self::Struct => "struct",
+            Self::Source => "source",
+            Self::Glue => "glue",
+            Self::Counted => "counted",
         }
+    }
+
+    /// What makes `std_type` again around an object, where it holds its value.
+    pub fn of(std_type: StdType) -> Option<Self> {
+        [
+            (StdType::Rc, Self::Rc),
+            (StdType::Weak, Self::Weak),
+            (StdType::Cell, Self::Cell),
+            (StdType::RefCell, Self::RefCell),
+            (StdType::Ref, Self::Ref),
+            (StdType::RefMut, Self::RefMut),
+            (StdType::Mutex, Self::Mutex),
+            (StdType::MutexGuard, Self::MutexGuard),
+            (StdType::RwLock, Self::RwLock),
+            (StdType::RwLockReadGuard, Self::RwLockReadGuard),
+            (StdType::RwLockWriteGuard, Self::RwLockWriteGuard),
+        ]
+        .into_iter()
+        .find(|(held, _)| *held == std_type)
+        .map(|(_, method)| method)
     }
 }
 

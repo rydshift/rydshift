@@ -7,7 +7,6 @@ mod caller;
 mod cells;
 mod collection;
 mod function_uses;
-mod held_objects;
 mod impls;
 pub(in crate::resolve) mod instances;
 mod iterator;

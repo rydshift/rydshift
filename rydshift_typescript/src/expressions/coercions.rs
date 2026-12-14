@@ -8,7 +8,7 @@ use rydshift_ir::expression::ExpressionKind;
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::item::Trait;
 use rydshift_ir::layout::LayoutSite;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -17,11 +17,11 @@ use super::super::calls::records::supertraits::declared;
 use super::super::host::worker::spawned;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::dynamic::{DynDrop, DynField, DynMade};
-use super::super::runtime::iterator::IteratorMethod;
 use super::super::runtime::vec::VecMethod;
 
 pub(crate) mod copies;
 mod text_errors;
+mod unsized_value;
 
 /// What a value is made a trait object of: the trait, the impl's proof, the value's layout, the
 /// value where the object owns it, and what a worker's message copies it by, where it can.
@@ -45,7 +45,6 @@ impl<'a> TsCodegen<'_, 'a> {
         principal: Option<&Trait>,
         (from, proof): (&TraitRef, &Proof),
         span: SpanId,
-        borrowed_iterator: bool,
         keyed: &mut Vec<(String, JsExpression<'a>)>,
     ) -> Option<()> {
         for (index, supertrait) in proof.supertraits.iter().enumerate() {
@@ -70,18 +69,9 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             if !keyed.iter().any(|(known, _)| *known == name) {
                 let record = self.trait_record(supertrait, span)?;
-                keyed.push((
-                    name,
-                    self.borrowed_iterator_record(record, trait_id, borrowed_iterator),
-                ));
+                keyed.push((name, record));
             }
-            self.object_supertrait_records(
-                principal,
-                (&declared, supertrait),
-                span,
-                borrowed_iterator,
-                keyed,
-            )?;
+            self.object_supertrait_records(principal, (&declared, supertrait), span, keyed)?;
         }
         Some(())
     }
@@ -113,18 +103,19 @@ impl<'a> TsCodegen<'_, 'a> {
                 } => Some(pointee.as_ref()),
                 _ => None,
             };
-            let made = self.trait_object(
-                value,
-                MadeObject {
-                    trait_id: *trait_id,
-                    proof,
-                    layout: Some(*layout),
-                    owned: owned.as_ref(),
-                    copy: copy.as_deref(),
-                    lent,
-                },
-                expression.span,
-            );
+            let made = MadeObject {
+                trait_id: *trait_id,
+                proof,
+                layout: Some(*layout),
+                owned: owned.as_ref(),
+                copy: copy.as_deref(),
+                lent,
+            };
+            let types = (&operand.ty, &expression.ty);
+            if !self.unsizes_itself(types.0, types.1) {
+                return self.object_within(value, made, types, expression.span);
+            }
+            let made = self.trait_object(value, made, expression.span);
             return self.placed_object(made, operand, &expression.ty, expression.span);
         }
         if let CoercionKind::Relocated(storage) = kind {
@@ -148,14 +139,12 @@ impl<'a> TsCodegen<'_, 'a> {
             return self.range_of_bounds(held, proof, expression.span);
         }
         if let CoercionKind::TraitObjectUpcast { proof } = kind {
-            // An object whose trait has a function supertrait is the function it holds.
-            if matches!(expression.ty.peel_references(), Type::Function { .. })
-                || matches!(&expression.ty, Type::Std(StdType::Box, held)
-                    if matches!(held.first(), Some(Type::Function { .. })))
-            {
-                return self.object_function(value);
-            }
-            return self.trait_object_upcast(value, proof, expression.span);
+            return self.trait_object_upcast(
+                value,
+                (&operand.ty, &expression.ty),
+                proof,
+                expression.span,
+            );
         }
         // A function a worker can run is registered with the module written for its worker.
         if let CoercionKind::ReifyFunctionPointer { worker }
@@ -221,21 +210,8 @@ impl<'a> TsCodegen<'_, 'a> {
         made: MadeObject<'_>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        let MadeObject {
-            trait_id,
-            proof,
-            layout,
-            owned,
-            copy,
-            lent,
-        } = made;
-        let key = copy.map(|copy| self.object_copy_key(&made, copy, span));
-        let layout = self
-            .site_layouts(layout, span)
-            .into_iter()
-            .next()
-            .unwrap_or_else(|| self.js.undefined());
-        let Some(vtable) = self.object_vtable(trait_id, proof, owned, key.as_deref(), span) else {
+        let lent = made.lent;
+        let Some((layout, vtable)) = self.object_parts(&made, span) else {
             return self.js.undefined();
         };
         // A `&mut` of a value a `Ref` reaches is that `Ref`: the object reads and writes its
@@ -253,6 +229,50 @@ impl<'a> TsCodegen<'_, 'a> {
         ])
     }
 
+    /// The layout and the vtable of the object `made` says.
+    fn object_parts(
+        &self,
+        made: &MadeObject<'_>,
+        span: SpanId,
+    ) -> Option<(JsExpression<'a>, JsExpression<'a>)> {
+        let key = made.copy.map(|copy| self.object_copy_key(made, copy, span));
+        let layout = self
+            .site_layouts(made.layout, span)
+            .into_iter()
+            .next()
+            .unwrap_or_else(|| self.js.undefined());
+        let vtable =
+            self.object_vtable(made.trait_id, made.proof, made.owned, key.as_deref(), span)?;
+        Some((layout, vtable))
+    }
+
+    /// `value`, a pointer of type `source` to what holds the value `made` says is made an object,
+    /// as one of type `target`, which holds that object.
+    fn object_within(
+        &self,
+        value: JsExpression<'a>,
+        made: MadeObject<'_>,
+        (source, target): (&Type, &Type),
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let Some((layout, vtable)) = self.object_parts(&made, span) else {
+            return self.js.undefined();
+        };
+        let pair = self.spill_inferred(
+            "pair",
+            self.js.object([
+                (DynField::Layout.as_str().to_string(), layout),
+                (DynField::Vtable.as_str().to_string(), vtable),
+            ]),
+        );
+        self.unsized_pointer(
+            value,
+            (source, target),
+            &|held, source| self.held_object(held, source, &pair),
+            span,
+        )
+    }
+
     /// The vtable of an object of `trait_id` of a value `proof` proves implements it: the
     /// trait's record and its supertraits', the glue of the value it owns, where it owns one,
     /// and `key`, where a worker's message can copy it.
@@ -264,7 +284,6 @@ impl<'a> TsCodegen<'_, 'a> {
         key: Option<&str>,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
-        let borrowed_iterator = iterator_behind_cell(&proof.trait_ref.self_ty);
         // A trait object that owns its value carries the glue that drops it.
         let glue = owned
             .and_then(|owned| self.drop_function(owned))
@@ -299,7 +318,6 @@ impl<'a> TsCodegen<'_, 'a> {
             ));
         }
         let record = self.trait_record(proof, span)?;
-        let record = self.borrowed_iterator_record(record, trait_id, borrowed_iterator);
         let record_name = self.temp("vt");
         self.push(self.js.let_decl(&record_name, None, Some(record), true));
         let principal = self.index.user_trait(trait_id);
@@ -309,13 +327,7 @@ impl<'a> TsCodegen<'_, 'a> {
             None => self.vtable_member(trait_id, span)?,
         };
         let mut keyed = vec![(own, self.js.ident(&record_name))];
-        self.object_supertrait_records(
-            principal,
-            (&from, proof),
-            span,
-            borrowed_iterator,
-            &mut keyed,
-        )?;
+        self.object_supertrait_records(principal, (&from, proof), span, &mut keyed)?;
         Some(self.js.object_with_computed(
             Some(self.js.ident(&record_name)),
             keyed,
@@ -323,25 +335,31 @@ impl<'a> TsCodegen<'_, 'a> {
         ))
     }
 
-    /// An iterator record whose receiver is the `RefMut` that guards its concrete iterator.
-    fn borrowed_iterator_record(
-        &self,
-        record: JsExpression<'a>,
-        trait_id: TraitId,
-        borrowed: bool,
-    ) -> JsExpression<'a> {
-        match IteratorMethod::of_held(trait_id).filter(|_| borrowed) {
-            Some(method) => self.js.call(
-                self.runtime_member(RuntimeValue::Iter, method.as_str()),
-                [record],
-            ),
-            None => record,
-        }
-    }
-
+    /// `value`, of type `source`, a pointer to an object or to what holds one, as one of type
+    /// `target`, whose object is of the supertrait `proof` proves through the vtable.
     pub(super) fn trait_object_upcast(
         &self,
         value: JsExpression<'a>,
+        (source, target): (&Type, &Type),
+        proof: &Proof,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        if self.unsizes_itself(source, target) {
+            let object = self.spill_inferred("dyn", value);
+            return self.upcast_object(&|| self.js.ident(&object), proof, span);
+        }
+        self.unsized_pointer(
+            value,
+            (source, target),
+            &|held, _| self.upcast_object(held.read, proof, span),
+            span,
+        )
+    }
+
+    /// The object `object` reads, as one of the supertrait `proof` proves through its vtable.
+    fn upcast_object(
+        &self,
+        object: &dyn Fn() -> JsExpression<'a>,
         proof: &Proof,
         span: SpanId,
     ) -> JsExpression<'a> {
@@ -351,12 +369,14 @@ impl<'a> TsCodegen<'_, 'a> {
         let Type::TraitObject(source) = proof.trait_ref.self_ty.peel_references() else {
             return self.rejected(span, "rydshift: trait-object upcast of no trait object");
         };
-        let object_name = self.temp("dyn");
-        self.push(self.js.let_decl(&object_name, None, Some(value), true));
-        let vtable = || {
-            self.js
-                .member(self.js.ident(&object_name), DynField::Vtable.as_str())
-        };
+        // An object of a trait of functions made of one whose trait extends it is the function.
+        if matches!(
+            proof.trait_ref.trait_id,
+            TraitId::Std(StdTrait::Fn | StdTrait::FnMut | StdTrait::FnOnce)
+        ) {
+            return self.object_function(object());
+        }
+        let vtable = || self.js.member(object(), DynField::Vtable.as_str());
         let mut spreads = vec![vtable()];
         // An object of a trait whose methods take the value by value holds no record, only the
         // glue its source's vtable holds.
@@ -382,66 +402,7 @@ impl<'a> TsCodegen<'_, 'a> {
         // The upcast's data is the source's, which a method that takes it by `&mut` writes.
         self.js.call(
             self.runtime_member(RuntimeValue::Dyn, DynMade::Viewed.as_str()),
-            [
-                self.js.ident(&object_name),
-                self.js.object_of_spreads(spreads),
-            ],
+            [object(), self.js.object_of_spreads(spreads)],
         )
-    }
-}
-
-/// Whether an iterator trait object in `ty` is held in a `RefCell`. Calls on the object then
-/// carry a `RefMut` as their data while the borrow lives.
-fn iterator_behind_cell(ty: &Type) -> bool {
-    fn iterator_object(ty: &Type) -> bool {
-        match ty {
-            Type::TraitObject(object) => object.iterator_item().is_some(),
-            Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
-                iterator_object(pointee)
-            }
-            Type::Std(_, held) => held.first().is_some_and(iterator_object),
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::Parameter(_)
-            | Type::Projection { .. }
-            | Type::Tuple(_)
-            | Type::Array { .. }
-            | Type::Slice(_)
-            | Type::Function { .. }
-            | Type::Adt(..)
-            | Type::Host(_) => false,
-        }
-    }
-
-    match ty {
-        Type::Std(StdType::RefCell, held) => held.first().is_some_and(iterator_object),
-        Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
-            iterator_behind_cell(pointee)
-        }
-        Type::Std(StdType::Box | StdType::Pin | StdType::Rc | StdType::Weak, held) => {
-            held.first().is_some_and(iterator_behind_cell)
-        }
-        Type::Unit
-        | Type::Never
-        | Type::Bool
-        | Type::Char
-        | Type::Str
-        | Type::Int(_)
-        | Type::Float(_)
-        | Type::Parameter(_)
-        | Type::Projection { .. }
-        | Type::Tuple(_)
-        | Type::Array { .. }
-        | Type::Slice(_)
-        | Type::Function { .. }
-        | Type::TraitObject(_)
-        | Type::Adt(..)
-        | Type::Std(..)
-        | Type::Host(_) => false,
     }
 }

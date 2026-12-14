@@ -118,8 +118,8 @@ view are written back to the box (`body/references.rs`, `slice/MutSlice.swift`).
 unsized to a boxed slice keeps the same elements in an `ArraySlice`, whose box glue drops every
 element in order. An array behind any other pointers and cells unsized to a slice keeps each: an
 `Rc` or a `Weak` its allocation's counts, a box moves, and a `Cell` or a `RefCell` of the slice is
-one whose elements and borrows are those of the cell of the array (`Cell.sliced`, `RefCell.sliced`,
-`body/coercions/slices.rs`). A `Mutex` or `RwLock` slice view likewise shares the array lock's
+one whose elements and borrows are those of the cell of the array (`Cell.viewed`, `RefCell.viewed`,
+`items/objects/within/`). A `Mutex` or `RwLock` slice view likewise shares the array lock's
 monitor, holder and poison state. The remaining direct-slice borrow and non-vector, non-array
 mutable-slice branches cannot follow the resolver's accepted borrow and coercion forms and are
 internal diagnostics.

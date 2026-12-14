@@ -5,10 +5,21 @@ const ADDRESS_STRIDE = 0x10n;
 const addresses = new WeakMap<object, bigint>();
 let nextAddress = FIRST_ADDRESS;
 
+/** What an object that views another as one of another type keeps it under. */
+export const VIEWED: unique symbol = Symbol("rydshift.viewed");
+
+/** `view`, which is the object `origin` as one of another type, and lies where it does. */
+export function viewing<View extends object>(view: View, origin: object): View {
+	Object.defineProperty(view, VIEWED, { value: origin });
+	return view;
+}
+
 /** The address of `object`, which is its own for as long as it lives and no other object's. */
 export function address(object: object): bigint {
 	const known = addresses.get(object);
 	if (known !== undefined) return known;
+	const origin: unknown = Reflect.get(object, VIEWED);
+	if (typeof origin === "object" && origin !== null) return address(origin);
 	const given = nextAddress;
 	nextAddress += ADDRESS_STRIDE;
 	addresses.set(object, given);

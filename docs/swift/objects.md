@@ -47,10 +47,10 @@ owns, and a `dyn Iterator` the runtime's `Iter` of its items, whether boxed, bor
 shared, or held by an `Rc` alone or in a `RefCell`, whose allocation and borrow flag remain shared).
 Calling `Any::type_id` on another standard trait object dispatches statically and identifies that
 object type rather than its concrete value. One held in the last field of a struct of the crate's,
-or a struct nested there, makes the struct again around it, behind a box, a reference or an `Rc`
-(`items/objects/levels.rs`, `fields.rs`, and `iterators.rs` for a `dyn Iterator`); behind a `&mut`
-the struct is a `MutRef` that makes it again each time it is read and writes its other fields back
-to the value it was made of. An operator's object (`dyn Neg<Output = i32>`) is a `DynAuto`, whose
+or a struct nested there, makes the struct again around it (`items/objects/within/structs.rs`);
+behind a `&mut`, in a cell or a lock and through a raw pointer the struct is a `MutRef` that makes
+it again each time it is read and writes its other fields back to the value it was made of. A struct
+made so that keeps a destructor keeps that of the struct it was made of, run on that struct. An operator's object (`dyn Neg<Output = i32>`) is a `DynAuto`, whose
 impl of its operator generic code is handed is the runtime's `HoldingObject` one at `DynAuto`, never
 called, as Rust applies no operator to an unsized value (`ops/HoldingOperators.swift`). `Any` of a
 `dyn Any` is the runtime's `DynAny.Vtable`, and of an object whose trait has `Any` as a supertrait
@@ -170,11 +170,15 @@ generic code is handed. A method requiring `Self: Sized` is absent from the obje
 its full trait witness supplies an unreachable implementation so generic code using the object-safe
 part of the bound can still accept the object.
 
-An `Rc`, a `Weak`, a `Ref` or a `RefMut` of one, or of a `Cell`, a `RefCell`, a `Mutex` or an
-`RwLock` of one, and a box of such a cell or lock (`Rc<dyn T>`, `Box<Mutex<dyn T>>`), is the
-runtime's `unsized`, which shares the counts of the allocation it was made of and the borrows of its
-cell or the state and poison flag of its lock (`lang/Unsized.swift`); a `ManuallyDrop` is the value
-it holds, made an object that drops nothing. A handed `PartialEq` witness also says whether `Eq`
+What holds a value is unsized with it by one walk of the two types, whatever stands between the
+pointer and the value (`items/objects/within/`): what is made of the value itself is an object, an
+iterator, a future, a function, the object of a supertrait or a slice (`leaves.rs`). An `Rc`, a
+`Weak`, a `Ref`, a `RefMut`, a `Cell`, a `RefCell`, a `Mutex` or an `RwLock` on the way is the
+runtime's `unsized`, which shares the counts of the allocation it was made of, the borrows of its
+cell or the state and poison flag of its lock, or `viewed`, where what it holds is a struct or a
+slice, which keeps a copy and is read and written through its place (`lang/Unsized.swift`). A
+`BufReader`, a `BufWriter` and a `LineWriter` share their buffer with the one made `around` the
+object. A `ManuallyDrop` is the value it holds, made an object that drops nothing. A handed `PartialEq` witness also says whether `Eq`
 holds, preserving `Rc`'s identity specialization. A `Debug` witness similarly preserves a generic
 iterator's trusted random-access specialization. A borrowed callable keeps its pointee's callable
 signature when adapted for a library call. A callable represented by the runtime's owning object

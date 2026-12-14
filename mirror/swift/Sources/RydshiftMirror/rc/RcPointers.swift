@@ -112,4 +112,12 @@ extension RawPointers {
             return fixed(making(MutRef(get: { element }, set: { _ in }).placed(at: address)), at: address)
         }
     }
+
+    /// A pointer to a value Swift holds by value as one to what keeps a copy of it, which the place
+    /// `making` makes of its place makes again at each read and writes back.
+    public static func viewed<Element, Object>(
+        _ pointer: MutRef<Element>?, _ making: (MutRef<Element>) -> MutRef<Object>
+    ) -> MutRef<Object>? {
+        pointer.map { place in making(place).placed(at: place.placeAddress) }
+    }
 }

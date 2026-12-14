@@ -9,11 +9,10 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::counted::{counted_of, undropped};
 use super::object_behind;
-use super::pointed::raw_object;
 use super::shape::Formatted;
 use super::standard::Principal;
+use super::within::Unsizing;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::runtime::Runtime;
@@ -48,7 +47,7 @@ impl SwiftCodegen<'_> {
 
 /// The pointer a trait object is made behind.
 #[derive(Clone, Copy)]
-pub(super) enum Pointer {
+pub(crate) enum Pointer {
     /// A box, or a pin of one, which owns the value and drops it.
     Boxed,
     Shared,
@@ -61,6 +60,18 @@ pub(super) fn unpinned(ty: &Type) -> &Type {
     let mut current = ty;
     while let Type::Std(StdType::Pin, pinned) = current
         && let Some(inner) = pinned.first()
+    {
+        current = inner;
+    }
+    current
+}
+
+/// What a `ManuallyDrop` or an `UnsafeCell` holds, which Swift holds as it is: the glue of the
+/// type, none for a `ManuallyDrop`, says what drops it.
+pub(super) fn undropped(ty: &Type) -> &Type {
+    let mut current = ty;
+    while let Type::Std(StdType::ManuallyDrop | StdType::UnsafeCell, held) = current
+        && let Some(inner) = held.first()
     {
         current = inner;
     }
@@ -93,7 +104,7 @@ pub(super) struct Making<'ty> {
 
 /// The impl a trait object is made of: the trait it is an object of, the impl of it `proof`
 /// selects, and the layout of the value it holds.
-pub(super) struct ObjectImpl<'proof> {
+pub(crate) struct ObjectImpl<'proof> {
     pub(super) principal: Principal,
     pub(super) proof: &'proof Proof,
     pub(super) layout: HeldLayout,
@@ -106,7 +117,7 @@ pub(crate) struct ObjectMetadata<'ty> {
 
 /// The pointer `source` and `target` both are, with what `source` points to, where `target`
 /// points to a trait object itself.
-pub(super) fn pointer_of<'ty>(source: &'ty Type, target: &Type) -> Option<(Pointer, &'ty Type)> {
+pub(crate) fn pointer_of<'ty>(source: &'ty Type, target: &Type) -> Option<(Pointer, &'ty Type)> {
     if let (Type::Std(StdType::Box, held), Type::Std(StdType::Box, objects)) =
         (unpinned(source), unpinned(target))
         && matches!(objects.first().map(undropped), Some(Type::TraitObject(_)))
@@ -166,9 +177,9 @@ pub(crate) fn unwritten(target: SwiftExpression, ty: SwiftType) -> SwiftExpressi
 
 impl<'ir> Lowering<'ir, '_> {
     /// `operand`, a box of, a reference to or an `Rc` of a value whose impl of the trait of a
-    /// trait object `proof` selects, as the trait object behind the same pointer, or of a struct
-    /// whose last field holds one (`fields.rs`). A box's object drops the value as it drops;
-    /// `owned` is the value's type.
+    /// trait object `proof` selects, as the trait object behind the same pointer, or of what holds
+    /// such a value (`within/`). A box's object drops the value as it drops; `owned` is the value's
+    /// type.
     pub(crate) fn trait_object(
         &mut self,
         operand: &'ir Expression,
@@ -187,31 +198,17 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let layout = self.module.held_layout(layout, span)?;
-        if let Some(counted) = counted_of(&operand.ty, ty) {
-            let source = self.value(operand, out)?;
-            let implementation = ObjectImpl {
-                principal,
-                proof,
-                layout,
-            };
-            return self.counted_object(implementation, source, &counted, owned, span);
-        }
-        if let Some(pointed) = raw_object(&operand.ty, ty) {
-            let pointer = self.value(operand, out)?;
-            let implementation = ObjectImpl {
-                principal,
-                proof,
-                layout,
-            };
-            return self.pointed_object(implementation, pointer, pointed, owned, span);
-        }
         let Some((pointer, concrete)) = pointer_of(&operand.ty, ty) else {
-            let implementation = ObjectImpl {
-                principal,
-                proof,
-                layout,
+            let value = self.value(operand, out)?;
+            let unsizing = Unsizing::Object {
+                implementation: ObjectImpl {
+                    principal,
+                    proof,
+                    layout,
+                },
+                owned,
             };
-            return self.fielded_object(implementation, operand, ty, span, out);
+            return self.unsized_pointer(value, (&operand.ty, ty), &unsizing, span, out);
         };
         let address = match pointer {
             Pointer::Shared | Pointer::Mutable => self.referent_address(operand),

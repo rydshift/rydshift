@@ -3,16 +3,12 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::format::{Align, Count, DebugHex, Piece};
-use rydshift_ir::std_item::clone::CloneFunction;
-use rydshift_ir::std_item::item::StdItem;
-use rydshift_ir::std_item::ops::OpsFunction;
 use rydshift_ir::symbol::SpanId;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
 use super::super::runtime::fmt::FmtMethod;
 use super::super::runtime::format_spec::{FormatField, FormatValue};
-use super::super::runtime::library::library_member;
 use crate::decisions::Formatting;
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -118,62 +114,5 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Fmt, method.as_str()),
             arguments,
         )
-    }
-}
-
-/// Whether `item` is a method of a pointer or a wrapper, which works on the wrapper itself
-/// when what it holds is a trait object. Any other function takes the pointer as a value.
-pub(super) fn wrapper_method(item: StdItem) -> bool {
-    match item {
-        StdItem::Cell(_)
-        | StdItem::Clone(CloneFunction::Clone)
-        | StdItem::Ops(OpsFunction::DerefMut) => true,
-        StdItem::Library(function) => matches!(
-            library_member(function).0,
-            RuntimeValue::Rc
-                | RuntimeValue::Weak
-                | RuntimeValue::Cell
-                | RuntimeValue::RefCell
-                | RuntimeValue::BorrowRef
-                | RuntimeValue::BorrowRefMut
-                | RuntimeValue::Mutex
-                | RuntimeValue::RwLock
-        ),
-        StdItem::Any(_)
-        | StdItem::Char(_)
-        | StdItem::Clone(CloneFunction::CloneFrom | CloneFunction::Default)
-        | StdItem::Collection(_)
-        | StdItem::CollectionMethod(_)
-        | StdItem::Cmp(_)
-        | StdItem::Duration(_)
-        | StdItem::Fmt(_)
-        | StdItem::Future(_)
-        | StdItem::Hint(_)
-        | StdItem::Iter(_)
-        | StdItem::Io(_)
-        | StdItem::Layout(_)
-        | StdItem::Mem(_)
-        | StdItem::Net(_)
-        | StdItem::Path(_)
-        | StdItem::CStr(_)
-        | StdItem::Env(_)
-        | StdItem::Fs(_)
-        | StdItem::Process(_)
-        | StdItem::ProcMacro(_)
-        | StdItem::SyncOnce(_)
-        | StdItem::Num(_)
-        | StdItem::Ops(_)
-        | StdItem::OptionResult(_)
-        | StdItem::Panic(_)
-        | StdItem::Range(_)
-        | StdItem::Slice(_)
-        | StdItem::SliceRuns(_)
-        | StdItem::Once(_)
-        | StdItem::String(_)
-        | StdItem::Vec(_)
-        | StdItem::Thread(_)
-        | StdItem::Sync(_)
-        | StdItem::Atomic(_)
-        | StdItem::Unwind(_) => false,
     }
 }

@@ -155,8 +155,8 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// Assigns fields directly for `*r = new_struct` on a concrete struct without an unsized tail
-    /// or destructor, avoiding `Reflect.deleteProperty` in `Mem.replaceObject`.
+    /// Assigns fields directly for `*r = new_struct` on a concrete struct without a
+    /// destructor, avoiding `Reflect.deleteProperty` in `Mem.replaceObject`.
     pub(super) fn try_assign_struct_fields(
         &self,
         reference: &Expression,
@@ -169,7 +169,7 @@ impl<'a> TsCodegen<'_, 'a> {
         let Some(adt) = self.index.adt(*symbol) else {
             return Err(value);
         };
-        if adt.destructor.is_some() || self.unsized_field(target_ty.peel_references()).is_some() {
+        if adt.destructor.is_some() {
             return Err(value);
         }
         let Some(definition) = self.built_fields(adt) else {

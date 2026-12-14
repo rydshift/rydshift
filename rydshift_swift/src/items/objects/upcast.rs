@@ -8,8 +8,8 @@ use rydshift_ir::types::{TraitObject, Type};
 
 use super::made::{Pointer, pointer_of, unpinned};
 use super::object_behind;
+use super::within::Unsizing;
 use crate::body::Lowering;
-use crate::runtime::Runtime;
 use crate::runtime::thrown::panics;
 use crate::swift::{
     Expression as SwiftExpression, Function, Generic, Param, Statement, Type as SwiftType,
@@ -30,8 +30,12 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         // An object whose trait has a function supertrait is the function it holds, behind the
         // same pointer.
-        if function_behind(ty) {
+        if function_held(ty) {
             let value = self.value(operand, out)?;
+            if !function_behind(ty) {
+                let types = (&operand.ty, ty);
+                return self.unsized_pointer(value, types, &Unsizing::Called, span, out);
+            }
             let function = self.object_function(value, &operand.ty, span)?;
             return match unpinned(ty) {
                 Type::Reference { mutable: true, .. } => {
@@ -51,32 +55,6 @@ impl<'ir> Lowering<'ir, '_> {
         };
         // Past a view of the value as a supertrait's object, the upcast is of that object.
         let viewed = self.module.viewed_source(object, supertraits, span)?;
-        if let (Type::Std(StdType::Rc, sources), Type::Std(StdType::Rc, targets)) =
-            (unpinned(&operand.ty), unpinned(ty))
-            && let (Some(source @ Type::TraitObject(_)), Some(target @ Type::TraitObject(_))) =
-                (sources.first(), targets.first())
-        {
-            let value = self.value(operand, out)?;
-            let place = self.fresh("place");
-            let base = SwiftExpression::Name(place.clone()).member("value");
-            let glue = SwiftExpression::Closure {
-                params: Vec::new(),
-                throws: Some(panics()),
-                output: SwiftType::unit(),
-                body: vec![Statement::Expression(
-                    base.clone().member("drop").call(Vec::new()).tried(),
-                )],
-            };
-            let inner = self.supertrait_object(base, object, supertraits, Some(glue), span)?;
-            let inner = self.opened_upcast(inner, &viewed, target, span, out)?;
-            let making = SwiftExpression::Closure {
-                params: vec![(place, Runtime::MutRef.ty(vec![self.ty(source, span)?]))],
-                throws: None,
-                output: self.ty(target, span)?,
-                body: vec![Statement::Return(Some(inner))],
-            };
-            return Some(value.member("unsized").call(vec![making]));
-        }
         // An object a pointer reaches, borrowed again, is the object, as a shared borrow of it is.
         let reborrowed = if matches!(operand.ty, Type::TraitObject(_)) {
             match ty {
@@ -109,14 +87,15 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             pointer_of(&operand.ty, ty)
         };
-        let Some((pointer, pointee)) = pointed else {
-            self.module.error(
-                span,
-                "rydshift: rustc produced a trait-object upcast outside a box, an Rc, a reference or Pin wrappers",
-            );
-            return None;
-        };
         let value = self.value(operand, out)?;
+        let Some((pointer, pointee)) = pointed else {
+            let unsizing = Unsizing::Supertrait {
+                object,
+                steps: supertraits,
+                viewed,
+            };
+            return self.unsized_pointer(value, (&operand.ty, ty), &unsizing, span, out);
+        };
         match pointer {
             Pointer::Boxed => {
                 let base = value.member("value");
@@ -152,7 +131,7 @@ impl<'ir> Lowering<'ir, '_> {
     /// `upcast`, the object of `source` taken as one of `target`, its supertrait, as Swift takes
     /// it: by itself, but where the supertrait's object fixes what it is generic over, which Swift
     /// converts no existential to, through a function generic over what the existential holds.
-    fn opened_upcast(
+    pub(super) fn opened_upcast(
         &mut self,
         upcast: SwiftExpression,
         source: &TraitObject,
@@ -212,7 +191,7 @@ impl<'ir> Lowering<'ir, '_> {
 }
 
 /// Whether `ty` is a function's object behind a reference, a box or a pin.
-fn function_behind(ty: &Type) -> bool {
+pub(crate) fn function_behind(ty: &Type) -> bool {
     match unpinned(ty) {
         Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
             matches!(**pointee, Type::Function { .. })
@@ -233,6 +212,31 @@ fn function_behind(ty: &Type) -> bool {
         | Type::Slice(_)
         | Type::Adt(..)
         | Type::Std(..)
+        | Type::TraitObject(_)
+        | Type::Host(_) => false,
+    }
+}
+
+/// Whether what `ty` points to holds a function's object, in whatever holds it.
+fn function_held(ty: &Type) -> bool {
+    match unpinned(ty) {
+        Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
+            function_held(pointee)
+        }
+        Type::Function { .. } => true,
+        Type::Std(_, held) | Type::Adt(_, held, _) => held.iter().any(function_held),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
         | Type::TraitObject(_)
         | Type::Host(_) => false,
     }

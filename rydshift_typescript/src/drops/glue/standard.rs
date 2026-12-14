@@ -19,15 +19,13 @@ use crate::runtime::RuntimeValue;
 use crate::runtime::cells::{CellMember, GuardMember, LockMember, TryLockVariant};
 use crate::runtime::collection::CollectionMethod;
 use crate::runtime::collection_method::collection_member;
-use crate::runtime::dynamic::{DynField, DynRecord};
 use crate::runtime::javascript::{AdtField, RcField, ResultField, std_field_member};
 use crate::runtime::library::library_member;
 
 impl<'a> TsCodegen<'_, 'a> {
-    /// What dropping `value`, of the standard type `ty`, drops of what it owns.
+    /// What dropping `value`, of a standard type, drops of what it owns.
     pub(super) fn std_drops(
         &self,
-        ty: &Type,
         std_type: StdType,
         arguments: &[Type],
         value: &str,
@@ -36,33 +34,6 @@ impl<'a> TsCodegen<'_, 'a> {
         let read = || js.ident(value);
 
         let first = arguments.first();
-        // A trait object behind runtime wrappers: the wrappers are the `data` beside
-        // the vtable, and what they hold still points to the trait object.
-        let fat = self.fat_tail(ty).is_some();
-        let thin = || {
-            if fat {
-                js.member(read(), DynField::Data.as_str())
-            } else {
-                read()
-            }
-        };
-        let held = |inner: &Type, value: JsExpression<'a>| {
-            if fat && self.dyn_tail(inner).is_some() {
-                js.object([
-                    (DynField::Data.as_str().to_string(), value),
-                    (
-                        DynField::Layout.as_str().to_string(),
-                        js.member(read(), DynField::Layout.as_str()),
-                    ),
-                    (
-                        DynField::Vtable.as_str().to_string(),
-                        js.member(read(), DynField::Vtable.as_str()),
-                    ),
-                ])
-            } else {
-                value
-            }
-        };
         // A B-tree drops its entries node by node (`drop_tree`), not in the order of its keys.
         let in_drop_order = |namespace: RuntimeValue| {
             js.call(
@@ -75,29 +46,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 // `drop()` reports whether this released the last strong reference.
                 let released = js.call(
                     self.runtime_member(RuntimeValue::Rc, GuardMember::Drop.as_str()),
-                    [thin()],
+                    [read()],
                 );
                 let inner = first.and_then(|inner| {
-                    let value = js.member(thin(), RcField::Value.as_str());
-                    self.drop_call(inner, held(inner, value))
+                    let value = js.member(read(), RcField::Value.as_str());
+                    self.drop_call(inner, value)
                 });
-                let thin_drop = match inner {
+                vec![match inner {
                     Some(inner) => js.if_stmt(released, vec![inner], None),
                     None => js.expr_stmt(released),
-                };
-                if matches!(first, Some(Type::Parameter(_))) {
-                    let wrapped = js.call(
-                        self.runtime_member(RuntimeValue::Dyn, DynRecord::IsWrappedRc.as_str()),
-                        [read()],
-                    );
-                    let drop_wrapped = js.expr_stmt(js.call(
-                        self.runtime_member(RuntimeValue::Dyn, DynRecord::DropWrappedRc.as_str()),
-                        [read()],
-                    ));
-                    vec![js.if_stmt(wrapped, vec![drop_wrapped], Some(vec![thin_drop]))]
-                } else {
-                    vec![thin_drop]
-                }
+                }]
             }
             StdDrop::Payload => first
                 .and_then(|payload| {
@@ -178,8 +136,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     } else {
                         (RuntimeValue::RefCell, CellMember::IntoInner.as_str())
                     };
-                    let value = js.call(self.runtime_member(namespace, method), [thin()]);
-                    self.drop_call(inner, held(inner, value))
+                    let value = js.call(self.runtime_member(namespace, method), [read()]);
+                    self.drop_call(inner, value)
                 })
                 .into_iter()
                 .collect(),
@@ -234,9 +192,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     };
                     let value = js.call(
                         self.runtime_member(namespace, LockMember::ReadValue.as_str()),
-                        [thin()],
+                        [read()],
                     );
-                    self.drop_call(inner, held(inner, value))
+                    self.drop_call(inner, value)
                 })
                 .into_iter()
                 .collect(),

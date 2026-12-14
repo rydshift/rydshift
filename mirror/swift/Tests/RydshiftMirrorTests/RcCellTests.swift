@@ -34,7 +34,9 @@ import Testing
 // A cell of an array unsized to one of a slice shares its borrows and its elements.
 @Test(.stdLocations) func aCellOfASliceSharesTheCellOfTheArray() throws {
     let cell = RefCell([Int32(1), 2])
-    let sliced = cell.sliced()
+    let sliced = cell.viewed { (place: MutRef<[Int32]>) in
+        MutRef(get: { place.value[...] }, set: { (written: ArraySlice<Int32>) in place.value = Array(written) })
+    }
     let lent = try sliced.borrowMut(at: testPanicLocation)
     lent.place.value[lent.place.value.startIndex] = 10
     #expect(!cell.tryBorrow().isOk)
@@ -65,7 +67,9 @@ import Testing
 // A plain cell of an array unsized to one of a slice shares its elements.
 @Test(.stdLocations) func aPlainCellOfASliceSharesTheCellOfTheArray() {
     let cell = Cell([Int32(5), 6])
-    let sliced = cell.sliced()
+    let sliced = cell.viewed { (place: MutRef<[Int32]>) in
+        MutRef(get: { place.value[...] }, set: { (written: ArraySlice<Int32>) in place.value = Array(written) })
+    }
     sliced.value[sliced.value.startIndex + 1] = 60
     #expect(cell.get() == [5, 60])
     cell.set([7, 8])

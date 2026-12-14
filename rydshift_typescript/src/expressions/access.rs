@@ -8,7 +8,7 @@ use rydshift_ir::symbol::{CallerLocation, SymbolId};
 use rydshift_ir::types::{IntType, Type};
 
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::dynamic::{DynField, DynMade};
+use super::super::runtime::dynamic::DynMade;
 use super::super::runtime::javascript::std_field_member;
 use super::super::runtime::trait_records::TraitMethod;
 use super::super::runtime::vec::VecMethod;
@@ -82,11 +82,10 @@ impl<'a> TsCodegen<'_, 'a> {
         field: &usize,
         expression: &Expression,
     ) -> JsExpression<'a> {
-        let base_ty = &without_copy(base).ty;
         let base = self.compile_expr(without_copy(base));
         match self.naming.fields.get(&(*symbol, *variant, *field)) {
             Some(key) => self.field_given(
-                self.struct_field(base, base_ty, key, &expression.ty),
+                self.js.member(base, key),
                 FieldPlace {
                     symbol: *symbol,
                     variant: *variant,
@@ -99,41 +98,6 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// The field `key`, of type `field_ty`, of `base`, a value of `base_ty`. A struct that holds a
-    /// trait object in its last field is the data of a pair with the vtable: its fields are read
-    /// out of that, and the last one is a pair of its own, with the vtable.
-    pub(crate) fn struct_field(
-        &self,
-        base: JsExpression<'a>,
-        base_ty: &Type,
-        key: &str,
-        field_ty: &Type,
-    ) -> JsExpression<'a> {
-        let js = &self.js;
-        let base_ty = base_ty.peel_references();
-        let Some(unsized_field) = self.unsized_field(base_ty) else {
-            return js.member(base, key);
-        };
-        if *field_ty != unsized_field {
-            return js.member(js.member(base, DynField::Data.as_str()), key);
-        }
-        // The field's object reads and writes its data in the struct, so a method that takes it
-        // by `&mut` writes the struct's field.
-        let pair = self.spill("held", base, base_ty);
-        let key = key.parse::<u32>().map_or_else(
-            |_| js.string(key),
-            |position| js.number(f64::from(position)),
-        );
-        js.call(
-            self.runtime_member(RuntimeValue::Dyn, DynMade::Field.as_str()),
-            [
-                js.member(js.ident(&pair), DynField::Data.as_str()),
-                key,
-                js.ident(&pair),
-            ],
-        )
-    }
-
     /// What a method that takes the value of `object`, a trait object, by `&mut` is handed: a
     /// place of its data where its vtable says a `&mut` of the value is one, the data otherwise.
     pub(crate) fn object_place(&self, object: JsExpression<'a>) -> JsExpression<'a> {
@@ -141,31 +105,6 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Dyn, DynMade::Place.as_str()),
             [object],
         )
-    }
-
-    /// `holder`, what `field_holder` gives for a value of `base_ty`, held in a binding of the
-    /// type it is: the struct itself, its trait object erased where it is a pair's data.
-    pub(crate) fn spill_holder(&self, holder: JsExpression<'a>, base_ty: &Type) -> String {
-        let data = self.unsized_field(base_ty.peel_references()).is_some();
-        let erased = self.erase_dyn.replace(data || self.erase_dyn.get());
-        let name = self.spill("place", holder, base_ty);
-        self.erase_dyn.set(erased);
-        name
-    }
-
-    /// The object whose field `field` is: `base` itself, or the data of its pair where it holds
-    /// a trait object. `None` where the field is that trait object, which is no place of its own.
-    pub(crate) fn field_holder(
-        &self,
-        base: JsExpression<'a>,
-        base_ty: &Type,
-        field_ty: &Type,
-    ) -> Option<JsExpression<'a>> {
-        match self.unsized_field(base_ty.peel_references()) {
-            None => Some(base),
-            Some(unsized_field) if *field_ty == unsized_field => None,
-            Some(_) => Some(self.js.member(base, DynField::Data.as_str())),
-        }
     }
 
     pub(super) fn std_field_read(&self, base: &Expression, field: &StdField) -> JsExpression<'a> {

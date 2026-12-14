@@ -43,19 +43,6 @@ export function getRefPoisonError<T>(error: PoisonError<T>): T {
 	return error.value;
 }
 
-/**
- * The error holding what `operation` makes of the guard: the guard of a lock of a trait object,
- * which the lock was taken through, paired again with the object's vtable.
- */
-export function mapPoisonError<T, U>(error: PoisonError<T>, operation: (guard: T) => U): PoisonError<U> {
-	return new PoisonError(operation(error.value));
-}
-
-/** `TryLockError` holding what `operation` makes of a poisoned lock's guard, as `mapPoisonError`. */
-export function mapTryLockError<T, U>(error: TryLockError<T>, operation: (guard: T) => U): TryLockError<U> {
-	return error.tag === "WouldBlock" ? error : { tag: "Poisoned", 0: mapPoisonError(error[0], operation) };
-}
-
 const POISONED = "poisoned lock: another task failed inside";
 
 export const DebugPoisonError: Debug<PoisonError<unknown>> = {

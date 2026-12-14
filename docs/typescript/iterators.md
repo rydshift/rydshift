@@ -42,13 +42,10 @@ from the resolved iterator result, and the iterator receives the element glue ne
 it has not yielded.
 
 An iterator trait object remains a `Dyn` pair, including its concrete layout and vtable, and is
-adapted to the runtime iterator only while an iterator operation steps it. Runtime wrappers around
-any trait object, including `Weak`, keep that same pair outside the wrapper. A struct whose last
-field holds a trait object, itself or through a `ManuallyDrop` or a struct whose last field does, is
-the data of such a pair; its destructor, generic over that field, is handed a view of the struct
-whose sized fields read and write the data and whose last field is the pair of what it holds
-(`drops/glue/adts.rs`), and so is any function of the crate that declares the struct generic over
-that field, as its `Deref` of `Wrap<T: ?Sized>` does (`expressions/arguments.rs`). A standard
+adapted to the runtime iterator only while an iterator operation steps it. A struct whose last
+field holds a trait object is dropped as Rust drops it, by the glue of the struct it was made of: its
+destructor is handed that struct, with the records it was built with (`Unsized.source`,
+`drops/glue/adts.rs`), and the object in the last field then drops by its vtable. A standard
 iterator whose items cross out of the runtime is held as a mapping of the runtime's own, and its
 `Debug` writes the iterator it maps (`IterDebug.crossed`, `types/iterators.rs`). A program iterator
 record is adapted from the program's `usize` representation to the runtime's number counts,

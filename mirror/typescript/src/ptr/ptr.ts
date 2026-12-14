@@ -11,7 +11,7 @@ import { deref, isRef, PlacedRef, type Ref, ref } from "../lang/ref.ts";
 import type { Clone, Debug, Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
-import { type Allocation, Rc } from "../rc/rc.ts";
+import { type Allocation, originOf, Rc, unsizedAllocation } from "../rc/rc.ts";
 import type { LayoutSize, RustLayout } from "../slice/sort/rust-layout.ts";
 import { utf8Length } from "../str/utf8.ts";
 import type { Slice } from "../vec/indexing.ts";
@@ -97,8 +97,9 @@ function isObject(value: unknown): value is object {
 
 /** Where the value of a counted pointer lies: in its allocation, which its clones share. */
 export function counted(shared: Rc<unknown>): PlaceAddress {
-	given.set(shared.allocation, shared.allocation);
-	return new PlaceAddress(shared.allocation, 0n);
+	const allocation = originOf(shared.allocation);
+	given.set(allocation, allocation);
+	return new PlaceAddress(allocation, 0n);
 }
 
 /** Whether `allocation` is the one that holds `value`. */
@@ -174,11 +175,13 @@ export function intoRawGeneric<T>(shared: Rc<T>): T | Ref<T> {
 	return placedGeneric(intoRaw(shared), counted(shared));
 }
 
-/** `into_raw` of an `Rc` of a trait object, which is that object with the `Rc` as its data. */
-export function dynIntoRaw<Vtable>(shared: Dyn<Vtable, Rc<unknown>>): Dyn<Vtable> {
-	const data = intoRaw(shared.data);
-	const pointer: Dyn<Vtable> = { data, layout: shared.layout, vtable: shared.vtable };
-	return isObject(data) ? pointer : dynPlaced(pointer, counted(shared.data));
+/** `into_raw` of an `Rc` of a trait object, which is that object. */
+export function dynIntoRaw<Vtable>(shared: Rc<Dyn<Vtable>>): Dyn<Vtable> {
+	const pointer = intoRaw(shared);
+	const data = pointer.data;
+	if (!isObject(data)) return dynPlaced(pointer, counted(shared));
+	given.set(data, originOf(shared.allocation));
+	return pointer;
 }
 
 /** `Rc::from_raw` and `Arc::from_raw`: the reference `into_raw` gave `pointer` for. */
@@ -189,10 +192,10 @@ export function fromRaw<T>(pointer: T | Ref<T> | null): Rc<T> {
 }
 
 /** `from_raw` of a pointer to a trait object. */
-export function dynFromRaw<Vtable>(pointer: Dyn<Vtable> | null): Dyn<Vtable, Rc<unknown>> {
+export function dynFromRaw<Vtable>(pointer: Dyn<Vtable> | null): Rc<Dyn<Vtable>> {
 	if (pointer === null) throw new Error("rydshift: `from_raw` of a null pointer");
-	const data = new Rc(allocationOf(pointer.place?.storage ?? pointer.data, pointer.data));
-	return { data, layout: pointer.layout, vtable: pointer.vtable };
+	const allocation = allocationOf(pointer.place?.storage ?? pointer.data, pointer.data);
+	return new Rc(unsizedAllocation(allocation, () => pointer));
 }
 
 /** `&*pointer`, which Rust's checks of undefined behavior refuse null, at `location`. */
@@ -276,8 +279,11 @@ const COUNTED_POINTER: Debug<Rc<unknown>> = {
 	fmt: (shared: Rc<unknown>, formatter: Formatter) => pointer(formatter, countedAddress(shared)),
 };
 
-const COUNTED_DYN_POINTER: Debug<Dyn<unknown, Rc<unknown>>> = {
-	fmt: (shared: Dyn<unknown, Rc<unknown>>, formatter: Formatter) => objectPointer(formatter, countedAddress(shared.data), vtableAddress(shared)),
+const COUNTED_DYN_POINTER: Debug<Rc<Dyn<unknown>>> = {
+	fmt: (shared: Rc<Dyn<unknown>>, formatter: Formatter) => {
+		const { data } = shared.value;
+		return objectPointer(formatter, isObject(data) ? address(data) : counted(shared).address, vtableAddress(shared.value));
+	},
 };
 
 const COUNTED_SLICE_POINTER: Debug<Rc<{ readonly length: number }>> = {
@@ -329,7 +335,7 @@ export function CountedPointer<T extends Rc<unknown>>(): Debug<T> {
 }
 
 /** `fmt::Pointer` of an `Rc` of a trait object. */
-export function CountedDynPointer<T extends Dyn<unknown, Rc<unknown>>>(): Debug<T> {
+export function CountedDynPointer<T extends Rc<Dyn<unknown>>>(): Debug<T> {
 	return COUNTED_DYN_POINTER;
 }
 

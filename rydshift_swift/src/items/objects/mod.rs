@@ -3,31 +3,29 @@
 //! directly through the impl witness and keep only the value and its drop glue. The object
 //! protocol refines those of the trait's supertraits, so Swift performs an upcast itself.
 //! A trait object of a trait of the standard library's is the runtime's (`standard.rs`). A struct
-//! of the crate's whose last field holds a trait object is made again around it (`fields.rs`).
+//! of the crate's whose last field holds a trait object is made again around it, and a shared
+//! pointer, a cell or a lock of one is a view of the one it was made of (`within/`).
 
 mod any;
 mod callables;
 pub(crate) mod calls;
-mod counted;
 mod declaration;
 pub(crate) mod errors;
-mod fields;
 mod holding;
 mod iterators;
 mod layout;
-mod levels;
 pub(crate) mod made;
 mod made_value;
 mod payloads;
-mod pointed;
 mod proved;
 mod shape;
 mod standard;
 mod standard_kinds;
 mod standard_upcasts;
-mod upcast;
+pub(crate) mod upcast;
 mod viewed;
 mod vtable_witness;
+pub(crate) mod within;
 
 pub(crate) use declaration::crossed::{
     Bounded, CrossedKey, CrossedObject, CrossingWay, ORIGINAL, Slot, SlotKind, original_name,

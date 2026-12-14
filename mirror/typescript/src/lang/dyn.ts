@@ -1,19 +1,15 @@
 import type { Formatter } from "../fmt/fmt.ts";
-import type { Location } from "./location.ts";
-import type { Clone } from "./traits.ts";
 import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import { type Ref, ref } from "./ref.ts";
-import { dropRc, Rc } from "../rc/rc.ts";
 import type { SortLayout } from "../slice/sort/layout.ts";
 import type { PLACED } from "./dyn-places.ts";
 
 /**
- * A pointer to a trait object: the value and its vtable. For `&dyn Trait` and `Box<dyn Trait>`
- * the data is the concrete value; for a trait object behind runtime wrappers
- * (`Rc<RefCell<dyn Trait>>`) it is those wrappers around it. The vtable holds the principal
- * trait's methods directly and every trait's record (principal and supertraits) under the
- * trait's name, so `Debug::fmt` and `Display::fmt` of one object stay distinct.
+ * A pointer to a trait object: the value and its vtable, whatever pointer it is behind. An `Rc`, a
+ * cell, a lock or a struct that holds one holds this as its value (`unsized.ts`). The vtable holds
+ * the principal trait's methods directly and every trait's record (principal and supertraits)
+ * under the trait's name, so `Debug::fmt` and `Display::fmt` of one object stay distinct.
  */
 export interface Dyn<Vtable, Data = unknown> {
 	readonly data: Data;
@@ -25,15 +21,6 @@ export interface Dyn<Vtable, Data = unknown> {
 
 interface FormatRecord {
   fmt(value: unknown, formatter: Formatter): unknown;
-}
-
-function isFormatRecord(value: unknown): value is FormatRecord {
-  return typeof value === "object" && value !== null && "fmt" in value &&
-    typeof value.fmt === "function";
-}
-
-function hasKey<Key extends PropertyKey>(value: object, key: Key): value is Record<Key, unknown> {
-  return key in value;
 }
 
 /** The concrete layout of a sized trait object. */
@@ -60,14 +47,6 @@ function isLayout(value: unknown): value is SortLayout {
     typeof value.align === "number";
 }
 
-function formatRecord(vtable: unknown, trait: FormatTrait): FormatRecord {
-  if (typeof vtable === "object" && vtable !== null && hasKey(vtable, trait)) {
-    const record = vtable[trait];
-    if (isFormatRecord(record)) return record;
-  }
-  throw new TypeError(`trait object has no ${trait} formatting record`);
-}
-
 type FormatTrait =
   | "Debug"
   | "Display"
@@ -92,25 +71,6 @@ export interface ThroughVtable<Trait extends FormatTrait> {
 function through<Trait extends FormatTrait>(trait: Trait): ThroughVtable<Trait> {
   return {
     fmt: (value, formatter) => value.vtable[trait].fmt(value.data, formatter),
-  };
-}
-
-/**
- * The formatting record of a trait object behind runtime wrappers (`Ref<dyn Trait>`,
- * `Rc<RefCell<dyn Trait>>`). `build` makes the wrappers' record from the record of what they
- * hold, which here dispatches through the vtable of the value being formatted.
- */
-export function wrapped<Trait extends FormatTrait, Data>(
-  trait: Trait,
-  build: (
-    inner: FormatRecord,
-  ) => { fmt(value: Data, formatter: Formatter): unknown },
-): { fmt(value: Dyn<unknown, Data>, formatter: Formatter): unknown } {
-  return {
-    fmt: (value, formatter) =>
-      build({
-        fmt: (concrete, inner) => formatRecord(value.vtable, trait).fmt(concrete, inner),
-      }).fmt(value.data, formatter),
   };
 }
 
@@ -181,26 +141,6 @@ function owns(value: unknown): value is Owning {
  */
 export function drop(object: unknown): undefined {
   if (owns(object)) object.vtable[DROP_GLUE](object.data);
-}
-
-/** Whether `value` is a trait object whose data is a shared pointer. */
-export function isWrappedRc(
-  value: unknown,
-): value is Dyn<unknown, Rc<unknown>> {
-  return typeof value === "object" && value !== null && "data" in value &&
-    "vtable" in value && value.data instanceof Rc;
-}
-
-/** Drops a trait object behind an `Rc`, including its erased value when the last owner leaves. */
-export function dropWrappedRc(value: Dyn<unknown, Rc<unknown>>): undefined {
-  if (dropRc(value.data)) {
-    drop({ data: value.data.value, layout: value.layout, vtable: value.vtable });
-  }
-}
-
-/** Borrows the trait object held by a shared pointer without changing its ownership. */
-export function unwrapRc<Vtable, Data>(value: Dyn<Vtable, Rc<Data>>): Dyn<Vtable, Data> {
-  return { data: value.data.value, layout: value.layout, vtable: value.vtable };
 }
 
 /** The vtable of `dyn Any`: the identity of the type of the value beside it. */
@@ -284,17 +224,3 @@ export const LowerExp: ThroughVtable<"LowerExp"> = through("LowerExp");
 export const UpperExp: ThroughVtable<"UpperExp"> = through("UpperExp");
 
 export const Pointer: ThroughVtable<"Pointer"> = through("Pointer");
-
-/**
- * The `Clone` of a wrapper of the runtime's that holds a trait object, which is the pair of the wrapper and the
- * vtable: the wrapper's clone, beside the same layout and vtable.
- */
-export function ClonePair<Vtable, Data>(data: Clone<Data>): Clone<Dyn<Vtable, Data>> {
-	return {
-		clone: (pair: Dyn<Vtable, Data>, at?: Location) => ({
-			data: data.clone(pair.data, at),
-			layout: pair.layout,
-			vtable: pair.vtable,
-		}),
-	};
-}

@@ -1,12 +1,14 @@
 //! A call of a trait's method through a record or a trait object: what it hands for the
 //! generics the method declares itself, and the caller's location its calls hand.
 
+use crate::runtime::javascript::RcField;
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Call, ConstArgument, Proof, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::item::{Item, RequirementCaller};
 use rydshift_ir::layout::LayoutSite;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{CallerLocation, SpanId, SymbolId};
 use rydshift_ir::types::Type;
 
@@ -118,7 +120,17 @@ impl<'a> TsCodegen<'_, 'a> {
             &receiver_ir.ty
         };
         let receiver = self.js.call(self.runtime(RuntimeValue::Deref), [receiver]);
-        let object = self.spill("dyn", receiver, held_ty);
+        let pointer = self.spill("dyn", receiver, held_ty);
+        // A method that takes `Rc<Self>` is handed the pointer its object's was made of.
+        let counted = counts_object(held_ty);
+        let object = if counted {
+            let value = self
+                .js
+                .member(self.js.ident(&pointer), RcField::Value.as_str());
+            self.spill_inferred("object", value)
+        } else {
+            pointer.clone()
+        };
         let mut call_arguments = Vec::new();
         let Some(holder) = self.vtable_holder(
             self.js.ident(&object),
@@ -158,7 +170,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     Some(Type::Reference { mutable: true, .. })
                 )
         });
-        call_arguments.push(if by_mutable_reference {
+        call_arguments.push(if counted {
+            self.counted_value(self.js.ident(&pointer), self.js.ty_unknown())
+        } else if by_mutable_reference {
             self.object_place(self.js.ident(&object))
         } else {
             self.js
@@ -184,5 +198,32 @@ impl<'a> TsCodegen<'_, 'a> {
             self.js.member(holder, &value_case(&symbol.name)),
             call_arguments,
         )
+    }
+}
+
+/// Whether `ty`, a receiver, is a shared pointer to a trait object, pinned or not.
+pub(crate) fn counts_object(ty: &Type) -> bool {
+    match ty {
+        Type::Std(StdType::Pin, held) => held.first().is_some_and(counts_object),
+        Type::Std(StdType::Rc, held) => matches!(held.first(), Some(Type::TraitObject(_))),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Reference { .. }
+        | Type::RawPointer { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::Adt(..)
+        | Type::TraitObject(_)
+        | Type::Host(_)
+        | Type::Std(..) => false,
     }
 }

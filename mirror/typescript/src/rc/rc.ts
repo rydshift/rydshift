@@ -19,7 +19,6 @@ import { writeStrFormatter } from "../fmt/fmt.ts";
 import { forwardPartialOrd, notEqual } from "../cmp/cmp.ts";
 import { stdAt } from "../lang/std-site.ts";
 import { RC_EQ_IDENTITY_VALUE, RC_EQ_VALUE, RC_MAKE_MUT_CLONE_VALUE } from "../lang/std-locations.ts";
-import type { Dyn } from "../lang/dyn.ts";
 
 /**
  * An allocation's value and the references the program holds of it. One shared with an island
@@ -67,11 +66,63 @@ export interface Link<T> {
   sever(allocation: Allocation<T>): undefined;
 }
 
+/**
+ * The allocation of an `Rc` unsized: its value is the object `make` makes of `origin`'s, once it
+ * is read, as the value of one a `Weak` was made of may not be there yet. The counts are `origin`'s.
+ */
+class UnsizedAllocation<S, T> {
+  private made: { value: T } | undefined = undefined;
+
+  constructor(readonly origin: Allocation<S>, private readonly make: (held: { value: S }) => T) {}
+
+  get value(): T {
+    this.made ??= { value: this.make(this.origin) };
+    return this.made.value;
+  }
+
+  set value(value: T) {
+    this.made = { value };
+  }
+
+  get strong(): number {
+    return this.origin.strong;
+  }
+
+  set strong(count: number) {
+    this.origin.strong = count;
+  }
+
+  get weak(): number {
+    return this.origin.weak;
+  }
+
+  set weak(count: number) {
+    this.origin.weak = count;
+  }
+
+  get link(): Link<unknown> | undefined {
+    return this.origin.link;
+  }
+}
+
+/** The allocation that `source` is, its value the object `make` makes of what it holds. */
+export function unsizedAllocation<S, T>(source: Allocation<S>, make: (held: { value: S }) => T): Allocation<T> {
+  return new UnsizedAllocation(source, make);
+}
+
+/** The allocation `allocation` is, as it was made: the one whose counts it shares, where it was unsized. */
+export function originOf<T>(allocation: Allocation<unknown>): Allocation<T> {
+  let origin = allocation;
+  while (origin instanceof UnsizedAllocation) origin = origin.origin;
+  const made: { allocation: Allocation<T> } = Object.assign(Object.create(null), { allocation: origin });
+  return made.allocation;
+}
+
 /** Tells the link of `allocation`, if any, of `change`: true where no strong reference is left. */
 function told<T>(allocation: Allocation<T>, change: Change): boolean {
   const link = allocation.link;
   if (link === undefined) return allocation.strong === 0;
-  return link.changed(allocation, change);
+  return link.changed(originOf(allocation), change);
 }
 
 /** The allocation's strong count, on both sides where it is shared. */
@@ -90,7 +141,7 @@ function unique<T>(allocation: Allocation<T>): boolean {
   if (link === undefined) return allocation.strong === 1 && allocation.weak === 0;
   const counts = link.counts();
   if (counts.strong !== 1 || counts.weak !== 0) return false;
-  link.sever(allocation);
+  link.sever(originOf(allocation));
   return true;
 }
 
@@ -118,8 +169,8 @@ export function clone<T>(source: Rc<T>): Rc<T> {
   return new Rc(source.allocation);
 }
 
-export function strongCountRc<T>(source: Rc<T> | Dyn<unknown, Rc<unknown>>): number {
-  return strongOf((source instanceof Rc ? source : source.data).allocation);
+export function strongCountRc<T>(source: Rc<T>): number {
+  return strongOf(source.allocation);
 }
 
 export function weakCountRc<T>(source: Rc<T>): number {
@@ -127,7 +178,7 @@ export function weakCountRc<T>(source: Rc<T>): number {
 }
 
 export function ptrEq<T>(left: Rc<T>, right: Rc<T>): boolean {
-  return left.allocation === right.allocation;
+  return left.allocation === right.allocation || originOf(left.allocation) === originOf(right.allocation);
 }
 
 export function downgrade<T>(source: Rc<T>): Weak<T> {
@@ -337,7 +388,7 @@ export function upgrade<T>(self: Weak<T>): Option<Rc<T>> {
     return some(fromUpgraded(allocation));
   }
   // Where the program holds no strong reference, the island may.
-  if (allocation.link?.upgrade(allocation) !== true) return null;
+  if (allocation.link?.upgrade(originOf(allocation)) !== true) return null;
   allocation.strong += 1;
   return some(fromUpgraded(allocation));
 }

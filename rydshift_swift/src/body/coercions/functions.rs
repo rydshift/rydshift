@@ -1,5 +1,5 @@
-//! Function values as `dyn Fn…` objects behind a box, a reference, an `Rc`, a `Weak`, or an `Rc`
-//! of a `RefCell`.
+//! Function values as `dyn Fn…` objects behind a box or a reference, and behind whatever else
+//! holds one (`items/objects/within/`).
 
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -7,6 +7,8 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Ty, Type};
 
 use crate::body::Lowering;
+use crate::items::objects::upcast::function_behind;
+use crate::items::objects::within::Unsizing;
 use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 
@@ -23,6 +25,10 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let mut value = self.value(operand, out)?;
+        if !function_behind(ty) {
+            let types = (&operand.ty, ty);
+            return self.unsized_pointer(value, types, &Unsizing::Function(trait_id), span, out);
+        }
         let located = self.module.takes_locations(&operand.ty);
         // A `&mut` of a function is its place, which the object reads the function from.
         let place = matches!(
@@ -91,45 +97,10 @@ impl<'ir> Lowering<'ir, '_> {
                     },
                 ]));
             }
-            (
-                Type::Std(kind @ (StdType::Rc | StdType::Weak), sources),
-                Type::Std(target_kind, targets),
-            ) if kind == target_kind
-                && let (Some(source), Some(target)) = (sources.first(), targets.first()) =>
-            {
-                // An `Rc` of a `RefCell` keeps the cell's borrows as well as the allocation's counts.
-                if *kind == StdType::Rc
-                    && let (
-                        Type::Std(StdType::RefCell, cells),
-                        Type::Std(StdType::RefCell, objects),
-                    ) = (source, target)
-                    && let (Some(concrete), Some(object)) = (cells.first(), objects.first())
-                {
-                    let making = self.function_object_making(concrete, object, trait_id, span)?;
-                    let cell = self.fresh("cell");
-                    let cell_making = SwiftExpression::Closure {
-                        params: vec![(
-                            cell.clone(),
-                            Runtime::MutRef.ty(vec![self.ty(source, span)?]),
-                        )],
-                        throws: None,
-                        output: self.ty(target, span)?,
-                        body: vec![Statement::Return(Some(
-                            SwiftExpression::name(&cell)
-                                .member("value")
-                                .member("unsized")
-                                .call(vec![making]),
-                        ))],
-                    };
-                    return Some(value.member("unsized").call(vec![cell_making]));
-                }
-                let making = self.function_object_making(source, target, trait_id, span)?;
-                return Some(value.member("unsized").call(vec![making]));
-            }
             _ => {
                 self.module.error(
                     span,
-                    "rydshift: a function-object coercion reached Swift lowering outside its box, reference, shared pointer or pinned-box representation",
+                    "rydshift: a function-object coercion outside a box, a reference or a pin of one",
                 );
                 return None;
             }
@@ -143,39 +114,30 @@ impl<'ir> Lowering<'ir, '_> {
         Some(object)
     }
 
-    /// What makes the `Owning` of a `dyn Fn…` of `target` of a `&mut` of the place a function
-    /// value of `source` is in: the function, which a tracked one is handed its locations by.
-    fn function_object_making(
+    /// The `Owning` of a `dyn Fn…` of `held`, a function value of `source` behind what holds it: the
+    /// function, which a tracked one is handed its locations by.
+    pub(crate) fn placed_function(
         &mut self,
+        held: SwiftExpression,
         source: &Type,
-        target: &Type,
         trait_id: StdTrait,
         span: SpanId,
+        out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let place = self.fresh("place");
-        let held = SwiftExpression::Name(place.clone()).member("value");
-        let mut body = Vec::new();
         let callable = if self.module.takes_locations(source) {
-            // Through the `&mut`, which drops nothing of the function it reaches.
+            // Through a `&mut`, which drops nothing of the function it reaches.
             let borrowed = Type::Reference {
                 mutable: true,
                 pointee: Ty::new(source.clone()),
             };
-            self.trait_object_callable(held, &borrowed, trait_id, span, &mut body)?
+            self.trait_object_callable(held, &borrowed, trait_id, span, out)?
         } else {
             held
         };
-        let object = if self.module.is_owning(source) {
+        Some(if self.module.is_owning(source) {
             callable
         } else {
             crate::runtime::owning::owning_of(callable)
-        };
-        body.push(Statement::Return(Some(object)));
-        Some(SwiftExpression::Closure {
-            params: vec![(place, Runtime::MutRef.ty(vec![self.ty(source, span)?]))],
-            throws: None,
-            output: self.ty(target, span)?,
-            body,
         })
     }
 }

@@ -12,7 +12,6 @@ use super::super::super::expressions::pointer_records::pointed_at;
 use super::super::super::runtime::RuntimeValue;
 use super::super::super::runtime::records::RefRecordMethod;
 use super::super::super::runtime::trait_records::TraitRecordMember;
-use super::super::super::runtime::types::RuntimeType;
 
 impl<'a> TsCodegen<'_, 'a> {
     pub(super) fn standard_type_record(
@@ -35,39 +34,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(pointer) = pointed_at(&bound.trait_ref.self_ty, member) {
             return self.pointer_record(member, pointer, bound.layouts, span);
         }
-        // A clone of a shared pointer shares its value, so the record takes none for it. One that
-        // holds a trait object is its pair with the vtable, whose clone shares the value beside
-        // the same vtable; a method of the pointer is lowered on the pointer the pair holds.
-        if member == TraitRecordMember::Clone
-            && !self.erase_dyn.get()
-            && let shared @ Type::Std(StdType::Rc, arguments) =
-                bound.trait_ref.self_ty.peel_references()
-            && let Some(Type::TraitObject(object)) = self.fat_tail(shared)
-        {
-            let outer = self.erase_dyn.replace(true);
-            let held: Vec<_> = arguments
-                .iter()
-                .map(|argument| self.compile_type(argument))
-                .collect();
-            let data = self.runtime_type_with_arguments(
-                RuntimeType::Rc,
-                arguments
-                    .iter()
-                    .map(|argument| self.compile_type(argument))
-                    .collect(),
-            );
-            self.erase_dyn.set(outer);
-            let pointer = self.js.call_typed(
-                self.runtime_member(RuntimeValue::Rc, member.as_str()),
-                held,
-                [],
-            );
-            return Some(self.js.call_typed(
-                self.runtime_member(RuntimeValue::Dyn, "ClonePair"),
-                vec![self.dyn_vtable_type(&object)?, data],
-                [pointer],
-            ));
-        }
+        // A clone of a shared pointer shares its value, so the record takes none for it.
         if member == TraitRecordMember::Clone
             && let Type::Std(StdType::Rc, arguments) = bound.trait_ref.self_ty.peel_references()
         {

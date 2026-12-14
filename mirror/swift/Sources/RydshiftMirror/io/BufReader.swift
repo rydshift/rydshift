@@ -1,8 +1,5 @@
-/// `io::BufReader<R>`: a reader read through a buffer of its own, as Rust's reads it. The buffer is
-/// one array the reader keeps for its life, and whether it is initialized is kept as Rust keeps it,
-/// so a reader of the program's sees zeros or what an earlier fill left in it, as it does in Rust.
-public final class BufReader<Reader> {
-    public var inner: Reader
+/// A `BufReader`'s buffer, which a view of it as a reader of a trait object shares.
+final class ReadAhead {
     var buf: [UInt8]
     /// The bytes read ahead and not yet consumed are `buf[pos..<filled]`.
     var pos = 0
@@ -10,18 +7,46 @@ public final class BufReader<Reader> {
     /// Whether a read has initialized the whole buffer.
     var initialized = false
 
-    init(_ inner: Reader, _ buf: [UInt8], pos: Swift.Int, filled: Swift.Int, initialized: Swift.Bool) {
-        self.inner = inner
-        self.buf = buf
-        self.pos = pos
-        self.filled = filled
-        self.initialized = initialized
+    init(_ buf: [UInt8]) { self.buf = buf }
+}
+
+/// `io::BufReader<R>`: a reader read through a buffer of its own, as Rust's reads it. The buffer is
+/// one array the reader keeps for its life, and whether it is initialized is kept as Rust keeps it,
+/// so a reader of the program's sees zeros or what an earlier fill left in it, as it does in Rust.
+public final class BufReader<Reader> {
+    public var inner: Reader
+    private var ahead: ReadAhead
+
+    var buf: [UInt8] {
+        get { ahead.buf }
+        _modify { yield &ahead.buf }
     }
+    var pos: Swift.Int {
+        get { ahead.pos }
+        set { ahead.pos = newValue }
+    }
+    var filled: Swift.Int {
+        get { ahead.filled }
+        set { ahead.filled = newValue }
+    }
+    var initialized: Swift.Bool {
+        get { ahead.initialized }
+        set { ahead.initialized = newValue }
+    }
+
+    private init(_ inner: Reader, _ ahead: ReadAhead) {
+        self.inner = inner
+        self.ahead = ahead
+    }
+
+    /// The reader unsized: of `object`, a trait object made of what this one reads, through the
+    /// buffer the two share.
+    public func around<Object>(_ object: Object) -> BufReader<Object> { BufReader<Object>(object, ahead) }
 
     public static func new(_ inner: Reader) -> BufReader<Reader> { withCapacity(8 * 1024, inner) }
 
     public static func withCapacity(_ capacity: Swift.UInt, _ inner: Reader) -> BufReader<Reader> {
-        BufReader(inner, [UInt8](repeating: 0, count: Swift.Int(capacity)), pos: 0, filled: 0, initialized: false)
+        BufReader(inner, ReadAhead([UInt8](repeating: 0, count: Swift.Int(capacity))))
     }
 
     public func getRef() -> Reader { inner }
@@ -100,8 +125,8 @@ public final class BufReader<Reader> {
 
     /// `mem::replace` of the reader a `&mut` is, and an assignment through one.
     public func replace(with other: BufReader<Reader>) -> BufReader<Reader> {
-        let old = BufReader(inner, buf, pos: pos, filled: filled, initialized: initialized)
-        (inner, buf, pos, filled, initialized) = (other.inner, other.buf, other.pos, other.filled, other.initialized)
+        let old = BufReader(inner, ahead)
+        (inner, ahead) = (other.inner, other.ahead)
         return old
     }
 
@@ -109,10 +134,7 @@ public final class BufReader<Reader> {
     public func swap(with other: BufReader<Reader>) {
         if self === other { return }
         Swift.swap(&inner, &other.inner)
-        Swift.swap(&buf, &other.buf)
-        Swift.swap(&pos, &other.pos)
-        Swift.swap(&filled, &other.filled)
-        Swift.swap(&initialized, &other.initialized)
+        Swift.swap(&ahead, &other.ahead)
     }
 
     /// `seek_relative`: within what is read ahead, moved there; past it, a seek of the inner reader.

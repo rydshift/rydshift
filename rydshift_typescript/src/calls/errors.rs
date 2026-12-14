@@ -47,13 +47,6 @@ impl<'a> TsCodegen<'_, 'a> {
             let target = || {
                 if let Type::Reference { .. } = self_ty {
                     Some(value())
-                } else if matches!(self_ty, Type::Std(StdType::Rc, _))
-                    && self.fat_tail(self_ty).is_some()
-                {
-                    Some(self.js.call(
-                        self.runtime_member(RuntimeValue::Dyn, DynRecord::UnwrapRc.as_str()),
-                        [value()],
-                    ))
                 } else {
                     self.shared_target(self_ty, value())
                 }

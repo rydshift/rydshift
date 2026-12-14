@@ -1,11 +1,27 @@
+/// What a `BufWriter` holds to write, which a view of it as a writer of a trait object shares.
+final class WriteBuffer {
+    var buf: Vec<UInt8>
+    var panicked = false
+
+    init(_ buf: Vec<UInt8>) { self.buf = buf }
+}
+
 /// `io::BufWriter<W>`: a writer written through a buffer of its own, as Rust's writes it, the writer
 /// it wraps reached by the witness it was made with, so its drop flushes what it buffered through
 /// it unless that writer panicked; and the errors a writer given back reports.
 public final class BufWriter<Writer> {
     public var inner: Writer
-    var buf: Vec<UInt8>
+    private var held: WriteBuffer
+
+    var buf: Vec<UInt8> {
+        get { held.buf }
+        set { held.buf = newValue }
+    }
     /// Whether the inner writer panicked in a write, which leaves the buffer to no flush.
-    var panicked = false
+    var panicked: Swift.Bool {
+        get { held.panicked }
+        set { held.panicked = newValue }
+    }
     var writeInner: (MutRef<Writer>, ArraySlice<UInt8>) throws(Panic) -> RustResult<Swift.UInt, IoError>
     var writeAllInner: (MutRef<Writer>, ArraySlice<UInt8>) throws(Panic) -> RustResult<(), IoError>
     var flushInner: (MutRef<Writer>) throws(Panic) -> RustResult<(), IoError>
@@ -14,7 +30,7 @@ public final class BufWriter<Writer> {
 
     init<Writing: IoWriteWitness>(_ inner: Writer, _ buf: Vec<UInt8>, _ writing: Writing.Type) where Writing.Value == Writer {
         self.inner = inner
-        self.buf = buf
+        self.held = WriteBuffer(buf)
         self.writeInner = { (place: MutRef<Writer>, bytes: ArraySlice<UInt8>) throws(Panic) in try Writing.write(place, bytes) }
         self.writeAllInner = { (place: MutRef<Writer>, bytes: ArraySlice<UInt8>) throws(Panic) in try Writing.writeAll(place, bytes) }
         self.flushInner = { (place: MutRef<Writer>) throws(Panic) in try Writing.flush(place) }
@@ -49,8 +65,7 @@ public final class BufWriter<Writer> {
     public func swap(with other: BufWriter<Writer>) {
         if self === other { return }
         Swift.swap(&inner, &other.inner)
-        Swift.swap(&buf, &other.buf)
-        Swift.swap(&panicked, &other.panicked)
+        Swift.swap(&held, &other.held)
         Swift.swap(&writeInner, &other.writeInner)
         Swift.swap(&writeAllInner, &other.writeAllInner)
         Swift.swap(&flushInner, &other.flushInner)
@@ -69,13 +84,33 @@ public final class BufWriter<Writer> {
         isWriteVectored: @escaping (Writer) -> Swift.Bool
     ) {
         self.inner = inner
-        self.buf = buf
-        self.panicked = panicked
+        held = WriteBuffer(buf)
+        held.panicked = panicked
         writeInner = write
         writeAllInner = writeAll
         flushInner = flush
         writeVectoredInner = writeVectored
         isWriteVectoredInner = isWriteVectored
+    }
+
+    /// This writer unsized: of `object`, a trait object made of what it writes to. The two share the
+    /// buffer, and the object's `Write` is that of what it was made of.
+    public func around<Object>(_ object: Object) -> BufWriter<Object> { BufWriter<Object>(object, viewing: self) }
+
+    private init<Source>(_ object: Writer, viewing source: BufWriter<Source>) {
+        inner = object
+        held = source.held
+        writeInner = { (_: MutRef<Writer>, bytes: ArraySlice<UInt8>) throws(Panic) in
+            try source.writeInner(source.innerPlace, bytes)
+        }
+        writeAllInner = { (_: MutRef<Writer>, bytes: ArraySlice<UInt8>) throws(Panic) in
+            try source.writeAllInner(source.innerPlace, bytes)
+        }
+        flushInner = { (_: MutRef<Writer>) throws(Panic) in try source.flushInner(source.innerPlace) }
+        writeVectoredInner = { (_: MutRef<Writer>, buffers: ArraySlice<ArraySlice<UInt8>>) throws(Panic) in
+            try source.writeVectoredInner(source.innerPlace, buffers)
+        }
+        isWriteVectoredInner = { (_: Writer) in source.isWriteVectoredInner(source.inner) }
     }
 
     var spare: Swift.Int { Swift.Int(buf.capacity) - buf.elements.count }

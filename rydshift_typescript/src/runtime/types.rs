@@ -82,7 +82,6 @@ runtime_names! {
         RangeFrom => "RangeFromType",
         Ref => "Ref",
         Rc => "RcType",
-        RcValue => "RcValue",
         Weak => "WeakType",
         Cell => "CellType",
         RefCell => "RefCellType",

@@ -14,7 +14,6 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::config_unknown_key` | held | held | not held | not held |
 | `fail::dependency_reached` | held | held | not held | not held |
 | `fail::foreign_function` | held | n/a | n/a | n/a |
-| `fail::held_trait_objects` | held | held | not held | not held |
 | `fail::host_attributes` | held | n/a | n/a | n/a |
 | `fail::host_bindings` | held | n/a | n/a | n/a |
 | `fail::host_unreached` | n/a | held | n/a | n/a |

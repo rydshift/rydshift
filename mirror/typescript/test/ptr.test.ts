@@ -31,7 +31,8 @@ import {
 	ThinOrd,
 	ThinPointer,
 } from "../src/ptr/ptr.ts";
-import { clone, newRc, strongCountRc } from "../src/rc/rc.ts";
+import { rc } from "../src/lang/unsized.ts";
+import { clone, newRc, ptrEq, strongCountRc } from "../src/rc/rc.ts";
 import { Handle, WideHandle } from "../src/island/handle.ts";
 import { written } from "./island-probe.ts";
 
@@ -143,7 +144,7 @@ describe("raw pointers", () => {
 	it("gives the object of a shared trait object as a pointer to it", () => {
 		const point = { x: 3 };
 		const vtable = {};
-		const raw = dynIntoRaw({ data: newRc(point), vtable });
+		const raw = dynIntoRaw(rc(newRc(point), (held) => ({ data: held.value, vtable })));
 		expect(raw.data).toBe(point);
 		expect(raw.vtable).toBe(vtable);
 	});
@@ -157,9 +158,9 @@ describe("raw pointers", () => {
 		const place = counted(number);
 		expect(fromRaw(placed(fixed(number.value), place)).allocation).toBe(number.allocation);
 		const vtable = {};
-		const object = dynFromRaw(dynIntoRaw({ data: shared, vtable }));
-		expect(object.data.allocation).toBe(shared.allocation);
-		expect(object.vtable).toBe(vtable);
+		const object = dynFromRaw(dynIntoRaw(rc(shared, (held) => ({ data: held.value, vtable }))));
+		expect(ptrEq(object, rc(shared, (held) => ({ data: held.value, vtable })))).toBe(true);
+		expect(object.value.vtable).toBe(vtable);
 	});
 
 	it("refuses to take back a pointer no reference was given for", () => {

@@ -1,11 +1,14 @@
 //! `Any` and `TypeId`: a type's identity is the hash rustc's `TypeId` holds of it, which names
 //! each type of the program apart.
 
+use crate::runtime::javascript::RcField;
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::any::{AnyFunction, Downcast, Identified};
 use rydshift_ir::symbol::SpanId;
+use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
 use super::super::runtime::RuntimeValue;
@@ -99,7 +102,16 @@ impl<'a> TsCodegen<'_, 'a> {
         let (Some(object), Some(argument)) = (values.into_iter().next(), arguments.first()) else {
             return self.rejected(span, "rydshift: a downcast without its trait object");
         };
-        let pair = self.spill("object", object, &argument.ty);
+        // A shared pointer holds the object as its value, and shares its allocation with the
+        // pointer it was made of, which a downcast of it is.
+        let counted = matches!(argument.ty, Type::Std(StdType::Rc, _));
+        let pointer = self.spill("object", object, &argument.ty);
+        let pair = if counted {
+            let value = js.member(js.ident(&pointer), RcField::Value.as_str());
+            self.spill_inferred("held", value)
+        } else {
+            pointer.clone()
+        };
         let identity_name = self.temp("identity");
         self.push(js.let_decl(&identity_name, None, Some(identity), true));
         let identity = || js.ident(&identity_name);
@@ -140,8 +152,16 @@ impl<'a> TsCodegen<'_, 'a> {
             },
             Downcast::Boxed => js.conditional(
                 holds,
-                js.call(self.runtime(RuntimeValue::Ok), [data()]),
-                js.call(self.runtime(RuntimeValue::Err), [js.ident(&pair)]),
+                js.call(
+                    self.runtime(RuntimeValue::Ok),
+                    [match named {
+                        Some(named) if counted => {
+                            self.counted_value(js.ident(&pointer), self.compile_type(named))
+                        }
+                        Some(_) | None => data(),
+                    }],
+                ),
+                js.call(self.runtime(RuntimeValue::Err), [js.ident(&pointer)]),
             ),
         }
     }

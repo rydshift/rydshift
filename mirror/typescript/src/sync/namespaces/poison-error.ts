@@ -4,6 +4,5 @@ export {
 	DisplayPoisonError as Display,
 	intoInnerPoisonError as intoInner,
 	getRefPoisonError as getRef,
-	mapPoisonError as map,
 	newPoisonError as new,
 } from "../sync.ts";

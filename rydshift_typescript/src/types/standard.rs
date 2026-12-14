@@ -165,7 +165,6 @@ impl<'a> TsCodegen<'_, 'a> {
             // with its value's layout and its vtable.
             Type::Std(StdType::Box, arguments)
                 if let Some(Type::TraitObject(object)) = arguments.first()
-                    && !self.erase_dyn.get()
                     && !self.erased_objects.borrow().iter().any(
                         |erased| matches!(erased, Type::TraitObject(held) if held == object),
                     )
@@ -388,18 +387,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::AssertUnwindSafe, arguments) => {
                 self.wrapper_type(RuntimeType::AssertUnwindSafe, arguments)
             }
-            // A shared pointer of a type parameter may hold a trait object, whose vtable
-            // travels beside the pointer.
-            Type::Std(StdType::Rc, arguments) => {
-                if arguments
-                    .first()
-                    .is_some_and(|argument| self.parameter_maybe_unsized(argument))
-                {
-                    self.wrapper_type(RuntimeType::RcValue, arguments)
-                } else {
-                    self.wrapper_type(RuntimeType::Rc, arguments)
-                }
-            }
+            Type::Std(StdType::Rc, arguments) => self.wrapper_type(RuntimeType::Rc, arguments),
             Type::Std(StdType::LocalKey, arguments) => {
                 self.wrapper_type(RuntimeType::LocalKey, arguments)
             }

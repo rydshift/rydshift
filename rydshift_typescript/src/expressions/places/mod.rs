@@ -50,7 +50,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 field,
             } => match self.naming.fields.get(&(*symbol, *variant, *field)) {
                 Some(key) => self.field_given(
-                    self.struct_field(self.compile_place(base), &base.ty, key, &place.ty),
+                    self.js.member(self.compile_place(base), key),
                     FieldPlace {
                         symbol: *symbol,
                         variant: *variant,
@@ -267,10 +267,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 variant,
                 field,
             } => match self.naming.fields.get(&(*symbol, *variant, *field)) {
-                // What is assigned to is sized, so it is never a trait object a struct holds.
-                Some(key) => self
-                    .field_holder(self.compile_place(base), &base.ty, &target.ty)
-                    .map(|holder| self.js.target_member(holder, key)),
+                Some(key) => Some(self.js.target_member(self.compile_place(base), key)),
                 None => {
                     self.error(span, "rydshift: assignment field has no output name");
                     None

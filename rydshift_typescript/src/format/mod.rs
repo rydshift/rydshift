@@ -16,7 +16,6 @@ mod library_calls;
 mod operators;
 mod option_deref;
 mod option_result;
-mod paired;
 mod panics;
 mod paths;
 mod proc_macro;
@@ -54,14 +53,12 @@ use super::calls::shunted::shunted;
 use super::calls::string::StringCall;
 use super::expressions::comparisons::ComparisonCall;
 use super::runtime::RuntimeValue;
-use super::runtime::dynamic::DynField;
 use super::runtime::library::net_namespace;
 use super::runtime::methods::DurationMethod;
 use super::runtime::methods::member_case;
 use super::runtime::scalars::CharMethod;
 use super::runtime::trait_records::TraitMethod;
 use super::untranslated::Untranslated;
-use helpers::wrapper_method;
 
 /// A call of a standard item: the item, the proof of each bound it is called with, and the
 /// layouts of what it sorts.
@@ -89,7 +86,6 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(family) = Untranslated::of_item(item) {
             return self.reject_untranslated(family, span);
         }
-        let js = &self.js;
         // A function that can drop a value it is given is generated for values with drop glue
         // only where the runtime is handed that glue.
         let receiver = arguments
@@ -139,52 +135,8 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let mut values = self.operands(arguments);
         let released = self.released_closures(item, arguments, output, &mut values);
-        let receiver_ty = arguments
-            .first()
-            .map(|receiver| receiver.ty.peel_references());
-        let on_fat_pointer =
-            receiver_ty.is_some_and(|ty| self.fat_tail(ty).is_some()) && wrapper_method(item);
-        if !on_fat_pointer {
-            let made = self.std_call_with(call, arguments, output, span, values);
-            return self.closures_released(made, &released, output);
-        }
-        // A method of a fat pointer works on the wrapper it holds. What comes back still
-        // points to the trait object, so it takes the vtable along.
-        let mut vtable = None;
-        let values = values
-            .into_iter()
-            .zip(arguments)
-            .map(|(value, argument)| {
-                if Some(argument.ty.peel_references()) != receiver_ty {
-                    return value;
-                }
-                // A `&mut` of the pair may be a reference object to the place that holds it,
-                // which a write through it replaces whole: the pair is what that holds.
-                let (value, held_ty) = if let Type::Reference {
-                    mutable: true,
-                    pointee,
-                } = &argument.ty
-                {
-                    (
-                        js.call(self.runtime(RuntimeValue::Deref), [value]),
-                        pointee.as_ref(),
-                    )
-                } else {
-                    (value, &argument.ty)
-                };
-                let name = self.spill("fat", value, held_ty);
-                vtable.get_or_insert_with(|| name.clone());
-                js.member(js.ident(&name), DynField::Data.as_str())
-            })
-            .collect();
-        let outer = self.erase_dyn.replace(true);
         let made = self.std_call_with(call, arguments, output, span, values);
-        let result = self.closures_released(made, &released, output);
-        self.erase_dyn.set(outer);
-        match vtable {
-            Some(holder) => self.paired_fat(result, output, &holder),
-            None => result,
-        }
+        self.closures_released(made, &released, output)
     }
 
     /// `item` called on operand values that are already computed. A function Rust tracks the

@@ -370,9 +370,6 @@ pub struct TsCodegen<'ir, 'a> {
     block_temporaries: RefCell<Vec<Vec<Holder>>>,
     /// One fallback scope for each function or closure body being generated, innermost last.
     root_temporary_holders: RefCell<Vec<Vec<Holder>>>,
-    /// Whether types are being written for the inside of a fat pointer, where a trait object
-    /// is the concrete value.
-    erase_dyn: Cell<bool>,
     /// Whether types are written of what any code may hand: see `taken_type`.
     either_references: Cell<bool>,
     /// The trait objects whose vtable's type is being written, which a record in it takes as
@@ -381,9 +378,6 @@ pub struct TsCodegen<'ir, 'a> {
     /// Whether a pattern binds for a guard, which borrows what it binds until it passes, so the
     /// binding owns nothing to drop yet.
     guarded_bindings: Cell<bool>,
-    /// The binding that formats the trait object inside the wrappers of a fat pointer, while
-    /// the record of those wrappers is being built.
-    dyn_record: RefCell<Option<String>>,
     /// The records being built that a record they hold refers back to (`Recurrence::Enclosing`),
     /// innermost last, each by the trait and types it proves and the binding it is made as.
     knots: RefCell<Vec<(rydshift_ir::generics::TraitRef, String)>>,
@@ -486,12 +480,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             consumed_ranges: RefCell::default(),
             block_temporaries: RefCell::default(),
             root_temporary_holders: RefCell::default(),
-            erase_dyn: Cell::new(false),
             either_references: Cell::new(false),
             erased_objects: RefCell::default(),
             guarded_bindings: Cell::new(false),
             beside: Cell::new(false),
-            dyn_record: RefCell::default(),
             knots: RefCell::default(),
         }
     }

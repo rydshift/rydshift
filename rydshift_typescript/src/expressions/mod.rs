@@ -28,7 +28,7 @@ pub(crate) mod program_callables;
 pub(crate) mod properties;
 mod provided;
 mod ranges;
-mod trait_calls;
+pub(crate) mod trait_calls;
 mod tries;
 mod try_casts;
 mod values;

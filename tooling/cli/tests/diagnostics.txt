@@ -6,6 +6,7 @@
 # `environment:` what the machine, the toolchain or the build's configuration causes.
 
 environment: rydshift: `rustup {}` failed: {}
+environment: rydshift: a package imports its dependencies from their packages, and the registry has no published translation of {} that `{}` uses: publish each first, and add its entry to the registry
 environment: rydshift: a plugin's crate installs one executable, and this one installed {}
 environment: rydshift: cannot keep the run: the variable {} is not UTF-8
 environment: rydshift: cannot keep the run: {error}
@@ -24,6 +25,7 @@ environment: rydshift: cargo compiles `{kept_as}` with no output directory
 environment: rydshift: cargo compiles the binary `{}` of an island as no `bin`
 environment: rydshift: cargo compiles the binary `{}` of an island into no directory
 environment: rydshift: cargo compiles the dependency `{crate_name}` without its version: {error}
+environment: rydshift: cargo compiles the library without its version: {error}
 environment: rydshift: cargo keeps no unit around its output directory {}
 environment: rydshift: the Swift back end hosts islands on macOS and Linux on x86_64 and aarch64, and this is {os} on {arch}
 environment: rydshift: the Kotlin back end cannot translate this Rust ({need}) and hosts no islands yet
@@ -93,7 +95,10 @@ internal: rydshift: `Location::caller` without its caller location
 internal: rydshift: `Ord::clamp` without its caller location
 internal: rydshift: `deref` of a `Cow` without the `ToOwned` it borrows by
 internal: rydshift: `join_paths` without the iterator or the view of its items
+internal: rydshift: `{}` changed as it was analysed: it has no byte {}
 internal: rydshift: a `#[track_caller]` function as a value without its caller location
+internal: rydshift: a `MaybeUninit` method without its slot
+internal: rydshift: a `MaybeUninit` written without its value
 internal: rydshift: a `NonZero` operator the standard library does not have
 internal: rydshift: a `NonZero` without the integer it holds
 internal: rydshift: a `SliceIndex` of what is no slice or text
@@ -101,6 +106,7 @@ internal: rydshift: a `SliceIndex` of what is no slice or text, or by no index o
 internal: rydshift: a `SliceIndex` without what it indexes
 internal: rydshift: a `Zip` iterator's `Debug` without its pair of item types
 internal: rydshift: a `Zip` iterator's `Debug` without both item types
+internal: rydshift: a binding by mutable reference or out of a kept place was not lowered as a pattern
 internal: rydshift: a bound of an associated type a trait object does not name
 internal: rydshift: a call into `proc_macro` lost the operand no value of exists
 internal: rydshift: a call that gathers or extends without the location it hands
@@ -116,10 +122,16 @@ internal: rydshift: a crossing of a value a cell's view reads that calls what it
 internal: rydshift: a crossing of a value a place's view holds that calls what it crosses
 internal: rydshift: a function of a linked crate declared without its body; this is a bug in rydshift
 internal: rydshift: a function pointer written as other than the runtime's `FnPointer`
+internal: rydshift: a function-object coercion outside a box, a reference or a pin of one
+internal: rydshift: a future's object of no runtime future
+internal: rydshift: a future-object coercion outside a box or reference
 internal: rydshift: a generic function as a value of no function's type
 internal: rydshift: a method of `Cow` called on no `Cow`
 internal: rydshift: a method of an impl with no place in the source
+internal: rydshift: a pin's `set` without its pin and value
+internal: rydshift: a pointer unsized through what holds no value of its last type
 internal: rydshift: a provided method reached where the standard library calls it nowhere
+internal: rydshift: a reified function that owns what it captures
 internal: rydshift: a slice's `SliceIndex` of no element
 internal: rydshift: a supertrait of a trait object its namespace declares no witness of
 internal: rydshift: a supertrait of a trait object leaves a type open
@@ -130,6 +142,7 @@ internal: rydshift: a trait object's vtable proof without the impl of a bound it
 internal: rydshift: a trait's method spawns a worker, or calls what does, whose messages its type parameters choose, and a trait's record hands its methods no codec of them
 internal: rydshift: a closure written in generic code reaches a worker's message only through a type another generic function chooses, which is known too late to register it
 internal: rydshift: a use of a bound that hands other than each layout its impl's proofs need
+internal: rydshift: a value unsized through what holds none of it in its last field
 internal: rydshift: a value with a kept destructor has no captured values
 internal: rydshift: a `Sum` or `Product` of a type the standard library has none for
 internal: rydshift: a resolved standard-library pattern has no constructor
@@ -153,6 +166,7 @@ internal: rydshift: a resolved `MaybeUninit` has no value type
 internal: rydshift: a splice of other than a vector
 internal: rydshift: a standard type resolved without the type arguments it is written of
 internal: rydshift: a vector made without the layout it grows by
+internal: rydshift: a wrapper of the runtime's unsized as another thing
 internal: rydshift: an `Extend` of references without its items' `Clone`
 internal: rydshift: an associated type of a bound this impl meets has no type
 internal: rydshift: an environment function without the `AsRef` it views its operand by
@@ -162,6 +176,7 @@ internal: rydshift: an index generic code is handed, of what is no slice or text
 internal: rydshift: an index generic code is handed, of what is no slice, vector or text
 internal: rydshift: an index generic code is handed, without its `SliceIndex`
 internal: rydshift: an index of a type generic code is handed, without its `SliceIndex` record
+internal: rydshift: an instance of an island function was chosen that the crate does not make; this is a bug in rydshift
 internal: rydshift: an island function chosen for its proxies has none, as {reason}
 internal: rydshift: offset_of without a field
 internal: rydshift: offset_of without a variant
@@ -174,6 +189,7 @@ internal: rydshift: `array::from_fn` making what is no array
 internal: rydshift: `array::from_fn` without its closure
 internal: rydshift: a composed layout that reads what is none of its parts
 internal: rydshift: a composed layout that may be missing read for more than its size
+internal: rydshift: the adapter `{}` was analysed with cannot be written again, as {reason}; this is a bug in rydshift
 internal: rydshift: the layouts this item hands on grow without end, as those of a function that calls itself at ever larger types do
 internal: rydshift: a type's name with a hole of no part
 internal: rydshift: a compound assignment by an operator of `NonZero` without the place it assigns
@@ -880,7 +896,6 @@ internal: rydshift: a binary entry has no symbol
 internal: rydshift: a binary entry the crate does not declare
 internal: rydshift: a pattern that reads no value had no spilled value
 internal: rydshift: a binding's call without its caller location
-internal: rydshift: a binding by mutable reference was not lowered as a pattern
 internal: rydshift: a droppable callable parameter was not classified as owning
 internal: rydshift: a type declares a destructor that is in no impl of the crate's
 internal: rydshift: a generic type's concrete glue runs when its declared glue does not
@@ -949,7 +964,6 @@ internal: rydshift: a function value reached Swift lowering without its indexed 
 internal: rydshift: a trait function value reached generic function lowering
 internal: rydshift: an erased callable argument reached Swift lowering without a callable signature
 internal: rydshift: an impl of a trait's bounds without the trait it is of
-internal: rydshift: an array unsized to a slice behind other than a pointer or a cell
 internal: rydshift: a lent future reached owned future construction
 internal: rydshift: a borrowed future object without a mutable-reference target
 internal: rydshift: a parameter taken as a function without the bound that erases it
@@ -1030,8 +1044,6 @@ internal: rydshift: rustc type-checked arithmetic or a shift on `bool`
 internal: rydshift: rustc analysis handed an inherent impl whose self type is not a local ADT or host type
 internal: rydshift: an inherent impl has other than its ADT's type and projection arguments
 internal: rydshift: an Error proof has a source that cannot implement Error
-internal: rydshift: a fielded trait-object coercion has a non-ADT level
-internal: rydshift: a fielded trait-object coercion has no final field to unsize
 internal: rydshift: a trait-object upcast lacks its source object's vtable proof
 internal: rydshift: a vtable proof handed as a witness is not of a trait object
 internal: rydshift: the standard Error impl of a shared reference lacks its referred Error proof
@@ -1045,9 +1057,7 @@ internal: rydshift: a boxed slice's Clone proof lacks its element's
 internal: rydshift: a comparison of `contains` without the equality it extends
 internal: rydshift: a standard Into proof lacks its nested From proof
 internal: rydshift: a standard TryInto proof lacks its nested TryFrom proof
-internal: rydshift: rustc produced a trait-object upcast outside a box, an Rc, a reference or Pin wrappers
 internal: rydshift: a projection has no proof among the item's bounds
-internal: rydshift: a fielded trait-object coercion passed the resolver without a local struct
 internal: rydshift: a standard associated-type bound is not one of the runtime's declared bounds
 internal: rydshift: a parsed standard trait unexpectedly declares an associated constant
 internal: rydshift: a trait-object coercion passed the resolver with an unsupported principal
@@ -1088,8 +1098,6 @@ internal: rydshift: a derived Copy impl without its field's proof
 internal: rydshift: a destructor's const argument has no kind
 internal: rydshift: a destructor's impl of a const parameter its type does not take
 internal: rydshift: a direct protocol conformer was given as a binding output
-internal: rydshift: a function-object coercion reached Swift lowering outside its box, reference, shared pointer or pinned-box representation
-internal: rydshift: a future-object coercion outside a box, shared pointer or reference
 internal: rydshift: a hash map's `Index` impl without a borrowed key
 internal: rydshift: a hash map's `Index` impl without its key's `Borrow` proof
 internal: rydshift: a hash map's `Index` impl without its query's `Hash` proof
@@ -1102,8 +1110,6 @@ internal: rydshift: a proof without the proof of a supertrait its bound declares
 internal: rydshift: a recursive web conversion without its root
 internal: rydshift: a recursive web type without its root
 internal: rydshift: reserved drop glue has no declaration slot
-internal: rydshift: a shared pointer to a future coerced to another kind of pointer
-internal: rydshift: a shared pointer to a future object without its object type
 internal: rydshift: a tree map's `Index` impl without a borrowed key
 internal: rydshift: a tree map's `Index` impl without its key's `Borrow` proof
 internal: rydshift: a tree map's `Index` impl without its query's `Ord` proof
@@ -1193,7 +1199,6 @@ internal: rydshift: an index of text by what is no range of positions
 internal: rydshift: an index of a slice by what is no range of positions
 internal: rydshift: a `dyn Fn` made of what is no function or closure
 internal: rydshift: a function object of a trait that is no `Fn` trait
-internal: rydshift: an unsizing coercion of what is no array behind a pointer, or a reified function that owns what it captures
 internal: rydshift: an integer's operator handed on as a witness without the overflow behavior of the item that chose it
 internal: rydshift: a write of the standard library's to what is no formatter or string
 internal: rydshift: a copy of a value of a type that is not `Copy` while it holds a closure a copy makes again

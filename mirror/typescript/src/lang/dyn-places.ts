@@ -51,8 +51,8 @@ export function lent<Vtable, Data>(
 }
 
 /**
- * The object the unsized last field `key` of `holder` holds, with the layout and vtable of the
- * pair `holder` is the data of: its data is the field, read and written in `holder`.
+ * The object of the value at `key` of `holder`, with the layout and vtable of `pair`: its data is
+ * read and written in `holder`.
  */
 export function field<Vtable, Holder, Key extends keyof Holder>(
   holder: Holder,

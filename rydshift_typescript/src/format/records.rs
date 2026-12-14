@@ -19,7 +19,6 @@ use super::super::calls::string_objects::{Specialization, specializes_to_string}
 use super::super::expressions::pointer_records::pointed_at;
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;
-use super::super::runtime::dynamic::DynRecord;
 use super::super::runtime::fmt::{WriterMethod, fmt_record};
 use super::super::runtime::methods::StrMethod;
 use super::super::runtime::trait_records::{TraitMethod, TraitRecordMember};
@@ -81,36 +80,6 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     fn fmt_record_of(&self, bound: &Proof, span: SpanId) -> Option<JsExpression<'a>> {
-        // A trait object behind runtime wrappers is the wrappers beside a vtable: the wrappers'
-        // record is built over a binding the runtime points at that vtable.
-        if let TraitId::Std(StdTrait::Fmt(formatting)) = bound.trait_ref.trait_id
-            && self.fat_tail(&bound.trait_ref.self_ty).is_some()
-            && self.dyn_record.borrow().is_none()
-        {
-            let inner = self.temp("inner");
-            self.dyn_record.replace(Some(inner.clone()));
-            let erased = self.erase_dyn.replace(true);
-            let thin = self.fmt_record_for_bound(bound, span);
-            self.erase_dyn.set(erased);
-            self.dyn_record.replace(None);
-            let build = self.js.arrow_expr(
-                vec![JsParam {
-                    name: inner,
-                    ty: None,
-                    optional: false,
-                }],
-                thin?,
-            );
-            return Some(self.js.call(
-                self.runtime_member(RuntimeValue::Dyn, DynRecord::Wrapped.as_str()),
-                [self.js.string(fmt_record(formatting).as_str()), build],
-            ));
-        }
-        if matches!(bound.source, ProofSource::Vtable { .. })
-            && let Some(inner) = self.dyn_record.borrow().clone()
-        {
-            return Some(self.js.ident(&inner));
-        }
         if matches!(bound.source, ProofSource::Vtable { .. })
             && let TraitId::Std(StdTrait::Fmt(formatting)) = bound.trait_ref.trait_id
         {

@@ -17,6 +17,7 @@ export {
   derefPlace,
   Destructor,
   Dyn,
+  Unsized,
   fieldRef,
   fill,
   indexRef,
@@ -272,7 +273,6 @@ export {
 export type { BorrowErrorType, BorrowMutErrorType, BorrowRefType, BorrowRefMutType, CellType, LazyCellType, LazyLockType, OnceCellType, OnceLockType, RefCellType } from "./cell/index.ts";
 export { Rc, Weak } from "./rc/index.ts";
 export type { RcType, WeakType } from "./rc/index.ts";
-export type { RcValue } from "./rc/index.ts";
 export {
   Mutex,
   MutexGuard,

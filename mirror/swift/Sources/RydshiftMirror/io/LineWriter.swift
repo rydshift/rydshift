@@ -31,6 +31,9 @@ public final class LineWriter<Writer> {
         inner.swap(with: other.inner)
     }
 
+    /// The writer unsized, of `buffered`, its `BufWriter` unsized.
+    public func around<Object>(_ buffered: BufWriter<Object>) -> LineWriter<Object> { LineWriter<Object>(buffered) }
+
     public func getRef() -> Writer { inner.inner }
     public func getMut() -> MutRef<Writer> { inner.innerPlace }
 

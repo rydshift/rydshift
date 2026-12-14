@@ -1,5 +1,6 @@
 //! `for` loops, and the drops of the items they take.
 
+use crate::types::dynamic::object_behind;
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression, Statement};
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
@@ -74,9 +75,7 @@ impl<'a> TsCodegen<'_, 'a> {
             mutable: true,
             pointee,
         } = &iterable.ty
-            && self
-                .dyn_tail(&iterable.ty)
-                .is_none_or(|(object, _)| object.iterator_item().is_none())
+            && object_behind(&iterable.ty).is_none_or(|object| object.iterator_item().is_none())
             && iterator.is_some()
         {
             self.stepped_through(compiled, pointee)
@@ -111,9 +110,8 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             // An iterator object, or a box of one, is stepped through its vtable, and held to
             // be dropped as itself.
-            None if self
-                .dyn_tail(&iterable.ty)
-                .is_some_and(|(object, _)| object.iterator_item().is_some()) =>
+            None if object_behind(&iterable.ty)
+                .is_some_and(|object| object.iterator_item().is_some()) =>
             {
                 let name = self.spill("iterator", compiled, &iterable.ty);
                 let stepped =

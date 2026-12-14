@@ -30,11 +30,12 @@ Slice algorithms are functions of `Vec`; `partitionPoint` uses Rust's binary-sea
 including the final repeated probe. Read-only byte consumers, including UTF-8 validation and lossy
 decoding, accept arrays and mutable slice views and traverse a view without first copying it.
 
-`RcValue<T>` keeps generic `Rc<T>` accurate when a `T: ?Sized` parameter is instantiated with a
-trait object, whose vtable travels beside the shared pointer rather than inside it. An implicit `T:
-Sized` parameter remains the ordinary `Rc<T>` representation. An iterator object inside a `RefCell`
-keeps that vtable through a borrow; its iterator records read the guarded iterator through the
-resulting guard, whose lifetime continues to control the cell's borrow flag. Borrowed map and set
+An `Rc`, a `Weak`, a cell, a lock or a guard of a trait object holds the object as its value, as it
+holds any other, so generic code reads it as it is. Unsizing one makes it again around the object
+(`lang/unsized.ts`): what is made shares the counts, the borrow flag or the lock of what it was made
+of, and the object reads and writes its data where that lies. A struct whose last field becomes a
+trait object is a view of the struct, whose other fields are read and written there; each view has
+the address of what it views. Borrowed map and set
 queries use dedicated runtime functions carrying `Borrow<K, Q>` and the query's own `Hash` and
 equality or order records; hash tables hash `Q`, not the stored `K`. The `Process` namespace reads
 the current Deno or Node process identity and uses the single page identity where no host process

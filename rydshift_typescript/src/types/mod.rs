@@ -92,13 +92,6 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    pub(super) fn parameter_maybe_unsized(&self, ty: &Type) -> bool {
-        matches!(ty, Type::Parameter(_))
-            && !self.bounds.borrow().iter().any(|bound| {
-                bound.trait_id == TraitId::Std(StdTrait::Sized) && bound.self_ty == *ty
-            })
-    }
-
     /// The representation of a type used to instantiate a generic parameter. An unsized slice
     /// is always reached through a reference and may therefore be a mutable slice view.
     pub(crate) fn generic_argument_type(&self, ty: &Type) -> TSType<'a> {
@@ -170,10 +163,10 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
-    /// Whether types are written where a trait object is whatever value it was made of: inside a
-    /// fat pointer, or in the type of an object's vtable.
+    /// Whether types are written where a trait object is whatever value it was made of, as in the
+    /// type of an object's vtable.
     pub(crate) fn erasing_objects(&self) -> bool {
-        self.erase_dyn.get() || !self.erased_objects.borrow().is_empty()
+        !self.erased_objects.borrow().is_empty()
     }
 
     /// `ty`, of a parameter any code may hand a mutable reference to an object in, as that
@@ -212,25 +205,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 object,
                 self.runtime_type_with_arguments(RuntimeType::Ref, vec![placed]),
             ]);
-        }
-        // A trait object behind a runtime wrapper: the vtable travels with the outermost
-        // pointer, beside the wrapper that holds the value.
-        if !self.erase_dyn.get()
-            && let Some(object) = self.fat_tail(ty)
-        {
-            if self.erased_objects.borrow().contains(&object) {
-                return js.ty_unknown();
-            }
-            let vtable = if let Type::TraitObject(object) = &object {
-                self.dyn_vtable_type(object)
-            } else {
-                None
-            }
-            .unwrap_or_else(|| js.ty_unknown());
-            let outer = self.erase_dyn.replace(true);
-            let thin = self.ts_type(ty);
-            self.erase_dyn.set(outer);
-            return self.runtime_type_with_arguments(RuntimeType::Dyn, vec![vtable, thin]);
         }
         match ty {
             Type::Unit => js.ty_undefined(),
@@ -360,12 +334,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     }
                 }
             }
-            // Inside the wrappers of a fat pointer the value is the concrete one.
-            Type::TraitObject(_)
-                if self.erase_dyn.get() || self.erased_objects.borrow().contains(ty) =>
-            {
-                js.ty_unknown()
-            }
+            Type::TraitObject(_) if self.erased_objects.borrow().contains(ty) => js.ty_unknown(),
             Type::TraitObject(object) => match self.dyn_vtable_type(object) {
                 // An object whose trait has a function supertrait holds the function it is.
                 Some(vtable) => match self.callable_object_function(ty) {

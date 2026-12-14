@@ -1,7 +1,6 @@
 // The `Dyn` namespace: exactly the functions and records generated code reaches through it.
 export {
   Binary,
-  ClonePair,
   COPY_KEY,
   Debug,
   DEPRECATED_DESCRIPTION,
@@ -10,10 +9,8 @@ export {
   downcastMut,
   drop,
   DROP_GLUE,
-  dropWrappedRc,
   holds,
   holdsError,
-  isWrappedRc,
   layout,
   layoutOfValue,
   LowerExp,
@@ -22,8 +19,6 @@ export {
   Pointer,
   UpperExp,
   UpperHex,
-  unwrapRc,
-  wrapped,
 } from "../dyn.ts";
 export {
   objectDeref,

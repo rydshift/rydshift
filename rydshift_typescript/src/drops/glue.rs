@@ -21,7 +21,7 @@ use crate::js::{Function as JsFunction, Param as JsParam, Visibility};
 use crate::names::{ELEMENT, Positional, VALUE};
 use crate::runtime::RuntimeValue;
 use crate::runtime::cells::GuardMember;
-use crate::runtime::dynamic::{ClosureMethod, DynDrop, DynField};
+use crate::runtime::dynamic::{ClosureMethod, DynDrop};
 use crate::runtime::javascript::std_field_member;
 use crate::runtime::records::RecordParameter;
 use crate::runtime::vec::VecMethod;
@@ -67,17 +67,11 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         if let Type::Std(std_type, arguments) = ty {
             match std_drop(*std_type) {
-                // A guard or a weak pointer gives back what it holds itself. One that guards a
-                // trait object is the wrapper half of its pair.
+                // A guard or a weak pointer gives back what it holds itself.
                 StdDrop::Releases | StdDrop::Splices => {
-                    let guard = if self.fat_tail(ty).is_some() {
-                        self.js.member(value, DynField::Data.as_str())
-                    } else {
-                        value
-                    };
                     let release = self
                         .runtime_member(release_namespace(*std_type), GuardMember::Drop.as_str());
-                    return Some(self.js.expr_stmt(self.js.call(release, [guard])));
+                    return Some(self.js.expr_stmt(self.js.call(release, [value])));
                 }
                 // An iterator drops the items it still holds, with the glue its source was
                 // handed. A future unwinds from where it is suspended.
@@ -256,7 +250,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 .collect(),
         );
         let outer_known = self.projections.take();
-        let erased = self.erase_dyn.replace(false);
         // The constants it computes are computed in it.
         for constant in constants {
             let name = self.const_parameter(&constant.param);
@@ -276,7 +269,6 @@ impl<'a> TsCodegen<'_, 'a> {
                 .into_iter()
                 .map(|(opaque, name)| self.glue_parameter(name, &opaque)),
         );
-        self.erase_dyn.set(erased);
         self.projections.replace(outer_known);
         self.projection_names.replace(outer_names);
         self.applied_names.replace(outer_applied);
@@ -319,7 +311,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Array { element, .. } | Type::Slice(element) => {
                 self.element_drops(element, read())
             }
-            Type::Std(std_type, arguments) => self.std_drops(ty, *std_type, arguments, value),
+            Type::Std(std_type, arguments) => self.std_drops(*std_type, arguments, value),
             Type::Unit
             | Type::Never
             | Type::Bool

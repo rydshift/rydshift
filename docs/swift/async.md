@@ -42,5 +42,5 @@ boxed again around the runtime's `Future.polling` of it; a mutable reference uns
 is a non-owning runtime future that polls the value in its original place, and an `Rc` of one keeps
 its allocation and counts, its object the runtime's `Future.placing`, which polls the value in its
 place there and drops it with the allocation, and an `Rc` of a `RefCell` of one the cell's borrows
-too (`body/coercions.rs`). A `Weak<dyn Future>` and `Weak<dyn Fn>` preserve the same weak allocation
+too (`body/coercions.rs`, `items/objects/within/`). A `Weak<dyn Future>` and `Weak<dyn Fn>` preserve the same weak allocation
 while adapting the upgraded value to the trait object.
