@@ -129,9 +129,10 @@ supertrait of those traits, or of the operators, is held (`Inherited::Held`,
 `items/objects/holding.rs`): the object's witness names that `HoldingObject` impl at the object as
 the supertrait's bound, generic code bound by the supertrait is handed it, each type the trait
 leaves open is the object's, and an upcast to the supertrait's object is a `DynAuto` that drops the
-value as the source object does. An `IntoIterator` supertrait's witness is generic at the impl of
-`Iterator` of what it makes (`ObjectHeldIterator_<Trait>_<Bound>`), which the vtable proof carries
-after those of its own trait's associated types.
+value as the source object does. The witness of an object with an `IntoIterator` or a `BuildHasher`
+supertrait is generic at the impl of `Iterator` or `Hasher` of what that makes
+(`ObjectMade_<Trait>_<Bound>`), which the vtable proof carries after those of its own trait's
+associated types.
 
 A `PartialOrd` supertrait's object compares for equality by the value's impl of the `PartialEq` it
 stands on, which no impl of the trait names: each conformer is generic at it (`ObjectImpliedEq_…`),

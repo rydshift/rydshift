@@ -14,7 +14,7 @@ use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject};
 
-use super::holding::{supertrait_binds, supertrait_gives};
+use super::holding::{made_hasher, supertrait_binds, supertrait_gives};
 use super::shape::inherited_object;
 use super::shape::{Inherited, ObjectShape, ObjectSupertrait, fixing};
 use super::standard_kinds::Standard;
@@ -27,7 +27,7 @@ use crate::witnesses::operators::assign_name;
 
 /// The runtime's witness that views an object as each trait of the standard library's a viewed
 /// supertrait has an impl of.
-const VIEWED: [(StdTrait, Viewed); 25] = [
+const VIEWED: [(StdTrait, Viewed); 26] = [
     (StdTrait::Fmt(FmtTrait::Octal), Viewed::Octal),
     (StdTrait::Fmt(FmtTrait::LowerHex), Viewed::LowerHex),
     (StdTrait::Fmt(FmtTrait::UpperHex), Viewed::UpperHex),
@@ -45,6 +45,7 @@ const VIEWED: [(StdTrait, Viewed); 25] = [
     (StdTrait::DerefMut, Viewed::DerefMut),
     (StdTrait::ToString, Viewed::ToString),
     (StdTrait::Hasher, Viewed::Hasher),
+    (StdTrait::BuildHasher, Viewed::BuildHasher),
     (StdTrait::IoWrite, Viewed::IoWrite),
     (StdTrait::IoRead, Viewed::IoRead),
     (StdTrait::BufRead, Viewed::IoBufRead),
@@ -61,6 +62,8 @@ fn viewed_member(trait_id: TraitId) -> Option<StdAssociatedType> {
         Some(StdAssociatedType::Target)
     } else if let TraitId::Std(StdTrait::Index | StdTrait::IndexMut | StdTrait::Future) = trait_id {
         Some(StdAssociatedType::Output)
+    } else if trait_id == TraitId::Std(StdTrait::BuildHasher) {
+        Some(StdAssociatedType::Hasher)
     } else {
         None
     }
@@ -309,12 +312,14 @@ impl SwiftCodegen<'_> {
     }
 
     /// The impl the runtime's object of `standard`, of the Swift type `object`, has of `asked`:
-    /// its trait, or a supertrait it stands on.
+    /// its trait, or a supertrait it stands on. `hashing` is the impl the hasher of a `BuildHasher`
+    /// has.
     pub(super) fn standard_inner_witness(
         &self,
         standard: Standard,
         asked: StdTrait,
         object: SwiftType,
+        hashing: Option<SwiftType>,
         span: SpanId,
     ) -> Option<SwiftType> {
         let member = match standard {
@@ -368,6 +373,9 @@ impl SwiftCodegen<'_> {
                 }
             }
             Standard::Seek => (asked == StdTrait::Seek).then_some("Seek"),
+            Standard::BuildHasher if let Some(hashing) = hashing => {
+                return Some(object.member("BuildHasher", vec![hashing]));
+            }
             Standard::Error | Standard::BuildHasher | Standard::Any | Standard::Auto => None,
         };
         let Some(member) = member else {
@@ -386,8 +394,8 @@ impl SwiftCodegen<'_> {
         &self,
         reached: &ReachedStandard,
         asked: StdTrait,
-        view: SwiftType,
-        form: ViewForm,
+        (view, form): (SwiftType, ViewForm),
+        hashing: Option<SwiftType>,
         span: SpanId,
     ) -> Option<SwiftType> {
         let Some(viewed) = viewed_of(asked) else {
@@ -398,7 +406,7 @@ impl SwiftCodegen<'_> {
             return None;
         };
         let object = self.reached_object_type(reached, form, span)?;
-        let inner = self.standard_inner_witness(reached.standard, asked, object, span)?;
+        let inner = self.standard_inner_witness(reached.standard, asked, object, hashing, span)?;
         Some(Runtime::Viewed(viewed).ty(vec![view, inner]))
     }
 
@@ -411,6 +419,7 @@ impl SwiftCodegen<'_> {
         object: &TraitObject,
         steps: &[SupertraitStep],
         asked: StdTrait,
+        proof: &Proof,
         span: SpanId,
     ) -> Option<Option<SwiftType>> {
         let Some(position) = steps
@@ -435,6 +444,10 @@ impl SwiftCodegen<'_> {
         }) else {
             return Some(None);
         };
+        let hashing = match made_hasher(&entry.object) {
+            Some(made) => Some(self.made_witness(proof, &made, span)?),
+            None => None,
+        };
         let view = self.object_namespace_type(owner, Some(span))?.member(
             &entry.view(ViewForm::Fixed),
             self.object_arguments(&shape, object, Some(span))?,
@@ -442,8 +455,8 @@ impl SwiftCodegen<'_> {
         Some(Some(self.viewed_witness(
             entry,
             asked,
-            view,
-            ViewForm::Fixed,
+            (view, ViewForm::Fixed),
+            hashing,
             span,
         )?))
     }

@@ -15,6 +15,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, TraitObject, Ty, T
 use super::shape::{
     Inherited, ObjectMember, ObjectShape, ObjectSupertrait, declaring, fixing, inherited_object,
 };
+use super::standard_kinds::Standard;
 use crate::SwiftCodegen;
 use crate::runtime::Runtime;
 use crate::swift::Type as SwiftType;
@@ -47,29 +48,55 @@ impl HeldTypes {
         }
     }
 
-    /// The iterator an `IntoIterator` makes, as the impl of `Iterator` of it is proved for.
-    pub(crate) fn iterator(&self) -> Option<TraitRef> {
-        Some(TraitRef {
-            trait_id: TraitId::Std(StdTrait::Iterator),
-            self_ty: self.into_iter.clone()?,
-            arguments: Vec::new(),
+    /// What an `IntoIterator` of them makes, with the impl of `Iterator` it is stepped by.
+    fn iterator(&self) -> Option<MadeBound> {
+        Some(MadeBound {
+            bound: TraitRef {
+                trait_id: TraitId::Std(StdTrait::Iterator),
+                self_ty: self.into_iter.clone()?,
+                arguments: Vec::new(),
+            },
+            item: Some(self.item.clone()?),
         })
     }
 }
 
-/// A held `IntoIterator` supertrait of a trait object's trait, or of a supertrait of the crate's
-/// it reaches: the object's witness is generic at the impl of `Iterator` of what it makes.
-pub(crate) struct ReachedIterable {
-    /// The name of that generic.
-    pub(crate) generic: String,
-    /// What the supertrait names, at the types of the object it is reached for.
-    pub(crate) types: HeldTypes,
+/// The bound of what a supertrait of the standard library's makes by its own associated type: the
+/// `Iterator` an `IntoIterator` makes, with its items, or the `Hasher` a `BuildHasher` does.
+pub(crate) struct MadeBound {
+    pub(crate) bound: TraitRef,
+    pub(crate) item: Option<Type>,
 }
 
-/// The name of the generic of an object's witness that is the impl of `Iterator` of what the
-/// `IntoIterator` supertrait at `bound` of `declaring`, a trait of the crate's, makes.
-pub(crate) fn held_iterator_generic(declaring: &str, bound: &str) -> String {
-    format!("ObjectHeldIterator_{declaring}_{bound}")
+/// An `IntoIterator` or a `BuildHasher` supertrait of a trait object's trait, or of a supertrait
+/// of the crate's it reaches: the object's witness is generic at the impl what it makes has.
+pub(crate) struct ReachedMaker {
+    /// The name of that generic.
+    pub(crate) generic: String,
+    /// What it makes, at the types of the object it is reached for.
+    pub(crate) made: MadeBound,
+}
+
+/// The name of the generic of an object's witness that is the impl of what the supertrait at
+/// `bound` of `declaring`, a trait of the crate's, makes.
+pub(crate) fn made_generic(declaring: &str, bound: &str) -> String {
+    format!("ObjectMade_{declaring}_{bound}")
+}
+
+/// The `Hasher` a `BuildHasher` supertrait whose runtime's object is `object` makes.
+pub(super) fn made_hasher(object: &TraitObject) -> Option<MadeBound> {
+    let (_, hasher) = object
+        .associated
+        .iter()
+        .find(|(id, _)| *id == AssociatedTypeId::Std(StdAssociatedType::Hasher))?;
+    Some(MadeBound {
+        bound: TraitRef {
+            trait_id: TraitId::Std(StdTrait::Hasher),
+            self_ty: hasher.clone(),
+            arguments: Vec::new(),
+        },
+        item: None,
+    })
 }
 
 /// What `supertrait`, one of `shape`'s trait, has as its associated type `name` at the types
@@ -126,40 +153,52 @@ impl SwiftCodegen<'_> {
         })
     }
 
-    /// Each held `IntoIterator` supertrait of `shape`'s trait, and of each supertrait of the
-    /// crate's it reaches, once each, at the types `object`, its object, fixes.
-    pub(crate) fn reached_iterables(
+    /// Each `IntoIterator` and `BuildHasher` supertrait of `shape`'s trait, and of each supertrait
+    /// of the crate's it reaches, once each, at the types `object`, its object, fixes.
+    pub(crate) fn reached_makers(
         &self,
         shape: &ObjectShape<'_>,
         object: &TraitObject,
         place: SpanId,
-    ) -> Option<Vec<ReachedIterable>> {
+    ) -> Option<Vec<ReachedMaker>> {
         let mut reached = Vec::new();
-        self.reach_iterables(shape, object, place, &mut vec![shape.symbol], &mut reached)?;
+        self.reach_makers(shape, object, place, &mut vec![shape.symbol], &mut reached)?;
         Some(reached)
     }
 
-    fn reach_iterables(
+    fn reach_makers(
         &self,
         shape: &ObjectShape<'_>,
         object: &TraitObject,
         place: SpanId,
         seen: &mut Vec<SymbolId>,
-        reached: &mut Vec<ReachedIterable>,
+        reached: &mut Vec<ReachedMaker>,
     ) -> Option<()> {
         let trait_item = self.context.index.trait_item(shape.symbol)?;
+        let maker = |supertrait: &ObjectSupertrait, made: Option<MadeBound>| {
+            let Some(made) = made else {
+                self.error(
+                    place,
+                    "rydshift: a trait object without the type it binds its trait's associated type to",
+                );
+                return None;
+            };
+            Some(ReachedMaker {
+                generic: made_generic(&self.object_trait_name(shape.symbol)?, &supertrait.witness),
+                made,
+            })
+        };
         for supertrait in &shape.supertraits {
             match supertrait.inherited {
                 Inherited::Held
                     if supertrait.trait_id() == TraitId::Std(StdTrait::IntoIterator) =>
                 {
-                    reached.push(ReachedIterable {
-                        generic: held_iterator_generic(
-                            &self.object_trait_name(shape.symbol)?,
-                            &supertrait.witness,
-                        ),
-                        types: self.held_types(shape, supertrait, object)?,
-                    });
+                    let types = self.held_types(shape, supertrait, object)?;
+                    reached.push(maker(supertrait, types.iterator())?);
+                }
+                Inherited::Standard(Standard::BuildHasher) => {
+                    let object = self.standard_supertrait_object(shape, supertrait, object);
+                    reached.push(maker(supertrait, made_hasher(&object))?);
                 }
                 Inherited::User(symbol) | Inherited::Viewed(symbol) if !seen.contains(&symbol) => {
                     seen.push(symbol);
@@ -172,7 +211,7 @@ impl SwiftCodegen<'_> {
                         &trait_item.generics.projections,
                         &self.context.index.trait_item(symbol)?.generics.projections,
                     );
-                    self.reach_iterables(&inherited_shape, &inherited, place, seen, reached)?;
+                    self.reach_makers(&inherited_shape, &inherited, place, seen, reached)?;
                 }
                 Inherited::Held
                 | Inherited::User(_)
@@ -346,19 +385,17 @@ impl SwiftCodegen<'_> {
         )
     }
 
-    /// The impl of `Iterator` `proof`, a trait object's vtable proof, carries of what the
-    /// `IntoIterator` that `types` are of makes.
-    pub(crate) fn held_iterator_witness(
+    /// The impl of `made` that `proof`, a trait object's vtable proof, carries.
+    pub(crate) fn made_witness(
         &self,
         proof: &Proof,
-        types: &HeldTypes,
+        made: &MadeBound,
         span: SpanId,
     ) -> Option<SwiftType> {
-        let iterator = types.iterator();
-        let Some(iterated) = proof
+        let Some(proved) = proof
             .nested
             .iter()
-            .find(|nested| Some(&nested.trait_ref) == iterator.as_ref())
+            .find(|nested| nested.trait_ref == made.bound)
         else {
             self.error(
                 span,
@@ -366,7 +403,7 @@ impl SwiftCodegen<'_> {
             );
             return None;
         };
-        self.witness_type(iterated, span)
+        self.witness_type(proved, span)
     }
 
     /// The runtime's impl of `asked`, a held supertrait of the trait of `object`, an object of
@@ -391,7 +428,14 @@ impl SwiftCodegen<'_> {
         };
         let types = self.held_types(&declaring, held, &reached)?;
         let iterated = if asked == StdTrait::IntoIterator {
-            Some(self.held_iterator_witness(proof, &types, span)?)
+            let Some(made) = types.iterator() else {
+                self.error(
+                    span,
+                    "rydshift: a trait object without the type it binds its trait's associated type to",
+                );
+                return None;
+            };
+            Some(self.made_witness(proof, &made, span)?)
         } else {
             None
         };

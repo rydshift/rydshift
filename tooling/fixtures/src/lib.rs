@@ -535,6 +535,7 @@ pub mod generic_tables;
 pub mod generic_trait_objects;
 pub mod hash_growth;
 pub mod hash_key_comparisons;
+pub mod hasher_makers;
 pub mod hasher_maps;
 pub mod hashers;
 pub mod heap_order;

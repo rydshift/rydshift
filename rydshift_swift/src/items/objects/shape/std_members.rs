@@ -170,8 +170,17 @@ pub(super) fn held_members(std_trait: StdTrait) -> &'static [StdMember] {
 }
 
 /// What a supertrait the object views its value as gives, of those whose `Output` an object names
-/// beside another's: an index's and a future's.
+/// beside another's: an index's and a future's. And the hasher a `BuildHasher` makes.
 pub(super) fn given_member(standard: Standard) -> Option<StdMember> {
+    if standard == Standard::BuildHasher {
+        return Some(StdMember {
+            kind: StdAssociatedType::Hasher,
+            name: "Hashed",
+            prefix: "Made",
+            needs_drop: true,
+            through: &["Hashing", "Value"],
+        });
+    }
     let through: &'static [&'static str] = match standard {
         Standard::Index | Standard::Future => &["Output"],
         // A mutable index names it through its `Index`, its witness's first bound.
@@ -179,7 +188,6 @@ pub(super) fn given_member(standard: Standard) -> Option<StdMember> {
         Standard::Format(_)
         | Standard::Error
         | Standard::Hasher
-        | Standard::BuildHasher
         | Standard::IoWrite
         | Standard::IoRead
         | Standard::BufRead
@@ -193,6 +201,7 @@ pub(super) fn given_member(standard: Standard) -> Option<StdMember> {
         | Standard::DerefMut
         | Standard::Assign(_)
         | Standard::Any
+        | Standard::BuildHasher
         | Standard::Auto => return None,
     };
     Some(StdMember {

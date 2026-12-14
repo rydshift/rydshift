@@ -138,9 +138,11 @@ impl SwiftCodegen<'_> {
                 };
                 runtime.call(vec![render, glue, layout])
             }
-            Standard::PartialEq | Standard::ToString | Standard::Deref | Standard::Index => {
-                runtime.call(vec![shared, metatype, glue, layout])
-            }
+            Standard::PartialEq
+            | Standard::ToString
+            | Standard::Deref
+            | Standard::Index
+            | Standard::BuildHasher => runtime.call(vec![shared, metatype, glue, layout]),
             Standard::View(view) if !view.mutable() => {
                 runtime.call(vec![shared, metatype, glue, layout])
             }
@@ -194,7 +196,7 @@ impl SwiftCodegen<'_> {
                     layout,
                 ])
             }
-            Standard::Error | Standard::BuildHasher | Standard::Any | Standard::Auto => {
+            Standard::Error | Standard::Any | Standard::Auto => {
                 self.error(
                     conformer.place,
                     "rydshift: a trait object views its value as a supertrait it has no view of",

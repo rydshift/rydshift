@@ -108,37 +108,30 @@ impl SwiftCodegen<'_> {
                 .into_iter()
                 .map(|(_, requirement)| requirement),
         );
-        // The impl of `Iterator` of what each held `IntoIterator` supertrait makes.
-        for iterable in self.reached_iterables(shape, &opened, place)? {
-            let Some(iterator) = iterable.types.iterator() else {
-                self.error(
-                    place,
-                    "rydshift: a trait object without the type it binds its trait's associated type to",
-                );
-                return None;
-            };
-            let projections = iterable
-                .types
+        // The impl of what each `IntoIterator` and `BuildHasher` supertrait makes.
+        for maker in self.reached_makers(shape, &opened, place)? {
+            let projections = maker
+                .made
                 .item
                 .iter()
                 .map(|item| ProjectionEquality {
                     projection: Type::Projection {
-                        trait_ref: Box::new(iterator.clone()),
+                        trait_ref: Box::new(maker.made.bound.clone()),
                         associated: AssociatedTypeId::Std(StdAssociatedType::Item),
                     },
                     value: item.clone(),
                 })
                 .collect::<Vec<_>>();
-            generics.push(Generic {
-                name: iterable.generic.clone(),
-                conforms: Some(self.witness_protocol(iterator.trait_id, place)?),
-            });
             requirements.extend(self.bound_requirements(
-                &SwiftType::named(&iterable.generic, &[]),
-                &iterator,
+                &SwiftType::named(&maker.generic, &[]),
+                &maker.made.bound,
                 &projections,
                 place,
             )?);
+            generics.push(Generic {
+                name: maker.generic,
+                conforms: Some(self.witness_protocol(maker.made.bound.trait_id, place)?),
+            });
         }
         Some((generics, requirements))
     }

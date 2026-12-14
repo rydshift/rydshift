@@ -22,9 +22,9 @@ impl<'tcx> ProofCx<'_, 'tcx> {
     /// associated type to: generic code bound by the trait reaches them through the impl, as it
     /// does through an impl of the crate's, and the witness of a supertrait is generic at what
     /// the object's own is. A type set aside for `Self: Sized` is no type of the object's. After
-    /// them, those of each supertrait of the standard library's whose object only holds its
-    /// value, as the iterator of an `IntoIterator` supertrait, whose impl generic code bound by
-    /// the supertrait steps it by.
+    /// them, those of each supertrait of the standard library's that binds one itself: the
+    /// iterator of an `IntoIterator` and the hasher of a `BuildHasher`, whose impl generic code
+    /// bound by the supertrait steps what it makes by.
     pub(super) fn vtable_associated_proofs(
         &self,
         selected: RustTraitRef<'tcx>,
@@ -54,9 +54,12 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                     continue;
                 }
                 seen.push(supertrait.def_id);
-                let holds = StdTrait::parse(&std_path(tcx, supertrait.def_id))
-                    .is_some_and(|held| held.object_only_holds() && !held.is_marker());
-                if holds {
+                let binds =
+                    StdTrait::parse(&std_path(tcx, supertrait.def_id)).is_some_and(|held| {
+                        held == StdTrait::BuildHasher
+                            || (held.object_only_holds() && !held.is_marker())
+                    });
+                if binds {
                     self.associated_bound_proofs(supertrait, span, &mut proofs);
                 } else {
                     pending.push(supertrait);

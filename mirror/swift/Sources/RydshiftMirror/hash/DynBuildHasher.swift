@@ -31,3 +31,15 @@ public struct DynBuildHasher<Hashed>: DynamicLayout {
         layout
     }
 }
+
+/// The `BuildHasher` of a trait object of the program's whose trait has it as a supertrait
+/// (`lang/ObjectViews.swift`).
+public enum ViewedBuildHasher<View: ObjectView, Inner: BuildHasherWitness>: BuildHasherWitness
+where Inner.Value == View.ViewedObject {
+    public typealias Value = View.Value
+    public typealias Hashing = Inner.Hashing
+
+    public static func buildHasher(_ state: Value) throws(Panic) -> Inner.Hashing.Value {
+        try Inner.buildHasher(View.view(state))
+    }
+}

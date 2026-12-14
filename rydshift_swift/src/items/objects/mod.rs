@@ -307,8 +307,8 @@ impl<'ir> SwiftCodegen<'ir> {
             let proved = self.reached_proof(proof, &bound, span)?;
             arguments.push(self.witness_type(proved, span)?);
         }
-        for iterable in self.reached_iterables(shape, object, span)? {
-            arguments.push(self.held_iterator_witness(proof, &iterable.types, span)?);
+        for maker in self.reached_makers(shape, object, span)? {
+            arguments.push(self.made_witness(proof, &maker.made, span)?);
         }
         Some(arguments)
     }

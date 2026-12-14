@@ -96,6 +96,7 @@ impl Standard {
         match self {
             Standard::Format(_)
             | Standard::Hasher
+            | Standard::BuildHasher
             | Standard::IoWrite
             | Standard::IoRead
             | Standard::BufRead
@@ -111,7 +112,7 @@ impl Standard {
             | Standard::IndexMut
             | Standard::Assign(_)
             | Standard::Future => true,
-            Standard::Error | Standard::BuildHasher | Standard::Any | Standard::Auto => false,
+            Standard::Error | Standard::Any | Standard::Auto => false,
         }
     }
 

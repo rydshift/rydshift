@@ -22,7 +22,7 @@ use crate::drops::glues::{VALUE, drops_self};
 use crate::drops::projected::defaults::{given_name, self_projections};
 use crate::generics::own_bound;
 use crate::items::inout::requirement_place;
-use crate::items::objects::holding::held_iterator_generic;
+use crate::items::objects::holding::made_generic;
 use crate::items::objects::shape::{
     Inherited, ObjectMember, ObjectShape, Receiver, formatted_bound,
 };
@@ -283,13 +283,23 @@ impl<'ir> SwiftCodegen<'ir> {
                     self.error(place, "rydshift: a supertrait a trait object does not hold");
                     return None;
                 };
+                // A `BuildHasher` makes its hasher at the impl the witness is generic at.
+                let hashing = (asked == StdTrait::BuildHasher).then(|| {
+                    SwiftType::named(&made_generic(&trait_name, &supertrait.witness), &[])
+                });
                 let view = SwiftType::Named {
                     path: vec![entry.view(ViewForm::Erased)],
                     arguments: associated_arguments.clone(),
                 };
                 members.push(Declaration::TypeAlias {
                     name: bound_member(position),
-                    ty: self.viewed_witness(entry, asked, view, ViewForm::Erased, place)?,
+                    ty: self.viewed_witness(
+                        entry,
+                        asked,
+                        (view, ViewForm::Erased),
+                        hashing,
+                        place,
+                    )?,
                 });
             } else if let Some(supertrait) = shape
                 .supertraits
@@ -302,10 +312,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 // `IntoIterator`, at the impl of `Iterator` the witness is generic at.
                 let types = self.held_types(shape, supertrait, &conformed.object)?;
                 let iterated = (asked == StdTrait::IntoIterator).then(|| {
-                    SwiftType::named(
-                        &held_iterator_generic(&trait_name, &supertrait.witness),
-                        &[],
-                    )
+                    SwiftType::named(&made_generic(&trait_name, &supertrait.witness), &[])
                 });
                 members.push(Declaration::TypeAlias {
                     name: bound_member(position),

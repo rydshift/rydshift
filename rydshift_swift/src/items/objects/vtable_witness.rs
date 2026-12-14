@@ -311,8 +311,14 @@ impl SwiftCodegen<'_> {
             // runtime's impl of it, through the namespace's view of the object (`viewed.rs`).
             (TraitId::Std(asked), TraitId::User(owner))
                 if Formatted::of(proof.trait_ref.trait_id).is_none()
-                    && let Some(witness) =
-                        self.viewed_object_witness(owner, object, supertraits, asked, span)? =>
+                    && let Some(witness) = self.viewed_object_witness(
+                        owner,
+                        object,
+                        supertraits,
+                        asked,
+                        proof,
+                        span,
+                    )? =>
             {
                 Some(witness)
             }
