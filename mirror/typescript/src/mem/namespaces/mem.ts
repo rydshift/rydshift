@@ -10,6 +10,8 @@ export {
 	swapThrough,
 	replaceObject,
 	replaceArray,
+	overwrite,
+	relocated,
 	take,
 	takeObject,
 	takeArray,

@@ -330,6 +330,7 @@ pub mod refcell_guards;
 
 // An impl's method that returns a future under other names for the trait method's parameters
 pub mod renamed_opaque_parameters;
+pub mod replaced_places;
 
 // Associated types bound by their own trait, given as types the same impl is selected for
 pub mod self_bound_records;

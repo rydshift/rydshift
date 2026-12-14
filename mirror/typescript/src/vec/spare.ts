@@ -11,6 +11,14 @@ interface Spare {
 
 const spares = new WeakMap<object, Spare>();
 
+/** Gives `into`, which takes what `values` holds, the room of it. */
+export function spareMoved(values: object, into: object): undefined {
+	const held = spares.get(values);
+	spares.delete(values);
+	if (held === undefined) spares.delete(into);
+	else spares.set(into, held);
+}
+
 /** The slots of `values` past its length, as many as `length` says. */
 function spareOf(values: readonly unknown[], length: number): unknown[] {
 	const held = spares.get(values);

@@ -12,7 +12,7 @@ pub(super) enum PatternMove {
 pub(super) fn pattern_move(pattern: &Pattern) -> PatternMove {
     match pattern {
         Pattern::Binding { read, .. } | Pattern::BindingAt { read, .. }
-            if matches!(read, BindingRead::Move) =>
+            if matches!(read, BindingRead::Move | BindingRead::Relocated(_)) =>
         {
             PatternMove::Whole
         }

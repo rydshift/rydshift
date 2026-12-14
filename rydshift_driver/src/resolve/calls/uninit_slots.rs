@@ -6,7 +6,7 @@ use rustc_middle::ty::{Ty, TyKind};
 use rustc_span::def_id::DefId;
 use rydshift_ir::body::{Block, Statement};
 use rydshift_ir::call::Call;
-use rydshift_ir::coercion::{CoercionKind, Replaced};
+use rydshift_ir::coercion::CoercionKind;
 use rydshift_ir::expression::{Expression, ExpressionKind, StdField};
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::mem::MemFunction;
@@ -101,10 +101,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 self.made(
                     site,
                     ExpressionKind::Coerce {
-                        kind: CoercionKind::ReferencePointer {
-                            replaced: Replaced::Kept,
-                            within: None,
-                        },
+                        kind: CoercionKind::ReferencePointer { within: None },
                         operand: Box::new(borrowed),
                     },
                 )

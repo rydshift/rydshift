@@ -6,6 +6,7 @@ use rydshift_ir::pattern::{BindingRead, Pattern};
 use rydshift_ir::symbol::{LocalId, ScopeId};
 use rydshift_ir::types::Type;
 
+use super::patterns::bound::bound_locals;
 use super::temporaries::{hoisted, some};
 use super::{Dest, Lowering};
 use crate::drops::drop_each;
@@ -227,7 +228,7 @@ impl<'ir> Lowering<'ir, '_> {
         match (pattern, initializer, otherwise) {
             (
                 Pattern::Binding {
-                    read: BindingRead::Mutable,
+                    read: BindingRead::Mutable | BindingRead::Relocated(_),
                     ..
                 },
                 Some(initializer),
@@ -335,10 +336,10 @@ impl<'ir> Lowering<'ir, '_> {
         let mutable = self.variable(local);
         match read {
             BindingRead::Move | BindingRead::Copy { .. } | BindingRead::Shared => {}
-            BindingRead::Mutable => {
+            BindingRead::Relocated(_) | BindingRead::Mutable => {
                 self.module.error(
                     span,
-                    "rydshift: a binding by mutable reference was not lowered as a pattern",
+                    "rydshift: a binding by mutable reference or out of a kept place was not lowered as a pattern",
                 );
                 return None;
             }
@@ -361,8 +362,9 @@ impl<'ir> Lowering<'ir, '_> {
         };
         let owns = self.module.has_glue(ty, span)?;
         // One with glue declared without its value is an optional that holds nothing until it is
-        // given one, which a flag of the scope that owns it says it holds.
-        if owns && value.is_none() {
+        // given one, which a flag of the scope that owns it says it holds. So is one whose object
+        // stays while it is assigned, which its first value is not assigned over.
+        if (owns || declared.usage.storage.is_some()) && value.is_none() {
             let held = self.named_ty(ty, span)?;
             let name = self.declare(local, span);
             self.unset.insert(name.clone());
@@ -374,7 +376,11 @@ impl<'ir> Lowering<'ir, '_> {
                 }),
                 value: Some(SwiftExpression::Literal(Literal::Nil)),
             });
-            return Some(vec![(local, name)]);
+            return Some(if owns {
+                vec![(local, name)]
+            } else {
+                Vec::new()
+            });
         }
         if !owns
             && self.mentioned(local)
@@ -453,46 +459,5 @@ impl<'ir> Lowering<'ir, '_> {
             }
         });
         Some(owned)
-    }
-}
-
-/// Each local `pattern` binds, with how it binds it, in the order the pattern writes them.
-fn bound_locals(pattern: &Pattern) -> Vec<(LocalId, &BindingRead)> {
-    match pattern {
-        Pattern::Wildcard | Pattern::Never | Pattern::Literal { .. } | Pattern::Range { .. } => {
-            Vec::new()
-        }
-        Pattern::Binding { local, read } => vec![(*local, read)],
-        Pattern::BindingAt {
-            local,
-            read,
-            pattern,
-        } => std::iter::once((*local, read))
-            .chain(bound_locals(pattern))
-            .collect(),
-        Pattern::Deref { pattern, .. } | Pattern::DerefCall { pattern, .. } => {
-            bound_locals(pattern)
-        }
-        // Every alternative binds the same locals.
-        Pattern::Or { alternatives, .. } => {
-            alternatives.first().map(bound_locals).unwrap_or_default()
-        }
-        Pattern::Tuple(fields) | Pattern::Adt { fields, .. } | Pattern::StdAdt { fields, .. } => {
-            fields
-                .iter()
-                .flat_map(|(_, field)| bound_locals(field))
-                .collect()
-        }
-        Pattern::Slice {
-            prefix,
-            rest,
-            suffix,
-            ..
-        } => prefix
-            .iter()
-            .chain(rest.iter().map(|rest| rest.pattern.as_ref()))
-            .chain(suffix)
-            .flat_map(bound_locals)
-            .collect(),
     }
 }

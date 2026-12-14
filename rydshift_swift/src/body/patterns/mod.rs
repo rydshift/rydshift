@@ -1,6 +1,7 @@
 //! Patterns, matched against a place: what has to hold for one to match, and what it binds.
 
 mod alternatives;
+pub(in crate::body) mod bound;
 mod derefs;
 mod left;
 mod matching;
@@ -330,6 +331,10 @@ impl<'ir> Lowering<'ir, '_> {
     ) -> Option<SwiftExpression> {
         match read {
             BindingRead::Move | BindingRead::Copy { .. } | BindingRead::Shared => Some(place),
+            BindingRead::Relocated(storage) => {
+                let ty = self.body.local(local)?.ty.clone();
+                self.relocated(place, &ty, storage, span)
+            }
             BindingRead::Mutable => {
                 let Some(Type::Reference {
                     mutable: true,

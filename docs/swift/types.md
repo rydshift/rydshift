@@ -69,9 +69,10 @@ Swift expresses `Need::RawPointer`. Either raw pointer is what a `&mut` of its p
 made a pointer is written as it is; a shared reference to a value is the `MutRef` of the place it
 borrows where Swift holds that place in a variable or behind a `&mut`, so the pointer reads what is
 written there later, and otherwise `RawPointers.fixed`, whose write is refused as Rust leaves it
-undefined (`body/pointers.rs`). A pointer to an object made of a place the function, or a closure in
-it, gives a new value whole, or a place that holds one (`Replaced`), is refused at its span: the
-pointer keeps the object.
+undefined (`body/pointers.rs`). Where the function, or a closure in it, assigns a place such a
+pointer is made of, or one that holds it, the object stays in the place and takes what is assigned
+with `replace(with:)`, and what moves out of the place is an object of its own (`body/storage.rs`,
+from the `Storage` the IR keeps of the variable).
 
 A pointer has an address where it points at an object, the object's own (`Unmanaged`), or at a value
 an island keeps, the island's address of it, which the value's handle holds: such a type conforms to

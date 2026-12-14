@@ -18,11 +18,11 @@ impl Lowering<'_, '_> {
         let glue = || self.module.has_glue(ty, span);
         Some(match pattern {
             Pattern::Binding {
-                read: BindingRead::Move,
+                read: BindingRead::Move | BindingRead::Relocated(_),
                 ..
             }
             | Pattern::BindingAt {
-                read: BindingRead::Move,
+                read: BindingRead::Move | BindingRead::Relocated(_),
                 ..
             }
             | Pattern::Never

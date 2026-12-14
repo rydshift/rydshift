@@ -156,9 +156,11 @@ makes the `Ref` of the place borrowed, so a write to it later is read through th
 Rust; one made of a shared reference that borrows no place here, or of a local Rust never writes,
 is `Ptr.fixed` of the value, as a write to that place would leave the pointer dangling. A
 dereference is a `PointerReference` coercion, which reads the `Ref` where a `&` is the value
-(`expressions/pointers.rs`). Where the driver marks the borrowed place as given a new value whole
-while the pointer may live (`Replaced`), a pointer to an object, or to a part of a place replaced
-whole, would keep the old value, and is refused at its span. An address is the runtime's
+(`expressions/pointers.rs`). Where the function assigns a place a pointer is made of, or one that
+holds it, the object in the place stays and takes what is assigned (`Mem.overwrite`), with the
+objects of the parts pointed at, and what moves out of the place is of objects of its own
+(`Mem.relocated`), so the pointer reads what the place holds now (`expressions/places/storage.rs`,
+from the `Storage` the IR keeps of the variable). An address is the runtime's
 `Ptr.address`: an object's, given once from a counter and kept in a `WeakMap`, or 0 for null. A
 value an island keeps is its handle, a `Placed`, whose address is the island's, so two handles of
 the same value are the same pointer; a wide one is compared, ordered and hashed by the metadata it

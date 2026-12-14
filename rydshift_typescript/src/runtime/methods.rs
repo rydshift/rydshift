@@ -93,6 +93,8 @@ impl MemMethod {
             Self::ReplaceArray => "replaceArray",
             Self::SwapThrough => "swapThrough",
             Self::ReplaceThrough => "replaceThrough",
+            Self::Overwrite => "overwrite",
+            Self::Relocated => "relocated",
         }
     }
 }
@@ -276,6 +278,9 @@ pub enum MemMethod {
     /// The forms for a reference to a type parameter, which is a `Ref` or an object in place.
     SwapThrough,
     ReplaceThrough,
+    /// An assignment to a place whose object stays, and what moves out of one.
+    Overwrite,
+    Relocated,
 }
 
 /// A function of a floating-point namespace.

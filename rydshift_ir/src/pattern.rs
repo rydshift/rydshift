@@ -3,6 +3,7 @@
 use super::call::Proof;
 use super::constructor::StdConstructor;
 use super::expression::{Expression, Literal};
+use super::places::Storage;
 use super::symbol::{LocalId, SpanId, SymbolId};
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
@@ -16,6 +17,8 @@ pub enum ReferenceMutability {
 pub enum BindingRead {
     /// Moves it out of the value matched.
     Move,
+    /// Moves it out of a place that keeps the objects it holds (`CoercionKind::Relocated`).
+    Relocated(Box<Storage>),
     /// Copies it, leaving the value matched whole.
     Copy {
         bound_parts: Vec<Proof>,

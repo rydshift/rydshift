@@ -39,7 +39,6 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::link_opaque_fields` | held | held | not held | not held |
 | `fail::package_unpublished` | held | held | not held | not held |
 | `fail::pointer_addresses` | held | n/a | n/a | n/a |
-| `fail::pointer_replaced_place` | held | n/a | n/a | n/a |
 | `fail::pointer_value_address` | held | n/a | n/a | n/a |
 | `fail::published_absent` | held | held | not held | not held |
 | `fail::raw_pointer` | held | n/a | n/a | n/a |

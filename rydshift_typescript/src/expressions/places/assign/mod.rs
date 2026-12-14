@@ -231,6 +231,13 @@ impl<'a> TsCodegen<'_, 'a> {
             self.assign_dropping(target, value, span);
             return;
         }
+        if let Some(storage) = self.kept_storage(target) {
+            if let Some((held, place)) = self.read_and_write(target, span) {
+                let stored = self.overwritten(held, value, &storage, span);
+                self.push(js.expr_stmt(js.assign(place, stored)));
+            }
+            return;
+        }
         if let Some(reference) = self.written_reference(target) {
             let store = js.call(
                 self.runtime(RuntimeValue::AssignThrough),

@@ -169,6 +169,9 @@ impl<'a> TsCodegen<'_, 'a> {
         let mut assignments = Vec::new();
         let value = match read {
             BindingRead::Move | BindingRead::Shared => place.read(self),
+            BindingRead::Relocated(storage) => {
+                self.relocated(place.read(self), storage, declared.span)
+            }
             BindingRead::Copy { bound_parts, span } => {
                 let mut copied = None;
                 let statements = self.collect(|| {

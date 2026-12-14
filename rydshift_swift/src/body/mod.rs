@@ -33,6 +33,7 @@ pub(crate) mod references;
 mod resume;
 mod returns;
 pub(crate) mod scope;
+mod storage;
 mod suspend;
 mod temporaries;
 
@@ -288,7 +289,7 @@ impl<'ir, 'module> Lowering<'ir, 'module> {
         };
         declared.mutable
             && if mutable_reference_is_object(&declared.ty) {
-                changes.assigned(local)
+                changes.assigned(local) && declared.usage.storage.is_none()
             } else {
                 changes.changed(local)
             }

@@ -80,7 +80,7 @@ impl<'a> TsCodegen<'_, 'a> {
             let supplied = self.supplied(capture.local);
             let value = match (&supplied, outer.as_deref().filter(|_| has_glue)) {
                 (Some(param), _) => js.ident(param),
-                (None, Some(outer)) => js.ident(outer),
+                (None, Some(outer)) => self.captured_whole(outer, &capture.value),
                 (None, None) => self.compile_expr(&capture.value),
             };
             let captured = self.temp(&hint);

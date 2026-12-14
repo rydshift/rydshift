@@ -155,6 +155,22 @@ impl<'ir> Lowering<'ir, '_> {
                         out,
                     );
                 }
+                if let Some(storage) = self.kept_storage(target) {
+                    let value = if self.settled(&value) {
+                        value
+                    } else {
+                        self.spill(value, out)
+                    };
+                    let place = self.place(target, out)?;
+                    let stored = self.store_kept(target, (place, value), storage, span)?;
+                    out.extend(stored);
+                    return self.deliver(
+                        SwiftExpression::Tuple(Vec::new()),
+                        &Type::Unit,
+                        dest,
+                        out,
+                    );
+                }
                 let written = match self.written_object(target, span, out)? {
                     Some(object) => Statement::Assign {
                         target: SwiftExpression::name("_"),

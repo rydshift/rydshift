@@ -43,7 +43,8 @@ impl<'a> TsCodegen<'_, 'a> {
         span: SpanId,
     ) {
         if let Some(PlaceStep::Local(local)) = target.place_step() {
-            self.assign_dropping_local(local, value);
+            let storage = self.kept_storage(target);
+            self.assign_dropping_local(local, value, storage.as_ref(), span);
             return;
         }
         let mut place = None;
@@ -55,14 +56,14 @@ impl<'a> TsCodegen<'_, 'a> {
             for statement in computing {
                 self.push(statement);
             }
-            self.replace(place, value, target);
+            self.replace(place, value, target, span);
             return;
         }
         let held = match &value {
             JsExpression::Identifier(identifier) => identifier.name.to_string(),
             _ => self.spill("new", value, &target.ty),
         };
-        let storing = self.collect(|| self.replace(place, self.js.ident(&held), target));
+        let storing = self.collect(|| self.replace(place, self.js.ident(&held), target, span));
         for statement in self.dropped_unless_completed(&held, &target.ty, computing, storing) {
             self.push(statement);
         }
@@ -90,7 +91,13 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// Drops the old value of `place` and stores `value` there.
-    fn replace(&self, place: Replaced<'a>, value: JsExpression<'a>, target: &Expression) {
+    fn replace(
+        &self,
+        place: Replaced<'a>,
+        value: JsExpression<'a>,
+        target: &Expression,
+        span: SpanId,
+    ) {
         let js = &self.js;
         match place {
             Replaced::InPlace { reference, method } => {
@@ -115,6 +122,23 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Replaced::Place { read, write } => {
                 let old = self.spill("old", read, &target.ty);
+                // The object of a place pointers are made of stays, so what it held is dropped
+                // before it takes the new value.
+                if let Some(storage) = self.kept_storage(target) {
+                    let stored = self.overwritten(js.ident(&old), value, &storage, span);
+                    let store = js.expr_stmt(js.assign(write, stored));
+                    let drops = match target.part_of_local() {
+                        Some((local, path)) => {
+                            self.replaced_part_drops(local, &path, &target.ty, &old)
+                        }
+                        None => self
+                            .drop_statement(&target.ty, js.ident(&old))
+                            .into_iter()
+                            .collect(),
+                    };
+                    self.push(self.cleanup(drops, vec![store]));
+                    return;
+                }
                 self.push(js.expr_stmt(js.assign(write, value)));
                 // A part of a local that moved out has nothing left to drop, and is whole
                 // again.

@@ -22,6 +22,7 @@ use rydshift_ir::body::{
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::{Expression, ExpressionKind, LoopSource};
 use rydshift_ir::item::Param;
+use rydshift_ir::places::keep_storage;
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::CallerLocation;
 use rydshift_ir::symbol::{LocalId, ScopeId, SpanId, TargetId};
@@ -29,7 +30,6 @@ use rydshift_ir::types::Type;
 
 use super::Resolver;
 use super::expr::pointers::{PointerUse, pointer_uses};
-use super::expr::replaced::StoredPlace;
 use super::for_loops::ForIterable;
 
 pub struct BodyResolver<'r, 'tcx> {
@@ -41,9 +41,6 @@ pub struct BodyResolver<'r, 'tcx> {
     pub(super) tracked: bool,
     /// How the place each dereference of a raw pointer reaches is used.
     pub(in crate::resolve) pointer_uses: FxHashMap<ExprId, PointerUse>,
-    /// The places in variables' storage the function or its closures assign, once a raw
-    /// pointer asks.
-    pub(in crate::resolve) assigned_places: std::cell::OnceCell<Vec<StoredPlace>>,
     pub(super) locals: Vec<Local>,
     pub(super) local_ids: FxHashMap<LocalVarId, LocalId>,
     targets: FxHashMap<region::Scope, TargetId>,
@@ -108,7 +105,6 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
             owner,
             tracked,
             pointer_uses: pointer_uses(thir),
-            assigned_places: std::cell::OnceCell::new(),
             locals: Vec::new(),
             local_ids: FxHashMap::default(),
             targets: FxHashMap::default(),
@@ -141,9 +137,10 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
     pub fn finish_reaching(
         mut self,
         params: &[Param],
-        value: Expression,
+        mut value: Expression,
         reached: &[&Expression],
     ) -> Body {
+        keep_storage(&mut value, &mut self.locals);
         let mut moves = moves::record_local_usage(params, &value, &mut self.locals);
         for expression in reached {
             let more = moves::record_local_usage(&[], expression, &mut self.locals);
@@ -188,6 +185,7 @@ impl<'r, 'tcx> BodyResolver<'r, 'tcx> {
                 initialization: LocalInitialization::Initialized,
                 moves: Vec::new(),
                 capture: None,
+                storage: None,
             },
             extended: None,
         });

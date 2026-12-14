@@ -7,7 +7,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use rydshift_ir::body::Body;
-use rydshift_ir::coercion::{PlaceWithin, Replaced};
+use rydshift_ir::coercion::PlaceWithin;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{
     AddressedPlaces, PlaceRoot, place_root, pointer_local, referring_local, scoped_value,
@@ -170,11 +170,11 @@ impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn reference_pointer(
         &mut self,
         operand: &'ir Expression,
-        (replaced, within): (Replaced, Option<PlaceWithin>),
+        within: Option<PlaceWithin>,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
-        let made = self.unplaced_pointer(operand, replaced, span, out)?;
+        let made = self.unplaced_pointer(operand, span, out)?;
         let Type::Reference { pointee, .. } = &operand.ty else {
             return Some(made);
         };

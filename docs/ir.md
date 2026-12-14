@@ -113,9 +113,10 @@ the text of `rydshift_island`'s sources.
     null pointer, as a panic that cannot unwind, at its location: a reference made of it, or a
     place read, written or moved of a pointee not zero-sized, with the layout generic code learns
     that size from. A raw borrow and an unsized pointee are never checked. A
-    `ReferencePointer` says whether the place borrowed, in a variable's own storage, is given a
-    new value whole by an assignment of the function's or of a closure in it (`Replaced`): itself,
-    or a place that holds it, which a back end that holds a place as the value in it cannot follow.
+    variable that pointers are made of places in while the function assigns those places, or what
+    holds them, says which in its `Storage` (`places/storage.rs`), and each value moved out of one
+    is a `Relocated` coercion or binding: a back end whose pointer to a place is the object in it
+    keeps that object there and moves its contents.
     A web
     feature-token conversion carries the token's Rust shape so an inbound proof can be rebuilt
     while outbound conversion erases the proof from the platform value. A web union records

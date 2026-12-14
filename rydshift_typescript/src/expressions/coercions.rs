@@ -94,8 +94,8 @@ impl<'a> TsCodegen<'_, 'a> {
         expression: &Expression,
     ) -> JsExpression<'a> {
         let js = &self.js;
-        if let CoercionKind::ReferencePointer { replaced, within } = kind {
-            return self.reference_pointer(operand, (*replaced, *within), expression.span);
+        if let CoercionKind::ReferencePointer { within } = kind {
+            return self.reference_pointer(operand, *within, expression.span);
         }
         let value = self.compile_expr(operand);
         if let CoercionKind::TraitObject {
@@ -126,6 +126,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 expression.span,
             );
             return self.placed_object(made, operand, &expression.ty, expression.span);
+        }
+        if let CoercionKind::Relocated(storage) = kind {
+            return self.relocated(value, storage, expression.span);
         }
         if let CoercionKind::PointerReference { check } = kind {
             return self.pointer_referenced(

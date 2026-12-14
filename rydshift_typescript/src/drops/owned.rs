@@ -6,7 +6,8 @@ use rustc_hash::FxHashSet;
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
 use rydshift_ir::item::ConstantRead;
-use rydshift_ir::symbol::LocalId;
+use rydshift_ir::places::Storage;
+use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
 use super::{DropSupport, TsCodegen};
@@ -85,7 +86,13 @@ impl<'a> TsCodegen<'_, 'a> {
 
     /// Stores `value` in a local with drop glue. The old value is dropped once the new one is in
     /// place, so a panic in its `drop` leaves the local holding the new value.
-    pub(crate) fn assign_dropping_local(&self, local: LocalId, value: JsExpression<'a>) {
+    pub(crate) fn assign_dropping_local(
+        &self,
+        local: LocalId,
+        value: JsExpression<'a>,
+        storage: Option<&Storage>,
+        span: SpanId,
+    ) {
         let js = &self.js;
         let Some(declared) = self.body.get().and_then(|body| body.local(local)) else {
             return;
@@ -100,23 +107,46 @@ impl<'a> TsCodegen<'_, 'a> {
             self.push(js.let_decl(&was_live, None, Some(js.ident(flag)), true));
             was_live
         });
-        self.push(js.expr_stmt(js.assign(js.target_ident(&name), value)));
-        if let Some(flag) = &flag {
-            self.push(js.expr_stmt(js.assign(js.target_ident(flag), js.bool(true))));
-        }
+        // The object of a local pointers are made of stays, so what it held is dropped before it
+        // takes the new value, which is made first.
+        let value = match storage {
+            Some(storage) => {
+                let new = self.spill("new", value, &declared.ty);
+                self.overwritten(js.ident(&old), js.ident(&new), storage, span)
+            }
+            None => value,
+        };
+        let store: Vec<Statement<'a>> =
+            std::iter::once(js.expr_stmt(js.assign(js.target_ident(&name), value)))
+                .chain(
+                    flag.as_ref()
+                        .map(|flag| js.expr_stmt(js.assign(js.target_ident(flag), js.bool(true)))),
+                )
+                .collect();
+        let after = if storage.is_some() {
+            Some(store)
+        } else {
+            for statement in store {
+                self.push(statement);
+            }
+            None
+        };
         // The old value is dropped field by field where a field of it had moved out, and the
         // local is whole again.
         let drops = self.replaced_part_drops(local, &[], &declared.ty, &old);
-        if drops.is_empty() {
-            return;
+        let drops = match was_live {
+            _ if drops.is_empty() => drops,
+            Some(was_live) => vec![js.if_stmt(js.ident(&was_live), drops, None)],
+            None => drops,
+        };
+        match after {
+            Some(store) => self.push(self.cleanup(drops, store)),
+            None if drops.len() > 1 => self.push(js.block(drops)),
+            None => {
+                for drop in drops {
+                    self.push(drop);
+                }
+            }
         }
-        self.push(match was_live {
-            Some(was_live) => js.if_stmt(js.ident(&was_live), drops, None),
-            None if drops.len() == 1 => match drops.into_iter().next() {
-                Some(drop) => drop,
-                None => return,
-            },
-            None => js.block(drops),
-        });
     }
 }

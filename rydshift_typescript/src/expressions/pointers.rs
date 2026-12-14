@@ -2,7 +2,7 @@
 //! library's operations on them, through the runtime's `Ptr` (their records are `pointer_records.rs`).
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
-use rydshift_ir::coercion::{NullCheck, NullMade, PlaceWithin, Replaced};
+use rydshift_ir::coercion::{NullCheck, NullMade, PlaceWithin};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::mem::MemFunction;
@@ -24,7 +24,6 @@ pub(crate) enum Addressed {
 }
 
 pub(super) const VALUE_ADDRESS: &str = "rydshift: this reads the address a raw pointer holds, and what it points at is a value TypeScript holds by value, which has no address";
-const REPLACED: &str = "rydshift: a raw pointer to a place this function gives a new value whole while the pointer may live, which TypeScript holds as the value the pointer was made of";
 
 impl<'a> TsCodegen<'_, 'a> {
     /// Whether TypeScript holds a value of `pointee` by value, with no identity a pointer to it
@@ -354,29 +353,19 @@ impl<'a> TsCodegen<'_, 'a> {
     pub(crate) fn reference_pointer(
         &self,
         operand: &Expression,
-        (replaced, within): (Replaced, Option<PlaceWithin>),
+        within: Option<PlaceWithin>,
         span: SpanId,
     ) -> JsExpression<'a> {
-        let made = self.unplaced_pointer(operand, replaced, span);
+        let made = self.unplaced_pointer(operand, span);
         self.placed_pointer(made, operand, within, span)
     }
 
     /// The pointer `operand`, a reference, is made, without where its place lies.
-    fn unplaced_pointer(
-        &self,
-        operand: &Expression,
-        replaced: Replaced,
-        span: SpanId,
-    ) -> JsExpression<'a> {
+    fn unplaced_pointer(&self, operand: &Expression, span: SpanId) -> JsExpression<'a> {
         let Type::Reference { mutable, pointee } = &operand.ty else {
             return self.rejected(span, "rydshift: a raw pointer made of no reference");
         };
         let held = self.reference_is_boxed(pointee);
-        match replaced {
-            Replaced::Holder => return self.rejected(span, REPLACED),
-            Replaced::Itself if !held => return self.rejected(span, REPLACED),
-            Replaced::Itself | Replaced::Kept => {}
-        }
         if *mutable || !held || self.generic_reference(&operand.ty) {
             return self.compile_expr(operand);
         }

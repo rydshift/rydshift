@@ -5,7 +5,6 @@ mod coercions;
 mod control;
 pub(in crate::resolve) mod helpers;
 pub(in crate::resolve) mod pointers;
-pub(in crate::resolve) mod replaced;
 mod std_aggregate;
 mod tries;
 mod within;
@@ -380,7 +379,6 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 let place = self.raw_place(*arg);
                 ExpressionKind::Coerce {
                     kind: CoercionKind::ReferencePointer {
-                        replaced: self.replaced(place),
                         within: self.within(place),
                     },
                     operand: Box::new(self.raw_borrowed(place, mutability.is_mut(), span)),

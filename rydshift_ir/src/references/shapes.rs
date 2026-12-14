@@ -61,7 +61,10 @@ pub(super) fn pattern_symbols(pattern: &Pattern, symbols: &mut dyn References) {
 
 fn binding_read_symbols(read: &BindingRead, symbols: &mut dyn References) {
     match read {
-        BindingRead::Move | BindingRead::Shared | BindingRead::Mutable => {}
+        BindingRead::Move
+        | BindingRead::Relocated(_)
+        | BindingRead::Shared
+        | BindingRead::Mutable => {}
         BindingRead::Copy { bound_parts, .. } => proofs_symbols(bound_parts, symbols),
     }
 }

@@ -53,9 +53,11 @@ impl<'a> TsCodegen<'_, 'a> {
 /// Whether matching `pattern` moves anything out of the value it matches.
 pub(super) fn moves_out(pattern: &Pattern) -> bool {
     match pattern {
-        Pattern::Binding { read, .. } => matches!(read, BindingRead::Move),
+        Pattern::Binding { read, .. } => {
+            matches!(read, BindingRead::Move | BindingRead::Relocated(_))
+        }
         Pattern::BindingAt { read, pattern, .. } => {
-            matches!(read, BindingRead::Move) || moves_out(pattern)
+            matches!(read, BindingRead::Move | BindingRead::Relocated(_)) || moves_out(pattern)
         }
         Pattern::Deref { pattern, .. } | Pattern::DerefCall { pattern, .. } => moves_out(pattern),
         Pattern::Or { alternatives, .. } => alternatives.iter().any(moves_out),

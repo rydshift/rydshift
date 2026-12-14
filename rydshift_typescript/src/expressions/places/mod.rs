@@ -1,6 +1,7 @@
 //! Assignment places.
 
 mod assign;
+mod storage;
 
 use rydshift_ir::call::ProofSource;
 use rydshift_ir::expression::{Expression, ExpressionKind};

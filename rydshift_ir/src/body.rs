@@ -3,6 +3,7 @@
 use super::call::Proof;
 use super::expression::{Expression, ExpressionKind, Literal, TemporaryScope};
 use super::pattern::{AlternativesId, Pattern};
+use super::places::{Storage, stored_at};
 use super::symbol::{LocalId, SpanId, SymbolId};
 use super::types::{TraitObject, Type};
 
@@ -31,6 +32,8 @@ pub struct LocalUsage {
     pub initialization: LocalInitialization,
     pub moves: Vec<SpanId>,
     pub capture: Option<SpanId>,
+    /// What of it raw pointers point at while it is assigned, if any.
+    pub storage: Option<Box<Storage>>,
 }
 
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
@@ -158,6 +161,11 @@ impl Body {
 
     pub fn local(&self, id: LocalId) -> Option<&Local> {
         self.locals.get(id.0)
+    }
+
+    /// What raw pointers point at of the place `target`, an assignment's, while it is assigned.
+    pub fn storage_at(&self, target: &Expression) -> Option<&Storage> {
+        stored_at(&self.locals, target)
     }
 
     pub fn moves_local_at(&self, id: LocalId, span: SpanId) -> bool {

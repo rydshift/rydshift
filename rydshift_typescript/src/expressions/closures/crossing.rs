@@ -11,7 +11,8 @@ use std::collections::HashMap;
 
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use oxc_span::SPAN;
-use rydshift_ir::expression::ClosureKind;
+use rydshift_ir::coercion::CoercionKind;
+use rydshift_ir::expression::{ClosureKind, Expression, ExpressionKind};
 use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::host::web::workers::{ClosureInstances, EnclosingInstance};
 use rydshift_ir::symbol::{LocalId, SpanId};
@@ -124,7 +125,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             if made_here {
                 values.push(match outer.as_deref().filter(|_| has_glue) {
                     Some(outer) => {
-                        let moved = js.ident(outer);
+                        let moved = self.captured_whole(outer, &capture.value);
                         self.clear_drop_flag(capture.local, span);
                         moved
                     }
@@ -297,6 +298,19 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 .and_then(|position| instance.enclosing.type_arguments.get(position))
                 .cloned()
         })
+    }
+
+    /// The local named `outer`, which a closure takes whole by `value`: where pointers to the
+    /// local go on pointing at its place, what it takes is of objects of its own.
+    pub(super) fn captured_whole(&self, outer: &str, value: &Expression) -> JsExpression<'a> {
+        let held = self.js.ident(outer);
+        match &value.kind {
+            ExpressionKind::Coerce {
+                kind: CoercionKind::Relocated(storage),
+                ..
+            } => self.relocated(held, storage, value.span),
+            _ => held,
+        }
     }
 
     /// The name a binding of what `local` holds starts from.

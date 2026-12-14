@@ -34,6 +34,7 @@ fn item() -> Item {
             initialization: LocalInitialization::Initialized,
             moves: Vec::new(),
             capture: None,
+            storage: None,
         },
         extended: None,
     });

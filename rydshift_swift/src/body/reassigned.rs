@@ -109,22 +109,15 @@ impl<'ir> Lowering<'ir, '_> {
                 Vec::new(),
             ),
         };
-        // A local declared without its value is given one whole as the optional that holds it.
-        let unset = if let ExpressionKind::Local(local) = &target.kind {
-            self.locals
-                .get(local)
-                .filter(|name| self.unset.contains(*name))
-                .map(|name| SwiftExpression::Name(name.clone()))
-        } else {
-            None
+        let stored = match self.kept_storage(target) {
+            Some(storage) => self.store_kept(target, (place, value.clone()), storage, span)?,
+            // A local declared without its value is given one whole as the optional that holds it.
+            None => vec![Statement::Assign {
+                target: self.unset_local(target).unwrap_or(place),
+                value: value.clone(),
+            }],
         };
-        let destination = unset.unwrap_or(place);
-        let write: Vec<Statement> = std::iter::once(Statement::Assign {
-            target: destination,
-            value: value.clone(),
-        })
-        .chain(written)
-        .collect();
+        let write: Vec<Statement> = stored.into_iter().chain(written).collect();
         let mut assigned = Vec::new();
         if may_throw(&dropped) {
             let panic = self.fresh("panic");

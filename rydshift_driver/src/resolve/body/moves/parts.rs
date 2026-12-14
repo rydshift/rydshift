@@ -41,14 +41,14 @@ pub(super) fn taken_parts(pattern: &Pattern) -> Option<Vec<Taken>> {
 fn collect(pattern: &Pattern, path: &mut Walk, parts: &mut Vec<Taken>) -> bool {
     match pattern {
         Pattern::Binding { read, .. } => {
-            if matches!(read, BindingRead::Move) {
+            if matches!(read, BindingRead::Move | BindingRead::Relocated(_)) {
                 parts.push(path.taken());
             }
             true
         }
         // A binding that takes the whole value leaves nothing for the pattern behind it.
         Pattern::BindingAt { read, pattern, .. } => {
-            if matches!(read, BindingRead::Move) {
+            if matches!(read, BindingRead::Move | BindingRead::Relocated(_)) {
                 parts.push(path.taken());
                 pattern_move(pattern) == PatternMove::None
             } else {

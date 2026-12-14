@@ -2,6 +2,7 @@
 
 use super::call::{Proof, TraitId};
 use super::layout::LayoutSite;
+use super::places::Storage;
 use super::symbol::CallerLocation;
 use super::types::Type;
 
@@ -11,20 +12,6 @@ use super::types::Type;
 pub struct NullCheck {
     pub made: NullMade,
     pub location: CallerLocation,
-}
-
-/// Whether the place a raw pointer is made of, in a variable's own storage, is given a new value
-/// whole by an assignment of the function's or of a closure in it: where it is, the pointer reads
-/// that value, as the storage is the same.
-#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Replaced {
-    /// Nothing assigns it, or it is reached through a reference, whose pointers a write to the
-    /// place it borrows leaves dangling.
-    Kept,
-    /// The place itself is assigned.
-    Itself,
-    /// A place that holds it is assigned, a field's struct or an element's array.
-    Holder,
 }
 
 /// Where the place a raw pointer is made of lies, as rustc lays it out: `offset` bytes into the
@@ -52,12 +39,13 @@ pub enum NullMade {
 #[derive(serde::Serialize, serde::Deserialize, Clone, Debug)]
 pub enum CoercionKind {
     Unsize,
-    /// A reference made a raw pointer, as `&x as *const T` and `&raw const x` make one, and
-    /// whether the place it borrows is given a new value whole while the pointer may live.
+    /// A reference made a raw pointer, as `&x as *const T` and `&raw const x` make one.
     ReferencePointer {
-        replaced: Replaced,
         within: Option<PlaceWithin>,
     },
+    /// A value moved out of a place that raw pointers go on pointing at, which keeps the objects
+    /// the place holds: the value is of objects of its own (`places::Storage`).
+    Relocated(Box<Storage>),
     /// A raw pointer read as a reference, as `*pointer` and `&*pointer` read one, which Rust's
     /// checks of undefined behavior refuse null where `check` is.
     PointerReference {

@@ -2,13 +2,17 @@
 //! value and gives each pointer the address of storage it reserves for the variable the place is
 //! a part of: which variables of a body need that storage, which reference locals a pointer is
 //! made through (`roots.rs`), and which pointers the crate makes of places it cannot name, which
-//! are refused where the crate reads the address of a pointer to what they point at.
+//! are refused where the crate reads the address of a pointer to what they point at. And what of a
+//! variable stays where it is while the variable is assigned (`storage.rs`).
 
 mod roots;
+mod storage;
 
 pub use roots::{
     AddressedPlaces, PlaceRoot, place_root, pointer_local, referring_local, scoped_value,
 };
+
+pub use storage::{Storage, StorageStep, keep_storage, stored_at};
 
 use crate::backend::Diagnostics;
 use crate::symbol::SpanId;

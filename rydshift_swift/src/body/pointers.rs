@@ -2,7 +2,7 @@
 //! and the standard library's functions on them, through the runtime's `RawPointers`. Only a
 //! pointer to an object of the runtime's, or to a value an island keeps, has an address.
 
-use rydshift_ir::coercion::{NullCheck, NullMade, Replaced};
+use rydshift_ir::coercion::{NullCheck, NullMade};
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::operator::BinaryOp;
 use rydshift_ir::std_item::StdType;
@@ -20,7 +20,6 @@ use crate::swift::{Argument, Expression as SwiftExpression, Literal, Statement};
 use crate::types::{Addressing, mutable_reference_is_object};
 
 pub(crate) const VALUE_ADDRESS: &str = "rydshift: this reads the address a raw pointer holds, and what it points at is a value Swift holds by value, which has no address";
-const REPLACED: &str = "rydshift: a raw pointer to an object in a place this function gives a new value whole while the pointer may live, which Swift holds as the object the pointer was made of";
 
 /// `RawPointers.<name>`.
 fn raw(name: &str) -> SwiftExpression {
@@ -164,7 +163,6 @@ impl<'ir> Lowering<'ir, '_> {
     pub(crate) fn unplaced_pointer(
         &mut self,
         operand: &'ir Expression,
-        replaced: Replaced,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
@@ -174,14 +172,6 @@ impl<'ir> Lowering<'ir, '_> {
             return None;
         };
         let object = mutable_reference_is_object(pointee);
-        match replaced {
-            Replaced::Kept => {}
-            Replaced::Itself | Replaced::Holder if !object => {}
-            Replaced::Itself | Replaced::Holder => {
-                self.module.error(span, REPLACED);
-                return None;
-            }
-        }
         if *mutable || object {
             return self.value(operand, out);
         }

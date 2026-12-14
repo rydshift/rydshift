@@ -66,7 +66,7 @@ pub fn function_expressions(function: &mut Function, visit: &mut dyn FnMut(&mut 
 fn params_expressions(params: &mut [crate::item::Param], visit: &mut dyn FnMut(&mut Expression)) {
     for param in params {
         if let Some(pattern) = &mut param.pattern {
-            pattern_expressions(pattern, visit);
+            pattern_expressions(pattern, &mut |call| expression(call, visit));
         }
     }
 }
@@ -79,7 +79,7 @@ pub fn expression_tree(value: &mut Expression, visit: &mut dyn FnMut(&mut Expres
 fn block(block: &mut Block, visit: &mut dyn FnMut(&mut Expression)) {
     for statement in &mut block.statements {
         match statement {
-            Statement::Expression(value) => expression(value, visit),
+            Statement::Expression(value) => visit(value),
             Statement::Let {
                 pattern,
                 initializer,
@@ -87,7 +87,7 @@ fn block(block: &mut Block, visit: &mut dyn FnMut(&mut Expression)) {
             } => {
                 pattern_expressions(pattern, visit);
                 if let Some(initializer) = initializer {
-                    expression(initializer, visit);
+                    visit(initializer);
                 }
                 if let Some(otherwise) = otherwise {
                     self::block(otherwise, visit);
@@ -96,7 +96,7 @@ fn block(block: &mut Block, visit: &mut dyn FnMut(&mut Expression)) {
         }
     }
     if let Some(tail) = &mut block.tail {
-        expression(tail, visit);
+        visit(tail);
     }
 }
 
@@ -104,7 +104,7 @@ fn block(block: &mut Block, visit: &mut dyn FnMut(&mut Expression)) {
 fn pattern_expressions(pattern: &mut Pattern, visit: &mut dyn FnMut(&mut Expression)) {
     match pattern {
         Pattern::DerefCall { call, pattern, .. } => {
-            expression(call, visit);
+            visit(call);
             pattern_expressions(pattern, visit);
         }
         Pattern::Wildcard
@@ -143,11 +143,17 @@ fn pattern_expressions(pattern: &mut Pattern, visit: &mut dyn FnMut(&mut Express
 
 fn expressions(values: &mut [Expression], visit: &mut dyn FnMut(&mut Expression)) {
     for value in values {
-        expression(value, visit);
+        visit(value);
     }
 }
 
 fn expression(value: &mut Expression, visit: &mut dyn FnMut(&mut Expression)) {
+    children(value, &mut |child| expression(child, visit));
+    visit(value);
+}
+
+/// Hands `visit` each expression directly in `value`, in the order it writes them.
+pub(crate) fn children(value: &mut Expression, visit: &mut dyn FnMut(&mut Expression)) {
     match &mut value.kind {
         ExpressionKind::Literal(_)
         | ExpressionKind::Local(_)
@@ -165,7 +171,7 @@ fn expression(value: &mut Expression, visit: &mut dyn FnMut(&mut Expression)) {
                     expression: built, ..
                 } = &mut given.argument
                 {
-                    expression(built, visit);
+                    visit(built);
                 }
             }
         }
@@ -174,7 +180,7 @@ fn expression(value: &mut Expression, visit: &mut dyn FnMut(&mut Expression)) {
         | ExpressionKind::Deref(operand)
         | ExpressionKind::Coerce { operand, .. }
         | ExpressionKind::Copy { operand, .. }
-        | ExpressionKind::Try { operand, .. } => expression(operand, visit),
+        | ExpressionKind::Try { operand, .. } => visit(operand),
         ExpressionKind::Binary { lhs, rhs, .. }
         | ExpressionKind::Logical { lhs, rhs, .. }
         | ExpressionKind::Assign {
@@ -190,11 +196,11 @@ fn expression(value: &mut Expression, visit: &mut dyn FnMut(&mut Expression)) {
             start: lhs,
             end: rhs,
         } => {
-            expression(lhs, visit);
-            expression(rhs, visit);
+            visit(lhs);
+            visit(rhs);
         }
         ExpressionKind::Let { scrutinee, pattern } => {
-            expression(scrutinee, visit);
+            visit(scrutinee);
             pattern_expressions(pattern, visit);
         }
         ExpressionKind::Call { call, arguments } => {
@@ -203,7 +209,7 @@ fn expression(value: &mut Expression, visit: &mut dyn FnMut(&mut Expression)) {
                     expression: built, ..
                 } = constant
                 {
-                    expression(built, visit);
+                    visit(built);
                 }
             }
             // What a provided method's call hands an impl's own of it is code of the call too.
@@ -215,7 +221,7 @@ fn expression(value: &mut Expression, visit: &mut dyn FnMut(&mut Expression)) {
         ExpressionKind::CallValue {
             callee, arguments, ..
         } => {
-            expression(callee, visit);
+            visit(callee);
             expressions(arguments, visit);
         }
         ExpressionKind::Closure {
@@ -226,14 +232,14 @@ fn expression(value: &mut Expression, visit: &mut dyn FnMut(&mut Expression)) {
             ..
         } => {
             for capture in captures.iter_mut().chain(lent.iter_mut()) {
-                expression(&mut capture.value, visit);
+                visit(&mut capture.value);
             }
             for param in params {
                 if let Some(pattern) = &mut param.pattern {
                     pattern_expressions(pattern, visit);
                 }
             }
-            expression(body, visit);
+            visit(body);
         }
         ExpressionKind::Yield(inner)
         | ExpressionKind::Scope { value: inner, .. }
@@ -248,21 +254,21 @@ fn expression(value: &mut Expression, visit: &mut dyn FnMut(&mut Expression)) {
         | ExpressionKind::FormatArguments {
             arguments: inner, ..
         }
-        | ExpressionKind::IntegerCrossing { value: inner, .. } => expression(inner, visit),
+        | ExpressionKind::IntegerCrossing { value: inner, .. } => visit(inner),
         ExpressionKind::If {
             condition,
             then,
             otherwise,
             ..
         } => {
-            expression(condition, visit);
-            expression(then, visit);
+            visit(condition);
+            visit(then);
             if let Some(otherwise) = otherwise {
-                expression(otherwise, visit);
+                visit(otherwise);
             }
         }
         ExpressionKind::Match { scrutinee, arms } => {
-            expression(scrutinee, visit);
+            visit(scrutinee);
             for MatchArm {
                 pattern,
                 guard,
@@ -271,9 +277,9 @@ fn expression(value: &mut Expression, visit: &mut dyn FnMut(&mut Expression)) {
             {
                 pattern_expressions(pattern, visit);
                 if let Some(guard) = guard {
-                    expression(guard, visit);
+                    visit(guard);
                 }
-                expression(body, visit);
+                visit(body);
             }
         }
         ExpressionKind::For {
@@ -285,12 +291,12 @@ fn expression(value: &mut Expression, visit: &mut dyn FnMut(&mut Expression)) {
             if let Some(pattern) = &mut item.pattern {
                 pattern_expressions(pattern, visit);
             }
-            expression(iterable, visit);
-            expression(body, visit);
+            visit(iterable);
+            visit(body);
         }
         ExpressionKind::Break { value: inner, .. } | ExpressionKind::Return(inner) => {
             if let Some(inner) = inner {
-                expression(inner, visit);
+                visit(inner);
             }
         }
         ExpressionKind::Block(inner) => block(inner, visit),
@@ -299,16 +305,15 @@ fn expression(value: &mut Expression, visit: &mut dyn FnMut(&mut Expression)) {
         | ExpressionKind::StdAdt { fields, .. } => expressions(fields, visit),
         ExpressionKind::Adt { fields, base, .. } => {
             for (_, field) in fields {
-                expression(field, visit);
+                visit(field);
             }
             if let Some(base) = base {
-                expression(base, visit);
+                visit(base);
             }
         }
         ExpressionKind::Index { base, index, .. } => {
-            expression(base, visit);
-            expression(index, visit);
+            visit(base);
+            visit(index);
         }
     }
-    visit(value);
 }
