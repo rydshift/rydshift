@@ -3,7 +3,7 @@
 //! fixtures_dependent::published_forms, fixtures_dependent::sorted_callbacks,
 //! fixtures_dependent::tracked_impl, fixtures_deferred_supported::process_dependency,
 //! fixtures_dependency_same_version::identities, fixtures_dependency_base::shapes,
-//! fixtures_dependency_base::values, either::sides.
+//! fixtures_dependency_base::raising, fixtures_dependency_base::values, either::sides.
 //! What a crate reaches of its dependencies: their functions, types, statics, re-exports under
 //! another crate's paths, a macro naming its crate through `$crate`, a value a build script
 //! handed its crate, a derive run on the host, an `async fn`, trait impls with this crate's types
@@ -28,6 +28,7 @@ use fixtures_dependency::{
     describe_all, function_pair_identity, impl0, indirect_process_ids_agree, loud_pair,
     opaque_pair_identity, process_ids_agree,
 };
+use fixtures_dependency_base::raising::raised;
 use fixtures_dependency_base::values::{Countdown, Point};
 use fixtures_dependency_base::{
     Counter, Describe, GREETING, Loud, Peeking, UntrackedName, built, by_key, checked_divide,
@@ -211,6 +212,7 @@ fn forms() {
         Countdown(4).map(u32::from).sum::<u32>(),
         Countdown(2).last()
     );
+    println!("raised {} {}", raised(7_u8), raised(1.5_f64));
     let described: Vec<Box<dyn Describe>> =
         vec![boxed_named("bo"), Box::new(Plain), Box::new(Tagged)];
     for item in &described {
