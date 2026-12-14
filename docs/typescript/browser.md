@@ -66,7 +66,9 @@ instance's type parameters have (`Island.instanceValue`, `host/registrations.rs`
 the instances before layouts settle (`resolve/crossing_closures.rs`). A generic function of a
 library registers a maker of its values at any instance, and each crate that links it registers
 those of the instances it makes (`Island.registerMadeClosure`, `Island.registerMadeValues`), matched
-by the closure's item path, which every build of the crate gives it.
+by the closure's item path, which every build of the crate gives it. Its root module writes them, and
+imports the modules that register the makers first: an instance only an island makes is in a module
+nothing else may load (`imports.rs`).
 
 What a standard trait's method of the program's impl takes as its own type parameters crosses by the
 codecs a call of the program's names, `fold`'s and `try_fold`'s; any other call, the runtime's own

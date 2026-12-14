@@ -161,6 +161,20 @@ impl<'a> TsCodegen<'_, 'a> {
                     .push((name.clone(), local.clone()));
             }
         }
+        // What makes a linked crate's closures and values at the instances the root module
+        // registers is registered before it asks for them.
+        for module in self.linked_maker_modules() {
+            if !by_module.contains_key(&module)
+                && let Some(source) = self.index.module(module)
+            {
+                statements.push(js.import_for_effect(&import_specifier(
+                    &own_file,
+                    self.krate,
+                    source,
+                    self.program.imports,
+                )));
+            }
+        }
         for (module, names) in by_module {
             if let Some(source) = self.index.module(module) {
                 let specifier =

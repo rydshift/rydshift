@@ -7,7 +7,7 @@ start();
 const tests = [
 	["checksum('hello') in the island", () => checksum("hello") === 1335831723],
 	["byteAt('abc', 1) in the island", () => byteAt("abc", 1) === 98],
-	["GREETING re-exported of a dependency", () => GREETING === "hello"],
+	["GREETING re-exported of a dependency", () => GREETING() === "hello"],
 	["divided(9, 2) re-exported under a name of its own", () => divided(9, 2) === 4],
 	["Tally re-exported with its functions", () => {
 		const tally = Tally.make();

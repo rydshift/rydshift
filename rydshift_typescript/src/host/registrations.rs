@@ -4,11 +4,14 @@
 //! each value one makes, and the closures of linked crates' generic functions the crate's messages
 //! hold, for the instances it makes.
 
+use std::collections::BTreeSet;
+
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use oxc_span::SPAN;
+use rydshift_ir::call::CallItem;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::item::Code;
-use rydshift_ir::symbol::SymbolId;
+use rydshift_ir::symbol::{ModuleId, SymbolId};
 use rydshift_ir::types::Type;
 
 use super::super::TsCodegen;
@@ -18,6 +21,40 @@ use super::super::expressions::coercions::copies::place_key;
 use super::super::runtime::island::IslandMember;
 
 impl<'ir, 'a> TsCodegen<'ir, 'a> {
+    fn is_root(&self) -> bool {
+        self.krate
+            .modules
+            .first()
+            .is_some_and(|root| root.id == self.module.id)
+    }
+
+    /// The modules of linked crates that register what makes the closures and the values the
+    /// crate's root module registers.
+    pub(in super::super) fn linked_maker_modules(&self) -> BTreeSet<ModuleId> {
+        if !self.is_root() {
+            return BTreeSet::new();
+        }
+        let closures = self
+            .krate
+            .linked_closure_instances
+            .iter()
+            .flat_map(|linked| &linked.instances)
+            .filter_map(|instance| {
+                if let CallItem::Function(within) = instance.enclosing.item {
+                    return Some(within);
+                }
+                None
+            });
+        self.krate
+            .linked_value_instances
+            .iter()
+            .map(|linked| linked.function)
+            .chain(closures)
+            .filter_map(|function| self.krate.symbols.get(function))
+            .map(|symbol| symbol.module)
+            .collect()
+    }
+
     /// What a registration hands a value parameter of the function it binds the type parameters
     /// of, which what it evaluates never reads.
     fn unhanded_value(&self) -> JsExpression<'a> {
@@ -115,12 +152,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// linked crate's module evaluates them at that instance, written in the crate's root module.
     pub(super) fn linked_value_registrations(&self) -> Vec<Statement<'a>> {
         let js = &self.js;
-        if self
-            .krate
-            .modules
-            .first()
-            .is_none_or(|root| root.id != self.module.id)
-        {
+        if !self.is_root() {
             return Vec::new();
         }
         let mut statements = Vec::new();
@@ -268,12 +300,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
     /// crate's module makes it at that instance, written in the crate's root module.
     pub(super) fn linked_closure_registrations(&self) -> Vec<Statement<'a>> {
         let js = &self.js;
-        if self
-            .krate
-            .modules
-            .first()
-            .is_none_or(|root| root.id != self.module.id)
-        {
+        if !self.is_root() {
             return Vec::new();
         }
         let mut statements = Vec::new();
@@ -288,7 +315,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 continue;
             };
             for instance in &linked.instances {
-                let rydshift_ir::call::CallItem::Function(within) = instance.enclosing.item else {
+                let CallItem::Function(within) = instance.enclosing.item else {
                     continue;
                 };
                 let Some(declaration) = self.index.function(within) else {

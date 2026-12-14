@@ -196,9 +196,9 @@ dependency reaches it, with the public functions and constants of its type's own
 cannot be translated is an error where it is re-exported by name, and is left out of a module or a
 glob that holds it. An item of the standard library is the runtime's, and is not re-exported; nor is
 a macro, which is expanded where it is called. A dependency's own re-exports are not written. In
-TypeScript each is an `export … from` the module that declares it; in Swift a type, a trait and a
-module of the crate's is a `typealias`, a function calls the one it stands for, and a constant
-reads it.
+TypeScript each is an `export … from` the module that declares it, where a constant or a static is
+the function that gives its value (`GREETING()`); in Swift a type, a trait and a module of the
+crate's is a `typealias`, a function calls the one it stands for, and a constant reads it.
 
 An id of the IR names the crate it is of by rustc's `StableCrateId` (`CrateKey`), and an
 index in it. Each crate's session writes its resolved IR under the build's target directory

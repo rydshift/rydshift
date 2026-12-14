@@ -3,6 +3,7 @@
 
 use std::thread;
 
+use fixtures_dependency_base::raising::raised;
 use rydshift::web::sys::HtmlInputElement;
 use rydshift::web::worker::{Worker, WorkerScope};
 
@@ -17,9 +18,7 @@ pub fn squares_in_threads(count: u32) -> u64 {
             .map(|part| {
                 scope.spawn(move || {
                     let end = count.min((part + 1) * quarter);
-                    (part * quarter + 1..=end)
-                        .map(|value| value * value)
-                        .sum::<u64>()
+                    (part * quarter + 1..=end).map(raised).sum::<u64>()
                 })
             })
             .collect();
