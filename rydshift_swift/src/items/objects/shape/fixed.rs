@@ -3,7 +3,7 @@
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::GenericArgument;
 use rydshift_ir::symbol::SymbolId;
-use rydshift_ir::types::{AssociatedTypeId, TraitObject, Type};
+use rydshift_ir::types::{TraitObject, Type};
 
 use super::{ObjectAssociated, ObjectMember};
 
@@ -11,25 +11,24 @@ fn is_self(ty: &Type) -> bool {
     matches!(ty, Type::Parameter(id) if id.is_self)
 }
 
-pub(crate) fn fixing(
-    ty: &Type,
-    symbol: SymbolId,
-    members: &[ObjectAssociated],
-    object: &TraitObject,
-) -> Type {
+/// `ty`, of the trait the object is of, at what `object` fixes the trait's parameters and the
+/// associated types of `Self` at.
+pub(crate) fn fixing(ty: &Type, members: &[ObjectAssociated], object: &TraitObject) -> Type {
     ty.replaced(&|part| match part {
         Type::Projection {
             trait_ref,
             associated,
-        } if is_self(&trait_ref.self_ty)
-            && (trait_ref.trait_id == TraitId::User(symbol)
-                || matches!(associated, AssociatedTypeId::User(_))) =>
-        {
-            object
+        } if is_self(&trait_ref.self_ty) => {
+            let mut fixed = object
                 .associated
                 .iter()
-                .find(|(id, _)| id == associated)
-                .map(|(_, value)| value.clone())
+                .filter(|(id, _)| id == associated)
+                .map(|(_, value)| value);
+            // An object of two supertraits that each give an `Output` does not say whose is whose.
+            match (fixed.next(), fixed.next()) {
+                (Some(value), None) => Some(value.clone()),
+                (Some(_) | None, _) => None,
+            }
         }
         Type::Parameter(parameter) => members.iter().find_map(|member| match &member.id {
             ObjectMember::Parameter(_, id) if id == parameter => member.fixed(object),

@@ -3,7 +3,7 @@
 //! of the standard library's, each iterator it makes, its drop and its layout.
 
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{TraitObject, Type};
+use rydshift_ir::types::TraitObject;
 
 use super::super::callables::callable_requirement;
 use super::super::layout::layout_requirement;
@@ -61,16 +61,22 @@ impl<'ir> SwiftCodegen<'ir> {
                     self.object_arguments(&inherited_shape, &inherited_object, Some(place))?;
                 for (associated, argument) in inherited_shape.associated.iter().zip(arguments) {
                     let named = SwiftType::named(&associated.name, &[]);
-                    // One the refining trait leaves as the supertrait's own is that member.
-                    let inherited = matches!(
-                        (&associated.id, associated.fixed(&inherited_object).as_ref()),
-                        (
-                            ObjectMember::Associated(id),
-                            Some(Type::Projection { trait_ref, associated: fixed }),
-                        ) if fixed == id
-                            && matches!(&trait_ref.self_ty, Type::Parameter(param) if param.is_self)
-                    );
-                    if argument != named && !inherited {
+                    // One the protocol declares again is the object's to fix, what the trait binds
+                    // among them: Swift's runtime misreads an existential that fixes a primary
+                    // associated type its protocol pins.
+                    if let Some(own) = shape.associated.iter().find(|own| {
+                        matches!(own.id, ObjectMember::Associated(_)) && own.id == associated.id
+                    }) {
+                        if own.name != associated.name {
+                            requirements.push(Requirement {
+                                left: named,
+                                relation: Relation::Same,
+                                right: SwiftType::named(&own.name, &[]),
+                            });
+                        }
+                        continue;
+                    }
+                    if argument != named {
                         requirements.push(Requirement {
                             left: named,
                             relation: Relation::Same,
@@ -166,7 +172,7 @@ impl<'ir> SwiftCodegen<'ir> {
             members.extend(error_requirements().map(Declaration::Function));
         }
         for callable in &shape.callables {
-            let function = fixing(&callable.function, shape.symbol, &shape.associated, opened);
+            let function = fixing(&callable.function, &shape.associated, opened);
             members.push(Declaration::Function(SwiftFunction {
                 name: callable_requirement(trait_name, &callable.witness),
                 is_static: false,

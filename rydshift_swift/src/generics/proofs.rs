@@ -82,6 +82,7 @@ impl SwiftCodegen<'_> {
         let callables = all_bounds
             .iter()
             .any(|candidate| callable(candidate.trait_id));
+        let mut handed = Vec::new();
         let mut witnesses = Vec::new();
         for (bound, proof) in proof_bounds.into_iter().zip(proofs) {
             if !self.witnessed(bound) {
@@ -98,11 +99,15 @@ impl SwiftCodegen<'_> {
                 owning,
                 programs,
             };
-            witnesses.push(Expression::Metatype(
-                self.proof_witness(bound, proof, &taken, span)?,
-            ));
+            witnesses.push(self.proof_witness(bound, proof, &taken, span)?);
+            handed.push((bound, proof));
         }
-        Some(witnesses)
+        Some(
+            self.tied_witnesses(&handed, witnesses, span)?
+                .into_iter()
+                .map(Expression::Metatype)
+                .collect(),
+        )
     }
 
     /// The witness a call hands for `bound`, a bound of its callee's, by `proof`, as `taken` says

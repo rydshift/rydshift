@@ -42,6 +42,13 @@ protocols and the witnesses of trait objects all take these from `witnesses/shar
 object's witnesses have one generic for each such impl, however many of its traits name it
 (`items/objects/shape/parameter_bounds.rs`).
 
+A trait that comes back to itself, as `trait Dimension: DimMax<Self>` does with `trait DimMax<D:
+Dimension>`, is tied to another bound of the item alone: that the impl it names is its own is what
+Swift would check by the impl it is checking. A use that hands an impl the program knows beside a
+bound in scope that names the same one hands what that bound names, which is all Swift can tell the
+two are one by (`tied_witnesses`): `added(dimension, &Ix1::default())` under `D: Dimension` hands
+`Witness1.Bound11.Bound2` for `Ix1: Dimension`.
+
 A vector's, array's, or deque's `IndexMut<usize>` witness lends a scalar element through `MutRef`,
 while an element represented by a runtime object is lent as that object itself. Vector, array, and
 slice range witnesses use the selected `RangeBounds` witness and lend a `MutSlice`; their shared

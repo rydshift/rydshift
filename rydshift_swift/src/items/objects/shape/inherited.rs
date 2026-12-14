@@ -19,6 +19,16 @@ pub(crate) fn inherited_object(
         &inherited.associated,
         &trait_ref.arguments,
         |_, member| {
+            // One the child's object names too is what that object fixes.
+            if matches!(member.id, ObjectMember::Associated(_))
+                && let Some(fixed) = shape
+                    .associated
+                    .iter()
+                    .find(|own| own.id == member.id)
+                    .and_then(|own| own.fixed(object))
+            {
+                return fixed;
+            }
             let inherited_ty = match &member.id {
                 // What the object fixes an associated type at gives it, which it does not hold.
                 ObjectMember::BoundItem(_) => Type::Never,
@@ -52,7 +62,7 @@ pub(crate) fn inherited_object(
                     .map_or(projection, |equality| equality.value.clone())
                 }
             };
-            fixing(&inherited_ty, shape.symbol, &shape.associated, object)
+            fixing(&inherited_ty, &shape.associated, object)
         },
     )
 }

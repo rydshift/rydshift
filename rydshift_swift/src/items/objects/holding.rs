@@ -82,7 +82,7 @@ impl SwiftCodegen<'_> {
         object: &TraitObject,
     ) -> Option<HeldTypes> {
         let trait_item = self.context.index.trait_item(shape.symbol)?;
-        let fixed = |ty: &Type| fixing(ty, shape.symbol, &shape.associated, object);
+        let fixed = |ty: &Type| fixing(ty, &shape.associated, object);
         let named = |name: StdAssociatedType| {
             let projection = Type::Projection {
                 trait_ref: Box::new(held.trait_ref.clone()),

@@ -93,6 +93,55 @@ impl StdMember {
     }
 }
 
+/// Adds to `associated` each associated type the object of `supertrait` names, `inherited`, where
+/// `supertrait` is the bound of `trait_item` at `index` by `inherited_trait`: an object of the
+/// trait fixes it too, and its protocol declares it again under the name the refined one gives it.
+fn add_inherited(
+    associated: &mut Vec<ObjectAssociated>,
+    trait_item: &Trait,
+    supertrait: &TraitRef,
+    (inherited_trait, inherited): (&Trait, &[ObjectAssociated]),
+    index: usize,
+) {
+    for member in inherited {
+        let ObjectMember::Associated(id) = &member.id else {
+            continue;
+        };
+        if associated.iter().any(|known| known.id == member.id) {
+            continue;
+        }
+        let bound = trait_item
+            .generics
+            .projections
+            .iter()
+            .find(|equality| {
+                matches!(
+                    &equality.projection,
+                    Type::Projection { trait_ref, associated: fixed }
+                        if fixed == id && is_self(&trait_ref.self_ty)
+                )
+            })
+            .map(|equality| equality.value.clone())
+            .or_else(|| {
+                let bound = member.bound.as_ref()?;
+                Some(at_arguments(bound, inherited_trait, supertrait))
+            });
+        let mut name = member.name.clone();
+        while associated.iter().any(|known| known.name == name) {
+            name.insert_str(0, "Inherited");
+        }
+        associated.push(ObjectAssociated {
+            id: member.id.clone(),
+            name,
+            needs_drop: member.needs_drop,
+            witness_path: std::iter::once(bound_member(index))
+                .chain(member.witness_path.iter().cloned())
+                .collect(),
+            bound,
+        });
+    }
+}
+
 /// What a supertrait whose object only holds its value names of its associated types: what an
 /// operator or an index gives, and what an `IntoIterator` yields and makes.
 fn held_members(std_trait: StdTrait) -> &'static [StdMember] {
@@ -306,6 +355,13 @@ impl SwiftCodegen<'_> {
                             "rydshift: a supertrait of a trait object's trait the crate does not have",
                         ));
                     };
+                    add_inherited(
+                        associated,
+                        trait_item,
+                        supertrait,
+                        (inherited_trait, &inherited_shape.associated),
+                        index,
+                    );
                     let reached: Vec<TraitRef> = std::iter::once(supertrait.clone())
                         .chain(
                             inherited_shape
@@ -392,9 +448,9 @@ impl SwiftCodegen<'_> {
     }
 }
 
-/// `refined`, a supertrait `inherited_trait` refines at its own parameters, at the arguments
-/// `supertrait`, the bound by `inherited_trait` of a trait it is a supertrait of, gives them.
-fn at_supertrait(refined: &TraitRef, inherited_trait: &Trait, supertrait: &TraitRef) -> TraitRef {
+/// `ty`, of `inherited_trait` at its own parameters, at the arguments `supertrait`, a bound by the
+/// trait, gives them.
+fn at_arguments(ty: &Type, inherited_trait: &Trait, supertrait: &TraitRef) -> Type {
     let params: Vec<GenericParam> = inherited_trait
         .generics
         .params
@@ -402,7 +458,13 @@ fn at_supertrait(refined: &TraitRef, inherited_trait: &Trait, supertrait: &Trait
         .filter(|param| !param.id.is_self)
         .cloned()
         .collect();
-    let at = |ty: &Type| substituted_arguments(ty, &params, &supertrait.arguments);
+    substituted_arguments(ty, &params, &supertrait.arguments)
+}
+
+/// `refined`, a supertrait `inherited_trait` refines at its own parameters, at the arguments
+/// `supertrait`, the bound by `inherited_trait` of a trait it is a supertrait of, gives them.
+fn at_supertrait(refined: &TraitRef, inherited_trait: &Trait, supertrait: &TraitRef) -> TraitRef {
+    let at = |ty: &Type| at_arguments(ty, inherited_trait, supertrait);
     TraitRef {
         trait_id: refined.trait_id,
         self_ty: at(&refined.self_ty),

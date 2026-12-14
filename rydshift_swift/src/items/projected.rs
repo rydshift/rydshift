@@ -172,6 +172,26 @@ pub(crate) fn matched(
             return each(declared_params, instantiated_params, found)
                 && matched(declared_output, instantiated_output, wanted, found);
         }
+        (Type::TraitObject(declared), Type::TraitObject(instantiated))
+            if declared.trait_id == instantiated.trait_id
+                && declared.associated.len() == instantiated.associated.len() =>
+        {
+            let arguments = declared
+                .types()
+                .zip(instantiated.types())
+                .all(|(declared, instantiated)| matched(declared, instantiated, wanted, found));
+            // Each names what it fixes by the associated type, in the order it came to it.
+            return arguments
+                && declared.associated.iter().all(|(id, declared)| {
+                    instantiated
+                        .associated
+                        .iter()
+                        .find(|(fixed, _)| fixed == id)
+                        .is_some_and(|(_, instantiated)| {
+                            matched(declared, instantiated, wanted, found)
+                        })
+                });
+        }
         _ => true,
     };
     // Parts that differ in shape are matched only where they hold none of what is wanted.

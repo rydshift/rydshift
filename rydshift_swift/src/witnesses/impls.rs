@@ -168,8 +168,8 @@ impl SwiftCodegen<'_> {
             .bounds
             .iter()
             .filter(|bound| self.witnessed(bound));
-        let mut callers = Vec::new();
-        let mut handed = Vec::new();
+        let mut proved = Vec::new();
+        let mut held = Vec::new();
         for (bound, proof) in witnessed.zip(proofs) {
             let taken = Taken {
                 located: matches!(&bound.self_ty, Type::Parameter(param)
@@ -178,9 +178,18 @@ impl SwiftCodegen<'_> {
                 owning: &owning,
                 programs: &[],
             };
-            callers.push(Some(self.proof_witness(bound, proof, &taken, span)?));
-            handed.push((bound, Some(proof)));
+            held.push(self.proof_witness(bound, proof, &taken, span)?);
+            proved.push((bound, proof));
         }
+        let callers: Vec<Option<SwiftType>> = self
+            .tied_witnesses(&proved, held, span)?
+            .into_iter()
+            .map(Some)
+            .collect();
+        let handed: Vec<_> = proved
+            .into_iter()
+            .map(|(bound, proof)| (bound, Some(proof)))
+            .collect();
         // A bound at a view whose forwarder takes the witness of another bound of the impl's
         // takes it as the impl's witness is instantiated at for that bound, at the view where
         // that bound is of a parameter handed one.

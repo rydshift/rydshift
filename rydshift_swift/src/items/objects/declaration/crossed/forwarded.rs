@@ -52,7 +52,7 @@ impl<'ir> SwiftCodegen<'ir> {
         requirement: String,
         declared: &mut Declared,
     ) -> Option<SwiftFunction> {
-        let fixed = fixing(&callable.function, shape.symbol, &shape.associated, opened);
+        let fixed = fixing(&callable.function, &shape.associated, opened);
         let output = self.swift_type(&fixed, Some(declared.span))?;
         let held = output.renamed(&declared.renames);
         let called = original().member(&requirement).call(Vec::new());

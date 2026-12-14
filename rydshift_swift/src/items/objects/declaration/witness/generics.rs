@@ -304,7 +304,7 @@ pub(super) fn owner_member(owner: &ObjectShape<'_>, index: usize) -> Type {
                 &owner.parameters,
                 |open, _| owner_generic(open),
             );
-            fixing(bound, owner.symbol, &owner.associated, &open)
+            fixing(bound, &owner.associated, &open)
         }
         None => owner_generic(index),
     }

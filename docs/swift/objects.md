@@ -161,7 +161,10 @@ The object's witness is generic at the impl of each bound its trait declares on 
 the order the trait declares them, at the types the object fixes; the witness of a supertrait whose
 associated types are bound is not declared, as only an object of that trait is handed what it is
 generic at. Associated types fixed by the object are primary associated types of its protocol,
-including the fixed type parameters and associated types of a user supertrait; one declared with
+including the fixed type parameters and associated types of a user supertrait, which the protocol
+declares again. One the trait binds, as `trait Pinned: Source<Item = u8>` does, is left open in the
+protocol and fixed by the object alone, since Swift's runtime misreads an existential that fixes a
+primary associated type its protocol pins (`shape/supertraits.rs`). One declared with
 `where Self: Sized` is absent from the object as Rust requires, and its `Witness` is the impl
 generic code is handed. A method requiring `Self: Sized` is absent from the object's vtable, while
 its full trait witness supplies an unreachable implementation so generic code using the object-safe

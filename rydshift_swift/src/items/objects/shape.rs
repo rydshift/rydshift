@@ -259,14 +259,13 @@ fn receiver_of(receiver: &Type) -> Option<Receiver> {
 }
 
 impl<'ir> SwiftCodegen<'ir> {
-    /// How a trait object's vtable holds `method` of the trait `symbol`, whose associated types
+    /// How a trait object's vtable holds `method` of its trait, whose associated types
     /// `opened` stand for, and whether it declares bounds of its own on the trait's parameters:
     /// none where Rust leaves it out (generic, or bound on `Self`, as by `Self: Sized`), where it
     /// takes its receiver other than by reference or in a box, or where what it takes or gives
     /// names `Self` other than by those.
     fn object_receiver(
         &self,
-        symbol: SymbolId,
         method: &TraitMethod,
         members: &[ObjectAssociated],
         opened: &TraitObject,
@@ -292,7 +291,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let (receiver, rest) = method.params.split_first()?;
         let mut mentioned = Vec::new();
         for ty in rest.iter().chain(std::iter::once(&method.output)) {
-            fixing(ty, symbol, members, opened).collect_parameters(&mut mentioned);
+            fixing(ty, members, opened).collect_parameters(&mut mentioned);
         }
         if generic || of_self || !mentioned.is_empty() {
             return None;
@@ -400,7 +399,6 @@ impl<'ir> SwiftCodegen<'ir> {
                 bound: None,
             });
         }
-        // What a method names of the associated types is the object's: no `Self` is left in it.
         let parameters: Vec<GenericArgument> = trait_item
             .generics
             .params
@@ -408,7 +406,6 @@ impl<'ir> SwiftCodegen<'ir> {
             .filter(|param| !param.id.is_self)
             .map(GenericParam::argument)
             .collect();
-        let opened = opened_object(symbol, &associated, &parameters, |_, _| Type::Unit);
         let supertraits::HeldSupertraits {
             supertraits,
             refined,
@@ -417,6 +414,9 @@ impl<'ir> SwiftCodegen<'ir> {
             formats,
             errors,
         } = self.held_supertraits(trait_item, &mut associated)?;
+        // What a method names of the associated types, its supertraits' among them, is the
+        // object's: no `Self` is left in it.
+        let opened = opened_object(symbol, &associated, &parameters, |_, _| Type::Unit);
         // The protocol of a trait with bounds but its own has their witnesses, which no object's
         // witness could declare: the object's `Value` is not the impl's. The witnesses of the
         // bounds of its associated types are what the witness is generic at
@@ -456,8 +456,7 @@ impl<'ir> SwiftCodegen<'ir> {
         let mut methods = Vec::new();
         let mut omitted_methods = Vec::new();
         for method in &trait_item.methods {
-            let Some((receiver, bounded)) =
-                self.object_receiver(symbol, method, &associated, &opened)
+            let Some((receiver, bounded)) = self.object_receiver(method, &associated, &opened)
             else {
                 omitted_methods.push(method);
                 continue;

@@ -59,12 +59,7 @@ impl<'ir> SwiftCodegen<'ir> {
         }
         // The function of a function supertrait is the one the conformer was made with.
         for callable in &shape.callables {
-            let function = fixing(
-                &callable.function,
-                shape.symbol,
-                &shape.associated,
-                conformer.opened,
-            );
+            let function = fixing(&callable.function, &shape.associated, conformer.opened);
             let name = callable_requirement(&trait_name, &callable.witness);
             if !seen.insert(name.clone()) {
                 continue;

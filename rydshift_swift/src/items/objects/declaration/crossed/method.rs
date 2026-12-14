@@ -122,7 +122,7 @@ impl<'ir> SwiftCodegen<'ir> {
             .map(|taken| {
                 let passed =
                     requirement_place(met.method.method, declared_position).unwrap_or(taken);
-                fixing(passed, met.shape.symbol, &met.shape.associated, met.opened)
+                fixing(passed, &met.shape.associated, met.opened)
             });
         let requirement = met.requirement;
         // A recasting conformer's place whose borrow ends with the call is read out made the
@@ -217,12 +217,7 @@ impl<'ir> SwiftCodegen<'ir> {
             return called;
         }
         let label = format!("{}_output", met.requirement);
-        let fixed = fixing(
-            &met.method.method.output,
-            met.shape.symbol,
-            &met.shape.associated,
-            met.opened,
-        );
+        let fixed = fixing(&met.method.method.output, &met.shape.associated, met.opened);
         declared.store(&label, fixed, CrossingWay::Given, (held, output.clone()));
         stored(&label).call(vec![called]).tried()
     }

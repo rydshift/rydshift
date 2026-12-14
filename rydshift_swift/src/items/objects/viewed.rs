@@ -224,9 +224,7 @@ impl SwiftCodegen<'_> {
                 .arguments
                 .iter()
                 .map(|argument| {
-                    argument.map_type(|argument| {
-                        fixing(argument, shape.symbol, &shape.associated, object)
-                    })
+                    argument.map_type(|argument| fixing(argument, &shape.associated, object))
                 })
                 .collect(),
             associated,

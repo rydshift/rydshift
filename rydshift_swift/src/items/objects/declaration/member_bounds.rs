@@ -31,7 +31,7 @@ impl<'ir> SwiftCodegen<'ir> {
         shape: &ObjectShape<'ir>,
         opened: &TraitObject,
     ) -> Option<Vec<MemberBound>> {
-        let fixed = |ty: &Type| fixing(ty, shape.symbol, &shape.associated, opened);
+        let fixed = |ty: &Type| fixing(ty, &shape.associated, opened);
         let at_object = |equality: &ProjectionEquality| ProjectionEquality {
             projection: fixed(&equality.projection),
             value: fixed(&equality.value),
