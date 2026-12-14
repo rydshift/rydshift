@@ -56,18 +56,14 @@ impl<'a> TsCodegen<'_, 'a> {
             matches!(proof.source, ProofSource::Local(_))
                 || !matches!(operand_ty, Type::Bool | Type::Int(_) | Type::Float(_))
         });
-        if matches!(operand_ty, Type::Function { .. }) && matches!(op, BinaryOp::Eq | BinaryOp::Ne)
+        if matches!(operand_ty, Type::Function { .. })
+            && let Some(operator) = address_comparison(op)
         {
             let address = |value| {
                 js.call(
                     self.runtime_member(RuntimeValue::Mem, "functionAddress"),
                     [value],
                 )
-            };
-            let operator = if op == BinaryOp::Eq {
-                BinaryOperator::StrictEquality
-            } else {
-                BinaryOperator::StrictInequality
             };
             return js.binary(address(left), operator, address(right));
         }
@@ -247,5 +243,27 @@ impl<'a> TsCodegen<'_, 'a> {
             },
             (None, _) => self.rejected(span, "rydshift: arithmetic on this type is not generated"),
         }
+    }
+}
+
+/// The operator that compares two addresses as `op` does, where it is a comparison.
+const fn address_comparison(op: BinaryOp) -> Option<BinaryOperator> {
+    match op {
+        BinaryOp::Eq => Some(BinaryOperator::StrictEquality),
+        BinaryOp::Ne => Some(BinaryOperator::StrictInequality),
+        BinaryOp::Lt => Some(BinaryOperator::LessThan),
+        BinaryOp::Le => Some(BinaryOperator::LessEqualThan),
+        BinaryOp::Gt => Some(BinaryOperator::GreaterThan),
+        BinaryOp::Ge => Some(BinaryOperator::GreaterEqualThan),
+        BinaryOp::Add
+        | BinaryOp::Sub
+        | BinaryOp::Mul
+        | BinaryOp::Div
+        | BinaryOp::Rem
+        | BinaryOp::BitAnd
+        | BinaryOp::BitOr
+        | BinaryOp::BitXor
+        | BinaryOp::Shl
+        | BinaryOp::Shr => None,
     }
 }

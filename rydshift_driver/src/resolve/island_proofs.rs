@@ -148,10 +148,7 @@ impl<'tcx> Resolver<'tcx> {
             }
             gathered.proved.push((trait_id, ty));
         }
-        // Rust hashes and orders no key where the collection is made, as where it is built.
-        let outer = self.constructing.replace(true);
         let proof = self.try_prove_in(owner, trait_id, ty, span);
-        self.constructing.set(outer);
         self.island_proofs.borrow_mut().proofs.extend(proof);
     }
 }

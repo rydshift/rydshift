@@ -110,6 +110,9 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             records.push(made);
         }
+        if record == IterDebugRecord::MutWindows {
+            records.extend(self.site_layouts(bound.layouts, span));
+        }
         let member = self.runtime_member(RuntimeValue::IterDebug, record.as_str());
         let made = if matches!(nested, Parts::At([])) {
             member

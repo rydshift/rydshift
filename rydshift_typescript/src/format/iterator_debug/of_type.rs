@@ -164,8 +164,8 @@ pub(super) fn record_of(ty: &Type) -> Option<(IterDebugRecord, Parts)> {
             StdIterator::ChunkBy | StdIterator::ChunkByMut => (IterDebugRecord::ChunkBy, FIRST),
             StdIterator::OnceWith => (IterDebugRecord::OnceWith, NONE),
             StdIterator::RepeatWith => (IterDebugRecord::RepeatWith, NONE),
-            // The driver refuses its `Debug`, which writes the slice's address.
-            StdIterator::Borrowing(Lender::ChunksMut) => return None,
+            // The elements of what is left over, beside the layout the slice's address needs.
+            StdIterator::Borrowing(Lender::ChunksMut) => (IterDebugRecord::MutWindows, FIRST),
             // A path's iterators write what is left of the path: their namespace's own records.
             StdIterator::PathComponents | StdIterator::PathIter | StdIterator::PathAncestors => {
                 return None;

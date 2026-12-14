@@ -232,7 +232,7 @@ pub(crate) enum Runtime {
     Owning,
     OwningGlue,
     FnPointer,
-    FnPointerEq,
+    FnPointerImpls,
     RawPointers,
     PlaceAddress,
     FnAddresses,

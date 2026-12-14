@@ -40,6 +40,7 @@ pub(super) enum IterDebugRecord {
     IoSplit,
     SlicePieces,
     SliceWindows,
+    MutWindows,
     StrPieces,
     StrEscapeDebug,
     DequeIter,
@@ -141,6 +142,7 @@ impl IterDebugRecord {
             | Self::IoSplit
             | Self::SlicePieces
             | Self::SliceWindows
+            | Self::MutWindows
             | Self::StrPieces
             | Self::StrEscapeDebug
             | Self::DequeIter
@@ -230,6 +232,7 @@ impl IterDebugRecord {
             Self::IoSplit => "ioSplit",
             Self::SlicePieces => "slicePieces",
             Self::SliceWindows => "sliceWindows",
+            Self::MutWindows => "mutWindows",
             Self::StrPieces => "strPieces",
             Self::StrEscapeDebug => "strEscapeDebug",
             Self::DequeIter => "dequeIter",

@@ -117,7 +117,7 @@ casts it by, made where a function item or a closure is made a pointer, at the a
 `FnAddresses` keeps for that function at its type arguments, so a function made a pointer twice is
 one pointer however generic code holds it, as Swift wraps a function value anew in a thunk wherever
 generic code takes it (`body/coercions/pointers.rs`). A cast to an integer, equality,
-`ptr::fn_addr_eq` and generic code's `PartialEq` (`FnPointerEq`) read that address, a cast
+`ptr::fn_addr_eq` and the standard library's impls (`FnPointerImpls`) read that address, a cast
 truncating it to the destination width as Rust does (`body/casts.rs`). The standard library's
 callable parameters and generic code bounded by a function trait are handed the function; generic
 code gives back the pointer it was lent, by the address recorded against what it holds

@@ -20,8 +20,6 @@ pub(in crate::resolve) struct ProvedKey<'tcx> {
     context: ProvedContext<'tcx>,
     /// How deep the proofs of members' bounds nest where it is made.
     members: usize,
-    /// Whether a value is being constructed, which decides what some bounds may be.
-    constructing: bool,
     /// Whether a projection of a known type is kept as written.
     pinning: bool,
     /// The associated type whose bounds' proofs its demands are of.
@@ -86,7 +84,6 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         ProvedKey {
             selected,
             members: self.members.get(),
-            constructing: self.resolver.constructing.get(),
             pinning: self.resolver.pinning.get(),
             // An associated type's bound decides only what a site demands of the type's own
             // parameters, which a proof of concrete types names none of.

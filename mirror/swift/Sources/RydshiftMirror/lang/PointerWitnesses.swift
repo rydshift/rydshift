@@ -41,9 +41,10 @@ extension RawPointers {
             if let extent = Kind.extent(value) { try Hashing.writeUsize(state, extent) }
         }
 
-        /// `fmt::Pointer`, which is a pointer's `Debug` too: the address alone.
+        /// `fmt::Pointer`, which is a pointer's `Debug` too: the address, beside the metadata of a
+        /// wide pointer.
         public static func fmt(_ value: Value, _ formatter: Formatter) throws(Panic) -> FmtResult {
-            try formatter.pointer(Kind.address(value))
+            try Kind.fmt(value, formatter)
         }
     }
 
@@ -63,7 +64,7 @@ extension RawPointers {
 
         public static func fmt(_ value: Object, _ formatter: Formatter) throws(Panic) -> FmtResult {
             guard let placed = placeAddress(ofObject: value) else { unaddressed() }
-            return try formatter.pointer(placed.address)
+            return try formatter.objectPointer(placed.address, vtable(ofObject: value))
         }
     }
 

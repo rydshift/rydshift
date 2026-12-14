@@ -303,7 +303,9 @@ through a box of a function pointer replaces that function without replacing its
 (`lang/FnPointer.swift`), its function beside its address: `FnAddresses` gives one address to each
 function at its type arguments, nonzero as Rust's are, and records the address of a pointer
 generic code is lent the function of against what that code holds, which gives the same pointer
-back. `FnPointerEq` is its `PartialEq` and `Eq`, by address.
+back. `FnPointerImpls` holds its comparisons, its hash and its `Debug` and `fmt::Pointer`, all of
+that address. `lang/OwningPointers.swift` writes the `fmt::Pointer` of a `Box` and an `Rc`, by where
+the value lies (`lying`).
 `OsStr`, `OsString`, `Path` and `PathBuf` are the runtime's `Vec<UInt8>` of their bytes, a box of
 one a `Box` of it, and a path's `Components` a port of Rust's state machine, as the TypeScript
 runtime's is (`path/`). `CStr` and `CString` are the runtime's `Vec<UInt8>` of their bytes, the

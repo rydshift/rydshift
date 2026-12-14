@@ -9,10 +9,17 @@ public protocol AddressedPointer: PointerKind {
     static func address(_ pointer: Pointer?) -> Swift.UInt
     static func extent(_ pointer: Pointer?) -> Swift.UInt?
     static func same(_ pointer: Pointer?, _ other: Pointer?) -> Swift.Bool
+    /// `fmt::Pointer`, which is the pointer's `Debug` too.
+    static func fmt(_ pointer: Pointer?, _ formatter: Formatter) throws(Panic) -> FmtResult
 }
 
 extension AddressedPointer {
     @inlinable public static func extent(_ pointer: Pointer?) -> Swift.UInt? { nil }
+
+    public static func fmt(_ pointer: Pointer?, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        guard let extent = extent(pointer) else { return try formatter.pointer(address(pointer)) }
+        return try formatter.lengthPointer(address(pointer), extent)
+    }
 
     @inlinable public static func same(_ pointer: Pointer?, _ other: Pointer?) -> Swift.Bool {
         key(pointer) == key(other)

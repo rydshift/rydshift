@@ -338,7 +338,7 @@ impl Runtime {
             Runtime::Owning => "Owning",
             Runtime::OwningGlue => "OwningGlue",
             Runtime::FnPointer => "FnPointer",
-            Runtime::FnPointerEq => "FnPointerEq",
+            Runtime::FnPointerImpls => "FnPointerImpls",
             Runtime::RawPointers => "RawPointers",
             Runtime::PlaceAddress => "PlaceAddress",
             Runtime::FnAddresses => "FnAddresses",

@@ -28,14 +28,13 @@ use rydshift_ir::call::{
 };
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::fmt::FmtTrait;
-use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
+use rydshift_ir::std_item::iterator_type::StdIterator;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::Type;
 
 use super::super::Resolver;
 use super::super::paths::std_path;
 use super::super::selection::{SelectedImpl, obligation_arguments, revealed_obligation};
-use crate::resolve::calls::addressed::{ADDRESSED, addressed};
 use crate::resolve::calls::called_kind;
 use crate::resolve::layouts::DemandKind;
 
@@ -201,6 +200,9 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
                 if let Some(held) = self.held_error_layout(selected, span) {
                     layouts = Some(held);
                 }
+                if let Some(elements) = self.addressed_elements_layout(selected, span) {
+                    layouts = Some(elements);
+                }
                 let made = self.made_iterator_proof(selected, &nested, span);
                 nested.extend(made);
                 let cloned = self.cloned_item_proof(selected, &nested, span);
@@ -298,43 +300,6 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             }
             source => source,
         };
-        // The standard library's `fmt::Pointer` writes where a value is in memory: a reference's
-        // and a raw pointer's is the address the program gives what it points at, and no other
-        // value of the translated program has one.
-        if trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Pointer))
-            && matches!(source, ProofSource::Standard | ProofSource::Builtin)
-            && !matches!(
-                trait_ref.self_ty,
-                Type::Reference { .. } | Type::RawPointer { .. }
-            )
-        {
-            self.resolver.error(
-                span,
-                "rydshift: the standard library's `fmt::Pointer` writes the address of a value, which no value of the translated program has",
-            );
-        }
-        // A function pointer is hashed and ordered by its address, which no function has here.
-        // A collection is built with the records of its keys, which it uses only where a method
-        // bound by them is called, which is refused there (`calls/addressed.rs`).
-        if !self.resolver.constructing.get() && addressed(&trait_ref) {
-            self.resolver.error(span, ADDRESSED);
-        }
-        // `Debug` of `chunks_mut` and its kin writes the address of the slice it windows.
-        if trait_ref.trait_id == TraitId::Std(StdTrait::Fmt(FmtTrait::Debug))
-            && matches!(source, ProofSource::Standard)
-            && matches!(
-                trait_ref.self_ty,
-                Type::Std(
-                    StdType::Iterated(StdIterator::Borrowing(Lender::ChunksMut)),
-                    _
-                )
-            )
-        {
-            self.resolver.error(
-                span,
-                "rydshift: the standard library's `Debug` of a slice's mutable chunks writes the address of the slice, which no value of the translated program has",
-            );
-        }
         let eq = self.eq_capability(selected, trait_ref.trait_id);
         let asserted = self.asserted_eq(selected, eq, span);
         let object_copy = self.object_copy(selected, span);

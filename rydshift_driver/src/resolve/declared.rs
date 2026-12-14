@@ -181,7 +181,6 @@ pub fn declare_crate(
         island_proofs: RefCell::default(),
         coroutines: types::coroutine::Coroutines::default(),
         quiet: Cell::new(false),
-        constructing: Cell::new(false),
         pinning: Cell::new(false),
         crossing_closures: RefCell::default(),
         closure_spans: RefCell::default(),

@@ -70,6 +70,10 @@ extension RawPointers {
             return vtable(ofObject: pointer.value)
         }
 
+        public static func fmt(_ pointer: MutRef<Object>?, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try formatter.objectPointer(address(pointer), extent(pointer) ?? 0)
+        }
+
         /// The pointer erased to `*const ()`, which keeps its address beside it.
         public static func erased(_ pointer: MutRef<Object>?) -> AnyObject? {
             guard let pointer else { return nil }

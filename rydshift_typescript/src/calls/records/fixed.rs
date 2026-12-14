@@ -49,12 +49,6 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return Some(record);
         }
-        // A function pointer is equal to another by the address `ptr::fn_addr_eq` reads.
-        if member == TraitRecordMember::PartialEq
-            && matches!(ty.peel_references(), Type::Function { .. })
-        {
-            return Some(self.runtime_member(RuntimeValue::Mem, "FunctionPartialEq"));
-        }
         if matches!(ty.peel_references(), Type::Std(StdType::Discriminant, _)) {
             return Some(self.runtime_member(RuntimeValue::Discriminant, member.as_str()));
         }

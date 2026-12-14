@@ -1,8 +1,10 @@
-//! The witnesses of the standard library's for pointers: a function pointer's equality, by the
-//! address the runtime's `FnPointer` holds beside its function, and a raw pointer's impls and a
-//! reference's `fmt::Pointer`, by the address of the object, or the value an island keeps, it
-//! points at.
+//! The witnesses of the standard library's for pointers: a function pointer's impls, by the
+//! address the runtime's `FnPointer` holds beside its function, and a raw pointer's impls and the
+//! `fmt::Pointer` of a reference, a box and a counted pointer, by the address of the object, or
+//! the value an island keeps, it points at.
 
+use rydshift_ir::call::TraitId;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
@@ -15,8 +17,9 @@ use crate::types::Addressing;
 use crate::witnesses::{Witnessed, runtime_type};
 
 impl SwiftCodegen<'_> {
-    /// The witness of `witnessed` of `ty` where it is a function pointer's `PartialEq`, a raw
-    /// pointer's, or a reference's `fmt::Pointer`; `Some(None)` for any other.
+    /// The witness of `witnessed` of `ty` where it is a function pointer's but its `Clone`, a raw
+    /// pointer's, or the `fmt::Pointer` of a reference, a box or a counted pointer; `Some(None)`
+    /// for any other.
     pub(super) fn pointer_witness(
         &self,
         witnessed: Witnessed,
@@ -27,7 +30,15 @@ impl SwiftCodegen<'_> {
             Type::Function {
                 captures: Captures::Pointer,
                 ..
-            } if witnessed == Witnessed::PartialEq => {
+            } if matches!(
+                witnessed,
+                Witnessed::PartialEq
+                    | Witnessed::PartialOrd
+                    | Witnessed::Ord
+                    | Witnessed::Hash
+                    | Witnessed::Format(FmtTrait::Debug | FmtTrait::Pointer)
+            ) =>
+            {
                 let SwiftType::Named { arguments, .. } = self.swift_type(ty, Some(span))? else {
                     self.error(
                         span,
@@ -35,7 +46,7 @@ impl SwiftCodegen<'_> {
                     );
                     return None;
                 };
-                Some(Some(runtime_type(Runtime::FnPointerEq, arguments)))
+                Some(Some(runtime_type(Runtime::FnPointerImpls, arguments)))
             }
             Type::RawPointer { pointee, .. } => {
                 let witness = match witnessed {
@@ -82,6 +93,35 @@ impl SwiftCodegen<'_> {
                     witness,
                     vec![self.swift_type(pointee, Some(span))?],
                 )))
+            }
+            Type::Std(owner @ (StdType::Box | StdType::Rc), held)
+                if witnessed == Witnessed::Format(FmtTrait::Pointer)
+                    && let Some(held) = held.first() =>
+            {
+                let witness = if *owner == StdType::Box {
+                    "Boxed"
+                } else {
+                    "Counted"
+                };
+                let pointers = || Runtime::RawPointers.ty(Vec::new());
+                let pointee = match held {
+                    Type::Slice(element) => pointers()
+                        .member("SlicePointee", vec![self.swift_type(element, Some(span))?]),
+                    Type::Str => pointers().member("StrPointee", Vec::new()),
+                    Type::TraitObject(object) if matches!(object.trait_id, TraitId::User(_)) => {
+                        pointers().member("ObjectPointee", vec![self.swift_type(held, Some(span))?])
+                    }
+                    // A standard library's trait object is a function or a value of Swift's, which
+                    // holds no vtable.
+                    Type::TraitObject(_) => {
+                        self.error(span, VALUE_ADDRESS);
+                        return None;
+                    }
+                    _ => {
+                        pointers().member("SizedPointee", vec![self.swift_type(held, Some(span))?])
+                    }
+                };
+                Some(Some(pointers().member(witness, vec![pointee])))
             }
             _ => Some(None),
         }

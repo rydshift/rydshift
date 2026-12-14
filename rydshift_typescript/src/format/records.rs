@@ -209,7 +209,13 @@ impl<'a> TsCodegen<'_, 'a> {
                 if let Some(record) = self.nested_std_record(bound, fmt_record(formatting), span) {
                     return Some(record);
                 }
-                self.fixed_fmt_record(formatting, &bound.trait_ref.self_ty, span)
+                if formatting == FmtTrait::Pointer
+                    && matches!(bound.trait_ref.self_ty, Type::Std(StdType::Pin, _))
+                    && let Some(pointer) = bound.nested.first()
+                {
+                    return self.fmt_record_for_bound(pointer, span);
+                }
+                self.fixed_fmt_record(formatting, bound, span)
             }
             TraitId::Std(
                 StdTrait::Clone
@@ -294,9 +300,10 @@ impl<'a> TsCodegen<'_, 'a> {
     fn fixed_fmt_record(
         &self,
         formatting: FmtTrait,
-        ty: &Type,
+        bound: &Proof,
         span: SpanId,
     ) -> Option<JsExpression<'a>> {
+        let ty = &bound.trait_ref.self_ty;
         let member = match formatting {
             FmtTrait::Debug => Some(TraitRecordMember::Debug),
             FmtTrait::Pointer => Some(TraitRecordMember::Pointer),
@@ -311,7 +318,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(member) = member
             && let Some(pointer) = pointed_at(ty, member)
         {
-            return self.pointer_record(member, pointer, span);
+            return self.pointer_record(member, pointer, bound.layouts, span);
         }
         // An `ExitCode` is written as the target it is compiled for holds it.
         if matches!(ty.peel_references(), Type::Std(StdType::ExitCode, _))
@@ -350,7 +357,7 @@ impl<'a> TsCodegen<'_, 'a> {
         {
             return Some(self.js.call(
                 self.runtime_member(RuntimeValue::Atomic, TraitRecordMember::Debug.as_str()),
-                [self.pointer_record(TraitRecordMember::Debug, pointer, span)?],
+                [self.pointer_record(TraitRecordMember::Debug, pointer, None, span)?],
             ));
         }
         if let Type::Std(StdType::Atomic, held) = ty.peel_references()

@@ -29,6 +29,24 @@ export function reserved(storage: object, size: bigint): bigint {
 	return given;
 }
 
+/** Where the elements each array keeps lie, and the bytes they were given. */
+const elements = new WeakMap<object, { readonly address: bigint; readonly spanned: bigint }>();
+
+/**
+ * The address of the first element `array` keeps, where its elements are `size` bytes in all: its
+ * own, apart from the array's, and another once they outgrow the bytes they were given, as a
+ * vector's elements move when it grows.
+ */
+export function elementsAddress(array: object, size: bigint): bigint {
+	const known = elements.get(array);
+	if (known !== undefined && size <= known.spanned) return known.address;
+	const spanned = size > ADDRESS_STRIDE ? (size + ADDRESS_STRIDE - 1n) / ADDRESS_STRIDE * ADDRESS_STRIDE : ADDRESS_STRIDE;
+	const given = { address: nextAddress, spanned };
+	nextAddress += spanned;
+	elements.set(array, given);
+	return given.address;
+}
+
 /**
  * Where a place the program holds by value lies, as the address Rust gives it: `offset` bytes
  * into storage the runtime reserves for the variable or allocation the place is a part of.

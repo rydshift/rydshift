@@ -46,7 +46,7 @@ export {
 } from "../debug.ts";
 export { ioBytes, ioLines, ioSplit } from "../../io/records.ts";
 export { debugSlicePieces as slicePieces } from "../../vec/pieces.ts";
-export { debugSliceWindows as sliceWindows } from "../../vec/windows.ts";
+export { debugMutWindows as mutWindows, debugSliceWindows as sliceWindows } from "../../vec/windows.ts";
 export {
 	dequeDrain,
 	entries,

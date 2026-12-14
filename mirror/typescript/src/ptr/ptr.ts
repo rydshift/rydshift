@@ -1,9 +1,9 @@
 import type { Ordering } from "../cmp/cmp.ts";
 import { EQUAL, GREATER, LESS } from "../cmp/ordering.ts";
 import type { Formatter } from "../fmt/fmt.ts";
-import { pointer } from "../fmt/pointer.ts";
+import { lengthPointer, objectPointer, pointer } from "../fmt/pointer.ts";
 import type { Hasher } from "../hash/hash.ts";
-import { address as objectAddress, PlaceAddress, Placed, reserved } from "../lang/address.ts";
+import { address as objectAddress, elementsAddress, PlaceAddress, Placed, reserved } from "../lang/address.ts";
 import type { Dyn } from "../lang/dyn.ts";
 import type { Location } from "../lang/location.ts";
 import { panicNounwind } from "../lang/panic.ts";
@@ -12,7 +12,10 @@ import type { Clone, Debug, Hash, Ord, PartialEq, PartialOrd } from "../lang/tra
 import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
 import { type Allocation, Rc } from "../rc/rc.ts";
-import type { RustLayout } from "../slice/sort/rust-layout.ts";
+import type { LayoutSize, RustLayout } from "../slice/sort/rust-layout.ts";
+import { utf8Length } from "../str/utf8.ts";
+import type { Slice } from "../vec/indexing.ts";
+import { SliceMut } from "../vec/slice-mut.ts";
 
 /**
  * A raw pointer is the reference it was made of, or null. One to a trait object is that object,
@@ -254,11 +257,35 @@ export function dynAddrEq(left: Dyn<unknown> | null, right: Dyn<unknown> | null)
 // generated code names, so what it is handed to is of `T` and not of every value.
 
 const THIN_POINTER: Debug<Thin> = {
-	fmt: (target: Thin, formatter: Formatter) => pointer(formatter, address(target)),
+	fmt: (target: Thin, formatter: Formatter) => {
+		const metadata = extent(target);
+		return metadata === undefined ? pointer(formatter, address(target)) : lengthPointer(formatter, address(target), metadata);
+	},
 };
 
 const DYN_POINTER: Debug<Dyn<unknown> | null> = {
-	fmt: (target: Dyn<unknown> | null, formatter: Formatter) => pointer(formatter, dynAddress(target)),
+	fmt: (target: Dyn<unknown> | null, formatter: Formatter) => objectPointer(formatter, dynAddress(target), vtableAddress(target)),
+};
+
+/** Where the value of a counted pointer lies: an object in itself, as `into_raw` points at it. */
+function countedAddress(shared: Rc<unknown>): bigint {
+	return isObject(shared.value) ? address(shared.value) : counted(shared).address;
+}
+
+const COUNTED_POINTER: Debug<Rc<unknown>> = {
+	fmt: (shared: Rc<unknown>, formatter: Formatter) => pointer(formatter, countedAddress(shared)),
+};
+
+const COUNTED_DYN_POINTER: Debug<Dyn<unknown, Rc<unknown>>> = {
+	fmt: (shared: Dyn<unknown, Rc<unknown>>, formatter: Formatter) => objectPointer(formatter, countedAddress(shared.data), vtableAddress(shared)),
+};
+
+const COUNTED_SLICE_POINTER: Debug<Rc<{ readonly length: number }>> = {
+	fmt: (shared: Rc<{ readonly length: number }>, formatter: Formatter) => lengthPointer(formatter, countedAddress(shared), BigInt(shared.value.length)),
+};
+
+const COUNTED_STR_POINTER: Debug<Rc<string>> = {
+	fmt: (shared: Rc<string>, formatter: Formatter) => lengthPointer(formatter, counted(shared).address, BigInt(utf8Length(shared.value))),
 };
 
 const THIN_PARTIAL_EQ: PartialEq<Thin> = { isEq: true, eq };
@@ -296,7 +323,72 @@ export function ThinPointer<T>(): Debug<T> {
 	return THIN_POINTER;
 }
 
-/** `fmt::Pointer` and `Debug` of a pointer to a trait object: the address of its data. */
+/** `fmt::Pointer` of an `Rc` or an `Arc`: where the value lies, in the allocation its clones share. */
+export function CountedPointer<T extends Rc<unknown>>(): Debug<T> {
+	return COUNTED_POINTER;
+}
+
+/** `fmt::Pointer` of an `Rc` of a trait object. */
+export function CountedDynPointer<T extends Dyn<unknown, Rc<unknown>>>(): Debug<T> {
+	return COUNTED_DYN_POINTER;
+}
+
+/** `fmt::Pointer` of an `Rc` of a slice. */
+export function CountedSlicePointer<T extends Rc<{ readonly length: number }>>(): Debug<T> {
+	return COUNTED_SLICE_POINTER;
+}
+
+/** `fmt::Pointer` of an `Rc` of text. */
+export function CountedStrPointer<T extends Rc<string>>(): Debug<T> {
+	return COUNTED_STR_POINTER;
+}
+
+/** Where the first element of a slice of elements of `size` bytes lies, in the array that keeps it. */
+export function sliceAddress(slice: Slice<unknown> | null, size: LayoutSize): bigint {
+	if (slice === null) return 0n;
+	const [array, start] = slice instanceof SliceMut ? [slice.array, slice.start] : [slice, 0];
+	const stride = BigInt(size);
+	return elementsAddress(array, BigInt(array.length) * stride) + BigInt(start) * stride;
+}
+
+function sliceOrdered(left: Slice<unknown> | null, right: Slice<unknown> | null, size: LayoutSize): Ordering {
+	const at = ordered(sliceAddress(left, size), sliceAddress(right, size));
+	return at === EQUAL ? ordered(BigInt(left?.length ?? 0), BigInt(right?.length ?? 0)) : at;
+}
+
+/**
+ * `fmt::Pointer` and `Debug` of a mutable pointer to a slice, or a box of one, whose elements are
+ * laid out as `layout`: the address beside the length.
+ */
+export function SlicePointer<T extends Slice<unknown> | null>(layout: Pick<RustLayout, "size">): Debug<T> {
+	return {
+		fmt: (slice, formatter) => lengthPointer(formatter, sliceAddress(slice, layout.size), BigInt(slice?.length ?? 0)),
+	};
+}
+
+export function SlicePartialEq<T extends Slice<unknown> | null>(layout: Pick<RustLayout, "size">): PartialEq<T> {
+	return { isEq: true, eq: (left, right) => sliceOrdered(left, right, layout.size) === EQUAL };
+}
+
+export function SliceOrd<T extends Slice<unknown> | null>(layout: Pick<RustLayout, "size">): Ord<T> {
+	return { cmp: (left, right) => sliceOrdered(left, right, layout.size) };
+}
+
+export function SlicePartialOrd<T extends Slice<unknown> | null>(layout: Pick<RustLayout, "size">): PartialOrd<T> {
+	return { partialCmp: (left, right) => sliceOrdered(left, right, layout.size) };
+}
+
+/** A pointer to a slice hashes its address, then its length. */
+export function SliceHash<T extends Slice<unknown> | null>(layout: Pick<RustLayout, "size">): Hash<T> {
+	return {
+		hash: (slice, state) => {
+			state.writeUsize(sliceAddress(slice, layout.size));
+			return state.writeUsize(BigInt(slice?.length ?? 0));
+		},
+	};
+}
+
+/** `fmt::Pointer` and `Debug` of a pointer to a trait object: the address of its data, and its vtable's. */
 export function DynPointer<T extends Dyn<unknown> | null>(): Debug<T> {
 	return DYN_POINTER;
 }

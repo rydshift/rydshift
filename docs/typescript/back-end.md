@@ -170,8 +170,13 @@ A reference local the function binds once keeps the place it was made of, and a 
 through keeps its own (`expressions/place_addresses.rs`, with what the places are in
 `rydshift_ir::places`). A pointer or an object made of a place none of those name is refused only
 where the crate reads the address of a pointer to what it points at, or to a type parameter. The
-address of a shared reference itself, which is a copy, and of a pointer to a slice or a string,
-which is a view, have no form and are refused at their span; an `AtomicPtr` holds the pointer as a pointer does, and its `fetch_*` reach memory and are set
+address of a shared reference itself, which is a copy, and of a pointer to a shared slice, which may
+be one, or to a string have no form and are refused at their span. A mutable slice and a box of one
+keep their elements in one array, whose first lies at the array's `elementsAddress`, so a pointer to
+one is the address of its first element, by the layout of the elements its proof hands, beside its
+length; the `Debug` of `chunks_mut` and its kin writes it. A box is written by `{:p}` as the object
+it holds, and refused where it holds a value held by value; an `Rc` as where its value lies. A
+pointer to a trait object is written with its vtable's address, as Rust's `DynMetadata` is; an `AtomicPtr` holds the pointer as a pointer does, and its `fetch_*` reach memory and are set
 aside.
 
 A dereference the IR checks is `Ptr.referenced`, `Ptr.dereferenced` or, handed the pointee's
@@ -189,8 +194,9 @@ the hint's lack of semantic effect while leaving scheduling to the JavaScript ho
 tagged standard enums, including both variants of `TryLockError`, compare the runtime object's `tag`
 and read its numeric payload where the variant holds one. A mutable reference to a function value
 uses the runtime reference object, so replacing a function pointer writes the caller's place.
-Function-pointer equality and `ptr::fn_addr_eq` compare the stable synthetic addresses used by
-pointer-to-integer casts, and so does generic code's `PartialEq` of one (`Mem.FunctionPartialEq`).
+Function-pointer comparisons and `ptr::fn_addr_eq` compare the stable synthetic addresses used by
+pointer-to-integer casts, and so do the records generic code and the collections are handed for one
+(`Ptr.ThinPartialEq`, `ThinOrd`, `ThinHash` and `ThinPointer`).
 Shared function references remain the function value itself. When a callable reference is handed
 through another callable bound, the call reads the referenced function and instantiates the
 receiving bound with that function's signature, while keeping the original place borrowed rather

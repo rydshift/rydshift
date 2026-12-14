@@ -196,12 +196,13 @@ impl<'ir> Lowering<'ir, '_> {
             caller,
         } = operation;
         let primitive = Primitive::of(&lhs.ty).filter(|_| Primitive::of(&rhs.ty).is_some());
-        if matches!(lhs.ty, Type::Function { .. }) && matches!(op, BinaryOp::Eq | BinaryOp::Ne) {
+        if matches!(lhs.ty, Type::Function { .. })
+            && let Operator::Compare(operator) = Operator::of(op)
+        {
             let mut values = self.operands([lhs, rhs].into_iter(), out)?.into_iter();
             let left = values.next()?;
             let right = values.next()?;
             self.caller_consumed |= caller.is_some();
-            let operator = if op == BinaryOp::Eq { "==" } else { "!=" };
             return Some(infix(
                 operator,
                 self.function_address(left, &lhs.ty, span)?,

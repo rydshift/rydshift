@@ -330,7 +330,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     && *std_type == StdType::Atomic
                     && let Some(pointer @ Type::RawPointer { .. }) = arguments.first()
                 {
-                    records.extend(self.pointer_record(member, pointer, span));
+                    records.extend(self.pointer_record(member, pointer, None, span));
                 }
                 if member == TraitRecordMember::Default
                     && matches!(std_type, StdType::HashMap | StdType::HashSet)

@@ -8,6 +8,8 @@ use rustc_span::{Span, sym};
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::c_str::CStrType;
+use rydshift_ir::std_item::fmt::FmtTrait;
+use rydshift_ir::std_item::iterator_type::{Lender, StdIterator};
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::types::StdAssociatedType;
 
@@ -250,6 +252,51 @@ impl<'tcx> ProofCx<'_, 'tcx> {
         } else {
             self.resolver.identity_site(self.owner, span, source)
         })
+    }
+
+    /// The layout of a slice's elements, where `selected` writes, compares or hashes the address
+    /// of a part of the slice: a pointer to the slice, a box of it, and the `Debug` of its mutable
+    /// chunks, which names the type of the elements too.
+    pub(super) fn addressed_elements_layout(
+        &self,
+        selected: RustTraitRef<'tcx>,
+        span: Span,
+    ) -> Option<LayoutSite> {
+        let tcx = self.resolver.tcx;
+        let implemented = StdTrait::parse(&std_path(tcx, selected.def_id))?;
+        let formatted = |formatting: FmtTrait| implemented == StdTrait::Fmt(formatting);
+        let sliced = |ty: Ty<'tcx>| match ty.kind() {
+            TyKind::Slice(element) => Some(*element),
+            _ => None,
+        };
+        let element = match selected.self_ty().kind() {
+            TyKind::RawPtr(pointee, _)
+                if matches!(
+                    implemented,
+                    StdTrait::PartialEq | StdTrait::PartialOrd | StdTrait::Ord | StdTrait::Hash
+                ) || formatted(FmtTrait::Debug)
+                    || formatted(FmtTrait::Pointer) =>
+            {
+                sliced(*pointee)
+            }
+            TyKind::Ref(_, pointee, _) if formatted(FmtTrait::Pointer) => sliced(*pointee),
+            TyKind::Adt(adt, arguments) => match StdType::parse(&std_path(tcx, adt.did())) {
+                Some(StdType::Box) if formatted(FmtTrait::Pointer) => {
+                    sliced(arguments.types().next()?)
+                }
+                Some(StdType::Iterated(StdIterator::Borrowing(Lender::ChunksMut)))
+                    if formatted(FmtTrait::Debug) =>
+                {
+                    arguments.types().next()
+                }
+                _ => None,
+            },
+            _ => None,
+        }?;
+        Some(
+            self.resolver
+                .layout_site(self.owner, span, DemandKind::Standard(vec![element])),
+        )
     }
 
     /// The layout of the error a standard error holds and gives as a trait object: the

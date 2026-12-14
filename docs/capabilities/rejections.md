@@ -10,12 +10,10 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::apple_deployment_text` | n/a | held | n/a | n/a |
 | `fail::apple_platform` | n/a | held | n/a | n/a |
 | `fail::apple_protocols` | n/a | held | n/a | n/a |
-| `fail::chunks_mut_debug` | held | held | not held | not held |
+| `fail::chunks_mut_debug` | n/a | held | n/a | n/a |
 | `fail::config_unknown_key` | held | held | not held | not held |
 | `fail::dependency_reached` | held | held | not held | not held |
 | `fail::foreign_function` | held | n/a | n/a | n/a |
-| `fail::function_pointer_debug` | held | n/a | n/a | n/a |
-| `fail::function_pointer_keys` | held | held | not held | not held |
 | `fail::held_trait_objects` | held | held | not held | not held |
 | `fail::host_attributes` | held | n/a | n/a | n/a |
 | `fail::host_bindings` | held | n/a | n/a | n/a |
@@ -40,7 +38,7 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::island_unproxied` | held | held | not held | not held |
 | `fail::link_opaque_fields` | held | held | not held | not held |
 | `fail::package_unpublished` | held | held | not held | not held |
-| `fail::pointer_addresses` | held | held | not held | not held |
+| `fail::pointer_addresses` | held | n/a | n/a | n/a |
 | `fail::pointer_replaced_place` | held | n/a | n/a | n/a |
 | `fail::pointer_value_address` | held | n/a | n/a | n/a |
 | `fail::published_absent` | held | held | not held | not held |
@@ -49,7 +47,6 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::simd_intrinsic` | held | n/a | n/a | n/a |
 | `fail::simd_value` | held | n/a | n/a | n/a |
 | `fail::standard_library_frontier` | held | held | not held | not held |
-| `fail::swift_function_pointer_debug` | n/a | held | n/a | n/a |
 | `fail::swift_needs` | n/a | held | n/a | n/a |
 | `fail::swift_pointer_addresses` | n/a | held | n/a | n/a |
 | `fail::swift_translate_attributes` | n/a | held | n/a | n/a |

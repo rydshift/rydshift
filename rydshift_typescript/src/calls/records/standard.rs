@@ -33,7 +33,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return Some(record);
         }
         if let Some(pointer) = pointed_at(&bound.trait_ref.self_ty, member) {
-            return self.pointer_record(member, pointer, span);
+            return self.pointer_record(member, pointer, bound.layouts, span);
         }
         // A clone of a shared pointer shares its value, so the record takes none for it. One that
         // holds a trait object is its pair with the vtable, whose clone shares the value beside
