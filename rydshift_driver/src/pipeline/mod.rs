@@ -233,11 +233,9 @@ impl<'tcx> Classified<'tcx> {
         for rejection in &selection.rejections {
             self.resolver.reject(rejection);
         }
-        // Discard classification-only spans when no island function is selected so `--islands`
-        // produces identical `SpanId`s (and byte-for-byte identical output) on island-free crates.
-        if selection.islands.is_empty() {
-            self.resolver.truncate_spans(self.spans_after_declare);
-        }
+        // Nothing a selection hands on names a span, and generated keys are `SpanId`s: those only
+        // classification made are discarded, so what is translated reads the same with islands.
+        self.resolver.truncate_spans(self.spans_after_declare);
         Ok(Selected {
             resolver: self
                 .resolver
