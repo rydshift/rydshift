@@ -266,6 +266,8 @@ fn plain(name: &str, file: &str, uses: &[RecordKey]) -> Record {
         bounds: Vec::new(),
         through: Vec::new(),
         relays: BTreeSet::new(),
+        run_lived: BTreeSet::new(),
+        lasting: false,
         place: place(file, Position::End),
         codec: RecordCodec::Fields {
             shape: RecordShape::Struct(Fields::Tuple(1)),

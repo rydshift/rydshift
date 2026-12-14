@@ -81,7 +81,8 @@ where
     bool: FromStr,
 {
     let flag = <bool as FromStr>::from_str("true").is_ok();
-    text.parse::<Thing>().map_err(|error| format!("{error:?} {flag}"))
+    text.parse::<Thing>()
+        .map_err(|error| format!("{error:?} {flag}"))
 }
 
 fn error_of(real: Result<f64, ParseFloatError>) -> String {
@@ -98,7 +99,10 @@ pub fn main() {
     println!("{:?} {:?}", "12".number(), "x".number());
     println!("{} {}", error_of("1.5".real()), error_of("y".real()));
     println!("{:?}", Line("kept".to_owned()).owned());
-    println!("{:?}", Line("77".to_owned()).number().map(|value| value + 1));
+    println!(
+        "{:?}",
+        Line("77".to_owned()).number().map(|value| value + 1)
+    );
     println!("{:?} {:?}", parsed::<char>("ab"), parsed::<u8>("5"));
     println!("{:?}", parsed::<IpAddr>("::1"));
 }

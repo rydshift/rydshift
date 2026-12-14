@@ -5,6 +5,7 @@
 #![feature(
     formatting_options,
     ptr_metadata,
+    binary_heap_from_raw_vec,
     io_const_error,
     io_error_more,
     io_error_inprogress,

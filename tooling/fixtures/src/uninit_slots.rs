@@ -70,7 +70,12 @@ pub fn main() {
         println!("{:?}", slot.assume_init_ref());
         println!("{:?} {:?}", slot.assume_init_read(), slot.assume_init());
     }
-    println!("{:?} {} {:?}", filled::<Point>(), filled::<u64>(), filled::<String>());
+    println!(
+        "{:?} {} {:?}",
+        filled::<Point>(),
+        filled::<u64>(),
+        filled::<String>()
+    );
 
     // A write over a value drops nothing.
     let mut noisy = MaybeUninit::new(Noisy(1));

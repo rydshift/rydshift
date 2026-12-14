@@ -12,7 +12,7 @@ panics, so it reports the panic itself, on the thread the host named through `na
 host's threads, does not know. A thread the island spawned reports its panics through the
 hook it found, as Rust's does (`tests/hook.rs`, in a process of its own). `src/wire/` is
 the island's half of the byte codec (`mod.rs`), how an export lends a function what the
-function borrows (`lend.rs`: `Lent`, and `LentMut` for what it borrows to change), and the
+function borrows (`lend.rs`: `Lent`, with what it borrows held in a `Held`), and the
 handles of values that stay in the island (`handle.rs`). The compiler writes the support
 into the crate an island is compiled from as it is, and serves the codec's files beside
 the crate's root where the module tree looks for them, so the support names nothing but

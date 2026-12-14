@@ -4,7 +4,7 @@
 use crate::__rydshift_extern_std::vec::Vec;
 
 use super::forget::Forget;
-use super::lend::Lent;
+use super::lend::{Held, Lent};
 use super::{Decode, Encode, Give, Input, Malformed, TooLong};
 
 macro_rules! tuples {
@@ -38,10 +38,8 @@ macro_rules! tuples {
         }
 
         impl<'held, $($field: Lent<'held>),+> Lent<'held> for ($($field,)+) {
-            type Held = ($($field::Held,)+);
-
-            fn lend(held: &'held Self::Held) -> Result<Self, Malformed> {
-                Ok(($($field::lend(&held.$index)?,)+))
+            fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
+                Ok(($($field::lend(input, held)?,)+))
             }
         }
     )*};

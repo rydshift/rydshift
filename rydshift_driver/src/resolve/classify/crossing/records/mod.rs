@@ -4,10 +4,8 @@
 use std::collections::BTreeSet;
 
 use rustc_hir::def::{CtorKind, DefKind};
-use rustc_hir::def_id::{DefId, LOCAL_CRATE};
-use rustc_middle::ty::{
-    AdtDef, GenericArgsRef, GenericParamDefKind, Ty, TyCtxt, TypeVisitableExt, VariantDef,
-};
+use rustc_hir::def_id::LOCAL_CRATE;
+use rustc_middle::ty::{AdtDef, GenericArgsRef, GenericParamDefKind, Ty, TyCtxt, VariantDef};
 use rydshift_ir::island::classification::homes::Place;
 use rydshift_ir::island::classification::records::{
     Fields, Record, RecordCodec, RecordCrossing, RecordKey, RecordParameter, RecordShape, Ways,
@@ -18,9 +16,9 @@ use rydshift_ir::symbol::SymbolId;
 
 use super::super::linked_place::linked_root;
 use super::lending::Behind;
+use super::lived::run_lived;
 use super::normalized::field_type;
-use super::owned::owned_in;
-use super::{Crosser, Refused, Walked, holds_values, is_marker};
+use super::{Crosser, Refused, Walked, holds_values};
 use named::sealed;
 
 mod borrowing;
@@ -56,7 +54,12 @@ impl<'tcx> Crosser<'_, 'tcx> {
             let field = field_type(tcx, field, arguments);
             match ways {
                 Ways::Given => self.encoded(field, walked)?,
-                Ways::Lent | Ways::Both => self.value(field, walked, ways)?,
+                Ways::Lent => self.lent(field, walked)?,
+                Ways::Both if self.holds_borrow(field) => {
+                    self.lent(field, walked)?;
+                    self.encoded(field, walked)?;
+                }
+                Ways::Both => self.value(field, walked, ways)?,
             }
         }
         Ok(field_names(tcx, variant))
@@ -195,6 +198,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 bounds: named.bounds,
                 through: named.through,
                 relays: BTreeSet::new(),
+                run_lived: BTreeSet::new(),
+                lasting: false,
                 place: named.place,
                 codec: RecordCodec::Fields {
                     shape: shape?,
@@ -284,14 +289,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
             .iter()
             .filter(|parameter| matches!(parameter.kind, GenericParamDefKind::Lifetime))
             .count();
-        // What an export holds for a lent one names it at `'static`, which says how each field
-        // is read, and nothing of a type it is generic over says that, unless no field reads a
-        // value of one; its lifetimes are named there in place of those its bounds name.
         let generic = lifetimes != parameters.len();
-        if generic && way != Ways::Given && !lent_generically(tcx, adt.did(), lifetimes) {
-            return Err(Refused::of(ty, Some(Why::Generic)));
-        }
-        if generic && lifetimes == 0 && way == Ways::Given {
+        if generic && lifetimes == 0 {
             return self.record(ty, adt, arguments, walked, way);
         }
         let Some(symbol) = self.resolver.symbol_of(adt.did()) else {
@@ -342,43 +341,43 @@ impl<'tcx> Crosser<'_, 'tcx> {
         };
         self.walking.push((key.clone(), way));
         self.using.push(BTreeSet::new());
-        let mut crossing_fields = |variant: &VariantDef| -> Result<Fields, Refused> {
-            for field in &variant.fields {
+        let mut run_held = BTreeSet::new();
+        let mut lasting = false;
+        let mut crossing_fields = |(position, variant): (usize, &VariantDef)| {
+            for (index, field) in variant.fields.iter().enumerate() {
                 let field = field_type(tcx, field, arguments);
-                match way {
-                    // The export holds what it lends for the call alone; a marker holds nothing.
-                    Ways::Lent | Ways::Both
-                        if !is_marker(field)
-                            && field
-                                .walk()
-                                .filter_map(|part| part.as_region())
-                                .any(|region| region.is_static()) =>
-                    {
-                        return Err(Refused::of(field, Some(Why::Static)));
-                    }
-                    Ways::Lent => self.lent(field, walked)?,
-                    // What is changed in place is written back field by field, which an owned
-                    // value beside a borrow is not.
-                    Ways::Both => {
-                        self.lent(field, walked)?;
-                        if let Some(owned) = owned_in(tcx, field, &mut Vec::new()) {
-                            return Err(Refused::of(owned, Some(Why::OwnedInBorrow)));
-                        }
-                    }
-                    Ways::Given => self.encoded(field, walked)?,
+                if run_lived(field) {
+                    run_held.insert((position, index));
+                } else {
+                    lasting |= self.lasts(field, walked);
+                }
+                if way != Ways::Given {
+                    self.lent(field, walked)?;
+                }
+                if way != Ways::Lent {
+                    self.encoded(field, walked)?;
                 }
             }
-            Ok(field_names(tcx, variant))
+            Ok::<Fields, Refused>(field_names(tcx, variant))
         };
         let shape = if adt.is_enum() {
             adt.variants()
                 .iter()
-                .map(|variant| Ok((variant.name.to_string(), crossing_fields(variant)?)))
+                .enumerate()
+                .map(|(position, variant)| {
+                    Ok((
+                        variant.name.to_string(),
+                        crossing_fields((position, variant))?,
+                    ))
+                })
                 .collect::<Result<Vec<(String, Fields)>, Refused>>()
                 .map(RecordShape::Enum)
         } else {
-            crossing_fields(adt.non_enum_variant()).map(RecordShape::Struct)
+            crossing_fields((0, adt.non_enum_variant())).map(RecordShape::Struct)
         };
+        if lasting {
+            self.lasting_records.push(adt.did());
+        }
         let uses = self.using.pop().unwrap_or_default();
         self.walking.pop();
         self.keep(
@@ -389,6 +388,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 bounds: named.bounds,
                 through: named.through,
                 relays: BTreeSet::new(),
+                run_lived: run_held,
+                lasting,
                 place: named.place,
                 codec: RecordCodec::Fields {
                     shape: shape?,
@@ -402,17 +403,6 @@ impl<'tcx> Crosser<'_, 'tcx> {
         );
         Ok(())
     }
-}
-
-/// Whether the struct or enum `did`, generic over types, is lent by a codec generic over them: no
-/// field reads a value of one, and, where it has `lifetimes`, its bounds name none.
-fn lent_generically(tcx: TyCtxt<'_>, did: DefId, lifetimes: usize) -> bool {
-    named::read_parameters(tcx, did).is_empty()
-        && (lifetimes == 0
-            || !tcx
-                .param_env(did)
-                .caller_bounds()
-                .any(|clause| clause.has_free_regions()))
 }
 
 /// The fields of `variant` as a pattern names them.

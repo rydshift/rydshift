@@ -3,8 +3,9 @@
 
 use super::super::codecs_module;
 use super::record;
+use crate::adt::Pointer;
 use crate::island::classification::records::{
-    Fields, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
+    Fields, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
 };
 
 #[test]
@@ -29,14 +30,46 @@ fn a_record_generic_over_what_only_a_marker_names_is_lent_at_any_of_it() {
     let lend = "crate::__rydshift_wire::lend";
     for expected in [
         format!(
-            "impl<'held, S: 'static> {lend}::Lent<'held> for super::Failure<S> where S: crate::Style {{ type Held = {lend}::LentFields<super::Failure<S>>;"
+            "impl<'held, S> {lend}::Lent<'held> for super::Failure<S> where S: crate::Style {{ fn lend(input: &mut crate::__rydshift_wire::Input<'_>, held: &'held {lend}::Held)"
         ),
-        format!("impl<S: 'static> {lend}::LentRecord for super::Failure<S> where S: crate::Style {{"),
-        "impl<S: 'static> crate::__rydshift_wire::Forget for super::Failure<S> where S: crate::Style {"
+        "impl<'held, S> crate::__rydshift_wire::Forget for super::Failure<S> where S: crate::Style {"
             .to_owned(),
     ] {
         assert!(written.contains(&expected), "{expected} in {written}");
     }
+}
+
+/// A struct that borrows text at `'text`, beside text it may borrow for the rest of the run.
+fn rules() -> Record {
+    let mut rules = record(
+        "Rules",
+        RecordShape::Struct(Fields::Named(vec!["name".to_owned(), "kind".to_owned()])),
+    );
+    if let RecordCodec::Fields { crossing, .. } = &mut rules.codec {
+        *crossing = RecordCrossing::Borrowing {
+            lifetimes: 1,
+            ways: Ways::Lent,
+        };
+    }
+    rules
+}
+
+#[test]
+fn a_field_that_borrows_text_for_the_run_is_read_as_the_island_keeps_it() {
+    let mut rules = rules();
+    rules.run_lived.insert((0, 1));
+    let written = codecs_module(&[&rules]);
+    let expected = "name: crate::__rydshift_wire::lend::Lent::lend(input, held)?, kind: crate::__rydshift_wire::Decode::decode(input)? }";
+    assert!(written.contains(expected), "{expected} in {written}");
+}
+
+#[test]
+fn a_record_that_borrows_anything_else_for_the_run_is_lent_for_it_alone() {
+    let mut rules = rules();
+    rules.lasting = true;
+    let written = codecs_module(&[&rules]);
+    let expected = "impl crate::__rydshift_wire::lend::Lent<'static> for super::Rules<'static> { fn lend(input: &mut crate::__rydshift_wire::Input<'_>, held: &'static crate::__rydshift_wire::lend::Held)";
+    assert!(written.contains(expected), "{expected} in {written}");
 }
 
 #[test]
@@ -78,6 +111,7 @@ fn a_value_kept_of_a_type_generic_over_what_only_a_marker_names_crosses_at_any_o
     failure.codec = RecordCodec::Kept {
         lifetimes: 0,
         copied: false,
+        pointer: Pointer::Thin,
     };
     let written = codecs_module(&[&failure]);
     for expected in [

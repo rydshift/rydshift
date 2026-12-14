@@ -170,10 +170,7 @@ fn kept_over_mentions(proxies: &Proxies, kept: &Kept) -> Kept {
     let inner = |kept: &Kept| Box::new(kept_over_mentions(proxies, kept));
     match kept {
         Kept::Owned { ty } => Kept::Owned { ty: over(ty) },
-        Kept::Lent { ty, lasting } => Kept::Lent {
-            ty: over(ty),
-            lasting: *lasting,
-        },
+        Kept::Lent { lasting } => Kept::Lent { lasting: *lasting },
         Kept::Handle => Kept::Handle,
         Kept::Error => Kept::Error,
         Kept::IslandValue { table, ty } => Kept::IslandValue {

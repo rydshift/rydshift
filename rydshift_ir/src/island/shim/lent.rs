@@ -1,158 +1,167 @@
-//! The island's half of the lending of a struct or an enum that borrows, and of a value it keeps
-//! inside one: what an export holds for it, read field by field, and the value lent from that.
+//! The island's half of the lending of a struct or an enum, read field by field with what each
+//! borrows, and of a value it keeps inside one.
 
-use super::super::classification::records::{Fields, Record, RecordParameter, RecordShape};
+use super::super::classification::records::{Record, RecordParameter, RecordShape};
 use super::WIRE_MODULE;
-use super::records::{Writing, field_count, generics, relaxed, written};
+use super::records::{Writing, generics, read, written};
 
-/// The types and constants a lent record's codec is generic over, as an impl declares them after
-/// its lifetime, and the record's type with each of its own lifetimes at `lifetime`. A lent
-/// record's types are named by no field but a marker's, and live as long as what holds them,
-/// which is named at `'static`.
-fn lent_parameters(record: &Record, lifetimes: usize, lifetime: &str) -> (String, String) {
+/// `text` with each lifetime `record` declares named `'held`.
+fn at_the_hold(record: &Record, text: &str) -> String {
+    let mut held = String::new();
+    let mut rest = text;
+    while let Some((before, after)) = rest.split_once('\'') {
+        held.push_str(before);
+        let named: String = after
+            .chars()
+            .take_while(|letter| letter.is_alphanumeric() || *letter == '_')
+            .collect();
+        let declared = record.parameters.iter().any(
+            |parameter| matches!(parameter, RecordParameter::Lifetime { name } if name.strip_prefix('\'') == Some(named.as_str())),
+        );
+        held.push('\'');
+        held.push_str(if declared { "held" } else { &named });
+        rest = after.strip_prefix(named.as_str()).unwrap_or(after);
+    }
+    held.push_str(rest);
+    held
+}
+
+/// The parameters of an impl for a record's type each of whose `lifetimes` lifetimes is the one
+/// of the hold, the type there, and what its declaration requires: each type a field reads is
+/// bounded by `bound`.
+pub(super) fn held_generics(
+    record: &Record,
+    lifetimes: usize,
+    bound: &str,
+) -> (String, String, String) {
     if record.parameters.is_empty() {
         let named = if lifetimes == 0 {
             record.name.clone()
         } else {
-            format!("{}<{}>", record.name, vec![lifetime; lifetimes].join(", "))
+            format!("{}<{}>", record.name, vec!["'held"; lifetimes].join(", "))
         };
-        return (String::new(), named);
+        return ("<'held>".to_owned(), named, String::new());
     }
-    let mut declared = Vec::new();
-    let mut named = Vec::new();
-    for parameter in &record.parameters {
-        match parameter {
-            RecordParameter::Type { name, sized, .. } => {
-                declared.push(format!("{name}: 'static{}", relaxed(*sized)));
-                named.push(name.clone());
+    let mut over = record.clone();
+    over.parameters
+        .retain(|parameter| !matches!(parameter, RecordParameter::Lifetime { .. }));
+    let (declared, _, required) = generics(&over, bound);
+    let named: Vec<&str> = record
+        .parameters
+        .iter()
+        .map(|parameter| match parameter {
+            RecordParameter::Type { name, .. } | RecordParameter::Const { name, .. } => {
+                name.as_str()
             }
-            RecordParameter::Const { name, ty } => {
-                declared.push(format!("const {name}: {ty}"));
-                named.push(name.clone());
-            }
-            RecordParameter::Lifetime { .. } => named.push(lifetime.to_owned()),
-        }
-    }
+            RecordParameter::Lifetime { .. } => "'held",
+        })
+        .collect();
+    let declared = match declared.strip_prefix('<') {
+        Some(rest) if !rest.starts_with('>') => format!("<'held, {rest}"),
+        Some(_) | None => "<'held>".to_owned(),
+    };
     (
-        declared
-            .iter()
-            .map(|parameter| format!(", {parameter}"))
-            .collect(),
+        at_the_hold(record, &declared),
         format!("{}<{}>", record.name, named.join(", ")),
+        at_the_hold(record, &required),
     )
 }
 
-/// The pattern that binds the field numbered `index` of `fields` alone, as `field`, after
-/// `path`.
-fn one_field(path: &str, fields: &Fields, index: usize) -> String {
-    match fields {
-        Fields::Unit => path.to_owned(),
-        Fields::Tuple(_) => format!("{path}({}field, ..)", "_, ".repeat(index)),
-        Fields::Named(names) => names.get(index).map_or_else(
-            || path.to_owned(),
-            |name| format!("{path} {{ {name}: field, .. }}"),
-        ),
-    }
-}
-
-/// The value of `fields` after `path`, each field lent from what the export holds for it.
-fn lent_construction(path: &str, fields: &Fields) -> String {
-    let lent = |index: usize| format!("held.field({index})?");
-    match fields {
-        Fields::Unit => path.to_owned(),
-        Fields::Tuple(count) => {
-            let values: Vec<String> = (0..*count).map(lent).collect();
-            format!("{path}({})", values.join(", "))
-        }
-        Fields::Named(names) => {
-            let values: Vec<String> = names
-                .iter()
-                .enumerate()
-                .map(|(index, name)| format!("{name}: {}", lent(index)))
-                .collect();
-            format!("{path} {{ {} }}", values.join(", "))
-        }
-    }
-}
-
-/// The statements that read what each of `fields` borrows into `held`, each of the type its
-/// field's type holds, which a closure that binds the field by a pattern of `path` says and
-/// that is never called. A pattern a value of another variant may not match leaves the type
-/// to the one that does.
-fn lent_reads(path: &str, fields: &Fields, refutable: bool) -> String {
-    let lend = format!("crate::{WIRE_MODULE}::lend");
-    (0..field_count(fields))
-        .map(|index| {
-            let pattern = one_field(path, fields, index);
-            let bound = if refutable {
-                format!(
-                    "if let {pattern} = record {{ {lend}::held_of(field) }} else {{ {lend}::Held::new() }}"
-                )
-            } else {
-                format!("let {pattern} = record; {lend}::held_of(field)")
-            };
-            format!("let held = held.read(input, |record: &Self| {{ {bound} }})?; ")
-        })
-        .collect()
-}
-
-/// The island's half of the lending of a struct or an enum that borrows: what an export holds
-/// for one, the variant and what each of its fields borrows, read in the order the host writes
-/// them, and the value lent from it. The type at `'static` says how what it holds is read; no
-/// field's type is named.
+/// The island's half of the lending of a struct or an enum: read field by field in the order the
+/// host writes them, each with what it borrows held by the export. No field's type is named. One
+/// that borrows for the rest of the run is lent at `'static` alone.
 pub(super) fn lent_codec(record: &Record, shape: &RecordShape, lifetimes: usize) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
-    let lend = format!("{wire}::lend");
-    let ok = "crate::__rydshift_extern_core::result::Result::Ok";
-    let refused = format!(
-        "index => crate::__rydshift_extern_core::result::Result::Err({wire}::Malformed::Variant(index))"
-    );
-    let (declared, held) = lent_parameters(record, lifetimes, "'held");
-    let (_, fixed) = lent_parameters(record, lifetimes, "'static");
-    let (_, elided) = lent_parameters(record, lifetimes, "'_");
-    let generic = declared
-        .strip_prefix(", ")
-        .map(|declared| format!("<{declared}>"))
-        .unwrap_or_default();
-    let required = if record.bounds.is_empty() {
-        String::new()
-    } else {
-        format!(" where {}", record.bounds.join(", "))
-    };
-    let (lent, read) = match shape {
-        RecordShape::Struct(fields) => (
-            format!("{ok}({})", lent_construction("Self", fields)),
-            format!(
-                "let held = {lend}::LentFields::new(0); {}{ok}(held)",
-                lent_reads("Self", fields, false)
-            ),
-        ),
-        RecordShape::Enum(variants) => {
-            let refutable = variants.len() > 1;
-            let mut lent = String::new();
-            let mut read = String::new();
-            for (index, (variant, fields)) in variants.iter().enumerate() {
-                let path = format!("Self::{variant}");
-                lent.push_str(&format!(
-                    "{index} => {ok}({}), ",
-                    lent_construction(&path, fields)
-                ));
-                read.push_str(&format!(
-                    "{index} => {{ let held = {lend}::LentFields::new({index}); {}{ok}(held) }} ",
-                    lent_reads(&path, fields, refutable)
-                ));
-            }
-            (
-                format!("match held.variant() {{ {lent}{refused} }}"),
-                format!("match {wire}::decode_variant(input)? {{ {read}{refused} }}"),
-            )
+    let (declared, named, required) =
+        held_generics(record, lifetimes, &format!("{wire}::lend::Lent<'held>"));
+    let field = |variant: usize, index: usize| {
+        if record.run_lived.contains(&(variant, index)) {
+            format!("{wire}::Decode::decode(input)?")
+        } else {
+            format!("{wire}::lend::Lent::lend(input, held)?")
         }
     };
-    // What is lent is let go of after the call field by field, with no `Drop` of the record's
-    // run: the program drops its own.
+    let written = format!(
+        "{wire}::lend::Lent<'held> for {named}{required} {{ fn lend(input: &mut {wire}::Input<'_>, held: &'held {wire}::lend::Held) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ {} }} }}",
+        read(shape, &field)
+    );
+    if record.lasting {
+        let declared = match declared.strip_prefix("<'held, ") {
+            Some(rest) => format!("<{rest}"),
+            None => String::new(),
+        };
+        format!("impl{declared} {written}").replace("'held", "'static")
+    } else {
+        format!("impl{declared} {written}")
+    }
+}
+
+/// How the island lets go of what it was lent of a struct or an enum that borrows: field by
+/// field, with no `Drop` of the record's run, which the program runs for its own.
+pub(super) fn lent_forgetting(record: &Record, shape: &RecordShape, lifetimes: usize) -> String {
+    let wire = format!("crate::{WIRE_MODULE}");
+    let (declared, named, required) = held_generics(record, lifetimes, &format!("{wire}::Forget"));
     format!(
-        "impl<'held{declared}> {lend}::Lent<'held> for {held}{required} {{ type Held = {lend}::LentFields<{fixed}>; fn lend(held: &'held Self::Held) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ {lent} }} }} impl{generic} {lend}::LentRecord for {fixed}{required} {{ fn held(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<{lend}::LentFields<Self>, {wire}::Malformed> {{ {read} }} }} impl{generic} {wire}::Forget for {elided}{required} {{ fn forget(self) {{ {} }} }}",
-        written(shape, Writing::Forget),
+        "impl{declared} {wire}::Forget for {named}{required} {{ fn forget(self) {{ {} }} }}",
+        written(shape, Writing::Forget)
+    )
+}
+
+/// How the codec `to` lends a value of `record`, which holds no borrow it reads: as the value
+/// `to` decodes. One the island `keeps`, held by the handles of the codec `from`, is lent behind
+/// a reference where it is kept.
+pub(super) fn read_lending(record: &Record, (to, from): (&str, &str), keeps: bool) -> String {
+    let lifetimes = 0;
+    let (declared, named, required) = held_generics(record, lifetimes, &format!("{to}::Decode"));
+    let result = "crate::__rydshift_extern_core::result::Result";
+    let places = if keeps {
+        let placed = format!(
+            "let address = <{to}::handle::Address as {to}::Decode>::decode(input)?; let placed = {from}::handle::Placed::at({from}::handle::Address(address.0));"
+        );
+        let malformed = format!("{to}::Malformed");
+        let method = |name: &str, output: &str, bounds: &str, body: &str| {
+            format!(
+                " fn {name}(input: &mut {to}::Input<'_>, _held: &'held {to}::lend::Held) -> {result}<{output}, {malformed}> where Self: {bounds} + 'held {{ {body} }}"
+            )
+        };
+        let lent = format!("{to}::Forget");
+        let changed = format!("{to}::Give + {to}::Forget");
+        let elements = format!(
+            "let start = <usize as {to}::Decode>::decode(input)?; let length = <usize as {to}::Decode>::decode(input)?; let elements = {from}::handle::Elements {{ start: {from}::handle::Address(start), length }};"
+        );
+        let value = |borrow: &str| {
+            format!("{placed} {result}::Ok(unsafe {{ {from}::handle::{borrow}(placed) }})")
+        };
+        let slice = |borrow: &str| {
+            format!("{elements} {result}::Ok(unsafe {{ {from}::handle::{borrow}(elements) }})")
+        };
+        [
+            method("lend_shared", "&'held Self", &lent, &value("borrow_placed")),
+            method(
+                "lend_changed",
+                "&'held mut Self",
+                &changed,
+                &value("borrow_placed_mut"),
+            ),
+            method(
+                "lend_elements",
+                "&'held [Self]",
+                &lent,
+                &slice("borrow_elements"),
+            ),
+            method(
+                "lend_elements_changed",
+                "&'held mut [Self]",
+                &changed,
+                &slice("borrow_elements_mut"),
+            ),
+        ]
+        .concat()
+    } else {
+        String::new()
+    };
+    format!(
+        "impl{declared} {to}::lend::Lent<'held> for {named}{required} {{ fn lend(input: &mut {to}::Input<'_>, _held: &'held {to}::lend::Held) -> {result}<Self, {to}::Malformed> {{ <Self as {to}::Decode>::decode(input) }}{places} }}"
     )
 }
 
@@ -185,7 +194,16 @@ pub(super) fn kept_codec(record: &Record, lifetimes: usize, copied: bool) -> Str
     let written = format!(
         "output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong>"
     );
+    let lending = read_lending(
+        &Record {
+            parameters: record.parameters.clone(),
+            name: kept.clone(),
+            ..record.clone()
+        },
+        (&wire, &wire),
+        true,
+    );
     format!(
-        "impl{declared} {wire}::Encode for {kept}{required} {{ fn encode(&self, {written} {{ {wire}::Encode::encode(&{wire}::handle::show(self), output) }} }} impl{declared} {wire}::Give for {kept}{required} {{ fn give(self, {written} {{ {wire}::Encode::encode(&{wire}::handle::give(self), output) }} }} impl{declared} {wire}::Decode for {kept}{required} {{ fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ let address = <{wire}::handle::Address as {wire}::Decode>::decode(input)?; crate::__rydshift_extern_core::result::Result::Ok({read}) }} }} impl{declared} {wire}::Forget for {kept}{required} {{ fn forget(self) {{ crate::__rydshift_extern_core::mem::forget(self) }} }} "
+        "{lending} impl{declared} {wire}::Encode for {kept}{required} {{ fn encode(&self, {written} {{ {wire}::Encode::encode(&{wire}::handle::show(self), output) }} }} impl{declared} {wire}::Give for {kept}{required} {{ fn give(self, {written} {{ {wire}::Encode::encode(&{wire}::handle::give(self), output) }} }} impl{declared} {wire}::Decode for {kept}{required} {{ fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ let address = <{wire}::handle::Address as {wire}::Decode>::decode(input)?; crate::__rydshift_extern_core::result::Result::Ok({read}) }} }} impl{declared} {wire}::Forget for {kept}{required} {{ fn forget(self) {{ crate::__rydshift_extern_core::mem::forget(self) }} }} "
     )
 }

@@ -43,7 +43,11 @@ struct Pointing {
 fn told(name: &str, location: &Location<'_>) {
     let file = location.file();
     let kept = file.rsplit('/').next().unwrap_or(file);
-    println!("{name} {kept} {} {}", location.line() > 0, file.contains("pin"));
+    println!(
+        "{name} {kept} {} {}",
+        location.line() > 0,
+        file.contains("pin")
+    );
 }
 
 impl Deref for Pointing {

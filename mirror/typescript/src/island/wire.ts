@@ -31,7 +31,12 @@ export class Writer {
   length = 0;
   /** How deep the values being written are lent for the call by shared references. */
   lending = 0;
+  /** What reads back each place the parameter being written lends to be changed. */
+  changes: Change[] = [];
 }
+
+/** Reads what the island left of one place back into it. */
+export type Change = (reader: Reader) => void;
 
 /**
  * Makes room for `count` more bytes and gives where they start. The room may be a new buffer,

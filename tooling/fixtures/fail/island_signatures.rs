@@ -4,22 +4,8 @@
 // cannot be reached through an export at all, has its need reported with why.
 
 use std::cell::Cell;
-use std::collections::HashMap;
 use std::fmt::Debug;
-use std::hash::{BuildHasher, DefaultHasher};
 use std::ptr::NonNull;
-
-/// A hasher of the program's, whose map keeps its entries where their hashes put them.
-#[derive(Clone, Default)]
-pub struct Fixed;
-
-impl BuildHasher for Fixed {
-    type Hasher = DefaultHasher;
-
-    fn build_hasher(&self) -> DefaultHasher {
-        DefaultHasher::new()
-    }
-}
 
 pub fn generic_over_a_constant<const N: usize>() -> u32 {
     std::ptr::null::<u8>().wrapping_add(0).is_null() as u32
@@ -29,17 +15,6 @@ pub fn generic_over_a_constant<const N: usize>() -> u32 {
 pub async fn asynchronous() -> u32 {
     std::ptr::null::<u8>().wrapping_add(0).is_null() as u32
     //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `asynchronous` cannot be one: it is `async`
-}
-
-pub fn takes_text_to_change(text: &mut str) {
-    text.make_ascii_uppercase();
-    let _ = std::ptr::null::<u8>().wrapping_add(0);
-    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `takes_text_to_change` cannot be one: its parameter `text` is a `&mut str`
-}
-
-pub fn takes_a_mutable_borrow_in_an_option(count: Option<&mut u32>) -> u32 {
-    count.map_or(0, |count| *count) + std::ptr::null::<u8>().wrapping_add(0).is_null() as u32
-    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `takes_a_mutable_borrow_in_an_option` cannot be one: its parameter `count` is a `std::option::Option<&mut u32>`, and a `&mut u32` does not cross
 }
 
 pub fn takes_a_function(apply: fn(u32) -> u32) -> u32 {
@@ -52,40 +27,15 @@ pub fn takes_a_trait_object(shown: &dyn Debug) -> u32 {
     //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `takes_a_trait_object` cannot be one: its parameter `shown` is a `&dyn std::fmt::Debug`, and a `dyn std::fmt::Debug` does not cross
 }
 
-pub fn takes_a_map(counts: HashMap<String, u32, Fixed>) -> u32 {
-    counts.len() as u32 + std::ptr::null::<u8>().wrapping_add(0).is_null() as u32
-    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `takes_a_map` cannot be one: its parameter `counts` is a `std::collections::HashMap<std::string::String, u32, Fixed>`, which keeps its entries where their hashes put them, and a copy rebuilt on the other side puts them elsewhere
-}
-
 pub fn takes_a_cell(cell: &Cell<u32>) -> u32 {
     cell.get() + std::ptr::null::<u8>().wrapping_add(0).is_null() as u32
     //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `takes_a_cell` cannot be one: its parameter `cell` is a `&std::cell::Cell<u32>`, and a `std::cell::Cell<u32>` does not cross
-}
-
-pub fn takes_borrows_in_a_vector(texts: Vec<&str>) -> u32 {
-    texts.len() as u32 + std::ptr::null::<u8>().wrapping_add(0).is_null() as u32
-    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `takes_borrows_in_a_vector` cannot be one: its parameter `texts` is a `std::vec::Vec<&str>`
-}
-
-pub fn takes_what_is_partly_borrowed(pair: (String, &str)) -> u32 {
-    (pair.0.len() + pair.1.len()) as u32 + std::ptr::null::<u8>().wrapping_add(0).is_null() as u32
-    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `takes_what_is_partly_borrowed` cannot be one: its parameter `pair` is a `(std::string::String, &str)`, and a `std::string::String` is owned beside what is borrowed
 }
 
 pub fn gives_a_mutable_borrow(count: &u32) -> Option<&mut u32> {
     let _ = (count, std::ptr::null::<u8>().wrapping_add(0));
     //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `gives_a_mutable_borrow` cannot be one: it returns a `std::option::Option<&mut u32>`, and a `&mut u32` does not cross
     None
-}
-
-pub fn takes_nine(value: (u8, u8, u8, u8, u8, u8, u8, u8, u8)) -> u32 {
-    u32::from(value.8) + std::ptr::null::<u8>().wrapping_add(0).is_null() as u32
-    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `takes_nine` cannot be one: its parameter `value` is a `(u8, u8, u8, u8, u8, u8, u8, u8, u8)`, which has more than eight fields
-}
-
-pub fn takes_a_pair_apart((left, right): (u32, &mut u32)) -> u32 {
-    left + *right + std::ptr::null::<u8>().wrapping_add(0).is_null() as u32
-    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `takes_a_pair_apart` cannot be one: its parameter `argument0` is a `(u32, &mut u32)`, and a `&mut u32` does not cross
 }
 
 pub fn gives_a_boxed_object() -> Box<dyn Debug> {

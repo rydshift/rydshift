@@ -84,6 +84,8 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 bounds,
                 through,
                 relays: BTreeSet::new(),
+                run_lived: BTreeSet::new(),
+                lasting: false,
                 place,
                 codec: RecordCodec::Bridged { host, ways },
                 uses,

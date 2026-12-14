@@ -32,7 +32,7 @@ pub(super) struct Call<'call, 'proxied> {
 
 impl SwiftCodegen<'_> {
     /// Whether a value of `ty` stays in the island, generated code holding it by a handle.
-    fn stays_in_island(&self, ty: &Type) -> bool {
+    pub(in crate::island) fn stays_in_island(&self, ty: &Type) -> bool {
         matches!(ty, Type::Adt(symbol, _, _)
             if self.context.index.adt(*symbol).is_some_and(|adt| adt.fields().is_none()))
     }

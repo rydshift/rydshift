@@ -7,12 +7,13 @@ use super::super::classification::homes::Place;
 use super::super::classification::records::{Record, RecordCodec, RecordCrossing};
 use super::super::manifest::Injection;
 use super::bridged::{bridged_impls, host_wire, relayed_impls};
-use super::lent::{kept_codec, lent_codec};
+use super::lent::{kept_codec, lent_codec, lent_forgetting};
 use super::records::{
-    borrowing_giving, owned_lending, record_decoding, record_encoding, record_forgetting,
-    record_giving,
+    borrowing_giving, record_decoding, record_encoding, record_forgetting, record_giving,
 };
+use super::wide::wide_codec;
 use super::{CODECS_MODULE, WIRE_MODULE};
+use crate::adt::Pointer;
 
 /// The codecs of the structs and enums written into one module, in one line as the exports
 /// are: each half its type crosses by.
@@ -37,7 +38,7 @@ pub fn codecs_module(records: &[&Record]) -> String {
                     source.push(' ');
                     source.push_str(&record_forgetting(record, shape));
                     source.push(' ');
-                    source.push_str(&owned_lending(record, &format!("crate::{WIRE_MODULE}")));
+                    source.push_str(&lent_codec(record, shape, 0));
                 }
             }
             RecordCodec::Fields {
@@ -50,17 +51,27 @@ pub fn codecs_module(records: &[&Record]) -> String {
                 }
                 if lends {
                     source.push_str(&lent_codec(record, shape, *lifetimes));
+                    source.push(' ');
+                    source.push_str(&lent_forgetting(record, shape, *lifetimes));
                 }
             }
-            RecordCodec::Kept { lifetimes, copied } => {
+            RecordCodec::Kept {
+                lifetimes,
+                copied,
+                pointer: Pointer::Thin,
+            } => {
                 source.push_str(&kept_codec(record, *lifetimes, *copied));
+            }
+            RecordCodec::Kept {
+                pointer: Pointer::Wide,
+                ..
+            } => {
+                let wire = format!("crate::{WIRE_MODULE}");
+                source.push_str(&wide_codec(record, (&wire, &wire)));
             }
             RecordCodec::Bridged { host, .. } => {
                 let (own, host) = (format!("crate::{WIRE_MODULE}"), host_wire(host));
                 source.push_str(&bridged_impls(record, (&own, &host), gives, lends));
-                if lends {
-                    source.push_str(&owned_lending(record, &host));
-                }
             }
         }
         source.push_str(&relayed_impls(record));

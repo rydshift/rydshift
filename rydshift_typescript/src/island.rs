@@ -271,6 +271,28 @@ impl<'a> TsCodegen<'_, 'a> {
                 CodecMethod::Encode,
                 [self.js.ident(&call), lent.value],
             )));
+            let nested = match ty {
+                Type::Reference { mutable: true, .. } => false,
+                _ => self.lends_to_change(ty),
+            };
+            if nested {
+                let places = self.names.borrow_mut().fresh("places");
+                body.push(
+                    self.js.let_decl(
+                        &places,
+                        None,
+                        Some(
+                            self.js
+                                .call(member(IslandMember::Changes), [self.js.ident(&call)]),
+                        ),
+                        true,
+                    ),
+                );
+                written_back.push(self.js.expr_stmt(self.js.call(
+                    member(IslandMember::Changed),
+                    [self.js.ident(&places), self.js.ident(&changed)],
+                )));
+            }
             written_back.extend(lent.back);
         }
         let mut sent = vec![
@@ -319,6 +341,14 @@ impl<'a> TsCodegen<'_, 'a> {
     /// Whether a value of `ty` may hold an allocation shared with an island.
     pub(super) fn holds_shared(&self, ty: &Type) -> bool {
         rydshift_ir::island::shared::holds_shared(ty, &|symbol| {
+            self.index.adt(symbol).and_then(|adt| adt.fields())
+        })
+    }
+
+    /// Whether a value of `ty` may hold a mutable reference, whose place takes what the island
+    /// leaves there.
+    fn lends_to_change(&self, ty: &Type) -> bool {
+        rydshift_ir::island::shared::holds_mutable_reference(ty, &|symbol| {
             self.index.adt(symbol).and_then(|adt| adt.fields())
         })
     }

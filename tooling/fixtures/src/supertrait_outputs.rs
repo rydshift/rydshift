@@ -85,7 +85,10 @@ impl Future for Row {
 
 impl Waited for Row {
     fn longest(&self) -> &str {
-        self.0.iter().max_by_key(|text| text.len()).map_or("", String::as_str)
+        self.0
+            .iter()
+            .max_by_key(|text| text.len())
+            .map_or("", String::as_str)
     }
 
     fn expected(&self) -> Poll<usize> {
@@ -129,7 +132,9 @@ fn measure<Thing: Measured + ?Sized>(thing: &Thing) -> Thing::Output {
     thing.measured()
 }
 
-fn both<Thing: Both + ?Sized>(thing: &Thing) -> (<Thing as Measured>::Output, <Thing as Named>::Output) {
+fn both<Thing: Both + ?Sized>(
+    thing: &Thing,
+) -> (<Thing as Measured>::Output, <Thing as Named>::Output) {
     (thing.kept(thing.measured()), thing.named())
 }
 
@@ -143,10 +148,17 @@ pub fn main() {
     println!("{} {}", measured.measured(), named.named());
     let row = Row(vec!["a".to_owned(), "bcd".to_owned()]);
     let mut waited: Pin<Box<dyn Waited>> = Box::pin(row);
-    println!("{} {} {:?}", &waited[0], waited.longest(), waited.expected());
+    println!(
+        "{} {} {:?}",
+        &waited[0],
+        waited.longest(),
+        waited.expected()
+    );
     println!(
         "{:?}",
-        waited.as_mut().poll(&mut Context::from_waker(Waker::noop()))
+        waited
+            .as_mut()
+            .poll(&mut Context::from_waker(Waker::noop()))
     );
     println!("{} {}", Degrees(5).negated(), Degrees(5).tripled());
 }

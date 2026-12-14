@@ -4,7 +4,6 @@
 //! and what the answer borrows, which the island keeps.
 
 use rustc_middle::ty::{Ty, TyCtxt, TyKind, TypeVisitableExt};
-use rustc_type_ir::fold_regions;
 use rydshift_ir::island::classification::crossing::Borrowed;
 use rydshift_ir::island::classification::proxies::{Answered, Kept, Lasting};
 use rydshift_ir::island::classification::records::Ways;
@@ -136,7 +135,6 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 }
                 self.lent(ty, walked)?;
                 Ok(Kept::Lent {
-                    ty: slots.written(tcx, fold_regions(tcx, ty, |_, _| tcx.lifetimes.re_static)),
                     lasting: lasting(ty),
                 })
             }
@@ -170,8 +168,6 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 _ if !holds(tcx, nodes, ty) => {
                     self.lent(entries, walked)?;
                     Ok(Kept::Lent {
-                        ty: slots
-                            .written(tcx, fold_regions(tcx, ty, |_, _| tcx.lifetimes.re_static)),
                         lasting: lasting(ty),
                     })
                 }

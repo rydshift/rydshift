@@ -136,8 +136,16 @@ impl<'tcx> Crosser<'_, 'tcx> {
     }
 
     /// Checks that `ty`, a `Cow` given back, is written as which it is and then what it borrows
-    /// or owns: what `ToOwned` of what it borrows makes.
+    /// or owns.
     fn cow(&mut self, ty: Ty<'tcx>, walked: &mut Walked) -> Result<(), Refused> {
+        let (borrowed, owned) = self.cow_parts(ty)?;
+        self.encoded(borrowed, walked)?;
+        self.encoded(owned, walked)
+    }
+
+    /// The reference a `Cow` of type `ty` holds, and what `ToOwned` of what it borrows makes,
+    /// which it may hold in its place.
+    pub(super) fn cow_parts(&self, ty: Ty<'tcx>) -> Result<(Ty<'tcx>, Ty<'tcx>), Refused> {
         let tcx = self.tcx();
         let TyKind::Adt(_, arguments) = ty.kind() else {
             return Err(Refused::of(ty, None));
@@ -168,11 +176,10 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 .ok()
             })
             .ok_or_else(|| Refused::of(ty, None))?;
-        self.encoded(
+        Ok((
             Ty::new_imm_ref(tcx, tcx.lifetimes.re_erased, borrowed),
-            walked,
-        )?;
-        self.encoded(owned, walked)
+            owned,
+        ))
     }
 
     /// Checks that `ty`, a part of what a function gives back, crosses as bytes, with what the

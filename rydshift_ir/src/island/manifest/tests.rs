@@ -26,6 +26,8 @@ fn note(codec: RecordCodec, uses: usize) -> Record {
         bounds: Vec::new(),
         through: Vec::new(),
         relays: BTreeSet::new(),
+        run_lived: BTreeSet::new(),
+        lasting: false,
         place: Place {
             file: PathBuf::from("notes.rs"),
             position: Position::End,

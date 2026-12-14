@@ -51,16 +51,16 @@ those, 128-bit integers, a `NonZero` as its integer (which the island reads back
 `Malformed::Zero`), an `ExitCode` as its status (the byte it was made of, which the island finds by
 equality, as the standard library reads it only with an internal feature, and reads back refusing
 a status no byte makes, `Malformed::Status`), a `Duration` as its seconds and nanoseconds, an IP or
-socket address as the integers it is made of, `String`, `Vec`, arrays, tuples to eight fields, `Option`, `Result`,
-`ControlFlow`, `Box`, a `Box` of text or of a slice, `Range`, `BTreeMap` and `BTreeSet`, `HashMap`,
-`HashSet` and `RandomState` (below), `OsString` and `PathBuf`,
+socket address as the integers it is made of, `String`, `Vec`, arrays, tuples, `Option`, `Result`,
+`ControlFlow`, `Box`, a `Box` of text or of a slice, `Reverse`, `Wrapping`, `Saturating`, the ranges
+and `Bound`, every collection of the standard library, `RandomState` (below), `OsString` and `PathBuf`,
 `io::Error` and `FromUtf8Error` (below), and a struct or an enum of the crate made of the same,
 its codec generic over what the type is, as a linked crate's is (below), and checked at each
 instantiation that crosses, holding itself behind a box or in a collection among them: its codec reaches
 its own only as a value is written or read. One with a destructor crosses too, and each value
 drops once, where its owner drops it: given, the other side's copy is the value; lent, the island
 reads a copy it lets go of without running a destructor of the program's, at any depth
-(`wire/forget.rs`, `Forget`, `record_forgetting`, `Copied`); and a record the island gives back
+(`wire/forget.rs`, `Forget`, `record_forgetting`); and a record the island gives back
 moves each field out without running its own `Drop` (`record_giving`). Each has written only the half of
 its codec the ways it crosses take (`RecordCrossing::Bytes`, `Ways`): one only given back is
 written by the island and never read there, and its fields may be anything a function gives back
@@ -71,11 +71,7 @@ crate that writes it, generic over what the type is and requiring what its decla
 and the back ends write theirs where it crosses, at its arguments. It is named as the crate being
 analysed names it, a path through the crate that writes it starting at `crate` there (toml writes
 toml_datetime's `Datetime`, which evenframe reaches as `toml::value::Datetime`), and one through
-the crate being analysed by the path of the type's own crate (`records/named.rs`). A type
-parameter in the key of a `BTreeMap` or a `BTreeSet` a field holds, at any depth, is required to be
-written where an impl gives a value and ordered where one reads it, and one in the key of a
-`HashMap` or a `HashSet` written and hashed and compared for equality, as the collections' own
-impls require (`RecordParameter::Type::keyed`, `Keyed`). One only its own crate can
+the crate being analysed by the path of the type's own crate (`records/named.rs`). One only its own crate can
 build crosses through that crate's codec, generic or not and borrowing or not, a generic one at
 the arguments the crate that hands it over gives: its island half is written into the module that
 declares it, in that crate's source, with those of the types its fields hold, and the crate that
@@ -98,27 +94,23 @@ traits without it, and where several crates of the program write one, uses the f
 island's rustc where its dependencies are searched for (`written.rs`); a private one, or one that borrows, does not cross (`Why::Sealed`). The codec of a
 record generic over lifetimes and types names its lifetimes as it declares them
 (`RecordParameter::Lifetime`), and one that borrows and is generic over types is given back
-(serde_json's `Reference`). What an export holds for a lent one names it at `'static`, which says
-how each field is read, and nothing of a type it is generic over says that, so one is lent only
-where no field reads a value of such a type, as clap's `Error<F>` names its formatter by a marker
-alone, and its bounds name none of its lifetimes. Its codec is generic over those types, bounding
-them by nothing of the codec's (`RecordParameter::Type`'s `read`); any other is refused
-(`Why::Generic`). One generic over types that declares no lifetime borrows only where a type it is
+(serde_json's `Reference`). One lent is generic over what it is generic over,
+requiring of each type a field reads that it can be lent (`RecordParameter::Type`'s `read`), and of
+one a marker alone names nothing. One generic over types that declares no lifetime borrows only where a type it is
 generic over does (regex-automata's `StartTable<&[u32]>`), so it crosses by the record's one
-codec, lent at one instantiation and given back at another. An ordered collection is written in order and built again on
-the other side from its keys in that order, so its keys must be ones the standard library
-compares, with no code of the program a comparison could run (`Why::ComparedKey`); the island
-refuses keys that are out of order. A hash map or set of `RandomState` crosses as its hasher's keys,
-its room, its length and its entries in the order it iterates, and from the island the size of an
-entry its table grows by, which a small table's room follows; it is built again on the other side
-by inserting its entries in that order into one of the same keys and room (`wire/hashed.rs`,
-`island/hashed.ts`, `IslandHashed.swift`), so its keys, too, must be ones the standard library
-hashes and compares; the island refuses a key that is there twice (`Malformed::Repeated`) and a
-room no table of that many entries has. That is the same map because both sides keep such a map's
-entries in the order they were inserted, as a translated map of a hasher no program sees keeps
-them, and every island's standard library is one the driver compiles to keep them so
-(`IslandCrossing`). A map of any other hasher, whose entries are where their hashes put them, does
-not cross (`Why::HashedPlaces`). An `Rc` or an `Arc` whose value is `Freeze`, text or a slice
+codec, lent at one instantiation and given back at another.
+Every collection crosses as it is laid out, so it is the same collection on the other side and none
+of the program's comparisons or hashes runs to make it again. An ordered
+collection crosses as the shape of its tree and its entries in order (`wire/ordered.rs`), since
+which keys a search compares follows that shape. A hash map or set crosses as its hasher, the size
+of an entry, its buckets and its entries: in the order they were inserted where the hasher is
+`RandomState`, as both sides keep such a table, and bucket by bucket with the control bytes where
+it is any other, whose entries are where their hashes put them (`wire/hashed.rs`). Every island's
+standard library is one the driver compiles with tables that can be taken apart and made again that
+way (`toolchain/tables/`). A deque crosses as its elements and where in its buffer they begin, a
+linked list as its elements, a binary heap as the vector it is in, and a range that ran out as one
+that did (`wire/sequences.rs`, `wire/wrapped.rs`). A tuple crosses whatever it holds: the codec is
+written for each length over eight that a crate's values hold (`wire/tuples.rs`). An `Rc` or an `Arc` whose value is `Freeze`, text or a slice
 among them, crosses as one allocation the program and the island share, by a link either side
 names it by (`wire/shared.rs`, `island/shared.ts`, `IslandShared.swift`). Each side keeps a copy of
 the value, and the island holds a phantom reference for each strong and weak one the program
@@ -140,15 +132,19 @@ reference the island gives back or hands a program's method is shown: written as
 the program reads it without holding any of it (`showing`, `lending`), and the island keeps where
 its value is, which a reference the program then makes of it is made of while the program holds
 no other. An allocation is shared with one crate's island, and handing it to
-another's is an error at run time. A parameter may borrow: `&T`, `&str`, `&[T]`, `&OsStr`, `&Path`, and those under options
-and tuples; the export holds what is borrowed and lends it for the call, so a borrow for
-`'static` does not cross as bytes, save text: a `&'static str` read by the island, a parameter or
-a field among any value's, is kept for the rest of the run once for each text it holds, and every
-later read of the same text borrows the one kept, as is a `&'static [&'static str]` once for each
-list of texts (`wire/interned.rs`). So may a struct or an enum generic over lifetimes alone whose
-fields are each of those or another such type, a linked crate's where this crate can build it:
-the host writes it field by field, and the export holds what each field borrows and builds the
-value over it (`RecordCrossing::Borrowing`, `LentFields`). A struct or an enum of a crate borrows only where a
+another's is an error at run time. A parameter may borrow, at any depth: a reference, text, a slice,
+`&OsStr`, `&Path`, and any of them inside an option, a tuple, an array, a collection, a box, a
+`Cow` or a struct or an enum generic over lifetimes, a linked crate's where this crate can build
+it. The host writes what a reference refers to where it meets the reference. The export reads the
+value with one holder per parameter (`wire/lend.rs`, `Held`): what each reference refers to is read
+into a box the holder has, and the value is made around references to those (`Lent`, whose impl for a
+record is written field by field, `lent_codec`). The holder lets go of each box after the call with
+no destructor of the program's run. What a value owns beside what it borrows, a `(String, &str)`, is
+the function's, which drops it. The holder lives for the call, or as long as what the call gives that
+may borrow it (`HeldFor`). What borrows for `'static` has a holder that is never dropped, save text: a
+`&'static str` read by the island, a parameter or a field among any value's, is kept for the rest of
+the run once for each text it holds, and every later read of the same text borrows the one kept, as is
+a `&'static [&'static str]` once for each list of texts (`wire/interned.rs`). A struct or an enum of a crate borrows only where a
 field does: one that names a lifetime only in a `PhantomData`, as an island value of a family
 generic over a lifetime does, holds nothing borrowed and crosses as bytes, as the marker crosses
 as nothing (`holds_borrow`). Nor does a value the island keeps, of a type that names no lifetime,
@@ -157,25 +153,16 @@ run, and crosses by its handle. One changed in place, by a `&mut`, keeps
 what it borrows where it is only in the island, as a copy read for each call would move it, and an
 iterator that measures what it yields by its addresses, as unicode-segmentation's
 `GraphemeIndices` does, would answer wrong: its values stay in the island where they can, held by
-handles, and keep what they borrow of what was lent. Its codec names no field's type, so
-each field is held as whatever its type holds, which a pattern of the type at `'static` says, and
-found again by that type as it is lent. A shared reference to a value that borrows, a
-`&&str`, a `&(&str, &[u16])` or a reference to such a struct, is lent as a reference to what the
-export lends of the value, which it holds for the call (`Lend::Referenced`). Behind such a
-reference a value may own what it holds beside what it borrows, a `&(&str, Limits)`: the export
-moves its copy of what is owned into the value it lends (`wire/taken.rs`), and lets that value
-go after the call field by field, with no destructor of the program's run (`Forget`), as it does
-a copy it reads. Handed by value, what is owned beside a borrow is refused: it would be the
-function's to drop and the program's still. A shared slice whose elements borrow, a `&[&str]` or a
-`&[(&str, Limits)]`, is lent element by element: the export lends each element as it lends a
-parameter, holds the elements for the call, hands the function the slice of them, and lets them
-go after the call as it does a referenced value (`Lend::LentElements`, `wire/elements.rs`). Given back, such a type is written field by field, each
-as what it borrows, for `'static` among it (`Ways`), and so is one that is not generic but
-holds such a field at any depth. A `Cow` given back is which it is, then what it borrows or what
-`ToOwned` makes of it; one is never read, as the island has nothing to borrow for it. A parameter may be
-`&mut T` or `&mut [T]` itself: crossing as bytes, what it borrows is written back when the
-call ends, also when it ends in a panic, and read into the place that was lent before the panic goes on
-(`Island.sendChanging`). A struct, an enum or a union with a need of its own keeps its
+handles, and keep what they borrow of what was lent. A copy behind a shared reference is let go of after the
+call as the holder's boxes are. Given back, a value that borrows is written field by field, each as
+what it borrows, for `'static` among it (`Ways`), and so is one that is not generic but holds such a
+field at any depth. A `Cow` is which it is, then what it borrows or what `ToOwned` makes of it. A mutable
+reference may be a parameter or inside one. What it refers to is written back when the call ends, also
+when it ends in a panic, parameter by parameter and in each the last read first, since what borrows
+was read after what it borrows (`Held::give_back`). The host reads each into the place that was lent
+before the panic goes on (`Island.sendChanging`, `island/changing.ts`, `IslandChanging.swift`). What is
+lent to change for `'static` does not cross (`Why::Static`): the function may keep it past the call,
+and the program would not see what it changes then. A struct, an enum or a union with a need of its own keeps its
 values in the island when it is generic over no type or constant (a lifetime is no matter), or
 over types only, each with a default, that no field holds a value of and no destructor of its own
 reads, as clap's `Error<F>` names its formatter by a marker alone (`holds_values`), and declared
@@ -251,7 +238,7 @@ metadata, the length or the vtable as one of the island's words (`Pointer::Wide`
 island reads the metadata with the `ptr_metadata` feature, which every island session turns on;
 a sized value's pointer has none, and its handle is its address alone. A handle that comes back
 generic over a lifetime, or a reference to one, may borrow what the island keeps, and what the
-program lends it shared as bytes, which a value made of them by a cast of its pointer points into, which the export then keeps for as long as the handle lives (`Lend::Kept`,
+program lends it shared as bytes, which a value made of them by a cast of its pointer points into, which the export then keeps for as long as the handle lives (`HeldFor::Values`,
 `wire/kept.rs`): every export enters a frame, what is kept is shared by the frame and each value
 the call gives, a value given back or lent hands what it keeps to the call it goes to, and the
 last of them to be dropped frees it. A shown value or slice keeps it until another is shown where

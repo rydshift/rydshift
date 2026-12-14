@@ -9,6 +9,7 @@ extern crate self as fixtures_islands;
 
 pub mod island_addresses;
 pub mod island_borrowing_records;
+pub mod island_borrows;
 pub mod island_built;
 pub mod island_bytes;
 pub mod island_capacities;

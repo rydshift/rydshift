@@ -34,22 +34,12 @@ pub enum Lend {
     /// The value itself, which holds values the island keeps: the export moves each out of
     /// where it is kept as it reads the value around it.
     Taken(Taken),
-    /// What the parameter borrows is held by the export and lent for the call: the
-    /// parameter is a shared reference, or is made of them.
-    Lent,
-    /// The parameter is a shared reference to a value that borrows: the export lends that value
-    /// as it lends `Lent`'s, holds it for the call, and hands the function a reference to it.
-    Referenced,
-    /// The parameter is a shared slice whose elements borrow: the export lends each element as
-    /// it lends `Lent`'s, holds them for the call, and hands the function the slice of them.
-    LentElements,
-    /// As `Lent`, but what the export holds is kept for the rest of the run: a value the island
-    /// keeps that the function gives back may borrow it, for as long as the program holds it.
-    Kept,
-    /// The parameter is a mutable reference: what it borrows is held by the export, lent to
-    /// be changed, and written back when the call ends, however it ends.
-    Changed,
-    /// As `Changed`, of what holds values the island keeps: each is the function's for the call,
+    /// The parameter borrows: each value a reference in it refers to is read into a place the
+    /// export holds, and what holds the references is made around them. Where it is `changed`
+    /// through any of them, what the call leaves is written back when it ends, however it ends.
+    Lent { changed: bool, held: HeldFor },
+    /// The parameter is a mutable reference to what holds values the island keeps: each is the
+    /// function's for the call,
     /// and those it leaves are written back as new handles.
     ChangedParts(Taken),
     /// The parameter is a reference to a value the island keeps that may store what another
@@ -73,6 +63,16 @@ pub enum Lend {
     /// reference to one: the export reads the entry the program holds it by in the call, and
     /// hands the function a proxy of it.
     Proxy { slot: usize, access: Access },
+}
+
+/// For how long an export holds what it lends.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum HeldFor {
+    Call,
+    /// As long as any value the island keeps that the call gives, which may borrow it.
+    Values,
+    /// For the rest of the run, as the parameter borrows for that long.
+    Run,
 }
 
 /// How a function is handed a value the island keeps.

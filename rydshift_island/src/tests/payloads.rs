@@ -10,11 +10,10 @@ use std::{borrow::ToOwned, error::Error, string::ToString};
 use std::{boxed::Box, string::String, thread_local, vec, vec::Vec};
 
 use super::io::{given, kept_at, released, tagged, text};
+use super::lend::lent;
 use super::wire::decoded;
 use crate::wire::error;
-use crate::wire::forget::Copied;
-use crate::wire::io::lending;
-use crate::wire::lend::LentVec;
+use crate::wire::lend::{Held, Lent};
 use crate::wire::payload::Payload;
 use crate::wire::{Decode, Forget, Give, Input, Malformed, TooLong};
 
@@ -47,6 +46,12 @@ impl Drop for Tracked {
 impl Decode for Tracked {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
         String::decode(input).map(Tracked)
+    }
+}
+
+impl<'held> Lent<'held> for Tracked {
+    fn lend(input: &mut Input<'_>, _held: &'held Held) -> Result<Self, Malformed> {
+        Self::decode(input)
     }
 }
 
@@ -134,11 +139,15 @@ fn a_payload_given_as_its_value_is_the_islands_own_of_the_programs_type() -> Res
 #[test]
 fn a_payload_lent_as_its_value_is_a_copy_let_go_of_without_its_destructor() -> Result<(), Malformed>
 {
-    let lent = lending(|| decoded::<Copied<io::Error>>(&as_its_value(4, TRACKED, "lent")))?;
-    let read = lent.get().and_then(io::Error::get_ref);
-    assert!(read.is_some_and(|payload| payload.is::<Tracked>()));
+    let held = Held::new();
+    let borrowed: &io::Error = lent(&as_its_value(4, TRACKED, "lent"), &held)?;
+    assert!(
+        borrowed
+            .get_ref()
+            .is_some_and(|payload| payload.is::<Tracked>())
+    );
     assert_eq!(released(), vec![(4, false)]);
-    drop(lent);
+    drop(held);
     assert_eq!(dropped(), Vec::<String>::new());
     Ok(())
 }
@@ -155,8 +164,9 @@ fn a_payload_of_a_type_the_island_does_not_hold_stays_the_hosts() -> Result<(), 
     assert_eq!(released(), vec![]);
     drop(error);
     assert_eq!(released(), vec![(5, true)]);
-    let lent = lending(|| decoded::<Copied<io::Error>>(&as_its_value(6, unknown, "lent")))?;
-    drop(lent);
+    let held = Held::new();
+    let _: &io::Error = lent(&as_its_value(6, unknown, "lent"), &held)?;
+    drop(held);
     assert_eq!(released(), vec![(6, false)]);
     Ok(())
 }
@@ -190,10 +200,10 @@ fn lent_copies_are_let_go_of_without_destructors_at_any_depth() -> Result<(), Ma
     let mut bytes = 2_u32.to_le_bytes().to_vec();
     bytes.extend(owned("first"));
     bytes.extend(owned("second"));
-    let lent = decoded::<LentVec<Tracked>>(&bytes)?;
-    drop(lent);
-    let copied = decoded::<Copied<Option<Tracked>>>(&[&[1][..], &owned("held")].concat())?;
-    drop(copied);
+    let held = Held::new();
+    let _: &[Tracked] = lent(&bytes, &held)?;
+    let _: &Option<Tracked> = lent(&[&[1][..], &owned("held")].concat(), &held)?;
+    drop(held);
     assert_eq!(dropped(), Vec::<String>::new());
     // What is read to own runs its destructor as it drops, as the program's own does.
     drop(decoded::<Tracked>(&owned("owned"))?);

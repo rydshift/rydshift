@@ -8,7 +8,7 @@ use super::super::super::classification::proxies::{
 };
 use super::super::{SUPPORT_MODULE, WIRE_MODULE, values};
 use super::generics::{Within, made};
-use super::kept::{holder, lent};
+use super::kept::read;
 use super::mentions::mention_of;
 use super::{TYPES, made_at, mentioned_types, receiver_sugar};
 
@@ -226,10 +226,9 @@ pub(super) fn proxy_method(
         ),
         // What the answer borrows is read into what the island keeps, and lent from there.
         (Answered::Decoded, Some(kept)) => format!(
-            "match (|| -> crate::__rydshift_extern_core::result::Result<{output}, {wire}::Malformed> {{ let value: {holder} = {wire}::Decode::decode(&mut answer)?; crate::__rydshift_extern_core::result::Result::Ok({lent}) }})() {{ crate::__rydshift_extern_core::result::Result::Ok(value) => value, crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}",
+            "match (|| -> crate::__rydshift_extern_core::result::Result<{output}, {wire}::Malformed> {{ crate::__rydshift_extern_core::result::Result::Ok({read}) }})() {{ crate::__rydshift_extern_core::result::Result::Ok(value) => value, crate::__rydshift_extern_core::result::Result::Err(failure) => {broke} }}",
             output = method.output.ty,
-            holder = holder(kept),
-            lent = lent(kept, "value"),
+            read = read(kept, "&mut answer", 0),
         ),
         // The program gives back an island value, which the island takes out of its table.
         (Answered::IslandValue { parameter }, _) => {

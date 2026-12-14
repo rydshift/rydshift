@@ -324,20 +324,17 @@ pub enum Why {
     Local,
     /// Its half of the codec has nowhere to be written.
     Unplaced(Box<CannotCross>),
-    /// It is owned, inside a parameter that borrows: the export can lend what it holds and
-    /// cannot give it away.
-    OwnedInBorrow,
     /// An array whose length is a parameter.
     UnknownLength,
     /// A value of it stays in an island, and what holds it crosses as a copy the island would
     /// hold beside it.
     Held,
+    /// It is lent to be changed for as long as the program runs, and what an export is lent to
+    /// change is given back as the call ends.
+    Static,
     /// A value of it stays in an island and may change through a shared reference, which the
     /// copy of it a value lent behind one holds would not.
     Interior,
-    /// It borrows for as long as the program runs, and what an export lends lives for the
-    /// call.
-    Static,
     /// It is a reference to a value whose address the crate may read, which a copy that
     /// crosses in its place does not have.
     Addressed,
@@ -367,15 +364,16 @@ impl fmt::Display for Why {
             Why::Generic => formatter.write_str("is generic"),
             Why::Local => formatter.write_str("is declared in a function"),
             Why::Unplaced(reason) => write!(formatter, "has nowhere for its codec: {reason}"),
-            Why::OwnedInBorrow => formatter.write_str("is owned beside what is borrowed"),
             Why::UnknownLength => formatter.write_str("has a length that is not known"),
             Why::Held => formatter.write_str(
                 "stays in the island, and crosses with what holds it only where that is moved or lent to the island",
             ),
+            Why::Static => {
+                formatter.write_str("is lent to be changed for as long as the program runs")
+            }
             Why::Interior => formatter.write_str(
                 "stays in the island and may change through a shared reference, which the copy lent in its place would not",
             ),
-            Why::Static => formatter.write_str("borrows for as long as the program runs"),
             Why::Addressed => formatter.write_str(
                 "refers to a value whose address the crate reads, which a copy would not have",
             ),

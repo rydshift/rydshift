@@ -4,8 +4,9 @@
 use crate::__rydshift_extern_std::ops::ControlFlow;
 use crate::__rydshift_extern_std::{borrow::ToOwned, vec::Vec};
 
+use super::lend::{Held, Lent};
 use super::parts::{take_control_flow, take_option, take_result};
-use super::{Decode, Encode, Input, Malformed, TooLong, encode_variant};
+use super::{Decode, Encode, Forget, Input, Malformed, TooLong, decode_variant, encode_variant};
 
 impl<Value: Encode> Encode for Option<Value> {
     fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
@@ -97,6 +98,33 @@ where
                 encode_variant(1, output)?;
                 owned.encode(output)
             }
+        }
+    }
+}
+
+/// Which it is, then what it borrows, held by the export, or what it owns.
+impl<'held, Borrowed: ToOwned + ?Sized> Lent<'held> for std::borrow::Cow<'held, Borrowed>
+where
+    &'held Borrowed: Lent<'held>,
+    Borrowed::Owned: Lent<'held>,
+{
+    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
+        match decode_variant(input)? {
+            0 => <&Borrowed>::lend(input, held).map(std::borrow::Cow::Borrowed),
+            1 => <Borrowed::Owned>::lend(input, held).map(std::borrow::Cow::Owned),
+            variant => Err(Malformed::Variant(variant)),
+        }
+    }
+}
+
+impl<Borrowed: ToOwned + ?Sized> Forget for std::borrow::Cow<'_, Borrowed>
+where
+    Borrowed::Owned: Forget,
+{
+    fn forget(self) {
+        match self {
+            std::borrow::Cow::Borrowed(_) => {}
+            std::borrow::Cow::Owned(owned) => owned.forget(),
         }
     }
 }

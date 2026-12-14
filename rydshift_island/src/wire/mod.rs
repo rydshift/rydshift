@@ -25,7 +25,6 @@ pub mod addresses;
 pub mod boxed;
 pub mod composed;
 pub mod duration;
-pub mod elements;
 pub mod error;
 pub mod exit_code;
 pub mod forget;
@@ -41,6 +40,7 @@ pub mod io;
 pub mod island_values;
 pub mod kept;
 pub mod lend;
+pub mod lent_parts;
 pub mod messages;
 #[cfg(rydshift_tables)]
 pub mod ordered;
@@ -53,7 +53,6 @@ pub mod primitive;
 pub mod proxy;
 pub mod sequences;
 pub mod shared;
-pub mod taken;
 pub mod tuples;
 pub mod wrapped;
 
@@ -85,8 +84,6 @@ pub enum Malformed {
     Capacity,
     /// An ordered collection's entries are not as many as the nodes of its tree hold.
     Tree,
-    /// What an export holds for a field it lends is not what the field's type holds.
-    Lent,
     /// A linked crate's codec, which reads a type only that crate can build, found a fault of
     /// a kind this codec has no case for.
     Unknown(u8),
@@ -130,18 +127,17 @@ impl Malformed {
             Malformed::Variant(index) => (6, u64::from(*index)),
             Malformed::Capacity => (7, 0),
             Malformed::Tree => (8, 0),
-            Malformed::Lent => (9, 0),
-            Malformed::Unknown(kind) => (10, u64::from(*kind)),
-            Malformed::Kind => (11, 0),
-            Malformed::Moved => (12, 0),
-            Malformed::Message => (13, 0),
-            Malformed::IslandValue => (14, 0),
-            Malformed::Proxy => (15, 0),
-            Malformed::Zero => (16, 0),
-            Malformed::Shared => (17, 0),
-            Malformed::Status(status) => (18, u64::from(status.cast_unsigned())),
-            Malformed::Table => (19, 0),
-            Malformed::Nanoseconds(count) => (20, u64::from(*count)),
+            Malformed::Unknown(kind) => (9, u64::from(*kind)),
+            Malformed::Kind => (10, 0),
+            Malformed::Moved => (11, 0),
+            Malformed::Message => (12, 0),
+            Malformed::IslandValue => (13, 0),
+            Malformed::Proxy => (14, 0),
+            Malformed::Zero => (15, 0),
+            Malformed::Shared => (16, 0),
+            Malformed::Status(status) => (17, u64::from(status.cast_unsigned())),
+            Malformed::Table => (18, 0),
+            Malformed::Nanoseconds(count) => (19, u64::from(*count)),
         }
     }
 
@@ -158,20 +154,19 @@ impl Malformed {
             6 => u32::try_from(detail).map_or(unknown, Malformed::Variant),
             7 => Malformed::Capacity,
             8 => Malformed::Tree,
-            9 => Malformed::Lent,
-            10 => u8::try_from(detail).map_or(unknown, Malformed::Unknown),
-            11 => Malformed::Kind,
-            12 => Malformed::Moved,
-            13 => Malformed::Message,
-            14 => Malformed::IslandValue,
-            15 => Malformed::Proxy,
-            16 => Malformed::Zero,
-            17 => Malformed::Shared,
-            18 => u32::try_from(detail)
+            9 => u8::try_from(detail).map_or(unknown, Malformed::Unknown),
+            10 => Malformed::Kind,
+            11 => Malformed::Moved,
+            12 => Malformed::Message,
+            13 => Malformed::IslandValue,
+            14 => Malformed::Proxy,
+            15 => Malformed::Zero,
+            16 => Malformed::Shared,
+            17 => u32::try_from(detail)
                 .map(u32::cast_signed)
                 .map_or(unknown, Malformed::Status),
-            19 => Malformed::Table,
-            20 => u32::try_from(detail).map_or(unknown, Malformed::Nanoseconds),
+            18 => Malformed::Table,
+            19 => u32::try_from(detail).map_or(unknown, Malformed::Nanoseconds),
             _ => unknown,
         }
     }
@@ -192,7 +187,6 @@ impl fmt::Display for Malformed {
             Malformed::Capacity => formatter.write_str("the capacity is not valid for the value"),
             Malformed::Tree => formatter
                 .write_str("an ordered collection's entries are not as many as its nodes hold"),
-            Malformed::Lent => formatter.write_str("a field is lent from what it does not hold"),
             Malformed::Unknown(kind) => {
                 write!(
                     formatter,
@@ -303,6 +297,18 @@ impl<'bytes> Input<'bytes> {
         read: impl FnOnce(&mut Self) -> Result<Value, Malformed>,
     ) -> Result<Value, Malformed> {
         let outer = mem::replace(&mut self.gives_up, true);
+        let value = read(self);
+        self.gives_up = outer;
+        value
+    }
+
+    /// What `read` reads of a value the host goes on holding: the values the island keeps in it
+    /// stay where they are.
+    pub fn lending<Value>(
+        &mut self,
+        read: impl FnOnce(&mut Self) -> Result<Value, Malformed>,
+    ) -> Result<Value, Malformed> {
+        let outer = mem::replace(&mut self.gives_up, false);
         let value = read(self);
         self.gives_up = outer;
         value

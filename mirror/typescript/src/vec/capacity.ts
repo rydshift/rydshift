@@ -221,7 +221,6 @@ export function full<T>(values: readonly T[]): boolean {
 	return buffer !== undefined && !zeroSized(buffer.layout) && values.length >= buffer.cap;
 }
 
-/** The buffer `values` holds, where its layout was handed: what a vector's `IntoIter` keeps. */
 /** `target` written back as `source`, what an island made of it: its elements and its buffer. */
 export function adopt<T>(target: T[], source: readonly T[]): undefined {
 	target.length = source.length;
@@ -231,6 +230,7 @@ export function adopt<T>(target: T[], source: readonly T[]): undefined {
 	else buffers.set(target, buffer);
 }
 
+/** The buffer `values` holds, where its layout was handed: what a vector's `IntoIter` keeps. */
 export function bufferOf<T>(values: readonly T[]): Buffer | undefined {
 	const buffer = buffers.get(values);
 	return buffer === undefined ? undefined : { layout: buffer.layout, cap: buffer.cap };

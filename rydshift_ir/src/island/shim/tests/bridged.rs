@@ -17,6 +17,8 @@ fn a_linked_type_only_its_crate_can_build_crosses_through_that_crates_codec() {
         bounds: Vec::new(),
         through: Vec::new(),
         relays: BTreeSet::new(),
+        run_lived: BTreeSet::new(),
+        lasting: false,
         place: place(),
         codec: RecordCodec::Bridged {
             host: "parser".to_owned(),
@@ -29,7 +31,7 @@ fn a_linked_type_only_its_crate_can_build_crosses_through_that_crates_codec() {
     assert_eq!(
         codecs_module(&[&error]),
         format!(
-            "mod __rydshift_codecs {{ impl {wire}::Encode for crate::__rydshift_extern_parser::Error {{ fn encode(&self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {host}::Encode::encode(self, output).map_err(|too_long| {wire}::TooLong(too_long.0)) }} }} impl {wire}::Give for crate::__rydshift_extern_parser::Error {{ fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {host}::Give::give(self, output).map_err(|too_long| {wire}::TooLong(too_long.0)) }} }} impl {wire}::Decode for crate::__rydshift_extern_parser::Error {{ fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ let mut bridged = {host}::Input::continued(input.rest(), input.gives_up()); let value = <Self as {host}::Decode>::decode(&mut bridged).map_err(|malformed| {{ let (kind, detail) = malformed.parts(); {wire}::Malformed::from_parts(kind, detail) }})?; *input = {wire}::Input::continued(bridged.rest(), input.gives_up()); crate::__rydshift_extern_core::result::Result::Ok(value) }} }} impl {wire}::Forget for crate::__rydshift_extern_parser::Error {{ fn forget(self) {{ {host}::Forget::forget(self) }} }} impl<'held> {wire}::lend::Lent<'held> for crate::__rydshift_extern_parser::Error {{ type Held = {wire}::taken::Taken<Self>; fn lend(held: &'held Self::Held) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ held.take() }} }} }}"
+            "mod __rydshift_codecs {{ impl {wire}::Encode for crate::__rydshift_extern_parser::Error {{ fn encode(&self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {host}::Encode::encode(self, output).map_err(|too_long| {wire}::TooLong(too_long.0)) }} }} impl {wire}::Give for crate::__rydshift_extern_parser::Error {{ fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {host}::Give::give(self, output).map_err(|too_long| {wire}::TooLong(too_long.0)) }} }} impl {wire}::Decode for crate::__rydshift_extern_parser::Error {{ fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ let mut bridged = {host}::Input::continued(input.rest(), input.gives_up()); let value = <Self as {host}::Decode>::decode(&mut bridged).map_err(|malformed| {{ let (kind, detail) = malformed.parts(); {wire}::Malformed::from_parts(kind, detail) }})?; *input = {wire}::Input::continued(bridged.rest(), input.gives_up()); crate::__rydshift_extern_core::result::Result::Ok(value) }} }} impl {wire}::Forget for crate::__rydshift_extern_parser::Error {{ fn forget(self) {{ {host}::Forget::forget(self) }} }} impl<'held> {wire}::lend::Lent<'held> for crate::__rydshift_extern_parser::Error {{ fn lend(input: &mut {wire}::Input<'_>, _held: &'held {wire}::lend::Held) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ <Self as {wire}::Decode>::decode(input) }} }} }}"
         )
     );
 }
@@ -54,6 +56,8 @@ fn a_linked_type_only_its_crate_can_build_generic_over_types_requires_that_crate
         bounds: Vec::new(),
         through: vec!["crate::__rydshift_extern_syn::punctuated::Punctuated<T, P>".to_owned()],
         relays: BTreeSet::new(),
+        run_lived: BTreeSet::new(),
+        lasting: false,
         place: place(),
         codec: RecordCodec::Bridged {
             host: "syn".to_owned(),
@@ -68,7 +72,7 @@ fn a_linked_type_only_its_crate_can_build_generic_over_types_requires_that_crate
         format!("impl<T, P> crate::__rydshift_wire::Decode for {ty} where {ty}: {host}::Decode {{"),
         format!("impl<T, P> crate::__rydshift_wire::Forget for {ty} where {ty}: {host}::Forget {{"),
         format!(
-            "impl<'held, T, P> crate::__rydshift_wire::lend::Lent<'held> for {ty} where {ty}: {host}::Decode + {host}::Forget {{"
+            "impl<'held, T, P> crate::__rydshift_wire::lend::Lent<'held> for {ty} where {ty}: crate::__rydshift_wire::Decode {{"
         ),
     ] {
         assert!(written.contains(&header), "{header}\n{written}");
@@ -89,6 +93,8 @@ fn a_type_holding_one_only_its_crate_can_build_requires_the_codec_of_that() {
         bounds: vec!["T: shapes::Number".to_owned()],
         through: vec![polygon.to_owned()],
         relays: BTreeSet::new(),
+        run_lived: BTreeSet::new(),
+        lasting: false,
         place: place(),
         codec: RecordCodec::Fields {
             shape: RecordShape::Struct(Fields::Tuple(1)),

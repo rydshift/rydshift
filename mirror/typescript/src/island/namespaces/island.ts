@@ -30,6 +30,7 @@ export {
   registerValue,
 } from "../registered.ts";
 export { fmtError, formatted, formatter, lentFormatter } from "../format.ts";
+export { changed, changes, changing, changingObject, changingSlice, changingVec } from "../changing.ts";
 export { lending, shared } from "../shared.ts";
 export {
   bound,

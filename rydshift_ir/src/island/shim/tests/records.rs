@@ -5,6 +5,7 @@ use std::collections::BTreeSet;
 
 use super::super::{codecs_module, record_injections};
 use super::{place, record};
+use crate::adt::Pointer;
 use crate::island::classification::homes::Place;
 use crate::island::classification::records::{
     Fields, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
@@ -33,7 +34,7 @@ fn a_struct_is_its_fields_in_order_whatever_they_are_named() {
     );
     assert_eq!(
         codecs_module(&[&named]),
-        "mod __rydshift_codecs { impl crate::__rydshift_wire::Encode for super::Row { fn encode(&self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), crate::__rydshift_wire::TooLong> { match self { Self { output: field0, r#type: field1 } => { crate::__rydshift_wire::Encode::encode(field0, output)?; crate::__rydshift_wire::Encode::encode(field1, output)?; crate::__rydshift_extern_core::result::Result::Ok(()) } } } } impl crate::__rydshift_wire::Give for super::Row { fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), crate::__rydshift_wire::TooLong> { let value = crate::__rydshift_extern_core::mem::ManuallyDrop::new(self); match &*value { Self { output: field0, r#type: field1 } => { crate::__rydshift_wire::Give::give(unsafe { crate::__rydshift_extern_core::ptr::read(field0) }, output)?; crate::__rydshift_wire::Give::give(unsafe { crate::__rydshift_extern_core::ptr::read(field1) }, output)?; crate::__rydshift_extern_core::result::Result::Ok(()) } } } } impl crate::__rydshift_wire::Decode for super::Row { fn decode(input: &mut crate::__rydshift_wire::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, crate::__rydshift_wire::Malformed> { crate::__rydshift_extern_core::result::Result::Ok(Self { output: crate::__rydshift_wire::Decode::decode(input)?, r#type: crate::__rydshift_wire::Decode::decode(input)? }) } } impl crate::__rydshift_wire::Forget for super::Row { fn forget(self) { let value = crate::__rydshift_extern_core::mem::ManuallyDrop::new(self); match &*value { Self { output: field0, r#type: field1 } => { crate::__rydshift_wire::Forget::forget(unsafe { crate::__rydshift_extern_core::ptr::read(field0) }); crate::__rydshift_wire::Forget::forget(unsafe { crate::__rydshift_extern_core::ptr::read(field1) }); } } } } impl<'held> crate::__rydshift_wire::lend::Lent<'held> for super::Row { type Held = crate::__rydshift_wire::taken::Taken<Self>; fn lend(held: &'held Self::Held) -> crate::__rydshift_extern_core::result::Result<Self, crate::__rydshift_wire::Malformed> { held.take() } } }"
+        "mod __rydshift_codecs { impl crate::__rydshift_wire::Encode for super::Row { fn encode(&self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), crate::__rydshift_wire::TooLong> { match self { Self { output: field0, r#type: field1 } => { crate::__rydshift_wire::Encode::encode(field0, output)?; crate::__rydshift_wire::Encode::encode(field1, output)?; crate::__rydshift_extern_core::result::Result::Ok(()) } } } } impl crate::__rydshift_wire::Give for super::Row { fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), crate::__rydshift_wire::TooLong> { let value = crate::__rydshift_extern_core::mem::ManuallyDrop::new(self); match &*value { Self { output: field0, r#type: field1 } => { crate::__rydshift_wire::Give::give(unsafe { crate::__rydshift_extern_core::ptr::read(field0) }, output)?; crate::__rydshift_wire::Give::give(unsafe { crate::__rydshift_extern_core::ptr::read(field1) }, output)?; crate::__rydshift_extern_core::result::Result::Ok(()) } } } } impl crate::__rydshift_wire::Decode for super::Row { fn decode(input: &mut crate::__rydshift_wire::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, crate::__rydshift_wire::Malformed> { crate::__rydshift_extern_core::result::Result::Ok(Self { output: crate::__rydshift_wire::Decode::decode(input)?, r#type: crate::__rydshift_wire::Decode::decode(input)? }) } } impl crate::__rydshift_wire::Forget for super::Row { fn forget(self) { let value = crate::__rydshift_extern_core::mem::ManuallyDrop::new(self); match &*value { Self { output: field0, r#type: field1 } => { crate::__rydshift_wire::Forget::forget(unsafe { crate::__rydshift_extern_core::ptr::read(field0) }); crate::__rydshift_wire::Forget::forget(unsafe { crate::__rydshift_extern_core::ptr::read(field1) }); } } } } impl<'held> crate::__rydshift_wire::lend::Lent<'held> for super::Row { fn lend(input: &mut crate::__rydshift_wire::Input<'_>, held: &'held crate::__rydshift_wire::lend::Held) -> crate::__rydshift_extern_core::result::Result<Self, crate::__rydshift_wire::Malformed> { crate::__rydshift_extern_core::result::Result::Ok(Self { output: crate::__rydshift_wire::lend::Lent::lend(input, held)?, r#type: crate::__rydshift_wire::lend::Lent::lend(input, held)? }) } } }"
     );
 }
 
@@ -98,6 +99,8 @@ fn a_linked_type_has_a_codec_generic_over_it_requiring_what_it_requires() {
         bounds: vec!["T: core::marker::Copy".to_owned()],
         through: Vec::new(),
         relays: BTreeSet::new(),
+        run_lived: BTreeSet::new(),
+        lasting: false,
         place: place(),
         codec: RecordCodec::Fields {
             shape: RecordShape::Struct(Fields::Tuple(1)),
@@ -131,7 +134,7 @@ fn an_enum_is_the_number_of_its_variant_and_then_the_variant() {
     );
     assert_eq!(
         codecs_module(&[&shape]),
-        "mod __rydshift_codecs { impl crate::__rydshift_wire::Encode for super::Shape { fn encode(&self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), crate::__rydshift_wire::TooLong> { match self { Self::Empty => { crate::__rydshift_wire::encode_variant(0, output)?; crate::__rydshift_extern_core::result::Result::Ok(()) } Self::Circle(field0) => { crate::__rydshift_wire::encode_variant(1, output)?; crate::__rydshift_wire::Encode::encode(field0, output)?; crate::__rydshift_extern_core::result::Result::Ok(()) } Self::Rectangle { width: field0, height: field1 } => { crate::__rydshift_wire::encode_variant(2, output)?; crate::__rydshift_wire::Encode::encode(field0, output)?; crate::__rydshift_wire::Encode::encode(field1, output)?; crate::__rydshift_extern_core::result::Result::Ok(()) } } } } impl crate::__rydshift_wire::Give for super::Shape { fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), crate::__rydshift_wire::TooLong> { let value = crate::__rydshift_extern_core::mem::ManuallyDrop::new(self); match &*value { Self::Empty => { crate::__rydshift_wire::encode_variant(0, output)?; crate::__rydshift_extern_core::result::Result::Ok(()) } Self::Circle(field0) => { crate::__rydshift_wire::encode_variant(1, output)?; crate::__rydshift_wire::Give::give(unsafe { crate::__rydshift_extern_core::ptr::read(field0) }, output)?; crate::__rydshift_extern_core::result::Result::Ok(()) } Self::Rectangle { width: field0, height: field1 } => { crate::__rydshift_wire::encode_variant(2, output)?; crate::__rydshift_wire::Give::give(unsafe { crate::__rydshift_extern_core::ptr::read(field0) }, output)?; crate::__rydshift_wire::Give::give(unsafe { crate::__rydshift_extern_core::ptr::read(field1) }, output)?; crate::__rydshift_extern_core::result::Result::Ok(()) } } } } impl crate::__rydshift_wire::Decode for super::Shape { fn decode(input: &mut crate::__rydshift_wire::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, crate::__rydshift_wire::Malformed> { match crate::__rydshift_wire::decode_variant(input)? { 0 => crate::__rydshift_extern_core::result::Result::Ok(Self::Empty), 1 => crate::__rydshift_extern_core::result::Result::Ok(Self::Circle(crate::__rydshift_wire::Decode::decode(input)?)), 2 => crate::__rydshift_extern_core::result::Result::Ok(Self::Rectangle { width: crate::__rydshift_wire::Decode::decode(input)?, height: crate::__rydshift_wire::Decode::decode(input)? }), index => crate::__rydshift_extern_core::result::Result::Err(crate::__rydshift_wire::Malformed::Variant(index)) } } } impl crate::__rydshift_wire::Forget for super::Shape { fn forget(self) { let value = crate::__rydshift_extern_core::mem::ManuallyDrop::new(self); match &*value { Self::Empty => {} Self::Circle(field0) => { crate::__rydshift_wire::Forget::forget(unsafe { crate::__rydshift_extern_core::ptr::read(field0) }); } Self::Rectangle { width: field0, height: field1 } => { crate::__rydshift_wire::Forget::forget(unsafe { crate::__rydshift_extern_core::ptr::read(field0) }); crate::__rydshift_wire::Forget::forget(unsafe { crate::__rydshift_extern_core::ptr::read(field1) }); } } } } impl<'held> crate::__rydshift_wire::lend::Lent<'held> for super::Shape { type Held = crate::__rydshift_wire::taken::Taken<Self>; fn lend(held: &'held Self::Held) -> crate::__rydshift_extern_core::result::Result<Self, crate::__rydshift_wire::Malformed> { held.take() } } }"
+        "mod __rydshift_codecs { impl crate::__rydshift_wire::Encode for super::Shape { fn encode(&self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), crate::__rydshift_wire::TooLong> { match self { Self::Empty => { crate::__rydshift_wire::encode_variant(0, output)?; crate::__rydshift_extern_core::result::Result::Ok(()) } Self::Circle(field0) => { crate::__rydshift_wire::encode_variant(1, output)?; crate::__rydshift_wire::Encode::encode(field0, output)?; crate::__rydshift_extern_core::result::Result::Ok(()) } Self::Rectangle { width: field0, height: field1 } => { crate::__rydshift_wire::encode_variant(2, output)?; crate::__rydshift_wire::Encode::encode(field0, output)?; crate::__rydshift_wire::Encode::encode(field1, output)?; crate::__rydshift_extern_core::result::Result::Ok(()) } } } } impl crate::__rydshift_wire::Give for super::Shape { fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), crate::__rydshift_wire::TooLong> { let value = crate::__rydshift_extern_core::mem::ManuallyDrop::new(self); match &*value { Self::Empty => { crate::__rydshift_wire::encode_variant(0, output)?; crate::__rydshift_extern_core::result::Result::Ok(()) } Self::Circle(field0) => { crate::__rydshift_wire::encode_variant(1, output)?; crate::__rydshift_wire::Give::give(unsafe { crate::__rydshift_extern_core::ptr::read(field0) }, output)?; crate::__rydshift_extern_core::result::Result::Ok(()) } Self::Rectangle { width: field0, height: field1 } => { crate::__rydshift_wire::encode_variant(2, output)?; crate::__rydshift_wire::Give::give(unsafe { crate::__rydshift_extern_core::ptr::read(field0) }, output)?; crate::__rydshift_wire::Give::give(unsafe { crate::__rydshift_extern_core::ptr::read(field1) }, output)?; crate::__rydshift_extern_core::result::Result::Ok(()) } } } } impl crate::__rydshift_wire::Decode for super::Shape { fn decode(input: &mut crate::__rydshift_wire::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, crate::__rydshift_wire::Malformed> { match crate::__rydshift_wire::decode_variant(input)? { 0 => crate::__rydshift_extern_core::result::Result::Ok(Self::Empty), 1 => crate::__rydshift_extern_core::result::Result::Ok(Self::Circle(crate::__rydshift_wire::Decode::decode(input)?)), 2 => crate::__rydshift_extern_core::result::Result::Ok(Self::Rectangle { width: crate::__rydshift_wire::Decode::decode(input)?, height: crate::__rydshift_wire::Decode::decode(input)? }), index => crate::__rydshift_extern_core::result::Result::Err(crate::__rydshift_wire::Malformed::Variant(index)) } } } impl crate::__rydshift_wire::Forget for super::Shape { fn forget(self) { let value = crate::__rydshift_extern_core::mem::ManuallyDrop::new(self); match &*value { Self::Empty => {} Self::Circle(field0) => { crate::__rydshift_wire::Forget::forget(unsafe { crate::__rydshift_extern_core::ptr::read(field0) }); } Self::Rectangle { width: field0, height: field1 } => { crate::__rydshift_wire::Forget::forget(unsafe { crate::__rydshift_extern_core::ptr::read(field0) }); crate::__rydshift_wire::Forget::forget(unsafe { crate::__rydshift_extern_core::ptr::read(field1) }); } } } } impl<'held> crate::__rydshift_wire::lend::Lent<'held> for super::Shape { fn lend(input: &mut crate::__rydshift_wire::Input<'_>, held: &'held crate::__rydshift_wire::lend::Held) -> crate::__rydshift_extern_core::result::Result<Self, crate::__rydshift_wire::Malformed> { match crate::__rydshift_wire::decode_variant(input)? { 0 => crate::__rydshift_extern_core::result::Result::Ok(Self::Empty), 1 => crate::__rydshift_extern_core::result::Result::Ok(Self::Circle(crate::__rydshift_wire::lend::Lent::lend(input, held)?)), 2 => crate::__rydshift_extern_core::result::Result::Ok(Self::Rectangle { width: crate::__rydshift_wire::lend::Lent::lend(input, held)?, height: crate::__rydshift_wire::lend::Lent::lend(input, held)? }), index => crate::__rydshift_extern_core::result::Result::Err(crate::__rydshift_wire::Malformed::Variant(index)) } } } }"
     );
 }
 
@@ -162,15 +165,11 @@ fn a_struct_that_borrows_is_lent_from_what_is_held_for_each_field_at_every_lifet
     let written = codecs_module(&[&rules]);
     let lend = "crate::__rydshift_wire::lend";
     for expected in [
+        format!("impl<'held> {lend}::Lent<'held> for super::Rules<'held, 'held> {{"),
         format!(
-            "impl<'held> {lend}::Lent<'held> for super::Rules<'held, 'held> {{ type Held = {lend}::LentFields<super::Rules<'static, 'static>>;"
+            "crate::__rydshift_extern_core::result::Result::Ok(Self {{ names: {lend}::Lent::lend(input, held)?, limit: {lend}::Lent::lend(input, held)? }})"
         ),
-        "crate::__rydshift_extern_core::result::Result::Ok(Self { names: held.field(0)?, limit: held.field(1)? })"
-            .to_owned(),
-        format!("impl {lend}::LentRecord for super::Rules<'static, 'static> {{"),
-        format!(
-            "let held = held.read(input, |record: &Self| {{ let Self {{ limit: field, .. }} = record; {lend}::held_of(field) }})?;"
-        ),
+        "impl<'held> crate::__rydshift_wire::Forget for super::Rules<'held, 'held> {".to_owned(),
     ] {
         assert!(written.contains(&expected), "{expected} in {written}");
     }
@@ -197,10 +196,10 @@ fn an_enum_that_borrows_reads_the_fields_of_the_variant_it_is() {
     let written = codecs_module(&[&shape]);
     let lend = "crate::__rydshift_wire::lend";
     for expected in [
-        "match held.variant() { 0 => crate::__rydshift_extern_core::result::Result::Ok(Self::Empty), 1 => crate::__rydshift_extern_core::result::Result::Ok(Self::Named(held.field(0)?, held.field(1)?)), index => crate::__rydshift_extern_core::result::Result::Err(crate::__rydshift_wire::Malformed::Variant(index)) }".to_owned(),
         format!(
-            "1 => {{ let held = {lend}::LentFields::new(1); let held = held.read(input, |record: &Self| {{ if let Self::Named(field, ..) = record {{ {lend}::held_of(field) }} else {{ {lend}::Held::new() }} }})?; let held = held.read(input, |record: &Self| {{ if let Self::Named(_, field, ..) = record {{ {lend}::held_of(field) }} else {{ {lend}::Held::new() }} }})?; crate::__rydshift_extern_core::result::Result::Ok(held) }}"
+            "1 => crate::__rydshift_extern_core::result::Result::Ok(Self::Named({lend}::Lent::lend(input, held)?, {lend}::Lent::lend(input, held)?)), "
         ),
+        "0 => crate::__rydshift_extern_core::result::Result::Ok(Self::Empty), ".to_owned(),
     ] {
         assert!(written.contains(&expected), "{expected} in {written}");
     }
@@ -224,9 +223,9 @@ fn a_struct_that_borrows_given_back_is_written_as_what_it_borrows_and_never_read
         written.contains("impl crate::__rydshift_wire::Encode for super::Finding {"),
         "{written}"
     );
-    // What it borrows holds no value the island keeps, so it is given as it is written.
+    // It is given field by field, with no `Drop` of its run.
     assert!(
-        written.contains("impl crate::__rydshift_wire::Give for super::Finding { fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), crate::__rydshift_wire::TooLong> { crate::__rydshift_wire::Encode::encode(&self, output) } }"),
+        written.contains("impl crate::__rydshift_wire::Give for super::Finding { fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), crate::__rydshift_wire::TooLong> { let value = crate::__rydshift_extern_core::mem::ManuallyDrop::new(self); match &*value { Self { name: field0 } => { crate::__rydshift_wire::Give::give(unsafe { crate::__rydshift_extern_core::ptr::read(field0) }, output)?;"),
         "{written}"
     );
     assert!(!written.contains("Decode for"), "{written}");
@@ -248,7 +247,7 @@ fn a_struct_that_borrows_given_back_is_written_as_what_it_borrows_and_never_read
     );
     // What is lent is let go of field by field after the call, with no `Drop` of its run.
     assert!(
-        both.contains("impl crate::__rydshift_wire::Forget for super::Finding<'_> {"),
+        both.contains("impl<'held> crate::__rydshift_wire::Forget for super::Finding<'held> {"),
         "{both}"
     );
     assert!(
@@ -288,11 +287,11 @@ fn an_enum_that_borrows_generic_over_a_type_given_back_names_its_lifetimes_as_de
     );
     let written = codecs_module(&[&reference]);
     assert!(
-        written.contains("impl<'b, 'c, T: crate::__rydshift_wire::Encode + ?crate::__rydshift_extern_core::marker::Sized> crate::__rydshift_wire::Encode for super::Reference<'b, 'c, T> {"),
+        written.contains("impl<'b, 'c, T: crate::__rydshift_wire::Encode + crate::__rydshift_wire::Give + ?crate::__rydshift_extern_core::marker::Sized> crate::__rydshift_wire::Encode for super::Reference<'b, 'c, T> {"),
         "{written}"
     );
     assert!(
-        written.contains("impl<'b, 'c, T: crate::__rydshift_wire::Encode + ?crate::__rydshift_extern_core::marker::Sized> crate::__rydshift_wire::Give for super::Reference<'b, 'c, T> { fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), crate::__rydshift_wire::TooLong> { crate::__rydshift_wire::Encode::encode(&self, output) } }"),
+        written.contains("impl<'b, 'c, T: crate::__rydshift_wire::Encode + crate::__rydshift_wire::Give + ?crate::__rydshift_extern_core::marker::Sized> crate::__rydshift_wire::Give for super::Reference<'b, 'c, T> { fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), crate::__rydshift_wire::TooLong> { let value = crate::__rydshift_extern_core::mem::ManuallyDrop::new(self); match &*value {"),
         "{written}"
     );
     assert!(!written.contains("__rydshiftr"), "{written}");
@@ -323,22 +322,25 @@ fn the_codecs_of_one_module_are_written_together_before_its_end() {
 
 #[test]
 fn a_value_the_island_keeps_inside_another_crosses_by_its_handle() {
-    let kept = |copied: bool| Record {
+    let kept = |copied: bool, pointer: Pointer| Record {
         name: "super::Words".to_owned(),
         parameters: Vec::new(),
         bounds: Vec::new(),
         through: Vec::new(),
         relays: BTreeSet::new(),
+        run_lived: BTreeSet::new(),
+        lasting: false,
         place: place(),
         codec: RecordCodec::Kept {
             lifetimes: 1,
             copied,
+            pointer,
         },
         uses: BTreeSet::new(),
     };
     let wire = "crate::__rydshift_wire";
     let copy = format!("unsafe {{ {wire}::handle::copied(address) }}");
-    let moved = codecs_module(&[&kept(false)]);
+    let moved = codecs_module(&[&kept(false, Pointer::Thin)]);
     for expected in [
         format!("impl {wire}::Encode for super::Words<'_> {{"),
         format!("{wire}::Encode::encode(&{wire}::handle::show(self), output)"),
@@ -350,10 +352,27 @@ fn a_value_the_island_keeps_inside_another_crosses_by_its_handle() {
         format!(
             "impl {wire}::Forget for super::Words<'_> {{ fn forget(self) {{ crate::__rydshift_extern_core::mem::forget(self) }} }}"
         ),
+        // Behind a reference it is lent where it is kept, and so is a slice of it.
+        format!("Ok(unsafe {{ {wire}::handle::borrow_placed(placed) }})"),
+        format!("Ok(unsafe {{ {wire}::handle::borrow_placed_mut(placed) }})"),
+        format!("Ok(unsafe {{ {wire}::handle::borrow_elements(elements) }})"),
+        format!("Ok(unsafe {{ {wire}::handle::borrow_elements_mut(elements) }})"),
     ] {
         assert!(moved.contains(&expected), "{expected} in {moved}");
     }
     // One of a `Copy` type stays the host's however it is read.
-    let copied = codecs_module(&[&kept(true)]);
+    let copied = codecs_module(&[&kept(true, Pointer::Thin)]);
     assert!(copied.contains(&format!("Result::Ok({copy})")), "{copied}");
+    // One only a pointer knows the size of is in no value but behind a reference or a box.
+    let wide = codecs_module(&[&kept(false, Pointer::Wide)]);
+    for expected in [
+        format!("impl<'held> {wire}::lend::Lent<'held> for &'held super::Words<'held> {{"),
+        format!("impl<'held> {wire}::lend::Lent<'held> for &'held mut super::Words<'held> {{"),
+        format!(
+            "impl<'held> {wire}::Give for crate::__rydshift_extern_std::boxed::Box<super::Words<'held>> {{"
+        ),
+        format!("{wire}::handle::Placed::of_words(address, extent)"),
+    ] {
+        assert!(wide.contains(&expected), "{expected} in {wide}");
+    }
 }

@@ -5,7 +5,7 @@ use super::super::{Copied, Released, exports_module};
 use super::{export, home};
 use crate::adt::Pointer;
 use crate::island::classification::crossing::{
-    Access, Borrowed, Crossing, Given, GivenPart, Lend, Taken, TakenPart,
+    Access, Borrowed, Crossing, Given, GivenPart, HeldFor, Lend, Taken, TakenPart,
 };
 use crate::island::classification::homes::Safety;
 use crate::island::classification::shape::Shape;
@@ -171,7 +171,10 @@ fn a_kept_value_that_may_store_a_parameter_keeps_what_the_call_does() {
         params: vec![
             Lend::Storing(Borrowed::Mutable),
             Lend::Storing(Borrowed::Shared),
-            Lend::Kept,
+            Lend::Lent {
+                changed: false,
+                held: HeldFor::Values,
+            },
         ],
         output: Given::ENCODED,
     };

@@ -1,212 +1,259 @@
-//! How an export lends a function what it read for a parameter that borrows, and lends it to
-//! change.
+//! What an export holds of what it lends: each value a reference refers to, read and let go of
+//! for the program, and what is changed given back.
 
-use std::{borrow::ToOwned, mem::ManuallyDrop};
-use std::{format, string::String, vec, vec::Vec};
+use std::borrow::Cow;
+use std::{borrow::ToOwned, boxed::Box, string::String, vec, vec::Vec};
 
-use crate::wire::elements::{HeldElements, LentElements};
-use crate::wire::forget::{Copied, Forget};
-use crate::wire::lend::{
-    Held, Lent, LentFields, LentMut, LentRecord, LentString, LentVec, held_of,
-};
-use crate::wire::{Decode, Input, Malformed, decode_variant};
+use super::wire::encoded;
+use crate::wire::forget::Forget;
+use crate::wire::lend::{Held, Lent};
+use crate::wire::{Decode, Give, Input, Malformed, TooLong, decode_variant};
 
-use super::wire::{decoded, encoded};
-
-fn letters(text: &str) -> usize {
-    text.chars().count()
+/// The one value `bytes` are, with what it borrows held in `held` and none left over.
+pub(super) fn lent<'held, Value: Lent<'held>>(
+    bytes: &[u8],
+    held: &'held Held,
+) -> Result<Value, Malformed> {
+    let mut input = Input::new(bytes);
+    let value = input.giving_up(|input| Value::lend(input, held))?;
+    input.finish()?;
+    Ok(value)
 }
 
-fn total(numbers: &[u16]) -> u32 {
-    numbers.iter().map(|number| u32::from(*number)).sum()
-}
-
-fn described(named: Option<&str>, pair: (&str, u8), row: &(u8, String)) -> String {
-    format!("{named:?} {pair:?} {row:?}")
+/// What the function left of what it was lent to change.
+fn left(held: &Held) -> Result<Vec<u8>, TooLong> {
+    let mut output = Vec::new();
+    held.give_back(&mut output)?;
+    Ok(output)
 }
 
 #[test]
-fn what_an_export_holds_is_lent_as_the_parameter_the_function_declares() {
-    // The export never names the type it holds: it is whatever the parameter borrows.
-    let text: Result<LentString, Malformed> = decoded(&[2, 0, 0, 0, 0xC3, 0xA9]);
-    assert_eq!(text.and_then(|held| Lent::lend(&held).map(letters)), Ok(1));
-    let numbers: Result<LentVec<u16>, Malformed> = decoded(&[2, 0, 0, 0, 1, 0, 2, 1]);
+fn what_a_reference_refers_to_is_held_for_the_call() {
+    let held = Held::new();
+    assert_eq!(lent(&[2, 0, 0, 0, 0xC3, 0xA9], &held), Ok("\u{e9}"));
     assert_eq!(
-        numbers.and_then(|held| Lent::lend(&held).map(total)),
-        Ok(259)
+        lent(&[2, 0, 0, 0, 1, 0, 2, 1], &held),
+        Ok([1_u16, 258].as_slice())
     );
-    let named: Result<Option<LentString>, Malformed> = decoded(&[1, 1, 0, 0, 0, b'a']);
-    let pair: Result<(LentString, u8), Malformed> = decoded(&[1, 0, 0, 0, b'b', 7]);
-    let row: Result<Copied<(u8, String)>, Malformed> =
-        decoded(&[9, 1, 0, 0, 0, b'c', 1, 0, 0, 0, 0, 0, 0, 0]);
-    let (Ok(named), Ok(pair), Ok(row)) = (&named, &pair, &row) else {
-        panic!("the arguments were not read");
-    };
-    let lent = (|| -> Result<String, Malformed> {
-        Ok(described(
-            Lent::lend(named)?,
-            Lent::lend(pair)?,
-            Lent::lend(row)?,
-        ))
-    })();
-    assert_eq!(lent, Ok("Some(\"a\") (\"b\", 7) (9, \"c\")".to_owned()));
-}
-
-fn joined(names: &[(&str, u8)]) -> String {
-    names
-        .iter()
-        .map(|(name, count)| format!("{name}{count}"))
-        .collect()
+    assert_eq!(lent(&[7, 0], &held), Ok(&7_u16));
+    assert_eq!(lent(&[7, 0], &held), Ok(&&7_u16));
+    assert_eq!(
+        lent::<&str>(&[1, 0, 0, 0, 0xFF], &held),
+        Err(Malformed::Text)
+    );
 }
 
 #[test]
-fn a_slice_whose_elements_borrow_is_lent_as_the_elements_lent_one_by_one() {
-    let held: Result<HeldElements<(LentString, u8)>, Malformed> =
-        decoded(&[2, 0, 0, 0, 1, 0, 0, 0, b'a', 3, 2, 0, 0, 0, 0xC3, 0xA9, 4]);
-    let written = held.and_then(|held| {
-        let lent = ManuallyDrop::new(LentElements::lend(&held)?);
-        let answer = joined(&lent);
-        ManuallyDrop::into_inner(lent).forget();
-        Ok(answer)
-    });
-    assert_eq!(written, Ok("a3\u{e9}4".to_owned()));
+fn every_container_of_borrows_is_made_around_them() {
+    let held = Held::new();
+    let letter = |letter: u8| [1, 0, 0, 0, letter];
+    assert_eq!(lent(&[0], &held), Ok(None::<&str>));
+    assert_eq!(
+        lent(&[&[1][..], &letter(b'a')].concat(), &held),
+        Ok(Some("a"))
+    );
+    assert_eq!(
+        lent(&[&letter(b'b')[..], &[7]].concat(), &held),
+        Ok(("b", 7_u8))
+    );
+    assert_eq!(
+        lent(&[letter(b'c'), letter(b'd')].concat(), &held),
+        Ok(["c", "d"])
+    );
+    assert_eq!(
+        lent(&[&[1][..], &letter(b'e')].concat(), &held),
+        Ok(Err::<u8, &str>("e"))
+    );
+    // A vector is read with the room it has: three texts' here, of a pointer and a length each.
+    let texts: Vec<&str> = match lent(
+        &[
+            &2_u32.to_le_bytes()[..],
+            &letter(b'f'),
+            &letter(b'g'),
+            &3_u64.to_le_bytes(),
+            &16_u64.to_le_bytes(),
+            &8_u64.to_le_bytes(),
+        ]
+        .concat(),
+        &held,
+    ) {
+        Ok(texts) => texts,
+        Err(malformed) => panic!("{malformed}"),
+    };
+    assert_eq!((texts.as_slice(), texts.capacity()), (&["f", "g"][..], 3));
+    assert_eq!(
+        lent(
+            &[&2_u32.to_le_bytes()[..], &letter(b'h'), &letter(b'i')].concat(),
+            &held
+        ),
+        Ok(["h", "i"].as_slice())
+    );
+    assert_eq!(
+        lent(&[&0_u32.to_le_bytes()[..], &letter(b'j')].concat(), &held),
+        Ok(Cow::Borrowed("j"))
+    );
 }
 
-/// A struct that borrows, as a function of the crate takes one.
-#[derive(Debug, Clone, Copy)]
-struct Rules<'rules> {
-    names: &'rules [u16],
-    message: Option<&'rules str>,
+#[test]
+fn what_is_owned_beside_a_borrow_is_the_functions_own() {
+    let held = Held::new();
+    let bytes = [&text_owned("mine")[..], &[1, 0, 0, 0, b'k']].concat();
+    let pair: Result<(String, &str), Malformed> = lent(&bytes, &held);
+    assert_eq!(pair, Ok(("mine".to_owned(), "k")));
+}
+
+fn text_owned(text: &str) -> Vec<u8> {
+    encoded(&text.to_owned()).unwrap_or_default()
+}
+
+/// A struct of the crate's that borrows, as the shim lends one.
+#[derive(PartialEq, Debug)]
+struct Rules<'text> {
+    name: &'text str,
+    limits: &'text [u8],
     limit: u8,
 }
 
-/// An enum that borrows.
-#[derive(Debug)]
-enum Shape<'shape> {
-    Empty,
-    Named(&'shape str, Rules<'shape>),
-}
-
-// What the compiler writes for each, never naming a field's type.
 impl<'held> Lent<'held> for Rules<'held> {
-    type Held = LentFields<Rules<'static>>;
-
-    fn lend(held: &'held Self::Held) -> Result<Self, Malformed> {
-        Ok(Rules {
-            names: held.field(0)?,
-            message: held.field(1)?,
-            limit: held.field(2)?,
+    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
+        Ok(Self {
+            name: Lent::lend(input, held)?,
+            limits: Lent::lend(input, held)?,
+            limit: Lent::lend(input, held)?,
         })
     }
 }
 
-impl LentRecord for Rules<'static> {
-    fn held(input: &mut Input<'_>) -> Result<LentFields<Self>, Malformed> {
-        LentFields::new(0)
-            .read(input, |record: &Self| {
-                let Self { names: field, .. } = record;
-                held_of(field)
-            })?
-            .read(input, |record: &Self| {
-                let Self { message: field, .. } = record;
-                held_of(field)
-            })?
-            .read(input, |record: &Self| {
-                let Self { limit: field, .. } = record;
-                held_of(field)
-            })
-    }
+impl Forget for Rules<'_> {
+    fn forget(self) {}
+}
+
+/// An enum of the crate's that borrows in one variant and not in another.
+#[derive(PartialEq, Debug)]
+enum Shape<'text> {
+    Empty,
+    Named {
+        name: &'text str,
+        rules: Rules<'text>,
+    },
 }
 
 impl<'held> Lent<'held> for Shape<'held> {
-    type Held = LentFields<Shape<'static>>;
-
-    fn lend(held: &'held Self::Held) -> Result<Self, Malformed> {
-        match held.variant() {
-            0 => Ok(Shape::Empty),
-            1 => Ok(Shape::Named(held.field(0)?, held.field(1)?)),
-            index => Err(Malformed::Variant(index)),
-        }
-    }
-}
-
-impl LentRecord for Shape<'static> {
-    fn held(input: &mut Input<'_>) -> Result<LentFields<Self>, Malformed> {
+    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
         match decode_variant(input)? {
-            0 => Ok(LentFields::new(0)),
-            1 => LentFields::new(1)
-                .read(input, |record: &Self| {
-                    if let Self::Named(field, ..) = record {
-                        held_of(field)
-                    } else {
-                        Held::new()
-                    }
-                })?
-                .read(input, |record: &Self| {
-                    if let Self::Named(_, field, ..) = record {
-                        held_of(field)
-                    } else {
-                        Held::new()
-                    }
-                }),
+            0 => Ok(Self::Empty),
+            1 => Ok(Self::Named {
+                name: Lent::lend(input, held)?,
+                rules: Lent::lend(input, held)?,
+            }),
             index => Err(Malformed::Variant(index)),
         }
     }
-}
-
-fn shown(shape: Shape<'_>) -> String {
-    format!("{shape:?}")
 }
 
 #[test]
-fn a_struct_or_an_enum_that_borrows_is_lent_field_by_field() {
-    // `Shape::Named("n", Rules { names: &[1, 2], message: Some("m"), limit: 3 })`, as the host
-    // writes it: the variant, then each field as what it borrows.
-    let held: Result<LentFields<Shape<'static>>, Malformed> = decoded(&[
-        1, 0, 0, 0, 1, 0, 0, 0, b'n', 2, 0, 0, 0, 1, 0, 2, 0, 1, 1, 0, 0, 0, b'm', 3,
-    ]);
+fn a_struct_or_an_enum_is_lent_field_by_field() {
+    let held = Held::new();
+    let bytes = [
+        &1_u32.to_le_bytes()[..],
+        &[1, 0, 0, 0, b'n', 1, 0, 0, 0, b'r', 2, 0, 0, 0, 3, 4, 9],
+    ]
+    .concat();
     assert_eq!(
-        held.and_then(|held| Lent::lend(&held).map(shown)),
-        Ok("Named(\"n\", Rules { names: [1, 2], message: Some(\"m\"), limit: 3 })".to_owned())
+        lent(&bytes, &held),
+        Ok(Shape::Named {
+            name: "n",
+            rules: Rules {
+                name: "r",
+                limits: &[3, 4],
+                limit: 9
+            }
+        })
     );
-    let empty: Result<LentFields<Shape<'static>>, Malformed> = decoded(&[0, 0, 0, 0]);
+    assert_eq!(lent(&[0, 0, 0, 0], &held), Ok(Shape::Empty));
     assert_eq!(
-        empty.and_then(|held| Lent::lend(&held).map(shown)),
-        Ok("Empty".to_owned())
+        lent::<Shape<'_>>(&[2, 0, 0, 0], &held),
+        Err(Malformed::Variant(2))
     );
-    let unknown: Result<LentFields<Shape<'static>>, Malformed> = decoded(&[2, 0, 0, 0]);
-    assert!(matches!(unknown, Err(Malformed::Variant(2))));
-    // A field read as another type than the one it is lent as is refused, not guessed at.
-    let mismatched = LentFields::<Rules<'static>>::new(0);
-    assert!(matches!(
-        Lent::lend(&mismatched).map(|rules: Rules<'_>| rules.limit),
-        Err(Malformed::Lent)
-    ));
+    let referenced: Result<&Rules<'_>, Malformed> = lent(&[0, 0, 0, 0, 0, 0, 0, 0, 5], &held);
+    assert_eq!(referenced.map(|rules| rules.limit), Ok(5));
 }
 
-fn pushed(numbers: &mut Vec<u8>, value: u8) -> usize {
-    numbers.push(value);
-    numbers.capacity()
+#[test]
+fn what_is_lent_to_change_is_given_back_as_the_function_left_it() {
+    let held = Held::new();
+    let count: &mut u16 = match lent(&[1, 0], &held) {
+        Ok(count) => count,
+        Err(malformed) => panic!("{malformed}"),
+    };
+    *count = 513;
+    assert_eq!(left(&held), Ok(vec![1, 2]));
+    // Given back once, nothing is left to give.
+    assert_eq!(left(&held), Ok(Vec::new()));
+}
+
+#[test]
+fn each_change_in_a_container_is_given_back_last_read_first() {
+    let held = Held::new();
+    type Parts<'held> = (Option<&'held mut u8>, &'held mut str, Option<&'held mut u8>);
+    let parts: Result<Parts<'_>, Malformed> = lent(&[1, 5, 2, 0, 0, 0, b'h', b'i', 0], &held);
+    let Ok((Some(number), text, None)) = parts else {
+        panic!("the parts were not read");
+    };
+    *number = 6;
+    text.make_ascii_uppercase();
+    assert_eq!(left(&held), Ok(vec![2, 0, 0, 0, b'H', b'I', 6]));
+}
+
+#[test]
+fn what_a_changed_value_borrows_is_held_until_it_is_given_back() {
+    let held = Held::new();
+    let word: &mut &str = match lent(&[2, 0, 0, 0, b'o', b'k'], &held) {
+        Ok(word) => word,
+        Err(malformed) => panic!("{malformed}"),
+    };
+    *word = word.get(1..).unwrap_or_default();
+    assert_eq!(left(&held), Ok(vec![1, 0, 0, 0, b'k']));
 }
 
 #[test]
 fn a_vector_lent_to_change_is_read_with_its_capacity_and_written_back_with_it() {
     // As the host writes `&mut vec![1, 2]` made with room for exactly two, with the size and
-    // alignment of a `u8`, then a `u8`.
-    let mut input = Input::new(&[
-        2, 0, 0, 0, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 3,
-    ]);
-    let held: Result<Vec<u8>, Malformed> = Decode::decode(&mut input);
-    let value: Result<u8, Malformed> = Decode::decode(&mut input);
-    let (Ok(mut held), Ok(value)) = (held, value) else {
-        panic!("the arguments were not read");
+    // alignment of a `u8`.
+    let held = Held::new();
+    let numbers: &mut Vec<u8> = match lent(
+        &[
+            2, 0, 0, 0, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
+            0,
+        ],
+        &held,
+    ) {
+        Ok(numbers) => numbers,
+        Err(malformed) => panic!("{malformed}"),
     };
-    assert_eq!(pushed(LentMut::lend(&mut held), value), 8);
+    numbers.push(3);
+    assert_eq!(numbers.capacity(), 8);
     assert_eq!(
-        encoded(&held),
+        left(&held),
         Ok(vec![
             3, 0, 0, 0, 1, 2, 3, 8, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0,
             0, 0
         ])
     );
+}
+
+#[test]
+fn a_slice_lent_to_change_is_its_elements_alone() {
+    let held = Held::new();
+    let boxes: &mut [Box<u8>] = match lent(&[2, 0, 0, 0, 1, 2], &held) {
+        Ok(boxes) => boxes,
+        Err(malformed) => panic!("{malformed}"),
+    };
+    boxes.reverse();
+    assert_eq!(left(&held), Ok(vec![2, 0, 0, 0, 2, 1]));
+    let read: Result<Vec<u8>, Malformed> = Decode::decode(&mut Input::new(&[1, 0, 0, 0]));
+    assert_eq!(read, Err(Malformed::Truncated));
+    let mut written = Vec::new();
+    assert_eq!(Give::give((), &mut written), Ok(()));
+    assert!(written.is_empty());
 }

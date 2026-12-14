@@ -1,17 +1,189 @@
-//! How an export lends a function what it read for a parameter that borrows.
+//! How an export lends a function what it read for a parameter that borrows: each value a
+//! reference refers to is read into a place the export holds for the call, and what holds the
+//! references is made around them.
 
+use crate::__rydshift_extern_std::cell::RefCell;
 use crate::__rydshift_extern_std::marker::PhantomData;
-use crate::__rydshift_extern_std::{any::Any, borrow::ToOwned};
-use crate::__rydshift_extern_std::{boxed::Box, string::String, vec::Vec};
+use crate::__rydshift_extern_std::{borrow::ToOwned, boxed::Box, string::String, vec::Vec};
 
-use super::forget::{Copied, Forget};
-use super::{Decode, Give, Input, Malformed, TooLong, encode_length};
+use super::forget::Forget;
+use super::parts::take_elements;
+use super::{Decode, Give, Input, Malformed, TooLong, encode_length, io};
 
-/// Text held for a borrowed `str`, whose wire form has no owned capacity.
+/// What an export holds of what one parameter borrows. Each value it holds is a copy of the
+/// program's, let go of without the program's destructors once the call is over.
+#[derive(Default)]
+pub struct Held {
+    places: RefCell<Vec<Place>>,
+}
+
+/// One value an export holds, in a box of its own, of a type the holder does not name.
+struct Place {
+    at: *mut (),
+    /// Lets go of the box at `at`.
+    forget: unsafe fn(*mut ()),
+    /// Writes what the function left in the box at `at`, which it was lent to change, and lets
+    /// go of the box.
+    changed: Option<Changed>,
+}
+
+type Changed = unsafe fn(*mut (), &mut Vec<u8>) -> Result<(), TooLong>;
+
+unsafe fn forget_place<Value: Forget>(at: *mut ()) {
+    // SAFETY: `at` is a box of a `Value` that `hold` let go of, and is let go of once.
+    unsafe { Box::from_raw(at.cast::<Value>()) }.forget();
+}
+
+unsafe fn give_place<Value: Give>(at: *mut (), output: &mut Vec<u8>) -> Result<(), TooLong> {
+    // SAFETY: as for `forget_place`.
+    unsafe { Box::from_raw(at.cast::<Value>()) }.give(output)
+}
+
+impl Held {
+    pub fn new() -> Self {
+        Held::default()
+    }
+
+    /// A holder that holds what it lends for the rest of the run.
+    pub fn for_the_run() -> &'static Held {
+        Box::leak(Box::new(Held::new()))
+    }
+
+    fn place<Value: Forget>(&self, value: Value, changed: Option<Changed>) -> *mut Value {
+        let at = Box::into_raw(Box::new(value));
+        self.places.borrow_mut().push(Place {
+            at: at.cast(),
+            forget: forget_place::<Value>,
+            changed,
+        });
+        at
+    }
+
+    /// Holds `value` until the holder is dropped.
+    pub fn hold<'held, Value: Forget + 'held>(&'held self, value: Value) -> &'held Value {
+        // SAFETY: the box lives until the holder drops, which the reference does not outlive,
+        // and nothing else refers to it to change it.
+        unsafe { &*self.place(value, None) }
+    }
+
+    /// Holds `value` for the function to change, and for what it leaves to be given back.
+    pub fn hold_changed<'held, Value: Give + Forget + 'held>(
+        &'held self,
+        value: Value,
+    ) -> Changing<'held, Value> {
+        Changing {
+            at: self.place(value, Some(give_place::<Value>)),
+            held: PhantomData,
+        }
+    }
+
+    /// Writes what the function left of each value it was lent to change, last read first,
+    /// whether or not the function returned.
+    pub fn give_back(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        // What borrows was read after what it borrows, so it is written while that is held.
+        while let Some((at, changed)) = self.last_changed() {
+            // SAFETY: the call is over, so nothing but what was already given refers to the box,
+            // which is let go of here.
+            unsafe { changed(at, output) }?;
+        }
+        Ok(())
+    }
+
+    /// The value last read of those lent to change, which is no longer held.
+    fn last_changed(&self) -> Option<(*mut (), Changed)> {
+        let mut places = self.places.borrow_mut();
+        let index = places.iter().rposition(|place| place.changed.is_some())?;
+        let place = places.remove(index);
+        place.changed.map(|changed| (place.at, changed))
+    }
+}
+
+impl Drop for Held {
+    fn drop(&mut self) {
+        // What borrows goes before what it borrows, which was read first.
+        for place in self.places.take().into_iter().rev() {
+            // SAFETY: the box is one `place` let go of, which nothing else lets go of.
+            unsafe { (place.forget)(place.at) };
+        }
+    }
+}
+
+/// A value held to be changed, by the one reference made to it.
+pub struct Changing<'held, Value> {
+    at: *mut Value,
+    held: PhantomData<&'held mut Value>,
+}
+
+impl<'held, Value> Changing<'held, Value> {
+    pub fn into_mut(self) -> &'held mut Value {
+        // SAFETY: the box lives as long as the holder, which the reference does not outlive, and
+        // this is the only way to it until the holder gives it back.
+        unsafe { &mut *self.at }
+    }
+}
+
+/// What an export hands a function: a value that may borrow, read with what it borrows, each
+/// value a reference in it refers to held in `held`.
+pub trait Lent<'held>: Sized {
+    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed>;
+
+    /// A value behind a shared reference: a copy of the program's, which the program drops.
+    fn lend_shared(input: &mut Input<'_>, held: &'held Held) -> Result<&'held Self, Malformed>
+    where
+        Self: Forget + 'held,
+    {
+        let value = io::lending(|| input.lending(|input| Self::lend(input, held)))?;
+        Ok(held.hold(value))
+    }
+
+    /// A value behind a mutable reference: the function's for the call, and given back.
+    fn lend_changed(input: &mut Input<'_>, held: &'held Held) -> Result<&'held mut Self, Malformed>
+    where
+        Self: Give + Forget + 'held,
+    {
+        let value = input.giving_up(|input| Self::lend(input, held))?;
+        Ok(held.hold_changed(value).into_mut())
+    }
+
+    /// The elements of a slice behind a shared reference, as `lend_shared` lends one value.
+    fn lend_elements(input: &mut Input<'_>, held: &'held Held) -> Result<&'held [Self], Malformed>
+    where
+        Self: Forget + 'held,
+    {
+        let elements = io::lending(|| input.lending(|input| LentVec::read(input, held)))?;
+        Ok(held.hold(elements).0.as_slice())
+    }
+
+    /// The elements of a slice behind a mutable reference, as `lend_changed` lends one value.
+    fn lend_elements_changed(
+        input: &mut Input<'_>,
+        held: &'held Held,
+    ) -> Result<&'held mut [Self], Malformed>
+    where
+        Self: Give + Forget + 'held,
+    {
+        let elements = input.giving_up(|input| LentVec::read(input, held))?;
+        Ok(held.hold_changed(elements).into_mut().0.as_mut_slice())
+    }
+}
+
+impl<'held, Value: Lent<'held> + Forget> Lent<'held> for &'held Value {
+    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
+        Value::lend_shared(input, held)
+    }
+}
+
+impl<'held, Value: Lent<'held> + Give + Forget> Lent<'held> for &'held mut Value {
+    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
+        Value::lend_changed(input, held)
+    }
+}
+
+/// Text as a borrow of it crosses, which has no room beyond it.
 pub struct LentString(String);
 
-impl Decode for LentString {
-    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+impl LentString {
+    fn read(input: &mut Input<'_>) -> Result<Self, Malformed> {
         let length = input.length()?;
         let bytes = input.take(length)?;
         let text = std::str::from_utf8(bytes).map_err(|_| Malformed::Text)?;
@@ -19,257 +191,86 @@ impl Decode for LentString {
     }
 }
 
-/// Elements held for a borrowed slice, whose wire form has no owned capacity or layout. What is
-/// left of them once the call is over is a copy of the program's, let go of without its
-/// destructors.
-pub struct LentVec<Element: Forget>(Vec<Element>);
+impl Give for LentString {
+    fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        super::Encode::encode(self.0.as_str(), output)
+    }
+}
 
-/// Held inside another holder, it lets go of its elements as it drops.
-impl<Element: Forget> Forget for LentVec<Element> {
+impl Forget for LentString {
     fn forget(self) {}
 }
 
-impl<Element: Forget> Drop for LentVec<Element> {
-    fn drop(&mut self) {
-        std::mem::take(&mut self.0).forget();
+impl<'held> Lent<'held> for &'held str {
+    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
+        LentString::read(input).map(|text| held.hold(text).0.as_str())
     }
 }
 
-impl<Element: Decode + Forget> Decode for LentVec<Element> {
-    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+impl<'held> Lent<'held> for &'held mut str {
+    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
+        LentString::read(input).map(|text| held.hold_changed(text).into_mut().0.as_mut_str())
+    }
+}
+
+/// Elements as a borrow of a slice crosses: no room beyond them, and no layout.
+pub struct LentVec<Element>(Vec<Element>);
+
+impl<'held, Element: Lent<'held>> LentVec<Element> {
+    fn read(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
         let length = input.length()?;
-        let mut elements = Vec::with_capacity(length.min(input.bytes.len()));
-        for _ in 0..length {
-            elements.push(Element::decode(input)?);
-        }
-        Ok(LentVec(elements))
+        take_elements(input, length, |input| Element::lend(input, held)).map(LentVec)
     }
 }
 
-/// A slice lent to change is written back as a slice is, each element moved.
-impl<Element: Give + Forget> Give for LentVec<Element> {
-    fn give(mut self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        let elements = std::mem::take(&mut self.0);
-        encode_length(elements.len(), output)?;
-        elements
+/// Each element is moved, as a slice lent to change writes them back.
+impl<Element: Give> Give for LentVec<Element> {
+    fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        encode_length(self.0.len(), output)?;
+        self.0
             .into_iter()
             .try_for_each(|element| element.give(output))
     }
 }
 
-/// A parameter that borrows: a reference, or something made of references. An export reads
-/// what such a parameter borrows into a value it holds for the length of the call, and
-/// lends that to the function as the parameter the function declares.
-pub trait Lent<'held>: Sized {
-    /// What the export holds.
-    type Held: Decode;
-
-    fn lend(held: &'held Self::Held) -> Result<Self, Malformed>;
-}
-
-/// What is read for a shared borrow is a copy of the program's value, which the program drops.
-impl<Value: Decode + Forget> Decode for Copied<Value> {
-    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        Value::decode(input).map(Copied::new)
+impl<Element: Forget> Forget for LentVec<Element> {
+    fn forget(self) {
+        self.0.forget();
     }
 }
 
-impl<'held, Value: Decode + Forget> Lent<'held> for &'held Value {
-    type Held = Copied<Value>;
-
-    fn lend(held: &'held Copied<Value>) -> Result<Self, Malformed> {
-        held.get().ok_or(Malformed::Lent)
+impl<'held, Element: Lent<'held> + Forget> Lent<'held> for &'held [Element] {
+    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
+        Element::lend_elements(input, held)
     }
 }
 
-impl<'held> Lent<'held> for &'held str {
-    type Held = LentString;
-
-    fn lend(held: &'held LentString) -> Result<Self, Malformed> {
-        Ok(held.0.as_str())
-    }
-}
-
-impl<'held, Element: Decode + Forget> Lent<'held> for &'held [Element] {
-    type Held = LentVec<Element>;
-
-    fn lend(held: &'held LentVec<Element>) -> Result<Self, Malformed> {
-        Ok(held.0.as_slice())
+impl<'held, Element: Lent<'held> + Give + Forget> Lent<'held> for &'held mut [Element] {
+    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
+        Element::lend_elements_changed(input, held)
     }
 }
 
 /// A marker holds no value, so it is lent as itself and nothing of it is read.
 impl<'held, Marked: ?Sized> Lent<'held> for PhantomData<Marked> {
-    type Held = PhantomData<Marked>;
-
-    fn lend(_held: &'held PhantomData<Marked>) -> Result<Self, Malformed> {
+    fn lend(_input: &mut Input<'_>, _held: &'held Held) -> Result<Self, Malformed> {
         Ok(PhantomData)
     }
 }
 
-impl<'held, Value: Lent<'held>> Lent<'held> for Option<Value> {
-    type Held = Option<Value::Held>;
-
-    fn lend(held: &'held Self::Held) -> Result<Self, Malformed> {
-        held.as_ref().map(Value::lend).transpose()
-    }
-}
-
-/// What an export holds for a struct or an enum of the crate's that borrows: the variant read,
-/// and what each of its fields borrows, in order. The codec names no field's type, so each is
-/// held as whatever its field's type holds, and found again by that type as it is lent.
-/// `Record` is the type at `'static`, which says how its fields are read
-/// (`LentRecord::held`).
-pub struct LentFields<Record> {
-    variant: u32,
-    fields: Vec<Box<dyn HeldField>>,
-    record: PhantomData<fn() -> Record>,
-}
-
-/// What a field of a record lent for the call holds: a copy of the program's, let go of without
-/// its destructors once the call is over.
-trait HeldField: Any {
-    fn forget(self: Box<Self>);
-
-    fn held(&self) -> &dyn Any;
-}
-
-impl<Value: Forget + Any> HeldField for Value {
-    fn forget(self: Box<Self>) {
-        (*self).forget();
-    }
-
-    fn held(&self) -> &dyn Any {
-        self
-    }
-}
-
-/// Held inside another holder, it lets go of its fields as it drops.
-impl<Record> Forget for LentFields<Record> {
-    fn forget(self) {}
-}
-
-impl<Record> Drop for LentFields<Record> {
-    fn drop(&mut self) {
-        std::mem::take(&mut self.fields)
-            .into_iter()
-            .for_each(HeldField::forget);
-    }
-}
-
-/// A struct or an enum of the crate's whose values an export lends, at `'static`: reads what
-/// each field of the variant read borrows, through `LentFields::read`.
-pub trait LentRecord: Sized {
-    fn held(input: &mut Input<'_>) -> Result<LentFields<Self>, Malformed>;
-}
-
-impl<Record: LentRecord> Decode for LentFields<Record> {
-    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        Record::held(input)
-    }
-}
-
-/// The type of what a field holds, inferred from the field: never a value.
-pub struct Held<Value>(PhantomData<fn() -> Value>);
-
-impl<Value> Held<Value> {
-    /// The type a pattern that does not bind the field leaves to the one that does.
-    pub fn new() -> Self {
-        Held(PhantomData)
-    }
-}
-
-impl<Value> Default for Held<Value> {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-/// What `field`, a field bound by a pattern of a record's type at `'static`, holds when lent.
-pub fn held_of<Field: Lent<'static>>(_field: &Field) -> Held<Field::Held> {
-    Held::new()
-}
-
-impl<Record> LentFields<Record> {
-    /// Nothing yet read of the variant numbered `variant`.
-    pub fn new(variant: u32) -> Self {
-        LentFields {
-            variant,
-            fields: Vec::new(),
-            record: PhantomData,
-        }
-    }
-
-    /// The variant read, by its number.
-    pub fn variant(&self) -> u32 {
-        self.variant
-    }
-
-    /// Reads the next field, of the type `_field` says, which is never called: it binds the
-    /// field by a pattern of the record's type.
-    pub fn read<Value: Decode + Forget + 'static>(
-        mut self,
-        input: &mut Input<'_>,
-        _field: impl FnOnce(&Record) -> Held<Value>,
-    ) -> Result<Self, Malformed> {
-        self.fields.push(Box::new(Value::decode(input)?));
-        Ok(self)
-    }
-
-    /// The field numbered `index`, lent as its type at the length of the hold.
-    pub fn field<'held, Field: Lent<'held>>(&'held self, index: usize) -> Result<Field, Malformed>
-    where
-        Field::Held: 'static,
-    {
-        let held = self
-            .fields
-            .get(index)
-            .and_then(|held| HeldField::held(&**held).downcast_ref::<Field::Held>())
-            .ok_or(Malformed::Lent)?;
-        Field::lend(held)
-    }
-}
-
-/// A parameter that borrows to change. The export holds what it borrows, lends that for
-/// the call, and writes it back afterwards, so that what the function changed is changed
-/// for whoever lent it.
-pub trait LentMut<'held>: Sized {
-    /// What the export holds.
-    type Held: Decode + Give;
-
-    fn lend(held: &'held mut Self::Held) -> Self;
-}
-
-impl<'held, Value: Decode + Give> LentMut<'held> for &'held mut Value {
-    type Held = Value;
-
-    fn lend(held: &'held mut Value) -> Self {
-        held
-    }
-}
-
-impl<'held, Element: Decode + Give + Forget> LentMut<'held> for &'held mut [Element] {
-    type Held = LentVec<Element>;
-
-    fn lend(held: &'held mut LentVec<Element>) -> Self {
-        held.0.as_mut_slice()
-    }
-}
-
-/// A number beside a borrow is lent as itself.
-macro_rules! lent_as_themselves {
-    ($($scalar:ty),*) => {$(
-        impl<'held> Lent<'held> for $scalar {
-            type Held = $scalar;
-
-            fn lend(held: &'held $scalar) -> Result<Self, Malformed> {
-                Ok(*held)
+/// What borrows nothing is lent as the value read of it.
+macro_rules! lent_as_read {
+    ($($value:ty),* $(,)?) => {$(
+        impl<'held> Lent<'held> for $value {
+            fn lend(input: &mut Input<'_>, _held: &'held Held) -> Result<Self, Malformed> {
+                <$value as Decode>::decode(input)
             }
         }
     )*};
 }
 
-lent_as_themselves!(
+lent_as_read!(
+    (),
     bool,
     char,
     i8,
@@ -286,6 +287,13 @@ lent_as_themselves!(
     usize,
     f32,
     f64,
+    String,
+    Box<str>,
+    std::io::Error,
+    std::io::ErrorKind,
+    std::fmt::Error,
+    std::string::FromUtf8Error,
+    std::ops::RangeFull,
     std::cmp::Ordering,
     std::process::ExitCode,
     std::time::Duration,
@@ -294,5 +302,11 @@ lent_as_themselves!(
     std::net::Ipv6Addr,
     std::net::SocketAddr,
     std::net::SocketAddrV4,
-    std::net::SocketAddrV6
+    std::net::SocketAddrV6,
 );
+
+#[cfg(rydshift_tables)]
+lent_as_read!(std::hash::RandomState);
+
+#[cfg(any(unix, target_os = "wasi"))]
+lent_as_read!(std::ffi::OsString, std::path::PathBuf);

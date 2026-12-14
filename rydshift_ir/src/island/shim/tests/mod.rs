@@ -7,7 +7,7 @@ use super::{
     Exported, codecs_module, entries_module, entry_exports, exports_module, support_module,
     wire_files, wire_module,
 };
-use crate::island::classification::crossing::{Access, Crossing, Given, Lend};
+use crate::island::classification::crossing::{Access, Crossing, Given, HeldFor, Lend};
 use crate::island::classification::homes::{Home, Place, Safety};
 use crate::island::classification::proxies::Proxies;
 use crate::island::classification::records::{
@@ -54,6 +54,8 @@ fn record(name: &str, shape: RecordShape) -> Record {
         bounds: Vec::new(),
         through: Vec::new(),
         relays: BTreeSet::new(),
+        run_lived: BTreeSet::new(),
+        lasting: false,
         place: place(),
         codec: RecordCodec::Fields {
             shape,
@@ -166,7 +168,7 @@ fn a_slice_is_taken_as_where_its_elements_start_and_how_many_there_are() {
 #[test]
 fn an_export_in_bytes_holds_what_it_reads_and_hands_it_on_or_lends_it() {
     let crossing = Crossing::Bytes {
-        params: vec![Lend::Owned, Lend::Lent],
+        params: vec![Lend::Owned, lent(false, HeldFor::Call)],
         output: Given::ENCODED,
     };
     assert_eq!(
@@ -175,14 +177,19 @@ fn an_export_in_bytes_holds_what_it_reads_and_hands_it_on_or_lends_it() {
             &crossing,
             &home("<Counter as shapes::Shape>::label", Safety::Safe)
         ),
-        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_4\")] pub extern \"C\" fn island_4() { crate::__rydshift_support::answered(|input, output| { let _kept = crate::__rydshift_wire::kept::Frame::enter(); let mut input = crate::__rydshift_wire::Input::new(input); let held0 = crate::__rydshift_wire::Decode::decode(&mut input)?; let held1 = crate::__rydshift_wire::io::lending(|| crate::__rydshift_wire::Decode::decode(&mut input))?; let lent1 = crate::__rydshift_wire::lend::Lent::lend(&held1)?; input.finish()?; let answer = <Counter as shapes::Shape>::label(held0, lent1); crate::__rydshift_wire::Give::give(answer, output)?; crate::__rydshift_extern_core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(()) }) } }"
+        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_4\")] pub extern \"C\" fn island_4() { crate::__rydshift_support::answered(|input, output| { let _kept = crate::__rydshift_wire::kept::Frame::enter(); let mut input = crate::__rydshift_wire::Input::new(input); let held0 = crate::__rydshift_wire::Decode::decode(&mut input)?; let held1 = crate::__rydshift_wire::lend::Held::new(); let lent1 = input.giving_up(|input| crate::__rydshift_wire::lend::Lent::lend(input, &held1))?; input.finish()?; let answer = <Counter as shapes::Shape>::label(held0, lent1); crate::__rydshift_wire::Give::give(answer, output)?; crate::__rydshift_extern_core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(()) }) } }"
     );
 }
 
+/// How a parameter that borrows is lent.
+fn lent(changed: bool, held: HeldFor) -> Lend {
+    Lend::Lent { changed, held }
+}
+
 #[test]
-fn a_reference_to_what_borrows_is_handed_to_what_the_export_lends_of_it() {
+fn what_is_lent_is_held_for_as_long_as_it_may_be_borrowed() {
     let crossing = Crossing::Bytes {
-        params: vec![Lend::Referenced],
+        params: vec![lent(false, HeldFor::Values), lent(false, HeldFor::Run)],
         output: Given::ENCODED,
     };
     let written = export(
@@ -190,43 +197,19 @@ fn a_reference_to_what_borrows_is_handed_to_what_the_export_lends_of_it() {
         &crossing,
         &home("super::read", Safety::Safe),
     );
-    assert!(
-        written.contains("let held0 = crate::__rydshift_wire::io::lending(|| crate::__rydshift_wire::Decode::decode(&mut input))?; let lent0 = crate::__rydshift_extern_core::mem::ManuallyDrop::new(crate::__rydshift_wire::lend::Lent::lend(&held0)?); ")
-            && written.contains("let answer = super::read(&*lent0); "),
-        "{written}"
-    );
-    // What it may own beside what it borrows is let go of once the answer is written.
-    assert!(
-        written.contains(
-            "crate::__rydshift_wire::Forget::forget(crate::__rydshift_extern_core::mem::ManuallyDrop::into_inner(lent0)); crate::__rydshift_extern_core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(())"
-        ),
-        "{written}"
-    );
-}
-
-#[test]
-fn a_slice_whose_elements_borrow_is_handed_the_elements_the_export_lends() {
-    let crossing = Crossing::Bytes {
-        params: vec![Lend::LentElements],
-        output: Given::ENCODED,
-    };
-    let written = export(
-        "__rydshift_island_5",
-        &crossing,
-        &home("super::read", Safety::Safe),
-    );
-    assert!(
-        written.contains("let held0 = crate::__rydshift_wire::io::lending(|| crate::__rydshift_wire::Decode::decode(&mut input))?; let lent0 = crate::__rydshift_extern_core::mem::ManuallyDrop::new(crate::__rydshift_wire::elements::LentElements::lend(&held0)?); ")
-            && written.contains("let answer = super::read(&**lent0); ")
-            && written.contains("crate::__rydshift_wire::Forget::forget(crate::__rydshift_extern_core::mem::ManuallyDrop::into_inner(lent0)); "),
-        "{written}"
-    );
+    for expected in [
+        "let held0 = unsafe { crate::__rydshift_wire::kept::keep_shared(crate::__rydshift_wire::lend::Held::new()) }; let lent0 = input.giving_up(|input| crate::__rydshift_wire::lend::Lent::lend(input, held0))?; ",
+        "let held1 = crate::__rydshift_wire::lend::Held::for_the_run(); let lent1 = input.giving_up(|input| crate::__rydshift_wire::lend::Lent::lend(input, held1))?; ",
+        "let answer = super::read(lent0, lent1); ",
+    ] {
+        assert!(written.contains(expected), "{expected}\n{written}");
+    }
 }
 
 #[test]
 fn what_a_function_is_lent_to_change_is_written_back_however_the_call_ends() {
     let crossing = Crossing::Bytes {
-        params: vec![Lend::Changed, Lend::Lent],
+        params: vec![lent(true, HeldFor::Call), lent(false, HeldFor::Call)],
         output: Given::ENCODED,
     };
     assert_eq!(
@@ -235,7 +218,7 @@ fn what_a_function_is_lent_to_change_is_written_back_however_the_call_ends() {
             &crossing,
             &home("super::push", Safety::Safe)
         ),
-        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_6\")] pub extern \"C\" fn island_6() { crate::__rydshift_support::answered(|input, output| { let _kept = crate::__rydshift_wire::kept::Frame::enter(); let mut input = crate::__rydshift_wire::Input::new(input); let mut held0 = crate::__rydshift_wire::Decode::decode(&mut input)?; let held1 = crate::__rydshift_wire::io::lending(|| crate::__rydshift_wire::Decode::decode(&mut input))?; let lent1 = crate::__rydshift_wire::lend::Lent::lend(&held1)?; input.finish()?; let outcome = crate::__rydshift_extern_std::panic::catch_unwind(crate::__rydshift_extern_std::panic::AssertUnwindSafe(|| -> crate::__rydshift_extern_core::result::Result<crate::__rydshift_extern_std::vec::Vec<u8>, crate::__rydshift_wire::TooLong> { let answer = super::push(crate::__rydshift_wire::lend::LentMut::lend(&mut held0), lent1); let mut written = crate::__rydshift_extern_std::vec::Vec::new(); crate::__rydshift_wire::Give::give(answer, &mut written)?; crate::__rydshift_extern_core::result::Result::Ok(written) })); crate::__rydshift_wire::Give::give(held0, output)?; match outcome { crate::__rydshift_extern_core::result::Result::Ok(written) => output.extend(written?), crate::__rydshift_extern_core::result::Result::Err(panic) => crate::__rydshift_extern_std::panic::resume_unwind(panic) } crate::__rydshift_extern_core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(()) }) } }"
+        "mod __rydshift_exports { use super::*; #[unsafe(export_name = \"__rydshift_island_6\")] pub extern \"C\" fn island_6() { crate::__rydshift_support::answered(|input, output| { let _kept = crate::__rydshift_wire::kept::Frame::enter(); let mut input = crate::__rydshift_wire::Input::new(input); let held0 = crate::__rydshift_wire::lend::Held::new(); let lent0 = input.giving_up(|input| crate::__rydshift_wire::lend::Lent::lend(input, &held0))?; let held1 = crate::__rydshift_wire::lend::Held::new(); let lent1 = input.giving_up(|input| crate::__rydshift_wire::lend::Lent::lend(input, &held1))?; input.finish()?; let outcome = crate::__rydshift_extern_std::panic::catch_unwind(crate::__rydshift_extern_std::panic::AssertUnwindSafe(|| -> crate::__rydshift_extern_core::result::Result<crate::__rydshift_extern_std::vec::Vec<u8>, crate::__rydshift_wire::TooLong> { let answer = super::push(lent0, lent1); let mut written = crate::__rydshift_extern_std::vec::Vec::new(); crate::__rydshift_wire::Give::give(answer, &mut written)?; crate::__rydshift_extern_core::result::Result::Ok(written) })); held0.give_back(output)?; match outcome { crate::__rydshift_extern_core::result::Result::Ok(written) => output.extend(written?), crate::__rydshift_extern_core::result::Result::Err(panic) => crate::__rydshift_extern_std::panic::resume_unwind(panic) } crate::__rydshift_extern_core::result::Result::<(), crate::__rydshift_wire::Fault>::Ok(()) }) } }"
     );
 }
 
@@ -290,7 +273,7 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
             .map(|file| file.source.as_str())
             .unwrap_or_default()
     };
-    assert_eq!(files.len(), 34);
+    assert_eq!(files.len(), 33);
     for (name, named) in [
         ("mod.rs", "pub trait Encode"),
         ("mod.rs", "pub mod give;"),
@@ -303,10 +286,10 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
         ("interned.rs", "impl Decode for &'static str"),
         ("mod.rs", "pub mod proxy;"),
         ("proxy.rs", "pub struct Held"),
-        ("mod.rs", "pub mod taken;"),
-        ("taken.rs", "pub struct Taken<"),
-        ("mod.rs", "pub mod elements;"),
-        ("elements.rs", "pub struct LentElements<"),
+        ("mod.rs", "pub mod lend;"),
+        ("lend.rs", "pub trait Lent<'held>"),
+        ("mod.rs", "pub mod lent_parts;"),
+        ("lent_parts.rs", "impl<'held"),
         ("mod.rs", "pub mod kept;"),
         ("kept.rs", "pub unsafe fn keep<"),
         ("mod.rs", "pub mod island_values;"),
@@ -329,8 +312,7 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
         ("error.rs", "pub struct HostError {"),
         ("messages.rs", "pub fn simple_message("),
         ("mod.rs", "pub mod lend;"),
-        ("lend.rs", "pub trait Lent<"),
-        ("lend.rs", "pub trait LentMut<"),
+        ("lend.rs", "pub trait Lent<'held>"),
         ("mod.rs", "#[cfg(rydshift_tables)]\npub mod ordered;"),
         ("mod.rs", "pub mod wrapped;"),
         ("sequences.rs", "for LinkedList<Element>"),

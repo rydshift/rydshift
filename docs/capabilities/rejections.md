@@ -28,7 +28,6 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::island_config_paths` | held | held | not held | not held |
 | `fail::island_errors` | held | held | not held | not held |
 | `fail::island_handles` | held | held | not held | not held |
-| `fail::island_hashed_keys` | held | held | not held | not held |
 | `fail::island_helpers` | held | held | not held | not held |
 | `fail::island_host_import` | held | n/a | n/a | n/a |
 | `fail::island_native_asm` | held | n/a | n/a | n/a |

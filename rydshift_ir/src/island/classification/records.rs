@@ -6,6 +6,7 @@ use std::path::PathBuf;
 use serde::{Deserialize, Serialize};
 
 use super::homes::Place;
+use crate::adt::Pointer;
 use crate::symbol::SymbolId;
 
 /// The crate a codec is written into, whose codec's traits it implements: the crate classified,
@@ -48,6 +49,12 @@ pub struct Record {
     /// The linked crates whose types hold a value of this one, a type of the crate that writes
     /// it: their codecs' traits are implemented for it too, through its own.
     pub relays: BTreeSet<String>,
+    /// The fields that borrow text the island keeps for the rest of the run, each by the place of
+    /// its variant and its own.
+    pub run_lived: BTreeSet<(usize, usize)>,
+    /// Whether a field borrows anything else for as long as the program runs: the record is then
+    /// lent for that long alone.
+    pub lasting: bool,
     /// The end of the module the codec is written into.
     pub place: Place,
     pub codec: RecordCodec,
@@ -62,6 +69,22 @@ impl Record {
             RecordCodec::Fields { crossing, .. } => crossing,
             RecordCodec::Bridged { ways, .. } => RecordCrossing::Bytes { ways },
             RecordCodec::Kept { .. } => RecordCrossing::Bytes { ways: Ways::Both },
+        }
+    }
+
+    /// How many lifetimes the type is generic over.
+    pub fn lifetimes(&self) -> usize {
+        match self.codec {
+            RecordCodec::Kept { lifetimes, .. }
+            | RecordCodec::Fields {
+                crossing: RecordCrossing::Borrowing { lifetimes, .. },
+                ..
+            } => lifetimes,
+            RecordCodec::Fields {
+                crossing: RecordCrossing::Bytes { .. },
+                ..
+            }
+            | RecordCodec::Bridged { .. } => 0,
         }
     }
 
@@ -93,12 +116,17 @@ impl Record {
                 },
             ) if host == others_host => *ways = ways.and(*others),
             (
-                RecordCodec::Kept { lifetimes, copied },
+                RecordCodec::Kept {
+                    lifetimes,
+                    copied,
+                    pointer,
+                },
                 RecordCodec::Kept {
                     lifetimes: others,
                     copied: others_copied,
+                    pointer: others_pointer,
                 },
-            ) if lifetimes == others && copied == others_copied => {}
+            ) if lifetimes == others && copied == others_copied && pointer == others_pointer => {}
             (
                 RecordCodec::Fields { .. } | RecordCodec::Bridged { .. } | RecordCodec::Kept { .. },
                 _,
@@ -126,8 +154,13 @@ pub enum RecordCodec {
     /// A value the island keeps, generic over `lifetimes` lifetimes, inside a value of another
     /// type, written as its handle. Lent behind a shared reference, or of a type that is `Copy`,
     /// which is `copied`, it is read as a copy of the value where it is kept; taken with what
-    /// holds it, it is moved out of there.
-    Kept { lifetimes: usize, copied: bool },
+    /// holds it, it is moved out of there. One only a `pointer` with metadata reaches is in no
+    /// other value but behind a reference or a box.
+    Kept {
+        lifetimes: usize,
+        copied: bool,
+        pointer: Pointer,
+    },
 }
 
 /// How a value of a record's type crosses.

@@ -5,6 +5,7 @@
 use crate::__rydshift_extern_std::num::NonZero;
 use crate::__rydshift_extern_std::vec::Vec;
 
+use super::lend::{Held, Lent};
 use super::{Decode, Encode, Forget, Give, Input, Malformed, TooLong};
 
 macro_rules! numbers {
@@ -50,6 +51,12 @@ macro_rules! never_zero {
 
         impl Forget for NonZero<$integer> {
             fn forget(self) {}
+        }
+
+        impl<'held> Lent<'held> for NonZero<$integer> {
+            fn lend(input: &mut Input<'_>, _held: &'held Held) -> Result<Self, Malformed> {
+                Self::decode(input)
+            }
         }
     )*};
 }

@@ -1,5 +1,6 @@
-//! Allocations the program shares with an island: an `Rc` or an `Arc` whose value crosses as
-//! bytes, which a shared reference lends for the call and is the program's again after it.
+//! What a value that crosses to an island may hold that the program still holds after the call:
+//! an `Rc` or an `Arc` whose value crosses as bytes, one allocation both sides share, and a
+//! mutable reference, whose place the island's changes are read back into.
 
 use std::collections::BTreeSet;
 
@@ -14,29 +15,43 @@ pub fn holds_shared<'fields>(
     ty: &Type,
     fields_of: &impl Fn(SymbolId) -> Option<&'fields Fields>,
 ) -> bool {
-    holds_within(ty, fields_of, &mut BTreeSet::new())
+    let shared = |part: &Type| matches!(part, Type::Std(StdType::Rc, _));
+    holds_within(ty, fields_of, &shared, &mut BTreeSet::new())
+}
+
+/// Whether a value of `ty` may hold a mutable reference through any of its parts, as
+/// `holds_shared` walks them.
+pub fn holds_mutable_reference<'fields>(
+    ty: &Type,
+    fields_of: &impl Fn(SymbolId) -> Option<&'fields Fields>,
+) -> bool {
+    let mutable = |part: &Type| matches!(part, Type::Reference { mutable: true, .. });
+    holds_within(ty, fields_of, &mutable, &mut BTreeSet::new())
 }
 
 fn holds_within<'fields>(
     ty: &Type,
     fields_of: &impl Fn(SymbolId) -> Option<&'fields Fields>,
+    wanted: &impl Fn(&Type) -> bool,
     walked: &mut BTreeSet<SymbolId>,
 ) -> bool {
+    if wanted(ty) {
+        return true;
+    }
     match ty {
-        Type::Std(StdType::Rc, _) => true,
         Type::Std(_, arguments) | Type::Tuple(arguments) => arguments
             .iter()
-            .any(|argument| holds_within(argument, fields_of, walked)),
+            .any(|argument| holds_within(argument, fields_of, wanted, walked)),
         Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
-            holds_within(pointee, fields_of, walked)
+            holds_within(pointee, fields_of, wanted, walked)
         }
         Type::Slice(element) | Type::Array { element, .. } => {
-            holds_within(element, fields_of, walked)
+            holds_within(element, fields_of, wanted, walked)
         }
         Type::Adt(symbol, arguments, _) => {
             if arguments
                 .iter()
-                .any(|argument| holds_within(argument, fields_of, walked))
+                .any(|argument| holds_within(argument, fields_of, wanted, walked))
             {
                 return true;
             }
@@ -49,7 +64,7 @@ fn holds_within<'fields>(
                     variant
                         .fields
                         .iter()
-                        .any(|field| holds_within(&field.ty, fields_of, walked))
+                        .any(|field| holds_within(&field.ty, fields_of, wanted, walked))
                 })
             })
         }

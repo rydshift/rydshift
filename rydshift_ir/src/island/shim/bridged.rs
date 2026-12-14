@@ -4,8 +4,11 @@
 
 use super::super::classification::records::{Record, RecordCodec, RecordCrossing, RecordParameter};
 use super::WIRE_MODULE;
+use super::lent::read_lending;
 use super::records::generics;
 use super::rooted::extern_root;
+use super::wide::wide_codec;
+use crate::adt::Pointer;
 
 /// The codec of the linked crate `krate`.
 pub(super) fn host_wire(krate: &str) -> String {
@@ -13,13 +16,21 @@ pub(super) fn host_wire(krate: &str) -> String {
 }
 
 /// The impls of the codec `to` for a record's type, each written through the codec `from`: those
-/// that give a value where it `gives`, and those that read one and let go of it where it `lends`.
+/// that give a value where it `gives`, and those that read one, lend it and let go of it
+/// where it `lends`.
 pub(super) fn bridged_impls(
     record: &Record,
     (to, from): (&str, &str),
     gives: bool,
     lends: bool,
 ) -> String {
+    if let RecordCodec::Kept {
+        pointer: Pointer::Wide,
+        ..
+    } = record.codec
+    {
+        return wide_codec(record, (to, from));
+    }
     let mut source = String::new();
     if gives {
         let (encoding, encoded, required) = generics(record, &format!("{from}::Encode"));
@@ -40,6 +51,8 @@ pub(super) fn bridged_impls(
         source.push_str(&format!(
             "impl{forgetting} {to}::Forget for {forgotten}{required} {{ fn forget(self) {{ {from}::Forget::forget(self) }} }} "
         ));
+        let keeps = matches!(record.codec, RecordCodec::Kept { .. });
+        source.push_str(&read_lending(record, (to, from), keeps));
     }
     source
 }

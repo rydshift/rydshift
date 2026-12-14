@@ -114,14 +114,22 @@ impl<Value: Encode> Encode for Bound<Value> {
     }
 }
 
+/// Reads a bound as its codec does, its value as `value` reads it.
+pub fn take_bound<Value>(
+    input: &mut Input<'_>,
+    value: impl FnOnce(&mut Input<'_>) -> Result<Value, Malformed>,
+) -> Result<Bound<Value>, Malformed> {
+    match super::decode_variant(input)? {
+        INCLUDED => value(input).map(Bound::Included),
+        EXCLUDED => value(input).map(Bound::Excluded),
+        UNBOUNDED => Ok(Bound::Unbounded),
+        variant => Err(Malformed::Variant(variant)),
+    }
+}
+
 impl<Value: Decode> Decode for Bound<Value> {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        match super::decode_variant(input)? {
-            INCLUDED => Value::decode(input).map(Bound::Included),
-            EXCLUDED => Value::decode(input).map(Bound::Excluded),
-            UNBOUNDED => Ok(Bound::Unbounded),
-            variant => Err(Malformed::Variant(variant)),
-        }
+        take_bound(input, Value::decode)
     }
 }
 
@@ -153,7 +161,7 @@ impl<Value: Forget> Forget for Bound<Value> {
 // Whether a range ran out, which two equal in their ends may differ in, only an island's standard
 // library says.
 #[cfg(rydshift_tables)]
-mod inclusive {
+pub mod inclusive {
     use crate::__rydshift_extern_std::ops::RangeInclusive;
     use crate::__rydshift_extern_std::vec::Vec;
 
@@ -168,12 +176,20 @@ mod inclusive {
         }
     }
 
+    /// Reads a range as its codec does, each end as `index` reads one.
+    pub fn take_range<Index>(
+        input: &mut Input<'_>,
+        mut index: impl FnMut(&mut Input<'_>) -> Result<Index, Malformed>,
+    ) -> Result<RangeInclusive<Index>, Malformed> {
+        let start = index(input)?;
+        let end = index(input)?;
+        let exhausted = bool::decode(input)?;
+        Ok(RangeInclusive::rydshift_of(start, end, exhausted))
+    }
+
     impl<Index: Decode> Decode for RangeInclusive<Index> {
         fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-            let start = Index::decode(input)?;
-            let end = Index::decode(input)?;
-            let exhausted = bool::decode(input)?;
-            Ok(RangeInclusive::rydshift_of(start, end, exhausted))
+            take_range(input, Index::decode)
         }
     }
 

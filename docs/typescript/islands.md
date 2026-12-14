@@ -20,12 +20,11 @@ it crosses names it; one inside a record that holds itself refers to that record
 (`Island.recursive`, `makers.ts`) and is written where it is. A slice codec encodes either an array or
 a mutable slice view and decodes an owned array; `Option` and `Result` preserve that distinction for
 nested slices. Only the `write*` functions of `wire.ts` touch a writer's buffer, since making room
-may replace it. A `HashMap` or a `HashSet` of `RandomState` crosses as its state's keys, its room,
-its length and its entries in the order it iterates, and from the island the size of an entry, and
-is read back by inserting them in that order into a map of the same state, room and entry size
-(`hashed.ts`: `Island.hashMap`, `Island.hashSet`), which
-the island's standard library keeps in insertion order as `InsertedStore` does
-(`docs/islands/system.md`).
+may replace it. Each collection's codec takes it
+apart and makes it again as it is laid out (`island/collections.ts`, `docs/islands/functions.md`), so no
+comparison or hash of the program's runs. A mutable reference inside another value has a codec that
+records its place on the call's writer, and `Island.changed` reads back what each parameter recorded
+(`island/changing.ts`).
 
 What the host provides is listed twice, here and in the back end's `runtime/island_imports.rs`
 (`WasiFunction`, `ErrorFunction`, `ThreadImport`), which is what a built island's imports are checked

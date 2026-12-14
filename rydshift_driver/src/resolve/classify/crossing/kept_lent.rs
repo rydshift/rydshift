@@ -4,7 +4,7 @@
 
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::{ClauseKind, Region, Ty, TyKind, TypeVisitableExt, TypingEnv};
-use rydshift_ir::island::classification::crossing::{Access, Borrowed, Lend};
+use rydshift_ir::island::classification::crossing::{Access, Borrowed, HeldFor, Lend};
 use rydshift_ir::island::classification::refusals::{CannotCross, Why};
 
 use super::{Crosser, Refused, Walked};
@@ -19,7 +19,7 @@ pub(super) struct Declared<'item, 'tcx> {
 impl<'tcx> Crosser<'_, 'tcx> {
     /// Keeps what each value the island keeps, among what `def` gives back and what it may store
     /// a borrow in, may borrow of the parameters lent as bytes, as `lends` lends them, for as long
-    /// as the value lives. What is lent shared is kept so (`Lend::Kept`); what is changed and
+    /// as the value lives. What is lent shared is kept so (`HeldFor::Values`); what is changed and
     /// written back, and what holds an `io::Error`, whose payload is the host's for the call alone,
     /// cannot be. Nor is what holds a value the island keeps kept so: it is lent as a copy, which
     /// no handle may stand for.
@@ -162,11 +162,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 | Lend::Elements(_)
                 | Lend::Owned
                 | Lend::Taken(_)
-                | Lend::Lent
-                | Lend::Referenced
-                | Lend::LentElements
-                | Lend::Kept
-                | Lend::Changed
+                | Lend::Lent { .. }
                 | Lend::Formatter
                 | Lend::Proxy { .. } => return Err(refused()),
             }
@@ -178,17 +174,18 @@ impl<'tcx> Crosser<'_, 'tcx> {
     /// whether it can be kept.
     fn keep_parameter(&self, input: Ty<'tcx>, lend: &mut Lend) -> bool {
         match lend {
-            Lend::Lent | Lend::Kept if !self.holds_io_error(input) && !self.holds_kept(input) => {
-                *lend = Lend::Kept;
+            Lend::Lent {
+                changed: false,
+                held,
+            } if !self.holds_io_error(input) && !self.holds_kept(input) => {
+                if *held == HeldFor::Call {
+                    *held = HeldFor::Values;
+                }
                 true
             }
             Lend::Owned
             | Lend::Taken(_)
-            | Lend::Lent
-            | Lend::Referenced
-            | Lend::LentElements
-            | Lend::Kept
-            | Lend::Changed
+            | Lend::Lent { .. }
             | Lend::ChangedParts(_)
             | Lend::Handle(_)
             | Lend::Storing(_)
@@ -301,14 +298,7 @@ fn lent_regions<'tcx>(input: Ty<'tcx>, lend: &Lend) -> Vec<Region<'tcx>> {
         Lend::Handle(_) | Lend::Storing(_) | Lend::Elements(_) | Lend::Taken(_) => Vec::new(),
         Lend::ChangedParts(_) => outer_regions(input, 1),
         Lend::HandleReferenced(through) => outer_regions(input, *through),
-        Lend::Owned
-        | Lend::Lent
-        | Lend::Referenced
-        | Lend::LentElements
-        | Lend::Kept
-        | Lend::Changed
-        | Lend::Formatter
-        | Lend::Proxy { .. } => regions(input),
+        Lend::Owned | Lend::Lent { .. } | Lend::Formatter | Lend::Proxy { .. } => regions(input),
     }
 }
 

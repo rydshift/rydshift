@@ -11,7 +11,7 @@ use crate::__rydshift_extern_std::{convert::TryFrom, vec::Vec};
 #[cfg(any(unix, target_os = "wasi"))]
 use crate::__rydshift_extern_std::os::unix::ffi::OsStringExt;
 
-use super::lend::Lent;
+use super::lend::{Held, Lent};
 use super::{Decode, Encode, Input, Malformed, TooLong, encode_length};
 
 impl Encode for OsStr {
@@ -69,8 +69,8 @@ impl Decode for PathBuf {
 /// The bytes held for a borrowed `OsStr` or `Path`, whose wire form has no owned capacity.
 pub struct LentOsString(OsString);
 
-impl Decode for LentOsString {
-    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+impl LentOsString {
+    fn read(input: &mut Input<'_>) -> Result<Self, Malformed> {
         let length = input.length()?;
         Ok(LentOsString(OsString::from_vec(
             input.take(length)?.to_vec(),
@@ -79,17 +79,13 @@ impl Decode for LentOsString {
 }
 
 impl<'held> Lent<'held> for &'held OsStr {
-    type Held = LentOsString;
-
-    fn lend(held: &'held LentOsString) -> Result<Self, Malformed> {
-        Ok(held.0.as_os_str())
+    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
+        LentOsString::read(input).map(|text| held.hold(text).0.as_os_str())
     }
 }
 
 impl<'held> Lent<'held> for &'held Path {
-    type Held = LentOsString;
-
-    fn lend(held: &'held LentOsString) -> Result<Self, Malformed> {
-        Ok(Path::new(&held.0))
+    fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
+        <&'held OsStr>::lend(input, held).map(Path::new)
     }
 }

@@ -180,10 +180,9 @@ pub enum Kept {
     Owned {
         ty: String,
     },
-    /// A reference, read into what an export holds of a parameter of its type, and lent from
-    /// there: its type at `'static` as the export names it.
+    /// What borrows, read with what it borrows as a parameter of its type is, and held for as
+    /// long as it may live.
     Lent {
-        ty: String,
         lasting: Lasting,
     },
     /// A reference to a value the island keeps, by its handle, which the program holds for as

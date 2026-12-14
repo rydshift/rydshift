@@ -41,13 +41,12 @@ pub fn tuple_codec(length: usize) -> String {
 }
 
 /// The island's half of the byte codec, a module tree: each file by its path in the tree.
-pub const WIRE: [(&str, &str); 34] = [
+pub const WIRE: [(&str, &str); 33] = [
     ("mod.rs", include_str!("wire/mod.rs")),
     ("addresses.rs", include_str!("wire/addresses.rs")),
     ("boxed.rs", include_str!("wire/boxed.rs")),
     ("composed.rs", include_str!("wire/composed.rs")),
     ("duration.rs", include_str!("wire/duration.rs")),
-    ("elements.rs", include_str!("wire/elements.rs")),
     ("error.rs", include_str!("wire/error.rs")),
     ("exit_code.rs", include_str!("wire/exit_code.rs")),
     ("forget.rs", include_str!("wire/forget.rs")),
@@ -61,6 +60,7 @@ pub const WIRE: [(&str, &str); 34] = [
     ("island_values.rs", include_str!("wire/island_values.rs")),
     ("kept.rs", include_str!("wire/kept.rs")),
     ("lend.rs", include_str!("wire/lend.rs")),
+    ("lent_parts.rs", include_str!("wire/lent_parts.rs")),
     ("messages.rs", include_str!("wire/messages.rs")),
     ("ordered.rs", include_str!("wire/ordered.rs")),
     ("ordering.rs", include_str!("wire/ordering.rs")),
@@ -79,7 +79,6 @@ pub const WIRE: [(&str, &str); 34] = [
         "shared/pointers.rs",
         include_str!("wire/shared/pointers.rs"),
     ),
-    ("taken.rs", include_str!("wire/taken.rs")),
     (TUPLES, include_str!("wire/tuples.rs")),
     ("wrapped.rs", include_str!("wire/wrapped.rs")),
 ];

@@ -21,7 +21,8 @@ use rydshift_ir::types::{ArrayLength, IntType, Type};
 use crate::SwiftCodegen;
 use crate::runtime::island::{Codec, IslandMember};
 use crate::runtime::{IslandType, Runtime};
-use crate::swift::{Argument, Expression, Statement};
+use crate::swift::{Argument, Expression, Statement, Type as SwiftType};
+use crate::types::mutable_reference_is_object;
 
 /// The field of a value that stays in an island: the handle it is held by.
 pub(crate) const HANDLE: &str = "_handle";
@@ -139,6 +140,10 @@ impl SwiftCodegen<'_> {
                 mutable: false,
                 pointee,
             } => self.island_codec(pointee, span),
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } => self.changing_codec(pointee, span),
             Type::Slice(element) => applied(Codec::Slice, std::slice::from_ref(&**element)),
             Type::Std(StdType::Vec, arguments) => match arguments.first() {
                 Some(element) => applied(Codec::Vec, std::slice::from_ref(element)),
@@ -233,7 +238,6 @@ impl SwiftCodegen<'_> {
             | Type::Float(_)
             | Type::Parameter(_)
             | Type::Projection { .. }
-            | Type::Reference { mutable: true, .. }
             | Type::Array {
                 length: ArrayLength::Parameter(_) | ArrayLength::Computed(_),
                 ..
@@ -247,6 +251,34 @@ impl SwiftCodegen<'_> {
                     self.uncrossed(span, "a value of a type with no bytes to cross as")
                 }),
         }
+    }
+
+    /// The codec of a mutable reference to a `pointee` inside another value, which is read back
+    /// into the place it names once the call is over.
+    fn changing_codec(&self, pointee: &Type, span: SpanId) -> Option<Expression> {
+        let codec = self.island_codec(pointee, span)?;
+        if matches!(pointee, Type::Slice(_)) {
+            return Some(codecs(Codec::ChangingSlice).call(vec![codec]));
+        }
+        if self.stays_in_island(pointee) {
+            return Some(codecs(Codec::ChangingHandle).call(vec![codec]));
+        }
+        if !mutable_reference_is_object(pointee) {
+            return Some(codecs(Codec::Changing).call(vec![codec]));
+        }
+        let ty = self.swift_type(pointee, Some(span))?;
+        let replace = Expression::Closure {
+            params: vec![("lent".to_owned(), ty.clone()), ("left".to_owned(), ty)],
+            throws: None,
+            output: SwiftType::unit(),
+            body: vec![Statement::Assign {
+                target: Expression::name("_"),
+                value: Expression::name("lent")
+                    .member("replace")
+                    .call_labelled("with", Expression::name("left")),
+            }],
+        };
+        Some(codecs(Codec::ChangingObject).call(vec![codec, replace]))
     }
 
     /// Whether values of `symbol`, a type of the crate's, cross to its island as bytes: the

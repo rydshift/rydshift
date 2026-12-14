@@ -3,6 +3,7 @@
 
 use super::super::forget::Forget;
 use super::super::held::Held;
+use super::super::lend::{self, Lent};
 use super::super::{Decode, Encode, Give, Input, Malformed, TooLong};
 use super::{Change, Entry, ISLAND_LINK, Linked, Links, is_showing, with_links};
 
@@ -14,7 +15,7 @@ macro_rules! shared {
 
             use super::Forget;
             use super::{Change, Entry, Held, Linked, Links, with_links};
-            use super::{Decode, Encode, Give, Input, Malformed, TooLong};
+            use super::{Decode, Encode, Give, Input, Lent, Malformed, TooLong, lend};
 
             /// Where the value of `held` is, which names its allocation while it is held.
             fn address<Value: ?Sized>(held: &Pointer<Value>) -> usize {
@@ -239,6 +240,16 @@ macro_rules! shared {
                         };
                         Ok(held)
                     })
+                }
+            }
+
+            /// Behind a borrow it is the reference the program lent, which holds no borrow.
+            impl<'held, Value: ?Sized + Held + 'static> Lent<'held> for Pointer<Value> {
+                fn lend(
+                    input: &mut Input<'_>,
+                    _held: &'held lend::Held,
+                ) -> Result<Self, Malformed> {
+                    Self::decode(input)
                 }
             }
 

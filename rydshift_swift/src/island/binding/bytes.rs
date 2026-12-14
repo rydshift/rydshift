@@ -5,7 +5,7 @@ use rydshift_ir::item::{Function, Lending};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::super::wire::{decoded, encoded};
+use super::super::wire::{decoded, encoded, inout};
 use super::lent::Call;
 use super::proxied::{CallProxies, SLOT_MOVING};
 use super::{FreshNames, export_call, island_member};
@@ -48,6 +48,24 @@ impl SwiftCodegen<'_> {
             };
             let lent = self.lent(ty, name, *lending, names, &call)?;
             written.push(encoded(lent.codec, lent.value, &writer));
+            if !matches!(ty, Type::Reference { mutable: true, .. }) && self.lends_to_change(ty) {
+                let places = names.fresh("places");
+                written.push(Statement::Let {
+                    name: places.clone(),
+                    ty: None,
+                    value: Some(
+                        Expression::name(&writer)
+                            .member(IslandMember::Changes.as_str())
+                            .call(Vec::new()),
+                    ),
+                });
+                written_back.push(Statement::Expression(
+                    Expression::Name(places)
+                        .member(IslandMember::ReadChanges.as_str())
+                        .call(vec![inout(&changed)])
+                        .tried(),
+                ));
+            }
             written_back.extend(lent.back);
         }
         let begun = Some(island_member(IslandMember::Begin).call(Vec::new()));
@@ -130,5 +148,12 @@ impl SwiftCodegen<'_> {
         body.push(finished);
         body.push(Statement::Return(Some(Expression::Name(value))));
         Some(body)
+    }
+    /// Whether a value of `ty` may hold a mutable reference, whose place takes what the island
+    /// leaves there.
+    fn lends_to_change(&self, ty: &Type) -> bool {
+        rydshift_ir::island::shared::holds_mutable_reference(ty, &|symbol| {
+            self.context.index.adt(symbol).and_then(|adt| adt.fields())
+        })
     }
 }

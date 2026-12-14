@@ -42,6 +42,10 @@ pub(crate) enum IslandMember {
     Send,
     /// `Island.sendChanging`: one that writes back what it lent to be changed.
     SendChanging,
+    /// `IslandWriter.changes`: what the parameter just written lends to change inside it.
+    Changes,
+    /// `IslandChanges.read`: what reads that back.
+    ReadChanges,
     /// `Island.release`: the drop of a value that stays in the island.
     Release,
     /// `Island.copy`: the copy of a value of a `Copy` type that stays in the island.
@@ -105,6 +109,8 @@ impl IslandMember {
             IslandMember::Begin => "begin",
             IslandMember::Send => "send",
             IslandMember::SendChanging => "sendChanging",
+            IslandMember::Changes => "changes",
+            IslandMember::ReadChanges => "read",
             IslandMember::Release => "release",
             IslandMember::Copy => "copy",
             IslandMember::LendSlice => "lendSlice",
@@ -203,6 +209,14 @@ pub(crate) enum Codec {
     Shared,
     /// What a shared reference lends the island for the call, of the codec of what it lends.
     Lending,
+    /// A mutable reference inside another value: a `MutRef`, of the codec of what it refers to.
+    Changing,
+    /// One that is the object it refers to, of its codec and what makes it take another's contents.
+    ChangingObject,
+    /// One to a slice, the runtime's `MutSlice`, of the codec of the slice.
+    ChangingSlice,
+    /// One to a value that stays in the island, of the codec of its handle.
+    ChangingHandle,
     /// `start..end` of integers or `char`s, the runtime's `RustRange`, of the codec of its ends.
     Range,
     /// `start..end` of anything else, the runtime's `ValueRange`, of the codec of its ends.
@@ -272,6 +286,10 @@ impl Codec {
             Codec::ErrorObject => "errorObject",
             Codec::Shared => "shared",
             Codec::Lending => "lending",
+            Codec::Changing => "changing",
+            Codec::ChangingObject => "changingObject",
+            Codec::ChangingSlice => "changingSlice",
+            Codec::ChangingHandle => "changingHandle",
             Codec::Range => "range",
             Codec::ValueRange => "valueRange",
             Codec::RangeInclusive => "rangeInclusive",

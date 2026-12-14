@@ -56,6 +56,15 @@ pub enum IslandMember {
     Array,
     Option,
     Result,
+    /// A mutable reference inside another value, as the place it holds, the object it is, the
+    /// vector it is, or a slice.
+    Changing,
+    ChangingObject,
+    ChangingVec,
+    ChangingSlice,
+    /// What the parameter just written lends to change inside it, and what reads it back.
+    Changes,
+    Changed,
     /// An enum of no fields, by the names of its variants.
     Names,
     /// An enum, by what reads each of its variants.
@@ -282,6 +291,12 @@ impl IslandMember {
             Self::Array => "array",
             Self::Option => "option",
             Self::Result => "result",
+            Self::Changing => "changing",
+            Self::ChangingObject => "changingObject",
+            Self::ChangingVec => "changingVec",
+            Self::ChangingSlice => "changingSlice",
+            Self::Changes => "changes",
+            Self::Changed => "changed",
             Self::Names => "names",
             Self::Variant => "variant",
             Self::WriteVariant => "writeVariant",

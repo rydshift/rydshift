@@ -16,8 +16,14 @@ macro_rules! steps {
     ($name:literal, $make:expr) => {{
         println!("{}", $name);
         println!("next {:?}", $make.next());
-        println!("fold {}", $make.fold(0_u32, |sum, value| sum + u32::from(value)));
-        println!("try {:?}", $make.try_fold(0_u8, |sum, value| sum.checked_add(value)));
+        println!(
+            "fold {}",
+            $make.fold(0_u32, |sum, value| sum + u32::from(value))
+        );
+        println!(
+            "try {:?}",
+            $make.try_fold(0_u8, |sum, value| sum.checked_add(value))
+        );
         println!("count {}", $make.count());
         println!("vec {:?}", $make.collect::<Vec<u8>>());
         for value in $make {
@@ -29,8 +35,14 @@ macro_rules! steps {
 macro_rules! steps_back {
     ($make:expr) => {{
         println!("back {:?}", $make.next_back());
-        println!("rfold {}", $make.rfold(0_u32, |sum, value| sum + u32::from(value)));
-        println!("rtry {:?}", $make.try_rfold(0_u8, |sum, value| sum.checked_add(value)));
+        println!(
+            "rfold {}",
+            $make.rfold(0_u32, |sum, value| sum + u32::from(value))
+        );
+        println!(
+            "rtry {:?}",
+            $make.try_rfold(0_u8, |sum, value| sum.checked_add(value))
+        );
         println!("rev {:?}", $make.rev().collect::<Vec<u8>>());
     }};
 }
@@ -167,13 +179,16 @@ pub fn main() {
     };
     println!("{}", values.into_iter().chain([9]).fold(0, summing));
     println!("{}", values.iter().copied().chain(5..7).rfold(0, summing));
-    println!("{:?}", values.into_iter().chain([9]).reduce(
-        #[track_caller]
-        |left, right| {
-            at("reduced", Location::caller());
-            left.max(right)
-        }
-    ));
+    println!(
+        "{:?}",
+        values.into_iter().chain([9]).reduce(
+            #[track_caller]
+            |left, right| {
+                at("reduced", Location::caller());
+                left.max(right)
+            }
+        )
+    );
     let mut count = 0_u8;
     let mut counted = #[track_caller]
     |value: &u8| {

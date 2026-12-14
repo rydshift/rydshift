@@ -6,7 +6,7 @@ use std::path::Path;
 
 use rydshift_island::source;
 
-use super::classification::crossing::{Access, Borrowed, Crossing, Given, Lend};
+use super::classification::crossing::{Access, Borrowed, Crossing, Given, HeldFor, Lend};
 use super::classification::homes::{Home, Safety};
 use super::classification::proxies::Proxies;
 use super::manifest::SourceFile;
@@ -202,12 +202,11 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
     let mut held = String::new();
     let mut arguments = Vec::new();
     let mut changed = String::new();
-    let mut forgotten = String::new();
     for (index, lend) in params.iter().enumerate() {
         // The type of what is read is the function's to say: the export names none, but
         // that of a handle, which is an address whatever the value is.
         let (mutable, ty) = match lend {
-            Lend::Changed | Lend::ChangedParts(_) => ("mut ", String::new()),
+            Lend::ChangedParts(_) => ("mut ", String::new()),
             Lend::Handle(Access::Moved) => ("", format!(": {wire}::handle::Address")),
             Lend::Handle(Access::Copied | Access::Shared | Access::Mutable)
             | Lend::Storing(_)
@@ -215,23 +214,18 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
             Lend::Elements(_) => ("", format!(": {wire}::handle::Elements")),
             Lend::Formatter => ("", format!(": {wire}::format::Spec")),
             Lend::Proxy { .. } => ("", ": u64".to_owned()),
-            Lend::Owned
-            | Lend::Taken(_)
-            | Lend::Lent
-            | Lend::Referenced
-            | Lend::LentElements
-            | Lend::Kept => ("", String::new()),
+            Lend::Owned | Lend::Taken(_) | Lend::Lent { .. } => ("", String::new()),
         };
-        // What is lent for the call alone is read as such: an error the island keeps stays
-        // where the host holds it.
         let read = match lend {
-            Lend::Lent | Lend::Referenced | Lend::LentElements => {
-                format!("{wire}::io::lending(|| {wire}::Decode::decode(&mut input))?")
-            }
+            Lend::Lent { held, .. } => match held {
+                HeldFor::Call => format!("{wire}::lend::Held::new()"),
+                HeldFor::Values => {
+                    format!("unsafe {{ {wire}::kept::keep_shared({wire}::lend::Held::new()) }}")
+                }
+                HeldFor::Run => format!("{wire}::lend::Held::for_the_run()"),
+            },
             Lend::Taken(taken) | Lend::ChangedParts(taken) => take(taken, "&mut input", 0),
             Lend::Owned
-            | Lend::Kept
-            | Lend::Changed
             | Lend::Handle(_)
             | Lend::Storing(_)
             | Lend::HandleReferenced(_)
@@ -240,44 +234,14 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
             | Lend::Proxy { .. } => format!("{wire}::Decode::decode(&mut input)?"),
         };
         held.push_str(&format!("let {mutable}held{index}{ty} = {read}; "));
-        // What a value the island keeps may borrow is kept by each value the call gives.
-        if *lend == Lend::Kept {
+        // What is lent is held by what was made for it. What it owns is the function's.
+        if let Lend::Lent { held: until, .. } = lend {
+            let borrow = match until {
+                HeldFor::Call => "&",
+                HeldFor::Values | HeldFor::Run => "",
+            };
             held.push_str(&format!(
-                "let lent{index} = {wire}::lend::Lent::lend(unsafe {{ {wire}::kept::keep_shared(held{index}) }})?; "
-            ));
-        }
-        // What is lent is lent before the call, which it may not be: a field held as another
-        // type than its own is a fault of the codec.
-        if *lend == Lend::Lent {
-            held.push_str(&format!(
-                "let lent{index} = {wire}::lend::Lent::lend(&held{index})?; "
-            ));
-        }
-        // What a reference refers to, or each element of a slice that borrows, may hold what is
-        // owned, moved out of what was read: it is let go of after the call without the
-        // program's destructors, as what was read is.
-        let lending = match lend {
-            Lend::Referenced => Some(format!("{wire}::lend::Lent::lend")),
-            Lend::LentElements => Some(format!("{wire}::elements::LentElements::lend")),
-            Lend::Owned
-            | Lend::Taken(_)
-            | Lend::Lent
-            | Lend::Kept
-            | Lend::Changed
-            | Lend::ChangedParts(_)
-            | Lend::Handle(_)
-            | Lend::Storing(_)
-            | Lend::HandleReferenced(_)
-            | Lend::Elements(_)
-            | Lend::Formatter
-            | Lend::Proxy { .. } => None,
-        };
-        if let Some(lending) = lending {
-            held.push_str(&format!(
-                "let lent{index} = crate::__rydshift_extern_core::mem::ManuallyDrop::new({lending}(&held{index})?); "
-            ));
-            forgotten.push_str(&format!(
-                "{wire}::Forget::forget(crate::__rydshift_extern_core::mem::ManuallyDrop::into_inner(lent{index})); "
+                "let lent{index} = input.giving_up(|input| {wire}::lend::Lent::lend(input, {borrow}held{index}))?; "
             ));
         }
         // What a formatter is lent writes into text the export holds, and gives back.
@@ -290,10 +254,7 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
             |function: &str| format!("unsafe {{ {wire}::handle::{function}(held{index}) }}");
         arguments.push(match lend {
             Lend::Owned | Lend::Taken(_) => format!("held{index}"),
-            Lend::Lent | Lend::Kept => format!("lent{index}"),
-            Lend::Referenced => format!("&*lent{index}"),
-            Lend::LentElements => format!("&**lent{index}"),
-            Lend::Changed => format!("{wire}::lend::LentMut::lend(&mut held{index})"),
+            Lend::Lent { .. } => format!("lent{index}"),
             Lend::ChangedParts(_) => format!("&mut held{index}"),
             Lend::Handle(Access::Moved) => handed("take"),
             // A copy is read out of the box, which the host keeps.
@@ -315,8 +276,8 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
             }
         });
         match lend {
-            Lend::Changed => {
-                changed.push_str(&format!("{wire}::Give::give(held{index}, output)?; "));
+            Lend::Lent { changed: true, .. } => {
+                changed.push_str(&format!("held{index}.give_back(output)?; "));
             }
             Lend::ChangedParts(taken) => changed.push_str(&give(
                 &taken.given_back(),
@@ -332,10 +293,7 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
             }
             Lend::Owned
             | Lend::Taken(_)
-            | Lend::Lent
-            | Lend::Referenced
-            | Lend::LentElements
-            | Lend::Kept
+            | Lend::Lent { changed: false, .. }
             | Lend::Handle(_)
             | Lend::Storing(_)
             | Lend::HandleReferenced(_)
@@ -373,7 +331,7 @@ fn bytes_export(exported: &Exported<'_>, params: &[Lend], output: &Given) -> Str
         )
     };
     format!(
-        "{items}#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}() {{ {used}crate::{SUPPORT_MODULE}::answered(|input, output| {{ let _kept = {wire}::kept::Frame::enter(); let mut input = {wire}::Input::new(input); {types}{held}input.finish()?; {run}{forgotten}crate::__rydshift_extern_core::result::Result::<(), {wire}::Fault>::Ok(()) }}) }}",
+        "{items}#[unsafe(export_name = \"{export}\")] pub extern \"C\" fn {function}() {{ {used}crate::{SUPPORT_MODULE}::answered(|input, output| {{ let _kept = {wire}::kept::Frame::enter(); let mut input = {wire}::Input::new(input); {types}{held}input.finish()?; {run}crate::__rydshift_extern_core::result::Result::<(), {wire}::Fault>::Ok(()) }}) }}",
         export = exported.export,
         function = exported.function,
         types = proxies::types_read(exported.proxies),
@@ -453,6 +411,7 @@ mod records;
 pub mod rooted;
 mod taking;
 pub mod values;
+mod wide;
 
 pub use proxies::{proxies_path, slot_types};
 #[cfg(test)]

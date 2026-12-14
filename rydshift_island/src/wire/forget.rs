@@ -54,13 +54,16 @@ forgotten_as_dropped!(
     std::string::FromUtf8Error,
     super::format::Spec,
     super::handle::Address,
-    super::handle::Elements,
-    super::lend::LentString
+    super::handle::Elements
 );
 
 /// A reference owns nothing, so nothing of the program's drops with it: text kept for the run
 /// stays kept, and what a lent value borrows is let go of by what holds it.
 impl<Referred: ?Sized> Forget for &Referred {
+    fn forget(self) {}
+}
+
+impl<Referred: ?Sized> Forget for &mut Referred {
     fn forget(self) {}
 }
 
@@ -131,33 +134,5 @@ impl<Index: Forget> Forget for Range<Index> {
     fn forget(self) {
         self.start.forget();
         self.end.forget();
-    }
-}
-
-/// The copy an export holds of what it lends for the call alone, let go of without the
-/// program's destructors once the call is over.
-pub struct Copied<Value: Forget>(Option<Value>);
-
-impl<Value: Forget> Copied<Value> {
-    pub fn new(value: Value) -> Self {
-        Copied(Some(value))
-    }
-
-    /// The copy, which is there until it is let go of.
-    pub fn get(&self) -> Option<&Value> {
-        self.0.as_ref()
-    }
-}
-
-/// A copy inside another lets go of what it holds as it drops.
-impl<Value: Forget> Forget for Copied<Value> {
-    fn forget(self) {}
-}
-
-impl<Value: Forget> Drop for Copied<Value> {
-    fn drop(&mut self) {
-        if let Some(value) = self.0.take() {
-            value.forget();
-        }
     }
 }

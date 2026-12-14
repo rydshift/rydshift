@@ -8,6 +8,8 @@ public struct IslandWriter {
     /// What holds each value of a `Copy` type the bytes hand the island by its address, held as
     /// long as the bytes are, so the island reads the value before it is let go of.
     private(set) var kept: [IslandKept] = []
+    /// What reads back each place the parameter being written lends to be changed.
+    private var places: [(inout IslandReader) throws(Panic) -> Void] = []
 
     public init() {}
 
@@ -19,6 +21,17 @@ public struct IslandWriter {
     /// Holds `value` as long as the bytes are.
     mutating func keep(_ value: IslandKept) {
         kept.append(value)
+    }
+
+    /// Has `back` read what the island left of a place back into it.
+    mutating func change(_ back: @escaping (inout IslandReader) throws(Panic) -> Void) {
+        places.append(back)
+    }
+
+    /// What the parameter just written lends to change, read back after the call.
+    public mutating func changes() -> IslandChanges {
+        defer { places = [] }
+        return IslandChanges(recorded: places)
     }
 
     /// The bytes of an integer, least significant first.

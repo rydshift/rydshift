@@ -4,7 +4,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
-use rustc_hir::def_id::LocalDefId;
+use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{
     FloatTy, GenericParamDefKind, IntTy, Ty, TyCtxt, TyKind, TypingEnv, UintTy,
 };
@@ -34,7 +34,6 @@ mod kept_lent;
 mod lending;
 mod lived;
 mod normalized;
-mod owned;
 mod parts;
 mod payloads;
 pub(in crate::resolve) mod proxies;
@@ -246,6 +245,8 @@ pub(super) struct Crosser<'r, 'tcx> {
     payload_types: Option<Vec<Ty<'tcx>>>,
     /// Where the value being walked is.
     behind: Behind,
+    /// The structs and enums met that hold what borrows for as long as the program runs.
+    lasting_records: Vec<DefId>,
     /// What holds a shared allocation the value being walked holds.
     sharing: Sharing,
     /// The generic function whose proxies are being classified, which finds the families of
@@ -281,6 +282,7 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             payloads: BTreeMap::new(),
             payload_types: None,
             behind: Behind::Owned,
+            lasting_records: Vec::new(),
             sharing: Sharing::Held,
             finding: None,
         }

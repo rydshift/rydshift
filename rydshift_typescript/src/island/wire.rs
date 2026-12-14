@@ -139,6 +139,25 @@ impl<'a> TsCodegen<'_, 'a> {
                 mutable: false,
                 pointee,
             } => self.crossing_wire(pointee, crossing, span),
+            // A value that stays in the island is changed where it is: its handle is all that
+            // crosses.
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if matches!(crossing, Crossing::Island) => {
+                let codec = self.crossing_wire(pointee, crossing, span);
+                if self.stays_in_island(pointee) {
+                    return codec;
+                }
+                let member = match &**pointee {
+                    Type::Slice(_) => IslandMember::ChangingSlice,
+                    _ if self.reference_is_boxed(pointee) => IslandMember::Changing,
+                    // A vector keeps its capacity beside it, which the island may have grown.
+                    Type::Std(StdType::Vec, _) => IslandMember::ChangingVec,
+                    _ => IslandMember::ChangingObject,
+                };
+                self.js.call(self.island_member(member), [codec])
+            }
             // A slice of values that stay in the island is lent where they are.
             Type::Slice(element) if self.stays_in_island(element) => match crossing {
                 Crossing::Island => self.island_member(IslandMember::HandleElements),
