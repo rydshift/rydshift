@@ -295,8 +295,16 @@ export type { AtomicType, AtomicOrderingType } from "./sync/atomic/index.ts";
 export { AccessError, LocalKey, Thread } from "./thread/index.ts";
 export type { AccessErrorType, LocalKeyType } from "./thread/index.ts";
 
-export { Context, Future, Poll, Waker } from "./future/index.ts";
-export type { ContextType, FutureType, PollType, WakerType } from "./future/index.ts";
+export { Context, Future, Poll, RawWaker, RawWakerVTable, Waker } from "./future/index.ts";
+export type {
+	ContextType,
+	FutureType,
+	PollType,
+	RawWakerType,
+	RawWakerVTableType,
+	Wake,
+	WakerType,
+} from "./future/index.ts";
 export { Browser, host } from "./browser/index.ts";
 export type {
   Host,

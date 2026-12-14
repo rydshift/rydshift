@@ -242,6 +242,7 @@ pub(crate) fn erasure(trait_id: TraitId) -> Option<Erasure> {
         | StdTrait::BufRead
         | StdTrait::Seek
         | StdTrait::Termination
+        | StdTrait::Wake
         | StdTrait::ToOwned
         | StdTrait::SliceIndex
         | StdTrait::RangeBounds

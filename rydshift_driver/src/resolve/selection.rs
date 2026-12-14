@@ -401,6 +401,7 @@ fn std_trait_def_uncached(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId> 
         StdTrait::Freeze => lang.get(LangItem::Freeze),
         StdTrait::Tuple => lang.get(LangItem::Tuple),
         StdTrait::Termination => lang.get(LangItem::Termination),
+        StdTrait::Wake => tcx.get_diagnostic_item(Symbol::intern("Wake")),
         StdTrait::Any => tcx.get_diagnostic_item(Symbol::intern("Any")),
         StdTrait::ToString => tcx.get_diagnostic_item(Symbol::intern("ToString")),
         StdTrait::BuildHasher => tcx.get_diagnostic_item(Symbol::intern("BuildHasher")),

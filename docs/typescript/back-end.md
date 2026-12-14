@@ -94,9 +94,12 @@ reserves for the hint, then a `for_each` hands each field its part by its `exten
 dropping the parts after it. An `extend` of a standard collection by references to what it holds
 wraps the iterator in the adapter Rust's impl steps it through (`referenced_items`), cloning by the
 `Clone` the driver nests in the impl's proof. Formatting arguments and panic locations expose their
-standard copy, clone and formatting records; a waker its clone, which shares its data, and its
-`Debug`, which writes the addresses of its data and vtable as `fmt::Pointer` does (`fmt/pointer.ts`,
-`lang/address.ts`), and a context its `Debug`.
+standard copy, clone and formatting records. A waker is Rust's (`future/waker.ts`): data and a
+table of four functions, which the program writes (`RawWaker::new`), or the runtime makes of what
+an `Arc` shares and its `Wake`, of a closure or of a function pointer. A table in a static is an
+object of its own and a constant's is shared by every one of the same functions, so `will_wake`
+and `ptr::eq` answer as Rust's do; a waker's `Debug` writes the addresses of its data and table as
+`fmt::Pointer` does (`fmt/pointer.ts`, `lang/address.ts`).
 
 ## Places
 

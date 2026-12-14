@@ -285,6 +285,8 @@ impl Untranslated {
             | StdType::Future
             | StdType::Context
             | StdType::Waker
+            | StdType::RawWaker
+            | StdType::RawWakerVTable
             | StdType::Poll
             | StdType::Bound
             | StdType::Cow

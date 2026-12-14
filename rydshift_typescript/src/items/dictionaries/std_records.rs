@@ -322,6 +322,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.compile_type(&Type::Int(IntType::Usize)),
                 ],
             ),
+            // How the wakers made of an `Arc` of the value wake.
+            TraitId::Std(StdTrait::Wake) => self
+                .runtime_type_with_arguments(RuntimeType::Wake, vec![self.compile_type(self_ty)]),
             // What makes a hasher, as the runtime's, from the state.
             TraitId::Std(StdTrait::BuildHasher) => self.runtime_type_with_arguments(
                 RuntimeType::BuildHasher,

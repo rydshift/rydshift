@@ -20,6 +20,7 @@ mod arrays;
 mod from;
 pub(super) mod net;
 mod shaped;
+mod shared;
 
 /// A trait of the standard library whose impls of its own have their witness here.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

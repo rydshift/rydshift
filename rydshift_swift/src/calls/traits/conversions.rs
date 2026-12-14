@@ -153,6 +153,7 @@ impl<'ir> Lowering<'ir, '_> {
             | StdTraitMethodName::TypeId
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::Report
+            | StdTraitMethodName::Wake(_)
             | StdTraitMethodName::BuildHasher
             | StdTraitMethodName::HashOne => {
                 self.module

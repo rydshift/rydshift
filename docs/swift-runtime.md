@@ -207,7 +207,9 @@ generated state-machine subclass overrides `step(_:)`; the base steps it once pe
 unstarted, started, ended and dropped stages, and hands the body the location the poll was handed
 (`poll(_:at:)`, which a `#[track_caller]` body reads; the platform's executors poll with none,
 `poll(_:)`), and poisons it once its body panics, as Rust's coroutine is,
-and its `Poll`, `Waker` and `Context` are Rust's (`task/`), a `&mut Context` the object, which
+and its `Poll`, `Waker`, `RawWaker`, `RawWakerVTable` and `Context` are Rust's (`task/`), a waker
+data and a table of functions, the program's own or the runtime's for an `Arc`'s `WakeWitness`, a
+closure or a function pointer, a `&mut Context` the object, which
 an assignment through it changes in place (`replace(with:)`); its `Rc` (`rc/`) is an object over
 an allocation that counts its strong and weak references, and `Cell` and `RefCell` (`cell/`)
 objects. A cell whose value is in an island reads and writes it there (`island/IslandCells.swift`), and

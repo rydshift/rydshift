@@ -44,7 +44,9 @@
     iter_partition_in_place,
     proc_macro_expand,
     rt,
-    libstd_sys_internals
+    libstd_sys_internals,
+    waker_fn,
+    waker_from_fn_ptr
 )]
 #![expect(
     internal_features,
@@ -420,6 +422,7 @@ pub mod trait_concrete_bounds;
 pub mod vec_slices;
 pub mod viewed_crossings;
 pub mod waker_debug;
+pub mod wakers;
 pub mod wide_derives;
 
 // Names a program chooses that the generated code also has a use for

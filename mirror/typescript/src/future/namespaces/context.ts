@@ -2,4 +2,4 @@
 export {
 	fromWaker,
 	DebugContext as Debug,
-} from "../future.ts";
+} from "../waker.ts";

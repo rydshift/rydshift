@@ -3,115 +3,10 @@ import type { Location } from "../lang/location.ts";
 import { stdAt } from "../lang/std-site.ts";
 import { FUTURE_POLL_AFTER_END } from "../lang/std-locations.ts";
 import { deref, type Ref } from "../lang/ref.ts";
-import type { Clone, Debug } from "../lang/traits.ts";
-import { address } from "../lang/address.ts";
-import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../fmt/builders.ts";
-import { pointer } from "../fmt/pointer.ts";
+import { Context, noop } from "./waker.ts";
 
 /** `std::task::Poll<T>`, shaped like any other Rust enum with a payload. */
 export type Poll<T> = { readonly tag: "Ready"; readonly 0: T } | { readonly tag: "Pending" };
-
-/**
- * `std::task::Waker`: what tells the executor polling a task to poll it again. One made by
- * `Waker::noop`, or by a program that drives its futures itself, does nothing.
- */
-export class Waker {
-	readonly wakeup: (() => void) | undefined;
-	/** What stands for the waker's vtable, whose address is the vtable's. */
-	readonly vtable: object;
-	/** How many wakers share the closure a program's waker calls, and what drops it with the last. */
-	readonly shared: { count: number; readonly release: () => void } | undefined;
-
-	constructor(
-		wakeup?: () => void,
-		vtable: object = wakeup === undefined ? NOOP_VTABLE : WAKING_VTABLE,
-		release?: () => void,
-	) {
-		this.wakeup = wakeup;
-		this.vtable = vtable;
-		this.shared = release === undefined ? undefined : { count: 1, release };
-	}
-}
-
-const NOOP_VTABLE = {};
-const NOOP_CLONE_VTABLE = {};
-const WAKING_VTABLE = {};
-
-export function noop(): Waker {
-	return NOOP_WAKER;
-}
-
-export function wake(waker: Waker): undefined {
-	waker.wakeup?.();
-}
-
-/** `Waker::wake`, which takes the waker: it is dropped once it has woken its task, or panicked. */
-export function wakeOwned(waker: Waker): undefined {
-	try {
-		waker.wakeup?.();
-	} finally {
-		dropWaker(waker);
-	}
-}
-
-/** `waker_fn`: a waker that calls `wakeup`, which `dropWakeup` drops with the last of its clones. */
-export function calling<F extends () => void>(wakeup: F, dropWakeup?: (wakeup: F) => void): Waker {
-	return new Waker(wakeup, WAKING_VTABLE, dropWakeup === undefined ? undefined : () => dropWakeup(wakeup));
-}
-
-/** Drops the waker, and what it calls where no other shares it. */
-export function dropWaker(waker: Waker): undefined {
-	const { shared } = waker;
-	if (shared === undefined) return;
-	shared.count -= 1;
-	if (shared.count === 0) shared.release();
-}
-
-const NOOP_WAKER = new Waker();
-const NOOP_CLONE = new Waker(undefined, NOOP_CLONE_VTABLE);
-
-/**
- * A clone shares the waker's data, as Rust's does: the waker itself, which nothing changes. The
- * no-op waker's clone function returns a waker whose vtable is the library's own promoted
- * constant, another allocation than the one `Waker::noop` gives a program built as cargo builds it.
- */
-export const CloneWaker: Clone<Waker> = {
-	clone: (value) => {
-		if (value.shared !== undefined) value.shared.count += 1;
-		return value.wakeup === undefined ? NOOP_CLONE : value;
-	},
-};
-
-/** Rust's `Debug`, the addresses of its data and its vtable: no data for a waker that does nothing. */
-export const DebugWaker: Debug<Waker> = {
-	fmt: (waker, formatter) => {
-		const data = waker.wakeup === undefined ? 0n : address(waker);
-		let builder = fieldDebugStruct(debugStruct(formatter, "Waker"), "data", data, DebugPointer);
-		builder = fieldDebugStruct(builder, "vtable", address(waker.vtable), DebugPointer);
-		return finishDebugStruct(builder);
-	},
-};
-
-const DebugPointer: Debug<bigint> = { fmt: (value, formatter) => pointer(formatter, value) };
-
-/** `std::task::Context`. */
-export class Context {
-	readonly waker: Waker;
-
-	constructor(waker: Waker) {
-		this.waker = waker;
-	}
-}
-
-/** Rust's `Debug`, of its waker. */
-export const DebugContext: Debug<Context> = {
-	fmt: (context, formatter) =>
-		finishDebugStruct(fieldDebugStruct(debugStruct(formatter, "Context"), "waker", context.waker, DebugWaker)),
-};
-
-export function fromWaker(waker: Waker): Context {
-	return new Context(waker);
-}
 
 /** The body of an async block: a generator resumed with the poll context. */
 export type Coroutine<T> = (context: Context) => Generator<undefined, T, Context>;
@@ -230,7 +125,7 @@ export function poll<T>(future: Future<T>, context: Context, at?: Location): Pol
  */
 export function drive(value: unknown): unknown {
 	if (!(value instanceof Future)) return value;
-	const context = new Context(NOOP_WAKER);
+	const context = new Context(noop());
 	while (true) {
 		const polled = stepFuture(value, context);
 		if (polled.tag === "Ready") return polled[0];

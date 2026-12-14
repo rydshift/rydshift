@@ -214,6 +214,8 @@ fn naming_count(std_type: StdType) -> usize {
         | StdType::Future
         | StdType::Context
         | StdType::Waker
+        | StdType::RawWaker
+        | StdType::RawWakerVTable
         | StdType::RangeView
         | StdType::Poll
         | StdType::ControlFlow

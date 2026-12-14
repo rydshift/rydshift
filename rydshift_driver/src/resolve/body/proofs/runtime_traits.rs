@@ -56,6 +56,7 @@ impl ProofCx<'_, '_> {
                     | StdTrait::Product
                     | StdTrait::Extend
                     | StdTrait::Termination
+                    | StdTrait::Wake
                     | StdTrait::RangeBounds
                     | StdTrait::SliceIndex
                     | StdTrait::Try

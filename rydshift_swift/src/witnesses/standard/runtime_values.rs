@@ -5,7 +5,7 @@ use rydshift_ir::types::Type;
 
 use super::super::Witnessed;
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{Runtime, Wakers};
 
 impl SwiftCodegen<'_> {
     pub(super) fn runtime_value_witness(
@@ -50,11 +50,36 @@ impl SwiftCodegen<'_> {
             },
             RuntimeValueKind::Waker => match witnessed {
                 Witnessed::Clone | Witnessed::Format(FmtTrait::Debug) => {
-                    Some(member(Runtime::Waker))
+                    Some(member(Runtime::Wakers(Wakers::Waker)))
                 }
                 Witnessed::Format(_)
                 | Witnessed::Copy
                 | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash
+                | Witnessed::Hasher => absent(),
+            },
+            RuntimeValueKind::RawWaker => match witnessed {
+                Witnessed::PartialEq | Witnessed::Format(FmtTrait::Debug) => {
+                    Some(member(Runtime::Wakers(Wakers::RawWaker)))
+                }
+                Witnessed::Format(_)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash
+                | Witnessed::Hasher => absent(),
+            },
+            RuntimeValueKind::RawWakerVTable => match witnessed {
+                Witnessed::Clone | Witnessed::Copy => {
+                    Some(copied(Runtime::Wakers(Wakers::RawWakerVTable)))
+                }
+                Witnessed::PartialEq | Witnessed::Format(FmtTrait::Debug) => {
+                    Some(member(Runtime::Wakers(Wakers::RawWakerVTable)))
+                }
+                Witnessed::Format(_)
                 | Witnessed::PartialOrd
                 | Witnessed::Ord
                 | Witnessed::Hash
@@ -80,6 +105,8 @@ pub(super) enum RuntimeValueKind {
     Arguments,
     Location,
     Waker,
+    RawWaker,
+    RawWakerVTable,
     Context,
 }
 
@@ -95,6 +122,10 @@ impl RuntimeValueKind {
             Some(Self::Location)
         } else if *std_type == StdType::Waker {
             Some(Self::Waker)
+        } else if *std_type == StdType::RawWaker {
+            Some(Self::RawWaker)
+        } else if *std_type == StdType::RawWakerVTable {
+            Some(Self::RawWakerVTable)
         } else if *std_type == StdType::Context {
             Some(Self::Context)
         } else {

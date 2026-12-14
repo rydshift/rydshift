@@ -257,6 +257,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::Future
                 | StdType::Context
                 | StdType::Waker
+                | StdType::RawWaker
+                | StdType::RawWakerVTable
                 | StdType::RangeView
                 | StdType::Poll
                 | StdType::Bound

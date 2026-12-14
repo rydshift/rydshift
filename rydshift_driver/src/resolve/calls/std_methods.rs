@@ -1,5 +1,6 @@
 //! A call of a method of a standard trait, through the proof of the impl it selects.
 
+use rustc_hir::def::DefKind;
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgsRef, TraitRef as RustTraitRef, Ty, TyKind};
 use rustc_span::Span;
@@ -9,6 +10,7 @@ use rydshift_ir::call::{Call, CallItem, Proof, ProofSource, TraitId, TraitMethod
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::collection::CollectionFunction;
+use rydshift_ir::std_item::future::FutureFunction;
 use rydshift_ir::std_item::io::{IoFunction, IoStream, IoWriteMethod};
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::{StdTrait, StdType};
@@ -65,6 +67,20 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         } else {
             method.trait_id == StdTrait::IoWrite && IoStream::of_writer(writer).is_some()
         }
+    }
+
+    /// `item`, or what stands for it in the value of a static: a waker's table made there is a
+    /// table of its own, and one made anywhere else a constant's.
+    pub(super) fn of_static(&self, item: StdItem) -> StdItem {
+        if item == StdItem::Future(FutureFunction::RawWakerVTableNew)
+            && matches!(
+                self.resolver.tcx.def_kind(self.owner),
+                DefKind::Static { .. }
+            )
+        {
+            return StdItem::Future(FutureFunction::RawWakerVTableOfStatic);
+        }
+        item
     }
 
     /// A method of `io::Write` on a handle of a standard stream or its lock, by reference or
@@ -171,6 +187,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::Seek(_)
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::Report
+            | StdTraitMethodName::Wake(_)
             | StdTraitMethodName::BuildHasher
             | StdTraitMethodName::HashOne => self.ty(self_ty, span),
         };
@@ -255,6 +272,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | StdTraitMethodName::Seek(_)
                 | StdTraitMethodName::RangeBounds(_)
                 | StdTraitMethodName::Report
+                | StdTraitMethodName::Wake(_)
                 | StdTraitMethodName::BuildHasher
                 | StdTraitMethodName::HashOne,
                 _,

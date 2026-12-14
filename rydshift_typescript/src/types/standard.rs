@@ -97,19 +97,14 @@ impl<'a> TsCodegen<'_, 'a> {
                     .map(|argument| self.compile_type(argument))
                     .collect(),
             ),
-            Type::Std(StdType::Future | StdType::Poll, arguments) => {
-                let output = arguments
-                    .first()
-                    .map_or_else(|| js.ty_never(), |inner| self.compile_type(inner));
-                let runtime = if matches!(ty, Type::Std(StdType::Future, _)) {
-                    RuntimeType::Future
-                } else {
-                    RuntimeType::Poll
-                };
-                self.runtime_type_with_arguments(runtime, vec![output])
+            Type::Std(StdType::Future, arguments) => {
+                self.wrapper_type(RuntimeType::Future, arguments)
             }
+            Type::Std(StdType::Poll, arguments) => self.wrapper_type(RuntimeType::Poll, arguments),
             Type::Std(StdType::Context, _) => self.runtime_type(RuntimeType::Context),
             Type::Std(StdType::Waker, _) => self.runtime_type(RuntimeType::Waker),
+            Type::Std(StdType::RawWaker, _) => self.runtime_type(RuntimeType::RawWaker),
+            Type::Std(StdType::RawWakerVTable, _) => self.runtime_type(RuntimeType::RawWakerVTable),
             Type::Std(StdType::Pin, arguments) => arguments
                 .first()
                 .map_or_else(|| js.ty_never(), |inner| self.compile_type(inner)),

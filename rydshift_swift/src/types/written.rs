@@ -1,7 +1,7 @@
 //! The Swift type each of Rust's types is written as.
 
 use crate::SwiftCodegen;
-use crate::runtime::{IslandType, Runtime};
+use crate::runtime::{IslandType, Runtime, Wakers};
 use crate::swift::Type as SwiftType;
 use rydshift_ir::call::TraitId;
 use rydshift_ir::host::HostType;
@@ -108,7 +108,11 @@ impl SwiftCodegen<'_> {
                 Runtime::Poll.ty(self.swift_types(arguments.get(..1).unwrap_or_default(), span)?)
             }
             Type::Std(StdType::Context, _) => Runtime::Context.ty(Vec::new()),
-            Type::Std(StdType::Waker, _) => Runtime::Waker.ty(Vec::new()),
+            Type::Std(StdType::Waker, _) => Runtime::Wakers(Wakers::Waker).ty(Vec::new()),
+            Type::Std(StdType::RawWaker, _) => Runtime::Wakers(Wakers::RawWaker).ty(Vec::new()),
+            Type::Std(StdType::RawWakerVTable, _) => {
+                Runtime::Wakers(Wakers::RawWakerVTable).ty(Vec::new())
+            }
             Type::Std(StdType::Pin, arguments) => match arguments.first() {
                 Some(pinned) => self.swift_type(pinned, span)?,
                 None => {

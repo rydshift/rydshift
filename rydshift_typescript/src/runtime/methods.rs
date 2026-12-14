@@ -32,6 +32,18 @@ impl FutureMethod {
             Self::Wake => "wake",
             Self::WakeOwned => "wakeOwned",
             Self::Calling => "calling",
+            Self::OfRaw => "ofRaw",
+            Self::OfParts => "ofParts",
+            Self::OfFunction => "ofFunction",
+            Self::OfShared => "ofShared",
+            Self::RawOfShared => "rawOfShared",
+            Self::Data => "data",
+            Self::VTable => "vtable",
+            Self::WillWake => "willWake",
+            Self::WakeByRef => "wakeByRef",
+            Self::Of => "of",
+            Self::OfStatic => "ofStatic",
+            Self::Promoted => "promoted",
             Self::Promise => "promise",
             Self::Caller => "caller",
         }
@@ -217,6 +229,23 @@ pub enum FutureMethod {
     WakeOwned,
     /// A waker that calls a closure.
     Calling,
+    /// A waker made of a raw one, of its parts, of a function pointer and of an `Arc`.
+    OfRaw,
+    OfParts,
+    OfFunction,
+    OfShared,
+    RawOfShared,
+    /// What a waker is made of, and whether another wakes what it does.
+    Data,
+    VTable,
+    WillWake,
+    /// A call of `Wake::wake_by_ref`, the impl's own or the trait's.
+    WakeByRef,
+    /// `RawWaker::new`.
+    Of,
+    /// `RawWakerVTable::new`, of a static or of a constant.
+    OfStatic,
+    Promoted,
     /// What drives a future to the promise a JavaScript caller gets.
     Promise,
     /// The caller's location of a `#[track_caller]` async body: the poll's resuming it.

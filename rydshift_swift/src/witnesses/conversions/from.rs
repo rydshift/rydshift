@@ -5,15 +5,14 @@
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::generics::TraitRef;
 use rydshift_ir::std_item::collection::CollectionKind;
-use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::non_zero::integer_of;
-use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Ty, Type};
 
 use super::super::runtime_type;
 use super::net::net_from;
+use super::shared::stream_from;
 use crate::SwiftCodegen;
 use crate::runtime::{Conversion, Reading, Runtime};
 use crate::swift::Type as SwiftType;
@@ -138,6 +137,9 @@ impl SwiftCodegen<'_> {
         }
         if let Some(address) = net_from(source, target) {
             return Some(address);
+        }
+        if let Some(waker) = self.waker_from(source, target, proof, span) {
+            return waker;
         }
         if let Some(stream) = stream_from(source, target) {
             return Some(stream);
@@ -465,24 +467,4 @@ impl Conversion {
     fn read(self, arguments: Vec<SwiftType>) -> SwiftType {
         runtime_type(Runtime::Conversion(self), arguments)
     }
-}
-
-/// The witness of a child's stream made of a descriptor the program holds.
-fn stream_from(source: &Type, target: &Type) -> Option<SwiftType> {
-    let (Type::Std(held, _), Type::Std(StdType::Process(ProcessType::Stdio), _)) = (source, target)
-    else {
-        return None;
-    };
-    let name = match held {
-        StdType::Fs(FsType::File) => "FromFile",
-        StdType::Process(ProcessType::ChildStdin) => "FromChildStdin",
-        StdType::Process(ProcessType::ChildStdout) => "FromChildStdout",
-        StdType::Process(ProcessType::ChildStderr) => "FromChildStderr",
-        StdType::Stdout => "FromStdout",
-        StdType::Stderr => "FromStderr",
-        _ => return None,
-    };
-    Some(
-        runtime_type(Runtime::ProcessHeld(ProcessType::Stdio), Vec::new()).member(name, Vec::new()),
-    )
 }

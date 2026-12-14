@@ -95,7 +95,8 @@ impl StdTrait {
             | Self::Extend
             | Self::RangeBounds
             | Self::SliceIndex
-            | Self::Termination => false,
+            | Self::Termination
+            | Self::Wake => false,
         }
     }
 
@@ -198,6 +199,7 @@ impl StdTrait {
             "core::ops::range::RangeBounds" => Self::RangeBounds,
             "core::sync::atomic::AtomicPrimitive" => Self::AtomicPrimitive,
             "std::process::Termination" => Self::Termination,
+            "alloc::task::Wake" => Self::Wake,
             "core::slice::index::SliceIndex" => Self::SliceIndex,
             _ => return ViewTrait::parse(path).map(Self::View),
         })
@@ -314,6 +316,7 @@ impl StdTrait {
             | Self::DerefPure
             | Self::Any
             | Self::Termination
+            | Self::Wake
             | Self::View(_)
             | Self::ToString
             | Self::ToOwned

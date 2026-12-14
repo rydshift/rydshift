@@ -4,17 +4,14 @@ import { asRef, cell, fieldRef, indexRef, isRef, ref } from "../src/lang/ref.ts"
 import { some, unwrapSome } from "../src/option/option.ts";
 import { err, ok } from "../src/result/result.ts";
 import {
-	Context,
 	Future,
-	Waker,
 	drive as driveFuture,
 	drop as dropFuture,
 	fromCoroutine as fromCoroutineFuture,
-	fromWaker as fromWakerContext,
-	noop as noopWaker,
 	poll as pollFuture,
 	ready as readyFuture,
 } from "../src/future/future.ts";
+import { Context, Waker, fromWaker as fromWakerContext, noop as noopWaker } from "../src/future/waker.ts";
 import { Formatter, toString as toStringFormatter } from "../src/fmt/fmt.ts";
 import { ExitCode, Process, Option, Result, Str, Closure, RefRecord, I32, type ResultType } from "../src/index.ts";
 

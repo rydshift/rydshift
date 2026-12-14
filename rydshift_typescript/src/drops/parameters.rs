@@ -88,6 +88,7 @@ pub(crate) fn carries_associated_glue(trait_id: TraitId) -> bool {
             | StdTrait::DerefPure
             | StdTrait::AtomicPrimitive
             | StdTrait::Termination
+            | StdTrait::Wake
             | StdTrait::Any
             | StdTrait::DerefMut
             | StdTrait::IndexMut

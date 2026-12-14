@@ -208,6 +208,8 @@ runtime_names! {
         Location => "Location",
         Future => "Future",
         Waker => "Waker",
+        RawWaker => "RawWaker",
+        RawWakerVTable => "RawWakerVTable",
         Context => "Context",
         Poll => "Poll",
         Bound => "Bound",

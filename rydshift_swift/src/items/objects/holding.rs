@@ -268,6 +268,7 @@ impl SwiftCodegen<'_> {
                 ],
             ),
             StdTrait::Fmt(_)
+            | StdTrait::Wake
             | StdTrait::Clone
             | StdTrait::Copy
             | StdTrait::PartialEq

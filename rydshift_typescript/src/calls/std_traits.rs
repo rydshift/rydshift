@@ -69,6 +69,9 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         match method {
             StdTraitMethodName::HashOne => return self.hash_one_call(proofs, arguments, span),
+            StdTraitMethodName::Wake(method) => {
+                return self.wake_call(method, proof, arguments, span);
+            }
             // `report` and `build_hasher` are the record's, which the impl of the value's type
             // makes, an object's among them.
             StdTraitMethodName::Report | StdTraitMethodName::BuildHasher => {
@@ -228,6 +231,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 }
                 StdTraitMethodName::Hasher(_)
                 | StdTraitMethodName::RangeBounds(_)
+                | StdTraitMethodName::Wake(_)
                 | StdTraitMethodName::IoRead(_)
                 | StdTraitMethodName::BufRead(_)
                 | StdTraitMethodName::Seek(_)
@@ -395,6 +399,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::Report
+            | StdTraitMethodName::Wake(_)
             | StdTraitMethodName::BuildHasher
             | StdTraitMethodName::HashOne => None,
             StdTraitMethodName::Write(_)

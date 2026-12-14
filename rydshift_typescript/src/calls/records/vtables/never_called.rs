@@ -43,6 +43,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdTrait::IntoIterator => return self.iterable_object_record(vtable, span),
             StdTrait::SliceIndex => return self.slice_index_object_record(object, span),
             StdTrait::Fmt(_)
+            | StdTrait::Wake
             | StdTrait::Clone
             | StdTrait::Copy
             | StdTrait::PartialEq

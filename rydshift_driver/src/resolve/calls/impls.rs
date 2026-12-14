@@ -67,6 +67,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | FutureFunction::GetContext
                 | FutureFunction::WakerNoop
                 | FutureFunction::WakerFn
+                | FutureFunction::RawWakerNew
+                | FutureFunction::RawWakerVTableNew
+                | FutureFunction::RawWakerVTableOfStatic
+                | FutureFunction::WakerFromRaw
+                | FutureFunction::WakerNew
+                | FutureFunction::WakerFromFunction
+                | FutureFunction::WakerData
+                | FutureFunction::WakerVTable
+                | FutureFunction::WakerWillWake
                 | FutureFunction::ContextFromWaker
                 | FutureFunction::ContextWaker
                 | FutureFunction::WakerWake

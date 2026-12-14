@@ -92,6 +92,7 @@ impl<'ir> Lowering<'ir, '_> {
                 method,
                 StdTraitMethodName::RangeBounds(_)
                     | StdTraitMethodName::Report
+                    | StdTraitMethodName::Wake(_)
                     | StdTraitMethodName::BuildHasher
                     | StdTraitMethodName::HashOne
             )

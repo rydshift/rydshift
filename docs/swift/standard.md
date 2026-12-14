@@ -3,8 +3,8 @@
 ## Formatting and text
 
 Formatting arguments and panic locations carry their standard copy, clone and formatting witnesses;
-a waker its clone, which shares its data, and its `Debug`, which writes the addresses of its data
-and vtable as `fmt::Pointer` does (`Formatter.pointer`), and a context its `Debug`. Mutable text
+a waker its clone, which its table makes, and its `Debug`, which writes the addresses of its data
+and table as `fmt::Pointer` does (`Formatter.pointer`), and a context its `Debug`. Mutable text
 writes in-place ASCII case conversions back through its `MutRef`. Standard iterable witnesses retain
 drop glue for unconsumed option and deque elements, and standard sums and products compose through
 options, results, integer wrappers and durations.

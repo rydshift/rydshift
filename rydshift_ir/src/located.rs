@@ -82,6 +82,7 @@ pub fn reached(item: &CallItem) -> Reached {
             | StdTraitMethodName::Seek(_)
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::Report
+            | StdTraitMethodName::Wake(_)
             | StdTraitMethodName::BuildHasher
             | StdTraitMethodName::HashOne => Reached::Unlocated,
         },
@@ -277,6 +278,7 @@ pub fn bound_hands_location(trait_id: StdTrait) -> bool {
         | StdTrait::Extend
         | StdTrait::RangeBounds
         | StdTrait::AtomicPrimitive
-        | StdTrait::Termination => false,
+        | StdTrait::Termination
+        | StdTrait::Wake => false,
     }
 }

@@ -365,6 +365,8 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::Receiver
         | StdType::Context
         | StdType::Waker
+        | StdType::RawWaker
+        | StdType::RawWakerVTable
         | StdType::FmtArguments
         | StdType::FmtArgument
         | StdType::Formatter

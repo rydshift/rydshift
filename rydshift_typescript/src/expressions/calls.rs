@@ -315,6 +315,7 @@ impl<'a> TsCodegen<'_, 'a> {
  | StdTraitMethodName::Seek(_)
                 | StdTraitMethodName::RangeBounds(_)
                 | StdTraitMethodName::Report
+                | StdTraitMethodName::Wake(_)
                 | StdTraitMethodName::BuildHasher
                 | StdTraitMethodName::HashOne => self.standard_trait_call(
                     StdTraitCall {

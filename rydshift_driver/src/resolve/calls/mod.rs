@@ -294,7 +294,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     Err(unsupported) => return *unsupported,
                 }
             } else {
-                match StdItem::parse(&path).or_else(|| self.io_write_item(&path, generic_args)) {
+                match StdItem::parse(&path)
+                    .map(|item| self.of_static(item))
+                    .or_else(|| self.io_write_item(&path, generic_args))
+                {
                     // An operator the standard library implements for a `NonZero` is its
                     // integer's, applied to what each `NonZero` holds.
                     Some(item)

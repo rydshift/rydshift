@@ -152,6 +152,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Product
                 | StdTrait::Extend
                 | StdTrait::RangeBounds
+                | StdTrait::Wake
                 | StdTrait::AtomicPrimitive,
             ) => {
                 self.error(

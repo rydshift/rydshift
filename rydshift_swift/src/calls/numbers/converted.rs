@@ -68,9 +68,15 @@ impl Lowering<'_, '_> {
                     .tried(),
             );
         }
-        // A child's stream is made of a descriptor the program holds, by the runtime's witness.
-        if matches!(target, Type::Std(StdType::Process(ProcessType::Stdio), _))
-            && source != target
+        // A child's stream is made of a descriptor the program holds, and a waker of what an
+        // `Arc` shares, by the runtime's witness.
+        if matches!(
+            target,
+            Type::Std(
+                StdType::Process(ProcessType::Stdio) | StdType::Waker | StdType::RawWaker,
+                _
+            )
+        ) && source != target
             && let Some(from) = from_proof(proofs)
         {
             return Some(

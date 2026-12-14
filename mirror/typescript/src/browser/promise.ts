@@ -1,4 +1,5 @@
-import { CloneWaker, Context, dropWaker, type Poll, wakeOwned } from "../future/future.ts";
+import type { Poll } from "../future/future.ts";
+import { CloneWaker, type Context, dropWaker, wakeOwned, type Waker } from "../future/waker.ts";
 import { panic } from "../lang/panic.ts";
 import { err, ok } from "../result/result.ts";
 import type { Result } from "../result/result.ts";

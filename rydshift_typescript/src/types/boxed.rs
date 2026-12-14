@@ -83,6 +83,8 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
                     | StdType::Pin
                     | StdType::Context
                     | StdType::Waker
+                    | StdType::RawWaker
+                    | StdType::RawWakerVTable
                     | StdType::SliceIter
                     | StdType::SliceIterMut
                     | StdType::Range

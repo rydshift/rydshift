@@ -214,6 +214,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | TraitRecordMember::UpperHex
             | TraitRecordMember::Pointer
             | TraitRecordMember::Termination
+            | TraitRecordMember::Wake
             | TraitRecordMember::IntoIterator
             | TraitRecordMember::From
             | TraitRecordMember::TryFrom
@@ -376,6 +377,8 @@ pub(crate) fn fixed_namespace(ty: &Type, program: &TsProgram) -> Option<RuntimeV
         Type::Std(StdType::Formatter, _) => RuntimeValue::Formatter,
         Type::Std(StdType::PanicLocation, _) => RuntimeValue::Location,
         Type::Std(StdType::Waker, _) => RuntimeValue::Waker,
+        Type::Std(StdType::RawWaker, _) => RuntimeValue::RawWaker,
+        Type::Std(StdType::RawWakerVTable, _) => RuntimeValue::RawWakerVTable,
         Type::Std(StdType::Context, _) => RuntimeValue::Context,
         Type::Std(StdType::IpAddr, _) => RuntimeValue::IpAddr,
         Type::Std(StdType::Ipv4Addr, _) => RuntimeValue::Ipv4Addr,

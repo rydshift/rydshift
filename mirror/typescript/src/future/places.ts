@@ -1,7 +1,8 @@
 // The record of `Future` for code generic over the future, which lends the place it holds it in.
 import type { Location } from "../lang/location.ts";
 import { type Ref, reborrowed } from "../lang/ref.ts";
-import type { Context, Poll } from "./future.ts";
+import type { Poll } from "./future.ts";
+import type { Context } from "./waker.ts";
 
 /** The record of `Future` as generic code takes it: `poll`, and the glue of the output where it has one. */
 export interface FutureRecord<F, T> {

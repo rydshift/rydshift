@@ -188,7 +188,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdTrait::Extend
                     | StdTrait::RangeBounds
                     | StdTrait::SliceIndex
-                    | StdTrait::Termination,
+                    | StdTrait::Termination
+                    | StdTrait::Wake,
                 )
                 | TraitId::User(_) => self.trait_record(proof, span),
             })

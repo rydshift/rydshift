@@ -12,6 +12,21 @@ pub enum FutureFunction {
     WakerFn,
     ContextFromWaker,
     ContextWaker,
+    /// `RawWaker::new`.
+    RawWakerNew,
+    /// `RawWakerVTable::new`, where `&RawWakerVTable::new(…)` borrows a constant.
+    RawWakerVTableNew,
+    /// `RawWakerVTable::new` in the value of a static, which is a table of its own.
+    RawWakerVTableOfStatic,
+    /// `Waker::from_raw`.
+    WakerFromRaw,
+    /// `Waker::new`.
+    WakerNew,
+    /// `Waker::from_fn_ptr`.
+    WakerFromFunction,
+    WakerData,
+    WakerVTable,
+    WakerWillWake,
     /// `Waker::wake_by_ref`.
     WakerWake,
     /// `Waker::wake`, which takes the waker.
@@ -48,6 +63,14 @@ impl FutureFunction {
             "core::task::wake::Waker::wake_by_ref" => Some(Self::WakerWake),
             "core::task::wake::Waker::wake" => Some(Self::WakerWakeOwned),
             "alloc::task::waker_fn" => Some(Self::WakerFn),
+            "core::task::wake::RawWaker::new" => Some(Self::RawWakerNew),
+            "core::task::wake::RawWakerVTable::new" => Some(Self::RawWakerVTableNew),
+            "core::task::wake::Waker::from_raw" => Some(Self::WakerFromRaw),
+            "core::task::wake::Waker::new" => Some(Self::WakerNew),
+            "core::task::wake::Waker::from_fn_ptr" => Some(Self::WakerFromFunction),
+            "core::task::wake::Waker::data" => Some(Self::WakerData),
+            "core::task::wake::Waker::vtable" => Some(Self::WakerVTable),
+            "core::task::wake::Waker::will_wake" => Some(Self::WakerWillWake),
             "alloc::boxed::Box::pin" => Some(Self::BoxPin),
             "core::pin::Pin::into_inner" | "core::pin::Pin::into_inner_unchecked" => {
                 Some(Self::PinIntoInner)

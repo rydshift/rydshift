@@ -90,6 +90,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::ExtendOne
             | StdTraitMethodName::ExtendReserve
             | StdTraitMethodName::Report
+            | StdTraitMethodName::Wake(_)
             | StdTraitMethodName::BuildHasher
             | StdTraitMethodName::HashOne => {
                 return self.rejected(span, "rydshift: an accumulation of another trait");

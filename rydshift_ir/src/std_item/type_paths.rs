@@ -143,6 +143,8 @@ impl StdType {
             "core::marker::PhantomData" => Self::PhantomData,
             "core::future::ResumeTy" | "core::task::wake::Context" => Self::Context,
             "core::task::wake::Waker" => Self::Waker,
+            "core::task::wake::RawWaker" => Self::RawWaker,
+            "core::task::wake::RawWakerVTable" => Self::RawWakerVTable,
             "core::task::poll::Poll" => Self::Poll,
             "core::ops::control_flow::ControlFlow" => Self::ControlFlow,
             "core::ops::range::Bound" => Self::Bound,

@@ -58,6 +58,8 @@ pub(super) fn nested_std_namespace(std_type: StdType) -> Option<RuntimeValue> {
         StdType::FmtArguments => RuntimeValue::Fmt,
         StdType::PanicLocation => RuntimeValue::Location,
         StdType::Waker => RuntimeValue::Waker,
+        StdType::RawWaker => RuntimeValue::RawWaker,
+        StdType::RawWakerVTable => RuntimeValue::RawWakerVTable,
         StdType::String
         | StdType::Vec
         | StdType::SliceIter

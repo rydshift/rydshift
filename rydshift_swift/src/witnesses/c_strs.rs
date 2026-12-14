@@ -141,6 +141,7 @@ impl SwiftCodegen<'_> {
                 | StdTrait::RangeBounds
                 | StdTrait::AtomicPrimitive
                 | StdTrait::Termination
+                | StdTrait::Wake
                 | StdTrait::SliceIndex => return None,
             };
             // `IntoStringError`'s source keeps the layout of the `Utf8Error` it is, which the proof
@@ -268,6 +269,7 @@ impl SwiftCodegen<'_> {
             | StdTrait::RangeBounds
             | StdTrait::AtomicPrimitive
             | StdTrait::Termination
+            | StdTrait::Wake
             | StdTrait::SliceIndex => None,
         }
     }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { Context, type Poll, Waker } from "../src/future/future.ts";
+import type { Poll } from "../src/future/future.ts";
+import { Context, Waker } from "../src/future/waker.ts";
 import { future, type FutureRecord, pinnedFuture } from "../src/future/places.ts";
 import { borrowed, heldBy } from "../src/lang/closure.ts";
 import { asRef, cell, type Ref } from "../src/lang/ref.ts";

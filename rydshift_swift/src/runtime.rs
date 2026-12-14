@@ -14,6 +14,7 @@ mod reading;
 pub(crate) mod thrown;
 mod tries;
 mod viewed;
+mod wakers;
 
 use rydshift_ir::std_item::process::ProcessType;
 
@@ -27,6 +28,7 @@ pub(crate) use programs::{Arithmetic, Form, ProgramName, SideHolder, SideMember,
 pub(crate) use reading::Reading;
 pub(crate) use tries::Tries;
 pub(crate) use viewed::Viewed;
+pub(crate) use wakers::Wakers;
 
 /// The Swift module of the runtime.
 pub(crate) const MODULE: &str = "RydshiftMirror";
@@ -280,7 +282,7 @@ pub(crate) enum Runtime {
     FutureWitness,
     Polled,
     Context,
-    Waker,
+    Wakers(Wakers),
     RustString,
     SharedError,
     SharedReference,

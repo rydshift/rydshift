@@ -145,6 +145,8 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::CharToUppercase
         | StdType::RangeFull
         | StdType::PhantomData
+        | StdType::RawWaker
+        | StdType::RawWakerVTable
         | StdType::Context
         | StdType::RangeView
         | StdType::Windows

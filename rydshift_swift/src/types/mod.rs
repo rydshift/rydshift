@@ -118,6 +118,8 @@ pub(crate) fn changed_in_place(ty: &Type) -> bool {
                 | StdType::Future
                 | StdType::Context
                 | StdType::Waker
+                | StdType::RawWaker
+                | StdType::RawWakerVTable
                 | StdType::Rc
                 | StdType::Cell
                 | StdType::RefCell
@@ -241,6 +243,8 @@ pub(crate) fn replaceable(ty: &Type) -> bool {
                 | StdType::Future
                 | StdType::Context
                 | StdType::Waker
+                | StdType::RawWaker
+                | StdType::RawWakerVTable
                 | StdType::Rc
                 | StdType::Cell
                 | StdType::RefCell

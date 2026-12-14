@@ -1,7 +1,7 @@
 //! Which methods of the standard library's traits a witness has, by what name, and what each is
 //! handed beside its operands.
 
-use rydshift_ir::call::std_methods::{RangeBoundsMethod, StdTraitMethodName};
+use rydshift_ir::call::std_methods::{RangeBoundsMethod, StdTraitMethodName, WakeMethod};
 use rydshift_ir::std_item::fmt::Written;
 use rydshift_ir::std_item::io::{BufReadMethod, IoReadMethod, IoWriteMethod, SeekMethod};
 use rydshift_ir::std_item::traits::ViewTrait;
@@ -17,6 +17,8 @@ pub(super) fn witnessed_name(method: StdTraitMethodName) -> Option<&'static str>
         StdTraitMethodName::ToString => "toString",
         StdTraitMethodName::ToOwned => "toOwned",
         StdTraitMethodName::Report => "report",
+        StdTraitMethodName::Wake(WakeMethod::Wake) => "wake",
+        StdTraitMethodName::Wake(WakeMethod::WakeByRef) => "wakeByRef",
         StdTraitMethodName::BuildHasher => "buildHasher",
         StdTraitMethodName::HashOne => "hashOne",
         StdTraitMethodName::Deref => "deref",
@@ -138,6 +140,7 @@ pub(super) fn takes_iterated(method: StdTraitMethodName) -> bool {
         | StdTraitMethodName::Seek(_)
         | StdTraitMethodName::RangeBounds(_)
         | StdTraitMethodName::Report
+        | StdTraitMethodName::Wake(_)
         | StdTraitMethodName::BuildHasher
         | StdTraitMethodName::HashOne => false,
     }

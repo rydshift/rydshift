@@ -387,7 +387,7 @@ impl Runtime {
             Runtime::FutureWitness => "FutureWitness",
             Runtime::Polled => "Polled",
             Runtime::Context => "Context",
-            Runtime::Waker => "Waker",
+            Runtime::Wakers(wakers) => wakers.as_str(),
             Runtime::RustString => "RustString",
             Runtime::Slices => "Slices",
             Runtime::SliceRangeAccess => "SliceRangeAccess",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Context, Waker } from "../src/index.ts";
+import { Context, RawWaker, type RawWakerType, RawWakerVTable, Rc, type Wake, Waker } from "../src/index.ts";
 import { DEFAULT_SPEC, type FormatSpec, Formatter, StringSink } from "../src/fmt/fmt.ts";
 import { pointer } from "../src/fmt/pointer.ts";
 
@@ -42,5 +42,62 @@ describe("Waker and Context", () => {
 		expect(events).toEqual(["woken", "woken"]);
 		Waker.drop(clone);
 		expect(events).toEqual(["woken", "woken", "dropped"]);
+	});
+
+	it("wake what an `Arc` shares, and drop it with the last of them", () => {
+		const events: string[] = [];
+		interface Task {
+			readonly name: string;
+		}
+		const task: Task = { name: "task" };
+		const record: Wake<Task> = {
+			wake: (waker) => {
+				events.push(`${waker.value.name} woken of ${Rc.strongCount(waker)}`);
+				if (Rc.drop(waker)) events.push("dropped by its wake");
+			},
+		};
+		const shared = Rc.new(task);
+		const waker = Waker.ofShared(record, Rc.clone(shared), (value) => events.push(`${value.name} dropped`));
+		const again = Waker.ofShared(record, Rc.clone(shared), (value) => events.push(`${value.name} dropped`));
+		expect(Waker.willWake(waker, again)).toBe(true);
+		const clone = Waker.Clone.clone(waker);
+		expect(Waker.willWake(waker, clone)).toBe(false);
+		expect(Waker.willWake(clone, Waker.Clone.clone(clone))).toBe(true);
+		expect(Rc.strongCount(shared)).toBe(5);
+		// The trait's `wake_by_ref` wakes a clone.
+		Waker.wake(waker);
+		Waker.wakeOwned(waker);
+		expect(events).toEqual(["task woken of 6", "task woken of 5"]);
+	});
+
+	it("call a program's own table", () => {
+		const events: string[] = [];
+		const table = RawWakerVTable.ofStatic(
+			(data): RawWakerType => {
+				events.push("clone");
+				return RawWaker.of(data, table);
+			},
+			() => events.push("wake"),
+			() => events.push("wake_by_ref"),
+			() => events.push("drop"),
+		);
+		const waker = Waker.ofRaw(RawWaker.of(null, table));
+		const clone = Waker.Clone.clone(waker);
+		expect(Waker.willWake(waker, clone)).toBe(true);
+		Waker.wake(waker);
+		Waker.wakeOwned(clone);
+		Waker.drop(waker);
+		expect(events).toEqual(["clone", "wake_by_ref", "wake", "drop"]);
+		expect(RawWakerVTable.PartialEq.eq(Waker.vtable(waker), table)).toBe(true);
+		expect(written((formatter) => RawWaker.Debug.fmt(RawWaker.of(null, table), formatter))).toContain(
+			"RawWaker { data: 0x0, vtable: RawWakerVTable { clone: 0x",
+		);
+	});
+
+	it("find one table for a constant evaluated twice", () => {
+		const clone = (data: unknown): RawWakerType => RawWaker.of(data, RawWakerVTable.promoted(clone, ignored, ignored, ignored));
+		const ignored = (): void => undefined;
+		const made = () => RawWakerVTable.promoted(clone, ignored, ignored, ignored);
+		expect(made()).toBe(made());
 	});
 });

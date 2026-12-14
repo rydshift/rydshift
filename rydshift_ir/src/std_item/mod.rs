@@ -178,6 +178,9 @@ pub enum StdType {
     Future,
     Context,
     Waker,
+    /// `task::RawWaker` and its `RawWakerVTable`: what a waker is made of.
+    RawWaker,
+    RawWakerVTable,
     Poll,
     /// `core::ops::ControlFlow<B, C>`, the result of branching a `Try` value.
     ControlFlow,
@@ -459,6 +462,8 @@ pub enum StdTrait {
     AtomicPrimitive,
     /// `process::Termination`: the status a value ends the process with, as `main` returns it.
     Termination,
+    /// `task::Wake`: how the wakers made of an `Arc` of a value wake.
+    Wake,
     /// `slice::SliceIndex<T>`: what indexes a slice or text, a position or a range of them,
     /// whose `Output` is what it reaches. Generic code hands it to `get` and to `Index`.
     SliceIndex,

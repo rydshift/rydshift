@@ -1,7 +1,8 @@
 // A future of Rust's as a promise of JavaScript's, for a function a JavaScript caller awaits:
 // the runtime polls it on the event loop, again whenever its waker is woken, until it is ready.
 
-import { Context, type Future, Waker, stepFuture } from "./future.ts";
+import { type Future, stepFuture } from "./future.ts";
+import { Context, Waker } from "./waker.ts";
 
 /**
  * A promise of what `future` gives. It is first polled on a microtask, and again on one each

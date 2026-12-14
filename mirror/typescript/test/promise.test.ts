@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { type Context, drive, fromCoroutine, wake } from "../src/future/future.ts";
+import { drive, fromCoroutine } from "../src/future/future.ts";
+import { type Context, wake } from "../src/future/waker.ts";
 import { promise, promisedFuture } from "../src/future/promise.ts";
 import { RustPanic, panic } from "../src/lang/panic.ts";
 

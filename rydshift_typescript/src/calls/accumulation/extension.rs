@@ -410,6 +410,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::Description
             | StdTraitMethodName::Cause
             | StdTraitMethodName::Report
+            | StdTraitMethodName::Wake(_)
             | StdTraitMethodName::BuildHasher
             | StdTraitMethodName::HashOne
             | StdTraitMethodName::Hasher(_)

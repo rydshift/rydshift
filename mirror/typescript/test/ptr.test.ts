@@ -127,7 +127,7 @@ describe("raw pointers", () => {
 	it("writes an address as `{:p}` and `{:#p}` do", () => {
 		expect(render(null, ThinPointer())).toBe("0x0");
 		expect(render(null, ThinPointer(), { alternate: true })).toBe("0x0000000000000000");
-		expect(render(null, DynPointer())).toBe("0x0");
+		expect(render(null, DynPointer())).toBe("Pointer { addr: 0x0, metadata: DynMetadata(0x0) }");
 		const point = {};
 		expect(render(point, ThinPointer())).toBe(`0x${address(point).toString(16)}`);
 	});

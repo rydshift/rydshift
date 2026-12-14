@@ -1,6 +1,6 @@
 //! The standard library's trait methods a call names, parsed from their paths.
 
-use super::std_methods::{RangeBoundsMethod, StdTraitMethod, StdTraitMethodName};
+use super::std_methods::{RangeBoundsMethod, StdTraitMethod, StdTraitMethodName, WakeMethod};
 use crate::std_item::StdTrait;
 use crate::std_item::fmt::{FmtTrait, Written};
 use crate::std_item::hasher::HasherMethod;
@@ -70,6 +70,14 @@ impl StdTraitMethod {
             "core::fmt::Display::fmt" => Self {
                 trait_id: StdTrait::Fmt(FmtTrait::Display),
                 method: StdTraitMethodName::Format(FmtTrait::Display),
+            },
+            "alloc::task::Wake::wake" => Self {
+                trait_id: StdTrait::Wake,
+                method: StdTraitMethodName::Wake(WakeMethod::Wake),
+            },
+            "alloc::task::Wake::wake_by_ref" => Self {
+                trait_id: StdTrait::Wake,
+                method: StdTraitMethodName::Wake(WakeMethod::WakeByRef),
             },
             "std::process::Termination::report" => Self {
                 trait_id: StdTrait::Termination,

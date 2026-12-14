@@ -1,4 +1,5 @@
-import { Context, type Poll, Waker } from "../future/future.ts";
+import type { Poll } from "../future/future.ts";
+import { Context, Waker } from "../future/waker.ts";
 import { entry } from "./boundary.ts";
 
 /** A scope the program runs in: a window, or a worker's global. */

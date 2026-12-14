@@ -22,7 +22,8 @@ import type {
 	Window as BoundWindow,
 } from "../src/browser/globals.ts";
 import { pollPromise, promise, promiseResult } from "../src/browser/promise.ts";
-import { Context, noop, type Poll, wake, Waker } from "../src/future/future.ts";
+import type { Poll } from "../src/future/future.ts";
+import { Context, noop, wake, Waker } from "../src/future/waker.ts";
 import { owning } from "../src/lang/closure.ts";
 import { RustPanic } from "../src/lang/panic.ts";
 

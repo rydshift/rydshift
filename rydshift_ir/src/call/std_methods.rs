@@ -63,10 +63,21 @@ pub enum StdTraitMethodName {
     RangeBounds(RangeBoundsMethod),
     /// `Termination::report`.
     Report,
+    /// `Wake::wake` or `wake_by_ref`.
+    Wake(WakeMethod),
     /// `BuildHasher::build_hasher`: a hasher made by the impl.
     BuildHasher,
     /// `BuildHasher::hash_one`: the impl's own, or the hash of the value by a hasher it makes.
     HashOne,
+}
+
+/// A method of `Wake`, each of the `Arc` a waker is made of.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum WakeMethod {
+    /// `wake`, which takes the `Arc`.
+    Wake,
+    /// `wake_by_ref`, which the trait gives as waking a clone.
+    WakeByRef,
 }
 
 /// A method of `RangeBounds`.

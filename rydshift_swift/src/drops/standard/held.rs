@@ -228,6 +228,8 @@ impl Held {
             | StdType::CharToUppercase
             | StdType::RangeFull
             | StdType::PhantomData
+            | StdType::RawWaker
+            | StdType::RawWakerVTable
             | StdType::Context
             | StdType::RangeView
             | StdType::Windows

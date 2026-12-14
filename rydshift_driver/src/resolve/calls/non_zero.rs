@@ -195,6 +195,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StdTraitMethodName::Hasher(_)
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::Report
+            | StdTraitMethodName::Wake(_)
             | StdTraitMethodName::BuildHasher
             | StdTraitMethodName::HashOne => return None,
             StdTraitMethodName::Write(_)

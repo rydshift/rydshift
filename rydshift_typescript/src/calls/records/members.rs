@@ -92,6 +92,7 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::DerefPure
                 | StdTrait::AtomicPrimitive
                 | StdTrait::Termination
+                | StdTrait::Wake
                 | StdTrait::Binary(_)
                 | StdTrait::Unary(_)
                 | StdTrait::From
@@ -153,6 +154,7 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::Future) => TraitRecordMember::Future.as_str(),
             TraitId::Std(StdTrait::Any) => TraitRecordMember::Any.as_str(),
             TraitId::Std(StdTrait::Termination) => TraitRecordMember::Termination.as_str(),
+            TraitId::Std(StdTrait::Wake) => TraitRecordMember::Wake.as_str(),
             TraitId::Std(StdTrait::SliceIndex) => TraitRecordMember::SliceIndex.as_str(),
             TraitId::Std(StdTrait::IntoIterator) => TraitRecordMember::IntoIterator.as_str(),
             TraitId::Std(StdTrait::Unary(op)) => TraitRecordMember::of_unary(op).as_str(),
@@ -270,6 +272,7 @@ pub(crate) fn runtime_bound(trait_id: TraitId) -> bool {
                     | StdTrait::TryInto
                     | StdTrait::FromIterator
                     | StdTrait::Termination
+                    | StdTrait::Wake
                     | StdTrait::Try
                     | StdTrait::FromResidual
                     | StdTrait::Residual
@@ -320,6 +323,7 @@ pub(crate) fn runtime_dictionary(trait_id: TraitId) -> bool {
             | StdTrait::RangeBounds
             | StdTrait::SliceIndex
             | StdTrait::Termination
+            | StdTrait::Wake
             | StdTrait::Deref
             | StdTrait::DerefMut
             | StdTrait::IndexMut

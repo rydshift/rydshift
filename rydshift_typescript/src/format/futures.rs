@@ -187,6 +187,36 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.runtime_member(RuntimeValue::Waker, FutureMethod::WakeOwned.as_str()),
                 values,
             ),
+            FutureFunction::RawWakerNew => self.js.call(
+                self.runtime_member(RuntimeValue::RawWaker, FutureMethod::Of.as_str()),
+                values,
+            ),
+            FutureFunction::RawWakerVTableNew => self.js.call(
+                self.runtime_member(
+                    RuntimeValue::RawWakerVTable,
+                    FutureMethod::Promoted.as_str(),
+                ),
+                values,
+            ),
+            FutureFunction::RawWakerVTableOfStatic => self.js.call(
+                self.runtime_member(
+                    RuntimeValue::RawWakerVTable,
+                    FutureMethod::OfStatic.as_str(),
+                ),
+                values,
+            ),
+            FutureFunction::WakerFromRaw => self.waker_call(FutureMethod::OfRaw, values),
+            FutureFunction::WakerNew => self.waker_call(FutureMethod::OfParts, values),
+            FutureFunction::WakerFromFunction => self.waker_call(FutureMethod::OfFunction, values),
+            FutureFunction::WakerData => {
+                self.waker_call(FutureMethod::Data, self.waker_reads(values))
+            }
+            FutureFunction::WakerVTable => {
+                self.waker_call(FutureMethod::VTable, self.waker_reads(values))
+            }
+            FutureFunction::WakerWillWake => {
+                self.waker_call(FutureMethod::WillWake, self.waker_reads(values))
+            }
             // What the closure holds is dropped with the last waker that calls it.
             FutureFunction::WakerFn => {
                 let glue = arguments

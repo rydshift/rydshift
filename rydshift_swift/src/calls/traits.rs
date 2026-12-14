@@ -438,6 +438,13 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 None
             }
+            StdTraitMethodName::Wake(_) => {
+                self.module.error(
+                    span,
+                    "rydshift: a `Wake` method call bypassed witness dispatch",
+                );
+                None
+            }
             StdTraitMethodName::Report => {
                 self.module.error(
                     span,

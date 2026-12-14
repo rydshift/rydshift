@@ -366,6 +366,8 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::Future
         | StdType::Context
         | StdType::Waker
+        | StdType::RawWaker
+        | StdType::RawWakerVTable
         | StdType::Poll
         | StdType::Bound
         | StdType::Cow

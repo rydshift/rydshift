@@ -10,9 +10,14 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use crate::body::Lowering;
-use crate::runtime::Runtime;
+use crate::runtime::{Runtime, Wakers};
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::{mutable_reference_is_object, runtime_future_output};
+
+/// The runtime's waker, as a value.
+fn waker() -> SwiftExpression {
+    Runtime::Wakers(Wakers::Waker).value()
+}
 
 impl<'ir> Lowering<'ir, '_> {
     /// The call `call` of `function`, with `arguments`, which gives a value of `ty`.
@@ -102,7 +107,23 @@ impl<'ir> Lowering<'ir, '_> {
                     }
                 }
             }
-            FutureFunction::WakerNoop => Runtime::Waker.value().member("noop"),
+            FutureFunction::WakerNoop => waker().member("noop"),
+            FutureFunction::RawWakerNew => Runtime::Wakers(Wakers::RawWaker)
+                .value()
+                .call(vec![operand()?, operand()?]),
+            FutureFunction::RawWakerVTableNew => Runtime::Wakers(Wakers::RawWakerVTable)
+                .value()
+                .member("promoted")
+                .call(vec![operand()?, operand()?, operand()?, operand()?]),
+            FutureFunction::RawWakerVTableOfStatic => Runtime::Wakers(Wakers::RawWakerVTable)
+                .value()
+                .call(vec![operand()?, operand()?, operand()?, operand()?]),
+            FutureFunction::WakerFromRaw => waker().call_labelled("raw", operand()?),
+            FutureFunction::WakerNew => waker().call(vec![operand()?, operand()?]),
+            FutureFunction::WakerFromFunction => waker().call_labelled("function", operand()?),
+            FutureFunction::WakerData => operand()?.member("data"),
+            FutureFunction::WakerVTable => operand()?.member("vtable"),
+            FutureFunction::WakerWillWake => operand()?.member("willWake").call(vec![operand()?]),
             FutureFunction::ContextFromWaker => {
                 Runtime::Context.value().call_with(vec![Argument {
                     label: Some("fromWaker".to_owned()),
@@ -125,7 +146,7 @@ impl<'ir> Lowering<'ir, '_> {
                     label: Some("calling".to_owned()),
                     value: wakeup,
                 };
-                Runtime::Waker.value().call_with(match dropping {
+                waker().call_with(match dropping {
                     Some(dropping) => vec![
                         calling,
                         Argument {
