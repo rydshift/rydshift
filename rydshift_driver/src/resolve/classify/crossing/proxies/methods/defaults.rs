@@ -36,6 +36,10 @@ impl<'tcx> Crosser<'_, 'tcx> {
         if !tcx.defaultness(def).has_value() {
             return false;
         }
+        // The default the island runs is the one it calls: the program took it for its type.
+        if slots.is_of(def) {
+            return true;
+        }
         if idle(tcx, def) || names_unstable(tcx, def, |feature| self.resolver.enables(feature)) {
             return true;
         }

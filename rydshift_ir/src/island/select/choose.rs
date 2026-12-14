@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use super::super::classification::refusals::CannotCross;
 use super::super::classification::{Audience, Candidate, Classification, Owner, Reach};
-use super::{Export, follow, is_reached, island_export};
+use super::{Entry, Export, Through, follow, instance_export, is_reached, island_export};
 use crate::backend::IslandHost;
 use crate::symbol::SymbolId;
 
@@ -48,11 +48,34 @@ fn refusal(
         })
 }
 
+/// What an island function is reached as.
+#[derive(Clone, Debug)]
+pub(super) enum Crossed<'classification> {
+    /// One export.
+    Whole(&'classification Candidate),
+    /// An export for each instance translated code makes of it, by its place among every
+    /// instance the crate makes.
+    Instances(Vec<(usize, &'classification Candidate)>),
+}
+
+impl<'classification> Crossed<'classification> {
+    /// Each export's function, with the place of the instance it is.
+    pub(super) fn candidates(&self) -> Vec<(Option<usize>, &'classification Candidate)> {
+        match self {
+            Crossed::Whole(candidate) => vec![(None, *candidate)],
+            Crossed::Instances(instances) => instances
+                .iter()
+                .map(|(place, candidate)| (Some(*place), *candidate))
+                .collect(),
+        }
+    }
+}
+
 /// The island functions chosen among the outermost items set aside, and why each of the rest
 /// cannot be one.
 pub(super) struct Chosen<'classification> {
     pub(super) islands: BTreeMap<SymbolId, Export>,
-    pub(super) candidates: BTreeMap<SymbolId, &'classification Candidate>,
+    pub(super) candidates: BTreeMap<SymbolId, Crossed<'classification>>,
     pub(super) refused: BTreeMap<SymbolId, CannotCross>,
 }
 
@@ -61,7 +84,8 @@ impl Chosen<'_> {
     pub(super) fn given(&self) -> BTreeSet<SymbolId> {
         self.candidates
             .values()
-            .flat_map(|candidate| candidate.handles.iter().copied())
+            .flat_map(Crossed::candidates)
+            .flat_map(|(_, candidate)| candidate.handles.iter().copied())
             .collect()
     }
 
@@ -84,28 +108,69 @@ impl Chosen<'_> {
 }
 
 /// What `root` is as an island, or why it cannot be one. A generic function is one at host
-/// proxies where the program calls it (`Classification::proxied`), but where the crates that
-/// link it reach it as a dependency's public function, each from its own island, which
-/// instantiates it at the types it names (`instantiated`).
+/// proxies where the program calls it (`Classification::proxied`), or, where no proxy can stand
+/// in for what it is generic over, at each instance translated code makes of it
+/// (`Classification::instances`), but where the crates that link it reach it as a dependency's
+/// public function, each from its own island, which instantiates it at the types it names
+/// (`instantiated`).
 pub(super) fn crossed<'classification>(
     classification: &'classification Classification,
     root: SymbolId,
     set_aside: &BTreeSet<SymbolId>,
-) -> Result<&'classification Candidate, CannotCross> {
+) -> Result<Crossed<'classification>, CannotCross> {
     match classification.candidates.get(&root) {
-        Some(Ok(candidate)) => Ok(candidate),
+        Some(Ok(candidate)) => Ok(Crossed::Whole(candidate)),
         Some(Err(CannotCross::Generic))
             if !instantiated_by_crates(classification, root, set_aside) =>
         {
             match classification.proxied.get(&root) {
-                Some(Ok(candidate)) => Ok(candidate),
-                Some(Err(reason)) => Err(reason.clone()),
+                Some(Ok(candidate)) => Ok(Crossed::Whole(candidate)),
+                Some(Err(reason)) => at_instances(classification, root, set_aside, reason),
                 None => Err(CannotCross::Generic),
             }
         }
         Some(Err(reason)) => Err(reason.clone()),
         None => Err(CannotCross::NotAFunction),
     }
+}
+
+/// `root` at each instance translated code makes of it, given that `set_aside` is not translated:
+/// an instance only the island makes is its own. `refused` is why host proxies cannot stand in
+/// for what it is generic over.
+fn at_instances<'classification>(
+    classification: &'classification Classification,
+    root: SymbolId,
+    set_aside: &BTreeSet<SymbolId>,
+    refused: &CannotCross,
+) -> Result<Crossed<'classification>, CannotCross> {
+    let Some(instances) = classification.instances.get(&root) else {
+        return Err(refused.clone());
+    };
+    let translated = |maker: &SymbolId| !set_aside.contains(maker);
+    instances
+        .iter()
+        .enumerate()
+        .filter(|(_, instance)| instance.made_elsewhere || instance.makers.iter().any(translated))
+        .map(|(place, instance)| match &instance.candidate {
+            Ok(candidate) => Ok((place, candidate)),
+            Err(why) => Err(CannotCross::Instance {
+                arguments: instance.arguments.clone(),
+                why: Box::new(why.clone()),
+            }),
+        })
+        .collect::<Result<Vec<_>, _>>()
+        .and_then(|exported| {
+            // The program calls a package's own function at types and constants no code of the
+            // crate says.
+            let unknown = exported.is_empty()
+                && classification.session.audience == Audience::Program
+                && matches!(classification.reach.get(&root), Some(Reach::Public(_)));
+            if unknown {
+                Err(refused.clone())
+            } else {
+                Ok(Crossed::Instances(exported))
+            }
+        })
 }
 
 /// Whether the crates that link this one reach `root`, a dependency's public function, each
@@ -139,23 +204,26 @@ pub(super) fn choose<'classification>(
         refused: BTreeMap::new(),
     };
     for root in roots {
-        let crossed =
-            crossed(classification, *root, set_aside).and_then(|candidate| {
-                match refusal(candidate, host, classification, opaque) {
-                    Some(reason) => Err(reason),
-                    None => Ok(candidate),
-                }
-            });
+        let crossed = crossed(classification, *root, set_aside).and_then(|crossed| {
+            let refused = crossed
+                .candidates()
+                .into_iter()
+                .find_map(|(_, candidate)| refusal(candidate, host, classification, opaque));
+            match refused {
+                Some(reason) => Err(reason),
+                None => Ok(crossed),
+            }
+        });
         match crossed {
-            Ok(candidate) => {
-                chosen.candidates.insert(*root, candidate);
-                chosen.islands.insert(
-                    *root,
-                    Export {
-                        symbol: *root,
-                        name: island_export(&classification.session, *root),
-                        convention: candidate.crossing.convention(),
-                        params: candidate.names.clone(),
+            Ok(crossed) => {
+                let session = &classification.session;
+                let through = match &crossed {
+                    Crossed::Whole(candidate) => Through::Whole {
+                        entry: Entry {
+                            name: island_export(session, *root),
+                            convention: candidate.crossing.convention(),
+                            params: candidate.names.clone(),
+                        },
                         forwarded: candidate
                             .proxies
                             .slots
@@ -164,6 +232,27 @@ pub(super) fn choose<'classification>(
                             .flat_map(|implementation| &implementation.methods)
                             .map(|method| method.ordinal)
                             .collect(),
+                    },
+                    Crossed::Instances(instances) => Through::Instances(
+                        instances
+                            .iter()
+                            .map(|(place, candidate)| {
+                                let entry = Entry {
+                                    name: instance_export(session, *root, *place),
+                                    convention: candidate.crossing.convention(),
+                                    params: candidate.names.clone(),
+                                };
+                                (*place, entry)
+                            })
+                            .collect(),
+                    ),
+                };
+                chosen.candidates.insert(*root, crossed);
+                chosen.islands.insert(
+                    *root,
+                    Export {
+                        symbol: *root,
+                        through,
                     },
                 );
             }

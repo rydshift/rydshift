@@ -19,7 +19,7 @@ use super::{
 };
 pub(in crate::resolve) use fixed::fixed_parameters;
 use folders::{Entries, Inferring, Settling, Writing};
-use others::of_another;
+use others::{of_another, other_bound};
 
 mod fixed;
 mod folders;
@@ -292,22 +292,6 @@ pub(in crate::resolve) fn slots<'tcx>(
     Ok(found)
 }
 
-/// Why no proxy stands for the parameter `clause` names first among `indices`: it bounds a type
-/// that is no slot.
-fn other_bound(declared: &Declared, indices: &[u32], clause: Clause<'_>) -> CannotCross {
-    let parameter = indices
-        .iter()
-        .find(|index| names(clause, &[**index]))
-        .copied()
-        .unwrap_or_default();
-    CannotCross::Unproxied {
-        parameter: named(declared, parameter),
-        why: Box::new(Unproxied::OtherBound {
-            bound: printed(clause),
-        }),
-    }
-}
-
 /// The generic parameters of `def`, its impl's first.
 fn own_params(tcx: TyCtxt<'_>, def: LocalDefId) -> Vec<&ty::GenericParamDef> {
     let mut chain = Vec::new();
@@ -324,6 +308,11 @@ fn own_params(tcx: TyCtxt<'_>, def: LocalDefId) -> Vec<&ty::GenericParamDef> {
 }
 
 impl<'tcx> Slots<'tcx> {
+    /// Whether `def` is the function whose slots these are.
+    pub(in crate::resolve) fn is_of(&self, def: DefId) -> bool {
+        self.def.to_def_id() == def
+    }
+
     /// Where the function's bounds hold.
     pub(in crate::resolve) fn typing_env(&self, tcx: TyCtxt<'tcx>) -> ty::TypingEnv<'tcx> {
         ty::TypingEnv::non_body_analysis(tcx, self.def)

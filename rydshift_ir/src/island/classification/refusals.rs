@@ -8,9 +8,9 @@ use crate::symbol::SymbolId;
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum CannotCross {
     NotAFunction,
-    /// A method a trait provides, which is a function of each type that implements the trait
-    /// and of none by itself.
-    ProvidedMethod,
+    /// A method a trait requires, which is a function of each type that implements the trait and
+    /// has no body of its own.
+    RequiredMethod,
     Generic,
     Async,
     /// It is declared in something that is not a module, where no export could name it. A
@@ -28,9 +28,6 @@ pub enum CannotCross {
     CodeAfterModule,
     /// Its impl is not source the export could name it through.
     ImplFromMacro,
-    /// Its impl names its type or its trait by a path that starts from the impl's own
-    /// module somewhere other than its beginning.
-    ImplNamedFromWithin,
     /// It asks where it was called from, and the export is nowhere in the program.
     TrackCaller,
     Parameter {
@@ -56,6 +53,17 @@ pub enum CannotCross {
     Unproxied {
         parameter: String,
         why: Box<Unproxied>,
+    },
+    /// An instance the program makes of a generic function no host proxy can stand in for, at
+    /// `arguments`, which cannot cross.
+    Instance {
+        arguments: String,
+        why: Box<CannotCross>,
+    },
+    /// A generic argument of an instance that no source names, as a closure, or that only the
+    /// function declaring it can name.
+    Unnamed {
+        name: String,
     },
 }
 
@@ -231,7 +239,7 @@ impl CannotCross {
         match self {
             CannotCross::Parameter { ty, .. } | CannotCross::Output { ty } => ty.seed,
             CannotCross::NotAFunction
-            | CannotCross::ProvidedMethod
+            | CannotCross::RequiredMethod
             | CannotCross::Generic
             | CannotCross::Async
             | CannotCross::OutsideModule
@@ -240,11 +248,12 @@ impl CannotCross {
             | CannotCross::ModuleFileShared
             | CannotCross::CodeAfterModule
             | CannotCross::ImplFromMacro
-            | CannotCross::ImplNamedFromWithin
             | CannotCross::TrackCaller
             | CannotCross::Translated { .. }
             | CannotCross::Width { .. }
-            | CannotCross::Unproxied { .. } => None,
+            | CannotCross::Unproxied { .. }
+            | CannotCross::Unnamed { .. } => None,
+            CannotCross::Instance { why, .. } => why.seed(),
         }
     }
 }
@@ -253,8 +262,8 @@ impl fmt::Display for CannotCross {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             CannotCross::NotAFunction => formatter.write_str("it is not a function"),
-            CannotCross::ProvidedMethod => {
-                formatter.write_str("it is a method its trait provides")
+            CannotCross::RequiredMethod => {
+                formatter.write_str("it is a method its trait requires")
             }
             CannotCross::Generic => formatter.write_str("it is generic"),
             CannotCross::Async => formatter.write_str("it is `async`"),
@@ -274,9 +283,6 @@ impl fmt::Display for CannotCross {
                 "the closing brace of the module it is declared in has code after it on the same line",
             ),
             CannotCross::ImplFromMacro => formatter.write_str("its impl is written by a macro"),
-            CannotCross::ImplNamedFromWithin => formatter.write_str(
-                "its impl names a type or a trait by a path that starts from its own module inside the name",
-            ),
             CannotCross::TrackCaller => formatter.write_str("it is `#[track_caller]`"),
             CannotCross::Parameter { name, ty } => {
                 write!(formatter, "its parameter `{name}` is {ty}")
@@ -297,6 +303,13 @@ impl fmt::Display for CannotCross {
             CannotCross::Unproxied { parameter, why } => write!(
                 formatter,
                 "it is generic, and its type parameter `{parameter}` {why}"
+            ),
+            CannotCross::Instance { arguments, why } => {
+                write!(formatter, "it is generic, and at `{arguments}` {why}")
+            }
+            CannotCross::Unnamed { name } => write!(
+                formatter,
+                "`{name}` has no name the island could instantiate it at"
             ),
         }
     }

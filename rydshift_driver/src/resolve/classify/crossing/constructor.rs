@@ -3,7 +3,7 @@
 
 use rustc_abi::{FieldIdx, VariantIdx};
 use rustc_hir::def::DefKind;
-use rustc_middle::ty::{AdtDef, GenericArgs, Ty};
+use rustc_middle::ty::{AdtDef, GenericArgs, Ty, TypingEnv};
 use rydshift_ir::island::classification::Candidate;
 use rydshift_ir::island::classification::crossing::{Access, Crossing, Lend};
 use rydshift_ir::island::classification::homes::{Home, Safety};
@@ -31,14 +31,14 @@ impl<'tcx> Crosser<'_, 'tcx> {
         }
         let declared = adt.variant(variant);
         let arguments = GenericArgs::identity_for_item(tcx, adt.did());
+        let env = TypingEnv::post_analysis(tcx, local);
         let mut walked = Walked::default();
         let mut names = Vec::new();
         let mut lends = Vec::new();
         let mut written = Vec::new();
         for (index, field) in order.iter().enumerate() {
             let field = declared.fields.get(*field)?;
-            let ty: Ty<'tcx> =
-                normalized(tcx, local, field.ty(tcx, arguments).skip_normalization());
+            let ty: Ty<'tcx> = normalized(tcx, env, field.ty(tcx, arguments).skip_normalization());
             let lend = self.lend(ty, &mut walked).ok()?;
             if !matches!(
                 lend,
@@ -62,6 +62,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
         };
         Some(Candidate {
             proxies: Default::default(),
+            aliases: Default::default(),
             home: Home {
                 place: place(tcx, module, self.shared).ok()?,
                 function: format!(

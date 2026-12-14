@@ -5,7 +5,7 @@
 use rydshift_ir::island::home::Scalar;
 use rydshift_ir::symbol::SpanId;
 
-use super::{FreshNames, Names, closure_of, island_member};
+use super::{FreshNames, closure_of, island_member};
 use crate::SwiftCodegen;
 use crate::runtime::island::IslandMember;
 use crate::swift::{Expression, Type as SwiftType};
@@ -54,7 +54,7 @@ impl SwiftCodegen<'_> {
         pointer: &str,
         element: Scalar,
         value: Expression,
-        names: &mut Names,
+        names: &mut impl FreshNames,
         place: SpanId,
     ) -> Option<LentSlice> {
         let element = self.scalar_type(element, place)?;

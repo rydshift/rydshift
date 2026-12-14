@@ -292,6 +292,10 @@ pub struct Library {
     /// instantiates in its own island, none of which is in its modules.
     #[serde(default)]
     pub island_only: Vec<SymbolId>,
+    /// Its generic island functions reached through an export for each instance it makes, with
+    /// those: a crate that names one at another runs what names it in its own island.
+    #[serde(default)]
+    pub island_instances: Vec<(SymbolId, Vec<TypeIdentity>)>,
     /// Whether what its island runs, or the island of a crate that calls what only an island
     /// runs of it, runs threads: its own code set aside, or a linked crate's it calls there.
     pub island_threads: bool,
@@ -379,6 +383,7 @@ impl Library {
             keys: self.keys,
             failures: self.failures,
             island_only: self.island_only,
+            island_instances: self.island_instances,
             island_threads: self.island_threads,
             links: self.links,
             identity_templates: self.identity_templates,
@@ -394,6 +399,7 @@ pub struct LinkedParts {
     pub keys: Vec<(ItemKey, SymbolId)>,
     pub failures: Vec<Failure>,
     pub island_only: Vec<SymbolId>,
+    pub island_instances: Vec<(SymbolId, Vec<TypeIdentity>)>,
     pub island_threads: bool,
     pub links: Vec<CrateKey>,
     pub identity_templates: Vec<PortableTemplate>,
@@ -421,6 +427,7 @@ pub struct LibraryRef<'ir> {
     pub keys: &'ir [(ItemKey, SymbolId)],
     pub failures: &'ir [Failure],
     pub island_only: &'ir [SymbolId],
+    pub island_instances: Vec<(SymbolId, Vec<TypeIdentity>)>,
     pub island_threads: bool,
     /// Written as a record of its own, beside the header (`Header::island`).
     #[serde(skip)]

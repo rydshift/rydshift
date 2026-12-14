@@ -27,6 +27,7 @@ use rydshift_ir::call::TraitId;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::generics::GenericParamKind;
 use rydshift_ir::generics::Generics;
+use rydshift_ir::island::home::Reached;
 use rydshift_ir::item::{Code, Function, TypeAlias};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::{
@@ -251,9 +252,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
                 // A slice of values the island keeps crosses as where they are, which the
                 // binding names; translated code holds a slice of handles.
                 let outer = self.island_signature.replace(true);
-                let binding = match &island.proxied {
-                    Some(proxied) => self.proxied_binding(function, parent, island, proxied),
-                    None => self.island_binding(function, island),
+                let binding = match &island.reached {
+                    Reached::Whole(export) => self.island_binding(function, island, export),
+                    Reached::Proxies { export, proxied } => {
+                        self.proxied_binding(function, parent, island, (export, proxied))
+                    }
+                    Reached::Instances(instances) => {
+                        self.instances_binding(function, parent, island, instances)
+                    }
                 };
                 self.island_signature.set(outer);
                 return binding;

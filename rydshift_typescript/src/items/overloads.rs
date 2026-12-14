@@ -50,7 +50,7 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         let Code::Island(island) = &function.code else {
             return None;
         };
-        if island.proxied.as_ref()?.fixed.is_empty() {
+        if island.proxied()?.fixed.is_empty() {
             return None;
         }
         self.within_item(function.symbol, || {

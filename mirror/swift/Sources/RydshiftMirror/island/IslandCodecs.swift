@@ -85,6 +85,16 @@ public enum IslandCodecs {
             decode: { (reader: inout IslandReader) throws(Panic) -> Void in })
     }
 
+    /// `!`, which has no values: none is ever written, and bytes that say they hold one are no
+    /// message.
+    public static var never: IslandCodec<Swift.Never> {
+        IslandCodec(
+            encode: { (value: Swift.Never, _: inout IslandWriter) throws(Panic) in },
+            decode: { (_: inout IslandReader) throws(Panic) -> Swift.Never in
+                Island.broken("a message of the island holds a value of a type that has none")
+            })
+    }
+
     /// A `PhantomData`, which holds no value of the type it marks: no bytes.
     public static var phantomData: IslandCodec<PhantomData> {
         IslandCodec(

@@ -141,15 +141,14 @@ pub fn function_symbols(function: &crate::item::Function, symbols: &mut dyn Refe
             for param in &island.params {
                 type_symbols(&param.ty, symbols);
             }
-            if let Some(proxied) = &island.proxied {
-                body_symbols(&proxied.body, symbols);
-                for method in &proxied.methods {
-                    expression_symbols(&method.call, symbols);
-                    for (ty, _) in &method.inputs {
-                        type_symbols(ty, symbols);
-                    }
-                    type_symbols(&method.output, symbols);
-                }
+            for local in island.body().into_iter().flat_map(|body| &body.locals) {
+                type_symbols(&local.ty, symbols);
+            }
+            for expression in island.expressions() {
+                expression_symbols(expression, symbols);
+            }
+            for ty in island.crossing_types() {
+                type_symbols(ty, symbols);
             }
         }
     }

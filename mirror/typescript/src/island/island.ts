@@ -77,6 +77,11 @@ function exported(exports: WebAssembly.Exports, name: string): Function {
 	return candidate;
 }
 
+/** A generic function was called at types its island has no export for, which no translated code does. */
+export function unmade(): never {
+	throw new Error("the island has no export for the instance of a generic function that was called");
+}
+
 /** The name of the export of the support of `island`'s crate that is called `name`. */
 export function entryName(island: Island, name: string): string {
 	return `rydshift:${island.key}:${name}`;

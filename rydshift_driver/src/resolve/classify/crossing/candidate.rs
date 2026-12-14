@@ -1,10 +1,12 @@
 //! What an item would be as an island: how each of its values crosses, where its export is
 //! written, and the structs, enums and handles it is made of.
 
+use std::collections::BTreeSet;
+
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::print::PrintTraitRefExt;
-use rustc_middle::ty::{self, Ty};
+use rustc_middle::ty::{self, GenericArgs, GenericArgsRef, Ty, TypingEnv};
 use rydshift_ir::island::classification::Candidate;
 use rydshift_ir::island::classification::crossing::{Access, Crossing, Given, GivenPart, Lend};
 use rydshift_ir::island::classification::refusals::CannotCross;
@@ -27,7 +29,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
         if is_generic(self.tcx(), def) {
             return Err(CannotCross::Generic);
         }
-        self.crossed(def, None)
+        self.crossed(def, None, None)
     }
 
     /// What `def`, a generic function, is when the program calls it through an export, each of
@@ -48,7 +50,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
         self.exportable(def)?;
         let mut walked = Walked::default();
         let (slots, proxies) = self.proxy_slots(def, &mut walked)?;
-        let mut candidate = self.crossed(def, Some(&slots))?;
+        let mut candidate = self.crossed(def, None, Some(&slots))?;
         candidate.records.extend(walked.records);
         candidate.handles.extend(walked.handles);
         if candidate.pointer_sized.is_none() {
@@ -60,15 +62,16 @@ impl<'tcx> Crosser<'_, 'tcx> {
     }
 
     /// Why `def` is no function an export could reach, if it is not.
-    fn exportable(&self, def: LocalDefId) -> Result<(), CannotCross> {
+    pub(super) fn exportable(&self, def: LocalDefId) -> Result<(), CannotCross> {
         let tcx = self.tcx();
         match tcx.def_kind(def) {
             DefKind::Fn => {}
-            // A method of an impl is a function of its own. One a trait provides is every
-            // implementing type's, and is none of them until it is called.
+            // A method of an impl is a function of its own, and so is one a trait provides,
+            // generic over the type that implements it.
             DefKind::AssocFn
-                if matches!(tcx.def_kind(tcx.local_parent(def)), DefKind::Impl { .. }) => {}
-            DefKind::AssocFn => return Err(CannotCross::ProvidedMethod),
+                if matches!(tcx.def_kind(tcx.local_parent(def)), DefKind::Impl { .. })
+                    || tcx.defaultness(def).has_value() => {}
+            DefKind::AssocFn => return Err(CannotCross::RequiredMethod),
             _ => return Err(CannotCross::NotAFunction),
         }
         if tcx.asyncness(def).is_async() {
@@ -109,6 +112,29 @@ impl<'tcx> Crosser<'_, 'tcx> {
             .opt_local_parent(def)
             .is_some_and(|parent| is_values_module(self.tcx(), parent));
         let tcx = self.tcx();
+        let names: Vec<String> = if named {
+            own.iter()
+                .map(|parameter| Ty::new_param(tcx, parameter.index, parameter.name))
+                .filter(|ty| {
+                    slots.place(tcx, *ty).is_some() || slots.fixed_parameter(*ty).is_some()
+                })
+                .map(|ty| slots.inferred(tcx, ty))
+                .collect()
+        } else {
+            Vec::new()
+        };
+        let name = tcx.item_ident(def);
+        // A method a trait provides is called as the proxy of the type that implements the
+        // trait has it.
+        if tcx.def_kind(tcx.local_parent(def)) == DefKind::Trait {
+            let declaring = ty::TraitRef::identity(tcx, tcx.local_parent(def).to_def_id());
+            return Ok(format!(
+                "<{} as {}>::{name}{}",
+                slots.inferred(tcx, declaring.self_ty()),
+                slots.inferred(tcx, declaring.print_only_trait_path()),
+                instantiated_at(&names)
+            ));
+        }
         // A method of an impl generic over types names the impl at its proxies: its own header
         // names parameters only the impl declares.
         let impl_generic = matches!(tcx.def_kind(tcx.local_parent(def)), DefKind::Impl { .. })
@@ -127,35 +153,50 @@ impl<'tcx> Crosser<'_, 'tcx> {
         } else {
             function.to_owned()
         };
-        if own.is_empty() || !named || of_value {
-            return Ok(function);
-        }
-        let names: Vec<String> = own
-            .iter()
-            .map(|parameter| Ty::new_param(tcx, parameter.index, parameter.name))
-            .filter(|ty| slots.place(tcx, *ty).is_some() || slots.fixed_parameter(*ty).is_some())
-            .map(|ty| slots.inferred(tcx, ty))
-            .collect();
-        Ok(format!("{function}::<{}>", names.join(", ")))
+        Ok(if of_value {
+            function
+        } else {
+            format!("{function}{}", instantiated_at(&names))
+        })
     }
 
-    /// What `def` is through an export, each value of one of `slots` crossing as the entry the
-    /// program holds it by.
-    fn crossed(
+    /// What `def` is through an export: the instance of it at `made` where there is one, or
+    /// each value of one of `slots` crossing as the entry the program holds it by.
+    pub(super) fn crossed(
         &mut self,
         def: LocalDefId,
+        made: Option<GenericArgsRef<'tcx>>,
         slots: Option<&Slots<'tcx>>,
     ) -> Result<Candidate, CannotCross> {
         let tcx = self.tcx();
+        let env = match made {
+            Some(_) => TypingEnv::fully_monomorphized(),
+            None => TypingEnv::post_analysis(tcx, def),
+        };
+        // The function's own lifetimes stay its own, whatever it is instantiated at.
+        let identity = GenericArgs::identity_for_item(tcx, def);
+        let arguments = match made {
+            Some(made) => {
+                tcx.mk_args_from_iter(made.iter().zip(identity.iter()).map(|(made, own)| {
+                    match own.as_region() {
+                        Some(_) => own,
+                        None => made,
+                    }
+                }))
+            }
+            None => identity,
+        };
         let signature = tcx.instantiate_bound_regions_with_erased(
-            tcx.fn_sig(def).instantiate_identity().skip_normalization(),
+            tcx.fn_sig(def)
+                .instantiate(tcx, arguments)
+                .skip_normalization(),
         );
         let inputs: Vec<Ty<'tcx>> = signature
             .inputs()
             .iter()
-            .map(|input| normalized(tcx, def, *input))
+            .map(|input| normalized(tcx, env, *input))
             .collect();
-        let output = normalized(tcx, def, signature.output());
+        let output = normalized(tcx, env, signature.output());
         let idents = tcx.fn_arg_idents(def);
         // A parameter that is taken apart, or not named at all, has no name of its own.
         let names: Vec<String> = (0..signature.inputs().len())
@@ -196,7 +237,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             inputs: &inputs,
             output,
         };
-        self.keep_lent(def, &declared, &mut lends)?;
+        self.keep_lent(def, arguments, &declared, &mut lends)?;
         // A proxy crosses as its entry, which the export reads among the bytes.
         let direct: Option<Vec<DirectParam>> = inputs
             .iter()
@@ -224,7 +265,17 @@ impl<'tcx> Crosser<'_, 'tcx> {
             records: walked.records,
             handles: walked.handles,
             proxies: Default::default(),
+            aliases: BTreeSet::new(),
         })
+    }
+}
+
+/// The type arguments of a path that names a function's own parameters as `names`.
+fn instantiated_at(names: &[String]) -> String {
+    if names.is_empty() {
+        String::new()
+    } else {
+        format!("::<{}>", names.join(", "))
     }
 }
 

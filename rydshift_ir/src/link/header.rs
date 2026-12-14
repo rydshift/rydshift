@@ -10,7 +10,7 @@ use super::{
     PortableType,
 };
 use crate::Program;
-use crate::call::PayloadIdentities;
+use crate::call::{PayloadIdentities, TypeIdentity};
 use crate::capacity::CapacityReads;
 use crate::crossing::{IntegerSites, StdCallee};
 use crate::decisions::Decisions;
@@ -60,6 +60,7 @@ struct LibraryCore {
     keys: Vec<(ItemKey, SymbolId)>,
     failures: Vec<Failure>,
     island_only: Vec<SymbolId>,
+    island_instances: Vec<(SymbolId, Vec<TypeIdentity>)>,
     island_threads: bool,
     layouts: Layouts,
     identity_templates: Vec<PortableTemplate>,
@@ -106,6 +107,7 @@ impl StoredHeader {
             keys: core.keys,
             failures: core.failures,
             island_only: core.island_only,
+            island_instances: core.island_instances,
             island_threads: core.island_threads,
             island: self.island,
             layouts: core.layouts,

@@ -200,6 +200,10 @@ trait Reading<Holding: Source>: Source {
         println!("parsed {}", parsed.is_ok());
     }
 
+    #[expect(
+        unused_assignments,
+        reason = "the first sum is dropped unread, as the second is assigned over it"
+    )]
     fn summed(&self, left: &Holding, right: &Holding)
     where
         Holding::Item: Add,

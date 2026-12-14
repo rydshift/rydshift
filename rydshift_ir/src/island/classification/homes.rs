@@ -25,6 +25,49 @@ pub struct Home {
     pub safety: Safety,
 }
 
+/// A name the crate's root gives one of its types that the module an export is written into cannot
+/// reach.
+#[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub struct Alias {
+    pub name: String,
+    /// The type, as its module names it.
+    pub item: String,
+    /// What it is generic over, as a declaration and as arguments, each between angle brackets
+    /// where there is any.
+    pub parameters: String,
+    pub arguments: String,
+    /// The end of the module that declares it.
+    pub declared: Place,
+    /// The end of each module outside that one, the crate's root last, with its name for the
+    /// module inside it.
+    pub through: Vec<(Place, String)>,
+}
+
+impl Alias {
+    /// What gives the name: the type's own module declares it, and each module outside that
+    /// hands it on.
+    pub fn written(&self) -> Vec<(&Place, String)> {
+        let Alias {
+            name,
+            item,
+            parameters,
+            arguments,
+            declared,
+            through,
+        } = self;
+        std::iter::once((
+            declared,
+            format!(" pub(crate) type {name}{parameters} = {item}{arguments}; "),
+        ))
+        .chain(
+            through
+                .iter()
+                .map(|(place, inner)| (place, format!(" pub(crate) use self::{inner}::{name}; "))),
+        )
+        .collect()
+    }
+}
+
 /// Whether calling a function takes an `unsafe` block.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Safety {

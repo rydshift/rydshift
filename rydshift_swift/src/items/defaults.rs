@@ -6,7 +6,7 @@
 
 use rydshift_ir::call::ConstArgument;
 use rydshift_ir::generics::{GenericParamKind, TraitRef};
-use rydshift_ir::item::{Code, Impl, RequirementCaller, Trait, TraitMethod};
+use rydshift_ir::item::{Impl, RequirementCaller, Trait, TraitMethod};
 use rydshift_ir::layout::ArgumentLayout;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
@@ -56,10 +56,6 @@ impl<'ir> SwiftCodegen<'ir> {
             let Some(default) = &method.default else {
                 continue;
             };
-            match default.code {
-                Code::Body { .. } | Code::Declared { .. } => {}
-                Code::Island(_) => continue,
-            }
             let needs = self.needed_layouts(default.symbol);
             let Some(name) = self.symbol_name(method.symbol) else {
                 self.error(place, "rydshift: a method the symbol table does not name");

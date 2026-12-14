@@ -2,7 +2,7 @@
 // is written as what it refers to, and what the island leaves of it is read back into the place
 // the reference names after the call, last written first, as what borrows another was read after it.
 
-import { assignInPlace, type Ref } from "../lang/ref.ts";
+import { assignInPlace, derefPlace, type Ref } from "../lang/ref.ts";
 import { adopt } from "../vec/capacity.ts";
 import { arrayOf, type Slice, set } from "../vec/indexing.ts";
 import { type Change, moved, type Reader, type Wire, type Writer } from "./wire.ts";
@@ -32,14 +32,14 @@ export function changing<T>(codec: Wire<T>): Wire<Ref<T>> {
 	return lentToChange(codec, (lent) => lent.v, (lent, left) => { lent.v = left; });
 }
 
-/** A reference that is the object it refers to. */
+/** A reference that is the object it refers to, or that generic code made of the object's place. */
 export function changingObject<T extends object>(codec: Wire<T>): Wire<T> {
-	return lentToChange(codec, (lent) => lent, assignInPlace);
+	return lentToChange(codec, derefPlace, (lent, left) => { assignInPlace(derefPlace(lent), left); });
 }
 
 /** A reference to a vector, which keeps its capacity beside it. */
 export function changingVec<T>(codec: Wire<T[]>): Wire<T[]> {
-	return lentToChange(codec, (lent) => lent, adopt);
+	return lentToChange(codec, derefPlace, (lent, left) => { adopt(derefPlace(lent), left); });
 }
 
 /** A slice, whose elements are changed where they are. */

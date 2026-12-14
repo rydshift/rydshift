@@ -77,7 +77,7 @@ impl Instantiation {
 
     /// Adds to what is known each projection `declared`, a type of the callee's, names, where
     /// `known` is the type it is at this call.
-    fn know(&mut self, declared: &Type, known: &Type) {
+    pub(super) fn know(&mut self, declared: &Type, known: &Type) {
         let instantiated = self.instantiated(declared);
         let projections = projections(&instantiated);
         if projections.is_empty() {

@@ -1,6 +1,6 @@
 //! The values of the machine and what holds none: a number is its bytes, a `bool` one byte, 0
-//! or 1, a `char` its scalar as a `u32`, a `NonZero` the integer's bytes, never all zero, and
-//! `()` and a `PhantomData` no bytes.
+//! or 1, a `char` its scalar as a `u32`, a `NonZero` the integer's bytes, never all zero,
+//! `()` and a `PhantomData` no bytes, and `!` and `Infallible` have no value to cross.
 
 use crate::__rydshift_extern_std::num::NonZero;
 use crate::__rydshift_extern_std::vec::Vec;
@@ -116,5 +116,31 @@ impl<Marked: ?Sized> Encode for std::marker::PhantomData<Marked> {
 impl<Marked: ?Sized> Decode for std::marker::PhantomData<Marked> {
     fn decode(_input: &mut Input<'_>) -> Result<Self, Malformed> {
         Ok(std::marker::PhantomData)
+    }
+}
+
+// `!`, which `Infallible` is, has no values: nothing is ever written of one, and bytes that say
+// they hold one are no message.
+impl Encode for ! {
+    fn encode(&self, _output: &mut Vec<u8>) -> Result<(), TooLong> {
+        *self
+    }
+}
+
+impl Give for ! {
+    fn give(self, _output: &mut Vec<u8>) -> Result<(), TooLong> {
+        self
+    }
+}
+
+impl Decode for ! {
+    fn decode(_input: &mut Input<'_>) -> Result<Self, Malformed> {
+        Err(Malformed::Absent)
+    }
+}
+
+impl Forget for ! {
+    fn forget(self) {
+        self
     }
 }

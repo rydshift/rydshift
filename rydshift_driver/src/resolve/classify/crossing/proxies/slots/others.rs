@@ -5,10 +5,10 @@ use rustc_attr_ir::LangItem;
 use rustc_data_structures::fx::FxHashMap;
 use rustc_middle::ty::{self, AssocKind, Clause, ClauseKind, Ty, TyCtxt};
 use rustc_type_ir::elaborate::elaborate;
-use rydshift_ir::island::classification::refusals::CannotCross;
+use rydshift_ir::island::classification::refusals::{CannotCross, Unproxied};
 
-use super::super::{implemented, names};
-use super::{OtherImpl, Slots, other_bound};
+use super::super::{Declared, implemented, named, names, printed};
+use super::{OtherImpl, Slots};
 
 impl<'tcx> Slots<'tcx> {
     /// Gives each slot the impls `clauses` require of types of no slot at arguments that name it,
@@ -118,5 +118,21 @@ fn fundamental<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> Ty<'tcx> {
             .next()
             .map_or(ty, |held| fundamental(tcx, held)),
         _ => ty,
+    }
+}
+
+/// Why no proxy stands for the parameter `clause` names first among `indices`: it bounds a type
+/// that is no slot.
+pub(super) fn other_bound(declared: &Declared, indices: &[u32], clause: Clause<'_>) -> CannotCross {
+    let parameter = indices
+        .iter()
+        .find(|index| names(clause, &[**index]))
+        .copied()
+        .unwrap_or_default();
+    CannotCross::Unproxied {
+        parameter: named(declared, parameter),
+        why: Box::new(Unproxied::OtherBound {
+            bound: printed(clause),
+        }),
     }
 }

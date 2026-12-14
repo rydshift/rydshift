@@ -5,7 +5,7 @@ use std::collections::BTreeSet;
 
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CRATE_DEF_ID, LocalDefId};
-use rustc_middle::ty::{GenericParamDefKind, TyCtxt};
+use rustc_middle::ty::TyCtxt;
 use rydshift_ir::island::path::{Forced, ItemPath};
 use rydshift_ir::symbol::SymbolId;
 
@@ -54,8 +54,8 @@ fn unaddressable(tcx: TyCtxt<'_>, def: LocalDefId) -> Option<&'static str> {
         DefKind::Static { .. } => return Some("it is a static"),
         _ => return Some("it is not a function"),
     }
-    if matches!(tcx.def_kind(parent), DefKind::Trait) {
-        return Some("it is a method its trait provides");
+    if matches!(tcx.def_kind(parent), DefKind::Trait) && !tcx.defaultness(def).has_value() {
+        return Some("it is a method its trait requires");
     }
     if matches!(
         tcx.def_kind(parent),
@@ -63,18 +63,7 @@ fn unaddressable(tcx: TyCtxt<'_>, def: LocalDefId) -> Option<&'static str> {
     ) {
         return Some("it is declared in a function");
     }
-    // A method takes the parameters of its impl too; a function of a module has only its own.
-    let impl_params = match tcx.def_kind(parent) {
-        DefKind::Impl { .. } => tcx.generics_of(parent).own_params.as_slice(),
-        _ => &[],
-    };
-    let generic = tcx
-        .generics_of(def)
-        .own_params
-        .iter()
-        .chain(impl_params)
-        .any(|param| !matches!(param.kind, GenericParamDefKind::Lifetime));
-    generic.then_some("it is generic")
+    None
 }
 
 /// The items of the crate `paths` names, and why a path names nothing it can set aside.
@@ -144,7 +133,8 @@ pub(super) fn forced_items(resolver: &Resolver<'_>, forced: &Forced) -> ForcedIt
                     .any(|ancestor| ancestor == module);
             if in_module
                 && matches!(tcx.def_kind(*def), DefKind::Fn | DefKind::AssocFn)
-                && !matches!(tcx.def_kind(tcx.local_parent(*def)), DefKind::Trait)
+                && (tcx.def_kind(tcx.local_parent(*def)) != DefKind::Trait
+                    || tcx.defaultness(*def).has_value())
             {
                 items.symbols.extend(resolver.symbol_of(def.to_def_id()));
             }

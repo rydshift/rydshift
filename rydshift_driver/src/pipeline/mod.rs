@@ -376,6 +376,7 @@ impl Resolved<'_> {
             keys: &self.keys,
             failures: &self.failures,
             island_only: &self.island_only,
+            island_instances: self.krate.island_instances(),
             island_threads: self.island_threads,
             island: self.island.as_ref(),
             layouts: &self.krate.layouts,

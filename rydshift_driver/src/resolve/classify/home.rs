@@ -4,9 +4,10 @@
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 
-use rustc_hir::ItemKind;
 use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CRATE_DEF_ID, DefId, LocalDefId};
+use rustc_hir::intravisit::HirTyCtxt;
+use rustc_hir::{Impl, ItemKind, QPath};
 use rustc_middle::middle::codegen_fn_attrs::CodegenFnAttrFlags;
 use rustc_middle::ty::print::{PrintTraitRefExt, with_crate_prefix, with_no_trimmed_paths};
 use rustc_middle::ty::{TraitRef, Ty, TyCtxt, TyKind};
@@ -18,6 +19,7 @@ use rydshift_ir::island::manifest::Position;
 use rydshift_ir::island::shim::rooted::rooted;
 
 use super::crossing::proxies::values::is_values_module;
+use super::crossing::proxies::values::visible::Visible;
 use crate::resolve::paths::std_path;
 
 /// The file `span` is written in, as it is found on disk.
@@ -114,23 +116,35 @@ pub(super) fn place(
 }
 
 /// A path as the module of an impl writes it, for the module of that module's exports, which
-/// is one module further in: what named the module itself names the one above it.
-fn rebased(path: &str) -> Result<String, CannotCross> {
-    let path = path.trim();
-    let (prefix, rest) = if let Some(rest) = path.strip_prefix("self::") {
-        ("super::", rest)
-    } else if path.starts_with("super::") {
-        ("super::", path)
-    } else {
-        ("", path)
-    };
-    // A path further in, among the arguments of a type, would need the same and is not
-    // taken apart to give it.
-    let inner = rest.trim_start_matches("super::");
-    if inner.contains("self::") || inner.contains("super::") {
-        return Err(CannotCross::ImplNamedFromWithin);
+/// is one module further in: what named the module itself names the one above it, in the path and
+/// among its arguments, and every lifetime is inferred.
+fn rebased(path: &str) -> String {
+    let path = inferred(path.trim());
+    let mut written = String::with_capacity(path.len());
+    let mut rest = path.as_str();
+    while let Some(start) = rest.find(is_named) {
+        let (before, named) = rest.split_at(start);
+        let end = named
+            .find(|character| !is_named(character))
+            .unwrap_or(named.len());
+        let (name, after) = named.split_at(end);
+        written.push_str(before);
+        let begins_a_path =
+            !written.trim_end().ends_with("::") && after.trim_start().starts_with("::");
+        written.push_str(match name {
+            "self" if begins_a_path => "super",
+            "super" if begins_a_path => "super::super",
+            _ => name,
+        });
+        rest = after;
     }
-    Ok(format!("{prefix}{}", inferred(rest)))
+    written.push_str(rest);
+    written
+}
+
+/// Whether a name in source is made of `character`.
+fn is_named(character: char) -> bool {
+    character.is_alphanumeric() || character == '_'
 }
 
 /// `path` with each lifetime the impl names inferred, as the expression that calls a method
@@ -139,19 +153,43 @@ fn inferred(path: &str) -> String {
     let mut written = String::with_capacity(path.len());
     let mut rest = path;
     while let Some(at) = rest.find('\'') {
-        let (before, lifetime) = rest.split_at(at);
+        let (before, quoted) = rest.split_at(at);
         written.push_str(before);
-        let name_end = lifetime
+        if let Some(end) = character_end(quoted) {
+            let (character, after) = quoted.split_at(end);
+            written.push_str(character);
+            rest = after;
+            continue;
+        }
+        let name_end = quoted
             .char_indices()
             .skip(1)
-            .find(|(_, character)| !(character.is_alphanumeric() || *character == '_'))
-            .map_or(lifetime.len(), |(end, _)| end);
-        let (named, after) = lifetime.split_at(name_end);
+            .find(|(_, character)| !is_named(*character))
+            .map_or(quoted.len(), |(end, _)| end);
+        let (named, after) = quoted.split_at(name_end);
         written.push_str(if named == "'static" { named } else { "'_" });
         rest = after;
     }
     written.push_str(rest);
     written
+}
+
+/// Where the character literal `quoted` begins with ends, if it begins with one and not with a
+/// lifetime.
+fn character_end(quoted: &str) -> Option<usize> {
+    let mut characters = quoted.char_indices().skip(1);
+    let (_, first) = characters.next()?;
+    if first == '\\' {
+        characters.next()?;
+    }
+    let closing = if first == '\\' {
+        characters.find(|(_, character)| *character == '\'')
+    } else {
+        characters
+            .next()
+            .filter(|(_, character)| *character == '\'')
+    };
+    closing.map(|(end, _)| end.saturating_add(1))
 }
 
 /// What `span` of an impl's header says, as source.
@@ -165,7 +203,7 @@ fn written(tcx: TyCtxt<'_>, span: Span) -> Result<String, CannotCross> {
         .span_to_snippet(span)
         .ok()
         .ok_or(CannotCross::ImplFromMacro)?;
-    rebased(&source)
+    Ok(rebased(&source))
 }
 
 /// The type and the trait of an impl a derive of the standard library wrote, as a path a
@@ -222,16 +260,40 @@ enum Parameters {
     Instantiated,
 }
 
-/// The type and the trait of the impl `implementation`, each item they name nameable from the
-/// impl's module, or why one is not, or names what rustc prints no path to.
+/// The type and the trait of an impl, and the items they name.
+struct Mentioned<'tcx> {
+    types: (Ty<'tcx>, Option<TraitRef<'tcx>>),
+    items: Vec<DefId>,
+}
+
+impl Mentioned<'_> {
+    /// `text`, which names the items by rustc's paths, as `module` can name them, or why it cannot
+    /// name one.
+    fn named_from(
+        &self,
+        tcx: TyCtxt<'_>,
+        module: LocalDefId,
+        text: &str,
+    ) -> Result<String, CannotCross> {
+        if self.items.iter().all(|def| nameable(tcx, *def, module)) {
+            return Ok(text.to_owned());
+        }
+        let visible = Visible::from_module(tcx, module);
+        if self.items.iter().all(|def| visible.nameable(tcx, *def)) {
+            Ok(visible.renamed(text))
+        } else {
+            Err(CannotCross::ImplFromMacro)
+        }
+    }
+}
+
+/// The type and the trait of the impl `implementation`, or why they name what rustc prints no
+/// path to.
 fn implemented<'tcx>(
     tcx: TyCtxt<'tcx>,
     implementation: LocalDefId,
     parameters: Parameters,
-) -> Result<(Ty<'tcx>, Option<TraitRef<'tcx>>), CannotCross> {
-    let module = tcx
-        .parent_module_from_def_id(implementation)
-        .to_local_def_id();
+) -> Result<Mentioned<'tcx>, CannotCross> {
     let implemented = tcx.erase_and_anonymize_regions(
         tcx.type_of(implementation)
             .instantiate_identity()
@@ -265,21 +327,27 @@ fn implemented<'tcx>(
             _ => {}
         }
     }
-    if !named.iter().all(|def| nameable(tcx, *def, module)) {
-        return Err(CannotCross::ImplFromMacro);
-    }
-    Ok((implemented, of_trait))
+    Ok(Mentioned {
+        types: (implemented, of_trait),
+        items: named,
+    })
 }
 
 /// The type and the trait of an impl that has no header of source to name them by from its
 /// module, as a macro writes one: as rustc prints them, from the crate's root and from each
-/// other crate, where every item that names can be named from the impl's module.
+/// other crate, where every item that names can be named from the impl's module, by its own path
+/// or by one it is re-exported at.
 fn typed_implementor(tcx: TyCtxt<'_>, implementation: LocalDefId) -> Result<String, CannotCross> {
-    let (implemented, of_trait) = implemented(tcx, implementation, Parameters::Unnamed)?;
-    Ok(with_no_trimmed_paths!(with_crate_prefix!(match of_trait {
+    let mentioned = implemented(tcx, implementation, Parameters::Unnamed)?;
+    let (implemented, of_trait) = mentioned.types;
+    let named = with_no_trimmed_paths!(with_crate_prefix!(match of_trait {
         Some(trait_ref) => format!("<{implemented} as {}>", trait_ref.print_only_trait_path()),
         None => format!("<{implemented}>"),
-    })))
+    }));
+    let module = tcx
+        .parent_module_from_def_id(implementation)
+        .to_local_def_id();
+    mentioned.named_from(tcx, module, &named)
 }
 
 /// The impl `implementation` of the method `def`, generic over types, as a path the method is
@@ -292,16 +360,40 @@ pub(super) fn instantiated_function<'tcx>(
     instantiate_trait: impl Fn(TraitRef<'tcx>) -> String,
 ) -> Result<String, CannotCross> {
     let implementation = tcx.local_parent(def);
-    let (implemented, of_trait) = implemented(tcx, implementation, Parameters::Instantiated)?;
+    let mentioned = implemented(tcx, implementation, Parameters::Instantiated)?;
+    let (implemented, of_trait) = mentioned.types;
     let name = tcx.item_ident(def);
-    Ok(match of_trait {
+    let named = match of_trait {
         Some(trait_ref) => format!(
             "<{} as {}>::{name}",
             instantiate(implemented),
             instantiate_trait(trait_ref)
         ),
         None => format!("<{}>::{name}", instantiate(implemented)),
-    })
+    };
+    let module = tcx
+        .parent_module_from_def_id(implementation)
+        .to_local_def_id();
+    mentioned.named_from(tcx, module, &named)
+}
+
+/// The type and the trait of the impl whose header is `header`, written by a macro, as the macro's
+/// expansion names them from the impl's module; none where that names them through `$crate`, which
+/// no source does.
+fn expanded_implementor(tcx: TyCtxt<'_>, header: &Impl<'_>) -> Option<String> {
+    let nested: &dyn HirTyCtxt<'_> = &tcx;
+    let implementor = rustc_hir_pretty::ty_to_string(&nested, header.self_ty);
+    let named = match header.of_trait {
+        Some(of_trait) => format!(
+            "<{implementor} as {}>",
+            rustc_hir_pretty::qpath_to_string(
+                &nested,
+                &QPath::Resolved(None, of_trait.trait_ref.path)
+            )
+        ),
+        None => format!("<{implementor}>"),
+    };
+    (!named.contains('$')).then(|| rebased(&named))
 }
 
 /// The type the impl `implementation` is of, and the trait it is of when it is one, as a
@@ -318,7 +410,8 @@ fn implementor(tcx: TyCtxt<'_>, implementation: LocalDefId) -> Result<String, Ca
             .of_trait
             .is_some_and(|of_trait| of_trait.trait_ref.path.span.from_expansion());
     if from_macro {
-        return typed_implementor(tcx, implementation);
+        return typed_implementor(tcx, implementation)
+            .or_else(|refused| expanded_implementor(tcx, header).ok_or(refused));
     }
     let implementor = written(tcx, header.self_ty.span)?;
     Ok(match header.of_trait {
@@ -345,6 +438,12 @@ pub(super) fn home(
         DefKind::Impl { .. } if tcx.def_kind(tcx.local_parent(parent)) == DefKind::Mod => (
             tcx.local_parent(parent),
             format!("{}::{name}", implementor(tcx, parent)?),
+        ),
+        // The method a trait provides is named through the type its proxies stand for, which is
+        // known where they are.
+        DefKind::Trait if tcx.def_kind(tcx.local_parent(parent)) == DefKind::Mod => (
+            tcx.local_parent(parent),
+            format!("super::{}::{name}", tcx.item_ident(parent)),
         ),
         // An impl inside an item, as the `const _` a derive wraps one in, is named from the
         // module around that item by its types, which its header may name otherwise there.
@@ -374,40 +473,28 @@ pub(super) fn home(
 
 #[cfg(test)]
 mod tests {
-    use rydshift_ir::island::classification::refusals::CannotCross;
-
     use super::rebased;
 
     #[test]
     fn a_path_is_named_one_module_further_in() {
-        assert_eq!(rebased("Counter"), Ok("Counter".to_owned()));
-        assert_eq!(rebased(" shapes::Circle "), Ok("shapes::Circle".to_owned()));
-        assert_eq!(rebased("crate::a::B"), Ok("crate::a::B".to_owned()));
-        assert_eq!(rebased("self::Meter"), Ok("super::Meter".to_owned()));
-        assert_eq!(
-            rebased("super::Meter"),
-            Ok("super::super::Meter".to_owned())
-        );
-        assert_eq!(
-            rebased("super::super::a::Meter"),
-            Ok("super::super::super::a::Meter".to_owned())
-        );
-        assert_eq!(rebased("From<u32>"), Ok("From<u32>".to_owned()));
-        assert_eq!(rebased("Parser<'a>"), Ok("Parser<'_>".to_owned()));
-        assert_eq!(
-            rebased("Pair<'static, 'long_name, u8>"),
-            Ok("Pair<'static, '_, u8>".to_owned())
-        );
-    }
-
-    #[test]
-    fn a_path_named_from_within_among_its_arguments_is_refused() {
-        for path in ["From<self::Meters>", "Wrapper<super::Inner>"] {
-            assert_eq!(
-                rebased(path),
-                Err(CannotCross::ImplNamedFromWithin),
-                "{path}"
-            );
+        for (written, named) in [
+            ("Counter", "Counter"),
+            (" shapes::Circle ", "shapes::Circle"),
+            ("crate::a::B", "crate::a::B"),
+            ("self::Meter", "super::Meter"),
+            ("super::Meter", "super::super::Meter"),
+            ("super::super::a::Meter", "super::super::super::a::Meter"),
+            ("From<u32>", "From<u32>"),
+            ("Parser<'a>", "Parser<'_>"),
+            ("Pair<'static, 'long_name, u8>", "Pair<'static, '_, u8>"),
+            ("From<self::Meters>", "From<super::Meters>"),
+            (
+                "Wrapper<super::Inner, self :: a::self_made>",
+                "Wrapper<super::super::Inner, super :: a::self_made>",
+            ),
+            ("Key<'x', 'a, '\\''>", "Key<'x', '_, '\\''>"),
+        ] {
+            assert_eq!(rebased(written), named);
         }
     }
 }

@@ -2,18 +2,14 @@
 //! a field's where the value that holds it is made,
 //! the regions around those kept: whether a borrow is `'static` decides how it crosses.
 
-use rustc_hir::def_id::LocalDefId;
 use rustc_middle::ty::{
     FieldDef, GenericArgsRef, Ty, TyCtxt, TyKind, TypeFoldable, TypeFolder, TypeSuperFoldable,
     TypeVisitableExt, TypingEnv, Unnormalized,
 };
 
-/// `ty` with each projection in it normalized in the typing environment of `def`.
-pub(super) fn normalized<'tcx>(tcx: TyCtxt<'tcx>, def: LocalDefId, ty: Ty<'tcx>) -> Ty<'tcx> {
-    ty.fold_with(&mut Normalizing {
-        tcx,
-        env: TypingEnv::post_analysis(tcx, def),
-    })
+/// `ty` with each projection in it normalized in `env`.
+pub(super) fn normalized<'tcx>(tcx: TyCtxt<'tcx>, env: TypingEnv<'tcx>, ty: Ty<'tcx>) -> Ty<'tcx> {
+    ty.fold_with(&mut Normalizing { tcx, env })
 }
 
 /// The type of `field` where the type that declares it is at `arguments`, with each associated type

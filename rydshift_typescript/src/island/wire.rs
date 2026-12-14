@@ -205,10 +205,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     None => self.uncrossed(span, crossing, "a type parameter with no codec"),
                 }
             }
-            // A value of no value, which no message holds.
-            Type::Never if matches!(crossing, Crossing::Message(_)) => {
-                self.island_member(IslandMember::Never)
-            }
+            // A value of no value, which nothing that crosses holds.
+            Type::Never => self.island_member(IslandMember::Never),
             // An error the island gives back a reference to stays where it is.
             Type::TraitObject(object)
                 if matches!(crossing, Crossing::Island)
@@ -233,8 +231,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     [],
                 )
             }
-            Type::Never
-            | Type::Bool
+            Type::Bool
             | Type::Char
             | Type::Int(_)
             | Type::Float(_)

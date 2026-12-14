@@ -62,6 +62,8 @@ pub enum IslandMember {
     ChangingObject,
     ChangingVec,
     ChangingSlice,
+    /// The end of a call of a generic function at an instance the island has no export of.
+    Unmade,
     /// What the parameter just written lends to change inside it, and what reads it back.
     Changes,
     Changed,
@@ -300,6 +302,7 @@ impl IslandMember {
             Self::ChangingVec => "changingVec",
             Self::ChangingSlice => "changingSlice",
             Self::Changes => "changes",
+            Self::Unmade => "unmade",
             Self::Changed => "changed",
             Self::Names => "names",
             Self::Variant => "variant",

@@ -107,6 +107,7 @@ impl<'tcx> ScannedCrate<'tcx> {
                 enclosing: self.enclosing.clone(),
                 candidates: BTreeMap::new(),
                 proxied: BTreeMap::new(),
+                instances: BTreeMap::new(),
                 reach: BTreeMap::new(),
                 stateful: BTreeMap::new(),
                 thread_local_drops: BTreeSet::new(),
@@ -279,7 +280,7 @@ impl<'tcx> ScannedCrate<'tcx> {
                 Owner::Module(_) => None,
             });
         resolver.island_run.borrow_mut().clear();
-        let mut proxied = find_island_run(
+        let mut generics = find_island_run(
             resolver,
             &mut crosser,
             needy,
@@ -291,9 +292,7 @@ impl<'tcx> ScannedCrate<'tcx> {
             },
         );
         for (symbol, def) in generic {
-            proxied
-                .entry(symbol)
-                .or_insert_with(|| crosser.proxied(symbol, def));
+            generics.find(&mut crosser, symbol, def);
         }
         let constructors = add_constructors(constructors, &mut candidates, &mut reach);
         let needs = collect_needs(resolver, found.sites);
@@ -301,7 +300,8 @@ impl<'tcx> ScannedCrate<'tcx> {
             needs,
             enclosing: self.enclosing.clone(),
             candidates,
-            proxied,
+            proxied: generics.proxied,
+            instances: generics.instances,
             reach,
             stateful: island.stateful.clone(),
             thread_local_drops: island.thread_local_drops.clone(),

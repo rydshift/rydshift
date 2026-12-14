@@ -51,6 +51,7 @@ use rustc_hir::def_id::{DefId, LOCAL_CRATE, LocalDefId};
 use rustc_middle::ty::{Ty, TyCtxt};
 use rustc_span::{ErrorGuaranteed, Span};
 use rydshift_ir::adt::Opaque;
+use rydshift_ir::call::TypeIdentity;
 use rydshift_ir::crossing::{IntegerSites, StdCallee};
 use rydshift_ir::island::classification::{Audience, Hosting};
 use rydshift_ir::island::select::Export;
@@ -109,6 +110,9 @@ pub struct Resolver<'tcx> {
     linked_failure_list: Vec<Failure>,
     /// The generic functions of linked crates that only an island runs.
     linked_island_only: BTreeSet<SymbolId>,
+    /// The generic island functions of linked crates reached through an export for each instance
+    /// their crate makes, with those.
+    linked_instances: BTreeMap<SymbolId, BTreeSet<TypeIdentity>>,
     /// The crate's own items that classification found only an island runs.
     island_run: RefCell<BTreeSet<SymbolId>>,
     /// The linked crates whose island code runs threads.

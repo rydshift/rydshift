@@ -18,6 +18,8 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::symbol::{CrateKey, SymbolId};
 use rydshift_ir::types::{Cloning, Type};
 
+use super::mono::MadeByRoot;
+
 use super::selection::SelectedImpl;
 
 #[derive(Default)]
@@ -198,7 +200,7 @@ pub(super) struct ResolverCaches<'tcx> {
     /// Pre-indexed `thread_local!` `LocalKey` const -> initializer `LocalDefId`.
     pub(super) thread_local_initializers: OnceCell<FxHashMap<LocalDefId, LocalDefId>>,
     /// Pre-indexed `collect_and_partition_mono_items(())` by `typeck_root_def_id`.
-    pub(super) mono_by_root: OnceCell<FxHashMap<DefId, Vec<GenericArgsRef<'tcx>>>>,
+    pub(super) mono_by_root: OnceCell<MadeByRoot<'tcx>>,
     /// Memoized uninstantiated MIR projection `(declaration, args)` pairs per `DefId`.
     pub(super) mir_projections: RefCell<FxHashMap<DefId, MirProjectionList<'tcx>>>,
     /// Memoized `only_the_island_runs(implementation)`, which the items set aside decide.

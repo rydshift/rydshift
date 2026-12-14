@@ -23,6 +23,7 @@ pub(crate) mod traits;
 pub(crate) use adts::{DISCRIMINANT, VARIANT, accessor, field_name};
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::Generics;
+use rydshift_ir::island::home::Reached;
 use rydshift_ir::item::{Code, Function, Trait};
 use rydshift_ir::symbol::SymbolId;
 use rydshift_ir::types::Type;
@@ -219,9 +220,14 @@ impl<'ir> SwiftCodegen<'ir> {
                 // A slice of values the island keeps crosses as where they are, which the
                 // binding names; translated code holds a slice of handles.
                 let outer = self.island_signature.replace(true);
-                let binding = match &island.proxied {
-                    Some(proxied) => self.proxied_binding(function, member, island, proxied),
-                    None => self.island_binding(function, island, member),
+                let binding = match &island.reached {
+                    Reached::Whole(export) => self.island_binding(function, island, export, member),
+                    Reached::Proxies { export, proxied } => {
+                        self.proxied_binding(function, member, island, (export, proxied))
+                    }
+                    Reached::Instances(instances) => {
+                        self.instances_binding(function, member, island, instances)
+                    }
                 };
                 self.island_signature.set(outer);
                 return binding;

@@ -3,7 +3,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
-use super::{Export, Rejection, select};
+use super::{Entry, Export, Rejection, Through, select};
 use crate::TableGroup;
 use crate::backend::{
     Capabilities, CrateType, IslandArtifact, IslandHost, IslandMemory, IslandSupport, IslandTarget,
@@ -184,6 +184,7 @@ pub(super) fn declared(crossing: Crossing, file: &str, position: Position) -> Ca
         records: BTreeSet::new(),
         handles: BTreeSet::new(),
         proxies: Default::default(),
+        aliases: Default::default(),
     }
 }
 
@@ -231,10 +232,14 @@ pub(super) fn takes(scalar: Scalar) -> Crossing {
 pub(super) fn direct(symbol: usize) -> Export {
     Export {
         symbol: symbol_id(symbol),
-        name: format!("rydshift:lib:fixture:island:{symbol}"),
-        convention: Convention::Direct,
-        params: vec!["value".to_owned()],
-        forwarded: Vec::new(),
+        through: Through::Whole {
+            entry: Entry {
+                name: format!("rydshift:lib:fixture:island:{symbol}"),
+                convention: Convention::Direct,
+                params: vec!["value".to_owned()],
+            },
+            forwarded: Vec::new(),
+        },
     }
 }
 
@@ -408,6 +413,7 @@ fn a_need_the_back_end_expresses_sets_aside_nothing_around_it() {
 mod constructors;
 mod handles;
 mod hosting;
+mod instances;
 mod instantiated;
 mod islands;
 mod shared;

@@ -74,9 +74,10 @@ pub mod wire;
 
 use std::collections::BTreeMap;
 
-use call::Proof;
+use call::{Proof, TypeIdentity};
 use decisions::Decisions;
-use item::Item;
+use island::home::{Island, Reached};
+use item::{Code, Item};
 use layout::Layouts;
 use symbol::{CrateKey, Location, ModuleId, SpanId, SpanLocations, SymbolId, SymbolTable};
 
@@ -236,6 +237,30 @@ impl Crate {
             .map(|linked| linked.items.load())
             .collect::<Result<Vec<_>, _>>()?;
         Ok(linked.into_iter().flatten().chain(&self.modules))
+    }
+
+    /// Its generic island functions reached through an export for each instance it makes, with
+    /// those.
+    pub fn island_instances(&self) -> Vec<(SymbolId, Vec<TypeIdentity>)> {
+        self.modules
+            .iter()
+            .flat_map(|module| &module.items)
+            .flat_map(Item::functions)
+            .filter_map(|function| match &function.code {
+                Code::Island(Island {
+                    reached: Reached::Instances(instances),
+                    ..
+                }) => Some((
+                    function.symbol,
+                    instances
+                        .each
+                        .iter()
+                        .map(|instance| instance.identity)
+                        .collect(),
+                )),
+                Code::Island(_) | Code::Body { .. } | Code::Declared { .. } => None,
+            })
+            .collect()
     }
 
     /// The computed constant with this key: the crate's own, or one of a crate it links, which is

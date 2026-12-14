@@ -5,7 +5,9 @@
 
 use rydshift_ir::adt::{Opaque, Pointer, Representation};
 use rydshift_ir::backend::OutputFile;
-use rydshift_ir::island::home::{Convention, DirectParam, Island, IslandHome, Scalar};
+use rydshift_ir::island::home::{
+    Convention, DirectParam, IslandExport, IslandHome, Reached, Scalar,
+};
 use rydshift_ir::island::manifest::{Unit, crate_key, export_name};
 use rydshift_ir::item::{Code, Function, Item};
 use rydshift_ir::types::{FloatType, IntType, Type};
@@ -170,23 +172,45 @@ pub(crate) fn header_files(krate: &Crate) -> Result<Vec<OutputFile>, String> {
 
 /// Declares `function` when it is reached through an export.
 fn declare(function: &Function, declarations: &mut Vec<Declaration>) -> Result<(), String> {
-    if let Code::Island(island) = &function.code {
-        declarations.push(island_declaration(island, &function.output)?);
+    let Code::Island(island) = &function.code else {
+        return Ok(());
+    };
+    match &island.reached {
+        Reached::Whole(export) => declarations.push(island_declaration(
+            export,
+            island.params.iter().map(|param| &param.ty),
+            &function.output,
+        )?),
+        // What proxies stand in for crosses in bytes.
+        Reached::Proxies { export, .. } => {
+            declarations.push(declaration("void", export, "void"));
+        }
+        Reached::Instances(instances) => {
+            for instance in &instances.each {
+                declarations.push(island_declaration(
+                    &instance.export,
+                    instance.params.iter(),
+                    &instance.output,
+                )?);
+            }
+        }
     }
     Ok(())
 }
 
-/// The declaration of the export of an island function that gives `output`. One whose values
-/// cross as bytes takes and gives nothing: they cross through the support's buffers.
-fn island_declaration(island: &Island, output: &Type) -> Result<Declaration, String> {
-    match island.convention {
-        Convention::Bytes => Ok(declaration("void", &island.export, "void")),
+/// The declaration of `export`, which takes `params` and gives `output`. One whose values cross as
+/// bytes takes and gives nothing: they cross through the support's buffers.
+fn island_declaration<'ty>(
+    export: &IslandExport,
+    params: impl Iterator<Item = &'ty Type>,
+    output: &Type,
+) -> Result<Declaration, String> {
+    match export.convention {
+        Convention::Bytes => Ok(declaration("void", &export.name, "void")),
         Convention::Direct => {
-            let params = island
-                .params
-                .iter()
+            let params = params
                 .enumerate()
-                .map(|(index, param)| direct_param(index, &param.ty))
+                .map(|(index, ty)| direct_param(index, ty))
                 .collect::<Result<Vec<String>, String>>()?;
             let given = match output {
                 Type::Unit => "void",
@@ -197,7 +221,7 @@ fn island_declaration(island: &Island, output: &Type) -> Result<Declaration, Str
             } else {
                 params.join(", ")
             };
-            Ok(declaration(given, &island.export, &params))
+            Ok(declaration(given, &export.name, &params))
         }
     }
 }
@@ -289,7 +313,7 @@ fn c_type(scalar: Scalar) -> Result<&'static str, String> {
 
 #[cfg(test)]
 mod tests {
-    use rydshift_ir::island::home::{Convention, Island, IslandParam};
+    use rydshift_ir::island::home::{Convention, IslandExport};
     use rydshift_ir::island::shim::entry_exports;
     use rydshift_ir::types::{IntType, Ty, Type};
 
@@ -312,30 +336,26 @@ mod tests {
         assert_eq!(declared, entry_exports("lib:codec"));
     }
 
+    fn direct(name: &str) -> IslandExport {
+        IslandExport {
+            name: name.to_owned(),
+            convention: Convention::Direct,
+        }
+    }
+
     #[test]
     fn a_direct_export_takes_and_gives_its_values_as_c_types() {
-        let island = Island {
-            export: "rydshift:lib:c:island:3".to_owned(),
-            convention: Convention::Direct,
-            proxied: None,
-            params: vec![IslandParam {
-                name: "count".to_owned(),
-                ty: Type::Int(IntType::I32),
-            }],
-        };
+        let export = direct("rydshift:lib:c:island:3");
+        let count = [Type::Int(IntType::I32)];
         assert_eq!(
-            island_declaration(&island, &Type::Int(IntType::Usize)).map(|declared| declared.spelled(Native::MacArm)),
+            island_declaration(&export, count.iter(), &Type::Int(IntType::Usize)).map(|declared| declared.spelled(Native::MacArm)),
             Ok(
                 "uintptr_t rydshift_lib_c_island_3(int32_t argument0) __asm__(\"_rydshift:lib:c:island:3\");"
                     .to_owned()
             )
         );
-        let nothing = Island {
-            params: Vec::new(),
-            ..island
-        };
         assert_eq!(
-            island_declaration(&nothing, &Type::Unit)
+            island_declaration(&export, [].iter(), &Type::Unit)
                 .map(|declared| declared.spelled(Native::MacArm)),
             Ok(
                 "void rydshift_lib_c_island_3(void) __asm__(\"_rydshift:lib:c:island:3\");"
@@ -346,40 +366,23 @@ mod tests {
 
     #[test]
     fn a_slice_is_where_its_elements_start_and_how_many_there_are() {
-        let param = |name: &str, ty: Type| IslandParam {
-            name: name.to_owned(),
-            ty,
-        };
-        let island = Island {
-            export: "rydshift:lib:c:island:4".to_owned(),
-            convention: Convention::Direct,
-            proxied: None,
-            params: vec![
-                param(
-                    "bytes",
-                    Type::Reference {
-                        mutable: false,
-                        pointee: Ty::new(Type::Slice(Ty::new(Type::Int(IntType::U8)))),
-                    },
-                ),
-                param(
-                    "letters",
-                    Type::Reference {
-                        mutable: true,
-                        pointee: Ty::new(Type::Slice(Ty::new(Type::Char))),
-                    },
-                ),
-                param(
-                    "text",
-                    Type::Reference {
-                        mutable: false,
-                        pointee: Ty::new(Type::Str),
-                    },
-                ),
-            ],
-        };
+        let export = direct("rydshift:lib:c:island:4");
+        let params = [
+            Type::Reference {
+                mutable: false,
+                pointee: Ty::new(Type::Slice(Ty::new(Type::Int(IntType::U8)))),
+            },
+            Type::Reference {
+                mutable: true,
+                pointee: Ty::new(Type::Slice(Ty::new(Type::Char))),
+            },
+            Type::Reference {
+                mutable: false,
+                pointee: Ty::new(Type::Str),
+            },
+        ];
         assert_eq!(
-            island_declaration(&island, &Type::Bool).map(|declared| declared.spelled(Native::MacArm)),
+            island_declaration(&export, params.iter(), &Type::Bool).map(|declared| declared.spelled(Native::MacArm)),
             Ok(
                 "bool rydshift_lib_c_island_4(const uint8_t *_Nullable argument0_start, uintptr_t argument0_length, uint32_t *_Nullable argument1_start, uintptr_t argument1_length, const uint8_t *_Nullable argument2_start, uintptr_t argument2_length) __asm__(\"_rydshift:lib:c:island:4\");"
                     .to_owned()
@@ -389,17 +392,13 @@ mod tests {
 
     #[test]
     fn a_bytes_export_takes_and_gives_nothing() {
-        let island = Island {
-            export: "rydshift:bin:tool:island:0".to_owned(),
+        let export = IslandExport {
+            name: "rydshift:bin:tool:island:0".to_owned(),
             convention: Convention::Bytes,
-            proxied: None,
-            params: vec![IslandParam {
-                name: "text".to_owned(),
-                ty: Type::Str,
-            }],
         };
+        let text = [Type::Str];
         assert_eq!(
-            island_declaration(&island, &Type::Str)
+            island_declaration(&export, text.iter(), &Type::Str)
                 .map(|declared| declared.spelled(Native::MacArm)),
             Ok(
                 "void rydshift_bin_tool_island_0(void) __asm__(\"_rydshift:bin:tool:island:0\");"
@@ -407,7 +406,7 @@ mod tests {
             )
         );
         assert_eq!(
-            island_declaration(&island, &Type::Str)
+            island_declaration(&export, text.iter(), &Type::Str)
                 .map(|declared| declared.spelled(Native::LinuxX86)),
             Ok(
                 "void rydshift_bin_tool_island_0(void) __asm__(\"rydshift:bin:tool:island:0\");"
@@ -418,12 +417,7 @@ mod tests {
 
     #[test]
     fn a_wide_integer_never_crosses_as_one_value() {
-        let island = Island {
-            export: "rydshift:lib:c:island:1".to_owned(),
-            convention: Convention::Direct,
-            proxied: None,
-            params: Vec::new(),
-        };
-        assert!(island_declaration(&island, &Type::Int(IntType::U128)).is_err());
+        let export = direct("rydshift:lib:c:island:1");
+        assert!(island_declaration(&export, [].iter(), &Type::Int(IntType::U128)).is_err());
     }
 }

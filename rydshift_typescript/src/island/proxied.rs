@@ -103,10 +103,10 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
         function: &'ir Function,
         parent: Option<&Generics>,
         island: &'ir Island,
-        proxied: &'ir Proxied,
+        (export, proxied): (&str, &'ir Proxied),
     ) -> JsFunction<'a> {
         let Some(span) = self.symbol_span(function.symbol) else {
-            return self.island_binding(function, island);
+            return self.unplaced_binding();
         };
         self.start_body(&proxied.body);
         let unresolved = self.enter_generics(
@@ -181,7 +181,14 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             .zip(&params)
             .map(|(param, bound)| (&param.ty, bound.name.as_str()));
         let mut call = Vec::new();
-        self.bytes_call(function, island, arguments, span, &mut call, Some(&proxies));
+        self.bytes_call(
+            export,
+            &function.output,
+            arguments,
+            span,
+            &mut call,
+            Some(&proxies),
+        );
         body.push(self.js.try_finally(
             call,
             vec![self.js.expr_stmt(self.js.call(

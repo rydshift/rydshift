@@ -6,7 +6,8 @@
 //! range, an io adapter or a guard `adapters.rs`, an object of a trait of the crate's
 //! `objects.rs`, a pointer, cell or lock `shared.rs`, a place handed `inout` `inout.rs`, what
 //! Swift writes alike on both sides `alike.rs`, what views a new iterator `views.rs`, a `&mut` of a
-//! type parameter's place `lent_places.rs`, and one of a function `lent_functions.rs`.
+//! type parameter's place `lent_places.rs`, and one of a function `lent_functions.rs`. What an
+//! instance of a generic island function holds its values as is `instanced.rs`.
 
 pub(super) mod adapters;
 pub(crate) mod adts;
@@ -14,6 +15,7 @@ mod alike;
 mod erased;
 mod functions;
 mod inout;
+mod instanced;
 pub(crate) mod instantiation;
 mod iterators;
 mod lent;

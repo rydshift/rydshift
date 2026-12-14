@@ -7,13 +7,14 @@
 //! parameters.
 
 mod bytes;
+mod instances;
 mod lent;
 mod proxied;
 mod slices;
 
 use std::collections::BTreeSet;
 
-use rydshift_ir::island::home::{Convention, DirectParam, Island, Scalar};
+use rydshift_ir::island::home::{Convention, DirectParam, Island, IslandExport, Scalar};
 use rydshift_ir::island::manifest::export_name;
 use rydshift_ir::item::{Function, Lending};
 use rydshift_ir::symbol::SpanId;
@@ -181,13 +182,8 @@ impl SwiftCodegen<'_> {
         ]))
     }
 
-    /// The function generated for `function`, a member of `member`, which `island` reaches.
-    pub(crate) fn island_binding(
-        &self,
-        function: &Function,
-        island: &Island,
-        member: Member<'_>,
-    ) -> Option<Declaration> {
+    /// Where `function` is in the source and the name Rust gives it, or an error.
+    fn bound_name(&self, function: &Function) -> Option<(SpanId, String)> {
         let Some(place) = self.symbol_span(function.symbol) else {
             self.error_unplaced("rydshift: a function with no place in the source");
             return None;
@@ -200,15 +196,18 @@ impl SwiftCodegen<'_> {
             self.error_unplaced("rydshift: a function the symbol table does not name");
             return None;
         };
-        let name = match member {
-            Member::TraitImpl { trait_id, .. } => method_name(&rust_name, trait_id),
-            Member::Module
-            | Member::Inherent(_)
-            | Member::Platform(_)
-            | Member::TraitDefault(_) => rust_name,
-        };
-        self.import_island()?;
-        let mut names = Names::default();
+        Some((place, rust_name))
+    }
+
+    /// The parameters of the function generated for `function`, which `island` reaches, each
+    /// with its type in Rust, its name and whether it is the place of what it borrows.
+    fn binding_params<'island>(
+        &self,
+        function: &Function,
+        island: &'island Island,
+        names: &mut impl FreshNames,
+        place: SpanId,
+    ) -> Option<(Vec<Param>, Vec<(&'island Type, String, Lending)>)> {
         let mut params = Vec::new();
         let mut arguments = Vec::new();
         for (index, param) in island.params.iter().enumerate() {
@@ -234,14 +233,30 @@ impl SwiftCodegen<'_> {
             };
             arguments.push((&param.ty, bound, lending));
         }
-        let body = match island.convention {
-            Convention::Direct => {
-                self.direct_call(function, island, &arguments, &mut names, place)?
-            }
-            Convention::Bytes => {
-                self.bytes_call(function, island, &arguments, &mut names, place, None)?
-            }
+        Some((params, arguments))
+    }
+
+    /// The function generated for `function`, a member of `member`, which `island` reaches
+    /// through `export`.
+    pub(crate) fn island_binding(
+        &self,
+        function: &Function,
+        island: &Island,
+        export: &IslandExport,
+        member: Member<'_>,
+    ) -> Option<Declaration> {
+        let (place, rust_name) = self.bound_name(function)?;
+        let name = match member {
+            Member::TraitImpl { trait_id, .. } => method_name(&rust_name, trait_id),
+            Member::Module
+            | Member::Inherent(_)
+            | Member::Platform(_)
+            | Member::TraitDefault(_) => rust_name,
         };
+        self.import_island()?;
+        let mut names = Names::default();
+        let (params, arguments) = self.binding_params(function, island, &mut names, place)?;
+        let body = self.whole_call(export, &function.output, &arguments, &mut names, place)?;
         Some(Declaration::Function(SwiftFunction {
             name,
             is_static: true,
@@ -252,6 +267,23 @@ impl SwiftCodegen<'_> {
             requirements: Vec::new(),
             body: Some(body),
         }))
+    }
+
+    /// A call of `export`, which takes and gives each value as it is and gives an `output`.
+    fn whole_call(
+        &self,
+        export: &IslandExport,
+        output: &Type,
+        arguments: &[(&Type, String, Lending)],
+        names: &mut impl FreshNames,
+        place: SpanId,
+    ) -> Option<Vec<Statement>> {
+        match export.convention {
+            Convention::Direct => self.direct_call(&export.name, output, arguments, names, place),
+            Convention::Bytes => {
+                self.bytes_call((&export.name, output), arguments, names, place, None)
+            }
+        }
     }
 
     /// The Swift type a value of `ty` crosses as one value of the machine: the type the back end
@@ -288,10 +320,10 @@ impl SwiftCodegen<'_> {
     /// each by a closure handed where its elements are, the first outermost.
     fn direct_call(
         &self,
-        function: &Function,
-        island: &Island,
+        export: &str,
+        output: &Type,
         arguments: &[(&Type, String, Lending)],
-        names: &mut Names,
+        names: &mut impl FreshNames,
         place: SpanId,
     ) -> Option<Vec<Statement>> {
         let mut values = Vec::new();
@@ -340,13 +372,13 @@ impl SwiftCodegen<'_> {
             values.push(Expression::name(&lending.length));
             lent.push(lending);
         }
-        let given = if function.output == Type::Unit {
+        let given = if *output == Type::Unit {
             SwiftType::unit()
         } else {
-            self.direct_type(&function.output, place)?
+            self.direct_type(output, place)?
         };
         let called = lent.into_iter().rev().fold(
-            Expression::Name(c_function(&island.export)).call(values),
+            Expression::Name(c_function(export)).call(values),
             |called, lending| lending.around(called, given.clone()),
         );
         let called = island_member(IslandMember::Call)
@@ -355,11 +387,11 @@ impl SwiftCodegen<'_> {
                 closure_of(Vec::new(), called, given),
             ])
             .tried();
-        if function.output == Type::Unit {
+        if *output == Type::Unit {
             return Some(vec![Statement::Expression(called)]);
         }
         // A `char` the island gives is a scalar value, which Swift asks of what it is given.
-        if function.output == Type::Char {
+        if *output == Type::Char {
             let given = names.fresh("given");
             let scalar = names.fresh("scalar");
             return Some(vec![
@@ -376,14 +408,11 @@ impl SwiftCodegen<'_> {
                     then: vec![Statement::Return(Some(Expression::Name(scalar)))],
                 },
                 // A value no `char` is breaks what the island promises: the process ends.
-                Statement::Expression(
-                    Runtime::Island(IslandType::Island)
-                        .value()
-                        .member("broken")
-                        .call(vec![Expression::Literal(Literal::String(
-                            "the island's answer is a char that is no scalar value".to_owned(),
-                        ))]),
-                ),
+                Statement::Expression(island_member(IslandMember::Broken).call(vec![
+                    Expression::Literal(Literal::String(
+                        "the island's answer is a char that is no scalar value".to_owned(),
+                    )),
+                ])),
             ]);
         }
         Some(vec![Statement::Return(Some(called))])

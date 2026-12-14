@@ -13,7 +13,7 @@ use rydshift_ir::island::renamed::Renamed;
 
 use super::super::path_named;
 
-/// The items of the crate the root reaches, each by the first path it reaches it by.
+/// The items of the crate a module reaches, each by the first path it reaches it by from the root.
 pub(in crate::resolve) struct Visible {
     paths: FxHashMap<DefId, String>,
     /// Each item whose definition's path the root cannot follow, and the path it can.
@@ -22,6 +22,12 @@ pub(in crate::resolve) struct Visible {
 
 impl Visible {
     pub(in crate::resolve) fn of(tcx: TyCtxt<'_>) -> Visible {
+        Visible::from_module(tcx, CRATE_DEF_ID)
+    }
+
+    /// What `module` reaches, which sees more of the modules it is inside than the root does.
+    pub(in crate::resolve) fn from_module(tcx: TyCtxt<'_>, module: LocalDefId) -> Visible {
+        let from = module.to_def_id();
         // The root is `crate`, however else it is reached: `extern crate self as name;` makes
         // it a child of its own, by a path no shorter.
         let mut paths = FxHashMap::from_iter([(CRATE_DEF_ID.to_def_id(), "crate".to_owned())]);
@@ -37,9 +43,7 @@ impl Visible {
                 if matches!(kind, DefKind::Macro(_)) {
                     continue;
                 }
-                if child.ident.name == kw::Underscore
-                    || !child.vis.is_accessible_from(CRATE_DEF_ID.to_def_id(), tcx)
-                {
+                if child.ident.name == kw::Underscore || !child.vis.is_accessible_from(from, tcx) {
                     continue;
                 }
                 let reached = format!("{path}::{}", child.ident.name);

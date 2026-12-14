@@ -5,10 +5,9 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use super::super::classification::crossing::{Crossing, GivenPart, Lend};
 use super::super::classification::refusals::CannotCross;
-use super::super::classification::{Candidate, Classification, Owner, Reach};
+use super::super::classification::{Audience, Classification, Owner, Reach};
 use super::Rejection;
-use super::choose::crossed;
-use super::choose::instantiated_by_crates;
+use super::choose::{Crossed, crossed, instantiated_by_crates};
 use crate::backend::{Capabilities, IslandHost, IslandSupport};
 use crate::symbol::{SymbolId, SymbolTable};
 
@@ -25,14 +24,19 @@ pub(super) fn promote_callers(
     set_aside: &mut BTreeSet<SymbolId>,
 ) {
     let analysed = classification.session.pointer_width;
+    let open = open_generics(classification);
     loop {
         let promoted: BTreeSet<SymbolId> = set_aside
             .iter()
             // A generic function the program calls at host proxies is an island function.
             .filter(
                 |symbol| match crossed(classification, **symbol, set_aside) {
-                    Ok(candidate) => {
-                        candidate.pointer_sized.is_some() && host.target.pointer_width != analysed
+                    Ok(crossed) => {
+                        host.target.pointer_width != analysed
+                            && crossed
+                                .candidates()
+                                .iter()
+                                .any(|(_, candidate)| candidate.pointer_sized.is_some())
                     }
                     Err(_) => true,
                 },
@@ -52,10 +56,83 @@ pub(super) fn promote_callers(
                 !set_aside.contains(symbol) && !classification.anchored.contains(symbol)
             })
             .collect();
-        if promoted.is_empty() {
+        // Generic code other crates instantiate makes instances of what it calls that no export
+        // of this crate is of: it is in the island with what it calls.
+        let instantiating: BTreeSet<SymbolId> = set_aside
+            .iter()
+            .filter(|symbol| {
+                matches!(
+                    crossed(classification, **symbol, set_aside),
+                    Ok(Crossed::Instances(_))
+                )
+            })
+            .filter_map(|symbol| callers(classification, *symbol))
+            .flatten()
+            .filter(|caller| {
+                open.contains(caller)
+                    && !set_aside.contains(caller)
+                    && !classification.anchored.contains(caller)
+            })
+            .collect();
+        if promoted.is_empty() && instantiating.is_empty() {
             return;
         }
         set_aside.extend(promoted);
+        set_aside.extend(instantiating);
+    }
+}
+
+/// The items that name `symbol`, where what does is known.
+fn callers(
+    classification: &Classification,
+    symbol: SymbolId,
+) -> Option<impl Iterator<Item = SymbolId>> {
+    match classification.reach.get(&symbol) {
+        Some(Reach::Named(owners) | Reach::Public(owners)) => {
+            Some(owners.iter().filter_map(|owner| match owner {
+                Owner::Item(item) => Some(*item),
+                Owner::Module(_) => None,
+            }))
+        }
+        Some(Reach::Everywhere) | None => None,
+    }
+}
+
+/// The generic functions the crates that link this one may instantiate, by naming one or by naming
+/// what does.
+fn open_generics(classification: &Classification) -> BTreeSet<SymbolId> {
+    if classification.session.audience != Audience::Crates {
+        return BTreeSet::new();
+    }
+    let generic: BTreeSet<SymbolId> = classification
+        .candidates
+        .iter()
+        .filter(|(_, candidate)| matches!(candidate, Err(CannotCross::Generic)))
+        .map(|(symbol, _)| *symbol)
+        .collect();
+    let mut open: BTreeSet<SymbolId> = generic
+        .iter()
+        .filter(|symbol| {
+            matches!(
+                classification.reach.get(symbol),
+                Some(Reach::Public(_) | Reach::Everywhere)
+            )
+        })
+        .copied()
+        .collect();
+    loop {
+        let more: BTreeSet<SymbolId> = generic
+            .difference(&open)
+            .filter(|symbol| {
+                callers(classification, **symbol)
+                    .is_some_and(|mut callers| callers.any(|caller| open.contains(&caller)))
+            })
+            .copied()
+            .collect();
+        if more.is_empty() {
+            return open;
+        }
+        open.extend(more);
     }
 }
 
@@ -64,12 +141,17 @@ pub(super) fn promote_callers(
 /// code holds is, so each caller is set aside to call the function in the island.
 pub(super) fn row_callers(
     classification: &Classification,
-    candidates: &BTreeMap<SymbolId, &Candidate>,
+    candidates: &BTreeMap<SymbolId, Crossed<'_>>,
     set_aside: &BTreeSet<SymbolId>,
 ) -> BTreeSet<SymbolId> {
     candidates
         .iter()
-        .filter(|(_, candidate)| lends_rows(&candidate.crossing))
+        .filter(|(_, crossed)| {
+            crossed
+                .candidates()
+                .iter()
+                .any(|(_, candidate)| lends_rows(&candidate.crossing))
+        })
         .filter_map(|(symbol, _)| match classification.reach.get(symbol) {
             Some(Reach::Named(owners) | Reach::Public(owners)) => Some(owners),
             Some(Reach::Everywhere) | None => None,

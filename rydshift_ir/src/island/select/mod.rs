@@ -3,6 +3,7 @@
 mod build;
 mod choose;
 mod kept;
+mod platform;
 mod promote;
 mod report;
 mod shared;
@@ -11,16 +12,17 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use super::classification::handles::HandleHosting;
 use super::classification::refusals::CannotCross;
-use super::classification::{Candidate, Classification, Hosting, ItemNeeds, Owner, Reach, Session};
+use super::classification::{Classification, Hosting, ItemNeeds, Owner, Reach, Session};
 use super::manifest::{IslandBuild, crate_key, export_name};
 use crate::adt::{Opaque, Pointer};
 use crate::backend::{Capabilities, IslandSupport};
 use crate::island::home::Convention;
 use crate::need::NeedSite;
 use crate::symbol::{ModuleId, SpanId, SymbolId, SymbolTable};
-use build::build;
+use build::{Exporting, build};
 use choose::choose;
 use kept::{internal_methods, keep_pointing, visible_types};
+use platform::platform_calls;
 use promote::{instantiated, island_callers_refused, promote_callers, row_callers};
 use report::{Refused, reported};
 use shared::{share_state, shared_state};
@@ -62,18 +64,34 @@ pub struct Selection {
     pub rejections: Vec<Rejection>,
 }
 
-/// An island function as selection leaves it: the export it is reached through, how its
-/// values cross, and the name each parameter was given.
+/// An island function as selection leaves it.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct Export {
     /// The island function it reaches.
     pub symbol: SymbolId,
+    pub through: Through,
+}
+
+/// What an island function is reached through.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub enum Through {
+    Whole {
+        entry: Entry,
+        /// The ordinal of each method the function's proxies forward, in the order the island
+        /// numbers them: empty where the function is not generic.
+        forwarded: Vec<u32>,
+    },
+    /// An export for each instance translated code makes of it, by the instance's place among
+    /// those rustc makes of it (`Classification::instances`).
+    Instances(Vec<(usize, Entry)>),
+}
+
+/// An export: its name, how its values cross, and the name each parameter was given.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Entry {
     pub name: String,
     pub convention: Convention,
     pub params: Vec<String>,
-    /// The ordinal of each method the function's proxies forward, in the order the island
-    /// numbers them: empty where the function is not generic.
-    pub forwarded: Vec<u32>,
 }
 
 /// The export an island function is reached through.
@@ -81,6 +99,14 @@ fn island_export(session: &Session, symbol: SymbolId) -> String {
     export_name(
         &crate_key(session.unit, &session.crate_name),
         &format!("island:{}", symbol.index),
+    )
+}
+
+/// The export the instance at `place` of an island function is reached through.
+fn instance_export(session: &Session, symbol: SymbolId, place: usize) -> String {
+    export_name(
+        &crate_key(session.unit, &session.crate_name),
+        &format!("island:{}:{place}", symbol.index),
     )
 }
 
@@ -149,35 +175,6 @@ fn follow(classification: &Classification, set_aside: &mut BTreeSet<SymbolId>) {
         }
         set_aside.extend(followers);
     }
-}
-
-/// Island code that calls the platform. An island is Rust compiled by rustc, which no
-/// platform's bindings reach: a binding there would run what it runs in a native build, where
-/// there is no platform either.
-fn platform_calls(
-    classification: &Classification,
-    set_aside: &BTreeSet<SymbolId>,
-    symbols: &SymbolTable,
-) -> Vec<Rejection> {
-    classification
-        .platform
-        .iter()
-        .filter(|(item, _)| set_aside.contains(item))
-        .filter_map(|(item, call)| {
-            let symbol = symbols.get(*item)?;
-            Some(Rejection {
-                owner: Owner::Item(*item),
-                span: call.span,
-                module: symbol.module,
-                message: format!(
-                    "rydshift: `{}` is compiled into the island, which no platform's bindings reach, and it calls `{}`",
-                    symbol.name, call.binding
-                ),
-                help: None,
-                note: None,
-            })
-        })
-        .collect()
 }
 
 /// An item is set aside for any need the back end does not express, and so is every item
@@ -390,10 +387,27 @@ pub fn select(
             )
             .collect();
         selection.instantiated = island_only.into_keys().collect();
-        let exported: Vec<(&Export, &Candidate)> = selection
-            .islands
+        let exported: Vec<Exporting<'_>> = chosen
+            .candidates
             .iter()
-            .filter_map(|(symbol, export)| Some((export, *chosen.candidates.get(symbol)?)))
+            .flat_map(|(symbol, crossed)| {
+                let session = &classification.session;
+                crossed
+                    .candidates()
+                    .into_iter()
+                    .map(|(place, candidate)| match place {
+                        Some(place) => Exporting {
+                            name: instance_export(session, *symbol, place),
+                            function: format!("island_{}_{place}", symbol.index),
+                            candidate,
+                        },
+                        None => Exporting {
+                            name: island_export(session, *symbol),
+                            function: format!("island_{}", symbol.index),
+                            candidate,
+                        },
+                    })
+            })
             .collect();
         // A value of a type that stays in the island reaches translated code only through an
         // island function, and is dropped, and copied where it is `Copy`, through the island

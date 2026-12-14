@@ -5,7 +5,8 @@ use rustc_abi::{FieldIdx, VariantIdx};
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::GenericArgs;
 use rydshift_ir::generics::Generics;
-use rydshift_ir::island::home::{Island, IslandParam};
+use rydshift_ir::island::home::{Island, IslandExport, IslandParam, Reached};
+use rydshift_ir::island::select::Through;
 use rydshift_ir::item::{CallerKind, Code, Function, FunctionKind, Lending};
 use rydshift_ir::symbol::{Symbol, SymbolId};
 
@@ -89,12 +90,16 @@ impl Resolver<'_> {
             .into_iter()
             .filter(|(constructed, _)| constructed.adt == adt)
             .filter_map(|(constructed, symbol)| {
-                let export = self.islands.get(&symbol)?;
+                let entry = match &self.islands.get(&symbol)?.through {
+                    Through::Whole { entry, .. } => entry,
+                    // A constructor is generic over nothing its type keeps values by.
+                    Through::Instances(_) => return None,
+                };
                 let declared = tcx.adt_def(adt).variant(constructed.variant);
                 let params = constructed
                     .order
                     .iter()
-                    .zip(&export.params)
+                    .zip(&entry.params)
                     .map(|(field, name)| {
                         let ty = declared.fields.get(*field)?.ty(tcx, arguments);
                         self.gather_proofs_of(adt, ty.skip_normalization(), span);
@@ -114,10 +119,11 @@ impl Resolver<'_> {
                     generics: Generics::default(),
                     output: self.resolve_type(output, span),
                     code: Code::Island(Island {
-                        export: export.name.clone(),
-                        convention: export.convention,
                         params,
-                        proxied: None,
+                        reached: Reached::Whole(IslandExport {
+                            name: entry.name.clone(),
+                            convention: entry.convention,
+                        }),
                     }),
                     reachable: false,
                     declared: None,

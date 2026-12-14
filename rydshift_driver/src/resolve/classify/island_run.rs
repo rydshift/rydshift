@@ -5,7 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use rustc_hir::def_id::LocalDefId;
 use rydshift_ir::island::classification::refusals::CannotCross;
-use rydshift_ir::island::classification::{Candidate, Owner, Reach};
+use rydshift_ir::island::classification::{Candidate, Instantiated, Owner, Reach};
 use rydshift_ir::symbol::SymbolId;
 
 use super::crossing::Crosser;
@@ -36,16 +36,48 @@ pub(super) struct Known<'known> {
     pub(super) anchored: &'known BTreeSet<SymbolId>,
 }
 
+/// What generic functions are as exports: at host proxies, and at each instance the crate makes of
+/// one no proxy can stand in for.
+#[derive(Default)]
+pub(super) struct Generics {
+    pub(super) proxied: BTreeMap<SymbolId, Result<Candidate, CannotCross>>,
+    pub(super) instances: BTreeMap<SymbolId, Vec<Instantiated>>,
+}
+
+impl Generics {
+    /// Finds what the generic function `def` is, where it is not found yet, and whether it can be
+    /// an export.
+    pub(super) fn find(
+        &mut self,
+        crosser: &mut Crosser<'_, '_>,
+        symbol: SymbolId,
+        def: LocalDefId,
+    ) -> bool {
+        let proxied = self
+            .proxied
+            .entry(symbol)
+            .or_insert_with(|| crosser.proxied(symbol, def));
+        if proxied.is_ok() {
+            return true;
+        }
+        self.instances
+            .entry(symbol)
+            .or_insert_with(|| crosser.instances(def))
+            .iter()
+            .all(|instance| instance.candidate.is_ok())
+    }
+}
+
 /// Finds which of the crate's items only an island runs: each of `needy`, which the back end
 /// cannot express, that cannot be an export, and whatever calls one and cannot be either. Gives
-/// the generic ones of them as candidates at host proxies.
+/// what the generic ones of them are as exports.
 pub(super) fn find_island_run<'tcx>(
     resolver: &Resolver<'tcx>,
     crosser: &mut Crosser<'_, 'tcx>,
     needy: impl IntoIterator<Item = SymbolId>,
     known: &Known<'_>,
-) -> BTreeMap<SymbolId, Result<Candidate, CannotCross>> {
-    let mut proxied = BTreeMap::new();
+) -> Generics {
+    let mut generics = Generics::default();
     let mut pending: Vec<SymbolId> = needy.into_iter().collect();
     let mut seen: BTreeSet<SymbolId> = BTreeSet::new();
     while let Some(symbol) = pending.pop() {
@@ -53,10 +85,7 @@ pub(super) fn find_island_run<'tcx>(
             continue;
         }
         let exported = match (known.candidates.get(&symbol), known.generic.get(&symbol)) {
-            (Some(Err(CannotCross::Generic)), Some(def)) => proxied
-                .entry(symbol)
-                .or_insert_with(|| crosser.proxied(symbol, *def))
-                .is_ok(),
+            (Some(Err(CannotCross::Generic)), Some(def)) => generics.find(crosser, symbol, *def),
             (Some(candidate), _) => candidate.is_ok(),
             (None, _) => continue,
         };
@@ -71,5 +100,5 @@ pub(super) fn find_island_run<'tcx>(
             }));
         }
     }
-    proxied
+    generics
 }

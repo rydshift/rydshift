@@ -103,6 +103,7 @@ impl SwiftCodegen<'_> {
         };
         match ty {
             Type::Unit => Some(codecs(Codec::Unit)),
+            Type::Never => Some(codecs(Codec::Never)),
             Type::RawPointer { .. } => self.uncrossed(span, "a raw pointer"),
             Type::Std(StdType::PhantomData, _) => Some(codecs(Codec::PhantomData)),
             Type::Str => Some(codecs(Codec::Text)),
@@ -240,8 +241,7 @@ impl SwiftCodegen<'_> {
                 )
             }
             Type::Adt(..) => self.crossing_record_codec(ty, span),
-            Type::Never
-            | Type::Bool
+            Type::Bool
             | Type::Char
             | Type::Int(_)
             | Type::Float(_)
@@ -307,13 +307,8 @@ impl SwiftCodegen<'_> {
                     self.crossing_types(&param.ty, &mut found);
                 }
                 self.crossing_types(&function.output, &mut found);
-                // What the island hands the program's methods through a proxy, and what they
-                // give back, crosses too.
-                for method in island.proxied.iter().flat_map(|proxied| &proxied.methods) {
-                    for (ty, _) in &method.inputs {
-                        self.crossing_types(ty, &mut found);
-                    }
-                    self.crossing_types(&method.output, &mut found);
+                for ty in island.crossing_types() {
+                    self.crossing_types(ty, &mut found);
                 }
             }
         };

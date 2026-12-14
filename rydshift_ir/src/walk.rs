@@ -56,11 +56,8 @@ pub fn function_expressions(function: &mut Function, visit: &mut dyn FnMut(&mut 
         }
         Code::Declared { params, .. } => params_expressions(params, visit),
         Code::Island(island) => {
-            if let Some(proxied) = &mut island.proxied {
-                expression(&mut proxied.body.value, visit);
-                for method in &mut proxied.methods {
-                    expression(&mut method.call, visit);
-                }
+            for reaching in island.expressions_mut() {
+                expression(reaching, visit);
             }
         }
     }

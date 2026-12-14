@@ -55,6 +55,8 @@ pub struct Classification {
     /// or why it cannot be: the export the program calls where no caller in the island stands
     /// in its place.
     pub proxied: BTreeMap<SymbolId, Result<Candidate, CannotCross>>,
+    /// The instances the crate makes of each generic function no host proxies stand in for.
+    pub instances: BTreeMap<SymbolId, Vec<Instantiated>>,
     /// For each item of the crate, what can reach it.
     pub reach: BTreeMap<SymbolId, Reach>,
     /// Each static that holds state, and what names it.
@@ -199,6 +201,18 @@ pub enum Reach {
     Named(BTreeSet<Owner>),
 }
 
+/// An instance the crate makes of one of its generic functions, as an island function of its own.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct Instantiated {
+    /// Its generic arguments, as Rust prints them.
+    pub arguments: String,
+    pub candidate: Result<Candidate, CannotCross>,
+    /// The crate's items whose code makes it, each with whatever is written in it.
+    pub makers: BTreeSet<SymbolId>,
+    /// Whether code of another crate, which the crate instantiates, makes it too.
+    pub made_elsewhere: bool,
+}
+
 /// What an item would be as an island.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct Candidate {
@@ -215,4 +229,6 @@ pub struct Candidate {
     pub handles: BTreeSet<SymbolId>,
     /// Each type parameter, instantiated at a host proxy, where the function is generic.
     pub proxies: proxies::Proxies,
+    /// The names the crate's root gives types its export names and cannot reach.
+    pub aliases: BTreeSet<homes::Alias>,
 }

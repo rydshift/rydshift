@@ -1,7 +1,6 @@
 //! A binding whose values cross as bytes, each written and read by the codec of its type.
 
-use rydshift_ir::island::home::Island;
-use rydshift_ir::item::{Function, Lending};
+use rydshift_ir::item::Lending;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -22,8 +21,7 @@ impl SwiftCodegen<'_> {
     /// borrowed from however the call ends, before the answer is read.
     pub(super) fn bytes_call(
         &self,
-        function: &Function,
-        island: &Island,
+        (export, output): (&str, &Type),
         arguments: &[(&Type, String, Lending)],
         names: &mut impl FreshNames,
         place: SpanId,
@@ -83,8 +81,11 @@ impl SwiftCodegen<'_> {
             }
         }];
         body.extend(written);
-        let export = export_call(&island.export);
-        let mut sent = vec![self.island_entries(), Expression::name(&writer), export];
+        let mut sent = vec![
+            self.island_entries(),
+            Expression::name(&writer),
+            export_call(export),
+        ];
         let send = if written_back.is_empty() {
             IslandMember::Send
         } else {
@@ -116,7 +117,7 @@ impl SwiftCodegen<'_> {
                 .call(Vec::new())
                 .tried(),
         );
-        if function.output == Type::Unit {
+        if *output == Type::Unit {
             body.push(Statement::Let {
                 name: reader,
                 ty: None,
@@ -131,15 +132,21 @@ impl SwiftCodegen<'_> {
             ty: None,
             value: Some(answered),
         });
+        // Nothing is after what never returns.
+        if *output == Type::Never {
+            let codec = self.call_codec(proxies, SLOT_MOVING, output, place)?;
+            body.push(Statement::Return(Some(decoded(codec, &reader))));
+            return Some(body);
+        }
         // Typed, so an answer of `()` inside an optional is not inferred as one Swift warns of.
         body.push(Statement::Let {
             name: value.clone(),
-            ty: Some(self.swift_type(&function.output, Some(place))?),
+            ty: Some(self.swift_type(output, Some(place))?),
             value: Some(
-                match proxies.and_then(|proxies| proxies.moved(&function.output, &reader)) {
+                match proxies.and_then(|proxies| proxies.moved(output, &reader)) {
                     Some(moved) => moved,
                     None => decoded(
-                        self.call_codec(proxies, SLOT_MOVING, &function.output, place)?,
+                        self.call_codec(proxies, SLOT_MOVING, output, place)?,
                         &reader,
                     ),
                 },
@@ -149,6 +156,7 @@ impl SwiftCodegen<'_> {
         body.push(Statement::Return(Some(Expression::Name(value))));
         Some(body)
     }
+
     /// Whether a value of `ty` may hold a mutable reference, whose place takes what the island
     /// leaves there.
     fn lends_to_change(&self, ty: &Type) -> bool {

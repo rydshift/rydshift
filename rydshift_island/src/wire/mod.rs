@@ -104,6 +104,8 @@ pub enum Malformed {
     Proxy,
     /// A `NonZero` reads as zero.
     Zero,
+    /// A value of a type that has none.
+    Absent,
     /// A shared allocation's link names one of another type, or one neither side holds, or its
     /// text is read over with text of another length.
     Shared,
@@ -145,6 +147,7 @@ impl Malformed {
             Malformed::Table => (18, 0),
             Malformed::Nanoseconds(count) => (19, u64::from(*count)),
             Malformed::Cell => (20, 0),
+            Malformed::Absent => (21, 0),
         }
     }
 
@@ -175,6 +178,7 @@ impl Malformed {
             18 => Malformed::Table,
             19 => u32::try_from(detail).map_or(unknown, Malformed::Nanoseconds),
             20 => Malformed::Cell,
+            21 => Malformed::Absent,
             _ => unknown,
         }
     }
@@ -212,6 +216,7 @@ impl fmt::Display for Malformed {
                 .write_str("an entry names no value of the island's held the way it is read"),
             Malformed::Proxy => formatter
                 .write_str("an entry names no value of the program's, or no slot's implementations, the host holds"),
+            Malformed::Absent => formatter.write_str("a type with no values has one"),
             Malformed::Zero => formatter.write_str("a number that is never zero reads as zero"),
             Malformed::Shared => formatter.write_str(
                 "a shared allocation's link names none of its type, or its text changed length",

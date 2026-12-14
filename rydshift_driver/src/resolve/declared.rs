@@ -10,8 +10,9 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CRATE_DEF_ID, LocalDefId};
 use rustc_hir::definitions::DisambiguatedDefPathData;
 use rustc_middle::ty::TyCtxt;
+use rydshift_ir::call::TypeIdentity;
 use rydshift_ir::link::{ItemPath, LinkedParts};
-use rydshift_ir::symbol::{ModuleId, SymbolTable};
+use rydshift_ir::symbol::{ModuleId, SymbolId, SymbolTable};
 use rydshift_ir::translation::Translation;
 
 use super::deferred::Errors;
@@ -86,6 +87,7 @@ pub fn declare_crate(
     let mut linked_failures = BTreeMap::new();
     let mut linked_failure_list = Vec::new();
     let mut linked_island_only = BTreeSet::new();
+    let mut linked_instances: BTreeMap<SymbolId, BTreeSet<TypeIdentity>> = BTreeMap::new();
     let mut linked_threads = BTreeSet::new();
     let mut linked_links = BTreeMap::new();
     let mut linked_templates = Vec::new();
@@ -102,6 +104,12 @@ pub fn declare_crate(
         linked_links.insert(parts.linked.key, parts.links.into_iter().collect());
         linked_crates.push(parts.linked);
         linked_island_only.extend(parts.island_only);
+        for (function, instances) in parts.island_instances {
+            linked_instances
+                .entry(function)
+                .or_default()
+                .extend(instances);
+        }
         for failure in parts.failures {
             let index = linked_failure_list.len();
             linked_failures.extend(failure.symbols.iter().map(|symbol| (*symbol, index)));
@@ -144,6 +152,7 @@ pub fn declare_crate(
         linked_failures,
         linked_failure_list,
         linked_island_only,
+        linked_instances,
         island_run: RefCell::default(),
         linked_threads,
         linked_links,

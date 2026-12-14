@@ -161,10 +161,7 @@ pub(crate) fn changed_locals(krate: &Crate, items: &Items) -> FxHashMap<SymbolId
 fn analyze_function(function: &Function) -> Changes {
     let locals_len = match &function.code {
         Code::Body { body, .. } => body.locals.len(),
-        Code::Island(island) => island
-            .proxied
-            .as_ref()
-            .map_or(0, |proxied| proxied.body.locals.len()),
+        Code::Island(island) => island.body().map_or(0, |body| body.locals.len()),
         Code::Declared { .. } => 0,
     };
     let mut counting = Counting {
@@ -176,11 +173,8 @@ fn analyze_function(function: &Function) -> Changes {
     match &function.code {
         Code::Body { body, .. } => counting.walk(&body.value),
         Code::Island(island) => {
-            if let Some(proxied) = &island.proxied {
-                counting.walk(&proxied.body.value);
-                for method in &proxied.methods {
-                    counting.walk(&method.call);
-                }
+            for expression in island.expressions() {
+                counting.walk(expression);
             }
         }
         Code::Declared { .. } => {
@@ -194,7 +188,7 @@ fn analyze_function(function: &Function) -> Changes {
 fn writing(function: &Function) -> Vec<bool> {
     let body = match &function.code {
         Code::Body { body, .. } => Some(body.as_ref()),
-        Code::Island(island) => island.proxied.as_ref().map(|proxied| &proxied.body),
+        Code::Island(island) => island.body(),
         Code::Declared { .. } => None,
     };
     let Some(body) = body else {

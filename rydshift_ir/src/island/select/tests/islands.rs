@@ -16,7 +16,7 @@ use crate::island::classification::refusals::CannotCross;
 use crate::island::classification::{Candidate, Classification, Owner, Reach, Session};
 use crate::island::home::{Convention, Scalar};
 use crate::island::manifest::{Hosted, Injection, LayoutFact, Position};
-use crate::island::select::{Export, select};
+use crate::island::select::{Entry, Export, Through, select};
 use crate::need::Need;
 use crate::symbol::SymbolId;
 use crate::types::IntType;
@@ -324,10 +324,14 @@ fn a_struct_that_crosses_has_its_codec_written_once_with_those_it_reaches() {
         selection.islands.get(&symbol_id(3)),
         Some(&Export {
             symbol: symbol_id(3),
-            name: "rydshift:lib:fixture:island:3".to_owned(),
-            convention: Convention::Bytes,
-            params: vec!["value".to_owned()],
-            forwarded: Vec::new(),
+            through: Through::Whole {
+                entry: Entry {
+                    name: "rydshift:lib:fixture:island:3".to_owned(),
+                    convention: Convention::Bytes,
+                    params: vec!["value".to_owned()],
+                },
+                forwarded: Vec::new(),
+            },
         })
     );
     let Some(build) = selection.build else {

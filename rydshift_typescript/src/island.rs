@@ -5,6 +5,7 @@
 mod carried;
 pub(crate) mod check;
 mod codec_parameters;
+mod instances;
 mod proxied;
 mod standard_wire;
 mod stepped_items;
@@ -16,7 +17,7 @@ pub(crate) mod wire;
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::backend::OutputFile;
-use rydshift_ir::island::home::{Convention, Island, IslandHome, Scalar};
+use rydshift_ir::island::home::{Convention, Island, IslandExport, IslandHome, Scalar};
 use rydshift_ir::island::manifest::{Unit, crate_key};
 use rydshift_ir::item::Function;
 use rydshift_ir::std_item::StdType;
@@ -93,16 +94,26 @@ impl<'a> TsCodegen<'_, 'a> {
         self.js.ident(name)
     }
 
+    /// What stands for a function with no place in the source, which is reported: the build that
+    /// generated it fails.
+    fn unplaced_binding(&self) -> JsFunction<'a> {
+        JsFunction {
+            type_params: Vec::new(),
+            params: Vec::new(),
+            return_type: self.js.ty_never(),
+            body: Vec::new(),
+        }
+    }
+
     /// The function generated for one that is reached through an export of the island.
-    pub(super) fn island_binding(&self, function: &Function, island: &Island) -> JsFunction<'a> {
-        // A function with no symbol is reported, and the build that generated it fails.
+    pub(super) fn island_binding(
+        &self,
+        function: &Function,
+        island: &Island,
+        export: &IslandExport,
+    ) -> JsFunction<'a> {
         let Some(span) = self.symbol_span(function.symbol) else {
-            return JsFunction {
-                type_params: Vec::new(),
-                params: Vec::new(),
-                return_type: self.js.ty_never(),
-                body: Vec::new(),
-            };
+            return self.unplaced_binding();
         };
         let mut params = Vec::new();
         let mut body = Vec::new();
@@ -119,12 +130,7 @@ impl<'a> TsCodegen<'_, 'a> {
             .iter()
             .zip(&params)
             .map(|(param, bound)| (&param.ty, bound.name.as_str()));
-        match island.convention {
-            Convention::Direct => self.direct_call(function, island, arguments, span, &mut body),
-            Convention::Bytes => {
-                self.bytes_call(function, island, arguments, span, &mut body, None);
-            }
-        }
+        self.whole_call(export, &function.output, arguments, span, &mut body);
         JsFunction {
             type_params: Vec::new(),
             params,
@@ -133,12 +139,29 @@ impl<'a> TsCodegen<'_, 'a> {
         }
     }
 
+    /// A call of `export`, which takes and gives each value as it is and gives an `output`.
+    pub(in crate::island) fn whole_call<'call>(
+        &self,
+        export: &IslandExport,
+        output: &Type,
+        arguments: impl Iterator<Item = (&'call Type, &'call str)>,
+        span: SpanId,
+        body: &mut Vec<Statement<'a>>,
+    ) {
+        match export.convention {
+            Convention::Direct => self.direct_call(&export.name, output, arguments, span, body),
+            Convention::Bytes => {
+                self.bytes_call(&export.name, output, arguments, span, body, None);
+            }
+        }
+    }
+
     /// A call whose values each cross as themselves: the export takes each through its
     /// codec, and what it gives back is read through the codec of the function's type.
     fn direct_call<'call>(
         &self,
-        function: &Function,
-        island: &Island,
+        export: &str,
+        output: &Type,
         arguments: impl Iterator<Item = (&'call Type, &'call str)>,
         span: SpanId,
         body: &mut Vec<Statement<'a>>,
@@ -152,7 +175,7 @@ impl<'a> TsCodegen<'_, 'a> {
             ),
         }
         };
-        let mut lowered = vec![self.island_instance(), self.js.string(&island.export)];
+        let mut lowered = vec![self.island_instance(), self.js.string(export)];
         lowered.extend(arguments.map(|(ty, name)| {
             self.codec_call(direct(ty), CodecMethod::Lower, [self.js.ident(name)])
         }));
@@ -160,7 +183,7 @@ impl<'a> TsCodegen<'_, 'a> {
             self.runtime_member(RuntimeValue::Island, IslandMember::Call.as_str()),
             lowered,
         );
-        body.push(match &function.output {
+        body.push(match output {
             Type::Unit => self.js.expr_stmt(called),
             output => self.js.ret(Some(self.codec_call(
                 direct(output),
@@ -176,8 +199,8 @@ impl<'a> TsCodegen<'_, 'a> {
     /// the place it was borrowed from before the answer is.
     fn bytes_call<'call>(
         &self,
-        function: &Function,
-        island: &Island,
+        export: &str,
+        output: &Type,
         arguments: impl Iterator<Item = (&'call Type, &'call str)>,
         span: SpanId,
         body: &mut Vec<Statement<'a>>,
@@ -297,7 +320,7 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         let mut sent = vec![
             self.island_instance(),
-            self.js.string(&island.export),
+            self.js.string(export),
             self.js.ident(&call),
         ];
         let send = if written_back.is_empty() {
@@ -316,23 +339,28 @@ impl<'a> TsCodegen<'_, 'a> {
                     .call(member(IslandMember::Finish), [self.js.ident(answer)]),
             )
         };
-        if function.output == Type::Unit {
+        if *output == Type::Unit {
             body.push(finished(&answer));
             return;
         }
         let value = self.names.borrow_mut().fresh("value");
-        let read = match proxies.and_then(|proxies| proxies.holder(&function.output)) {
+        let read = match proxies.and_then(|proxies| proxies.holder(output)) {
             // A value of the program's the function gives back is the one it holds by the entry.
             Some(holder) => self.js.call(
                 member(IslandMember::ProxyMoved),
                 [self.js.ident(holder), self.js.ident(&answer)],
             ),
             None => self.codec_call(
-                self.call_wire(proxies, SLOT_MOVING, &function.output, span),
+                self.call_wire(proxies, SLOT_MOVING, output, span),
                 CodecMethod::Decode,
                 [self.js.ident(&answer)],
             ),
         };
+        // Nothing is after what never returns.
+        if *output == Type::Never {
+            body.push(self.js.ret(Some(read)));
+            return;
+        }
         body.push(self.js.let_decl(&value, None, Some(read), true));
         body.push(finished(&answer));
         body.push(self.js.ret(Some(self.js.ident(&value))));

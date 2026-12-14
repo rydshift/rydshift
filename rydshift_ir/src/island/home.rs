@@ -5,6 +5,7 @@ use std::collections::BTreeSet;
 
 use super::classification::proxies::{Answered, Handed, Receiver};
 use crate::body::Body;
+use crate::call::TypeIdentity;
 use crate::expression::Expression;
 use crate::generics::GenericParamId;
 use crate::item::{Code, Function, Item};
@@ -190,11 +191,132 @@ pub struct IslandParam {
 /// cross to it.
 #[derive(serde::Serialize, serde::Deserialize, Debug)]
 pub struct Island {
-    pub export: String,
-    pub convention: Convention,
     pub params: Vec<IslandParam>,
-    /// Of a generic function, what the island's proxy of each of its type parameters calls.
-    pub proxied: Option<Box<Proxied>>,
+    pub reached: Reached,
+}
+
+/// The export an island function, or one instance of it, is reached through.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
+pub struct IslandExport {
+    pub name: String,
+    pub convention: Convention,
+}
+
+/// How translated code reaches an island function.
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
+pub enum Reached {
+    /// Through one export, which takes and gives what the function does.
+    Whole(IslandExport),
+    /// Through one export at host proxies, in bytes: of a generic function, whose type
+    /// parameters each stand for a value of the program's.
+    Proxies {
+        export: String,
+        proxied: Box<Proxied>,
+    },
+    /// Through an export for each instance the program makes of a generic function.
+    Instances(Box<Instances>),
+}
+
+/// The instances of a generic island function the program makes, each an export of its own.
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
+pub struct Instances {
+    /// Where the locals of the conditions are declared.
+    pub body: Body,
+    pub each: Vec<Instance>,
+}
+
+/// One instance of a generic island function.
+#[derive(serde::Serialize, serde::Deserialize, Debug)]
+pub struct Instance {
+    /// Whether the function's generic arguments are the instance's.
+    pub condition: Expression,
+    /// Which instance it is, as every crate of the build knows it.
+    pub identity: TypeIdentity,
+    /// Each type the function is generic over, its impl's or trait's first, at the instance.
+    pub arguments: Vec<Type>,
+    /// The type of each parameter of the function at the instance, and of what it gives.
+    pub params: Vec<Type>,
+    pub output: Type,
+    pub export: IslandExport,
+}
+
+impl Island {
+    /// What its proxies call, where it is reached at them.
+    pub fn proxied(&self) -> Option<&Proxied> {
+        match &self.reached {
+            Reached::Proxies { proxied, .. } => Some(proxied),
+            Reached::Whole(_) | Reached::Instances(_) => None,
+        }
+    }
+
+    /// Where the locals of the code that reaches it are declared.
+    pub fn body(&self) -> Option<&Body> {
+        match &self.reached {
+            Reached::Whole(_) => None,
+            Reached::Proxies { proxied, .. } => Some(&proxied.body),
+            Reached::Instances(instances) => Some(&instances.body),
+        }
+    }
+
+    /// Each expression of the code that reaches it.
+    pub fn expressions(&self) -> Vec<&Expression> {
+        match &self.reached {
+            Reached::Whole(_) => Vec::new(),
+            Reached::Proxies { proxied, .. } => std::iter::once(&proxied.body.value)
+                .chain(proxied.methods.iter().map(|method| &method.call))
+                .collect(),
+            Reached::Instances(instances) => std::iter::once(&instances.body.value)
+                .chain(instances.each.iter().map(|instance| &instance.condition))
+                .collect(),
+        }
+    }
+
+    /// Each expression of the code that reaches it, to change.
+    pub fn expressions_mut(&mut self) -> Vec<&mut Expression> {
+        match &mut self.reached {
+            Reached::Whole(_) => Vec::new(),
+            Reached::Proxies { proxied, .. } => std::iter::once(&mut proxied.body.value)
+                .chain(proxied.methods.iter_mut().map(|method| &mut method.call))
+                .collect(),
+            Reached::Instances(instances) => std::iter::once(&mut instances.body.value)
+                .chain(
+                    instances
+                        .each
+                        .iter_mut()
+                        .map(|instance| &mut instance.condition),
+                )
+                .collect(),
+        }
+    }
+
+    /// Each type a value crosses as beside the function's own parameters and output: what its
+    /// proxies' methods take and give, and what each instance does.
+    pub fn crossing_types(&self) -> Vec<&Type> {
+        match &self.reached {
+            Reached::Whole(_) => Vec::new(),
+            Reached::Proxies { proxied, .. } => proxied
+                .methods
+                .iter()
+                .flat_map(|method| {
+                    method
+                        .inputs
+                        .iter()
+                        .map(|(ty, _)| ty)
+                        .chain(std::iter::once(&method.output))
+                })
+                .collect(),
+            Reached::Instances(instances) => instances
+                .each
+                .iter()
+                .flat_map(|instance| {
+                    instance
+                        .params
+                        .iter()
+                        .chain(std::iter::once(&instance.output))
+                })
+                .collect(),
+        }
+    }
 }
 
 /// The program's implementations a generic island function reaches through the proxies of its

@@ -374,7 +374,7 @@ impl SwiftCodegen<'_> {
         decode.push(Statement::Expression(
             Runtime::Island(IslandType::Island)
                 .value()
-                .member("broken")
+                .member(IslandMember::Broken.as_str())
                 .call(vec![Expression::Literal(Literal::String(
                     "the island's answer names a variant its enum does not have".to_owned(),
                 ))]),

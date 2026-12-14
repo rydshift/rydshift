@@ -383,6 +383,7 @@ lent_as_read!(
     std::ops::RangeFull,
     std::cmp::Ordering,
     std::process::ExitCode,
+    !,
     std::time::Duration,
     std::net::IpAddr,
     std::net::Ipv4Addr,

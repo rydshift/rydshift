@@ -7,22 +7,20 @@
 use rydshift_ir::island::classification::crossing::{Access, Borrowed};
 use rydshift_ir::island::classification::proxies::{Answered, Handed, Receiver};
 use rydshift_ir::island::home::{Island, Proxied, ProxiedMethod};
-use rydshift_ir::item::{Function, Lending};
+use rydshift_ir::item::Function;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
-use super::{island_member, param_name};
+use super::island_member;
 use crate::SwiftCodegen;
 use crate::body::Lowering;
 use crate::body::scope::MachineScope;
 use crate::items::Member;
-use crate::items::inout::member_place;
 use crate::runtime::island::IslandMember;
 use crate::runtime::thrown::panics;
 use crate::runtime::{IslandType, Runtime};
 use crate::swift::{
-    Declaration, Expression, Function as SwiftFunction, Literal, Param, Statement,
-    Type as SwiftType,
+    Declaration, Expression, Function as SwiftFunction, Literal, Statement, Type as SwiftType,
 };
 
 /// `&name`.
@@ -136,46 +134,14 @@ impl<'ir> SwiftCodegen<'ir> {
         function: &'ir Function,
         member: Member<'ir>,
         island: &'ir Island,
-        proxied: &'ir Proxied,
+        (export, proxied): (&str, &'ir Proxied),
     ) -> Option<Declaration> {
-        let Some(place) = self.symbol_span(function.symbol) else {
-            self.error_unplaced("rydshift: a function with no place in the source");
-            return None;
-        };
-        let Some(rust_name) = self
-            .context
-            .index
-            .item_name(self.context.krate, function.symbol)
-        else {
-            self.error_unplaced("rydshift: a function the symbol table does not name");
-            return None;
-        };
+        let (place, rust_name) = self.bound_name(function)?;
         self.import_island()?;
         let (mut signature, mut lowering) =
             self.member_signature(function, member, rust_name, place, &proxied.body)?;
-        let mut params = Vec::new();
-        let mut arguments = Vec::new();
-        for (index, param) in island.params.iter().enumerate() {
-            let bound = lowering.fresh(&param_name(&param.name, index));
-            let passed = member_place(self.context, function, index)
-                .filter(|pointee| !self.kept_elements(pointee));
-            params.push(Param {
-                escaping: true,
-                label: None,
-                name: bound.clone(),
-                ty: match passed {
-                    Some(pointee) => self.swift_inout_type(pointee, Some(place))?,
-                    None => self.swift_type(&param.ty, Some(place))?,
-                },
-                inout: passed.is_some(),
-            });
-            let lending = if passed.is_some() {
-                Lending::Passed
-            } else {
-                Lending::Kept
-            };
-            arguments.push((&param.ty, bound, lending));
-        }
+        let (mut params, arguments) =
+            self.binding_params(function, island, &mut lowering, place)?;
         self.trailing_params(function, member, &mut signature, &mut params);
         lowering.set_machine_scope(MachineScope {
             generics: signature.witnesses.generics.clone(),
@@ -236,8 +202,7 @@ impl<'ir> SwiftCodegen<'ir> {
             island_member(IslandMember::ProxiesEnd).call(vec![Expression::name(&proxies.proxies)]),
         )]));
         body.extend(self.bytes_call(
-            function,
-            island,
+            (export, &function.output),
             &arguments,
             &mut lowering,
             place,

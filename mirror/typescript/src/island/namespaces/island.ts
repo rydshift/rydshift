@@ -1,5 +1,5 @@
 // The `Island` namespace: exactly the functions generated code reaches through it.
-export { begin, call, claim, load, send, sendChanging } from "../island.ts";
+export { begin, call, claim, load, send, sendChanging, unmade } from "../island.ts";
 export { copiedHandle, copyHandle, handle, handleElements, release, wideHandle } from "../handle.ts";
 export {
   proxies,

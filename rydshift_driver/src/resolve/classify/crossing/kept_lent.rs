@@ -3,7 +3,9 @@
 //! call returns.
 
 use rustc_hir::def_id::LocalDefId;
-use rustc_middle::ty::{ClauseKind, Region, Ty, TyKind, TypeVisitableExt, TypingEnv};
+use rustc_middle::ty::{
+    ClauseKind, GenericArgsRef, Region, Ty, TyKind, TypeVisitableExt, TypingEnv,
+};
 use rydshift_ir::island::classification::crossing::{Access, Borrowed, HeldFor, Lend};
 use rydshift_ir::island::classification::refusals::{CannotCross, Why};
 
@@ -26,6 +28,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
     pub(super) fn keep_lent(
         &self,
         def: LocalDefId,
+        arguments: GenericArgsRef<'tcx>,
         declared: &Declared<'_, 'tcx>,
         lends: &mut [Lend],
     ) -> Result<(), CannotCross> {
@@ -33,9 +36,11 @@ impl<'tcx> Crosser<'_, 'tcx> {
         // The function's own lifetimes are named, as a question of a type they are in needs.
         let signature = tcx.liberate_late_bound_regions(
             def.to_def_id(),
-            tcx.fn_sig(def).instantiate_identity().skip_normalization(),
+            tcx.fn_sig(def)
+                .instantiate(tcx, arguments)
+                .skip_normalization(),
         );
-        let outlived = self.outlived(def, signature.inputs(), signature.output());
+        let outlived = self.outlived(def, arguments, signature.inputs(), signature.output());
         self.keep_for_output(signature.inputs(), signature.output(), &outlived, lends)
             .map_err(|refused| CannotCross::Output {
                 ty: refused.within(declared.output),
@@ -225,7 +230,13 @@ impl<'tcx> Crosser<'_, 'tcx> {
 
     /// The lifetimes of `def` that outlive others: those its bounds and those of the structs and
     /// enums in its signature say, and those inside a reference, which outlive its own.
-    fn outlived(&self, def: LocalDefId, inputs: &[Ty<'tcx>], output: Ty<'tcx>) -> Outlived<'tcx> {
+    fn outlived(
+        &self,
+        def: LocalDefId,
+        arguments: GenericArgsRef<'tcx>,
+        inputs: &[Ty<'tcx>],
+        output: Ty<'tcx>,
+    ) -> Outlived<'tcx> {
         let tcx = self.tcx();
         let mut pairs = Vec::new();
         let mut bounded = |clause: ClauseKind<'tcx>| {
@@ -233,7 +244,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                 pairs.push((outlives.0, outlives.1));
             }
         };
-        for clause in tcx.clauses_of(def).instantiate_identity(tcx).clauses {
+        for clause in tcx.clauses_of(def).instantiate(tcx, arguments).clauses {
             bounded(clause.skip_normalization().kind().skip_binder());
         }
         let parts = || {

@@ -181,6 +181,16 @@ pub fn scan_crate<'tcx>(
                 .filter_map(|adt| resolver.symbol_of(adt)),
         );
     }
+    // What makes an instance of a linked crate's island function that crate has no export of makes
+    // it in this crate's island, which compiles that crate as it is.
+    for (function, made) in resolver.unlisted_instances() {
+        for maker in made.makers.iter().filter_map(|maker| maker.as_local()) {
+            linked_threads = linked_threads || resolver.runs_threads_in_island(function.krate);
+            island_callers
+                .entry(found.owner(maker))
+                .or_insert_with(|| (function, resolver.span(tcx.def_span(maker))));
+        }
+    }
     let enclosing: BTreeMap<SymbolId, SymbolId> = resolver
         .symbol_ids
         .borrow()

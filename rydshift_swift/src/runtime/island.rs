@@ -46,6 +46,8 @@ pub(crate) enum IslandMember {
     SendChanging,
     /// `IslandWriter.changes`: what the parameter just written lends to change inside it.
     Changes,
+    /// The end of the process, where an island breaks what it promises.
+    Broken,
     /// `IslandChanges.read`: what reads that back.
     ReadChanges,
     /// `Island.release`: the drop of a value that stays in the island.
@@ -112,6 +114,7 @@ impl IslandMember {
             IslandMember::Send => "send",
             IslandMember::SendChanging => "sendChanging",
             IslandMember::Changes => "changes",
+            IslandMember::Broken => "broken",
             IslandMember::ReadChanges => "read",
             IslandMember::Release => "release",
             IslandMember::Copy => "copy",
@@ -150,6 +153,8 @@ impl IslandMember {
 pub(crate) enum Codec {
     Scalar(Scalar),
     Unit,
+    /// `!`, which has no values to cross.
+    Never,
     /// `PhantomData`, the runtime's, of no bytes.
     PhantomData,
     /// `&str`, the runtime's `Str`.
@@ -260,6 +265,7 @@ impl Codec {
         match self {
             Codec::Scalar(scalar) => scalar.rust_name(),
             Codec::Unit => "unit",
+            Codec::Never => "never",
             Codec::PhantomData => "phantomData",
             Codec::Text => "text",
             Codec::String => "string",

@@ -4,7 +4,8 @@ use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{DefId, LocalDefId, LocalModId};
 use rustc_middle::ty::{Ty as RustTy, TypingEnv, Unnormalized};
 use rydshift_ir::host::web::{RuntimeOperation, WebOperation};
-use rydshift_ir::island::home::{Island, IslandParam};
+use rydshift_ir::island::home::{Island, IslandExport, IslandParam, Reached};
+use rydshift_ir::island::select::Through;
 use rydshift_ir::item::{
     CallerKind, Code, Constant, ConstantKind, ConstantRead, Function, FunctionKind, Item,
     ThreadLocalInit, TypeAlias,
@@ -13,6 +14,7 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::Resolver;
 use super::body::BodyResolver;
+use super::calls::instances::instances;
 use super::calls::proxied::proxied;
 use super::host::{AppleItem, HostItem, WebItem};
 use super::thread_local::ThreadLocalPart;
@@ -313,15 +315,38 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
                 .skip_normalization(),
         );
         let span = tcx.def_span(def_id);
-        let params = export
-            .params
-            .iter()
+        let names = match &export.through {
+            Through::Whole { entry, .. } => entry.params.clone(),
+            Through::Instances(instances) => match instances.first() {
+                Some((_, entry)) => entry.params.clone(),
+                None => (0..signature.inputs().len())
+                    .map(|index| format!("argument{index}"))
+                    .collect(),
+            },
+        };
+        let params = names
+            .into_iter()
             .zip(signature.inputs())
             .map(|(name, input)| IslandParam {
-                name: name.clone(),
+                name,
                 ty: resolver.resolve_type(*input, span),
             })
             .collect();
+        let reached = match &export.through {
+            Through::Whole { entry, forwarded } => match proxied(resolver, def_id, forwarded) {
+                Some(proxied) => Reached::Proxies {
+                    export: entry.name.clone(),
+                    proxied,
+                },
+                None => Reached::Whole(IslandExport {
+                    name: entry.name.clone(),
+                    convention: entry.convention,
+                }),
+            },
+            Through::Instances(exported) => {
+                Reached::Instances(Box::new(instances(resolver, def_id, exported)?))
+            }
+        };
         return Some(Function {
             symbol: resolver.symbol_of(def_id.to_def_id())?,
             kind: FunctionKind::Function,
@@ -330,12 +355,7 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
             lending,
             generics: resolver.generics(def_id.to_def_id()),
             output: resolver.resolve_type(signature.output(), span),
-            code: Code::Island(Island {
-                export: export.name.clone(),
-                convention: export.convention,
-                params,
-                proxied: proxied(resolver, def_id, &export.forwarded),
-            }),
+            code: Code::Island(Island { params, reached }),
             reachable: tcx.effective_visibilities(()).is_reachable(def_id),
             declared: resolver.declared_by_trait(def_id.to_def_id()),
         });

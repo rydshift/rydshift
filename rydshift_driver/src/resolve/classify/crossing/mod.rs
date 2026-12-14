@@ -30,6 +30,7 @@ mod candidate;
 mod cells;
 mod constructor;
 mod given;
+mod instances;
 mod kept_lent;
 mod lending;
 mod lived;
@@ -348,9 +349,12 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                 walked.pointer_sized.get_or_insert_with(|| ty.to_string());
                 Ok(())
             }
-            TyKind::Bool | TyKind::Char | TyKind::Int(_) | TyKind::Uint(_) | TyKind::Float(_) => {
-                Ok(())
-            }
+            TyKind::Bool
+            | TyKind::Char
+            | TyKind::Int(_)
+            | TyKind::Uint(_)
+            | TyKind::Float(_)
+            | TyKind::Never => Ok(()),
             TyKind::Tuple(fields) => {
                 self.tuple(fields.len());
                 fields
