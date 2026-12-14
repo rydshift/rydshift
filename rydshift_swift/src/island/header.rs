@@ -20,7 +20,7 @@ const HEADER: &str = "island.h";
 /// The support entries of each crate key, each with the C type it gives and its parameters, as
 /// the island's support exports them (`rydshift_ir`'s `shim.rs`). What the support gives may be
 /// null, which the runtime reads as a failure.
-const ENTRIES: [(&str, &str, &str); 23] = [
+const ENTRIES: [(&str, &str, &str); 25] = [
     ("outcome", "uint32_t", "void"),
     ("message", "const uint8_t *_Nullable", "void"),
     ("message_length", "uintptr_t", "void"),
@@ -44,6 +44,9 @@ const ENTRIES: [(&str, &str, &str); 23] = [
     ("error_description", "void", "void"),
     ("error_cause", "void", "void"),
     ("error_release", "void", "uintptr_t address"),
+    // A cell whose value is in the island, reached by number, and what went home.
+    ("cell_act", "void", "void"),
+    ("cell_news", "void", "void"),
     // The counts of an allocation the island shares with the program, by bytes.
     ("shared_hold", "void", "void"),
     ("shared_counts", "void", "void"),

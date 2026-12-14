@@ -4,8 +4,9 @@
 
 use crate::__rydshift_extern_std::cell::RefCell;
 use crate::__rydshift_extern_std::marker::PhantomData;
-use crate::__rydshift_extern_std::{borrow::ToOwned, boxed::Box, string::String, vec::Vec};
+use crate::__rydshift_extern_std::{borrow::ToOwned, boxed::Box, slice, string::String, vec::Vec};
 
+use super::cells::{self, Reading};
 use super::forget::Forget;
 use super::parts::take_elements;
 use super::{Decode, Give, Input, Malformed, TooLong, encode_length, io};
@@ -15,6 +16,8 @@ use super::{Decode, Give, Input, Malformed, TooLong, encode_length, io};
 #[derive(Default)]
 pub struct Held {
     places: RefCell<Vec<Place>>,
+    /// The numbers of the cells lent in those places, whose values go home with them.
+    cells: RefCell<Vec<u64>>,
 }
 
 /// One value an export holds, in a box of its own, of a type the holder does not name.
@@ -66,6 +69,50 @@ impl Held {
         unsafe { &*self.place(value, None) }
     }
 
+    /// Holds a value read since `reading` began as a copy of the program's, with the cells in it
+    /// lent where they are; one whose cells are lent already is the value they are in.
+    pub fn hold_shared<'held, Value: Forget + 'held>(
+        &'held self,
+        value: Value,
+        reading: Reading,
+    ) -> Result<&'held Value, Malformed> {
+        let (numbers, lent) = reading.found::<Value>()?;
+        if let Some(lent) = lent {
+            cells::discard(value);
+            // SAFETY: the value is held by the loan of its cells, which this one is within.
+            return Ok(unsafe { &*lent });
+        }
+        let value = self.hold(value);
+        if !numbers.is_empty() {
+            self.cells.borrow_mut().extend_from_slice(&numbers);
+            cells::place(value, numbers);
+        }
+        Ok(value)
+    }
+
+    /// Holds elements as `hold_shared` holds a value, the first `plain` of which hold no cell.
+    fn hold_elements<'held, Element: Forget + 'held>(
+        &'held self,
+        elements: Vec<Element>,
+        reading: Reading,
+        plain: usize,
+    ) -> Result<&'held [Element], Malformed> {
+        let (numbers, lent) = reading.found::<Element>()?;
+        if let Some(lent) = lent {
+            let length = elements.len();
+            cells::discard(elements);
+            // SAFETY: the elements are of a slice lent already, where the first with a cell in it
+            // is the one found, and the loan of its cells holds them all.
+            return Ok(unsafe { slice::from_raw_parts(lent.sub(plain), length) });
+        }
+        let elements = self.hold(LentVec(elements)).0.as_slice();
+        if !numbers.is_empty() {
+            self.cells.borrow_mut().extend_from_slice(&numbers);
+            cells::place_elements(elements, numbers);
+        }
+        Ok(elements)
+    }
+
     /// Holds `value` for the function to change, and for what it leaves to be given back.
     pub fn hold_changed<'held, Value: Give + Forget + 'held>(
         &'held self,
@@ -100,11 +147,14 @@ impl Held {
 
 impl Drop for Held {
     fn drop(&mut self) {
-        // What borrows goes before what it borrows, which was read first.
-        for place in self.places.take().into_iter().rev() {
-            // SAFETY: the box is one `place` let go of, which nothing else lets go of.
-            unsafe { (place.forget)(place.at) };
-        }
+        let places = self.places.take();
+        cells::over(self.cells.take(), || {
+            // What borrows goes before what it borrows, which was read first.
+            for place in places.into_iter().rev() {
+                // SAFETY: the box is one `place` let go of, which nothing else lets go of.
+                unsafe { (place.forget)(place.at) };
+            }
+        });
     }
 }
 
@@ -132,8 +182,9 @@ pub trait Lent<'held>: Sized {
     where
         Self: Forget + 'held,
     {
+        let reading = Reading::begin();
         let value = io::lending(|| input.lending(|input| Self::lend(input, held)))?;
-        Ok(held.hold(value))
+        held.hold_shared(value, reading)
     }
 
     /// A value behind a mutable reference: the function's for the call, and given back.
@@ -150,8 +201,23 @@ pub trait Lent<'held>: Sized {
     where
         Self: Forget + 'held,
     {
-        let elements = io::lending(|| input.lending(|input| LentVec::read(input, held)))?;
-        Ok(held.hold(elements).0.as_slice())
+        let reading = Reading::begin();
+        // How many elements come before the first that has a cell in it.
+        let mut plain = 0_usize;
+        let LentVec(elements) = io::lending(|| {
+            input.lending(|input| {
+                let length = input.length()?;
+                take_elements(input, length, |input| {
+                    let element = Self::lend(input, held)?;
+                    if !reading.any() {
+                        plain = plain.saturating_add(1);
+                    }
+                    Ok(element)
+                })
+                .map(LentVec)
+            })
+        })?;
+        held.hold_elements(elements, reading, plain)
     }
 
     /// The elements of a slice behind a mutable reference, as `lend_changed` lends one value.

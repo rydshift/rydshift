@@ -6,9 +6,15 @@
 use crate::__rydshift_extern_std::ops::Range;
 use crate::__rydshift_extern_std::{boxed::Box, string::String, vec::Vec};
 
+use super::cells::Walker;
+
 /// A copy of a value the program lent, let go of without the program's destructors.
 pub trait Forget {
     fn forget(self);
+
+    /// Visits each part of the value that may hold a cell or a shared allocation, where it is and
+    /// in the order the parts cross.
+    fn walk(&self, _walker: &mut Walker) {}
 }
 
 /// What runs no code of the program's as it drops is dropped as the function ends.
@@ -83,11 +89,19 @@ impl<Value: Forget> Forget for Box<Value> {
     fn forget(self) {
         (*self).forget();
     }
+
+    fn walk(&self, walker: &mut Walker) {
+        walker.visit(&**self);
+    }
 }
 
 impl<Element: Forget> Forget for Box<[Element]> {
     fn forget(self) {
         self.into_vec().forget();
+    }
+
+    fn walk(&self, walker: &mut Walker) {
+        self.iter().for_each(|element| walker.visit(element));
     }
 }
 
@@ -95,12 +109,20 @@ impl<Element: Forget> Forget for Vec<Element> {
     fn forget(self) {
         self.into_iter().for_each(Forget::forget);
     }
+
+    fn walk(&self, walker: &mut Walker) {
+        self.iter().for_each(|element| walker.visit(element));
+    }
 }
 
 impl<Element: Forget, const LENGTH: usize> Forget for [Element; LENGTH] {
     fn forget(self) {
         // By value in every edition, as the method is from 2021's on alone.
         IntoIterator::into_iter(self).for_each(Forget::forget);
+    }
+
+    fn walk(&self, walker: &mut Walker) {
+        self.iter().for_each(|element| walker.visit(element));
     }
 }
 
@@ -110,6 +132,10 @@ impl<Value: Forget> Forget for Option<Value> {
             value.forget();
         }
     }
+
+    fn walk(&self, walker: &mut Walker) {
+        self.iter().for_each(|value| walker.visit(value));
+    }
 }
 
 impl<Value: Forget, Failure: Forget> Forget for Result<Value, Failure> {
@@ -117,6 +143,13 @@ impl<Value: Forget, Failure: Forget> Forget for Result<Value, Failure> {
         match self {
             Ok(value) => value.forget(),
             Err(failure) => failure.forget(),
+        }
+    }
+
+    fn walk(&self, walker: &mut Walker) {
+        match self {
+            Ok(value) => walker.visit(value),
+            Err(failure) => walker.visit(failure),
         }
     }
 }
@@ -128,11 +161,23 @@ impl<Broken: Forget, Continued: Forget> Forget for std::ops::ControlFlow<Broken,
             std::ops::ControlFlow::Break(value) => value.forget(),
         }
     }
+
+    fn walk(&self, walker: &mut Walker) {
+        match self {
+            std::ops::ControlFlow::Continue(value) => walker.visit(value),
+            std::ops::ControlFlow::Break(value) => walker.visit(value),
+        }
+    }
 }
 
 impl<Index: Forget> Forget for Range<Index> {
     fn forget(self) {
         self.start.forget();
         self.end.forget();
+    }
+
+    fn walk(&self, walker: &mut Walker) {
+        walker.visit(&self.start);
+        walker.visit(&self.end);
     }
 }

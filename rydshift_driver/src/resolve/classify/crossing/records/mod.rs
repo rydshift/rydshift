@@ -55,7 +55,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
             match ways {
                 Ways::Given => self.encoded(field, walked)?,
                 Ways::Lent => self.lent(field, walked)?,
-                Ways::Both if self.holds_borrow(field) => {
+                Ways::Both if self.holds_borrow(field) && !self.celled => {
                     self.lent(field, walked)?;
                     self.encoded(field, walked)?;
                 }
@@ -86,10 +86,15 @@ impl<'tcx> Crosser<'_, 'tcx> {
         ways: Ways,
     ) -> Result<(), Refused> {
         let seed = self.holdable(adt);
-        self.where_it_is(self.field_behind(seed), |crosser| {
+        let keepable = self.keepable;
+        if seed.is_some_and(|seed| !self.handles.contains_key(&seed)) {
+            self.keepable = keepable.saturating_add(1);
+        }
+        let crossed = self.where_it_is(self.field_behind(seed), |crosser| {
             crosser.record_fields(ty, adt, arguments, walked, ways)
-        })
-        .map_err(|refused| self.unheld(ty, adt).unwrap_or(refused).seeding(seed))
+        });
+        self.keepable = keepable;
+        crossed.map_err(|refused| self.unheld(ty, adt).unwrap_or(refused).seeding(seed))
     }
 
     /// Where the fields of a struct or an enum are, one `held` says a handle could hold: what
@@ -149,6 +154,10 @@ impl<'tcx> Crosser<'_, 'tcx> {
         let instantiated = arguments.types().next().is_some();
         let (known, covered) = match self.records.get(&key).map(Record::crossing) {
             Some(RecordCrossing::Bytes { ways: known }) => (Some(known), known.and(ways) == known),
+            // One lent field by field has no codec that reads it out of a cell.
+            Some(RecordCrossing::Borrowing { .. }) if self.celled => {
+                return Err(Refused::of(ty, None));
+            }
             Some(RecordCrossing::Borrowing { .. }) | None => (None, false),
         };
         // One found to cross moved, with a value the island keeps in it, may not cross here.

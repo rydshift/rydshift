@@ -162,6 +162,8 @@ final class ThreadState: @unchecked Sendable {
     var errorText: [UInt8] = []
     /// What the program answered the island's last call of one of its methods on this thread.
     var proxyAnswer: [UInt8] = []
+    /// The cells each crate's island reaches on this thread, by the crate's key.
+    var islandCells: [String: IslandCells] = [:]
 
     init(_ thread: RustThread) {
         self.thread = thread

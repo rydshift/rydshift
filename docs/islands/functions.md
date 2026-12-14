@@ -110,24 +110,37 @@ standard library is one the driver compiles with tables that can be taken apart 
 way (`toolchain/tables/`). A deque crosses as its elements and where in its buffer they begin, a
 linked list as its elements, a binary heap as the vector it is in, and a range that ran out as one
 that did (`wire/sequences.rs`, `wire/wrapped.rs`). A tuple crosses whatever it holds: the codec is
-written for each length over eight that a crate's values hold (`wire/tuples.rs`). An `Rc` or an `Arc` whose value is `Freeze`, text or a slice
-among them, crosses as one allocation the program and the island share, by a link either side
-names it by (`wire/shared.rs`, `island/shared.ts`, `IslandShared.swift`). Each side keeps a copy of
-the value, and the island holds a phantom reference for each strong and weak one the program
-holds, so the counts, `get_mut`, `make_mut`, `try_unwrap`, `Weak::upgrade` and the drop are
-Rust's: the side that lets go of the last strong reference drops the value, and the other lets go
-of its copy without a destructor. A value changes only through its one strong reference, so a
-side that holds a strong reference holds the value as it is, and one that holds none takes the
-bytes the other hands it over its copy. The program tells the island of each reference it makes
-or lets go of, one at a time (`shared_hold`, `Change`), and a reference it hands over is one of
-the phantoms, so changes told in any order come to the same counts: the Swift runtime marks an
-allocation shared under its link's lock (`RcCounts`), and the island keeps what the program tells
-of a link it has not read yet until it reads it (`Pending`). What a shared reference lends holds
-its allocations for the call, and the island holds each as the program's again once it is over
-(`lending`). One is refused where its value may change through a shared reference
-(`Why::SharedInterior`); where it holds another shared allocation, a value the island keeps or an
-`io::Error` (`Why::SharedWithin`); and where it is a slice of elements with a destructor of the
-program's, which the copy let go of would run (`Why::SharedDestructor`). One behind a shared
+written for each length over eight that a crate's values hold (`wire/tuples.rs`). An `Rc`, an `Arc` or a `Weak` crosses
+as one allocation the program and the island share, by a link either side names it by
+(`wire/shared.rs`, `island/shared.ts`, `IslandShared.swift`). Each side keeps a copy of the value,
+and the island holds a phantom reference for each strong and weak one the program holds, so the
+counts, `get_mut`, `make_mut`, `try_unwrap`, `Weak::upgrade` and the drop are Rust's: the side that
+lets go of the last strong reference drops the value, and the other lets go of its copy without a
+destructor. The program writes the value once, the first time it writes the link, and a value
+changes only through its one strong reference, so a side that holds a strong reference holds the
+value as it is, and one that holds none takes the bytes the other hands it over its copy. The
+program tells the island of each reference it makes or lets go of, one at a time (`shared_hold`,
+`Change`), and a reference it hands over is one of the phantoms, so changes told in any order come
+to the same counts: the Swift runtime marks an allocation shared under its link's lock
+(`RcCounts`), and the island keeps what the program tells of a link it has not read yet until it
+reads it (`Pending`). What a shared reference lends holds its allocations for the call, and the
+island holds each as the program's again once it is over (`lending`). The cells and other shared
+allocations in the value are parts of the island's copy from then on (`hasParts`): they come back
+with the last strong reference, where the program let go of it, or where the program is to change
+the value, which parts the allocation from the island first (`sever`).
+
+A `Cell` or a `RefCell` crosses by value as what it holds and how it is borrowed. Lent, or in a
+shared allocation, it is one cell whose value is in the island, under a number (`wire/cells.rs`,
+`island/cells.ts`, `IslandCells.swift`): the program's own cell asks the island for each read,
+write and borrow (`cell_act`) while it is linked. A `RefCell` hands the program its value for as
+long as the program borrows it mutably, and one lent while the program borrows it is borrowed as
+often in the island, by guards the program lets go of. Once the loan is over what the cell holds
+goes home among the news the host reads after the call (`cell_news`), so what an island changed
+before it panicked stays changed. A reference in a cell refers to a value the island keeps for the
+rest of the run, once for each value (`wire/interned.rs`), as nothing says how long the cell holds
+it. A value that holds a value the island keeps or an `io::Error` is not shared (`Why::SharedWithin`).
+
+A shared allocation behind a shared
 reference the island gives back or hands a program's method is shown: written as one given is,
 the program reads it without holding any of it (`showing`, `lending`), and the island keeps where
 its value is, which a reference the program then makes of it is made of while the program holds

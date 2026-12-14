@@ -210,7 +210,8 @@ unstarted, started, ended and dropped stages, and hands the body the location th
 and its `Poll`, `Waker` and `Context` are Rust's (`task/`), a `&mut Context` the object, which
 an assignment through it changes in place (`replace(with:)`); its `Rc` (`rc/`) is an object over
 an allocation that counts its strong and weak references, and `Cell` and `RefCell` (`cell/`)
-objects. A `PartialEqWitness` says whether Rust's `Eq` marker also holds, so an `Rc` in generic
+objects. A cell whose value is in an island reads and writes it there (`island/IslandCells.swift`), and
+an allocation an island gave a `Weak` to has no value until one upgrades. A `PartialEqWitness` says whether Rust's `Eq` marker also holds, so an `Rc` in generic
 code selects the same identity-first comparison specialization as Rust. `DebugWitness` carries
 the trusted random-access iterator marker for the same reason, selecting the exact generic `Zip`
 representation. A `RefCell`'s borrows are

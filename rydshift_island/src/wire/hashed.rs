@@ -15,6 +15,7 @@ use crate::__rydshift_extern_std::hash::RandomState;
 use crate::__rydshift_extern_std::mem::size_of;
 use crate::__rydshift_extern_std::vec::Vec;
 
+use super::cells::Walker;
 use super::forget::Forget;
 use super::{Decode, Encode, Give, Input, Malformed, TooLong, encode_length};
 
@@ -261,6 +262,14 @@ impl<Key: Forget, Value: Forget, State: Forget> Forget for HashMap<Key, Value, S
         });
         self.rydshift_state().forget();
     }
+
+    fn walk(&self, walker: &mut Walker) {
+        walker.visit(self.hasher());
+        self.iter().for_each(|(key, value)| {
+            walker.visit(key);
+            walker.visit(value);
+        });
+    }
 }
 
 impl<Element: Encode, State: Encode> Encode for HashSet<Element, State> {
@@ -288,5 +297,10 @@ impl<Element: Forget, State: Forget> Forget for HashSet<Element, State> {
     fn forget(mut self) {
         self.drain().for_each(Forget::forget);
         self.rydshift_state().forget();
+    }
+
+    fn walk(&self, walker: &mut Walker) {
+        walker.visit(self.hasher());
+        self.iter().for_each(|element| walker.visit(element));
     }
 }

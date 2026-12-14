@@ -162,16 +162,25 @@ impl SwiftCodegen<'_> {
                 Some(payload) => applied(Codec::Option, std::slice::from_ref(payload)),
                 None => self.uncrossed(span, "an option of nothing"),
             },
-            // One allocation the program and the island share, reached through its entries.
-            Type::Std(StdType::Rc, arguments) => match arguments.first() {
+            // One allocation or cell the program and the island share, reached through its entries.
+            Type::Std(
+                linked @ (StdType::Rc | StdType::Weak | StdType::Cell | StdType::RefCell),
+                arguments,
+            ) => match arguments.first() {
                 Some(value) => {
                     self.import_island()?;
+                    let codec = match linked {
+                        StdType::Weak => Codec::Weak,
+                        StdType::Cell => Codec::Cell,
+                        StdType::RefCell => Codec::RefCell,
+                        _ => Codec::Shared,
+                    };
                     Some(
-                        codecs(Codec::Shared)
+                        codecs(codec)
                             .call(vec![self.island_entries(), self.island_codec(value, span)?]),
                     )
                 }
-                None => self.uncrossed(span, "an `Rc` of nothing"),
+                None => self.uncrossed(span, "a shared allocation or a cell of nothing"),
             },
             // An owned path is the vector of its bytes, and a borrowed one those bytes.
             Type::Std(StdType::Path(PathType::OsString | PathType::PathBuf), _) => {

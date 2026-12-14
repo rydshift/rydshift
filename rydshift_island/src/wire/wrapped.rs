@@ -8,6 +8,7 @@ use crate::__rydshift_extern_std::num::{Saturating, Wrapping};
 use crate::__rydshift_extern_std::ops::{Bound, RangeFrom, RangeFull, RangeTo, RangeToInclusive};
 use crate::__rydshift_extern_std::vec::Vec;
 
+use super::cells::Walker;
 use super::forget::Forget;
 use super::{Decode, Encode, Give, Input, Malformed, TooLong, encode_variant};
 
@@ -35,6 +36,10 @@ macro_rules! one_value {
         impl<Value: Forget> Forget for $wrapper<Value> {
             fn forget(self) {
                 self.$field.forget();
+            }
+
+            fn walk(&self, walker: &mut Walker) {
+                walker.visit(&self.$field);
             }
         }
     )*};
@@ -156,6 +161,13 @@ impl<Value: Forget> Forget for Bound<Value> {
             Bound::Unbounded => {}
         }
     }
+
+    fn walk(&self, walker: &mut Walker) {
+        match self {
+            Bound::Included(value) | Bound::Excluded(value) => walker.visit(value),
+            Bound::Unbounded => {}
+        }
+    }
 }
 
 // Whether a range ran out, which two equal in their ends may differ in, only an island's standard
@@ -165,6 +177,7 @@ pub mod inclusive {
     use crate::__rydshift_extern_std::ops::RangeInclusive;
     use crate::__rydshift_extern_std::vec::Vec;
 
+    use super::super::cells::Walker;
     use super::super::forget::Forget;
     use super::super::{Decode, Encode, Give, Input, Malformed, TooLong};
 
@@ -208,6 +221,11 @@ pub mod inclusive {
             let (start, end) = self.into_inner();
             start.forget();
             end.forget();
+        }
+
+        fn walk(&self, walker: &mut Walker) {
+            walker.visit(self.start());
+            walker.visit(self.end());
         }
     }
 }

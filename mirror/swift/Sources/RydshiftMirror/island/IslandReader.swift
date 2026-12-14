@@ -5,9 +5,18 @@ public struct IslandReader {
     var at = 0
     /// How deep the values being read are shown by shared references, held by the other side.
     var showing = 0
+    /// How many cells, shared allocations and values the island keeps were read.
+    var parts = 0
 
     init(bytes: [UInt8]) {
         self.bytes = bytes
+    }
+
+    /// Reads by `read` what the island holds still.
+    mutating func shown<Value>(_ read: (inout IslandReader) throws(Panic) -> Value) throws(Panic) -> Value {
+        showing += 1
+        defer { showing -= 1 }
+        return try read(&self)
     }
 
     /// Steps over `count` bytes and gives them.

@@ -1,6 +1,7 @@
 //! What a value that crosses to an island may hold that the program still holds after the call:
-//! an `Rc` or an `Arc` whose value crosses as bytes, one allocation both sides share, and a
-//! mutable reference, whose place the island's changes are read back into.
+//! an `Rc`, an `Arc` or a weak reference to what either holds, one allocation both sides share, a
+//! cell both sides reach, and a mutable reference, whose place the island's changes are read back
+//! into.
 
 use std::collections::BTreeSet;
 
@@ -9,13 +10,21 @@ use crate::std_item::StdType;
 use crate::symbol::SymbolId;
 use crate::types::Type;
 
-/// Whether a value of `ty` may hold an `Rc` or an `Arc` through any of its parts, a struct or
+/// Whether a value of `ty` may hold a shared allocation or a cell through any of its parts, a struct or
 /// an enum through the fields `fields_of` gives of it.
 pub fn holds_shared<'fields>(
     ty: &Type,
     fields_of: &impl Fn(SymbolId) -> Option<&'fields Fields>,
 ) -> bool {
-    let shared = |part: &Type| matches!(part, Type::Std(StdType::Rc, _));
+    let shared = |part: &Type| {
+        matches!(
+            part,
+            Type::Std(
+                StdType::Rc | StdType::Weak | StdType::Cell | StdType::RefCell,
+                _
+            )
+        )
+    };
     holds_within(ty, fields_of, &shared, &mut BTreeSet::new())
 }
 

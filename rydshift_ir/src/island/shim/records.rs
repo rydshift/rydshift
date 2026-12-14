@@ -60,6 +60,7 @@ pub(super) enum Writing {
     Encode,
     Give,
     Forget,
+    Walk,
 }
 
 impl Writing {
@@ -73,6 +74,7 @@ impl Writing {
             Writing::Forget => format!(
                 "crate::{WIRE_MODULE}::Forget::forget(unsafe {{ crate::__rydshift_extern_core::ptr::read({field}) }}); "
             ),
+            Writing::Walk => format!("walker.visit({field}); "),
         }
     }
 
@@ -80,7 +82,7 @@ impl Writing {
     /// dropped as a whole.
     fn scrutinee(self) -> &'static str {
         match self {
-            Writing::Encode => "self",
+            Writing::Encode | Writing::Walk => "self",
             Writing::Give | Writing::Forget => "&*value",
         }
     }
@@ -88,7 +90,7 @@ impl Writing {
     /// What binds `value`, the record never dropped as a whole.
     fn binding(self) -> &'static str {
         match self {
-            Writing::Encode => "",
+            Writing::Encode | Writing::Walk => "",
             Writing::Give | Writing::Forget => {
                 "let value = crate::__rydshift_extern_core::mem::ManuallyDrop::new(self); "
             }
@@ -101,7 +103,7 @@ impl Writing {
             Writing::Encode | Writing::Give => {
                 "crate::__rydshift_extern_core::result::Result::Ok(())"
             }
-            Writing::Forget => "",
+            Writing::Forget | Writing::Walk => "",
         }
     }
 
@@ -111,7 +113,7 @@ impl Writing {
             Writing::Encode | Writing::Give => {
                 format!("crate::{WIRE_MODULE}::encode_variant({index}, output)?; ")
             }
-            Writing::Forget => String::new(),
+            Writing::Forget | Writing::Walk => String::new(),
         }
     }
 }
@@ -185,8 +187,17 @@ pub(super) fn record_forgetting(record: &Record, shape: &RecordShape) -> String 
     let wire = format!("crate::{WIRE_MODULE}");
     let (forgetting, forgotten, required) = generics(record, &format!("{wire}::Forget"));
     format!(
-        "impl{forgetting} {wire}::Forget for {forgotten}{required} {{ fn forget(self) {{ {} }} }}",
-        written(shape, Writing::Forget)
+        "impl{forgetting} {wire}::Forget for {forgotten}{required} {{ {} }}",
+        forgetting_body(shape)
+    )
+}
+
+/// The methods of a record's `Forget`: each field let go of, and each visited where it is.
+pub(super) fn forgetting_body(shape: &RecordShape) -> String {
+    format!(
+        "fn forget(self) {{ {} }} fn walk(&self, walker: &mut crate::{WIRE_MODULE}::cells::Walker) {{ let _ = &walker; {} }}",
+        written(shape, Writing::Forget),
+        written(shape, Writing::Walk)
     )
 }
 
@@ -209,7 +220,7 @@ pub(super) fn written(shape: &RecordShape, writing: Writing) -> String {
         ),
         // An enum of no variants has no value to write.
         RecordShape::Enum(variants) if variants.is_empty() => match writing {
-            Writing::Encode => "match *self {}".to_owned(),
+            Writing::Encode | Writing::Walk => "match *self {}".to_owned(),
             Writing::Give | Writing::Forget => "match self {}".to_owned(),
         },
         RecordShape::Enum(variants) => {

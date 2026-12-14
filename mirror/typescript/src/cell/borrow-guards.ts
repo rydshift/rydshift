@@ -3,12 +3,13 @@
 import { REF_BRAND, type Ref } from "../lang/ref.ts";
 import { panic } from "../lang/panic.ts";
 import type { Debug, Display } from "../lang/traits.ts";
-import { type RefCell, read, releaseMutable, releaseShared, retainShared, writeValue } from "./cell.ts";
+import { type CellLink, type RefCell, read, releaseMutable, releaseShared, retainShared, writeValue } from "./cell.ts";
 
 /** What a guard changes of the cell it borrows from. */
 export interface BorrowOwner {
   sharedBorrows: number;
   mutableBorrowed: boolean;
+  link?: CellLink | undefined;
 }
 
 type SharedBorrow<T> = {

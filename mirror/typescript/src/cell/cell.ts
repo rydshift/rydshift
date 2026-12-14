@@ -134,9 +134,20 @@ export const DisplayBorrowMutError: Display<BorrowMutError> = {
   fmt: (_value, formatter) => pad(formatter, "RefCell already borrowed"),
 };
 
+/** A `RefCell` whose value is in an island, which every borrow of it asks (`island/cells.ts`). */
+export interface CellLink {
+  /** Begins a shared borrow, with the value the island has: false where one it made prevents it. */
+  borrowed(): boolean;
+  /** Begins the mutable borrow, the value taken from the island until `put`. */
+  taken(): boolean;
+  released(): undefined;
+  put(): undefined;
+}
+
 export class RefCell<T> {
   sharedBorrows = 0;
   mutableBorrowed = false;
+  declare link?: CellLink | undefined;
 
   constructor(public value: T) {}
 }
@@ -292,13 +303,15 @@ export function borrowMut<T>(self: RefCell<T>, at?: Location): BorrowRefMut<T> {
 }
 
 export function tryBorrow<T>(self: RefCell<T>): Result<BorrowRef<T>, BorrowError> {
-  if (self.mutableBorrowed) return err(new BorrowError());
+  if (self.mutableBorrowed || self.link?.borrowed() === false) return err(new BorrowError());
   self.sharedBorrows += 1;
   return ok(rootBorrowRef(self));
 }
 
 export function tryBorrowMut<T>(self: RefCell<T>): Result<BorrowRefMut<T>, BorrowMutError> {
-  if (self.mutableBorrowed || self.sharedBorrows !== 0) return err(new BorrowMutError());
+  if (self.mutableBorrowed || self.sharedBorrows !== 0 || self.link?.taken() === false) {
+    return err(new BorrowMutError());
+  }
   self.mutableBorrowed = true;
   return ok(rootBorrowRefMut(self));
 }
@@ -312,15 +325,19 @@ export function writeValue<T>(self: RefCell<T>, value: T): undefined {
 }
 
 export function retainShared(self: BorrowOwner): undefined {
+  self.link?.borrowed();
   self.sharedBorrows += 1;
 }
 
 export function releaseShared(self: BorrowOwner): undefined {
-  if (self.sharedBorrows > 0) self.sharedBorrows -= 1;
+  if (self.sharedBorrows === 0) return;
+  self.sharedBorrows -= 1;
+  self.link?.released();
 }
 
 export function releaseMutable(self: BorrowOwner): undefined {
   self.mutableBorrowed = false;
+  self.link?.put();
 }
 
 export function compare<T, R>(left: RefCell<T>, right: RefCell<T>, operation: (leftValue: T, rightValue: T) => R): R {

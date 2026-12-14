@@ -3,8 +3,25 @@ import Synchronization
 /// What the `Rc`s and `Weak`s of one value share: the value, and how many of each there are,
 /// which the counts say (`RcCounts.swift`).
 public final class RcAllocation<Element> {
-    var value: Element
+    /// None of an allocation the island gave a weak reference to, until the program upgrades one.
+    private var stored: Element?
     let counts: RcCounts
+
+    var value: Element {
+        get {
+            guard let stored else {
+                fatalError("rydshift: the value of an allocation was read that the island has not given")
+            }
+            return stored
+        }
+        set { stored = newValue }
+        _modify {
+            var reached = value
+            stored = nil
+            defer { stored = reached }
+            yield &reached
+        }
+    }
 
     var strong: Swift.UInt { counts.strong }
 
@@ -34,7 +51,13 @@ public final class RcAllocation<Element> {
     }
 
     init(_ value: Element, counts: RcCounts = RcCounts()) {
-        self.value = value
+        stored = value
+        self.counts = counts
+    }
+
+    /// An allocation the island gave a weak reference to.
+    init(unread counts: RcCounts) {
+        stored = nil
         self.counts = counts
     }
 }
@@ -78,6 +101,13 @@ public final class Rc<Subject> {
     /// `is_unique`: the one strong reference, and no weak one.
     var unique: Swift.Bool { allocation.strong == 1 && allocation.weak == 0 }
 
+    /// `is_unique`, and the value then the program's alone to change.
+    private func madeUnique() -> Swift.Bool {
+        guard unique else { return false }
+        allocation.counts.sever()
+        return true
+    }
+
     /// A `&mut` of the value in its allocation.
     var place: MutRef<Subject> {
         let allocation = self.allocation
@@ -86,10 +116,10 @@ public final class Rc<Subject> {
     }
 
     /// `Rc::get_mut`: the value, where this is its one reference.
-    public static func getMut(_ rc: Rc<Subject>) -> MutRef<Subject>? { rc.unique ? rc.place : nil }
+    public static func getMut(_ rc: Rc<Subject>) -> MutRef<Subject>? { rc.madeUnique() ? rc.place : nil }
 
     /// `Rc::get_mut` of a value that is an object of the runtime's, which is its `&mut`.
-    public static func getMutObject(_ rc: Rc<Subject>) -> Subject? { rc.unique ? rc.value : nil }
+    public static func getMutObject(_ rc: Rc<Subject>) -> Subject? { rc.madeUnique() ? rc.value : nil }
 
     /// `Rc::make_mut`: where others share the value, a clone of it in an allocation of its own;
     /// where only weak references do, the value moved to one, which they no longer reach.
@@ -118,6 +148,8 @@ public final class Rc<Subject> {
         } else if previous.weak != 0 {
             _ = previous.releaseStrong()
             rc.allocation = RcAllocation(previous.value)
+        } else {
+            previous.counts.sever()
         }
     }
 

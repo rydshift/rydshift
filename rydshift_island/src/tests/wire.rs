@@ -314,6 +314,7 @@ fn a_fault_crosses_from_another_crates_codec_as_its_parts() {
         Malformed::Status(-1),
         Malformed::Status(256),
         Malformed::Nanoseconds(1_000_000_000),
+        Malformed::Cell,
         Malformed::Table,
     ];
     for fault in faults {
@@ -321,7 +322,7 @@ fn a_fault_crosses_from_another_crates_codec_as_its_parts() {
         assert_eq!(Malformed::from_parts(kind, detail), fault);
     }
     // A kind this codec has no case for, or a number its case cannot hold, is kept as unknown.
-    assert_eq!(Malformed::from_parts(20, 0), Malformed::Unknown(20));
+    assert_eq!(Malformed::from_parts(21, 0), Malformed::Unknown(21));
     assert_eq!(Malformed::from_parts(2, 256), Malformed::Unknown(2));
     assert_eq!(Malformed::from_parts(6, u64::MAX), Malformed::Unknown(6));
 }

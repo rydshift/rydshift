@@ -13,6 +13,7 @@ pub mod island_borrows;
 pub mod island_built;
 pub mod island_bytes;
 pub mod island_capacities;
+pub mod island_cells;
 pub mod island_closures;
 pub mod island_dependency;
 pub mod island_dependency_handles;

@@ -11,10 +11,16 @@ pub(super) enum Carried {
     Shared(Shared),
     Message(Message),
     Value(Value),
-    /// An `Rc` or an `Arc`, one allocation an island and the program share, which a worker's
-    /// message does not carry.
-    Linked,
+    /// A reference to an allocation an island and the program share, which a worker's message does
+    /// not carry.
+    Linked(Linked),
     Uncrossed,
+}
+
+/// A reference to an `Rc`'s or an `Arc`'s allocation.
+pub(super) enum Linked {
+    Strong,
+    Weak,
 }
 
 /// A standard type an island and a worker's message cross alike.

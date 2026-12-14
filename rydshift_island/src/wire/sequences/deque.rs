@@ -5,6 +5,7 @@ use crate::__rydshift_extern_std::collections::VecDeque;
 use crate::__rydshift_extern_std::convert::TryFrom;
 use crate::__rydshift_extern_std::vec::Vec;
 
+use super::super::cells::Walker;
 use super::super::forget::Forget;
 use super::super::parts::{give_elements, take_elements, take_vector_layout};
 use super::super::{
@@ -69,5 +70,9 @@ impl<Element: Give> Give for VecDeque<Element> {
 impl<Element: Forget> Forget for VecDeque<Element> {
     fn forget(self) {
         self.into_iter().for_each(Forget::forget);
+    }
+
+    fn walk(&self, walker: &mut Walker) {
+        self.iter().for_each(|element| walker.visit(element));
     }
 }

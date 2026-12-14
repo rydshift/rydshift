@@ -5,11 +5,14 @@ import Synchronization
 // with it set. Each side keeps a copy of the value, and the island holds a reference for each the
 // program holds, so the counts, `get_mut` and the drop are Rust's (`wire/shared.rs` of the
 // island's codec). The program tells it of each reference it makes or lets go of. It hands one
-// over as its link, whether it lends it for the call, the strong and weak references it held as it
-// first shared the allocation besides the one it hands over, which the island reads only of a link
-// it has not read before, and the value; the island gives one as its link and the value, and
-// shows one behind a shared reference the same way, which the program reads without holding. A
-// side that holds no strong reference takes the value it is handed.
+// over as its link, whether it lends it for the call, the value the first time it writes the link,
+// and the references it held as it did besides the one it hands over, which the island reads only
+// then; the island gives one as its link and the value, and shows one behind a shared reference the
+// same way, which the program reads without holding. A weak reference has no value after it the
+// island wrote: the program asks for it as it upgrades one.
+//
+// The cells, allocations and kept values in a value are the island's copy's from then on, and come
+// back with the last strong reference, where the program let go of it or is to change the value.
 
 /// A reference the program made or let go of, as the island's support numbers it.
 enum IslandChange: UInt8 {
@@ -17,6 +20,16 @@ enum IslandChange: UInt8 {
     case releaseStrong = 1
     case retainWeak = 2
     case releaseWeak = 3
+    /// One lent to the island is the island's from then on.
+    case handStrong = 4
+    case handWeak = 5
+}
+
+/// What of the value follows a weak reference the program writes.
+enum IslandFollowing: UInt8 {
+    case nothing = 0
+    case value = 1
+    case dropped = 2
 }
 
 /// The references the program held as it first shared an allocation, which the island holds as
@@ -26,6 +39,14 @@ struct IslandShareCounts: Sendable {
     let weak: Swift.UInt
 }
 
+/// What each side has of a shared value.
+struct IslandShareState: Sendable {
+    /// Whether the program has a copy of the value.
+    var held: Swift.Bool
+    /// Whether the value has parts that are the island's copy's.
+    var hasParts: Swift.Bool
+}
+
 /// The island's half of an allocation the program shares with it: its link, and the lock its
 /// changes are told under, so the island counts them in the order the program makes them.
 // Its stored properties are constants, and what changes is behind its lock.
@@ -33,26 +54,31 @@ final class IslandLink: @unchecked Sendable {
     let entries: IslandEntries
     let key: Swift.String
     let id: UInt64
-    /// The references the program held as it made the link; none of a link the island made.
-    private let state: Synchronization.Mutex<IslandShareCounts?>
+    /// Reads the value over the program's copy, which the allocation of the link holds.
+    private let adopt: (inout IslandReader) throws(Panic) -> Void
+    private let state: Synchronization.Mutex<IslandShareState>
 
-    init(entries: IslandEntries, id: UInt64) {
+    init(
+        entries: IslandEntries, id: UInt64, held: Swift.Bool,
+        adopt: @escaping (inout IslandReader) throws(Panic) -> Void
+    ) {
         self.entries = entries
         key = entries.key.description
         self.id = id
-        state = Synchronization.Mutex(nil)
+        self.adopt = adopt
+        state = Synchronization.Mutex(IslandShareState(held: held, hasParts: false))
     }
 
-    /// Asks the island through `export`, with the link and `change`, and reads its answer.
+    /// Asks the island through `export`, with the link and `flags`, and reads its answer.
     private func asked<Answer>(
-        _ change: IslandChange?, _ export: () -> Void,
+        _ flags: [UInt8], _ export: () -> Void,
         _ read: (inout IslandReader) throws(Panic) -> Answer
     ) -> Answer {
         var writer = Island.begin()
         writer.number(id)
-        if let change { writer.number(change.rawValue) }
+        for flag in flags { writer.number(flag) }
         do {
-            var reader = try Island.send(entries, writer, export)
+            var reader = try Island.asked(entries, writer, export)
             let answer = try read(&reader)
             try reader.finish()
             return answer
@@ -61,16 +87,21 @@ final class IslandLink: @unchecked Sendable {
         }
     }
 
-    /// Tells the island of `change`: true where no strong reference is left.
-    private func told(_ change: IslandChange) -> Swift.Bool {
-        asked(change, { entries.sharedHold() }) { (reader: inout IslandReader) throws(Panic) in
-            try reader.tag(of: "whether a reference was the last")
+    /// Tells the island of `change`: true where no strong reference is left, the parts of the value
+    /// that were in the island's copy back in the program's.
+    private func told(_ change: IslandChange, _ state: IslandShareState) -> Swift.Bool {
+        let returns = change == .releaseStrong && state.hasParts
+        return asked([change.rawValue, returns ? 1 : 0], { entries.sharedHold() }) {
+            (reader: inout IslandReader) throws(Panic) in
+            let last = try reader.tag(of: "whether a reference was the last")
+            if last && returns { try adopt(&reader) }
+            return last
         }
     }
 
     /// The allocation's strong and weak counts on both sides.
     func counts() -> (strong: Swift.UInt, weak: Swift.UInt) {
-        asked(nil, { entries.sharedCounts() }) { (reader: inout IslandReader) throws(Panic) in
+        asked([], { entries.sharedCounts() }) { (reader: inout IslandReader) throws(Panic) in
             let strong = try reader.number(UInt64.self)
             return (Swift.UInt(strong), Swift.UInt(try reader.number(UInt64.self)))
         }
@@ -79,47 +110,87 @@ final class IslandLink: @unchecked Sendable {
     /// Changes the program's count of `counts` by `change` and tells the island: true where no
     /// strong reference is left.
     func changed(_ change: IslandChange, of counts: RcCounts) -> Swift.Bool {
-        state.withLock { (_: inout IslandShareCounts?) -> Swift.Bool in
+        if change == .releaseStrong { abandoning(counts) }
+        return state.withLock { (state: inout IslandShareState) -> Swift.Bool in
             counts.step(change)
-            return told(change)
+            return told(change, state)
         }
     }
 
     /// A strong reference more, made of one the program holds or one the island does. The
-    /// program's copy is the value as it is, as no side changes a value a weak reference is left
-    /// to.
+    /// program's copy, where it has one, is the value as it is, as no side changes a value a weak
+    /// reference is left to.
     func upgraded(_ counts: RcCounts) -> Swift.Bool {
-        state.withLock { (_: inout IslandShareCounts?) -> Swift.Bool in
+        state.withLock { (state: inout IslandShareState) -> Swift.Bool in
             if counts.heldStrong > 0 {
                 counts.step(.retainStrong)
-                _ = told(.retainStrong)
+                _ = told(.retainStrong, state)
                 return true
             }
-            let upgraded = asked(nil, { entries.sharedUpgrade() }) {
-                (reader: inout IslandReader) throws(Panic) in
-                try reader.tag(of: "whether a weak reference upgraded")
+            let wantsValue = !state.held
+            let read = asked([wantsValue ? 1 : 0], { entries.sharedUpgrade() }) {
+                (reader: inout IslandReader) throws(Panic) -> IslandShareState? in
+                guard try reader.tag(of: "whether a weak reference upgraded") else { return nil }
+                return wantsValue ? try self.read(&reader) : state
             }
+            guard let read else { return false }
+            state = read
             // The island made the strong reference already.
-            if upgraded { counts.step(.retainStrong) }
-            return upgraded
+            counts.step(.retainStrong)
+            return true
         }
     }
 
     /// The program's one strong reference let go of where it is the allocation's only one.
     func unwrapped(_ counts: RcCounts) -> Swift.Bool {
-        state.withLock { (_: inout IslandShareCounts?) -> Swift.Bool in
+        abandoning(counts)
+        return state.withLock { (state: inout IslandShareState) -> Swift.Bool in
             guard self.counts().strong == 1 else { return false }
             counts.step(.releaseStrong)
-            _ = told(.releaseStrong)
+            _ = told(.releaseStrong, state)
             return true
         }
     }
 
-    /// The references the program held as it made the link.
-    var held: IslandShareCounts {
-        state.withLock { (held: inout IslandShareCounts?) -> IslandShareCounts in
-            held ?? IslandShareCounts(strong: 1, weak: 0)
-        }
+    /// Gives the island what the program leaked a borrow of in the value, where it lets go of its
+    /// last reference: no borrow it may still use outlives that.
+    private func abandoning(_ counts: RcCounts) {
+        guard counts.heldStrong == 1, state.withLock({ state in state.hasParts }) else { return }
+        IslandCells.abandon(entries, id)
+    }
+
+    /// Reads the value as the island shows it over the program's copy, holding none of its parts.
+    private func read(_ reader: inout IslandReader) throws(Panic) -> IslandShareState {
+        let parts = reader.parts
+        try reader.shown(adopt)
+        return IslandShareState(held: true, hasParts: reader.parts > parts)
+    }
+
+    /// Reads the value a reference the island gave has after it.
+    func shown(_ reader: inout IslandReader) throws(Panic) {
+        let read = try read(&reader)
+        state.withLock { (state: inout IslandShareState) in state = read }
+    }
+
+    /// Writes by `write` the value of the allocation the program first shares, which it held `held`
+    /// references of, and the references it holds once it has handed over one, strong or weak as
+    /// `handed` says, and those in the value. The value's parts are the island's copy's then.
+    func share(
+        _ writer: inout IslandWriter, _ held: IslandShareCounts, _ handed: (strong: Swift.UInt, weak: Swift.UInt),
+        _ write: (inout IslandWriter) throws(Panic) -> Void
+    ) throws(Panic) {
+        let (lending, sharing, parts) = (writer.lending, writer.sharing, writer.parts)
+        writer.inside[id] = handed
+        writer.lending = 0
+        writer.sharing = id
+        try write(&writer)
+        writer.sharing = sharing
+        writer.lending = lending
+        let hasParts = writer.parts > parts
+        state.withLock { (state: inout IslandShareState) in state.hasParts = hasParts }
+        let inside = writer.inside.removeValue(forKey: id) ?? handed
+        writer.number(UInt64(held.strong &- inside.strong))
+        writer.number(UInt64(held.weak &- inside.weak))
     }
 
     /// This link, where it is of `entries`' crate.
@@ -130,29 +201,52 @@ final class IslandLink: @unchecked Sendable {
         return self
     }
 
-    /// The link of `counts` to `entries`' crate, made where it has none: the counts are marked
-    /// shared under the new link's lock, so a change another thread makes waits for the link.
-    static func of(_ counts: RcCounts, _ entries: IslandEntries) -> IslandLink {
-        if let link = counts.link.load() { return link.of(entries) }
-        let made = IslandLink(entries: entries, id: IslandLinks.next(entries.key.description))
-        let linked = made.state.withLock { (held: inout IslandShareCounts?) -> Swift.Bool in
-            guard counts.link.storeIfNil(made) === made else { return false }
+    /// The link of `allocation` to `entries`' crate, made where it has none, then with the
+    /// references the program held: the counts are marked shared under the new link's lock, so a
+    /// change another thread makes waits for the link.
+    static func of<Element>(
+        _ allocation: RcAllocation<Element>, _ entries: IslandEntries, _ value: IslandCodec<Element>
+    ) -> (link: IslandLink, held: IslandShareCounts?) {
+        let counts = allocation.counts
+        if let link = counts.shared { return (link.of(entries), nil) }
+        let key = entries.key.description
+        let made = IslandLink(
+            entries: entries, id: IslandLinks.next(key), held: true, adopt: adopting(allocation, value))
+        let held = made.state.withLock { (_: inout IslandShareState) -> IslandShareCounts? in
+            let isFirst = counts.link.withLock { (link: inout IslandLink?) -> Swift.Bool in
+                guard link == nil else { return false }
+                link = made
+                return true
+            }
+            guard isFirst else { return nil }
             let weak = counts.weakCount.bitwiseOr(RcCounts.linkedBit, ordering: .acquiringAndReleasing)
             let strong = counts.strongCount.bitwiseOr(
                 RcCounts.linkedBit, ordering: .acquiringAndReleasing)
-            held = IslandShareCounts(strong: strong.oldValue, weak: weak.oldValue)
-            return true
+            return IslandShareCounts(strong: strong.oldValue, weak: weak.oldValue)
         }
-        return linked ? made : counts.linked().of(entries)
+        guard let held else { return (counts.linked().of(entries), nil) }
+        IslandLinks.linked(key, made.id, SharedAllocation(allocation))
+        return (made, held)
+    }
+
+    /// Reads a value by `value` over the copy `allocation` holds, for as long as the program does.
+    static func adopting<Element>(
+        _ allocation: RcAllocation<Element>, _ value: IslandCodec<Element>
+    ) -> (inout IslandReader) throws(Panic) -> Void {
+        let reached = SharedAllocation(allocation)
+        return { (reader: inout IslandReader) throws(Panic) in
+            let read = try value.decode(&reader)
+            (reached.allocation as? RcAllocation<Element>)?.value = read
+        }
     }
 }
 
 /// An allocation the program holds, which the link that names it reaches while it does.
-// Its one property is set as it is made and read under the registry's lock.
+// Its one property is set as it is made, and is only read from then on.
 final class SharedAllocation: @unchecked Sendable {
     weak var allocation: AnyObject?
 
-    init(_ allocation: AnyObject) {
+    init(_ allocation: AnyObject?) {
         self.allocation = allocation
     }
 }
@@ -178,14 +272,25 @@ enum IslandLinks {
         }
     }
 
-    /// The allocation of `link`'s, made where the program holds none of it, and `made` where it is
-    /// made.
-    static func held(_ key: Swift.String, _ link: UInt64, _ made: SharedAllocation) -> SharedAllocation {
-        crates.withLock { (crates: inout [Swift.String: Crate]) -> SharedAllocation in
+    /// The allocation of `link`'s, where the program holds any of it.
+    static func held(_ key: Swift.String, _ link: UInt64) -> AnyObject? {
+        let found = crates.withLock { (crates: inout [Swift.String: Crate]) -> SharedAllocation? in
+            crates[key]?.allocations[link]
+        }
+        return found?.allocation
+    }
+
+    /// The allocation of `link`'s, which is `made`'s where no thread named one since.
+    static func named(_ key: Swift.String, _ link: UInt64, _ made: SharedAllocation) -> AnyObject {
+        let found = crates.withLock { (crates: inout [Swift.String: Crate]) -> SharedAllocation in
             if let found = crates[key]?.allocations[link], found.allocation != nil { return found }
             crates[key, default: Crate()].allocations[link] = made
             return made
         }
+        guard let allocation = found.allocation ?? made.allocation else {
+            fatalError("rydshift: an allocation an island gave was let go of as it was read")
+        }
+        return allocation
     }
 
     /// Notes `allocation`, which the program made, by its new link.
@@ -197,45 +302,121 @@ enum IslandLinks {
 }
 
 extension IslandCodecs {
+    /// The program's half of the allocation the island names `id`: one whose value it has not
+    /// read, where it holds none.
+    private static func named<Element>(
+        _ entries: IslandEntries, _ id: UInt64, _ value: IslandCodec<Element>
+    ) -> RcAllocation<Element> {
+        let key = entries.key.description
+        guard let held = IslandLinks.held(key, id) else {
+            // The link reaches the allocation that is made of it.
+            let reached = SharedAllocation(nil)
+            let link = IslandLink(
+                entries: entries, id: id, held: false,
+                adopt: { (reader: inout IslandReader) throws(Panic) in
+                    let read = try value.decode(&reader)
+                    (reached.allocation as? RcAllocation<Element>)?.value = read
+                })
+            let made = RcAllocation<Element>(unread: RcCounts(linked: link, strong: 0))
+            reached.allocation = made
+            return typed(IslandLinks.named(key, id, reached))
+        }
+        return typed(held)
+    }
+
+    /// The allocation a link names, at the one type it was made at.
+    private static func typed<Element>(_ held: AnyObject) -> RcAllocation<Element> {
+        guard let found = held as? RcAllocation<Element> else {
+            fatalError("rydshift: an island gave an allocation of a type its link was not made at")
+        }
+        return found
+    }
+
     /// `Rc<T>` or `Arc<T>`, an allocation the program shares with `entries`' island, whose value
     /// crosses by `value`. A reference written while the writer lends is the program's again once
     /// the call is over.
     public static func shared<Element>(_ entries: IslandEntries, _ value: IslandCodec<Element>) -> IslandCodec<Rc<Element>> {
         IslandCodec(
             encode: { (handed: Rc<Element>, writer: inout IslandWriter) throws(Panic) in
-                let counts = handed.allocation.counts
-                let made = counts.link.load() == nil
-                let link = IslandLink.of(counts, entries)
-                if made { IslandLinks.linked(link.key, link.id, SharedAllocation(handed.allocation)) }
-                let held = link.held
+                let allocation = handed.allocation
+                if writer.handing {
+                    _ = allocation.counts.linked().changed(.handStrong, of: allocation.counts)
+                    return
+                }
+                let (link, first) = IslandLink.of(allocation, entries, value)
+                let lends = writer.lending > 0
+                writer.parts += 1
                 writer.number(link.id)
-                writer.bool(writer.lending > 0)
-                // Those it held besides the one it hands over, which it lends or moves.
-                writer.number(UInt64(held.strong &- 1))
-                writer.number(UInt64(held.weak))
-                if writer.lending == 0 { _ = counts.strongCount.wrappingSubtract(1, ordering: .relaxed) }
-                try value.encode(handed.allocation.value, &writer)
+                writer.bool(lends)
+                writer.bool(first != nil)
+                if let first {
+                    try link.share(&writer, first, (1, 0)) { (writer: inout IslandWriter) throws(Panic) in
+                        try value.encode(allocation.value, &writer)
+                    }
+                } else {
+                    writer.uncounted()
+                    writer.inside[link.id]?.strong += 1
+                }
+                if !lends { _ = allocation.counts.strongCount.wrappingSubtract(1, ordering: .relaxed) }
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> Rc<Element> in
                 let id = try reader.number(UInt64.self)
-                let read = try value.decode(&reader)
-                // One shown by a shared reference is read through it, and none of it is the
-                // program's.
-                let made: Swift.UInt = reader.showing > 0 ? 0 : 1
-                let key = entries.key.description
-                let allocation = RcAllocation(
-                    read, counts: RcCounts(linked: IslandLink(entries: entries, id: id), strong: made))
-                let held = IslandLinks.held(key, id, SharedAllocation(allocation))
-                guard held.allocation !== allocation else { return Rc(allocation: allocation) }
-                guard let found = held.allocation as? RcAllocation<Element>, found.counts.link.load()?.key == key
-                else {
-                    fatalError("rydshift: an island gave an allocation of a type its link was not made at")
-                }
+                let allocation = named(entries, id, value)
+                reader.parts += 1
                 // A value the program held no strong reference to is the island's as it is.
-                if found.counts.heldStrong == 0 { found.value = read }
-                // The island holds the reference it gave for the program already.
-                _ = found.counts.strongCount.wrappingAdd(made, ordering: .relaxed)
-                return Rc(allocation: found)
+                if allocation.counts.heldStrong == 0 {
+                    try allocation.counts.linked().shown(&reader)
+                } else {
+                    _ = try reader.shown(value.decode)
+                }
+                // The island holds the reference it gave for the program already. One shown by a
+                // shared reference is read through it, and none of it is the program's.
+                if reader.showing == 0 {
+                    _ = allocation.counts.strongCount.wrappingAdd(1, ordering: .relaxed)
+                }
+                return Rc(allocation: allocation)
+            })
+    }
+
+    /// `Weak<T>` of what either holds, whose value crosses by `value`.
+    public static func weak<Element>(_ entries: IslandEntries, _ value: IslandCodec<Element>) -> IslandCodec<Weak<Element>> {
+        IslandCodec(
+            encode: { (handed: Weak<Element>, writer: inout IslandWriter) throws(Panic) in
+                guard let allocation = handed.allocation else { return writer.bool(false) }
+                if writer.handing {
+                    _ = allocation.counts.linked().changed(.handWeak, of: allocation.counts)
+                    return
+                }
+                let (link, first) = IslandLink.of(allocation, entries, value)
+                let lends = writer.lending > 0
+                writer.parts += 1
+                writer.bool(true)
+                writer.number(link.id)
+                writer.bool(lends)
+                if let first, first.strong > 0 {
+                    writer.number(IslandFollowing.value.rawValue)
+                    try link.share(&writer, first, (0, 1)) { (writer: inout IslandWriter) throws(Panic) in
+                        try value.encode(allocation.value, &writer)
+                    }
+                } else if let first {
+                    writer.number(IslandFollowing.dropped.rawValue)
+                    writer.number(UInt64(0))
+                    writer.number(UInt64(first.weak &- 1))
+                } else {
+                    writer.number(IslandFollowing.nothing.rawValue)
+                    writer.uncounted()
+                    writer.inside[link.id]?.weak += 1
+                }
+                if !lends { _ = allocation.counts.weakCount.wrappingSubtract(1, ordering: .relaxed) }
+            },
+            decode: { (reader: inout IslandReader) throws(Panic) -> Weak<Element> in
+                guard try reader.tag(of: "whether a weak reference points anywhere") else { return Weak() }
+                let allocation = named(entries, try reader.number(UInt64.self), value)
+                reader.parts += 1
+                if reader.showing == 0 {
+                    _ = allocation.counts.weakCount.wrappingAdd(1, ordering: .relaxed)
+                }
+                return Weak(allocation: allocation)
             })
     }
 
@@ -249,9 +430,7 @@ extension IslandCodecs {
                 try value.encode(lent, &writer)
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> Value in
-                reader.showing += 1
-                defer { reader.showing -= 1 }
-                return try value.decode(&reader)
+                try reader.shown(value.decode)
             })
     }
 }

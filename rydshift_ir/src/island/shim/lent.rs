@@ -3,7 +3,7 @@
 
 use super::super::classification::records::{Record, RecordParameter, RecordShape};
 use super::WIRE_MODULE;
-use super::records::{Writing, generics, read, written};
+use super::records::{forgetting_body, generics, read};
 
 /// `text` with each lifetime `record` declares named `'held`.
 fn at_the_hold(record: &Record, text: &str) -> String {
@@ -102,8 +102,8 @@ pub(super) fn lent_forgetting(record: &Record, shape: &RecordShape, lifetimes: u
     let wire = format!("crate::{WIRE_MODULE}");
     let (declared, named, required) = held_generics(record, lifetimes, &format!("{wire}::Forget"));
     format!(
-        "impl{declared} {wire}::Forget for {named}{required} {{ fn forget(self) {{ {} }} }}",
-        written(shape, Writing::Forget)
+        "impl{declared} {wire}::Forget for {named}{required} {{ {} }}",
+        forgetting_body(shape)
     )
 }
 

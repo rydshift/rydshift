@@ -1,3 +1,4 @@
+mod cells;
 mod corpus;
 mod deprecated;
 mod format;
@@ -6,6 +7,7 @@ mod handle;
 mod io;
 mod kept;
 mod lend;
+mod nested;
 pub(super) mod payloads;
 mod proxy;
 mod shared;

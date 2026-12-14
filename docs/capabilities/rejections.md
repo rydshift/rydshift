@@ -35,7 +35,6 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::island_platform_apple` | n/a | held | n/a | n/a |
 | `fail::island_platform` | held | n/a | n/a | n/a |
 | `fail::island_promoted_callers` | held | n/a | n/a | n/a |
-| `fail::island_shared` | held | held | not held | not held |
 | `fail::island_signatures` | held | held | not held | not held |
 | `fail::island_statics` | held | n/a | n/a | n/a |
 | `fail::island_target_cfg` | held | n/a | n/a | n/a |

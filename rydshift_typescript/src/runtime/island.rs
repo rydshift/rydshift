@@ -155,9 +155,13 @@ pub enum IslandMember {
     IslandIoError,
     IslandErrorObject,
     IslandFromUtf8Error,
-    /// The codec of an `Rc` or an `Arc` the program shares with an island, and the codec of
-    /// what a shared reference lends one for a call, which may hold one.
+    /// The codecs of an `Rc` or an `Arc` the program shares with an island, of a weak reference
+    /// to what either holds and of a cell both reach, and the codec of what a shared reference
+    /// lends one for a call, which may hold any of them.
     Shared,
+    Weak,
+    LinkedCell,
+    LinkedRefCell,
     Lending,
     /// The codecs of the buffered readers and writers in a message.
     BufReader,
@@ -362,6 +366,9 @@ impl IslandMember {
             Self::IslandErrorObject => "islandErrorObject",
             Self::IslandFromUtf8Error => "islandFromUtf8Error",
             Self::Shared => "shared",
+            Self::Weak => "weak",
+            Self::LinkedCell => "linkedCell",
+            Self::LinkedRefCell => "linkedRefCell",
             Self::Lending => "lending",
             Self::BufReader => "bufReader",
             Self::BufWriter => "bufWriter",

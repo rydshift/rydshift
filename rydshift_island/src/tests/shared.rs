@@ -30,11 +30,18 @@ fn written<Value: Encode + ?Sized>(
 ) -> Vec<u8> {
     let mut bytes = encoded(&link).unwrap_or_default();
     bytes.extend(encoded(&lent).unwrap_or_default());
+    bytes.push(1);
+    bytes.extend(encoded(value).unwrap_or_default());
     for part in [strong, weak] {
         bytes.extend(encoded(&part).unwrap_or_default());
     }
-    bytes.extend(encoded(value).unwrap_or_default());
     bytes
+}
+
+/// One of a link the island has read.
+fn known(link: u64, lent: bool, strong: u64, weak: u64) -> Vec<u8> {
+    let counted = [strong.to_le_bytes(), weak.to_le_bytes()].concat();
+    [&link.to_le_bytes()[..], &[u8::from(lent), 0], &counted].concat()
 }
 
 fn counts(link: u64) -> (u64, u64) {
@@ -53,10 +60,20 @@ fn hold(link: u64, change: Change) -> bool {
         Change::ReleaseStrong => 1,
         Change::RetainWeak => 2,
         Change::ReleaseWeak => 3,
+        Change::HandStrong => 4,
+        Change::HandWeak => 5,
     });
+    input.push(0);
     let mut output = Vec::new();
     assert!(answer_hold(&input, &mut output).is_ok());
     decoded::<bool>(&output).unwrap_or(false)
+}
+
+/// What the program writes to upgrade a weak reference, and whether it wants the value.
+fn upgrading(link: u64, wants_value: bool) -> Vec<u8> {
+    let mut bytes = link.to_le_bytes().to_vec();
+    bytes.push(u8::from(wants_value));
+    bytes
 }
 
 #[test]
@@ -83,20 +100,17 @@ fn the_island_lets_go_of_the_last_reference_and_drops_the_value_itself() {
 }
 
 #[test]
-fn a_value_the_program_held_alone_is_read_over_the_islands_copy() {
+fn a_link_the_island_has_read_is_handed_over_without_its_value() {
     let link = 1_003;
-    let first: Arc<String> = decoded(&handed(link, 1, 0, &"ab".to_owned())).unwrap_or_default();
-    drop(first);
-    // The program changed its value while it held every reference, then cloned it.
-    assert!(!hold(link, Change::RetainStrong));
-    let changed: Arc<String> = decoded(&handed(link, 1, 0, &"cd".to_owned())).unwrap_or_default();
-    assert_eq!(changed.as_str(), "cd");
-    // While the island holds one, its copy is the value as it is.
-    let again: Arc<String> = decoded(&handed(link, 0, 0, &"xx".to_owned())).unwrap_or_default();
-    assert!(Arc::ptr_eq(&changed, &again));
-    assert_eq!(again.as_str(), "cd");
-    // The program handed over both of its references and holds none to ask the counts by.
-    assert_eq!(Arc::strong_count(&again), 2);
+    let first: Arc<String> = decoded(&handed(link, 2, 0, &"ab".to_owned())).unwrap_or_default();
+    let again: Arc<String> = decoded(&known(link, false, 1, 0)).unwrap_or_default();
+    assert!(Arc::ptr_eq(&first, &again));
+    assert_eq!(counts(link), (3, 0));
+    // The value is written once: a second is no way to change it.
+    assert_eq!(
+        decoded::<Arc<String>>(&handed(link, 0, 0, &"cd".to_owned())).err(),
+        Some(Malformed::Shared)
+    );
 }
 
 #[test]
@@ -119,7 +133,7 @@ fn a_reference_lent_for_a_call_is_the_programs_again_once_it_is_over() {
 fn a_reference_lent_again_within_the_call_it_was_lent_to_is_let_go_of_after() {
     let link = 1_008;
     let first: Arc<u32> = decoded(&lent(link, 0, 0, &5_u32)).unwrap_or_default();
-    let again: Arc<u32> = decoded(&lent(link, 0, 0, &5_u32)).unwrap_or_default();
+    let again: Arc<u32> = decoded(&known(link, true, 0, 0)).unwrap_or_default();
     assert!(Arc::ptr_eq(&first, &again));
     assert_eq!(counts(link), (2, 0));
     again.forget();
@@ -149,13 +163,13 @@ fn a_weak_reference_of_the_programs_upgrades_while_the_island_holds_a_strong_one
     let held: Arc<u32> = decoded(&handed(link, 0, 1, &9_u32)).unwrap_or_default();
     assert_eq!(counts(link), (1, 1));
     let mut output = Vec::new();
-    assert!(answer_upgrade(&link.to_le_bytes(), &mut output).is_ok());
+    assert!(answer_upgrade(&upgrading(link, false), &mut output).is_ok());
     assert_eq!(output, [1]);
     assert_eq!(counts(link), (2, 1));
     drop(held);
     assert!(hold(link, Change::ReleaseStrong));
     let mut output = Vec::new();
-    assert!(answer_upgrade(&link.to_le_bytes(), &mut output).is_ok());
+    assert!(answer_upgrade(&upgrading(link, false), &mut output).is_ok());
     assert_eq!(output, [0]);
 }
 
@@ -177,18 +191,28 @@ fn an_allocation_the_island_gives_is_linked_once_and_held_for_the_program() {
 }
 
 #[test]
-fn text_is_shared_and_read_over_only_as_text_of_its_length() {
-    let link = 1_006;
-    let first: Rc<str> = decoded(&handed(link, 1, 0, "abc")).unwrap_or_else(|_| Rc::from(""));
-    drop(first);
-    assert!(!hold(link, Change::RetainStrong));
-    let changed: Rc<str> = decoded(&handed(link, 1, 0, "ABC")).unwrap_or_else(|_| Rc::from(""));
-    assert_eq!(&*changed, "ABC");
-    drop(changed);
+fn text_and_a_slice_are_shared_where_they_were_made() {
+    let (text, slice) = (1_006, 1_010);
+    let held: Rc<str> = decoded(&handed(text, 1, 1, "abc")).unwrap_or_else(|_| Rc::from(""));
+    assert_eq!(&*held, "abc");
+    assert_eq!(counts(text), (2, 1));
+    let held: Arc<[u16]> = decoded(&handed(slice, 1, 1, [5_u16, 6].as_slice())).unwrap_or_default();
+    assert_eq!(*held, [5, 6]);
+    assert_eq!(counts(slice), (2, 1));
+    // More elements than the bytes left could have are refused before room is made for them.
+    let many = [&handed(1_011, 0, 0, &u32::MAX)[..14], &[0]].concat();
+    assert!(decoded::<Arc<[u16]>>(&many).is_err());
+}
+
+#[test]
+fn a_weak_reference_to_a_value_without_a_size_may_point_nowhere() {
+    assert!(decoded::<std::sync::Weak<[u16]>>(&[0]).is_ok_and(|weak| weak.upgrade().is_none()));
+    let text = decoded::<std::rc::Weak<str>>(&[0]);
     assert_eq!(
-        decoded::<Rc<str>>(&handed(link, 0, 0, "longer")).err(),
-        Some(Malformed::Shared)
+        text.as_ref().ok().and_then(|weak| encoded(weak).ok()),
+        Some(Vec::from([0]))
     );
+    assert!(text.is_ok_and(|weak| weak.upgrade().is_none()));
 }
 
 #[test]

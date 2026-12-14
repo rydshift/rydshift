@@ -3,14 +3,28 @@
 // with it set. Each side keeps a copy of the value, and the island holds a reference for each the
 // program holds, so the counts, `get_mut` and the drop are Rust's (`wire/shared.rs` of the
 // island's codec). The program tells it of each reference it makes or lets go of. It hands one
-// over as its link, whether it lends it for the call, the strong and weak references it holds
-// besides the one it hands over, which the island reads only of a link it has not read before, and
-// the value; the island gives one as its link and the value, and shows one behind a shared
-// reference the same way, which the program reads without holding. A side that holds no strong
-// reference takes the value it is handed.
+// over as its link, whether it lends it for the call, the value the first time it writes the link,
+// and the references it holds besides; the island gives one as its link and the value, and shows
+// one behind a shared reference the same way, which the program reads without holding. A weak
+// reference has no value after it the island wrote: the program asks for it as it upgrades one.
+//
+// The cells, allocations and kept values in a value are the island's copy's from then on, and come
+// back with the last strong reference, where the program let go of it or is to change the value.
 
-import { type Allocation, type Change, handedOver, type Link, Rc } from "../rc/rc.ts";
-import { begin, entryName, type Instance, type Island, send } from "./island.ts";
+import {
+	type Allocation,
+	type Change,
+	HAND_STRONG,
+	HAND_WEAK,
+	handedOver,
+	type Link,
+	Rc,
+	RELEASE_STRONG,
+	Weak,
+	weakHandedOver,
+} from "../rc/rc.ts";
+import { abandon } from "./cells.ts";
+import { ask, begin, entryName, type Instance, type Island } from "./island.ts";
 import { finish, type Reader, readU64, readU8, type Wire, type Writer, writeU64, writeU8 } from "./wire.ts";
 
 /** The links of the allocations one island's crate shares with the program. */
@@ -19,9 +33,23 @@ class Links {
 	readonly allocations = new Map<bigint, WeakRef<Allocation<unknown>>>();
 	/** The number of the next link the program makes. */
 	next = 0n;
+	/** Forgets each link whose allocation nothing reaches. */
+	readonly forgotten = new FinalizationRegistry((link: bigint) => {
+		if (this.allocations.get(link)?.deref() === undefined) this.allocations.delete(link);
+	});
+
+	name(link: bigint, allocation: Allocation<unknown>): undefined {
+		this.allocations.set(link, new WeakRef(allocation));
+		this.forgotten.register(allocation, link);
+	}
 }
 
 const ISLAND_LINK = 1n << 63n;
+
+/** What of the value follows a weak reference the program writes. */
+const NOTHING = 0;
+const VALUE = 1;
+const DROPPED = 2;
 
 /** The links of each crate of each instance, which a crate's support keeps of its own. */
 const LINKS = new WeakMap<Instance, Map<string, Links>>();
@@ -40,43 +68,107 @@ function linksOf(island: Island): Links {
 	return links;
 }
 
-/** The island's half of an allocation the program shares with it. */
-class IslandLink implements Link {
+/** The island's half of an allocation the program shares with it, whose value crosses by `value`. */
+class IslandLink<T> implements Link<T> {
+	/** Whether the program has a copy of the value. */
+	held = true;
+	/** Whether the island knows the link. */
+	given = false;
+	/** Whether the value has parts that are the island's copy's. */
+	hasParts = false;
+
 	constructor(
 		readonly island: Island,
 		readonly id: bigint,
+		readonly value: Wire<T>,
 	) {}
 
-	/** Calls the support's export `name` with the link and `change`, and reads its answer. */
-	private asked<Answer>(name: string, change: Change | null, read: (reader: Reader) => Answer): Answer {
+	/** Calls the support's export `name` with the link and `flags`, and reads its answer. */
+	private asked<Answer>(name: string, flags: readonly number[], read: (reader: Reader) => Answer): Answer {
 		const writer = begin();
 		writeU64(writer, this.id);
-		if (change !== null) writeU8(writer, change);
-		const reader = send(this.island, entryName(this.island, name), writer);
+		for (const flag of flags) writeU8(writer, flag);
+		const reader = ask(this.island, entryName(this.island, name), writer);
 		const answer = read(reader);
 		finish(reader);
 		return answer;
 	}
 
-	changed(change: Change): boolean {
-		return this.asked("shared_hold", change, (reader) => readU8(reader) === 1);
+	changed(allocation: Allocation<T>, change: Change): boolean {
+		const returns = change === RELEASE_STRONG && this.hasParts;
+		if (returns && allocation.strong === 0) abandon(this.island, this.id);
+		return this.asked("shared_hold", [change, returns ? 1 : 0], (reader) => {
+			const last = readU8(reader) === 1;
+			if (last && returns) allocation.value = this.value.decode(reader);
+			return last;
+		});
 	}
 
 	counts(): { strong: number; weak: number } {
-		return this.asked("shared_counts", null, (reader) => {
+		return this.asked("shared_counts", [], (reader) => {
 			const strong = Number(readU64(reader));
 			return { strong, weak: Number(readU64(reader)) };
 		});
 	}
 
-	upgrade(): boolean {
-		return this.asked("shared_upgrade", null, (reader) => readU8(reader) === 1);
+	upgrade(allocation: Allocation<T>): boolean {
+		return this.asked("shared_upgrade", [this.held ? 0 : 1], (reader) => {
+			if (readU8(reader) === 0) return false;
+			if (!this.held) this.read(allocation, reader);
+			return true;
+		});
 	}
+
+	sever(allocation: Allocation<T>): undefined {
+		this.changed(allocation, RELEASE_STRONG);
+		allocation.link = undefined;
+		linksOf(this.island).allocations.delete(this.id);
+	}
+
+	/** Reads the value as the island shows it, holding none of its parts. */
+	read(allocation: Allocation<T>, reader: Reader): undefined {
+		const parts = reader.parts;
+		allocation.value = shown(reader, this.value);
+		this.held = true;
+		this.hasParts = reader.parts > parts;
+	}
+
+	/** Writes the value, whose parts the island's copy then has. */
+	write(allocation: Allocation<T>, writer: Writer): undefined {
+		const { lending, sharing, parts } = writer;
+		writer.lending = 0;
+		writer.sharing = this.id;
+		this.value.encode(writer, allocation.value);
+		writer.sharing = sharing;
+		writer.lending = lending;
+		this.hasParts = writer.parts > parts;
+	}
+
+	/**
+	 * Writes the references the program holds once it has handed over `strong` and `weak` of them
+	 * and those in the value, which `writeValue` writes first where the island has not read it.
+	 */
+	counted(allocation: Allocation<T>, writer: Writer, strong: number, weak: number, writeValue: boolean): undefined {
+		const inside = { strong: 0, weak: 0 };
+		if (writeValue) {
+			writer.inside.set(this.id, inside);
+			this.write(allocation, writer);
+			writer.inside.delete(this.id);
+		}
+		writeU64(writer, BigInt(allocation.strong - strong - inside.strong));
+		writeU64(writer, BigInt(allocation.weak - weak - inside.weak));
+	}
+
 }
 
-/** Whether `link` is of `island`'s crate. */
-function linkedTo(link: Link, island: Island): link is IslandLink {
-	return link instanceof IslandLink && link.island.instance === island.instance && link.island.key === island.key;
+/** Reads by `value` what the island holds still. */
+function shown<T, Input>(reader: Reader, value: Wire<T, Input>): T {
+	reader.showing += 1;
+	try {
+		return value.decode(reader);
+	} finally {
+		reader.showing -= 1;
+	}
 }
 
 /**
@@ -87,14 +179,19 @@ function named<T>(allocation: Allocation<unknown> | undefined, island: Island): 
 	return allocation?.link !== undefined && linkedTo(allocation.link, island);
 }
 
+/** Whether `link` is of `island`'s crate. */
+function linkedTo<T>(link: Link<T>, island: Island): link is IslandLink<T> {
+	return link instanceof IslandLink && link.island.instance === island.instance && link.island.key === island.key;
+}
+
 /** The link of `allocation` to `island`, made where it has none. */
-function linkOf<T>(island: Island, allocation: Allocation<T>): IslandLink {
+function linkOf<T>(island: Island, allocation: Allocation<T>, value: Wire<T>): IslandLink<T> {
 	const link = allocation.link;
 	if (link === undefined) {
 		const links = linksOf(island);
-		const made = new IslandLink(island, links.next);
+		const made = new IslandLink(island, links.next, value);
 		links.next = (links.next + 1n) & (ISLAND_LINK - 1n);
-		links.allocations.set(made.id, new WeakRef(allocation));
+		links.name(made.id, allocation);
 		allocation.link = made;
 		return made;
 	}
@@ -102,6 +199,19 @@ function linkOf<T>(island: Island, allocation: Allocation<T>): IslandLink {
 		throw new Error("an allocation shared with one island's crate crossed to another's");
 	}
 	return link;
+}
+
+/** The program's half of the allocation the island names `id`: one whose value it has not read. */
+function allocationOf<T>(island: Island, id: bigint, value: Wire<T>): Allocation<T> {
+	const links = linksOf(island);
+	const found = links.allocations.get(id)?.deref();
+	if (named<T>(found, island)) return found;
+	const link = new IslandLink(island, id, value);
+	link.held = false;
+	link.given = true;
+	const made: Allocation<T> = Object.assign(Object.create(Object.prototype), { strong: 0, weak: 0, link });
+	links.name(id, made);
+	return made;
 }
 
 /**
@@ -112,33 +222,73 @@ export function shared<T>(island: Island, value: Wire<T>): Wire<Rc<T>> {
 	return {
 		encode(writer: Writer, handed: Rc<T>): undefined {
 			const allocation = handed.allocation;
-			const link = linkOf(island, allocation);
+			const link = linkOf(island, allocation, value);
+			if (writer.handing) {
+				handedOver(handed);
+				link.changed(allocation, HAND_STRONG);
+				return;
+			}
 			const lent = writer.lending > 0;
+			const isNew = !link.given;
+			writer.parts += 1;
 			writeU64(writer, link.id);
 			writeU8(writer, lent ? 1 : 0);
-			// Those it holds besides the one it hands over, which it lends or moves.
-			writeU64(writer, BigInt(allocation.strong - 1));
-			writeU64(writer, BigInt(allocation.weak));
+			writeU8(writer, isNew ? 1 : 0);
+			// A reference inside the value names the link the island is reading.
+			link.given = true;
+			const within = writer.inside.get(link.id);
+			if (lent && within !== undefined) within.strong += 1;
+			link.counted(allocation, writer, 1, 0, isNew);
 			if (!lent) handedOver(handed);
-			value.encode(writer, allocation.value);
 		},
 		decode(reader: Reader): Rc<T> {
-			const id = readU64(reader);
-			const read = value.decode(reader);
-			// One shown by a shared reference is read through it, and none of it is the program's.
-			const made = reader.showing > 0 ? 0 : 1;
-			const links = linksOf(island);
-			const found = links.allocations.get(id)?.deref();
-			if (named<T>(found, island)) {
+			const allocation = allocationOf(island, readU64(reader), value);
+			reader.parts += 1;
+			const link = allocation.link;
+			if (allocation.strong === 0 && link !== undefined && linkedTo(link, island)) {
 				// A value the program held no strong reference to is the island's as it is.
-				if (found.strong === 0) found.value = read;
-				found.strong += made;
-				return new Rc(found);
+				link.read(allocation, reader);
+			} else {
+				shown(reader, value);
 			}
-			const allocation: Allocation<T> = { value: read, strong: made, weak: 0 };
-			allocation.link = new IslandLink(island, id);
-			links.allocations.set(id, new WeakRef(allocation));
+			// One shown by a shared reference is read through it, and none of it is the program's.
+			if (reader.showing === 0) allocation.strong += 1;
 			return new Rc(allocation);
+		},
+	};
+}
+
+/** The codec of a `Weak` to a value that crosses by `value`, to and from `island`. */
+export function weak<T>(island: Island, value: Wire<T>): Wire<Weak<T>> {
+	return {
+		encode(writer: Writer, handed: Weak<T>): undefined {
+			const allocation = handed.allocation;
+			if (allocation === null) return writeU8(writer, 0);
+			const link = linkOf(island, allocation, value);
+			if (writer.handing) {
+				weakHandedOver(handed, allocation);
+				link.changed(allocation, HAND_WEAK);
+				return undefined;
+			}
+			const lent = writer.lending > 0;
+			writer.parts += 1;
+			writeU8(writer, 1);
+			writeU64(writer, link.id);
+			writeU8(writer, lent ? 1 : 0);
+			const follows = link.given ? NOTHING : allocation.strong > 0 ? VALUE : DROPPED;
+			writeU8(writer, follows);
+			link.given = true;
+			const within = writer.inside.get(link.id);
+			if (lent && within !== undefined) within.weak += 1;
+			link.counted(allocation, writer, 0, 1, follows === VALUE);
+			if (!lent) weakHandedOver(handed, allocation);
+		},
+		decode(reader: Reader): Weak<T> {
+			if (readU8(reader) === 0) return new Weak<T>(null);
+			const allocation = allocationOf(island, readU64(reader), value);
+			reader.parts += 1;
+			if (reader.showing === 0) allocation.weak += 1;
+			return new Weak(allocation);
 		},
 	};
 }
@@ -157,13 +307,6 @@ export function lending<T, Input>(value: Wire<T, Input>): Wire<T, Input> {
 				writer.lending -= 1;
 			}
 		},
-		decode(reader: Reader): T {
-			reader.showing += 1;
-			try {
-				return value.decode(reader);
-			} finally {
-				reader.showing -= 1;
-			}
-		},
+		decode: (reader: Reader): T => shown(reader, value),
 	};
 }

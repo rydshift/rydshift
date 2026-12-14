@@ -18,7 +18,9 @@ extension IslandCodecs {
     ) -> IslandCodec<Lent> {
         IslandCodec(
             encode: { (lent: Lent, writer: inout IslandWriter) throws(Panic) in
-                try value.encode(held(lent), &writer)
+                try writer.moving { (writer: inout IslandWriter) throws(Panic) in
+                    try value.encode(held(lent), &writer)
+                }
                 writer.change { (reader: inout IslandReader) throws(Panic) in
                     back(lent, try value.decode(&reader))
                 }

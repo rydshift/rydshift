@@ -31,6 +31,19 @@ export class Writer {
   length = 0;
   /** How deep the values being written are lent for the call by shared references. */
   lending = 0;
+  /** The link of the allocation the island then shares that what is being written is in. */
+  sharing: bigint | undefined = undefined;
+  /** How many cells, shared allocations and values the island keeps were written. */
+  parts = 0;
+  /**
+   * Whether what is written was lent and is the island's from now on: the references in it are
+   * handed over, and its bytes are read by nothing.
+   */
+  handing = false;
+  /** Lent references to each allocation whose value is being written that the value holds, by link. */
+  readonly inside = new Map<bigint, { strong: number; weak: number }>();
+  /** Whether the news was read since the writing began. */
+  settled = false;
   /** What reads back each place the parameter being written lends to be changed. */
   changes: Change[] = [];
 }
@@ -55,6 +68,16 @@ function reserve(writer: Writer, count: number): number {
   return start;
 }
 
+/** Writes by `write` what moves to the island, whatever holds it: nothing of it is lent or shared. */
+export function moved(writer: Writer, write: () => void): undefined {
+  const { lending, sharing } = writer;
+  writer.lending = 0;
+  writer.sharing = undefined;
+  write();
+  writer.lending = lending;
+  writer.sharing = sharing;
+}
+
 /** What has been written so far. */
 export function written(writer: Writer): Uint8Array<ArrayBuffer> {
   return writer.bytes.subarray(0, writer.length);
@@ -66,6 +89,8 @@ export class Reader {
   at = 0;
   /** How deep the values being read are shown by shared references, held by the other side. */
   showing = 0;
+  /** How many cells, shared allocations and values the island keeps were read. */
+  parts = 0;
 
   constructor(readonly bytes: Uint8Array) {
     this.view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);

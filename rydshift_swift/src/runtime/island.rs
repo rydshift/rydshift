@@ -6,7 +6,7 @@ use rydshift_ir::island::home::Scalar;
 /// The label of each support entry `IslandEntries` is made of, and the name the island's support
 /// exports it under (`rydshift_ir`'s `shim/entries.rs`). A native island's main thread is the
 /// process's, so `end_main_thread` is none of them.
-pub(crate) const ENTRY_LABELS: [(&str, &str); 22] = [
+pub(crate) const ENTRY_LABELS: [(&str, &str); 24] = [
     ("outcome", "outcome"),
     ("message", "message"),
     ("messageLength", "message_length"),
@@ -26,6 +26,8 @@ pub(crate) const ENTRY_LABELS: [(&str, &str); 22] = [
     ("errorDescription", "error_description"),
     ("errorCause", "error_cause"),
     ("errorRelease", "error_release"),
+    ("cellAct", "cell_act"),
+    ("cellNews", "cell_news"),
     ("sharedHold", "shared_hold"),
     ("sharedCounts", "shared_counts"),
     ("sharedUpgrade", "shared_upgrade"),
@@ -207,6 +209,10 @@ pub(crate) enum Codec {
     /// `Rc` or `Arc`, an allocation the program shares with the island, of its entries and the
     /// codec of its value.
     Shared,
+    /// A weak reference to one, and a cell the program and the island both reach.
+    Weak,
+    Cell,
+    RefCell,
     /// What a shared reference lends the island for the call, of the codec of what it lends.
     Lending,
     /// A mutable reference inside another value: a `MutRef`, of the codec of what it refers to.
@@ -285,6 +291,9 @@ impl Codec {
             Codec::FromUtf8Error => "fromUtf8Error",
             Codec::ErrorObject => "errorObject",
             Codec::Shared => "shared",
+            Codec::Weak => "weak",
+            Codec::Cell => "cell",
+            Codec::RefCell => "refCell",
             Codec::Lending => "lending",
             Codec::Changing => "changing",
             Codec::ChangingObject => "changingObject",

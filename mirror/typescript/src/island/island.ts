@@ -48,6 +48,9 @@ export type Scalar = number | bigint;
 
 /** Code compiled by rustc to WebAssembly, instantiated, and what hosts it. */
 export class Instance {
+	/** Reads what the island sent home of the cells it was lent, once any was (`cells.ts`). */
+	settle?: () => undefined;
+
 	constructor(
 		readonly exports: WebAssembly.Exports,
 		readonly memory: WebAssembly.Memory,
@@ -260,6 +263,15 @@ function panicLocation(island: Island): Location | undefined {
  * time the export returns, and is thrown here as the panic it is.
  */
 export function call(island: Island, name: string, ...values: Scalar[]): unknown {
+	try {
+		return called(island, name, values);
+	} finally {
+		island.instance.settle?.();
+	}
+}
+
+/** The call, with what the island sends home of it left to be read. */
+function called(island: Island, name: string, values: Scalar[]): unknown {
 	const value = run(island, name, values);
 	const outcome: unknown = entry(island, OUTCOME)();
 	if (outcome === RETURNED) return value;
@@ -341,8 +353,13 @@ export function begin(): Writer {
  * what they are until the next call into it.
  */
 export function send(island: Island, name: string, writer: Writer): Reader {
+	return sendChanging(island, name, writer, () => undefined);
+}
+
+/** A call of the support's, which runs no code of the program and sends nothing home. */
+export function ask(island: Island, name: string, writer: Writer): Reader {
 	hand(island, writer);
-	call(island, name);
+	called(island, name, []);
 	return answer(island);
 }
 
@@ -363,6 +380,19 @@ function answer(island: Island): Reader {
 }
 
 /**
+ * The answer of the last call, read once what it sent home is. Reading that is a call of its own,
+ * so the bytes of the answer are copied first.
+ */
+function settled(island: Island): Reader {
+	const reader = answer(island);
+	const settle = island.instance.settle;
+	if (settle === undefined) return reader;
+	const kept = new Reader(reader.bytes.slice());
+	settle();
+	return kept;
+}
+
+/**
  * A call whose function is lent values to change. The island writes those back before its
  * answer, and `changed` reads them into whatever lent them. It does so when the call
  * panicked too: what a function changed before it panicked stays changed, and the panic
@@ -371,12 +401,12 @@ function answer(island: Island): Reader {
 export function sendChanging(island: Island, name: string, writer: Writer, changed: (reader: Reader) => undefined): Reader {
 	hand(island, writer);
 	try {
-		call(island, name);
+		called(island, name, []);
 	} catch (error) {
-		if (error instanceof RustPanic) changed(answer(island));
+		if (error instanceof RustPanic) changed(settled(island));
 		throw error;
 	}
-	const reader = answer(island);
+	const reader = settled(island);
 	changed(reader);
 	return reader;
 }

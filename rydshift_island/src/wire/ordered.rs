@@ -8,6 +8,7 @@ use crate::__rydshift_extern_std::collections::{BTreeMap, BTreeSet};
 use crate::__rydshift_extern_std::convert::TryFrom;
 use crate::__rydshift_extern_std::vec::Vec;
 
+use super::cells::Walker;
 use super::forget::Forget;
 use super::parts::take_elements;
 use super::{Decode, Encode, Give, Input, Malformed, TooLong, encode_length};
@@ -162,6 +163,13 @@ impl<Key: Forget, Value: Forget> Forget for BTreeMap<Key, Value> {
             value.forget();
         });
     }
+
+    fn walk(&self, walker: &mut Walker) {
+        self.iter().for_each(|(key, value)| {
+            walker.visit(key);
+            walker.visit(value);
+        });
+    }
 }
 
 impl<Element: Encode> Encode for BTreeSet<Element> {
@@ -186,5 +194,9 @@ impl<Element: Give> Give for BTreeSet<Element> {
 impl<Element: Forget> Forget for BTreeSet<Element> {
     fn forget(self) {
         self.into_iter().for_each(Forget::forget);
+    }
+
+    fn walk(&self, walker: &mut Walker) {
+        self.iter().for_each(|element| walker.visit(element));
     }
 }

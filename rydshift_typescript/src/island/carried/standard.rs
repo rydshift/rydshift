@@ -7,7 +7,7 @@ use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::iterator_type::{Lender, Owner, StdIterator};
 use rydshift_ir::std_item::path::PathType;
 
-use super::{Carried, Half, Lent, Message, Shared, Value};
+use super::{Carried, Half, Lent, Linked, Message, Shared, Value};
 
 /// How the standard type `standard` crosses.
 pub(in super::super) fn carried(standard: StdType) -> Carried {
@@ -271,9 +271,9 @@ pub(in super::super) fn carried(standard: StdType) -> Carried {
         StdType::Chars => Carried::Message(Message::LentIter(Lent::Chars)),
         StdType::CharIndices => Carried::Message(Message::LentIter(Lent::CharIndices)),
         StdType::Bytes => Carried::Message(Message::LentIter(Lent::Bytes)),
-        StdType::Rc => Carried::Linked,
+        StdType::Rc => Carried::Linked(Linked::Strong),
+        StdType::Weak => Carried::Linked(Linked::Weak),
         StdType::SliceIterMut
-        | StdType::Weak
         | StdType::MutexGuard
         | StdType::RwLockReadGuard
         | StdType::RwLockWriteGuard

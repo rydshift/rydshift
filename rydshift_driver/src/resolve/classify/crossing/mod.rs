@@ -25,9 +25,9 @@ use crate::resolve::paths::std_path;
 use lending::Behind;
 use lived::run_lived;
 use normalized::normalized;
-use shared::Sharing;
 
 mod candidate;
+mod cells;
 mod constructor;
 mod given;
 mod kept_lent;
@@ -247,8 +247,11 @@ pub(super) struct Crosser<'r, 'tcx> {
     behind: Behind,
     /// The structs and enums met that hold what borrows for as long as the program runs.
     lasting_records: Vec<DefId>,
-    /// What holds a shared allocation the value being walked holds.
-    sharing: Sharing,
+    /// How many of the structs and enums whose fields are being walked a handle could hold whole,
+    /// where none was asked to: their cells then change where they are.
+    keepable: usize,
+    /// Whether the value being walked is what a cell holds, which nothing lends.
+    celled: bool,
     /// The generic function whose proxies are being classified, which finds the families of
     /// island values its proxies' methods hand the program.
     finding: Option<SymbolId>,
@@ -283,7 +286,8 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             payload_types: None,
             behind: Behind::Owned,
             lasting_records: Vec::new(),
-            sharing: Sharing::Held,
+            keepable: 0,
+            celled: false,
             finding: None,
         }
     }
@@ -361,6 +365,9 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             // Text that lives for the rest of the run is kept once for each text read, and so
             // is a list of such texts.
             TyKind::Ref(..) if run_lived(ty) => Ok(()),
+            TyKind::Ref(_, borrowed, mutability) if self.celled && !mutability.is_mut() => {
+                self.borrowed_in_cell(ty, *borrowed, walked)
+            }
             TyKind::Adt(adt, arguments) if adt.did().is_local() => {
                 self.record(ty, *adt, arguments, walked, ways)
             }
@@ -419,7 +426,12 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                         | StdType::BinaryHeap,
                     ) => (1, true),
                     Some(StdType::BTreeMap) => (2, true),
-                    Some(StdType::Rc) => return self.shared(ty, arguments, walked),
+                    Some(StdType::Rc | StdType::Weak) => {
+                        return self.shared(ty, arguments, walked);
+                    }
+                    Some(StdType::Cell | StdType::RefCell) => {
+                        return self.cell(ty, arguments, walked);
+                    }
                     // Beside what it holds, its hasher crosses.
                     Some(StdType::HashMap) => (3, true),
                     Some(StdType::HashSet) => (2, true),

@@ -23,6 +23,7 @@
 
 pub mod addresses;
 pub mod boxed;
+pub mod cells;
 pub mod composed;
 pub mod duration;
 pub mod error;
@@ -108,6 +109,9 @@ pub enum Malformed {
     Status(i32),
     /// A hash map or set's entries are not where its table has them.
     Table,
+    /// A cell's number names none of its type, or one already lent apart from the value that
+    /// holds it.
+    Cell,
     /// A duration's nanoseconds beyond its seconds are a second or more.
     Nanoseconds(u32),
 }
@@ -138,6 +142,7 @@ impl Malformed {
             Malformed::Status(status) => (17, u64::from(status.cast_unsigned())),
             Malformed::Table => (18, 0),
             Malformed::Nanoseconds(count) => (19, u64::from(*count)),
+            Malformed::Cell => (20, 0),
         }
     }
 
@@ -167,6 +172,7 @@ impl Malformed {
                 .map_or(unknown, Malformed::Status),
             18 => Malformed::Table,
             19 => u32::try_from(detail).map_or(unknown, Malformed::Nanoseconds),
+            20 => Malformed::Cell,
             _ => unknown,
         }
     }
@@ -214,6 +220,9 @@ impl fmt::Display for Malformed {
             Malformed::Table => {
                 formatter.write_str("a hash map's entries are not where its table has them")
             }
+            Malformed::Cell => formatter.write_str(
+                "a cell is not lent under its number, or was lent alone before the value that holds it",
+            ),
             Malformed::Nanoseconds(count) => write!(
                 formatter,
                 "{count} nanoseconds are a second or more, beyond a duration's seconds"

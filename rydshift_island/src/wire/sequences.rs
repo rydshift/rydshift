@@ -6,6 +6,7 @@
 use crate::__rydshift_extern_std::collections::{BinaryHeap, LinkedList};
 use crate::__rydshift_extern_std::vec::Vec;
 
+use super::cells::Walker;
 use super::forget::Forget;
 use super::parts::{give_elements, give_vec, take_elements, take_vec};
 use super::{Decode, Encode, Give, Input, Malformed, TooLong, encode_length, encode_vector_layout};
@@ -72,6 +73,10 @@ impl<Element: Forget> Forget for LinkedList<Element> {
     fn forget(self) {
         self.into_iter().for_each(Forget::forget);
     }
+
+    fn walk(&self, walker: &mut Walker) {
+        self.iter().for_each(|element| walker.visit(element));
+    }
 }
 
 impl<Element: Encode> Encode for BinaryHeap<Element> {
@@ -96,5 +101,9 @@ impl<Element: Give> Give for BinaryHeap<Element> {
 impl<Element: Forget> Forget for BinaryHeap<Element> {
     fn forget(self) {
         self.into_vec().into_iter().for_each(Forget::forget);
+    }
+
+    fn walk(&self, walker: &mut Walker) {
+        self.iter().for_each(|element| walker.visit(element));
     }
 }

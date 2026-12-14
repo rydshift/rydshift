@@ -4,6 +4,7 @@
 use crate::__rydshift_extern_std::ops::ControlFlow;
 use crate::__rydshift_extern_std::{borrow::ToOwned, vec::Vec};
 
+use super::cells::Walker;
 use super::lend::{Held, Lent};
 use super::parts::{take_control_flow, take_option, take_result};
 use super::{Decode, Encode, Forget, Input, Malformed, TooLong, decode_variant, encode_variant};
@@ -125,6 +126,13 @@ where
         match self {
             std::borrow::Cow::Borrowed(_) => {}
             std::borrow::Cow::Owned(owned) => owned.forget(),
+        }
+    }
+
+    fn walk(&self, walker: &mut Walker) {
+        match self {
+            std::borrow::Cow::Borrowed(_) => {}
+            std::borrow::Cow::Owned(owned) => walker.visit(owned),
         }
     }
 }

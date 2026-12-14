@@ -5,6 +5,18 @@ public struct IslandWriter {
     private(set) var bytes: [UInt8] = []
     /// How deep the values being written are lent for the call by shared references.
     var lending = 0
+    /// The link of the allocation the island then shares that what is being written is in.
+    var sharing: UInt64?
+    /// Whether what is written was lent and is the island's from now on: the references in it are
+    /// handed over, and its bytes are read by nothing.
+    var handing = false
+    /// How many cells, shared allocations and values the island keeps were written.
+    var parts = 0
+    /// Whether the news was read since the writing began.
+    var settled = false
+    /// The strong and weak references to each allocation whose value is being written that the
+    /// value holds, by link, which the island counts as it reads them.
+    var inside: [UInt64: (strong: Swift.UInt, weak: Swift.UInt)] = [:]
     /// What holds each value of a `Copy` type the bytes hand the island by its address, held as
     /// long as the bytes are, so the island reads the value before it is let go of.
     private(set) var kept: [IslandKept] = []
@@ -16,6 +28,22 @@ public struct IslandWriter {
     /// A writer that holds `bytes` already.
     init(bytes: [UInt8]) {
         self.bytes = bytes
+    }
+
+    /// Where the counts of an allocation go that the island read before, which it counts itself.
+    mutating func uncounted() {
+        number(UInt64(0))
+        number(UInt64(0))
+    }
+
+    /// Writes what moves to the island, whatever holds it: nothing of it is lent or shared.
+    mutating func moving(_ write: (inout IslandWriter) throws(Panic) -> Void) throws(Panic) {
+        let (lending, sharing) = (self.lending, self.sharing)
+        self.lending = 0
+        self.sharing = nil
+        try write(&self)
+        self.lending = lending
+        self.sharing = sharing
     }
 
     /// Holds `value` as long as the bytes are.

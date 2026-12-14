@@ -3,6 +3,7 @@
 
 use crate::__rydshift_extern_std::vec::Vec;
 
+use super::cells::Walker;
 use super::forget::Forget;
 use super::lend::{Held, Lent};
 use super::{Decode, Encode, Give, Input, Malformed, TooLong};
@@ -34,6 +35,10 @@ macro_rules! tuples {
             fn forget(self) {
                 let ($($name,)+) = self;
                 $($name.forget();)+
+            }
+
+            fn walk(&self, walker: &mut Walker) {
+                $(walker.visit(&self.$index);)+
             }
         }
 

@@ -13,7 +13,7 @@ use super::super::TsCodegen;
 use super::super::runtime::island::IslandMember;
 use super::super::runtime::types::RuntimeType;
 use super::carried::standard::carried;
-use super::carried::{Carried, Half, Lent, Message, Shared, Value};
+use super::carried::{Carried, Half, Lent, Linked, Message, Shared, Value};
 use super::wire::{Crossing, untyped};
 
 impl<'a> TsCodegen<'_, 'a> {
@@ -46,6 +46,14 @@ impl<'a> TsCodegen<'_, 'a> {
                     &self.js,
                 )
             }
+            (Carried::Message(Message::Cell), Crossing::Island) => self.js.call(
+                self.island_member(IslandMember::LinkedCell),
+                [self.island_instance(), part(0)],
+            ),
+            (Carried::Message(Message::RefCell), Crossing::Island) => self.js.call(
+                self.island_member(IslandMember::LinkedRefCell),
+                [self.island_instance(), part(0)],
+            ),
             (Carried::Message(message), Crossing::Message(proofs)) => {
                 self.message_only_wire(message, ty, arguments, proofs, span)
             }
@@ -64,12 +72,15 @@ impl<'a> TsCodegen<'_, 'a> {
             (Carried::Value(Value::ExitCode), Crossing::Island) => {
                 self.crossing_wire(&Type::Int(IntType::I32), crossing, span)
             }
-            (Carried::Linked, Crossing::Island) => self.js.call(
-                self.island_member(IslandMember::Shared),
+            (Carried::Linked(linked), Crossing::Island) => self.js.call(
+                self.island_member(match linked {
+                    Linked::Strong => IslandMember::Shared,
+                    Linked::Weak => IslandMember::Weak,
+                }),
                 [self.island_instance(), part(0)],
             ),
             (Carried::Message(_) | Carried::Value(_), Crossing::Island)
-            | (Carried::Linked, Crossing::Message(_))
+            | (Carried::Linked(_), Crossing::Message(_))
             | (Carried::Uncrossed, _) => self.uncrossed(
                 span,
                 crossing,

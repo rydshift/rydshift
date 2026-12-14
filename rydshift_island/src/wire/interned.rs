@@ -1,47 +1,109 @@
-//! Text that lives for the rest of the run: a `&'static str` read from the program is kept once
-//! for each text it holds, and every later read of the same text borrows the one kept. So is a
-//! `&'static [&'static str]`, once for each list of texts.
+//! What a reference read from the program refers to where nothing says how long the island holds it:
+//! a `&'static str`, a `&'static [&'static str]`, or a reference a cell holds. It is kept for the
+//! rest of the run, once for each type and the bytes it was read of, so what is kept grows with the
+//! values read and not with the reads. Nothing behind one changes, so each reader may share it.
 
+use crate::__rydshift_extern_core::any::TypeId;
+use crate::__rydshift_extern_core::{ptr, slice};
 use crate::__rydshift_extern_std::boxed::Box;
-use crate::__rydshift_extern_std::collections::BTreeSet;
+use crate::__rydshift_extern_std::collections::BTreeMap;
 use crate::__rydshift_extern_std::sync::{Mutex, PoisonError};
 
-use super::{Decode, Input, Malformed};
+use super::cells::type_of;
+use super::{Decode, Forget, Input, Malformed};
 
-/// Each text read as a `&'static str`, kept for the rest of the run.
-static INTERNED: Mutex<BTreeSet<&'static str>> = Mutex::new(BTreeSet::new());
+/// Where a value kept for the rest of the run is, and how many elements it has.
+#[derive(Clone, Copy)]
+struct Kept {
+    at: usize,
+    length: usize,
+}
 
-/// Each list of texts read as a `&'static [&'static str]`, kept for the rest of the run.
-static LISTS: Mutex<BTreeSet<&'static [&'static str]>> = Mutex::new(BTreeSet::new());
+static KEPT: Mutex<BTreeMap<TypeId, BTreeMap<Box<[u8]>, Kept>>> = Mutex::new(BTreeMap::new());
 
-/// The text, kept for the rest of the run, which `'static` promises. A text read again borrows
-/// what was kept the first time, so what is kept grows with the texts read, not the reads.
-impl Decode for &'static str {
+/// What was kept of the value of type `Named` written as `bytes`, or what `keep` keeps of it.
+fn kept<Named: ?Sized>(
+    bytes: &[u8],
+    keep: impl FnOnce() -> Result<Kept, Malformed>,
+) -> Result<Kept, Malformed> {
+    // A map changed only by whole insertions is whole even where a holder panicked.
+    let find = |kept: &BTreeMap<TypeId, BTreeMap<Box<[u8]>, Kept>>| {
+        kept.get(&type_of::<Named>())?.get(bytes).copied()
+    };
+    if let Some(found) = find(&KEPT.lock().unwrap_or_else(PoisonError::into_inner)) {
+        return Ok(found);
+    }
+    // Read while nothing is locked, as it may hold references of its own.
+    let made = keep()?;
+    let mut kept = KEPT.lock().unwrap_or_else(PoisonError::into_inner);
+    let of_type = kept.entry(type_of::<Named>()).or_default();
+    Ok(*of_type.entry(Box::from(bytes)).or_insert(made))
+}
+
+/// The bytes `read` reads of `input`, and what it gives.
+fn reading<'bytes, Read>(
+    input: &mut Input<'bytes>,
+    read: impl FnOnce(&mut Input<'bytes>) -> Result<Read, Malformed>,
+) -> Result<(&'bytes [u8], Read), Malformed> {
+    let before = input.rest();
+    let value = read(input)?;
+    let length = before.len().saturating_sub(input.rest().len());
+    Ok((before.get(..length).unwrap_or_default(), value))
+}
+
+impl<'kept> Decode for &'kept str {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
         let length = input.length()?;
         let text = std::str::from_utf8(input.take(length)?).map_err(|_| Malformed::Text)?;
-        // A set changed only by whole insertions is whole even where a holder panicked.
-        let mut interned = INTERNED.lock().unwrap_or_else(PoisonError::into_inner);
-        if let Some(kept) = interned.get(text) {
-            return Ok(kept);
-        }
-        let kept: &'static str = Box::leak(Box::from(text));
-        interned.insert(kept);
-        Ok(kept)
+        let found = kept::<str>(text.as_bytes(), || {
+            let leaked: &'static mut str = Box::leak(Box::from(text));
+            Ok(Kept {
+                at: leaked.as_mut_ptr().expose_provenance(),
+                length,
+            })
+        })?;
+        // SAFETY: the bytes are those of text, kept for the rest of the run.
+        Ok(unsafe {
+            std::str::from_utf8_unchecked(slice::from_raw_parts(
+                ptr::with_exposed_provenance(found.at),
+                found.length,
+            ))
+        })
     }
 }
 
-/// The texts, each kept as a `&'static str` is, in a list kept for the rest of the run.
-impl Decode for &'static [&'static str] {
+impl<'kept, Element: Decode + Forget> Decode for &'kept [Element] {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-        let read: Box<[&'static str]> = Decode::decode(input)?;
-        // A set changed only by whole insertions is whole even where a holder panicked.
-        let mut lists = LISTS.lock().unwrap_or_else(PoisonError::into_inner);
-        if let Some(kept) = lists.get(&*read) {
-            return Ok(kept);
-        }
-        let kept: &'static [&'static str] = Box::leak(read);
-        lists.insert(kept);
-        Ok(kept)
+        let (bytes, read) = reading(input, Box::<[Element]>::decode)?;
+        let mut read = Some(read);
+        let found = kept::<[Element]>(bytes, || {
+            let leaked: &mut [Element] = Box::leak(read.take().unwrap_or_default());
+            Ok(Kept {
+                at: leaked.as_mut_ptr().expose_provenance(),
+                length: leaked.len(),
+            })
+        })?;
+        read.map(Forget::forget);
+        // SAFETY: the elements are those kept for the rest of the run of this type, whatever it
+        // borrows, which is kept as long.
+        Ok(unsafe { slice::from_raw_parts(ptr::with_exposed_provenance(found.at), found.length) })
+    }
+}
+
+impl<'kept, Value: Decode + Forget> Decode for &'kept Value {
+    fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        let (bytes, read) = reading(input, Value::decode)?;
+        let mut read = Some(read);
+        let found = kept::<Value>(bytes, || {
+            let value = read.take().ok_or(Malformed::Cell)?;
+            let leaked: *mut Value = Box::into_raw(Box::new(value));
+            Ok(Kept {
+                at: leaked.expose_provenance(),
+                length: 1,
+            })
+        })?;
+        read.map(Forget::forget);
+        // SAFETY: as for a slice of them.
+        Ok(unsafe { &*ptr::with_exposed_provenance(found.at) })
     }
 }

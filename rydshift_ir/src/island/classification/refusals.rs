@@ -347,15 +347,9 @@ pub enum Why {
     /// It is a linked crate's type whose fields the crate cannot all name, or cannot build a
     /// value of from them.
     Sealed,
-    /// It is the value of an allocation the program and the island share, and may change
-    /// through a shared reference, which the other side's copy would not.
-    SharedInterior,
     /// It is inside the value of an allocation the program and the island share, whose copy on
     /// each side would hold it.
     SharedWithin,
-    /// It is an element of a slice the program and the island share, and its destructor runs
-    /// code of the program, which the copy of the side that does not drop it would run too.
-    SharedDestructor,
 }
 
 impl fmt::Display for Why {
@@ -386,14 +380,8 @@ impl fmt::Display for Why {
             Why::Sealed => {
                 formatter.write_str("is a type of another crate that this crate cannot build")
             }
-            Why::SharedInterior => formatter.write_str(
-                "is shared by the program and the island, and may change through a shared reference, which the other side's copy would not",
-            ),
             Why::SharedWithin => formatter.write_str(
                 "is inside a value the program and the island share, whose copy on each side would hold it",
-            ),
-            Why::SharedDestructor => formatter.write_str(
-                "is an element of a slice the program and the island share, and has a destructor of the program's, which each side's copy would run",
             ),
         }
     }

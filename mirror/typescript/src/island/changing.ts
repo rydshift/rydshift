@@ -5,7 +5,7 @@
 import { assignInPlace, type Ref } from "../lang/ref.ts";
 import { adopt } from "../vec/capacity.ts";
 import { arrayOf, type Slice, set } from "../vec/indexing.ts";
-import type { Change, Reader, Wire, Writer } from "./wire.ts";
+import { type Change, moved, type Reader, type Wire, type Writer } from "./wire.ts";
 
 /** A mutable reference is given back by the place it names, never by its bytes. */
 function unread(): never {
@@ -20,7 +20,7 @@ function lentToChange<Lent, Held, Input>(
 ): Wire<Lent> {
 	return {
 		encode(writer, lent) {
-			codec.encode(writer, held(lent));
+			moved(writer, () => codec.encode(writer, held(lent)));
 			writer.changes.push((reader) => back(lent, codec.decode(reader)));
 		},
 		decode: unread,

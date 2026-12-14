@@ -55,9 +55,19 @@ const ERROR_ENTRIES: [(&str, &str, &str); 5] = [
     ),
 ];
 
-/// What the host reaches of an allocation it shares with the island, through the codec: the name
+/// What the host reaches of a cell or an allocation it shares with the island, through the codec: the name
 /// of each export after the crate's key, its parameters, and its body.
-const SHARED_ENTRIES: [(&str, &str, &str); 3] = [
+const SHARED_ENTRIES: [(&str, &str, &str); 5] = [
+    (
+        "cell_act",
+        "",
+        "crate::__rydshift_support::answered(|input, output| crate::__rydshift_wire::cells::answer_cell(input, output))",
+    ),
+    (
+        "cell_news",
+        "",
+        "crate::__rydshift_support::answered(|input, output| crate::__rydshift_wire::cells::answer_news(input, output))",
+    ),
     (
         "shared_hold",
         "",
