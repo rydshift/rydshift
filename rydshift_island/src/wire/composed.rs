@@ -1,5 +1,5 @@
-//! Options, results, `ControlFlow`, borrows, `Cow` and tuples: values made of others, written as
-//! those are.
+//! Options, results, `ControlFlow`, borrows and `Cow`: values made of others, written as those
+//! are.
 
 use crate::__rydshift_extern_std::ops::ControlFlow;
 use crate::__rydshift_extern_std::{borrow::ToOwned, vec::Vec};
@@ -99,32 +99,4 @@ where
             }
         }
     }
-}
-
-macro_rules! tuples {
-    ($(($($field:ident $index:tt),+))*) => {$(
-        impl<$($field: Encode),+> Encode for ($($field,)+) {
-            fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-                $(self.$index.encode(output)?;)+
-                Ok(())
-            }
-        }
-
-        impl<$($field: Decode),+> Decode for ($($field,)+) {
-            fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
-                Ok(($($field::decode(input)?,)+))
-            }
-        }
-    )*};
-}
-
-tuples! {
-    (First 0)
-    (First 0, Second 1)
-    (First 0, Second 1, Third 2)
-    (First 0, Second 1, Third 2, Fourth 3)
-    (First 0, Second 1, Third 2, Fourth 3, Fifth 4)
-    (First 0, Second 1, Third 2, Fourth 3, Fifth 4, Sixth 5)
-    (First 0, Second 1, Third 2, Fourth 3, Fifth 4, Sixth 5, Seventh 6)
-    (First 0, Second 1, Third 2, Fourth 3, Fifth 4, Sixth 5, Seventh 6, Eighth 7)
 }

@@ -175,6 +175,9 @@ pub struct Crate {
     /// The structs and enums of the crate an `io::Error` that crosses to its own island holds as
     /// its payload that cross as their values.
     pub island_payloads: Vec<island::payloads::IslandPayload>,
+    /// How the keys and elements of the collections that cross to the crate's island hash and
+    /// compare, and what builds its maps' hashers, where each does.
+    pub island_proofs: Vec<call::Proof>,
     pub kind: CrateKind,
     /// What its items are translated with, of what a scope narrower than the build decides.
     pub decisions: Decisions,

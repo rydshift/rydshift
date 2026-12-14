@@ -2,11 +2,9 @@
 //! crate's: a linked type only its own crate can build, through that crate's codec, and a type of
 //! the crate that a linked crate's type holds, which that crate's codec reaches through this one's.
 
-use super::super::classification::records::{
-    Keyed, Record, RecordCodec, RecordCrossing, RecordParameter,
-};
+use super::super::classification::records::{Record, RecordCodec, RecordCrossing, RecordParameter};
 use super::WIRE_MODULE;
-use super::records::{UNKEYED, generics};
+use super::records::generics;
 use super::rooted::extern_root;
 
 /// The codec of the linked crate `krate`.
@@ -24,22 +22,21 @@ pub(super) fn bridged_impls(
 ) -> String {
     let mut source = String::new();
     if gives {
-        let (encoding, encoded, required) = generics(record, &format!("{from}::Encode"), UNKEYED);
+        let (encoding, encoded, required) = generics(record, &format!("{from}::Encode"));
         source.push_str(&format!(
             "impl{encoding} {to}::Encode for {encoded}{required} {{ fn encode(&self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {to}::TooLong> {{ {from}::Encode::encode(self, output).map_err(|too_long| {to}::TooLong(too_long.0)) }} }} "
         ));
-        let (giving, given, required) = generics(record, &format!("{from}::Give"), UNKEYED);
+        let (giving, given, required) = generics(record, &format!("{from}::Give"));
         source.push_str(&format!(
             "impl{giving} {to}::Give for {given}{required} {{ fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {to}::TooLong> {{ {from}::Give::give(self, output).map_err(|too_long| {to}::TooLong(too_long.0)) }} }} "
         ));
     }
     if lends {
-        let (decoding, decoded, required) = generics(record, &format!("{from}::Decode"), UNKEYED);
+        let (decoding, decoded, required) = generics(record, &format!("{from}::Decode"));
         source.push_str(&format!(
             "impl{decoding} {to}::Decode for {decoded}{required} {{ fn decode(input: &mut {to}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {to}::Malformed> {{ let mut bridged = {from}::Input::continued(input.rest(), input.gives_up()); let value = <Self as {from}::Decode>::decode(&mut bridged).map_err(|malformed| {{ let (kind, detail) = malformed.parts(); {to}::Malformed::from_parts(kind, detail) }})?; *input = {to}::Input::continued(bridged.rest(), input.gives_up()); crate::__rydshift_extern_core::result::Result::Ok(value) }} }} "
         ));
-        let (forgetting, forgotten, required) =
-            generics(record, &format!("{from}::Forget"), UNKEYED);
+        let (forgetting, forgotten, required) = generics(record, &format!("{from}::Forget"));
         source.push_str(&format!(
             "impl{forgetting} {to}::Forget for {forgotten}{required} {{ fn forget(self) {{ {from}::Forget::forget(self) }} }} "
         ));
@@ -64,8 +61,7 @@ pub(super) fn relayed_impls(record: &Record) -> String {
     };
     let mut relayed = record.clone();
     for parameter in &mut relayed.parameters {
-        if let RecordParameter::Type { keyed, read, .. } = parameter {
-            *keyed = Keyed::default();
+        if let RecordParameter::Type { read, .. } = parameter {
             *read = false;
         }
     }
@@ -76,7 +72,7 @@ pub(super) fn relayed_impls(record: &Record) -> String {
     } else {
         // Whatever it is generic over, it crosses where its own codec takes it.
         relayed.through = Vec::new();
-        let (_, named, _) = generics(&relayed, "", UNKEYED);
+        let (_, named, _) = generics(&relayed, "");
         relayed.through = vec![named];
     }
     let own = format!("crate::{WIRE_MODULE}");

@@ -1,0 +1,21 @@
+
+/// What rydshift's islands copy a set's tree across by.
+impl<T> BTreeSet<T> {
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_shape(&self, counted: &mut dyn FnMut(usize)) -> usize {
+        self.map.rydshift_shape(counted)
+    }
+
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_shaped(
+        height: usize,
+        counts: &mut dyn Iterator<Item = usize>,
+        elements: &mut dyn Iterator<Item = T>,
+    ) -> Option<BTreeSet<T>> {
+        let mut entries = elements.map(|element| (element, SetValZST));
+        let map = BTreeMap::rydshift_shaped(height, counts, &mut entries)?;
+        Some(BTreeSet { map })
+    }
+}

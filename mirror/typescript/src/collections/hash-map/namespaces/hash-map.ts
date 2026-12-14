@@ -40,6 +40,8 @@ export {
 export {
 	getBorrowed,
 	getMutBorrowed,
+	getDisjointBorrowed,
+	getDisjointMutBorrowed,
 	removeBorrowed,
 	removeEntryBorrowed,
 	containsKeyBorrowed,

@@ -3,7 +3,7 @@
 
 use super::super::classification::records::{Fields, Record, RecordParameter, RecordShape};
 use super::WIRE_MODULE;
-use super::records::{UNKEYED, Writing, field_count, generics, relaxed, written};
+use super::records::{Writing, field_count, generics, relaxed, written};
 
 /// The types and constants a lent record's codec is generic over, as an impl declares them after
 /// its lifetime, and the record's type with each of its own lifetimes at `lifetime`. A lent
@@ -172,7 +172,7 @@ pub(super) fn kept_codec(record: &Record, lifetimes: usize, copied: bool) -> Str
         };
         (String::new(), kept, String::new())
     } else {
-        generics(record, "", UNKEYED)
+        generics(record, "")
     };
     let copy = format!("unsafe {{ {wire}::handle::copied(address) }}");
     let read = if copied {

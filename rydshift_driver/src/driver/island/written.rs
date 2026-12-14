@@ -143,7 +143,7 @@ fn of_manifest(manifest: Manifest) -> Written {
     Written {
         root: manifest.root.clone(),
         injections,
-        files: manifest.files.clone(),
+        files: wire_files(&manifest.root, &manifest.tuples),
         manifest: Some(manifest),
     }
 }
@@ -162,7 +162,7 @@ fn of_hosted(written: &Hosted) -> Written {
         manifest: None,
         root: written.root.clone(),
         injections,
-        files: wire_files(&written.root),
+        files: wire_files(&written.root, &written.tuples),
     }
 }
 

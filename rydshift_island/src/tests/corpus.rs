@@ -1,9 +1,10 @@
 //! The island's half of the byte codec, against the corpus both halves share.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BinaryHeap, LinkedList};
 use std::ffi::OsString;
 use std::fmt::Debug;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr, SocketAddrV4, SocketAddrV6};
+use std::ops::Bound;
 use std::os::unix::ffi::OsStringExt;
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -139,19 +140,6 @@ fn every_line_of_the_corpus_is_the_value_it_is_here() {
     );
     crosses(
         seen,
-        "tree",
-        "btreemap_u8_text",
-        BTreeMap::from([(1_u8, "a".to_owned()), (2, String::new())]),
-    );
-    crosses(
-        seen,
-        "empty_tree",
-        "btreemap_u8_text",
-        BTreeMap::<u8, String>::new(),
-    );
-    crosses(seen, "set", "btreeset_u16", BTreeSet::from([3_u16, 1]));
-    crosses(
-        seen,
         "path",
         "pathbuf",
         PathBuf::from(OsString::from_vec(vec![b'a', b'/', b'b'])),
@@ -198,6 +186,32 @@ fn every_line_of_the_corpus_is_the_value_it_is_here() {
         "socket_addr",
         SocketAddr::V6(SocketAddrV6::new(long, 443, 7, 2)),
     );
-    let named: Vec<&str> = lines().map(|(name, _, _, _)| name).collect();
+    crosses(seen, "reversed", "reverse_u8", std::cmp::Reverse(7_u8));
+    crosses(seen, "excluded", "bound_u8", Bound::Excluded(5_u8));
+    crosses(seen, "unbounded", "bound_u8", Bound::<u8>::Unbounded);
+    crosses(seen, "from", "range_from_u8", 4_u8..);
+    let list = LinkedList::from([1_u8, 2]);
+    crosses(seen, "list", "linked_list_u8", list);
+    let mut heap = BinaryHeap::with_capacity(4);
+    heap.extend([1_u8, 3]);
+    assert_eq!(
+        decoded::<BinaryHeap<u8>>(&encoded(&heap).unwrap_or_default()).map(BinaryHeap::into_vec),
+        Ok(heap.clone().into_vec())
+    );
+    given_back(seen, "heap", "binary_heap_u8", heap);
+    crosses(
+        seen,
+        "wide_tuple",
+        "tuple_u8_8",
+        (1_u8, 2_u8, 3_u8, 4_u8, 5_u8, 6_u8, 7_u8, 8_u8),
+    );
+    // The standard library this crate's own tests are built with hands over no tree's nodes.
+    let laid_out = ["tree", "empty_tree", "set"];
+    let mut named: Vec<&str> = lines()
+        .map(|(name, _, _, _)| name)
+        .filter(|name| !laid_out.contains(name))
+        .collect();
+    named.sort_unstable();
+    checked.sort_unstable();
     assert_eq!(checked, named, "a line of the corpus is checked by no half");
 }

@@ -386,6 +386,7 @@ fn assemble_crate(links: &Path, key: CrateKey) -> Result<Assembled, String> {
         origin,
         island: IslandHome::None,
         island_payloads: Vec::new(),
+        island_proofs: Vec::new(),
         kind: CrateKind::Library,
         decisions,
         program,

@@ -1,13 +1,11 @@
 //! Maps of `RandomState` in an island's standard library keep their entries in the order they were
 //! inserted, as translated maps of that hasher do, so a map that crosses is the same map on each
-//! side: hashbrown's tables gain that order where the map's hasher asks for it, and a
-//! `RandomState` the keys an island copies its hasher across by. Every
-//! edit keeps the lines it is on, so no panic of either crate moves from where Rust reports it.
+//! side: hashbrown's tables gain that order where the map's hasher asks for it. Every edit keeps the lines it is on, so no panic of either crate moves from where Rust reports it.
 
 use std::hash::{Hash, Hasher};
 use std::path::Path;
 
-use super::super::host_errors::{read, replaced, under, write};
+use super::super::host_errors::{read, replaced, write};
 
 /// An edit's file, under hashbrown's source, the text it replaces, which the file holds once,
 /// and what it becomes.
@@ -181,44 +179,15 @@ impl<S> InsertionOrdered for S {
     ),
 ];
 
-/// What each of the standard library's files gains at its end, by its path under the library.
-const STD_APPENDS: [(&[&str], &str); 1] = [(
-    &["std", "src", "hash", "random.rs"],
-    "
-impl RandomState {
-    /// The keys the state hashes with, as rydshift's islands copy a map's hasher across.
-    #[doc(hidden)]
-    #[unstable(feature = \"rydshift_tables\", issue = \"none\")]
-    pub fn rydshift_keys(&self) -> (u64, u64) {
-        (self.k0, self.k1)
-    }
-
-    /// The state that hashes with the keys `k0` and `k1`.
-    #[doc(hidden)]
-    #[unstable(feature = \"rydshift_tables\", issue = \"none\")]
-    pub fn rydshift_from_keys(k0: u64, k1: u64) -> RandomState {
-        RandomState { k0, k1 }
-    }
-}
-
-#[unstable(feature = \"rydshift_tables\", issue = \"none\")]
-impl hashbrown::InsertionOrdered for RandomState {
-    const ORDERED: bool = true;
-}
-",
-)];
-
 /// Hashes what this module changes into `sources`, which the toolchain's sources are kept by.
 pub(super) fn patched(sources: &mut impl Hasher) {
     ORDERED_TABLES.hash(sources);
     EDITS.hash(sources);
     HASHBROWN_APPENDS.hash(sources);
-    STD_APPENDS.hash(sources);
 }
 
-/// Gives the hashbrown at `hashbrown` and the standard library at `library` tables in insertion
-/// order for maps of `RandomState`.
-pub(super) fn ordered(library: &Path, hashbrown: &Path) -> Result<(), String> {
+/// Gives the hashbrown at `hashbrown` tables in insertion order for maps of `RandomState`.
+pub(super) fn ordered(hashbrown: &Path) -> Result<(), String> {
     let source = hashbrown.join("src");
     for (file, from, to) in EDITS {
         let path = source.join(file);
@@ -232,9 +201,5 @@ pub(super) fn ordered(library: &Path, hashbrown: &Path) -> Result<(), String> {
     std::fs::create_dir_all(&raw)
         .map_err(|error| format!("cannot create {}: {error}", raw.display()))?;
     write(&raw.join("ordered.rs"), ORDERED_TABLES)?;
-    for (parts, appended) in STD_APPENDS {
-        let path = under(library, parts);
-        write(&path, &(read(&path)? + appended))?;
-    }
     Ok(())
 }

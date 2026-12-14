@@ -11,7 +11,7 @@ use super::super::classification::{Candidate, Classification};
 use super::super::manifest::{Hosted, Injection, IslandBuild, Position, crate_key};
 use super::super::shim::{
     Copied, Exported, Released, entries_module, exports_module, payload_module, payloads_module,
-    support_module, wire_files, wire_module,
+    support_module, wire_module,
 };
 use super::Export;
 use crate::adt::Opaque;
@@ -59,6 +59,7 @@ fn written_records<'selection>(
             crate_name: crate_name.clone(),
             root: root.clone(),
             records,
+            tuples: classification.tuples.clone(),
         })
         .collect();
     (own, hosted)
@@ -191,7 +192,7 @@ pub(super) fn build<'selection>(
             .collect(),
         root: root.to_path_buf(),
         injections,
-        files: wire_files(root),
+        tuples: classification.tuples.clone(),
         records,
         hosted,
         payloads,

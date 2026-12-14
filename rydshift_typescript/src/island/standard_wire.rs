@@ -11,7 +11,6 @@ use rydshift_ir::types::{IntType, Ty, Type, Tys};
 
 use super::super::TsCodegen;
 use super::super::runtime::island::IslandMember;
-use super::super::runtime::trait_records::TraitRecordMember;
 use super::super::runtime::types::RuntimeType;
 use super::carried::standard::carried;
 use super::carried::{Carried, Half, Lent, Message, Shared, Value};
@@ -91,6 +90,14 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(argument) => self.crossing_wire(argument, crossing, span),
             None => self.uncrossed(span, crossing, "a standard type without its type arguments"),
         };
+        let proofs = match crossing {
+            Crossing::Island => self.krate.island_proofs.as_slice(),
+            Crossing::Message(proofs) => proofs,
+        };
+        let record = |trait_id: StdTrait, index: usize| match arguments.get(index) {
+            Some(argument) => self.kept_record(proofs, trait_id, argument, span),
+            None => self.js.undefined(),
+        };
         let member = |member: IslandMember, parts: Vec<JsExpression<'a>>| {
             self.js.call(self.island_member(member), parts)
         };
@@ -134,11 +141,11 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Shared::BTreeMap => member(
                 IslandMember::BtreeMap,
-                vec![part(0), part(1), self.key_order(arguments, crossing, span)],
+                vec![part(0), part(1), record(StdTrait::Ord, 0)],
             ),
             Shared::BTreeSet => member(
                 IslandMember::BtreeSet,
-                vec![part(0), self.key_order(arguments, crossing, span)],
+                vec![part(0), record(StdTrait::Ord, 0)],
             ),
             Shared::RandomState => self.island_member(IslandMember::RandomState),
             Shared::Duration => self.island_member(IslandMember::Duration),
@@ -148,124 +155,68 @@ impl<'a> TsCodegen<'_, 'a> {
             Shared::SocketAddr => self.island_member(IslandMember::SocketAddr),
             Shared::SocketAddrV4 => self.island_member(IslandMember::SocketAddrV4),
             Shared::SocketAddrV6 => self.island_member(IslandMember::SocketAddrV6),
-            Shared::HashSet => match crossing {
-                Crossing::Island => self.island_hashed(IslandMember::HashSet, arguments, 1, span),
-                Crossing::Message(proofs) => {
-                    let [element, state] = arguments else {
-                        return self.uncrossed(
-                            span,
-                            crossing,
-                            "a hash set of other than two types",
-                        );
-                    };
-                    member(
-                        IslandMember::CopiedHashSet,
-                        vec![
-                            part(0),
-                            part(1),
-                            self.kept_record(proofs, StdTrait::Hash, element, span),
-                            self.kept_record(proofs, StdTrait::PartialEq, element, span),
-                            self.kept_record(proofs, StdTrait::BuildHasher, state, span),
-                            self.table_group(),
-                        ],
-                    )
-                }
-            },
-            Shared::HashMap => match crossing {
-                Crossing::Island => self.island_hashed(IslandMember::HashMap, arguments, 2, span),
-                Crossing::Message(proofs) => {
-                    let [key, _, state] = arguments else {
-                        return self.uncrossed(
-                            span,
-                            crossing,
-                            "a hash map of other than three types",
-                        );
-                    };
-                    member(
-                        IslandMember::CopiedHashMap,
-                        vec![
-                            part(0),
-                            part(1),
-                            part(2),
-                            self.kept_record(proofs, StdTrait::Hash, key, span),
-                            self.kept_record(proofs, StdTrait::PartialEq, key, span),
-                            self.kept_record(proofs, StdTrait::BuildHasher, state, span),
-                            self.table_group(),
-                        ],
-                    )
-                }
-            },
+            Shared::HashSet => member(
+                IslandMember::HashSet,
+                vec![
+                    part(0),
+                    part(1),
+                    record(StdTrait::Hash, 0),
+                    record(StdTrait::PartialEq, 0),
+                    record(StdTrait::BuildHasher, 1),
+                    self.table_group(),
+                ],
+            ),
+            Shared::HashMap => member(
+                IslandMember::HashMap,
+                vec![
+                    part(0),
+                    part(1),
+                    part(2),
+                    record(StdTrait::Hash, 0),
+                    record(StdTrait::PartialEq, 0),
+                    record(StdTrait::BuildHasher, 2),
+                    self.table_group(),
+                ],
+            ),
+            Shared::VecDeque => member(IslandMember::VecDeque, vec![part(0)]),
+            Shared::LinkedList => member(IslandMember::LinkedList, vec![part(0)]),
+            Shared::BinaryHeap => member(
+                IslandMember::BinaryHeap,
+                vec![part(0), record(StdTrait::PartialOrd, 0)],
+            ),
+            Shared::Reverse => member(IslandMember::Reverse, vec![part(0)]),
+            Shared::Bound => member(IslandMember::Bound, vec![part(0)]),
+            Shared::BuildHasherDefault => self.island_member(IslandMember::BuildHasherDefault),
+            Shared::RangeFull => self.island_member(IslandMember::RangeFull),
+            Shared::RangeTo => member(IslandMember::RangeTo, vec![part(0)]),
+            Shared::RangeToInclusive => member(IslandMember::RangeToInclusive, vec![part(0)]),
+            // A range of the ends a message carries is made as the program makes one of its type.
+            Shared::RangeInclusive => {
+                let Some(element) = arguments.first() else {
+                    return self.uncrossed(span, crossing, "a range of no type");
+                };
+                let start = self.names.borrow_mut().fresh("start");
+                let end = self.names.borrow_mut().fresh("end");
+                let values = vec![self.js.ident(&start), self.js.ident(&end)];
+                let made = self.inclusive_range_of(Some(element), values);
+                let make = self
+                    .js
+                    .arrow_expr(vec![untyped(&start), untyped(&end)], made);
+                member(IslandMember::RangeInclusive, vec![part(0), make])
+            }
+            Shared::RangeFrom => {
+                let Some(element) = arguments.first() else {
+                    return self.uncrossed(span, crossing, "a range of no type");
+                };
+                let start = self.names.borrow_mut().fresh("start");
+                let made = self.range_from_of(element, self.js.ident(&start));
+                let make = self.js.arrow_expr(vec![untyped(&start)], made);
+                member(IslandMember::RangeFrom, vec![part(0), make])
+            }
         }
     }
 
-    /// How the keys of an ordered collection compare, which its codec builds it again by: in an
-    /// island's crossing the key's own record, which compares where the program cannot see, as
-    /// only keys the standard library compares cross there; in a worker's message the record the
-    /// message keeps.
-    fn key_order(
-        &self,
-        arguments: &[Type],
-        crossing: Crossing<'_>,
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        let Some(key) = arguments.first() else {
-            return self.uncrossed(span, crossing, "an ordered collection without its keys");
-        };
-        match crossing {
-            Crossing::Island => self
-                .composed_trait_record(TraitRecordMember::Ord, key)
-                .unwrap_or_else(|| {
-                    self.uncrossed(
-                        span,
-                        crossing,
-                        "an ordered collection whose key has no fixed order",
-                    )
-                }),
-            Crossing::Message(proofs) => self.kept_record(proofs, StdTrait::Ord, key, span),
-        }
-    }
-
-    /// A hash map or set an island reads by `member`: Rust's default hasher, whose keys the
-    /// runtime hashes and compares by records of its own. Its first `held` arguments are what it
-    /// holds, its keys first.
-    fn island_hashed(
-        &self,
-        member: IslandMember,
-        arguments: &[Type],
-        held: usize,
-        span: SpanId,
-    ) -> JsExpression<'a> {
-        let crossing = Crossing::Island;
-        let (Some(values @ [key, ..]), Some(Type::Std(StdType::RandomState, _))) =
-            (arguments.get(..held), arguments.get(held))
-        else {
-            return self.uncrossed(
-                span,
-                crossing,
-                "a hash map or set without its default randomized state",
-            );
-        };
-        let Some(key_hash) = self.composed_trait_record(TraitRecordMember::Hash, key) else {
-            return self.uncrossed(
-                span,
-                crossing,
-                "a hash map or set whose key has no fixed hash record",
-            );
-        };
-        let Some(key_eq) = self.composed_trait_record(TraitRecordMember::PartialEq, key) else {
-            return self.uncrossed(
-                span,
-                crossing,
-                "a hash map or set whose key has no fixed equality record",
-            );
-        };
-        let mut parts: Vec<JsExpression<'a>> =
-            values.iter().map(|value| self.wire(value, span)).collect();
-        parts.extend([key_hash, key_eq, self.table_group()]);
-        self.js.call(self.island_member(member), parts)
-    }
-
-    /// The record of `trait_id` for `ty` a message's collection keeps, or `undefined` where
+    /// The record of `trait_id` for `ty` a collection that crosses keeps, or `undefined` where
     /// `ty` has none and so the collection was never given a value to ask it of.
     pub(super) fn kept_record(
         &self,
@@ -307,12 +258,6 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         let element = arguments.first();
         match message {
-            Message::VecDeque => member(IslandMember::VecDeque, vec![part(0)]),
-            Message::LinkedList => member(IslandMember::LinkedList, vec![part(0)]),
-            Message::BinaryHeap => member(
-                IslandMember::BinaryHeap,
-                vec![part(0), record(StdTrait::PartialOrd, 0)],
-            ),
             Message::Cell => member(IslandMember::Cell, vec![part(0)]),
             Message::RefCell => member(IslandMember::RefCell, vec![part(0)]),
             Message::OnceCell => member(IslandMember::OnceCell, vec![part(0)]),
@@ -447,35 +392,6 @@ impl<'a> TsCodegen<'_, 'a> {
                     span,
                 )],
             ),
-            Message::Reverse => member(IslandMember::Reverse, vec![part(0)]),
-            Message::Bound => member(IslandMember::Bound, vec![part(0)]),
-            Message::BuildHasherDefault => self.island_member(IslandMember::BuildHasherDefault),
-            Message::RangeFull => self.island_member(IslandMember::RangeFull),
-            Message::RangeTo => member(IslandMember::RangeTo, vec![part(0)]),
-            Message::RangeToInclusive => member(IslandMember::RangeToInclusive, vec![part(0)]),
-            // A range of the ends a message carries is made as the program makes one of its type.
-            Message::RangeInclusive => {
-                let Some(element) = element else {
-                    return self.uncrossed(span, crossing, "a range of no type");
-                };
-                let start = self.names.borrow_mut().fresh("start");
-                let end = self.names.borrow_mut().fresh("end");
-                let values = vec![self.js.ident(&start), self.js.ident(&end)];
-                let made = self.inclusive_range_of(Some(element), values);
-                let make = self
-                    .js
-                    .arrow_expr(vec![untyped(&start), untyped(&end)], made);
-                member(IslandMember::RangeInclusive, vec![part(0), make])
-            }
-            Message::RangeFrom => {
-                let Some(element) = element else {
-                    return self.uncrossed(span, crossing, "a range of no type");
-                };
-                let start = self.names.borrow_mut().fresh("start");
-                let made = self.range_from_of(element, self.js.ident(&start));
-                let make = self.js.arrow_expr(vec![untyped(&start)], made);
-                member(IslandMember::RangeFrom, vec![part(0), make])
-            }
             Message::LocalKey => self.js.call_typed(
                 self.island_member(IslandMember::LocalKey),
                 arguments

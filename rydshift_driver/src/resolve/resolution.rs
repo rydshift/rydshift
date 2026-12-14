@@ -119,6 +119,7 @@ pub fn resolve_crate<'tcx>(
     let value_instances = resolver.value_instances();
     let linked_value_instances = resolver.linked_value_instances();
     let island_payloads = resolver.island_payloads(payloads);
+    let island_proofs = resolver.island_proofs.take().proofs;
     let settled = resolver.settle_layouts();
     resolver.refuse_late_closures(&closure_instances, &linked_closure_instances);
     let identities = resolver.settle_identities();
@@ -178,6 +179,7 @@ pub fn resolve_crate<'tcx>(
         origin,
         island: IslandHome::None,
         island_payloads,
+        island_proofs,
         kind,
         decisions,
         program,

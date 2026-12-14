@@ -67,6 +67,7 @@ impl<'tcx> Resolver<'tcx> {
                     .type_of(def_id)
                     .instantiate_identity()
                     .skip_normalization();
+                self.gather_proofs_of(def_id, ty, span);
                 let selected = TraitRef::new(tcx, from, [boxed, ty]);
                 Some(IslandPayload {
                     symbol: *symbol,

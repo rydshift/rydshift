@@ -32,6 +32,17 @@ pub(super) enum Shared {
     RandomState,
     BTreeMap,
     BTreeSet,
+    VecDeque,
+    LinkedList,
+    BinaryHeap,
+    Reverse,
+    Bound,
+    BuildHasherDefault,
+    RangeFull,
+    RangeInclusive,
+    RangeFrom,
+    RangeTo,
+    RangeToInclusive,
     /// Text of the operating system or a path, borrowed: its bytes.
     OsBytes,
     /// An `OsString` or a `PathBuf`: its bytes and the room they grow in.
@@ -55,9 +66,6 @@ pub(super) enum Shared {
 /// A standard type only a worker's message carries.
 #[derive(PartialEq, Eq)]
 pub(super) enum Message {
-    VecDeque,
-    LinkedList,
-    BinaryHeap,
     Cell,
     RefCell,
     OnceCell,
@@ -70,14 +78,6 @@ pub(super) enum Message {
     Cursor,
     IoTake,
     IoChain,
-    Reverse,
-    Bound,
-    BuildHasherDefault,
-    RangeFull,
-    RangeInclusive,
-    RangeFrom,
-    RangeTo,
-    RangeToInclusive,
     /// A thread-local's key, which names the same static on the other side.
     LocalKey,
     /// A buffered reader or writer, as what it wraps, its buffer and where it is in it, and the

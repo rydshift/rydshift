@@ -9,13 +9,17 @@ import { RustString } from "../src/string/rust-string.ts";
 import { bufferOf, capacity, made } from "../src/vec/capacity.ts";
 import { built } from "../src/collections/btree-map/building.ts";
 import { BTreeSet } from "../src/collections/btree-set/btree-set.ts";
-import { btreeMap, btreeSet, cow, duration, range } from "../src/island/messages.ts";
+import { binaryHeap, btreeMap, btreeSet, linkedList } from "../src/island/collections.ts";
+import { bound, cow, duration, range, rangeFrom, reverse } from "../src/island/messages.ts";
 import { numericRange } from "../src/ops/range.ts";
 import { lazy } from "../src/island/makers.ts";
 import { ipAddr, socketAddr } from "../src/island/net-messages.ts";
 import { osBuffer } from "../src/island/paths.ts";
-import type { Ord } from "../src/lang/traits.ts";
-import type { Ordering } from "../src/cmp/cmp.ts";
+import { BinaryHeap } from "../src/collections/binary-heap/binary-heap.ts";
+import { LinkedList, pushBack } from "../src/collections/linked-list/linked-list.ts";
+import { type Ordering, Reverse } from "../src/cmp/cmp.ts";
+import type { Ord, PartialOrd } from "../src/lang/traits.ts";
+import { boundsRangeFrom } from "../src/ops/range_records.ts";
 import { Duration } from "../src/time/duration.ts";
 
 /** How integers compare, which an ordered collection of them is built with. */
@@ -141,6 +145,18 @@ describe("the program's half of the byte codec", () => {
 		crosses("long_address", "ip_addr", ipAddr, { tag: "V6", 0: long });
 		crosses("socket", "socket_addr", socketAddr, { tag: "V4", 0: { ip: short, port: 8080 } });
 		crosses("long_socket", "socket_addr", socketAddr, { tag: "V6", 0: { ip: long, port: 443, flowinfo: 7, scopeId: 2 } });
+		const list = new LinkedList<number>();
+		for (const value of [1, 2]) pushBack(list, value);
+		crosses("list", "linked_list_u8", linkedList(u8), list);
+		const order: PartialOrd<number> = { partialCmp: NumberOrd.cmp, eq: (left, right) => left === right };
+		const heap = new BinaryHeap(order);
+		heap.values = made([3, 1], bytes, 4);
+		crosses("heap", "binary_heap_u8", binaryHeap(u8, order), heap);
+		crosses("reversed", "reverse_u8", reverse(u8), new Reverse(7));
+		crosses("excluded", "bound_u8", bound(u8), { tag: "Excluded", 0: 5 });
+		crosses("unbounded", "bound_u8", bound(u8), { tag: "Unbounded" });
+		crosses("from", "range_from_u8", rangeFrom(u8, boundsRangeFrom), boundsRangeFrom(4));
+		crosses("wide_tuple", "tuple_u8_8", array(u8, 8), [1, 2, 3, 4, 5, 6, 7, 8]);
 		expect(checked).toStrictEqual(CORPUS.map((line) => line.name));
 	});
 

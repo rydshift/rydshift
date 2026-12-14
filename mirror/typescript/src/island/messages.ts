@@ -1,20 +1,9 @@
-// The codecs of what only a worker's messages carry: the program's own values on both sides, so
-// each is read back as the value it was written from, down to what the runtime keeps beside it
-// (a buffer's room, a table's buckets, a cell's borrows), and calls none of the program's code.
+// The codecs of what a worker's messages carry beyond collections: the program's own values on
+// both sides, so each is read back as the value it was written from, down to what the runtime
+// keeps beside it, as a cell's borrows, and calls none of the program's code.
 
 import type { Cow } from "../borrow/cow.ts";
 import { Reverse } from "../cmp/cmp.ts";
-import { built } from "../collections/btree-map/building.ts";
-import type { BTreeMap } from "../collections/btree-map/btree-map.ts";
-import { BTreeSet } from "../collections/btree-set/btree-set.ts";
-import { BinaryHeap } from "../collections/binary-heap/binary-heap.ts";
-import { HashMap } from "../collections/hash-map/hash-map.ts";
-import type { Group } from "../collections/hash-map/raw/group.ts";
-import { readStore, writeStore } from "../collections/hash-map/store/copy.ts";
-import { HashSet } from "../collections/hash-set/hash-set.ts";
-import { elements, ringOf, type VecDeque, zeroSized } from "../collections/vec-deque/vec-deque.ts";
-import { LinkedList, pushBack as pushBackLinkedList } from "../collections/linked-list/linked-list.ts";
-import { bufferOf, made } from "../vec/capacity.ts";
 import { Cell, RefCell } from "../cell/cell.ts";
 import { fromOnce, type Kind, LazyCell, newOnce, OnceCell } from "../cell/once.ts";
 import type { BuildHasher } from "../hash/build.ts";
@@ -27,49 +16,16 @@ import { RangeInclusiveImpl } from "../ops/range.ts";
 import { newRangeFull, newRangeTo, newRangeToInclusive } from "../ops/range_records.ts";
 import { Duration } from "../time/duration.ts";
 import {
-  ownedVec,
-  present,
-  type Reader,
   readU32,
   readU64,
   readU8,
   readVariant,
   type Wire,
-  type Writer,
-  writeLength,
   writeU32,
   writeU64,
   writeU8,
   writeVariant,
 } from "./wire.ts";
-
-/**
- * What a collection whose keys have no impl of a trait is handed for it: it was never given a
- * key, so nothing asks it.
- */
-function unasked(trait: string): never {
-  throw new Error(`a collection asked for the ${trait} of keys that have none, and it holds no key`);
-}
-
-function unhashed<K>(): Hash<K> {
-  return { hash: () => unasked("Hash") };
-}
-
-function unequal<K>(): PartialEq<K> {
-  return { eq: () => unasked("PartialEq") };
-}
-
-function unordered<K>(): Ord<K> {
-  return { cmp: () => unasked("Ord") };
-}
-
-function uncompared<K>(): PartialOrd<K> {
-  return { partialCmp: () => unasked("PartialOrd") };
-}
-
-function unbuilt<S>(): BuildHasher<S> {
-  return { buildHasher: () => unasked("BuildHasher") };
-}
 
 /**
  * The codec of a type generic code is handed for a worker's messages, with the records of it a
@@ -93,155 +49,6 @@ export function codecOf<T>(
   build: BuildHasher<T> | undefined,
 ): MessageCodec<T> {
   return { wire, hash, eq, ord, partialOrd, build };
-}
-
-/** A `VecDeque<T>`: its elements in order and its buffer, as a vector's, and where they begin in
- * it, which the deque keeps across the copy as a move keeps it. */
-export function vecDeque<T>(element: Wire<T>): Wire<VecDeque<T>> {
-  const values = ownedVec(element);
-  return {
-    encode(writer, deque) {
-      values.encode(writer, intoBuffer(deque));
-      writeU64(writer, zeroSized(deque) ? deque.zeroHead : BigInt(deque.head));
-    },
-    decode(reader) {
-      const held = values.decode(reader);
-      const head = readU64(reader);
-      const deque = ringOf(held, 0, bufferOf(held));
-      if (zeroSized(deque)) {
-        deque.zeroHead = head;
-        return deque;
-      }
-      return ringOf(held, Number(head), bufferOf(held));
-    },
-  };
-}
-
-/** A `LinkedList<T>`: its length, then its elements front to back. */
-export function linkedList<T>(element: Wire<T>): Wire<LinkedList<T>> {
-  return {
-    encode(writer, list) {
-      writeLength(writer, list.len);
-      for (const value of list) element.encode(writer, value);
-    },
-    decode(reader) {
-      const list = new LinkedList<T>();
-      const length = readU32(reader);
-      for (let index = 0; index < length; index += 1) pushBackLinkedList(list, element.decode(reader));
-      return list;
-    },
-  };
-}
-
-/** The deque's elements in order, in an array that holds its buffer. */
-function intoBuffer<T>(deque: VecDeque<T>): T[] {
-  const held = elements(deque);
-  return deque.buffer === undefined ? held : made(held, deque.buffer.layout, deque.buffer.cap);
-}
-
-/** A `BinaryHeap<T>`: its vector, in the order of the heap, which needs no comparison to keep. */
-export function binaryHeap<T>(element: Wire<T>, order: PartialOrd<T> | undefined): Wire<BinaryHeap<T>> {
-  const values = ownedVec(element);
-  return {
-    encode(writer, heap) {
-      values.encode(writer, heap.values);
-    },
-    decode(reader) {
-      const heap = new BinaryHeap(order ?? uncompared<T>());
-      heap.values = values.decode(reader);
-      return heap;
-    },
-  };
-}
-
-/** A `HashMap<K, V, S>`: what builds its hashers, then its table, bucket by bucket. */
-export function copiedHashMap<K, V, S>(
-  key: Wire<K>,
-  value: Wire<V>,
-  state: Wire<S>,
-  keyHash: Hash<K> | undefined,
-  keyEq: PartialEq<K> | undefined,
-  build: BuildHasher<S> | undefined,
-  group: Group,
-): Wire<HashMap<K, V, S>> {
-  const entry = {
-    write(writer: Writer, entryKey: K, entryValue: V): undefined {
-      key.encode(writer, entryKey);
-      value.encode(writer, entryValue);
-    },
-    read(reader: Reader): { key: K; value: V } {
-      const readKey = key.decode(reader);
-      return { key: readKey, value: value.decode(reader) };
-    },
-  };
-  return {
-    encode(writer, map) {
-      state.encode(writer, map.state);
-      writeStore(writer, map.store, entry);
-    },
-    decode(reader) {
-      const kept = state.decode(reader);
-      const store = readStore(reader, group, entry);
-      return new HashMap(keyHash ?? unhashed<K>(), keyEq ?? unequal<K>(), kept, build ?? unbuilt<S>(), store);
-    },
-  };
-}
-
-/** A `HashSet<T, S>`: the map of its elements. */
-export function copiedHashSet<T, S>(
-  element: Wire<T>,
-  state: Wire<S>,
-  hash: Hash<T> | undefined,
-  eq: PartialEq<T> | undefined,
-  build: BuildHasher<S> | undefined,
-  group: Group,
-): Wire<HashSet<T, S>> {
-  const map = copiedHashMap(element, present, state, hash, eq, build, group);
-  return {
-    encode(writer, set) {
-      map.encode(writer, set.map);
-    },
-    decode: (reader) => new HashSet(map.decode(reader)),
-  };
-}
-
-function writePairs<K, V>(writer: Writer, tree: BTreeMap<K, V>, key: Wire<K>, value: Wire<V>): undefined {
-  writeLength(writer, tree.length);
-  for (const [entryKey, entryValue] of tree) {
-    key.encode(writer, entryKey);
-    value.encode(writer, entryValue);
-  }
-}
-
-function readPairs<K, V>(reader: Reader, key: Wire<K>, value: Wire<V>): [K, V][] {
-  const length = readU32(reader);
-  const pairs: [K, V][] = [];
-  for (let index = 0; index < length; index += 1) {
-    const readKey = key.decode(reader);
-    pairs.push([readKey, value.decode(reader)]);
-  }
-  return pairs;
-}
-
-/** A `BTreeMap<K, V>`: its entries in order, built into a tree as Rust's builds a sorted one. */
-export function btreeMap<K, V>(key: Wire<K>, value: Wire<V>, keyOrd: Ord<K> | undefined): Wire<BTreeMap<K, V>> {
-  return {
-    encode(writer, tree) {
-      writePairs(writer, tree, key, value);
-    },
-    decode: (reader) => built(keyOrd ?? unordered<K>(), readPairs(reader, key, value)),
-  };
-}
-
-/** A `BTreeSet<T>`: the map of its elements. */
-export function btreeSet<T>(element: Wire<T>, ord: Ord<T> | undefined): Wire<BTreeSet<T>> {
-  const order = ord ?? unordered<T>();
-  return {
-    encode(writer, set) {
-      writePairs(writer, set.map, element, present);
-    },
-    decode: (reader) => new BTreeSet(built(order, readPairs(reader, element, present)), order),
-  };
 }
 
 /** A `Cell<T>`: its value. */

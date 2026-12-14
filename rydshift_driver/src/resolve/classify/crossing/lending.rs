@@ -18,7 +18,7 @@ use crate::resolve::paths::std_path;
 use super::lived::lives_for_the_run;
 use super::owned::owned_in;
 use super::records::named::generic_parts;
-use super::{Crosser, LONGEST_TUPLE, Refused, Walked, os_text};
+use super::{Crosser, Refused, Walked, os_text};
 
 impl<'tcx> Crosser<'_, 'tcx> {
     /// Checks that a value of type `ty` is one an export can lend: a shared reference, or
@@ -42,10 +42,10 @@ impl<'tcx> Crosser<'_, 'tcx> {
             TyKind::Bool | TyKind::Char | TyKind::Int(_) | TyKind::Uint(_) | TyKind::Float(_) => {
                 self.value(ty, walked, Ways::Lent)
             }
-            TyKind::Tuple(fields) if fields.len() > LONGEST_TUPLE => {
-                Err(Refused::of(ty, Some(Why::LongTuple)))
+            TyKind::Tuple(fields) => {
+                self.tuple(fields.len());
+                fields.iter().try_for_each(|field| self.lent(field, walked))
             }
-            TyKind::Tuple(fields) => fields.iter().try_for_each(|field| self.lent(field, walked)),
             TyKind::Adt(adt, arguments)
                 if StdType::parse(&std_path(tcx, adt.did())) == Some(StdType::Option) =>
             {

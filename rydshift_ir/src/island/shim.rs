@@ -1,6 +1,7 @@
 //! The Rust an island is compiled with that the crate does not have: an export for each
 //! island function, the codec of each struct and enum that crosses, and what those stand on.
 
+use std::collections::BTreeSet;
 use std::path::Path;
 
 use rydshift_island::source;
@@ -13,6 +14,8 @@ use crate::adt::Pointer;
 use crate::island::home::{DirectParam, Scalar};
 use giving::give;
 use taking::take;
+
+pub use rydshift_island::source::LONGEST_TUPLE;
 
 /// The module the support source is written into, at the root of the crate.
 const SUPPORT_MODULE: &str = "__rydshift_support";
@@ -30,7 +33,7 @@ const CODECS_MODULE: &str = "__rydshift_codecs";
 /// What the exports stand on, as a module of the crate.
 /// The features of the standard library every crate an island is compiled from turns on, for
 /// what is written into it.
-pub const ISLAND_FEATURES: [&str; 8] = source::FEATURES;
+pub const ISLAND_FEATURES: [&str; 9] = source::FEATURES;
 
 /// The features the proxies of a generic export take: a proxy of a function trait implements it
 /// as any trait is implemented.
@@ -53,12 +56,19 @@ pub fn wire_module() -> String {
 
 /// The files of the codec's module, where the module tree of a crate whose root module is the
 /// file `root` looks for them: beside that file, as for any module the root declares.
-pub fn wire_files(root: &Path) -> Vec<SourceFile> {
+/// `tuples` are the lengths of the longer tuples the crate's values hold.
+pub fn wire_files(root: &Path, tuples: &BTreeSet<usize>) -> Vec<SourceFile> {
     source::WIRE
         .iter()
-        .map(|(name, source)| SourceFile {
-            path: root.with_file_name(WIRE_MODULE).join(name),
-            source: (*source).to_owned(),
+        .map(|(name, text)| {
+            let mut source = (*text).to_owned();
+            if *name == source::TUPLES {
+                source.extend(tuples.iter().copied().map(source::tuple_codec));
+            }
+            SourceFile {
+                path: root.with_file_name(WIRE_MODULE).join(name),
+                source,
+            }
         })
         .collect()
 }

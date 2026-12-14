@@ -104,46 +104,9 @@ fn the_build_exports_each_island_from_its_module_and_gives_the_root_what_they_st
             "mod __rydshift_support"
         ]
     );
-    let files: Vec<PathBuf> = build
-        .into_iter()
-        .flat_map(|build| &build.files)
-        .map(|file| file.path.clone())
-        .collect();
     assert_eq!(
-        files,
-        [
-            "mod.rs",
-            "addresses.rs",
-            "boxed.rs",
-            "composed.rs",
-            "duration.rs",
-            "elements.rs",
-            "error.rs",
-            "exit_code.rs",
-            "forget.rs",
-            "format.rs",
-            "give.rs",
-            "handle.rs",
-            "hashed.rs",
-            "held.rs",
-            "interned.rs",
-            "io.rs",
-            "island_values.rs",
-            "kept.rs",
-            "lend.rs",
-            "messages.rs",
-            "ordered.rs",
-            "ordering.rs",
-            "parts.rs",
-            "paths.rs",
-            "payload.rs",
-            "primitive.rs",
-            "proxy.rs",
-            "shared.rs",
-            "shared/pointers.rs",
-            "taken.rs"
-        ]
-        .map(|name| PathBuf::from("__rydshift_wire").join(name))
+        build.map(|build| build.tuples.clone()),
+        Some(BTreeSet::new())
     );
     assert_eq!(
         build.map(|build| build.exports.clone()),
@@ -380,6 +343,7 @@ fn a_struct_that_crosses_has_its_codec_written_once_with_those_it_reaches() {
             crate_name: "parser".to_owned(),
             root: PathBuf::from("parser/lib.rs"),
             records: vec![(symbol_id(8), error)],
+            tuples: BTreeSet::new(),
         }]
     );
     let files: Vec<PathBuf> = build

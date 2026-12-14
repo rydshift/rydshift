@@ -21,7 +21,6 @@ mod impls;
 mod iterables;
 mod iterator_defaults;
 mod iterators;
-mod keys;
 mod lending;
 pub(crate) mod names;
 pub(crate) mod operators;

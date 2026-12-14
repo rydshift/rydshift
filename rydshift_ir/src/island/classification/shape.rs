@@ -22,11 +22,28 @@ pub enum Shape<Crossed> {
     /// A boxed slice, or the elements of a slice lent to be changed: how many, then each.
     Slice(Box<Shape<Crossed>>),
     Array(Box<Shape<Crossed>>),
-    /// An ordered map, by what its values are: its keys are bytes.
-    BTreeMap(Box<Shape<Crossed>>),
-    /// A hash map of the default hasher, by what its values are: its keys are bytes.
-    HashMap(Box<Shape<Crossed>>),
+    /// A deque: its elements, then its buffer's capacity and where in it they begin.
+    VecDeque(Box<Shape<Crossed>>),
+    LinkedList(Box<Shape<Crossed>>),
+    /// A heap: its elements in the order of the vector it is in, then that one's capacity.
+    BinaryHeap(Box<Shape<Crossed>>),
+    /// An ordered map: the shape of its tree, then its keys and values.
+    BTreeMap(Box<Shape<Crossed>>, Box<Shape<Crossed>>),
+    /// An ordered set: the shape of its tree, then its elements.
+    BTreeSet(Box<Shape<Crossed>>),
+    /// A hash map: its hasher, its table, then its keys and values.
+    HashMap(Box<HashedShape<Crossed>>),
+    /// A hash set: its elements, then its hasher, which crosses before them.
+    HashSet(Box<Shape<Crossed>>, Box<Shape<Crossed>>),
     Range(Box<Shape<Crossed>>),
+}
+
+/// The parts of a hash map.
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct HashedShape<Crossed> {
+    pub state: Shape<Crossed>,
+    pub key: Shape<Crossed>,
+    pub value: Shape<Crossed>,
 }
 
 impl<Crossed: Part> Shape<Crossed> {
@@ -59,6 +76,15 @@ impl<Crossed: Part> Shape<Crossed> {
         }
     }
 
+    /// A hash map of a hasher, keys and values, which is bytes where each of them is.
+    pub fn hash_map(state: Self, key: Self, value: Self) -> Self {
+        if state.is_encoded() && key.is_encoded() && value.is_encoded() {
+            state
+        } else {
+            Shape::HashMap(Box::new(HashedShape { state, key, value }))
+        }
+    }
+
     /// A tuple of `fields`, which is bytes where each of them is.
     pub fn tuple(fields: Vec<Self>) -> Self {
         if fields.iter().all(Shape::is_encoded) {
@@ -87,8 +113,17 @@ impl<Crossed> Shape<Crossed> {
             Shape::Box(inner) => Shape::Box(held(inner)),
             Shape::Slice(inner) => Shape::Slice(held(inner)),
             Shape::Array(inner) => Shape::Array(held(inner)),
-            Shape::BTreeMap(inner) => Shape::BTreeMap(held(inner)),
-            Shape::HashMap(inner) => Shape::HashMap(held(inner)),
+            Shape::VecDeque(inner) => Shape::VecDeque(held(inner)),
+            Shape::LinkedList(inner) => Shape::LinkedList(held(inner)),
+            Shape::BinaryHeap(inner) => Shape::BinaryHeap(held(inner)),
+            Shape::BTreeMap(key, value) => Shape::BTreeMap(held(key), held(value)),
+            Shape::BTreeSet(inner) => Shape::BTreeSet(held(inner)),
+            Shape::HashMap(hashed) => Shape::HashMap(Box::new(HashedShape {
+                state: hashed.state.map(part),
+                key: hashed.key.map(part),
+                value: hashed.value.map(part),
+            })),
+            Shape::HashSet(inner, state) => Shape::HashSet(held(inner), held(state)),
             Shape::Range(inner) => Shape::Range(held(inner)),
         }
     }
@@ -97,8 +132,12 @@ impl<Crossed> Shape<Crossed> {
     pub fn any(&self, found: &impl Fn(&Crossed) -> bool) -> bool {
         match self {
             Shape::Part(crossed) => found(crossed),
-            Shape::Result(first, second) | Shape::ControlFlow(first, second) => {
-                first.any(found) || second.any(found)
+            Shape::Result(first, second)
+            | Shape::ControlFlow(first, second)
+            | Shape::BTreeMap(first, second)
+            | Shape::HashSet(first, second) => first.any(found) || second.any(found),
+            Shape::HashMap(hashed) => {
+                hashed.state.any(found) || hashed.key.any(found) || hashed.value.any(found)
             }
             Shape::Tuple(fields) => fields.iter().any(|field| field.any(found)),
             Shape::Option(inner)
@@ -106,8 +145,10 @@ impl<Crossed> Shape<Crossed> {
             | Shape::Box(inner)
             | Shape::Slice(inner)
             | Shape::Array(inner)
-            | Shape::BTreeMap(inner)
-            | Shape::HashMap(inner)
+            | Shape::VecDeque(inner)
+            | Shape::LinkedList(inner)
+            | Shape::BinaryHeap(inner)
+            | Shape::BTreeSet(inner)
             | Shape::Range(inner) => inner.any(found),
         }
     }

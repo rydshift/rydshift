@@ -97,6 +97,7 @@ impl Resolver<'_> {
                     .zip(&export.params)
                     .map(|(field, name)| {
                         let ty = declared.fields.get(*field)?.ty(tcx, arguments);
+                        self.gather_proofs_of(adt, ty.skip_normalization(), span);
                         Some(IslandParam {
                             name: name.clone(),
                             ty: self.resolve_type(ty.skip_normalization(), span),

@@ -1,0 +1,84 @@
+
+/// What rydshift's islands copy a map's tree across by: its height, and how many entries each of
+/// its nodes holds, a node before its children and those in order.
+impl<K, V> BTreeMap<K, V> {
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_shape(&self, counted: &mut dyn FnMut(usize)) -> usize {
+        fn walk<'a, K: 'a, V: 'a>(
+            node: NodeRef<marker::Immut<'a>, K, V, marker::LeafOrInternal>,
+            counted: &mut dyn FnMut(usize),
+        ) {
+            counted(node.len());
+            if let Internal(internal) = node.force() {
+                let mut edge = internal.first_edge();
+                loop {
+                    walk(edge.descend(), counted);
+                    match edge.right_kv() {
+                        Ok(kv) => edge = kv.right_edge(),
+                        Err(_) => break,
+                    }
+                }
+            }
+        }
+        match &self.root {
+            None => {
+                counted(0);
+                0
+            }
+            Some(root) => {
+                walk(root.reborrow(), counted);
+                root.height()
+            }
+        }
+    }
+
+    /// The map of a tree of `height` whose nodes hold as many entries as `counts` gives, in the
+    /// order `rydshift_shape` gives them, filled with `entries` in order: none where they are of
+    /// no tree or there are too few of either.
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_shaped(
+        height: usize,
+        counts: &mut dyn Iterator<Item = usize>,
+        entries: &mut dyn Iterator<Item = (K, V)>,
+    ) -> Option<BTreeMap<K, V>> {
+        fn subtree<K, V>(
+            height: usize,
+            counts: &mut dyn Iterator<Item = usize>,
+            entries: &mut dyn Iterator<Item = (K, V)>,
+        ) -> Option<BTreeMap<K, V>> {
+            let count = counts.next().filter(|count| *count <= node::CAPACITY)?;
+            let Some(below) = height.checked_sub(1) else {
+                let mut tree = BTreeMap::new();
+                let Leaf(mut leaf) = tree.root.insert(Root::new(Global)).borrow_mut().force() else {
+                    return None;
+                };
+                for _ in 0..count {
+                    let (key, value) = entries.next()?;
+                    leaf.push(key, value);
+                    tree.length += 1;
+                }
+                return Some(tree);
+            };
+            if count == 0 {
+                return None;
+            }
+            let mut tree = subtree(below, counts, entries)?;
+            tree.root.as_mut()?.push_internal_level(Global);
+            for _ in 0..count {
+                let (key, value) = entries.next()?;
+                let mut child = ManuallyDrop::new(subtree(below, counts, entries)?);
+                let edge = child.root.take()?;
+                let Internal(mut node) = tree.root.as_mut()?.borrow_mut().force() else {
+                    return None;
+                };
+                node.push(key, value, edge);
+                tree.length += 1 + child.length;
+            }
+            Some(tree)
+        }
+        let tree = subtree(height, counts, entries)?;
+        Some(if tree.is_empty() { BTreeMap::new() } else { tree })
+    }
+}

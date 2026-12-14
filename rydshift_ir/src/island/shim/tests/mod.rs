@@ -282,7 +282,7 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
     assert!(support.contains("pub fn guarded<") && support.contains("pub fn answered<"));
     assert!(support.ends_with('}'));
     assert_eq!(wire_module(), "#[doc(hidden)] pub mod __rydshift_wire;");
-    let files = wire_files(Path::new("/crate/src/lib.rs"));
+    let files = wire_files(Path::new("/crate/src/lib.rs"), &BTreeSet::from([9, 12]));
     let file = |name: &str| {
         files
             .iter()
@@ -290,7 +290,7 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
             .map(|file| file.source.as_str())
             .unwrap_or_default()
     };
-    assert_eq!(files.len(), 30);
+    assert_eq!(files.len(), 34);
     for (name, named) in [
         ("mod.rs", "pub trait Encode"),
         ("mod.rs", "pub mod give;"),
@@ -331,7 +331,12 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
         ("mod.rs", "pub mod lend;"),
         ("lend.rs", "pub trait Lent<"),
         ("lend.rs", "pub trait LentMut<"),
-        ("mod.rs", "pub mod ordered;"),
+        ("mod.rs", "#[cfg(rydshift_tables)]\npub mod ordered;"),
+        ("mod.rs", "pub mod wrapped;"),
+        ("sequences.rs", "for LinkedList<Element>"),
+        ("sequences/deque.rs", "for VecDeque<Element>"),
+        ("tuples.rs", "Field8 field8 8) }"),
+        ("tuples.rs", "Field11 field11 11) }"),
         ("mod.rs", "pub mod paths;"),
         ("mod.rs", "pub mod exit_code;"),
         ("exit_code.rs", "impl Decode for ExitCode {"),
@@ -340,7 +345,7 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
         ("paths.rs", "impl<'held> Lent<'held> for &'held Path {"),
         (
             "ordered.rs",
-            "impl<Key: Decode + Ord, Value: Decode> Decode for BTreeMap<",
+            "impl<Key: Decode, Value: Decode> Decode for BTreeMap<",
         ),
         ("handle.rs", "pub struct Address("),
         ("handle.rs", "pub fn give<"),

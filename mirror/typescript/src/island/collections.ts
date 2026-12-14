@@ -1,0 +1,209 @@
+// The codecs of the standard library's collections, the same for an island and for a worker's
+// message: each is written with what its Rust keeps beside its elements (a buffer's room, a
+// table's buckets, a tree's nodes), so the side that reads it makes the same collection, and
+// neither hashes nor compares a key to make it.
+
+import { BinaryHeap } from "../collections/binary-heap/binary-heap.ts";
+import { type BTreeMap, newBTreeMap } from "../collections/btree-map/btree-map.ts";
+import { countsOf, shapeOf, treeOf } from "../collections/btree-map/tree/shape.ts";
+import { BTreeSet } from "../collections/btree-set/btree-set.ts";
+import { HashMap } from "../collections/hash-map/hash-map.ts";
+import type { Group } from "../collections/hash-map/raw/group.ts";
+import { readStore, writeStore } from "../collections/hash-map/store/copy.ts";
+import { HashSet } from "../collections/hash-set/hash-set.ts";
+import { LinkedList, pushBack as pushBackLinkedList } from "../collections/linked-list/linked-list.ts";
+import { elements, ringOf, type VecDeque, zeroSized } from "../collections/vec-deque/vec-deque.ts";
+import type { BuildHasher } from "../hash/build.ts";
+import type { Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
+import { bufferOf, made } from "../vec/capacity.ts";
+import {
+  ownedVec,
+  present,
+  type Reader,
+  readU32,
+  readU64,
+  readU8,
+  type Wire,
+  type Writer,
+  writeLength,
+  writeU64,
+  writeU8,
+} from "./wire.ts";
+
+/**
+ * What a collection whose keys have no impl of a trait is handed for it: it was never given a
+ * key, so nothing asks it.
+ */
+function unasked(trait: string): never {
+  throw new Error(`a collection asked for the ${trait} of keys that have none, and it holds no key`);
+}
+
+function unhashed<K>(): Hash<K> {
+  return { hash: () => unasked("Hash") };
+}
+
+function unequal<K>(): PartialEq<K> {
+  return { eq: () => unasked("PartialEq") };
+}
+
+function unordered<K>(): Ord<K> {
+  return { cmp: () => unasked("Ord") };
+}
+
+function uncompared<K>(): PartialOrd<K> {
+  return { partialCmp: () => unasked("PartialOrd") };
+}
+
+function unbuilt<S>(): BuildHasher<S> {
+  return { buildHasher: () => unasked("BuildHasher") };
+}
+
+/** A `VecDeque<T>`: its elements in order and its buffer, as a vector's, and where they begin in
+ * it, which the deque keeps across the copy as a move keeps it. */
+export function vecDeque<T>(element: Wire<T>): Wire<VecDeque<T>> {
+  const values = ownedVec(element);
+  return {
+    encode(writer, deque) {
+      values.encode(writer, intoBuffer(deque));
+      writeU64(writer, zeroSized(deque) ? deque.zeroHead : BigInt(deque.head));
+    },
+    decode(reader) {
+      const held = values.decode(reader);
+      const head = readU64(reader);
+      const deque = ringOf(held, 0, bufferOf(held));
+      if (zeroSized(deque)) {
+        deque.zeroHead = head;
+        return deque;
+      }
+      return ringOf(held, Number(head), bufferOf(held));
+    },
+  };
+}
+
+/** A `LinkedList<T>`: its length, then its elements front to back. */
+export function linkedList<T>(element: Wire<T>): Wire<LinkedList<T>> {
+  return {
+    encode(writer, list) {
+      writeLength(writer, list.len);
+      for (const value of list) element.encode(writer, value);
+    },
+    decode(reader) {
+      const list = new LinkedList<T>();
+      const length = readU32(reader);
+      for (let index = 0; index < length; index += 1) pushBackLinkedList(list, element.decode(reader));
+      return list;
+    },
+  };
+}
+
+/** The deque's elements in order, in an array that holds its buffer. */
+function intoBuffer<T>(deque: VecDeque<T>): T[] {
+  const held = elements(deque);
+  return deque.buffer === undefined ? held : made(held, deque.buffer.layout, deque.buffer.cap);
+}
+
+/** A `BinaryHeap<T>`: its vector, in the order of the heap, which needs no comparison to keep. */
+export function binaryHeap<T>(element: Wire<T>, order: PartialOrd<T> | undefined): Wire<BinaryHeap<T>> {
+  const values = ownedVec(element);
+  return {
+    encode(writer, heap) {
+      values.encode(writer, heap.values);
+    },
+    decode(reader) {
+      const heap = new BinaryHeap(order ?? uncompared<T>());
+      heap.values = values.decode(reader);
+      return heap;
+    },
+  };
+}
+
+/** A `HashMap<K, V, S>`: what builds its hashers, then its table, bucket by bucket. */
+export function hashMap<K, V, S>(
+  key: Wire<K>,
+  value: Wire<V>,
+  state: Wire<S>,
+  keyHash: Hash<K> | undefined,
+  keyEq: PartialEq<K> | undefined,
+  build: BuildHasher<S> | undefined,
+  group: Group,
+): Wire<HashMap<K, V, S>> {
+  const entry = {
+    write(writer: Writer, entryKey: K, entryValue: V): undefined {
+      key.encode(writer, entryKey);
+      value.encode(writer, entryValue);
+    },
+    read(reader: Reader): { key: K; value: V } {
+      const readKey = key.decode(reader);
+      return { key: readKey, value: value.decode(reader) };
+    },
+  };
+  return {
+    encode(writer, map) {
+      state.encode(writer, map.state);
+      writeStore(writer, map.store, entry);
+    },
+    decode(reader) {
+      const kept = state.decode(reader);
+      const store = readStore(reader, group, entry, keyHash?.primitiveKey === true);
+      return new HashMap(keyHash ?? unhashed<K>(), keyEq ?? unequal<K>(), kept, build ?? unbuilt<S>(), store);
+    },
+  };
+}
+
+/** A `HashSet<T, S>`: the map of its elements. */
+export function hashSet<T, S>(
+  element: Wire<T>,
+  state: Wire<S>,
+  hash: Hash<T> | undefined,
+  eq: PartialEq<T> | undefined,
+  build: BuildHasher<S> | undefined,
+  group: Group,
+): Wire<HashSet<T, S>> {
+  const map = hashMap(element, present, state, hash, eq, build, group);
+  return {
+    encode(writer, set) {
+      map.encode(writer, set.map);
+    },
+    decode: (reader) => new HashSet(map.decode(reader)),
+  };
+}
+
+/** A `BTreeMap<K, V>`: its length, its tree node by node, then its entries in order. */
+export function btreeMap<K, V>(key: Wire<K>, value: Wire<V>, keyOrd: Ord<K> | undefined): Wire<BTreeMap<K, V>> {
+  return {
+    encode(writer, tree) {
+      writeLength(writer, tree.length);
+      const counts = tree.root === null ? [0] : countsOf(tree.root);
+      writeU8(writer, tree.root?.height ?? 0);
+      for (const count of counts) writeU8(writer, count);
+      for (const [entryKey, entryValue] of tree) {
+        key.encode(writer, entryKey);
+        value.encode(writer, entryValue);
+      }
+    },
+    decode(reader) {
+      const tree = newBTreeMap<K, V>(keyOrd ?? unordered<K>());
+      const length = readU32(reader);
+      const shape = shapeOf(readU8(reader), () => readU8(reader));
+      const root = treeOf<K, V>(shape, () => {
+        const entryKey = key.decode(reader);
+        return [entryKey, value.decode(reader)];
+      });
+      if (length > 0) tree.root = root;
+      tree.length = length;
+      return tree;
+    },
+  };
+}
+
+/** A `BTreeSet<T>`: the map of its elements. */
+export function btreeSet<T>(element: Wire<T>, ord: Ord<T> | undefined): Wire<BTreeSet<T>> {
+  const order = ord ?? unordered<T>();
+  const map = btreeMap(element, present, order);
+  return {
+    encode(writer, set) {
+      map.encode(writer, set.map);
+    },
+    decode: (reader) => new BTreeSet(map.decode(reader), order),
+  };
+}

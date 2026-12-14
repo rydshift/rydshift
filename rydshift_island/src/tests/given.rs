@@ -2,7 +2,7 @@
 //! where it is, and a container of them, which gives each as an error given back is.
 
 use std::io::{self, ErrorKind};
-use std::{borrow::ToOwned, collections::BTreeMap, string::ToString};
+use std::{borrow::ToOwned, collections::LinkedList, string::ToString};
 use std::{format, string::String, vec, vec::Vec};
 
 use super::io::{Payload, given, host, kept_at, released, tagged, text};
@@ -76,15 +76,14 @@ fn what_holds_errors_gives_each_as_an_error_is_given() {
     let some = give(Some(io::Error::from_raw_os_error(2)));
     assert_eq!(some, [vec![1], tagged(0, &[&2_i32.to_le_bytes()])].concat());
 
-    let mut map = BTreeMap::new();
-    map.insert(3_u8, io::Error::other(Payload("mapped")));
-    let bytes = give(map);
+    let listed = LinkedList::from([(3_u8, io::Error::other(Payload("listed")))]);
+    let bytes = give(listed);
     assert_eq!(bytes.get(..6), Some(&[1, 0, 0, 0, 3, 5][..]));
     let (address, _, _) = kept_at(&bytes);
     assert_eq!(
         // SAFETY: the island keeps the payload of the error it gave back.
         unsafe { error::with(address, |payload| payload.to_string()) },
-        Ok("mapped".to_owned())
+        Ok("listed".to_owned())
     );
     // SAFETY: the host lets go of it.
     unsafe { error::release(address) };

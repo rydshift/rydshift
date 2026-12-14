@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { insert as insertBTreeMap, newBTreeMap } from "../src/collections/btree-map/btree-map.ts";
+import { countsOf } from "../src/collections/btree-map/tree/shape.ts";
 import { newBinaryHeap, push as pushBinaryHeap } from "../src/collections/binary-heap/binary-heap.ts";
 import {
   capacity as capacityHashMap,
@@ -16,19 +17,16 @@ import { BuildHasherBuildHasherDefault, BuildHasherDefault } from "../src/hash/b
 import { writeI32 as writeI32Hasher } from "../src/hash/hash.ts";
 import { newDefaultHasher } from "../src/hash/sip.ts";
 import { i32, u32 } from "../src/island/codec.ts";
+import { binaryHeap, btreeMap, hashMap, vecDeque } from "../src/island/collections.ts";
 import {
-  binaryHeap,
   bound,
-  btreeMap,
   buildHasherDefault,
   cell,
-  copiedHashMap,
   cow,
   duration,
   randomState,
   rangeInclusive,
   refCell,
-  vecDeque,
 } from "../src/island/messages.ts";
 import { finish, Reader, string, type Wire, Writer, written } from "../src/island/wire.ts";
 import type { Hash, Ord, PartialEq, PartialOrd } from "../src/lang/traits.ts";
@@ -88,8 +86,8 @@ describe("the codecs of a worker's messages", () => {
     const map = newHashMap<number, number>(NumberHash, NumberEq, ENTRY_LAYOUT, WIDE);
     for (let key = 0; key < 40; key += 1) insertHashMap(map, key * 7, key);
     for (let key = 0; key < 40; key += 3) removeHashMap(map, key * 7);
-    const sending = copiedHashMap(i32, i32, randomState, NumberHash, NumberEq, undefined, WIDE);
-    const receiving = copiedHashMap(i32, i32, randomState, unaskedHash, NumberEq, undefined, WIDE);
+    const sending = hashMap(i32, i32, randomState, NumberHash, NumberEq, undefined, WIDE);
+    const receiving = hashMap(i32, i32, randomState, unaskedHash, NumberEq, undefined, WIDE);
     const copy = copied(sending, receiving, map);
     expect(entries(copy)).toStrictEqual(entries(map));
     expect(capacityHashMap(copy)).toBe(capacityHashMap(map));
@@ -101,7 +99,7 @@ describe("the codecs of a worker's messages", () => {
     const map = withCapacityAndHasher<number, number, BuildHasherDefault>(3, new BuildHasherDefault(), NumberHash, NumberEq, build, ENTRY_LAYOUT, WIDE);
     for (let key = 0; key < 25; key += 1) insertHashMap(map, key * 31, key);
     removeHashMap(map, 31);
-    const codec = copiedHashMap(i32, i32, buildHasherDefault, NumberHash, NumberEq, build, WIDE);
+    const codec = hashMap(i32, i32, buildHasherDefault, NumberHash, NumberEq, build, WIDE);
     const copy = copied(codec, codec, map);
     expect(entries(copy)).toStrictEqual(entries(map));
     // The copy goes on as the original does.
@@ -113,12 +111,19 @@ describe("the codecs of a worker's messages", () => {
     expect(capacityHashMap(copy)).toBe(capacityHashMap(map));
   });
 
-  it("copies a tree in order without comparing a key", () => {
+  it("copies a tree node by node without comparing a key", () => {
     const tree = newBTreeMap<number, string>(NumberOrd);
-    for (const key of [5, 3, 9, 1, 7, 2, 8]) insertBTreeMap(tree, key, `${key}`);
+    for (let key = 0; key < 150; key += 1) insertBTreeMap(tree, (key * 7) % 150, `${key}`);
+    if (tree.root === null) throw new Error("the tree has nodes");
     const copy = copied(btreeMap(i32, string, NumberOrd), btreeMap(i32, string, unaskedOrd), tree);
     expect(Array.from(copy)).toStrictEqual(Array.from(tree));
-    expect(copy.length).toBe(7);
+    expect(copy.length).toBe(150);
+    if (copy.root === null) throw new Error("the copy has nodes");
+    expect(countsOf(copy.root)).toStrictEqual(countsOf(tree.root));
+    expect(copy.root.height).toBe(tree.root.height);
+    // A tree of no pairs is one of no nodes.
+    const none = copied(btreeMap(i32, string, NumberOrd), btreeMap(i32, string, NumberOrd), newBTreeMap<number, string>(NumberOrd));
+    expect(none.root).toBe(null);
   });
 
   it("copies a deque and a heap with their room and order", () => {

@@ -25,10 +25,9 @@ pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> St
             None => format!("{path} => {{ {}}} ", encode(&format!("{tag}_u8"))),
         }
     };
-    // A container of any number of values, each written as it is moved out.
-    let through = |function: &str, inner: &Given| {
+    let writer = |inner: &Given| {
         format!(
-            "{wire}::{function}({value}, {output}, |given{depth}, written{depth}| {{ {}crate::__rydshift_extern_core::result::Result::Ok(()) }})?; ",
+            "|given{depth}, written{depth}| {{ {}crate::__rydshift_extern_core::result::Result::Ok(()) }}",
             give(
                 inner,
                 &format!("given{depth}"),
@@ -36,6 +35,15 @@ pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> St
                 depth.saturating_add(1)
             )
         )
+    };
+    // A container of any number of values, each written as it is moved out.
+    let through = |function: &str, inners: &[&Given]| {
+        let writers = inners
+            .iter()
+            .map(|inner| writer(inner))
+            .collect::<Vec<_>>()
+            .join(", ");
+        format!("{wire}::{function}({value}, {output}, {writers})?; ")
     };
     match given {
         Shape::Part(GivenPart::Encoded | GivenPart::Held) => given_value(value),
@@ -95,10 +103,18 @@ pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> St
                 .collect::<String>();
             format!("{{ let ({},) = {value}; {written}}} ", names.join(", "))
         }
-        Shape::Vec(inner) => through("parts::give_vec", inner),
-        Shape::Slice(inner) => through("parts::give_slice", inner),
-        Shape::BTreeMap(inner) => through("parts::give_map", inner),
-        Shape::HashMap(inner) => through("hashed::give_hash_map", inner),
+        Shape::Vec(inner) => through("parts::give_vec", &[inner]),
+        Shape::Slice(inner) => through("parts::give_slice", &[inner]),
+        Shape::VecDeque(inner) => through("sequences::give_deque", &[inner]),
+        Shape::LinkedList(inner) => through("sequences::give_list", &[inner]),
+        Shape::BinaryHeap(inner) => through("sequences::give_heap", &[inner]),
+        Shape::BTreeMap(key, value) => through("ordered::give_map", &[key, value]),
+        Shape::BTreeSet(inner) => through("ordered::give_set", &[inner]),
+        Shape::HashMap(hashed) => through(
+            "hashed::give_hash_map",
+            &[&hashed.state, &hashed.key, &hashed.value],
+        ),
+        Shape::HashSet(inner, state) => through("hashed::give_hash_set", &[state, inner]),
         // A range is its start, then its end.
         Shape::Range(inner) => {
             let (start, end) = (format!("given{depth}_0"), format!("given{depth}_1"));

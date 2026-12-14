@@ -61,8 +61,18 @@ pub(super) fn take(taken: &Taken, input: &str, depth: usize) -> String {
         ),
         Shape::Slice(inner) => through("parts::take_slice", inner),
         Shape::Array(inner) => through("parts::take_array", inner),
-        Shape::BTreeMap(inner) => through("parts::take_map", inner),
-        Shape::HashMap(inner) => through("hashed::take_hash_map", inner),
+        Shape::VecDeque(inner) => through("sequences::take_deque", inner),
+        Shape::LinkedList(inner) => through("sequences::take_list", inner),
+        Shape::BinaryHeap(inner) => through("sequences::take_heap", inner),
+        Shape::BTreeMap(key, value) => of_two("ordered::take_map", key, value),
+        Shape::BTreeSet(inner) => through("ordered::take_set", inner),
+        Shape::HashMap(hashed) => format!(
+            "{wire}::hashed::take_hash_map({input}, {}, {}, {})?",
+            reader(&hashed.state),
+            reader(&hashed.key),
+            reader(&hashed.value)
+        ),
+        Shape::HashSet(inner, state) => of_two("hashed::take_hash_set", state, inner),
         Shape::Range(inner) => through("parts::take_range", inner),
     }
 }

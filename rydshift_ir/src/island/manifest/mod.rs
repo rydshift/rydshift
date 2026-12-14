@@ -1,7 +1,7 @@
 //! What the build of a crate's island is told. The session that analysed the crate writes it;
 //! the session that compiles the island and the build that checks the result read it.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::path::PathBuf;
 
@@ -215,6 +215,8 @@ pub struct Hosted {
     /// The source file of the linked crate's root module.
     pub root: PathBuf,
     pub records: Vec<(SymbolId, Record)>,
+    /// The lengths of the tuples those hold that are longer than the codec's own.
+    pub tuples: BTreeSet<usize>,
 }
 
 /// `records` with each of `more` merged in: the codec of a type one crate writes crosses every
@@ -253,7 +255,8 @@ pub struct IslandBuild {
     /// The source file of the crate's root module.
     pub root: PathBuf,
     pub injections: Vec<Injection>,
-    pub files: Vec<SourceFile>,
+    /// The lengths of the tuples that cross that are longer than the codec's own.
+    pub tuples: BTreeSet<usize>,
     /// The structs and enums whose codecs are written into the crate.
     pub records: Vec<(SymbolId, Record)>,
     /// Those of them that cross as the payload of an `io::Error`, by rustc's identity of each.
@@ -289,7 +292,7 @@ impl IslandBuild {
             exports: self.exports,
             root: self.root,
             injections: self.injections,
-            files: self.files,
+            tuples: self.tuples,
             records: self.records,
             hosted: self.hosted,
             layouts: self.layouts,
@@ -330,7 +333,8 @@ pub struct Manifest {
     /// The source file of the crate's root module.
     pub root: PathBuf,
     pub injections: Vec<Injection>,
-    pub files: Vec<SourceFile>,
+    /// The lengths of the tuples that cross that are longer than the codec's own.
+    pub tuples: BTreeSet<usize>,
     /// The structs and enums whose codecs are written into the crate, its own and those of the
     /// crates that write into it.
     pub records: Vec<(SymbolId, Record)>,

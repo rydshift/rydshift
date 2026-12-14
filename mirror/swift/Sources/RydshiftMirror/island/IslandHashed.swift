@@ -1,8 +1,118 @@
-// The codecs of a hash map and set of `RandomState`, and of the state itself: the state's keys,
-// the room the collection has, then, from the island, the size of an entry its table grows by,
-// then its length and each key and its value, or each element, in the order it iterates. Both
-// sides keep such a collection's entries in the order they were inserted, so its entries inserted
-// again in that order, with the same keys and room, are the same collection.
+// The codecs of a hash map and set, and of what makes their hashers: the collection's hasher, then
+// the size of an entry and how many buckets its table has, its length, and how its table places
+// its entries: in the order they were inserted, each after its hash, or where their hashes put
+// them, as the control byte of each bucket and then the entries of the full ones. The table is
+// made again of those, so it grows, iterates and probes as the one it is a copy of, and no key is
+// hashed or compared to make it.
+
+/// How the keys of a hash map or set that crosses hash and compare once the program holds it.
+public struct IslandHashing<Key, State> {
+    let hashOf: (State, Key) throws(Panic) -> UInt64
+    let keyEq: (Key, Key, Location) throws(Panic) -> Swift.Bool
+
+    public init<Hashing: HashWitness, Comparing: PartialEqWitness, Building: BuildHasherWitness>(
+        _ hashing: Hashing.Type, _ comparing: Comparing.Type, _ building: Building.Type
+    ) where Hashing.Value == Key, Comparing.Value == Key, Comparing.Other == Key, Building.Value == State {
+        hashOf = { (state: State, key: Key) throws(Panic) in try Building.hashOne(state, key, Hashing.self) }
+        keyEq = { (key: Key, other: Key, location: Location) throws(Panic) in
+            try Comparing.eq(key, other, at: location)
+        }
+    }
+
+    private init() {
+        hashOf = { (_: State, _: Key) throws(Panic) in
+            fatalError("rydshift: a hash map of keys with no hash hashes one")
+        }
+        keyEq = { (_: Key, _: Key, _: Location) throws(Panic) in
+            fatalError("rydshift: a hash map of keys with no equality compares two")
+        }
+    }
+
+    /// Of keys that do not hash: the collection was never given one.
+    public static var unasked: IslandHashing<Key, State> { IslandHashing() }
+}
+
+/// The codec of `BuildHasherDefault<H>`, which holds nothing.
+public enum IslandDefaultedHashers<Hasher> {
+    public static var codec: IslandCodec<BuildHasherDefault<Hasher>> {
+        IslandCodec(
+            encode: { (_: BuildHasherDefault<Hasher>, _: inout IslandWriter) throws(Panic) in },
+            decode: { (_: inout IslandReader) throws(Panic) -> BuildHasherDefault<Hasher> in BuildHasherDefault() })
+    }
+}
+
+/// The entries come in the order they were inserted, each after its hash.
+private let hashed: UInt8 = 1
+/// The entries are where their hashes put them.
+private let placed: UInt8 = 2
+/// What stands for the size of an entry where the code that made the table was told none.
+private let unsized = UInt64.max
+
+extension RawTable {
+    /// Writes how the table is laid out, then each of its entries as `entry` writes one.
+    func write(
+        _ writer: inout IslandWriter, _ entry: (Element, inout IslandWriter) throws(Panic) -> Void
+    ) throws(Panic) {
+        writer.number(itemSize.map { (size: Swift.Int) in UInt64(size) } ?? unsized)
+        writer.number(UInt64(bucketMask == 0 ? 0 : buckets))
+        try writer.length(items)
+        if let inserted {
+            writer.number(hashed)
+            for index in fullIndices() {
+                writer.number(inserted.hashes[index])
+                try entry(item(index), &writer)
+            }
+            return
+        }
+        writer.number(placed)
+        writer.raw(ctrl[..<slots.count])
+        for slot in slots {
+            if let held = slot { try entry(held, &writer) }
+        }
+    }
+
+    /// The table `write` wrote, whose entries `entry` reads.
+    static func read(
+        _ group: TableGroup, _ reader: inout IslandReader,
+        _ entry: (inout IslandReader) throws(Panic) -> Element
+    ) throws(Panic) -> RawTable<Element> {
+        let written = try reader.number(UInt64.self)
+        let counted = try reader.number(UInt64.self)
+        let length = try reader.length()
+        guard let buckets = Swift.Int(exactly: counted), buckets == 0 || (buckets >= 4 && buckets.nonzeroBitCount == 1),
+              written == unsized || Swift.Int(exactly: written) != nil
+        else { fatalError("rydshift: a hash table of the island's answer has \(counted) buckets of \(written) bytes") }
+        let size = written == unsized ? nil : Swift.Int(written)
+        let table: RawTable<Element>
+        switch try reader.number(UInt8.self) {
+        case hashed:
+            table = buckets == 0 ? .empty(group, size, inInsertionOrder: true) : .insertedOfBuckets(group, size, buckets)
+            guard length <= table.growthLeft else {
+                fatalError("rydshift: a hash table of the island's answer holds \(length) entries in \(buckets) buckets")
+            }
+            for _ in 0..<length {
+                let hash = try reader.number(UInt64.self)
+                _ = table.place(hash, try entry(&reader))
+            }
+        case placed:
+            table = buckets == 0 ? .empty(group, size) : .ofBuckets(group, size, buckets)
+            for (index, tag) in try reader.take(buckets).enumerated() where tag != TableGroup.empty {
+                // A bucket an entry was taken out of gives no room back.
+                table.setCtrl(index, tag)
+                table.growthLeft -= 1
+                if tag == TableGroup.deleted { continue }
+                table.slots[index] = try entry(&reader)
+                table.items += 1
+            }
+        case let kind:
+            fatalError("rydshift: the byte \(kind) of the island's answer names no store of a hash table")
+        }
+        guard table.items == length, table.growthLeft >= 0 else {
+            fatalError("rydshift: a hash table of the island's answer holds \(table.items) entries, and says \(length)")
+        }
+        return table
+    }
+}
 
 extension IslandCodecs {
     /// `RandomState`: its keys.
@@ -18,75 +128,44 @@ extension IslandCodecs {
             })
     }
 
-    /// `HashMap<K, V>` of `RandomState`, whose keys `Hashing` hashes and `Comparing` compares once
-    /// the program holds it.
-    public static func hashMap<Key, Payload, Hashing: HashWitness, Comparing: PartialEqWitness>(
-        _ key: IslandCodec<Key>, _ value: IslandCodec<Payload>, _ hashing: Hashing.Type,
-        _ comparing: Comparing.Type, _ group: TableGroup
-    ) -> IslandCodec<HashMap<Key, Payload, RandomState>>
-    where Hashing.Value == Key, Comparing.Value == Key, Comparing.Other == Key {
+    /// `HashMap<K, V, S>`, whose keys `keys` hashes and compares once the program holds it.
+    public static func hashMap<Key, Payload, State>(
+        _ key: IslandCodec<Key>, _ value: IslandCodec<Payload>, _ state: IslandCodec<State>, _ group: TableGroup,
+        keys: IslandHashing<Key, State> = .unasked
+    ) -> IslandCodec<HashMap<Key, Payload, State>> {
         IslandCodec(
-            encode: { (map: HashMap<Key, Payload, RandomState>, writer: inout IslandWriter) throws(Panic) in
-                let entries = map.entries
-                try IslandCodecs.room(map.state, map.capacity, entries.count, &writer)
-                for entry in entries {
+            encode: { (map: HashMap<Key, Payload, State>, writer: inout IslandWriter) throws(Panic) in
+                try state.encode(map.state, &writer)
+                try map.table.write(&writer) {
+                    (entry: (key: Key, value: Payload), writer: inout IslandWriter) throws(Panic) in
                     try key.encode(entry.key, &writer)
                     try value.encode(entry.value, &writer)
                 }
             },
-            decode: { (reader: inout IslandReader) throws(Panic) -> HashMap<Key, Payload, RandomState> in
-                let (state, capacity, size, length) = try IslandCodecs.room(&reader)
-                let map = try HashMap<Key, Payload, RandomState>.with(
-                    state: state, capacity: capacity, hashing, comparing, RandomState.BuildHasher.self, size,
-                    group)
-                for _ in 0..<length {
-                    let held = try key.decode(&reader)
-                    guard try map.insert(held, try value.decode(&reader)) == nil else {
-                        fatalError("rydshift: the island's answer has a hash map with a key twice")
-                    }
+            decode: { (reader: inout IslandReader) throws(Panic) -> HashMap<Key, Payload, State> in
+                let held = try state.decode(&reader)
+                let table = try RawTable<(key: Key, value: Payload)>.read(group, &reader) {
+                    (reader: inout IslandReader) throws(Panic) in
+                    let found = try key.decode(&reader)
+                    return (key: found, value: try value.decode(&reader))
                 }
-                return map
+                return HashMap(
+                    held, { (key: Key) throws(Panic) in try keys.hashOf(held, key) }, keys.keyEq, table)
             })
     }
 
-    /// `HashSet<T>` of `RandomState`: the map of its elements.
-    public static func hashSet<Element, Hashing: HashWitness, Comparing: PartialEqWitness>(
-        _ element: IslandCodec<Element>, _ hashing: Hashing.Type, _ comparing: Comparing.Type,
-        _ group: TableGroup
-    ) -> IslandCodec<HashSet<Element, RandomState>>
-    where Hashing.Value == Element, Comparing.Value == Element, Comparing.Other == Element {
-        let map = hashMap(element, IslandCodecs.unit, hashing, comparing, group)
+    /// `HashSet<T, S>`: the map of its elements.
+    public static func hashSet<Element, State>(
+        _ element: IslandCodec<Element>, _ state: IslandCodec<State>, _ group: TableGroup,
+        keys: IslandHashing<Element, State> = .unasked
+    ) -> IslandCodec<HashSet<Element, State>> {
+        let map = hashMap(element, IslandCodecs.unit, state, group, keys: keys)
         return IslandCodec(
-            encode: { (set: HashSet<Element, RandomState>, writer: inout IslandWriter) throws(Panic) in
+            encode: { (set: HashSet<Element, State>, writer: inout IslandWriter) throws(Panic) in
                 try map.encode(set.map, &writer)
             },
-            decode: { (reader: inout IslandReader) throws(Panic) -> HashSet<Element, RandomState> in
+            decode: { (reader: inout IslandReader) throws(Panic) -> HashSet<Element, State> in
                 HashSet(try map.decode(&reader))
             })
-    }
-
-    /// What comes before a collection's entries, as the program writes it: its state, its room
-    /// and its length. The island knows the size of an entry as its own.
-    static func room(
-        _ state: RandomState, _ capacity: Swift.UInt, _ length: Swift.Int, _ writer: inout IslandWriter
-    ) throws(Panic) {
-        try randomState.encode(state, &writer)
-        writer.number(UInt64(capacity))
-        try writer.length(length)
-    }
-
-    /// What comes before a collection's entries, as the island writes it: its state, its room, the
-    /// size of an entry its table grows by, and its length, which the room holds.
-    static func room(
-        _ reader: inout IslandReader
-    ) throws(Panic) -> (RandomState, Swift.UInt, Swift.Int, Swift.Int) {
-        let state = try randomState.decode(&reader)
-        let rawCapacity = try reader.number(UInt64.self)
-        let rawSize = try reader.number(UInt64.self)
-        let length = try reader.length()
-        guard let capacity = Swift.UInt(exactly: rawCapacity), capacity >= Swift.UInt(length),
-              let size = Swift.Int(exactly: rawSize)
-        else { fatalError("rydshift: the island's answer has an invalid hash table room or entry size") }
-        return (state, capacity, size, length)
     }
 }

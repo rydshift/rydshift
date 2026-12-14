@@ -1,0 +1,24 @@
+
+/// What rydshift's islands copy a deque's buffer across by: where in it the elements begin.
+impl<T> VecDeque<T> {
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_head(&self) -> usize {
+        self.head.as_index()
+    }
+
+    /// An empty deque of a buffer of `capacity`, whose next element at the back goes to `head`:
+    /// none where the buffer has no such place or there is no room for it.
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_headed(capacity: usize, head: usize) -> Option<VecDeque<T>> {
+        let sized = !<T>::IS_ZST;
+        if sized && head >= capacity && head != 0 {
+            return None;
+        }
+        let capacity = if sized { capacity } else { 0 };
+        let mut deque = VecDeque::try_with_capacity(capacity).ok()?;
+        deque.head = WrappedIndex::from_arbitrary_number(head);
+        Some(deque)
+    }
+}

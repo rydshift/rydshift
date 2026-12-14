@@ -5,11 +5,10 @@
 //! same way, so what holds such a value at any depth is given as the value is.
 
 use crate::__rydshift_extern_std::borrow::Cow;
-use crate::__rydshift_extern_std::collections::{BTreeMap, BTreeSet};
 use crate::__rydshift_extern_std::ops::Range;
 use crate::__rydshift_extern_std::{borrow::ToOwned, boxed::Box, string::String, vec::Vec};
 
-use super::parts::{give_map, give_slice, give_vec};
+use super::parts::{give_slice, give_vec};
 use super::{Encode, TooLong};
 
 /// A value a function gives back or was lent to change, written by value.
@@ -94,13 +93,6 @@ where
     }
 }
 
-/// An ordered set's elements are compared by the standard library alone, so none moves.
-impl<Element: Encode> Give for BTreeSet<Element> {
-    fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        self.encode(output)
-    }
-}
-
 impl<Value: Give> Give for Box<Value> {
     fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
         (*self).give(output)
@@ -174,34 +166,4 @@ impl<Index: Give> Give for Range<Index> {
         self.start.give(output)?;
         self.end.give(output)
     }
-}
-
-/// An ordered map's keys are compared by the standard library alone, so only its values move.
-impl<Key: Encode, Value: Give> Give for BTreeMap<Key, Value> {
-    fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        give_map(self, output, Value::give)
-    }
-}
-
-macro_rules! tuples {
-    ($(($($field:ident $name:ident),+))*) => {$(
-        impl<$($field: Give),+> Give for ($($field,)+) {
-            fn give(self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-                let ($($name,)+) = self;
-                $($name.give(output)?;)+
-                Ok(())
-            }
-        }
-    )*};
-}
-
-tuples! {
-    (First first)
-    (First first, Second second)
-    (First first, Second second, Third third)
-    (First first, Second second, Third third, Fourth fourth)
-    (First first, Second second, Third third, Fourth fourth, Fifth fifth)
-    (First first, Second second, Third third, Fourth fourth, Fifth fifth, Sixth sixth)
-    (First first, Second second, Third third, Fourth fourth, Fifth fifth, Sixth sixth, Seventh seventh)
-    (First first, Second second, Third third, Fourth fourth, Fifth fifth, Sixth sixth, Seventh seventh, Eighth eighth)
 }

@@ -144,9 +144,11 @@ fn kept_values_inside_what_a_function_takes_are_each_moved_out() {
 #[test]
 fn kept_values_inside_what_a_function_changes_are_given_back_however_the_call_ends() {
     let crossing = Crossing::Bytes {
-        params: vec![Lend::ChangedParts(Shape::HashMap(Box::new(Shape::Part(
-            TakenPart::Moved,
-        ))))],
+        params: vec![Lend::ChangedParts(Shape::hash_map(
+            Shape::Part(TakenPart::Encoded),
+            Shape::Part(TakenPart::Encoded),
+            Shape::Part(TakenPart::Moved),
+        ))],
         output: Given::ENCODED,
     };
     let written = export(
@@ -155,9 +157,9 @@ fn kept_values_inside_what_a_function_changes_are_given_back_however_the_call_en
         &home("super::changed", Safety::Safe),
     );
     for expected in [
-        "let mut held0 = crate::__rydshift_wire::hashed::take_hash_map(&mut input, |input0| ",
+        "let mut held0 = crate::__rydshift_wire::hashed::take_hash_map(&mut input, |input0| crate::__rydshift_extern_core::result::Result::Ok(crate::__rydshift_wire::Decode::decode(input0)?), |input0| crate::__rydshift_extern_core::result::Result::Ok(crate::__rydshift_wire::Decode::decode(input0)?), |input0| ",
         "super::changed(&mut held0)",
-        "})); crate::__rydshift_wire::hashed::give_hash_map(held0, output, |given0, written0| { crate::__rydshift_wire::Encode::encode(&crate::__rydshift_wire::handle::give(given0), written0)?; crate::__rydshift_extern_core::result::Result::Ok(()) })?; match outcome",
+        "})); crate::__rydshift_wire::hashed::give_hash_map(held0, output, |given0, written0| { crate::__rydshift_wire::Give::give(given0, written0)?; crate::__rydshift_extern_core::result::Result::Ok(()) }, |given0, written0| { crate::__rydshift_wire::Give::give(given0, written0)?; crate::__rydshift_extern_core::result::Result::Ok(()) }, |given0, written0| ",
     ] {
         assert!(written.contains(expected), "{expected}\n{written}");
     }

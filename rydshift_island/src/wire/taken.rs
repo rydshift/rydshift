@@ -3,12 +3,13 @@
 //! program's destructors, as the copy would have been.
 
 use crate::__rydshift_extern_std::cell::Cell;
-use crate::__rydshift_extern_std::collections::{BTreeMap, BTreeSet};
-use crate::__rydshift_extern_std::ops::Range;
+use crate::__rydshift_extern_std::cmp::Reverse;
+use crate::__rydshift_extern_std::collections::{BinaryHeap, LinkedList};
+use crate::__rydshift_extern_std::num::{Saturating, Wrapping};
+use crate::__rydshift_extern_std::ops::{
+    Bound, Range, RangeFrom, RangeFull, RangeTo, RangeToInclusive,
+};
 use crate::__rydshift_extern_std::{boxed::Box, string::String, vec::Vec};
-
-#[cfg(rydshift_tables)]
-use crate::__rydshift_extern_std::hash::Hash;
 
 use super::forget::Forget;
 use super::lend::Lent;
@@ -46,8 +47,8 @@ impl<Value: Forget> Drop for Taken<Value> {
 
 /// Each owned type of the standard library beside a borrow is lent as the copy read of it.
 macro_rules! lent_as_taken {
-    ($(<$($parameter:ident $(+ $bound:ident)*),*> $owned:ty;)*) => {$(
-        impl<'held, $($parameter: Decode + Forget $(+ $bound)*),*> Lent<'held> for $owned {
+    ($(<$($parameter:ident),*> $owned:ty;)*) => {$(
+        impl<'held, $($parameter: Decode + Forget),*> Lent<'held> for $owned {
             type Held = Taken<Self>;
 
             fn lend(held: &'held Taken<Self>) -> Result<Self, Malformed> {
@@ -69,15 +70,28 @@ lent_as_taken! {
     <Value, Failure> Result<Value, Failure>;
     <Broken, Continued> std::ops::ControlFlow<Broken, Continued>;
     <Index> Range<Index>;
-    <Key + Ord, Value> BTreeMap<Key, Value>;
-    <Element + Ord> BTreeSet<Element>;
+    <Index> RangeFrom<Index>;
+    <Index> RangeTo<Index>;
+    <Index> RangeToInclusive<Index>;
+    <> RangeFull;
+    <Value> Bound<Value>;
+    <Value> Reverse<Value>;
+    <Value> Wrapping<Value>;
+    <Value> Saturating<Value>;
+    <Element> LinkedList<Element>;
+    <Element> BinaryHeap<Element>;
+    <State> std::hash::BuildHasherDefault<State>;
 }
 
 #[cfg(rydshift_tables)]
 lent_as_taken! {
     <> std::hash::RandomState;
-    <Key + Eq + Hash, Value> std::collections::HashMap<Key, Value, std::hash::RandomState>;
-    <Element + Eq + Hash> std::collections::HashSet<Element, std::hash::RandomState>;
+    <Key, Value, State> std::collections::HashMap<Key, Value, State>;
+    <Element, State> std::collections::HashSet<Element, State>;
+    <Key, Value> std::collections::BTreeMap<Key, Value>;
+    <Element> std::collections::BTreeSet<Element>;
+    <Element> std::collections::VecDeque<Element>;
+    <Index> std::ops::RangeInclusive<Index>;
 }
 
 #[cfg(any(unix, target_os = "wasi"))]

@@ -297,6 +297,7 @@ impl<'tcx> Selected<'tcx> {
             resolution.krate.island = IslandHome::Own;
         } else {
             resolution.krate.island_payloads.clear();
+            resolution.krate.island_proofs.clear();
         }
         Resolved {
             tcx,

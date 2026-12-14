@@ -7,7 +7,7 @@ use super::super::{codecs_module, record_injections};
 use super::{place, record};
 use crate::island::classification::homes::Place;
 use crate::island::classification::records::{
-    Fields, Keyed, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
+    Fields, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
 };
 use crate::island::manifest::Position;
 
@@ -83,13 +83,11 @@ fn a_linked_type_has_a_codec_generic_over_it_requiring_what_it_requires() {
             RecordParameter::Type {
                 name: "T".to_owned(),
                 sized: true,
-                keyed: Keyed::default(),
                 read: true,
             },
             RecordParameter::Type {
                 name: "U".to_owned(),
                 sized: false,
-                keyed: Keyed::default(),
                 read: true,
             },
             RecordParameter::Const {
@@ -116,98 +114,6 @@ fn a_linked_type_has_a_codec_generic_over_it_requiring_what_it_requires() {
         ),
         "{written}"
     );
-}
-
-#[test]
-fn a_parameter_in_an_ordered_key_is_written_where_given_and_compared_where_read() {
-    let map = Record {
-        name: "crate::__rydshift_extern_dependency::Map".to_owned(),
-        parameters: vec![
-            RecordParameter::Type {
-                name: "K".to_owned(),
-                sized: true,
-                keyed: Keyed {
-                    ordered: true,
-                    hashed: false,
-                },
-                read: true,
-            },
-            RecordParameter::Type {
-                name: "V".to_owned(),
-                sized: true,
-                keyed: Keyed::default(),
-                read: true,
-            },
-        ],
-        bounds: Vec::new(),
-        through: Vec::new(),
-        relays: BTreeSet::new(),
-        place: place(),
-        codec: RecordCodec::Fields {
-            shape: RecordShape::Struct(Fields::Tuple(1)),
-            crossing: RecordCrossing::Bytes { ways: Ways::Both },
-        },
-        uses: BTreeSet::new(),
-    };
-    let written = codecs_module(&[&map]);
-    let wire = "crate::__rydshift_wire";
-    for header in [
-        format!("impl<K: {wire}::Encode, V: {wire}::Encode> {wire}::Encode for"),
-        format!("impl<K: {wire}::Give + {wire}::Encode, V: {wire}::Give> {wire}::Give for"),
-        format!(
-            "impl<K: {wire}::Decode + crate::__rydshift_extern_core::cmp::Ord, V: {wire}::Decode> {wire}::Decode for"
-        ),
-        format!("impl<K: {wire}::Forget, V: {wire}::Forget> {wire}::Forget for"),
-    ] {
-        assert!(written.contains(&header), "{header}\n{written}");
-    }
-}
-
-#[test]
-fn a_parameter_in_a_hashed_key_is_hashed_where_read_and_bounded_once_where_given() {
-    let keyed = |ordered| Keyed {
-        ordered,
-        hashed: true,
-    };
-    let index = Record {
-        name: "crate::__rydshift_extern_dependency::Index".to_owned(),
-        parameters: vec![
-            RecordParameter::Type {
-                name: "K".to_owned(),
-                sized: true,
-                keyed: keyed(false),
-                read: true,
-            },
-            RecordParameter::Type {
-                name: "B".to_owned(),
-                sized: true,
-                keyed: keyed(true),
-                read: true,
-            },
-        ],
-        bounds: Vec::new(),
-        through: Vec::new(),
-        relays: BTreeSet::new(),
-        place: place(),
-        codec: RecordCodec::Fields {
-            shape: RecordShape::Struct(Fields::Tuple(2)),
-            crossing: RecordCrossing::Bytes { ways: Ways::Both },
-        },
-        uses: BTreeSet::new(),
-    };
-    let written = codecs_module(&[&index]);
-    let wire = "crate::__rydshift_wire";
-    for header in [
-        format!("impl<K: {wire}::Encode, B: {wire}::Encode> {wire}::Encode for"),
-        format!(
-            "impl<K: {wire}::Give + {wire}::Encode, B: {wire}::Give + {wire}::Encode> {wire}::Give for"
-        ),
-        format!(
-            "impl<K: {wire}::Decode + crate::__rydshift_extern_core::cmp::Eq + crate::__rydshift_extern_core::hash::Hash, B: {wire}::Decode + crate::__rydshift_extern_core::cmp::Ord + crate::__rydshift_extern_core::cmp::Eq + crate::__rydshift_extern_core::hash::Hash> {wire}::Decode for"
-        ),
-    ] {
-        assert!(written.contains(&header), "{header}\n{written}");
-    }
 }
 
 #[test]
@@ -370,7 +276,6 @@ fn an_enum_that_borrows_generic_over_a_type_given_back_names_its_lifetimes_as_de
         RecordParameter::Type {
             name: "T".to_owned(),
             sized: false,
-            keyed: Keyed::default(),
             read: true,
         },
     ];

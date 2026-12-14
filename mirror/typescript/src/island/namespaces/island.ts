@@ -32,15 +32,10 @@ export {
 export { fmtError, formatted, formatter, lentFormatter } from "../format.ts";
 export { lending, shared } from "../shared.ts";
 export {
-  binaryHeap,
   bound,
-  btreeMap,
-  btreeSet,
   buildHasherDefault,
   cell,
   codecOf,
-  copiedHashMap,
-  copiedHashSet,
   cow,
   duration,
   randomState,
@@ -56,8 +51,6 @@ export {
   lazyCell,
   lazyLock,
   reverse,
-  vecDeque,
-  linkedList,
 } from "../messages.ts";
 export {
   accessError,
@@ -138,7 +131,7 @@ export {
   vec,
   writeVariant,
 } from "../wire.ts";
-export { hashMap, hashSet } from "../hashed.ts";
+export { binaryHeap, btreeMap, btreeSet, hashMap, hashSet, linkedList, vecDeque } from "../collections.ts";
 export { lazy, recursive } from "../makers.ts";
 export { cursor, fsTryLockError, ioChain, ioEmpty, ioError, ioRepeat, ioSink, ioTake, seekFrom } from "../io-messages.ts";
 export { bufReader, bufWriter, intoInnerError, lineWriter, writerPanicked } from "../buffered-messages.ts";

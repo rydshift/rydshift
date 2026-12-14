@@ -65,6 +65,8 @@ pub struct Classification {
     /// The structs and enums a candidate's values are made of, as each crate whose codec
     /// writes one writes it.
     pub records: BTreeMap<RecordKey, Record>,
+    /// The lengths of the tuples a candidate's values hold that are longer than the codec's own.
+    pub tuples: BTreeSet<usize>,
     /// The structs and enums of the crate an `io::Error` a candidate's values hold may have as
     /// its payload, which cross as their values, by rustc's identity of each type.
     pub payloads: BTreeMap<SymbolId, TypeIdentity>,

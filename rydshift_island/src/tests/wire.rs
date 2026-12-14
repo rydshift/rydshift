@@ -1,6 +1,7 @@
 //! The island's half of the byte codec: what it writes and what it refuses.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::LinkedList;
+use std::ops::Bound;
 use std::{borrow::ToOwned, boxed::Box, string::String, string::ToString, vec, vec::Vec};
 
 use crate::wire::{Decode, Encode, Fault, Input, Malformed, TooLong};
@@ -68,11 +69,11 @@ fn a_container_taken_part_by_part_is_read_as_its_codec_reads_it() {
     let taken = crate::wire::parts::take_vec(&mut Input::new(&bytes), u16::decode);
     assert_eq!(taken.as_ref().map(Vec::capacity), Ok(6));
     assert_eq!(taken, Ok(elements));
-    let map = BTreeMap::from([(1_u8, 'a'), (2, 'b')]);
-    let bytes = encoded(&map).unwrap_or_default();
+    let list = LinkedList::from([1_u8, 2]);
+    let bytes = encoded(&list).unwrap_or_default();
     assert_eq!(
-        crate::wire::parts::take_map(&mut Input::new(&bytes), char::decode),
-        Ok(map)
+        crate::wire::sequences::take_list(&mut Input::new(&bytes), u8::decode),
+        Ok(list)
     );
     assert_eq!(
         crate::wire::parts::take_array::<u8, 3>(&mut Input::new(&[1, 2]), u8::decode),
@@ -116,14 +117,9 @@ fn bytes_that_are_no_value_of_the_type_are_refused() {
     );
     assert_eq!(decoded::<Option<u8>>(&[2, 0]), Err(Malformed::Tag(2)));
     assert_eq!(decoded::<Result<u8, u8>>(&[7, 0]), Err(Malformed::Tag(7)));
-    // Keys written out of order, or twice.
     assert_eq!(
-        decoded::<BTreeSet<u8>>(&[2, 0, 0, 0, 3, 1]),
-        Err(Malformed::Unordered)
-    );
-    assert_eq!(
-        decoded::<BTreeMap<u8, u8>>(&[2, 0, 0, 0, 1, 9, 1, 9]),
-        Err(Malformed::Unordered)
+        decoded::<Bound<u8>>(&[3, 0, 0, 0]),
+        Err(Malformed::Variant(3))
     );
 }
 
@@ -306,7 +302,7 @@ fn a_fault_crosses_from_another_crates_codec_as_its_parts() {
         Malformed::Tag(2),
         Malformed::Variant(u32::MAX),
         Malformed::Capacity,
-        Malformed::Unordered,
+        Malformed::Tree,
         Malformed::Lent,
         Malformed::Unknown(200),
         Malformed::Kind,
@@ -319,7 +315,7 @@ fn a_fault_crosses_from_another_crates_codec_as_its_parts() {
         Malformed::Status(-1),
         Malformed::Status(256),
         Malformed::Nanoseconds(1_000_000_000),
-        Malformed::Repeated,
+        Malformed::Table,
     ];
     for fault in faults {
         let (kind, detail) = fault.parts();

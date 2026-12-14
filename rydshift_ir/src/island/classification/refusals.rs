@@ -324,8 +324,6 @@ pub enum Why {
     Local,
     /// Its half of the codec has nowhere to be written.
     Unplaced(Box<CannotCross>),
-    /// A tuple of more fields than the codec has.
-    LongTuple,
     /// It is owned, inside a parameter that borrows: the export can lend what it holds and
     /// cannot give it away.
     OwnedInBorrow,
@@ -352,13 +350,6 @@ pub enum Why {
     /// It is a linked crate's type whose fields the crate cannot all name, or cannot build a
     /// value of from them.
     Sealed,
-    /// It is the key of an ordered or a hashed collection, and is compared or hashed by code of
-    /// the program, which rebuilding the collection on the other side would call where the
-    /// program does not.
-    ComparedKey,
-    /// It is a hash map or set whose entries an island keeps where their hashes put them, and a
-    /// copy of its entries rebuilt on the other side puts elsewhere.
-    HashedPlaces,
     /// It is the value of an allocation the program and the island share, and may change
     /// through a shared reference, which the other side's copy would not.
     SharedInterior,
@@ -376,7 +367,6 @@ impl fmt::Display for Why {
             Why::Generic => formatter.write_str("is generic"),
             Why::Local => formatter.write_str("is declared in a function"),
             Why::Unplaced(reason) => write!(formatter, "has nowhere for its codec: {reason}"),
-            Why::LongTuple => formatter.write_str("has more than eight fields"),
             Why::OwnedInBorrow => formatter.write_str("is owned beside what is borrowed"),
             Why::UnknownLength => formatter.write_str("has a length that is not known"),
             Why::Held => formatter.write_str(
@@ -398,12 +388,6 @@ impl fmt::Display for Why {
             Why::Sealed => {
                 formatter.write_str("is a type of another crate that this crate cannot build")
             }
-            Why::ComparedKey => formatter.write_str(
-                "is compared or hashed by code of the program, which rebuilding the collection on the other side would call again",
-            ),
-            Why::HashedPlaces => formatter.write_str(
-                "keeps its entries where their hashes put them, and a copy rebuilt on the other side puts them elsewhere",
-            ),
             Why::SharedInterior => formatter.write_str(
                 "is shared by the program and the island, and may change through a shared reference, which the other side's copy would not",
             ),

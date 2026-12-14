@@ -6,7 +6,8 @@ import { some, unwrapSome } from "../../option/option.ts";
 import type { Ref } from "../../lang/ref.ts";
 import { type BuildHasher, hashOne } from "../../hash/build.ts";
 import { stdAt } from "../../lang/std-site.ts";
-import { HASH_MAP_EQUIVALENT_KEY } from "../../lang/std-locations.ts";
+import { HASH_MAP_DISJOINT_DUPLICATE, HASH_MAP_EQUIVALENT_KEY } from "../../lang/std-locations.ts";
+import { panicLiteral } from "../../lang/panic.ts";
 import type { EntryDrops } from "../entry-drops.ts";
 import { type HashMap, placeOf } from "./hash-map.ts";
 import type { Located, Pair } from "./store/store.ts";
@@ -85,4 +86,45 @@ export function containsKeyBorrowed<K, V, S, Q>(
   comparing: PartialEq<Q>, building: BuildHasher<S>,
 ): boolean {
   return locatedBorrowed(self, key, borrowing, hashing, comparing, building) !== null;
+}
+
+/**
+ * The entry of each of `keys` (`RawTable::get_disjoint_mut`): every key is hashed, then each is
+ * searched for, and no two may find one entry.
+ */
+function disjointBorrowed<K, V, S, Q>(
+  self: HashMap<K, V, S>, keys: readonly Q[], borrowing: Borrow<K, Q>, hashing: Hash<Q>,
+  comparing: PartialEq<Q>, building: BuildHasher<S>,
+): (Pair<K, V> | null)[] {
+  const sought = keys.map((key) => ({
+    key,
+    hash: self.store.hashed ? hashOne(building, self.state, key, hashing) : 0n,
+  }));
+  const found = sought.map(({ key, hash }) =>
+    self.store.find(hash, key, (stored) =>
+      comparing.eq(key, borrowing.borrow(stored), stdAt(HASH_MAP_EQUIVALENT_KEY))
+    )?.pair ?? null
+  );
+  if (found.some((pair, index) => pair !== null && found.indexOf(pair) < index)) {
+    panicLiteral("duplicate keys found", stdAt(HASH_MAP_DISJOINT_DUPLICATE));
+  }
+  return found;
+}
+
+/** `HashMap::get_disjoint_mut`: the place of each key's value. */
+export function getDisjointMutBorrowed<K, V, S, Q>(
+  self: HashMap<K, V, S>, keys: readonly Q[], borrowing: Borrow<K, Q>, hashing: Hash<Q>,
+  comparing: PartialEq<Q>, building: BuildHasher<S>,
+): Option<Ref<V>>[] {
+  return disjointBorrowed(self, keys, borrowing, hashing, comparing, building)
+    .map((pair) => pair === null ? null : some(placeOf(pair)));
+}
+
+/** `HashMap::get_disjoint_mut` of values that are objects, each lent as itself. */
+export function getDisjointBorrowed<K, V, S, Q>(
+  self: HashMap<K, V, S>, keys: readonly Q[], borrowing: Borrow<K, Q>, hashing: Hash<Q>,
+  comparing: PartialEq<Q>, building: BuildHasher<S>,
+): Option<V>[] {
+  return disjointBorrowed(self, keys, borrowing, hashing, comparing, building)
+    .map((pair) => pair === null ? null : some(pair.value));
 }

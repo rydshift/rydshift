@@ -169,6 +169,7 @@ pub fn declare_crate(
         adt_contents: RefCell::default(),
         recorded_contents: RefCell::default(),
         recorded_projections: RefCell::default(),
+        island_proofs: RefCell::default(),
         coroutines: types::coroutine::Coroutines::default(),
         quiet: Cell::new(false),
         constructing: Cell::new(false),

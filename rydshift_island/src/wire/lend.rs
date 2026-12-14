@@ -296,26 +296,3 @@ lent_as_themselves!(
     std::net::SocketAddrV4,
     std::net::SocketAddrV6
 );
-
-macro_rules! lent_tuples {
-    ($(($($field:ident $index:tt),+))*) => {$(
-        impl<'held, $($field: Lent<'held>),+> Lent<'held> for ($($field,)+) {
-            type Held = ($($field::Held,)+);
-
-            fn lend(held: &'held Self::Held) -> Result<Self, Malformed> {
-                Ok(($($field::lend(&held.$index)?,)+))
-            }
-        }
-    )*};
-}
-
-lent_tuples! {
-    (First 0)
-    (First 0, Second 1)
-    (First 0, Second 1, Third 2)
-    (First 0, Second 1, Third 2, Fourth 3)
-    (First 0, Second 1, Third 2, Fourth 3, Fifth 4)
-    (First 0, Second 1, Third 2, Fourth 3, Fifth 4, Sixth 5)
-    (First 0, Second 1, Third 2, Fourth 3, Fifth 4, Sixth 5, Seventh 6)
-    (First 0, Second 1, Third 2, Fourth 3, Fifth 4, Sixth 5, Seventh 6, Eighth 7)
-}

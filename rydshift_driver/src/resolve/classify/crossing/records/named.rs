@@ -3,7 +3,7 @@
 //! requiring what its declaration requires, and one only its own crate can build through that
 //! crate's codec, written into it.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeSet;
 
 use rustc_attr_ir::LangItem;
 use rustc_hir::def::DefKind;
@@ -17,19 +17,17 @@ use rustc_middle::ty::{
 };
 use rydshift_ir::island::classification::homes::Place;
 use rydshift_ir::island::classification::records::{
-    Keyed, Record, RecordCodec, RecordKey, RecordParameter, Ways, Writer,
+    Record, RecordCodec, RecordKey, RecordParameter, Ways, Writer,
 };
 use rydshift_ir::island::classification::refusals::Why;
 use rydshift_ir::island::manifest::Position;
 use rydshift_ir::island::shim::rooted::rooted;
-use rydshift_ir::std_item::StdType;
 
 use super::super::super::home::place;
 use super::super::super::linked_place::linked_place;
 use super::super::{Crosser, Refused, Walked};
 use super::through::Required;
 use super::{Named, STANDARD_CRATES};
-use crate::resolve::paths::std_path;
 
 impl<'tcx> Crosser<'_, 'tcx> {
     /// `adt`, a linked type only its own crate can build, crossing `ways` as `key` writes it:
@@ -58,17 +56,11 @@ impl<'tcx> Crosser<'_, 'tcx> {
             .own_params
             .iter()
             .any(|parameter| !matches!(parameter.kind, GenericParamDefKind::Lifetime));
-        let (mut parameters, bounds) = if generic {
+        let (parameters, bounds) = if generic {
             generic_parts(tcx, adt.did(), &BTreeSet::new())
         } else {
             (Vec::new(), Vec::new())
         };
-        // What its own crate's codec requires is required of the type as a whole.
-        for parameter in &mut parameters {
-            if let RecordParameter::Type { keyed, .. } = parameter {
-                *keyed = Keyed::default();
-            }
-        }
         let host = crate_name.clone();
         let place = self.root_place(ty)?;
         let writer = std::mem::replace(&mut self.writer, declaring);
@@ -268,7 +260,6 @@ pub(in crate::resolve::classify::crossing) fn generic_parts(
             })
         })
     };
-    let keyed = keyed_parameters(tcx, did);
     let mut parameters = Vec::new();
     for parameter in &tcx.generics_of(did).own_params {
         let name = parameter.name.to_string();
@@ -276,7 +267,6 @@ pub(in crate::resolve::classify::crossing) fn generic_parts(
             GenericParamDefKind::Type { .. } => RecordParameter::Type {
                 name,
                 sized: sized_bound(parameter.index),
-                keyed: keyed.get(&parameter.index).copied().unwrap_or_default(),
                 read: read.contains(&parameter.index),
             },
             GenericParamDefKind::Const { .. } => RecordParameter::Const {
@@ -314,80 +304,6 @@ pub(in crate::resolve::classify) fn read_parameters(tcx: TyCtxt<'_>, did: DefId)
         }
     }
     read
-}
-
-/// How many types of fields `keyed_parameters` looks into: a type whose fields hold it at ever
-/// larger arguments has no end to them.
-const KEYED_WALK: usize = 4096;
-
-/// The type parameters of `did`, by their indices, that are in the key of an ordered or a hashed
-/// collection a field holds, directly or through the fields of a struct or an enum it holds, at
-/// each of the arguments it holds it at, with the kinds of collection. Past `KEYED_WALK` types,
-/// every type parameter is taken to be in the keys of both.
-fn keyed_parameters(tcx: TyCtxt<'_>, did: DefId) -> BTreeMap<u32, Keyed> {
-    let mut keyed: BTreeMap<u32, Keyed> = BTreeMap::new();
-    let identity = GenericArgs::identity_for_item(tcx, did);
-    let mut seen = vec![Ty::new_adt(tcx, tcx.adt_def(did), identity)];
-    let mut pending: Vec<Ty<'_>> = tcx
-        .adt_def(did)
-        .all_fields()
-        .map(|field| field.ty(tcx, identity).skip_normalization())
-        .collect();
-    while let Some(field) = pending.pop() {
-        for part in field.walk().filter_map(|part| part.as_type()) {
-            let TyKind::Adt(adt, arguments) = part.kind() else {
-                continue;
-            };
-            match StdType::parse(&std_path(tcx, adt.did())) {
-                Some(
-                    collection @ (StdType::BTreeMap
-                    | StdType::BTreeSet
-                    | StdType::HashMap
-                    | StdType::HashSet),
-                ) => {
-                    let hashed = matches!(collection, StdType::HashMap | StdType::HashSet);
-                    let key = arguments.types().next();
-                    for inner in key.iter().flat_map(|key| key.walk()) {
-                        if let Some(TyKind::Param(parameter)) =
-                            inner.as_type().map(|inner| inner.kind())
-                        {
-                            let kinds = keyed.entry(parameter.index).or_default();
-                            if hashed {
-                                kinds.hashed = true;
-                            } else {
-                                kinds.ordered = true;
-                            }
-                        }
-                    }
-                }
-                Some(_) => {}
-                None if seen.len() >= KEYED_WALK => {
-                    let every = Keyed {
-                        ordered: true,
-                        hashed: true,
-                    };
-                    return tcx
-                        .generics_of(did)
-                        .own_params
-                        .iter()
-                        .filter(|parameter| {
-                            matches!(parameter.kind, GenericParamDefKind::Type { .. })
-                        })
-                        .map(|parameter| (parameter.index, every))
-                        .collect();
-                }
-                None if !seen.contains(&part) => {
-                    seen.push(part);
-                    pending.extend(
-                        adt.all_fields()
-                            .map(|inner| inner.ty(tcx, arguments).skip_normalization()),
-                    );
-                }
-                None => {}
-            }
-        }
-    }
-    keyed
 }
 
 /// What `clause` of a linked type's declaration requires, as a predicate of a `where` clause:

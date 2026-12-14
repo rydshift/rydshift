@@ -85,6 +85,25 @@ function setCtrl(table: RawTable<unknown>, index: number, ctrl: number): undefin
   table.ctrl[mirrored] = ctrl;
 }
 
+/**
+ * The table whose buckets have the control bytes `tags`, each full one holding what `item` gives
+ * in turn. Room is left for what its capacity lacks, as a bucket an item was taken out of and
+ * left `DELETED` gives none back.
+ */
+export function tableOfTags<T>(group: Group, itemSize: number | undefined, tags: Uint8Array, item: () => T): RawTable<T> {
+  if (tags.length === 0) return emptyTable(group, itemSize);
+  const table = tableOfBuckets<T>(group, itemSize, tags.length);
+  for (const [index, tag] of tags.entries()) {
+    if (tag === EMPTY) continue;
+    setCtrl(table, index, tag);
+    table.growthLeft -= 1;
+    if (tag === DELETED) continue;
+    table.slots[index] = item();
+    table.items += 1;
+  }
+  return table;
+}
+
 /** The bucket `offset` bytes into the group read at `position`. */
 function bucketAt(table: RawTable<unknown>, position: number, offset: number): number {
   return ((position + offset) & table.bucketMask) >>> 0;

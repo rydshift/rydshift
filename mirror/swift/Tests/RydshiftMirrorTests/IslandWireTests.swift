@@ -194,7 +194,7 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
         read.elements.map { (text: RustString) in text.bytes } == [[], Array("\u{20AC}".utf8)]
     }
     // An ordered collection is written in order and built again without comparing a key.
-    let trees = IslandCodecs.btreeMap(IslandCodecs.u8, IslandCodecs.string, Ordered<UInt8>.self)
+    let trees = IslandCodecs.btreeMap(IslandCodecs.u8, IslandCodecs.string, keys: IslandOrdering(Ordered<UInt8>.self))
     let tree = BTreeMap<UInt8, RustString>.new(Ordered<UInt8>.self)
     _ = try tree.insert(2, RustString(str("")))
     _ = try tree.insert(1, RustString(str("a")))
@@ -210,7 +210,7 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     let set = BTreeSet<UInt16>.new(Ordered<UInt16>.self)
     _ = try set.insert(3)
     _ = try set.insert(1)
-    try crosses("set", "btreeset_u16", IslandCodecs.btreeSet(IslandCodecs.u16, Ordered<UInt16>.self), set) {
+    try crosses("set", "btreeset_u16", IslandCodecs.btreeSet(IslandCodecs.u16, keys: IslandOrdering(Ordered<UInt16>.self)), set) {
         (read: BTreeSet<UInt16>) in read.map.pairs.map { (pair: (UInt16, ())) in pair.0 } == [1, 3]
     }
     // A path is the runtime's vector of its bytes.
@@ -254,6 +254,40 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     let longSocket = SocketAddr.v6(.new(long, 443, 7, 2))
     try crosses("long_socket", "socket_addr", IslandCodecs.socketAddr, longSocket) { (read: SocketAddr) in
         read == longSocket
+    }
+    let list = LinkedList<UInt8>()
+    list.pushBack(1)
+    list.pushBack(2)
+    try crosses("list", "linked_list_u8", IslandCodecs.linkedList(IslandCodecs.u8), list) {
+        (read: LinkedList<UInt8>) in read.elements == [1, 2]
+    }
+    let heaping = IslandHeaping(Ordered<UInt8>.Comparing.self)
+    let heap = heaping.made(Vec(elements: [3, 1], growth: VecGrowth(size: 1, align: 1), cap: 4))
+    try crosses("heap", "binary_heap_u8", IslandCodecs.binaryHeap(IslandCodecs.u8, keys: heaping), heap) {
+        (read: BinaryHeap<UInt8>) in read.values == [3, 1] && read.data.cap == 4
+    }
+    try crosses("reversed", "reverse_u8", IslandCodecs.reverse(IslandCodecs.u8), Reverse(7)) {
+        (read: Reverse<UInt8>) in read._0 == 7
+    }
+    let bounds = IslandCodecs.bound(IslandCodecs.u8)
+    try crosses("excluded", "bound_u8", bounds, .Excluded(5)) { (read: Bound<UInt8>) in
+        if case .Excluded(5) = read { return true }
+        return false
+    }
+    try crosses("unbounded", "bound_u8", bounds, .Unbounded) { (read: Bound<UInt8>) in
+        !read.isIncluded && !read.isExcluded
+    }
+    try crosses("from", "range_from_u8", IslandCodecs.rangeFrom(IslandCodecs.u8, .checked), RustRangeFrom(4, .checked)) {
+        (read: RustRangeFrom<UInt8>) in read.start == 4
+    }
+    try crosses(
+        "wide_tuple", "tuple_u8_8",
+        IslandCodecs.tuple(
+            IslandCodecs.u8, IslandCodecs.u8, IslandCodecs.u8, IslandCodecs.u8, IslandCodecs.u8, IslandCodecs.u8,
+            IslandCodecs.u8, IslandCodecs.u8),
+        (UInt8(1), UInt8(2), UInt8(3), UInt8(4), UInt8(5), UInt8(6), UInt8(7), UInt8(8))
+    ) { (read: (UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8)) in
+        [read.0, read.1, read.2, read.3, read.4, read.5, read.6, read.7] == [1, 2, 3, 4, 5, 6, 7, 8]
     }
     #expect(checked == corpus.map { (line: IslandCorpusLine) in line.name }, "a line of the corpus is checked by no half")
 }

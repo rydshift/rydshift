@@ -19,6 +19,7 @@ pub mod format;
 mod generics;
 pub(crate) mod host;
 mod island_payloads;
+mod island_proofs;
 mod items;
 mod layouts;
 mod lending;
@@ -200,6 +201,8 @@ pub struct Resolver<'tcx> {
     /// crate's IR, and what is kept of them (`held::HeldItems`).
     bodies: RefCell<Option<rydshift_ir::link::BodyWriter>>,
     held: RefCell<rydshift_ir::held::HeldItems>,
+    /// What the collections that cross to the crate's island keep (`island_proofs.rs`).
+    island_proofs: RefCell<island_proofs::IslandProofs<'tcx>>,
     /// The coroutines whose types are being resolved (`types/coroutine.rs`).
     coroutines: types::coroutine::Coroutines<'tcx>,
     /// Per-session and per-resolver memoization caches (`caches.rs`).

@@ -54,6 +54,7 @@ pub mod island_reexports;
 pub mod island_rows;
 pub mod island_scalars;
 pub mod island_sealed_records;
+pub mod island_sequences;
 pub mod island_shared;
 pub mod island_slices;
 pub mod island_sockets;

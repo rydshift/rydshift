@@ -10,14 +10,11 @@ use rydshift_ir::island::classification::shape::{Part, Shape};
 use rydshift_ir::std_item::StdType;
 
 use super::lending::Behind;
-use super::{Crosser, LONGEST_TUPLE, Refused, Walked, is_global_allocator};
+use super::{Crosser, Refused, Walked, is_global_allocator};
 
 /// The way a value crosses, which says how what is no container crosses.
 pub(super) trait Direction<'tcx> {
     type Part: Part;
-
-    /// The ways the codec of what crosses as bytes is asked for.
-    fn ways(&self) -> Ways;
 
     /// How `ty` crosses as a whole, where it crosses otherwise than by its parts or as bytes.
     fn whole(
@@ -47,10 +44,6 @@ struct Taking {
 
 impl<'tcx> Direction<'tcx> for Taking {
     type Part = TakenPart;
-
-    fn ways(&self) -> Ways {
-        self.ways
-    }
 
     fn whole(
         &self,
@@ -116,11 +109,14 @@ impl<'tcx> Crosser<'_, 'tcx> {
         }
         let tcx = self.tcx();
         match ty.kind() {
-            TyKind::Tuple(fields) if fields.len() <= LONGEST_TUPLE => fields
-                .iter()
-                .map(|field| self.parts(direction, field, walked))
-                .collect::<Result<_, _>>()
-                .map(Shape::tuple),
+            TyKind::Tuple(fields) => {
+                self.tuple(fields.len());
+                fields
+                    .iter()
+                    .map(|field| self.parts(direction, field, walked))
+                    .collect::<Result<_, _>>()
+                    .map(Shape::tuple)
+            }
             TyKind::Array(element, length) => {
                 if length.try_to_target_usize(tcx).is_none() {
                     return Err(Refused::of(ty, Some(Why::UnknownLength)));
@@ -137,6 +133,13 @@ impl<'tcx> Crosser<'_, 'tcx> {
                         .types()
                         .nth(index)
                         .ok_or_else(|| Refused::of(ty, None))
+                };
+                // What makes room for what a collection holds must be the codec's own.
+                let made_by_the_codec = |index: usize| match arguments.types().nth(index) {
+                    Some(allocator) if !is_global_allocator(tcx, allocator) => {
+                        Err(Refused::of(ty, None))
+                    }
+                    Some(_) | None => Ok(()),
                 };
                 match standard {
                     StdType::Option => {
@@ -161,10 +164,7 @@ impl<'tcx> Crosser<'_, 'tcx> {
                         ))
                     }
                     StdType::Vec | StdType::Box => {
-                        // What makes room for the elements must be the codec's own.
-                        if !is_global_allocator(tcx, argument(1)?) {
-                            return Err(Refused::of(ty, None));
-                        }
+                        made_by_the_codec(1)?;
                         let held = argument(0)?;
                         match held.kind() {
                             // A box holds text or a slice as their bytes.
@@ -186,22 +186,40 @@ impl<'tcx> Crosser<'_, 'tcx> {
                             }
                         }
                     }
-                    StdType::BTreeMap | StdType::HashMap => {
-                        if standard == StdType::BTreeMap {
-                            self.rebuilt_in_order(ty, arguments, 2)?;
-                        } else {
-                            self.rebuilt_by_hash(ty, arguments, 2)?;
-                        }
-                        self.value(argument(0)?, walked, direction.ways())?;
-                        let value = self.parts(direction, argument(1)?, walked)?;
+                    StdType::VecDeque
+                    | StdType::LinkedList
+                    | StdType::BinaryHeap
+                    | StdType::BTreeSet => {
+                        made_by_the_codec(1)?;
+                        let held = self.parts(direction, argument(0)?, walked)?;
                         Ok(Shape::holding(
-                            value,
-                            if standard == StdType::BTreeMap {
-                                Shape::BTreeMap
-                            } else {
-                                Shape::HashMap
+                            held,
+                            match standard {
+                                StdType::VecDeque => Shape::VecDeque,
+                                StdType::LinkedList => Shape::LinkedList,
+                                StdType::BinaryHeap => Shape::BinaryHeap,
+                                _ => Shape::BTreeSet,
                             },
                         ))
+                    }
+                    StdType::BTreeMap => {
+                        made_by_the_codec(2)?;
+                        let key = self.parts(direction, argument(0)?, walked)?;
+                        let value = self.parts(direction, argument(1)?, walked)?;
+                        Ok(Shape::either(key, value, Shape::BTreeMap))
+                    }
+                    StdType::HashMap => {
+                        made_by_the_codec(3)?;
+                        let key = self.parts(direction, argument(0)?, walked)?;
+                        let value = self.parts(direction, argument(1)?, walked)?;
+                        let state = self.parts(direction, argument(2)?, walked)?;
+                        Ok(Shape::hash_map(state, key, value))
+                    }
+                    StdType::HashSet => {
+                        made_by_the_codec(2)?;
+                        let held = self.parts(direction, argument(0)?, walked)?;
+                        let state = self.parts(direction, argument(1)?, walked)?;
+                        Ok(Shape::either(held, state, Shape::HashSet))
                     }
                     _ => self.bytes(direction, ty, walked),
                 }

@@ -1,0 +1,15 @@
+
+/// What rydshift's islands copy an inclusive range across by.
+impl<Idx> RangeInclusive<Idx> {
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_exhausted(&self) -> bool {
+        self.exhausted
+    }
+
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_of(start: Idx, end: Idx, exhausted: bool) -> RangeInclusive<Idx> {
+        RangeInclusive { start, end, exhausted }
+    }
+}

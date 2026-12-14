@@ -4,6 +4,7 @@
 //! its fields. A type that holds itself through a box reaches its own codec only as a value is
 //! written or read, so making one never recurses.
 
+mod collections;
 mod records;
 
 use rydshift_ir::types::Tys;
@@ -21,8 +22,6 @@ use crate::SwiftCodegen;
 use crate::runtime::island::{Codec, IslandMember};
 use crate::runtime::{IslandType, Runtime};
 use crate::swift::{Argument, Expression, Statement};
-use crate::types::stepped;
-use crate::witnesses::Witnessed;
 
 /// The field of a value that stays in an island: the handle it is held by.
 pub(crate) const HANDLE: &str = "_handle";
@@ -169,78 +168,12 @@ impl SwiftCodegen<'_> {
                 }
                 None => self.uncrossed(span, "an `Rc` of nothing"),
             },
-            // A number that is never zero is held as its integer, and crosses as one.
-            Type::Std(StdType::NonZero, arguments) => match arguments.first() {
-                Some(integer) => self.island_codec(integer, span),
-                None => self.uncrossed(span, "a number that is never zero of no integer"),
-            },
             // An owned path is the vector of its bytes, and a borrowed one those bytes.
             Type::Std(StdType::Path(PathType::OsString | PathType::PathBuf), _) => {
                 Some(codecs(Codec::Vec).call(vec![codecs(Codec::Scalar(Scalar::Int(IntType::U8)))]))
             }
             Type::Std(StdType::Path(PathType::OsStr | PathType::Path), _) => {
                 Some(codecs(Codec::OsBytes))
-            }
-            // An ordered collection is built again with how its keys compare, and a map with what
-            // drops its entries, which it holds.
-            Type::Std(standard @ (StdType::BTreeMap | StdType::BTreeSet), arguments) => {
-                let held = if *standard == StdType::BTreeMap { 2 } else { 1 };
-                let Some(key) = arguments.first() else {
-                    return self.uncrossed(span, "an ordered collection without its keys");
-                };
-                let codec = if *standard == StdType::BTreeMap {
-                    Codec::BTreeMap
-                } else {
-                    Codec::BTreeSet
-                };
-                let mut parts = Vec::new();
-                for part in arguments.iter().take(held) {
-                    parts.push(self.island_codec(part, span)?);
-                }
-                parts.push(Expression::Metatype(self.key_witness(
-                    Witnessed::Ord,
-                    key,
-                    span,
-                )?));
-                if let Codec::BTreeMap = codec
-                    && let Some(value) = arguments.get(1)
-                {
-                    parts.extend(self.map_drops(key, value, span)?);
-                }
-                Some(codecs(codec).call(parts))
-            }
-            // A hashed collection of the default hasher is built again from its entries in the
-            // order they were inserted, with how its keys hash and compare.
-            Type::Std(standard @ (StdType::HashMap | StdType::HashSet), arguments) => {
-                let (held, codec) = if *standard == StdType::HashMap {
-                    (2, Codec::HashMap)
-                } else {
-                    (1, Codec::HashSet)
-                };
-                let (Some(values @ [key, ..]), Some(Type::Std(StdType::RandomState, _))) =
-                    (arguments.get(..held), arguments.get(held))
-                else {
-                    return self.uncrossed(
-                        span,
-                        "a hash map or set without its default randomized state",
-                    );
-                };
-                let mut parts = Vec::new();
-                for value in values {
-                    parts.push(self.island_codec(value, span)?);
-                }
-                parts.push(Expression::Metatype(self.key_witness(
-                    Witnessed::Hash,
-                    key,
-                    span,
-                )?));
-                parts.push(Expression::Metatype(self.key_witness(
-                    Witnessed::PartialEq,
-                    key,
-                    span,
-                )?));
-                parts.push(self.table_group());
-                Some(codecs(codec).call(parts))
             }
             Type::Std(StdType::RandomState, _) => Some(codecs(Codec::RandomState)),
             Type::Std(StdType::Ordering, _) => Some(codecs(Codec::Ordering)),
@@ -252,12 +185,6 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::SocketAddr, _) => Some(codecs(Codec::SocketAddr)),
             Type::Std(StdType::SocketAddrV4, _) => Some(codecs(Codec::SocketAddrV4)),
             Type::Std(StdType::SocketAddrV6, _) => Some(codecs(Codec::SocketAddrV6)),
-            // A range is its ends, as the runtime holds it: stepped or as a value.
-            Type::Std(StdType::Range, arguments) => match arguments.as_slice() {
-                [bound] if stepped(bound) => applied(Codec::Range, arguments),
-                [_] => applied(Codec::ValueRange, arguments),
-                _ => self.uncrossed(span, "a range of other than one type"),
-            },
             Type::Std(StdType::Cow, arguments) => match arguments.as_slice() {
                 [_, _] => applied(Codec::Cow, arguments),
                 _ => self.uncrossed(span, "a `Cow` without what it borrows and owns"),
@@ -313,8 +240,12 @@ impl SwiftCodegen<'_> {
             }
             | Type::Function { .. }
             | Type::TraitObject(_)
-            | Type::Std(_, _)
             | Type::Host(_) => self.uncrossed(span, "a value of a type with no bytes to cross as"),
+            Type::Std(standard, arguments) => self
+                .collection_codec(*standard, arguments, span)
+                .unwrap_or_else(|| {
+                    self.uncrossed(span, "a value of a type with no bytes to cross as")
+                }),
         }
     }
 

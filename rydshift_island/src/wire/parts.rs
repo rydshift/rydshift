@@ -2,13 +2,12 @@
 //! or writes a part, which an export says where the part is a value the island keeps, moved out of
 //! where it is and back, and which is the part's codec everywhere else.
 
-use crate::__rydshift_extern_std::collections::BTreeMap;
 use crate::__rydshift_extern_std::convert::{TryFrom, TryInto};
 use crate::__rydshift_extern_std::ops::{ControlFlow, Range};
 use crate::__rydshift_extern_std::{boxed::Box, vec::Vec};
 
 use super::{
-    Decode, Encode, Input, Malformed, TooLong, encode_length, encode_vector_layout, valid_capacity,
+    Decode, Input, Malformed, TooLong, encode_length, encode_vector_layout, valid_capacity,
 };
 
 pub fn take_option<Value>(
@@ -49,7 +48,7 @@ pub fn take_control_flow<Broken, Continued>(
 
 /// `length` elements. The length is what the bytes say, and is not trusted with an allocation: no
 /// more is set aside ahead than the bytes left could hold if an element were one byte.
-fn take_elements<Element>(
+pub fn take_elements<Element>(
     input: &mut Input<'_>,
     length: usize,
     mut element: impl FnMut(&mut Input<'_>) -> Result<Element, Malformed>,
@@ -67,6 +66,20 @@ pub fn take_vec<Element>(
 ) -> Result<Vec<Element>, Malformed> {
     let length = input.length()?;
     let elements = take_elements(input, length, element)?;
+    let capacity = take_vector_layout::<Element>(input, length)?;
+    let mut exact = Vec::new();
+    exact
+        .try_reserve_exact(capacity)
+        .map_err(|_| Malformed::Capacity)?;
+    exact.extend(elements);
+    Ok(exact)
+}
+
+/// The capacity of a vector of `length` elements, from what follows them.
+pub fn take_vector_layout<Element>(
+    input: &mut Input<'_>,
+    length: usize,
+) -> Result<usize, Malformed> {
     let raw_capacity = u64::decode(input)?;
     // The host's layout of the elements, which this side knows as its own.
     let _size = u64::decode(input)?;
@@ -77,12 +90,7 @@ pub fn take_vec<Element>(
         usize::try_from(raw_capacity).map_err(|_| Malformed::Capacity)?
     };
     valid_capacity::<Element>(length, capacity)?;
-    let mut exact = Vec::new();
-    exact
-        .try_reserve_exact(capacity)
-        .map_err(|_| Malformed::Capacity)?;
-    exact.extend(elements);
-    Ok(exact)
+    Ok(capacity)
 }
 
 /// A boxed slice is its elements, as a slice is, with no room beyond them.
@@ -102,24 +110,6 @@ pub fn take_array<Element, const LENGTH: usize>(
     take_elements(input, LENGTH, element)?
         .try_into()
         .map_err(|_| Malformed::Truncated)
-}
-
-pub fn take_map<Key: Decode + Ord, Value>(
-    input: &mut Input<'_>,
-    mut value: impl FnMut(&mut Input<'_>) -> Result<Value, Malformed>,
-) -> Result<BTreeMap<Key, Value>, Malformed> {
-    let length = input.length()?;
-    let mut map = BTreeMap::new();
-    for _ in 0..length {
-        let key = Key::decode(input)?;
-        let held = value(input)?;
-        // Each key follows the one before it, as a map's keys are written.
-        if map.last_key_value().is_some_and(|(last, _)| *last >= key) {
-            return Err(Malformed::Unordered);
-        }
-        map.insert(key, held);
-    }
-    Ok(map)
 }
 
 /// A range is its start, then its end.
@@ -152,27 +142,12 @@ pub fn give_slice<Element>(
     give_elements(elements.into_vec(), output, give)
 }
 
-fn give_elements<Element>(
-    elements: Vec<Element>,
+pub fn give_elements<Element>(
+    elements: impl IntoIterator<Item = Element, IntoIter: ExactSizeIterator>,
     output: &mut Vec<u8>,
     mut give: impl FnMut(Element, &mut Vec<u8>) -> Result<(), TooLong>,
 ) -> Result<(), TooLong> {
+    let mut elements = elements.into_iter();
     encode_length(elements.len(), output)?;
-    elements
-        .into_iter()
-        .try_for_each(|element| give(element, output))
-}
-
-/// Writes `map`, given back: its keys are compared by the standard library alone, so each is
-/// written as it encodes, and its values move as `give_vec`'s elements do.
-pub fn give_map<Key: Encode, Value>(
-    map: BTreeMap<Key, Value>,
-    output: &mut Vec<u8>,
-    mut give: impl FnMut(Value, &mut Vec<u8>) -> Result<(), TooLong>,
-) -> Result<(), TooLong> {
-    encode_length(map.len(), output)?;
-    map.into_iter().try_for_each(|(key, value)| {
-        key.encode(output)?;
-        give(value, output)
-    })
+    elements.try_for_each(|element| give(element, output))
 }

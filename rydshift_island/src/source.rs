@@ -1,5 +1,9 @@
 //! The source of each module, as the compiler writes it into a crate an island is compiled from.
 
+use std::format;
+use std::string::String;
+use std::vec::Vec;
+
 /// What the exports stand on.
 pub const SUPPORT: &str = include_str!("support.rs");
 
@@ -9,9 +13,10 @@ pub const WIDE_ATOMICS: &str = include_str!("wide_atomics.rs");
 
 /// The features of the standard library the support and the codec take, which every crate an
 /// island is compiled from turns on: the same as this crate's own.
-pub const FEATURES: [&str; 8] = [
+pub const FEATURES: [&str; 9] = [
     "formatting_options",
     "ptr_metadata",
+    "binary_heap_from_raw_vec",
     "io_const_error",
     "io_error_more",
     "io_error_inprogress",
@@ -20,8 +25,23 @@ pub const FEATURES: [&str; 8] = [
     "io_error_uncategorized",
 ];
 
+/// The file of the codec's tuples, at whose end the compiler writes `tuple_codec` of each longer
+/// tuple the crate's values hold.
+pub const TUPLES: &str = "tuples.rs";
+
+/// How many fields the longest tuple has whose codec [`WIRE`] holds.
+pub const LONGEST_TUPLE: usize = 8;
+
+/// The codec of a tuple of `length` fields.
+pub fn tuple_codec(length: usize) -> String {
+    let fields: Vec<String> = (0..length)
+        .map(|index| format!("Field{index} field{index} {index}"))
+        .collect();
+    format!("\ntuples! {{ ({}) }}\n", fields.join(", "))
+}
+
 /// The island's half of the byte codec, a module tree: each file by its path in the tree.
-pub const WIRE: [(&str, &str); 30] = [
+pub const WIRE: [(&str, &str); 34] = [
     ("mod.rs", include_str!("wire/mod.rs")),
     ("addresses.rs", include_str!("wire/addresses.rs")),
     ("boxed.rs", include_str!("wire/boxed.rs")),
@@ -49,10 +69,17 @@ pub const WIRE: [(&str, &str); 30] = [
     ("payload.rs", include_str!("wire/payload.rs")),
     ("primitive.rs", include_str!("wire/primitive.rs")),
     ("proxy.rs", include_str!("wire/proxy.rs")),
+    ("sequences.rs", include_str!("wire/sequences.rs")),
+    (
+        "sequences/deque.rs",
+        include_str!("wire/sequences/deque.rs"),
+    ),
     ("shared.rs", include_str!("wire/shared.rs")),
     (
         "shared/pointers.rs",
         include_str!("wire/shared/pointers.rs"),
     ),
     ("taken.rs", include_str!("wire/taken.rs")),
+    (TUPLES, include_str!("wire/tuples.rs")),
+    ("wrapped.rs", include_str!("wire/wrapped.rs")),
 ];

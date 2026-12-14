@@ -197,27 +197,16 @@ impl Ways {
     }
 }
 
-/// The collections a type parameter of a record is in the keys of, which an impl that reads the
-/// record rebuilds by comparing or hashing its keys.
-#[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug, Default)]
-pub struct Keyed {
-    /// In the key of an ordered map or set.
-    pub ordered: bool,
-    /// In the key of a hash map or set.
-    pub hashed: bool,
-}
-
 /// A parameter of a linked type a record's codec is generic over, by the name its declaration
 /// gives it, which its bounds name it by.
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
 pub enum RecordParameter {
     /// A type, which crosses by the codec's traits where a field holds it other than through a
-    /// marker or a type of `Record::through` (`read`); `sized` where the declaration does not relax that, and `keyed` by the
-    /// collections whose keys it is in that a field holds, at any depth.
+    /// marker or a type of `Record::through` (`read`), and `sized` where the declaration does not
+    /// relax that.
     Type {
         name: String,
         sized: bool,
-        keyed: Keyed,
         read: bool,
     },
     /// A constant, of the type named.

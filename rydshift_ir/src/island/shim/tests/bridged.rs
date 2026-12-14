@@ -6,7 +6,7 @@ use std::collections::BTreeSet;
 use super::super::codecs_module;
 use super::{place, record};
 use crate::island::classification::records::{
-    Fields, Keyed, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
+    Fields, Record, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
 };
 
 #[test]
@@ -43,13 +43,11 @@ fn a_linked_type_only_its_crate_can_build_generic_over_types_requires_that_crate
             RecordParameter::Type {
                 name: "T".to_owned(),
                 sized: true,
-                keyed: Keyed::default(),
                 read: false,
             },
             RecordParameter::Type {
                 name: "P".to_owned(),
                 sized: true,
-                keyed: Keyed::default(),
                 read: false,
             },
         ],
@@ -86,7 +84,6 @@ fn a_type_holding_one_only_its_crate_can_build_requires_the_codec_of_that() {
         parameters: vec![RecordParameter::Type {
             name: "T".to_owned(),
             sized: true,
-            keyed: Keyed::default(),
             read: false,
         }],
         bounds: vec!["T: shapes::Number".to_owned()],
@@ -107,7 +104,7 @@ fn a_type_holding_one_only_its_crate_can_build_requires_the_codec_of_that() {
             "impl<T> {wire}::Encode for {name} where T: shapes::Number, {polygon}: {wire}::Encode {{"
         ),
         format!(
-            "impl<T> {wire}::Give for {name} where T: shapes::Number, {polygon}: {wire}::Give + {wire}::Encode {{"
+            "impl<T> {wire}::Give for {name} where T: shapes::Number, {polygon}: {wire}::Give {{"
         ),
         format!(
             "impl<T> {wire}::Decode for {name} where T: shapes::Number, {polygon}: {wire}::Decode {{"

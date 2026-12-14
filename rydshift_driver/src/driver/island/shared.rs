@@ -36,7 +36,10 @@ impl Shared {
     /// Writes into the crate what `hosted` says, with what others do.
     fn host(&mut self, hosted: Hosted) -> Result<(), String> {
         match &mut self.hosted {
-            Some(known) => merge_records(&mut known.records, &hosted.records),
+            Some(known) => {
+                known.tuples.extend(hosted.tuples);
+                merge_records(&mut known.records, &hosted.records)
+            }
             None => {
                 self.hosted = Some(hosted);
                 Ok(())
@@ -49,6 +52,7 @@ impl Shared {
         if let Some(manifest) = &mut self.dependency
             && let Some(hosted) = self.hosted.take()
         {
+            manifest.tuples.extend(hosted.tuples);
             merge_records(&mut manifest.records, &hosted.records)?;
         }
         Ok(())
@@ -112,7 +116,10 @@ impl<'build> Own<'build> {
                     && manifest.root == into.root
             });
             match within {
-                Some(manifest) => merge_records(&mut manifest.records, &into.records)?,
+                Some(manifest) => {
+                    manifest.tuples.extend(into.tuples);
+                    merge_records(&mut manifest.records, &into.records)?;
+                }
                 None => written
                     .entry(program.linked_crate(&into.crate_name, &into.root)?)
                     .or_default()

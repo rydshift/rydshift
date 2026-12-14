@@ -28,6 +28,7 @@ func testStdLocationsTable() -> StdLocations {
             btreeSetFromIterLt: testPanicLocation,
             btreeSetGetOrInsertWithEq: testPanicLocation,
             hashMapEquivalentKey: testPanicLocation,
+            hashMapDisjointDuplicate: testPanicLocation,
             hashMapEqValue: testPanicLocation,
             hashMapCloneState: testPanicLocation,
             hashMapCloneEntry: testPanicLocation,

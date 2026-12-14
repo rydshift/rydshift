@@ -32,7 +32,7 @@ pub mod forget;
 pub mod format;
 pub mod give;
 pub mod handle;
-// Only an island whose standard library keeps maps in insertion order hands over their hashers.
+// Only an island's standard library hands over how its collections are laid out.
 #[cfg(rydshift_tables)]
 pub mod hashed;
 pub mod held;
@@ -42,6 +42,7 @@ pub mod island_values;
 pub mod kept;
 pub mod lend;
 pub mod messages;
+#[cfg(rydshift_tables)]
 pub mod ordered;
 pub mod ordering;
 pub mod parts;
@@ -50,8 +51,11 @@ pub mod paths;
 pub mod payload;
 pub mod primitive;
 pub mod proxy;
+pub mod sequences;
 pub mod shared;
 pub mod taken;
+pub mod tuples;
+pub mod wrapped;
 
 use crate::__rydshift_extern_core::mem;
 use crate::__rydshift_extern_std::convert::{TryFrom, TryInto};
@@ -79,8 +83,8 @@ pub enum Malformed {
     Variant(u32),
     /// An owned value's capacity cannot hold its length or cannot be allocated.
     Capacity,
-    /// An ordered collection's keys are not each greater than the one before.
-    Unordered,
+    /// An ordered collection's entries are not as many as the nodes of its tree hold.
+    Tree,
     /// What an export holds for a field it lends is not what the field's type holds.
     Lent,
     /// A linked crate's codec, which reads a type only that crate can build, found a fault of
@@ -105,8 +109,8 @@ pub enum Malformed {
     Shared,
     /// An exit code's status is none a `u8` makes.
     Status(i32),
-    /// A hash map's key or a set's element is there more than once.
-    Repeated,
+    /// A hash map or set's entries are not where its table has them.
+    Table,
     /// A duration's nanoseconds beyond its seconds are a second or more.
     Nanoseconds(u32),
 }
@@ -125,7 +129,7 @@ impl Malformed {
             Malformed::Tag(byte) => (5, u64::from(*byte)),
             Malformed::Variant(index) => (6, u64::from(*index)),
             Malformed::Capacity => (7, 0),
-            Malformed::Unordered => (8, 0),
+            Malformed::Tree => (8, 0),
             Malformed::Lent => (9, 0),
             Malformed::Unknown(kind) => (10, u64::from(*kind)),
             Malformed::Kind => (11, 0),
@@ -136,7 +140,7 @@ impl Malformed {
             Malformed::Zero => (16, 0),
             Malformed::Shared => (17, 0),
             Malformed::Status(status) => (18, u64::from(status.cast_unsigned())),
-            Malformed::Repeated => (19, 0),
+            Malformed::Table => (19, 0),
             Malformed::Nanoseconds(count) => (20, u64::from(*count)),
         }
     }
@@ -153,7 +157,7 @@ impl Malformed {
             5 => u8::try_from(detail).map_or(unknown, Malformed::Tag),
             6 => u32::try_from(detail).map_or(unknown, Malformed::Variant),
             7 => Malformed::Capacity,
-            8 => Malformed::Unordered,
+            8 => Malformed::Tree,
             9 => Malformed::Lent,
             10 => u8::try_from(detail).map_or(unknown, Malformed::Unknown),
             11 => Malformed::Kind,
@@ -166,7 +170,7 @@ impl Malformed {
             18 => u32::try_from(detail)
                 .map(u32::cast_signed)
                 .map_or(unknown, Malformed::Status),
-            19 => Malformed::Repeated,
+            19 => Malformed::Table,
             20 => u32::try_from(detail).map_or(unknown, Malformed::Nanoseconds),
             _ => unknown,
         }
@@ -186,9 +190,8 @@ impl fmt::Display for Malformed {
             Malformed::Tag(byte) => write!(formatter, "the byte {byte} names no case"),
             Malformed::Variant(index) => write!(formatter, "the enum has no variant {index}"),
             Malformed::Capacity => formatter.write_str("the capacity is not valid for the value"),
-            Malformed::Unordered => {
-                formatter.write_str("an ordered collection's keys are not in order")
-            }
+            Malformed::Tree => formatter
+                .write_str("an ordered collection's entries are not as many as its nodes hold"),
             Malformed::Lent => formatter.write_str("a field is lent from what it does not hold"),
             Malformed::Unknown(kind) => {
                 write!(
@@ -214,8 +217,8 @@ impl fmt::Display for Malformed {
             Malformed::Status(status) => {
                 write!(formatter, "the status {status} is not an exit code's")
             }
-            Malformed::Repeated => {
-                formatter.write_str("a hash map's key or a set's element is there more than once")
+            Malformed::Table => {
+                formatter.write_str("a hash map's entries are not where its table has them")
             }
             Malformed::Nanoseconds(count) => write!(
                 formatter,

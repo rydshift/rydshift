@@ -14,6 +14,7 @@ use rydshift_ir::island::classification::handles::HandleType;
 use rydshift_ir::island::classification::records::{Record, RecordKey, Ways, Writer};
 use rydshift_ir::island::classification::refusals::{Uncrossed, Why};
 use rydshift_ir::island::home::{DirectParam, Scalar};
+use rydshift_ir::island::shim::LONGEST_TUPLE;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::symbol::SymbolId;
@@ -29,7 +30,6 @@ use shared::Sharing;
 mod candidate;
 mod constructor;
 mod given;
-mod hashed;
 mod kept_lent;
 mod lending;
 mod lived;
@@ -40,9 +40,6 @@ mod payloads;
 pub(in crate::resolve) mod proxies;
 pub(super) mod records;
 mod shared;
-
-/// How many fields the longest tuple the codec knows has.
-const LONGEST_TUPLE: usize = 8;
 
 /// The type as one value of the machine, when it is one. A 128-bit integer is two.
 fn scalar(ty: Ty<'_>) -> Option<Scalar> {
@@ -140,37 +137,6 @@ pub(super) fn is_global_allocator(tcx: TyCtxt<'_>, ty: Ty<'_>) -> bool {
     matches!(ty.kind(), TyKind::Adt(adt, _) if std_path(tcx, adt.did()) == GLOBAL_ALLOCATOR)
 }
 
-/// Whether values of `ty` are compared by the standard library alone, with no code of the
-/// program that a comparison made where the program makes none could be seen to call.
-fn compared_plainly<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> bool {
-    match ty.kind() {
-        TyKind::Bool | TyKind::Char | TyKind::Int(_) | TyKind::Uint(_) => true,
-        TyKind::Tuple(fields) => fields.iter().all(|field| compared_plainly(tcx, field)),
-        TyKind::Array(element, _) => compared_plainly(tcx, *element),
-        TyKind::Adt(adt, arguments) if !adt.did().is_local() => {
-            match StdType::parse(&std_path(tcx, adt.did())) {
-                Some(
-                    StdType::String
-                    | StdType::Duration
-                    | StdType::IpAddr
-                    | StdType::Ipv4Addr
-                    | StdType::Ipv6Addr
-                    | StdType::SocketAddr
-                    | StdType::SocketAddrV4
-                    | StdType::SocketAddrV6,
-                ) => true,
-                Some(StdType::Option | StdType::Box | StdType::Vec) => {
-                    arguments.types().all(|argument| {
-                        is_global_allocator(tcx, argument) || compared_plainly(tcx, argument)
-                    })
-                }
-                _ => false,
-            }
-        }
-        _ => false,
-    }
-}
-
 /// Whether `ty` is borrowed text of the operating system, an `OsStr` or a `Path`, which crosses
 /// as its bytes.
 fn os_text<'tcx>(tcx: TyCtxt<'tcx>, ty: Ty<'tcx>) -> bool {
@@ -259,6 +225,9 @@ pub(super) struct Crosser<'r, 'tcx> {
     /// What of the build's islands decides what crosses to them, where it has them.
     crossing: Option<IslandCrossing>,
     pub(super) records: BTreeMap<RecordKey, Record>,
+    /// The lengths of the tuples that cross that are longer than the codec's own, each of which
+    /// the codec is then written with.
+    pub(super) tuples: BTreeSet<usize>,
     /// The structs and enums whose fields are being walked, outermost first, each with the ways
     /// it is walked for.
     walking: Vec<(RecordKey, Ways)>,
@@ -304,6 +273,7 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             addressed,
             crossing,
             records: BTreeMap::new(),
+            tuples: BTreeSet::new(),
             walking: Vec::new(),
             relays: BTreeMap::new(),
             writer: Writer::Own,
@@ -331,6 +301,14 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
         }
     }
 
+    /// Has the codec of a tuple of `length` fields be written, where it is longer than any the
+    /// codec holds.
+    fn tuple(&mut self, length: usize) {
+        if length > LONGEST_TUPLE {
+            self.tuples.insert(length);
+        }
+    }
+
     fn tcx(&self) -> TyCtxt<'tcx> {
         self.resolver.tcx
     }
@@ -347,10 +325,9 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
         if self.handle(ty, &mut Walked::default()) {
             return match (self.behind, ty.kind()) {
                 (Behind::Shared, TyKind::Adt(adt, _)) => self.kept_copy(ty, *adt, walked),
-                // A struct or an enum moves it through its codec, which names its size.
+                // What holds it moves it through its codec, which names its size.
                 (Behind::Moved, TyKind::Adt(adt, _))
-                    if !self.walking.is_empty()
-                        && ty.is_sized(tcx, TypingEnv::fully_monomorphized()) =>
+                    if ty.is_sized(tcx, TypingEnv::fully_monomorphized()) =>
                 {
                     self.kept_codec(ty, *adt, walked)
                 }
@@ -367,12 +344,12 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             TyKind::Bool | TyKind::Char | TyKind::Int(_) | TyKind::Uint(_) | TyKind::Float(_) => {
                 Ok(())
             }
-            TyKind::Tuple(fields) if fields.len() > LONGEST_TUPLE => {
-                Err(Refused::of(ty, Some(Why::LongTuple)))
+            TyKind::Tuple(fields) => {
+                self.tuple(fields.len());
+                fields
+                    .iter()
+                    .try_for_each(|field| self.value(field, walked, ways))
             }
-            TyKind::Tuple(fields) => fields
-                .iter()
-                .try_for_each(|field| self.value(field, walked, ways)),
             TyKind::Array(element, length) => {
                 if length.try_to_target_usize(tcx).is_none() {
                     return Err(Refused::of(ty, Some(Why::UnknownLength)));
@@ -417,22 +394,44 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
                     // A marker holds no value of the type it names, so it crosses as nothing.
                     Some(StdType::PhantomData) => return Ok(()),
                     // A number that is never zero crosses as its integer, read back as one.
-                    Some(StdType::Option | StdType::Range | StdType::NonZero) => (1, false),
+                    Some(
+                        StdType::Option
+                        | StdType::Range
+                        | StdType::RangeInclusive
+                        | StdType::RangeFrom
+                        | StdType::RangeTo
+                        | StdType::RangeToInclusive
+                        | StdType::Bound
+                        | StdType::Reverse
+                        | StdType::Wrapping
+                        | StdType::Saturating
+                        | StdType::NonZero,
+                    ) => (1, false),
                     Some(StdType::Result | StdType::ControlFlow) => (2, false),
-                    Some(StdType::Vec | StdType::Box | StdType::BTreeSet) => (1, true),
+                    Some(
+                        StdType::Vec
+                        | StdType::Box
+                        | StdType::BTreeSet
+                        | StdType::VecDeque
+                        | StdType::LinkedList
+                        | StdType::BinaryHeap,
+                    ) => (1, true),
                     Some(StdType::BTreeMap) => (2, true),
                     Some(StdType::Rc) => return self.shared(ty, arguments, walked),
-                    Some(StdType::HashMap) => return self.hashed(ty, arguments, 2, walked, ways),
-                    Some(StdType::HashSet) => return self.hashed(ty, arguments, 1, walked, ways),
-                    // The state crosses as its keys, which an island's state hands over.
-                    Some(StdType::RandomState) => return Ok(()),
+                    // Beside what it holds, its hasher crosses.
+                    Some(StdType::HashMap) => (3, true),
+                    Some(StdType::HashSet) => (2, true),
+                    // The state crosses as its keys, which an island's state hands over, and one
+                    // that makes each hasher with `Default` holds nothing.
+                    Some(
+                        StdType::RandomState | StdType::BuildHasherDefault | StdType::RangeFull,
+                    ) => {
+                        return Ok(());
+                    }
                     // A linked crate's own type crosses field by field.
                     None => return self.record(ty, *adt, arguments, walked, ways),
                     Some(_) => return Err(Refused::of(ty, None)),
                 };
-                if matches!(standard, Some(StdType::BTreeMap | StdType::BTreeSet)) {
-                    self.rebuilt_in_order(ty, arguments, held)?;
-                }
                 let allocator = arguments.types().nth(held).filter(|_| allocated);
                 if allocator.is_some_and(|allocator| !is_global_allocator(tcx, allocator)) {
                     return Err(Refused::of(ty, None));

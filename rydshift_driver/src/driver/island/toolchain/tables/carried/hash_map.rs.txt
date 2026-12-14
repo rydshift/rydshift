@@ -1,0 +1,62 @@
+
+/// What rydshift's islands copy a map's table across by.
+impl<K, V, S> HashMap<K, V, S> {
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_state(self) -> S {
+        self.base.rydshift_state()
+    }
+
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_buckets(&self) -> usize {
+        self.base.rydshift_buckets()
+    }
+
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_tags(&self) -> impl Iterator<Item = u8> + '_ {
+        self.base.rydshift_tags()
+    }
+
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_hashes(&self) -> Option<impl Iterator<Item = u64> + '_> {
+        self.base.rydshift_hashes()
+    }
+
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_with_buckets(hash_builder: S, buckets: usize) -> Option<Self> {
+        let base = base::HashMap::rydshift_with_buckets(hash_builder, buckets, Global)?;
+        Some(HashMap { base })
+    }
+
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_place(&mut self, hash: u64, key: K, value: V) -> bool {
+        self.base.rydshift_place(hash, key, value)
+    }
+
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_place_hashed(&mut self, key: K, value: V) -> bool {
+        self.base.rydshift_place_hashed(key, value)
+    }
+
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_fill(&mut self, index: usize, tag: u8, key: K, value: V) -> bool {
+        self.base.rydshift_fill(index, tag, key, value)
+    }
+
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_leave(&mut self, index: usize) -> bool {
+        self.base.rydshift_leave(index)
+    }
+
+    pub(super) fn rydshift_base(self) -> base::HashMap<K, V, S> {
+        self.base
+    }
+}

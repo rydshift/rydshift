@@ -2,7 +2,7 @@
 //! traits, written in a module of the module that declares the type, or of the root of the crate
 //! that writes a linked type, generic over what that type is.
 
-use super::super::classification::records::{Fields, Keyed, Record, RecordParameter, RecordShape};
+use super::super::classification::records::{Fields, Record, RecordParameter, RecordShape};
 use super::WIRE_MODULE;
 
 /// The pattern that takes `fields` apart as `field0`, `field1` and so on, after `path`.
@@ -125,7 +125,7 @@ fn writes(fields: &Fields, writing: Writing) -> String {
 /// borrows.
 pub(super) fn record_encoding(record: &Record, shape: &RecordShape) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
-    let (encoding, encoded, required) = generics(record, &format!("{wire}::Encode"), UNKEYED);
+    let (encoding, encoded, required) = generics(record, &format!("{wire}::Encode"));
     format!(
         "impl{encoding} {wire}::Encode for {encoded}{required} {{ fn encode(&self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {} }} }}",
         written(shape, Writing::Encode)
@@ -138,12 +138,7 @@ pub(super) fn record_encoding(record: &Record, shape: &RecordShape) -> String {
 /// moved runs none.
 pub(super) fn record_giving(record: &Record, shape: &RecordShape) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
-    let encoded = format!(" + {wire}::Encode");
-    let (giving, given, required) = generics(
-        record,
-        &format!("{wire}::Give"),
-        KeyBounds::written(&encoded),
-    );
+    let (giving, given, required) = generics(record, &format!("{wire}::Give"));
     format!(
         "impl{giving} {wire}::Give for {given}{required} {{ fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {} }} }}",
         written(shape, Writing::Give)
@@ -171,7 +166,7 @@ pub(super) fn borrowing_giving(record: &Record, shape: &RecordShape, lifetimes: 
             )
         }
     } else {
-        generics(record, &format!("{wire}::Encode"), UNKEYED)
+        generics(record, &format!("{wire}::Encode"))
     };
     format!(
         "impl{generics} {wire}::Encode for {ty}{required} {{ fn encode(&self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {} }} }} impl{generics} {wire}::Give for {ty}{required} {{ fn give(self, output: &mut crate::__rydshift_extern_std::vec::Vec<u8>) -> crate::__rydshift_extern_core::result::Result<(), {wire}::TooLong> {{ {wire}::Encode::encode(&self, output) }} }}",
@@ -183,7 +178,7 @@ pub(super) fn borrowing_giving(record: &Record, shape: &RecordShape, lifetimes: 
 /// program drops: each field let go of the same way, and no `Drop` of the record's run.
 pub(super) fn record_forgetting(record: &Record, shape: &RecordShape) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
-    let (forgetting, forgotten, required) = generics(record, &format!("{wire}::Forget"), UNKEYED);
+    let (forgetting, forgotten, required) = generics(record, &format!("{wire}::Forget"));
     format!(
         "impl{forgetting} {wire}::Forget for {forgotten}{required} {{ fn forget(self) {{ {} }} }}",
         written(shape, Writing::Forget)
@@ -195,11 +190,8 @@ pub(super) fn record_forgetting(record: &Record, shape: &RecordShape) -> String 
 /// read and let go of through the traits of `codec`, the codec they require it of.
 pub(super) fn owned_lending(record: &Record, codec: &str) -> String {
     let wire = format!("crate::{WIRE_MODULE}");
-    let (declared, named, required) = generics(
-        record,
-        &format!("{codec}::Decode + {codec}::Forget"),
-        READ_KEYS,
-    );
+    let (declared, named, required) =
+        generics(record, &format!("{codec}::Decode + {codec}::Forget"));
     let declared = match declared.strip_prefix('<') {
         Some(rest) => format!("<'held, {rest}"),
         None => "<'held>".to_owned(),
@@ -276,54 +268,17 @@ pub(super) fn record_decoding(record: &Record, shape: &RecordShape) -> String {
             format!("match {wire}::decode_variant(input)? {{ {read}{refused} }}")
         }
     };
-    let (decoding, decoded, required) = generics(record, &format!("{wire}::Decode"), READ_KEYS);
+    let (decoding, decoded, required) = generics(record, &format!("{wire}::Decode"));
     format!(
         "impl{decoding} {wire}::Decode for {decoded}{required} {{ fn decode(input: &mut {wire}::Input<'_>) -> crate::__rydshift_extern_core::result::Result<Self, {wire}::Malformed> {{ {decode} }} }}"
     )
 }
 
-/// What a type in the keys of a collection is bounded by beside an impl's trait, by the kind of
-/// collection, as the collection's own impl requires.
-#[derive(Clone, Copy)]
-pub(super) struct KeyBounds<'bound> {
-    ordered: &'static str,
-    hashed: &'static str,
-    /// In the keys of either kind, where the impl writes them.
-    written: &'bound str,
-}
-
-impl<'bound> KeyBounds<'bound> {
-    /// What keys are written by.
-    pub(super) const fn written(bound: &'bound str) -> Self {
-        KeyBounds {
-            ordered: "",
-            hashed: "",
-            written: bound,
-        }
-    }
-}
-
-/// Where an impl does not rebuild a collection, its keys need nothing more.
-pub(super) const UNKEYED: KeyBounds<'static> = KeyBounds::written("");
-
-/// Where an impl reads one, an ordered collection is rebuilt by comparing its keys, and a
-/// hashed one by hashing them and comparing them for equality.
-pub(super) const READ_KEYS: KeyBounds<'static> = KeyBounds {
-    ordered: " + crate::__rydshift_extern_core::cmp::Ord",
-    hashed: " + crate::__rydshift_extern_core::cmp::Eq + crate::__rydshift_extern_core::hash::Hash",
-    written: "",
-};
-
 /// The parameters of an impl of `bound` for a record's type, each type a field reads bounded by
-/// it, and by `keys` too where it is in the keys of a collection, and each lifetime as declared,
-/// the type at them, and what the type's declaration requires of them, with `bound` for each type
-/// its fields cross through: nothing for a type generic over nothing. A type only a marker or
-/// such a type names is bounded by nothing of the codec's.
-pub(super) fn generics(
-    record: &Record,
-    bound: &str,
-    keys: KeyBounds<'_>,
-) -> (String, String, String) {
+/// it, and each lifetime as declared, the type at them, and what the type's declaration requires
+/// of them, with `bound` for each type its fields cross through: nothing for a type generic over
+/// nothing. A type only a marker or such a type names is bounded by nothing of the codec's.
+pub(super) fn generics(record: &Record, bound: &str) -> (String, String, String) {
     if record.parameters.is_empty() {
         return (String::new(), record.name.clone(), String::new());
     }
@@ -331,20 +286,13 @@ pub(super) fn generics(
     let mut named = Vec::new();
     for parameter in &record.parameters {
         match parameter {
-            RecordParameter::Type {
-                name,
-                sized,
-                keyed,
-                read,
-            } => {
-                let (codec, written) = match *read && !bound.is_empty() {
-                    true if *keyed != Keyed::default() => (format!(" + {bound}"), keys.written),
-                    true => (format!(" + {bound}"), ""),
-                    false => (String::new(), ""),
+            RecordParameter::Type { name, sized, read } => {
+                let codec = if *read && !bound.is_empty() {
+                    format!(" + {bound}")
+                } else {
+                    String::new()
                 };
-                let ordered = if keyed.ordered { keys.ordered } else { "" };
-                let hashed = if keyed.hashed { keys.hashed } else { "" };
-                let bounds = format!("{codec}{written}{ordered}{hashed}{}", relaxed(*sized));
+                let bounds = format!("{codec}{}", relaxed(*sized));
                 declared.push(match bounds.strip_prefix(" + ") {
                     Some(bounds) => format!("{name}: {bounds}"),
                     None => name.clone(),
@@ -361,11 +309,7 @@ pub(super) fn generics(
             }
         }
     }
-    // A type that may be a key is written by reference too, as both halves of its codec are.
-    let through = record
-        .through
-        .iter()
-        .map(|ty| format!("{ty}: {bound}{}", keys.written));
+    let through = record.through.iter().map(|ty| format!("{ty}: {bound}"));
     let required: Vec<String> = record.bounds.iter().cloned().chain(through).collect();
     let required = if required.is_empty() {
         String::new()

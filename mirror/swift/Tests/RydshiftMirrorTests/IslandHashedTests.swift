@@ -39,46 +39,66 @@ private func mapOf(_ room: Swift.UInt, _ entries: [(UInt8, UInt8)], _ group: Tab
     return map
 }
 
-private func maps() -> IslandCodec<Bytes> {
-    IslandCodecs.hashMap(
-        IslandCodecs.u8, IslandCodecs.u8, Integer<UInt8>.Hash.self, Integer<UInt8>.PartialEq.self, .wide)
+/// How bytes hash and compare in a map of `RandomState`.
+private let keys = IslandHashing(
+    Integer<UInt8>.Hash.self, Integer<UInt8>.PartialEq.self, RandomState.BuildHasher.self)
+
+private func maps(_ group: TableGroup = .wide) -> IslandCodec<Bytes> {
+    IslandCodecs.hashMap(IslandCodecs.u8, IslandCodecs.u8, IslandCodecs.randomState, group, keys: keys)
 }
 
-@Test func aHashMapIsItsKeysItsRoomThenItsEntriesInTheOrderTheyCame() throws {
-    // A wide group's smallest table of entries of two bytes has room for seven.
+/// `entry` after the hash of its first byte, its key.
+private func hashedEntry(_ entry: [UInt8]) throws -> [UInt8] {
+    word(try RandomState.BuildHasher.hashOne(keyed(), entry[0], Integer<UInt8>.Hash.self)) + entry
+}
+
+@Test func aHashMapIsItsTableThenItsEntriesInTheOrderTheyCame() throws {
+    // A wide group's smallest table of entries of two bytes has eight buckets.
     let map = try mapOf(3, [(5, 50), (1, 10), (3, 30)])
-    #expect(try written(maps(), map) == stateBytes + word(7) + length(3) + [5, 50, 1, 10, 3, 30])
+    let entries = try hashedEntry([5, 50]) + hashedEntry([1, 10]) + hashedEntry([3, 30])
+    #expect(try written(maps(), map) == stateBytes + word(2) + word(8) + length(3) + [1] + entries)
 }
 
 @Test func aHashMapIsReadBackInOrderWithItsRoomAndKeys() throws {
-    let map = try read(maps(), stateBytes + word(14) + word(2) + length(2) + [9, 4, 2, 1])
+    let entries = try hashedEntry([9, 4]) + hashedEntry([2, 1])
+    let map = try read(maps(), stateBytes + word(2) + word(16) + length(2) + [1] + entries)
     #expect(map.entries.map { (entry: (key: UInt8, value: UInt8)) in [entry.key, entry.value] } == [[9, 4], [2, 1]])
     #expect(map.capacity == 14)
     #expect(map.state.k0 == 1 && map.state.k1 == 2)
+    #expect(try map.insert(2, 3) == 1)
+}
+
+/// A table whose hashes place its entries is read back bucket for bucket: one full, and one an
+/// entry was taken out of, which gives no room back.
+@Test func aHashMapIsReadBackWhereItsHashesPutItsEntries() throws {
+    let bytes = stateBytes + word(2) + word(4) + length(1) + [2] + [0xFF, 0x2A, 0x80, 0xFF] + [9, 4]
+    let map = try read(maps(), bytes)
+    #expect(map.entries.map { (entry: (key: UInt8, value: UInt8)) in [entry.key, entry.value] } == [[9, 4]])
+    #expect(map.capacity == 2)
+    #expect(try written(maps(), map) == bytes)
 }
 
 /// A small table's room follows the size of its entries where its groups are narrow, so a map
 /// read back grows as the island's would.
 @Test func aHashMapReadBackGrowsByTheSizeOfTheIslandsEntries() throws {
-    let narrow = IslandCodecs.hashMap(
-        IslandCodecs.u8, IslandCodecs.u8, Integer<UInt8>.Hash.self, Integer<UInt8>.PartialEq.self, .neon)
-    let ofBytes = try read(narrow, stateBytes + word(0) + word(1) + length(0))
+    let ofBytes = try read(maps(.neon), stateBytes + word(1) + word(0) + length(0) + [1])
     _ = try ofBytes.insert(1, 1)
     #expect(ofBytes.capacity == 7)
-    let ofWords = try read(narrow, stateBytes + word(0) + word(8) + length(0))
+    let ofWords = try read(maps(.neon), stateBytes + word(8) + word(0) + length(0) + [1])
     _ = try ofWords.insert(1, 1)
     #expect(ofWords.capacity == 3)
 }
 
 @Test func aHashSetIsTheMapOfItsElements() throws {
-    let sets = IslandCodecs.hashSet(IslandCodecs.u8, Integer<UInt8>.Hash.self, Integer<UInt8>.PartialEq.self, .wide)
+    let sets = IslandCodecs.hashSet(IslandCodecs.u8, IslandCodecs.randomState, .wide, keys: keys)
     let map = try HashMap<UInt8, (), RandomState>.with(
         state: keyed(), capacity: 14, Integer<UInt8>.Hash.self, Integer<UInt8>.PartialEq.self,
         RandomState.BuildHasher.self, 1, .wide)
     _ = try map.insert(4, ())
     _ = try map.insert(2, ())
-    #expect(try written(sets, HashSet(map)) == stateBytes + word(14) + length(2) + [4, 2])
-    let set = try read(sets, stateBytes + word(14) + word(1) + length(2) + [4, 2])
+    let bytes = try stateBytes + word(1) + word(16) + length(2) + [1] + hashedEntry([4]) + hashedEntry([2])
+    #expect(try written(sets, HashSet(map)) == bytes)
+    let set = try read(sets, bytes)
     #expect(set.map.entries.map { (entry: (key: UInt8, value: ())) in entry.key } == [4, 2])
     #expect(set.map.capacity == 14)
 }
@@ -87,4 +107,27 @@ private func maps() -> IslandCodec<Bytes> {
     #expect(try written(IslandCodecs.randomState, keyed()) == stateBytes)
     let keys = try read(IslandCodecs.randomState, stateBytes)
     #expect(keys.k0 == 1 && keys.k1 == 2)
+}
+
+/// A tree is read back node by node, so it compares a key sought with the keys the original does.
+@Test func aTreeIsReadBackInTheShapeItHas() throws {
+    let trees = IslandCodecs.btreeMap(
+        IslandCodecs.u8, IslandCodecs.u8, keys: IslandOrdering(Integer<UInt8>.Ord.self))
+    let tree = BTreeMap<UInt8, UInt8>.new(Integer<UInt8>.Ord.self)
+    for index in UInt8(0)..<150 { _ = try tree.insert(UInt8((Swift.Int(index) * 7) % 150), index) }
+    let bytes = try written(trees, tree)
+    let copied = try read(trees, bytes)
+    #expect(try written(trees, copied) == bytes)
+    #expect(copied.root?.height == tree.root?.height)
+    #expect(try copied.insert(7, 200) == 1)
+}
+
+/// A deque begins where it did in its buffer, so its two slices are the original's.
+@Test func aDequeIsReadBackWhereItBegins() throws {
+    let deque = VecDeque(elements: [1, 2, 3], head: 3, growth: VecGrowth(size: 1, align: 1), cap: 4)
+    let deques = IslandCodecs.vecDeque(IslandCodecs.u8)
+    let bytes = length(3) + [1, 2, 3] + word(4) + word(1) + word(1) + word(3)
+    #expect(try written(deques, deque) == bytes)
+    let copied = try read(deques, bytes)
+    #expect(copied.elements == [1, 2, 3] && copied.head == 3)
 }

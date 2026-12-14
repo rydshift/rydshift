@@ -306,6 +306,7 @@ fn resolve_function(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Funct
     if let Some(export) = resolver.island(def_id.to_def_id()) {
         // Its body is rustc's to compile. What the IR keeps is what crosses to reach it.
         let _owner = resolver.enter(def_id.to_def_id());
+        resolver.gather_island_proofs(def_id.to_def_id());
         let signature = tcx.instantiate_bound_regions_with_erased(
             tcx.fn_sig(def_id)
                 .instantiate_identity()

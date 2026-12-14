@@ -1,0 +1,33 @@
+
+/// What rydshift's islands copy a set's table across by.
+impl<T, S> HashSet<T, S> {
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_state(self) -> S {
+        self.base.rydshift_state()
+    }
+
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_buckets(&self) -> usize {
+        self.base.rydshift_map().rydshift_buckets()
+    }
+
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_tags(&self) -> impl Iterator<Item = u8> + '_ {
+        self.base.rydshift_map().rydshift_tags()
+    }
+
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_hashes(&self) -> Option<impl Iterator<Item = u64> + '_> {
+        self.base.rydshift_map().rydshift_hashes()
+    }
+
+    #[doc(hidden)]
+    #[unstable(feature = "rydshift_tables", issue = "none")]
+    pub fn rydshift_of(map: super::map::HashMap<T, (), S>) -> Self {
+        HashSet { base: base::HashSet::from(map.rydshift_base()) }
+    }
+}

@@ -4,7 +4,7 @@
 use super::super::codecs_module;
 use super::record;
 use crate::island::classification::records::{
-    Fields, Keyed, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
+    Fields, RecordCodec, RecordCrossing, RecordParameter, RecordShape, Ways,
 };
 
 #[test]
@@ -16,7 +16,6 @@ fn a_record_generic_over_what_only_a_marker_names_is_lent_at_any_of_it() {
     failure.parameters = vec![RecordParameter::Type {
         name: "S".to_owned(),
         sized: true,
-        keyed: Keyed::default(),
         read: false,
     }];
     failure.bounds = vec!["S: crate::Style".to_owned()];
@@ -50,13 +49,11 @@ fn a_record_generic_over_what_only_a_marker_names_is_written_at_any_of_it() {
         RecordParameter::Type {
             name: "S".to_owned(),
             sized: true,
-            keyed: Keyed::default(),
             read: false,
         },
         RecordParameter::Type {
             name: "U".to_owned(),
             sized: false,
-            keyed: Keyed::default(),
             read: false,
         },
     ];
@@ -75,7 +72,6 @@ fn a_value_kept_of_a_type_generic_over_what_only_a_marker_names_crosses_at_any_o
     failure.parameters = vec![RecordParameter::Type {
         name: "S".to_owned(),
         sized: true,
-        keyed: Keyed::default(),
         read: false,
     }];
     failure.bounds = vec!["S: crate::Style".to_owned()];

@@ -127,7 +127,7 @@ mod tests {
             exports: vec!["rydshift:lib:codec:island:4".to_owned()],
             root: PathBuf::from("lib.rs"),
             injections: Vec::new(),
-            files: Vec::new(),
+            tuples: std::collections::BTreeSet::new(),
             records: Vec::new(),
             hosted: Vec::new(),
             foreign: Vec::new(),

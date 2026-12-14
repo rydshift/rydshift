@@ -3,7 +3,6 @@
 //! is freed, and what each of its parts holds is let go of the same way, so a struct or an enum
 //! of the program's at any depth never runs its `Drop`.
 
-use crate::__rydshift_extern_std::collections::{BTreeMap, BTreeSet};
 use crate::__rydshift_extern_std::ops::Range;
 use crate::__rydshift_extern_std::{boxed::Box, string::String, vec::Vec};
 
@@ -133,43 +132,6 @@ impl<Index: Forget> Forget for Range<Index> {
         self.start.forget();
         self.end.forget();
     }
-}
-
-impl<Key: Forget, Value: Forget> Forget for BTreeMap<Key, Value> {
-    fn forget(self) {
-        self.into_iter().for_each(|(key, value)| {
-            key.forget();
-            value.forget();
-        });
-    }
-}
-
-impl<Element: Forget> Forget for BTreeSet<Element> {
-    fn forget(self) {
-        self.into_iter().for_each(Forget::forget);
-    }
-}
-
-macro_rules! tuples {
-    ($(($($field:ident $name:ident),+))*) => {$(
-        impl<$($field: Forget),+> Forget for ($($field,)+) {
-            fn forget(self) {
-                let ($($name,)+) = self;
-                $($name.forget();)+
-            }
-        }
-    )*};
-}
-
-tuples! {
-    (First first)
-    (First first, Second second)
-    (First first, Second second, Third third)
-    (First first, Second second, Third third, Fourth fourth)
-    (First first, Second second, Third third, Fourth fourth, Fifth fifth)
-    (First first, Second second, Third third, Fourth fourth, Fifth fifth, Sixth sixth)
-    (First first, Second second, Third third, Fourth fourth, Fifth fifth, Sixth sixth, Seventh seventh)
-    (First first, Second second, Third third, Fourth fourth, Fifth fifth, Sixth sixth, Seventh seventh, Eighth eighth)
 }
 
 /// The copy an export holds of what it lends for the call alone, let go of without the

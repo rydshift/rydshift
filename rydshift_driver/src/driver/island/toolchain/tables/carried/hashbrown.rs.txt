@@ -1,0 +1,183 @@
+//! A map's table as rydshift's islands copy it across: how many buckets it has, what each of them
+//! holds and, where it keeps its entries in insertion order, each entry's hash. A table made again
+//! from those is the same table, and making it hashes and compares no key.
+
+use core::hash::{BuildHasher, Hash};
+use core::ptr;
+
+use super::super::{Fallibility, RawTable, RawTableInner};
+use crate::InsertionOrdered;
+use crate::alloc::Allocator;
+use crate::control::{Tag, TagSliceExt};
+
+/// How far the hash's top bits, which a tag holds, are up in it.
+const TAG_SHIFT: u32 = usize::BITS - 7;
+
+/// What hashes a key for a map: nothing where the key or the state is of no such type, which no
+/// entry is put in a map of.
+trait HashesKey<K> {
+    fn hash_key(&self, key: &K) -> Option<u64>;
+}
+
+impl<K, S> HashesKey<K> for S {
+    default fn hash_key(&self, _key: &K) -> Option<u64> {
+        None
+    }
+}
+
+impl<K: Hash, S: BuildHasher> HashesKey<K> for S {
+    fn hash_key(&self, key: &K) -> Option<u64> {
+        Some(self.hash_one(key))
+    }
+}
+
+impl<K, V, S, A: Allocator> crate::HashMap<K, V, S, A> {
+    /// What builds the map's hashers, the entries dropped.
+    #[doc(hidden)]
+    pub fn rydshift_state(self) -> S {
+        self.hash_builder
+    }
+
+    /// How many buckets the map's table has: none before it makes room for an entry.
+    #[doc(hidden)]
+    pub fn rydshift_buckets(&self) -> usize {
+        if self.table.table.is_empty_singleton() {
+            0
+        } else {
+            self.table.table.num_buckets()
+        }
+    }
+
+    /// The control byte of each bucket, in order.
+    #[doc(hidden)]
+    pub fn rydshift_tags(&self) -> impl Iterator<Item = u8> + '_ {
+        let table = &self.table.table;
+        (0..self.rydshift_buckets()).map(move |index| unsafe { *table.ctrl.as_ptr().add(index) })
+    }
+
+    /// The hash of each entry, in the order they iterate, where the table keeps them.
+    #[doc(hidden)]
+    pub fn rydshift_hashes(&self) -> Option<impl Iterator<Item = u64> + '_> {
+        let table = &self.table.table;
+        if !table.is_ordered() {
+            return None;
+        }
+        Some((0..self.rydshift_buckets()).filter_map(move |index| unsafe {
+            if table.is_bucket_full(index) {
+                Some(*table.hash_at(index))
+            } else {
+                None
+            }
+        }))
+    }
+
+    /// A map of `hash_builder` whose table has `buckets` buckets, all of them free: none where no
+    /// table has that many or there is no room for it.
+    #[doc(hidden)]
+    pub fn rydshift_with_buckets(hash_builder: S, buckets: usize, alloc: A) -> Option<Self> {
+        let ordered = <S as InsertionOrdered>::ORDERED;
+        let table = if buckets == 0 {
+            if ordered {
+                RawTable::ordered_in(alloc)
+            } else {
+                RawTable::new_in(alloc)
+            }
+        } else {
+            if buckets < 4 || !buckets.is_power_of_two() {
+                return None;
+            }
+            let layout = RawTable::<(K, V), A>::TABLE_LAYOUT;
+            let made = unsafe {
+                if ordered {
+                    RawTableInner::new_ordered(&alloc, layout, buckets, Fallibility::Fallible)
+                } else {
+                    RawTableInner::new_uninitialized(&alloc, layout, buckets, Fallibility::Fallible)
+                }
+            };
+            let Ok(mut inner) = made else { return None };
+            if !ordered {
+                inner.ctrl_slice().fill_empty();
+            }
+            RawTable {
+                table: inner,
+                alloc,
+                marker: core::marker::PhantomData,
+            }
+        };
+        Some(crate::HashMap {
+            hash_builder,
+            table,
+        })
+    }
+
+    /// Puts an entry of `hash` after the others of a table in insertion order: whether the table
+    /// is one and has room for it.
+    #[doc(hidden)]
+    pub fn rydshift_place(&mut self, hash: u64, key: K, value: V) -> bool {
+        if !self.table.table.is_ordered() || self.table.table.room() == 0 {
+            return false;
+        }
+        unsafe { self.table.ordered_place(hash, (key, value)) };
+        true
+    }
+
+    /// Puts an entry after the others of a table in insertion order, with the hash the map's state
+    /// makes of its key.
+    #[doc(hidden)]
+    pub fn rydshift_place_hashed(&mut self, key: K, value: V) -> bool {
+        match self.hash_builder.hash_key(&key) {
+            Some(hash) => self.rydshift_place(hash, key, value),
+            None => false,
+        }
+    }
+
+    /// Puts an entry in the free bucket `index` of a table whose hashes place its entries, with
+    /// the control byte `tag`: whether the table is one and the bucket can take it.
+    #[doc(hidden)]
+    pub fn rydshift_fill(&mut self, index: usize, tag: u8, key: K, value: V) -> bool {
+        if tag & 0x80 != 0 || !self.rydshift_takes(index) {
+            return false;
+        }
+        unsafe {
+            ptr::write(self.table.bucket(index).as_ptr(), (key, value));
+            self.table.table.set_ctrl(index, Tag::full(u64::from(tag) << TAG_SHIFT));
+        }
+        self.table.table.items += 1;
+        self.table.table.growth_left -= 1;
+        true
+    }
+
+    /// Leaves the free bucket `index` as one an entry was taken out of, which a search passes over.
+    #[doc(hidden)]
+    pub fn rydshift_leave(&mut self, index: usize) -> bool {
+        if !self.rydshift_takes(index) {
+            return false;
+        }
+        unsafe { self.table.table.set_ctrl(index, Tag::DELETED) };
+        self.table.table.growth_left -= 1;
+        true
+    }
+
+    /// Whether the bucket `index` was never written to and the table has room for it.
+    fn rydshift_takes(&self, index: usize) -> bool {
+        let table = &self.table.table;
+        !table.is_ordered()
+            && table.growth_left > 0
+            && index < self.rydshift_buckets()
+            && unsafe { *table.ctrl.as_ptr().add(index) } == 0xff
+    }
+}
+
+impl<T, S, A: Allocator> crate::HashSet<T, S, A> {
+    /// The map of the set's elements.
+    #[doc(hidden)]
+    pub fn rydshift_map(&self) -> &crate::HashMap<T, (), S, A> {
+        &self.map
+    }
+
+    /// What builds the set's hashers, the elements dropped.
+    #[doc(hidden)]
+    pub fn rydshift_state(self) -> S {
+        self.map.hash_builder
+    }
+}

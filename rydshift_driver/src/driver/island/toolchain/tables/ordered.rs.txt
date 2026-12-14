@@ -20,6 +20,8 @@ use super::{
 use crate::TryReserveError;
 use crate::control::{Tag, TagSliceExt};
 
+mod carried;
+
 /// The bit of `growth_left` that marks a table in insertion order.
 pub(crate) const ORDERED: usize = !(usize::MAX >> 1);
 

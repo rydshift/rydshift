@@ -195,10 +195,6 @@ struct Giving;
 impl<'tcx> Direction<'tcx> for Giving {
     type Part = GivenPart;
 
-    fn ways(&self) -> Ways {
-        Ways::Given
-    }
-
     fn whole(
         &self,
         crosser: &mut Crosser<'_, 'tcx>,

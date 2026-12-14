@@ -90,60 +90,6 @@ impl<'a> TsCodegen<'_, 'a> {
         }
         Some(self.runtime_member(fixed_namespace(ty, self.program)?, member.as_str()))
     }
-
-    /// The record of `member` for `ty` where each part of it has a fixed one: a tuple's and an
-    /// option's built of their parts', as the standard library's impls are.
-    pub(crate) fn composed_trait_record(
-        &self,
-        member: TraitRecordMember,
-        ty: &Type,
-    ) -> Option<JsExpression<'a>> {
-        if let Some(fixed) = self.fixed_trait_record(member, ty) {
-            return Some(fixed);
-        }
-        match ty {
-            Type::Tuple(parts) => {
-                let records = parts
-                    .iter()
-                    .map(|part| self.composed_trait_record(member, part))
-                    .collect::<Option<Vec<_>>>()?;
-                // The record is of the tuple it is given, which its parts' cannot name.
-                Some(self.js.call_typed(
-                    self.runtime_member(RuntimeValue::Tuple, member.as_str()),
-                    vec![self.compile_type(ty)],
-                    [self.js.array(records)],
-                ))
-            }
-            Type::Std(StdType::Option, arguments) => {
-                let [held] = arguments.as_slice() else {
-                    return None;
-                };
-                Some(self.js.call(
-                    self.runtime_member(RuntimeValue::Option, member.as_str()),
-                    [self.composed_trait_record(member, held)?],
-                ))
-            }
-            Type::Unit
-            | Type::Never
-            | Type::Bool
-            | Type::Char
-            | Type::Str
-            | Type::Int(_)
-            | Type::Float(_)
-            | Type::Parameter(_)
-            | Type::Projection { .. }
-            | Type::Reference { .. }
-            | Type::RawPointer { .. }
-            | Type::Array { .. }
-            | Type::Slice(_)
-            | Type::Function { .. }
-            | Type::TraitObject(_)
-            | Type::Adt(..)
-            | Type::Std(..)
-            | Type::Host(_) => None,
-        }
-    }
-
     fn future_record(&self, arguments: &[Type]) -> Option<JsExpression<'a>> {
         let output = arguments.first()?;
         let future = Type::Std(StdType::Future, Tys::new(vec![output.clone()]));

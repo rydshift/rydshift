@@ -166,16 +166,26 @@ pub(crate) enum Codec {
     /// A value that stays in the island whose size only a pointer knows, by its address and the
     /// pointer's metadata.
     WideHandle,
-    /// `BTreeMap`, of the codecs of its keys and values and its keys' `Ord`.
+    /// `BTreeMap`, of the codecs of its keys and values, how its keys compare and what drops them.
     BTreeMap,
-    /// `BTreeSet`, of the codec of its elements and their `Ord`.
+    /// `BTreeSet`, of the codec of its elements, how they compare and what drops them.
     BTreeSet,
-    /// `HashMap` of `RandomState`, of the codecs of its keys and values, their `Hash` and
-    /// `PartialEq`, and the group its table reads.
+    /// `HashMap`, of the codecs of its keys, values and hasher, the group its table reads and how
+    /// its keys hash and compare.
     HashMap,
-    /// `HashSet` of `RandomState`, of the codec of its elements, their `Hash` and `PartialEq`,
-    /// and the group its table reads.
+    /// `HashSet`, of the codecs of its elements and hasher, the group its table reads and how its
+    /// elements hash and compare.
     HashSet,
+    /// `VecDeque`, of the codec of its elements.
+    VecDeque,
+    /// `LinkedList`, of the codec of its elements.
+    LinkedList,
+    /// `BinaryHeap`, of the codec of its elements and how they compare.
+    BinaryHeap,
+    /// `cmp::Reverse`, of the codec of what it holds.
+    Reverse,
+    /// `ops::Bound`, of the codec of its end.
+    Bound,
     /// `RandomState`, its keys.
     RandomState,
     /// `&OsStr` or `&Path`, the runtime's vector of its bytes, as its bytes.
@@ -197,6 +207,18 @@ pub(crate) enum Codec {
     Range,
     /// `start..end` of anything else, the runtime's `ValueRange`, of the codec of its ends.
     ValueRange,
+    /// `start..=end` of what the runtime steps, of the codec of its ends.
+    RangeInclusive,
+    /// `start..=end` of anything else, the runtime's `ValueRangeInclusive`.
+    ValueRangeInclusive,
+    /// `start..` of what the runtime steps, of the codec of its start and whether it checks
+    /// overflow as it steps.
+    RangeFrom,
+    /// `start..` of anything else, the runtime's `ValueRangeFrom`.
+    ValueRangeFrom,
+    RangeTo,
+    RangeToInclusive,
+    RangeFull,
     /// `cmp::Ordering`.
     Ordering,
     /// `process::ExitCode`, as its status.
@@ -237,6 +259,11 @@ impl Codec {
             Codec::BTreeSet => "btreeSet",
             Codec::HashMap => "hashMap",
             Codec::HashSet => "hashSet",
+            Codec::VecDeque => "vecDeque",
+            Codec::LinkedList => "linkedList",
+            Codec::BinaryHeap => "binaryHeap",
+            Codec::Reverse => "reverse",
+            Codec::Bound => "bound",
             Codec::RandomState => "randomState",
             Codec::OsBytes => "osBytes",
             Codec::Cow => "cow",
@@ -247,6 +274,13 @@ impl Codec {
             Codec::Lending => "lending",
             Codec::Range => "range",
             Codec::ValueRange => "valueRange",
+            Codec::RangeInclusive => "rangeInclusive",
+            Codec::ValueRangeInclusive => "valueRangeInclusive",
+            Codec::RangeFrom => "rangeFrom",
+            Codec::ValueRangeFrom => "valueRangeFrom",
+            Codec::RangeTo => "rangeTo",
+            Codec::RangeToInclusive => "rangeToInclusive",
+            Codec::RangeFull => "rangeFull",
             Codec::Ordering => "ordering",
             Codec::ExitCode => "exitCode",
             Codec::Duration => "duration",
@@ -267,6 +301,14 @@ pub(crate) enum IslandType {
     Codec,
     Codecs,
     Entries,
+    /// How the keys of a hash map that crosses hash and compare.
+    Hashing,
+    /// How the keys of an ordered collection that crosses compare.
+    Ordering,
+    /// How the elements of a heap that crosses compare.
+    Heaping,
+    /// The codec of a `BuildHasherDefault`, of the type of its hashers.
+    DefaultedHashers,
     Handle,
     /// A slice of values that stay in an island, by where its elements are and how many.
     Elements,
@@ -294,6 +336,10 @@ impl IslandType {
             IslandType::Codec => "IslandCodec",
             IslandType::Codecs => "IslandCodecs",
             IslandType::Entries => "IslandEntries",
+            IslandType::Hashing => "IslandHashing",
+            IslandType::Ordering => "IslandOrdering",
+            IslandType::Heaping => "IslandHeaping",
+            IslandType::DefaultedHashers => "IslandDefaultedHashers",
             IslandType::Handle => "IslandHandle",
             IslandType::Elements => "IslandElements",
             IslandType::WideHandle => "IslandWideHandle",
