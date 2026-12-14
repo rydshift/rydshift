@@ -21,7 +21,7 @@ use super::callbacks::{Callbacks, Packaging, Role, is_binary_crate_args, run_rus
 use super::island::file::FileCrate;
 use super::island::session;
 use super::registry::{Generator, Registry};
-use super::resume::remove_directory;
+use super::resume::{remove_directory, remove_file};
 use super::roles::{is_package, mark, record_unit};
 use super::toolchain::Toolchain;
 use super::unnamed::{self, Unnamed};
@@ -82,6 +82,10 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
             let kept_as = kept_as(rustc_args, crate_name);
             made_by_this_unit(&out, rustc_args, &kept_as)?;
             let packaging = packaging(rustc_args)?;
+            // A crate that has no island any more keeps no manifest in place of the last one.
+            if let Some(manifests) = std::env::var_os(MANIFESTS_ENV) {
+                remove_file(&Path::new(&manifests).join(format!("{kept_as}.json")))?;
+            }
             Ok((forced, packaging, own_directory(&out, &kept_as)?))
         }) {
             Ok((forced, packaging, out)) => Some(Role::Package {

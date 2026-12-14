@@ -241,7 +241,7 @@ pub(super) fn remove_directory(directory: &Path) -> Result<(), String> {
     }
 }
 
-fn remove_file(file: &Path) -> Result<(), String> {
+pub(super) fn remove_file(file: &Path) -> Result<(), String> {
     match std::fs::remove_file(file) {
         Ok(()) => Ok(()),
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(()),

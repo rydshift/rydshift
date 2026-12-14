@@ -142,6 +142,18 @@ fn a_build_goes_on_from_where_the_last_one_stopped() -> Result<(), String> {
     let (built, sessions) = project.build(&out)?;
     assert!(built);
     assert_eq!(sessions.analysed, crates(&["app", "base", "tool"]));
+
+    // A library that needs no island any more has none, though the last build kept one.
+    write(
+        &project.directory.join("app/src/lib.rs"),
+        "pub fn doubled(value: u32) -> u32 {\n    base::twice(value)\n}\n",
+    )?;
+    let without = project.directory.join("without");
+    let (built, sessions) = project.build(&without)?;
+    assert!(built);
+    assert_eq!(sessions.analysed, crates(&["app", "tool"]));
+    assert!(sessions.islands.is_empty(), "{sessions:?}");
+    assert!(!without.join("app.wasm").exists(), "an island was written");
     Ok(())
 }
 
