@@ -22,7 +22,7 @@ use crate::driver::tool::platforms_written;
 use crate::driver::unnamed::{self, NAMESAKES_ENV};
 use crate::driver::{
     ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OPT_IN_ENV, OUT_ENV, PACKAGE_ENV,
-    PACKAGED_ENV, REACH_ENV, TRANSLATION_ENV, freshness, packaging,
+    PACKAGED_ENV, PUBLISHED_ENV, REACH_ENV, TRANSLATION_ENV, freshness, packaging,
 };
 
 /// What the sessions of a package's analysis are told by their environment.
@@ -246,9 +246,12 @@ impl Build<'_> {
             Islands::Disabled => check.env_remove(OPT_IN_ENV),
         };
         match self.purpose {
-            Purpose::Generate => check.env_remove(PACKAGED_ENV),
+            Purpose::Generate => check.env_remove(PACKAGED_ENV).env_remove(PUBLISHED_ENV),
             // Only the library is packaged: a binary is not something to import.
-            Purpose::Package { .. } => check.arg("--lib").env(PACKAGED_ENV, files.packaged()),
+            Purpose::Package { name, specifier } => check
+                .arg("--lib")
+                .env(PACKAGED_ENV, files.packaged())
+                .env(PUBLISHED_ENV, specifier.as_ref().unwrap_or(name)),
         };
         match capacity {
             StringCapacity::Observed => check.env(STRING_CAPACITY_ENV, "observed"),

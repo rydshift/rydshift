@@ -27,7 +27,7 @@ use super::toolchain::Toolchain;
 use super::unnamed::{self, Unnamed};
 use super::{
     CrateKind, ISLAND_ENV, ISLANDS_ENV, LINKS_ENV, MANIFESTS_ENV, OPT_IN_ENV, OUT_ENV,
-    PACKAGED_ENV, REACH_ENV, STRING_CAPACITY_ENV, TRANSLATION_ENV,
+    PACKAGED_ENV, PUBLISHED_ENV, REACH_ENV, STRING_CAPACITY_ENV, TRANSLATION_ENV,
 };
 
 /// Invoked by cargo in place of rustc, as `<wrapper> <rustc> <rustc args...>`.
@@ -81,17 +81,15 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
         ) => match forced_for(crate_name).and_then(|forced| {
             let kept_as = kept_as(rustc_args, crate_name);
             made_by_this_unit(&out, rustc_args, &kept_as)?;
-            Ok((forced, own_directory(&out, &kept_as)?))
+            let packaging = packaging(rustc_args)?;
+            Ok((forced, packaging, own_directory(&out, &kept_as)?))
         }) {
-            Ok((forced, out)) => Some(Role::Package {
+            Ok((forced, packaging, out)) => Some(Role::Package {
                 out,
                 forced,
                 manifests: std::env::var_os(MANIFESTS_ENV).map(PathBuf::from),
                 reach: std::env::var_os(REACH_ENV).map(PathBuf::from),
-                packaging: std::env::var_os(PACKAGED_ENV).map(|kept| Packaging {
-                    kept: PathBuf::from(kept),
-                    features: features(rustc_args),
-                }),
+                packaging,
                 string_capacity: std::env::var_os(STRING_CAPACITY_ENV)
                     .map(|_| StringCapacity::Observed),
             }),
@@ -149,6 +147,19 @@ pub fn run_as_wrapper(args: &[String]) -> ExitCode {
         ),
         (None, _) | (_, None) => compiled_unchanged(rustc, rustc_args),
     }
+}
+
+/// What the library these rustc arguments compile is packaged as, where the build packages it.
+fn packaging(rustc_args: &[String]) -> Result<Option<Packaging>, String> {
+    let Some(kept) = std::env::var_os(PACKAGED_ENV) else {
+        return Ok(None);
+    };
+    Ok(Some(Packaging {
+        kept: PathBuf::from(kept),
+        features: features(rustc_args),
+        published: std::env::var(PUBLISHED_ENV)
+            .map_err(|error| format!("rydshift: cannot read {PUBLISHED_ENV}: {error}"))?,
+    }))
 }
 
 /// The name the package's files have for its crate `crate_name`, which these rustc arguments

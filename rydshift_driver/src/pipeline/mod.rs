@@ -73,7 +73,7 @@ impl<'tcx> Analyzed<'tcx> {
         Analyzed {
             tcx,
             linked: Vec::new(),
-            origin: Origin::Package,
+            origin: Origin::Package { published: None },
             errors: Errors::Reported,
             absent: BTreeSet::new(),
             translation: Translation::default(),
@@ -83,13 +83,15 @@ impl<'tcx> Analyzed<'tcx> {
         }
     }
 
-    /// A library packaged to publish: what cannot be translated in it is kept with its items,
+    /// A library packaged to publish as `published`: what cannot be translated in it is kept with its items,
     /// which the package does not have, and the rest is generated.
-    pub fn packaged(tcx: TyCtxt<'tcx>) -> Self {
+    pub fn packaged(tcx: TyCtxt<'tcx>, published: String) -> Self {
         Analyzed {
             tcx,
             linked: Vec::new(),
-            origin: Origin::Package,
+            origin: Origin::Package {
+                published: Some(published),
+            },
             errors: Errors::Deferred,
             absent: BTreeSet::new(),
             translation: Translation::default(),

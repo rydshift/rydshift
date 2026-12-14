@@ -79,6 +79,8 @@ const LINKS_ENV: &str = "RYDSHIFT_LINKS";
 const REACH_ENV: &str = "RYDSHIFT_REACH";
 /// Where the library a build packages says which of its items the package does not have.
 const PACKAGED_ENV: &str = "RYDSHIFT_PACKAGED";
+/// What that library is published as.
+const PUBLISHED_ENV: &str = "RYDSHIFT_PUBLISHED";
 use rydshift_ir::capacity::STRING_CAPACITY_ENV;
 
 /// What a single file is compiled as.

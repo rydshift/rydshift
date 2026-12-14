@@ -64,6 +64,8 @@ pub(super) struct Packaging {
     pub(super) kept: PathBuf,
     /// The features the library is built with.
     pub(super) features: Vec<String>,
+    /// What it is published as.
+    pub(super) published: String,
 }
 
 pub(super) struct Callbacks {
@@ -178,8 +180,9 @@ impl Callbacks {
                 packaging: None, ..
             } => Analyzed::new(tcx),
             Role::Package {
-                packaging: Some(_), ..
-            } => Analyzed::packaged(tcx),
+                packaging: Some(packaging),
+                ..
+            } => Analyzed::packaged(tcx, packaging.published.clone()),
             Role::Dependency { origin, absent } => Analyzed::dependency(
                 tcx,
                 identified_dependency(origin, local_crate_key(tcx)),
@@ -342,7 +345,9 @@ fn identified_dependency(origin: &Origin, key: CrateKey) -> Origin {
         Origin::Dependency { directory } => Origin::Dependency {
             directory: format!("{directory}-{:016x}", key.0),
         },
-        Origin::Package => Origin::Package,
+        Origin::Package { published } => Origin::Package {
+            published: published.clone(),
+        },
         Origin::Published { specifier } => Origin::Published {
             specifier: specifier.clone(),
         },

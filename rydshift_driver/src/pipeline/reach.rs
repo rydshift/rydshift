@@ -42,7 +42,7 @@ pub(super) fn dependency_roots(krate: &Crate) -> BTreeSet<SymbolId> {
     used.retain(|symbol| {
         krate
             .linked_crate(symbol.krate)
-            .is_some_and(|linked| linked.origin != Origin::Package)
+            .is_some_and(|linked| !matches!(linked.origin, Origin::Package { .. }))
     });
     used
 }

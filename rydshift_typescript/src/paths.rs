@@ -37,7 +37,7 @@ pub enum ModuleLocation {
 /// published.
 fn crate_root(origin: &Origin) -> Option<PathBuf> {
     match origin {
-        Origin::Package => Some(PathBuf::new()),
+        Origin::Package { .. } => Some(PathBuf::new()),
         Origin::Dependency { directory } => Some(PathBuf::from("deps").join(directory)),
         Origin::Published { .. } => None,
     }
@@ -86,7 +86,7 @@ pub fn module_location(krate: &Crate, module: &Module) -> ModuleLocation {
             path: (!module.path.is_empty())
                 .then(|| path.with_extension("").to_string_lossy().into_owned()),
         },
-        (None, Origin::Package | Origin::Dependency { .. }) => ModuleLocation::File(path),
+        (None, Origin::Package { .. } | Origin::Dependency { .. }) => ModuleLocation::File(path),
     }
 }
 
@@ -207,7 +207,7 @@ pub fn linked_crate_specifier(
             imports,
         ),
         (None, Origin::Published { specifier }) => format!("{specifier}/{name}"),
-        (None, Origin::Package | Origin::Dependency { .. }) => styled(
+        (None, Origin::Package { .. } | Origin::Dependency { .. }) => styled(
             relative_specifier(from, Path::new(&format!("{name}.ts"))),
             imports,
         ),

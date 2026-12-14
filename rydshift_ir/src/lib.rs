@@ -359,8 +359,9 @@ pub struct Linked {
 /// Where the generated code of a linked crate is.
 #[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Debug)]
 pub enum Origin {
-    /// The library of the package being built, at the root of the output.
-    Package,
+    /// The package being built, at the root of the output, and what it is published as where a
+    /// build packages it: the specifier generated code imports it by, or its registry name.
+    Package { published: Option<String> },
     /// A dependency generated in the build, in a directory of its own in the output.
     Dependency { directory: String },
     /// A dependency published as a package of the output language, imported by its name.

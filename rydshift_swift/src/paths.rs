@@ -23,12 +23,16 @@ pub(crate) const ISLAND_MODULE_MAP: &str = "module.modulemap";
 
 /// The Swift module a crate's code is in: the package's is named as its crate, and a dependency's
 /// for its directory (`either-1.15.0` is `either_1_15_0`), so two versions of one crate are two
-/// modules. A published translation is named from its registry specifier.
+/// modules. A published translation is named from its registry specifier, as the build that packages
+/// it names it.
 pub(crate) fn swift_module(name: &str, origin: &Origin) -> Result<String, String> {
     match origin {
-        Origin::Package => Ok(name.to_owned()),
+        Origin::Package { published: None } => Ok(name.to_owned()),
         Origin::Dependency { directory } => Ok(dependency_module(directory)),
-        Origin::Published { specifier } => Ok(package_module(specifier)),
+        Origin::Published { specifier }
+        | Origin::Package {
+            published: Some(specifier),
+        } => Ok(package_module(specifier)),
     }
 }
 
@@ -68,8 +72,8 @@ pub(crate) fn dependency_module(directory: &str) -> String {
 pub(crate) fn module_file(krate: &Crate, module: &Module) -> PathBuf {
     let directory = match (&krate.origin, &krate.kind) {
         (Origin::Dependency { directory }, _) => PathBuf::from(DEPS).join(directory),
-        (Origin::Package | Origin::Published { .. }, CrateKind::Library) => PathBuf::new(),
-        (Origin::Package | Origin::Published { .. }, CrateKind::Binary { .. }) => {
+        (Origin::Package { .. } | Origin::Published { .. }, CrateKind::Library) => PathBuf::new(),
+        (Origin::Package { .. } | Origin::Published { .. }, CrateKind::Binary { .. }) => {
             PathBuf::from("bin").join(&krate.name)
         }
     };
@@ -88,7 +92,9 @@ fn root_file(krate: &Crate) -> PathBuf {
             Origin::Dependency { directory } => PathBuf::from(DEPS)
                 .join(directory)
                 .join(format!("lib.{EXTENSION}")),
-            Origin::Package | Origin::Published { .. } => PathBuf::from(format!("lib.{EXTENSION}")),
+            Origin::Package { .. } | Origin::Published { .. } => {
+                PathBuf::from(format!("lib.{EXTENSION}"))
+            }
         },
         CrateKind::Binary { .. } => {
             PathBuf::from("bin").join(format!("{}.{EXTENSION}", krate.name))
