@@ -284,7 +284,9 @@ impl Untranslated {
             | StdType::PhantomData
             | StdType::Future
             | StdType::Context
+            | StdType::ContextBuilder
             | StdType::Waker
+            | StdType::LocalWaker
             | StdType::RawWaker
             | StdType::RawWakerVTable
             | StdType::Poll

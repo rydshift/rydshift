@@ -470,7 +470,10 @@ fn field_of(
         | StdField::OutputStderr
         | StdField::ChildStdin
         | StdField::ChildStdout
-        | StdField::ChildStderr => match std_field_member(field) {
+        | StdField::ChildStderr
+        | StdField::CellValue
+        | StdField::TransparentValue
+        | StdField::StreamInner => match std_field_member(field) {
             Some(member) => value.member(member),
             None => value,
         },
@@ -487,7 +490,12 @@ pub(in crate::body) fn std_field_member(field: StdField) -> Option<&'static str>
         StdField::ReverseValue | StdField::AssertUnwindSafeValue | StdField::SendErrorValue => {
             Some("_0")
         }
-        StdField::WrappingValue | StdField::SaturatingValue | StdField::MaybeUninitValue => None,
+        StdField::WrappingValue
+        | StdField::SaturatingValue
+        | StdField::MaybeUninitValue
+        | StdField::TransparentValue => None,
+        StdField::CellValue => Some("value"),
+        StdField::StreamInner => Some("inner"),
         StdField::OutputStatus => Some("status"),
         StdField::ChildStdin => Some("stdin"),
         StdField::OutputStdout | StdField::ChildStdout => Some("stdout"),

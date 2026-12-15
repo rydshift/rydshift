@@ -82,7 +82,9 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
                     | StdType::DebugMap
                     | StdType::Pin
                     | StdType::Context
+                    | StdType::ContextBuilder
                     | StdType::Waker
+                    | StdType::LocalWaker
                     | StdType::RawWaker
                     | StdType::RawWakerVTable
                     | StdType::SliceIter
@@ -188,7 +190,8 @@ pub fn written_by_runtime(ty: &Type) -> bool {
                 | StdType::DebugList
                 | StdType::DebugSet
                 | StdType::DebugMap
-                | StdType::Context,
+                | StdType::Context
+                | StdType::ContextBuilder,
             _,
         )
     )

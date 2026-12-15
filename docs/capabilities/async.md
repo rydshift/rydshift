@@ -10,6 +10,7 @@ Async functions and blocks, futures, wakers and pinning. What each status means 
 | `fixtures::async_closures` | held | held | not held | not held |
 | `fixtures::async_parameter_drops` | held | held | not held | not held |
 | `fixtures::async_steps` | held | held | not held | not held |
+| `fixtures::local_wakers` | held | held | not held | not held |
 | `fixtures::pin_box_mutation` | held | held | not held | not held |
 | `fixtures::pin_maps` | held | held | not held | not held |
 | `fixtures::pinned_object_receivers` | held | held | not held | not held |
@@ -20,6 +21,7 @@ Async functions and blocks, futures, wakers and pinning. What each status means 
 | `fixtures::wakers` | held | held | not held | not held |
 | `testground::closures_awaited` | held | held | not held | not held |
 | `testground::futures` | held | held | not held | not held |
+| `testground::local_wakers_held` | held | held | not held | not held |
 | `testground::opaque_future_parameters` | held | held | not held | not held |
 | `testground::pinned_pointers` | held | held | not held | not held |
 | `testground::pinned_projections` | held | held | not held | not held |

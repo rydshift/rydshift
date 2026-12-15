@@ -31,6 +31,14 @@ pub enum StdField {
     ChildStdin,
     ChildStdout,
     ChildStderr,
+    /// What a `Cell`, a `RefCell`, a `Mutex` or an `RwLock` holds, read without a borrow or the
+    /// lock: only where the driver measures it, as `size_of_val` does.
+    CellValue,
+    /// What a `ManuallyDrop` or an `UnsafeCell` holds, which each back end holds as that value.
+    TransparentValue,
+    /// The stream a `BufReader` or a `BufWriter` reads or writes through, or a `LineWriter`'s
+    /// `BufWriter`.
+    StreamInner,
 }
 
 impl StdField {
@@ -101,7 +109,10 @@ impl StdField {
             | Self::MaybeUninitValue
             | Self::SaturatingValue
             | Self::AssertUnwindSafeValue
-            | Self::SendErrorValue => None,
+            | Self::SendErrorValue
+            | Self::CellValue
+            | Self::TransparentValue
+            | Self::StreamInner => None,
         }
     }
 }

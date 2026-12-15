@@ -156,8 +156,11 @@ impl<'tcx> Resolver<'tcx> {
                     StdType::BuildHasherDefault => 1,
                     StdType::PhantomData => 1,
                     StdType::Future => 1,
-                    StdType::Context => 0,
-                    StdType::Waker | StdType::RawWaker | StdType::RawWakerVTable => 0,
+                    StdType::Context | StdType::ContextBuilder => 0,
+                    StdType::Waker
+                    | StdType::LocalWaker
+                    | StdType::RawWaker
+                    | StdType::RawWakerVTable => 0,
                     StdType::Poll => 1,
                     StdType::Bound | StdType::RangeView => 1,
                     StdType::Cow => 2,

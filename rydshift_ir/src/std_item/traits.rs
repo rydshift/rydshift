@@ -99,6 +99,7 @@ impl StdTrait {
             | Self::SliceIndex
             | Self::Termination
             | Self::Wake
+            | Self::LocalWake
             | Self::Descriptor(_) => false,
         }
     }
@@ -203,6 +204,7 @@ impl StdTrait {
             "core::sync::atomic::AtomicPrimitive" => Self::AtomicPrimitive,
             "std::process::Termination" => Self::Termination,
             "alloc::task::Wake" => Self::Wake,
+            "alloc::task::LocalWake" => Self::LocalWake,
             "core::slice::index::SliceIndex" => Self::SliceIndex,
             _ => {
                 return ViewTrait::parse(path)
@@ -277,6 +279,7 @@ impl StdTrait {
             Self::FromResidual => "core::ops::try_trait::FromResidual",
             Self::Residual => "core::ops::try_trait::Residual",
             Self::Descriptor(descriptor) => descriptor.path(),
+            Self::LocalWake => "alloc::task::LocalWake",
             Self::Fmt(_)
             | Self::Clone
             | Self::Copy

@@ -38,7 +38,7 @@ Each cell is how many of the fixtures the back end builds it is held to.
 <!-- capabilities: held -->
 | Area | TypeScript | Swift | Kotlin | C# |
 | --- | --- | --- | --- | --- |
-| [Async](async.md) | 20 of 20 | 20 of 20 | 0 of 20 | 0 of 20 |
+| [Async](async.md) | 22 of 22 | 22 of 22 | 0 of 22 | 0 of 22 |
 | [Boxes, cells and copy-on-write](cells.md) | 9 of 9 | 9 of 9 | 0 of 9 | 0 of 9 |
 | [Closures and function values](closures.md) | 40 of 40 | 40 of 40 | 0 of 40 | 0 of 40 |
 | [Collections and slices](collections.md) | 64 of 64 | 64 of 64 | 0 of 64 | 0 of 64 |
@@ -50,7 +50,7 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Integers and floats](numbers.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Islands](islands.md) | 132 of 132 | 132 of 132 | 0 of 132 | 0 of 132 |
 | [Iterators](iterators.md) | 69 of 69 | 69 of 69 | 0 of 69 | 0 of 69 |
-| [Memory, layouts and pointers](memory.md) | 48 of 48 | 48 of 48 | 0 of 48 | 0 of 48 |
+| [Memory, layouts and pointers](memory.md) | 50 of 50 | 50 of 50 | 0 of 50 | 0 of 50 |
 | [Panics, binaries and exit status](panics.md) | 78 of 78 | 78 of 78 | 0 of 78 | 0 of 78 |
 | [Patterns](patterns.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Platforms and projects](platforms.md) | 18 of 18 | 39 of 39 | n/a | n/a |
@@ -60,5 +60,5 @@ Each cell is how many of the fixtures the back end builds it is held to.
 | [Traits, generics and trait objects](traits.md) | 164 of 164 | 164 of 164 | 0 of 164 | 0 of 164 |
 | [Translation settings and decisions](settings.md) | 37 of 37 | 23 of 23 | 0 of 21 | 0 of 21 |
 | [Whole programs](programs.md) | 42 of 42 | 42 of 42 | 0 of 42 | 0 of 42 |
-| Total | 1080 of 1080 | 1079 of 1079 | 0 of 1021 | 0 of 1021 |
+| Total | 1084 of 1084 | 1083 of 1083 | 0 of 1025 | 0 of 1025 |
 <!-- capabilities: end -->

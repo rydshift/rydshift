@@ -219,7 +219,10 @@ impl<'ir> SwiftCodegen<'ir> {
             TraitId::Std(StdTrait::TryInto) => Runtime::TryIntoWitness,
             TraitId::Std(StdTrait::ToString) => Runtime::ToStringWitness,
             TraitId::Std(StdTrait::Termination) => Runtime::TerminationWitness,
-            TraitId::Std(StdTrait::Wake) => Runtime::Wakers(Wakers::WakeWitness),
+            // A local waker's `LocalWake` is a witness as a waker's `Wake` is, of an `Rc`.
+            TraitId::Std(StdTrait::Wake | StdTrait::LocalWake) => {
+                Runtime::Wakers(Wakers::WakeWitness)
+            }
             TraitId::Std(StdTrait::Descriptor(descriptor)) => {
                 Runtime::Descriptors(Descriptors::Witness(descriptor))
             }

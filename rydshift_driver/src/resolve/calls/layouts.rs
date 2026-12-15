@@ -76,6 +76,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     | LayoutFunction::Array
                     | LayoutFunction::TypeName
                     | LayoutFunction::TypeNameOfVal
+                    | LayoutFunction::ForValue
             )
         ) {
             // A slice's or text's size is its length times its element's, whose layout is
@@ -88,7 +89,11 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             return generic_args.types().next().map(|ty| {
                 let laid = if matches!(
                     item,
-                    StdItem::Layout(LayoutFunction::SizeOfVal | LayoutFunction::AlignOfVal)
+                    StdItem::Layout(
+                        LayoutFunction::SizeOfVal
+                            | LayoutFunction::AlignOfVal
+                            | LayoutFunction::ForValue
+                    )
                 ) {
                     unsized_element(ty)
                 } else {

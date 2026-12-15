@@ -52,7 +52,7 @@ impl<'a> TsCodegen<'_, 'a> {
         if member == TraitRecordMember::Clone
             && matches!(
                 bound.trait_ref.self_ty.peel_references(),
-                Type::Std(StdType::Waker, _)
+                Type::Std(StdType::Waker | StdType::LocalWaker, _)
             )
         {
             return Some(self.runtime_member(RuntimeValue::Waker, member.as_str()));

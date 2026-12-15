@@ -80,6 +80,14 @@ impl StdTraitMethod {
                 trait_id: StdTrait::Wake,
                 method: StdTraitMethodName::Wake(WakeMethod::WakeByRef),
             },
+            "alloc::task::LocalWake::wake" => Self {
+                trait_id: StdTrait::LocalWake,
+                method: StdTraitMethodName::Wake(WakeMethod::Wake),
+            },
+            "alloc::task::LocalWake::wake_by_ref" => Self {
+                trait_id: StdTrait::LocalWake,
+                method: StdTraitMethodName::Wake(WakeMethod::WakeByRef),
+            },
             "std::process::Termination::report" => Self {
                 trait_id: StdTrait::Termination,
                 method: StdTraitMethodName::Report,

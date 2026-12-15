@@ -1,4 +1,5 @@
 import { address as objectAddress } from "../lang/address.ts";
+import type { AnyVtable, Dyn } from "../lang/dyn.ts";
 import type { Clone, Debug, PartialEq } from "../lang/traits.ts";
 import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../fmt/builders.ts";
 import { pointer } from "../fmt/pointer.ts";
@@ -286,14 +287,22 @@ export const CloneWaker: Clone<Waker> = {
 const DebugAddress: Debug<bigint> = { fmt: (value, formatter) => pointer(formatter, value) };
 
 /** Rust's `Debug`, the addresses of its data and its vtable. */
-export const DebugWaker: Debug<Waker> = {
-	fmt: (waker, formatter) => {
-		let builder = debugStruct(formatter, "Waker");
-		builder = fieldDebugStruct(builder, "data", address(waker.raw.data), DebugAddress);
-		builder = fieldDebugStruct(builder, "vtable", objectAddress(waker.raw.vtable), DebugAddress);
-		return finishDebugStruct(builder);
-	},
-};
+/** Rust's `Debug` of a waker, or of a local waker, which is the same `RawWaker` under `name`. */
+function debugNamed(name: string): Debug<Waker> {
+	return {
+		fmt: (waker, formatter) => {
+			let builder = debugStruct(formatter, name);
+			builder = fieldDebugStruct(builder, "data", address(waker.raw.data), DebugAddress);
+			builder = fieldDebugStruct(builder, "vtable", objectAddress(waker.raw.vtable), DebugAddress);
+			return finishDebugStruct(builder);
+		},
+	};
+}
+
+export const DebugWaker: Debug<Waker> = debugNamed("Waker");
+
+/** `Debug` of a `LocalWaker`, which is a waker here, as it is a waker's `RawWaker` in Rust. */
+export const DebugLocalWaker: Debug<Waker> = debugNamed("LocalWaker");
 
 /** The derived impls: a table's functions are compared, and written, by their addresses. */
 export const PartialEqRawWakerVTable: PartialEq<RawWakerVTable> = {
@@ -331,12 +340,22 @@ export const DebugRawWaker: Debug<RawWaker> = {
 	},
 };
 
-/** `std::task::Context`. */
+/** The data a context is built with, a `&mut dyn Any` of the program's. */
+export type ContextData = Dyn<AnyVtable & { readonly Any: AnyVtable }>;
+
+/**
+ * `std::task::Context`: its waker, its local waker, which is the waker where it was made of one
+ * alone, and the data it was built with, where it was.
+ */
 export class Context {
 	readonly waker: Waker;
+	readonly localWaker: Waker;
+	readonly ext: ContextData | undefined;
 
-	constructor(waker: Waker) {
+	constructor(waker: Waker, localWaker: Waker = waker, ext?: ContextData) {
 		this.waker = waker;
+		this.localWaker = localWaker;
+		this.ext = ext;
 	}
 }
 

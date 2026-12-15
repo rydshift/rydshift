@@ -60,7 +60,7 @@ impl<'a> TsCodegen<'_, 'a> {
     }
 
     /// `value`, an `Arc` of a `held`, made the waker or the raw waker `made` by the `From` that
-    /// `impls` prove. What it holds is dropped with the last of its wakers and references.
+    /// `impls` prove, or an `Rc` made a local waker or a raw one by its `LocalWake`. What it holds is dropped with the last of its wakers and references.
     pub(crate) fn shared_waker(
         &self,
         made: StdType,
@@ -72,7 +72,12 @@ impl<'a> TsCodegen<'_, 'a> {
         let wake = impls
             .iter()
             .flat_map(|proof| proof.nested.iter())
-            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Wake));
+            .find(|nested| {
+                matches!(
+                    nested.trait_ref.trait_id,
+                    TraitId::Std(StdTrait::Wake | StdTrait::LocalWake)
+                )
+            });
         let Some(wake) = wake else {
             return self.rejected(span, "rydshift: a waker of an `Arc` without its `Wake`");
         };

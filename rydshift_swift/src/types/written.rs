@@ -108,7 +108,11 @@ impl SwiftCodegen<'_> {
                 Runtime::Poll.ty(self.swift_types(arguments.get(..1).unwrap_or_default(), span)?)
             }
             Type::Std(StdType::Context, _) => Runtime::Context.ty(Vec::new()),
-            Type::Std(StdType::Waker, _) => Runtime::Wakers(Wakers::Waker).ty(Vec::new()),
+            Type::Std(StdType::ContextBuilder, _) => Runtime::ContextBuilder.ty(Vec::new()),
+            // A local waker is a waker's `RawWaker`, as in Rust.
+            Type::Std(StdType::Waker | StdType::LocalWaker, _) => {
+                Runtime::Wakers(Wakers::Waker).ty(Vec::new())
+            }
             Type::Std(StdType::RawWaker, _) => Runtime::Wakers(Wakers::RawWaker).ty(Vec::new()),
             Type::Std(StdType::RawWakerVTable, _) => {
                 Runtime::Wakers(Wakers::RawWakerVTable).ty(Vec::new())

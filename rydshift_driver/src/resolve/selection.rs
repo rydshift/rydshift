@@ -424,6 +424,7 @@ fn std_trait_def_uncached(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId> 
         | StdTrait::RangeBounds
         | StdTrait::SliceIndex
         | StdTrait::AtomicPrimitive
+        | StdTrait::LocalWake
         | StdTrait::Descriptor(_) => core_trait(tcx, trait_id),
         StdTrait::ToOwned => tcx.get_diagnostic_item(Symbol::intern("ToOwned")),
         StdTrait::IoRead => tcx.get_diagnostic_item(Symbol::intern("IoRead")),

@@ -366,7 +366,9 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::SyncSender
         | StdType::Receiver
         | StdType::Context
+        | StdType::ContextBuilder
         | StdType::Waker
+        | StdType::LocalWaker
         | StdType::RawWaker
         | StdType::RawWakerVTable
         | StdType::FmtArguments
@@ -382,13 +384,18 @@ pub(super) fn parts(standard: StdType) -> Parts {
         | StdType::VecSplice
         | StdType::SliceIterMut
         | StdType::PanicHookInfo
-        // A file is a descriptor in this side's own table of them, and so is a child's pipe.
+        // A file is a descriptor in this side's own table of them, and so is a child's pipe,
+        // the ends of an anonymous pipe and a descriptor, owned or borrowed.
         | StdType::Fs(FsType::File)
         | StdType::Process(
             ProcessType::Child
             | ProcessType::ChildStdin
             | ProcessType::ChildStdout
-            | ProcessType::ChildStderr,
+            | ProcessType::ChildStderr
+            | ProcessType::PipeReader
+            | ProcessType::PipeWriter
+            | ProcessType::OwnedFd
+            | ProcessType::BorrowedFd,
         )
         // A future that has run is the suspended frame of its body, which a generator of this
         // side's holds and no copy can be made of.

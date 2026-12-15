@@ -98,6 +98,7 @@ impl TsCodegen<'_, '_> {
                 | StdTrait::AtomicPrimitive
                 | StdTrait::Termination
                 | StdTrait::Wake
+                | StdTrait::LocalWake
                 | StdTrait::Binary(_)
                 | StdTrait::Unary(_)
                 | StdTrait::From
@@ -160,6 +161,7 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::Any) => TraitRecordMember::Any.as_str(),
             TraitId::Std(StdTrait::Termination) => TraitRecordMember::Termination.as_str(),
             TraitId::Std(StdTrait::Wake) => TraitRecordMember::Wake.as_str(),
+            TraitId::Std(StdTrait::LocalWake) => TraitRecordMember::LocalWake.as_str(),
             TraitId::Std(StdTrait::Descriptor(descriptor)) => {
                 TraitRecordMember::Descriptor(descriptor).as_str()
             }
@@ -281,6 +283,7 @@ pub(crate) fn runtime_bound(trait_id: TraitId) -> bool {
                     | StdTrait::FromIterator
                     | StdTrait::Termination
                     | StdTrait::Wake
+                    | StdTrait::LocalWake
                     | StdTrait::Descriptor(_)
                     | StdTrait::Try
                     | StdTrait::FromResidual
@@ -333,6 +336,7 @@ pub(crate) fn runtime_dictionary(trait_id: TraitId) -> bool {
             | StdTrait::SliceIndex
             | StdTrait::Termination
             | StdTrait::Wake
+            | StdTrait::LocalWake
             | StdTrait::Descriptor(_)
             | StdTrait::Deref
             | StdTrait::DerefMut

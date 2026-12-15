@@ -221,6 +221,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::AtomicPrimitive
                 | StdTrait::Termination
                 | StdTrait::Wake
+                | StdTrait::LocalWake
                 | StdTrait::Descriptor(_)
                 | StdTrait::Any
                 | StdTrait::Binary(_)
@@ -360,6 +361,12 @@ impl<'a> TsCodegen<'_, 'a> {
                 | FmtTrait::Pointer => return None,
             };
             return self.fixed_trait_record(member, ty);
+        }
+        // A `Layout`'s `Debug` writes its alignment as `Alignment` does.
+        if matches!(ty.peel_references(), Type::Std(StdType::Layout, _))
+            && formatting == FmtTrait::Debug
+        {
+            return Some(self.runtime_member(RuntimeValue::Layouts, "DebugLayout"));
         }
         let Some(namespace) = fixed_namespace(ty, self.program) else {
             self.error(

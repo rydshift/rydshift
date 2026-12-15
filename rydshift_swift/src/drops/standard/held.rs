@@ -141,7 +141,9 @@ impl Held {
             | StdType::StderrLock
             | StdType::StdinLock => Held::Guard,
             StdType::PeekMut => Held::Sifting,
-            StdType::Fs(FsType::File | FsType::DirEntry) | StdType::Waker => Held::Closes,
+            StdType::Fs(FsType::File | FsType::DirEntry) | StdType::Waker | StdType::LocalWaker => {
+                Held::Closes
+            }
             StdType::Process(held) if held.drop_name().is_some() => Held::Closes,
             StdType::Fs(FsType::TryLockError) => Held::IoError,
             StdType::Future => Held::Suspended,
@@ -231,6 +233,7 @@ impl Held {
             | StdType::RawWaker
             | StdType::RawWakerVTable
             | StdType::Context
+            | StdType::ContextBuilder
             | StdType::RangeView
             | StdType::Windows
             | StdType::Chunks

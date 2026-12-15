@@ -99,7 +99,12 @@ table of four functions, which the program writes (`RawWaker::new`), or the runt
 an `Arc` shares and its `Wake`, of a closure or of a function pointer. A table in a static is an
 object of its own and a constant's is shared by every one of the same functions, so `will_wake`
 and `ptr::eq` answer as Rust's do; a waker's `Debug` writes the addresses of its data and table as
-`fmt::Pointer` does (`fmt/pointer.ts`, `lang/address.ts`).
+`fmt::Pointer` does (`fmt/pointer.ts`, `lang/address.ts`). A `LocalWaker` is a waker, as it is a
+waker's `RawWaker` in Rust: generated code calls the waker's functions and reaches its own `Debug`
+through the `LocalWaker` namespace, and an `Rc`'s `LocalWake` makes one as an `Arc`'s `Wake` makes a
+waker. A context holds its local waker and the `&mut dyn Any` a `ContextBuilder` built it with
+(`future/context-builder.ts`); `Context.ext` gives that, or the `()` the driver hands the call
+where the context holds none, made an object as the program's coercion would make it.
 
 ## Places
 

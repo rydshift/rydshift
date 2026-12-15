@@ -118,6 +118,30 @@ public struct RustLayout: Equatable, Sendable {
             uninhabited: element.uninhabited && count != 0))
     }
 
+    /// `Layout::for_value` of a slice or text: `count` elements of `element`'s layout.
+    public static func unsized(_ element: RustLayout, _ count: Swift.UInt) -> RustLayout {
+        RustLayout(size: element.size * Swift.Int(count), align: element.align)
+    }
+
+    /// The layout of a value whose unsized tail has the layout `tail`, laid as Rust's
+    /// `size_of_val` lays it after the prefix of the type around it: the tail starts at `offset`
+    /// rounded up to its alignment, which a `repr(packed)` caps at `packed` where that is not 0,
+    /// and the whole is the larger of `align` and that alignment, its size rounded up to it.
+    public static func enclosing(
+        _ tail: RustLayout, _ offset: Swift.UInt, _ align: Swift.UInt, _ packed: Swift.UInt
+    ) -> RustLayout {
+        let own = Swift.UInt(tail.align)
+        let tailAlign = packed == 0 ? own : Swift.min(own, packed)
+        let whole = Swift.max(align, tailAlign)
+        let start = roundedUp(offset, tailAlign)
+        let size = roundedUp(start + Swift.UInt(tail.size), whole)
+        return RustLayout(size: Swift.Int(size), align: Swift.Int(whole))
+    }
+
+    private static func roundedUp(_ value: Swift.UInt, _ align: Swift.UInt) -> Swift.UInt {
+        (value + align - 1) & ~(align - 1)
+    }
+
     /// The same, its niche hidden: what an `UnsafeCell` holds, which may change behind a shared
     /// reference, so no enum may tag itself in it.
     public var withoutNiche: RustLayout {

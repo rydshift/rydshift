@@ -272,6 +272,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::FmtArgument
                 | StdType::FmtArguments
                 | StdType::Context
+                | StdType::ContextBuilder
                 | StdType::Duration
                 | StdType::Instant
                 | StdType::SystemTime

@@ -179,6 +179,30 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.js.member(context, FutureMethod::Waker.as_str())
                 },
             ),
+            FutureFunction::ContextLocalWaker => {
+                self.context_call(FutureMethod::LocalWaker, values, span)
+            }
+            FutureFunction::ContextExt => self.context_call(FutureMethod::Ext, values, span),
+            FutureFunction::ContextBuilderFrom => {
+                let Some(context) = values.next() else {
+                    return self.rejected(span, "rydshift: ContextBuilder::from without a context");
+                };
+                self.js.call(
+                    self.runtime_member(RuntimeValue::ContextBuilder, FutureMethod::Of.as_str()),
+                    [self.js.call(self.runtime(RuntimeValue::Deref), [context])],
+                )
+            }
+            FutureFunction::ContextBuilderFromWaker => {
+                self.builder_call(FutureMethod::FromWaker, values)
+            }
+            FutureFunction::ContextBuilderWaker => {
+                self.builder_call(FutureMethod::WithWaker, values)
+            }
+            FutureFunction::ContextBuilderLocalWaker => {
+                self.builder_call(FutureMethod::WithLocalWaker, values)
+            }
+            FutureFunction::ContextBuilderExt => self.builder_call(FutureMethod::WithExt, values),
+            FutureFunction::ContextBuilderBuild => self.builder_call(FutureMethod::Build, values),
             FutureFunction::WakerWake => self.js.call(
                 self.runtime_member(RuntimeValue::Waker, FutureMethod::Wake.as_str()),
                 values.map(|waker| self.js.call(self.runtime(RuntimeValue::Deref), [waker])),
@@ -281,5 +305,36 @@ impl<'a> TsCodegen<'_, 'a> {
                 )
             }
         }
+    }
+}
+
+impl<'a> TsCodegen<'_, 'a> {
+    /// `method` of the runtime's contexts, of the context the first of `values` refers to.
+    fn context_call(
+        &self,
+        method: FutureMethod,
+        mut values: std::vec::IntoIter<JsExpression<'a>>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let Some(context) = values.next() else {
+            return self.rejected(span, "rydshift: a context's method without a context");
+        };
+        let context = self.js.call(self.runtime(RuntimeValue::Deref), [context]);
+        self.js.call(
+            self.runtime_member(RuntimeValue::Context, method.as_str()),
+            std::iter::once(context).chain(values),
+        )
+    }
+
+    /// `method` of the runtime's context builders.
+    fn builder_call(
+        &self,
+        method: FutureMethod,
+        values: std::vec::IntoIter<JsExpression<'a>>,
+    ) -> JsExpression<'a> {
+        self.js.call(
+            self.runtime_member(RuntimeValue::ContextBuilder, method.as_str()),
+            values,
+        )
     }
 }

@@ -52,6 +52,8 @@
     process_setsid,
     unix_send_signal,
     unix_kill_process_group,
+    local_waker,
+    context_ext,
     waker_fn,
     waker_from_fn_ptr
 )]
@@ -182,6 +184,7 @@ pub mod lent_targets;
 pub mod lent_writers;
 pub mod library;
 pub mod lists;
+pub mod local_wakers_held;
 pub mod made_hashers;
 pub mod matching;
 pub mod modules;
@@ -252,6 +255,7 @@ pub mod runs_debugged;
 pub mod self_boxed;
 pub mod shared_bounds;
 pub mod shunted_collects;
+pub mod sizes_enclosed;
 pub mod sliced_shapes;
 pub mod slices;
 pub mod slices_lent;

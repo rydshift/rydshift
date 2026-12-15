@@ -6,6 +6,8 @@ mod called;
 mod caller;
 mod cells;
 mod collection;
+mod contexts;
+mod enclosed;
 mod function_uses;
 mod impls;
 pub(in crate::resolve) mod instances;
@@ -422,22 +424,28 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                             arguments: self.std_arguments(def_id, generic_args, site, operands),
                         }
                     }
-                    Some(item) => ExpressionKind::Call {
-                        call: Call {
-                            item: CallItem::Std(item),
-                            type_arguments: Vec::new(),
-                            selected_self_ty: None,
-                            const_arguments: Vec::new(),
-                            proofs: self.std_impls(item, def_id, generic_args, site),
-                            layouts: self
-                                .std_layouts(item, generic_args, span)
-                                .or_else(|| self.requirement_site(def_id, generic_args, span)),
-                            caller: None,
-                            site: None,
-                            provided: None,
-                        },
-                        arguments: self.std_arguments(def_id, generic_args, site, operands),
-                    },
+                    // A value whose type ends in an unsized one inside others is measured by
+                    // its tail.
+                    Some(item)
+                        if let Some(measured) = enclosed::Measured::of(item)
+                            && let Some(pointee) = generic_args.types().next() =>
+                    {
+                        match self.enclosed(pointee) {
+                            Ok(Some(enclosed)) => match self.enclosed_layout(
+                                measured,
+                                enclosed,
+                                (def_id, generic_args),
+                                site,
+                                operands,
+                            ) {
+                                Ok(kind) => kind,
+                                Err(refused) => return *refused,
+                            },
+                            Ok(None) => self.std_call(item, def_id, generic_args, site, operands),
+                            Err(what) => return self.unsupported_call(site, what),
+                        }
+                    }
+                    Some(item) => self.std_call(item, def_id, generic_args, site, operands),
                     None => {
                         self.resolver.error(
                             span,

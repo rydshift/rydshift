@@ -218,7 +218,16 @@ pub(super) fn body_edits(
         let typed = answered.map_or_else(String::new, |ty| format!(" -> {ty}"));
         format!("{ORIGINAL}(move ||{typed} {{ {taken_apart}")
     };
-    let (opening, closing) = (at(span.lo() + BytePos(1)), at(span.hi() - BytePos(1)));
+    // Inside the braces the body starts and ends with.
+    let inside = |position: BytePos, step: fn(u32, u32) -> Option<u32>| {
+        step(position.0, 1).map(|inside| at(BytePos(inside)))
+    };
+    let (Some(opening), Some(closing)) = (
+        inside(span.lo(), u32::checked_add),
+        inside(span.hi(), u32::checked_sub),
+    ) else {
+        return Err(CannotCross::AdaptedBody);
+    };
     edits.push(SourceEdit {
         file: file.clone(),
         place: opening,

@@ -166,6 +166,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Extend
                 | StdTrait::RangeBounds
                 | StdTrait::Wake
+                | StdTrait::LocalWake
                 | StdTrait::Descriptor(DescriptorTrait::FromRawFd)
                 | StdTrait::AtomicPrimitive,
             ) => {

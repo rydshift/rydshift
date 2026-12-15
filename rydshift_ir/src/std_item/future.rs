@@ -12,6 +12,20 @@ pub enum FutureFunction {
     WakerFn,
     ContextFromWaker,
     ContextWaker,
+    /// `Context::local_waker`.
+    ContextLocalWaker,
+    /// `Context::ext`: the data the context was built with, or a `()` of its own, which the
+    /// driver hands as the call's last argument, made a `&mut dyn Any`.
+    ContextExt,
+    /// `ContextBuilder::from_waker`, whose local waker is the waker.
+    ContextBuilderFromWaker,
+    /// `ContextBuilder::from`, of what a context holds.
+    ContextBuilderFrom,
+    /// `ContextBuilder::waker`, `local_waker` and `ext`: the builder with that part replaced.
+    ContextBuilderWaker,
+    ContextBuilderLocalWaker,
+    ContextBuilderExt,
+    ContextBuilderBuild,
     /// `RawWaker::new`.
     RawWakerNew,
     /// `RawWakerVTable::new`, where `&RawWakerVTable::new(…)` borrows a constant.
@@ -57,20 +71,45 @@ impl FutureFunction {
             | "core::pin::Pin::new"
             | "core::pin::pin_new_unchecked_in_helper" => Some(Self::PinNewUnchecked),
             "core::future::get_context" => Some(Self::GetContext),
-            "core::task::wake::Waker::noop" => Some(Self::WakerNoop),
+            // A local waker is the `RawWaker` a waker is, and each of its functions the waker's.
+            "core::task::wake::Waker::noop" | "core::task::wake::LocalWaker::noop" => {
+                Some(Self::WakerNoop)
+            }
             "core::task::wake::Context::from_waker" => Some(Self::ContextFromWaker),
             "core::task::wake::Context::waker" => Some(Self::ContextWaker),
-            "core::task::wake::Waker::wake_by_ref" => Some(Self::WakerWake),
-            "core::task::wake::Waker::wake" => Some(Self::WakerWakeOwned),
-            "alloc::task::waker_fn" => Some(Self::WakerFn),
+            "core::task::wake::Context::local_waker" => Some(Self::ContextLocalWaker),
+            "core::task::wake::Context::ext" => Some(Self::ContextExt),
+            "core::task::wake::ContextBuilder::from_waker" => Some(Self::ContextBuilderFromWaker),
+            "core::task::wake::ContextBuilder::from" => Some(Self::ContextBuilderFrom),
+            "core::task::wake::ContextBuilder::waker" => Some(Self::ContextBuilderWaker),
+            "core::task::wake::ContextBuilder::local_waker" => Some(Self::ContextBuilderLocalWaker),
+            "core::task::wake::ContextBuilder::ext" => Some(Self::ContextBuilderExt),
+            "core::task::wake::ContextBuilder::build" => Some(Self::ContextBuilderBuild),
+            "core::task::wake::Waker::wake_by_ref"
+            | "core::task::wake::LocalWaker::wake_by_ref" => Some(Self::WakerWake),
+            "core::task::wake::Waker::wake" | "core::task::wake::LocalWaker::wake" => {
+                Some(Self::WakerWakeOwned)
+            }
+            "alloc::task::waker_fn" | "alloc::task::local_waker_fn" => Some(Self::WakerFn),
             "core::task::wake::RawWaker::new" => Some(Self::RawWakerNew),
             "core::task::wake::RawWakerVTable::new" => Some(Self::RawWakerVTableNew),
-            "core::task::wake::Waker::from_raw" => Some(Self::WakerFromRaw),
-            "core::task::wake::Waker::new" => Some(Self::WakerNew),
-            "core::task::wake::Waker::from_fn_ptr" => Some(Self::WakerFromFunction),
-            "core::task::wake::Waker::data" => Some(Self::WakerData),
-            "core::task::wake::Waker::vtable" => Some(Self::WakerVTable),
-            "core::task::wake::Waker::will_wake" => Some(Self::WakerWillWake),
+            "core::task::wake::Waker::from_raw" | "core::task::wake::LocalWaker::from_raw" => {
+                Some(Self::WakerFromRaw)
+            }
+            "core::task::wake::Waker::new" | "core::task::wake::LocalWaker::new" => {
+                Some(Self::WakerNew)
+            }
+            "core::task::wake::Waker::from_fn_ptr"
+            | "core::task::wake::LocalWaker::from_fn_ptr" => Some(Self::WakerFromFunction),
+            "core::task::wake::Waker::data" | "core::task::wake::LocalWaker::data" => {
+                Some(Self::WakerData)
+            }
+            "core::task::wake::Waker::vtable" | "core::task::wake::LocalWaker::vtable" => {
+                Some(Self::WakerVTable)
+            }
+            "core::task::wake::Waker::will_wake" | "core::task::wake::LocalWaker::will_wake" => {
+                Some(Self::WakerWillWake)
+            }
             "alloc::boxed::Box::pin" => Some(Self::BoxPin),
             "core::pin::Pin::into_inner" | "core::pin::Pin::into_inner_unchecked" => {
                 Some(Self::PinIntoInner)

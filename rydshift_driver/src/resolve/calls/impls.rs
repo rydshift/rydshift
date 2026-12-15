@@ -78,6 +78,14 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | FutureFunction::WakerWillWake
                 | FutureFunction::ContextFromWaker
                 | FutureFunction::ContextWaker
+                | FutureFunction::ContextLocalWaker
+                | FutureFunction::ContextExt
+                | FutureFunction::ContextBuilderFromWaker
+                | FutureFunction::ContextBuilderFrom
+                | FutureFunction::ContextBuilderWaker
+                | FutureFunction::ContextBuilderLocalWaker
+                | FutureFunction::ContextBuilderExt
+                | FutureFunction::ContextBuilderBuild
                 | FutureFunction::WakerWake
                 | FutureFunction::WakerWakeOwned
                 | FutureFunction::BoxPin

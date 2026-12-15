@@ -195,6 +195,7 @@ impl SwiftCodegen<'_> {
             | StdTrait::AtomicPrimitive
             | StdTrait::Termination
             | StdTrait::Wake
+            | StdTrait::LocalWake
             | StdTrait::Descriptor(_)
             | StdTrait::SliceIndex => {
                 self.error(span, UNMET);

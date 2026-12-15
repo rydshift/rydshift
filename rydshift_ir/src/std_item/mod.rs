@@ -178,7 +178,11 @@ pub enum StdType {
     PhantomData,
     Future,
     Context,
+    /// `task::ContextBuilder`: the wakers and the data a context is built with.
+    ContextBuilder,
     Waker,
+    /// `task::LocalWaker`, the same `RawWaker` a `Waker` is, which may not leave its thread.
+    LocalWaker,
     /// `task::RawWaker` and its `RawWakerVTable`: what a waker is made of.
     RawWaker,
     RawWakerVTable,
@@ -465,6 +469,8 @@ pub enum StdTrait {
     Termination,
     /// `task::Wake`: how the wakers made of an `Arc` of a value wake.
     Wake,
+    /// `task::LocalWake`: how the local wakers made of an `Rc` of a value wake.
+    LocalWake,
     /// `AsFd`, `AsRawFd`, `FromRawFd`, `IntoRawFd` and `IsTerminal`.
     Descriptor(descriptors::DescriptorTrait),
     /// `slice::SliceIndex<T>`: what indexes a slice or text, a position or a range of them,

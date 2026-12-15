@@ -190,6 +190,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | StdTrait::SliceIndex
                     | StdTrait::Termination
                     | StdTrait::Wake
+                    | StdTrait::LocalWake
                     | StdTrait::Descriptor(_),
                 )
                 | TraitId::User(_) => self.trait_record(proof, span),
@@ -295,7 +296,7 @@ impl<'a> TsCodegen<'_, 'a> {
             Type::Std(StdType::UnsafeCell, _) => {
                 Some(self.runtime_member(RuntimeValue::UnsafeCell, member.as_str()))
             }
-            Type::Std(StdType::Waker, _)
+            Type::Std(StdType::Waker | StdType::LocalWaker, _)
                 if !matches!(member, TraitRecordMember::Clone | TraitRecordMember::Debug) =>
             {
                 None

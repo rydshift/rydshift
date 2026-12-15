@@ -127,13 +127,26 @@ public final class Waker: @unchecked Sendable {
         public typealias Value = Waker
 
         public static func fmt(_ value: Waker, _ formatter: Formatter) throws(Panic) -> FmtResult {
-            try Formatter.debugStruct(
-                formatter, Str("Waker"),
-                [
-                    (Str("data"), addressed(RawPointers.Erased.address(value.raw.data))),
-                    (Str("vtable"), addressed(value.raw.vtable.address)),
-                ])
+            try value.written(Str("Waker"), formatter)
         }
+    }
+
+    /// `Debug` of a `LocalWaker`, which is a waker here, as it is a waker's `RawWaker` in Rust.
+    public enum LocalDebug: DebugWitness {
+        public typealias Value = Waker
+
+        public static func fmt(_ value: Waker, _ formatter: Formatter) throws(Panic) -> FmtResult {
+            try value.written(Str("LocalWaker"), formatter)
+        }
+    }
+
+    func written(_ name: Str, _ formatter: Formatter) throws(Panic) -> FmtResult {
+        try Formatter.debugStruct(
+            formatter, name,
+            [
+                (Str("data"), addressed(RawPointers.Erased.address(raw.data))),
+                (Str("vtable"), addressed(raw.vtable.address)),
+            ])
     }
 }
 

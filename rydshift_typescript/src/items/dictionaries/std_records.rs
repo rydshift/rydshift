@@ -322,8 +322,8 @@ impl<'a> TsCodegen<'_, 'a> {
                     self.compile_type(&Type::Int(IntType::Usize)),
                 ],
             ),
-            // How the wakers made of an `Arc` of the value wake.
-            TraitId::Std(StdTrait::Wake) => self
+            // How the wakers made of an `Arc` of the value wake, and the local ones of an `Rc`.
+            TraitId::Std(StdTrait::Wake | StdTrait::LocalWake) => self
                 .runtime_type_with_arguments(RuntimeType::Wake, vec![self.compile_type(self_ty)]),
             TraitId::Std(StdTrait::Descriptor(descriptor)) => self.runtime_type_with_arguments(
                 RuntimeType::of_descriptor(descriptor),

@@ -36,106 +36,83 @@ impl<'a> TsCodegen<'_, 'a> {
                 let Some(layout) = values.next() else {
                     return self.rejected(span, "rydshift: a Layout query without its layout");
                 };
-                let member = match function {
-                    LayoutFunction::Size => "size",
-                    LayoutFunction::Align => "align",
-                    LayoutFunction::SizeOf
-                    | LayoutFunction::SizeOfVal
-                    | LayoutFunction::AlignOf
-                    | LayoutFunction::AlignOfVal
-                    | LayoutFunction::OffsetOf
-                    | LayoutFunction::NeedsDrop
-                    | LayoutFunction::New
-                    | LayoutFunction::Array
-                    | LayoutFunction::TypeName
-                    | LayoutFunction::TypeNameOfVal => {
-                        return self.rejected(span, "rydshift: a mismatched Layout query");
-                    }
+                let member = if function == LayoutFunction::Size {
+                    "size"
+                } else {
+                    "align"
                 };
                 self.held_layout_size(self.js.member(layout, member))
             }
-            LayoutFunction::SizeOf
-            | LayoutFunction::SizeOfVal
-            | LayoutFunction::AlignOf
-            | LayoutFunction::AlignOfVal
-            | LayoutFunction::OffsetOf
-            | LayoutFunction::NeedsDrop
-            | LayoutFunction::New
-            | LayoutFunction::Array
-            | LayoutFunction::TypeName
-            | LayoutFunction::TypeNameOfVal => {
-                if matches!(
-                    function,
-                    LayoutFunction::SizeOfVal | LayoutFunction::AlignOfVal
-                ) && matches!(
-                    arguments
-                        .first()
-                        .map(|argument| argument.ty.peel_references()),
-                    Some(Type::TraitObject(_))
-                ) {
-                    let Some(value) = values.next() else {
-                        return self
-                            .rejected(span, "rydshift: a dynamic layout query without its value");
-                    };
-                    let member = if function == LayoutFunction::SizeOfVal {
-                        "size"
-                    } else {
-                        "align"
-                    };
+            LayoutFunction::Enclosing => {
+                let (Some(tail), Some(offset), Some(align), Some(packed)) =
+                    (values.next(), values.next(), values.next(), values.next())
+                else {
+                    return self.rejected(span, "rydshift: an enclosing layout without its parts");
+                };
+                self.js.call(
+                    self.runtime_member(RuntimeValue::Layouts, "enclosingLayout"),
+                    [tail, offset, align, packed],
+                )
+            }
+            LayoutFunction::SizeOfVal | LayoutFunction::AlignOfVal | LayoutFunction::ForValue => {
+                let Some(value) = values.next() else {
+                    return self.rejected(span, "rydshift: a layout query without its value");
+                };
+                let referred = arguments
+                    .first()
+                    .map(|argument| argument.ty.peel_references());
+                // A trait object carries the layout of what it was made of.
+                if let Some(Type::TraitObject(_)) = referred {
                     let layout = self.js.call(
                         self.runtime_member(RuntimeValue::Dyn, DynRecord::Layout.as_str()),
                         [value],
                     );
-                    return self.held_layout_size(self.js.member(layout, member));
+                    return self.measured(function, layout);
                 }
                 let Some(layout) = self.site_layouts(layouts, span).into_iter().next() else {
                     return self.rejected(span, "rydshift: a layout query without its type layout");
                 };
                 // A value of a type generic code takes may be a trait object, unsized, whose
                 // layout is that of what it was made of.
-                if matches!(
-                    function,
-                    LayoutFunction::SizeOfVal | LayoutFunction::AlignOfVal
-                ) && matches!(
-                    arguments
-                        .first()
-                        .map(|argument| argument.ty.peel_references()),
-                    Some(Type::Parameter(_) | Type::Projection { .. })
-                ) {
-                    let Some(value) = values.next() else {
-                        return self.rejected(span, "rydshift: a layout query without its value");
-                    };
-                    let member = if function == LayoutFunction::SizeOfVal {
-                        "size"
-                    } else {
-                        "align"
-                    };
+                if let Some(Type::Parameter(_) | Type::Projection { .. }) = referred {
                     let layout = self.js.call(
                         self.runtime_member(RuntimeValue::Dyn, DynRecord::LayoutOfValue.as_str()),
                         [layout, value],
                     );
-                    return self.held_layout_size(self.js.member(layout, member));
+                    return self.measured(function, layout);
                 }
-                // A slice's or text's size is its length times its element's.
-                if function == LayoutFunction::SizeOfVal
-                    && let Some(namespace) = arguments
-                        .first()
-                        .and_then(|argument| unsized_namespace(argument.ty.peel_references()))
-                {
-                    let Some(value) = values.next() else {
-                        return self.rejected(span, "rydshift: a layout query without its value");
-                    };
+                // A slice's or text's size is its length times its element's, whose layout
+                // the site hands.
+                if let Some(namespace) = referred.and_then(unsized_namespace) {
                     let length = self.js.call(self.runtime_member(namespace, "len"), [value]);
-                    return self.held_layout_size(self.js.call(
-                        self.runtime_member(RuntimeValue::Layouts, "unsizedSize"),
+                    let layout = self.js.call(
+                        self.runtime_member(RuntimeValue::Layouts, "unsizedLayout"),
                         [layout, length],
-                    ));
+                    );
+                    return self.measured(function, layout);
                 }
+                // The reference is evaluated, and what it refers to is not read.
+                let measured = self.measured(function, layout);
+                if is_inert(&value) {
+                    measured
+                } else {
+                    self.js.sequence([value, measured])
+                }
+            }
+            LayoutFunction::SizeOf
+            | LayoutFunction::AlignOf
+            | LayoutFunction::OffsetOf
+            | LayoutFunction::NeedsDrop
+            | LayoutFunction::New
+            | LayoutFunction::Array
+            | LayoutFunction::TypeName
+            | LayoutFunction::TypeNameOfVal => {
+                let Some(layout) = self.site_layouts(layouts, span).into_iter().next() else {
+                    return self.rejected(span, "rydshift: a layout query without its type layout");
+                };
                 match function {
-                    LayoutFunction::SizeOf | LayoutFunction::SizeOfVal => {
-                        self.held_layout_size(self.js.member(layout, "size"))
-                    }
-                    LayoutFunction::AlignOf | LayoutFunction::AlignOfVal => {
+                    LayoutFunction::SizeOf => self.held_layout_size(self.js.member(layout, "size")),
+                    LayoutFunction::AlignOf => {
                         self.held_layout_size(self.js.member(layout, "align"))
                     }
                     LayoutFunction::New => self.js.call(
@@ -186,11 +163,40 @@ impl<'a> TsCodegen<'_, 'a> {
                             self.js.sequence([value, name])
                         }
                     }
-                    LayoutFunction::Size | LayoutFunction::Align => {
+                    LayoutFunction::Size
+                    | LayoutFunction::Align
+                    | LayoutFunction::Enclosing
+                    | LayoutFunction::SizeOfVal
+                    | LayoutFunction::AlignOfVal
+                    | LayoutFunction::ForValue => {
                         self.rejected(span, "rydshift: a mismatched type layout query")
                     }
                 }
             }
+        }
+    }
+
+    /// What `function`, a measure of a value, gives of the value's `layout`: its size, its
+    /// alignment, or the `Layout` of the two.
+    fn measured(&self, function: LayoutFunction, layout: JsExpression<'a>) -> JsExpression<'a> {
+        match function {
+            LayoutFunction::SizeOfVal => self.held_layout_size(self.js.member(layout, "size")),
+            LayoutFunction::AlignOfVal => self.held_layout_size(self.js.member(layout, "align")),
+            LayoutFunction::ForValue
+            | LayoutFunction::SizeOf
+            | LayoutFunction::AlignOf
+            | LayoutFunction::OffsetOf
+            | LayoutFunction::NeedsDrop
+            | LayoutFunction::New
+            | LayoutFunction::Array
+            | LayoutFunction::Size
+            | LayoutFunction::Align
+            | LayoutFunction::Enclosing
+            | LayoutFunction::TypeName
+            | LayoutFunction::TypeNameOfVal => self.js.call(
+                self.runtime_member(RuntimeValue::Layouts, "queriedLayout"),
+                [layout],
+            ),
         }
     }
 }

@@ -183,6 +183,14 @@ preserve its dereference, callable, formatting, default and future behavior.
 `StdItem::Layout` names the standard memory-layout queries and `StdType::Layout` their size and
 alignment result. A trait-object coercion carries its concrete `LayoutSite`, preserving the
 dynamic metadata that `size_of_val` and `align_of_val` read after unsizing.
+A value whose type ends in an unsized one inside structs, tuples, cells, locks, a
+`ManuallyDrop` or a buffered stream is measured by its tail: the driver reaches the tail through
+each type's last field (a `StdField` where a standard type holds it: `CellValue`,
+`TransparentValue`, `StreamInner`), measures it with `Layout::for_value`, and wraps that in one
+`LayoutFunction::Enclosing` per type around it, outermost last, each handed the offset rustc gives
+the type's last field, its alignment without the tail and the alignment its `repr(packed)` caps the
+tail at. The runtimes lay the tail as Rust's `size_of_val` does (`enclosingLayout`,
+`RustLayout.enclosing`).
 The standard conversion errors are distinct IR types, including `TryFromCharError` for a checked
 conversion from `char` to an integer and `CharTryFromError` for one from `u32` to `char`.
 `MaybeUninit::new`, `Box::new_uninit` and `Box::write` are explicit standard items. Back ends

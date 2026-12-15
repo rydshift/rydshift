@@ -285,7 +285,9 @@ pub(in super::super) fn carried(standard: StdType) -> Carried {
         | StdType::FmtArgument
         | StdType::Future
         | StdType::Context
+        | StdType::ContextBuilder
         | StdType::Waker
+        | StdType::LocalWaker
         | StdType::RawWaker
         | StdType::RawWakerVTable
         | StdType::RangeView

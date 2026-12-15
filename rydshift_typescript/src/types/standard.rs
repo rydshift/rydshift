@@ -102,7 +102,11 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             Type::Std(StdType::Poll, arguments) => self.wrapper_type(RuntimeType::Poll, arguments),
             Type::Std(StdType::Context, _) => self.runtime_type(RuntimeType::Context),
-            Type::Std(StdType::Waker, _) => self.runtime_type(RuntimeType::Waker),
+            Type::Std(StdType::ContextBuilder, _) => self.runtime_type(RuntimeType::ContextBuilder),
+            // A local waker is a waker's `RawWaker`, as in Rust.
+            Type::Std(StdType::Waker | StdType::LocalWaker, _) => {
+                self.runtime_type(RuntimeType::Waker)
+            }
             Type::Std(StdType::RawWaker, _) => self.runtime_type(RuntimeType::RawWaker),
             Type::Std(StdType::RawWakerVTable, _) => self.runtime_type(RuntimeType::RawWakerVTable),
             Type::Std(StdType::Pin, arguments) => arguments

@@ -165,7 +165,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 .js
                 .call(self.runtime_member(RuntimeValue::Process, member), [value]);
         }
-        if let Type::Std(made @ (StdType::Waker | StdType::RawWaker), _) = target
+        if let Type::Std(made @ (StdType::Waker | StdType::LocalWaker | StdType::RawWaker), _) =
+            target
             && let Type::Std(StdType::Rc, held) = source
         {
             return self.shared_waker(*made, value, held.first(), impls, span);

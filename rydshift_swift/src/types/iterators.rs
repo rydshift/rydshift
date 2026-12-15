@@ -367,7 +367,9 @@ pub(crate) fn yielded(ty: &Type) -> Option<Type> {
         | StdType::PhantomData
         | StdType::Future
         | StdType::Context
+        | StdType::ContextBuilder
         | StdType::Waker
+        | StdType::LocalWaker
         | StdType::RawWaker
         | StdType::RawWakerVTable
         | StdType::Poll

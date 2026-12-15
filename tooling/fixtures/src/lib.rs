@@ -45,6 +45,8 @@
     proc_macro_expand,
     rt,
     libstd_sys_internals,
+    local_waker,
+    context_ext,
     waker_fn,
     waker_from_fn_ptr,
     process_setsid,
@@ -415,6 +417,7 @@ pub mod iterator_drops;
 pub mod iterator_opaque_adapter;
 pub mod keyed_crossings;
 pub mod lent_crossings;
+pub mod local_wakers;
 pub mod object_crossings;
 pub mod object_placed_rows;
 pub mod object_placed_shelves;
@@ -511,6 +514,7 @@ pub mod drop_glue_queries;
 pub mod drop_labelled_blocks;
 pub mod drop_order_aggregates;
 pub mod drop_temporary_parts;
+pub mod enclosed_sizes;
 pub mod escape_display;
 pub mod extend_one_reserve;
 pub mod fieldless_enum_debug;

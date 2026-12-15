@@ -243,6 +243,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 });
             }
             (Type::Std(StdType::String, _), Type::Str) => true,
+            // A local waker is the waker it views, as it is the waker's `RawWaker` in Rust.
+            (Type::Std(StdType::Waker, _), Type::Std(StdType::LocalWaker, _)) => !mutable,
             (Type::Std(StdType::Vec, held), Type::Slice(element)) => {
                 held.first() == Some(element.as_ref())
             }

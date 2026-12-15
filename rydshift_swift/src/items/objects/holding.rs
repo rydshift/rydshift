@@ -308,6 +308,7 @@ impl SwiftCodegen<'_> {
             ),
             StdTrait::Fmt(_)
             | StdTrait::Wake
+            | StdTrait::LocalWake
             | StdTrait::Descriptor(_)
             | StdTrait::Clone
             | StdTrait::Copy

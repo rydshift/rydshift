@@ -142,6 +142,7 @@ impl SwiftCodegen<'_> {
                 | StdTrait::AtomicPrimitive
                 | StdTrait::Termination
                 | StdTrait::Wake
+                | StdTrait::LocalWake
                 | StdTrait::Descriptor(_)
                 | StdTrait::SliceIndex => return None,
             };
@@ -271,6 +272,7 @@ impl SwiftCodegen<'_> {
             | StdTrait::AtomicPrimitive
             | StdTrait::Termination
             | StdTrait::Wake
+            | StdTrait::LocalWake
             | StdTrait::Descriptor(_)
             | StdTrait::SliceIndex => None,
         }

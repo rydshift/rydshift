@@ -130,6 +130,38 @@ export function unsizedSize<L extends RustLayout>(element: L, length: number): L
 	return layoutSize(exactSize(element.size) * BigInt(length));
 }
 
+/** `Layout::for_value` of a slice or text: `length` elements of `element`'s layout. */
+export function unsizedLayout<L extends RustLayout>(element: L, length: number): RustLayout {
+	return { size: unsizedSize(element, length), align: element.align };
+}
+
+/**
+ * The layout of a value whose unsized tail has the layout `tail`, laid as Rust's `size_of_val`
+ * lays it after the prefix of the type around it: the tail starts at `offset` rounded up to its
+ * alignment, which a `repr(packed)` caps at `packed` where that is not 0, and the whole is the
+ * larger of `align` and that alignment, its size rounded up to it.
+ */
+export function enclosingLayout<L extends RustLayout>(
+	tail: L,
+	offset: number | bigint,
+	align: number | bigint,
+	packed: number | bigint,
+): RustLayout {
+	const cap = BigInt(packed);
+	const own = BigInt(tail.align);
+	const tailAlign = cap === 0n || own < cap ? own : cap;
+	const prefixAlign = BigInt(align);
+	const whole = prefixAlign > tailAlign ? prefixAlign : tailAlign;
+	const start = roundedUp(BigInt(offset), tailAlign);
+	const size = roundedUp(start + exactSize(tail.size), whole);
+	return { size: layoutSize(size), align: Number(whole) };
+}
+
+/** `value` rounded up to a multiple of `align`, a power of two. */
+function roundedUp(value: bigint, align: bigint): bigint {
+	return (value + align - 1n) & ~(align - 1n);
+}
+
 /**
  * `Layout::array`: the size and alignment of the repeated layout, which is all a `Layout` holds,
  * or its zero-sized error past `isize::MAX`. The element is any layout, a type's whole one too.

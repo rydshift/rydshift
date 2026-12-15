@@ -1,3 +1,4 @@
+import type { ContextBuilder as ContextBuilderObject } from "./context-builder.ts";
 import type { Future as FutureObject, Poll as PollObject } from "./future.ts";
 import type {
 	Context as ContextObject,
@@ -18,6 +19,9 @@ export * as RawWakerVTable from "./namespaces/raw-waker-vtable.ts";
 export type RawWakerVTableType = RawWakerVTableObject;
 export * as Context from "./namespaces/context.ts";
 export type ContextType = ContextObject;
+export * as ContextBuilder from "./namespaces/context-builder.ts";
+export type ContextBuilderType = ContextBuilderObject;
+export * as LocalWaker from "./namespaces/local-waker.ts";
 
 export * as Poll from "./namespaces/poll.ts";
 export type PollType<T> = PollObject<T>;

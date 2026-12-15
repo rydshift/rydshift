@@ -295,6 +295,7 @@ pub fn bound_hands_location(trait_id: StdTrait) -> bool {
         | StdTrait::AtomicPrimitive
         | StdTrait::Termination
         | StdTrait::Wake
+        | StdTrait::LocalWake
         | StdTrait::Descriptor(
             DescriptorTrait::AsFd
             | DescriptorTrait::AsRawFd

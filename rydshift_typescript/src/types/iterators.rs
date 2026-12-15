@@ -202,7 +202,9 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::PhantomData
             | StdType::Future
             | StdType::Context
+            | StdType::ContextBuilder
             | StdType::Waker
+            | StdType::LocalWaker
             | StdType::RawWaker
             | StdType::RawWakerVTable
             | StdType::RangeView
@@ -400,7 +402,9 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdType::PhantomData
             | StdType::Future
             | StdType::Context
+            | StdType::ContextBuilder
             | StdType::Waker
+            | StdType::LocalWaker
             | StdType::RawWaker
             | StdType::RawWakerVTable
             | StdType::RangeView

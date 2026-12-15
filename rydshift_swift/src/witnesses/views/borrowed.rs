@@ -54,6 +54,18 @@ impl SwiftCodegen<'_> {
                 }
             });
         }
+        // A local waker is the waker it views, as it is the waker's `RawWaker` in Rust.
+        if view == ViewTrait::AsRef
+            && matches!(
+                (held, target),
+                (
+                    Type::Std(StdType::Waker, _),
+                    Type::Std(StdType::LocalWaker, _)
+                )
+            )
+        {
+            return Some(runtime_type(Runtime::Itself, vec![swift(held)?]));
+        }
         // A vector's `IntoIter` and `Drain` and a slice's `Iter` and `IterMut` view the elements
         // they have left: a `Drain` is held as any iterator of them, and an `IterMut` of values
         // the runtime lends by place holds their places.

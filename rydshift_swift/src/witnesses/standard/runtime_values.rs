@@ -5,7 +5,7 @@ use rydshift_ir::types::Type;
 
 use super::super::Witnessed;
 use crate::SwiftCodegen;
-use crate::runtime::{Runtime, Wakers};
+use crate::runtime::{LayoutName, Runtime, Wakers};
 
 impl SwiftCodegen<'_> {
     pub(super) fn runtime_value_witness(
@@ -60,6 +60,22 @@ impl SwiftCodegen<'_> {
                 | Witnessed::Hash
                 | Witnessed::Hasher => absent(),
             },
+            // A local waker clones as the waker it is, and writes its own name.
+            RuntimeValueKind::LocalWaker => match witnessed {
+                Witnessed::Clone => Some(member(Runtime::Wakers(Wakers::Waker))),
+                Witnessed::Format(FmtTrait::Debug) => Some(
+                    Runtime::Wakers(Wakers::Waker)
+                        .ty(Vec::new())
+                        .member("LocalDebug", Vec::new()),
+                ),
+                Witnessed::Format(_)
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash
+                | Witnessed::Hasher => absent(),
+            },
             RuntimeValueKind::RawWaker => match witnessed {
                 Witnessed::PartialEq | Witnessed::Format(FmtTrait::Debug) => {
                     Some(member(Runtime::Wakers(Wakers::RawWaker)))
@@ -96,6 +112,31 @@ impl SwiftCodegen<'_> {
                 | Witnessed::Hash
                 | Witnessed::Hasher => absent(),
             },
+            RuntimeValueKind::Layout => match witnessed {
+                Witnessed::Clone | Witnessed::Copy => {
+                    Some(copied(Runtime::Layout(LayoutName::RustLayout)))
+                }
+                Witnessed::Format(FmtTrait::Debug) => {
+                    Some(member(Runtime::Layout(LayoutName::RustLayout)))
+                }
+                Witnessed::Format(_)
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash
+                | Witnessed::Hasher => absent(),
+            },
+            RuntimeValueKind::ContextBuilder => match witnessed {
+                Witnessed::Format(FmtTrait::Debug) => Some(member(Runtime::ContextBuilder)),
+                Witnessed::Format(_)
+                | Witnessed::Clone
+                | Witnessed::Copy
+                | Witnessed::PartialEq
+                | Witnessed::PartialOrd
+                | Witnessed::Ord
+                | Witnessed::Hash
+                | Witnessed::Hasher => absent(),
+            },
         }
     }
 }
@@ -105,9 +146,12 @@ pub(super) enum RuntimeValueKind {
     Arguments,
     Location,
     Waker,
+    LocalWaker,
     RawWaker,
     RawWakerVTable,
     Context,
+    ContextBuilder,
+    Layout,
 }
 
 impl RuntimeValueKind {
@@ -122,12 +166,18 @@ impl RuntimeValueKind {
             Some(Self::Location)
         } else if *std_type == StdType::Waker {
             Some(Self::Waker)
+        } else if *std_type == StdType::LocalWaker {
+            Some(Self::LocalWaker)
         } else if *std_type == StdType::RawWaker {
             Some(Self::RawWaker)
         } else if *std_type == StdType::RawWakerVTable {
             Some(Self::RawWakerVTable)
         } else if *std_type == StdType::Context {
             Some(Self::Context)
+        } else if *std_type == StdType::ContextBuilder {
+            Some(Self::ContextBuilder)
+        } else if *std_type == StdType::Layout {
+            Some(Self::Layout)
         } else {
             None
         }

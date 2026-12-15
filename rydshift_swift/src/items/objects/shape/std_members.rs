@@ -165,6 +165,7 @@ pub(super) fn held_members(std_trait: StdTrait) -> &'static [StdMember] {
         | StdTrait::RangeBounds
         | StdTrait::Termination
         | StdTrait::Wake
+        | StdTrait::LocalWake
         | StdTrait::Descriptor(_)
         | StdTrait::AtomicPrimitive => &[],
     }

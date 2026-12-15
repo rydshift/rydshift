@@ -210,7 +210,11 @@ unstarted, started, ended and dropped stages, and hands the body the location th
 and its `Poll`, `Waker`, `RawWaker`, `RawWakerVTable` and `Context` are Rust's (`task/`), a waker
 data and a table of functions, the program's own or the runtime's for an `Arc`'s `WakeWitness`, a
 closure or a function pointer, a `&mut Context` the object, which
-an assignment through it changes in place (`replace(with:)`); its `Rc` (`rc/`) is an object over
+an assignment through it changes in place (`replace(with:)`). A `LocalWaker` is a `Waker`, as it is
+a waker's `RawWaker` in Rust, with a `Debug` of its own (`Waker.LocalDebug`), and an `Rc`'s
+`LocalWake` makes one through the same `WakeWitness`. A context holds its local waker and the
+data a `ContextBuilder` (`task/ContextBuilder.swift`) built it with, a `DynAny`; `ext(unit:)` gives
+that data, or the `()` the driver hands the call where the context holds none; its `Rc` (`rc/`) is an object over
 an allocation that counts its strong and weak references, and `Cell` and `RefCell` (`cell/`)
 objects. A cell whose value is in an island reads and writes it there (`island/IslandCells.swift`), and
 an allocation an island gave a `Weak` to has no value until one upgrades. A `PartialEqWitness` says whether Rust's `Eq` marker also holds, so an `Rc` in generic

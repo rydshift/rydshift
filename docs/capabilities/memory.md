@@ -7,6 +7,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `fixtures::borrowed_wrappers` | held | held | not held | not held |
 | `fixtures::composed_layouts` | held | held | not held | not held |
 | `fixtures::disjoint_borrows` | held | held | not held | not held |
+| `fixtures::enclosed_sizes` | held | held | not held | not held |
 | `fixtures::fat_pointers` | held | held | not held | not held |
 | `fixtures::float_bits` | held | held | not held | not held |
 | `fixtures::layout_queries` | held | held | not held | not held |
@@ -46,6 +47,7 @@ Sizes and layouts, `std::mem`, pointers, and identity. What each status means is
 | `testground::pointers` | held | held | not held | not held |
 | `testground::raw_addresses` | held | held | not held | not held |
 | `testground::raw_identities` | held | held | not held | not held |
+| `testground::sizes_enclosed` | held | held | not held | not held |
 | `testground::slices_lent` | held | held | not held | not held |
 | `testground::slots_pinned` | held | held | not held | not held |
 | `testground::slots_uninit` | held | held | not held | not held |

@@ -131,6 +131,28 @@ impl<'ir> Lowering<'ir, '_> {
                 }])
             }
             FutureFunction::ContextWaker => operand()?.member("waker"),
+            FutureFunction::ContextLocalWaker => operand()?.member("localWaker"),
+            // The driver hands the `()` the context gives where it holds no data, last.
+            FutureFunction::ContextExt => {
+                let context = operand()?;
+                context.member("ext").call_labelled("unit", operand()?)
+            }
+            FutureFunction::ContextBuilderFromWaker => Runtime::ContextBuilder
+                .value()
+                .call_labelled("fromWaker", operand()?),
+            FutureFunction::ContextBuilderFrom => Runtime::ContextBuilder
+                .value()
+                .call_labelled("of", operand()?),
+            FutureFunction::ContextBuilderWaker => {
+                operand()?.member("withWaker").call(vec![operand()?])
+            }
+            FutureFunction::ContextBuilderLocalWaker => {
+                operand()?.member("withLocalWaker").call(vec![operand()?])
+            }
+            FutureFunction::ContextBuilderExt => {
+                operand()?.member("withExt").call(vec![operand()?])
+            }
+            FutureFunction::ContextBuilderBuild => operand()?.member("build").call(Vec::new()),
             FutureFunction::WakerWake => operand()?.member("wake").call(Vec::new()).tried(),
             FutureFunction::WakerWakeOwned => {
                 operand()?.member("wakeOwned").call(Vec::new()).tried()

@@ -108,7 +108,12 @@ pub const fn std_field_member(field: StdField) -> Option<&'static str> {
         StdField::ReverseValue | StdField::AssertUnwindSafeValue | StdField::SendErrorValue => {
             Some("0")
         }
-        StdField::WrappingValue | StdField::SaturatingValue | StdField::MaybeUninitValue => None,
+        StdField::WrappingValue
+        | StdField::SaturatingValue
+        | StdField::MaybeUninitValue
+        | StdField::TransparentValue => None,
+        StdField::CellValue => Some("value"),
+        StdField::StreamInner => Some("inner"),
         StdField::OutputStatus => Some("status"),
         StdField::ChildStdin => Some("stdin"),
         StdField::OutputStdout | StdField::ChildStdout => Some("stdout"),

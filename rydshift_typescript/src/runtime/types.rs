@@ -177,6 +177,7 @@ runtime_names! {
         Peekable => "Peekable",
         Future => "FutureType",
         Context => "ContextType",
+        ContextBuilder => "ContextBuilderType",
         Waker => "WakerType",
         RawWaker => "RawWakerType",
         RawWakerVTable => "RawWakerVTableType",

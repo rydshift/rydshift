@@ -26,7 +26,7 @@ impl SwiftCodegen<'_> {
             return None;
         };
         let waker = match made {
-            StdType::Waker => Wakers::WakerOfShared,
+            StdType::Waker | StdType::LocalWaker => Wakers::WakerOfShared,
             StdType::RawWaker => Wakers::RawWakerOfShared,
             _ => return None,
         };
@@ -41,10 +41,12 @@ impl SwiftCodegen<'_> {
         proof: &Proof,
         span: SpanId,
     ) -> Option<SwiftType> {
-        let wake = proof
-            .nested
-            .iter()
-            .find(|nested| nested.trait_ref.trait_id == TraitId::Std(StdTrait::Wake));
+        let wake = proof.nested.iter().find(|nested| {
+            matches!(
+                nested.trait_ref.trait_id,
+                TraitId::Std(StdTrait::Wake | StdTrait::LocalWake)
+            )
+        });
         let Some(wake) = wake else {
             self.error(span, "rydshift: a waker of an `Arc` without its `Wake`");
             return None;

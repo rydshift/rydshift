@@ -102,7 +102,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         StdType::LazyCell | StdType::LazyLock => StdDrop::Lazy,
         StdType::Fs(FsType::File) => StdDrop::Closes,
         StdType::Process(held) if held.drop_name().is_some() => StdDrop::Closes,
-        StdType::Waker => StdDrop::Wakes,
+        StdType::Waker | StdType::LocalWaker => StdDrop::Wakes,
         StdType::String
         | StdType::SliceIter
         | StdType::SliceIterMut
@@ -148,6 +148,7 @@ pub(super) fn std_drop(std_type: StdType) -> StdDrop {
         | StdType::RawWaker
         | StdType::RawWakerVTable
         | StdType::Context
+        | StdType::ContextBuilder
         | StdType::RangeView
         | StdType::Windows
         | StdType::Chunks

@@ -397,6 +397,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Freeze
                 | StdTrait::Tuple
                 | StdTrait::Wake
+                | StdTrait::LocalWake
                 | StdTrait::FusedIterator
                 | StdTrait::TrustedLen
                 | StdTrait::Sized

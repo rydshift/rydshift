@@ -136,6 +136,7 @@ pub(crate) fn tracked_requirement(trait_id: TraitId, method: &str) -> bool {
             | StdTrait::AtomicPrimitive
             | StdTrait::Termination
             | StdTrait::Wake
+            | StdTrait::LocalWake
             | StdTrait::Descriptor(_),
         )
         | TraitId::User(_) => false,

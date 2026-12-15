@@ -24,54 +24,69 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let rust_layout =
+            || SwiftExpression::TypeName(Runtime::Layout(LayoutName::RustLayout).ty(Vec::new()));
         match function {
             LayoutFunction::Size | LayoutFunction::Align => {
                 let value = self.one(arguments, span, out)?;
-                let member = match function {
-                    LayoutFunction::Size => "size",
-                    LayoutFunction::Align => "align",
-                    LayoutFunction::SizeOf
-                    | LayoutFunction::SizeOfVal
-                    | LayoutFunction::AlignOf
-                    | LayoutFunction::AlignOfVal
-                    | LayoutFunction::OffsetOf
-                    | LayoutFunction::NeedsDrop
-                    | LayoutFunction::New
-                    | LayoutFunction::Array
-                    | LayoutFunction::TypeName
-                    | LayoutFunction::TypeNameOfVal => return None,
+                let member = if function == LayoutFunction::Size {
+                    "size"
+                } else {
+                    "align"
                 };
                 Some(usize(value.member(member)))
             }
+            LayoutFunction::Enclosing => {
+                let values = self.operands(arguments.iter(), out)?;
+                Some(rust_layout().member("enclosing").call(values))
+            }
+            LayoutFunction::SizeOfVal | LayoutFunction::AlignOfVal | LayoutFunction::ForValue => {
+                let referred = arguments
+                    .first()
+                    .map(|argument| argument.ty.peel_references());
+                // An object of the crate's, or one that only holds its value, keeps the layout of
+                // what it was made of.
+                if let Some(Type::TraitObject(object)) = referred
+                    && keeps_layout(object)
+                {
+                    let value = self.one(arguments, span, out)?;
+                    return Some(measured(
+                        function,
+                        value.member("rustLayout").call(Vec::new()),
+                    ));
+                }
+                let site = call.layouts?;
+                let kind = self.module.handed_layout_kind(site, span)?;
+                let layout = SwiftExpression::TypeName(kind).member("rust");
+                // A value of a type generic code takes may be a trait object, unsized, whose
+                // layout is that of what it was made of.
+                if let Some(Type::Parameter(_) | Type::Projection { .. }) = referred {
+                    let value = self.one(arguments, span, out)?;
+                    let layout = rust_layout().member("ofValue").call(vec![value, layout]);
+                    return Some(measured(function, layout));
+                }
+                // A slice's or text's size is its length times its element's, whose layout the
+                // site hands.
+                if let Some(length) = self.unsized_length(arguments, span, out)? {
+                    let layout = rust_layout().member("unsized").call(vec![layout, length]);
+                    return Some(measured(function, layout));
+                }
+                // The reference is evaluated, and what it refers to is not read.
+                let value = self.one(arguments, span, out)?;
+                out.push(Statement::Assign {
+                    target: SwiftExpression::name("_"),
+                    value,
+                });
+                Some(measured(function, layout))
+            }
             LayoutFunction::SizeOf
-            | LayoutFunction::SizeOfVal
             | LayoutFunction::AlignOf
-            | LayoutFunction::AlignOfVal
             | LayoutFunction::OffsetOf
             | LayoutFunction::NeedsDrop
             | LayoutFunction::New
             | LayoutFunction::Array
             | LayoutFunction::TypeName
             | LayoutFunction::TypeNameOfVal => {
-                // An object of the crate's, or one that only holds its value, keeps the layout of
-                // what it was made of.
-                if matches!(
-                    function,
-                    LayoutFunction::SizeOfVal | LayoutFunction::AlignOfVal
-                ) && matches!(
-                    arguments.first().map(|argument| argument.ty.peel_references()),
-                    Some(Type::TraitObject(object)) if keeps_layout(object)
-                ) {
-                    let value = self.one(arguments, span, out)?;
-                    let member = if function == LayoutFunction::SizeOfVal {
-                        "size"
-                    } else {
-                        "align"
-                    };
-                    return Some(usize(
-                        value.member("rustLayout").call(Vec::new()).member(member),
-                    ));
-                }
                 let site = call.layouts?;
                 let kind = self.module.handed_layout_kind(site, span)?;
                 if function == LayoutFunction::TypeName {
@@ -101,55 +116,15 @@ impl<'ir> Lowering<'ir, '_> {
                     });
                 }
                 let layout = SwiftExpression::TypeName(kind).member("rust");
-                // A value of a type generic code takes may be a trait object, unsized, whose
-                // layout is that of what it was made of.
-                if matches!(
-                    function,
-                    LayoutFunction::SizeOfVal | LayoutFunction::AlignOfVal
-                ) && matches!(
-                    arguments
-                        .first()
-                        .map(|argument| argument.ty.peel_references()),
-                    Some(Type::Parameter(_) | Type::Projection { .. })
-                ) {
-                    let value = self.one(arguments, span, out)?;
-                    let member = if function == LayoutFunction::SizeOfVal {
-                        "size"
-                    } else {
-                        "align"
-                    };
-                    let layout = SwiftExpression::TypeName(
-                        Runtime::Layout(LayoutName::RustLayout).ty(Vec::new()),
-                    )
-                    .member("ofValue")
-                    .call(vec![value, layout]);
-                    return Some(usize(layout.member(member)));
-                }
-                // A slice's or text's size is its length times its element's.
-                if function == LayoutFunction::SizeOfVal
-                    && let Some(length) = self.unsized_length(arguments, span, out)?
-                {
-                    return Some(SwiftExpression::Binary {
-                        operator: "*",
-                        lhs: Box::new(usize(layout.member("size"))),
-                        rhs: Box::new(length),
-                    });
-                }
                 Some(match function {
-                    LayoutFunction::SizeOf | LayoutFunction::SizeOfVal => {
-                        usize(layout.member("size"))
-                    }
-                    LayoutFunction::AlignOf | LayoutFunction::AlignOfVal => {
-                        usize(layout.member("align"))
-                    }
+                    LayoutFunction::SizeOf => usize(layout.member("size")),
+                    LayoutFunction::AlignOf => usize(layout.member("align")),
                     LayoutFunction::New => layout,
                     LayoutFunction::Array => {
                         let count = self.one(arguments, span, out)?;
-                        SwiftExpression::TypeName(
-                            Runtime::Layout(LayoutName::RustLayout).ty(Vec::new()),
-                        )
-                        .member("queriedArray")
-                        .call(vec![layout, count])
+                        rust_layout()
+                            .member("queriedArray")
+                            .call(vec![layout, count])
                     }
                     LayoutFunction::OffsetOf => {
                         let values = self.operands(arguments.iter(), out)?;
@@ -158,6 +133,10 @@ impl<'ir> Lowering<'ir, '_> {
                     LayoutFunction::NeedsDrop
                     | LayoutFunction::Size
                     | LayoutFunction::Align
+                    | LayoutFunction::Enclosing
+                    | LayoutFunction::SizeOfVal
+                    | LayoutFunction::AlignOfVal
+                    | LayoutFunction::ForValue
                     | LayoutFunction::TypeName
                     | LayoutFunction::TypeNameOfVal => {
                         return None;
@@ -199,5 +178,26 @@ impl<'ir> Lowering<'ir, '_> {
             | Type::Projection { .. }
             | Type::Host(_) => None,
         })
+    }
+}
+
+/// What `function`, a measure of a value, gives of the value's `layout`: its size, its alignment,
+/// or the `Layout` of the two.
+fn measured(function: LayoutFunction, layout: SwiftExpression) -> SwiftExpression {
+    match function {
+        LayoutFunction::SizeOfVal => usize(layout.member("size")),
+        LayoutFunction::AlignOfVal => usize(layout.member("align")),
+        LayoutFunction::ForValue
+        | LayoutFunction::SizeOf
+        | LayoutFunction::AlignOf
+        | LayoutFunction::OffsetOf
+        | LayoutFunction::NeedsDrop
+        | LayoutFunction::New
+        | LayoutFunction::Array
+        | LayoutFunction::Size
+        | LayoutFunction::Align
+        | LayoutFunction::Enclosing
+        | LayoutFunction::TypeName
+        | LayoutFunction::TypeNameOfVal => layout,
     }
 }
