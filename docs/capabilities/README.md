@@ -25,7 +25,7 @@ run them.
 | --- | --- | --- | --- | --- |
 | Platforms | Web | Apple | none | none |
 | Needs expressed | LayoutQuery, RawPointer | LayoutQuery, RawPointer, Threads | none | none |
-| Facilities | FileLocks | FileLocks | none | none |
+| Facilities | FileLocks | ChildSetup, FileLocks | none | none |
 | Decisions | f32, formatting, holding, imports, runtime, strings | deployment, platform | none | none |
 
 A need a back end does not express is set aside for an island, or rejected where islands are off
@@ -38,27 +38,27 @@ Each cell is how many of the fixtures the back end builds it is held to.
 <!-- capabilities: held -->
 | Area | TypeScript | Swift | Kotlin | C# |
 | --- | --- | --- | --- | --- |
-| [Async](async.md) | 16 of 16 | 16 of 16 | 0 of 16 | 0 of 16 |
+| [Async](async.md) | 20 of 20 | 20 of 20 | 0 of 20 | 0 of 20 |
 | [Boxes, cells and copy-on-write](cells.md) | 9 of 9 | 9 of 9 | 0 of 9 | 0 of 9 |
-| [Closures and function values](closures.md) | 38 of 38 | 38 of 38 | 0 of 38 | 0 of 38 |
-| [Collections and slices](collections.md) | 62 of 62 | 62 of 62 | 0 of 62 | 0 of 62 |
-| [Crates, dependencies and layouts](crates.md) | 35 of 35 | 35 of 35 | 0 of 35 | 0 of 35 |
-| [Drops and ownership](drops.md) | 62 of 62 | 62 of 62 | 0 of 62 | 0 of 62 |
+| [Closures and function values](closures.md) | 40 of 40 | 40 of 40 | 0 of 40 | 0 of 40 |
+| [Collections and slices](collections.md) | 64 of 64 | 64 of 64 | 0 of 64 | 0 of 64 |
+| [Crates, dependencies and layouts](crates.md) | 37 of 37 | 37 of 37 | 0 of 37 | 0 of 37 |
+| [Drops and ownership](drops.md) | 64 of 64 | 64 of 64 | 0 of 64 | 0 of 64 |
 | [Expressions, items and values](language.md) | 76 of 76 | 76 of 76 | 0 of 76 | 0 of 76 |
-| [Files, processes, I/O and the environment](system.md) | 27 of 27 | 27 of 27 | 0 of 27 | 0 of 27 |
-| [Formatting](formatting.md) | 22 of 22 | 22 of 22 | 0 of 22 | 0 of 22 |
+| [Files, processes, I/O and the environment](system.md) | 33 of 33 | 33 of 33 | 0 of 33 | 0 of 33 |
+| [Formatting](formatting.md) | 26 of 26 | 26 of 26 | 0 of 26 | 0 of 26 |
 | [Integers and floats](numbers.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
-| [Islands](islands.md) | 118 of 118 | 118 of 118 | 0 of 118 | 0 of 118 |
-| [Iterators](iterators.md) | 67 of 67 | 67 of 67 | 0 of 67 | 0 of 67 |
-| [Memory, layouts and pointers](memory.md) | 38 of 38 | 38 of 38 | 0 of 38 | 0 of 38 |
-| [Panics, binaries and exit status](panics.md) | 72 of 72 | 72 of 72 | 0 of 72 | 0 of 72 |
+| [Islands](islands.md) | 132 of 132 | 132 of 132 | 0 of 132 | 0 of 132 |
+| [Iterators](iterators.md) | 69 of 69 | 69 of 69 | 0 of 69 | 0 of 69 |
+| [Memory, layouts and pointers](memory.md) | 48 of 48 | 48 of 48 | 0 of 48 | 0 of 48 |
+| [Panics, binaries and exit status](panics.md) | 78 of 78 | 78 of 78 | 0 of 78 | 0 of 78 |
 | [Patterns](patterns.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Platforms and projects](platforms.md) | 18 of 18 | 39 of 39 | n/a | n/a |
-| [Rejections](rejections.md) | 46 of 46 | 39 of 39 | 0 of 22 | 0 of 22 |
-| [Text](text.md) | 17 of 17 | 17 of 17 | 0 of 17 | 0 of 17 |
+| [Rejections](rejections.md) | 46 of 46 | 38 of 38 | 0 of 21 | 0 of 21 |
+| [Text](text.md) | 19 of 19 | 19 of 19 | 0 of 19 | 0 of 19 |
 | [Threads and atomics](threads.md) | 20 of 20 | 20 of 20 | 0 of 20 | 0 of 20 |
-| [Traits, generics and trait objects](traits.md) | 154 of 154 | 154 of 154 | 0 of 154 | 0 of 154 |
-| [Translation settings and decisions](settings.md) | 37 of 37 | 22 of 22 | 0 of 21 | 0 of 21 |
+| [Traits, generics and trait objects](traits.md) | 164 of 164 | 164 of 164 | 0 of 164 | 0 of 164 |
+| [Translation settings and decisions](settings.md) | 37 of 37 | 23 of 23 | 0 of 21 | 0 of 21 |
 | [Whole programs](programs.md) | 42 of 42 | 42 of 42 | 0 of 42 | 0 of 42 |
-| Total | 1014 of 1014 | 1013 of 1013 | 0 of 956 | 0 of 956 |
+| Total | 1080 of 1080 | 1079 of 1079 | 0 of 1021 | 0 of 1021 |
 <!-- capabilities: end -->

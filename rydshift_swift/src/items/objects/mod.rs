@@ -24,6 +24,7 @@ mod standard_kinds;
 mod standard_upcasts;
 pub(crate) mod upcast;
 mod viewed;
+mod viewed_traits;
 mod vtable_witness;
 pub(crate) mod within;
 

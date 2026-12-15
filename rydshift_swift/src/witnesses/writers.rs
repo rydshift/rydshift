@@ -4,7 +4,6 @@
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::fs::FsType;
-use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
@@ -65,9 +64,9 @@ impl SwiftCodegen<'_> {
             {
                 Some(Runtime::FsFile.ty(Vec::new()).member("IoWrite", Vec::new()))
             }
-            // So do a child's standard input and a shared borrow of it.
-            stream if matches!(stream.peel_shared_references(), Type::Std(StdType::Process(_), _)) => {
-                Some(Runtime::ProcessHeld(ProcessType::ChildStdin).ty(Vec::new()).member("IoWrite", Vec::new()))
+            // So do a child's standard input, a pipe's end and a shared borrow of either.
+            stream if let Type::Std(StdType::Process(process), _) = stream.peel_shared_references() => {
+                Some(Runtime::ProcessHeld(*process).ty(Vec::new()).member("IoWrite", Vec::new()))
             }
             // A buffered writer reaches the writer it wraps by the witness it was made with.
             Type::Std(StdType::BufWriter, written) if let Some(inner) = written.first() => {

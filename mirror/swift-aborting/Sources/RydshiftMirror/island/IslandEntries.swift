@@ -29,6 +29,8 @@ public struct IslandEntries {
     public let errorDescription: @convention(c) () -> Void
     public let errorCause: @convention(c) () -> Void
     public let errorRelease: @convention(c) (Swift.UInt) -> Void
+    public let cellAct: @convention(c) () -> Void
+    public let cellNews: @convention(c) () -> Void
     public let sharedHold: @convention(c) () -> Void
     public let sharedCounts: @convention(c) () -> Void
     public let sharedUpgrade: @convention(c) () -> Void
@@ -54,6 +56,8 @@ public struct IslandEntries {
         errorDescription: @escaping @convention(c) () -> Void,
         errorCause: @escaping @convention(c) () -> Void,
         errorRelease: @escaping @convention(c) (Swift.UInt) -> Void,
+        cellAct: @escaping @convention(c) () -> Void,
+        cellNews: @escaping @convention(c) () -> Void,
         sharedHold: @escaping @convention(c) () -> Void,
         sharedCounts: @escaping @convention(c) () -> Void,
         sharedUpgrade: @escaping @convention(c) () -> Void
@@ -78,6 +82,8 @@ public struct IslandEntries {
         self.errorDescription = errorDescription
         self.errorCause = errorCause
         self.errorRelease = errorRelease
+        self.cellAct = cellAct
+        self.cellNews = cellNews
         self.sharedHold = sharedHold
         self.sharedCounts = sharedCounts
         self.sharedUpgrade = sharedUpgrade

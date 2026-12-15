@@ -71,9 +71,14 @@ impl<'a> TsCodegen<'_, 'a> {
             ProcessType::ExitStatus => RuntimeType::ProcessExitStatus,
             ProcessType::Output => RuntimeType::ProcessOutput,
             ProcessType::Child => RuntimeType::ProcessChild,
-            ProcessType::ChildStdin => RuntimeType::ProcessChildStdin,
-            ProcessType::ChildStdout => RuntimeType::ProcessChildStdout,
-            ProcessType::ChildStderr => RuntimeType::ProcessChildStderr,
+            // Each is the descriptor it holds, as a file is.
+            ProcessType::ChildStdin
+            | ProcessType::ChildStdout
+            | ProcessType::ChildStderr
+            | ProcessType::PipeReader
+            | ProcessType::PipeWriter
+            | ProcessType::OwnedFd
+            | ProcessType::BorrowedFd => RuntimeType::FsFile,
         })
     }
 

@@ -17,6 +17,7 @@ use crate::SwiftCodegen;
 use crate::runtime::{Conversion, Reading, Runtime};
 use crate::swift::Type as SwiftType;
 use crate::types::{float, integer};
+use crate::witnesses::descriptors::descriptor_from;
 
 /// How a family of conversions reads the elements of what it converts: given up, or borrowed and
 /// cloned.
@@ -143,6 +144,9 @@ impl SwiftCodegen<'_> {
         }
         if let Some(stream) = stream_from(source, target) {
             return Some(stream);
+        }
+        if let Some(descriptor) = descriptor_from(source, target) {
+            return Some(descriptor);
         }
         if let Some(primitive) = self.primitive_from(source, target, span) {
             return Some(primitive);

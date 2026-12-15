@@ -1,8 +1,22 @@
 // What Linux's C library declares only for a program that asks for GNU's extensions, which
-// Swift's Glibc module does not: each call as Rust's Unix library makes it. Nothing on Darwin.
+// Swift's Glibc module does not: each call as Rust's Unix library makes it. On every platform,
+// what a forked child calls, which Swift declares nowhere or cannot call.
 
 #ifndef RYDSHIFT_SYSTEM_H
 #define RYDSHIFT_SYSTEM_H
+
+#include <sys/types.h>
+
+/// `fork`: 0 in the child, the child's number in the parent, -1 with `errno` set where it fails
+/// and with `ENOTSUP` where the platform forbids it, as tvOS and watchOS do.
+pid_t rydshift_fork(void);
+
+/// `signal(SIGPIPE, SIG_DFL)`: -1 with `errno` set where it fails.
+int rydshift_default_sigpipe(void);
+
+/// `execvp` of `file` with `envp` as the environment where it is not null, put back after: the
+/// `errno` it failed with.
+int rydshift_execvp_in(const char *file, char *const argv[], char *const envp[]);
 
 #if defined(__linux__)
 
@@ -52,6 +66,9 @@ long rydshift_utime_omit(void);
 /// `renameat2` of `from` to `to` that refuses a target that exists; -1 with `errno` set where it
 /// fails, `ENOSYS` where the kernel has none.
 int rydshift_rename_noreplace(const char *from, const char *to);
+
+/// `POSIX_SPAWN_SETSID`, which glibc declares only for GNU's extensions.
+int rydshift_spawn_setsid(void);
 
 /// Whether the calling thread is the process's first.
 int rydshift_is_main_thread(void);

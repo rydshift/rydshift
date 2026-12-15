@@ -140,6 +140,7 @@ impl SwiftCodegen<'_> {
             }
             Standard::PartialEq
             | Standard::ToString
+            | Standard::Descriptor(_)
             | Standard::Deref
             | Standard::Index
             | Standard::BuildHasher => runtime.call(vec![shared, metatype, glue, layout]),

@@ -145,6 +145,17 @@ pub const SUITES: &[Suite] = &[
         needs: &[],
         facilities: &[],
     },
+    // What a child is set up with before its program, which only an output that starts it can
+    // set.
+    Suite {
+        package: "testground_child_setup",
+        directory: "tooling/testground/child_setup",
+        run: Run::Compared,
+        platform: None,
+        decides: &[],
+        needs: &[],
+        facilities: &[Facility::ChildSetup],
+    },
     // A file's locks, which only an output whose system locks files can take.
     Suite {
         package: "testground_file_locks",

@@ -307,3 +307,41 @@ extension IoSplit: PreciselyExchanged {
         return true
     }
 }
+
+extension ProcessCommandArgs: PreciselyExchanged {
+    public func replace(with other: ProcessCommandArgs) -> ProcessCommandArgs {
+        swap(with: other)
+        return other
+    }
+
+    public func swap(with other: ProcessCommandArgs) {
+        if self === other { return }
+        swapHeld(with: other)
+        Swift.swap(&remaining, &other.remaining)
+    }
+
+    func swapPrecisely(with other: AnyObject) -> Swift.Bool {
+        guard let other = other as? ProcessCommandArgs else { return false }
+        swap(with: other)
+        return true
+    }
+}
+
+extension ProcessCommandEnvs: PreciselyExchanged {
+    public func replace(with other: ProcessCommandEnvs) -> ProcessCommandEnvs {
+        swap(with: other)
+        return other
+    }
+
+    public func swap(with other: ProcessCommandEnvs) {
+        if self === other { return }
+        swapHeld(with: other)
+        Swift.swap(&remaining, &other.remaining)
+    }
+
+    func swapPrecisely(with other: AnyObject) -> Swift.Bool {
+        guard let other = other as? ProcessCommandEnvs else { return false }
+        swap(with: other)
+        return true
+    }
+}

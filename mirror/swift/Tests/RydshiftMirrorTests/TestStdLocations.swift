@@ -795,6 +795,8 @@ func testStdLocationsTable() -> StdLocations {
             envSetVar: testPanicLocation,
             envRemoveVar: testPanicLocation,
             commandStdinInto: testPanicLocation,
+            fileFromRawFd: testPanicLocation,
+            descriptorFromRawFd: testPanicLocation,
             commandStdoutInto: testPanicLocation,
             commandStderrInto: testPanicLocation,
             procMacroBridge: testPanicLocation,

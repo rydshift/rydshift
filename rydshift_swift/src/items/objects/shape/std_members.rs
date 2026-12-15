@@ -165,6 +165,7 @@ pub(super) fn held_members(std_trait: StdTrait) -> &'static [StdMember] {
         | StdTrait::RangeBounds
         | StdTrait::Termination
         | StdTrait::Wake
+        | StdTrait::Descriptor(_)
         | StdTrait::AtomicPrimitive => &[],
     }
 }
@@ -195,6 +196,7 @@ pub(super) fn given_member(standard: Standard) -> Option<StdMember> {
         | Standard::FmtWrite
         | Standard::View(_)
         | Standard::ToString
+        | Standard::Descriptor(_)
         | Standard::PartialEq
         | Standard::PartialOrd
         | Standard::Deref

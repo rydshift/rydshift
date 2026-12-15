@@ -16,6 +16,7 @@ Crates that depend on others, builds against published dependencies, and the fil
 | `fixtures_dependent::awaited` | held | held | not held | not held |
 | `fixtures_dependent::bin::dependent_tool` | held | held | not held | not held |
 | `fixtures_dependent::deps` | held | held | not held | not held |
+| `fixtures_dependent::held_across` | held | held | not held | not held |
 | `fixtures_dependent::portable_layouts` | held | held | not held | not held |
 | `fixtures_dependent::private_glue` | held | held | not held | not held |
 | `fixtures_dependent::projected_across` | held | held | not held | not held |
@@ -33,6 +34,7 @@ Crates that depend on others, builds against published dependencies, and the fil
 | `testground_dependent::bin::reaching_tool` | held | held | not held | not held |
 | `testground_dependent::deps_beside` | held | held | not held | not held |
 | `testground_dependent::glued_beside` | held | held | not held | not held |
+| `testground_dependent::held_across_beside` | held | held | not held | not held |
 | `testground_dependent::published` | held | held | not held | not held |
 | `testground_dependent::reached` | held | held | not held | not held |
 | `testground_dependent::reexports_beside` | held | held | not held | not held |

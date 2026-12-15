@@ -128,6 +128,7 @@ impl SwiftCodegen<'_> {
             | Standard::Seek
             | Standard::FmtWrite
             | Standard::ToString
+            | Standard::Descriptor(_)
             | Standard::Any
             | Standard::Auto => Vec::new(),
             Standard::Future => vec![bound(StdAssociatedType::Output)?.clone()],
@@ -327,6 +328,7 @@ impl<'ir> Lowering<'ir, '_> {
         // lends through the place it was made from.
         if let Standard::View(ViewTrait::AsRef | ViewTrait::Borrow)
         | Standard::ToString
+        | Standard::Descriptor(_)
         | Standard::PartialEq
         | Standard::Deref
         | Standard::Index = standard

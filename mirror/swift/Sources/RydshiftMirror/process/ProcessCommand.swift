@@ -1,11 +1,13 @@
 /// `process::Command` as Rust's Unix library builds one up: the program and its arguments as the
-/// C strings it keeps of them, the changes to the environment by name, the directory, and the
-/// streams it was told to give the child.
+/// C strings it keeps of them, the changes to the environment by name, the directory, the streams
+/// it was told to give the child, and what `CommandExt` sets of the child.
 public final class ProcessCommand {
     /// What `os2c` keeps of text that holds a NUL byte, which no C string can.
     static let withNul = Swift.Array("<string-with-nul>".utf8)
 
-    /// The program, then each argument: what `execvp` is given.
+    /// The program `execvp` runs, and what it is handed: the first argument, which `arg0` sets
+    /// and is the program otherwise, then each argument.
+    var program: [UInt8] = []
     var argv: [[UInt8]] = []
     /// Whether `env_clear` was called, after which only what is set reaches the child.
     var clear = false
@@ -21,14 +23,39 @@ public final class ProcessCommand {
     var stderr: ProcessStdio?
     /// Whether text it was given held a NUL byte, which makes running it fail.
     var sawNul = false
+    var uid: UInt32?
+    var gid: UInt32?
+    var groups: [UInt32]?
+    var pgroup: Int32?
+    var chroot: [UInt8]?
+    var setsid = false
+    /// What `pre_exec` was handed, which the child runs in turn before its program.
+    var closures: [Owning<RustResult<(), IoError>>] = []
 
     init(_ program: [UInt8]) {
-        argv = [cString(program)]
+        self.program = cString(program)
+        argv = [self.program]
     }
 
-    /// The drop: each stream it was given closes what it owns.
+    /// The drop: each stream it was given closes what it owns, then each closure drops.
     public func drop() throws(Panic) {
         for stream in [stdin, stdout, stderr] { stream?.closed() }
+        for closure in closures { try closure.drop() }
+    }
+
+    /// `have_changed_path`: whether the program is searched for in the child's environment.
+    var changedPath: Swift.Bool { sawPath || clear }
+
+    /// Whether only a fork runs it, as Rust's `posix_spawn` refuses to: one that sets the child's
+    /// identity or root, runs code in it, or starts a session where only glibc's spawn can.
+    var forks: Swift.Bool {
+        #if os(Linux)
+            let spawnsSession = true
+        #else
+            let spawnsSession = false
+        #endif
+        return uid != nil || gid != nil || groups != nil || chroot != nil || !closures.isEmpty
+            || (setsid && !spawnsSession)
     }
 
     /// `os2c`: the bytes as a C string keeps them, or a stand-in where they hold a NUL byte.
@@ -180,7 +207,7 @@ extension Process {
     }
 
     public static func commandGetProgram(_ command: ProcessCommand) -> Vec<UInt8> {
-        OsStrs.made(command.argv.first ?? ProcessCommand.withNul)
+        OsStrs.made(command.program)
     }
 
     public static func commandGetCurrentDir(_ command: ProcessCommand) -> Vec<UInt8>? {

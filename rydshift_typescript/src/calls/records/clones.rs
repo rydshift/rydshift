@@ -481,6 +481,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdIterator::VarsOs
             | StdIterator::SplitPaths
             | StdIterator::ReadDir
+            | StdIterator::CommandArgs
+            | StdIterator::CommandEnvs
             | StdIterator::IoBytes
             | StdIterator::IoLines
             | StdIterator::IoSplit

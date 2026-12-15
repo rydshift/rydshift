@@ -203,7 +203,9 @@ pub(super) fn parts(standard: StdType) -> Parts {
                 Drainer::Vec | Drainer::String | Drainer::VecDeque | Drainer::BinaryHeap,
             )
             | StdIterator::HashDrain
-            | StdIterator::ReadDir,
+            | StdIterator::ReadDir
+            | StdIterator::CommandArgs
+            | StdIterator::CommandEnvs,
         ) => Parts::Place,
         // An adapter holds the iterators it adapts, the function it calls and what it keeps; a
         // source that repeats a value holds the value, and one that makes its items the function

@@ -324,11 +324,11 @@ export {
 export type { DurationType, InstantType, SystemTimeType, SystemTimeErrorType, TryFromFloatSecsErrorType } from "./time/index.ts";
 export { eprint, Io, print, ProcessExit } from "./io/index.ts";
 export {
-	ExitCode, Process, ProcessChild, ProcessChildStderr, ProcessChildStdin, ProcessChildStdout, ProcessCommand, ProcessExitStatus,
+	BorrowedFd, ExitCode, OwnedFd, PipeReader, PipeWriter, Process, ProcessChild, ProcessChildStderr, ProcessChildStdin, ProcessChildStdout, ProcessCommand, ProcessCommandArgs, ProcessCommandEnvs, ProcessExitStatus,
 	ProcessOutput, ProcessStdio,
 } from "./process/index.ts";
 export type {
-	ProcessChildStderrType, ProcessChildStdinType, ProcessChildStdoutType, ProcessChildType, ProcessCommandType,
+	ProcessChildType, ProcessCommandArgsType, ProcessCommandEnvsType, ProcessCommandType,
 	ProcessExitStatusType, ProcessOutputType, ProcessStdioType,
 } from "./process/index.ts";
 export {
@@ -352,9 +352,10 @@ export type { CStrBytes } from "./ffi/index.ts";
 export { ExpandError, ProcMacro, TokenStream } from "./proc-macro/index.ts";
 export type { ExpandErrorType, TokenStreamType } from "./proc-macro/index.ts";
 export {
-	Fs, FsDirBuilder, FsDirEntry, FsFile, FsFileTimes, FsFileType, FsMetadata, FsOpenOptions, FsPermissions, FsReadDir,
+	Descriptor, Fs, FsDirBuilder, FsDirEntry, FsFile, FsFileTimes, FsFileType, FsMetadata, FsOpenOptions, FsPermissions, FsReadDir,
 	FsTryLockError,
 } from "./fs/index.ts";
+export type { AsFd, AsRawFd, FromRawFd, IntoRawFd, IsTerminal } from "./fs/index.ts";
 export type { FsDirBuilderType, FsDirEntryType, FsFileObject, FsFileTimesType, FsFileTypeType, FsMetadataType, FsOpenOptionsType, FsPermissionsType, FsReadDirType, FsTryLockErrorType } from "./fs/index.ts";
 export { Island } from "./island/index.ts";
 export type { IslandType } from "./island/index.ts";

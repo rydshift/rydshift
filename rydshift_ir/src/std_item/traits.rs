@@ -1,6 +1,7 @@
 //! The standard library's traits: what each is parsed from, and what a bound by it hands on.
 
 use super::StdTrait;
+use super::descriptors::DescriptorTrait;
 use super::fmt::FmtTrait;
 use crate::call::TraitId;
 use crate::generics::TraitRef;
@@ -10,7 +11,7 @@ use crate::types::{AssociatedTypeId, StdAssociatedType, Type};
 impl StdTrait {
     /// A trait whose object no call reaches into, which only holds and drops what it was made
     /// of: a marker, or an operator, `Termination`, `IntoIterator` or `SliceIndex`, whose methods
-    /// take their receiver by value, which an unsized value cannot be.
+    /// take their receiver by value, which an unsized value cannot be. So is `IntoRawFd`.
     pub const fn object_only_holds(self) -> bool {
         self.is_marker()
             || matches!(
@@ -20,6 +21,7 @@ impl StdTrait {
                     | Self::Termination
                     | Self::IntoIterator
                     | Self::SliceIndex
+                    | Self::Descriptor(DescriptorTrait::IntoRawFd)
             )
     }
 
@@ -96,7 +98,8 @@ impl StdTrait {
             | Self::RangeBounds
             | Self::SliceIndex
             | Self::Termination
-            | Self::Wake => false,
+            | Self::Wake
+            | Self::Descriptor(_) => false,
         }
     }
 
@@ -201,7 +204,11 @@ impl StdTrait {
             "std::process::Termination" => Self::Termination,
             "alloc::task::Wake" => Self::Wake,
             "core::slice::index::SliceIndex" => Self::SliceIndex,
-            _ => return ViewTrait::parse(path).map(Self::View),
+            _ => {
+                return ViewTrait::parse(path)
+                    .map(Self::View)
+                    .or_else(|| DescriptorTrait::parse(path).map(Self::Descriptor));
+            }
         })
     }
 }
@@ -248,7 +255,7 @@ impl ViewTrait {
 }
 
 impl StdTrait {
-    /// The path of a trait of `core` that has no lang or diagnostic item to be found by.
+    /// The path of a trait of `core` or `std` that has no lang or diagnostic item to be found by.
     pub const fn core_path(self) -> Option<&'static str> {
         Some(match self {
             Self::ExactSizeIterator => "core::iter::traits::exact_size::ExactSizeIterator",
@@ -269,6 +276,7 @@ impl StdTrait {
             Self::Try => "core::ops::try_trait::Try",
             Self::FromResidual => "core::ops::try_trait::FromResidual",
             Self::Residual => "core::ops::try_trait::Residual",
+            Self::Descriptor(descriptor) => descriptor.path(),
             Self::Fmt(_)
             | Self::Clone
             | Self::Copy

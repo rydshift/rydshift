@@ -452,6 +452,13 @@ impl<'ir> Lowering<'ir, '_> {
                 );
                 None
             }
+            StdTraitMethodName::Descriptor(_) => {
+                self.module.error(
+                    span,
+                    "rydshift: a call of a method of a trait of descriptors bypassed witness dispatch",
+                );
+                None
+            }
             StdTraitMethodName::BuildHasher | StdTraitMethodName::HashOne => {
                 self.module.error(
                     span,

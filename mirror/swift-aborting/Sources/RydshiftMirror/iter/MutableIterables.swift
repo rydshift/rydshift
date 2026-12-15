@@ -9,7 +9,7 @@ extension Vec {
         public typealias IntoIter = Elements<MutRef<Held>>
         public typealias IntoIterBound0 = IteratingAs<MutRef<Held>, Elements<MutRef<Held>>>
         public static func intoIter(_ value: Value) -> IntoIter {
-            Elements(value.places(), .coercible)
+            value.iterMut()
         }
         public static func _dropValue(_ iterable: Value) {}
     }
@@ -22,7 +22,7 @@ extension Arrays {
         public typealias IntoIter = Elements<MutRef<Held>>
         public typealias IntoIterBound0 = IteratingAs<MutRef<Held>, Elements<MutRef<Held>>>
         public static func intoIter(_ value: Value) -> IntoIter {
-            Elements(MutSlice(array: value).places(), .coercible)
+            MutSlice(array: value).iterMut()
         }
         public static func _dropValue(_ iterable: Value) {}
     }
@@ -35,7 +35,7 @@ extension Slices {
         public typealias IntoIter = Elements<MutRef<Held>>
         public typealias IntoIterBound0 = IteratingAs<MutRef<Held>, Elements<MutRef<Held>>>
         public static func intoIter(_ value: Value) -> IntoIter {
-            Elements(value.places(), .coercible)
+            value.iterMut()
         }
         public static func _dropValue(_ iterable: Value) {}
     }
@@ -184,7 +184,7 @@ extension Box {
         public typealias IntoIter = Elements<MutRef<Element>>
         public typealias IntoIterBound0 = IteratingAs<MutRef<Element>, Elements<MutRef<Element>>>
         public static func intoIter(_ value: Value) -> IntoIter {
-            Elements(MutSlice(boxed: value).places(), .coercible)
+            MutSlice(boxed: value).iterMut()
         }
         public static func _dropValue(_ iterable: Value) {}
     }

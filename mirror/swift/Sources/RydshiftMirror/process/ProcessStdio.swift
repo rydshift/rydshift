@@ -51,21 +51,10 @@ public enum ProcessStdio: Sendable {
         }
     }
 
-    /// `From` of each thing the program holds a descriptor by.
-    public enum FromFile: FromWitness {
-        public static func from(_ value: FsFile) throws(Panic) -> ProcessStdio { .owned(value.fd) }
-    }
-
-    public enum FromChildStdin: FromWitness {
-        public static func from(_ value: ProcessChildStdin) throws(Panic) -> ProcessStdio { .owned(value.fd) }
-    }
-
-    public enum FromChildStdout: FromWitness {
-        public static func from(_ value: ProcessChildStdout) throws(Panic) -> ProcessStdio { .owned(value.fd) }
-    }
-
-    public enum FromChildStderr: FromWitness {
-        public static func from(_ value: ProcessChildStderr) throws(Panic) -> ProcessStdio { .owned(value.fd) }
+    /// `From` of each thing the program holds a descriptor by: a file, a pipe's end, an `OwnedFd`
+    /// and a child's stream.
+    public enum FromHeld<Held: DescriptorHolder>: FromWitness {
+        public static func from(_ value: Held) throws(Panic) -> ProcessStdio { .owned(value.fd) }
     }
 
     public enum FromStdout: FromWitness {

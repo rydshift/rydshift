@@ -25,6 +25,37 @@ private struct Calls {
 
 @Suite struct IslandProxyTests {
 
+    /// The entry at which `reference`'s place is lent to `slot`.
+    private func lend<Element>(_ slot: ProxySlot<Element>, _ reference: MutRef<Element>) -> UInt64 {
+        slot.add(.mutable(ProxyPlace(reference)))
+    }
+
+    @Test func copiesOfACopyValueAreOfOneEntryUntilOneChanges() {
+        let call = Island.proxies()
+        let slot = Island.proxySlot(call, UInt32.self, nil, copied: true)
+        let entry = slot.add(.owned(7))
+        #expect(Island.proxyMoved(slot, entry) == 7)
+        #expect(Island.proxyMoved(slot, entry) == 7)
+        let own = rydshiftProxyCopy(entry)
+        Island.proxyChanged(slot, own).value = 9
+        #expect(Island.proxyRead(slot, own) == 9)
+        #expect(Island.proxyRead(slot, entry) == 7)
+        Island.proxiesEnd(call)
+        #expect(IslandProxies.shared.found(entry) == nil)
+    }
+
+    @Test func copiesOfAPlaceOutlastTheCallAsTheyWereWhenItEnded() {
+        let call = Island.proxies()
+        let slot = Island.proxySlot(call, UInt32.self, nil, copied: true, outlasts: true)
+        var value: UInt32 = 1
+        let entry = lend(slot, MutRef(get: { () -> UInt32 in value }, set: { (changed: UInt32) -> Void in value = changed }))
+        value = 2
+        Island.proxiesEnd(call)
+        value = 3
+        #expect(Island.proxyRead(slot, entry) == 2)
+        slot.forget(entry)
+    }
+
     @Test func aliasIsNoneWhereTheHostHoldsNeitherSlot() {
         let calls = Calls { (_: ProgramValue) -> Void in }
         let outerTypes = calls.outerSlot.typeEntry()

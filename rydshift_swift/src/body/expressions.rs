@@ -9,6 +9,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::adts::VariantOf;
+use super::closures::ClosureParts;
 use super::operators::BinaryOperation;
 use super::{Dest, Lowering};
 use crate::calls::indexing::{Access, IndexSite};
@@ -243,10 +244,13 @@ impl<'ir> Lowering<'ir, '_> {
                 clone: None,
                 ..
             } => self.closure(
-                *kind,
-                params,
-                body,
-                (captures, lent),
+                ClosureParts {
+                    kind: *kind,
+                    params,
+                    body,
+                    captures,
+                    lent,
+                },
                 &expression.ty,
                 span,
                 out,

@@ -7,6 +7,7 @@
 pub mod associated_beside;
 pub mod deps_beside;
 pub mod glued_beside;
+pub mod held_across_beside;
 pub mod reached;
 pub mod reexports_beside;
 pub mod relays_beside;

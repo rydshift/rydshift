@@ -29,27 +29,42 @@ private func read<Value>(_ codec: IslandCodec<Value>, _ bytes: [UInt8]) throws -
     return value
 }
 
-private func maps() -> IslandCodec<Bytes> {
-    IslandCodecs.hashMap(
-        IslandCodecs.u8, IslandCodecs.u8, Integer<UInt8>.Hash.self, Integer<UInt8>.PartialEq.self, .wide)
+/// How bytes hash and compare in a map of `RandomState`.
+private var keys: IslandHashing<UInt8, RandomState> {
+    IslandHashing(Integer<UInt8>.Hash.self, Integer<UInt8>.PartialEq.self, RandomState.BuildHasher.self)
 }
 
-@Test func aHashMapIsReadBackInOrderWithItsRoomAndKeys() throws {
-    let map = try read(maps(), stateBytes + word(14) + word(2) + length(2) + [9, 4, 2, 1])
-    #expect(map.entries.map { (entry: (key: UInt8, value: UInt8)) in [entry.key, entry.value] } == [[9, 4], [2, 1]])
-    #expect(map.capacity == 14)
-    #expect(map.state.k0 == 1 && map.state.k1 == 2)
+private func maps(_ group: TableGroup = .wide) -> IslandCodec<Bytes> {
+    IslandCodecs.hashMap(IslandCodecs.u8, IslandCodecs.u8, IslandCodecs.randomState, group, keys: keys)
+}
+
+/// A table whose hashes place its entries is read back bucket for bucket: one full, and one an
+/// entry was taken out of, which gives no room back.
+@Test func aHashMapIsReadBackWhereItsHashesPutItsEntries() throws {
+    let bytes = stateBytes + word(2) + word(4) + length(1) + [2] + [0xFF, 0x2A, 0x80, 0xFF] + [9, 4]
+    let map = try read(maps(), bytes)
+    #expect(map.entries.map { (entry: (key: UInt8, value: UInt8)) in [entry.key, entry.value] } == [[9, 4]])
+    #expect(map.capacity == 2)
+    #expect(try written(maps(), map) == bytes)
 }
 
 /// A small table's room follows the size of its entries where its groups are narrow, so a map
 /// read back grows as the island's would.
 @Test func aHashMapReadBackGrowsByTheSizeOfTheIslandsEntries() throws {
-    let narrow = IslandCodecs.hashMap(
-        IslandCodecs.u8, IslandCodecs.u8, Integer<UInt8>.Hash.self, Integer<UInt8>.PartialEq.self, .neon)
-    let ofBytes = try read(narrow, stateBytes + word(0) + word(1) + length(0))
+    let ofBytes = try read(maps(.neon), stateBytes + word(1) + word(0) + length(0) + [1])
     _ = ofBytes.insert(1, 1)
     #expect(ofBytes.capacity == 7)
-    let ofWords = try read(narrow, stateBytes + word(0) + word(8) + length(0))
+    let ofWords = try read(maps(.neon), stateBytes + word(8) + word(0) + length(0) + [1])
     _ = ofWords.insert(1, 1)
     #expect(ofWords.capacity == 3)
+}
+
+/// A deque begins where it did in its buffer, so its two slices are the original's.
+@Test func aDequeIsReadBackWhereItBegins() throws {
+    let deque = VecDeque<UInt8>(elements: [1, 2, 3], head: 3, growth: VecGrowth(size: 1, align: 1), cap: 4)
+    let deques = IslandCodecs.vecDeque(IslandCodecs.u8)
+    let bytes = length(3) + [1, 2, 3] + word(4) + word(1) + word(1) + word(3)
+    #expect(try written(deques, deque) == bytes)
+    let copied = try read(deques, bytes)
+    #expect(copied.elements == [1, 2, 3] && copied.head == 3)
 }

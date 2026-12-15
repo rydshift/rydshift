@@ -6,6 +6,7 @@
 | --- | --- | --- | --- | --- |
 | `fixtures::c_strings` | held | held | not held | not held |
 | `fixtures::comprehensive_snake_case` | held | held | not held | not held |
+| `fixtures::concrete_parses` | held | held | not held | not held |
 | `fixtures::cow_text` | held | held | not held | not held |
 | `fixtures::escape_display` | held | held | not held | not held |
 | `fixtures::std_strings` | held | held | not held | not held |
@@ -17,6 +18,7 @@
 | `fixtures::text_literal_patterns` | held | held | not held | not held |
 | `fixtures::text_utf8_conversion` | held | held | not held | not held |
 | `testground::c_text` | held | held | not held | not held |
+| `testground::parsed_concretely` | held | held | not held | not held |
 | `testground::paths_text` | held | held | not held | not held |
 | `testground::string_capacities` | held | held | not held | not held |
 | `testground::text_splices` | held | held | not held | not held |

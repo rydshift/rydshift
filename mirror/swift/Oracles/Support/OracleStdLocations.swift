@@ -798,6 +798,8 @@ public func oracleStdLocationsTable() -> StdLocations {
             envSetVar: oraclePanicLocation,
             envRemoveVar: oraclePanicLocation,
             commandStdinInto: oraclePanicLocation,
+            fileFromRawFd: oraclePanicLocation,
+            descriptorFromRawFd: oraclePanicLocation,
             commandStdoutInto: oraclePanicLocation,
             commandStderrInto: oraclePanicLocation,
             procMacroBridge: oraclePanicLocation,

@@ -7,8 +7,10 @@ use crate::operator::{BinaryOp, UnaryOp};
 use crate::std_item::StdTrait;
 use crate::std_item::clone::CloneFunction;
 use crate::std_item::cmp::CmpFunction;
+use crate::std_item::descriptors::DescriptorTrait;
 use crate::std_item::item::StdItem;
 use crate::std_item::ops::OpsFunction;
+use crate::std_item::process::ProcessFunction;
 use crate::symbol::CallerLocation;
 
 /// What a call reaches in the runtime.
@@ -44,6 +46,8 @@ pub fn reached(item: &CallItem) -> Reached {
             CloneFunction::Default => Reached::Unlocated,
         },
         CallItem::Std(StdItem::Cmp(function)) => cmp_reached(*function),
+        // `BorrowedFd::borrow_raw` refuses -1 where its caller called it.
+        CallItem::Std(StdItem::Process(ProcessFunction::BorrowedFdBorrowRaw)) => Reached::Function,
         CallItem::TraitMethod {
             method: TraitMethodId::Std(method),
             ..
@@ -54,7 +58,8 @@ pub fn reached(item: &CallItem) -> Reached {
             StdTraitMethodName::From
             | StdTraitMethodName::Into
             | StdTraitMethodName::TryFrom
-            | StdTraitMethodName::TryInto => Reached::Function,
+            | StdTraitMethodName::TryInto
+            | StdTraitMethodName::Descriptor(DescriptorTrait::FromRawFd) => Reached::Function,
             StdTraitMethodName::Deref
             | StdTraitMethodName::DerefMut
             | StdTraitMethodName::IntoIterator
@@ -83,6 +88,12 @@ pub fn reached(item: &CallItem) -> Reached {
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::Report
             | StdTraitMethodName::Wake(_)
+            | StdTraitMethodName::Descriptor(
+                DescriptorTrait::AsFd
+                | DescriptorTrait::AsRawFd
+                | DescriptorTrait::IntoRawFd
+                | DescriptorTrait::IsTerminal,
+            )
             | StdTraitMethodName::BuildHasher
             | StdTraitMethodName::HashOne => Reached::Unlocated,
         },
@@ -213,7 +224,11 @@ fn cmp_reached(function: CmpFunction) -> Reached {
 /// each of these traits' methods without one.
 pub fn bound_hands_location(trait_id: StdTrait) -> bool {
     match trait_id {
-        StdTrait::From | StdTrait::Into | StdTrait::TryFrom | StdTrait::TryInto => true,
+        StdTrait::From
+        | StdTrait::Into
+        | StdTrait::TryFrom
+        | StdTrait::TryInto
+        | StdTrait::Descriptor(DescriptorTrait::FromRawFd) => true,
         StdTrait::Fmt(_)
         | StdTrait::Clone
         | StdTrait::Copy
@@ -279,6 +294,12 @@ pub fn bound_hands_location(trait_id: StdTrait) -> bool {
         | StdTrait::RangeBounds
         | StdTrait::AtomicPrimitive
         | StdTrait::Termination
-        | StdTrait::Wake => false,
+        | StdTrait::Wake
+        | StdTrait::Descriptor(
+            DescriptorTrait::AsFd
+            | DescriptorTrait::AsRawFd
+            | DescriptorTrait::IntoRawFd
+            | DescriptorTrait::IsTerminal,
+        ) => false,
     }
 }

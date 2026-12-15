@@ -53,9 +53,8 @@ enum RuntimeReader {
     StdinLock,
     /// A file, or a shared one.
     File,
-    /// A child's standard output, or its standard error.
-    ChildStdout,
-    ChildStderr,
+    /// A child's standard output or error, or a pipe's end, which cannot seek.
+    Pipe,
 }
 
 impl RuntimeReader {
@@ -85,8 +84,22 @@ impl RuntimeReader {
                 mutable: false,
                 pointee,
             } if matches!(**pointee, Type::Std(StdType::Fs(FsType::File), _)) => Some(Self::File),
-            Type::Std(StdType::Process(ProcessType::ChildStdout), _) => Some(Self::ChildStdout),
-            Type::Std(StdType::Process(ProcessType::ChildStderr), _) => Some(Self::ChildStderr),
+            Type::Std(
+                StdType::Process(
+                    ProcessType::ChildStdout | ProcessType::ChildStderr | ProcessType::PipeReader,
+                ),
+                _,
+            ) => Some(Self::Pipe),
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if matches!(
+                **pointee,
+                Type::Std(StdType::Process(ProcessType::PipeReader), _)
+            ) =>
+            {
+                Some(Self::Pipe)
+            }
             Type::Reference { .. }
             | Type::RawPointer { .. }
             | Type::Std(..)
@@ -112,9 +125,7 @@ impl RuntimeReader {
     /// The namespace that holds this reader's records.
     const fn namespace(self) -> RuntimeValue {
         match self {
-            Self::File => RuntimeValue::FsFile,
-            Self::ChildStdout => RuntimeValue::ProcessChildStdout,
-            Self::ChildStderr => RuntimeValue::ProcessChildStderr,
+            Self::File | Self::Pipe => RuntimeValue::FsFile,
             Self::Slice
             | Self::Deque
             | Self::Empty
@@ -137,7 +148,7 @@ impl RuntimeReader {
             (Self::Repeat, Reading::Read) => Some("RepeatRead"),
             (Self::Stdin | Self::StdinLock, Reading::Read) => Some("StdinRead"),
             (Self::StdinLock, Reading::BufRead) => Some("StdinBufRead"),
-            (Self::File | Self::ChildStdout | Self::ChildStderr, Reading::Read) => Some("IoRead"),
+            (Self::File | Self::Pipe, Reading::Read) => Some("IoRead"),
             (Self::File, Reading::Seek) => Some("Seek"),
             (
                 Self::Slice
@@ -145,14 +156,10 @@ impl RuntimeReader {
                 | Self::Repeat
                 | Self::Stdin
                 | Self::StdinLock
-                | Self::ChildStdout
-                | Self::ChildStderr,
+                | Self::Pipe,
                 Reading::Seek,
             )
-            | (
-                Self::Repeat | Self::Stdin | Self::File | Self::ChildStdout | Self::ChildStderr,
-                Reading::BufRead,
-            ) => None,
+            | (Self::Repeat | Self::Stdin | Self::File | Self::Pipe, Reading::BufRead) => None,
         }
     }
 }

@@ -7,6 +7,8 @@ export * as Fs from "./namespaces/fs.ts";
 export * as FsFile from "./namespaces/file.ts";
 /** `FsFileType` is the namespace of `fs::FileType`. */
 export type FsFileObject = FileObject;
+/** What each type that holds a descriptor is: `fs::File`'s own. */
+export * as Descriptor from "./namespaces/descriptor.ts";
 export * as FsOpenOptions from "./namespaces/open-options.ts";
 export type FsOpenOptionsType = OpenOptionsObject;
 export * as FsMetadata from "./namespaces/metadata.ts";
@@ -25,3 +27,4 @@ export * as FsFileTimes from "./namespaces/file-times.ts";
 export type FsFileTimesType = FileTimesObject;
 export * as FsTryLockError from "./namespaces/try-lock-error.ts";
 export type FsTryLockErrorType = TryLockErrorValue;
+export type { AsFd, AsRawFd, FromRawFd, IntoRawFd, IsTerminal } from "./descriptors.ts";

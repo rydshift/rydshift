@@ -36,6 +36,7 @@ pub(super) fn bound_member(method: StdTraitMethodName) -> Option<TraitMethod> {
         | StdTraitMethodName::Hasher(_)
         | StdTraitMethodName::RangeBounds(_)
         | StdTraitMethodName::Wake(_)
+        | StdTraitMethodName::Descriptor(_)
         | StdTraitMethodName::HashOne => None,
         StdTraitMethodName::Report => Some(TraitMethod::Report),
         StdTraitMethodName::BuildHasher => Some(TraitMethod::BuildHasher),

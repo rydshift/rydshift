@@ -349,6 +349,26 @@ and its process, whose status `waitpid` gives once and the process keeps. A stre
 below 3 is duplicated before the child starts, as Rust duplicates it, since another of the child's
 streams may take its place first.
 
+A command that sets what `posix_spawn` cannot (a user, a group, supplementary groups, a root
+directory, a closure of `pre_exec`, or `setsid` off glibc) is started by a fork, as Rust's
+`do_exec` starts it (`process/ProcessFork.swift`): every C string is built before the fork, and the
+child, allocating nothing, takes its streams, its groups, group and user, its root and directory,
+its process group and session, sets `SIGPIPE` back, runs each closure and calls `execvp` with the
+command's environment, writing the errno that stopped it to a pipe closed on `exec`, as Rust's
+child writes it. A closure that panics in the child aborts it. `exec` runs the same steps in the
+program's own process. `ChildExt`'s signals are `kill` and `killpg`, which give `Ok` once the child
+was waited for. `get_args` and `get_envs` are `ProcessCommandArgs` and `ProcessCommandEnvs`, shown
+as Rust's `CommandArgs` and `CommandEnvs` are.
+
+`std::os::fd`'s descriptors are each a struct holding its number (`fs/Descriptors.swift`,
+`process/ProcessDescriptors.swift`): `File`, `OwnedFd`, `BorrowedFd`, `PipeReader`, `PipeWriter`
+and the program's ends of a child's streams conform to `DescriptorHolder`, so a conversion between
+two of them is `Target(fd: source.fd)`, which `Descriptors.Converted` and `ProcessStdio.FromHeld`
+are. `AsFd`, `AsRawFd`, `FromRawFd`, `IntoRawFd` and `IsTerminal` are witnesses of each holder, of
+the standard streams and their locks, of `RawFd` itself and of what points at one; their objects
+are `DynAsFd`, `DynAsRawFd` and `DynIsTerminal`. `from_raw_fd` and `borrow_raw` refuse -1 where
+their caller called them, as Rust's `expect` does.
+
 `proc_macro` is reached without its bridge, as a translated program is never a procedural macro
 (`proc_macro/`): a `TokenStream` is the empty struct, written as `TokenStream []` and as nothing,
 its trees an `Iter<Never>`; `expand_expr` gives the `ExpandError`; `FromIterator` and `Extend` of

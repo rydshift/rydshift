@@ -18,6 +18,7 @@ Closures, what they capture, function pointers, and closures handed through gene
 | `fixtures::closure_types_test` | held | held | not held | not held |
 | `fixtures::crossed_holders` | held | held | not held | not held |
 | `fixtures::function_pointer_containers` | held | held | not held | not held |
+| `fixtures::function_pointer_keys` | held | held | not held | not held |
 | `fixtures::function_values` | held | held | not held | not held |
 | `fixtures::iterator_crossings` | held | held | not held | not held |
 | `fixtures::keyed_crossings` | held | held | not held | not held |
@@ -41,4 +42,5 @@ Closures, what they capture, function pointers, and closures handed through gene
 | `testground::held_crossings` | held | held | not held | not held |
 | `testground::lent_callables` | held | held | not held | not held |
 | `testground::lent_closures` | held | held | not held | not held |
+| `testground::pointer_keys` | held | held | not held | not held |
 | `testground::std_closures` | held | held | not held | not held |

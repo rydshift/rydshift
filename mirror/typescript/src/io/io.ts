@@ -5,7 +5,14 @@ import { discardStdout, flushStdout } from "./streams.ts";
 interface SyncWriter { writeSync(data: Uint8Array): number }
 interface DenoRuntime { stdout: SyncWriter; stderr: SyncWriter; exit(code: number): never; pid: number; kill(pid: number, signal: "SIGABRT"): void }
 interface ProcessStream { write(data: string | Uint8Array): boolean }
-interface ProcessRuntime { stdout: ProcessStream; stderr: ProcessStream; exit(code: number): never; abort(): never }
+interface ProcessRuntime {
+	stdout: ProcessStream;
+	stderr: ProcessStream;
+	pid: number;
+	exit(code: number): never;
+	abort(): never;
+	kill(pid: number, signal: number): boolean;
+}
 
 declare const Deno: DenoRuntime;
 declare const process: ProcessRuntime;
@@ -110,6 +117,22 @@ function endProcess(): undefined {
 export function exit(code: number): never {
 	flushStdout();
 	endProcess();
+	if (typeof Deno !== "undefined") Deno.exit(code);
+	if (typeof process !== "undefined") process.exit(code);
+	ended = true;
+	throw new ProcessExit(code);
+}
+
+/**
+ * Ends the process at once as the wait status `status` says another did: with its exit code, or by
+ * the signal that ended it. What of a line was waiting on standard output is lost.
+ */
+export function exitAs(status: number): never {
+	discardStdout();
+	endProcess();
+	const signal = status & 0x7f;
+	const code = signal === 0 ? (status >> 8) & 0xff : 128 + signal;
+	if (typeof process !== "undefined" && signal !== 0) process.kill(process.pid, signal);
 	if (typeof Deno !== "undefined") Deno.exit(code);
 	if (typeof process !== "undefined") process.exit(code);
 	ended = true;

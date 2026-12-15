@@ -68,6 +68,11 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::BuildHasher) => {
                 Some(TraitRecordMember::BuildHasher.as_str().to_string())
             }
+            TraitId::Std(StdTrait::Descriptor(descriptor)) => Some(
+                TraitRecordMember::Descriptor(descriptor)
+                    .as_str()
+                    .to_string(),
+            ),
             TraitId::Std(
                 StdTrait::Clone
                 | StdTrait::Copy
@@ -155,6 +160,9 @@ impl TsCodegen<'_, '_> {
             TraitId::Std(StdTrait::Any) => TraitRecordMember::Any.as_str(),
             TraitId::Std(StdTrait::Termination) => TraitRecordMember::Termination.as_str(),
             TraitId::Std(StdTrait::Wake) => TraitRecordMember::Wake.as_str(),
+            TraitId::Std(StdTrait::Descriptor(descriptor)) => {
+                TraitRecordMember::Descriptor(descriptor).as_str()
+            }
             TraitId::Std(StdTrait::SliceIndex) => TraitRecordMember::SliceIndex.as_str(),
             TraitId::Std(StdTrait::IntoIterator) => TraitRecordMember::IntoIterator.as_str(),
             TraitId::Std(StdTrait::Unary(op)) => TraitRecordMember::of_unary(op).as_str(),
@@ -273,6 +281,7 @@ pub(crate) fn runtime_bound(trait_id: TraitId) -> bool {
                     | StdTrait::FromIterator
                     | StdTrait::Termination
                     | StdTrait::Wake
+                    | StdTrait::Descriptor(_)
                     | StdTrait::Try
                     | StdTrait::FromResidual
                     | StdTrait::Residual
@@ -324,6 +333,7 @@ pub(crate) fn runtime_dictionary(trait_id: TraitId) -> bool {
             | StdTrait::SliceIndex
             | StdTrait::Termination
             | StdTrait::Wake
+            | StdTrait::Descriptor(_)
             | StdTrait::Deref
             | StdTrait::DerefMut
             | StdTrait::IndexMut

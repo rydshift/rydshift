@@ -14,6 +14,7 @@ pub mod cmp;
 pub mod collection;
 pub mod collection_method;
 pub mod constant;
+pub mod descriptors;
 pub mod duration;
 pub mod env;
 pub mod extension;
@@ -464,6 +465,8 @@ pub enum StdTrait {
     Termination,
     /// `task::Wake`: how the wakers made of an `Arc` of a value wake.
     Wake,
+    /// `AsFd`, `AsRawFd`, `FromRawFd`, `IntoRawFd` and `IsTerminal`.
+    Descriptor(descriptors::DescriptorTrait),
     /// `slice::SliceIndex<T>`: what indexes a slice or text, a position or a range of them,
     /// whose `Output` is what it reaches. Generic code hands it to `get` and to `Index`.
     SliceIndex,

@@ -1,5 +1,7 @@
 //! The types the runtime exports, by the names generated code imports them as.
 
+use rydshift_ir::std_item::descriptors::DescriptorTrait;
+
 use super::names::runtime_names;
 
 runtime_names! {
@@ -63,9 +65,13 @@ runtime_names! {
         ProcessExitStatus => "ProcessExitStatusType",
         ProcessOutput => "ProcessOutputType",
         ProcessChild => "ProcessChildType",
-        ProcessChildStdin => "ProcessChildStdinType",
-        ProcessChildStdout => "ProcessChildStdoutType",
-        ProcessChildStderr => "ProcessChildStderrType",
+        ProcessCommandArgs => "ProcessCommandArgsType",
+        ProcessCommandEnvs => "ProcessCommandEnvsType",
+        AsFd => "AsFd",
+        AsRawFd => "AsRawFd",
+        FromRawFd => "FromRawFd",
+        IntoRawFd => "IntoRawFd",
+        IsTerminal => "IsTerminal",
         Option => "OptionType",
         Result => "ResultType",
         Arguments => "Arguments",
@@ -238,5 +244,18 @@ runtime_names! {
         Location => "LocationType",
         PanicHookInfo => "PanicHookInfo",
         PanicHook => "PanicHook",
+    }
+}
+
+impl RuntimeType {
+    /// The record of a trait of descriptors.
+    pub const fn of_descriptor(descriptor: DescriptorTrait) -> Self {
+        match descriptor {
+            DescriptorTrait::AsFd => Self::AsFd,
+            DescriptorTrait::AsRawFd => Self::AsRawFd,
+            DescriptorTrait::FromRawFd => Self::FromRawFd,
+            DescriptorTrait::IntoRawFd => Self::IntoRawFd,
+            DescriptorTrait::IsTerminal => Self::IsTerminal,
+        }
     }
 }

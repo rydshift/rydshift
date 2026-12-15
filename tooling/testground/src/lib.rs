@@ -48,7 +48,12 @@
     iter_partition_in_place,
     proc_macro_expand,
     rt,
-    libstd_sys_internals
+    libstd_sys_internals,
+    process_setsid,
+    unix_send_signal,
+    unix_kill_process_group,
+    waker_fn,
+    waker_from_fn_ptr
 )]
 #![expect(
     internal_features,
@@ -64,10 +69,12 @@ extern crate proc_macro;
 
 pub mod account_formats;
 pub mod adapters;
+pub mod addresses_of_owners;
 pub mod any_objects;
 pub mod assignments;
 pub mod associated_records;
 pub mod basics;
+pub mod borrows_disjoint;
 pub mod bound_impls;
 pub mod bound_overrides;
 pub mod bound_witnesses;
@@ -81,14 +88,17 @@ pub mod c_text;
 pub mod callable_objects;
 pub mod callable_values;
 pub mod callables;
+pub mod callables_unwound;
 pub mod caller_sites;
 pub mod captures;
 pub mod cells;
 pub mod children;
+pub mod children_running;
 pub mod cloned_iterators;
 pub mod clones;
 pub mod closure_callers;
 pub mod closure_ownership;
+pub mod closures_awaited;
 pub mod collect_sources;
 pub mod collected;
 pub mod collections_tour;
@@ -130,14 +140,17 @@ pub mod gathered_callers;
 pub mod generic_borrows;
 pub mod generic_ops;
 pub mod generic_values;
+pub mod glue_of_projections;
 pub mod hash_tables;
 pub mod hashing;
 pub mod heaps;
 pub mod held_callables;
 pub mod held_crossings;
+pub mod held_descriptors;
 pub mod held_objects;
 pub mod held_standards;
 pub mod held_variants;
+pub mod holders_unsized;
 pub mod holding_objects;
 pub mod homed_items;
 pub mod impl_choice;
@@ -154,6 +167,7 @@ pub mod iterated_drops;
 pub mod iteration;
 pub mod iterator_shapes;
 pub mod iterator_states;
+pub mod iterators_reassigned;
 pub mod keys;
 pub mod kit;
 pub mod layout_generics;
@@ -168,6 +182,7 @@ pub mod lent_targets;
 pub mod lent_writers;
 pub mod library;
 pub mod lists;
+pub mod made_hashers;
 pub mod matching;
 pub mod modules;
 pub mod moves;
@@ -178,19 +193,24 @@ pub mod net;
 pub mod nonzero;
 pub mod nonzero_operators;
 pub mod number_methods;
+pub mod object_generics;
 pub mod object_layouts;
 pub mod object_steps;
 pub mod objects;
+pub mod objects_bound_by_parameters;
 pub mod opaque_future_parameters;
 pub mod opaque_returns;
 pub mod operand_places;
 pub mod operator_objects;
 pub mod options;
+pub mod outputs_of_supertraits;
 pub mod own_consumers;
 pub mod own_folds;
 pub mod owned_containers;
 pub mod owned_generics;
+pub mod owners_of_files;
 pub mod panic_sites;
+pub mod parsed_concretely;
 pub mod paths_text;
 pub mod pattern_places;
 pub mod patterns_owned;
@@ -200,7 +220,9 @@ pub mod peeked_mut;
 pub mod pinned_pointers;
 pub mod pinned_projections;
 pub mod places;
+pub mod places_replaced;
 pub mod places_written;
+pub mod pointer_keys;
 pub mod pointers;
 pub mod proc_macros;
 pub mod program_values;
@@ -226,11 +248,15 @@ pub mod read_buffers;
 pub mod rebased_requirements;
 pub mod reservations;
 pub mod runs;
+pub mod runs_debugged;
 pub mod self_boxed;
 pub mod shared_bounds;
 pub mod shunted_collects;
 pub mod sliced_shapes;
 pub mod slices;
+pub mod slices_lent;
+pub mod slots_pinned;
+pub mod slots_uninit;
 pub mod sorting;
 pub mod standard_object_reaches;
 pub mod std_bounds_extra;
@@ -246,6 +272,7 @@ pub mod string_capacities;
 pub mod supertrait_objects;
 pub mod supertrait_records;
 pub mod supertrait_views;
+pub mod supertraits_of_places;
 pub mod sync_state;
 pub mod table_growth;
 pub mod temporaries;
@@ -253,6 +280,7 @@ pub mod text_splices;
 pub mod text_steps;
 pub mod text_tour;
 pub mod thread_exit;
+pub mod tracked_callers;
 pub mod trait_corners;
 pub mod trait_methods;
 pub mod trait_values;
@@ -262,6 +290,7 @@ pub mod unselected_requirements;
 pub mod unsized_parts;
 pub mod vector_capacities;
 pub mod vectored;
+pub mod wakers_made;
 pub mod wide_sizes;
 pub mod windows_arrays;
 pub mod wrapped_reads;

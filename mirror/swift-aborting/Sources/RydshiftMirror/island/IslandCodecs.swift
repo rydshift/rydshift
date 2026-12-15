@@ -86,6 +86,16 @@ public enum IslandCodecs {
             decode: { (reader: inout IslandReader) -> Void in })
     }
 
+    /// `!`, which has no values: none is ever written, and bytes that say they hold one are no
+    /// message.
+    public static var never: IslandCodec<Swift.Never> {
+        IslandCodec(
+            encode: { (value: Swift.Never, _: inout IslandWriter) in },
+            decode: { (_: inout IslandReader) -> Swift.Never in
+                Island.broken("a message of the island holds a value of a type that has none")
+            })
+    }
+
     /// A `PhantomData`, which holds no value of the type it marks: no bytes.
     public static var phantomData: IslandCodec<PhantomData> {
         IslandCodec(
@@ -97,10 +107,12 @@ public enum IslandCodecs {
     public static var handle: IslandCodec<IslandHandle> {
         IslandCodec(
             encode: { (value: IslandHandle, writer: inout IslandWriter) in
+                writer.parts += 1
                 writer.number(value.address)
             },
             decode: { (reader: inout IslandReader) -> IslandHandle in
-                IslandHandle(address: reader.number(Swift.UInt.self))
+                reader.parts += 1
+                return IslandHandle(address: reader.number(Swift.UInt.self))
             })
     }
 
@@ -109,10 +121,12 @@ public enum IslandCodecs {
     public static var wideHandle: IslandCodec<IslandWideHandle> {
         IslandCodec(
             encode: { (value: IslandWideHandle, writer: inout IslandWriter) in
+                writer.parts += 1
                 writer.number(value.address)
                 writer.number(value.extent)
             },
             decode: { (reader: inout IslandReader) -> IslandWideHandle in
+                reader.parts += 1
                 let address = reader.number(Swift.UInt.self)
                 return IslandWideHandle(address: address, extent: reader.number(Swift.UInt.self))
             })

@@ -104,6 +104,11 @@ fn literals(source: &str) -> Vec<String> {
     let mut found = Vec::new();
     let mut rest = source;
     while let Some(start) = rest.find(&opening) {
+        // A message whose quote is escaped is text of the code the compiler writes out, which the
+        // translated program gives, and no diagnostic of the compiler's.
+        let written = rest
+            .get(..start)
+            .is_some_and(|before| before.ends_with('\\'));
         // Inside the literal, past its opening quote.
         let mut remaining = rest
             .get(start..)
@@ -132,7 +137,9 @@ fn literals(source: &str) -> Vec<String> {
                 }
             }
         }
-        found.push(text);
+        if !written {
+            found.push(text);
+        }
         rest = remaining;
     }
     found

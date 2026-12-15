@@ -337,6 +337,8 @@ impl SwiftCodegen<'_> {
             | StdIterator::VarsOs
             | StdIterator::SplitPaths
             | StdIterator::ReadDir
+            | StdIterator::CommandArgs
+            | StdIterator::CommandEnvs
             | StdIterator::HashDrain
             | StdIterator::BTreeSetRange
             | StdIterator::StrPieces

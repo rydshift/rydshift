@@ -6,6 +6,7 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::descriptors::DescriptorTrait;
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::process::{ProcessFunction, ProcessType, ProcessViewed};
 use rydshift_ir::std_item::traits::ViewTrait;
@@ -51,6 +52,15 @@ impl<'a> TsCodegen<'_, 'a> {
         if let Some(site) = function.stream_site() {
             return self.process_stream(function, site, impls, arguments, values, span);
         }
+        if function == ProcessFunction::Fchown {
+            return self.owner_changed(impls, arguments, output, values, span);
+        }
+        if function.sets_up_child() {
+            return self.rejected(
+                span,
+                "rydshift: no JavaScript host starts a child with a process group, supplementary groups or a root directory of its own, or runs code in it before its program",
+            );
+        }
         let first = usize::from(function.has_receiver());
         let mut released = Vec::new();
         for ((argument, value), viewed) in arguments
@@ -81,6 +91,53 @@ impl<'a> TsCodegen<'_, 'a> {
         let made = js.call(
             self.runtime_member(RuntimeValue::Process, function.runtime_name()),
             values,
+        );
+        self.closures_released(made, &released, output)
+    }
+
+    /// `fchown` of the descriptor `values` begin with, lent by the `AsFd` it is bound by, which is
+    /// dropped once its owner is changed.
+    fn owner_changed(
+        &self,
+        impls: &[Proof],
+        arguments: &[&Expression],
+        output: &Type,
+        values: Vec<JsExpression<'a>>,
+        span: SpanId,
+    ) -> JsExpression<'a> {
+        let js = &self.js;
+        let as_fd = DescriptorTrait::AsFd;
+        let record = impls
+            .iter()
+            .find(|proof| proof.trait_ref.trait_id == TraitId::Std(StdTrait::Descriptor(as_fd)))
+            .and_then(|proof| self.trait_record(proof, span));
+        let mut values = values.into_iter();
+        let (Some(record), Some(value), Some(argument)) =
+            (record, values.next(), arguments.first())
+        else {
+            return self.rejected(
+                span,
+                "rydshift: an `fchown` without the `AsFd` it is bound by",
+            );
+        };
+        let mut released = Vec::new();
+        let held = if self.needs_drop(&argument.ty) {
+            let name = self.spill("owned", value, &argument.ty);
+            released.push((name.clone(), argument.ty.clone()));
+            js.ident(&name)
+        } else {
+            value
+        };
+        let lent = js.call(
+            js.member(record, TraitMethod::Descriptor(as_fd).as_str()),
+            [held],
+        );
+        let made = js.call(
+            self.runtime_member(
+                RuntimeValue::Process,
+                ProcessFunction::Fchown.runtime_name(),
+            ),
+            std::iter::once(lent).chain(values),
         );
         self.closures_released(made, &released, output)
     }

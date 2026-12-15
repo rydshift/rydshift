@@ -215,6 +215,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | TraitRecordMember::Pointer
             | TraitRecordMember::Termination
             | TraitRecordMember::Wake
+            | TraitRecordMember::Descriptor(_)
             | TraitRecordMember::IntoIterator
             | TraitRecordMember::From
             | TraitRecordMember::TryFrom

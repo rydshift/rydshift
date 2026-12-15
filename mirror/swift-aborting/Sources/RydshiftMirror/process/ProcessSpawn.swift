@@ -4,6 +4,7 @@
 #elseif canImport(Glibc)
     import Glibc
 #endif
+import RydshiftSystem
 
 /// Running a command to its end as Rust's Unix library does: through `posix_spawn`, its
 /// streams duplicated onto the child's, the signal mask emptied and `SIGPIPE` set back to its
@@ -64,21 +65,35 @@ enum Spawning {
         return .ok((ends[0], ends[1]))
     }
 
-    /// The descriptor the child is given for a stream, and the one the parent keeps of a pipe:
-    /// `/dev/null` opened to read where the stream is read, and to write otherwise.
-    static func opened(_ stdio: ProcessStdio, readable: Swift.Bool)
-        -> RustResult<(child: Int32?, parent: Int32?), IoError>
-    {
+    /// What a stream opens: the descriptor the child is given, whether it was opened for the child
+    /// alone and closes once it is started, and the one the parent keeps of a pipe.
+    struct Opened {
+        var child: Int32?
+        var childs = true
+        var parent: Int32?
+    }
+
+    /// The descriptors of a stream: `/dev/null` opened to read where the stream is read, and to
+    /// write otherwise. One of the process's own standard numbers is duplicated, as another
+    /// stream of the child's may take its place before it is read.
+    static func opened(_ stdio: ProcessStdio, readable: Swift.Bool) -> RustResult<Opened, IoError> {
         switch stdio {
         case .inherit:
-            return .ok((nil, nil))
+            return .ok(Opened())
         case .null:
             let descriptor = open("/dev/null", (readable ? O_RDONLY : O_WRONLY) | O_CLOEXEC)
             if descriptor < 0 { return .err(IoError(code: errno)) }
-            return .ok((descriptor, nil))
+            return .ok(Opened(child: descriptor))
         case .piped:
             switch anonPipe() {
-            case .ok(let ends): return .ok(readable ? (ends.read, ends.write) : (ends.write, ends.read))
+            case .ok(let ends):
+                return .ok(readable ? Opened(child: ends.read, parent: ends.write) : Opened(child: ends.write, parent: ends.read))
+            case .err(let error): return .err(error)
+            }
+        case .owned(let descriptor), .standard(let descriptor):
+            if descriptor > STDERR_FILENO { return .ok(Opened(child: descriptor, childs: false)) }
+            switch FsCalls.retried({ fcntl(descriptor, F_DUPFD_CLOEXEC, STDERR_FILENO + 1) }) {
+            case .ok(let duplicate): return .ok(Opened(child: duplicate))
             case .err(let error): return .err(error)
             }
         }
@@ -98,26 +113,19 @@ enum Spawning {
         -> RustResult<Child, IoError>
     {
         let environment: [[UInt8]]?
-        if command.unchanged {
-            environment = nil
-        } else {
-            let pairs = command.captured()
-            if pairs.contains(where: { (key, value) in key.contains(0) || value.contains(0) }) { command.sawNul = true }
-            environment = pairs.map { (key, value) in key + [UInt8(ascii: "=")] + value }
+        switch captured(command) {
+        case .ok(let made): environment = made
+        case .err(let error): return .err(error)
         }
-        if command.sawNul { return .err(sawNul()) }
-        var opened: [(child: Int32?, parent: Int32?)] = []
-        defer { for descriptor in opened { if let child = descriptor.child { _ = close(child) } } }
-        let streams = [command.stdin ?? stdin, command.stdout ?? fallback, command.stderr ?? fallback]
-        for (index, stream) in streams.enumerated() {
-            switch Self.opened(stream, readable: index == 0) {
-            case .ok(let descriptors): opened.append(descriptors)
-            case .err(let error):
-                for descriptor in opened { if let parent = descriptor.parent { _ = close(parent) } }
-                return .err(error)
-            }
+        var opened: [Opened] = []
+        defer { for stream in opened where stream.childs { if let child = stream.child { _ = close(child) } } }
+        switch streams(command, fallback: fallback, stdin: stdin) {
+        case .ok(let made): opened = made
+        case .err(let error): return .err(error)
         }
-        switch started(command, environment, opened.map { (descriptors) in descriptors.child }) {
+        let children = opened.map { (descriptors) in descriptors.child }
+        let made = command.forks ? forked(command, environment, children) : started(command, environment, children)
+        switch made {
         case .ok(let pid):
             return .ok(Child(pid: pid, stdin: opened[0].parent, stdout: opened[1].parent, stderr: opened[2].parent))
         case .err(let error):
@@ -126,12 +134,41 @@ enum Spawning {
         }
     }
 
+    /// `capture_env`: the environment the child is given, where the command changes it, as
+    /// `NAME=value` entries; or the refusal of text holding a NUL byte.
+    static func captured(_ command: ProcessCommand) -> RustResult<[[UInt8]]?, IoError> {
+        if command.unchanged { return command.sawNul ? .err(sawNul()) : .ok(nil) }
+        let pairs = command.captured()
+        if pairs.contains(where: { (key, value) in key.contains(0) || value.contains(0) }) { command.sawNul = true }
+        if command.sawNul { return .err(sawNul()) }
+        return .ok(pairs.map { (key, value) in key + [UInt8(ascii: "=")] + value })
+    }
+
+    /// `setup_io`: each stream opened, standard input first; where one fails, the pipes opened
+    /// before it closed.
+    static func streams(_ command: ProcessCommand, fallback: ProcessStdio, stdin: ProcessStdio) -> RustResult<[Opened], IoError> {
+        var opened: [Opened] = []
+        let streams = [command.stdin ?? stdin, command.stdout ?? fallback, command.stderr ?? fallback]
+        for (index, stream) in streams.enumerated() {
+            switch Self.opened(stream, readable: index == 0) {
+            case .ok(let descriptors): opened.append(descriptors)
+            case .err(let error):
+                for descriptor in opened {
+                    if let parent = descriptor.parent { _ = close(parent) }
+                    if descriptor.childs, let child = descriptor.child { _ = close(child) }
+                }
+                return .err(error)
+            }
+        }
+        return .ok(opened)
+    }
+
     /// `posix_spawn` of the command with the streams `children` gives, by the path Rust finds
     /// its program by.
     static func started(_ command: ProcessCommand, _ environment: [[UInt8]]?, _ children: [Int32?])
         -> RustResult<pid_t, IoError>
     {
-        guard let program = command.argv.first else { return .err(sawNul()) }
+        let program = command.program
         var actions = emptyActions()
         var attributes = emptyAttributes()
         posix_spawn_file_actions_init(&actions)
@@ -161,10 +198,18 @@ enum Spawning {
         sigemptyset(&defaults)
         sigaddset(&defaults, SIGPIPE)
         posix_spawnattr_setsigdefault(&attributes, &defaults)
-        posix_spawnattr_setflags(&attributes, Int16(POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSIGDEF))
+        var flags = POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSIGDEF
+        if let pgroup = command.pgroup {
+            flags |= POSIX_SPAWN_SETPGROUP
+            posix_spawnattr_setpgroup(&attributes, pgroup)
+        }
+        #if os(Linux)
+            if command.setsid { flags |= rydshift_spawn_setsid() }
+        #endif
+        posix_spawnattr_setflags(&attributes, Int16(flags))
         let bare = !program.contains(UInt8(ascii: "/"))
         var paths: [[UInt8]] = [program]
-        if bare && command.sawPath {
+        if bare && command.changedPath {
             let pairs = command.captured()
             let path = pairs.first { (key, _) in key == Swift.Array("PATH".utf8) }?.1 ?? defaultPath
             paths = candidates(program, path)
@@ -176,7 +221,7 @@ enum Spawning {
                 paths = [cwd + [UInt8(ascii: "/")] + program]
             }
         #endif
-        let searchedByHost = bare && !command.sawPath
+        let searchedByHost = bare && !command.changedPath
         return withCStrings(command.argv) { (argv: [UnsafeMutablePointer<CChar>?]) in
             func run(_ envp: UnsafePointer<UnsafeMutablePointer<CChar>?>) -> RustResult<pid_t, IoError> {
                 var refused = false

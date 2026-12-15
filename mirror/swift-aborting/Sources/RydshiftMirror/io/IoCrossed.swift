@@ -41,7 +41,7 @@ extension BufReader {
     public func crossed<Crossed, Failure: Swift.Error>(
         _ each: (Reader) throws(Failure) -> Crossed
     ) throws(Failure) -> BufReader<Crossed> {
-        BufReader<Crossed>(try each(inner), buf, pos: pos, filled: filled, initialized: initialized)
+        around(try each(inner))
     }
 }
 
@@ -69,21 +69,7 @@ extension BufWriter {
 
     /// A view of the writer lent mutably to the other side: it shares the buffer and writes
     /// through this writer's own of what it wraps, which it reads as `toward` makes it.
-    public func viewed<Other>(_ toward: @escaping (Writer) -> Other) -> BufWriter<Other> {
-        BufWriter<Other>(
-            inner: toward(inner), buf: buf, panicked: panicked,
-            write: { (_: MutRef<Other>, bytes: ArraySlice<UInt8>) in
-                self.writeInner(self.innerPlace, bytes)
-            },
-            writeAll: { (_: MutRef<Other>, bytes: ArraySlice<UInt8>) in
-                self.writeAllInner(self.innerPlace, bytes)
-            },
-            flush: { (_: MutRef<Other>) in self.flushInner(self.innerPlace) },
-            writeVectored: { (_: MutRef<Other>, buffers: ArraySlice<ArraySlice<UInt8>>) in
-                self.writeVectoredInner(self.innerPlace, buffers)
-            },
-            isWriteVectored: { (_: Other) in self.isWriteVectoredInner(self.inner) })
-    }
+    public func viewed<Other>(_ toward: (Writer) -> Other) -> BufWriter<Other> { around(toward(inner)) }
 }
 
 extension LineWriter {

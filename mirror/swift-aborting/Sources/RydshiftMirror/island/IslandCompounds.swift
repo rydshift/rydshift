@@ -228,32 +228,6 @@ extension IslandCodecs {
             })
     }
 
-    /// `start..end` of what the runtime steps: its start, then its end.
-    public static func range<Bound: RustStep>(_ bound: IslandCodec<Bound>) -> IslandCodec<RustRange<Bound>> {
-        IslandCodec(
-            encode: { (value: RustRange<Bound>, writer: inout IslandWriter) in
-                bound.encode(value.start, &writer)
-                bound.encode(value.end, &writer)
-            },
-            decode: { (reader: inout IslandReader) -> RustRange<Bound> in
-                let start = bound.decode(&reader)
-                return RustRange(start, bound.decode(&reader))
-            })
-    }
-
-    /// `start..end` of what the runtime does not step, as a range it steps crosses.
-    public static func valueRange<Bound>(_ bound: IslandCodec<Bound>) -> IslandCodec<ValueRange<Bound>> {
-        IslandCodec(
-            encode: { (value: ValueRange<Bound>, writer: inout IslandWriter) in
-                bound.encode(value.start, &writer)
-                bound.encode(value.end, &writer)
-            },
-            decode: { (reader: inout IslandReader) -> ValueRange<Bound> in
-                let start = bound.decode(&reader)
-                return ValueRange(start, bound.decode(&reader))
-            })
-    }
-
     /// `process::ExitCode`: the status `to_i32` reads, which an island's target holds as a byte.
     public static var exitCode: IslandCodec<ExitCode> {
         IslandCodec(

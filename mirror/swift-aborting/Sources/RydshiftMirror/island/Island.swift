@@ -7,6 +7,7 @@ public enum Island {
     public static func call<Answer>(_ entries: IslandEntries, _ export: () -> Answer) -> Answer {
         entered(entries)
         let answer = calling(export)
+        defer { IslandCells.settle() }
         ended(entries, outcome(entries))
         return answer
     }
@@ -32,8 +33,18 @@ public enum Island {
         // Routed before the arguments are handed: what waits on standard output crosses through
         // the same buffer.
         entered(entries)
+        defer { IslandCells.settle() }
+        return asked(entries, writer, export)
+    }
+
+    /// A call that sends nothing home of the cells lent, as one of the support's, which runs no code
+    /// of the program.
+    static func asked(
+        _ entries: IslandEntries, _ writer: IslandWriter, _ export: () -> Void
+    ) -> IslandReader {
         hand(entries, writer)
-        call(entries, export)
+        calling(export)
+        ended(entries, outcome(entries))
         return answer(entries)
     }
 
@@ -47,6 +58,7 @@ public enum Island {
         entered(entries)
         hand(entries, writer)
         calling(export)
+        defer { IslandCells.settle() }
         switch outcome(entries) {
         case .returned:
             var reader = answer(entries)

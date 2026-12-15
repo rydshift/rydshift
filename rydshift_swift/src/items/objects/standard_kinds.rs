@@ -7,7 +7,7 @@ use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 
 use super::shape::Formatted;
-use crate::runtime::{Reading, Runtime};
+use crate::runtime::{Descriptors, LentDescriptor, Reading, Runtime};
 
 /// A trait of the standard library's whose trait object is the runtime's.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -35,6 +35,8 @@ pub(crate) enum Standard {
     /// A future, whose object is the runtime's, polling the value where it is.
     Future,
     Any,
+    /// A trait of descriptors whose method the object calls.
+    Descriptor(LentDescriptor),
     /// An object no call reaches into: of auto traits alone, which Rust names by the first of
     /// them, or of an operator that takes its operands by value, which an unsized value cannot be.
     Auto,
@@ -82,6 +84,10 @@ impl Standard {
             Some(Standard::Future)
         } else if let StdTrait::Assign(op) = trait_id {
             Some(Standard::Assign(op))
+        } else if let StdTrait::Descriptor(descriptor) = trait_id
+            && let Some(lent) = LentDescriptor::of(descriptor)
+        {
+            Some(Standard::Descriptor(lent))
         } else if trait_id.object_only_holds() {
             Some(Standard::Auto)
         } else {
@@ -111,7 +117,8 @@ impl Standard {
             | Standard::Index
             | Standard::IndexMut
             | Standard::Assign(_)
-            | Standard::Future => true,
+            | Standard::Future
+            | Standard::Descriptor(_) => true,
             Standard::Error | Standard::Any | Standard::Auto => false,
         }
     }
@@ -151,6 +158,7 @@ impl Standard {
             Standard::Future => Runtime::Future,
             Standard::Any => Runtime::DynAny,
             Standard::Auto => Runtime::DynAuto,
+            Standard::Descriptor(lent) => Runtime::Descriptors(Descriptors::Object(lent)),
         }
     }
 
@@ -176,7 +184,8 @@ impl Standard {
             | Standard::IndexMut
             | Standard::Assign(_)
             | Standard::Future
-            | Standard::Any => true,
+            | Standard::Any
+            | Standard::Descriptor(_) => true,
             Standard::Auto => false,
         }
     }
@@ -215,6 +224,7 @@ impl Standard {
             | Standard::Assign(_)
             | Standard::Future
             | Standard::Any
+            | Standard::Descriptor(_)
             | Standard::Auto => &[],
         }
     }
@@ -246,6 +256,7 @@ impl Standard {
             | Standard::Assign(_)
             | Standard::Future
             | Standard::Any
+            | Standard::Descriptor(_)
             | Standard::Auto => &[],
         };
         owned

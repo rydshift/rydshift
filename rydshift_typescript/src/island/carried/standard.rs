@@ -85,6 +85,8 @@ pub(in super::super) fn carried(standard: StdType) -> Carried {
             | StdIterator::Draining(_)
             | StdIterator::HashDrain
             | StdIterator::ReadDir
+            | StdIterator::CommandArgs
+            | StdIterator::CommandEnvs
             | StdIterator::Borrowing(
                 Lender::ChunksMut
                 | Lender::OptionMut

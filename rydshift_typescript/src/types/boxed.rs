@@ -157,6 +157,9 @@ pub fn boxed_mutable_reference(pointee: &Type, index: &CrateIndex<'_>) -> bool {
                             | ProcessType::ChildStdin
                             | ProcessType::ChildStdout
                             | ProcessType::ChildStderr
+                            | ProcessType::PipeReader
+                            | ProcessType::PipeWriter
+                            | ProcessType::OwnedFd
                     )
                     | StdType::IoTake
                     | StdType::BufReader

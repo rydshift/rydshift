@@ -93,6 +93,16 @@ seek back or a system that does not tell, the worker opens the file again and mo
 itself, at an offset the program reads and sets through it. `File::try_clone` shares one descriptor,
 as the hosts have no `dup`.
 
+`std::os::fd`'s descriptors are all one `File` object (`fs/descriptors.ts`): an `OwnedFd`, a
+`BorrowedFd`, an end of `io::pipe`, the program's end of a child's stream and a file are each made
+of another as it is, and a `BorrowedFd` is the object it was borrowed of. Each is known by a number
+of its own, one the system gives the null device, so `as_raw_fd` and `from_raw_fd` round-trip it,
+and -1 is refused where `from_raw_fd` or `borrow_raw` was called. `CommandExt` sets `arg0`, `uid`,
+`gid` and `setsid` through the worker's `spawn`, and `exec` runs the program as a child with this
+process's streams and then ends as it did. What only a fork gives a child, a process group,
+supplementary groups, a root directory or code run in it before its program, is refused at the
+call: a JavaScript host starts a child by a call that sets none of them.
+
 ## Capacities and strings
 
 A vector, a deque and a heap keep `RawVec`'s cap beside the array that holds their elements, grown

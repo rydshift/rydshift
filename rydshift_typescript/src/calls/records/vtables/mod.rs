@@ -10,6 +10,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::descriptors::DescriptorTrait;
 use rydshift_ir::symbol::SpanId;
 
 use crate::TsCodegen;
@@ -62,6 +63,17 @@ impl<'a> TsCodegen<'_, 'a> {
                 steps,
                 span,
             ),
+            TraitId::Std(StdTrait::Descriptor(
+                descriptor @ (DescriptorTrait::AsFd
+                | DescriptorTrait::AsRawFd
+                | DescriptorTrait::IsTerminal),
+            )) => self.forwarding_unary(
+                bound,
+                TraitMethod::Descriptor(descriptor),
+                false,
+                steps,
+                span,
+            ),
             TraitId::Std(StdTrait::ToString) => {
                 self.forwarding_unary(bound, TraitMethod::ToString, false, steps, span)
             }
@@ -99,7 +111,8 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Unary(_)
                 | StdTrait::Termination
                 | StdTrait::IntoIterator
-                | StdTrait::SliceIndex),
+                | StdTrait::SliceIndex
+                | StdTrait::Descriptor(DescriptorTrait::IntoRawFd)),
             ) => self.holding_record(held, bound, span),
             TraitId::Std(StdTrait::Hasher) => {
                 self.forwarding_object(bound, DynRecord::ObjectHasher, true, steps, span)
@@ -153,6 +166,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::Extend
                 | StdTrait::RangeBounds
                 | StdTrait::Wake
+                | StdTrait::Descriptor(DescriptorTrait::FromRawFd)
                 | StdTrait::AtomicPrimitive,
             ) => {
                 self.error(

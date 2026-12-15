@@ -11,41 +11,25 @@ public protocol ProcessPipe {
 }
 
 /// `process::ChildStdin`.
-public struct ProcessChildStdin: ProcessPipe, Sendable {
+public struct ProcessChildStdin: DescriptorHolder, ProcessPipe, Sendable {
     public static let name: StaticString = "ChildStdin"
     public let fd: Int32
+
+    public init(fd: Int32) { self.fd = fd }
 
     public func drop() throws(Panic) { _ = close(fd) }
 
     public typealias Debug = ProcessPipeDebug<ProcessChildStdin>
 
-    /// `Write` of a child's standard input and of a shared one.
-    public enum IoWrite: IoWriteWitness {
-        public typealias Value = ProcessChildStdin
-
-        public static func write(_ writer: MutRef<ProcessChildStdin>, _ bytes: ArraySlice<UInt8>) throws(Panic)
-            -> RustResult<Swift.UInt, IoError>
-        {
-            FsFile(fd: writer.value.fd).write(bytes)
-        }
-
-        /// `writev` of the first `max_iov` buffers, one write of what they hold.
-        public static func writeVectored(_ writer: MutRef<ProcessChildStdin>, _ buffers: ArraySlice<ArraySlice<UInt8>>)
-            throws(Panic) -> RustResult<Swift.UInt, IoError>
-        {
-            FsFile(fd: writer.value.fd).write(ArraySlice(buffers.prefix(RawStream.maxIov).joined()))
-        }
-
-        public static func isWriteVectored(_ writer: ProcessChildStdin) -> Swift.Bool { true }
-
-        public static func flush(_ writer: MutRef<ProcessChildStdin>) throws(Panic) -> RustResult<(), IoError> { .ok(()) }
-    }
+    public typealias IoWrite = ProcessPipeWrite<ProcessChildStdin>
 }
 
 /// `process::ChildStdout`.
-public struct ProcessChildStdout: ProcessPipe, Sendable {
+public struct ProcessChildStdout: DescriptorHolder, ProcessPipe, Sendable {
     public static let name: StaticString = "ChildStdout"
     public let fd: Int32
+
+    public init(fd: Int32) { self.fd = fd }
 
     public func drop() throws(Panic) { _ = close(fd) }
 
@@ -54,9 +38,11 @@ public struct ProcessChildStdout: ProcessPipe, Sendable {
 }
 
 /// `process::ChildStderr`.
-public struct ProcessChildStderr: ProcessPipe, Sendable {
+public struct ProcessChildStderr: DescriptorHolder, ProcessPipe, Sendable {
     public static let name: StaticString = "ChildStderr"
     public let fd: Int32
+
+    public init(fd: Int32) { self.fd = fd }
 
     public func drop() throws(Panic) { _ = close(fd) }
 

@@ -176,7 +176,9 @@ pub(super) fn record_of(ty: &Type) -> Option<(IterDebugRecord, Parts)> {
             | StdIterator::Vars
             | StdIterator::VarsOs
             | StdIterator::SplitPaths
-            | StdIterator::ReadDir => return None,
+            | StdIterator::ReadDir
+            | StdIterator::CommandArgs
+            | StdIterator::CommandEnvs => return None,
         },
         Type::Unit
         | Type::Never

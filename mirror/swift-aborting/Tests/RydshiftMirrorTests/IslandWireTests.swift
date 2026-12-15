@@ -52,36 +52,14 @@ private func islandCorpus() throws -> [IslandCorpusLine] {
     return lines
 }
 
-/// `bytes` in hexadecimal, or `-` for none, as the corpus writes them.
-private func islandHexOf(_ bytes: [UInt8]) -> Swift.String {
-    if bytes.isEmpty { return "-" }
-    return bytes.map { (byte: UInt8) in
-        let digits = Swift.String(byte, radix: 16)
-        return byte < 0x10 ? "0" + digits : digits
-    }.joined()
-}
-
-/// The bytes `hex` writes, or none where it is not hexadecimal.
-private func islandBytesOf(_ hex: Swift.String) -> [UInt8]? {
-    if hex == "-" { return [] }
-    let digits = Array(hex)
-    guard digits.count.isMultiple(of: 2) else { return nil }
-    var bytes: [UInt8] = []
-    for start in stride(from: 0, to: digits.count, by: 2) {
-        guard let byte = UInt8(Swift.String(digits[start..<start + 2]), radix: 16) else { return nil }
-        bytes.append(byte)
-    }
-    return bytes
-}
-
-private func islandEncoded<Value>(_ codec: IslandCodec<Value>, _ value: Value) -> [UInt8] {
+func islandEncoded<Value>(_ codec: IslandCodec<Value>, _ value: Value) -> [UInt8] {
     var writer = IslandWriter()
     codec.encode(value, &writer)
     return writer.bytes
 }
 
 /// The one value `bytes` are, with none left over.
-private func islandDecoded<Value>(_ codec: IslandCodec<Value>, _ bytes: [UInt8]) -> Value {
+func islandDecoded<Value>(_ codec: IslandCodec<Value>, _ bytes: [UInt8]) -> Value {
     var reader = IslandReader(bytes: bytes)
     let value = codec.decode(&reader)
     reader.finish()
@@ -115,22 +93,6 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     #expect(islandDecoded(IslandCodecs.text, islandEncoded(IslandCodecs.text, marked)) == marked)
 }
 
-@Test(.stdLocations) func islandOwnedValuesKeepTheirCapacityAndLayout() throws {
-    let vector = islandDecoded(
-        IslandCodecs.vec(IslandCodecs.u16),
-        islandBytesOf("02000000010002000a0000000000000002000000000000000200000000000000") ?? [])
-    #expect(vector.elements == [1, 2])
-    #expect(vector.capacity == 10)
-    #expect(vector.growth.element == RustLayout(size: 2, align: 2))
-    #expect(islandHexOf(islandEncoded(IslandCodecs.vec(IslandCodecs.u16), vector))
-        == "02000000010002000a0000000000000002000000000000000200000000000000")
-
-    let text = islandDecoded(
-        IslandCodecs.string, islandBytesOf("02000000c3a90c00000000000000") ?? [])
-    #expect(text.bytes == Array("é".utf8))
-    #expect(text.capacity == 12)
-}
-
 @Test(.stdLocations) func islandVariantsAreNumbered() throws {
     var writer = Island.begin()
     writer.variant(3)
@@ -143,47 +105,9 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     reader.finish()
 }
 
-@Test(.stdLocations) func islandHandlesCrossAsTheIslandsAddress() throws {
-    let handle = IslandHandle(address: 0x0102)
-    #expect(islandHexOf(islandEncoded(IslandCodecs.handle, handle)) == "0201000000000000")
-    #expect(islandDecoded(IslandCodecs.handle, [2, 1, 0, 0, 0, 0, 0, 0]) == handle)
-}
-
-@Test(.stdLocations) func islandSlicesOfKeptValuesCrossAsWhereTheirElementsAreAndHowMany() throws {
-    let elements = IslandElements(start: 0x0102, length: 3)
-    #expect(
-        islandHexOf(islandEncoded(IslandCodecs.handleElements, elements))
-            == "02010000000000000300000000000000")
-    #expect(
-        islandDecoded(
-            IslandCodecs.handleElements, [2, 1, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0])
-            == elements)
-}
-
-@Test(.stdLocations) func islandValuesOnlyAPointerKnowsTheSizeOfCrossAsTheirAddressAndMetadata() throws {
-    let handle = IslandWideHandle(address: 0x0102, extent: 6)
-    #expect(
-        islandHexOf(islandEncoded(IslandCodecs.wideHandle, handle))
-            == "02010000000000000600000000000000")
-    #expect(
-        islandDecoded(
-            IslandCodecs.wideHandle, [2, 1, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0])
-            == handle)
-}
-
 /// Whether an exit test's process wrote `message` to standard error as it ended: what broke a
 /// contract the program has no panic for.
 func endedWith(_ result: ExitTest.Result?, _ message: Swift.String) -> Swift.Bool {
     guard let result else { return false }
     return Swift.String(decoding: result.standardErrorContent, as: UTF8.self).contains(message)
-}
-
-@Test(.stdLocations) func islandFormattedTextIsWrittenWhereTheFormatterWrites() throws {
-    let sink = ByteSink()
-    Island.formatted(Formatter(sink), str("value"))
-    #expect(sink.bytes == Array("value".utf8))
-    // Inside `{:#?}` each line is indented as a nested value's.
-    let padded = ByteSink()
-    Island.formatted(Formatter(PadAdapter(padded)), str("x {\n    y\n}"))
-    #expect(Swift.String(decoding: padded.bytes, as: UTF8.self) == "    x {\n        y\n    }")
 }

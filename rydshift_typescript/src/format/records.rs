@@ -221,6 +221,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdTrait::AtomicPrimitive
                 | StdTrait::Termination
                 | StdTrait::Wake
+                | StdTrait::Descriptor(_)
                 | StdTrait::Any
                 | StdTrait::Binary(_)
                 | StdTrait::Assign(_)

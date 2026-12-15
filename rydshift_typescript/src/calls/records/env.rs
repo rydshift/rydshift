@@ -11,7 +11,7 @@ use rydshift_ir::types::Type;
 use super::super::super::runtime::RuntimeValue;
 
 /// Each type of `std::env`, `std::fs` and `std::process` and the namespace of its records.
-const NAMESPACES: [(StdType, RuntimeValue); 25] = [
+const NAMESPACES: [(StdType, RuntimeValue); 31] = [
     (StdType::Env(EnvType::VarError), RuntimeValue::VarError),
     (
         StdType::Env(EnvType::JoinPathsError),
@@ -76,6 +76,30 @@ const NAMESPACES: [(StdType, RuntimeValue); 25] = [
     (
         StdType::Process(ProcessType::ChildStdin),
         RuntimeValue::ProcessChildStdin,
+    ),
+    (
+        StdType::Process(ProcessType::PipeReader),
+        RuntimeValue::PipeReader,
+    ),
+    (
+        StdType::Process(ProcessType::PipeWriter),
+        RuntimeValue::PipeWriter,
+    ),
+    (
+        StdType::Process(ProcessType::OwnedFd),
+        RuntimeValue::OwnedFd,
+    ),
+    (
+        StdType::Process(ProcessType::BorrowedFd),
+        RuntimeValue::BorrowedFd,
+    ),
+    (
+        StdType::Iterated(StdIterator::CommandArgs),
+        RuntimeValue::ProcessCommandArgs,
+    ),
+    (
+        StdType::Iterated(StdIterator::CommandEnvs),
+        RuntimeValue::ProcessCommandEnvs,
     ),
     (
         StdType::Process(ProcessType::ChildStdout),

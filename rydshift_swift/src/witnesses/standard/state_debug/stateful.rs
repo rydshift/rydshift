@@ -3,7 +3,7 @@
 use super::super::super::runtime_type;
 use super::runtime_named;
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{CommandIterator, Runtime};
 use crate::swift::Type as SwiftType;
 use rydshift_ir::call::Proof;
 use rydshift_ir::std_item::iterator_type::{Drainer, Lender, Owner, StdIterator};
@@ -242,6 +242,14 @@ impl SwiftCodegen<'_> {
             StdIterator::ReadDir => {
                 Some(runtime_type(Runtime::FsReadDir, Vec::new()).member("Debug", Vec::new()))
             }
+            StdIterator::CommandArgs => Some(
+                runtime_type(Runtime::CommandIterator(CommandIterator::Args), Vec::new())
+                    .member("Debug", Vec::new()),
+            ),
+            StdIterator::CommandEnvs => Some(
+                runtime_type(Runtime::CommandIterator(CommandIterator::Envs), Vec::new())
+                    .member("Debug", Vec::new()),
+            ),
             // What lends mutably writes what each place it lends holds.
             StdIterator::Borrowing(Lender::OptionMut) => lent_elements("OptionIterMutDebug"),
             StdIterator::Borrowing(Lender::ResultMut) => lent_elements("ResultIterMutDebug"),

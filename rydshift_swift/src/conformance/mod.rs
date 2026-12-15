@@ -76,7 +76,7 @@ fn description() -> Description {
             .collect(),
         reaches: crate::capabilities::hosts(),
         expresses: crate::capabilities::expressed(),
-        facilities: BTreeSet::from([Facility::FileLocks]),
+        facilities: BTreeSet::from([Facility::FileLocks, Facility::ChildSetup]),
     }
 }
 

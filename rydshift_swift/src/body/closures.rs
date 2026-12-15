@@ -80,21 +80,35 @@ pub(super) struct Owned<'ir> {
     ty: &'ir Type,
 }
 
+/// What a closure is written as: its kind, its parameters and body, what it takes by value and
+/// what it borrows.
+pub(crate) struct ClosureParts<'ir> {
+    pub(crate) kind: ClosureKind,
+    pub(crate) params: &'ir [Param],
+    pub(crate) body: &'ir Expression,
+    pub(crate) captures: &'ir [Capture],
+    pub(crate) lent: &'ir [Capture],
+}
+
 impl<'ir> Lowering<'ir, '_> {
-    /// A closure of `ty` with `params` and `body`, which takes `captures` by value and borrows
-    /// `lent`. One that owns a value with glue is the runtime's `Owning`, whose drop drops each of
-    /// them it still holds, in the order it took them: a move out of one in its body clears the
-    /// flag that says so.
+    /// A closure of `ty` with the parameters and body of `parts`, which takes its captures by
+    /// value and borrows what it is lent. One that owns a value with glue is the runtime's
+    /// `Owning`, whose drop drops each of them it still holds, in the order it took them: a move
+    /// out of one in its body clears the flag that says so.
     pub(crate) fn closure(
         &mut self,
-        kind: ClosureKind,
-        params: &'ir [Param],
-        body: &'ir Expression,
-        (captures, lent): (&'ir [Capture], &'ir [Capture]),
+        parts: ClosureParts<'ir>,
         ty: &Type,
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
+        let ClosureParts {
+            kind,
+            params,
+            body,
+            captures,
+            lent,
+        } = parts;
         let Type::Function {
             output,
             captures: owned_types,

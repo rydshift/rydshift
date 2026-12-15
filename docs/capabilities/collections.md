@@ -18,6 +18,7 @@ Vectors, slices, arrays, maps, sets, heaps, lists and ranges, and how each grows
 | `fixtures::generic_tables` | held | held | not held | not held |
 | `fixtures::hash_growth` | held | held | not held | not held |
 | `fixtures::hash_key_comparisons` | held | held | not held | not held |
+| `fixtures::hasher_makers` | held | held | not held | not held |
 | `fixtures::hasher_maps` | held | held | not held | not held |
 | `fixtures::hashers` | held | held | not held | not held |
 | `fixtures::heap_order` | held | held | not held | not held |
@@ -51,6 +52,7 @@ Vectors, slices, arrays, maps, sets, heaps, lists and ranges, and how each grows
 | `testground::index_objects` | held | held | not held | not held |
 | `testground::keys` | held | held | not held | not held |
 | `testground::lists` | held | held | not held | not held |
+| `testground::made_hashers` | held | held | not held | not held |
 | `testground::owned_containers` | held | held | not held | not held |
 | `testground::owned_generics` | held | held | not held | not held |
 | `testground::patterns_owned` | held | held | not held | not held |

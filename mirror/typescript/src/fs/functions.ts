@@ -244,6 +244,16 @@ export const lchown = (path: OsBytes, uid: Option<number>, gid: Option<number>):
 		return undefined;
 	});
 
+/** `os::unix::fs::fchown`, of an open descriptor. */
+export function fchown(file: File, uid: Option<number>, gid: Option<number>): Result<undefined, IoError> {
+	// The worker's pipe is the program's own, which it may give no one else.
+	if (file.pipe !== undefined) return ok(undefined);
+	return onFile(file, (fs, fd) => {
+		fs.fchownSync(fd, owner(uid), owner(gid));
+		return undefined;
+	});
+}
+
 /** `EOPNOTSUPP` and `ELOOP` on Linux: what `fchmodat` gives a link it is told not to follow, and
  * what `open` gives one with `O_NOFOLLOW`. */
 const EOPNOTSUPP_LINUX = 95;

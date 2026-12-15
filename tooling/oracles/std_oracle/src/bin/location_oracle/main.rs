@@ -37,6 +37,7 @@ macro_rules! same_named_fields {
 
 mod children;
 mod collections;
+mod descriptors;
 mod forwarded;
 mod integers;
 mod iterators;
@@ -243,6 +244,7 @@ fn main() -> io::Result<()> {
         let mut values = vec![1_u8];
         let _drain = values.drain(std::hint::black_box(2)..);
     })?;
+    descriptors::record()?;
     record_caught("durationNew", || {
         let _duration = Duration::new(u64::MAX, 1_000_000_000);
     })?;

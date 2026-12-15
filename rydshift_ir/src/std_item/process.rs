@@ -24,6 +24,13 @@ pub enum ProcessType {
     /// which the parent reads.
     ChildStdout,
     ChildStderr,
+    /// `io::PipeReader` and `io::PipeWriter`: the ends of a pipe the program makes.
+    PipeReader,
+    PipeWriter,
+    /// `os::fd::OwnedFd`: an open descriptor, which any of these and a `File` is made of and into.
+    OwnedFd,
+    /// `os::fd::BorrowedFd`: one lent, a copy of which lends the same.
+    BorrowedFd,
 }
 
 impl ProcessType {
@@ -38,6 +45,10 @@ impl ProcessType {
             "std::process::ChildStdin" => Self::ChildStdin,
             "std::process::ChildStdout" => Self::ChildStdout,
             "std::process::ChildStderr" => Self::ChildStderr,
+            "std::io::pipe::PipeReader" => Self::PipeReader,
+            "std::io::pipe::PipeWriter" => Self::PipeWriter,
+            "std::os::fd::owned::OwnedFd" => Self::OwnedFd,
+            "std::os::fd::owned::BorrowedFd" => Self::BorrowedFd,
             _ => return None,
         })
     }
@@ -50,8 +61,27 @@ impl ProcessType {
             Self::Command => Some("dropCommand"),
             Self::Stdio => Some("dropStdio"),
             Self::Child => Some("dropChild"),
-            Self::ChildStdin | Self::ChildStdout | Self::ChildStderr => Some("dropChildStream"),
-            Self::ExitStatus | Self::Output => None,
+            Self::ChildStdin
+            | Self::ChildStdout
+            | Self::ChildStderr
+            | Self::PipeReader
+            | Self::PipeWriter
+            | Self::OwnedFd => Some("dropDescriptor"),
+            Self::ExitStatus | Self::Output | Self::BorrowedFd => None,
+        }
+    }
+
+    /// Whether a value of it is an open descriptor, which each other such type is made of.
+    pub const fn is_descriptor(self) -> bool {
+        match self {
+            Self::ChildStdin
+            | Self::ChildStdout
+            | Self::ChildStderr
+            | Self::PipeReader
+            | Self::PipeWriter
+            | Self::OwnedFd
+            | Self::BorrowedFd => true,
+            Self::Command | Self::Stdio | Self::ExitStatus | Self::Output | Self::Child => false,
         }
     }
 }
@@ -66,7 +96,8 @@ pub enum ProcessViewed {
 }
 
 parsed_items! {
-    /// A function of `std::process` that runs a child, or a method of one of its types.
+    /// A function of `std::process` that runs a child, or a method of one of its types, and a
+    /// function of a descriptor: `io::pipe`, a clone of one, `borrow_raw` and `fchown`.
     #[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
     pub enum ProcessFunction {
         CommandNew = "std::process::Command::new",
@@ -86,11 +117,32 @@ parsed_items! {
         CommandGetProgram = "std::process::Command::get_program",
         CommandGetCurrentDir = "std::process::Command::get_current_dir",
         CommandGetEnvClear = "std::process::Command::get_env_clear",
+        CommandExec = "std::os::unix::process::CommandExt::exec",
+        CommandArg0 = "std::os::unix::process::CommandExt::arg0",
+        CommandUid = "std::os::unix::process::CommandExt::uid",
+        CommandGid = "std::os::unix::process::CommandExt::gid",
+        CommandProcessGroup = "std::os::unix::process::CommandExt::process_group",
+        CommandGroups = "std::os::unix::process::CommandExt::groups",
+        CommandPreExec = "std::os::unix::process::CommandExt::pre_exec",
+        CommandChroot = "std::os::unix::process::CommandExt::chroot",
+        CommandSetsid = "std::os::unix::process::CommandExt::setsid",
+        CommandGetArgs = "std::process::Command::get_args",
+        CommandGetEnvs = "std::process::Command::get_envs",
+        Pipe = "std::io::pipe::pipe",
+        PipeReaderTryClone = "std::io::pipe::PipeReader::try_clone",
+        PipeWriterTryClone = "std::io::pipe::PipeWriter::try_clone",
+        OwnedFdTryClone = "std::os::fd::owned::OwnedFd::try_clone",
+        BorrowedFdTryCloneToOwned = "std::os::fd::owned::BorrowedFd::try_clone_to_owned",
+        BorrowedFdBorrowRaw = "std::os::fd::owned::BorrowedFd::borrow_raw",
+        Fchown = "std::os::unix::fs::fchown",
         StdioInherit = "std::process::Stdio::inherit",
         StdioPiped = "std::process::Stdio::piped",
         StdioNull = "std::process::Stdio::null",
         ChildId = "std::process::Child::id",
         ChildKill = "std::process::Child::kill",
+        ChildSendSignal = "std::os::unix::process::ChildExt::send_signal",
+        ChildSendProcessGroupSignal = "std::os::unix::process::ChildExt::send_process_group_signal",
+        ChildKillProcessGroup = "std::os::unix::process::ChildExt::kill_process_group",
         ChildWait = "std::process::Child::wait",
         ChildTryWait = "std::process::Child::try_wait",
         ChildWaitWithOutput = "std::process::Child::wait_with_output",
@@ -110,9 +162,11 @@ impl ProcessFunction {
     /// as by an `AsRef` it is bound by and takes by value; empty where it views none.
     pub const fn viewed(self) -> &'static [ProcessViewed] {
         match self {
-            Self::CommandNew | Self::CommandArg | Self::CommandEnvRemove => &[ProcessViewed::OsStr],
+            Self::CommandNew | Self::CommandArg | Self::CommandEnvRemove | Self::CommandArg0 => {
+                &[ProcessViewed::OsStr]
+            }
             Self::CommandEnv => &[ProcessViewed::OsStr, ProcessViewed::OsStr],
-            Self::CommandCurrentDir => &[ProcessViewed::Path],
+            Self::CommandCurrentDir | Self::CommandChroot => &[ProcessViewed::Path],
             Self::CommandArgs
             | Self::CommandEnvs
             | Self::CommandEnvClear
@@ -125,6 +179,25 @@ impl ProcessFunction {
             | Self::CommandGetProgram
             | Self::CommandGetCurrentDir
             | Self::CommandGetEnvClear
+            | Self::CommandExec
+            | Self::CommandUid
+            | Self::CommandGid
+            | Self::CommandProcessGroup
+            | Self::CommandGroups
+            | Self::CommandPreExec
+            | Self::CommandSetsid
+            | Self::ChildSendSignal
+            | Self::ChildSendProcessGroupSignal
+            | Self::ChildKillProcessGroup
+            | Self::CommandGetArgs
+            | Self::CommandGetEnvs
+            | Self::Pipe
+            | Self::PipeReaderTryClone
+            | Self::PipeWriterTryClone
+            | Self::OwnedFdTryClone
+            | Self::BorrowedFdTryCloneToOwned
+            | Self::BorrowedFdBorrowRaw
+            | Self::Fchown
             | Self::ChildId
             | Self::ChildKill
             | Self::ChildWait
@@ -150,6 +223,9 @@ impl ProcessFunction {
         !matches!(
             self,
             Self::CommandNew
+                | Self::Pipe
+                | Self::BorrowedFdBorrowRaw
+                | Self::Fchown
                 | Self::StdioInherit
                 | Self::StdioPiped
                 | Self::StdioNull
@@ -187,16 +263,29 @@ impl ProcessFunction {
         .find_map(|(taking, site)| (taking == self).then_some(site))
     }
 
+    /// Whether it sets what the child does before its program runs, which only a process that
+    /// starts the child itself, by a fork, can set: code run in it, its supplementary groups,
+    /// process group and root directory.
+    pub const fn sets_up_child(self) -> bool {
+        matches!(
+            self,
+            Self::CommandProcessGroup
+                | Self::CommandGroups
+                | Self::CommandPreExec
+                | Self::CommandChroot
+        )
+    }
+
     /// Whether it takes an iterator whose items it views: the arguments `args` adds, or the
     /// pairs of names and values `envs` sets.
     pub const fn takes_iterator(self) -> bool {
         matches!(self, Self::CommandArgs | Self::CommandEnvs)
     }
 
-    /// Whether it takes a value it drops once it returns: text or a path it views, or an
-    /// iterator of them. The stream a command takes it keeps.
+    /// Whether it takes a value it drops once it returns: text or a path it views, an iterator of
+    /// them, or what holds the descriptor `fchown` borrows. The stream a command takes it keeps.
     pub const fn takes_values(self) -> bool {
-        !self.viewed().is_empty() || self.takes_iterator()
+        !self.viewed().is_empty() || self.takes_iterator() || matches!(self, Self::Fchown)
     }
 
     /// The name of the runtime's function that makes the call, the same in each back end's
@@ -220,6 +309,27 @@ impl ProcessFunction {
             Self::CommandGetProgram => "commandGetProgram",
             Self::CommandGetCurrentDir => "commandGetCurrentDir",
             Self::CommandGetEnvClear => "commandGetEnvClear",
+            Self::CommandExec => "commandExec",
+            Self::CommandArg0 => "commandArg0",
+            Self::CommandUid => "commandUid",
+            Self::CommandGid => "commandGid",
+            Self::CommandProcessGroup => "commandProcessGroup",
+            Self::CommandGroups => "commandGroups",
+            Self::CommandPreExec => "commandPreExec",
+            Self::CommandChroot => "commandChroot",
+            Self::CommandSetsid => "commandSetsid",
+            Self::ChildSendSignal => "childSendSignal",
+            Self::ChildSendProcessGroupSignal => "childSendProcessGroupSignal",
+            Self::ChildKillProcessGroup => "childKillProcessGroup",
+            Self::CommandGetArgs => "commandGetArgs",
+            Self::CommandGetEnvs => "commandGetEnvs",
+            Self::Pipe => "pipe",
+            Self::PipeReaderTryClone
+            | Self::PipeWriterTryClone
+            | Self::OwnedFdTryClone
+            | Self::BorrowedFdTryCloneToOwned => "descriptorTryClone",
+            Self::BorrowedFdBorrowRaw => "descriptorBorrowRaw",
+            Self::Fchown => "fchown",
             Self::StdioInherit => "stdioInherit",
             Self::StdioPiped => "stdioPiped",
             Self::StdioNull => "stdioNull",

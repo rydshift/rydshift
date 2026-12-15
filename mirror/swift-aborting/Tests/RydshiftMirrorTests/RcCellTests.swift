@@ -26,16 +26,6 @@ import Testing
     #expect(previous.waker === Waker.noop)
 }
 
-// A plain cell of an array unsized to one of a slice shares its elements.
-@Test(.stdLocations) func aPlainCellOfASliceSharesTheCellOfTheArray() {
-    let cell = Cell([Int32(5), 6])
-    let sliced = cell.sliced()
-    sliced.value[sliced.value.startIndex + 1] = 60
-    #expect(cell.get() == [5, 60])
-    cell.set([7, 8])
-    #expect(Array(sliced.get()) == [7, 8])
-}
-
 @Test func sharedValuesAndLocksTakeAnothersContentsInPlace() throws {
     let first = Rc(Int32(1))
     let kept = first

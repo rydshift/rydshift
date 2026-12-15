@@ -38,6 +38,7 @@ The standard library's iterators and adapters, the program's own, and what each 
 | `fixtures::option_from_witness` | held | held | not held | not held |
 | `fixtures::peek_mut` | held | held | not held | not held |
 | `fixtures::peekable_peek_mut` | held | held | not held | not held |
+| `fixtures::reassigned_iterators` | held | held | not held | not held |
 | `fixtures::size_hints` | held | held | not held | not held |
 | `fixtures::slice_runs` | held | held | not held | not held |
 | `fixtures::standard_hints` | held | held | not held | not held |
@@ -59,6 +60,7 @@ The standard library's iterators and adapters, the program's own, and what each 
 | `testground::iteration` | held | held | not held | not held |
 | `testground::iterator_shapes` | held | held | not held | not held |
 | `testground::iterator_states` | held | held | not held | not held |
+| `testground::iterators_reassigned` | held | held | not held | not held |
 | `testground::lent_phases` | held | held | not held | not held |
 | `testground::lent_steppers` | held | held | not held | not held |
 | `testground::named_states` | held | held | not held | not held |

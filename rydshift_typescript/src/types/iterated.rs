@@ -126,6 +126,8 @@ impl<'a> TsCodegen<'_, 'a> {
             StdIterator::Args => (RuntimeType::EnvArgs, vec![item]),
             StdIterator::ArgsOs => (RuntimeType::EnvArgsOs, Vec::new()),
             StdIterator::Vars => (RuntimeType::EnvVars, vec![pair(0)]),
+            StdIterator::CommandArgs => (RuntimeType::ProcessCommandArgs, Vec::new()),
+            StdIterator::CommandEnvs => (RuntimeType::ProcessCommandEnvs, Vec::new()),
             StdIterator::VarsOs => (RuntimeType::EnvVarsOs, Vec::new()),
             StdIterator::SplitPaths => (RuntimeType::SplitPaths, Vec::new()),
             StdIterator::ReadDir => (RuntimeType::FsReadDir, Vec::new()),

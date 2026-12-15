@@ -37,6 +37,10 @@ use crate::swift::{
 use crate::types::{float, integer};
 use slices::{MUTABLE_POINTER, SHARED_POINTER};
 
+/// Each argument a binding hands on: its type in Rust, the name it is bound to, and whether it
+/// is the place of what it borrows.
+type BoundArguments<'island> = Vec<(&'island Type, String, Lending)>;
+
 /// What gives a binding the names it declares, each declared once: its own, or the lowering of
 /// the body it shares a scope with.
 pub(super) trait FreshNames {
@@ -207,7 +211,7 @@ impl SwiftCodegen<'_> {
         island: &'island Island,
         names: &mut impl FreshNames,
         place: SpanId,
-    ) -> Option<(Vec<Param>, Vec<(&'island Type, String, Lending)>)> {
+    ) -> Option<(Vec<Param>, BoundArguments<'island>)> {
         let mut params = Vec::new();
         let mut arguments = Vec::new();
         for (index, param) in island.params.iter().enumerate() {

@@ -33,6 +33,7 @@ extension ProcessCommand {
             guard let value else { continue }
             line += Self.lossy(key) + [UInt8(ascii: "=")] + (Self.rendered(value, PathText.debug)) + [UInt8(ascii: " ")]
         }
+        if argv.first != program { line += [UInt8(ascii: "[")] + (Self.rendered(program, CStrs.debug)) + Swift.Array("] ".utf8) }
         line += Self.rendered(argv.first ?? [], CStrs.debug)
         for argument in argv.dropFirst() {
             line += [UInt8(ascii: " ")] + (Self.rendered(argument, PathText.debug))
@@ -80,10 +81,10 @@ extension ProcessCommand {
             DynDebug { (inner: Formatter) in Formatter.debugTuple(inner, Str("Some"), [shown]) }
         }
         func stream(_ stdio: ProcessStdio) -> DynDebug {
-            some(DynDebug { (inner: Formatter) in inner.written(stdio.platformName) })
+            some(DynDebug { (inner: Formatter) in stdio.platformDebug(inner) })
         }
         var fields: [(Str, DynDebug)] = [
-            (Str("program"), cString(argv.first ?? [])),
+            (Str("program"), cString(program)),
             (Str("args"), DynDebug { (inner: Formatter) in
                 let list = inner.debugList()
                 for argument in self.argv { list.entry(cString(argument)) }
@@ -91,10 +92,25 @@ extension ProcessCommand {
             }),
         ]
         if !unchanged { fields.append((Str("env"), environmentDebug())) }
+        func number<Held: FixedWidthInteger>(_ value: Held) -> DynDebug {
+            some(DynDebug { (inner: Formatter) in Integer<Held>.Debug.fmt(value, inner) })
+        }
         if let cwd { fields.append((Str("cwd"), some(cString(cwd)))) }
+        if let uid { fields.append((Str("uid"), number(uid))) }
+        if let gid { fields.append((Str("gid"), number(gid))) }
+        if let groups {
+            fields.append((Str("groups"), some(DynDebug { (inner: Formatter) in
+                let list = inner.debugList()
+                for group in groups {
+                    list.entry(DynDebug { (held: Formatter) in Integer<UInt32>.Debug.fmt(group, held) })
+                }
+                return list.finish()
+            })))
+        }
         if let stdin { fields.append((Str("stdin"), stream(stdin))) }
         if let stdout { fields.append((Str("stdout"), stream(stdout))) }
         if let stderr { fields.append((Str("stderr"), stream(stderr))) }
+        if let pgroup { fields.append((Str("pgroup"), number(pgroup))) }
         if Self.namesPidfd {
             fields.append((Str("create_pidfd"), DynDebug { (inner: Formatter) in Boolean.Debug.fmt(false, inner) }))
         }

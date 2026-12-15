@@ -375,6 +375,43 @@ open class Future<Output> {
         return polled
     }
 
+    /// Gives the future what `glue` drops, once its body ends, however it ends, or after what it
+    /// took where it is dropped before then. Says whether the future is not yet polled, as one
+    /// that is takes nothing more.
+    func holdUnpolled(_ glue: @escaping () -> Void) -> Bool {
+        guard case .unstarted = stage else { return false }
+        let inner = replaceableContents()
+        let dropped = { () in
+            do {
+                inner.drop()
+            }
+            glue()
+        }
+        let completed = Ended(message: asyncResumedAfterCompletion, payload: .literal)
+        exchange = Future(
+            { (resumed: Resumption) throws(Panic) -> Poll<Output> in
+                guard case .polled(let context, let location) = resumed else {
+                    dropped()
+                    return .pending
+                }
+                let polled: Poll<Output>
+                do {
+                    if let location {
+                        polled = inner.poll(context, at: location)
+                    } else {
+                        polled = inner.poll(context)
+                    }
+                }
+                if polled.isReady { glue() }
+                return polled
+            },
+            dropUnstarted: dropped,
+            afterCompletion: completed,
+            afterPanic: Ended(message: asyncResumedAfterPanicking, payload: .literal)
+        )
+        return true
+    }
+
     /// Drops the future. One that has ended holds nothing, one that never started drops what it
     /// took, and one that is started unwinds from where it stopped, which drops what was alive
     /// there: a destructor that panics there panics out of the drop.

@@ -27,7 +27,8 @@ let package = Package(
         .library(name: "RydshiftMirror", type: .static, targets: ["RydshiftMirror"]),
     ] + appleProducts,
     targets: appleTargets + [
-        // What Linux's C library declares only for GNU's extensions, which the mirror calls there.
+        // What Linux's C library declares only for GNU's extensions, which the mirror calls there,
+        // and what a forked child calls on every platform.
         .target(name: "RydshiftSystem", path: "Sources/RydshiftSystem"),
         .target(name: "RydshiftMirror", dependencies: ["RydshiftSystem"], path: "Sources/RydshiftMirror"),
         // Replays Rust's text of floats, which `tooling/oracles/std_oracle`'s

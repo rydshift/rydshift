@@ -14,6 +14,7 @@ export {
 export { endMainThread, endPanickedMainThread } from "../main-thread-end.ts";
 export {
 	commandArg,
+	commandArg0,
 	commandArgs,
 	commandCurrentDir,
 	commandEnv,
@@ -23,18 +24,27 @@ export {
 	commandGetCurrentDir,
 	commandGetEnvClear,
 	commandGetProgram,
+	commandGid,
 	commandNew,
+	commandSetsid,
 	commandStderr,
 	commandStdin,
 	commandStdout,
+	commandUid,
 	dropCommand,
 } from "../command.ts";
-export { commandOutput, commandStatus } from "../spawn.ts";
+export { commandGetArgs, commandGetEnvs } from "../command-iterators.ts";
+export { commandExec, commandOutput, commandStatus } from "../spawn.ts";
 export {
-	dropStdio, stdioFromChildStream, stdioFromFile, stdioFromStderr, stdioFromStdout, stdioInherit, stdioNull, stdioPiped,
+	dropStdio, stdioFromFile, stdioFromStderr, stdioFromStdout, stdioInherit, stdioNull, stdioPiped,
 } from "../stdio.ts";
-export { childId, childKill, childTryWait, childWait, childWaitWithOutput, commandSpawn, dropChild } from "../child.ts";
-export { dropChildStream } from "../child-pipe.ts";
+export {
+	childId, childKill, childKillProcessGroup, childSendProcessGroupSignal, childSendSignal, childTryWait, childWait, childWaitWithOutput, commandSpawn, dropChild,
+} from "../child.ts";
+export {
+	descriptorBorrowRaw, descriptorFromNumber, descriptorTryClone, dropDescriptor, pipe,
+} from "../../fs/descriptors.ts";
+export { fchown } from "../../fs/functions.ts";
 export {
 	exitStatusCode,
 	exitStatusContinued,

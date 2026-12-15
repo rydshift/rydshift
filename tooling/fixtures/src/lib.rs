@@ -46,7 +46,10 @@
     rt,
     libstd_sys_internals,
     waker_fn,
-    waker_from_fn_ptr
+    waker_from_fn_ptr,
+    process_setsid,
+    unix_send_signal,
+    unix_kill_process_group
 )]
 #![expect(
     internal_features,
@@ -133,6 +136,7 @@ pub mod control_flow;
 pub mod custom_try;
 pub mod default_iterators;
 pub mod deprecated_error_methods;
+pub mod descriptors;
 pub mod drop_wrappers;
 pub mod dyn_operators;
 pub mod env_access;

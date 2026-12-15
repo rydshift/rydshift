@@ -13,6 +13,7 @@ import { errorNumber } from "./descriptors.ts";
 import { type ExitStatus, waitStatus } from "./exit-status.ts";
 import { type Handed, handed } from "./handed.ts";
 import { type Output, written } from "./output.ts";
+import { exitAs } from "../io/io.ts";
 import type { DenoCommandOptions, DenoOutput, DenoStdio } from "./deno.ts";
 import { pipedRun } from "./piped.ts";
 import { DEFAULT_PATH, searched } from "./search.ts";
@@ -154,10 +155,12 @@ function nodeRun(host: NonNullable<SpawningProcess["getBuiltinModule"]>, given: 
 	return ok({ status: waitStatus(result.status, result.signal), stdout: result.stdout, stderr: result.stderr });
 }
 
-/** The child's streams, where the host hands each itself: none is of something the program holds. */
+/** The child's streams, where the host hands each itself: none is of something the program holds,
+ * and the child is given nothing only the worker gives. */
 type Streams = [PlainStdio, PlainStdio, PlainStdio];
 
-function plain(streams: Handed["streams"]): Streams | undefined {
+function plain(command: Command, streams: Handed["streams"]): Streams | undefined {
+	if (command.asksWorker()) return undefined;
 	const [stdin, stdout, stderr] = streams;
 	if (typeof stdin !== "string" || typeof stdout !== "string" || typeof stderr !== "string") return undefined;
 	return [stdin, stdout, stderr];
@@ -176,7 +179,7 @@ function run(given: Handed, streams: Streams): Result<Ran, IoError> {
 export function commandStatus(command: Command): Result<ExitStatus, IoError> {
 	const given = handed(command, "inherit", "inherit");
 	if (!given.ok) return given;
-	const streams = plain(given.value.streams);
+	const streams = plain(command, given.value.streams);
 	if (streams === undefined) {
 		const child = commandSpawn(command);
 		if (!child.ok) return child;
@@ -188,11 +191,24 @@ export function commandStatus(command: Command): Result<ExitStatus, IoError> {
 	return ran.ok ? ok(ran.value.status) : ran;
 }
 
+/**
+ * `CommandExt::exec`: no host gives a program another's place, so the program runs as a child with
+ * the streams of this one, which then ends as it did, what its standard output still held lost with
+ * it. Gives back what kept the program from starting.
+ */
+export function commandExec(command: Command): IoError {
+	const child = commandSpawn(command);
+	if (!child.ok) return child.error;
+	dropChild(child.value);
+	const status = childWait(child.value);
+	return status.ok ? exitAs(status.value) : status.error;
+}
+
 /** `output`: standard input empty and the others piped unless told otherwise, read to their end. */
 export function commandOutput(command: Command): Result<Output, IoError> {
 	const given = handed(command, "pipe", "ignore");
 	if (!given.ok) return given;
-	const streams = plain(given.value.streams);
+	const streams = plain(command, given.value.streams);
 	if (streams === undefined) {
 		const child = spawned(command, "pipe", "ignore");
 		return child.ok ? childWaitWithOutput(child.value) : child;

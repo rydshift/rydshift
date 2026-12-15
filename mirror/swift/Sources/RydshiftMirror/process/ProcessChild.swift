@@ -26,13 +26,21 @@ public final class ProcessHandle: @unchecked Sendable {
     }
 
     /// A child that was waited for is gone, and its number may be another's: nothing is sent.
-    func kill() -> RustResult<(), IoError> {
+    func kill() -> RustResult<(), IoError> { signaled(SIGKILL) }
+
+    /// `send_signal`: nothing where the child was waited for, as its number may be another's.
+    func signaled(_ signal: Int32) -> RustResult<(), IoError> {
         if status != nil { return .ok(()) }
         #if canImport(Darwin)
-            return FsCalls.unit(FsCalls.checked(Darwin.kill(pid, SIGKILL)))
+            return FsCalls.unit(FsCalls.checked(Darwin.kill(pid, signal)))
         #else
-            return FsCalls.unit(FsCalls.checked(Glibc.kill(pid, SIGKILL)))
+            return FsCalls.unit(FsCalls.checked(Glibc.kill(pid, signal)))
         #endif
+    }
+
+    func groupSignaled(_ signal: Int32) -> RustResult<(), IoError> {
+        if status != nil { return .ok(()) }
+        return FsCalls.unit(FsCalls.checked(killpg(pid, signal)))
     }
 }
 
@@ -84,6 +92,18 @@ extension Process {
     public static func childId(_ child: ProcessChild) -> UInt32 { UInt32(bitPattern: child.handle.pid) }
 
     public static func childKill(_ child: MutRef<ProcessChild>) -> RustResult<(), IoError> { child.value.handle.kill() }
+
+    public static func childSendSignal(_ child: ProcessChild, _ signal: Int32) -> RustResult<(), IoError> {
+        child.handle.signaled(signal)
+    }
+
+    public static func childSendProcessGroupSignal(_ child: ProcessChild, _ signal: Int32) -> RustResult<(), IoError> {
+        child.handle.groupSignaled(signal)
+    }
+
+    public static func childKillProcessGroup(_ child: MutRef<ProcessChild>) -> RustResult<(), IoError> {
+        child.value.handle.groupSignaled(SIGKILL)
+    }
 
     /// `wait`: the child's input closes first, so that a child that reads it to its end ends.
     public static func childWait(_ child: MutRef<ProcessChild>) -> RustResult<ProcessExitStatus, IoError> {

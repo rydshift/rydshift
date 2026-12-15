@@ -153,6 +153,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 );
             }
         }
+        // What owns a descriptor is made of another that does as it is.
+        if owns_descriptor(target) && owns_descriptor(source) {
+            return value;
+        }
         // A child's stream is made of a descriptor the program holds.
         if matches!(target, Type::Std(StdType::Process(ProcessType::Stdio), _))
             && let Some(member) = stream_maker(source)
@@ -440,16 +444,24 @@ pub(crate) fn signed_number(magnitude: u128, negative: bool) -> f64 {
     if negative { -value } else { value }
 }
 
+/// Whether a value of `ty` owns a descriptor, which the runtime holds as a file however it is held.
+fn owns_descriptor(ty: &Type) -> bool {
+    match ty {
+        Type::Std(StdType::Fs(FsType::File), _) => true,
+        Type::Std(StdType::Process(held), _) => {
+            held.is_descriptor() && *held != ProcessType::BorrowedFd
+        }
+        _ => false,
+    }
+}
+
 /// The runtime's function that makes a child's stream of a value of type `source`, where one does.
 fn stream_maker(source: &Type) -> Option<&'static str> {
     let Type::Std(held, _) = source else {
         return None;
     };
     match held {
-        StdType::Fs(FsType::File) => Some("stdioFromFile"),
-        StdType::Process(
-            ProcessType::ChildStdin | ProcessType::ChildStdout | ProcessType::ChildStderr,
-        ) => Some("stdioFromChildStream"),
+        _ if owns_descriptor(source) => Some("stdioFromFile"),
         StdType::Stdout => Some("stdioFromStdout"),
         StdType::Stderr => Some("stdioFromStderr"),
         _ => None,

@@ -2,6 +2,7 @@
 
 use super::std_methods::{RangeBoundsMethod, StdTraitMethod, StdTraitMethodName, WakeMethod};
 use crate::std_item::StdTrait;
+use crate::std_item::descriptors::DescriptorTrait;
 use crate::std_item::fmt::{FmtTrait, Written};
 use crate::std_item::hasher::HasherMethod;
 use crate::std_item::io::{BufReadMethod, IoReadMethod, IoWriteMethod, SeekMethod};
@@ -163,6 +164,10 @@ impl StdTraitMethod {
             _ if let Some(method) = HasherMethod::of_path(path) => Self {
                 trait_id: StdTrait::Hasher,
                 method: StdTraitMethodName::Hasher(method),
+            },
+            _ if let Some(descriptor) = DescriptorTrait::of_method(path) => Self {
+                trait_id: StdTrait::Descriptor(descriptor),
+                method: StdTraitMethodName::Descriptor(descriptor),
             },
             _ => {
                 let view = ViewTrait::of_method(path)?;

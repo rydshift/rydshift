@@ -12,4 +12,31 @@ extension Formatter {
         alternate = true
         return Integer<Swift.UInt>.LowerHex.fmt(address, self)
     }
+
+    /// `fmt::Pointer` of a pointer to `length` elements or bytes: its address beside that.
+    public func lengthPointer(_ address: Swift.UInt, _ length: Swift.UInt) -> FmtResult {
+        widePointer(
+            address, DynDebug { (field: Formatter) in Integer<Swift.UInt>.Debug.fmt(length, field) })
+    }
+
+    /// `fmt::Pointer` of a pointer to a trait object: its address beside its vtable's, as
+    /// `DynMetadata` writes itself.
+    public func objectPointer(_ address: Swift.UInt, _ vtable: Swift.UInt) -> FmtResult {
+        widePointer(
+            address,
+            DynDebug { (field: Formatter) in
+                Formatter.debugTuple(
+                    field, Str("DynMetadata"),
+                    [DynDebug { (held: Formatter) in held.pointer(vtable) }])
+            })
+    }
+
+    private func widePointer(_ address: Swift.UInt, _ metadata: DynDebug) -> FmtResult {
+        Formatter.debugStruct(
+            self, Str("Pointer"),
+            [
+                (Str("addr"), DynDebug { (field: Formatter) in field.pointer(address) }),
+                (Str("metadata"), metadata),
+            ])
+    }
 }

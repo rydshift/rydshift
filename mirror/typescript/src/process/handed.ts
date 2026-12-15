@@ -57,6 +57,8 @@ function hostEnvironment(pairs: readonly (readonly [OsBytes, OsBytes])[]): Recor
  * where it is named without one. */
 export interface Handed {
 	readonly program: string;
+	/** What the program is told it is called. */
+	readonly called: string;
 	readonly args: string[];
 	readonly env: Record<string, string>;
 	readonly cwd: string | undefined;
@@ -76,14 +78,15 @@ export function handed(command: Command, fallback: Stdio, stdin: Stdio): Result<
 	const pairs = environment(command);
 	if (command.sawNul) return err(sawNul());
 	try {
-		const [program, ...args] = command.argv.map(text);
-		if (program === undefined) return err(sawNul());
+		const program = text(command.program);
+		const [called = program, ...args] = command.argv.map(text);
 		const env = hostEnvironment(pairs);
-		// Rust runs `execvp` in the child where the command set or removed `PATH`, and
+		// Rust runs `execvp` in the child where the command cleared the environment or changed `PATH`, and
 		// `posix_spawnp` in the parent otherwise.
-		const search = (command.sawPath ? env.PATH : ownPath()) ?? DEFAULT_PATH;
+		const search = (command.changedPath() ? env.PATH : ownPath()) ?? DEFAULT_PATH;
 		return ok({
 			program,
+			called,
 			args,
 			env,
 			cwd: command.cwd === undefined ? undefined : text(command.cwd),

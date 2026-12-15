@@ -464,6 +464,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdIterator::Draining(_)
             | StdIterator::HashDrain
             | StdIterator::ReadDir
+            | StdIterator::CommandArgs
+            | StdIterator::CommandEnvs
             | StdIterator::Borrowing(
                 Lender::ChunksMut
                 | Lender::OptionMut

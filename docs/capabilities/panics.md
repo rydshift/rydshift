@@ -7,6 +7,7 @@ Panics and where they are reported, unwinding and aborting, and how a program's 
 | `fixtures::begun_panics` | held | held | not held | not held |
 | `fixtures::bin::binary_cleanup_abort` | held | held | not held | not held |
 | `fixtures::bin::binary_drop_panic` | held | held | not held | not held |
+| `fixtures::bin::binary_exec_replaces` | held | held | not held | not held |
 | `fixtures::bin::binary_exit_code` | held | held | not held | not held |
 | `fixtures::bin::binary_exit_skips_drops` | held | held | not held | not held |
 | `fixtures::bin::binary_exit_status` | held | held | not held | not held |
@@ -39,10 +40,12 @@ Panics and where they are reported, unwinding and aborting, and how a program's 
 | `fixtures::track_caller_map` | held | held | not held | not held |
 | `fixtures::track_caller_values` | held | held | not held | not held |
 | `fixtures::tracked_consumers` | held | held | not held | not held |
+| `fixtures::tracked_everywhere` | held | held | not held | not held |
 | `fixtures::tracked_folds` | held | held | not held | not held |
 | `fixtures::tracked_library_calls` | held | held | not held | not held |
 | `fixtures::mapped_closure_sites` | held | held | not held | not held |
 | `fixtures::relayed_closures` | held | held | not held | not held |
+| `fixtures::unwind_callables` | held | held | not held | not held |
 | `fixtures::unwind_safety` | held | held | not held | not held |
 | `fixtures_abort::bin::abort_in_library` | held | held | not held | not held |
 | `fixtures_abort::bin::abort_island` | held | held | not held | not held |
@@ -52,6 +55,7 @@ Panics and where they are reported, unwinding and aborting, and how a program's 
 | `fixtures_abort::bin::abort_thread` | held | held | not held | not held |
 | `testground::bin::cleanup_abort` | held | held | not held | not held |
 | `testground::bin::drop_panic` | held | held | not held | not held |
+| `testground::bin::exec_replaces` | held | held | not held | not held |
 | `testground::bin::exit_code` | held | held | not held | not held |
 | `testground::bin::exit` | held | held | not held | not held |
 | `testground::bin::infallible` | held | held | not held | not held |
@@ -64,12 +68,14 @@ Panics and where they are reported, unwinding and aborting, and how a program's 
 | `testground::bin::result_ok` | held | held | not held | not held |
 | `testground::bin::unwinds` | held | held | not held | not held |
 | `testground::bin::uses_library` | held | held | not held | not held |
+| `testground::callables_unwound` | held | held | not held | not held |
 | `testground::caller_sites` | held | held | not held | not held |
 | `testground::closure_callers` | held | held | not held | not held |
 | `testground::exit_reports` | held | held | not held | not held |
 | `testground::panic_sites` | held | held | not held | not held |
 | `testground::payload_panics` | held | held | not held | not held |
 | `testground::thread_exit` | held | held | not held | not held |
+| `testground::tracked_callers` | held | held | not held | not held |
 | `testground_abort::bin::in_library` | held | held | not held | not held |
 | `testground_abort::bin::island` | held | held | not held | not held |
 | `testground_abort::bin::panicked` | held | held | not held | not held |

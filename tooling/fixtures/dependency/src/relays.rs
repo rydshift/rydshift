@@ -59,6 +59,10 @@ impl<Call: FnMut(u8) -> u32> Runner<Call> {
 }
 
 /// Calls `call` from one place, hands it to the standard library from two, and calls it again.
+#[expect(
+    clippy::unnecessary_map_on_constructor,
+    reason = "`Option::map` is one of the two places of the standard library `call` is handed to"
+)]
 pub fn several<Call: Fn(u8) -> u32 + Copy>(call: Call) -> Vec<u32> {
     let mut answers = vec![call(1)];
     answers.extend(Some(2).map(call));

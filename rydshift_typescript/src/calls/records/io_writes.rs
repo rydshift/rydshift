@@ -32,10 +32,8 @@ enum RuntimeWriter {
     CursorSlice,
     /// `io::Sink` and `io::Empty`, and shared references to them.
     Sink,
-    /// A file, or a shared one.
+    /// A file, a child's standard input or a pipe's end, or a shared one.
     File,
-    /// A child's standard input, or a shared one.
-    ChildStdin,
 }
 
 /// Whether `ty` is `u8`.
@@ -69,16 +67,21 @@ impl RuntimeWriter {
                 mutable: false,
                 pointee,
             } if matches!(**pointee, Type::Std(StdType::Fs(FsType::File), _)) => Some(Self::File),
-            Type::Std(StdType::Process(ProcessType::ChildStdin), _) => Some(Self::ChildStdin),
+            Type::Std(StdType::Process(ProcessType::ChildStdin | ProcessType::PipeWriter), _) => {
+                Some(Self::File)
+            }
             Type::Reference {
                 mutable: false,
                 pointee,
             } if matches!(
                 **pointee,
-                Type::Std(StdType::Process(ProcessType::ChildStdin), _)
+                Type::Std(
+                    StdType::Process(ProcessType::ChildStdin | ProcessType::PipeWriter),
+                    _
+                )
             ) =>
             {
-                Some(Self::ChildStdin)
+                Some(Self::File)
             }
             Type::Std(StdType::Stdout | StdType::StdoutLock, _) => Some(Self::Stdout),
             Type::Std(StdType::Stderr | StdType::StderrLock, _) => Some(Self::Stderr),
@@ -181,7 +184,7 @@ impl RuntimeWriter {
             Self::CursorVec => "CursorVecWrite",
             Self::CursorSlice => "CursorSliceWrite",
             Self::Sink => "SinkWrite",
-            Self::File | Self::ChildStdin => "IoWrite",
+            Self::File => "IoWrite",
         }
     }
 
@@ -189,7 +192,6 @@ impl RuntimeWriter {
     const fn namespace(self) -> RuntimeValue {
         match self {
             Self::File => RuntimeValue::FsFile,
-            Self::ChildStdin => RuntimeValue::ProcessChildStdin,
             Self::Vec
             | Self::VecDeque
             | Self::Slice

@@ -145,6 +145,7 @@ extension IslandCodecs {
                     kinds.encode(kind, &writer)
                     IslandCodecs.text.encode(Str(bytes: Array(message.utf8)[...]), &writer)
                 case .custom(let kind, let error):
+                    writer.parts += 1
                     // A payload this crate's support keeps goes back to it. One another crate's
                     // keeps, in a slot of that crate's type, is the program's to this one, as any.
                     if let kept = error.value.kept, kept.entries.key.description == entries.key.description {
@@ -163,14 +164,17 @@ extension IslandCodecs {
                     kinds.encode(kind, &writer)
                     writer.number(IslandHostErrors.shared.lend(error.value))
                     IslandCodecs.text.encode(Str(bytes: Array(payload.identity.utf8)[...]), &writer)
-                    var value = IslandWriter()
+                    var value = writer.part()
                     payload.encode(&value)
+                    writer.took(value)
                     writer.length(value.bytes.count)
                     writer.raw(value.bytes[...])
                 }
             },
             decode: { (reader: inout IslandReader) -> IoError in
-                switch reader.number(UInt8.self) {
+                let form = reader.number(UInt8.self)
+                if form > 2 { reader.parts += 1 }
+                switch form {
                 case 0: return IoError(code: reader.number(Int32.self))
                 case 1: return IoError.fromKind(kinds.decode(&reader))
                 case 2:

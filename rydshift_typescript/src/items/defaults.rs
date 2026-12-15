@@ -292,7 +292,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 | StdType::IoSlice
                 | StdType::Fs(FsType::FileType | FsType::FileTimes)
                 // A wait status is its raw number.
-                | StdType::Process(ProcessType::ExitStatus)
+                | StdType::Process(ProcessType::ExitStatus | ProcessType::BorrowedFd)
                 | StdType::CStr(CStrType::FromBytesUntilNulError)
                 // An enum held as its variant's name is text, which nothing changes.
                 | StdType::FpCategory

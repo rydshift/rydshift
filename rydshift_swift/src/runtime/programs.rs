@@ -3,6 +3,7 @@
 //! value through it (`OwningProgram*.swift`).
 
 use rydshift_ir::operator::{BinaryOp, UnaryOp};
+use rydshift_ir::std_item::descriptors::DescriptorTrait;
 use rydshift_ir::types::StdAssociatedType;
 
 /// An operator of arithmetic, whose trait a value of the program's may implement: what a binary
@@ -247,6 +248,7 @@ pub(crate) enum ProgramName {
     RangeBounds,
     Termination,
     Any,
+    Descriptor(DescriptorTrait),
     /// An arithmetic operator's trait, `Add` and the rest.
     Operator(Arithmetic),
     /// An assigning operator's trait, `AddAssign` and the rest.
@@ -342,6 +344,11 @@ impl ProgramName {
             Self::RangeBounds => "ProgramRangeBounds",
             Self::Termination => "ProgramTermination",
             Self::Any => "ProgramAny",
+            Self::Descriptor(DescriptorTrait::AsFd) => "ProgramAsFd",
+            Self::Descriptor(DescriptorTrait::AsRawFd) => "ProgramAsRawFd",
+            Self::Descriptor(DescriptorTrait::FromRawFd) => "ProgramFromRawFd",
+            Self::Descriptor(DescriptorTrait::IntoRawFd) => "ProgramIntoRawFd",
+            Self::Descriptor(DescriptorTrait::IsTerminal) => "ProgramIsTerminal",
             Self::Operator(op) => match op {
                 Arithmetic::Add => "ProgramAdd",
                 Arithmetic::Sub => "ProgramSub",
@@ -396,7 +403,8 @@ impl ProgramName {
             | Self::FromStr
             | Self::FromIterator
             | Self::Sum
-            | Self::Product => Form::Made,
+            | Self::Product
+            | Self::Descriptor(DescriptorTrait::FromRawFd) => Form::Made,
             Self::BorrowSelf | Self::BorrowMutSelf | Self::FromSelf | Self::IntoSelf => {
                 Form::Itself
             }
@@ -457,7 +465,13 @@ impl ProgramName {
             | Self::DerefMutSelf
             | Self::IndexBySelf
             | Self::ToOwnedSelf
-            | Self::Any => Form::Held,
+            | Self::Any
+            | Self::Descriptor(
+                DescriptorTrait::AsFd
+                | DescriptorTrait::AsRawFd
+                | DescriptorTrait::IntoRawFd
+                | DescriptorTrait::IsTerminal,
+            ) => Form::Held,
         })
     }
 }

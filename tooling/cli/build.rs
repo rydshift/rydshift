@@ -175,6 +175,7 @@ fn suite_dispatch(
 fn host_has(facility: Facility) -> bool {
     match facility {
         Facility::FileLocks => cfg!(any(unix, windows)),
+        Facility::ChildSetup => cfg!(unix),
     }
 }
 

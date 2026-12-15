@@ -89,6 +89,10 @@ pub enum StdIterator {
     /// the paths a variable lists.
     Args,
     ArgsOs,
+    /// `process::CommandArgs` and `process::CommandEnvs`: a command's arguments, and the changes
+    /// it makes to its child's environment.
+    CommandArgs,
+    CommandEnvs,
     Vars,
     VarsOs,
     SplitPaths,
@@ -290,6 +294,8 @@ impl StdIterator {
             "std::path::Ancestors" => Self::PathAncestors,
             "std::env::Args" => Self::Args,
             "std::env::ArgsOs" => Self::ArgsOs,
+            "std::process::CommandArgs" => Self::CommandArgs,
+            "std::process::CommandEnvs" => Self::CommandEnvs,
             "std::env::Vars" => Self::Vars,
             "std::env::VarsOs" => Self::VarsOs,
             "std::env::SplitPaths" => Self::SplitPaths,

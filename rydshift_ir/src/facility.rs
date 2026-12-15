@@ -9,4 +9,8 @@ pub enum Facility {
     /// A file's advisory lock, `flock`: `File::lock`, `lock_shared`, their `try_` forms and
     /// `unlock`.
     FileLocks,
+    /// What a child is set up with before its program runs: code of the program's run in it, and
+    /// its supplementary groups, process group and root directory (`CommandExt`'s `pre_exec`,
+    /// `groups`, `process_group` and `chroot`).
+    ChildSetup,
 }

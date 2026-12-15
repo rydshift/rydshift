@@ -9,6 +9,7 @@ mod layouts;
 mod lending;
 mod names;
 pub(crate) mod owning;
+mod process;
 mod programs;
 mod reading;
 pub(crate) mod thrown;
@@ -24,6 +25,7 @@ pub(crate) use conversion::Conversion;
 pub(crate) use island::IslandType;
 pub(crate) use layouts::LayoutName;
 pub(crate) use lending::LendingName;
+pub(crate) use process::{CommandIterator, Descriptors, LentDescriptor};
 pub(crate) use programs::{Arithmetic, Form, ProgramName, SideHolder, SideMember, SideOf};
 pub(crate) use reading::Reading;
 pub(crate) use tries::Tries;
@@ -144,8 +146,7 @@ pub(crate) enum Runtime {
     SocketAddrV6,
     AddrParseError,
     TryReserveError,
-    /// Operating-system text and paths, what a path is made of, its iterators, its errors, and
-    /// the sides of a comparison of text.
+    /// Operating-system text and paths, their parts, iterators and errors, and text's sides.
     OsStrs,
     Paths,
     PathComponent,
@@ -163,8 +164,7 @@ pub(crate) enum Runtime {
     SplitPaths,
     VarError,
     JoinPathsError,
-    /// `proc_macro` outside a procedural macro: its functions, the empty stream, and the error
-    /// of expanding one.
+    /// `proc_macro` outside a procedural macro: its functions, empty stream and expansion error.
     ProcMacro,
     TokenStream,
     ExpandError,
@@ -181,9 +181,10 @@ pub(crate) enum Runtime {
     FsDirBuilder,
     FsFileTimes,
     FsTryLockError,
-    /// `std::process`'s command, streams, wait status and finished output, and a running child and
-    /// its streams.
+    /// `std::process`'s types, and the descriptors a pipe or the program holds.
     ProcessHeld(ProcessType),
+    Descriptors(Descriptors),
+    CommandIterator(CommandIterator),
     NormalizeError,
     BytesSide,
     CowSide,
@@ -490,7 +491,6 @@ pub(crate) enum Runtime {
     StdLocations,
     Location,
     OwnedProvided,
-    /// A declaration of the runtime's for islands.
     Island(IslandType),
     PanicHookInfo,
     IoError,

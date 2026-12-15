@@ -13,7 +13,7 @@ use super::shape::Formatted;
 use super::standard_kinds::Standard;
 use super::{ANY_WITNESS, ERROR_WITNESS, ITERATOR_VIEW, WITNESS};
 use crate::SwiftCodegen;
-use crate::runtime::{Reading, Runtime, Viewed};
+use crate::runtime::{Descriptors, LentDescriptor, Reading, Runtime, Viewed};
 use crate::swift::Type as SwiftType;
 
 impl SwiftCodegen<'_> {
@@ -140,6 +140,19 @@ impl SwiftCodegen<'_> {
                     Runtime::DynToString
                         .ty(Vec::new())
                         .member("ToString", Vec::new()),
+                )
+            }
+            (
+                TraitId::Std(StdTrait::Descriptor(asked)),
+                TraitId::Std(StdTrait::Descriptor(owner)),
+            ) if asked == owner
+                && supertraits.is_empty()
+                && let Some(lent) = LentDescriptor::of(owner) =>
+            {
+                Some(
+                    Runtime::Descriptors(Descriptors::Object(lent))
+                        .ty(Vec::new())
+                        .member(lent.witness_name(), Vec::new()),
                 )
             }
             // A compound assignment's object assigns through its own witness of its operator.

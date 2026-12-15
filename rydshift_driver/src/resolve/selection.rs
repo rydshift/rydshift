@@ -293,16 +293,20 @@ impl<'tcx> super::Resolver<'tcx> {
 /// The trait of `core` at `path`, as `std_path` writes it.
 pub(super) fn core_trait_at(tcx: TyCtxt<'_>, path: &'static str) -> Option<DefId> {
     super::caches::cached_core_trait(path, || {
-        let core = super::caches::cached_core_crate(|| {
+        let named = |name: &str| {
             tcx.crates(())
                 .iter()
-                .find(|krate| tcx.crate_name(**krate) == sym::core)
+                .find(|krate| tcx.crate_name(**krate).as_str() == name)
                 .copied()
-        })?;
+        };
+        let declaring = match path.split("::").next()? {
+            "core" => super::caches::cached_core_crate(|| named("core"))?,
+            other => named(other)?,
+        };
         // The trait's own name rules out nearly every other, so the whole path, which is written
         // anew for each trait it is asked of, is written for the few left.
         let name = path.rsplit("::").next()?;
-        tcx.traits(core)
+        tcx.traits(declaring)
             .iter()
             .find(|definition| {
                 tcx.opt_item_name(**definition)
@@ -419,7 +423,8 @@ fn std_trait_def_uncached(tcx: TyCtxt<'_>, trait_id: StdTrait) -> Option<DefId> 
         | StdTrait::IoWrite
         | StdTrait::RangeBounds
         | StdTrait::SliceIndex
-        | StdTrait::AtomicPrimitive => core_trait(tcx, trait_id),
+        | StdTrait::AtomicPrimitive
+        | StdTrait::Descriptor(_) => core_trait(tcx, trait_id),
         StdTrait::ToOwned => tcx.get_diagnostic_item(Symbol::intern("ToOwned")),
         StdTrait::IoRead => tcx.get_diagnostic_item(Symbol::intern("IoRead")),
         StdTrait::BufRead => tcx.get_diagnostic_item(Symbol::intern("IoBufRead")),

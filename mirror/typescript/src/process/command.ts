@@ -14,8 +14,16 @@ const WITH_NUL = ofText("<string-with-nul>");
 
 /** `process::Command`. */
 export class Command {
-	/** The program, then each argument: what `execvp` is given. */
+	/** The program `execvp` is given to find. */
+	readonly program: OsBytes;
+	/** What the program is told it is called, its own name unless `arg0` gave another, then each
+	 * argument. */
 	readonly argv: OsBytes[];
+	/** The user and the group the child runs as, the program's unless it was told. */
+	uid: number | undefined = undefined;
+	gid: number | undefined = undefined;
+	/** Whether the child starts a session of its own. */
+	setsid = false;
 	/** Whether `env_clear` was called, after which only what is set reaches the child. */
 	clear = false;
 	/** Each variable set or removed since, keyed by its name's bytes. */
@@ -26,12 +34,12 @@ export class Command {
 	stderr: Stdio | undefined = undefined;
 	/** Whether text it was given held a NUL byte, which makes running it fail. */
 	sawNul = false;
-	/** Whether `PATH` was set or removed, after which the program is searched for in the
-	 * child's environment. */
+	/** Whether `PATH` was set or removed. */
 	sawPath = false;
 
 	constructor(program: OsBytes) {
-		this.argv = [this.cString(program)];
+		this.program = this.cString(program);
+		this.argv = [this.program];
 	}
 
 	/** `os2c`: the bytes as a C string keeps them, or a stand-in where they hold a NUL byte. */
@@ -39,6 +47,16 @@ export class Command {
 		if (!bytes.includes(0)) return toOsString(bytes);
 		this.sawNul = true;
 		return toOsString(WITH_NUL);
+	}
+
+	/** `have_changed_path`: whether the program is searched for in the child's environment. */
+	changedPath(): boolean {
+		return this.sawPath || this.clear;
+	}
+
+	/** Whether the child is started with what only the worker's `spawn` gives it. */
+	asksWorker(): boolean {
+		return this.setsid || this.uid !== undefined || this.gid !== undefined || this.argv[0] !== this.program;
 	}
 
 	/** Whether nothing changes the environment the child is given. */
@@ -63,6 +81,27 @@ export function commandNew(program: readonly number[]): Command {
 
 export function commandArg(command: Command, argument: readonly number[]): Command {
 	command.argv.push(command.cString(argument));
+	return command;
+}
+
+/** `CommandExt::arg0`. */
+export function commandArg0(command: Command, argument: readonly number[]): Command {
+	command.argv[0] = command.cString(argument);
+	return command;
+}
+
+export function commandUid(command: Command, id: number): Command {
+	command.uid = id;
+	return command;
+}
+
+export function commandGid(command: Command, id: number): Command {
+	command.gid = id;
+	return command;
+}
+
+export function commandSetsid(command: Command, setsid: boolean): Command {
+	command.setsid = setsid;
 	return command;
 }
 
@@ -152,7 +191,7 @@ export function dropCommand(command: Command): undefined {
 }
 
 export function commandGetProgram(command: Command): OsBytes {
-	return command.argv[0] ?? toOsString(WITH_NUL);
+	return command.program;
 }
 
 export function commandGetCurrentDir(command: Command): Option<OsBytes> {
@@ -171,6 +210,11 @@ function byBytes(left: readonly number[], right: readonly number[]): number {
 		if (difference !== 0) return difference;
 	}
 	return left.length - right.length;
+}
+
+/** The changes to the environment, in the order of their names, as the `BTreeMap` holds them. */
+export function changes(command: Command): (readonly [OsBytes, OsBytes | undefined])[] {
+	return [...command.vars.values()].sort(([left], [right]) => byBytes(left, right));
 }
 
 /** `capture`: the environment the child is given where it changes, in the order of its names:

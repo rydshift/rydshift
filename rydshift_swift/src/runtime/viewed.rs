@@ -6,6 +6,7 @@
 //! otherwise, through the caller's impl (`iter/ConvertedWitnesses.swift`), and the slices
 //! iterators that hold their elements view (`iter/ElementsViewed.swift`).
 
+use super::process::LentDescriptor;
 use super::programs::Arithmetic;
 
 /// A declaration of the runtime's object views.
@@ -44,6 +45,7 @@ pub(crate) enum Viewed {
     /// A compound assignment's, by its operator.
     Assign(Arithmetic),
     Future,
+    Descriptor(LentDescriptor),
     CrossedClone,
     CrossedDebug,
     CrossedDefault,
@@ -83,6 +85,9 @@ impl Viewed {
             Self::Deref => "ViewedDeref",
             Self::DerefMut => "ViewedDerefMut",
             Self::ToString => "ViewedToString",
+            Self::Descriptor(LentDescriptor::AsFd) => "ViewedAsFd",
+            Self::Descriptor(LentDescriptor::AsRawFd) => "ViewedAsRawFd",
+            Self::Descriptor(LentDescriptor::IsTerminal) => "ViewedIsTerminal",
             Self::Hasher => "ViewedHasher",
             Self::BuildHasher => "ViewedBuildHasher",
             Self::IoWrite => "ViewedIoWrite",

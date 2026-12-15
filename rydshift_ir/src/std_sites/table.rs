@@ -515,6 +515,16 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
         StdPanicSite::Collections(CollectionsSite::VecDrainRange) => {
             (SiteFile::Library("library/alloc/src/vec/mod.rs"), 3007, 36)
         }
+        StdPanicSite::Library(LibrarySite::FileFromRawFd) => {
+            (SiteFile::Library("library/std/src/os/fd/raw.rs"), 184, 33)
+        }
+        StdPanicSite::Library(LibrarySite::DescriptorFromRawFd) => (
+            SiteFile::Compiled(
+                "/rustc/7189d39d9ce936881b8132c6addeaf3e295cd455/library/std/src/sys/fd/unix.rs",
+            ),
+            717,
+            23,
+        ),
         StdPanicSite::Library(LibrarySite::DurationNew) => {
             (SiteFile::Library("library/core/src/time.rs"), 281, 18)
         }

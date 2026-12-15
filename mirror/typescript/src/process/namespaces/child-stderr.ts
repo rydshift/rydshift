@@ -1,2 +1,2 @@
 // The `ProcessChildStderr` namespace: the records of `process::ChildStderr`.
-export { ChildPipeRead as IoRead, DebugChildStderr as Debug } from "../child-pipe.ts";
+export { DebugChildStderr as Debug } from "../../fs/descriptors.ts";

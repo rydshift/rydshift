@@ -1,8 +1,7 @@
-//! The witnesses of a `From` that hands on what it is made of: a child's stream over a descriptor,
-//! and a waker over what an `Arc` shares.
+//! The witnesses of a `From` that hands on what it is made of: a child's stream of a standard
+//! stream, and a waker over what an `Arc` shares.
 
 use rydshift_ir::call::{Proof, TraitId};
-use rydshift_ir::std_item::fs::FsType;
 use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
@@ -60,17 +59,13 @@ impl SwiftCodegen<'_> {
     }
 }
 
-/// The witness of a child's stream made of a descriptor the program holds.
+/// The witness of a child's stream made of standard output or standard error.
 pub(super) fn stream_from(source: &Type, target: &Type) -> Option<SwiftType> {
     let (Type::Std(held, _), Type::Std(StdType::Process(ProcessType::Stdio), _)) = (source, target)
     else {
         return None;
     };
     let name = match held {
-        StdType::Fs(FsType::File) => "FromFile",
-        StdType::Process(ProcessType::ChildStdin) => "FromChildStdin",
-        StdType::Process(ProcessType::ChildStdout) => "FromChildStdout",
-        StdType::Process(ProcessType::ChildStderr) => "FromChildStderr",
         StdType::Stdout => "FromStdout",
         StdType::Stderr => "FromStderr",
         _ => return None,

@@ -9,7 +9,7 @@ use rydshift_ir::types::{IntType, Ty, Type, Tys};
 use super::stepped;
 
 use crate::SwiftCodegen;
-use crate::runtime::{Reading, Runtime};
+use crate::runtime::{CommandIterator, Reading, Runtime};
 
 /// What code may ask of an iterator once it is the runtime's.
 #[derive(Clone, Copy)]
@@ -155,6 +155,8 @@ fn precise_iterator_class(kind: StdIterator, arguments: &[Type]) -> Option<Itera
         StdIterator::VarsOs => none(Runtime::EnvVarsOs),
         StdIterator::SplitPaths => none(Runtime::SplitPaths),
         StdIterator::ReadDir => none(Runtime::FsReadDir),
+        StdIterator::CommandArgs => none(Runtime::CommandIterator(CommandIterator::Args)),
+        StdIterator::CommandEnvs => none(Runtime::CommandIterator(CommandIterator::Envs)),
         StdIterator::Copied => one(Runtime::CopiedIter),
         // Generic at the reader it holds.
         StdIterator::IoBytes => Some(IteratorClass::of(

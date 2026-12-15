@@ -1,6 +1,7 @@
 //! The methods of the standard library's traits a call names.
 
 use crate::std_item::StdTrait;
+use crate::std_item::descriptors::DescriptorTrait;
 use crate::std_item::fmt::{FmtTrait, Written};
 use crate::std_item::hasher::HasherMethod;
 use crate::std_item::io::{BufReadMethod, IoReadMethod, IoWriteMethod, SeekMethod};
@@ -65,6 +66,8 @@ pub enum StdTraitMethodName {
     Report,
     /// `Wake::wake` or `wake_by_ref`.
     Wake(WakeMethod),
+    /// The one method of a trait of descriptors.
+    Descriptor(DescriptorTrait),
     /// `BuildHasher::build_hasher`: a hasher made by the impl.
     BuildHasher,
     /// `BuildHasher::hash_one`: the impl's own, or the hash of the value by a hasher it makes.

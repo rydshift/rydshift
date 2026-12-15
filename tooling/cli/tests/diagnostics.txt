@@ -6,7 +6,6 @@
 # `environment:` what the machine, the toolchain or the build's configuration causes.
 
 environment: rydshift: `rustup {}` failed: {}
-environment: rydshift: a package imports its dependencies from their packages, and the registry has no published translation of {} that `{}` uses: publish each first, and add its entry to the registry
 environment: rydshift: a plugin's crate installs one executable, and this one installed {}
 environment: rydshift: cannot keep the run: the variable {} is not UTF-8
 environment: rydshift: cannot keep the run: {error}
@@ -94,6 +93,7 @@ internal: rydshift: `Location::caller` reached ordinary unwind lowering
 internal: rydshift: `Location::caller` without its caller location
 internal: rydshift: `Ord::clamp` without its caller location
 internal: rydshift: `deref` of a `Cow` without the `ToOwned` it borrows by
+internal: rydshift: `fchown` without the descriptor it lends by `AsFd`
 internal: rydshift: `join_paths` without the iterator or the view of its items
 internal: rydshift: `{}` changed as it was analysed: it has no byte {}
 internal: rydshift: a `#[track_caller]` function as a value without its caller location
@@ -109,8 +109,10 @@ internal: rydshift: a `Zip` iterator's `Debug` without both item types
 internal: rydshift: a binding by mutable reference or out of a kept place was not lowered as a pattern
 internal: rydshift: a bound of an associated type a trait object does not name
 internal: rydshift: a call into `proc_macro` lost the operand no value of exists
+internal: rydshift: a call of a method of a trait of descriptors bypassed witness dispatch
 internal: rydshift: a call that gathers or extends without the location it hands
 internal: rydshift: a call through a vtable of a trait the crate does not declare
+internal: rydshift: a clone of an iterator the standard library makes none of
 internal: rydshift: a computed constant of which no module keeps the body
 internal: rydshift: a constant of a type that declares no const parameter for it
 internal: rydshift: a field read as a place by code that makes values first
@@ -130,8 +132,10 @@ internal: rydshift: a method of `Cow` called on no `Cow`
 internal: rydshift: a method of an impl with no place in the source
 internal: rydshift: a pin's `set` without its pin and value
 internal: rydshift: a pointer unsized through what holds no value of its last type
+internal: rydshift: a pointer without what it points to
 internal: rydshift: a provided method reached where the standard library calls it nowhere
 internal: rydshift: a reified function that owns what it captures
+internal: rydshift: a resolved standard impl of a trait of descriptors has no runtime record
 internal: rydshift: a slice's `SliceIndex` of no element
 internal: rydshift: a supertrait of a trait object its namespace declares no witness of
 internal: rydshift: a supertrait of a trait object leaves a type open
@@ -168,10 +172,13 @@ internal: rydshift: a standard type resolved without the type arguments it is wr
 internal: rydshift: a vector made without the layout it grows by
 internal: rydshift: a wrapper of the runtime's unsized as another thing
 internal: rydshift: an `Extend` of references without its items' `Clone`
+internal: rydshift: an `fchown` without the `AsFd` it is bound by
 internal: rydshift: an associated type of a bound this impl meets has no type
 internal: rydshift: an environment function without the `AsRef` it views its operand by
 internal: rydshift: an extension method of another trait
 internal: rydshift: an extension method resolved as a vector's
+internal: rydshift: an impl of a trait of descriptors of a type the standard library has none for
+internal: rydshift: an impl of a trait of descriptors through a pointer without the impl of what it reaches
 internal: rydshift: an index generic code is handed, of what is no slice or text
 internal: rydshift: an index generic code is handed, of what is no slice, vector or text
 internal: rydshift: an index generic code is handed, without its `SliceIndex`
@@ -355,7 +362,6 @@ internal: rydshift: a `main` that returns `{ty}` is not generated
 internal: rydshift: a `try_` method without its residual
 internal: rydshift: a borrow without the value it borrows
 internal: rydshift: a call without the value it borrows
-internal: rydshift: a clone of `ReadDir`, which has none
 internal: rydshift: a closure takes by value a part of a local that is not a field of it or of a box it holds
 internal: rydshift: a comparison is not an assignment
 internal: rydshift: a comparison used as an ordered choice

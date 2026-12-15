@@ -14,11 +14,12 @@ final class RcCounts: Sendable {
     let strongCount: Atomic<Swift.UInt>
     let weakCount: Atomic<Swift.UInt>
     /// The island's half of the allocation, once it is shared with one.
-    let link = AtomicLazyReference<IslandLink>()
+    let link: Synchronization.Mutex<IslandLink?>
 
     init() {
         strongCount = Atomic(1)
         weakCount = Atomic(0)
+        link = Synchronization.Mutex(nil)
     }
 
     /// The counts of an allocation an island gave the program `strong` strong references to:
@@ -26,12 +27,17 @@ final class RcCounts: Sendable {
     init(linked link: IslandLink, strong: Swift.UInt) {
         strongCount = Atomic(Self.linkedBit | strong)
         weakCount = Atomic(Self.linkedBit)
-        _ = self.link.storeIfNil(link)
+        self.link = Synchronization.Mutex(link)
+    }
+
+    /// The link, where the allocation is shared with an island.
+    var shared: IslandLink? {
+        link.withLock { (link: inout IslandLink?) -> IslandLink? in link }
     }
 
     /// The link of an allocation whose counts say it is shared.
     func linked() -> IslandLink {
-        guard let link = link.load() else {
+        guard let link = shared else {
             fatalError("rydshift: an allocation counted as shared with an island has no link to it")
         }
         return link
@@ -94,14 +100,24 @@ final class RcCounts: Sendable {
         return original & Self.linkedBit != 0 && linked().unwrapped(self)
     }
 
+    /// Makes an allocation the program holds the one reference to its own alone, to be changed: the
+    /// value's parts that were in the island's copy come back.
+    func sever() {
+        guard let link = shared else { return }
+        _ = link.changed(.releaseStrong, of: self)
+        self.link.withLock { (link: inout IslandLink?) in link = nil }
+        weakCount.store(0, ordering: .relaxed)
+        strongCount.store(1, ordering: .releasing)
+    }
+
     /// The program's own count changed by `change`, of an allocation shared with an island, whose
     /// link tells the island.
     func step(_ change: IslandChange) {
         switch change {
         case .retainStrong: _ = strongCount.wrappingAdd(1, ordering: .relaxed)
-        case .releaseStrong: _ = strongCount.wrappingSubtract(1, ordering: .acquiringAndReleasing)
+        case .releaseStrong, .handStrong: _ = strongCount.wrappingSubtract(1, ordering: .acquiringAndReleasing)
         case .retainWeak: _ = weakCount.wrappingAdd(1, ordering: .relaxed)
-        case .releaseWeak: _ = weakCount.wrappingSubtract(1, ordering: .acquiringAndReleasing)
+        case .releaseWeak, .handWeak: _ = weakCount.wrappingSubtract(1, ordering: .acquiringAndReleasing)
         }
     }
 

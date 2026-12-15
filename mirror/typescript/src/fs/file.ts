@@ -11,6 +11,9 @@ import { type HostFileSystem, withFs, withPath } from "./host.ts";
 import type { LockHandle } from "./locks.ts";
 import { Metadata, type Permissions } from "./metadata.ts";
 import type { PumpedOffset } from "./offsets.ts";
+import type { ChildPipe } from "../process/child-pipe.ts";
+import { fifoStats } from "./fifo.ts";
+import { fromRawOsError } from "../io/error.ts";
 
 /** What the handles of one open file share. */
 export class Description {
@@ -28,9 +31,12 @@ export class Description {
 	constructor(readonly append: boolean, readonly seekable: boolean) {}
 }
 
-/** `fs::File`: an open descriptor, the path it was opened at, and how it may be used. */
+/** An open descriptor, which a `fs::File` and each type of `std::os::fd` is (`descriptors.ts`): the
+ * path it was opened at, how it may be used, and the worker's pipe where it is an end of one. */
 export class File {
 	open = true;
+	/** The number the program knows a descriptor by that is not its own. */
+	reserved: number | undefined = undefined;
 
 	constructor(
 		readonly fd: number,
@@ -38,7 +44,17 @@ export class File {
 		readonly path: OsBytes,
 		readonly readable: boolean,
 		readonly writable: boolean,
+		readonly pipe: ChildPipe | undefined = undefined,
+		/** Whether `fd` is this one's own number, and not another's it shares or the worker's. */
+		readonly own = true,
 	) {}
+
+	/** The same descriptor, as another value that stands for it. */
+	again(): File {
+		const same = new File(this.fd, this.description, this.path, this.readable, this.writable, this.pipe, this.own);
+		same.reserved = this.reserved;
+		return same;
+	}
 }
 
 /** `fs::OpenOptions`, as `OpenOptions::new` makes it. */
@@ -153,19 +169,31 @@ export function fileCreateNew(path: OsBytes): Result<File, IoError> {
 
 export const fileOptions = openOptionsNew;
 
-/** `call` of the host's file system on `file`'s descriptor. */
+/** `call` of the host's file system on `file`'s descriptor, which is no pipe's. */
 export function onFile<T>(file: File, call: (fs: HostFileSystem, fd: number) => T): Result<T, IoError> {
 	return withFs((fs) => call(fs, file.fd));
 }
+
+/** Each descriptor whose number the program was told, by that number. */
+export const numbered = new Map<number, File>();
+
+const EINVAL = 22;
+
+/** What a pipe refuses of what only a file has. */
+const invalid = (): Result<undefined, IoError> => err(fromRawOsError(EINVAL));
 
 /** The drop of a file: its descriptor closed, a close that fails ignored, as Rust's `FileDesc`
  * ignores it. */
 export function dropFile(file: File): undefined {
 	if (!file.open) return undefined;
 	file.open = false;
+	const { reserved, pipe } = file;
+	// Rust's `OwnedFd` drop ignores what `close` reports, and writes nothing of it.
+	if (reserved !== undefined) withFs((fs) => fs.closeSync(reserved));
+	if (file.own || reserved !== undefined) numbered.delete(reserved ?? file.fd);
 	file.description.holders -= 1;
 	if (file.description.holders > 0) return undefined;
-	// Rust's `OwnedFd` drop ignores what `close` reports, and writes nothing of it.
+	if (pipe !== undefined) return pipe.close();
 	onFile(file, (fs, fd) => fs.closeSync(fd));
 	file.description.lock?.close();
 	file.description.pumped?.close();
@@ -173,6 +201,7 @@ export function dropFile(file: File): undefined {
 }
 
 export function fileSyncAll(file: File): Result<undefined, IoError> {
+	if (file.pipe !== undefined) return invalid();
 	return onFile(file, (fs, fd) => {
 		fs.fsyncSync(fd);
 		return undefined;
@@ -180,6 +209,7 @@ export function fileSyncAll(file: File): Result<undefined, IoError> {
 }
 
 export function fileSyncData(file: File): Result<undefined, IoError> {
+	if (file.pipe !== undefined) return invalid();
 	return onFile(file, (fs, fd) => {
 		fs.fdatasyncSync(fd);
 		return undefined;
@@ -187,6 +217,7 @@ export function fileSyncData(file: File): Result<undefined, IoError> {
 }
 
 export function fileSetLen(file: File, size: bigint): Result<undefined, IoError> {
+	if (file.pipe !== undefined) return invalid();
 	return onFile(file, (fs, fd) => {
 		fs.ftruncateSync(fd, Number(size));
 		return undefined;
@@ -194,6 +225,7 @@ export function fileSetLen(file: File, size: bigint): Result<undefined, IoError>
 }
 
 export function fileMetadata(file: File): Result<Metadata, IoError> {
+	if (file.pipe !== undefined) return ok(new Metadata(fifoStats(file.pipe)));
 	return onFile(file, (fs, fd) => new Metadata(fs.fstatSync(fd, { bigint: true })));
 }
 
@@ -201,10 +233,14 @@ export function fileMetadata(file: File): Result<Metadata, IoError> {
  * opened again would have an offset of its own, so the handles share the one descriptor. */
 export function fileTryClone(file: File): Result<File, IoError> {
 	file.description.holders += 1;
-	return ok(new File(file.fd, file.description, file.path, file.readable, file.writable));
+	return ok(new File(file.fd, file.description, file.path, file.readable, file.writable, file.pipe, false));
 }
 
 export function fileSetPermissions(file: File, permissions: Permissions): Result<undefined, IoError> {
+	if (file.pipe !== undefined) {
+		file.pipe.mode = permissions.mode & 0o7777;
+		return ok(undefined);
+	}
 	return onFile(file, (fs, fd) => {
 		fs.fchmodSync(fd, permissions.mode);
 		return undefined;

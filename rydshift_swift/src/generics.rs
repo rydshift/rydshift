@@ -30,7 +30,7 @@ use rydshift_ir::types::Type;
 use self::callables::callable;
 use crate::SwiftCodegen;
 use crate::drops::glues::{drop_glue_generic, drop_glue_name};
-use crate::runtime::{Reading, Runtime, Tries, Wakers};
+use crate::runtime::{Descriptors, Reading, Runtime, Tries, Wakers};
 use crate::swift::{Generic, Param, Requirement, Type as SwiftType};
 use crate::types::parameter;
 use crate::witnesses::shared_impls::Witnessed;
@@ -220,6 +220,9 @@ impl<'ir> SwiftCodegen<'ir> {
             TraitId::Std(StdTrait::ToString) => Runtime::ToStringWitness,
             TraitId::Std(StdTrait::Termination) => Runtime::TerminationWitness,
             TraitId::Std(StdTrait::Wake) => Runtime::Wakers(Wakers::WakeWitness),
+            TraitId::Std(StdTrait::Descriptor(descriptor)) => {
+                Runtime::Descriptors(Descriptors::Witness(descriptor))
+            }
             TraitId::Std(StdTrait::ToOwned) => Runtime::ToOwnedWitness,
             TraitId::Std(StdTrait::Index) => Runtime::IndexWitness,
             TraitId::Std(StdTrait::IndexMut) => Runtime::IndexMutWitness,

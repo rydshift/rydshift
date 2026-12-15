@@ -8,7 +8,9 @@
 
 /// `fs::File`: an open descriptor, closed as it drops.
 public struct FsFile {
-    let fd: Int32
+    public let fd: Int32
+
+    public init(fd: Int32) { self.fd = fd }
 
     /// The drop of a file: its descriptor closed, what `close` reports ignored, as Rust's
     /// `OwnedFd` ignores it.

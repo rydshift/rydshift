@@ -21,6 +21,10 @@ fn plain(value: u8) -> u32 {
     u32::from(value) + 1
 }
 
+#[expect(
+    clippy::needless_borrows_for_generic_args,
+    reason = "a reference of the closure is handed across as the closure is, a `Fn` of its own"
+)]
 pub fn main() {
     let tracked = #[track_caller]
     |value: u8| {

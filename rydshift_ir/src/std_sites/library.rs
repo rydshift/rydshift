@@ -237,6 +237,9 @@ sites! {
         EnvRemoveVar,
         /// `Command::stdin`, `stdout` and `stderr` making a `Stdio` of what they take.
         CommandStdinInto,
+        /// `File::from_raw_fd`, and that of a pipe's end or a `Stdio`, checking its number.
+        FileFromRawFd,
+        DescriptorFromRawFd,
         CommandStdoutInto,
         CommandStderrInto,
         /// `proc_macro`'s bridge, which every constructor of a span or a token asks and which a

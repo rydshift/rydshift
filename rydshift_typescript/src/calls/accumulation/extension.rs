@@ -411,6 +411,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::Cause
             | StdTraitMethodName::Report
             | StdTraitMethodName::Wake(_)
+            | StdTraitMethodName::Descriptor(_)
             | StdTraitMethodName::BuildHasher
             | StdTraitMethodName::HashOne
             | StdTraitMethodName::Hasher(_)

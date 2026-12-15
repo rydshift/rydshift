@@ -20,6 +20,7 @@ pub(super) fn witnessed_name(method: StdTraitMethodName) -> Option<&'static str>
         StdTraitMethodName::Wake(WakeMethod::Wake) => "wake",
         StdTraitMethodName::Wake(WakeMethod::WakeByRef) => "wakeByRef",
         StdTraitMethodName::BuildHasher => "buildHasher",
+        StdTraitMethodName::Descriptor(descriptor) => descriptor.runtime_method(),
         StdTraitMethodName::HashOne => "hashOne",
         StdTraitMethodName::Deref => "deref",
         StdTraitMethodName::DerefMut => "derefMut",
@@ -141,6 +142,7 @@ pub(super) fn takes_iterated(method: StdTraitMethodName) -> bool {
         | StdTraitMethodName::RangeBounds(_)
         | StdTraitMethodName::Report
         | StdTraitMethodName::Wake(_)
+        | StdTraitMethodName::Descriptor(_)
         | StdTraitMethodName::BuildHasher
         | StdTraitMethodName::HashOne => false,
     }

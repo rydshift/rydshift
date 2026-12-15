@@ -32,6 +32,7 @@ extension ProcessCommand {
             guard let value else { continue }
             line += Self.lossy(key) + [UInt8(ascii: "=")] + (try Self.rendered(value, PathText.debug)) + [UInt8(ascii: " ")]
         }
+        if argv.first != program { line += [UInt8(ascii: "[")] + (try Self.rendered(program, CStrs.debug)) + Swift.Array("] ".utf8) }
         line += try Self.rendered(argv.first ?? [], CStrs.debug)
         for argument in argv.dropFirst() {
             line += [UInt8(ascii: " ")] + (try Self.rendered(argument, PathText.debug))
@@ -82,7 +83,7 @@ extension ProcessCommand {
             some(DynDebug { (inner: Formatter) throws(Panic) in try stdio.platformDebug(inner) })
         }
         var fields: [(Str, DynDebug)] = [
-            (Str("program"), cString(argv.first ?? [])),
+            (Str("program"), cString(program)),
             (Str("args"), DynDebug { (inner: Formatter) throws(Panic) in
                 let list = try inner.debugList()
                 for argument in self.argv { try list.entry(cString(argument)) }
@@ -90,10 +91,25 @@ extension ProcessCommand {
             }),
         ]
         if !unchanged { fields.append((Str("env"), environmentDebug())) }
+        func number<Held: FixedWidthInteger>(_ value: Held) -> DynDebug {
+            some(DynDebug { (inner: Formatter) throws(Panic) in try Integer<Held>.Debug.fmt(value, inner) })
+        }
         if let cwd { fields.append((Str("cwd"), some(cString(cwd)))) }
+        if let uid { fields.append((Str("uid"), number(uid))) }
+        if let gid { fields.append((Str("gid"), number(gid))) }
+        if let groups {
+            fields.append((Str("groups"), some(DynDebug { (inner: Formatter) throws(Panic) in
+                let list = try inner.debugList()
+                for group in groups {
+                    try list.entry(DynDebug { (held: Formatter) throws(Panic) in try Integer<UInt32>.Debug.fmt(group, held) })
+                }
+                return try list.finish()
+            })))
+        }
         if let stdin { fields.append((Str("stdin"), stream(stdin))) }
         if let stdout { fields.append((Str("stdout"), stream(stdout))) }
         if let stderr { fields.append((Str("stderr"), stream(stderr))) }
+        if let pgroup { fields.append((Str("pgroup"), number(pgroup))) }
         if Self.namesPidfd {
             fields.append((Str("create_pidfd"), DynDebug { (inner: Formatter) throws(Panic) in try Boolean.Debug.fmt(false, inner) }))
         }

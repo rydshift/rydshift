@@ -4,6 +4,7 @@
 mod methods;
 
 use rydshift_ir::operator::{BinaryOp, UnaryOp};
+use rydshift_ir::std_item::descriptors::DescriptorTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -65,6 +66,7 @@ pub enum TraitRecordMember {
     ToString,
     Termination,
     Wake,
+    Descriptor(DescriptorTrait),
     SliceIndex,
     IntoIterator,
     From,
@@ -139,6 +141,7 @@ impl TraitRecordMember {
             Self::ToString => "ToString",
             Self::Termination => "Termination",
             Self::Wake => "Wake",
+            Self::Descriptor(descriptor) => descriptor.runtime_name(),
             Self::SliceIndex => "SliceIndex",
             Self::IntoIterator => "IntoIterator",
             Self::From => "From",
@@ -245,6 +248,8 @@ pub enum TraitMethod {
     Shr,
     ToOwned,
     ToString,
+    /// The method of a trait of `std::os::fd`, or `is_terminal`.
+    Descriptor(DescriptorTrait),
     Report,
     /// `BuildHasher::build_hasher`: the hasher the record makes.
     BuildHasher,
@@ -257,6 +262,7 @@ impl TraitMethod {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Add => "add",
+            Self::Descriptor(descriptor) => descriptor.runtime_method(),
             Self::AsMut => "asMut",
             Self::AsRef => "asRef",
             Self::Borrow => "borrow",

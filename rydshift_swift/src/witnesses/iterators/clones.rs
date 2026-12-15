@@ -320,8 +320,11 @@ impl SwiftCodegen<'_> {
                 );
                 None
             }
-            StdIterator::ReadDir => {
-                self.error(span, "rydshift: a clone of `ReadDir`, which has none");
+            StdIterator::ReadDir | StdIterator::CommandArgs | StdIterator::CommandEnvs => {
+                self.error(
+                    span,
+                    "rydshift: a clone of an iterator the standard library makes none of",
+                );
                 None
             }
             // Match indices are their class's; the other pieces the IR names alike are each

@@ -41,6 +41,7 @@ Where values are dropped, moved and cleaned up, and in what order. What each sta
 | `fixtures::param_pattern_drops` | held | held | not held | not held |
 | `fixtures::partial_moves` | held | held | not held | not held |
 | `fixtures::projected_drops` | held | held | not held | not held |
+| `fixtures::projection_glue` | held | held | not held | not held |
 | `fixtures::sort_layout` | held | held | not held | not held |
 | `fixtures::std_drop_cells` | held | held | not held | not held |
 | `fixtures::std_drop_choices` | held | held | not held | not held |
@@ -63,6 +64,7 @@ Where values are dropped, moved and cleaned up, and in what order. What each sta
 | `testground::drop_glue` | held | held | not held | not held |
 | `testground::drop_order` | held | held | not held | not held |
 | `testground::drops_library` | held | held | not held | not held |
+| `testground::glue_of_projections` | held | held | not held | not held |
 | `testground::iterated_drops` | held | held | not held | not held |
 | `testground::moves` | held | held | not held | not held |
 | `testground::temporaries` | held | held | not held | not held |

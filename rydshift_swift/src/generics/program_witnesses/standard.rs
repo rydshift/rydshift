@@ -92,6 +92,9 @@ pub(crate) fn std_program_witness(trait_id: StdTrait) -> Option<ProgramName> {
     if let Some((_, name)) = forwarded.iter().find(|(known, _)| *known == trait_id) {
         return Some(*name);
     }
+    if let StdTrait::Descriptor(descriptor) = trait_id {
+        return Some(ProgramName::Descriptor(descriptor));
+    }
     if let StdTrait::Binary(op) = trait_id {
         return Arithmetic::of(op).map(ProgramName::Operator);
     }

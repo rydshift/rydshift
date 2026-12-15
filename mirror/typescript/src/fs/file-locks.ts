@@ -16,8 +16,9 @@ function notSupported(call: string): IoError {
 }
 
 /** The handle `file`'s open description locks through, opened the first time it is locked, or
- * nothing where the host has no locks. */
+ * nothing where the host has no locks, or no descriptor of the pipe it is. */
 function handleOf(file: File): Result<LockHandle | undefined, IoError> {
+	if (file.pipe !== undefined) return ok(undefined);
 	if (file.description.lock !== undefined) return ok(file.description.lock);
 	const locks = hostLocks();
 	if (locks === undefined) return ok(undefined);
@@ -59,7 +60,7 @@ export const fileTryLockShared = (file: File): Result<undefined, TryLockError> =
 
 /** `unlock`: lets go of the lock the open file holds, which it need not hold. */
 export function fileUnlock(file: File): Result<undefined, IoError> {
-	if (file.description.lock === undefined) return hostLocks() === undefined ? err(notSupported("unlock")) : ok(undefined);
+	if (file.description.lock === undefined) return hostLocks() === undefined || file.pipe !== undefined ? err(notSupported("unlock")) : ok(undefined);
 	const { lock } = file.description;
 	return onFile(file, () => {
 		lock.unlockSync();

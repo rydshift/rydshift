@@ -15,7 +15,7 @@ import type { Ref } from "../lang/ref.ts";
 import { Debug as DebugI32 } from "../num/integer/namespaces/i32.ts";
 import type { Option } from "../option/option.ts";
 import { DebugOsStr } from "../path/display.ts";
-import { OS_BYTES } from "../path/os-str.ts";
+import { OS_BYTES, ofText } from "../path/os-str.ts";
 import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import { DebugSystemTime, SystemTime } from "../time/points.ts";
@@ -26,7 +26,8 @@ import { type BufReader, newBufReader } from "../io/buffered/reader.ts";
 import { type BufWriter, newBufWriter } from "../io/buffered/writer.ts";
 import { heldReach } from "../io/read/adapters.ts";
 import type { OsBytes } from "../path/os-str.ts";
-import { bytesOf, hostFs, hostPath, withPath } from "./host.ts";
+import { numberOf } from "./descriptors.ts";
+import { bytesOf, HOST_OS, hostFs, hostPath, withPath } from "./host.ts";
 import { NARROW_MODE } from "./metadata.ts";
 import { moved, movedTo, offsetOf, position } from "./offsets.ts";
 
@@ -34,6 +35,12 @@ const EINVAL = 22;
 const ESPIPE = 29;
 
 function readInto(file: File, buf: MutSlice<number>): Result<number, IoError> {
+	if (file.pipe !== undefined) {
+		const read = file.pipe.read(length(buf));
+		if (!read.ok) return read;
+		read.value.forEach((byte, index) => set(buf, index, byte));
+		return ok(read.value.length);
+	}
 	const scratch = new Uint8Array(length(buf));
 	const at = position(file);
 	const read = onFile(file, (fs, fd) => fs.readSync(fd, scratch, 0, scratch.length, at));
@@ -47,6 +54,7 @@ function readInto(file: File, buf: MutSlice<number>): Result<number, IoError> {
  * offset to the end, as `O_APPEND` does. */
 function writeFrom(file: File, bytes: Slice<number>): Result<number, IoError> {
 	const data = Uint8Array.from(arrayOf(bytes));
+	if (file.pipe !== undefined) return file.pipe.write(data);
 	const append = file.description.append;
 	const at = append ? null : position(file);
 	const written = onFile(file, (fs, fd) => fs.writeSync(fd, data, 0, data.length, at));
@@ -60,6 +68,7 @@ function writeFrom(file: File, bytes: Slice<number>): Result<number, IoError> {
 
 /** `buffer_capacity_required`: what is left of the file past the offset, where both are known. */
 function remaining(file: File): number | undefined {
+	if (file.pipe !== undefined) return undefined;
 	const metadata = fileMetadata(file);
 	if (!metadata.ok) return undefined;
 	const offset = offsetOf(file);
@@ -153,6 +162,7 @@ function seconds(time: SystemTime): number {
 
 /** `File::set_times`: each time set, and one left out kept as the file has it. */
 export function fileSetTimes(file: File, times: FileTimes): Result<undefined, IoError> {
+	if (file.pipe !== undefined) return ok(undefined);
 	const metadata = fileMetadata(file);
 	if (!metadata.ok) return metadata;
 	const accessed = times.accessed ?? new SystemTime(metadata.value.stats.atimeNs);
@@ -168,6 +178,7 @@ export const fileSetModified = (file: File, modified: SystemTime): Result<undefi
 
 /** The path the system says a descriptor reaches, its links followed, as `F_GETPATH` gives it. */
 function descriptorPath(file: File): number[] | undefined {
+	if (file.pipe !== undefined) return HOST_OS === "linux" ? ofText(`pipe:[${file.pipe.fd}]`) : undefined;
 	const fs = hostFs();
 	if (fs === undefined) return undefined;
 	try {
@@ -181,7 +192,7 @@ function descriptorPath(file: File): number[] | undefined {
 /** `File { fd, path, read, write }`, as `debug_path_fd` writes it; a path it cannot find, left out. */
 export const DebugFile: Debug<File> = {
 	fmt: (file, formatter: Formatter) => {
-		let built = fieldDebugStruct(debugStruct(formatter, "File"), "fd", file.fd, DebugI32);
+		let built = fieldDebugStruct(debugStruct(formatter, "File"), "fd", numberOf(file), DebugI32);
 		const path = descriptorPath(file);
 		if (path !== undefined) built = fieldDebugStruct(built, "path", path, DebugOsStr);
 		built = fieldDebugStruct(built, "read", file.readable, DebugBool);

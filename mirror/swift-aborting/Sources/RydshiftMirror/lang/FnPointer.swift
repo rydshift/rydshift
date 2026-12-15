@@ -73,14 +73,36 @@ public enum FnAddresses {
     }
 }
 
-/// A function pointer's `PartialEq` and `Eq`: equal to another of the same address.
-public struct FnPointerEq<Function>: PartialEqWitness {
+/// The standard library's impls for a function pointer, which compare, order, hash and write it by
+/// its address.
+public enum FnPointerImpls<Function>: PartialEqWitness, PartialOrdWitness, OrdWitness, HashWitness, PointerWitness,
+    DebugWitness
+{
     public typealias Value = FnPointer<Function>
     public typealias Other = FnPointer<Function>
+    public typealias Comparing = FnPointerImpls<Function>
 
     public static var isEq: Swift.Bool { true }
 
     public static func eq(_ value: Value, _ other: Other, at location: Location) -> Swift.Bool {
         value.address == other.address
+    }
+
+    public static func partialCmp(_ value: Value, _ other: Value, at location: Location) -> Ordering? {
+        Ordering.of(value.address, other.address)
+    }
+
+    public static func cmp(_ value: Value, _ other: Value) -> Ordering {
+        Ordering.of(value.address, other.address)
+    }
+
+    public static func hash<State, Hashing: HasherWitness>(
+        _ value: Value, _ state: MutRef<State>, _ hashing: Hashing.Type
+    ) where Hashing.Value == State {
+        Hashing.writeUsize(state, value.address)
+    }
+
+    public static func fmt(_ value: Value, _ formatter: Formatter) -> FmtResult {
+        formatter.pointer(value.address)
     }
 }

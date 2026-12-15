@@ -11,6 +11,7 @@ mod collections;
 mod conversion_members;
 mod conversions;
 mod defaults;
+pub(crate) mod descriptors;
 mod env;
 mod fmt_writes;
 mod forwarded;
@@ -283,6 +284,12 @@ impl SwiftCodegen<'_> {
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::Termination) =>
             {
                 self.termination_witness(proof, span)
+            }
+            ProofSource::Standard
+                if let TraitId::Std(StdTrait::Descriptor(descriptor)) =
+                    proof.trait_ref.trait_id =>
+            {
+                self.descriptor_witness(descriptor, proof, span)
             }
             ProofSource::Standard
                 if proof.trait_ref.trait_id == TraitId::Std(StdTrait::BuildHasher) =>

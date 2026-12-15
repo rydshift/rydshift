@@ -5,6 +5,7 @@
 
 use rydshift_ir::call::{Call, Proof, TraitId};
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::descriptors::DescriptorTrait;
 use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::process::{ProcessFunction, ProcessType, ProcessViewed};
 use rydshift_ir::std_item::traits::ViewTrait;
@@ -38,6 +39,7 @@ const fn may_panic(function: ProcessFunction) -> bool {
             | ProcessFunction::CommandStatus
             | ProcessFunction::CommandOutput
             | ProcessFunction::ChildWaitWithOutput
+            | ProcessFunction::BorrowedFdBorrowRaw
     )
 }
 
@@ -120,6 +122,9 @@ impl<'ir> Lowering<'ir, '_> {
                 .call(vec![held])
                 .tried();
         }
+        if function == ProcessFunction::Fchown {
+            self.lent_descriptor(call, arguments, &mut values, &mut dropped, span, out)?;
+        }
         let panics = if may_panic(function) {
             Panics::May
         } else {
@@ -132,6 +137,45 @@ impl<'ir> Lowering<'ir, '_> {
             span,
         )?;
         self.dropping_after(made, dropped, output, span)
+    }
+
+    /// `fchown`'s descriptor, lent by the `AsFd` it is bound by; what lends it drops as the call
+    /// returns.
+    fn lent_descriptor(
+        &mut self,
+        call: &'ir Call,
+        arguments: &'ir [Expression],
+        values: &mut [SwiftExpression],
+        dropped: &mut Vec<Statement>,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<()> {
+        let as_fd = TraitId::Std(StdTrait::Descriptor(DescriptorTrait::AsFd));
+        let proof = call
+            .proofs
+            .iter()
+            .find(|proof| proof.trait_ref.trait_id == as_fd);
+        let (Some(proof), Some(argument), Some(value)) =
+            (proof, arguments.first(), values.first_mut())
+        else {
+            self.module.error(
+                span,
+                "rydshift: `fchown` without the descriptor it lends by `AsFd`",
+            );
+            return None;
+        };
+        let held = if self.module.has_glue(&argument.ty, span)? {
+            let held = self.spill(value.clone(), out);
+            dropped.extend(self.module.drop_value(&argument.ty, held.clone(), span)?);
+            held
+        } else {
+            value.clone()
+        };
+        *value = SwiftExpression::TypeName(self.module.witness_type(proof, span)?)
+            .member("asFd")
+            .call(vec![held])
+            .tried();
+        Some(())
     }
 
     /// `args` or `envs` of the command and the iterable `arguments` hold, handed the witnesses

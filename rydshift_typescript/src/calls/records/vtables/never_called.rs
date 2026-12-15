@@ -44,6 +44,7 @@ impl<'a> TsCodegen<'_, 'a> {
             StdTrait::SliceIndex => return self.slice_index_object_record(object, span),
             StdTrait::Fmt(_)
             | StdTrait::Wake
+            | StdTrait::Descriptor(_)
             | StdTrait::Clone
             | StdTrait::Copy
             | StdTrait::PartialEq

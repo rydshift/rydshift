@@ -6,6 +6,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <sched.h>
+#include <spawn.h>
 #include <stdio.h>
 #include <sys/stat.h>
 #include <sys/syscall.h>
@@ -62,6 +63,8 @@ long rydshift_utime_omit(void) { return UTIME_OMIT; }
 int rydshift_rename_noreplace(const char *from, const char *to) {
     return (int)syscall(SYS_renameat2, AT_FDCWD, from, AT_FDCWD, to, RENAME_NOREPLACE);
 }
+
+int rydshift_spawn_setsid(void) { return POSIX_SPAWN_SETSID; }
 
 int rydshift_is_main_thread(void) { return getpid() == gettid(); }
 

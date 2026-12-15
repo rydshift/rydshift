@@ -128,6 +128,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 );
             }
             StdTraitMethodName::View(view) => return self.view_call(view, proof, arguments, span),
+            StdTraitMethodName::Descriptor(descriptor) => {
+                return self.descriptor_call(descriptor, proof, arguments, caller, span);
+            }
             StdTraitMethodName::ToString => return self.text_call(proof, arguments, span),
             StdTraitMethodName::ToOwned => return self.owned_call(proof, arguments, span),
             StdTraitMethodName::TypeId => return self.type_id_call(proof, arguments, span),
@@ -232,6 +235,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 StdTraitMethodName::Hasher(_)
                 | StdTraitMethodName::RangeBounds(_)
                 | StdTraitMethodName::Wake(_)
+                | StdTraitMethodName::Descriptor(_)
                 | StdTraitMethodName::IoRead(_)
                 | StdTraitMethodName::BufRead(_)
                 | StdTraitMethodName::Seek(_)
@@ -400,6 +404,7 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdTraitMethodName::RangeBounds(_)
             | StdTraitMethodName::Report
             | StdTraitMethodName::Wake(_)
+            | StdTraitMethodName::Descriptor(_)
             | StdTraitMethodName::BuildHasher
             | StdTraitMethodName::HashOne => None,
             StdTraitMethodName::Write(_)

@@ -17,6 +17,14 @@ public class BorrowedCapable<Witness: IteratorWitness>: Iter<Witness.Item> {
 
     override var programIterator: Any? { place }
 
+    /// The iterator of an object that owns what it steps, which `drop` drops as the object drops.
+    public func owning(_ drop: @escaping () -> Void) -> Self {
+        closureDrop = drop
+        return self
+    }
+
+    override func dropImpl() { dropClosure() }
+
     /// Where a method it forwards is called: `location`, where `Self` is the iterator, and
     /// otherwise `forwarded`, where Rust's `&mut` impl calls it.
     func site(_ forwarded: Location, _ location: Location) -> Location {

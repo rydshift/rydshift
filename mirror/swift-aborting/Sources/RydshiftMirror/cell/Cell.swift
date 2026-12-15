@@ -2,13 +2,20 @@
 /// `cell::Cell<T>`: a value changed through a shared reference. An object, so every reference to
 /// one reaches the same value.
 public final class Cell<Subject> {
-    /// What it holds, where it holds it itself.
-    private var held: Subject
+    /// What it holds, where it holds it itself: none of one in an island not read here yet.
+    private var held: Subject?
     /// Where it reads and writes what it holds otherwise: the cell of an array a cell of a slice
-    /// was unsized from, whose elements the two share.
-    private let place: MutRef<Subject>?
+    /// was unsized from, whose elements the two share, or an island the value is in.
+    var place: MutRef<Subject>?
+    /// What it is to the island it was lent to last.
+    var linked: LinkedCell<Subject>?
     public var value: Subject {
-        get { place?.value ?? held }
+        get {
+            guard let value = place?.value ?? held else {
+                fatalError("rydshift: a cell was read whose value an island has")
+            }
+            return value
+        }
         set {
             if let place {
                 place.value = newValue
@@ -17,12 +24,15 @@ public final class Cell<Subject> {
             }
         }
         _modify {
+            var reached = value
             if let place {
-                var reached = place.value
                 yield &reached
                 place.value = reached
             } else {
-                yield &held
+                // Moved out meanwhile, so what is changed is held once.
+                held = nil
+                defer { held = reached }
+                yield &reached
             }
         }
     }
@@ -31,6 +41,12 @@ public final class Cell<Subject> {
     public init(_ value: Subject) {
         self.held = value
         self.place = nil
+    }
+
+    /// A cell of an island's, whose value is read from there.
+    init(unread: Void) {
+        held = nil
+        place = nil
     }
 
     /// A cell whose value is what `place` reaches.
@@ -147,276 +163,6 @@ public final class Cell<Subject> {
     }
 }
 
-/// The borrows of a `RefCell`, which a cell of a trait object made of its value shares.
-final class BorrowFlag {
-    var count = 0
-}
-
-/// `cell::RefCell<T>`: a value borrowed through a shared reference, its borrows counted as they are
-/// made and dropped: many shared at once, or one mutable.
-public final class RefCell<Subject> {
-    /// What it holds, where it holds it itself.
-    private var held: Subject
-    /// Where it reads and writes what it holds otherwise: the cell of an array a cell of a slice
-    /// was unsized from, whose elements the two share.
-    private let place: MutRef<Subject>?
-    public internal(set) var value: Subject {
-        get { place?.value ?? held }
-        set {
-            if let place {
-                place.value = newValue
-            } else {
-                held = newValue
-            }
-        }
-        _modify {
-            if let place {
-                var reached = place.value
-                yield &reached
-                place.value = reached
-            } else {
-                yield &held
-            }
-        }
-    }
-    /// How many shared borrows there are, or -1 while there is a mutable one, which a cell of a
-    /// trait object made of this cell's value shares.
-    let flag: BorrowFlag
-    var borrows: Swift.Int {
-        get { flag.count }
-        set { flag.count = newValue }
-    }
-
-    /// `RefCell::new`.
-    public convenience init(_ value: Subject) {
-        self.init(value, flag: BorrowFlag())
-    }
-
-    init(_ value: Subject, flag: BorrowFlag) {
-        self.held = value
-        self.place = nil
-        self.flag = flag
-    }
-
-    /// A cell whose value is what `place` reaches, and whose borrows are `flag`.
-    init(placed place: MutRef<Subject>, flag: BorrowFlag) {
-        self.held = place.value
-        self.place = place
-        self.flag = flag
-    }
-
-    /// `RefCell::borrow`.
-    public func borrow(at location: Location) -> Ref<Subject> {
-        if borrows < 0 { Panics.raise("RefCell already mutably borrowed", at: location) }
-        return borrowAssumingAvailable()
-    }
-
-    /// A shared borrow after its caller has established that no mutable borrow exists.
-    private func borrowAssumingAvailable() -> Ref<Subject> {
-        borrows += 1
-        return Ref(read: { self.value }, retain: { self.borrows += 1 }, release: { self.borrows -= 1 })
-    }
-
-    /// `RefCell::borrow_mut`.
-    public func borrowMut(at location: Location) -> RefMut<Subject> {
-        if borrows != 0 { Panics.raise("RefCell already borrowed", at: location) }
-        borrows = -1
-        return RefMut(place: MutRef(get: { self.value }, set: { element in self.value = element }), release: { self.borrows = 0 })
-    }
-
-    /// `RefCell::try_borrow`: a shared borrow, or the error while a mutable one exists.
-    public func tryBorrow() -> RustResult<Ref<Subject>, BorrowError> {
-        borrows < 0 ? .err(BorrowError()) : .ok(borrowAssumingAvailable())
-    }
-
-    /// `RefCell::try_borrow_mut`: a mutable borrow, or the error while any borrow exists.
-    public func tryBorrowMut() -> RustResult<RefMut<Subject>, BorrowMutError> {
-        if borrows != 0 { return .err(BorrowMutError()) }
-        borrows = -1
-        return .ok(RefMut(place: MutRef(get: { self.value }, set: { element in self.value = element }), release: { self.borrows = 0 }))
-    }
-
-    public func intoInner() -> Subject { value }
-
-    /// `RefCell::swap`: the values swapped, this cell borrowed mutably, then `other`, so a cell
-    /// swapped with itself panics at the second.
-    public func swap(_ other: RefCell<Subject>) {
-        let mine = borrowMut(at: StdLocations.current.library.refCellSwapSelf)
-        defer { mine.release() }
-        let theirs = other.borrowMut(at: StdLocations.current.library.refCellSwapOther)
-        defer { theirs.release() }
-        let held = mine.place.value
-        mine.place.value = theirs.place.value
-        theirs.place.value = held
-    }
-
-    /// `RefCell::replace`: `mem::replace(&mut *self.borrow_mut(), t)`.
-    public func replace(_ replacement: Subject, at location: Location) -> Subject {
-        let guarded = borrowMut(at: location)
-        defer { guarded.release() }
-        let previous = guarded.place.value
-        guarded.place.value = replacement
-        return previous
-    }
-
-    /// `RefCell::replace_with`: the replacement made of a `&mut` of the value, borrowed for both.
-    public func replaceWith(_ replacing: (MutRef<Subject>) -> Subject, at location: Location) -> Subject {
-        let guarded = borrowMut(at: location)
-        defer { guarded.release() }
-        let replacement = replacing(guarded.place)
-        let previous = guarded.place.value
-        guarded.place.value = replacement
-        return previous
-    }
-
-    /// `replace_with` of a value an object of the runtime's, which its `&mut` is.
-    public func replaceWithObject(_ replacing: (Subject) -> Subject, at location: Location) -> Subject {
-        replaceWith({ (place: MutRef<Subject>) in replacing(place.value) }, at: location)
-    }
-
-    /// `RefCell::take`: the default made, then the value replaced by it.
-    public func take<Made: DefaultWitness>(_ making: Made.Type) -> Subject where Made.Value == Subject {
-        replace(Made.default(), at: StdLocations.current.library.refCellTake)
-    }
-
-    /// `Debug`: a struct of the value, or of `<borrowed>` while it is borrowed mutably.
-    public enum Debug<Held: DebugWitness>: DebugWitness where Held.Value == Subject {
-        public typealias Value = RefCell<Subject>
-
-        public static func fmt(_ value: RefCell<Subject>, _ formatter: Formatter) -> FmtResult {
-            guard value.borrows >= 0 else {
-                return Formatter.debugStruct(
-                    formatter, Str("RefCell"),
-                    [(Str("value"), DynDebug { (formatter: Formatter) in formatter.writeStr(Str("<borrowed>")) })])
-            }
-            let guarded = value.borrowAssumingAvailable()
-            defer { guarded.release() }
-            let held = guarded.value
-            return Formatter.debugStruct(
-                formatter, Str("RefCell"),
-                [(Str("value"), DynDebug { (formatter: Formatter) in Held.fmt(held, formatter) })])
-        }
-    }
-
-    /// `Clone`: a cell of a clone of the value, borrowed while it is cloned.
-    public enum Clone<Held: CloneWitness>: CloneWitness where Held.Value == Subject {
-        public typealias Value = RefCell<Subject>
-
-        public static func clone(_ value: RefCell<Subject>, at location: Location) -> RefCell<Subject> {
-            let guarded = value.borrow(at: location)
-            defer { guarded.release() }
-            return RefCell(Held.clone(guarded.value, at: location))
-        }
-
-        public static func cloneFrom(
-            _ value: inout RefCell<Subject>, _ source: RefCell<Subject>, at location: Location
-        ) {
-            let guarded = source.borrow(at: location)
-            defer { guarded.release() }
-            Held.cloneFrom(&value.value, guarded.value, at: location)
-        }
-    }
-
-    /// `PartialEq`: the values compared, each borrowed, the left first.
-    public enum PartialEq<Held: PartialEqWitness>: PartialEqWitness where Held.Value == Subject, Held.Other == Subject {
-        public typealias Value = RefCell<Subject>
-        public typealias Other = RefCell<Subject>
-
-        public static func eq(
-            _ value: RefCell<Subject>, _ other: RefCell<Subject>, at location: Location
-        ) -> Swift.Bool {
-            let left = value.borrow(at: location)
-            defer { left.release() }
-            let right = other.borrow(at: location)
-            defer { right.release() }
-            return Held.eq(left.value, right.value, at: location)
-        }
-    }
-
-    /// `PartialOrd`: both values borrowed for the whole comparison, the left first.
-    public enum PartialOrd<Held: PartialOrdWitness>: PartialOrdWitness where Held.Value == Subject, Held.Other == Subject {
-        public typealias Value = RefCell<Subject>
-        public typealias Other = RefCell<Subject>
-
-        static func compared<Result>(
-            _ value: RefCell<Subject>, _ other: RefCell<Subject>,
-            at location: Location,
-            _ compare: (Subject, Subject) -> Result
-        ) -> Result {
-            let left = value.borrow(at: location)
-            defer { left.release() }
-            let right = other.borrow(at: location)
-            defer { right.release() }
-            return compare(left.value, right.value)
-        }
-
-        public static func partialCmp(
-            _ value: Value, _ other: Other, at location: Location
-        ) -> Ordering? {
-            compared(value, other, at: location) {
-                (left: Subject, right: Subject) -> Ordering? in
-                Held.partialCmp(left, right, at: location)
-            }
-        }
-
-        public static func lt(
-            _ value: Value, _ other: Other, at location: Location
-        ) -> Swift.Bool {
-            compared(value, other, at: location) {
-                (left: Subject, right: Subject) -> Swift.Bool in
-                Held.lt(left, right, at: location)
-            }
-        }
-
-        public static func le(
-            _ value: Value, _ other: Other, at location: Location
-        ) -> Swift.Bool {
-            compared(value, other, at: location) {
-                (left: Subject, right: Subject) -> Swift.Bool in
-                Held.le(left, right, at: location)
-            }
-        }
-
-        public static func gt(
-            _ value: Value, _ other: Other, at location: Location
-        ) -> Swift.Bool {
-            compared(value, other, at: location) {
-                (left: Subject, right: Subject) -> Swift.Bool in
-                Held.gt(left, right, at: location)
-            }
-        }
-
-        public static func ge(
-            _ value: Value, _ other: Other, at location: Location
-        ) -> Swift.Bool {
-            compared(value, other, at: location) {
-                (left: Subject, right: Subject) -> Swift.Bool in
-                Held.ge(left, right, at: location)
-            }
-        }
-    }
-
-    /// `Ord`: both values borrowed for `cmp`, the left first.
-    public enum Ord<Held: OrdWitness>: OrdWitness where Held.Value == Subject {
-        public typealias Value = RefCell<Subject>
-        public typealias Comparing = PartialOrd<Held.Comparing>
-
-        public static func cmp(_ value: Value, _ other: Value) -> Ordering {
-            let left = value.borrow(at: StdLocations.current.library.partialOrdChainingLessPartialCmp)
-            defer { left.release() }
-            let right = other.borrow(at: StdLocations.current.library.partialOrdChainingLessPartialCmp)
-            defer { right.release() }
-            return Held.cmp(left.value, right.value)
-        }
-    }
-
-    public enum Default<Held: DefaultWitness>: DefaultWitness where Held.Value == Subject {
-        public typealias Value = RefCell<Subject>
-
-        public static func `default`() -> RefCell<Subject> { RefCell(Held.default()) }
-    }
-}
-
 extension Cell {
     /// `mem::replace` of the cell a `&mut` is, and an assignment through one.
     public func replace(with other: Cell<Subject>) -> Cell<Subject> {
@@ -426,21 +172,5 @@ extension Cell {
     /// `mem::swap` of two cells.
     public func swap(with other: Cell<Subject>) {
         swap(other)
-    }
-}
-
-extension RefCell {
-    /// `mem::replace` of the cell a `&mut` is, and an assignment through one: neither is borrowed,
-    /// so each keeps its own flag.
-    public func replace(with other: RefCell<Subject>) -> RefCell<Subject> {
-        let old = RefCell(value)
-        value = other.value
-        return old
-    }
-
-    /// `mem::swap` of two cells, neither borrowed.
-    public func swap(with other: RefCell<Subject>) {
-        if self === other { return }
-        Swift.swap(&value, &other.value)
     }
 }

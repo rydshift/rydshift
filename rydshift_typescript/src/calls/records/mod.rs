@@ -4,6 +4,7 @@ pub(crate) mod c_strs;
 mod clones;
 pub(crate) mod conversions;
 mod defaults;
+mod descriptors;
 pub(crate) mod env;
 mod factories;
 pub(crate) mod fixed;
@@ -361,6 +362,9 @@ impl<'a> TsCodegen<'_, 'a> {
             TraitId::Std(StdTrait::IndexMut) => return self.index_record(bound, true, span),
             TraitId::Std(StdTrait::Index) => return self.index_record(bound, false, span),
             TraitId::Std(StdTrait::ToString) => return self.text_record(bound, span),
+            TraitId::Std(StdTrait::Descriptor(descriptor)) => {
+                return self.descriptor_record(bound, descriptor, span);
+            }
             TraitId::Std(StdTrait::ToOwned) => return self.owned_record(bound, span),
             TraitId::Std(StdTrait::DoubleEndedIterator) => {
                 return self.iterator_extension_record(

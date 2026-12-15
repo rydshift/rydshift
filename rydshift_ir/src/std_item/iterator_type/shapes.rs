@@ -70,7 +70,9 @@ impl StdIterator {
             | Self::Vars
             | Self::VarsOs
             | Self::SplitPaths
-            | Self::ReadDir => NamedTypes::Item,
+            | Self::ReadDir
+            | Self::CommandArgs
+            | Self::CommandEnvs => NamedTypes::Item,
             Self::IoBytes | Self::IoLines | Self::IoSplit => NamedTypes::Held,
         }
     }
@@ -152,7 +154,9 @@ impl StdIterator {
             | Self::Vars
             | Self::VarsOs
             | Self::SplitPaths
-            | Self::ReadDir => 0,
+            | Self::ReadDir
+            | Self::CommandArgs
+            | Self::CommandEnvs => 0,
         }
     }
 
@@ -234,7 +238,9 @@ impl StdIterator {
             | Self::Vars
             | Self::VarsOs
             | Self::SplitPaths
-            | Self::ReadDir => &[],
+            | Self::ReadDir
+            | Self::CommandArgs
+            | Self::CommandEnvs => &[],
         }
     }
 }

@@ -266,6 +266,13 @@ runtime_names! {
         ProcessOutput => "ProcessOutput",
         ProcessChild => "ProcessChild",
         ProcessChildStdin => "ProcessChildStdin",
+        PipeReader => "PipeReader",
+        PipeWriter => "PipeWriter",
+        OwnedFd => "OwnedFd",
+        BorrowedFd => "BorrowedFd",
+        Descriptor => "Descriptor",
+        ProcessCommandArgs => "ProcessCommandArgs",
+        ProcessCommandEnvs => "ProcessCommandEnvs",
         ProcessChildStdout => "ProcessChildStdout",
         ProcessChildStderr => "ProcessChildStderr",
     }
