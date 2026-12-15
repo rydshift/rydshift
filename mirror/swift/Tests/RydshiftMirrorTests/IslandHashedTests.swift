@@ -40,8 +40,9 @@ private func mapOf(_ room: Swift.UInt, _ entries: [(UInt8, UInt8)], _ group: Tab
 }
 
 /// How bytes hash and compare in a map of `RandomState`.
-private let keys = IslandHashing(
-    Integer<UInt8>.Hash.self, Integer<UInt8>.PartialEq.self, RandomState.BuildHasher.self)
+private var keys: IslandHashing<UInt8, RandomState> {
+    IslandHashing(Integer<UInt8>.Hash.self, Integer<UInt8>.PartialEq.self, RandomState.BuildHasher.self)
+}
 
 private func maps(_ group: TableGroup = .wide) -> IslandCodec<Bytes> {
     IslandCodecs.hashMap(IslandCodecs.u8, IslandCodecs.u8, IslandCodecs.randomState, group, keys: keys)
@@ -124,7 +125,7 @@ private func hashedEntry(_ entry: [UInt8]) throws -> [UInt8] {
 
 /// A deque begins where it did in its buffer, so its two slices are the original's.
 @Test func aDequeIsReadBackWhereItBegins() throws {
-    let deque = VecDeque(elements: [1, 2, 3], head: 3, growth: VecGrowth(size: 1, align: 1), cap: 4)
+    let deque = VecDeque<UInt8>(elements: [1, 2, 3], head: 3, growth: VecGrowth(size: 1, align: 1), cap: 4)
     let deques = IslandCodecs.vecDeque(IslandCodecs.u8)
     let bytes = length(3) + [1, 2, 3] + word(4) + word(1) + word(1) + word(3)
     #expect(try written(deques, deque) == bytes)

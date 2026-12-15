@@ -261,15 +261,15 @@ extension Island {
     public static func proxyLeaving(
         _ call: ProxyCall, _ method: () throws(Panic) -> Void, _ leave: () throws(Panic) -> Void
     ) throws(Panic) {
-        var thrown: Panic?
+        let ran: Swift.Result<Void, Panic>
         do throws(Panic) {
-            try method()
-        } catch {
-            thrown = error
+            ran = .success(try method())
+        } catch let panic {
+            ran = .failure(panic)
         }
         try leave()
         ThreadState.current.proxyLeft = call.left.bytes
-        if let thrown { throw thrown }
+        if case .failure(let panic) = ran { throw panic }
     }
 
     /// Ends the call `proxies` was made for: the island holds what it borrowed no longer.

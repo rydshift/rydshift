@@ -44,21 +44,24 @@ private enum TaskWake: WakeWitness {
     #expect(events.seen == ["woken of 6", "woken of 5", "dropped"])
 }
 
+/// The table a raw waker's clone gives, once it is made.
+private final class Tables {
+    var made: RawWakerVTable?
+}
+
 @Test(.stdLocations) func aRawWakerCallsTheProgramsTable() throws {
-    final class Tables {
-        var made: RawWakerVTable?
-    }
     let events = Events()
     let tables = Tables()
-    let noted = { (name: String) in
-        FnPointer<RawWakerVTable.Waking>(Swift.UInt(name.count)) { _ throws(Panic) in events.seen.append(name) }
+    func noted(_ name: String) -> FnPointer<RawWakerVTable.Waking> {
+        func note(_ data: AnyObject?) throws(Panic) { events.seen.append(name) }
+        return FnPointer(Swift.UInt(name.count), note)
     }
-    let table = RawWakerVTable(
-        FnPointer(1) { (data: AnyObject?) throws(Panic) in
-            events.seen.append("clone")
-            guard let made = tables.made else { throw Panic("no table", at: testPanicLocation) }
-            return RawWaker(data, made)
-        }, noted("wake"), noted("wake_by_ref"), noted("dropped"))
+    func cloned(_ data: AnyObject?) throws(Panic) -> RawWaker {
+        events.seen.append("clone")
+        guard let made = tables.made else { throw Panic("no table", at: testPanicLocation) }
+        return RawWaker(data, made)
+    }
+    let table = RawWakerVTable(FnPointer(1, cloned), noted("wake"), noted("wake_by_ref"), noted("dropped"))
     tables.made = table
     let waker = Waker(raw: RawWaker(nil, table))
     let clone = try Waker.Clone.clone(waker, at: testPanicLocation)
@@ -71,10 +74,10 @@ private enum TaskWake: WakeWitness {
 }
 
 @Test(.stdLocations) func aTableOfAConstantIsOneTable() {
-    let clone = FnPointer<RawWakerVTable.Cloning>(1) { (data: AnyObject?) throws(Panic) in
-        Waker(nil).raw
-    }
-    let ignored = FnPointer<RawWakerVTable.Waking>(2) { _ throws(Panic) in }
+    let cloning: RawWakerVTable.Cloning = { (_: AnyObject?) throws(Panic) in Waker(nil).raw }
+    let ignoring: RawWakerVTable.Waking = { (_: AnyObject?) throws(Panic) in }
+    let clone = FnPointer(1, cloning)
+    let ignored = FnPointer(2, ignoring)
     let first = RawWakerVTable.promoted(clone, ignored, ignored, ignored)
     #expect(first === RawWakerVTable.promoted(clone, ignored, ignored, ignored))
     #expect(first !== RawWakerVTable(clone, ignored, ignored, ignored))
@@ -82,7 +85,8 @@ private enum TaskWake: WakeWitness {
 
 @Test(.stdLocations) func aWakerOfAFunctionCallsItWithoutHoldingAnything() throws {
     let events = Events()
-    let waker = Waker(function: FnPointer(0x10) { () throws(Panic) in events.seen.append("called") })
+    let called: () throws(Panic) -> Void = { () throws(Panic) in events.seen.append("called") }
+    let waker = Waker(function: FnPointer(0x10, called))
     let clone = try Waker.Clone.clone(waker, at: testPanicLocation)
     #expect(waker.willWake(clone))
     try waker.wake()
