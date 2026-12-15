@@ -164,10 +164,7 @@ impl<'a> TsCodegen<'_, 'a> {
                     | UnsizedMethod::Ref
                     | UnsizedMethod::RefMut
                     | UnsizedMethod::Mutex
-                    | UnsizedMethod::MutexGuard
-                    | UnsizedMethod::RwLock
-                    | UnsizedMethod::RwLockReadGuard
-                    | UnsizedMethod::RwLockWriteGuard => Holding::Replaced,
+                    | UnsizedMethod::RwLock => Holding::Replaced,
                     UnsizedMethod::Struct
                     | UnsizedMethod::Source
                     | UnsizedMethod::Glue

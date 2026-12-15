@@ -257,10 +257,7 @@ pub enum UnsizedMethod {
     Ref,
     RefMut,
     Mutex,
-    MutexGuard,
     RwLock,
-    RwLockReadGuard,
-    RwLockWriteGuard,
     Struct,
     /// The struct a destructor is handed of one that may hold an object, and the glue of that.
     Source,
@@ -279,10 +276,7 @@ impl UnsizedMethod {
             Self::Ref => "ref",
             Self::RefMut => "refMut",
             Self::Mutex => "mutex",
-            Self::MutexGuard => "mutexGuard",
             Self::RwLock => "rwLock",
-            Self::RwLockReadGuard => "rwLockReadGuard",
-            Self::RwLockWriteGuard => "rwLockWriteGuard",
             Self::Struct => "struct",
             Self::Source => "source",
             Self::Glue => "glue",
@@ -300,10 +294,7 @@ impl UnsizedMethod {
             (StdType::Ref, Self::Ref),
             (StdType::RefMut, Self::RefMut),
             (StdType::Mutex, Self::Mutex),
-            (StdType::MutexGuard, Self::MutexGuard),
             (StdType::RwLock, Self::RwLock),
-            (StdType::RwLockReadGuard, Self::RwLockReadGuard),
-            (StdType::RwLockWriteGuard, Self::RwLockWriteGuard),
         ]
         .into_iter()
         .find(|(held, _)| *held == std_type)

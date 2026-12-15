@@ -5,7 +5,7 @@
 import { BorrowRef, BorrowRefMut, transferBorrowRef, transferBorrowRefMut } from "../cell/borrow-guards.ts";
 import { Cell, RefCell } from "../cell/cell.ts";
 import { originOf, Rc, unsizedAllocation, Weak } from "../rc/rc.ts";
-import { Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard } from "../sync/sync.ts";
+import { Mutex, RwLock } from "../sync/sync.ts";
 import { VIEWED, viewing } from "./address.ts";
 
 /** The key of a struct unsized, which holds the key of the field that holds the object. */
@@ -97,23 +97,8 @@ export function mutex<T, U>(source: Mutex<T>, make: (held: Holder<T>) => U): Mut
 	return viewing(shared(new Mutex(make(source)), () => source, ["locked", "poisoned"]), source);
 }
 
-export function mutexGuard<T, U>(source: MutexGuard<T>, make: (held: Holder<T>) => U): MutexGuard<U> {
-	source.active = false;
-	return new MutexGuard(mutex(source.owner, make), source.panicking);
-}
-
 export function rwLock<T, U>(source: RwLock<T>, make: (held: Holder<T>) => U): RwLock<U> {
 	return viewing(shared(new RwLock(make(source)), () => source, ["readers", "writing", "poisoned"]), source);
-}
-
-export function rwLockReadGuard<T, U>(source: RwLockReadGuard<T>, make: (held: Holder<T>) => U): RwLockReadGuard<U> {
-	source.active = false;
-	return new RwLockReadGuard(rwLock(source.owner, make));
-}
-
-export function rwLockWriteGuard<T, U>(source: RwLockWriteGuard<T>, make: (held: Holder<T>) => U): RwLockWriteGuard<U> {
-	source.active = false;
-	return new RwLockWriteGuard(rwLock(source.owner, make), source.panicking);
 }
 
 /**
