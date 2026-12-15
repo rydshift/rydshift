@@ -111,7 +111,7 @@ fn each_proxy_and_its_impls_are_generic_over_the_functions_lifetimes() {
     }
     assert!(
         written.contains(
-            "impl<'__rydshift0> std::iter::IntoIterator for __RydshiftProxy0<'__rydshift0> { type Item = &'__rydshift0 str; type IntoIter = __RydshiftProxy1<'__rydshift0>; fn into_iter(self: __RydshiftProxy0<'__rydshift0>) -> __RydshiftProxy1<'__rydshift0> { let entry: u64 = self.0.into_entry(); "
+            "impl<'__rydshift0> std::iter::IntoIterator for __RydshiftProxy0<'__rydshift0> { type Item = &'__rydshift0 str; type IntoIter = __RydshiftProxy1<'__rydshift0>; fn into_iter(self: __RydshiftProxy0<'__rydshift0>) -> __RydshiftProxy1<'__rydshift0> { let entry: u64 = self.0.given_entry(); "
         ),
         "{written}"
     );

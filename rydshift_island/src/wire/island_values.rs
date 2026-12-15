@@ -64,6 +64,9 @@ enum Held {
     Type,
 }
 
+/// Makes a copy of the value an address points to, and gives the copy's address.
+type CopyOf = unsafe fn(*mut ()) -> *mut ();
+
 struct Entry {
     at: *mut (),
     /// Frees what `at` points to, and drops the value where the table owns it.
@@ -76,7 +79,7 @@ struct Entry {
     /// What a value given may borrow of its call's arguments, dropped after the value.
     keeps: Keeps,
     /// Makes a copy of what `at` points to, where the program copies the value.
-    copy: Option<unsafe fn(*mut ()) -> *mut ()>,
+    copy: Option<CopyOf>,
 }
 
 #[derive(Default)]
@@ -136,7 +139,7 @@ fn enter<Kind: Table, Value: ?Sized>(
     value: *mut Value,
     held: Held,
     free: unsafe fn(*mut ()),
-    copy: Option<unsafe fn(*mut ()) -> *mut ()>,
+    copy: Option<CopyOf>,
 ) -> u64 {
     let (keeps, let_go): (Keeps, unsafe fn(*mut ())) = match held {
         Held::Owned | Held::Copied => {
@@ -256,7 +259,7 @@ pub fn lend_mut<Kind: Table, Value: ?Sized>(value: &mut Value, table: Kind) -> L
 /// Gives `value` to the program, which holds it until it drops it or gives it back.
 pub fn give<Kind: Table, Value>(value: Value, table: Kind) -> u64 {
     let address = Box::into_raw(Box::new(value));
-    let (held, copy): (Held, Option<unsafe fn(*mut ()) -> *mut ()>) = match Kind::COPIES {
+    let (held, copy): (Held, Option<CopyOf>) = match Kind::COPIES {
         Copies::None => (Held::Owned, None),
         Copies::ForCall | Copies::ForRun => (Held::Copied, Some(copy_of::<Kind, Value>)),
     };

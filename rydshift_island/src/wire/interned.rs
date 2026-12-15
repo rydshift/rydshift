@@ -19,7 +19,10 @@ struct Kept {
     length: usize,
 }
 
-static KEPT: Mutex<BTreeMap<TypeId, BTreeMap<Box<[u8]>, Kept>>> = Mutex::new(BTreeMap::new());
+/// What is kept of each type, by the bytes it was written as.
+type KeptOfTypes = BTreeMap<TypeId, BTreeMap<Box<[u8]>, Kept>>;
+
+static KEPT: Mutex<KeptOfTypes> = Mutex::new(BTreeMap::new());
 
 /// What was kept of the value of type `Named` written as `bytes`, or what `keep` keeps of it.
 fn kept<Named: ?Sized>(
@@ -27,9 +30,7 @@ fn kept<Named: ?Sized>(
     keep: impl FnOnce() -> Result<Kept, Malformed>,
 ) -> Result<Kept, Malformed> {
     // A map changed only by whole insertions is whole even where a holder panicked.
-    let find = |kept: &BTreeMap<TypeId, BTreeMap<Box<[u8]>, Kept>>| {
-        kept.get(&type_of::<Named>())?.get(bytes).copied()
-    };
+    let find = |kept: &KeptOfTypes| kept.get(&type_of::<Named>())?.get(bytes).copied();
     if let Some(found) = find(&KEPT.lock().unwrap_or_else(PoisonError::into_inner)) {
         return Ok(found);
     }
@@ -51,7 +52,7 @@ fn reading<'bytes, Read>(
     Ok((before.get(..length).unwrap_or_default(), value))
 }
 
-impl<'kept> Decode for &'kept str {
+impl Decode for &str {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
         let length = input.length()?;
         let text = std::str::from_utf8(input.take(length)?).map_err(|_| Malformed::Text)?;
@@ -72,7 +73,7 @@ impl<'kept> Decode for &'kept str {
     }
 }
 
-impl<'kept, Element: Decode + Forget> Decode for &'kept [Element] {
+impl<Element: Decode + Forget> Decode for &[Element] {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
         let (bytes, read) = reading(input, Box::<[Element]>::decode)?;
         let mut read = Some(read);
@@ -83,14 +84,16 @@ impl<'kept, Element: Decode + Forget> Decode for &'kept [Element] {
                 length: leaked.len(),
             })
         })?;
-        read.map(Forget::forget);
+        if let Some(unkept) = read {
+            unkept.forget();
+        }
         // SAFETY: the elements are those kept for the rest of the run of this type, whatever it
         // borrows, which is kept as long.
         Ok(unsafe { slice::from_raw_parts(ptr::with_exposed_provenance(found.at), found.length) })
     }
 }
 
-impl<'kept, Value: Decode + Forget> Decode for &'kept Value {
+impl<Value: Decode + Forget> Decode for &Value {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
         let (bytes, read) = reading(input, Value::decode)?;
         let mut read = Some(read);
@@ -102,7 +105,9 @@ impl<'kept, Value: Decode + Forget> Decode for &'kept Value {
                 length: 1,
             })
         })?;
-        read.map(Forget::forget);
+        if let Some(unkept) = read {
+            unkept.forget();
+        }
         // SAFETY: as for a slice of them.
         Ok(unsafe { &*ptr::with_exposed_provenance(found.at) })
     }

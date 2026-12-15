@@ -291,7 +291,7 @@ fn the_support_and_the_codec_are_the_sources_the_exports_name() {
         ("mod.rs", "pub mod payload;"),
         ("payload.rs", "pub struct Payload"),
         ("mod.rs", "pub mod interned;"),
-        ("interned.rs", "impl<'kept> Decode for &'kept str"),
+        ("interned.rs", "impl Decode for &str"),
         ("mod.rs", "pub mod proxy;"),
         ("proxy.rs", "pub struct Held"),
         ("mod.rs", "pub mod places;"),

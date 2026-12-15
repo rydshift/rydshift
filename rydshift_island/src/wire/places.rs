@@ -53,13 +53,16 @@ impl<Of: Proxy> Drop for Place<Of> {
     fn drop(&mut self) {
         self.settle();
         // The value is the program's again: the proxy lets go of nothing.
-        self.proxy.into_entry();
+        self.proxy.given_entry();
     }
 }
 
+/// Settles the place at an address before it is freed.
+type Settle = unsafe fn(usize);
+
 std::thread_local! {
     /// Each place kept past the statement that lent it, by its address.
-    static KEPT: RefCell<Vec<(usize, unsafe fn(usize))>> = const { RefCell::new(Vec::new()) };
+    static KEPT: RefCell<Vec<(usize, Settle)>> = const { RefCell::new(Vec::new()) };
 }
 
 unsafe fn settle_at<Of: Proxy>(address: usize) {

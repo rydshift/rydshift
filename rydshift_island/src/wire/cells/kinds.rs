@@ -215,8 +215,8 @@ impl<Value: Encode + Decode + Give + Forget> Celled for RefCell<Value> {
 
 impl<Value: Encode + Decode + Give> Encode for Cell<Value> {
     fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
-        // SAFETY: nothing changes the cell while its value is written.
         give(self, output, |output| {
+            // SAFETY: nothing changes the cell while its value is written.
             unsafe { &*self.as_ptr() }.encode(output)
         })
     }

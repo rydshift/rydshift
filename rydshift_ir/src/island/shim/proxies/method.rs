@@ -146,7 +146,7 @@ pub(super) fn proxy_method(
             Handed::Proxy {
                 slot: handed,
                 access: Access::Moved | Access::Copied,
-            } => held(handed, &format!("&{name}"), "into_entry"),
+            } => held(handed, &format!("&{name}"), "given_entry"),
             Handed::Proxy {
                 slot: handed,
                 access,

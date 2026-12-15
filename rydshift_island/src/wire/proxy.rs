@@ -45,7 +45,7 @@ impl Held {
 
     /// The entry, with the value given back to the program: moved into its code, or given back
     /// by the function.
-    pub fn into_entry(&self) -> u64 {
+    pub fn given_entry(&self) -> u64 {
         self.owned.store(false, Ordering::Relaxed);
         self.entry
     }
@@ -148,8 +148,8 @@ impl Shown {
         self.0
     }
 
-    /// The entry, as for `Held::into_entry`: the host gives a copy of the value.
-    pub fn into_entry(&self) -> u64 {
+    /// The entry, as for `Held::given_entry`: the host gives a copy of the value.
+    pub fn given_entry(&self) -> u64 {
         self.0
     }
 
@@ -165,7 +165,7 @@ impl Shown {
 pub trait Proxy: Sized + super::Encode + super::Decode + super::Give + super::Forget {
     fn entry(&self) -> u64;
     /// The entry, with the value given back to the program.
-    fn into_entry(&self) -> u64;
+    fn given_entry(&self) -> u64;
     /// The island's hold of the value, which this no longer has where it owned it.
     fn moved(&self) -> Held;
     fn of(held: Held) -> Self;

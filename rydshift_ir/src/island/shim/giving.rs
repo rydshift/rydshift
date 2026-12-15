@@ -148,6 +148,6 @@ pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> St
             )
         ),
         // The program takes back the value the proxy holds by its entry.
-        Shape::Part(GivenPart::Proxy { .. }) => encode(&format!("{value}.0.into_entry()")),
+        Shape::Part(GivenPart::Proxy { .. }) => encode(&format!("{value}.0.given_entry()")),
     }
 }

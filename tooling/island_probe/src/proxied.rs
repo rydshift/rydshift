@@ -57,7 +57,7 @@ impl wire::Encode for Proxy {
 
 impl wire::Give for Proxy {
     fn give(self, output: &mut Vec<u8>) -> Result<(), wire::TooLong> {
-        wire::Encode::encode(&self.0.into_entry(), output)
+        wire::Encode::encode(&self.0.given_entry(), output)
     }
 }
 
@@ -69,7 +69,7 @@ impl wire::Decode for Proxy {
 
 impl wire::Forget for Proxy {
     fn forget(self) {
-        self.0.into_entry();
+        self.0.given_entry();
     }
 }
 
@@ -78,8 +78,8 @@ impl wire::proxy::Proxy for Proxy {
         self.0.entry()
     }
 
-    fn into_entry(&self) -> u64 {
-        self.0.into_entry()
+    fn given_entry(&self) -> u64 {
+        self.0.given_entry()
     }
 
     fn moved(&self) -> wire::proxy::Held {
@@ -159,7 +159,7 @@ pub extern "C" fn probe_proxied_tally() {
             Proxy(wire::proxy::Held::owned(first)),
             wire::places::Place::of(Proxy(wire::proxy::Held::owned(second))).lend(),
         );
-        wire::Encode::encode(&given.0.into_entry(), output)?;
+        wire::Encode::encode(&given.0.given_entry(), output)?;
         Ok(())
     });
 }
@@ -177,7 +177,7 @@ pub extern "C" fn probe_proxied_replace() {
             wire::places::Place::of(Proxy(wire::proxy::Held::owned(first))).lend(),
             wire::places::Place::of(Proxy(wire::proxy::Held::owned(second))).lend(),
         );
-        wire::Encode::encode(&given.0.into_entry(), output)?;
+        wire::Encode::encode(&given.0.given_entry(), output)?;
         Ok(())
     });
 }

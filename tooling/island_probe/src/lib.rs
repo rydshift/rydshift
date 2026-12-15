@@ -291,15 +291,16 @@ fn label(name: &str, numbers: &[u16], marked: Option<&bool>, at: (&str, u8)) -> 
 #[unsafe(no_mangle)]
 pub extern "C" fn probe_label() {
     support::answered(|input, output| {
+        let _kept = wire::kept::Frame::enter();
         let mut input = wire::Input::new(input);
-        let held0 = wire::Decode::decode(&mut input)?;
-        let lent0 = wire::lend::Lent::lend(&held0)?;
-        let held1 = wire::Decode::decode(&mut input)?;
-        let lent1 = wire::lend::Lent::lend(&held1)?;
-        let held2 = wire::Decode::decode(&mut input)?;
-        let lent2 = wire::lend::Lent::lend(&held2)?;
-        let held3 = wire::Decode::decode(&mut input)?;
-        let lent3 = wire::lend::Lent::lend(&held3)?;
+        let held0 = wire::lend::Held::new();
+        let lent0 = input.giving_up(|input| wire::lend::Lent::lend(input, &held0))?;
+        let held1 = wire::lend::Held::new();
+        let lent1 = input.giving_up(|input| wire::lend::Lent::lend(input, &held1))?;
+        let held2 = wire::lend::Held::new();
+        let lent2 = input.giving_up(|input| wire::lend::Lent::lend(input, &held2))?;
+        let held3 = wire::lend::Held::new();
+        let lent3 = input.giving_up(|input| wire::lend::Lent::lend(input, &held3))?;
         input.finish()?;
         let answer = label(lent0, lent1, lent2, lent3);
         wire::Encode::encode(&answer, output)?;
@@ -319,18 +320,23 @@ fn push_checked(numbers: &mut Vec<u8>, value: u8, name: &str) -> u32 {
 #[unsafe(no_mangle)]
 pub extern "C" fn probe_push_checked() {
     support::answered(|input, output| {
+        let _kept = wire::kept::Frame::enter();
         let mut input = wire::Input::new(input);
-        let mut held0 = wire::Decode::decode(&mut input)?;
+        let held0 = wire::lend::Held::new();
+        let lent0 = input.giving_up(|input| wire::lend::Lent::lend(input, &held0))?;
         let held1 = wire::Decode::decode(&mut input)?;
-        let held2 = wire::Decode::decode(&mut input)?;
-        let lent2 = wire::lend::Lent::lend(&held2)?;
+        let held2 = wire::lend::Held::new();
+        let lent2 = input.giving_up(|input| wire::lend::Lent::lend(input, &held2))?;
         input.finish()?;
-        let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            let answer = push_checked(wire::lend::LentMut::lend(&mut held0), held1, lent2);
-            let mut written = Vec::new();
-            wire::Give::give(answer, &mut written).map(|()| written)
-        }));
-        wire::Give::give(held0, output)?;
+        let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(
+            || -> Result<Vec<u8>, wire::TooLong> {
+                let answer = push_checked(lent0, held1, lent2);
+                let mut written = Vec::new();
+                wire::Give::give(answer, &mut written)?;
+                Ok(written)
+            },
+        ));
+        held0.give_back(output)?;
         match outcome {
             Ok(written) => output.extend(written?),
             Err(panic) => std::panic::resume_unwind(panic),
@@ -343,12 +349,13 @@ pub extern "C" fn probe_push_checked() {
 #[unsafe(no_mangle)]
 pub extern "C" fn probe_reverse_lent() {
     support::answered(|input, output| {
+        let _kept = wire::kept::Frame::enter();
         let mut input = wire::Input::new(input);
-        let mut held0: wire::lend::LentVec<u16> = wire::Decode::decode(&mut input)?;
+        let held0 = wire::lend::Held::new();
+        let lent0: &mut [u16] = input.giving_up(|input| wire::lend::Lent::lend(input, &held0))?;
         input.finish()?;
-        let lent: &mut [u16] = wire::lend::LentMut::lend(&mut held0);
-        lent.reverse();
-        wire::Give::give(held0, output)?;
+        lent0.reverse();
+        held0.give_back(output)?;
         Result::<(), wire::Fault>::Ok(())
     });
 }

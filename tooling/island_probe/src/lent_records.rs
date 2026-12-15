@@ -23,66 +23,52 @@ fn described(shape: Shape<'_>, rules: Rules<'_>) -> String {
 }
 
 impl<'held> wire::lend::Lent<'held> for Rules<'held> {
-    type Held = wire::lend::LentFields<Rules<'static>>;
-
-    fn lend(held: &'held Self::Held) -> Result<Self, wire::Malformed> {
+    fn lend(
+        input: &mut wire::Input<'_>,
+        held: &'held wire::lend::Held,
+    ) -> Result<Self, wire::Malformed> {
         Ok(Self {
-            names: held.field(0)?,
-            message: held.field(1)?,
+            names: wire::lend::Lent::lend(input, held)?,
+            message: wire::lend::Lent::lend(input, held)?,
         })
     }
 }
 
-impl wire::lend::LentRecord for Rules<'static> {
-    fn held(input: &mut wire::Input<'_>) -> Result<wire::lend::LentFields<Self>, wire::Malformed> {
-        let held = wire::lend::LentFields::new(0);
-        let held = held.read(input, |record: &Self| {
-            let Self { names: field, .. } = record;
-            wire::lend::held_of(field)
-        })?;
-        let held = held.read(input, |record: &Self| {
-            let Self { message: field, .. } = record;
-            wire::lend::held_of(field)
-        })?;
-        Ok(held)
+impl wire::Forget for Rules<'_> {
+    fn forget(self) {
+        match self {
+            Self { names, message } => {
+                wire::Forget::forget(names);
+                wire::Forget::forget(message);
+            }
+        }
     }
 }
 
 impl<'held> wire::lend::Lent<'held> for Shape<'held> {
-    type Held = wire::lend::LentFields<Shape<'static>>;
-
-    fn lend(held: &'held Self::Held) -> Result<Self, wire::Malformed> {
-        match held.variant() {
+    fn lend(
+        input: &mut wire::Input<'_>,
+        held: &'held wire::lend::Held,
+    ) -> Result<Self, wire::Malformed> {
+        match wire::decode_variant(input)? {
             0 => Ok(Self::Empty),
-            1 => Ok(Self::Named(held.field(0)?, held.field(1)?)),
+            1 => Ok(Self::Named(
+                wire::lend::Lent::lend(input, held)?,
+                wire::lend::Lent::lend(input, held)?,
+            )),
             index => Err(wire::Malformed::Variant(index)),
         }
     }
 }
 
-impl wire::lend::LentRecord for Shape<'static> {
-    fn held(input: &mut wire::Input<'_>) -> Result<wire::lend::LentFields<Self>, wire::Malformed> {
-        match wire::decode_variant(input)? {
-            0 => Ok(wire::lend::LentFields::new(0)),
-            1 => {
-                let held = wire::lend::LentFields::new(1);
-                let held = held.read(input, |record: &Self| {
-                    if let Self::Named(field, ..) = record {
-                        wire::lend::held_of(field)
-                    } else {
-                        wire::lend::Held::new()
-                    }
-                })?;
-                let held = held.read(input, |record: &Self| {
-                    if let Self::Named(_, field, ..) = record {
-                        wire::lend::held_of(field)
-                    } else {
-                        wire::lend::Held::new()
-                    }
-                })?;
-                Ok(held)
+impl wire::Forget for Shape<'_> {
+    fn forget(self) {
+        match self {
+            Self::Empty => {}
+            Self::Named(name, rules) => {
+                wire::Forget::forget(name);
+                wire::Forget::forget(rules);
             }
-            index => Err(wire::Malformed::Variant(index)),
         }
     }
 }
@@ -91,11 +77,12 @@ impl wire::lend::LentRecord for Shape<'static> {
 #[unsafe(no_mangle)]
 pub extern "C" fn probe_described() {
     support::answered(|input, output| {
+        let _kept = wire::kept::Frame::enter();
         let mut input = wire::Input::new(input);
-        let held0 = wire::Decode::decode(&mut input)?;
-        let lent0 = wire::lend::Lent::lend(&held0)?;
-        let held1 = wire::Decode::decode(&mut input)?;
-        let lent1 = wire::lend::Lent::lend(&held1)?;
+        let held0 = wire::lend::Held::new();
+        let lent0 = input.giving_up(|input| wire::lend::Lent::lend(input, &held0))?;
+        let held1 = wire::lend::Held::new();
+        let lent1 = input.giving_up(|input| wire::lend::Lent::lend(input, &held1))?;
         input.finish()?;
         let answer = described(lent0, lent1);
         wire::Encode::encode(&answer, output)?;
