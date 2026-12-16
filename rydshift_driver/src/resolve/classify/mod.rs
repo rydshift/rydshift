@@ -19,6 +19,7 @@ pub(in crate::resolve) mod scan;
 mod scanned;
 mod statics;
 mod through;
+mod trampolines;
 mod type_needs;
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -45,6 +46,7 @@ use scan::scan_body;
 pub use scanned::ScannedCrate;
 use scanned::{FoundData, IslandScan};
 use through::Through;
+use trampolines::trampoline_counts;
 
 /// Scans the crate's declarations and THIR bodies once for classification. Symbols must already
 /// be declared. `capabilities` say what the back end expresses, and what of the build's islands
@@ -85,6 +87,7 @@ pub fn scan_crate<'tcx>(
     let mut island_callers = BTreeMap::new();
     let mut linked_threads = false;
     let mut through = Through::new(resolver);
+    let mut reified = Vec::new();
     for def in tcx.hir_body_owners() {
         // A binding's body is the platform's operation, and the poll and the drop of a future of
         // what Swift awaits are the runtime's: nothing of them is translated.
@@ -279,6 +282,7 @@ pub fn scan_crate<'tcx>(
             foreign: foreign_imports(resolver),
             platform,
             renamed: crossing::proxies::values::visible::Visible::of(tcx).renaming(),
+            trampolines: trampoline_counts(resolver, &reified),
             layouts: layout_facts(tcx)
                 .into_iter()
                 .map(|(fact, span)| LayoutFact {

@@ -52,6 +52,8 @@ pub(super) struct IslandScan {
     pub(super) foreign: Vec<ForeignImport>,
     pub(super) platform: BTreeMap<SymbolId, PlatformCall>,
     pub(super) renamed: Renamed,
+    /// How many functions of each signature the program may hand the island as pointers.
+    pub(super) trampolines: BTreeMap<String, u64>,
     pub(super) layouts: Vec<LayoutFact>,
 }
 
@@ -150,6 +152,7 @@ impl<'tcx> ScannedCrate<'tcx> {
                 adapting: BTreeSet::new(),
                 adapters: Vec::new(),
                 renamed: Default::default(),
+                trampolines: BTreeMap::new(),
                 layouts: Vec::new(),
                 session: self.session.clone(),
             };
@@ -346,6 +349,7 @@ impl<'tcx> ScannedCrate<'tcx> {
             adapting: resolver.halves(),
             adapters: resolver.adapter_injections(),
             renamed: island.renamed.clone(),
+            trampolines: island.trampolines.clone(),
             layouts: island.layouts.clone(),
             session: self.session.clone(),
         }

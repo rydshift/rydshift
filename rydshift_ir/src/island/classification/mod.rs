@@ -109,6 +109,9 @@ pub struct Classification {
     /// each builds a value there of fields that cross, for code that cannot run in the island.
     /// One is a candidate, reached by what builds such a value.
     pub constructors: BTreeMap<SymbolId, SymbolId>,
+    /// How many functions of each signature, by its key, the program may hand the island as
+    /// pointers: how many trampolines the island makes of it.
+    pub trampolines: BTreeMap<String, u64>,
     /// The layout of every type the crate asks the layout of.
     pub layouts: Vec<LayoutFact>,
     /// What the crate declares in `extern` blocks.

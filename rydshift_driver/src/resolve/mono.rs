@@ -36,6 +36,23 @@ impl<'tcx> Resolver<'tcx> {
             .collect()
     }
 
+    /// Each linked crate's generic item the crate makes instances of, with their arguments.
+    pub(in crate::resolve) fn linked_generic_instances(
+        &self,
+    ) -> Vec<(DefId, Vec<GenericArgsRef<'tcx>>)> {
+        let tcx = self.tcx;
+        let mut linked: Vec<(DefId, Vec<GenericArgsRef<'tcx>>)> = self
+            .made_by_root()
+            .iter()
+            .filter(|(root, _)| {
+                !root.is_local() && tcx.generics_of(**root).requires_monomorphization(tcx)
+            })
+            .map(|(root, made)| (*root, made.iter().map(|made| made.arguments).collect()))
+            .collect();
+        linked.sort_by_key(|(root, _)| tcx.def_path_hash(*root));
+        linked
+    }
+
     /// Each instance rustc makes of `root`, in the order of what rustc prints of its arguments,
     /// which is the same in every session that analyses the crate.
     pub(in crate::resolve) fn made_instances(&self, root: DefId) -> Vec<Made<'tcx>> {

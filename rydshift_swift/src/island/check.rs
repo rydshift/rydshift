@@ -86,6 +86,7 @@ mod tests {
             records: Vec::new(),
             hosted: Vec::new(),
             foreign: Vec::new(),
+            trampolines: std::collections::BTreeMap::new(),
             output: Vec::new(),
             layouts: Vec::new(),
         }

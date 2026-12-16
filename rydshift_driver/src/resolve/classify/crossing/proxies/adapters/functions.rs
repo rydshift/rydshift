@@ -9,6 +9,7 @@ use rustc_attr_ir::LangItem;
 use rustc_middle::ty::{self, Ty, TyCtxt, Upcast};
 use rustc_span::Symbol;
 use rydshift_ir::island::classification::refusals::UnproxiedMethod;
+use rydshift_ir::island::shim::trampolines::{count_marker, trampolines_marker};
 use rydshift_ir::island::shim::values::{FUNCTION_POINTER, table};
 
 use super::super::values::visible::Visible;
@@ -19,9 +20,14 @@ use super::convert::bounds::sized;
 use super::convert::{CORE, STD};
 use crate::resolve::Resolver;
 
-/// How many functions of one signature the program may give an island: each is called through a
-/// function of the island's of its own, which no more are made of as it runs.
-const TRAMPOLINES: usize = 256;
+/// The key of the function pointer type `pointer`, which what takes and gives one is named by,
+/// and which counts the functions the program makes of it: the same whatever its lifetimes are
+/// named.
+pub(in crate::resolve) fn pointer_key<'tcx>(tcx: TyCtxt<'tcx>, pointer: Ty<'tcx>) -> String {
+    let mut hasher = DefaultHasher::new();
+    printed(tcx.erase_and_anonymize_regions(pointer)).hash(&mut hasher);
+    format!("{:016x}", hasher.finish())
+}
 
 /// What a function pointer crosses by.
 pub(super) struct Pointers<'tcx> {
@@ -198,10 +204,7 @@ impl Function<'_> {
             .chain(["const __RYDSHIFT_PLACE: usize".to_owned()])
             .collect();
         let generics = generics.join(", ");
-        let trampolines: Vec<String> = (0..TRAMPOLINES)
-            .map(|place| format!("trampoline_{key}::<{place}> as {pointer}"))
-            .collect();
-        let trampolines = trampolines.join(", ");
+        let (count, trampolines) = (count_marker(key), trampolines_marker(key));
         let held = format!("{STD}::boxed::Box<dyn {bound} + 'static>");
         let locked =
             format!("LENT_{key}.0.lock().unwrap_or_else({STD}::sync::PoisonError::into_inner)");
@@ -213,12 +216,12 @@ impl Function<'_> {
              fn trampoline_{key}<{generics}>({parameters}) -> {output} {{ \
              let function: *const (dyn {bound} + 'static) = match {locked}.get(__RYDSHIFT_PLACE) {{ {CORE}::option::Option::Some((_, function)) => &**function, {CORE}::option::Option::None => {CORE}::unreachable!() }}; \
              (unsafe {{ &*function }})({arguments}) }}\n\
-             fn trampolines_{key}() -> [{pointer}; {TRAMPOLINES}] {{ [{trampolines}] }}\n\
+             fn trampolines_{key}() -> [{pointer}; {count}] {{ [{trampolines}] }}\n\
              #[doc(hidden)] pub fn pointer_{key}<__RydshiftFunction: {bound} + 'static>(lent: (__RydshiftFunction, u64, u64)) -> {pointer} {{ let (function, number, address) = lent; \
              if address != 0 {{ return unsafe {{ {CORE}::mem::transmute::<usize, {pointer}>(address as usize) }}; }} \
              let mut lent = {locked}; \
              let place = match lent.iter().position(|(known, _)| *known == number) {{ {CORE}::option::Option::Some(place) => place, {CORE}::option::Option::None => {{ lent.push((number, {STD}::boxed::Box::new(function))); lent.len() - 1 }} }}; \
-             match trampolines_{key}().get(place) {{ {CORE}::option::Option::Some(pointer) => *pointer, {CORE}::option::Option::None => {CORE}::panic!(\"rydshift: the island was given more than {TRAMPOLINES} functions of one signature\") }} }}\n\
+             match trampolines_{key}().get(place) {{ {CORE}::option::Option::Some(pointer) => *pointer, {CORE}::option::Option::None => {CORE}::panic!(\"rydshift: the island was given more functions of one signature than the program makes; this is a bug in rydshift\") }} }}\n\
              #[doc(hidden)] pub fn pointed_{key}(pointer: {pointer}) -> (u64, u64, {entry}) {{ \
              let number = match trampolines_{key}().iter().position(|known| {CORE}::ptr::fn_addr_eq(*known, pointer)) {{ {CORE}::option::Option::Some(place) => {locked}.get(place).map_or(0, |(number, _)| *number), {CORE}::option::Option::None => 0 }}; \
              (pointer as usize as u64, number, {table}::given(pointer)) }}\n"

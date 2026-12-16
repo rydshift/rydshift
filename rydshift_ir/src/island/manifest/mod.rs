@@ -304,6 +304,8 @@ pub struct IslandBuild {
     pub hosted: Vec<Hosted>,
     pub layouts: Vec<LayoutFact>,
     pub foreign: Vec<ForeignImport>,
+    /// How many functions of each signature the crate's code may hand the island as pointers.
+    pub trampolines: BTreeMap<String, u64>,
 }
 
 impl IslandBuild {
@@ -338,6 +340,7 @@ impl IslandBuild {
             hosted: self.hosted,
             layouts: self.layouts,
             foreign: self.foreign,
+            trampolines: self.trampolines,
             output,
         }
     }
@@ -387,6 +390,9 @@ pub struct Manifest {
     pub layouts: Vec<LayoutFact>,
     /// What the crate declares in `extern` blocks.
     pub foreign: Vec<ForeignImport>,
+    /// How many functions of each signature, by its key, the crate's code may hand the island as
+    /// pointers: the island holds as many trampolines of each as its crates' together.
+    pub trampolines: BTreeMap<String, u64>,
     /// Every file generated for the crate, relative to the output directory: none is left
     /// when the island cannot be built, since none of the crate could run without it.
     pub output: Vec<PathBuf>,

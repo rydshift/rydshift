@@ -4,10 +4,11 @@
 //! place out at, in the storage a pointer it is read through keeps, or in that of the place a
 //! reference local of the body was made of (`rydshift_ir::places`).
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 
 use oxc_ast::ast::{Expression as JsExpression, Statement};
 use rydshift_ir::body::Body;
+use rydshift_ir::call::{CallItem, TraitId};
 use rydshift_ir::coercion::PlaceWithin;
 use rydshift_ir::expression::{Expression, ExpressionKind};
 use rydshift_ir::places::{

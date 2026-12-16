@@ -98,6 +98,47 @@ fn kept_written(
     name: &str,
     given: &Path,
 ) -> Result<Option<Written>, String> {
+    let written = kept_unexpanded(manifests, role, name, given)?;
+    let Some(mut written) = written else {
+        return Ok(None);
+    };
+    // The island holds as many trampolines of each signature as its crates make functions of it.
+    let counts = trampoline_totals(manifests)?;
+    for injection in &mut written.injections {
+        injection.source = expanded(&injection.source, &counts);
+    }
+    Ok(Some(written))
+}
+
+/// The functions of each signature every crate of the island makes pointers of, together.
+fn trampoline_totals(manifests: &Path) -> Result<BTreeMap<String, u64>, String> {
+    let mut paths = kept_in(&manifests.join(OWN))?;
+    for directory in kept_in(&manifests.join(DEPENDENCIES))? {
+        if directory.is_dir() {
+            paths.extend(kept_in(&directory)?);
+        }
+    }
+    let manifest_file = |path: &&PathBuf| {
+        path.is_file() && path.extension().is_some_and(|extension| extension == "json")
+    };
+    let mut totals: BTreeMap<String, u64> = BTreeMap::new();
+    for path in paths.iter().filter(manifest_file) {
+        let manifest: Manifest = read_json(path)?;
+        for (key, count) in manifest.trampolines {
+            let total = totals.entry(key).or_default();
+            *total = total.saturating_add(count);
+        }
+    }
+    Ok(totals)
+}
+
+/// `kept_written`, its trampolines not yet written.
+fn kept_unexpanded(
+    manifests: &Path,
+    role: Role,
+    name: &str,
+    given: &Path,
+) -> Result<Option<Written>, String> {
     let of_crate = |root: &Path| root == given || Moved::of(root, given).is_some();
     let own = match role {
         Role::Package => vec![manifests.join(OWN).join(format!("{name}.json"))],

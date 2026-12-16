@@ -271,5 +271,6 @@ pub(super) fn build<'selection>(
         payloads,
         layouts: classification.layouts.clone(),
         foreign: classification.foreign.clone(),
+        trampolines: classification.trampolines.clone(),
     }
 }

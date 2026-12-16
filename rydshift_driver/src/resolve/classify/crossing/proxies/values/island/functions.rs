@@ -14,8 +14,10 @@ use super::super::written::{ValueFunction, ValueReceiver};
 use super::super::{MENTION_PREFIX, mention_name};
 use super::{VALUE, Writer};
 use crate::resolve::Resolver;
+use lifetimes::{names_lifetime, with_lifetime};
 use recast::recast;
 
+mod lifetimes;
 mod recast;
 
 /// What an island function of an island value's method is named by: itself, the module its
@@ -439,30 +441,6 @@ pub(super) fn function_items<'tcx>(
     ))
 }
 
-/// Whether `text`, a type as written, names the lifetime `lifetime`.
-fn names_lifetime(text: &str, lifetime: &str) -> bool {
-    with_lifetime(text, lifetime, "") != text
-}
-
-/// `text`, a type as written, with each mention of the lifetime `from` written as `to`.
-fn with_lifetime(text: &str, from: &str, to: &str) -> String {
-    let mut written = String::with_capacity(text.len());
-    let mut rest = text;
-    while let Some(at) = rest.find(from) {
-        let (before, found) = rest.split_at(at);
-        let after = found.get(from.len()..).unwrap_or_default();
-        let whole = !after
-            .chars()
-            .next()
-            .is_some_and(|next| next.is_alphanumeric() || next == '_');
-        written.push_str(before);
-        written.push_str(if whole { to } else { from });
-        rest = after;
-    }
-    written.push_str(rest);
-    written
-}
-
 /// The tuple `tuple` of a function trait's arguments, built of the island function's arguments
 /// `taken`, in order.
 fn retupled(tuple: Ty<'_>, taken: &mut impl Iterator<Item = String>) -> Option<String> {
@@ -480,21 +458,4 @@ fn retupled(tuple: Ty<'_>, taken: &mut impl Iterator<Item = String>) -> Option<S
             .map(|part| format!("{part}, "))
             .collect::<String>()
     ))
-}
-
-#[cfg(test)]
-mod tests {
-    use super::{names_lifetime, with_lifetime};
-
-    #[test]
-    fn a_lifetime_is_found_and_written_as_a_whole_name() {
-        let text = "core::option::Option<&'__rydshift0 (dyn Error + 'static)>";
-        assert!(names_lifetime(text, "'__rydshift0"));
-        assert!(!names_lifetime(text, "'__rydshift"));
-        assert_eq!(
-            with_lifetime(text, "'__rydshift0", "'static"),
-            "core::option::Option<&'static (dyn Error + 'static)>"
-        );
-        assert_eq!(with_lifetime("&'b Ref<'bc>", "'b", "'a"), "&'a Ref<'bc>");
-    }
 }

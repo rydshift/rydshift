@@ -66,6 +66,9 @@ pub(super) struct Scanned<'tcx> {
     /// The host bindings, of any crate, that the body calls or names, each with where it first
     /// does: operations on a platform an island does not have.
     pub platform: Vec<(DefId, Span)>,
+    /// The type of each function pointer the body makes of a function or a closure: what an
+    /// island it is handed to calls through a trampoline of its own.
+    pub reified: Vec<Ty<'tcx>>,
 }
 
 struct BodyScan<'scan, 'tcx> {
@@ -332,6 +335,10 @@ impl<'scan, 'tcx> Visitor<'scan, 'tcx> for BodyScan<'scan, 'tcx> {
                 }
             }
             ExprKind::RawBorrow { arg, .. } => self.address(self.thir[*arg].ty),
+            ExprKind::PointerCoercion {
+                cast: PointerCoercion::ReifyFnPointer(_) | PointerCoercion::ClosureFnPointer(_),
+                ..
+            } if self.need_island_details => self.scanned.reified.push(expr.ty),
             ExprKind::PointerCoercion {
                 cast: PointerCoercion::ArrayToPointer,
                 ..
