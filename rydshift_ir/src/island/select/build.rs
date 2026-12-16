@@ -257,6 +257,7 @@ pub(super) fn build<'selection>(
         threads,
         atomic_width: session.atomic_width,
         table_group: session.table_group,
+        numbering: session.numbering.clone(),
         overflow_checks: session.overflow_checks,
         debug_assertions: session.debug_assertions,
         panics: session.panics,

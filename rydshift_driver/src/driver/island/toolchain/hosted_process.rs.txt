@@ -41,7 +41,7 @@ const SIGKILL: i32 = 9;
 
 /// The `io::Error` of WASI's error `errno`, which the host gave.
 fn failure(errno: i32) -> io::Error {
-    io::Error::from_raw_os_error(crate::sys::io::host_code(errno))
+    io::Error::from_raw_os_error(crate::sys::io::target_code(errno))
 }
 
 fn checked(errno: i32) -> io::Result<()> {

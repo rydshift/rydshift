@@ -53,15 +53,9 @@ A panic the program raises while it formats an error for the island waits until 
 returned, and goes on from there: the island is told formatting failed. A thread the island
 spawned has no program to reach, so it aborts where it reaches an error of the program's.
 
-A native island's errors of the operating system are its host's already. A WebAssembly island's
-standard library is compiled with what makes them its host's (`toolchain/host_errors.rs`): where
-WASI's number of a failed call enters an error it becomes the host's (`errno`, `err2io`, a thread's
-start and join, a socket's `take_error`), what compares an error's number with one of WASI's names
-compares it with the host's number of that name, and an error's kind and text are what the host gives (`os_code`,
-`os_kind`, `os_text`). So an island reads `from_raw_os_error` and `raw_os_error` as the program
-does, and an error's number crosses as it is. The constants of the `libc` crate and C's `errno` are
-WASI's, as a constant cannot be read from the host: mio, tokio and socket2 compare an error's number
-with the host's number of such a constant, and errno and rustix convert theirs where one becomes
-an `io::Error` or is read from one (`island/patched/`, by `os_code` and `os_errno`). Code that
-compares `raw_os_error` with a constant of `libc` itself compares two numberings; `kind` compares
-them all.
+A native island's errors of the operating system are its host's already. A WebAssembly island
+numbers them, and every other constant of its C library and its `libc` crate, as the target the
+program is compiled for does (`numbering.md`), and its standard library's `decode_error_kind` and
+`error_string` are what the host gives (`os_kind`, `os_text`, `toolchain/host_errors.rs`). So an
+island reads `from_raw_os_error`, `raw_os_error` and `libc::ENOENT` as the program does, and an
+error's number crosses as it is.

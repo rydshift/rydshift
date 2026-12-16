@@ -1,7 +1,7 @@
-//! The errors of the operating system in an island's standard library, which are the host's: the
-//! program the island is part of reads an error's number, kind and text as its platform gives
-//! them, and so does the island, which asks its host for each through the module `rydshift`. Its
-//! `errno` holds WASI's number of a call that failed, which it gives as the host's.
+//! The errors of the operating system in an island's standard library, numbered as the target the
+//! program is compiled for numbers them (`numbering`): the program the island is part of reads an
+//! error's kind and text as its platform gives them, and so does the island, which asks its host
+//! for each through the module `rydshift`.
 
 use std::path::Path;
 
@@ -10,19 +10,7 @@ const KINDS: [&str; 4] = ["core", "src", "io", "error.rs"];
 
 /// Where the functions that read an error of the operating system are, which the host's
 /// functions are added to.
-const ERRORS: [&str; 6] = ["std", "src", "sys", "io", "error", "unix.rs"];
-
-/// Where a socket and the kinds of socket made of one are.
-const SOCKET: [&str; 7] = [
-    "std",
-    "src",
-    "sys",
-    "net",
-    "connection",
-    "socket",
-    "unix.rs",
-];
-const SOCKETS: [&str; 7] = ["std", "src", "sys", "net", "connection", "socket", "mod.rs"];
+pub(super) const ERRORS: [&str; 6] = ["std", "src", "sys", "io", "error", "unix.rs"];
 
 /// A text of a file under the standard library's source, which the file holds once, and what it
 /// becomes.
@@ -32,92 +20,20 @@ type Replacement = (&'static str, &'static str);
 /// once, and what it becomes.
 type Edit = (&'static [&'static str], &'static str, &'static str);
 
-/// What changes where, under the standard library's source. A WASI number becomes the host's
-/// where it enters an error, and what compares an error's number with one of WASI's names, or makes
-/// an error of one, takes the host's number of that name.
-const EDITS: [Edit; 15] = [
-    (
-        &ERRORS,
-        "#[cfg(target_os = \"wasi\")]\npub fn errno() -> i32 {\n    unsafe { libc_errno as i32 }\n}",
-        "#[cfg(target_os = \"wasi\")]\npub fn errno() -> i32 {\n    host_code(unsafe { libc_errno as i32 })\n}",
-    ),
-    (
-        &ERRORS,
-        "#[inline]\npub fn is_interrupted(errno: i32) -> bool {\n    errno == libc::EINTR\n}",
-        "#[inline]\npub fn is_interrupted(errno: i32) -> bool {\n    matches!(decode_error_kind(errno), io::ErrorKind::Interrupted)\n}",
-    ),
+/// What changes where, under the standard library's source: an error WASI's own bindings give is
+/// made the island's number of it, as an error its C library gives is.
+const EDITS: [Edit; 2] = [
     (
         &["std", "src", "sys", "io", "mod.rs"],
         "pub use error::{decode_error_kind, errno, format_error, is_interrupted};",
-        "pub use error::{decode_error_kind, errno, format_error, host_code, is_interrupted};",
+        "pub use error::{decode_error_kind, errno, format_error, is_interrupted, target_code};",
     ),
     (
         &["std", "src", "sys", "pal", "wasi", "mod.rs"],
         "crate::io::Error::from_raw_os_error(err.raw().into())",
-        "crate::io::Error::from_raw_os_error(crate::sys::io::host_code(err.raw().into()))",
-    ),
-    (
-        &["std", "src", "sys", "thread", "unix.rs"],
-        "Err(io::Error::from_raw_os_error(ret))",
-        "Err(io::Error::from_raw_os_error(crate::sys::io::host_code(ret)))",
-    ),
-    (
-        &["std", "src", "sys", "thread", "unix.rs"],
-        "\"failed to join thread: {}\", io::Error::from_raw_os_error(ret)",
-        "\"failed to join thread: {}\", io::Error::from_raw_os_error(crate::sys::io::host_code(ret))",
-    ),
-    (
-        &["std", "src", "sys", "paths", "wasi.rs"],
-        "error.raw_os_error() != Some(libc::ERANGE)",
-        "error.raw_os_error() != Some(crate::sys::io::host_code(libc::ERANGE))",
-    ),
-    (
-        &["std", "src", "sys", "stdio", "unix.rs"],
-        "err.raw_os_error() == Some(EBADF as i32)",
-        "err.raw_os_error() == Some(crate::sys::io::host_code(EBADF as i32))",
-    ),
-    (
-        &["std", "src", "sys", "fs", "unix.rs"],
-        "matches!(err.raw_os_error(), Some(libc::ENOENT))",
-        "err.raw_os_error() == Some(crate::sys::io::host_code(libc::ENOENT))",
-    ),
-    (
-        &["std", "src", "sys", "fs", "unix.rs"],
-        "== -1 && errno() == libc::EBADF",
-        "== -1 && errno() == crate::sys::io::host_code(libc::EBADF)",
-    ),
-    (
-        &SOCKET,
-        "libc::EINTR => continue,\n                    libc::EISCONN => return Ok(()),",
-        "code if code == crate::sys::io::host_code(libc::EINTR) => continue,\n                    code if code == crate::sys::io::host_code(libc::EISCONN) => return Ok(()),",
-    ),
-    (
-        &SOCKET,
-        "e.raw_os_error() == Some(libc::EINPROGRESS)",
-        "e.raw_os_error() == Some(crate::sys::io::host_code(libc::EINPROGRESS))",
-    ),
-    (
-        &SOCKET,
-        "Ok(Some(io::Error::from_raw_os_error(raw as i32)))",
-        "Ok(Some(io::Error::from_raw_os_error(crate::sys::io::host_code(raw))))",
-    ),
-    (
-        &SOCKETS,
-        "from_raw_os_error(c::EMSGSIZE));\n        }\n        let (dst, dstlen)",
-        "from_raw_os_error(crate::sys::io::host_code(c::EMSGSIZE)));\n        }\n        let (dst, dstlen)",
-    ),
-    (
-        &SOCKETS,
-        "from_raw_os_error(c::EMSGSIZE));\n        }\n        let ret",
-        "from_raw_os_error(crate::sys::io::host_code(c::EMSGSIZE)));\n        }\n        let ret",
+        "crate::io::Error::from_raw_os_error(crate::sys::io::target_code(err.raw().into()))",
     ),
 ];
-
-/// One more in the same file, whose old text the edit before it does not touch.
-const NOT_A_DIRECTORY: Replacement = (
-    "Err(err) if matches!(err.raw_os_error(), Some(libc::ENOTDIR | libc::ELOOP)) => {",
-    "Err(err)\n                if [libc::ENOTDIR, libc::ELOOP]\n                    .map(crate::sys::io::host_code)\n                    .iter()\n                    .any(|code| err.raw_os_error() == Some(*code)) =>\n            {",
-);
 
 /// The start of `decode_error_kind`, and what it becomes.
 const DECODE: Replacement = (
@@ -133,19 +49,12 @@ const FORMAT: Replacement = (
 
 /// The functions the host gives, and what reads them, after which each kind is matched.
 const HOST: &str = r#"
-/// The host's number of WASI's error `wasi`: an island's errors are numbered as its host's.
-pub fn host_code(wasi: i32) -> i32 {
-    unsafe { rydshift_host::host_code(wasi) }
-}
-
 mod rydshift_host {
     use crate::fmt::{self, Write};
     use crate::io;
 
     #[link(wasm_import_module = "rydshift")]
     unsafe extern "C" {
-        #[link_name = "os_code"]
-        pub(super) fn host_code(wasi: i32) -> i32;
         #[link_name = "os_kind"]
         fn host_kind(code: i32) -> u32;
         #[link_name = "os_text"]
@@ -174,8 +83,7 @@ mod rydshift_host {
 "#;
 
 /// Everything this changes, which the toolchain is kept by.
-pub(super) const PATCHED: ([Edit; 15], [Replacement; 3], &str) =
-    (EDITS, [NOT_A_DIRECTORY, DECODE, FORMAT], HOST);
+pub(super) const PATCHED: ([Edit; 2], [Replacement; 2], &str) = (EDITS, [DECODE, FORMAT], HOST);
 
 pub(super) fn read(path: &Path) -> Result<String, String> {
     std::fs::read_to_string(path)
@@ -250,8 +158,6 @@ pub(super) fn hosted(library: &Path) -> Result<(), String> {
         let file = under(library, parts);
         write(&file, &replaced(&read(&file)?, (from, to))?)?;
     }
-    let file = under(library, &["std", "src", "sys", "fs", "unix.rs"]);
-    write(&file, &replaced(&read(&file)?, NOT_A_DIRECTORY)?)?;
     let file = under(library, &ERRORS);
     let mut source = function_replaced(&read(&file)?, DECODE)?;
     source = function_replaced(&source, FORMAT)?;

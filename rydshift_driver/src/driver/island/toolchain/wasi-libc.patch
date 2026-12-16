@@ -14,7 +14,7 @@ diff --git a/libc-bottom-half/CMakeLists.txt b/libc-bottom-half/CMakeLists.txt
 index 4a00cda..a1c1853 100644
 --- a/libc-bottom-half/CMakeLists.txt
 +++ b/libc-bottom-half/CMakeLists.txt
-@@ -136,11 +136,9 @@ set(bottom_half_sources
+@@ -136,11 +136,10 @@ set(bottom_half_sources
  
  if (WASI STREQUAL "p1")
    list(APPEND bottom_half_sources
@@ -26,6 +26,7 @@ index 4a00cda..a1c1853 100644
 +    sources/rydshift_sockets.c
 +    sources/rydshift_files.c
 +    sources/rydshift_system.c
++    sources/rydshift_numbering.c
    )
  else()
    list(APPEND bottom_half_sources

@@ -15,7 +15,7 @@ use rydshift_ir::link::{Failure, ItemKey, ItemPath, PortableNeed, PortableTempla
 use rydshift_ir::reach::instances::retain_generated_instances;
 use rydshift_ir::reexport::Reexports;
 use rydshift_ir::symbol::SymbolId;
-use rydshift_ir::{Crate, CrateKind, Entry, Module, Origin, TargetFamily};
+use rydshift_ir::{Crate, CrateKind, Entry, Module, Origin};
 
 use super::body::proofs::bounds::termination;
 use super::classify::crossing::proxies::adapters::objects::{
@@ -190,17 +190,7 @@ pub fn resolve_crate<'tcx>(
         decisions,
         program,
         integer_sites,
-        target_family: if tcx
-            .sess
-            .target
-            .families
-            .iter()
-            .any(|family| family == "unix")
-        {
-            TargetFamily::Unix
-        } else {
-            TargetFamily::Other
-        },
+        target_family: target::target_family(tcx),
         table_group: target::table_group(tcx),
         modules,
         capacity,

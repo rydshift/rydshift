@@ -19,6 +19,7 @@ pub(super) fn island_cache_stamp(manifest: &Manifest, rust_flags: &[String]) -> 
     std::mem::discriminant(&manifest.panics).hash(&mut hasher);
     manifest.atomic_width.hash(&mut hasher);
     std::mem::discriminant(&manifest.table_group).hash(&mut hasher);
+    manifest.numbering.hash(&mut hasher);
     manifest.overflow_checks.hash(&mut hasher);
     manifest.debug_assertions.hash(&mut hasher);
     rust_flags.hash(&mut hasher);

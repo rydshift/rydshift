@@ -9,13 +9,12 @@
 // is told formatting failed.
 
 import { failed, type FormatSpec, Formatter, StringSink } from "../fmt/fmt.ts";
-import { discriminant, osError, osPlatform } from "../io/error.ts";
+import { discriminant, osError } from "../io/error.ts";
 import { abort, writeStderr } from "../io/io.ts";
 import { drop, type Dyn, type ErrorVtable } from "../lang/dyn.ts";
 import { char } from "./codec.ts";
 import { buffer, bytes, place } from "./memory.ts";
 import { errorCopy } from "./registered.ts";
-import { WASI_ERRNOS } from "./wasi-errnos.ts";
 import { Reader, readU16, readU8 } from "./wire.ts";
 
 /** The module an island imports these functions from. */
@@ -117,18 +116,6 @@ export function errorImports(
 		return body();
 	});
 	return {
-		/** The host's number of WASI's error `wasi`, which an island's `errno` holds: 0 is none. */
-		os_code: (wasi: number): number => computing(wasi, () => {
-			if (wasi === 0) return 0;
-			const code = WASI_ERRNOS[osPlatform()]?.[wasi];
-			if (code === undefined) throw new Error(`the island failed with WASI's error ${wasi}, which ${osPlatform()} has no number for`);
-			return code;
-		}),
-		/** WASI's number of the host's error `code`, or 0 where WASI has none. */
-		os_errno: (code: number): number => computing(0, () => {
-			for (const [wasi, hosts] of Object.entries(WASI_ERRNOS[osPlatform()] ?? {})) if (hosts === code) return Number(wasi);
-			return 0;
-		}),
 		/** Where `ErrorKind` declares the kind of the host's error `code`. */
 		os_kind: (code: number): number => computing(discriminant("Uncategorized"), () => discriminant(osError(code)[0])),
 		/**

@@ -75,12 +75,10 @@ each module that calls the island imports that module, so the registration runs 
 the program answers the island's `payload_known` by that identity, and writes the value of an
 object whose layout names it, and reads one, by that codec (`registered.ts`, `payloadCopy`,
 `errorCopy`). A message copies such an object as any, where one can. A thread the island spawned has no program to reach, so one that reaches
-an error of the program's aborts. The island's standard library numbers an error of the operating system as the host does:
-`os_code` gives the host's number of WASI's, by the platform's table (`wasi-errnos.ts`, written by
-`pixi run generate:wasi-errnos` from the `libc` crate the toolchain vendors), `os_errno` WASI's of
-the host's, and `os_kind` and
-`os_text` give the host's kind and text of one, by the table of `io/os-errors.ts`, as the program's
-own do (`docs/islands/errors.md`). `proc_exit` is the one that cannot return, so
+an error of the program's aborts. The island numbers an error of the operating system as the target
+the program is compiled for does (`docs/islands/numbering.md`), and `os_kind` and `os_text` give the
+kind and text of one, by that platform's table of `io/os-errors.ts`, as the program's own do
+(`docs/islands/errors.md`). `proc_exit` is the one that cannot return, so
 `std::process::exit` inside an island is exact where there is a process to end and not in a browser,
 where it unwinds through the island.
 

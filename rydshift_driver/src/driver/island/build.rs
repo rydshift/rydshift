@@ -188,8 +188,11 @@ fn build_island(
     let compiled = compiled_target(
         cargo.toolchain,
         target,
-        manifest.atomic_width,
-        manifest.table_group,
+        (
+            manifest.atomic_width,
+            manifest.table_group,
+            &manifest.numbering,
+        ),
     )?;
     let kept = cargo.target_dir.join(&compiled.directory);
     let file = match built {

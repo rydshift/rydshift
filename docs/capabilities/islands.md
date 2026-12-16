@@ -55,6 +55,7 @@ Code that runs natively in WebAssembly beside the translation, and what crosses 
 | `fixtures_islands::island_mutable_answers` | held | held | not held | not held |
 | `fixtures_islands::island_mutable_borrows` | held | held | not held | not held |
 | `fixtures_islands::island_no_std` | held | held | not held | not held |
+| `fixtures_islands::island_numbering` | held | held | not held | not held |
 | `fixtures_islands::island_options` | held | held | not held | not held |
 | `fixtures_islands::island_ordered` | held | held | not held | not held |
 | `fixtures_islands::island_ordered_in_islands` | held | held | not held | not held |

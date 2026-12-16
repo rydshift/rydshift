@@ -125,7 +125,7 @@ pub fn current_exe() -> io::Result<PathBuf> {
         let mut length = 0;
         let errno = unsafe { current_program(program.as_mut_ptr(), program.capacity(), &mut length) };
         if errno != 0 {
-            return Err(io::Error::from_raw_os_error(crate::sys::io::host_code(i32::from(errno))));
+            return Err(io::Error::from_raw_os_error(crate::sys::io::target_code(i32::from(errno))));
         }
         if length <= program.capacity() {
             unsafe { program.set_len(length) };

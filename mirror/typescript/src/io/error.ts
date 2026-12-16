@@ -63,9 +63,25 @@ export function isErrorKind(name: string): name is ErrorKind {
 declare const Deno: { build: { os: string } } | undefined;
 declare const process: { platform: string } | undefined;
 
-/** The platform the program runs on, by the name its table of errors has; without one, a
- * browser's, the first platform written, as a code there comes only from `from_raw_os_error`. */
+/** The platform the program is compiled for, by the name its table of errors has, where the back
+ * end says: its errors are numbered and told as that target's C library has them. */
+let compiledFor: string | undefined;
+
+/** Numbers and tells the program's errors as glibc does on Linux. */
+export function errorsOfLinux(): undefined {
+	compiledFor = "linux";
+}
+
+/** Numbers and tells the program's errors as Darwin does. */
+export function errorsOfDarwin(): undefined {
+	compiledFor = "darwin";
+}
+
+/** The platform the program is compiled for, or else the one it runs on, by the name its table of
+ * errors has; without either, a browser's, the first platform written, as a code there comes only
+ * from `from_raw_os_error`. */
 export function osPlatform(): string {
+	if (compiledFor !== undefined) return compiledFor;
 	const platform = typeof Deno !== "undefined" ? Deno.build.os : typeof process !== "undefined" ? process.platform : undefined;
 	if (platform !== undefined && Object.hasOwn(OS_ERRORS, platform)) return platform;
 	const first = Object.keys(OS_ERRORS)[0];

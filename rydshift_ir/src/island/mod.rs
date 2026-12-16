@@ -7,6 +7,7 @@ pub mod adapters;
 pub mod classification;
 pub mod home;
 pub mod manifest;
+pub mod numbering;
 pub mod path;
 pub mod payloads;
 pub mod renamed;

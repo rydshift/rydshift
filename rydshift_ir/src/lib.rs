@@ -129,10 +129,22 @@ pub struct Program {
 }
 
 /// The family of the target a crate is compiled for, where what the standard library writes
-/// depends on it: an `ExitCode`'s `Debug` is a Unix exit status on a Unix target.
+/// depends on it: an `ExitCode`'s `Debug` is a Unix exit status on a Unix target, and an error of
+/// the operating system is numbered and told as the target's C library has it.
 #[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
 pub enum TargetFamily {
-    Unix,
+    Unix(ErrorPlatform),
+    Other,
+}
+
+/// Whose C library a unix target's errors of the operating system are numbered and told as.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Debug)]
+pub enum ErrorPlatform {
+    /// glibc's, on Linux.
+    Linux,
+    /// Darwin's, on Apple's systems.
+    Darwin,
+    /// Another's.
     Other,
 }
 

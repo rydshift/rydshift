@@ -75,6 +75,7 @@ mod tests {
             threads: false,
             atomic_width: 64,
             table_group: TableGroup::Wide,
+            numbering: rydshift_ir::island::numbering::Numbering::default(),
             overflow_checks: true,
             debug_assertions: true,
             panics: Panics::Throw,

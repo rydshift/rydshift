@@ -320,23 +320,7 @@ function hostErrors(host: Host, name: string): Function {
 	return value;
 }
 
-describe("the errors of the operating system an island reads as its host's", () => {
-	it("gives the host's number of each of WASI's, and none for none", () => {
-		const target = hosted();
-		const code = hostErrors(target.host, "os_code");
-		// EBADF and EINVAL are 9 and 22 on every platform the runtime has a table for.
-		expect(code(BAD_DESCRIPTOR)).toBe(9);
-		expect(code(INVALID)).toBe(22);
-		expect(code(SUCCESS)).toBe(0);
-		expect(target.host.failure).toBeUndefined();
-	});
-
-	it("keeps for the island's caller a number of WASI's that names nothing", () => {
-		const target = hosted();
-		expect(hostErrors(target.host, "os_code")(200)).toBe(200);
-		expect(String(target.host.failure?.cause)).toContain("WASI's error 200");
-	});
-
+describe("the kinds and texts of the errors of the operating system an island reads as its host's", () => {
 	it("gives where `ErrorKind` declares the kind of each of the host's", () => {
 		const kind = hostErrors(hosted().host, "os_kind");
 		// NotFound, then PermissionDenied, then Uncategorized for a number the host names nothing.
@@ -358,7 +342,7 @@ describe("the errors of the operating system an island reads as its host's", () 
 
 	it("is read from a thread the island spawned too", () => {
 		const target = spawnedThread();
-		expect(hostErrors(target.host, "os_code")(BAD_DESCRIPTOR)).toBe(9);
+		expect(hostErrors(target.host, "os_kind")(2)).toBe(0);
 		expect(target.host.failure).toBeUndefined();
 	});
 });

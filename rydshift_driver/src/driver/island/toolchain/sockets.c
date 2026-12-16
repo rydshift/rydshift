@@ -1,7 +1,9 @@
 // The sockets of an island, which WASI's first version has no calls for: each is its host's, asked
 // for through the module `rydshift_sockets`. A socket is a descriptor of the host's, so `read`,
 // `write`, `close`, `poll` and `fcntl` reach it through WASI's own calls. An address crosses as
-// the bytes of its `sockaddr`, of the internet's families or the Unix family.
+// the bytes of its `sockaddr`, of the internet's families or the Unix family. The host numbers
+// families, types, levels, options, flags and errors as WASI does, and the island as its
+// program's target does: each crosses translated.
 
 #include <errno.h>
 #include <netdb.h>
@@ -11,6 +13,7 @@
 #include <string.h>
 #include <sys/socket.h>
 #include <unistd.h>
+#include <wasi/rydshift_numbering.h>
 
 #define HOST(name)                                                             \
   __attribute__((__import_module__("rydshift_sockets"),                        \
@@ -61,8 +64,27 @@ int32_t __rydshift_socket_pair(int32_t family, int32_t type, int32_t protocol,
                                int32_t *ends) HOST(pair);
 
 static int failed(int32_t error) {
-  errno = error;
+  errno = __rydshift_errno_from_wasi(error);
   return -1;
+}
+
+// `address`, of `length` bytes, copied into `into` with its family WASI's, as the host reads it;
+// what does not fit an address of any family is left out, as `*length` then says.
+static const void *to_host(const struct sockaddr *address, socklen_t *length,
+                           struct sockaddr_storage *into) {
+  if (address == NULL || *length < sizeof(sa_family_t))
+    return address;
+  if (*length > sizeof *into)
+    *length = sizeof *into;
+  memcpy(into, address, *length);
+  into->ss_family = __rydshift_family_to_wasi(into->ss_family);
+  return into;
+}
+
+// The family of the address the host wrote at `written`, of `length` bytes, made the island's.
+static void from_host(struct sockaddr_storage *written, uint32_t length) {
+  if (length >= sizeof(sa_family_t))
+    written->ss_family = __rydshift_family_from_wasi(written->ss_family);
 }
 
 // Gives the caller's `address` of `*length` bytes the address the host wrote, as much as fits, and
@@ -79,17 +101,23 @@ static void given(struct sockaddr *restrict address, socklen_t *restrict length,
 
 int socket(int family, int type, int protocol) {
   int32_t opened;
-  int32_t error = __rydshift_socket_open(family, type, protocol, &opened);
+  int32_t error = __rydshift_socket_open(
+      __rydshift_family_to_wasi(family), __rydshift_socket_type_to_wasi(type),
+      __rydshift_level_to_wasi(protocol), &opened);
   return error ? failed(error) : opened;
 }
 
 int connect(int fd, const struct sockaddr *address, socklen_t length) {
-  int32_t error = __rydshift_socket_connect(fd, address, length);
+  struct sockaddr_storage host;
+  const void *to = to_host(address, &length, &host);
+  int32_t error = __rydshift_socket_connect(fd, to, length);
   return error ? failed(error) : 0;
 }
 
 int bind(int fd, const struct sockaddr *address, socklen_t length) {
-  int32_t error = __rydshift_socket_bind(fd, address, length);
+  struct sockaddr_storage host;
+  const void *to = to_host(address, &length, &host);
+  int32_t error = __rydshift_socket_bind(fd, to, length);
   return error ? failed(error) : 0;
 }
 
@@ -105,10 +133,11 @@ int accept4(int fd, struct sockaddr *restrict address,
   struct sockaddr_storage peer;
   uint32_t peer_length = sizeof peer;
   int32_t accepted;
-  int32_t error =
-      __rydshift_socket_accept(fd, flags, &accepted, &peer, &peer_length);
+  int32_t error = __rydshift_socket_accept(
+      fd, __rydshift_socket_type_to_wasi(flags), &accepted, &peer, &peer_length);
   if (error)
     return failed(error);
+  from_host(&peer, peer_length);
   given(address, length, &peer, peer_length);
   return accepted;
 }
@@ -125,6 +154,7 @@ int getsockname(int fd, struct sockaddr *restrict address,
   int32_t error = __rydshift_socket_local_address(fd, &local, &local_length);
   if (error)
     return failed(error);
+  from_host(&local, local_length);
   given(address, length, &local, local_length);
   return 0;
 }
@@ -136,6 +166,7 @@ int getpeername(int fd, struct sockaddr *restrict address,
   int32_t error = __rydshift_socket_peer_address(fd, &peer, &peer_length);
   if (error)
     return failed(error);
+  from_host(&peer, peer_length);
   given(address, length, &peer, peer_length);
   return 0;
 }
@@ -143,9 +174,13 @@ int getpeername(int fd, struct sockaddr *restrict address,
 ssize_t sendto(int fd, const void *data, size_t length, int flags,
                const struct sockaddr *address, socklen_t address_length) {
   size_t sent;
-  int32_t error =
-      __rydshift_socket_send(fd, data, length, flags, address,
-                             address == NULL ? 0 : address_length, &sent);
+  struct sockaddr_storage host;
+  if (address == NULL)
+    address_length = 0;
+  const void *to = to_host(address, &address_length, &host);
+  int32_t error = __rydshift_socket_send(
+      fd, data, length, __rydshift_message_flags_to_wasi(flags), to,
+      address_length, &sent);
   return error ? failed(error) : (ssize_t)sent;
 }
 
@@ -159,10 +194,12 @@ ssize_t recvfrom(int fd, void *restrict data, size_t length, int flags,
   struct sockaddr_storage from;
   uint32_t from_length = sizeof from;
   size_t received;
-  int32_t error = __rydshift_socket_receive(fd, data, length, flags, &from,
-                                            &from_length, &received);
+  int32_t error = __rydshift_socket_receive(
+      fd, data, length, __rydshift_message_flags_to_wasi(flags), &from,
+      &from_length, &received);
   if (error)
     return failed(error);
+  from_host(&from, from_length);
   given(address, address_length, &from, from_length);
   return (ssize_t)received;
 }
@@ -172,30 +209,49 @@ ssize_t recv(int fd, void *data, size_t length, int flags) {
 }
 
 int shutdown(int fd, int how) {
-  int32_t error = __rydshift_socket_shutdown(fd, how);
+  int32_t error =
+      __rydshift_socket_shutdown(fd, __rydshift_shutdown_to_wasi(how));
   return error ? failed(error) : 0;
 }
 
 int getsockopt(int fd, int level, int name, void *restrict value,
                socklen_t *restrict length) {
   uint32_t written = *length;
-  int32_t error =
-      __rydshift_socket_get_option(fd, level, name, value, &written);
+  int32_t error = __rydshift_socket_get_option(
+      fd, __rydshift_level_to_wasi(level), __rydshift_option_to_wasi(level, name),
+      value, &written);
   if (error)
     return failed(error);
   *length = written;
+  // What the socket's own options read is numbered as the rest.
+  if (level == SOL_SOCKET && written == sizeof(int)) {
+    int read;
+    memcpy(&read, value, sizeof read);
+    if (name == SO_ERROR)
+      read = __rydshift_errno_from_wasi(read);
+    else if (name == SO_TYPE)
+      read = __rydshift_socket_type_from_wasi(read);
+    else if (name == SO_DOMAIN)
+      read = __rydshift_family_from_wasi(read);
+    else if (name == SO_PROTOCOL)
+      read = __rydshift_level_from_wasi(read);
+    memcpy(value, &read, sizeof read);
+  }
   return 0;
 }
 
 int setsockopt(int fd, int level, int name, const void *value,
                socklen_t length) {
-  int32_t error = __rydshift_socket_set_option(fd, level, name, value, length);
+  int32_t error = __rydshift_socket_set_option(
+      fd, __rydshift_level_to_wasi(level), __rydshift_option_to_wasi(level, name),
+      value, length);
   return error ? failed(error) : 0;
 }
 
 int pipe2(int ends[2], int flags) {
   int32_t opened[2];
-  int32_t error = __rydshift_socket_pipe(flags, opened);
+  int32_t error =
+      __rydshift_socket_pipe(__rydshift_status_flags_to_wasi(flags), opened);
   if (error)
     return failed(error);
   ends[0] = opened[0];
@@ -207,7 +263,9 @@ int pipe(int ends[2]) { return pipe2(ends, 0); }
 
 int socketpair(int family, int type, int protocol, int ends[2]) {
   int32_t opened[2];
-  int32_t error = __rydshift_socket_pair(family, type, protocol, opened);
+  int32_t error = __rydshift_socket_pair(
+      __rydshift_family_to_wasi(family), __rydshift_socket_type_to_wasi(type),
+      __rydshift_level_to_wasi(protocol), opened);
   if (error)
     return failed(error);
   ends[0] = opened[0];
@@ -293,20 +351,24 @@ int getaddrinfo(const char *restrict node, const char *restrict service,
       return EAI_MEMORY;
     size_t count = 0;
     int32_t error = 0;
-    int32_t code = __rydshift_socket_resolve(
+    int32_t code = __rydshift_address_error_from_wasi(__rydshift_socket_resolve(
         node, node == NULL ? 0 : strlen(node), service,
-        service == NULL ? 0 : strlen(service), family, type, flags, found,
-        capacity, &count, &error);
+        service == NULL ? 0 : strlen(service), __rydshift_family_to_wasi(family),
+        __rydshift_socket_type_to_wasi(type), flags, found, capacity, &count,
+        &error));
     if (code == 0 && count > capacity) {
       free(found);
       capacity = count;
       continue;
     }
-    if (code == 0)
+    if (code == 0) {
+      for (size_t index = 0; index < count; index++)
+        found[index].sin6_family = __rydshift_family_from_wasi(found[index].sin6_family);
       code = entries(found, count, node, type, protocol, flags, result);
+    }
     free(found);
     if (code == EAI_SYSTEM)
-      errno = error;
+      errno = __rydshift_errno_from_wasi(error);
     return code;
   }
 }
@@ -314,8 +376,8 @@ int getaddrinfo(const char *restrict node, const char *restrict service,
 const char *gai_strerror(int code) {
   static _Thread_local char text[256];
   size_t length = 0;
-  if (__rydshift_socket_resolve_message(code, text, sizeof text - 1,
-                                        &length) != 0)
+  if (__rydshift_socket_resolve_message(__rydshift_address_error_to_wasi(code),
+                                        text, sizeof text - 1, &length) != 0)
     length = 0;
   text[length < sizeof text - 1 ? length : sizeof text - 1] = '\0';
   return text;

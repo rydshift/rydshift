@@ -8,6 +8,7 @@ use std::path::PathBuf;
 use serde::{Deserialize, Serialize};
 
 use super::classification::records::Record;
+use super::numbering::Numbering;
 use crate::TableGroup;
 use crate::backend::IslandTarget;
 use crate::call::TypeIdentity;
@@ -287,6 +288,8 @@ pub struct IslandBuild {
     pub atomic_width: u64,
     /// How that target's hash tables read their control bytes.
     pub table_group: TableGroup,
+    /// The numbers that target gives the names of its C library.
+    pub numbering: Numbering,
     pub overflow_checks: bool,
     pub debug_assertions: bool,
     pub panics: Panics,
@@ -328,6 +331,7 @@ impl IslandBuild {
             threads: self.threads,
             atomic_width: self.atomic_width,
             table_group: self.table_group,
+            numbering: self.numbering,
             overflow_checks: self.overflow_checks,
             debug_assertions: self.debug_assertions,
             panics: self.panics,
@@ -366,6 +370,9 @@ pub struct Manifest {
     /// How that target's hash tables read their control bytes: the island's read theirs so, or
     /// a map it holds grows and iterates as no map of the program would.
     pub table_group: TableGroup,
+    /// The numbers that target gives the names of its C library: the island's code reads them, or
+    /// an error, a flag or a family it hands the program is another's.
+    pub numbering: Numbering,
     /// Whether the crate was analysed with overflow checks. The island is the same program
     /// only when it is compiled the same way.
     pub overflow_checks: bool,

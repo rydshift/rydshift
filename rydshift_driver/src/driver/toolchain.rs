@@ -40,6 +40,11 @@ impl Toolchain {
         })
     }
 
+    /// Where the toolchain's standard library is.
+    pub(super) fn sysroot(&self) -> &Path {
+        &self.sysroot
+    }
+
     /// The source of the toolchain's standard library, which `rust-src` installs.
     pub(super) fn library(&self) -> PathBuf {
         self.sysroot

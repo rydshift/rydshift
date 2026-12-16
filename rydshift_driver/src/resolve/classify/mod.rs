@@ -226,6 +226,11 @@ pub fn scan_crate<'tcx>(
         pointer_width: u32::try_from(tcx.data_layout.pointer_size().bits()).unwrap_or(u32::MAX),
         atomic_width: tcx.sess.target.max_atomic_width(),
         table_group: crate::resolve::target::table_group(tcx),
+        numbering: crate::resolve::numbering::numbering(tcx).unwrap_or_else(|message| {
+            // The build stops at the error; the session is not compiled with this numbering.
+            tcx.dcx().err(message);
+            rydshift_ir::island::numbering::Numbering::default()
+        }),
         overflow_checks: tcx.sess.overflow_checks(),
         debug_assertions: tcx.sess.opts.debug_assertions,
         panics: resolver.program().panics,

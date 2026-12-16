@@ -156,6 +156,7 @@ pub(super) fn analysed() -> Session {
         pointer_width: 64,
         atomic_width: 64,
         table_group: TableGroup::Wide,
+        numbering: crate::island::numbering::Numbering::default(),
         overflow_checks: true,
         debug_assertions: false,
         panics: Panics::Throw,

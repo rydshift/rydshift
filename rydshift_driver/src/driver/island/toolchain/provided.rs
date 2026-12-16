@@ -13,7 +13,8 @@ use serde::Serialize;
 
 use super::super::super::back_end::{Plugin, named_capabilities};
 use super::super::super::toolchain::Toolchain;
-use super::island_toolchain;
+use super::host_numbering::host_numbering;
+use super::{island_toolchain, kept};
 use super::spec::known;
 use super::tables;
 
@@ -42,12 +43,15 @@ pub(in crate::driver) fn provide(name: &str, out: &Path) -> Result<ExitCode, Str
         return Err(format!("rydshift: the back end `{name}` has no islands"));
     };
     let toolchain = Toolchain::linked()?;
-    // A crate written by hand is analysed for the host, whose widest atomic the island answers by.
+    // A crate written by hand is analysed for the host, whose widest atomic the island answers by,
+    // and whose numbering its C library takes.
     let atomic_width = known(rustc_session::config::host_tuple())?.max_atomic_width();
     let table_group = tables::host_group();
+    let numbering = host_numbering(&toolchain, &kept(&toolchain)?)?;
     let mut provided = Vec::new();
     for target in [&host.target, &host.threaded] {
-        let island = island_toolchain(&toolchain, target, (atomic_width, table_group))?;
+        let island =
+            island_toolchain(&toolchain, target, (atomic_width, table_group, &numbering))?;
         provided.push(Provided {
             triple: island.name().to_owned(),
             specification: island.specification(),

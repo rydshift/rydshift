@@ -11,7 +11,6 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::apple_platform` | n/a | held | n/a | n/a |
 | `fail::apple_protocols` | n/a | held | n/a | n/a |
 | `fail::child_setup` | held | n/a | n/a | n/a |
-| `fail::chunks_mut_debug` | n/a | held | n/a | n/a |
 | `fail::config_unknown_key` | held | held | not held | not held |
 | `fail::dependency_reached` | held | held | not held | not held |
 | `fail::foreign_function` | held | n/a | n/a | n/a |
@@ -39,7 +38,6 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::island_unproxied` | held | held | not held | not held |
 | `fail::link_opaque_fields` | held | held | not held | not held |
 | `fail::package_unpublished` | held | held | not held | not held |
-| `fail::pointer_addresses` | held | n/a | n/a | n/a |
 | `fail::pointer_value_address` | held | n/a | n/a | n/a |
 | `fail::published_absent` | held | held | not held | not held |
 | `fail::raw_pointer` | held | n/a | n/a | n/a |
@@ -55,6 +53,7 @@ The programs of `tooling/fixtures/fail/`, each rejected with the diagnostics it 
 | `fail::swiftui_conformances` | n/a | held | n/a | n/a |
 | `fail::swiftui_opaque_types` | n/a | held | n/a | n/a |
 | `fail::swiftui_requirements` | n/a | held | n/a | n/a |
+| `fail::text_addresses` | held | n/a | n/a | n/a |
 | `fail::threads` | held | n/a | n/a | n/a |
 | `fail::track_caller_closure_function_pointer` | held | held | not held | not held |
 | `fail::tracked_library_calls` | held | held | not held | not held |

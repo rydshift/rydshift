@@ -169,6 +169,8 @@ pub struct Session {
     pub atomic_width: u64,
     /// How the target's hash tables read their control bytes, which the island's do as well.
     pub table_group: crate::TableGroup,
+    /// The numbers the target gives the names of its C library an island numbers as it does.
+    pub numbering: crate::island::numbering::Numbering,
     pub overflow_checks: bool,
     pub debug_assertions: bool,
     /// What a panic does, which the island does as the rest of the program does.

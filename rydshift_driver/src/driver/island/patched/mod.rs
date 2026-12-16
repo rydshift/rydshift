@@ -6,8 +6,10 @@
 //! directories as on unix; wasmtime is given the platform it asks an embedder for; rustix has
 //! `nice`; ring reads its randomness through getrandom; and rustls-platform-verifier trusts the
 //! system's certificates, which rustls-native-certs reads where openssl-probe finds them on Linux
-//! (their manifests are `copies.rs`'s). Each text replaced is held to be in its file as often as it
-//! says, so a version written otherwise is refused rather than compiled as it is.
+//! (their manifests are `copies.rs`'s); and the `libc` crate numbers its names as the island's C
+//! library does, which is as the program's target does. Each text replaced is held to be in its
+//! file as often as it says, so a version written otherwise is refused rather than compiled as it
+//! is.
 
 mod crates;
 
@@ -15,9 +17,11 @@ use std::hash::{Hash, Hasher};
 use std::path::{Path, PathBuf};
 
 use rydshift_ir::island::manifest::{Injection, Position};
+use rydshift_ir::island::numbering::LibcName;
 
 use super::random::{crate_root, widened_wasi};
 use super::session::value_of;
+use super::toolchain::read_numbering;
 
 use crates::{PATCHES, WASMTIME_FLAGS, WASMTIME_PLATFORM};
 pub(super) use crates::{Replacement, once};
@@ -48,18 +52,47 @@ pub(super) struct Patched {
     pub files: Vec<(PathBuf, Vec<Edit>)>,
     pub flags: Vec<String>,
     pub injections: Vec<Injection>,
+    pub numbered: Option<Numbered>,
 }
+
+/// The files of the `libc` crate whose names take the island's values, and the values.
+pub(super) struct Numbered {
+    pub files: Vec<PathBuf>,
+    pub values: Vec<(LibcName, i64)>,
+}
+
+/// Where the `libc` crate defines the names for WASI, under its root module's directory.
+const NUMBERED: [&[&str]; 2] = [&["wasi", "mod.rs"], &["wasi", "p2.rs"]];
 
 /// The patches of the crate these rustc arguments compile, where they compile it for a widened
 /// WASI target; nothing for any other crate or target.
 pub(super) fn patched(args: &[String]) -> Result<Option<Patched>, String> {
     let name = value_of(args, "--crate-name").unwrap_or_default();
     let replacements = replacements(name);
-    if replacements.is_empty() || !widened_wasi(args)? {
+    if (replacements.is_empty() && name != "libc") || !widened_wasi(args)? {
         return Ok(None);
     }
     let root = crate_root(args, name)?;
     let directory = root.parent().unwrap_or(Path::new("."));
+    let numbered = if name == "libc" {
+        let target = value_of(args, "--target").unwrap_or_default();
+        let files = NUMBERED
+            .iter()
+            .map(|parts| {
+                parts
+                    .iter()
+                    .fold(directory.to_path_buf(), |path, part| path.join(part))
+            })
+            // A file of a version that lacks it is no file the session reads.
+            .map(|file| std::fs::canonicalize(&file).unwrap_or(file))
+            .collect();
+        Some(Numbered {
+            files,
+            values: read_numbering(Path::new(target))?,
+        })
+    } else {
+        None
+    };
     let mut files: Vec<(PathBuf, Vec<Edit>)> = Vec::new();
     for replacement in replacements {
         let file = replacement
@@ -87,6 +120,7 @@ pub(super) fn patched(args: &[String]) -> Result<Option<Patched>, String> {
         files,
         flags,
         injections,
+        numbered,
     }))
 }
 
@@ -116,8 +150,7 @@ mod tests {
     use std::path::Path;
 
     use super::crates::{
-        DIRS_SYS, ERRNO, MIO, NATIVE_CERTS, OPENSSL_PROBE, RING, RUSTIX, SOCKET2, TOKIO, VERIFIER,
-        WASMTIME,
+        DIRS_SYS, MIO, NATIVE_CERTS, OPENSSL_PROBE, RING, RUSTIX, TOKIO, VERIFIER, WASMTIME,
     };
     use super::{replaced, replacements};
 
@@ -125,8 +158,8 @@ mod tests {
     fn each_patched_crate_names_its_replacements() {
         assert_eq!(replacements("mio").len(), MIO.len());
         assert_eq!(replacements("tokio").len(), TOKIO.len());
-        assert_eq!(replacements("socket2").len(), SOCKET2.len());
-        assert_eq!(replacements("errno").len(), ERRNO.len());
+        assert!(replacements("socket2").is_empty());
+        assert!(replacements("errno").is_empty());
         assert_eq!(replacements("dirs_sys").len(), DIRS_SYS.len());
         assert_eq!(replacements("wasmtime").len(), WASMTIME.len());
         assert_eq!(replacements("rustix").len(), RUSTIX.len());

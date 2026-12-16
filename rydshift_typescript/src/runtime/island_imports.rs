@@ -289,8 +289,6 @@ pub enum ErrorFunction {
     ErrorCause,
     ErrorRelease,
     PayloadKnown,
-    OsCode,
-    OsErrno,
     OsKind,
     OsText,
     CurrentDirectory,
@@ -309,7 +307,7 @@ pub enum ErrorFunction {
 }
 
 impl ErrorFunction {
-    pub const ALL: [Self; 24] = [
+    pub const ALL: [Self; 22] = [
         Self::ErrorFormat,
         Self::ErrorText,
         Self::ErrorSource,
@@ -317,8 +315,6 @@ impl ErrorFunction {
         Self::ErrorCause,
         Self::ErrorRelease,
         Self::PayloadKnown,
-        Self::OsCode,
-        Self::OsErrno,
         Self::OsKind,
         Self::OsText,
         Self::CurrentDirectory,
@@ -345,8 +341,6 @@ impl ErrorFunction {
             Self::ErrorCause => "error_cause",
             Self::ErrorRelease => "error_release",
             Self::PayloadKnown => "payload_known",
-            Self::OsCode => "os_code",
-            Self::OsErrno => "os_errno",
             Self::OsKind => "os_kind",
             Self::OsText => "os_text",
             Self::CurrentDirectory => "current_directory",

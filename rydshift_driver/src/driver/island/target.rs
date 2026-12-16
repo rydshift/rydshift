@@ -9,6 +9,7 @@ use std::ffi::OsString;
 
 use rydshift_ir::TableGroup;
 use rydshift_ir::backend::IslandTarget;
+use rydshift_ir::island::numbering::Numbering;
 use rydshift_ir::translation::Panics;
 
 use super::super::toolchain::Toolchain;
@@ -58,16 +59,15 @@ impl CompiledTarget {
     }
 }
 
-/// The target an island for `target` is compiled as, whose widest atomic is `atomic_width`'s and
-/// whose hash tables read groups of `table_group`, as the target the crate was analysed for has
-/// them.
+/// The target an island for `target` is compiled as, whose widest atomic is `atomic_width`'s, whose
+/// hash tables read groups of `table_group` and whose C library numbers as `numbering` says, as
+/// the target the crate was analysed for has them.
 pub(super) fn compiled_target(
     toolchain: &Toolchain,
     target: &IslandTarget,
-    atomic_width: u64,
-    table_group: TableGroup,
+    (atomic_width, table_group, numbering): (u64, TableGroup, &Numbering),
 ) -> Result<CompiledTarget, String> {
-    let island = island_toolchain(toolchain, target, (atomic_width, table_group))?;
+    let island = island_toolchain(toolchain, target, (atomic_width, table_group, numbering))?;
     Ok(CompiledTarget {
         directory: island.name().to_owned(),
         triple: target.triple.clone(),

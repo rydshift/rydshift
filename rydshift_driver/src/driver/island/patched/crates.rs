@@ -23,64 +23,8 @@ pub(in crate::driver::island) const fn once(
     }
 }
 
-/// An expression for the host's number of the WASI error number `$code`, as an `io::Error` holds
-/// it; and one for WASI's number of the host's error `$code`, 0 where WASI has none.
-macro_rules! host_code {
-    ($code:literal) => {
-        concat!(
-            "{ #[link(wasm_import_module = \"rydshift\")] unsafe extern \"C\" { #[link_name = \"os_code\"] fn host_code(wasi: i32) -> i32; } unsafe { host_code(",
-            $code,
-            ") } }"
-        )
-    };
-}
-macro_rules! wasi_code {
-    ($code:literal) => {
-        concat!(
-            "{ #[link(wasm_import_module = \"rydshift\")] unsafe extern \"C\" { #[link_name = \"os_errno\"] fn wasi_code(host: i32) -> i32; } unsafe { wasi_code(",
-            $code,
-            ") } }"
-        )
-    };
-}
-
-/// The comparison of an error's number with that of a connection still being made, which the host
-/// numbers, and what it becomes.
-const IN_PROGRESS: (&str, &str) = (
-    "raw_os_error() == Some(libc::EINPROGRESS)",
-    concat!(
-        "raw_os_error() == Some(",
-        host_code!("libc::EINPROGRESS"),
-        ")"
-    ),
-);
-const NOT_IN_PROGRESS: (&str, &str) = (
-    "raw_os_error() != Some(libc::EINPROGRESS)",
-    concat!(
-        "raw_os_error() != Some(",
-        host_code!("libc::EINPROGRESS"),
-        ")"
-    ),
-);
-
-/// Mio's waker, which another thread wakes a poll through, and the pipe it is made of; and the
-/// errors it compares with the host's.
-pub(super) const MIO: [Replacement; 13] = [
-    once(
-        &["sys", "unix", "tcp.rs"],
-        NOT_IN_PROGRESS.0,
-        NOT_IN_PROGRESS.1,
-    ),
-    once(
-        &["sys", "unix", "uds", "stream.rs"],
-        IN_PROGRESS.0,
-        IN_PROGRESS.1,
-    ),
-    once(
-        &["sys", "unix", "selector", "poll.rs"],
-        "raw_os_error() == Some(libc::EAGAIN)",
-        concat!("raw_os_error() == Some(", host_code!("libc::EAGAIN"), ")"),
-    ),
+/// Mio's waker, which another thread wakes a poll through, and the pipe it is made of.
+pub(super) const MIO: [Replacement; 10] = [
     once(
         &["lib.rs"],
         "#[cfg(not(any(target_os = \"horizon\", target_os = \"wasi\")))]\nmod waker;",
@@ -136,18 +80,8 @@ pub(super) const MIO: [Replacement; 13] = [
 
 /// Tokio's features of WebAssembly that WASI's second version has, its I/O driver's waker, what it
 /// leaves out on WASI alone, and the descriptor of a TCP stream, which `socket2` reads the
-/// options of what it keeps in; and the errors it compares with the host's.
-pub(super) const TOKIO: [Replacement; 9] = [
-    once(
-        &["net", "tcp", "socket.rs"],
-        NOT_IN_PROGRESS.0,
-        NOT_IN_PROGRESS.1,
-    ),
-    once(
-        &["net", "unix", "socket.rs"],
-        NOT_IN_PROGRESS.0,
-        NOT_IN_PROGRESS.1,
-    ),
+/// options of what it keeps in.
+pub(super) const TOKIO: [Replacement; 7] = [
     once(
         &["lib.rs"],
         "    not(tokio_unstable),\n    target_family = \"wasm\",\n    not(target_os = \"emscripten\"),\n",
@@ -184,23 +118,6 @@ pub(super) const TOKIO: [Replacement; 9] = [
         "#[cfg(target_os = \"wasi\")]\nmod sys {",
     ),
 ];
-
-/// The error socket2 compares with the host's, and the one it makes of a socket's.
-pub(super) const SOCKET2: [Replacement; 2] = [
-    once(&["socket.rs"], IN_PROGRESS.0, IN_PROGRESS.1),
-    once(
-        &["socket.rs"],
-        "io::Error::from_raw_os_error(errno)",
-        concat!("io::Error::from_raw_os_error(", host_code!("errno"), ")"),
-    ),
-];
-
-/// The `io::Error` made of a number of errno's.
-pub(super) const ERRNO: [Replacement; 1] = [once(
-    &["lib.rs"],
-    "io::Error::from_raw_os_error(errno.0)",
-    concat!("io::Error::from_raw_os_error(", host_code!("errno.0"), ")"),
-)];
 
 /// dirs-sys's home directory, which is the standard library's, and the user's directories, read
 /// as unix reads them.
@@ -242,27 +159,8 @@ pub(super) const WASMTIME: [Replacement; 1] = [once(
 pub(super) const WASMTIME_PLATFORM: &str = include_str!("../wasmtime_platform.rs.txt");
 pub(super) const WASMTIME_FLAGS: [&str; 2] = ["--cfg", "has_virtual_memory"];
 
-/// rustix's `nice`, which the island's C library has and WASI's has not, and its `Errno` made an
-/// `io::Error` and read from one.
-pub(super) const RUSTIX: [Replacement; 5] = [
-    once(
-        &["io", "errno.rs"],
-        "Self::from_raw_os_error(err.raw_os_error() as _)",
-        concat!(
-            "Self::from_raw_os_error(",
-            host_code!("err.raw_os_error()"),
-            ")"
-        ),
-    ),
-    once(
-        &["backend", "libc", "io", "errno.rs"],
-        ".and_then(|raw| if raw != 0 { Some(Self(raw)) } else { None })",
-        concat!(
-            ".map(|raw| ",
-            wasi_code!("raw"),
-            ").and_then(|raw| if raw != 0 { Some(Self(raw)) } else { None })"
-        ),
-    ),
+/// rustix's `nice`, which the island's C library has and WASI's has not.
+pub(super) const RUSTIX: [Replacement; 3] = [
     once(
         &["process", "mod.rs"],
         "#[cfg(not(any(target_os = \"fuchsia\", target_os = \"vita\", target_os = \"wasi\")))]\n// WASI doesn't have [gs]etpriority.\nmod priority;",
@@ -349,11 +247,9 @@ pub(super) const OPENSSL_PROBE: [Replacement; 3] = [
 ];
 
 /// Each crate an island patches, as cargo names it, with its replacements.
-pub(super) const PATCHES: [(&str, &[Replacement]); 11] = [
+pub(super) const PATCHES: [(&str, &[Replacement]); 9] = [
     ("mio", &MIO),
     ("tokio", &TOKIO),
-    ("socket2", &SOCKET2),
-    ("errno", &ERRNO),
     ("dirs_sys", &DIRS_SYS),
     ("wasmtime", &WASMTIME),
     ("rustix", &RUSTIX),

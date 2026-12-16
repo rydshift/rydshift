@@ -75,7 +75,8 @@ gives, so the island compiles their WASI code as Unix's (`island/patched/`): mio
 thread waiting in `poll` through a pipe, tokio's runtime of many threads is not refused and its TCP
 stream has the descriptor `socket2` reads its options through, dirs-sys reads the account's
 directories, rustix has `nice`, ring reads its randomness through getrandom, as it does on WASI
-for 32-bit memory, and rustls-platform-verifier trusts the system's certificates, which
+for 32-bit memory, the `libc` crate numbers its constants as the island's C library does
+(`numbering.md`), and rustls-platform-verifier trusts the system's certificates, which
 rustls-native-certs reads where openssl-probe finds them on Linux. A dependency a manifest gives
 unix alone is given WASI too where the island needs it: rustls-platform-verifier's and
 rustls-native-certs's are, by copies of the two packages under the island's target directory with

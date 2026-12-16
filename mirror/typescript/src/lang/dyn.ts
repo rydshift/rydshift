@@ -88,7 +88,7 @@ export const COPY_KEY: unique symbol = Symbol("rydshift.copyKey");
  * The record of `Error`: the error that caused a value's, where there is one, and the deprecated
  * `description` and `cause`.
  */
-interface ErrorRecord {
+export interface ErrorRecord {
   source(value: unknown): Option<Dyn<ErrorVtable>>;
   description(value: unknown): string;
   cause(value: unknown): Option<Dyn<ErrorVtable>>;

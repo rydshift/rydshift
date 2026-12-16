@@ -6,9 +6,12 @@
 //! whole, so a build that stops part way, or one that runs beside it, leaves nothing half made.
 
 mod bindings;
+mod directories;
 mod fetch;
 mod host_errors;
+mod host_numbering;
 mod libc;
+mod numbering;
 mod placed;
 mod process;
 pub(in crate::driver) mod provided;
@@ -20,6 +23,7 @@ mod unix_fs;
 mod unix_net;
 mod unix_shared;
 
+pub(in crate::driver::island) use numbering::{libc_constants, read_numbering};
 pub(in crate::driver::island) use tables::TABLES;
 
 use std::ffi::OsString;
@@ -30,10 +34,12 @@ use std::process::Command as Process;
 use rustc_target::json::ToJson;
 use rydshift_ir::TableGroup;
 use rydshift_ir::backend::IslandTarget;
+use rydshift_ir::island::numbering::Numbering;
 use rydshift_ir::plugin::home;
 use rydshift_ir::translation::{Panics, Strategy};
 
 use super::super::toolchain::Toolchain;
+use directories::{copied, made_whole, unchecked, vendored};
 use fetch::{Pinned, fetch};
 use libc::{
     FILES, FORCED, LIBUNWIND, NativeTools, PATCH, SOCKETS, SYSTEM, WASI_LIBC, build_libc,
@@ -137,6 +143,7 @@ fn kept(toolchain: &Toolchain) -> Result<PathBuf, String> {
     FORCED.hash(&mut sources);
     SYSROOT_ROOT.hash(&mut sources);
     host_errors::PATCHED.hash(&mut sources);
+    numbering::hash_numbering(&mut sources);
     tables::patched(&mut sources);
     unix_shared::SHARED.hash(&mut sources);
     (
@@ -157,73 +164,10 @@ fn kept(toolchain: &Toolchain) -> Result<PathBuf, String> {
     Ok(root.join(format!("{version}-{:016x}", sources.finish())))
 }
 
-/// Puts `partial`, made whole, at `whole`. Where another build put it there first, theirs is
-/// kept and `partial` is removed.
-fn put_in_place(partial: &Path, whole: &Path) -> Result<(), String> {
-    match std::fs::rename(partial, whole) {
-        Ok(()) => Ok(()),
-        Err(_) if whole.is_dir() => std::fs::remove_dir_all(partial)
-            .map_err(|error| format!("cannot remove {}: {error}", partial.display())),
-        Err(error) => Err(format!(
-            "cannot put {} in place at {}: {error}",
-            partial.display(),
-            whole.display()
-        )),
-    }
-}
-
-/// `make`, run in a directory of its own beside `whole` and put in place there, unless `whole`
-/// is already there. Where it fails, what it made is removed.
-fn made_whole(whole: &Path, make: impl FnOnce(&Path) -> Result<(), String>) -> Result<(), String> {
-    if whole.is_dir() {
-        return Ok(());
-    }
-    let mut name = whole.file_name().unwrap_or_default().to_os_string();
-    name.push(format!(".partial-{}", std::process::id()));
-    let partial = whole.with_file_name(name);
-    if partial.exists() {
-        std::fs::remove_dir_all(&partial)
-            .map_err(|error| format!("cannot remove {}: {error}", partial.display()))?;
-    }
-    std::fs::create_dir_all(&partial)
-        .map_err(|error| format!("cannot create {}: {error}", partial.display()))?;
-    match make(&partial) {
-        Ok(()) => put_in_place(&partial, whole),
-        Err(error) => {
-            if let Err(removal) = std::fs::remove_dir_all(&partial) {
-                eprintln!("warning: cannot remove {}: {removal}", partial.display());
-            }
-            Err(error)
-        }
-    }
-}
-
-/// Copies the directory `from` and everything in it to `to`.
-fn copied(from: &Path, to: &Path) -> Result<(), String> {
-    std::fs::create_dir_all(to)
-        .map_err(|error| format!("cannot create {}: {error}", to.display()))?;
-    let entries = std::fs::read_dir(from)
-        .map_err(|error| format!("cannot read {}: {error}", from.display()))?;
-    for entry in entries {
-        let entry = entry.map_err(|error| format!("cannot read {}: {error}", from.display()))?;
-        let path = entry.path();
-        let target = to.join(entry.file_name());
-        let kind = entry
-            .file_type()
-            .map_err(|error| format!("cannot read {}: {error}", path.display()))?;
-        if kind.is_dir() {
-            copied(&path, &target)?;
-        } else {
-            std::fs::copy(&path, &target)
-                .map_err(|error| format!("cannot copy {}: {error}", path.display()))?;
-        }
-    }
-    Ok(())
-}
-
 /// The sources every island toolchain is made of, made once: wasi-libc with what it lacks
 /// applied, LLVM's libunwind, and the toolchain's standard library with its bindings of WASI as
-/// wide as the target's pointers and its errors of the operating system the host's.
+/// wide as the target's pointers and the kinds and texts of its errors the host's. Each numbering
+/// numbers a copy of them (`numbering`).
 fn sources(toolchain: &Toolchain, kept: &Path) -> Result<PathBuf, String> {
     let sources = kept.join("sources");
     made_whole(&sources, |partial| {
@@ -279,59 +223,22 @@ fn widen_bindings(library: &Path, libc: &Path) -> Result<(), String> {
     unchecked(&bindings)
 }
 
-/// The one version of the crate `name` that `library`, the standard library's source, vendors.
-fn vendored(library: &Path, name: &str) -> Result<PathBuf, String> {
-    let vendor = library.join("vendor");
-    let entries = std::fs::read_dir(&vendor)
-        .map_err(|error| format!("cannot read {}: {error}", vendor.display()))?;
-    let prefix = format!("{name}-");
-    let mut crates = Vec::new();
-    for entry in entries {
-        let entry = entry.map_err(|error| format!("cannot read {}: {error}", vendor.display()))?;
-        let file_name = entry.file_name();
-        // A version starts with a digit, which tells `wasip1-` from a crate named `wasip1-x`.
-        if file_name
-            .to_string_lossy()
-            .strip_prefix(&prefix)
-            .is_some_and(|version| version.starts_with(|first: char| first.is_ascii_digit()))
-        {
-            crates.push(entry.path());
-        }
-    }
-    match <[PathBuf; 1]>::try_from(crates) {
-        Ok([found]) => Ok(found),
-        Err(crates) => Err(format!(
-            "rydshift: the standard library vendors {} versions of the `{name}` crate, where the island's toolchain changes one",
-            crates.len()
-        )),
-    }
-}
-
-/// Stops cargo holding the vendored crate at `vendored` to the checksums of its files as they
-/// were, as the island's toolchain changes them.
-fn unchecked(vendored: &Path) -> Result<(), String> {
-    let checksums = vendored.join(".cargo-checksum.json");
-    let text = std::fs::read_to_string(&checksums)
-        .map_err(|error| format!("cannot read {}: {error}", checksums.display()))?;
-    let mut listed: serde_json::Value = serde_json::from_str(&text)
-        .map_err(|error| format!("cannot read {}: {error}", checksums.display()))?;
-    let Some(files) = listed.get_mut("files") else {
-        return Err(format!("{} lists no files", checksums.display()));
-    };
-    *files = serde_json::Value::Object(serde_json::Map::new());
-    std::fs::write(&checksums, listed.to_string())
-        .map_err(|error| format!("cannot write {}: {error}", checksums.display()))
-}
-
-/// What an island for `target`, with atomics of `atomic_width` bits at the widest and hash tables
-/// that read groups of `table_group`, is compiled with: made the first time it is asked for.
+/// What an island for `target`, with atomics of `atomic_width` bits at the widest, hash tables
+/// that read groups of `table_group` and a C library numbered as `numbering` says, is compiled
+/// with: made the first time it is asked for. A target rustc has links the machine's own C library,
+/// which numbers as the machine does.
 pub(super) fn island_toolchain(
     toolchain: &Toolchain,
     target: &IslandTarget,
-    (atomic_width, table_group): (u64, TableGroup),
+    (atomic_width, table_group, numbering): (u64, TableGroup, &Numbering),
 ) -> Result<IslandToolchain, String> {
     match &target.widens {
-        Some(base) => widened_toolchain(toolchain, target, base, (atomic_width, table_group)),
+        Some(base) => widened_toolchain(
+            toolchain,
+            target,
+            base,
+            (atomic_width, table_group, numbering),
+        ),
         None => native_toolchain(toolchain, target, (atomic_width, table_group)),
     }
 }
@@ -364,11 +271,17 @@ fn widened_toolchain(
     toolchain: &Toolchain,
     target: &IslandTarget,
     base: &str,
-    (atomic_width, table_group): (u64, TableGroup),
+    (atomic_width, table_group, numbering): (u64, TableGroup, &Numbering),
 ) -> Result<IslandToolchain, String> {
     let kept = kept(toolchain)?;
     let group = tables::group_cfg(table_group);
-    let root = kept.join(format!("{}-atomics-{atomic_width}-{group}", target.triple));
+    let mut numbered = DefaultHasher::new();
+    numbering.island().hash(&mut numbered);
+    let root = kept.join(format!(
+        "{}-atomics-{atomic_width}-{group}-{:016x}",
+        target.triple,
+        numbered.finish()
+    ));
     let native = |root: &Path| root.join("libc").join("lib").join(&target.triple);
     let island = IslandToolchain {
         native: Some(native(&root)),
@@ -384,6 +297,7 @@ fn widened_toolchain(
         target.triple
     );
     let sources = sources(toolchain, &kept)?;
+    let numbered = numbering::numbered_sources(&sources, &kept, numbering)?;
     let tools = NativeTools::from_environment();
     made_whole(&island.root, |partial| {
         let made = IslandToolchain {
@@ -396,11 +310,12 @@ fn widened_toolchain(
         let file = made.specification();
         std::fs::write(&file, specification.to_string())
             .map_err(|error| format!("cannot write {}: {error}", file.display()))?;
+        numbering::write_numbering(partial, numbering)?;
         let build = partial.join("build");
         let prefix = partial.join("libc");
         build_libc(
             &tools,
-            &sources.join("wasi-libc"),
+            &numbered.join("wasi-libc"),
             &build.join("libc"),
             &prefix,
             &target.triple,
@@ -419,7 +334,7 @@ fn widened_toolchain(
         };
         sysroots(
             toolchain,
-            &sources.join("library"),
+            &numbered.join("library"),
             (&compiled, group),
             &build,
             &made,

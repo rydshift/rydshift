@@ -110,6 +110,8 @@ runtime_names! {
         AbortOnPanic => "abortOnPanic",
         AbortImmediatelyOnPanic => "abortImmediatelyOnPanic",
         MeasureInUtf16 => "measureInUtf16",
+        ErrorsOfLinux => "errorsOfLinux",
+        ErrorsOfDarwin => "errorsOfDarwin",
         Continued => "continued",
         ContinueUnwinding => "continueUnwinding",
         Option => "Option",

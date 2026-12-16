@@ -24,12 +24,16 @@ use super::super::wrapper::compiled_unchanged;
 use super::binary::BinaryArtifact;
 use super::dep_info::forget_served;
 use super::exports::{provide, read_held};
-use super::patched::{self, Patched};
+use super::externs;
+use super::patched::{self, Numbered, Patched};
+use super::toolchain::libc_constants;
 use super::random;
 use super::system::AnalysedSystem;
 use super::toolchain::TABLES;
 use super::units::record;
-use super::written::{Role, Written, find_written, reached, sessions, written_hash};
+use super::written::{
+    Role, Written, find_written, given_root, reached, sessions, source_files, written_hash,
+};
 use crate::resolve::classify::layout::layout_facts;
 
 /// Reads source files from disk, writes into the ones the manifest names, and serves the
@@ -41,6 +45,8 @@ struct Loader {
     files: BTreeMap<PathBuf, String>,
     /// What is replaced in each file of a crate whose WASI code the island patches.
     replaced: BTreeMap<PathBuf, Vec<(&'static str, &'static str, usize)>>,
+    /// The files of the `libc` crate that take the island's numbering, where the crate is it.
+    numbered: Option<Numbered>,
     /// The system a crate of the program's own was analysed for, which its source reads.
     system: Option<AnalysedSystem>,
 }
@@ -84,6 +90,7 @@ impl Loader {
             injections,
             files,
             replaced: BTreeMap::new(),
+            numbered: None,
             system: None,
         }
     }
@@ -132,6 +139,12 @@ impl FileLoader for Loader {
             Some(injections) => inject(text, injections)
                 .map_err(|misplaced| io::Error::other(format!("rydshift: {misplaced}")))?,
             None => text,
+        };
+        let text = match &self.numbered {
+            Some(numbered) if numbered.files.contains(&file) => {
+                libc_constants(&text, &numbered.values)
+            }
+            Some(_) | None => text,
         };
         match self.replaced.get(&file) {
             Some(edits) => {
@@ -316,18 +329,19 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
         args.extend(backend.flags);
         injections.push(backend.injection);
     }
-    let replaced = match patched {
+    let (replaced, numbered) = match patched {
         Some(Patched {
             files,
             flags,
             injections: written,
+            numbered,
             ..
         }) => {
             args.extend(flags);
             injections.extend(written);
-            files
+            (files, numbered)
         }
-        None => Vec::new(),
+        None => (Vec::new(), None),
     };
     if let Some(system) = &system {
         args.extend(system.arguments());
@@ -385,6 +399,7 @@ pub(in crate::driver) fn run(mut args: Vec<String>, manifests: &Path) -> ExitCod
     declare_tool(&mut args, &platforms);
     let mut loader = Loader::new(&root, injections, &files, given_root(&args, &root));
     loader.replaced.extend(replaced);
+    loader.numbered = numbered;
     loader.system = system;
     let mut callbacks = Callbacks {
         loader: Some(loader),

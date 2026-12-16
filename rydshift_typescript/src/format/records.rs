@@ -297,7 +297,7 @@ impl<'a> TsCodegen<'_, 'a> {
             && formatting == FmtTrait::Debug
         {
             let record = match self.krate.target_family {
-                TargetFamily::Unix => ExitCodeRecord::DebugUnix,
+                TargetFamily::Unix(_) => ExitCodeRecord::DebugUnix,
                 TargetFamily::Other => ExitCodeRecord::Debug,
             };
             return Some(self.runtime_member(RuntimeValue::ExitCode, record.as_str()));

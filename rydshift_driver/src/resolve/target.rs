@@ -2,7 +2,8 @@
 
 use rustc_middle::ty::TyCtxt;
 use rustc_span::Symbol;
-use rydshift_ir::TableGroup;
+use rustc_target::spec::{Env, Os};
+use rydshift_ir::{ErrorPlatform, TableGroup, TargetFamily};
 
 /// The group hashbrown's tables read on the target, chosen by the configuration its `cfg_if!`
 /// reads: SSE2 on x86, NEON on little-endian AArch64, LSX on LoongArch, the generic one
@@ -30,4 +31,21 @@ pub(in crate::resolve) fn table_group(tcx: TyCtxt<'_>) -> TableGroup {
     } else {
         TableGroup::GenericNarrow
     }
+}
+
+/// The family of the target, and on a unix one whose C library its errors are numbered and told
+/// as: glibc's on Linux, Darwin's on Apple's systems.
+pub(in crate::resolve) fn target_family(tcx: TyCtxt<'_>) -> TargetFamily {
+    let target = &tcx.sess.target;
+    if !target.families.iter().any(|family| family == "unix") {
+        return TargetFamily::Other;
+    }
+    let platform = if target.os == Os::Linux && target.env == Env::Gnu {
+        ErrorPlatform::Linux
+    } else if target.is_like_darwin {
+        ErrorPlatform::Darwin
+    } else {
+        ErrorPlatform::Other
+    };
+    TargetFamily::Unix(platform)
 }

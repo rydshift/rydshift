@@ -76,7 +76,7 @@ export type { ResultType } from "./result/index.ts";
 export type { FromResidualRecord, ResidualRecord, TryRecord } from "./result/index.ts";
 export { Cmp, Ordering, Reverse } from "./cmp/index.ts";
 export type { OrderingType, ReverseType } from "./cmp/index.ts";
-export { IoError } from "./io/index.ts";
+export { errorsOfDarwin, errorsOfLinux, IoError } from "./io/index.ts";
 export type { ErrorKind, IoWriteRecord } from "./io/index.ts";
 export type { BufReadRecord, IoReadRecord, ReadCursor, SeekRecord } from "./io/index.ts";
 export {
