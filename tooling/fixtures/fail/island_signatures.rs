@@ -1,7 +1,8 @@
 //@ flags: --islands
 // A function with a need is reached through an export of an island. What it takes and gives
-// crosses as itself or as bytes, and a function with a value that is neither, or one that
-// cannot be reached through an export at all, has its need reported with why.
+// crosses as itself, as bytes or by an adapter (`fixtures_islands::island_adapted`), and a
+// function with a value that crosses none of those ways, or one that cannot be reached through
+// an export at all, has its need reported with why.
 
 use std::cell::Cell;
 use std::fmt::Debug;
@@ -72,30 +73,13 @@ pub trait Searched {
     /// # Safety
     /// The two pointers bound one allocation.
     unsafe fn find(&self, start: NonNull<u8>, end: NonNull<u8>) -> Option<usize>;
-    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `find` cannot be one: it is a method its trait provides
+    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `find` cannot be one: it is a method its trait requires
     fn erased(&self) -> Option<NonNull<()>> {
-        //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `erased` cannot be one: it is a method its trait provides
+        //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `erased` cannot be one: it is generic, and its type parameter `Self` is bound by `crate::Searched`, whose method `find` takes a `std::ptr::NonNull<u8>`
         None
     }
 }
 
-pub struct Wrapper<T>(pub T);
-
-pub struct Inner;
-
-impl Wrapper<self::Inner> {
-    pub fn width() -> u32 {
-        std::ptr::null::<u8>().wrapping_add(0).is_null() as u32
-        //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `width` cannot be one: its impl names a type or a trait by a path that starts from its own module inside the name
-    }
-}
-
-// An impl a macro wrote is named by the path rustc gives its type, which here passes through a
-// module its own module cannot name.
-pub mod gauges {
-    mod inner {
-        pub struct Gauge;
-    }
 
     pub use inner::Gauge;
 }

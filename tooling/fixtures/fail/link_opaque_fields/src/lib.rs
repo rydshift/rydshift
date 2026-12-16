@@ -16,4 +16,8 @@ impl Slot {
             label: label.to_owned(),
         }
     }
+
+    pub fn label(&self) -> &str {
+        &self.label
+    }
 }
