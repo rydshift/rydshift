@@ -204,6 +204,7 @@ pub mod traits_generics;
 pub mod try_operator;
 pub mod try_reserve;
 pub mod value_semantics;
+pub mod vec_extract_if;
 pub mod vectored_io;
 pub mod zip_debug;
 

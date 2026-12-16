@@ -5,6 +5,7 @@ import type { Clone, Debug, Default, Hash, Ord, PartialEq, PartialOrd } from "..
 import type { Formatter } from "../../fmt/fmt.ts";
 import { lessThan, notEqual } from "../../cmp/cmp.ts";
 import { built, sortedDistinct } from "../btree-map/building.ts";
+import { type BTreeExtractIf, extractIfKeys } from "../btree-map/extract-if.ts";
 import type { SortLayout } from "../../slice/sort/layout.ts";
 import type { Hasher } from "../../hash/hash.ts";
 import type { Option } from "../../option/option.ts";
@@ -185,6 +186,17 @@ export function drain<T>(self: BTreeSet<T>, dropValue?: (value: T) => void): Arr
 
 export function retain<T>(self: BTreeSet<T>, predicate: (value: T) => boolean, dropValue?: (value: T) => void): undefined {
   retainValueBTreeMap(self.map, (key) => predicate(key), dropValue === undefined ? undefined : { key: dropValue });
+}
+
+/** `extract_if`, of the map that holds the set's elements as its keys. */
+export function extractIf<T>(
+  self: BTreeSet<T>,
+  bounds: RangeBounds<T>,
+  picks: (value: T) => boolean,
+  order: PartialOrd<T>,
+  dropRange?: (bounds: RangeBounds<T>) => void,
+): BTreeExtractIf<T, true, T> {
+  return extractIfKeys(self.map, bounds, picks, order, dropRange);
 }
 
 export function extend<T>(self: BTreeSet<T>, values: Iterable<T>, dropValue?: (value: T) => void): undefined {

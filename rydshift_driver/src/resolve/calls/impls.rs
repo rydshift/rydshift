@@ -259,6 +259,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 | VecFunction::SplitOff
                 | VecFunction::ResizeWith
                 | VecFunction::RetainMut
+                | VecFunction::ExtractIf
                 | VecFunction::DedupBy,
             ) => Vec::new(),
             // The impl `extend` is of, whose nested proofs say how it steps what it is handed.

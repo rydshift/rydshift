@@ -8,6 +8,8 @@ import { charIndices as charIndicesDebug, listOf } from "../iter/debug.ts";
 import type { TextIter } from "../iter/iter.ts";
 import { cloned, drop as dropClosure } from "../lang/closure.ts";
 import type { Debug } from "../lang/traits.ts";
+import { STR_PATTERN_PREDICATE_CALLED } from "../lang/std-locations.ts";
+import { calledAt } from "../lang/tracked.ts";
 import { Debug as DebugU64 } from "../num/integer/namespaces/u64.ts";
 import { Debug as DebugU8 } from "../num/integer/namespaces/u8.ts";
 import { Debug as DebugUsize } from "../num/integer/namespaces/usize.ts";
@@ -216,7 +218,9 @@ export class MultiCharEqSearcher extends Searcher {
     if (entry === undefined) return null;
     const [start, character] = entry;
     const end = start + utf8(character).length;
-    return { kind: this.matches(character) ? "match" : "reject", start, end };
+    // A closure that tracks its caller is handed the line of `MultiCharEq::matches`, which calls it.
+    const matched = calledAt(this.matches, STR_PATTERN_PREDICATE_CALLED, character);
+    return { kind: matched ? "match" : "reject", start, end };
   }
 
   next(): SearchStep {

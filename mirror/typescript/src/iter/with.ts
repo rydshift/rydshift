@@ -5,11 +5,19 @@ import { writeStrFormatter } from "../fmt/fmt.ts";
 import { drop as dropClosure } from "../lang/closure.ts";
 import { withCleanup } from "../lang/panic.ts";
 import { stdAt } from "../lang/std-site.ts";
-import { OPTION_CLONE_VALUE, REPEAT_WITH_CLONE } from "../lang/std-locations.ts";
+import {
+  FN_ONCE_CALL_ONCE,
+  ONCE_WITH_NEXT_CALLED,
+  OPTION_CLONE_VALUE,
+  REPEAT_WITH_CLONE,
+  REPEAT_WITH_NEXT_CALLED,
+  REPEAT_WITH_TRY_FOLD_CALLED,
+} from "../lang/std-locations.ts";
+import { at, calledAt, trackedOf } from "../lang/tracked.ts";
 import type { Clone, Debug } from "../lang/traits.ts";
 import type { Option } from "../option/option.ts";
 import { some } from "../option/option.ts";
-import { Iter, USIZE_MAX } from "./iter.ts";
+import { Iter, USIZE_MAX, type ControlFlow } from "./iter.ts";
 
 /** `OnceWith`: what its closure makes, once, the closure let go of as it is called. */
 export class OnceWith<T> extends Iter<T> {
@@ -21,8 +29,11 @@ export class OnceWith<T> extends Iter<T> {
     const make = this.make;
     if (make === null) return null;
     this.make = null;
-    // The call consumes the closure: what its body leaves of what it owns drops as it ends.
-    return some(withCleanup(() => make(), () => dropClosure(make)));
+    // The call consumes the closure: what its body leaves of what it owns drops as it ends. One
+    // that tracks its caller is handed the line `next` calls it from, through `FnOnce`.
+    const tracked = trackedOf(make);
+    const call = tracked === undefined ? make : () => tracked(stdAt(ONCE_WITH_NEXT_CALLED), stdAt(FN_ONCE_CALL_ONCE));
+    return some(withCleanup(call, () => dropClosure(make)));
   }
 
   override nextBack(): Option<T> {

@@ -273,6 +273,18 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 (Some(_) | None, Some(_) | None) => Vec::new(),
             };
         }
+        // A tree's `extract_if` checks each key against its range's end by the keys' `PartialOrd`.
+        if matches!(
+            call.kind,
+            CollectionKind::BTreeMap | CollectionKind::BTreeSet
+        ) && call.operation == CollectionOperation::ExtractIf
+        {
+            return generic_args
+                .types()
+                .next()
+                .map(|key| vec![self.prove(StdTrait::PartialOrd, key, &[], span)])
+                .unwrap_or_default();
+        }
         let borrowed_query = matches!(
             call.operation,
             CollectionOperation::Get

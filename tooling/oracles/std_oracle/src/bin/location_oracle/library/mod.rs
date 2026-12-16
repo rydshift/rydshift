@@ -2,6 +2,7 @@
 //! `NonZero`, `Wrapping` and `Saturating`, clamps, radixes, the `Fn` traits and what a pin's
 //! `map_unchecked` calls.
 mod env;
+mod lazily;
 mod probes;
 mod proc_macro_sites;
 mod wrappers;
@@ -20,6 +21,7 @@ use super::record_caught;
 
 pub(super) fn record_sites() -> io::Result<()> {
     env::record_sites()?;
+    lazily::record_sites()?;
     proc_macro_sites::record_sites()?;
     site("tupleCloneField", 1, 1, || {
         let _value = (Probe(0),).clone();
@@ -300,7 +302,8 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "integerFromStrRadixU16", "integerFromStrRadixU32", "integerFromStrRadixU64",
         "integerFromStrRadixU128", "integerFromStrRadixUsize", "wrappingDiv", "wrappingRem",
         "saturatingDiv", "saturatingRem", "onceCellReentrantInit", "lazyCellPoisoned",
-        "lazyLockPoisoned", "onceWaitPoisoned", "onceCellCloneValue", "onceLockCloneValue", "cursorCloneInner",
+        "lazyLockPoisoned", "lazyCellForceCalled", "lazyCellForceMutCalled", "lazyLockForceCalled",
+        "lazyLockForceMutCalled", "onceWaitPoisoned", "onceCellCloneValue", "onceLockCloneValue", "cursorCloneInner",
         "cursorCloneFromInner",
         "cursorEqInner", "envArgsNext", "envArgsNextBack", "envVarsKey", "envVarsValue", "envSetVar",
         "envRemoveVar", "commandStdinInto", "commandStdoutInto", "commandStderrInto", "fileFromRawFd", "descriptorFromRawFd",

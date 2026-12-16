@@ -110,6 +110,9 @@ enum PatternShape {
     Closure,
     MutClosure,
     Owned,
+    /// A closure that tracks its caller, handed the line of `MultiCharEq::matches`, where Rust's
+    /// searcher calls it, or the locations the library is known to hand it.
+    Tracked(Option<[SwiftExpression; 2]>),
 }
 
 impl PatternShape {
@@ -130,6 +133,16 @@ impl PatternShape {
             Self::Closure => ("predicate", vec![value]),
             Self::MutClosure => ("predicate", vec![value.member("value")]),
             Self::Owned => ("owned", vec![value]),
+            Self::Tracked(None) => {
+                return SwiftExpression::Implicit("tracked".to_owned()).call(vec![value]);
+            }
+            Self::Tracked(Some([caller, trait_caller])) => {
+                return SwiftExpression::Implicit("tracked".to_owned()).call(vec![
+                    value,
+                    caller,
+                    trait_caller,
+                ]);
+            }
         };
         SwiftExpression::Implicit(case.to_owned()).call(held)
     }
@@ -170,10 +183,24 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
-        let shape = if searcher_owns(searched, arguments) {
-            PatternShape::Owned
-        } else {
-            self.pattern_shape(&pattern.ty, span)?
+        let shape = match &pattern.kind {
+            ExpressionKind::Coerce {
+                kind: CoercionKind::Tracking,
+                ..
+            } => PatternShape::Tracked(None),
+            ExpressionKind::Coerce {
+                kind:
+                    CoercionKind::Located {
+                        caller,
+                        trait_caller,
+                    },
+                ..
+            } => PatternShape::Tracked(Some([
+                self.caller_location(*caller, span)?,
+                self.caller_location(*trait_caller, span)?,
+            ])),
+            _ if searcher_owns(searched, arguments) => PatternShape::Owned,
+            _ => self.pattern_shape(&pattern.ty, span)?,
         };
         let mut values = values.into_iter();
         let Some(text) = values.next() else {
@@ -181,12 +208,13 @@ impl<'ir> Lowering<'ir, '_> {
                 .error(span, "rydshift: a method of text without the text");
             return None;
         };
+        let mut shape = Some(shape);
         let handed = values
             .enumerate()
-            .map(|(index, value)| {
-                if index.checked_add(1) == Some(position) {
-                    shape.made(value)
-                } else {
+            .map(|(index, value)| match shape.take() {
+                Some(made) if index.checked_add(1) == Some(position) => made.made(value),
+                kept => {
+                    shape = kept;
                     value
                 }
             })

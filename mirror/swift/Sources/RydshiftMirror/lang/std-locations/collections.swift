@@ -40,6 +40,9 @@ public struct CollectionsLocations: Sendable {
     public let vecDequeRotateLeft: Location
     public let vecDequeRotateRight: Location
     public let vecDrainRange: Location
+    public let vecExtractIfRange: Location
+    public let btreeExtractIfEndLe: Location
+    public let btreeExtractIfEndLt: Location
     public let btreeSetRangeEqualExcluded: Location
     public let btreeSetRangeReversed: Location
     public let vecDequeDrainRange: Location
@@ -93,6 +96,9 @@ public struct CollectionsLocations: Sendable {
         vecDequeRotateLeft: Location,
         vecDequeRotateRight: Location,
         vecDrainRange: Location,
+        vecExtractIfRange: Location,
+        btreeExtractIfEndLe: Location,
+        btreeExtractIfEndLt: Location,
         btreeSetRangeEqualExcluded: Location,
         btreeSetRangeReversed: Location,
         vecDequeDrainRange: Location,
@@ -145,6 +151,9 @@ public struct CollectionsLocations: Sendable {
         self.vecDequeRotateLeft = vecDequeRotateLeft
         self.vecDequeRotateRight = vecDequeRotateRight
         self.vecDrainRange = vecDrainRange
+        self.vecExtractIfRange = vecExtractIfRange
+        self.btreeExtractIfEndLe = btreeExtractIfEndLe
+        self.btreeExtractIfEndLt = btreeExtractIfEndLt
         self.btreeSetRangeEqualExcluded = btreeSetRangeEqualExcluded
         self.btreeSetRangeReversed = btreeSetRangeReversed
         self.vecDequeDrainRange = vecDequeDrainRange

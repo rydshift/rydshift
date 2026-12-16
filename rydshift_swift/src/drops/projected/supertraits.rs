@@ -5,6 +5,7 @@ use rydshift_ir::call::supertraits::SupertraitStep;
 use rydshift_ir::generics::{
     GenericArgument, GenericParam, GenericParamId, ParamOwner, ProjectionEquality, TraitRef,
 };
+use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::{StdAssociatedType, Type};
 
 use super::{given, projected_of, projection};

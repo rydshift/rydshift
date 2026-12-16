@@ -30,6 +30,8 @@ pub enum VecFunction {
     Retain,
     Truncate,
     Drain,
+    /// An iterator that takes out of a range of the vector what its closure picks, as it steps.
+    ExtractIf,
     Splice,
     Extend,
     /// `Extend::extend_one` and `extend_reserve`, which the resolver makes calls of the impl's.
@@ -93,6 +95,7 @@ impl VecFunction {
             "alloc::vec::Vec::retain" => Self::Retain,
             "alloc::vec::Vec::truncate" => Self::Truncate,
             "alloc::vec::Vec::drain" => Self::Drain,
+            "alloc::vec::Vec::extract_if" => Self::ExtractIf,
             "alloc::vec::Vec::splice" => Self::Splice,
             "core::iter::traits::collect::Extend::extend" => Self::Extend,
             "core::iter::traits::collect::Extend::extend_one" => Self::ExtendOne,

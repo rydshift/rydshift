@@ -3,6 +3,9 @@
 use oxc_ast::ast::{BinaryOperator, Expression as JsExpression};
 use rydshift_ir::call::Proof;
 use rydshift_ir::expression::Expression;
+use rydshift_ir::places::{Keeping, formatted_reference, read_again};
+use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::std_item::fmt::{BuilderMethod, DebugBuilder, FmtFunction, Written};
 use rydshift_ir::std_item::{StdType, StdType::Formatter};
 use rydshift_ir::symbol::SpanId;

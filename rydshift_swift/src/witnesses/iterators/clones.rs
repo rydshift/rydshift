@@ -300,6 +300,14 @@ impl SwiftCodegen<'_> {
                 );
                 None
             }
+            // Rust gives what an `extract_if` makes no `Clone`.
+            StdIterator::Extracting(_) => {
+                self.error(
+                    span,
+                    "rydshift: a clone of what an `extract_if` makes, which has none",
+                );
+                None
+            }
             // Rust gives a reader's iterators no `Clone`.
             StdIterator::IoBytes | StdIterator::IoLines | StdIterator::IoSplit => {
                 self.error(

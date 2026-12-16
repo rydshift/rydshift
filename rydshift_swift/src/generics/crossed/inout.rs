@@ -8,7 +8,7 @@ use super::adapters::stepped_range;
 use super::{Instantiation, Toward};
 use crate::body::Lowering;
 use crate::calls::passed::Deferred;
-use crate::swift::{Expression as SwiftExpression, Statement, Type as SwiftType};
+use crate::swift::{Expression as SwiftExpression, Function, Statement, Type as SwiftType};
 use crate::types::mutable_reference_is_object;
 
 /// The declaration of the variable `name` among `out` made a constant.

@@ -3,11 +3,16 @@
 //! depending on what steps it: each method of `filter`, `filter_map`, `inspect`, `take_while`,
 //! `skip_while`, `map_while`, `scan`, `flat_map` and `repeat_with`, a slice's `split` and
 //! `chunk_by`, `binary_search_by` and `dedup_by`, a deque's `retain_mut`, and a `fold` over a
-//! chain. The same through the program's generic code, by value and by borrow, and from a field.
+//! chain; and one it calls after the call that takes it returns, by `from_fn`, `successors` and
+//! `once_with`, and as a `LazyCell` or a `LazyLock` is forced, by a shared borrow and by a mutable
+//! one. The same through the program's generic code, by value and by borrow, and from a
+//! field.
 
+use std::cell::LazyCell;
 use std::collections::VecDeque;
 use std::iter;
 use std::panic::Location;
+use std::sync::LazyLock;
 
 fn at(name: &str, location: &Location<'_>) {
     println!("{name} {location}");
@@ -51,6 +56,10 @@ macro_rules! steps_back {
 fn kept<Call: FnMut(&u8) -> bool>(values: &[u8], call: Call) -> (Option<u8>, usize) {
     let mut filtered = values.iter().copied().filter(call);
     (filtered.next(), filtered.count())
+}
+
+fn produced<Call: FnMut() -> Option<u8>>(call: Call) -> Vec<u8> {
+    iter::from_fn(call).collect()
 }
 
 struct Keeping<Call> {
@@ -120,6 +129,28 @@ fn adapters(values: [u8; 4]) {
         7_u8
     };
     steps!("repeat_with", iter::repeat_with(made).take(2));
+    steps!("once_with", iter::once_with(made));
+    let mut left = 3_u8;
+    let mut produce = #[track_caller]
+    || {
+        at("produced", Location::caller());
+        left = left.checked_sub(1)?;
+        Some(left)
+    };
+    println!(
+        "from_fn {:?}",
+        iter::from_fn(&mut produce).collect::<Vec<_>>()
+    );
+    println!("from_fn {:?}", produced(produce));
+    let halving = #[track_caller]
+    |value: &u8| {
+        at("halving", Location::caller());
+        (*value > 1).then_some(value / 2)
+    };
+    println!(
+        "successors {:?}",
+        iter::successors(Some(9), halving).collect::<Vec<_>>()
+    );
 }
 
 fn sequences(values: [u8; 4]) {
@@ -169,10 +200,28 @@ fn sequences(values: [u8; 4]) {
     println!("{deque:?}");
 }
 
+fn lazily() {
+    let made = #[track_caller]
+    || {
+        at("lazy", Location::caller());
+        4_u8
+    };
+    println!("lazy {}", *LazyCell::new(made));
+    let mut changed = LazyCell::new(made);
+    *changed += 1;
+    println!("lazy {}", *changed);
+    let locked = LazyLock::new(made);
+    println!("locked {}", *LazyLock::force(&locked));
+    let mut changed = LazyLock::new(made);
+    *changed += 2;
+    println!("locked {}", *changed);
+}
+
 pub fn main() {
     let values = [1_u8, 2, 3, 4];
     adapters(values);
     sequences(values);
+    lazily();
     let summing = #[track_caller]
     |sum: u32, value: u8| {
         at("summing", Location::caller());

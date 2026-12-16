@@ -102,6 +102,8 @@ pub enum CollectionOperation {
     /// A deque's or a tree map's elements in a range of positions or keys, lent mutably.
     RangeMut,
     RetainMut,
+    /// What a list, a hash table or a tree takes out as a closure picks it, lazily.
+    ExtractIf,
     /// A deque made a length, of clones of a value or of what a closure makes.
     Resize,
     ResizeWith,
@@ -162,6 +164,11 @@ impl CollectionCall {
         {
             return None;
         }
+        if operation == CollectionOperation::ExtractIf
+            && matches!(kind, CollectionKind::VecDeque | CollectionKind::BinaryHeap)
+        {
+            return None;
+        }
         Some(Self { kind, operation })
     }
 
@@ -195,6 +202,7 @@ impl CollectionCall {
                 | CollectionOperation::TryReserve
                 | CollectionOperation::TryReserveExact
                 | CollectionOperation::RetainMut
+                | CollectionOperation::ExtractIf
                 | CollectionOperation::Resize
                 | CollectionOperation::ResizeWith
         );
@@ -308,6 +316,7 @@ impl CollectionOperation {
             | Self::BackMut
             | Self::RangeMut
             | Self::RetainMut
+            | Self::ExtractIf
             | Self::ResizeWith
             | Self::BinarySearchBy
             | Self::PartitionPoint
@@ -371,6 +380,7 @@ impl CollectionOperation {
                 | Self::From
                 | Self::Retain
                 | Self::RetainMut
+                | Self::ExtractIf
                 | Self::Remove
         )
     }
@@ -468,6 +478,7 @@ impl CollectionOperation {
             "back_mut" => Self::BackMut,
             "range_mut" => Self::RangeMut,
             "retain_mut" => Self::RetainMut,
+            "extract_if" => Self::ExtractIf,
             "resize" => Self::Resize,
             "resize_with" => Self::ResizeWith,
             "binary_search" => Self::BinarySearch,

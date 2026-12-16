@@ -244,6 +244,10 @@ fn main() -> io::Result<()> {
         let mut values = vec![1_u8];
         let _drain = values.drain(std::hint::black_box(2)..);
     })?;
+    record_caught("vecExtractIfRange", || {
+        let mut values = vec![1_u8];
+        let _extracted = values.extract_if(std::hint::black_box(2).., |_| true);
+    })?;
     descriptors::record()?;
     record_caught("durationNew", || {
         let _duration = Duration::new(u64::MAX, 1_000_000_000);

@@ -5,7 +5,7 @@ use rustc_attr_ir::LangItem;
 use rustc_hir::def_id::{DefId, LocalDefId};
 use rustc_middle::ty::{self, Ty, TyCtxt, TypeVisitableExt};
 use rustc_span::{Symbol, sym};
-use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 
 use super::super::super::std_type_of;
 use crate::resolve::Resolver;

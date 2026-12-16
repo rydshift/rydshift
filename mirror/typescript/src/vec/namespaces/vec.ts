@@ -34,6 +34,7 @@ export {
 	toVec,
 	repeat,
 } from "../basics.ts";
+export { extractIf, extractIfObjects } from "../extract-if.ts";
 export {
 	index,
 	indexMut,

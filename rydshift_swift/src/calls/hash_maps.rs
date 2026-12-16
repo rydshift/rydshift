@@ -189,6 +189,12 @@ impl<'ir> Lowering<'ir, '_> {
             (Hashed::Set, CollectionOperation::Retain) => {
                 called("retain", dropping(self, values.collect())?).tried()
             }
+            // A `&mut` of a value that is an object is the object.
+            (Hashed::Map, CollectionOperation::ExtractIf) => called(
+                if objects { "extractIfValue" } else { "extractIf" },
+                values.collect(),
+            ),
+            (Hashed::Set, CollectionOperation::ExtractIf) => called("extractIf", values.collect()),
             (Hashed::Map | Hashed::Set, CollectionOperation::Insert) => {
                 let mut handed = vec![self.key_argument(values.next(), arguments, parts, span)?];
                 handed.extend(values);

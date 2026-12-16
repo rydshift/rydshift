@@ -222,6 +222,12 @@ sites! {
         /// A `LazyCell` or a `LazyLock` forced after its closure panicked, or from within it.
         LazyCellPoisoned,
         LazyLockPoisoned,
+        /// Where a `LazyCell` and a `LazyLock` forced by a shared borrow and by a mutable one call
+        /// their closure, which one that tracks its caller reports.
+        LazyCellForceCalled,
+        LazyCellForceMutCalled,
+        LazyLockForceCalled,
+        LazyLockForceMutCalled,
         /// `Once::wait` of a `Once` whose closure panicked.
         OnceWaitPoisoned,
         /// `Clone` of a `OnceCell` or a `OnceLock` that holds a value, which it clones.

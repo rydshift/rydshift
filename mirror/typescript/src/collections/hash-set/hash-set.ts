@@ -47,6 +47,7 @@ import {
 } from "../hash-map/borrowed.ts";
 import { CloneHashMap } from "../hash-map/records.ts";
 import { type HashDrain, drainStore } from "../hash-map/drain.ts";
+import { type HashExtractIf, extractIfKeys } from "../hash-map/extract-if.ts";
 import { chain, filter } from "../../iter/adapters.ts";
 import { all } from "../../iter/consumers.ts";
 import { cloneArray, cloneChain, cloneFilter } from "../../iter/clone.ts";
@@ -249,6 +250,11 @@ export function drain<T, S>(self: HashSet<T, S>, dropValue?: (value: T) => void)
 
 export function retain<T, S>(self: HashSet<T, S>, predicate: (value: T) => boolean, dropValue?: (value: T) => void): undefined {
   retainHashMap(self.map, (key) => predicate(key), dropValue === undefined ? undefined : { key: dropValue });
+}
+
+/** `extract_if`, of the map that holds the set's elements as its keys. */
+export function extractIf<T, S>(self: HashSet<T, S>, picks: (value: T) => boolean): HashExtractIf<T, true, S, T> {
+  return extractIfKeys(self.map, picks);
 }
 
 export function extend<T, S>(self: HashSet<T, S>, values: Iterable<T>, dropValue?: (value: T) => void): undefined {

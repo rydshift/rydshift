@@ -4,11 +4,13 @@
 // `write_all`, failing where the standard library's own instance does.
 
 import type { Arguments } from "../fmt/arguments.ts";
+import { debugStruct, finishNonExhaustiveDebugStruct } from "../fmt/builders.ts";
 import { shown } from "../fmt/text.ts";
 import { FORMATTED, panic } from "../lang/panic.ts";
 import { stdAt } from "../lang/std-site.ts";
 import { PRINT_FORMATTER_ERROR, PRINT_STDERR, PRINT_STDOUT } from "../lang/std-locations.ts";
 import type { Location } from "../lang/location.ts";
+import type { Debug } from "../lang/traits.ts";
 import type { Result } from "../result/result.ts";
 import { ok } from "../result/result.ts";
 import { arrayOf, length } from "../vec/indexing.ts";

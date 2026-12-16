@@ -236,6 +236,11 @@ public final class FromFn<Item>: Iter<Item> {
         self.remaking = remaking
     }
 
+    /// A closure that tracks its caller, handed the line `next` calls it from.
+    public convenience init(_ located: @escaping (Location, Location) -> Item?) {
+        self.init(sited(unsited(located), located, at: StdLocations.current.iterators.fromFnNextCalled))
+    }
+
     /// The drop: the closure, where it owns a value with a destructor.
     override func dropImpl() {
         if let remaking { remaking.drop() } else { dropClosure() }
@@ -406,6 +411,11 @@ public final class Successors<Item>: Iter<Item> {
         pending = first
         successor = { (value: Item) in remaking.call(value) }
         self.remaking = remaking
+    }
+
+    /// A closure that tracks its caller, handed the line `next` calls it from.
+    public convenience init(_ first: Item?, _ located: @escaping (Item, Location, Location) -> Item?) {
+        self.init(first, sited(unsited(located), located, at: StdLocations.current.iterators.successorsNextCalled))
     }
 
     override func nextImpl() -> Item? {

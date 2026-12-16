@@ -88,6 +88,14 @@ impl<'ir> Lowering<'ir, '_> {
                 let name = if objects { "retain" } else { "retainMut" };
                 called(name, dropping(self, values.collect())?).tried()
             }
+            CollectionOperation::ExtractIf => called(
+                if objects {
+                    "extractIfValue"
+                } else {
+                    "extractIf"
+                },
+                values.collect(),
+            ),
             CollectionOperation::Remove => called("remove", values.collect()).tried(),
             CollectionOperation::SplitOff => called("splitOff", values.collect()).tried(),
             CollectionOperation::Append => called("append", values.collect()),

@@ -3,8 +3,9 @@
 // those of `LayoutError`, which holds nothing.
 
 import { debugStruct, fieldDebugStruct, finishDebugStruct } from "../../fmt/builders.ts";
-import { type FmtResult, writeStr } from "../../fmt/fmt.ts";
-import type { Debug } from "../../lang/traits.ts";
+import { type FmtResult, writeStr, written } from "../../fmt/fmt.ts";
+import type { Clone, Debug, Display, Hash, PartialEq } from "../../lang/traits.ts";
+import { writeUsize } from "../../hash/hash.ts";
 import { Debug as DebugU32 } from "../../num/integer/namespaces/u32.ts";
 import { Debug as DebugUsize } from "../../num/integer/namespaces/usize.ts";
 import { exactSize, type RustLayout } from "./rust-layout.ts";

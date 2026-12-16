@@ -89,3 +89,10 @@ export { DebugUtf8Chunks as utf8Chunks } from "../../str/lossy.ts";
 export { DebugCStrBytes as cStrBytes, DebugCStrBytesUnsigned as cStrBytesUnsigned } from "../../ffi/bytes.ts";
 export { DebugAsciiEscape as asciiEscapeDefault, DebugEscapeAscii as escapeAscii } from "../../vec/ascii.ts";
 export { debugChunkBy as chunkBy } from "../../vec/chunk-by.ts";
+export { debugExtractIf as extractIf } from "../../vec/extract-if.ts";
+export { debugListExtractIf as listExtractIf } from "../../collections/linked-list/extract-if.ts";
+export { debugHashExtractIf as hashExtractIf } from "../../collections/hash-map/extract-if.ts";
+export {
+	debugBTreeMapExtractIf as btreeMapExtractIf,
+	debugBTreeSetExtractIf as btreeSetExtractIf,
+} from "../../collections/btree-map/extract-if.ts";

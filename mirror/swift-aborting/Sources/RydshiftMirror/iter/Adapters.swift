@@ -186,8 +186,8 @@ public final class FilterIter<Item>: Iter<Item> {
     }
 
     /// As Rust's: the source's `find` and `rfind`.
-    override func nextImpl() -> Item? { source.find(predicate, at: StdLocations.current.iterators.filterNextFind) }
-    override func nextBackImpl() -> Item? { source.rfind(predicate, at: StdLocations.current.iterators.filterNextBackRfind) }
+    override func nextImpl() -> Item? { source.find(sited(predicate, located, at: StdLocations.current.iterators.filterNextCalled), at: StdLocations.current.iterators.filterNextFind) }
+    override func nextBackImpl() -> Item? { source.rfind(sited(predicate, located, at: StdLocations.current.iterators.filterNextBackCalled), at: StdLocations.current.iterators.filterNextBackRfind) }
     override func sizeHintImpl() -> SizeHint { (0, source.sizeHint(at: StdLocations.current.iterators.filterSizeHintSizeHint).1) }
 
     /// As Rust's: a sum of whether each item passes, which overflows where a sum of `usize` does,
@@ -304,7 +304,7 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
     }
 
     /// As Rust's: the source's `find_map`.
-    override func nextImpl() -> Item? { source.findMap(mapper, at: StdLocations.current.iterators.filterMapNextFindMap) }
+    override func nextImpl() -> Item? { source.findMap(sited(mapper, located, at: StdLocations.current.iterators.filterMapNextCalled), at: StdLocations.current.iterators.filterMapNextFindMap) }
 
     override func nextBackImpl() -> Item? {
         let mapper = sited(self.mapper, located, at: StdLocations.current.iterators.filterMapNextBackCalled)
@@ -351,87 +351,11 @@ public final class FilterMapIter<Source, Item>: Iter<Item> {
     override func tryRfoldImpl<Accumulated, Stop>(
         _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
     ) -> Flow<Accumulated, Stop> {
-        source.tryRfold(initial, at: StdLocations.current.iterators.filterMapTryRfoldTryRfold) { (accumulated: Accumulated, value: Source) in
+        let mapper = sited(self.mapper, located, at: StdLocations.current.iterators.filterMapTryRfoldCalled)
+        return source.tryRfold(initial, at: StdLocations.current.iterators.filterMapTryRfoldTryRfold) { (accumulated: Accumulated, value: Source) in
             guard let mapped = mapper(value) else { return .proceed(accumulated) }
             return folder(accumulated, mapped)
         }
-    }
-}
-
-/// Whose sites a `map_while` calls its source at: its own, or those of the `scan` it stands for.
-enum MappedWhile {
-    case mapWhile
-    case scan
-}
-
-/// `map_while`, and what `scan` steps, through a closure handed its state.
-public final class MapWhileIter<Source, Item>: Iter<Item> {
-    /// `InPlaceIterable`: a `collect` of it may reuse the buffer of the vector it adapts.
-    override var inPlaceImpl: VecBuffer? { source.inPlace }
-
-    let source: Iter<Source>
-    let mapper: (Source) -> Item?
-    let remaking: Owning<Source, Item?>?
-    /// Whose calls of the source it makes: `map_while`'s, or those of the `scan` it steps.
-    let calling: MappedWhile
-
-    init(_ source: Iter<Source>, calling: MappedWhile = .mapWhile, _ mapper: @escaping (Source) -> Item?) {
-        self.source = source
-        self.mapper = mapper
-        remaking = nil
-        self.calling = calling
-    }
-
-    init(_ source: Iter<Source>, calling: MappedWhile = .mapWhile, _ remaking: Owning<Source, Item?>) {
-        self.source = source
-        mapper = { (value: Source) in remaking.call(value) }
-        self.remaking = remaking
-        self.calling = calling
-    }
-
-    /// Where it calls the source's `next`, `size_hint` and `try_fold`.
-    var nextSite: Location { calling == .scan ? StdLocations.current.iterators.scanNextNext : StdLocations.current.iterators.mapWhileNextNext }
-    var sizeHintSite: Location { calling == .scan ? StdLocations.current.iterators.scanSizeHintSizeHint : StdLocations.current.iterators.mapWhileSizeHintSizeHint }
-    var tryFoldSite: Location { calling == .scan ? StdLocations.current.iterators.scanTryFoldTryFold : StdLocations.current.iterators.mapWhileTryFoldTryFold }
-
-    /// The drop: what it adapts, then the closure it calls, as its Rust type's fields drop.
-    override func dropImpl() {
-        Panics.withCleanup({ () in source.drop() }) { () in
-            if let remaking { remaking.drop() } else { dropClosure() }
-        }
-    }
-
-    override func nextImpl() -> Item? {
-        guard let value = source.next(at: nextSite) else { return nil }
-        return mapper(value)
-    }
-
-    override func sizeHintImpl() -> SizeHint { (0, source.sizeHint(at: sizeHintSite).1) }
-
-    override func tryFoldImpl<Accumulated, Stop>(
-        _ initial: Accumulated, _ folder: (Accumulated, Item) -> Flow<Accumulated, Stop>
-    ) -> Flow<Accumulated, Stop> {
-        let flow: Flow<Accumulated, Flow<Accumulated, Stop>> = source.tryFold(initial, at: tryFoldSite) {
-            (accumulated: Accumulated, value: Source) in
-            guard let mapped = mapper(value) else { return .stop(.proceed(accumulated)) }
-            switch folder(accumulated, mapped) {
-            case .proceed(let folded): return .proceed(folded)
-            case .stop(let stop): return .stop(.stop(stop))
-            }
-        }
-        switch flow {
-        case .proceed(let accumulated): return .proceed(accumulated)
-        case .stop(let inner): return inner
-        }
-    }
-
-    /// As Rust's: a `try_fold` that cannot stop.
-    override func foldImpl<Accumulated>(
-        _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
-    ) -> Accumulated {
-        folded(tryFold(initial) { (accumulated: Accumulated, item: Item) -> Flow<Accumulated, Never> in
-            .proceed(folder(accumulated, item))
-        })
     }
 }
 

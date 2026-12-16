@@ -2,7 +2,7 @@
 //! the records it is made of are.
 
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::std_item::iterator_type::{Drainer, Lender, Owner, StdIterator};
+use rydshift_ir::std_item::iterator_type::{Drainer, Extractor, Lender, Owner, StdIterator};
 use rydshift_ir::types::{IntType, Type};
 
 use super::record::IterDebugRecord;
@@ -162,6 +162,16 @@ pub(super) fn record_of(ty: &Type) -> Option<(IterDebugRecord, Parts)> {
             StdIterator::EscapeAscii => (IterDebugRecord::EscapeAscii, NONE),
             // The elements of the slice it has left.
             StdIterator::ChunkBy | StdIterator::ChunkByMut => (IterDebugRecord::ChunkBy, FIRST),
+            StdIterator::Extracting(Extractor::Vec) => (IterDebugRecord::ExtractIf, FIRST),
+            StdIterator::Extracting(Extractor::LinkedList) => (IterDebugRecord::ListExtractIf, FIRST),
+            StdIterator::Extracting(Extractor::HashMap | Extractor::HashSet) => {
+                (IterDebugRecord::HashExtractIf, NONE)
+            }
+            // The pair or the key it peeks at.
+            StdIterator::Extracting(Extractor::BTreeMap) => {
+                (IterDebugRecord::BTreeMapExtractIf, Parts::At(&[0, 1]))
+            }
+            StdIterator::Extracting(Extractor::BTreeSet) => (IterDebugRecord::BTreeSetExtractIf, FIRST),
             StdIterator::OnceWith => (IterDebugRecord::OnceWith, NONE),
             StdIterator::RepeatWith => (IterDebugRecord::RepeatWith, NONE),
             // The elements of what is left over, beside the layout the slice's address needs.

@@ -11,6 +11,7 @@ use rydshift_ir::types::Type;
 
 use super::island_member;
 use crate::SwiftCodegen;
+use crate::body::Lowering;
 use crate::body::scope::MachineScope;
 use crate::items::Member;
 use crate::runtime::island::IslandMember;

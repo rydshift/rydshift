@@ -445,6 +445,7 @@ impl VecFunction {
             | Self::Retain
             | Self::Truncate
             | Self::Drain
+            | Self::ExtractIf
             | Self::Splice
             | Self::FromElem
             | Self::Resize

@@ -81,6 +81,7 @@ pub fn collection_member(operation: CollectionOperation) -> &'static str {
         CollectionOperation::BackMut => "backMut",
         CollectionOperation::RangeMut => "rangeMut",
         CollectionOperation::RetainMut => "retainMut",
+        CollectionOperation::ExtractIf => "extractIf",
         CollectionOperation::Resize => "resize",
         CollectionOperation::ResizeWith => "resizeWith",
         CollectionOperation::BinarySearch => "binarySearch",
@@ -103,6 +104,7 @@ pub enum ValueMember {
     IterMut,
     Retain,
     RangeMut,
+    ExtractIf,
 }
 
 impl ValueMember {
@@ -115,6 +117,7 @@ impl ValueMember {
             Self::IterMut => "iterMutValue",
             Self::Retain => "retainValue",
             Self::RangeMut => "range",
+            Self::ExtractIf => "extractIfValue",
         }
     }
 }

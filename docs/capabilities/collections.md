@@ -43,6 +43,7 @@ Vectors, slices, arrays, maps, sets, heaps, lists and ranges, and how each grows
 | `fixtures::splice_drain` | held | held | not held | not held |
 | `fixtures::to_owned_associated_bound` | held | held | not held | not held |
 | `fixtures::try_reserve` | held | held | not held | not held |
+| `fixtures::vec_extract_if` | held | held | not held | not held |
 | `fixtures::vec_slices` | held | held | not held | not held |
 | `testground::collections_tour` | held | held | not held | not held |
 | `testground::hash_tables` | held | held | not held | not held |

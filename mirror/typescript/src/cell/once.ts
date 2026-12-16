@@ -9,9 +9,15 @@ import type { Glue } from "../lang/closure.ts";
 import { LITERAL, panic, unwinding } from "../lang/panic.ts";
 import type { Ref } from "../lang/ref.ts";
 import { stdAt } from "../lang/std-site.ts";
+import { trackedOf } from "../lang/tracked.ts";
 import { waitForever } from "../lang/wait-forever.ts";
 import {
+	FN_ONCE_CALL_ONCE,
+	LAZY_CELL_FORCE_CALLED,
+	LAZY_CELL_FORCE_MUT_CALLED,
 	LAZY_CELL_POISONED,
+	LAZY_LOCK_FORCE_CALLED,
+	LAZY_LOCK_FORCE_MUT_CALLED,
 	LAZY_LOCK_POISONED,
 	ONCE_CELL_CLONE_VALUE,
 	ONCE_CELL_REENTRANT_INIT,
@@ -258,8 +264,9 @@ function poisoned(kind: Kind): never {
 }
 
 /** The state of a forced cell: its value, made where it was not, which poisons it while the
- * closure runs and where the closure panics. */
-function forced<T>(lazy: LazyCell<T>): { tag: "init"; value: T } {
+ * closure runs and where the closure panics. A closure that tracks its caller is handed the line
+ * of the force, by a shared borrow or by a `mutable` one, that calls it. */
+function forced<T>(lazy: LazyCell<T>, mutable: boolean): { tag: "init"; value: T } {
   const state = lazy.state;
   if (state.tag === "init") return state;
   if (state.tag === "poisoned") {
@@ -271,7 +278,8 @@ function forced<T>(lazy: LazyCell<T>): { tag: "init"; value: T } {
   running.add(lazy);
   let value: T;
   try {
-    value = state.make();
+    const tracked = trackedOf(state.make);
+    value = tracked === undefined ? state.make() : tracked(stdAt(forceSite(lazy.kind, mutable)), stdAt(FN_ONCE_CALL_ONCE));
   } finally {
     running.delete(lazy);
   }
@@ -280,17 +288,27 @@ function forced<T>(lazy: LazyCell<T>): { tag: "init"; value: T } {
   return made;
 }
 
+function forceSite(kind: Kind, mutable: boolean) {
+  if (kind === "cell") return mutable ? LAZY_CELL_FORCE_MUT_CALLED : LAZY_CELL_FORCE_CALLED;
+  return mutable ? LAZY_LOCK_FORCE_MUT_CALLED : LAZY_LOCK_FORCE_CALLED;
+}
+
 /** The lazy cells whose closures are running. */
 const running = new WeakSet<LazyCell<unknown>>();
 
 /** `force` and `Deref`. */
 export function force<T>(lazy: LazyCell<T>): T {
-  return forced(lazy).value;
+  return forced(lazy, false).value;
+}
+
+/** `force_mut` and `DerefMut` of a value the runtime holds as an object. */
+export function forceMut<T>(lazy: LazyCell<T>): T {
+  return forced(lazy, true).value;
 }
 
 /** `force_mut` and `DerefMut` of a value held by a reference object: the place of the value. */
 export function forceMutRef<T>(lazy: LazyCell<T>): Ref<T> {
-  const state = forced(lazy);
+  const state = forced(lazy, true);
   return {
     get v(): T {
       return state.value;

@@ -12,6 +12,8 @@ public enum CellKind {
 public struct CellMaker<Element> {
     let call: () -> Element
     let owning: Owning<Element>?
+    /// A closure that tracks its caller, handed the line of the library's that calls it.
+    let located: ((Location, Location) -> Element)?
 
     public init(_ call: @escaping () -> Element) {
         self.call = call
@@ -22,6 +24,19 @@ public struct CellMaker<Element> {
     public init(_ owning: Owning<Element>) {
         call = { () in owning.call() }
         self.owning = owning
+        located = nil
+    }
+
+    public init(_ located: @escaping (Location, Location) -> Element) {
+        call = unsited(located)
+        owning = nil
+        self.located = located
+    }
+
+    /// The call, from `site`, through `FnOnce`.
+    func called(at site: Location) -> Element {
+        guard let located else { return call() }
+        return located(site, StdLocations.current.library.fnOnceCallOnce)
     }
 
     /// Drops it uncalled.
@@ -263,7 +278,11 @@ public final class LazyCell<Element> {
 
     /// `force` and `Deref`: the value, made where it was not, which poisons it while the
     /// closure runs and where the closure panics.
-    public func force() -> Element {
+    public func force() -> Element { forced(mutably: false) }
+
+    /// The value, made where it was not; a closure that tracks its caller is handed the line of
+    /// the force, by a shared borrow or by a mutable one, that calls it.
+    func forced(mutably: Swift.Bool) -> Element {
         switch state {
         case .initialized(let value): return value
         case .poisoned:
@@ -274,7 +293,12 @@ public final class LazyCell<Element> {
             state = .poisoned
             running = true
             defer { running = false }
-            let value = maker.call()
+            let library = StdLocations.current.library
+            let site = switch kind {
+            case .cell: mutably ? library.lazyCellForceMutCalled : library.lazyCellForceCalled
+            case .lock: mutably ? library.lazyLockForceMutCalled : library.lazyLockForceCalled
+            }
+            let value = maker.called(at: site)
             state = .initialized(value)
             return value
         }
@@ -282,12 +306,12 @@ public final class LazyCell<Element> {
 
     /// `force_mut` and `DerefMut`: the place of the value, made where it was not.
     public func forceMut() -> MutRef<Element> {
-        _ = force()
+        _ = forced(mutably: true)
         return MutRef(get: { self.held() }, set: { value in self.state = .initialized(value) })
     }
 
     /// `force_mut` of a value an object of the runtime's.
-    public func forceMutObject() -> Element { force() }
+    public func forceMutObject() -> Element { forced(mutably: true) }
 
     func held() -> Element {
         guard case .initialized(let value) = state else {

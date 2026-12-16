@@ -20,10 +20,19 @@ public enum Sorts {
         _ key: @escaping (Element) throws(Panic) -> Key, _ ordering: Ordered.Type,
         _ dropKey: ((Key) throws(Panic) -> Void)?, at location: Location
     ) -> IsLess<Element> where Ordered.Value == Key, Ordered.Other == Key {
+        byKeys(key, key, ordering, dropKey, at: location)
+    }
+
+    /// `byKey`, the left key made by `leftKey` and the right by `rightKey`: one key that tracks its
+    /// caller, handed the column of each of its two calls.
+    static func byKeys<Element, Key, Ordered: PartialOrdWitness>(
+        _ leftKey: @escaping (Element) throws(Panic) -> Key, _ rightKey: @escaping (Element) throws(Panic) -> Key,
+        _ ordering: Ordered.Type, _ dropKey: ((Key) throws(Panic) -> Void)?, at location: Location
+    ) -> IsLess<Element> where Ordered.Value == Key, Ordered.Other == Key {
         { (left: Element, right: Element) throws(Panic) in
-            let leftKey = try key(left)
+            let leftKey = try leftKey(left)
             return try Panics.withCleanup({ () throws(Panic) -> Swift.Bool in
-                let rightKey = try key(right)
+                let rightKey = try rightKey(right)
                 return try Panics.withCleanup({ () throws(Panic) -> Swift.Bool in
                     try Ordered.lt(leftKey, rightKey, at: location)
                 }) {

@@ -63,6 +63,8 @@ pub enum StdIterator {
     IoSplit,
     /// What a vector's, a string's, a deque's or a heap's `drain` takes out of it.
     Draining(Drainer),
+    /// What a collection's `extract_if` takes out of it, as its closure picks them.
+    Extracting(Extractor),
     /// Text's UTF-16 units, a `char`'s and text's default and Unicode escapes, what UTF-16 units
     /// decode to, a byte slice's ASCII escape and its UTF-8 chunks, and a byte's ASCII escape.
     EncodeUtf16,
@@ -99,6 +101,18 @@ pub enum StdIterator {
     /// The entries of a directory, each an `io::Result<DirEntry>`, in the order the system
     /// reads them.
     ReadDir,
+}
+
+/// What an `extract_if` takes its elements out of.
+#[derive(serde::Serialize, serde::Deserialize, Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[cfg_attr(not(feature = "exhaustive"), non_exhaustive)]
+pub enum Extractor {
+    Vec,
+    LinkedList,
+    HashMap,
+    HashSet,
+    BTreeMap,
+    BTreeSet,
 }
 
 /// What a `drain` takes its elements out of.
@@ -276,6 +290,12 @@ impl StdIterator {
             "alloc::collections::btree::set::IntoIter" => Self::Owning(Owner::BTreeSet),
             "std::collections::hash::set::IntoIter" => Self::Owning(Owner::HashSet),
             "alloc::vec::drain::Drain" => Self::Draining(Drainer::Vec),
+            "alloc::vec::extract_if::ExtractIf" => Self::Extracting(Extractor::Vec),
+            "alloc::collections::linked_list::ExtractIf" => Self::Extracting(Extractor::LinkedList),
+            "std::collections::hash::map::ExtractIf" => Self::Extracting(Extractor::HashMap),
+            "std::collections::hash::set::ExtractIf" => Self::Extracting(Extractor::HashSet),
+            "alloc::collections::btree::map::ExtractIf" => Self::Extracting(Extractor::BTreeMap),
+            "alloc::collections::btree::set::ExtractIf" => Self::Extracting(Extractor::BTreeSet),
             "alloc::string::Drain" => Self::Draining(Drainer::String),
             "alloc::collections::vec_deque::drain::Drain" => Self::Draining(Drainer::VecDeque),
             "alloc::collections::binary_heap::Drain" => Self::Draining(Drainer::BinaryHeap),

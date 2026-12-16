@@ -1,8 +1,10 @@
 //! A `#[track_caller]` closure the standard library calls from several of its lines, which one
 //! depending on what steps it: each method of `filter`, `filter_map`, `inspect`, `take_while`,
 //! `skip_while`, `map_while`, `scan`, `flat_map` and `repeat_with`, a slice's `split` and
-//! `chunk_by`, `binary_search_by` and `dedup_by`, a deque's `retain_mut`, and a `fold` over a
-//! chain. The same through the program's generic code, by value and by borrow, and from a field.
+//! `chunk_by`, `binary_search_by` and `dedup_by`, a deque's `retain_mut`, a sort's and a
+//! selection's key, which each comparison calls twice, a closure a search of text calls as its
+//! iterator steps, a thread's, and a `fold` over a chain. The same through the program's generic
+//! code, by value and by borrow, and from a field.
 
 use std::collections::VecDeque;
 use std::iter;
@@ -168,10 +170,71 @@ fn sequences(values: [u8; 4]) {
     println!("{deque:?}");
 }
 
+fn sorted(values: [u8; 4]) {
+    let keyed = #[track_caller]
+    |value: &u8| {
+        at("keyed", Location::caller());
+        value % 3
+    };
+    let mut sorting = values;
+    sorting.sort_by_key(keyed);
+    println!("{sorting:?}");
+    let mut sorting = values.to_vec();
+    sorting.sort_unstable_by_key(keyed);
+    println!("{sorting:?}");
+    let mut selecting = values;
+    println!("{:?}", selecting.select_nth_unstable_by_key(1, keyed).1);
+    let mut sorting = values;
+    sorting.sort_by(
+        #[track_caller]
+        |left, right| {
+            at("compared", Location::caller());
+            right.cmp(left)
+        },
+    );
+    println!("{sorting:?}");
+}
+
+/// A thread calls its closure once it starts. Where threads are islands this is one.
+fn threaded() {
+    let started = std::thread::spawn(
+        #[track_caller]
+        || {
+            at("started", Location::caller());
+            7_u8
+        },
+    );
+    println!("{:?}", started.join());
+    std::thread::scope(|scope| {
+        let scoped = scope.spawn(
+            #[track_caller]
+            || at("scoped", Location::caller()),
+        );
+        println!("{:?}", scoped.join());
+    });
+}
+
+fn searched(text: &str) {
+    let dashed = #[track_caller]
+    |character: char| {
+        at("dashed", Location::caller());
+        character == '-'
+    };
+    let mut pieces = text.split(dashed);
+    println!("{:?} {:?}", pieces.next(), pieces.next_back());
+    println!("{:?}", text.rmatch_indices(dashed).collect::<Vec<_>>());
+    println!("{:?}", text.splitn(2, dashed).collect::<Vec<_>>());
+    println!("{:?}", text.find(dashed));
+    println!("{:?}", text.trim_end_matches(dashed));
+}
+
 pub fn main() {
     let values = [1_u8, 2, 3, 4];
     adapters(values);
     sequences(values);
+    sorted(values);
+    searched("a-b-c-");
+    threaded();
     let summing = #[track_caller]
     |sum: u32, value: u8| {
         at("summing", Location::caller());

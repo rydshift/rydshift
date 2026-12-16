@@ -290,6 +290,8 @@ impl<'a> TsCodegen<'_, 'a> {
             VecFunction::Retain => VecMethod::Retain,
             VecFunction::RetainMut if objects => VecMethod::RetainMutObjects,
             VecFunction::RetainMut => VecMethod::RetainMut,
+            VecFunction::ExtractIf if objects => VecMethod::ExtractIfObjects,
+            VecFunction::ExtractIf => VecMethod::ExtractIf,
             VecFunction::Truncate => VecMethod::Truncate,
             VecFunction::Drain => VecMethod::Drain,
             VecFunction::Splice => VecMethod::Splice,
@@ -426,7 +428,9 @@ pub(crate) fn hands_element_glue(function: VecFunction) -> bool {
         // What a clone that panics leaves behind is dropped.
         | VecFunction::ToVec
         | VecFunction::FromElem => true,
-        VecFunction::New
+        // What it takes out is the caller's, and what it leaves stays.
+        VecFunction::ExtractIf
+        | VecFunction::New
         | VecFunction::WithCapacity
         | VecFunction::BoxIntoVec
         | VecFunction::Push

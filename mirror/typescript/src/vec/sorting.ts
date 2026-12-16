@@ -25,8 +25,16 @@ import {
 	SLICE_SORT_COMPARE,
 	SLICE_SORT_UNSTABLE_BY_KEY_COMPARE,
 	SLICE_SORT_UNSTABLE_COMPARE,
+	SELECT_NTH_UNSTABLE_BY_KEY_LEFT_CALLED,
+	SELECT_NTH_UNSTABLE_BY_KEY_RIGHT_CALLED,
+	SORT_BY_KEY_LEFT_CALLED,
+	SORT_BY_KEY_RIGHT_CALLED,
+	SORT_UNSTABLE_BY_KEY_LEFT_CALLED,
+	SORT_UNSTABLE_BY_KEY_RIGHT_CALLED,
 } from "../lang/std-locations.ts";
 import type { Location } from "../lang/location.ts";
+import type { StdSite } from "../lang/std-site.ts";
+import { calledAt } from "../lang/tracked.ts";
 
 /** The array a slice is a view of, where the view starts in it, and its length. */
 function region<T>(values: Slice<T>): [T[], number, number] {
@@ -35,17 +43,21 @@ function region<T>(values: Slice<T>): [T[], number, number] {
     : [values, 0, values.length];
 }
 
-/** `|a, b| f(a).lt(&f(b))`: the right key is dropped before the left, however the call ends. */
+/**
+ * `|a, b| f(a).lt(&f(b))`: the right key is dropped before the left, however the call ends. A key
+ * that tracks its caller is handed the column of each of the two calls, `called`.
+ */
 function byKey<T, K>(
   key: (value: T) => K,
   ord: PartialOrd<K>,
   at: Location,
+  called: readonly [StdSite, StdSite],
   dropKey?: (key: K) => void,
 ): IsLess<T> {
   return (left, right) => {
-    const leftKey = key(left);
+    const leftKey = calledAt(key, called[0], left);
     return withCleanup(() => {
-      const rightKey = key(right);
+      const rightKey = calledAt(key, called[1], right);
       return withCleanup(() => lessThan(ord, leftKey, rightKey, at), () => dropKey?.(rightKey));
     }, () => dropKey?.(leftKey));
   };
@@ -88,7 +100,7 @@ export function sortByKey<T, K>(
   layout: SortLayout,
   dropKey?: (key: K) => void,
 ): undefined {
-  return stable(values, byKey(key, ord, stdAt(SLICE_SORT_BY_KEY_COMPARE), dropKey), layout);
+  return stable(values, byKey(key, ord, stdAt(SLICE_SORT_BY_KEY_COMPARE), [SORT_BY_KEY_LEFT_CALLED, SORT_BY_KEY_RIGHT_CALLED], dropKey), layout);
 }
 
 export function sortUnstable<T>(values: Slice<T>, ord: PartialOrd<T>, layout: SortLayout): undefined {
@@ -110,7 +122,13 @@ export function sortUnstableByKey<T, K>(
   layout: SortLayout,
   dropKey?: (key: K) => void,
 ): undefined {
-  return unstable(values, byKey(key, ord, stdAt(SLICE_SORT_UNSTABLE_BY_KEY_COMPARE), dropKey), layout);
+  return unstable(values, byKey(
+    key,
+    ord,
+    stdAt(SLICE_SORT_UNSTABLE_BY_KEY_COMPARE),
+    [SORT_UNSTABLE_BY_KEY_LEFT_CALLED, SORT_UNSTABLE_BY_KEY_RIGHT_CALLED],
+    dropKey,
+  ), layout);
 }
 
 /**
@@ -216,6 +234,17 @@ export function selectNthUnstableByObjects<T extends object>(
   return select(values, index, byOrdering(compare), layout, object);
 }
 
+/** The comparison of a selection by key. */
+function selectedByKey<T, K>(key: (value: T) => K, ord: PartialOrd<K>, dropKey?: (key: K) => void): IsLess<T> {
+  return byKey(
+    key,
+    ord,
+    stdAt(SLICE_SELECT_NTH_UNSTABLE_BY_KEY_COMPARE),
+    [SELECT_NTH_UNSTABLE_BY_KEY_LEFT_CALLED, SELECT_NTH_UNSTABLE_BY_KEY_RIGHT_CALLED],
+    dropKey,
+  );
+}
+
 export function selectNthUnstableByKey<T, K>(
   values: Slice<T>,
   index: number,
@@ -224,7 +253,7 @@ export function selectNthUnstableByKey<T, K>(
   layout: SortLayout,
   dropKey?: (key: K) => void,
 ): Selected<T, Ref<T>> {
-  return select(values, index, byKey(key, ord, stdAt(SLICE_SELECT_NTH_UNSTABLE_BY_KEY_COMPARE), dropKey), layout, place);
+  return select(values, index, selectedByKey(key, ord, dropKey), layout, place);
 }
 
 export function selectNthUnstableByKeyObjects<T extends object, K>(
@@ -235,7 +264,7 @@ export function selectNthUnstableByKeyObjects<T extends object, K>(
   layout: SortLayout,
   dropKey?: (key: K) => void,
 ): Selected<T, T> {
-  return select(values, index, byKey(key, ord, stdAt(SLICE_SELECT_NTH_UNSTABLE_BY_KEY_COMPARE), dropKey), layout, object);
+  return select(values, index, selectedByKey(key, ord, dropKey), layout, object);
 }
 
 const IS_SORTED_CHUNK = 33;

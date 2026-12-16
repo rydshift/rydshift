@@ -321,9 +321,9 @@ impl<'ir> Lowering<'ir, '_> {
                     .call(values.chain(element_drop).collect())
                     .tried()
             }
-            VecFunction::Dedup | VecFunction::DedupByKey => {
-                // A `&mut` of an object of the runtime's is the object itself.
-                let objects = arguments.first().is_some_and(|vector| {
+            // What it takes out is handed out by the iterator, which leaves the rest in place.
+            VecFunction::ExtractIf => {
+                let changed = arguments.first().is_some_and(|vector| {
                     matches!(vector.ty.peel_references(), Type::Std(StdType::Vec, elements)
                         if elements.first().is_some_and(changed_in_place))
                 });

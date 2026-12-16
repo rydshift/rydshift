@@ -60,16 +60,64 @@ impl Lowering<'_, '_> {
             );
             return None;
         };
-        let bounds = self.module.std_range_bounds(
-            given.ty.peel_references(),
-            &compared.trait_ref.self_ty,
-            span,
-        )?;
         let ordered = self.handed(call, StdTrait::PartialOrd, span)?;
         let comparing = self.handed(call, StdTrait::PartialEq, span)?;
         let searching = self.handed(call, StdTrait::Ord, span)?;
         let borrowing = self.handed(call, StdTrait::View(ViewTrait::Borrow), span)?;
-        // The tree is evaluated before the range, which its ends are read from twice.
+        let ends = self.range_ends(
+            receiver,
+            range,
+            given,
+            &compared.trait_ref.self_ty,
+            span,
+            out,
+        )?;
+        let searched = ends
+            .receiver
+            .member(method)
+            .call(vec![
+                ends.start, ends.end, ordered, comparing, searching, borrowing,
+            ])
+            .tried();
+        let dropped = self.range_drop(ends.range, given, ends.coerced, span)?;
+        if dropped.is_empty() {
+            return Some(searched);
+        }
+        let closure = |output: SwiftType, body: Vec<Statement>| SwiftExpression::Closure {
+            params: Vec::new(),
+            throws: Some(panics()),
+            output,
+            body,
+        };
+        Some(
+            Runtime::Panics
+                .value()
+                .member("withCleanup")
+                .call(vec![
+                    closure(
+                        self.ty(output, span)?,
+                        vec![Statement::Return(Some(searched))],
+                    ),
+                    closure(SwiftType::unit(), dropped),
+                ])
+                .tried(),
+        )
+    }
+
+    /// The ends of the range `given` a tree's method, of keys of `key`. The tree is evaluated
+    /// before the range, which its ends are read from twice.
+    pub(super) fn range_ends(
+        &mut self,
+        receiver: SwiftExpression,
+        range: SwiftExpression,
+        given: &Expression,
+        key: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<RangeEnds> {
+        let bounds = self
+            .module
+            .std_range_bounds(given.ty.peel_references(), key, span)?;
         let receiver = if self.settled(&receiver) {
             receiver
         } else {
@@ -98,43 +146,36 @@ impl Lowering<'_, '_> {
                 .call(vec![range.clone()])
                 .tried(),
         };
-        let searched = receiver
-            .member(method)
-            .call(vec![
-                end("startBound", "0"),
-                end("endBound", "1"),
-                ordered,
-                comparing,
-                searching,
-                borrowing,
-            ])
-            .tried();
-        let dropped = if coerced || matches!(given.ty, Type::Reference { .. }) {
-            Vec::new()
-        } else {
-            self.module.drop_value(&given.ty, range, span)?
-        };
-        if dropped.is_empty() {
-            return Some(searched);
-        }
-        let closure = |output: SwiftType, body: Vec<Statement>| SwiftExpression::Closure {
-            params: Vec::new(),
-            throws: Some(panics()),
-            output,
-            body,
-        };
-        Some(
-            Runtime::Panics
-                .value()
-                .member("withCleanup")
-                .call(vec![
-                    closure(
-                        self.ty(output, span)?,
-                        vec![Statement::Return(Some(searched))],
-                    ),
-                    closure(SwiftType::unit(), dropped),
-                ])
-                .tried(),
-        )
+        Some(RangeEnds {
+            start: end("startBound", "0"),
+            end: end("endBound", "1"),
+            receiver,
+            range,
+            coerced,
+        })
     }
+
+    /// What drops the range `given` a tree's method once it is done with it: nothing for one it
+    /// borrows or one of the program's, whose bounds are read through its impl.
+    pub(super) fn range_drop(
+        &mut self,
+        range: SwiftExpression,
+        given: &Expression,
+        coerced: bool,
+        span: SpanId,
+    ) -> Option<Vec<Statement>> {
+        if coerced || matches!(given.ty, Type::Reference { .. }) {
+            return Some(Vec::new());
+        }
+        self.module.drop_value(&given.ty, range, span)
+    }
+}
+
+/// The ends of a tree method's range, read once the tree and the range are evaluated.
+pub(super) struct RangeEnds {
+    pub(super) start: SwiftExpression,
+    pub(super) end: SwiftExpression,
+    pub(super) receiver: SwiftExpression,
+    pub(super) range: SwiftExpression,
+    pub(super) coerced: bool,
 }

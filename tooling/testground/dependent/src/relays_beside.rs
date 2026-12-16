@@ -4,7 +4,7 @@
 
 use std::panic::Location;
 
-use fixtures_dependency::relays::{borrowed, called, defaulted, mapped};
+use fixtures_dependency::relays::{borrowed, called, counted, defaulted, mapped};
 
 /// Hands what it is handed to another crate's generic code.
 fn through<Call: FnOnce(u8) -> u32>(call: Call) -> Option<u32> {
@@ -37,4 +37,12 @@ pub fn main() {
     };
     println!("{}", defaulted(none));
     println!("{}", tracked_through(none));
+    let mut left = 3_u8;
+    let produce = #[track_caller]
+    || {
+        println!("produced at {}", Location::caller());
+        left = left.checked_sub(1)?;
+        Some(left)
+    };
+    println!("{}", counted(produce));
 }

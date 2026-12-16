@@ -2,7 +2,7 @@
 export {
 	lazyNewCell as new,
 	force,
-	force as forceMut,
+	forceMut,
 	forceMutRef,
 	lazyGet as get,
 	lazyGet as getMut,

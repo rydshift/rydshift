@@ -2,7 +2,7 @@
 
 use rydshift_ir::call::{Call, Proof, TraitId};
 use rydshift_ir::generics::{GenericParamId, TraitRef};
-use rydshift_ir::std_item::StdTrait;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 

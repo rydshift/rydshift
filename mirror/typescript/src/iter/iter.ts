@@ -1501,7 +1501,7 @@ export class FromFnIter<T> extends Iter<T> {
     super();
   }
   next(): Option<T> {
-    return this.producer();
+    return calledAt(this.producer, FROM_FN_NEXT_CALLED);
   }
   override drop(): undefined {
     return dropClosure(this.producer);
@@ -1654,7 +1654,7 @@ export class SuccessorsIter<T> extends Iter<T> {
     const current = this.pending;
     if (!isPresent(current)) return null;
     this.pending = null;
-    this.pending = this.successor(unwrapSome(current));
+    this.pending = calledAt(this.successor, SUCCESSORS_NEXT_CALLED, unwrapSome(current));
     return current;
   }
   override discard(value: T): undefined {

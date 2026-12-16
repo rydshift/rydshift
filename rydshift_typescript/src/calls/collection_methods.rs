@@ -137,6 +137,8 @@ impl<'a> TsCodegen<'_, 'a> {
             Some(ValueMember::Retain)
         } else if map && operation == CollectionOperation::RangeMut {
             Some(ValueMember::RangeMut)
+        } else if map && operation == CollectionOperation::ExtractIf {
+            Some(ValueMember::ExtractIf)
         } else if (map || sequence) && operation == CollectionOperation::IterMut {
             Some(ValueMember::IterMut)
         } else {
@@ -179,7 +181,8 @@ impl<'a> TsCodegen<'_, 'a> {
             operation,
             CollectionOperation::Range | CollectionOperation::RangeMut
         ) || (operation == CollectionOperation::Drain
-            && call.kind == CollectionKind::VecDeque);
+            && call.kind == CollectionKind::VecDeque)
+            || (operation == CollectionOperation::ExtractIf && ordered);
         if takes_range
             && !arguments.get(1).is_some_and(|range| {
                 matches!(
@@ -238,6 +241,23 @@ impl<'a> TsCodegen<'_, 'a> {
             };
             values.push(order);
             values.push(equal);
+        }
+        // A tree's `extract_if` checks each key against its range's end by the keys' order, and
+        // holds the range it is given until it is dropped, after its closure.
+        if ordered && operation == CollectionOperation::ExtractIf {
+            let Some(order) = impls
+                .first()
+                .and_then(|proof| self.trait_record(proof, span))
+            else {
+                return self.rejected(span, "rydshift: a tree's `extract_if` without its record");
+            };
+            values.push(order);
+            values.extend(
+                arguments
+                    .get(1)
+                    .filter(|range| !matches!(range.ty, Type::Reference { .. }))
+                    .and_then(|range| self.drop_function(&range.ty)),
+            );
         }
         // A deque compares by the record of its elements' `PartialEq`, clones by their `Clone`,
         // and searches by the `Ord` of what is sought or of each key, which it drops once

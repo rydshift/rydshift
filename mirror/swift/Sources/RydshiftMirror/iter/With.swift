@@ -17,6 +17,13 @@ public final class OnceWith<Item>: Iter<Item> {
         self.remaking = remaking
     }
 
+    /// A closure that tracks its caller, handed the line `next` calls it from, through `FnOnce`.
+    public convenience init(_ located: @escaping (Location, Location) throws(Panic) -> Item) {
+        self.init { () throws(Panic) in
+            try located(StdLocations.current.iterators.onceWithNextCalled, StdLocations.current.library.fnOnceCallOnce)
+        }
+    }
+
     /// A clone's: the closure it still holds, remade, or none once it was called.
     init(cloning original: OnceWith<Item>) throws(Panic) {
         make = original.make

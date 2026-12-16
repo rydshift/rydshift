@@ -6,7 +6,7 @@ use crate::SwiftCodegen;
 use crate::runtime::{CommandIterator, Runtime};
 use crate::swift::Type as SwiftType;
 use rydshift_ir::call::Proof;
-use rydshift_ir::std_item::iterator_type::{Drainer, Lender, Owner, StdIterator};
+use rydshift_ir::std_item::iterator_type::{Drainer, Extractor, Lender, Owner, StdIterator};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{IntType, Type};
 
@@ -206,6 +206,34 @@ impl SwiftCodegen<'_> {
                     vec![self.lent_element(arguments, span)?, item.clone()],
                 )
                 .member("Debug", vec![self.debug_part(proof, 0, span)?]),
+            ),
+            StdIterator::Extracting(Extractor::Vec) => erased(
+                runtime_named("ExtractIf", vec![item.clone()])
+                    .member("Debug", vec![self.debug_part(proof, 0, span)?]),
+            ),
+            StdIterator::Extracting(Extractor::LinkedList) => erased(
+                runtime_named("ListExtractIf", vec![item.clone()])
+                    .member("Debug", vec![self.debug_part(proof, 0, span)?]),
+            ),
+            StdIterator::Extracting(Extractor::HashMap | Extractor::HashSet) => erased(
+                runtime_named("HashExtractIf", vec![item.clone()]).member("Debug", Vec::new()),
+            ),
+            // A map's peeks at a pair, a set's at an element.
+            StdIterator::Extracting(Extractor::BTreeMap) => erased(
+                runtime_named("BTreeExtractIf", vec![item.clone()]).member(
+                    "Debug",
+                    vec![runtime_named(
+                        "PairDebug",
+                        vec![
+                            self.debug_part(proof, 0, span)?,
+                            self.debug_part(proof, 1, span)?,
+                        ],
+                    )],
+                ),
+            ),
+            StdIterator::Extracting(Extractor::BTreeSet) => erased(
+                runtime_named("BTreeExtractIf", vec![item.clone()])
+                    .member("Debug", vec![self.debug_part(proof, 0, span)?]),
             ),
             StdIterator::OnceWith => {
                 erased(runtime_named("OnceWith", vec![item.clone()]).member("Debug", Vec::new()))

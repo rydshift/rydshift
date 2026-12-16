@@ -148,6 +148,8 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "btreeMapMergeUnreachable" => Some("collections.btreeMapMergeUnreachable"),
         "btreeRangeEqualCompare" => Some("collections.btreeRangeEqualCompare"),
         "btreeRangeGreaterCompare" => Some("collections.btreeRangeGreaterCompare"),
+        "btreeExtractIfEndLe" => Some("collections.btreeExtractIfEndLe"),
+        "btreeExtractIfEndLt" => Some("collections.btreeExtractIfEndLt"),
         "binaryHeapSiftUpLe" => Some("collections.binaryHeapSiftUpLe"),
         "binaryHeapSiftDownChildrenLe" => Some("collections.binaryHeapSiftDownChildrenLe"),
         "binaryHeapSiftDownElementGe" => Some("collections.binaryHeapSiftDownElementGe"),
@@ -185,6 +187,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "vecDequeRotateLeft" => Some("collections.vecDequeRotateLeft"),
         "vecDequeRotateRight" => Some("collections.vecDequeRotateRight"),
         "vecDrainRange" => Some("collections.vecDrainRange"),
+        "vecExtractIfRange" => Some("collections.vecExtractIfRange"),
         "btreeSetRangeEqualExcluded" => Some("collections.btreeSetRangeEqualExcluded"),
         "btreeSetRangeReversed" => Some("collections.btreeSetRangeReversed"),
         "vecDequeDrainRange" => Some("collections.vecDequeDrainRange"),
@@ -221,6 +224,19 @@ pub(super) fn record() -> io::Result<()> {
                 Bound::Included(&OracleValue(2)),
                 Bound::Included(&OracleValue(1)),
             ));
+        });
+    })?;
+    // An `extract_if` over a range checks each key against the range's end as it steps.
+    super::record_caught("btreeExtractIfEndLe", || {
+        let mut map = BTreeMap::from([(OracleValue(0), ())]);
+        panicking(0, || {
+            let _taken = map.extract_if(..=OracleValue(1), |_, ()| true).next();
+        });
+    })?;
+    super::record_caught("btreeExtractIfEndLt", || {
+        let mut map = BTreeMap::from([(OracleValue(0), ())]);
+        panicking(0, || {
+            let _taken = map.extract_if(..OracleValue(1), |_, ()| true).next();
         });
     })?;
     super::record_caught("binaryHeapSiftUpLe", || {

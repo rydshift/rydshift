@@ -31,6 +31,18 @@ public enum StrPattern {
         }
     }
 
+    /// A closure that tracks its caller, handed the line of `MultiCharEq::matches`, from which
+    /// Rust's searcher calls it, or the locations the library is known to hand it.
+    public static func tracked(
+        _ predicate: @escaping (Unicode.Scalar, Location, Location) throws(Panic) -> Swift.Bool,
+        _ caller: Location = StdLocations.current.iterators.strPatternPredicateCalled,
+        _ traitCaller: Location = StdLocations.current.library.fnMutCallMut
+    ) -> StrPattern {
+        .predicate { (character: Unicode.Scalar) throws(Panic) -> Swift.Bool in
+            try predicate(character, caller, traitCaller)
+        }
+    }
+
     /// `Pattern::into_searcher`: nothing is asked of the pattern until the search steps.
     func searcher(_ haystack: Str) -> any Searcher {
         switch self {

@@ -3,6 +3,7 @@
 //! methods drop it by; a heap's method that drops its values is handed their drop. A tree's
 //! `range` is searched between the ends of a range (`range.rs`).
 
+mod extracted;
 mod functions;
 mod ordered;
 mod range;
@@ -153,6 +154,15 @@ impl<'ir> Lowering<'ir, '_> {
                 span,
                 out,
             );
+        }
+        // A `&mut` of a value that is an object is the object.
+        if operation == CollectionOperation::ExtractIf && ordered != Ordered::Heap {
+            let method = if objects {
+                "extractIfValue"
+            } else {
+                "extractIf"
+            };
+            return self.tree_extract_if(method, values, call, arguments, span, out);
         }
         let mut values = values.into_iter();
         let Some(receiver) = values.next() else {
@@ -372,6 +382,7 @@ impl<'ir> Lowering<'ir, '_> {
                 | CollectionOperation::GetOrInsertWith
                 | CollectionOperation::Drain
                 | CollectionOperation::Range
+                | CollectionOperation::ExtractIf
                 | CollectionOperation::Front
                 | CollectionOperation::Back
                 | CollectionOperation::PushFront

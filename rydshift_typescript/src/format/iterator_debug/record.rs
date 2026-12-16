@@ -89,6 +89,12 @@ pub(super) enum IterDebugRecord {
     CStrBytesUnsigned,
     EscapeAscii,
     ChunkBy,
+    /// A vector's `extract_if`: what it kept, what it has left to ask about, and what is past it.
+    ExtractIf,
+    ListExtractIf,
+    HashExtractIf,
+    BTreeMapExtractIf,
+    BTreeSetExtractIf,
     OnceWith,
     RepeatWith,
     /// The `Debug` of a program's iterator, as an adapter holding it writes it.
@@ -186,6 +192,11 @@ impl IterDebugRecord {
             | Self::CStrBytesUnsigned
             | Self::EscapeAscii
             | Self::ChunkBy
+            | Self::ExtractIf
+            | Self::ListExtractIf
+            | Self::HashExtractIf
+            | Self::BTreeMapExtractIf
+            | Self::BTreeSetExtractIf
             | Self::OnceWith
             | Self::RepeatWith
             | Self::Program
@@ -281,6 +292,11 @@ impl IterDebugRecord {
             Self::CStrBytesUnsigned => "cStrBytesUnsigned",
             Self::EscapeAscii => "escapeAscii",
             Self::ChunkBy => "chunkBy",
+            Self::ExtractIf => "extractIf",
+            Self::ListExtractIf => "listExtractIf",
+            Self::HashExtractIf => "hashExtractIf",
+            Self::BTreeMapExtractIf => "btreeMapExtractIf",
+            Self::BTreeSetExtractIf => "btreeSetExtractIf",
             Self::OnceWith => "onceWith",
             Self::RepeatWith => "repeatWith",
             Self::Program => "program",

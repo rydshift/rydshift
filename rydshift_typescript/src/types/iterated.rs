@@ -110,7 +110,8 @@ impl<'a> TsCodegen<'_, 'a> {
             | StdIterator::Owning(Owner::BTreeSet | Owner::HashSet)
             | StdIterator::Draining(_)
             | StdIterator::ChunkBy
-            | StdIterator::ChunkByMut => (RuntimeType::Iter, vec![item]),
+            | StdIterator::ChunkByMut
+            | StdIterator::Extracting(_) => (RuntimeType::Iter, vec![item]),
             // A `char`'s escape is the array of what it writes.
             StdIterator::CharEscapeDefault
             | StdIterator::CharEscapeUnicode
