@@ -9,7 +9,7 @@
 use rydshift_ir::call::{Proof, ProofSource};
 use rydshift_ir::generics::Generics;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{TraitObject, Type};
+use rydshift_ir::types::{ObjectBinding, TraitObject, Type};
 
 use super::{Instantiation, Toward};
 use crate::SwiftCodegen;
@@ -82,11 +82,11 @@ impl SwiftCodegen<'_> {
             return Some(None);
         };
         let mut associated = Vec::new();
-        for (id, _) in &object.associated {
-            associated.push((
-                id.clone(),
-                self.impl_member(implementation, proof, id, span)?,
-            ));
+        for binding in &object.associated {
+            associated.push(ObjectBinding {
+                ty: self.impl_member(implementation, proof, &binding.associated, span)?,
+                ..binding.clone()
+            });
         }
         let declared = TraitObject {
             trait_id: object.trait_id,

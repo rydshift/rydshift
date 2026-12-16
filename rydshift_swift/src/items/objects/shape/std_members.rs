@@ -8,6 +8,7 @@ use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 
 use super::super::standard_kinds::Standard;
+use super::supertraits::declaring;
 use super::{ObjectAssociated, ObjectMember};
 use crate::witnesses::associated::bound_member;
 
@@ -60,6 +61,7 @@ impl StdMember {
         }
         let bound = self.bound(trait_item, supertrait);
         associated.push(ObjectAssociated {
+            declaring: Some(declaring(supertrait)),
             id: ObjectMember::Associated(id),
             name,
             needs_drop: self.needs_drop,

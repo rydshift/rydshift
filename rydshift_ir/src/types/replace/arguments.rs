@@ -123,7 +123,7 @@ impl Type {
             }
             Type::TraitObject(object) => {
                 let new_args = try_map_generic_args(&object.arguments, &step, &step_const);
-                let new_assoc = try_map_associated(&object.associated, &step);
+                let new_assoc = try_map_associated(&object.associated, &step, &step_const);
                 if new_args.is_none() && new_assoc.is_none() {
                     return None;
                 }

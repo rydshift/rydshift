@@ -106,19 +106,12 @@ pub fn scan_crate<'tcx>(
         }
         let need_island_details = crossing.is_some();
         let need_bounds = need_island_details || resolver.links_island_only();
-        let scanned = scan_body(resolver, def, need_bounds, need_island_details);
-        found.add(def, scanned.sites);
-        let by = found.owner(def);
-        if let (Owner::Item(item), Some((binding, span))) = (by, scanned.platform.first()) {
-            platform.entry(item).or_insert_with(|| PlatformCall {
-                binding: tcx.def_path_str(*binding),
-                span: resolver.span(*span),
-            });
-        }
+        let mut scanned = scan_body(resolver, def, need_bounds, need_island_details);
+        reified.extend(scanned.reified.drain(..).map(|ty| (def, ty)));
         // What a linked crate could not translate runs in the island, which compiles that crate
         // as it is, where the build has one: what calls it is set aside with it, and runs the
         // threads that crate's island code runs.
-        let island_only: Vec<SymbolId> = scanned
+        let mut island_only: Vec<SymbolId> = scanned
             .linked
             .iter()
             .filter_map(|item| resolver.symbol_of(*item))
@@ -133,6 +126,25 @@ pub fn scan_crate<'tcx>(
                     .filter_map(|bound| through.island_only(*bound)),
             )
             .collect();
+        // An initializer rustc evaluates runs as the crate is compiled, so what it needs is no
+        // need of the program's where its value is one an expression makes.
+        if (!scanned.sites.is_empty() || !scanned.platform.is_empty() || !island_only.is_empty())
+            && resolver.valued_by_evaluation(def)
+        {
+            scanned.sites.clear();
+            scanned.platform.clear();
+            scanned.linked.clear();
+            scanned.bounds.clear();
+            island_only.clear();
+        }
+        found.add(def, scanned.sites);
+        let by = found.owner(def);
+        if let (Owner::Item(item), Some((binding, span))) = (by, scanned.platform.first()) {
+            platform.entry(item).or_insert_with(|| PlatformCall {
+                binding: tcx.def_path_str(*binding),
+                span: resolver.span(*span),
+            });
+        }
         linked_threads = linked_threads
             || island_only
                 .iter()

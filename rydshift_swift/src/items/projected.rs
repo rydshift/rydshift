@@ -182,13 +182,11 @@ pub(crate) fn matched(
                 .all(|(declared, instantiated)| matched(declared, instantiated, wanted, found));
             // Each names what it fixes by the associated type, in the order it came to it.
             return arguments
-                && declared.associated.iter().all(|(id, declared)| {
+                && declared.associated.iter().all(|declared| {
                     instantiated
-                        .associated
-                        .iter()
-                        .find(|(fixed, _)| fixed == id)
-                        .is_some_and(|(_, instantiated)| {
-                            matched(declared, instantiated, wanted, found)
+                        .fixed_named(&declared.associated)
+                        .is_some_and(|instantiated| {
+                            matched(&declared.ty, instantiated, wanted, found)
                         })
                 });
         }

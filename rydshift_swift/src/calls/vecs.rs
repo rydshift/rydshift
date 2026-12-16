@@ -3,7 +3,7 @@
 use rydshift_ir::call::{Call, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::vec::VecFunction;
-use rydshift_ir::std_item::{StdTrait, StdType};
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
@@ -15,9 +15,11 @@ use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
 use crate::types::changed_in_place;
+use deduped::Deduping;
 use spliced::Splicing;
 
 mod boxes;
+mod deduped;
 mod spliced;
 
 impl<'ir> Lowering<'ir, '_> {

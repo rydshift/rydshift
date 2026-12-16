@@ -3,7 +3,10 @@
 use oxc_ast::ast::Expression as JsExpression;
 use rydshift_ir::expression::Expression;
 use rydshift_ir::layout::LayoutSite;
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::layout::LayoutFunction;
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::symbol::SpanId;
 
 use super::super::TsCodegen;

@@ -2,7 +2,10 @@
 
 use rydshift_ir::call::Call;
 use rydshift_ir::expression::Expression;
+use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::c_str::CStrType;
 use rydshift_ir::std_item::layout::LayoutFunction;
+use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 

@@ -11,7 +11,7 @@
 use rydshift_ir::call::TraitId;
 use rydshift_ir::item::Trait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{TraitObject, Type};
+use rydshift_ir::types::{ObjectBinding, TraitObject, Type};
 
 use std::cell::RefCell;
 
@@ -94,7 +94,7 @@ fn existential_arguments(ty: &SwiftType) -> &[SwiftType] {
 fn names_parameter(object: &TraitObject) -> bool {
     object
         .types()
-        .chain(object.associated.iter().map(|(_, ty)| ty))
+        .chain(object.associated.iter().flat_map(ObjectBinding::types))
         .any(|ty| {
             let named = RefCell::new(false);
             ty.replaced(&|part| {

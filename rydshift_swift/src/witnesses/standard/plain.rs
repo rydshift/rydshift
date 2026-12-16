@@ -4,6 +4,7 @@
 //! threads wait on and hand each other, each the runtime's of the type it is.
 
 use rydshift_ir::call::Proof;
+use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;

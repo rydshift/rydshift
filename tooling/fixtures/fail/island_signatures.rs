@@ -81,23 +81,13 @@ pub trait Searched {
 }
 
 
-    pub use inner::Gauge;
+// A union's value is its bytes, of no one field: no expression makes the value rustc evaluated.
+pub union Bits {
+    pub whole: u32,
+    pub halves: [u16; 2],
 }
 
-macro_rules! gauged {
-    () => {
-        impl gauges::Gauge {
-            pub fn from_a_macro() -> u32 {
-                std::ptr::null::<u8>().wrapping_add(0).is_null() as u32
-                //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `from_a_macro` cannot be one: its impl is written by a macro
-            }
-        }
-    };
-}
-
-gauged!();
-
-// An impl written in the value of a constant is in no module the export could be written
-// into, and its method can still be called from anywhere.
-pub static WIDTH: usize = std::ptr::null::<u8>().wrapping_add(0).is_null() as usize;
-//~^ ERROR rydshift: memory accesses through raw pointers need an island, and `WIDTH` cannot be one: it is not a function
+pub static BITS: Bits = Bits {
+    whole: std::ptr::null::<u8>().wrapping_add(7).is_null() as u32,
+    //~^ ERROR rydshift: memory accesses through raw pointers need an island, and `BITS` cannot be one: it is not a function
+};

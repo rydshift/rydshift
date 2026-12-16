@@ -75,6 +75,13 @@ fn add_inherited(
         }
         associated.push(ObjectAssociated {
             id: member.id.clone(),
+            // One the supertrait declares itself is declared by the supertrait.
+            declaring: Some(
+                member
+                    .declaring
+                    .clone()
+                    .unwrap_or_else(|| supertrait.clone()),
+            ),
             name,
             needs_drop: member.needs_drop,
             witness_path: std::iter::once(bound_member(index))

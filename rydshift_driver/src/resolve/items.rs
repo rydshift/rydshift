@@ -191,7 +191,10 @@ fn resolve_constant(resolver: &Resolver<'_>, def_id: LocalDefId) -> Option<Const
     let thir = thir.borrow();
     let _owner = resolver.enter(valued_by.to_def_id());
     let mut body = BodyResolver::new(resolver, &thir, valued_by.to_def_id());
-    let value = body.expr(root);
+    let value = match resolver.evaluated_value(def_id) {
+        Some(value) => value,
+        None => body.expr(root),
+    };
     let body = body.finish(&[], value);
     let rust_ty = tcx
         .type_of(def_id)

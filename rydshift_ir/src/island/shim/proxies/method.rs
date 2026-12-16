@@ -211,6 +211,7 @@ pub(super) fn proxy_method(
                         read(input.kept.clone().map(|kept| Kept::Slice(Box::new(kept))))
                     ),
                     Place::Text => format!("lend_str({name}, &mut input)"),
+                    Place::IoSlices => format!("lend_io_slices({name}, &mut input)"),
                 };
                 lent_out.push((index, lent));
                 written.push_str(&lend_out(&lent_out));

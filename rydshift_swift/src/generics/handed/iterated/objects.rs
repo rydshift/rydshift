@@ -13,7 +13,7 @@ use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::generics::{GenericArgument, GenericParamId, TraitRef};
 use rydshift_ir::item::{Impl, Trait};
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{TraitObject, Type};
+use rydshift_ir::types::{ObjectBinding, TraitObject, Type};
 
 use super::super::super::crossed::Instantiation;
 use super::converted::ImplForm;
@@ -50,7 +50,16 @@ fn object_at(object: &TraitObject, at: &dyn Fn(&Type) -> Type) -> TraitObject {
         associated: object
             .associated
             .iter()
-            .map(|(id, ty)| (id.clone(), at(ty)))
+            .map(|binding| ObjectBinding {
+                trait_id: binding.trait_id,
+                arguments: binding
+                    .arguments
+                    .iter()
+                    .map(|argument| argument.map_type(at))
+                    .collect(),
+                associated: binding.associated.clone(),
+                ty: at(&binding.ty),
+            })
             .collect(),
     }
 }

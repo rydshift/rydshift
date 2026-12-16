@@ -4,9 +4,10 @@
 //! (`docs/whitepaper/generic-islands.md`).
 
 use rustc_hir::def_id::LocalDefId;
-use rustc_middle::ty::{self, AssocKind, Ty};
+use rustc_middle::ty::{self, AssocKind, GenericArgsRef, Ty};
 use rustc_span::{Span, Symbol};
-use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::body::Body;
+use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::island::classification::crossing::{Access, Borrowed};
 use rydshift_ir::island::classification::proxies::{Answered, Handed, Place, Receiver};
 use rydshift_ir::island::home::{FixedParameter, Proxied, ProxiedMethod, SlotCopy};

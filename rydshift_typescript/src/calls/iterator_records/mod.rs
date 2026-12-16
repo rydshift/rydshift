@@ -9,7 +9,7 @@ use oxc_ast::ast::Expression as JsExpression;
 use oxc_span::SPAN;
 use rydshift_ir::call::{Proof, ProofSource, TraitId};
 use rydshift_ir::item::Function;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{AssociatedTypeId, IntType, StdAssociatedType, Type};
 

@@ -297,7 +297,13 @@ an island uses is never translated. A static that holds state (`mut`, thread-loc
 `thread_local!`, or not `Freeze`) is one value of the program: once island code reaches one, the
 island holds it, and every item that names it is set aside with it (`select/shared.rs`); one of
 those that translated code reaches and that cannot be an island function is an error, since the
-static would be held twice. A method of a trait's impl that names one is no function translated
+static would be held twice. A constant or a static generic at nothing whose initializer has a
+need is no island code at all: rustc evaluates the initializer as the crate is compiled, so the
+item is translated as the value rustc gives (`resolve/evaluated.rs`), read off its interpreter
+part by part: scalars, text, slices, references to other statics, tuples, arrays, the crate's
+structs and enums without a destructor, the standard library's variants, and functions of the crate
+made pointers. A value of other parts, a union's bytes among them, leaves the need where it was. A
+method of a trait's impl that names a static that holds state is no function translated
 code calls, so the type it is an impl for is set aside with it: its values stay in the island,
 where the method runs, and translated code holds them by handles. The same is true of a struct
 or enum of the crate that a function set aside takes or gives and that keeps it from being an

@@ -3,7 +3,7 @@
 use rustc_hir::def_id::DefId;
 use rustc_middle::ty::{GenericArgsRef, Ty};
 use rydshift_ir::call::{Call, CallItem};
-use rydshift_ir::expression::{Expression, ExpressionKind};
+use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::std_item::future::FutureFunction;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::types::Type;

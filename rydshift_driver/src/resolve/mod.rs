@@ -11,6 +11,7 @@ mod closures;
 pub mod constructors;
 mod crossing;
 mod crossing_closures;
+mod evaluated;
 pub mod declared;
 pub mod deferred;
 mod expr;
@@ -164,6 +165,8 @@ pub struct Resolver<'tcx> {
     /// Where each standard function called so far has integers of its own that the program
     /// holds otherwise than the runtime.
     integer_sites: RefCell<FxHashMap<StdCallee, IntegerSites>>,
+    /// The constants and statics valued by what rustc evaluated, whose initializers need more.
+    evaluated: RefCell<FxHashMap<LocalDefId, evaluated::Evaluated<'tcx>>>,
     /// The constants generic code computes that the module being resolved names.
     pub(crate) computed: RefCell<Vec<rydshift_ir::ComputedConst>>,
     /// The projections each type's fields name (`types/projected.rs`).

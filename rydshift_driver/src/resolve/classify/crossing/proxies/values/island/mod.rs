@@ -5,7 +5,6 @@
 
 use std::collections::BTreeMap;
 
-use rustc_hir::def::DefKind;
 use rustc_hir::def_id::{CRATE_DEF_ID, LocalDefId};
 use rustc_middle::ty::{self, Ty, TyCtxt, TypeFoldable, TypeVisitableExt};
 use rydshift_ir::island::shim::values::{
@@ -15,15 +14,18 @@ use rydshift_ir::island::shim::values::{
 use super::super::printed;
 use super::super::slots::lifetime_name;
 use super::written::ValueReceiver;
-use super::{Associated, Family, is_values_module, mention_name};
+use super::{Associated, Family, mention_name};
+use super::super::adapters::objects::held_impl;
 use crate::resolve::Resolver;
 use crossing::mention_of;
 use functions::{Named, function_items};
+use gathered::{functions, written_in};
 use naming::{Naming, Relative, Valued};
 
 mod bound;
 mod crossing;
 mod functions;
+mod gathered;
 mod naming;
 
 /// The parameter a table's functions take the island's type as.

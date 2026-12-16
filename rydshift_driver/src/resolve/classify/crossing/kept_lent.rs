@@ -8,6 +8,7 @@ use rustc_middle::ty::{
 };
 use rydshift_ir::island::classification::crossing::{Access, Borrowed, HeldFor, Lend};
 use rydshift_ir::island::classification::refusals::{CannotCross, Why};
+use rydshift_ir::std_item::StdType;
 
 use super::proxies::values::is_values_module_of_any;
 use super::{Crosser, Refused, Walked};

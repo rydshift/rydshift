@@ -11,11 +11,11 @@ use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::StdTrait;
 use rydshift_ir::std_item::traits::ViewTrait;
 use rydshift_ir::symbol::{SpanId, SymbolId};
-use rydshift_ir::types::{AssociatedTypeId, TraitObject};
+use rydshift_ir::types::{AssociatedTypeId, ObjectBinding, TraitObject};
 
 use super::holding::{made_hasher, supertrait_binds, supertrait_gives};
-use super::shape::inherited_object;
 use super::shape::{Inherited, ObjectShape, ObjectSupertrait, fixing};
+use super::shape::{declaring, inherited_object};
 use super::standard_kinds::Standard;
 use super::viewed_traits::{viewed_member, viewed_of};
 use super::vtable_witness::view_witness;
@@ -114,14 +114,17 @@ impl SwiftCodegen<'_> {
         let associated = fixed
             .associated
             .iter()
-            .map(|(id, ty)| {
+            .map(|binding| {
                 let bound = viewed_member(supertrait.trait_ref.trait_id)
                     .and_then(|name| supertrait_binds(shape, supertrait, name));
                 let erased = bound.map_or_else(
-                    || ty.clone(),
+                    || binding.ty.clone(),
                     |bound| self.object_fixed(shape, bound, object),
                 );
-                (id.clone(), erased)
+                ObjectBinding {
+                    ty: erased,
+                    ..binding.clone()
+                }
             })
             .collect();
         let erased = TraitObject {
@@ -171,7 +174,13 @@ impl SwiftCodegen<'_> {
         let associated = viewed_member(supertrait.trait_ref.trait_id)
             .and_then(|name| {
                 let given = supertrait_gives(shape, supertrait, name, object)?;
-                Some((AssociatedTypeId::Std(name), given))
+                let declared = declaring(&supertrait.trait_ref);
+                Some(ObjectBinding {
+                    trait_id: declared.trait_id,
+                    arguments: declared.arguments,
+                    associated: AssociatedTypeId::Std(name),
+                    ty: given,
+                })
             })
             .into_iter()
             .collect();

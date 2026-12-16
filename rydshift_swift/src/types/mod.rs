@@ -195,11 +195,9 @@ pub(crate) fn runtime_future_output(ty: &Type) -> Option<&Type> {
             )
             | HostType::Web(_) => None,
         },
-        Type::TraitObject(object) if object.trait_id == TraitId::Std(StdTrait::Future) => object
-            .associated
-            .iter()
-            .find(|(associated, _)| *associated == AssociatedTypeId::Std(StdAssociatedType::Output))
-            .map(|(_, output)| output),
+        Type::TraitObject(object) if object.trait_id == TraitId::Std(StdTrait::Future) => {
+            object.fixed_named(&AssociatedTypeId::Std(StdAssociatedType::Output))
+        }
         Type::Unit
         | Type::Never
         | Type::Bool

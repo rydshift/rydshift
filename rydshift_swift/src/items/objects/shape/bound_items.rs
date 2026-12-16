@@ -259,6 +259,7 @@ impl<'ir> SwiftCodegen<'ir> {
                     .cloned()
                     .collect(),
                 bound: Some(projection.clone()),
+                declaring: None,
                 id: ObjectMember::BoundItem(BoundItem {
                     parameters: parameters.clone(),
                     named: ItemNamed::Own {
@@ -333,6 +334,7 @@ impl<'ir> SwiftCodegen<'ir> {
                         .cloned()
                         .collect(),
                     bound: Some(projection.clone()),
+                    declaring: None,
                     id: ObjectMember::BoundItem(BoundItem {
                         projection,
                         parameters: parameters.to_vec(),
@@ -363,11 +365,7 @@ impl BoundItem {
             } = part
                 && is_self(&trait_ref.self_ty)
             {
-                return object
-                    .associated
-                    .iter()
-                    .find(|(id, _)| id == associated)
-                    .map(|(_, ty)| ty.clone());
+                return object.fixed_named(associated).cloned();
             }
             None
         });

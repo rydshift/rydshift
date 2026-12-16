@@ -3,7 +3,7 @@
 use rydshift_ir::call::TraitId;
 use rydshift_ir::generics::GenericArgument;
 use rydshift_ir::symbol::SymbolId;
-use rydshift_ir::types::{TraitObject, Type};
+use rydshift_ir::types::{ObjectBinding, TraitObject, Type};
 
 use super::{ObjectAssociated, ObjectMember, ObjectShape};
 
@@ -34,8 +34,8 @@ pub(crate) fn fixing(ty: &Type, shape: &ObjectShape<'_>, object: &TraitObject) -
             let mut fixed = object
                 .associated
                 .iter()
-                .filter(|(id, _)| id == associated)
-                .map(|(_, value)| value);
+                .filter(|binding| binding.associated == *associated)
+                .map(|binding| &binding.ty);
             match (fixed.next(), fixed.next(), bound) {
                 (Some(value), None, _) if !shared => Some(value.clone()),
                 (_, _, Some(equality)) => Some(fixing(&equality.value, shape, object)),
@@ -79,22 +79,35 @@ pub(crate) fn opened_object(
     fixed: impl Fn(usize, &ObjectAssociated) -> Type,
 ) -> TraitObject {
     let mut types = Vec::new();
-    let mut associated = Vec::new();
+    let mut bound = Vec::new();
     for (index, member) in members.iter().enumerate() {
         let ty = fixed(index, member);
         match &member.id {
             ObjectMember::Parameter(..) => types.push(ty),
-            ObjectMember::Associated(id) => associated.push((id.clone(), ty)),
+            ObjectMember::Associated(id) => bound.push((member.declaring.as_ref(), id, ty)),
             // What the object fixes an associated type at gives it.
             ObjectMember::BoundItem(_) => {}
         }
     }
     let mut types = types.into_iter();
-    let arguments = template
+    let arguments: Vec<GenericArgument> = template
         .iter()
         .filter_map(|argument| match argument {
             GenericArgument::Type(_) => types.next().map(GenericArgument::Type),
             GenericArgument::Const(constant) => Some(GenericArgument::Const(constant.clone())),
+        })
+        .collect();
+    // One of the trait's own is declared by the trait, at the object's arguments.
+    let associated = bound
+        .into_iter()
+        .map(|(declaring, id, ty)| ObjectBinding {
+            trait_id: declaring.map_or(TraitId::User(symbol), |declaring| declaring.trait_id),
+            arguments: declaring.map_or_else(
+                || arguments.clone(),
+                |declaring| declaring.arguments.clone(),
+            ),
+            associated: id.clone(),
+            ty,
         })
         .collect();
     TraitObject {

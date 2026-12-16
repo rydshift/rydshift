@@ -161,6 +161,9 @@ pub(crate) struct ObjectAssociated {
     /// What the trait itself binds it to, of its other types: the item of an `Iterator`
     /// supertrait the trait binds, which an object's witness is not generic at.
     pub(crate) bound: Option<Type>,
+    /// The supertrait that declares an associated type of one, at its arguments in the trait's
+    /// terms; none of the trait's own types and of its parameters.
+    pub(crate) declaring: Option<TraitRef>,
 }
 
 impl ObjectAssociated {
@@ -168,11 +171,7 @@ impl ObjectAssociated {
     pub(crate) fn fixed(&self, object: &TraitObject) -> Option<Type> {
         match &self.id {
             ObjectMember::Parameter(position, _) => object.types().nth(*position).cloned(),
-            ObjectMember::Associated(id) => object
-                .associated
-                .iter()
-                .find(|(fixed, _)| fixed == id)
-                .map(|(_, ty)| ty.clone()),
+            ObjectMember::Associated(id) => object.fixed_named(id).cloned(),
             ObjectMember::BoundItem(item) => Some(item.fixed(&self.name, object)),
         }
     }
@@ -378,6 +377,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 name,
                 needs_drop: drops_trait_parameter(trait_item, &param.id),
                 bound: None,
+                declaring: None,
             });
         }
         for declared in trait_item
@@ -402,6 +402,7 @@ impl<'ir> SwiftCodegen<'ir> {
                 name,
                 needs_drop: !copied(declared),
                 bound: None,
+                declaring: None,
             });
         }
         let parameters: Vec<GenericArgument> = trait_item

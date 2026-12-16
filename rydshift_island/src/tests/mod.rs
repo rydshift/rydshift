@@ -6,6 +6,7 @@ mod given;
 mod handle;
 mod homes;
 mod io;
+mod io_slices;
 mod kept;
 mod lend;
 mod nested;

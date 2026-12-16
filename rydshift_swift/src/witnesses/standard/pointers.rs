@@ -3,8 +3,8 @@
 //! `fmt::Pointer` of a reference, a box and a counted pointer, by the address of the object, or
 //! the value an island keeps, it points at.
 
-use rydshift_ir::call::TraitId;
-use rydshift_ir::std_item::StdType;
+use rydshift_ir::call::{Proof, TraitId};
+use rydshift_ir::std_item::{StdTrait, StdType};
 use rydshift_ir::std_item::fmt::FmtTrait;
 use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::{Captures, Type};
