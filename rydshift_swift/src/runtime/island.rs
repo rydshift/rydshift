@@ -52,6 +52,9 @@ pub(crate) enum IslandMember {
     GoesHome,
     /// `IslandWriter.changes`: what the parameter just written lends to change inside it.
     Changes,
+    /// `IslandWriter.lent`: the place of a parameter that is a mutable reference, recorded; and
+    /// with no argument, the places the parameter just written lends to change.
+    Lent,
     /// The end of the process, where an island breaks what it promises.
     Broken,
     /// `IslandChanges.read`: what reads that back.
@@ -125,6 +128,7 @@ impl IslandMember {
             IslandMember::SendChanging => "sendChanging",
             IslandMember::GoesHome => "goesHome",
             IslandMember::Changes => "changes",
+            IslandMember::Lent => "lent",
             IslandMember::Broken => "broken",
             IslandMember::ReadChanges => "read",
             IslandMember::Release => "release",
@@ -240,6 +244,9 @@ pub(crate) enum Codec {
     ChangingSlice,
     /// One to a value that stays in the island, of the codec of its handle.
     ChangingHandle,
+    /// The answer that is a mutable reference into what the call lent to change, of the places
+    /// each parameter lent.
+    Placed,
     /// `start..end` of integers or `char`s, the runtime's `RustRange`, of the codec of its ends.
     Range,
     /// `start..end` of anything else, the runtime's `ValueRange`, of the codec of its ends.
@@ -364,6 +371,9 @@ pub(crate) enum IslandType {
     /// What a type whose values stay in an island conforms to, which a pointer to one reads the
     /// island's address of.
     Placed,
+    /// A place lent to change, and how a codec finds the parts of what it crosses.
+    Place,
+    Parts,
     /// What makes an error object whose value crosses to an island as itself.
     Payloads,
     Reader,
@@ -390,6 +400,8 @@ impl IslandType {
             IslandType::WideHandle => "IslandWideHandle",
             IslandType::Kept => "IslandKept",
             IslandType::Placed => "IslandPlaced",
+            IslandType::Place => "IslandPlace",
+            IslandType::Parts => "IslandParts",
             IslandType::Payloads => "IslandPayloads",
             IslandType::Reader => "IslandReader",
             IslandType::Writer => "IslandWriter",

@@ -392,8 +392,10 @@ extension IslandCodecs {
     }
 
     /// `Cell<T>`, whose value crosses by `value`.
-    public static func cell<Subject>(_ entries: IslandEntries, _ value: IslandCodec<Subject>) -> IslandCodec<Cell<Subject>> {
-        IslandCodec(
+    public static func cell<Subject>(_ entries: IslandEntries, _ plain: IslandCodec<Subject>) -> IslandCodec<Cell<Subject>> {
+        let value = celled(entries, plain, moving: false)
+        let movingValue = celled(entries, plain, moving: true)
+        return IslandCodec(
             encode: { (held: Cell<Subject>, writer: inout IslandWriter) in
                 if isMoving(writer) {
                     writer.number(UInt64(0))
@@ -426,7 +428,9 @@ extension IslandCodecs {
     public static func refCell<Subject>(
         _ entries: IslandEntries, _ value: IslandCodec<Subject>
     ) -> IslandCodec<RefCell<Subject>> {
-        IslandCodec(
+        let value = celled(entries, plain, moving: false)
+        let movingValue = celled(entries, plain, moving: true)
+        return IslandCodec(
             encode: { (held: RefCell<Subject>, writer: inout IslandWriter) in
                 if isMoving(writer) {
                     writer.number(UInt64(0))

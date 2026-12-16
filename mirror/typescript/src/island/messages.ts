@@ -2,6 +2,7 @@
 // both sides, so each is read back as the value it was written from, down to what the runtime
 // keeps beside it, as a cell's borrows, and calls none of the program's code.
 
+import { keyedParts, variantParts } from "./parts.ts";
 import type { Cow } from "../borrow/cow.ts";
 import { Reverse } from "../cmp/cmp.ts";
 import { Cell, RefCell } from "../cell/cell.ts";
@@ -137,6 +138,7 @@ export function refCell<T>(held: Wire<T>): Wire<RefCell<T>> {
 /** A `Reverse<T>`: its value. */
 export function reverse<T>(held: Wire<T>): Wire<Reverse<T>> {
   return {
+    ...keyedParts([["0", held]]),
     encode(writer, value) {
       held.encode(writer, value[0]);
     },
@@ -183,6 +185,7 @@ export const rangeFull: Wire<RangeFull> = {
 /** A `Range<T>`: its ends, made a range as the program makes one of its type. */
 export function range<T>(element: Wire<T>, make: (start: T, end: T) => Range<T>): Wire<Range<T>> {
   return {
+    ...keyedParts([["start", element], ["end", element]]),
     encode(writer, value) {
       element.encode(writer, value.start);
       element.encode(writer, value.end);
@@ -200,6 +203,7 @@ export function rangeInclusive<T>(
   make: (start: T, end: T) => RangeInclusive<T>,
 ): Wire<RangeInclusive<T>> {
   return {
+    ...keyedParts([["start", element], ["end", element]]),
     encode(writer, value) {
       element.encode(writer, value.start);
       element.encode(writer, value.end);
@@ -218,6 +222,7 @@ export function rangeInclusive<T>(
 /** A `RangeFrom<T>`: its start. */
 export function rangeFrom<T>(element: Wire<T>, make: (start: T) => RangeFrom<T>): Wire<RangeFrom<T>> {
   return {
+    ...keyedParts([["start", element]]),
     encode(writer, value) {
       element.encode(writer, value.start);
     },
@@ -228,6 +233,7 @@ export function rangeFrom<T>(element: Wire<T>, make: (start: T) => RangeFrom<T>)
 /** A `RangeTo<T>`: its end. */
 export function rangeTo<T>(element: Wire<T>): Wire<RangeTo<T>> {
   return {
+    ...keyedParts([["end", element]]),
     encode(writer, value) {
       element.encode(writer, value.end);
     },
@@ -238,6 +244,7 @@ export function rangeTo<T>(element: Wire<T>): Wire<RangeTo<T>> {
 /** A `RangeToInclusive<T>`: its end. */
 export function rangeToInclusive<T>(element: Wire<T>): Wire<RangeToInclusive<T>> {
   return {
+    ...keyedParts([["end", element]]),
     encode(writer, value) {
       element.encode(writer, value.end);
     },
@@ -248,6 +255,7 @@ export function rangeToInclusive<T>(element: Wire<T>): Wire<RangeToInclusive<T>>
 /** A `Bound<T>`: the number of its case, then its value. */
 export function bound<T>(element: Wire<T>): Wire<Bound<T>> {
   return {
+    ...variantParts({ Included: [["0", element]], Excluded: [["0", element]], Unbounded: [] }),
     encode(writer, value) {
       if (value.tag === "Included") {
         writeVariant(writer, 0);

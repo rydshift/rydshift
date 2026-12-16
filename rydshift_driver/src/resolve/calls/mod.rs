@@ -60,7 +60,6 @@ use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::item::StdItem;
 use rydshift_ir::std_item::iter::IterFunction;
 use rydshift_ir::std_item::special::SpecialCall;
-use rydshift_ir::types::Type;
 
 use super::body::{BodyResolver, FnTrait};
 use super::classify::crossing::proxies::adapters::makes_function_pointer;

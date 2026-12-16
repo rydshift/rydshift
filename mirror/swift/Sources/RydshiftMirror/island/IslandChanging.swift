@@ -14,7 +14,8 @@ public struct IslandChanges {
 extension IslandCodecs {
     /// `value` of what a reference refers to, read back by what `back` does with it.
     static func lentToChange<Lent, Held>(
-        _ value: IslandCodec<Held>, held: @escaping (Lent) -> Held, back: @escaping (Lent, Held) -> Void
+        _ value: IslandCodec<Held>, held: @escaping (Lent) -> Held, back: @escaping (Lent, Held) -> Void,
+        made: @escaping (Held) -> Lent, live: ((Lent) -> Any)? = nil, parts: IslandParts? = nil
     ) -> IslandCodec<Lent> {
         IslandCodec(
             encode: { (lent: Lent, writer: inout IslandWriter) throws(Panic) in
@@ -24,6 +25,11 @@ extension IslandCodecs {
                 writer.change { (reader: inout IslandReader) throws(Panic) in
                     back(lent, try value.decode(&reader))
                 }
+                // Where a reference the function gives back into it is found.
+                writer.record(IslandPlace(
+                    read: { live?(lent) ?? held(lent) },
+                    write: { (left: Any) in if let left = left as? Held { back(lent, left) } },
+                    parts: parts ?? value.parts))
             },
             decode: { (_: inout IslandReader) throws(Panic) -> Lent in
                 fatalError("rydshift: the island gave the bytes of a mutable reference")

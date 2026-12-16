@@ -5,6 +5,10 @@ use super::super::classification::handles::InstanceRecord;
 use super::super::classification::shape::Shape;
 use super::WIRE_MODULE;
 
+/// The places an export holds for what each parameter was lent to change, which a mutable
+/// reference the function gives back is found in.
+pub(super) const LENT_PLACES: &str = "lent_places";
+
 /// The statements that write `value`, which is what a function gave back or a part of it,
 /// to `output` as `given` says. `depth` keeps the names of the parts of one apart.
 pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> String {
@@ -161,6 +165,9 @@ pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> St
             )
         ),
         // The program takes back the value the proxy holds by its entry.
+        Shape::Part(GivenPart::Place) => encode(&format!(
+            "{wire}::located::located(&mut *{value}, {LENT_PLACES})"
+        )),
         Shape::Part(GivenPart::Proxy { .. }) => encode(&format!("{value}.0.given_entry()")),
     }
 }
@@ -168,5 +175,8 @@ pub(super) fn give(given: &Given, value: &str, output: &str, depth: usize) -> St
 /// The wire a value records its instance in: that of the crate `host` that declares its type, or
 /// this crate's.
 fn recording_wire(host: Option<&str>) -> String {
-    host.map_or_else(|| format!("crate::{WIRE_MODULE}"), super::bridged::host_wire)
+    host.map_or_else(
+        || format!("crate::{WIRE_MODULE}"),
+        super::bridged::host_wire,
+    )
 }

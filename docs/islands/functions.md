@@ -290,7 +290,17 @@ formatter made from them, which the standard library offers only with the
 what it wrote is written back after the call, however the call ends (`Island.formatted`). The impls of traits for
 such a type that nothing translated has a value of, and every such type's destructor, are
 the island's alone (`select/kept.rs`). What is given back
-may borrow at any depth, and not mutably. What crosses is decided on rustc's
+may borrow at any depth. A mutable reference given back, by itself or inside an option, a result,
+a tuple or a collection of the standard library's, refers into what the function was lent to
+change, where the function is lent any: the export finds where it refers among the places it
+holds for each parameter, by walking them as their cells are walked, and writes that as the
+parameter, the place and the path of parts down to it, or the run of elements or bytes of a slice
+or text (`wire/located.rs`). The program finds the same place in its own value once what the
+island left there is read back, each codec saying where the part at a position of its value is
+(`island/placed.ts`, `island/parts.ts`, `IslandLentPlaces.swift`), and changes its value through
+it from then on. A box and a `Wrapping` are the value they hold there, and no part of their own. A
+mutable reference inside a struct or an enum given back is refused, as is one where nothing is lent
+to change. What crosses is decided on rustc's
 types in `resolve/classify/crossing/` and written as a codec from the IR's types in
 `rydshift_typescript/src/island/wire.rs`: a type added to one is added to the other, to the
 two halves of the codec and to `corpus.txt`. Anything else is

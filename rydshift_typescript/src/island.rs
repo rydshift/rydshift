@@ -6,6 +6,9 @@ mod carried;
 pub(crate) mod check;
 mod codec_parameters;
 mod instances;
+mod lent;
+mod objects;
+mod placed;
 mod proxied;
 mod standard_wire;
 mod stepped_items;
@@ -22,7 +25,6 @@ use rydshift_ir::island::home::{Convention, Island, IslandExport, IslandHome, Sc
 use rydshift_ir::island::manifest::{Unit, crate_key};
 use rydshift_ir::item::Function;
 use rydshift_ir::std_item::StdType;
-use rydshift_ir::std_item::library::LibraryFunction;
 use rydshift_ir::symbol::{SpanId, SymbolId};
 use rydshift_ir::types::Type;
 use rydshift_ir::{Crate, CrateKind};
@@ -34,10 +36,9 @@ use super::names::value_case;
 use super::paths::{island_file_name, island_loader_file, relative_specifier};
 use super::runtime::island::{ISLAND_BINDING, IslandMember};
 use super::runtime::island_codecs::CodecMethod;
-use super::runtime::javascript::ReferenceField;
-use super::runtime::library::library_member;
-use super::runtime::vec::VecMethod;
+use super::runtime::types::RuntimeType;
 use super::runtime::{RUNTIME_MODULE, RuntimeValue};
+use lent::Lent;
 use proxied::{CallProxies, SLOT_MOVING, SLOT_READING};
 use wire::untyped;
 
@@ -261,9 +262,20 @@ impl<'a> TsCodegen<'_, 'a> {
             )));
         }
         let mut written_back = Vec::new();
-        for (ty, name) in arguments {
+        // An answer that refers into what was lent to change is found among the places of each
+        // parameter, and the codecs they are written with find the parts of what they write.
+        let placing = self.lends_to_change(output);
+        let outer_placing = self.placing.replace(placing);
+        let mut lent_places = Vec::new();
+        // Each argument is written in the order the export reads them.
+        let mut chunks = Vec::new();
+        for ((ty, name), position) in arguments.zip(0_u32..) {
+            let mut chunk = Vec::new();
             if let Some((handed, holder)) = proxies.and_then(|proxies| proxies.argument(ty)) {
-                body.push(self.js.expr_stmt(self.js.call(
+                if placing {
+                    lent_places.push(None);
+                }
+                chunk.push(self.js.expr_stmt(self.js.call(
                     member(handed),
                     [
                         self.js.ident(holder),
@@ -345,13 +357,16 @@ impl<'a> TsCodegen<'_, 'a> {
                 CodecMethod::Encode,
                 [self.js.ident(&call), lent.value],
             )));
+            if placing {
+                lent_places.push(Some(self.kept_places(&call, ty, name, span, &mut chunk)));
+            }
             let nested = match ty {
                 Type::Reference { mutable: true, .. } => false,
                 _ => self.lends_to_change(ty),
             };
             if nested {
                 let places = self.names.borrow_mut().fresh("places");
-                body.push(
+                chunk.push(
                     self.js.let_decl(
                         &places,
                         None,
@@ -369,9 +384,26 @@ impl<'a> TsCodegen<'_, 'a> {
             }
             written_back.extend(lent.back);
         }
+        for position in export.order.positions(chunks.len()) {
+            if let Some(chunk) = chunks.get_mut(position).and_then(Option::take) {
+                body.extend(chunk);
+            }
+        }
+        self.placing.set(outer_placing);
+        let answer_lent = placing.then(|| {
+            let lent = self.names.borrow_mut().fresh("lent");
+            let places = lent_places.into_iter().map(|places| match places {
+                Some(places) => self.js.ident(&places),
+                None => self.js.array([]),
+            });
+            // The places of each parameter, none where it lends nothing to change.
+            let placed = self.js.ty_array(self.js.ty_array(self.runtime_type(RuntimeType::IslandLent)));
+            body.push(self.js.let_decl(&lent, Some(placed), Some(self.js.array(places)), true));
+            lent
+        });
         let mut sent = vec![
             self.island_instance(),
-            self.js.string(export),
+            self.js.string(&export.name),
             self.js.ident(&call),
         ];
         let send = if written_back.is_empty() {
@@ -395,6 +427,7 @@ impl<'a> TsCodegen<'_, 'a> {
             return;
         }
         let value = self.names.borrow_mut().fresh("value");
+        let outer_lent = self.answer_lent.replace(answer_lent);
         let read = match proxies.and_then(|proxies| proxies.holder(output)) {
             // A value of the program's the function gives back is the one it holds by the entry.
             Some(holder) => self.js.call(
@@ -407,6 +440,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 [self.js.ident(&answer)],
             ),
         };
+        self.answer_lent.replace(outer_lent);
         // Nothing is after what never returns.
         if *output == Type::Never {
             body.push(self.js.ret(Some(read)));

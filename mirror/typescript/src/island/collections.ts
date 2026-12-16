@@ -4,15 +4,18 @@
 // neither hashes nor compares a key to make it.
 
 import { BinaryHeap } from "../collections/binary-heap/binary-heap.ts";
-import { type BTreeMap, newBTreeMap } from "../collections/btree-map/btree-map.ts";
+import { BTreeMap, newBTreeMap, valuesMut as treeValues } from "../collections/btree-map/btree-map.ts";
 import { countsOf, shapeOf, treeOf } from "../collections/btree-map/tree/shape.ts";
 import { BTreeSet } from "../collections/btree-set/btree-set.ts";
-import { HashMap } from "../collections/hash-map/hash-map.ts";
+import { HashMap, valuesMut as hashValues } from "../collections/hash-map/hash-map.ts";
 import type { Group } from "../collections/hash-map/raw/group.ts";
 import { readStore, writeStore } from "../collections/hash-map/store/copy.ts";
 import { HashSet } from "../collections/hash-set/hash-set.ts";
 import { LinkedList, pushBack as pushBackLinkedList } from "../collections/linked-list/linked-list.ts";
-import { elements, ringOf, type VecDeque, zeroSized } from "../collections/vec-deque/vec-deque.ts";
+import { iterMut as listPlaces } from "../collections/linked-list/records.ts";
+import { elements, place as dequePlace, ringOf, slot, VecDeque, zeroSized } from "../collections/vec-deque/vec-deque.ts";
+import { sliceMut } from "../vec/indexing.ts";
+import { misplaced, placedParts } from "./parts.ts";
 import type { BuildHasher } from "../hash/build.ts";
 import type { Hash, Ord, PartialEq, PartialOrd } from "../lang/traits.ts";
 import { bufferOf, made } from "../vec/capacity.ts";
@@ -63,6 +66,17 @@ function unbuilt<S>(): BuildHasher<S> {
 export function vecDeque<T>(element: Wire<T>): Wire<VecDeque<T>> {
   const values = ownedVec(element);
   return {
+    // An element, and a run of them that is one slice of its ring.
+    ...placedParts(
+      (held): held is VecDeque<unknown> => held instanceof VecDeque,
+      (deque, index) => index < deque.len ? { place: dequePlace(deque, index), wire: element } : undefined,
+    ),
+    range(place, start, length) {
+      const deque = place.v;
+      if (!(deque instanceof VecDeque)) return misplaced("a deque");
+      const first = slot(deque, start);
+      return sliceMut(deque.ring, first, first + length);
+    },
     encode(writer, deque) {
       values.encode(writer, intoBuffer(deque));
       writeU64(writer, zeroSized(deque) ? deque.zeroHead : BigInt(deque.head));
@@ -83,6 +97,13 @@ export function vecDeque<T>(element: Wire<T>): Wire<VecDeque<T>> {
 /** A `LinkedList<T>`: its length, then its elements front to back. */
 export function linkedList<T>(element: Wire<T>): Wire<LinkedList<T>> {
   return {
+    ...placedParts(
+      (held): held is LinkedList<unknown> => held instanceof LinkedList,
+      (list, index) => {
+        const found = listPlaces(list).values[index];
+        return found === undefined ? undefined : { place: found.value, wire: element };
+      },
+    ),
     encode(writer, list) {
       writeLength(writer, list.len);
       for (const value of list) element.encode(writer, value);
@@ -138,6 +159,15 @@ export function hashMap<K, V, S>(
     },
   };
   return {
+    // What builds its hashers, then each key and its value.
+    ...placedParts(
+      (held): held is HashMap<unknown, unknown, unknown> => held instanceof HashMap,
+      (map, index) => {
+        if (index === 0 || index % 2 === 1) return undefined;
+        const found = hashValues(map).values[index / 2 - 1];
+        return found === undefined ? undefined : { place: found.value, wire: value };
+      },
+    ),
     encode(writer, map) {
       state.encode(writer, map.state);
       writeStore(writer, map.store, entry);
@@ -171,6 +201,15 @@ export function hashSet<T, S>(
 /** A `BTreeMap<K, V>`: its length, its tree node by node, then its entries in order. */
 export function btreeMap<K, V>(key: Wire<K>, value: Wire<V>, keyOrd: Ord<K> | undefined): Wire<BTreeMap<K, V>> {
   return {
+    // Each key and its value, of which only the value is ever lent to change.
+    ...placedParts(
+      (held): held is BTreeMap<unknown, unknown> => held instanceof BTreeMap,
+      (tree, index) => {
+        if (index % 2 === 0) return undefined;
+        const found = treeValues(tree).values[(index - 1) / 2];
+        return found === undefined ? undefined : { place: found.value, wire: value };
+      },
+    ),
     encode(writer, tree) {
       writeLength(writer, tree.length);
       const counts = tree.root === null ? [0] : countsOf(tree.root);

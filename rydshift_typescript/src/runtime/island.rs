@@ -74,6 +74,13 @@ pub enum IslandMember {
     /// What the parameter just written lends to change inside it, and what reads it back.
     Changes,
     Changed,
+    /// The places a parameter lends to change, the place of one lent itself, the answer that
+    /// is a mutable reference into one, and the parts of a struct's or an enum's value.
+    LentPlaces,
+    LentPlace,
+    Placed,
+    FieldPart,
+    VariantPart,
     /// An enum of no fields, by the names of its variants.
     Names,
     /// An enum, by what reads each of its variants.
@@ -171,6 +178,11 @@ pub enum IslandMember {
     Weak,
     LinkedCell,
     LinkedRefCell,
+    /// The codecs of the other cells an island and the program reach by number.
+    LinkedOnce,
+    LinkedMutex,
+    LinkedRwLock,
+    LinkedAtomic,
     Lending,
     /// The codecs of the buffered readers and writers in a message.
     BufReader,

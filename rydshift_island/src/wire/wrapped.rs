@@ -12,9 +12,10 @@ use super::cells::Walker;
 use super::forget::Forget;
 use super::{Decode, Encode, Give, Input, Malformed, TooLong, encode_variant};
 
-/// Each type that is the one value it holds, by what makes one and what it is in.
+/// Each type that is the one value it holds, by what makes one, what it is in, and how the
+/// walker visits it: as a part, or as what the type is no more than where the host holds it so.
 macro_rules! one_value {
-    ($($wrapper:ident ($made:expr, $field:tt);)*) => {$(
+    ($($wrapper:ident ($made:expr, $field:tt, $walked:ident);)*) => {$(
         impl<Value: Encode> Encode for $wrapper<Value> {
             fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
                 self.$field.encode(output)
@@ -39,19 +40,19 @@ macro_rules! one_value {
             }
 
             fn walk(&self, walker: &mut Walker) {
-                walker.visit(&self.$field);
+                walker.$walked(&self.$field);
             }
         }
     )*};
 }
 
 one_value! {
-    Reverse (Reverse, 0);
-    Wrapping (Wrapping, 0);
-    Saturating (Saturating, 0);
-    RangeFrom (|start| RangeFrom { start }, start);
-    RangeTo (|end| RangeTo { end }, end);
-    RangeToInclusive (|end| RangeToInclusive { end }, end);
+    Reverse (Reverse, 0, visit);
+    Wrapping (Wrapping, 0, through);
+    Saturating (Saturating, 0, through);
+    RangeFrom (|start| RangeFrom { start }, start, visit);
+    RangeTo (|end| RangeTo { end }, end, visit);
+    RangeToInclusive (|end| RangeToInclusive { end }, end, visit);
 }
 
 impl Encode for RangeFull {

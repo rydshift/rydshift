@@ -233,6 +233,9 @@ pub(crate) struct SwiftCodegen<'ir> {
     /// The types whose island codecs are being written where they cross, outermost first
     /// (`island/wire/records.rs`).
     pub(crate) writing_records: RefCell<Vec<rydshift_ir::types::Type>>,
+    /// The places each parameter of the call whose answer is being read lent to change, which a
+    /// mutable reference it gives back is found in (`island/binding/placed.rs`).
+    pub(crate) answer_lent: RefCell<Option<String>>,
     /// What the layouts the code being generated hands on are read in (`layouts.rs`).
     pub(crate) layouts: RefCell<layouts::LayoutScope>,
     /// The layouts a call of the trait method being met hands the member or the default that
@@ -336,6 +339,7 @@ impl<'ir> SwiftCodegen<'ir> {
             erased_proofs: RefCell::new(Vec::new()),
             drop_glues: RefCell::new(Vec::new()),
             writing_records: RefCell::new(Vec::new()),
+            answer_lent: RefCell::new(None),
             layouts: RefCell::new(layouts::LayoutScope::None),
             required: RefCell::new(Vec::new()),
             type_names: RefCell::new(Vec::new()),

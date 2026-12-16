@@ -25,6 +25,7 @@ use crate::swift::{
 /// The local functions a codec written out in place is made of, and what they are handed.
 const ENCODE: &str = "encode";
 const DECODE: &str = "decode";
+const PARTS: &str = "parts";
 const VALUE: &str = "value";
 const WRITER: &str = "writer";
 const READER: &str = "reader";
@@ -38,13 +39,18 @@ struct Arguments<'r> {
 
 /// The local `encode` and `decode` of a codec written where it crosses, numbered by how many
 /// codecs are being written around it, so one of a type that holds itself names its own.
-fn numbered(depth: usize) -> (String, String) {
-    (format!("{ENCODE}{depth}"), format!("{DECODE}{depth}"))
+fn numbered(depth: usize) -> (String, String, String) {
+    (
+        format!("{ENCODE}{depth}"),
+        format!("{DECODE}{depth}"),
+        format!("{PARTS}{depth}"),
+    )
 }
 
-/// The codec the local `encode` and `decode` make.
-fn codec_value(encode: &str, decode: &str) -> Expression {
-    Runtime::Island(IslandType::Codec).value().call_with(vec![
+/// The codec the local `encode` and `decode` make, which finds the parts of a value as the local
+/// `parts` says, where there is one.
+fn codec_value(encode: &str, decode: &str, parts: Option<&str>) -> Expression {
+    let mut arguments = vec![
         Argument {
             label: Some(ENCODE.to_owned()),
             value: Expression::name(encode),
@@ -53,7 +59,19 @@ fn codec_value(encode: &str, decode: &str) -> Expression {
             label: Some(DECODE.to_owned()),
             value: Expression::name(decode),
         },
-    ])
+    ];
+    arguments.extend(parts.map(|parts| {
+        Argument {
+            label: Some(PARTS.to_owned()),
+            value: Runtime::Island(IslandType::Parts)
+                .value()
+                .member("fields")
+                .call(vec![Expression::name(parts)]),
+        }
+    }));
+    Runtime::Island(IslandType::Codec)
+        .value()
+        .call_with(arguments)
 }
 
 /// The local `encode` of a value of `ty`, and `decode`, under the names given.
@@ -158,7 +176,10 @@ impl SwiftCodegen<'_> {
         let (encode, decode) = self.record_parts(adt, own, &ty, span)?;
         let codec_type = Runtime::Island(IslandType::Codec).ty(vec![ty.clone()]);
         let mut body = codec_functions(&ty, (ENCODE, encode), (DECODE, decode));
-        body.push(Statement::Return(Some(codec_value(ENCODE, DECODE))));
+        let parts = self.record_parts_function(PARTS, adt, own, &ty, span)?;
+        let named = parts.is_some().then_some(PARTS);
+        body.extend(parts);
+        body.push(Statement::Return(Some(codec_value(ENCODE, DECODE, named))));
         Some(Some(Declaration::Function(SwiftFunction {
             name: CODEC.to_owned(),
             is_static: true,
@@ -187,8 +208,10 @@ impl SwiftCodegen<'_> {
             .iter()
             .position(|writing| writing == ty);
         if let Some(depth) = written {
-            let (encode, decode) = numbered(depth);
-            return Some(codec_value(&encode, &decode));
+            let (encode, decode, parts) = numbered(depth);
+            let named =
+                (adt.fields().is_some() && self.answers_in_place()).then_some(parts.as_str());
+            return Some(codec_value(&encode, &decode, named));
         }
         let depth = {
             let mut writing = self.writing_records.borrow_mut();
@@ -197,17 +220,21 @@ impl SwiftCodegen<'_> {
             depth
         };
         let arguments = Arguments { types, constants };
+        let (encode_name, decode_name, parts_name) = numbered(depth);
         let written = self.swift_type(ty, Some(span)).and_then(|swift| {
-            let parts = self.record_parts(adt, arguments, &swift, span)?;
-            Some((swift, parts))
+            let codec = self.record_parts(adt, arguments, &swift, span)?;
+            let parts = self.record_parts_function(&parts_name, adt, arguments, &swift, span)?;
+            Some((swift, codec, parts))
         });
         self.writing_records.borrow_mut().pop();
-        let (swift, (encode, decode)) = written?;
-        let (encode_name, decode_name) = numbered(depth);
+        let (swift, (encode, decode), parts) = written?;
         let mut body = codec_functions(&swift, (&encode_name, encode), (&decode_name, decode));
+        let named = parts.is_some().then_some(parts_name.as_str());
+        body.extend(parts);
         body.push(Statement::Return(Some(codec_value(
             &encode_name,
             &decode_name,
+            named,
         ))));
         Some(
             Expression::Closure {
@@ -218,6 +245,28 @@ impl SwiftCodegen<'_> {
             }
             .call(Vec::new()),
         )
+    }
+
+    /// The local `parts` of the codec of `adt` at `arguments`, where its values have fields.
+    fn record_parts_function(
+        &self,
+        name: &str,
+        adt: &Adt,
+        arguments: Arguments<'_>,
+        ty: &SwiftType,
+        span: SpanId,
+    ) -> Option<Option<Statement>> {
+        match adt.fields() {
+            Some(fields) if self.answers_in_place() => self
+                .parts_function(
+                    name,
+                    (fields, ty),
+                    &|declared| field_type(adt, arguments, declared),
+                    span,
+                )
+                .map(Some),
+            Some(_) | None => Some(None),
+        }
     }
 
     /// What writes a value of `adt` at `arguments`, `ty`, and what reads one: its handle for a

@@ -146,6 +146,9 @@ pub enum GivenPart {
     /// A value of the program's, of the function's slot at this place, held by a proxy: the
     /// program takes back the value its entry holds.
     Proxy { slot: usize },
+    /// A mutable reference into what the function was lent to change, written as where it refers
+    /// there, which the program finds in its own value.
+    Place,
 }
 
 impl Part for GivenPart {

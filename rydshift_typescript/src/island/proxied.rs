@@ -3,7 +3,8 @@
 //! each value of the program's it holds through a proxy, and the program's implementation of
 //! each method a proxy forwards (`docs/whitepaper/generic-islands.md`, `island/proxies.ts`).
 
-use oxc_ast::ast::Expression as JsExpression;
+use oxc_ast::ast::{Expression as JsExpression, Statement};
+use rydshift_ir::body::Body;
 use rydshift_ir::generics::Generics;
 use rydshift_ir::island::home::{Island, IslandExport, Proxied};
 use rydshift_ir::item::Function;

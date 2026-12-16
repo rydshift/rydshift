@@ -14,6 +14,7 @@ use crate::swift::{
     Argument, Expression as SwiftExpression, Literal, Statement, Type as SwiftType,
 };
 use crate::types;
+use crate::types::mutable_reference_is_object;
 
 /// A type whose operators Swift's own operators compute.
 #[derive(Clone, Copy)]

@@ -35,6 +35,8 @@ export { lentIoSlices } from "../io-slices.ts";
 export { tracked } from "../tracked.ts";
 export { changed, changes, changing, changingObject, changingSlice, changingVec } from "../changing.ts";
 export { cell as linkedCell, refCell as linkedRefCell } from "../cells.ts";
+export { goesHome } from "../going-home.ts";
+export { linkedAtomic, linkedMutex, linkedOnce, linkedRwLock } from "../sync-cells.ts";
 export { lending, shared, weak } from "../shared.ts";
 export {
   bound,
@@ -128,14 +130,14 @@ export {
   ownedVec,
   readVariant,
   result,
-  rustString,
-  string,
-  text,
   unit,
   variant,
   vec,
   writeVariant,
 } from "../wire.ts";
+export { rustString, string, text } from "../text-wire.ts";
+export { lentPlace, lentPlaces, placed } from "../placed.ts";
+export { fieldPart, variantPart } from "../parts.ts";
 export { binaryHeap, btreeMap, btreeSet, hashMap, hashSet, linkedList, vecDeque } from "../collections.ts";
 export { lazy, recursive } from "../makers.ts";
 export { cursor, fsTryLockError, ioChain, ioEmpty, ioError, ioRepeat, ioSink, ioTake, seekFrom } from "../io-messages.ts";

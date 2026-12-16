@@ -6,10 +6,11 @@
 
 use crate::__rydshift_extern_std::borrow::Cow;
 use crate::__rydshift_extern_std::ops::Range;
+use crate::__rydshift_extern_std::task::Poll;
 use crate::__rydshift_extern_std::{borrow::ToOwned, boxed::Box, string::String, vec::Vec};
 
 use super::parts::{give_slice, give_vec};
-use super::{Encode, TooLong};
+use super::{Encode, TooLong, encode_variant};
 
 /// A value a function gives back or was lent to change, written by value.
 pub trait Give {

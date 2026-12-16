@@ -53,8 +53,6 @@ forgotten_as_dropped!(
     usize,
     f32,
     f64,
-    String,
-    Box<str>,
     std::io::ErrorKind,
     std::fmt::Error,
     std::string::FromUtf8Error,
@@ -62,6 +60,23 @@ forgotten_as_dropped!(
     super::handle::Address,
     super::handle::Elements
 );
+
+/// Text owns its bytes, which a reference may refer to.
+impl Forget for String {
+    fn forget(self) {}
+
+    fn walk(&self, walker: &mut Walker) {
+        walker.text(self);
+    }
+}
+
+impl Forget for Box<str> {
+    fn forget(self) {}
+
+    fn walk(&self, walker: &mut Walker) {
+        walker.text(self);
+    }
+}
 
 /// A reference owns nothing, so nothing of the program's drops with it: text kept for the run
 /// stays kept, and what a lent value borrows is let go of by what holds it.
@@ -91,7 +106,7 @@ impl<Value: Forget> Forget for Box<Value> {
     }
 
     fn walk(&self, walker: &mut Walker) {
-        walker.visit(&**self);
+        walker.through(&**self);
     }
 }
 

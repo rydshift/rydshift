@@ -141,6 +141,21 @@ impl<'a> TsCodegen<'_, 'a> {
             } => self.crossing_wire(pointee, crossing, span),
             // A value that stays in the island is changed where it is: its handle is all that
             // crosses.
+            // An answer that refers into what the call lent to change is where it refers.
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if matches!(crossing, Crossing::Island)
+                && let Some(placed) = self.placed_wire(pointee) =>
+            {
+                // The runtime finds the place without its type, which is the reference's.
+                JsExpression::new_ts_as_expression(
+                    SPAN,
+                    placed,
+                    self.runtime_type_with_arguments(RuntimeType::Wire, vec![self.compile_type(ty)]),
+                    &self.js,
+                )
+            }
             Type::Reference {
                 mutable: true,
                 pointee,
@@ -257,11 +272,13 @@ impl<'a> TsCodegen<'_, 'a> {
         ty: &Type,
         encode: impl FnOnce(&str, &str) -> Vec<Statement<'a>>,
         decode: impl FnOnce(&str) -> JsExpression<'a>,
+        part: Option<JsExpression<'a>>,
     ) -> JsExpression<'a> {
         let writer = self.names.borrow_mut().fresh("writer");
         let value = self.names.borrow_mut().fresh("value");
         let reader = self.names.borrow_mut().fresh("reader");
-        let codec = self.js.object([
+        let part = part.map(|part| ("part".to_owned(), part));
+        let codec = self.js.object(part.into_iter().chain([
             (
                 CodecMethod::Encode.as_str().to_owned(),
                 self.js.arrow(
@@ -274,7 +291,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 CodecMethod::Decode.as_str().to_owned(),
                 self.js.arrow_expr(vec![untyped(&reader)], decode(&reader)),
             ),
-        ]);
+        ]));
         self.js.call_typed(
             self.island_member(IslandMember::Of),
             vec![self.compile_type(ty)],

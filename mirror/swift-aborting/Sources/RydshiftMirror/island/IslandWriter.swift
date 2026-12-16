@@ -62,6 +62,17 @@ public struct IslandWriter {
         settled = settled || part.settled
     }
 
+    /// Records `place`, lent to change, among those of the parameter being written.
+    mutating func record(_ place: IslandPlace) {
+        lentPlaces.append(place)
+    }
+
+    /// The places the parameter just written lends to change, in the order they were written.
+    public mutating func lent() -> [IslandPlace] {
+        defer { lentPlaces = [] }
+        return lentPlaces
+    }
+
     /// Holds `value` as long as the bytes are.
     mutating func keep(_ value: IslandKept) {
         kept.append(value)

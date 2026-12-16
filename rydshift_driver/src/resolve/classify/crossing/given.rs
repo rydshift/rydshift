@@ -109,6 +109,19 @@ impl<'tcx> Crosser<'_, 'tcx> {
         .map(|()| Given::ENCODED)
     }
 
+    /// How a mutable reference of type `ty` to `borrowed`, given back, crosses: as where it refers
+    /// in what the function was lent to change, which the program changes through it from then
+    /// on. What a struct or an enum holds is written by its codec, which knows no such place.
+    fn given_place(&self, ty: Ty<'tcx>, borrowed: Ty<'tcx>) -> Result<Given, Refused> {
+        let placed = borrowed.is_sized(self.tcx(), TypingEnv::fully_monomorphized())
+            || matches!(borrowed.kind(), TyKind::Slice(_) | TyKind::Str);
+        if self.lent_to_change && self.walking.is_empty() && placed {
+            Ok(Shape::Part(GivenPart::Place))
+        } else {
+            Err(Refused::of(ty, None))
+        }
+    }
+
     /// Whether `ty` holds an `io::Error` at any depth, in what it is generic over or in the
     /// fields of a struct or an enum.
     pub(super) fn holds_io_error(&self, ty: Ty<'tcx>) -> bool {
@@ -246,7 +259,7 @@ impl<'tcx> Direction<'tcx> for Giving {
         }
         if let TyKind::Ref(_, borrowed, mutability) = ty.kind() {
             return if mutability.is_mut() {
-                Err(Refused::of(ty, None))
+                crosser.given_place(ty, *borrowed).map(Some)
             } else {
                 crosser.given_reference(ty, *borrowed, walked).map(Some)
             };

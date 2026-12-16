@@ -23,7 +23,6 @@ function lentToChange<Lent, Held, Input>(
 			moved(writer, () => codec.encode(writer, held(lent)));
 			writer.changes.push((reader) => back(lent, codec.decode(reader)));
 		},
-		decode: unread,
 	};
 }
 

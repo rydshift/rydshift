@@ -152,6 +152,11 @@ extension IslandCodecs {
                 }
                 return HashMap(
                     held, { (key: Key) in keys.hashOf(held, key) }, keys.keyEq, table)
+            },
+            // What builds its hashers, then each key and its value.
+            parts: IslandParts.listed(HashMap<Key, Payload, State>.self, value) { (map: HashMap<Key, Payload, State>, index: Swift.Int) in
+                let values = map.valuesMut().items
+                return index >= 2 && index % 2 == 0 && index / 2 - 1 < values.count ? values[index / 2 - 1] : nil
             })
     }
 

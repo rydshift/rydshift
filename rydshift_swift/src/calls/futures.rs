@@ -2,12 +2,12 @@
 //! by the crate's impl, a pin of what Swift never moves, and the context and the waker a poll
 //! hands on.
 
-use rydshift_ir::call::{Call, ProofSource};
+use rydshift_ir::call::{Call, ProofSource, TraitId};
 use rydshift_ir::expression::Expression;
 use rydshift_ir::std_item::StdType;
 use rydshift_ir::std_item::future::FutureFunction;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::Type;
+use rydshift_ir::types::{TraitObject, Type};
 
 use crate::body::Lowering;
 use crate::runtime::{Runtime, Wakers};

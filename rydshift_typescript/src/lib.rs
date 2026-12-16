@@ -313,6 +313,11 @@ pub struct TsCodegen<'ir, 'a> {
     island_codec_statements: RefCell<Vec<Statement<'a>>>,
     /// Whether the codec being written reads what only the function it is written in holds.
     codec_scoped: Cell<bool>,
+    /// Whether the codecs being written find the parts of what they cross, where a mutable
+    /// reference the call gives back is (`island/placed.rs`), and the places each parameter
+    /// lent to change while its answer is read.
+    placing: Cell<bool>,
+    answer_lent: RefCell<Option<String>>,
     /// The bounds of the item being generated, in the order of their dictionaries.
     bounds: RefCell<Vec<TraitRef>>,
     /// The loops and labelled blocks a `break` can leave, and where each delivers its value.
@@ -452,6 +457,8 @@ impl<'ir, 'a> TsCodegen<'ir, 'a> {
             island_codecs: RefCell::default(),
             island_codec_statements: RefCell::default(),
             codec_scoped: Cell::new(false),
+            placing: Cell::new(false),
+            answer_lent: RefCell::new(None),
             bounds: RefCell::default(),
             break_targets: RefCell::default(),
             sinks: RefCell::new(vec![Vec::new()]),

@@ -159,7 +159,9 @@ impl<'a> TsCodegen<'_, 'a> {
                 return self.uncrossed(span, crossing, "a value that stays in an island");
             }
         };
+        // Codecs that find the parts of what they write are the call's own.
         if matches!(crossing, Crossing::Island)
+            && !self.placing.get()
             && let Some(name) = self.island_codecs.borrow().get(ty)
         {
             return self.js.ident(name);
@@ -213,7 +215,12 @@ impl<'a> TsCodegen<'_, 'a> {
         // parameter is in scope.
         let mut parameters = Vec::new();
         ty.collect_parameters(&mut parameters);
-        if !matches!(crossing, Crossing::Island) || open || scoped || !parameters.is_empty() {
+        if !matches!(crossing, Crossing::Island)
+            || open
+            || scoped
+            || self.placing.get()
+            || !parameters.is_empty()
+        {
             return codec;
         }
         self.island_codec(ty, codec)
@@ -237,6 +244,34 @@ impl<'a> TsCodegen<'_, 'a> {
         self.js.ident(&name)
     }
 
+    /// How the parts of a value of a variant of `record` are found: each field by its key and
+    /// codec.
+    fn variant_parts(
+        &self,
+        record: WireRecord<'_>,
+        index: usize,
+        variant: &Variant,
+        span: SpanId,
+    ) -> Vec<(String, JsExpression<'a>)> {
+        variant
+            .fields
+            .iter()
+            .enumerate()
+            .map(|(field_index, field)| {
+                (
+                    self.field_key(record.adt.symbol, index, field_index, span),
+                    self.crossing_wire(
+                        &record
+                            .adt
+                            .field_type(&field.ty, record.arguments, record.constants),
+                        record.crossing,
+                        span,
+                    ),
+                )
+            })
+            .collect()
+    }
+
     /// The codec of a record's values, field by field.
     fn fields_wire(
         &self,
@@ -255,6 +290,7 @@ impl<'a> TsCodegen<'_, 'a> {
                 ty,
                 |writer, value| self.write_fields(record, 0, fields, writer, value, span),
                 |reader| self.read_fields(record, 0, fields, reader, span),
+                self.record_part(|| vec![(None, self.variant_parts(record, 0, fields, span))]),
             ),
             (AdtKind::Struct, _) => {
                 self.uncrossed(span, crossing, "a struct of other than one shape")

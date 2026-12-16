@@ -9,7 +9,8 @@ use crate::__rydshift_extern_std::boxed::Box;
 use crate::__rydshift_extern_std::collections::BTreeMap;
 use crate::__rydshift_extern_std::sync::{Mutex, PoisonError};
 
-use super::cells::type_of;
+use super::allocations::Lasting;
+use super::cells::{self, Reading, type_of};
 use super::{Decode, Forget, Input, Malformed};
 
 /// Where a value kept for the rest of the run is, and how many elements it has.

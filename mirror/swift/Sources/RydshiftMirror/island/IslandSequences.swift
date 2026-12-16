@@ -45,7 +45,17 @@ extension IslandCodecs {
                     fatalError("rydshift: a deque of the island's answer begins past its buffer, at \(written)")
                 }
                 return VecDeque(elements: held.elements, head: head, growth: held.growth, cap: held.cap)
-            })
+            },
+            // An element, and a run of them that is one slice of its ring.
+            parts: IslandParts(
+                part: IslandParts.listed(VecDeque<Element>.self, element) { (deque: VecDeque<Element>, index: Swift.Int) in
+                    Swift.UInt(index) < deque.len ? deque.place(index) : nil
+                }.part,
+                range: { (place: IslandPlace, start: Swift.Int, count: Swift.Int) -> Any? in
+                    let deque = place.held(VecDeque<Element>.self)
+                    let first = deque.slot(start)
+                    return MutSlice(deque: deque, first..<(first + count))
+                }))
     }
 
     /// `LinkedList<T>`: its elements, front to back.
@@ -58,6 +68,10 @@ extension IslandCodecs {
                 let list = LinkedList<Element>()
                 for held in try IslandCodecs.repeated(element, try reader.length(), &reader) { list.pushBack(held) }
                 return list
+            },
+            parts: IslandParts.listed(LinkedList<Element>.self, element) { (list: LinkedList<Element>, index: Swift.Int) in
+                let places = list.places
+                return index < places.count ? places[index] : nil
             })
     }
 

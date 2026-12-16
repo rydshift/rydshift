@@ -5,18 +5,57 @@ use crate::__rydshift_extern_core::{any::TypeId, mem, ptr};
 use crate::__rydshift_extern_std::vec::Vec;
 
 use super::super::homes::Home;
+use super::super::located::{Locating, Target};
 use super::super::{Forget, Malformed};
-use super::{Numbered, type_of, with_cells};
+use super::foreign::identity;
+use super::{Numbered, type_of, with_cells, with_local};
 
 /// Visits the parts of a value that is where it stays, in the order they were read, and gives
-/// each cell among them its address.
+/// each cell among them its address; or looks among them for what a reference refers to.
 pub struct Walker {
     numbers: Vec<u64>,
     next: usize,
+    locating: Option<Locating>,
 }
 
 impl Walker {
+    /// A walker that looks for `target` in what it visits.
+    pub(in super::super) fn locating(target: Target) -> Self {
+        Walker {
+            numbers: Vec::new(),
+            next: 0,
+            locating: Some(Locating::new(target)),
+        }
+    }
+
+    /// Where the target was found, as `locating` looks for it.
+    pub(in super::super) fn located(self) -> Option<(Vec<u32>, Option<(u64, u64)>)> {
+        self.locating.and_then(Locating::found)
+    }
+
+    /// Visits what a part is no more than, as the host holds it: a box's value, a wrapper's,
+    /// which is no part of its own where a reference into it is looked for.
+    pub fn through<Part: Forget + ?Sized>(&mut self, part: &Part) {
+        match self.locating.as_mut() {
+            Some(locating) => {
+                if locating.pass(part) {
+                    part.walk(self);
+                }
+            }
+            None => self.visit(part),
+        }
+    }
+
     pub fn visit<Part: Forget + ?Sized>(&mut self, part: &Part) {
+        if let Some(locating) = self.locating.as_mut() {
+            if locating.enter(part) {
+                part.walk(self);
+                if let Some(locating) = self.locating.as_mut() {
+                    locating.leave();
+                }
+            }
+            return;
+        }
         let from = self.next;
         part.walk(self);
         let Some(first) = (self.next > from).then(|| self.numbers.get(from)).flatten() else {
@@ -33,13 +72,24 @@ impl Walker {
     /// The next value the island keeps, where it is numbered, which is where the program's address
     /// says: the one there and the one here are the same.
     pub fn named<Value>(&mut self, value: &Value) {
-        self.numbered(value, |_, _| {});
+        if self.locating.is_none() {
+            self.numbered(value, |_, _| {});
+        }
+    }
+
+    /// Text the part being visited holds, whose bytes a reference may refer to.
+    pub fn text(&mut self, text: &str) {
+        if let Some(locating) = self.locating.as_mut() {
+            locating.text(text);
+        }
     }
 
     /// The next value the island keeps that may change, which the program's address leads to here
     /// from now on.
     pub fn kept<Value>(&mut self, value: &Value) {
-        self.numbered(value, Home::moved);
+        if self.locating.is_none() {
+            self.numbered(value, Home::moved);
+        }
     }
 
     fn numbered<Value>(&mut self, value: &Value, placed: impl FnOnce(&Home, usize)) {
@@ -70,6 +120,10 @@ impl Walker {
     /// The cell that comes next, after those of what it holds that have numbers, which `inner`
     /// visits.
     pub(super) fn cell<Kind>(&mut self, cell: &Kind, inner: impl FnOnce(&mut Self)) {
+        if self.locating.is_some() {
+            inner(self);
+            return;
+        }
         let holds_cells = with_cells(|cells| {
             let own = self.numbers.iter().skip(self.next).enumerate();
             own.filter_map(|(before, number)| Some((before, cells.entries.get(number)?)))
@@ -152,11 +206,20 @@ impl Reading {
 
 /// Gives each cell of `value`, which is where it stays, its address.
 pub fn place<Value: Forget + ?Sized>(value: &Value, numbers: Vec<u64>) {
-    Walker { numbers, next: 0 }.visit(value);
+    Walker {
+        numbers,
+        next: 0,
+        locating: None,
+    }
+    .visit(value);
 }
 
 /// Gives each cell of `elements`, which are where they stay, its address.
 pub fn place_elements<Element: Forget>(elements: &[Element], numbers: Vec<u64>) {
-    let mut walker = Walker { numbers, next: 0 };
+    let mut walker = Walker {
+        numbers,
+        next: 0,
+        locating: None,
+    };
     elements.iter().for_each(|element| walker.visit(element));
 }

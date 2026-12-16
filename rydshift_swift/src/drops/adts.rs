@@ -431,9 +431,6 @@ impl SwiftCodegen<'_> {
         params.extend(self.projected_drop_params());
         Some(Witnesses {
             generics,
-            params,
-            throws: Some(panics()),
-            output: SwiftType::unit(),
             requirements,
             body: Some(statements),
         }))

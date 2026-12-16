@@ -3,8 +3,6 @@ import { some, unwrapSome } from "../option/option.ts";
 import type { Result } from "../result/result.ts";
 import { err, ok } from "../result/result.ts";
 import type { RustLayout } from "../slice/sort/rust-layout.ts";
-import { textLength } from "../str/utf8.ts";
-import { RustString } from "../string/rust-string.ts";
 import { bufferOf, made } from "../vec/capacity.ts";
 import type { Slice } from "../vec/indexing.ts";
 
@@ -15,9 +13,10 @@ import type { Slice } from "../vec/indexing.ts";
  * UTF-8; a sequence its length and its elements; an array its elements alone; an `Option` or
  * a `Result` one byte for the case and then the value.
  */
-export interface Wire<T, Input = T> extends Encoder<Input> {
+export interface Wire<T, Input = T> extends Encoder<Input>, Parted {
   decode(reader: Reader): T;
 }
+
 
 /** How a value that crosses to an island and never comes back is written. */
 export interface Encoder<T> {
@@ -46,6 +45,8 @@ export class Writer {
   settled = false;
   /** What reads back each place the parameter being written lends to be changed. */
   changes: Change[] = [];
+  /** Each place the parameter being written lends to be changed, and its codec. */
+  lent: Lent[] = [];
 }
 
 /** Reads what the island left of one place back into it. */
@@ -108,7 +109,7 @@ export class Reader {
 }
 
 /** Steps over `count` bytes and gives where they start. */
-function take(reader: Reader, count: number): number {
+export function take(reader: Reader, count: number): number {
   const start = reader.at;
   if (start + count > reader.bytes.length) {
     throw new Error("the island's answer ends inside a value");
@@ -320,6 +321,7 @@ export const present: Wire<true> = {
 /** A slice. */
 export function vec<T, Input = T>(element: Wire<T, Input>): Wire<T[], Slice<Input>> {
   return {
+    ...elementParts(element),
     encode(writer, value) {
       writeLength(writer, value.length);
       for (const item of value) element.encode(writer, item);
@@ -344,6 +346,7 @@ const U64_MAX = (1n << 64n) - 1n;
  */
 export function ownedVec<T>(element: Wire<T>): Wire<T[]> {
   return {
+    ...elementParts(element),
     encode(writer, value) {
       writeLength(writer, value.length);
       for (const item of value) element.encode(writer, item);
@@ -377,6 +380,7 @@ export function ownedVec<T>(element: Wire<T>): Wire<T[]> {
 /** An array of `length` elements, which is no part of its bytes. */
 export function array<T, Input = T>(element: Wire<T, Input>, length: number): Wire<T[], Slice<Input>> {
   return {
+    ...elementParts(element),
     encode(writer, value) {
       if (value.length !== length) {
         throw new Error(
@@ -397,6 +401,7 @@ export function array<T, Input = T>(element: Wire<T, Input>, length: number): Wi
 
 export function option<T, Input = T>(payload: Wire<T, Input>): Wire<Option<T>, Option<Input>> {
   return {
+    ...optionParts(payload),
     encode(writer, value) {
       if (value === null) {
         writeU8(writer, 0);
@@ -421,6 +426,7 @@ export function result<T, E, ValueInput = T, ErrorInput = E>(
   error: Wire<E, ErrorInput>,
 ): Wire<Result<T, E>, Result<ValueInput, ErrorInput>> {
   return {
+    ...resultParts(value, error),
     encode(writer, outcome) {
       if (outcome.ok) {
         writeU8(writer, 0);

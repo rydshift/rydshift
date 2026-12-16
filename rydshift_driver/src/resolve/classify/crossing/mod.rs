@@ -209,6 +209,9 @@ pub(super) struct Crosser<'r, 'tcx> {
     /// The generic function whose proxies are being classified, which finds the families of
     /// island values its proxies' methods hand the program.
     finding: Option<SymbolId>,
+    /// Whether the function whose answer is being walked is lent anything to change, which a
+    /// mutable reference it gives back may refer into.
+    lent_to_change: bool,
 }
 
 impl<'r, 'tcx> Crosser<'r, 'tcx> {
@@ -243,6 +246,7 @@ impl<'r, 'tcx> Crosser<'r, 'tcx> {
             keepable: 0,
             celled: false,
             finding: None,
+            lent_to_change: false,
         }
     }
 

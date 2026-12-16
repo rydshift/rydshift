@@ -11,7 +11,7 @@ extension IslandCodecs {
                 writer.raw(value.bytes)
             },
             decode: { (reader: inout IslandReader) -> Str in
-                Str(bytes: IslandCodecs.utf8(&reader)[...])
+                reader.lentText()
             })
     }
 
@@ -27,13 +27,21 @@ extension IslandCodecs {
                 writer.number(UInt64(cap))
             },
             decode: { (reader: inout IslandReader) -> RustString in
-                let bytes = IslandCodecs.utf8(&reader)
+                let bytes = reader.ownText()
                 let cap = reader.number(UInt64.self)
                 guard let capacity = Swift.UInt(exactly: cap), capacity >= bytes.count else {
                     fatalError("rydshift: the island's answer has an invalid string capacity")
                 }
                 return RustString(bytes: bytes, cap: capacity)
-            })
+            },
+            // A run of its bytes, which a change writes back into it.
+            parts: IslandParts(range: { (place: IslandPlace, start: Swift.Int, count: Swift.Int) -> Any? in
+                let text = place.held(RustString.self)
+                let bytes = start..<(start + count)
+                return MutRef(
+                    get: { Str(bytes: text.bytes[bytes]) },
+                    set: { (left: Str) in text.bytes.replaceSubrange(bytes, with: left.bytes) })
+            }))
     }
 
     /// The bytes of a text in the island's answer, which are UTF-8 as Rust's `str::from_utf8`
@@ -72,7 +80,8 @@ extension IslandCodecs {
                 else { fatalError("rydshift: the island's answer has an invalid vector capacity or layout") }
                 let growth = VecGrowth(size: size, align: align)
                 return Vec(elements: elements, growth: growth, cap: cap)
-            })
+            },
+            parts: IslandParts.elements(element, Vec<Element>.self) { MutSlice(vector: $0) })
     }
 
     /// `&[T]`, which an export lends the function it calls, and which an answer may borrow.
@@ -84,7 +93,9 @@ extension IslandCodecs {
             decode: { (reader: inout IslandReader) -> ArraySlice<Element> in
                 let length = reader.length()
                 return ArraySlice(IslandCodecs.repeated(element, length, &reader))
-            })
+            },
+            // A slice lent to change is where its elements are.
+            parts: IslandParts.elements(element, MutSlice<Element>.self) { $0 })
     }
 
     /// `[T; length]`.
@@ -100,7 +111,8 @@ extension IslandCodecs {
             },
             decode: { (reader: inout IslandReader) -> [Element] in
                 IslandCodecs.repeated(element, length, &reader)
-            })
+            },
+            parts: IslandParts.array(element))
     }
 
     /// The length of `elements`, then each of them.
@@ -163,6 +175,26 @@ extension IslandCodecs {
             decode: { (reader: inout IslandReader) -> RustResult<Held, Failure> in
                 guard reader.tag(of: "a Result") else { return .ok(ok.decode(&reader)) }
                 return .err(err.decode(&reader))
+            },
+            parts: IslandParts.fields { (place: IslandPlace, _: Swift.Int) -> IslandPlace? in
+                switch place.held(RustResult<Held, Failure>.self) {
+                case .ok:
+                    return IslandParts.field(
+                        place, ok,
+                        get: { (outcome: RustResult<Held, Failure>) -> Held in
+                            guard case .ok(let held) = outcome else { fatalError("rydshift: a result the island's place names changed side") }
+                            return held
+                        },
+                        set: { (_: RustResult<Held, Failure>, left: Held) -> RustResult<Held, Failure> in .ok(left) })
+                case .err:
+                    return IslandParts.field(
+                        place, err,
+                        get: { (outcome: RustResult<Held, Failure>) -> Failure in
+                            guard case .err(let failure) = outcome else { fatalError("rydshift: a result the island's place names changed side") }
+                            return failure
+                        },
+                        set: { (_: RustResult<Held, Failure>, left: Failure) -> RustResult<Held, Failure> in .err(left) })
+                }
             })
     }
 
@@ -200,7 +232,15 @@ extension IslandCodecs {
             },
             decode: { (reader: inout IslandReader) -> Box<Inner> in
                 Box(inner.decode(&reader))
-            })
+            },
+            // A box is no part of its own: what it holds is where it is.
+            parts: IslandParts(through: { (place: IslandPlace) -> IslandPlace in
+                let boxed = place.held(Box<Inner>.self)
+                return IslandPlace(
+                    read: { boxed.value },
+                    write: { (left: Any) in if let left = left as? Inner { boxed.value = left } },
+                    parts: inner.parts)
+            }))
     }
 
     /// A tuple of one field, which Swift holds as the runtime's `Tuple1`.
@@ -211,6 +251,12 @@ extension IslandCodecs {
             },
             decode: { (reader: inout IslandReader) -> Tuple1<Field> in
                 Tuple1(field.decode(&reader))
+            },
+            parts: IslandParts.fields { (place: IslandPlace, index: Swift.Int) -> IslandPlace? in
+                guard index == 0 else { return nil }
+                return IslandParts.field(
+                    place, field, get: { (tuple: Tuple1<Field>) -> Field in tuple._0 },
+                    set: { (_: Tuple1<Field>, left: Field) -> Tuple1<Field> in Tuple1(left) })
             })
     }
 
@@ -225,7 +271,48 @@ extension IslandCodecs {
             },
             decode: { (reader: inout IslandReader) -> (repeat each Part) in
                 (repeat (each parts).decode(&reader))
+            },
+            parts: IslandParts.fields { (place: IslandPlace, index: Swift.Int) -> IslandPlace? in
+                var position = 0
+                var found: IslandParts?? = nil
+                for codec in repeat each parts {
+                    if position == index { found = .some(codec.parts) }
+                    position += 1
+                }
+                guard let fieldParts = found else { return nil }
+                return IslandPlace(
+                    read: { () -> Any in
+                        let held: (repeat each Part) = place.held((repeat each Part).self)
+                        return IslandCodecs.field(index, repeat each held)
+                    },
+                    write: { (left: Any) in
+                        let held: (repeat each Part) = place.held((repeat each Part).self)
+                        let replaced: (repeat each Part) = IslandCodecs.replacing(index, left, repeat each held)
+                        place.put(replaced)
+                    },
+                    parts: fieldParts)
             })
+    }
+
+    /// The field at `index` of the tuple of `fields`.
+    static func field<each Part>(_ index: Swift.Int, _ fields: repeat each Part) -> Any {
+        var position = 0
+        for element in repeat each fields {
+            if position == index { return element }
+            position += 1
+        }
+        fatalError("rydshift: the island's place names field \(index) of a tuple of \(position)")
+    }
+
+    /// The tuple of `fields` with its field at `index` made `value`.
+    static func replacing<each Part>(_ index: Swift.Int, _ value: Any, _ fields: repeat each Part) -> (repeat each Part) {
+        var position = -1
+        func kept<Field>(_ element: Field) -> Field {
+            position += 1
+            guard position == index, let replaced = value as? Field else { return element }
+            return replaced
+        }
+        return (repeat kept(each fields))
     }
 
     /// `process::ExitCode`: the status `to_i32` reads, which an island's target holds as a byte.

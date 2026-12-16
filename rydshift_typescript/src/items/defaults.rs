@@ -11,7 +11,7 @@ use rydshift_ir::std_item::path::PathType;
 use rydshift_ir::std_item::proc_macro::ProcMacroType;
 use rydshift_ir::std_item::process::ProcessType;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{Cloning, Type};
+use rydshift_ir::types::Type;
 
 use super::super::js::Param as JsParam;
 use super::super::runtime::RuntimeValue;

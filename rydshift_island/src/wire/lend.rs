@@ -6,8 +6,10 @@ use crate::__rydshift_extern_std::cell::RefCell;
 use crate::__rydshift_extern_std::marker::PhantomData;
 use crate::__rydshift_extern_std::{borrow::ToOwned, boxed::Box, slice, string::String, vec::Vec};
 
-use super::cells::{self, Reading};
+use super::allocations::Lasting;
+use super::cells::{self, Reading, Walker};
 use super::forget::Forget;
+use super::located::Target;
 use super::parts::take_elements;
 use super::{Decode, Give, Input, Malformed, TooLong, encode_length};
 
@@ -27,6 +29,8 @@ struct Place {
     at: *mut (),
     /// Lets go of the box at `at`.
     forget: unsafe fn(*mut ()),
+    /// Visits the value in the box at `at`.
+    walk: unsafe fn(*mut (), &mut Walker),
     /// Writes what the function left in the box at `at`, which it was lent to change, and lets
     /// go of the box.
     changed: Option<Changed>,
@@ -37,6 +41,11 @@ type Changed = unsafe fn(*mut (), &mut Vec<u8>) -> Result<(), TooLong>;
 unsafe fn forget_place<Value: Forget>(at: *mut ()) {
     // SAFETY: `at` is a box of a `Value` that `hold` let go of, and is let go of once.
     unsafe { Box::from_raw(at.cast::<Value>()) }.forget();
+}
+
+unsafe fn walk_place<Value: Forget>(at: *mut (), walker: &mut Walker) {
+    // SAFETY: `at` is a box of a `Value` the holder still holds, which nothing changes meanwhile.
+    walker.visit(unsafe { &*at.cast::<Value>() });
 }
 
 unsafe fn give_place<Value: Give>(at: *mut (), output: &mut Vec<u8>) -> Result<(), TooLong> {
@@ -81,6 +90,7 @@ impl Held {
         self.places.borrow_mut().push(Place {
             at: at.cast(),
             forget: forget_place::<Value>,
+            walk: walk_place::<Value>,
             changed,
         });
         at
@@ -158,6 +168,20 @@ impl Held {
             unsafe { changed(at, output) }?;
         }
         Ok(())
+    }
+
+    /// Where `target` is in the values held to be changed: which of them, in the order they were
+    /// read, and the path to it there.
+    pub fn locate(&self, target: Target) -> Option<(u32, Vec<u32>, Option<(u64, u64)>)> {
+        let places = self.places.borrow();
+        let changed = places.iter().filter(|place| place.changed.is_some());
+        changed.zip(0_u32..).find_map(|(place, index)| {
+            let mut walker = Walker::locating(target);
+            // SAFETY: the box is held until the holder gives it back, which it has not yet.
+            unsafe { (place.walk)(place.at, &mut walker) };
+            let (path, range) = walker.located()?;
+            Some((index, path, range))
+        })
     }
 
     /// The value last read of those lent to change, which is no longer held.

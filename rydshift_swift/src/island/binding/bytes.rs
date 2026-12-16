@@ -36,9 +36,20 @@ impl SwiftCodegen<'_> {
         if let Some(proxies) = proxies {
             written.push(proxies.types(&writer));
         }
-        for (ty, name, lending) in arguments {
+        // An answer that refers into what was lent to change is found among the places of each
+        // parameter.
+        let placing = self.lends_to_change(output);
+        let mut lent_places = Vec::new();
+        // Each argument is written in the order the export reads them.
+        let mut chunks = Vec::new();
+        for ((ty, name, lending), position) in arguments.iter().zip(0_u32..) {
+            let mut chunk = Vec::new();
             if let Some(handed) = proxies.and_then(|proxies| proxies.argument(ty, name, &writer)) {
-                written.push(handed);
+                chunk.push(handed);
+                if placing {
+                    lent_places.push(Expression::Array(Vec::new()));
+                }
+                chunks.push(Some(chunk));
                 continue;
             }
             let call = Call {
@@ -101,31 +112,30 @@ impl SwiftCodegen<'_> {
             }
         }];
         body.extend(written);
+        let answer_lent = placing.then(|| {
+            let lent = names.fresh("lent");
+            // The places of each parameter, none where it lends nothing to change.
+            let array = |element: SwiftType| SwiftType::Named {
+                path: vec!["Swift".to_owned(), "Array".to_owned()],
+                arguments: vec![element],
+            };
+            body.push(Statement::Let {
+                name: lent.clone(),
+                ty: Some(array(array(Runtime::Island(IslandType::Place).ty(Vec::new())))),
+                value: Some(Expression::Array(lent_places)),
+            });
+            lent
+        });
         let mut sent = vec![
             self.island_entries(),
             Expression::name(&writer),
-            export_call(export),
+            export_call(&export.name),
         ];
         let send = if written_back.is_empty() {
             IslandMember::Send
         } else {
             let receive = names.fresh("receive");
-            body.push(Statement::Local(SwiftFunction {
-                name: receive.clone(),
-                is_static: false,
-                generics: Vec::new(),
-                params: vec![Param {
-                    escaping: true,
-                    label: None,
-                    name: changed,
-                    ty: Runtime::Island(IslandType::Reader).ty(Vec::new()),
-                    inout: true,
-                }],
-                throws: Some(panics()),
-                output: SwiftType::unit(),
-                requirements: Vec::new(),
-                body: Some(written_back),
-            }));
+            body.push(Statement::Local(read_back(&receive, &changed, written_back)));
             sent.push(Expression::Name(receive));
             IslandMember::SendChanging
         };
@@ -159,18 +169,18 @@ impl SwiftCodegen<'_> {
             return Some(body);
         }
         // Typed, so an answer of `()` inside an optional is not inferred as one Swift warns of.
+        let outer_lent = self.answer_lent.replace(answer_lent);
+        let read = match proxies.and_then(|proxies| proxies.moved(output, &reader)) {
+            Some(moved) => Some(moved),
+            None => self
+                .call_codec(proxies, SLOT_MOVING, output, place)
+                .map(|codec| decoded(codec, &reader)),
+        };
+        self.answer_lent.replace(outer_lent);
         body.push(Statement::Let {
             name: value.clone(),
             ty: Some(self.swift_type(output, Some(place))?),
-            value: Some(
-                match proxies.and_then(|proxies| proxies.moved(output, &reader)) {
-                    Some(moved) => moved,
-                    None => decoded(
-                        self.call_codec(proxies, SLOT_MOVING, output, place)?,
-                        &reader,
-                    ),
-                },
-            ),
+            value: Some(read?),
         });
         body.push(finished);
         body.push(Statement::Return(Some(Expression::Name(value))));
@@ -183,5 +193,25 @@ impl SwiftCodegen<'_> {
         rydshift_ir::island::shared::holds_mutable_reference(ty, &|symbol| {
             self.context.index.adt(symbol).and_then(|adt| adt.fields())
         })
+    }
+}
+
+/// The local function `name`, which reads what was lent to change back from its reader `changed`.
+fn read_back(name: &str, changed: &str, body: Vec<Statement>) -> SwiftFunction {
+    SwiftFunction {
+        name: name.to_owned(),
+        is_static: false,
+        generics: Vec::new(),
+        params: vec![Param {
+            escaping: true,
+            label: None,
+            name: changed.to_owned(),
+            ty: Runtime::Island(IslandType::Reader).ty(Vec::new()),
+            inout: true,
+        }],
+        throws: Some(panics()),
+        output: SwiftType::unit(),
+        requirements: Vec::new(),
+        body: Some(body),
     }
 }

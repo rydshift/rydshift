@@ -236,20 +236,20 @@ fn bytes_export(
             | Lend::Formatter
             | Lend::Proxy { .. } => format!("{wire}::Decode::decode(&mut input)?"),
         };
-        held.push_str(&format!("let {mutable}held{index}{ty} = {read}; "));
+        reading.push_str(&format!("let {mutable}held{index}{ty} = {read}; "));
         // What is lent is held by what was made for it. What it owns is the function's.
         if let Lend::Lent { held: until, .. } = lend {
             let borrow = match until {
                 HeldFor::Call | HeldFor::Answer => "&",
                 HeldFor::Values | HeldFor::Run => "",
             };
-            held.push_str(&format!(
+            reading.push_str(&format!(
                 "let lent{index} = input.giving_up(|input| {wire}::lend::Lent::lend(input, {borrow}held{index}))?; "
             ));
         }
         // What a formatter is lent writes into text the export holds, and gives back.
         if *lend == Lend::Formatter {
-            held.push_str(&format!(
+            reading.push_str(&format!(
                 "let mut written{index} = crate::__rydshift_extern_std::string::String::new(); let mut formatter{index} = held{index}.formatter(&mut written{index}); "
             ));
         }
@@ -310,6 +310,63 @@ fn bytes_export(
             | Lend::Elements(_)
             | Lend::Proxy { .. } => {}
         }
+        reads.push(reading);
+    }
+    for position in exported.order.positions(params.len()) {
+        held.push_str(reads.get(position).map_or("", String::as_str));
+    }
+    // A cell one holder lent may hold a borrow of what another holds: every cell of the call
+    // goes home before any holder lets go (`lend/homes.rs`).
+    let holders: Vec<String> = params
+        .iter()
+        .enumerate()
+        .filter(|(_, lend)| {
+            matches!(
+                lend,
+                Lend::Lent {
+                    held: HeldFor::Call | HeldFor::Answer,
+                    ..
+                }
+            )
+        })
+        .map(|(index, _)| format!("&held{index}"))
+        .collect();
+    if holders.len() > 1 {
+        held.push_str(&format!(
+            "let _homes = {wire}::lend::Homes([{}]); ",
+            holders.join(", ")
+        ));
+    }
+    // A mutable reference given back is looked for in what each parameter lent to change.
+    if output.any(&|part| *part == GivenPart::Place) {
+        let lent = params
+            .iter()
+            .enumerate()
+            .filter_map(|(index, lend)| match lend {
+                Lend::Lent {
+                    changed: true,
+                    held: HeldFor::Call | HeldFor::Answer,
+                } => Some(format!("({index}, &held{index})")),
+                Lend::Lent {
+                    changed: true,
+                    held: HeldFor::Values | HeldFor::Run,
+                } => Some(format!("({index}, held{index})")),
+                Lend::Lent { changed: false, .. }
+                | Lend::Owned
+                | Lend::Taken(_)
+                | Lend::ChangedParts(_)
+                | Lend::Storing(_)
+                | Lend::Handle(_)
+                | Lend::HandleReferenced(_)
+                | Lend::Elements(_)
+                | Lend::Formatter
+                | Lend::Proxy { .. } => None,
+            })
+            .collect::<Vec<_>>();
+        held.push_str(&format!(
+            "let {LENT_PLACES}: &[(u32, &{wire}::lend::Held)] = &[{}]; ",
+            lent.join(", ")
+        ));
     }
     let call = call(exported.home, &arguments);
     let run = if changed.is_empty() {

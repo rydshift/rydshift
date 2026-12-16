@@ -101,6 +101,11 @@ extension IslandCodecs {
                 }
                 map.length = length
                 return map
+            },
+            // Each key and its value, of which only the value is ever lent to change.
+            parts: IslandParts.listed(BTreeMap<Key, Payload>.self, value) { (map: BTreeMap<Key, Payload>, index: Swift.Int) in
+                let values = map.valuesMut().items
+                return index % 2 == 1 && index / 2 < values.count ? values[index / 2] : nil
             })
     }
 

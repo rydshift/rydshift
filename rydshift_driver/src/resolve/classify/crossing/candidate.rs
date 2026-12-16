@@ -247,11 +247,15 @@ impl<'tcx> Crosser<'_, 'tcx> {
         let proxied_output = slots
             .and_then(|slots| slots.place(tcx, output))
             .map(|slot| Given::Part(GivenPart::Proxy { slot }));
+        self.lent_to_change = lends
+            .iter()
+            .any(|lend| matches!(lend, Lend::Lent { changed: true, .. }));
         let given = match proxied_output {
             Some(given) => Ok(given),
             None => self.given(as_entries(tcx, output, slots), &mut walked),
-        }
-        .map_err(|refused| CannotCross::Output {
+        };
+        self.lent_to_change = false;
+        let given = given.map_err(|refused| CannotCross::Output {
             ty: refused.within(output),
         })?;
         let declared = Declared {

@@ -164,14 +164,14 @@ impl Lowering<'_, '_> {
         let back = self.fresh("written_back");
         made.push(Statement::Let {
             name: back.clone(),
-            ty: None,
-            value: Some(SwiftExpression::Closure {
-                params: Vec::new(),
-                throws: None,
-                output: SwiftType::unit(),
-                body: written,
-            }),
-        });
+            is_static: false,
+            generics: Vec::new(),
+            params: Vec::new(),
+            throws: None,
+            output: SwiftType::unit(),
+            requirements: Vec::new(),
+            body: Some(written),
+        }));
         deferred.push(Deferred {
             made,
             written: vec![Statement::Expression(
