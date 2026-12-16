@@ -19,6 +19,7 @@ impl<Value: Decode> Decode for Box<Value> {
 /// A boxed `str` is its text, with no room beyond it.
 impl Decode for Box<str> {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        super::allocations::skip_placement(input)?;
         let length = input.length()?;
         let text = std::str::from_utf8(input.take(length)?).map_err(|_| Malformed::Text)?;
         Ok(Box::from(text))

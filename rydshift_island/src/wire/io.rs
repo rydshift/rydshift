@@ -84,6 +84,7 @@ impl Encode for ErrorKind {
 
 /// Text as it is written, without an owned string's capacity.
 pub(super) fn text(input: &mut Input<'_>) -> Result<String, Malformed> {
+    super::allocations::skip_placement(input)?;
     let length = input.length()?;
     let bytes = input.take(length)?;
     std::str::from_utf8(bytes)

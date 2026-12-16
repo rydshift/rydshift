@@ -221,7 +221,17 @@ the function's, which drops it. The holder lives for the call, or as long as wha
 may borrow it (`HeldFor`). What borrows for `'static` has a holder that is never dropped, save text: a
 `&'static str` read by the island, a parameter or a field among any value's, is kept for the rest of
 the run once for each text it holds, and every later read of the same text borrows the one kept, as is
-a `&'static [&'static str]` once for each list of texts (`wire/interned.rs`). A struct or an enum of a crate borrows only where a
+a `&'static [&'static str]` once for each list of texts (`wire/interned.rs`). Text crosses after a
+byte that says whether it is in an allocation the island keeps a copy of, and which and where
+(`wire/allocations.rs`). The Swift runtime lends text with the array storage it is in, and the island
+keeps one copy of each allocation for the run, written again where its bytes changed: text lent again
+is where it was, a `&str`, a `&'static str` and the borrowed half of a `Cow` alike, so addresses the
+island reads of the program's text compare and subtract as Rust's do. Bytes something borrows past
+the call that lent them, as a `&'static str`, never change: where the program's differ there, its
+allocation is gone and another took its place, which gets a copy of its own. Text the island gives back from
+a copy is the program's own, a slice of what the call or a call it is inside lent
+(`IslandLentText.swift`). TypeScript text has no allocation, so the island copies it for the call. A
+struct or an enum of a crate borrows only where a
 field does: one that names a lifetime only in a `PhantomData`, as an island value of a family
 generic over a lifetime does, holds nothing borrowed and crosses as bytes, as the marker crosses
 as nothing (`holds_borrow`). Nor does a value the island keeps, of a type that names no lifetime,

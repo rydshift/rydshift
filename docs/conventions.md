@@ -11,7 +11,10 @@ case that must panic is its own `panic_case_*` entry.
 
 An unsupported construct is an error at the most
 precise span available (`Resolver::error`, or `TsCodegen::error` in the TypeScript back
-end, which reports through `Diagnostics`); never emit `undefined` or a guess. A construct
+end, which reports through `Diagnostics`); never emit `undefined` or a guess. Only what an
+output language physically cannot represent is unsupported, and it stays an error unless the
+author chooses the behavior they want with a translation decision (`docs/building.md`), as
+`bounds = "unchecked"` takes their word; no default chooses it for them. A construct
 that an output language may have no exact form for (raw memory, layout, SIMD, inline
 assembly, foreign code) is a `Need`. Which needs a language expresses is the back end's
 to say, never the resolver's: classification finds every need before resolution, and

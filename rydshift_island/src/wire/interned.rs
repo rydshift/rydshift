@@ -57,8 +57,12 @@ fn reading<'bytes, Read>(
 
 impl Decode for &str {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        let placement = super::allocations::read_placement(input)?;
         let length = input.length()?;
         let text = std::str::from_utf8(input.take(length)?).map_err(|_| Malformed::Text)?;
+        if let Some((allocation, offset)) = placement {
+            return super::allocations::placed(allocation, offset, text, Lasting::Longer);
+        }
         let found = kept::<str>(text.as_bytes(), || {
             let leaked: &'static mut str = Box::leak(Box::from(text));
             Ok(Kept {

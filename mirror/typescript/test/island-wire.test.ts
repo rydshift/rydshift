@@ -184,10 +184,10 @@ describe("the program's half of the byte codec", () => {
 		expect(bufferOf(numbers)?.layout).toStrictEqual({ size: 2, align: 2 });
 		expect(encoded(ownedVec(u16), numbers)).toBe("02000000010002000a0000000000000002000000000000000200000000000000");
 
-		const roomy = decoded(rustString, "02000000c3a90c00000000000000");
+		const roomy = decoded(rustString, "0002000000c3a90c00000000000000");
 		expect(roomy).toStrictEqual(new RustString("é", 2, 12));
-		expect(encoded(rustString, roomy)).toBe("02000000c3a90c00000000000000");
-		expect(decoded(ownedString, "02000000c3a90c00000000000000")).toBe("é");
+		expect(encoded(rustString, roomy)).toBe("0002000000c3a90c00000000000000");
+		expect(decoded(ownedString, "0002000000c3a90c00000000000000")).toBe("é");
 
 		const withoutLayout = [1, 2, 3];
 		// One that keeps no layout says so with an alignment no type has, and is read back as one.
@@ -234,7 +234,7 @@ describe("the program's half of the byte codec", () => {
 		expect(() => decoded(u32, "010203")).toThrow("the island's answer ends inside a value");
 		expect(() => decoded(u8, "")).toThrow("the island's answer ends inside a value");
 		expect(() => decoded(i128, "00".repeat(15))).toThrow("the island's answer ends inside a value");
-		expect(() => decoded(text, "05000000616263")).toThrow("the island's answer ends inside a value");
+		expect(() => decoded(text, "0005000000616263")).toThrow("the island's answer ends inside a value");
 		expect(() => decoded(vec(u8), "ffffffff01")).toThrow("the island's answer ends inside a value");
 		expect(() => decoded(array(u16, 2), "010002")).toThrow("the island's answer ends inside a value");
 		expect(() => decoded(u8, "0102")).toThrow("1 bytes are left after the last value of the island's answer");
@@ -245,7 +245,7 @@ describe("the program's half of the byte codec", () => {
 		expect(() => decoded(bool, "02")).toThrow("the byte 2 of the island's answer is not a bool");
 		expect(() => decoded(char, "00d80000")).toThrow("0xd800 in the island's answer is not a char");
 		expect(() => decoded(char, "00001100")).toThrow("0x110000 in the island's answer is not a char");
-		expect(() => decoded(text, "02000000c328")).toThrow();
+		expect(() => decoded(text, "0002000000c328")).toThrow();
 		expect(() => decoded(option(u8), "0200")).toThrow("the byte 2 of the island's answer names no case of an Option");
 		expect(() => decoded(result(u8, u8), "0700")).toThrow("the byte 7 of the island's answer names no case of a Result");
 	});
@@ -254,6 +254,13 @@ describe("the program's half of the byte codec", () => {
 		expect(() => encoded(text, "half \uD83D")).toThrow("a string with half of a surrogate pair is not text an island can read");
 		expect(() => encoded(char, "")).toThrow("an empty string is not a char");
 		expect(() => encoded(array(u8, 3), [1, 2])).toThrow("an array of 2 elements crosses where one of 3 does");
+	});
+
+	it("writes text after a byte that says it is in no allocation the island copies", () => {
+		expect(encoded(text, "ab")).toBe("00020000006162");
+		expect(decoded(text, "00020000006162")).toBe("ab");
+		expect(decoded(text, `01${"07".repeat(16)}020000006162`)).toBe("ab");
+		expect(() => decoded(text, "02020000006162")).toThrow("the island's answer says 2 of where text is");
 	});
 
 	it("does not take a mark at the start of text for anything but text", () => {

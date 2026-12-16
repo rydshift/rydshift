@@ -63,6 +63,9 @@ public enum Island {
     static func asked(
         _ entries: IslandEntries, _ writer: IslandWriter, _ export: () -> Void
     ) -> IslandReader {
+        let state = ThreadState.current
+        state.lentTexts.append(writer.lentTexts)
+        defer { state.lentTexts.removeLast() }
         hand(entries, writer)
         calling(export)
         ended(entries, outcome(entries))
@@ -77,6 +80,9 @@ public enum Island {
         _ changed: (inout IslandReader) -> Void
     ) -> IslandReader {
         entered(entries)
+        let state = ThreadState.current
+        state.lentTexts.append(writer.lentTexts)
+        defer { state.lentTexts.removeLast() }
         hand(entries, writer)
         calling(export)
         defer { IslandCells.settle() }

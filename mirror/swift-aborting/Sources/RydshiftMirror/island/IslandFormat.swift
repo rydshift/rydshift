@@ -32,9 +32,8 @@ extension Island {
                 guard let sink = value.sink as? ByteSink else {
                     fatalError("rydshift: a formatter the island lent writes into text of its own")
                 }
-                // The text crosses as a `str`: its length, then its bytes.
-                writer.length(sink.bytes.count)
-                writer.raw(sink.bytes[...])
+                // The text crosses as a `str` of its own.
+                writer.ownText(sink.bytes[...])
             },
             decode: { (reader: inout IslandReader) -> Formatter in
                 IslandHostErrors.formatter(&reader, into: ByteSink())

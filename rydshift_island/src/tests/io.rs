@@ -131,12 +131,10 @@ pub(super) fn given(error: io::Error) -> Vec<u8> {
     output
 }
 
-/// Text as the codec writes it: its length, then its bytes.
+/// Text as the codec writes it: in no allocation the island copies, its length, then its bytes.
 pub(super) fn text(value: &str) -> Vec<u8> {
-    let mut bytes = u32::try_from(value.len())
-        .unwrap_or(u32::MAX)
-        .to_le_bytes()
-        .to_vec();
+    let mut bytes = vec![0];
+    bytes.extend(u32::try_from(value.len()).unwrap_or(u32::MAX).to_le_bytes());
     bytes.extend_from_slice(value.as_bytes());
     bytes
 }

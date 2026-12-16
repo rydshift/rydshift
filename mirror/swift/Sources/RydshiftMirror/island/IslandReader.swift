@@ -7,9 +7,17 @@ public struct IslandReader {
     var showing = 0
     /// How many cells, shared allocations and values the island keeps were read.
     var parts = 0
+    /// The island of the cell whose value is being read.
+    var cell: IslandEntries?
+
+    /// The text the calls the thread is in lent, which text the island gives back from its copy
+    /// is found in (`IslandLentText.swift`).
+    let lentTexts: IslandLentTexts
 
     init(bytes: [UInt8]) {
         self.bytes = bytes
+        let lending = ThreadState.current.lentTexts
+        lentTexts = lending.isEmpty ? IslandLentTexts() : lending.reduce(IslandLentTexts()) { $0.merged($1) }
     }
 
     /// Reads by `read` what the island holds still.

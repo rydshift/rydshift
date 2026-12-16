@@ -1,16 +1,15 @@
-/// The codecs of values of several parts, over the codecs of their parts. Text is its length in
-/// bytes and its UTF-8; a sequence its length and its elements; an array its elements alone,
+/// The codecs of values of several parts, over the codecs of their parts. Text is where it is
+/// (`IslandLentText.swift`), its length in bytes and its UTF-8; a sequence its length and its elements; an array its elements alone,
 /// since its length is its type; an `Option` or a `Result` a byte for the case, then the value.
 extension IslandCodecs {
-    /// `&str`, which an export lends the function it calls.
+    /// `&str`, lent with the storage it is in (`IslandLentText.swift`).
     public static var text: IslandCodec<Str> {
         IslandCodec(
             encode: { (value: Str, writer: inout IslandWriter) throws(Panic) in
-                try writer.length(value.bytes.count)
-                writer.raw(value.bytes)
+                try writer.lentText(value)
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> Str in
-                Str(bytes: try IslandCodecs.utf8(&reader)[...])
+                try reader.lentText()
             })
     }
 
@@ -18,15 +17,14 @@ extension IslandCodecs {
     public static var string: IslandCodec<RustString> {
         IslandCodec(
             encode: { (value: RustString, writer: inout IslandWriter) throws(Panic) in
-                try writer.length(value.bytes.count)
-                writer.raw(value.bytes[...])
+                try writer.ownText(value.bytes[...])
                 guard let cap = value.cap else {
                     fatalError("rydshift: a string whose buffer capacity is unknown cannot cross an island")
                 }
                 writer.number(UInt64(cap))
             },
             decode: { (reader: inout IslandReader) throws(Panic) -> RustString in
-                let bytes = try IslandCodecs.utf8(&reader)
+                let bytes = try reader.ownText()
                 let cap = try reader.number(UInt64.self)
                 guard let capacity = Swift.UInt(exactly: cap), capacity >= bytes.count else {
                     fatalError("rydshift: the island's answer has an invalid string capacity")

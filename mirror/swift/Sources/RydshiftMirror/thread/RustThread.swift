@@ -156,6 +156,8 @@ final class ThreadState: @unchecked Sendable {
     var layoutFrames: [[Swift.String: [TabledLayout?]]] = []
     /// The keys of the crates whose island support knows what this thread is called.
     var namedIslands: Set<String> = []
+    /// The text each call into an island the thread is in lent, innermost last.
+    var lentTexts: [IslandLentTexts] = []
     /// How deep the thread is in calls into an island, which a panic raised formatting an error
     /// the island holds goes on from once it returns.
     var callingIsland = 0

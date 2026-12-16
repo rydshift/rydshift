@@ -360,7 +360,15 @@ impl Forget for LentString {
 
 impl<'held> Lent<'held> for &'held str {
     fn lend(input: &mut Input<'_>, held: &'held Held) -> Result<Self, Malformed> {
-        LentString::read(input).map(|text| held.hold(text).0.as_str())
+        let placement = super::allocations::read_placement(input)?;
+        let text = LentString::read(input)?;
+        match placement {
+            Some((allocation, offset)) => {
+                let lasting = if held.is_answered { Lasting::Longer } else { Lasting::Call };
+                super::allocations::placed(allocation, offset, &text.0, lasting)
+            }
+            None => Ok(held.hold(text).0.as_str()),
+        }
     }
 }
 

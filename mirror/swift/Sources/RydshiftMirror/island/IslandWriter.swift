@@ -25,6 +25,14 @@ public struct IslandWriter {
     private(set) var kept: [IslandKept] = []
     /// What reads back each place the parameter being written lends to be changed.
     private var places: [(inout IslandReader) throws(Panic) -> Void] = []
+    /// Each place the parameter being written lends to be changed, which a reference the call
+    /// gives back is found in.
+    private var lentPlaces: [IslandPlace] = []
+    /// The text the call lends, by the allocation each is in (`IslandLentText.swift`).
+    var lentTexts = IslandLentTexts()
+    /// Whether text is written with the storage it is in, as a call lends it; bytes that stand
+    /// for a value alone, as the corpus's, are written as text of its own.
+    var placesText = true
 
     public init() {}
 
@@ -54,6 +62,7 @@ public struct IslandWriter {
         var part = IslandWriter()
         (part.lending, part.sharing, part.handing) = (lending, sharing, handing)
         part.inside = inside
+        part.placesText = placesText
         return part
     }
 
@@ -61,6 +70,8 @@ public struct IslandWriter {
     mutating func took(_ part: IslandWriter) {
         inside = part.inside
         kept += part.kept
+        lentPlaces += part.lentPlaces
+        lentTexts = lentTexts.merged(part.lentTexts)
         settled = settled || part.settled
     }
 

@@ -53,7 +53,9 @@ private func islandCorpus() throws -> [IslandCorpusLine] {
 }
 
 func islandEncoded<Value>(_ codec: IslandCodec<Value>, _ value: Value) -> [UInt8] {
+    // The bytes stand for the value alone, wherever its text is.
     var writer = IslandWriter()
+    writer.placesText = false
     codec.encode(value, &writer)
     return writer.bytes
 }

@@ -22,6 +22,7 @@
 //! `super` and nothing else.
 
 pub mod addresses;
+pub mod allocations;
 pub mod boxed;
 pub mod cells;
 pub mod composed;
@@ -319,6 +320,7 @@ fn encode_length(length: usize, output: &mut Vec<u8>) -> Result<(), TooLong> {
 
 impl Encode for str {
     fn encode(&self, output: &mut Vec<u8>) -> Result<(), TooLong> {
+        allocations::write_placement(self, output)?;
         encode_length(self.len(), output)?;
         output.extend_from_slice(self.as_bytes());
         Ok(())
@@ -336,6 +338,7 @@ impl Encode for String {
 
 impl Decode for String {
     fn decode(input: &mut Input<'_>) -> Result<Self, Malformed> {
+        allocations::skip_placement(input)?;
         let length = input.length()?;
         let bytes = input.take(length)?;
         let text = std::str::from_utf8(bytes).map_err(|_| Malformed::Text)?;

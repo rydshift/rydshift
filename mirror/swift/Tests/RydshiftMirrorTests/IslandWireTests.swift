@@ -74,7 +74,9 @@ private func islandBytesOf(_ hex: Swift.String) -> [UInt8]? {
 }
 
 func islandEncoded<Value>(_ codec: IslandCodec<Value>, _ value: Value) throws(Panic) -> [UInt8] {
+    // The bytes stand for the value alone, wherever its text is.
     var writer = IslandWriter()
+    writer.placesText = false
     try codec.encode(value, &writer)
     return writer.bytes
 }
@@ -325,7 +327,7 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
         == "02000000010002000a0000000000000002000000000000000200000000000000")
 
     let text = try islandDecoded(
-        IslandCodecs.string, islandBytesOf("02000000c3a90c00000000000000") ?? [])
+        IslandCodecs.string, islandBytesOf("0002000000c3a90c00000000000000") ?? [])
     #expect(text.bytes == Array("é".utf8))
     #expect(text.capacity == 12)
 }
@@ -398,7 +400,7 @@ func endedWith(_ result: ExitTest.Result?, _ message: Swift.String) -> Swift.Boo
     }
     do {
         let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
-            _ = try islandDecoded(IslandCodecs.text, [5, 0, 0, 0, 0x61, 0x62, 0x63])
+            _ = try islandDecoded(IslandCodecs.text, [0, 5, 0, 0, 0, 0x61, 0x62, 0x63])
         }
         #expect(endedWith(ended, "the island's answer ends inside a value"))
     }
@@ -449,7 +451,7 @@ func endedWith(_ result: ExitTest.Result?, _ message: Swift.String) -> Swift.Boo
     }
     do {
         let ended = await #expect(processExitsWith: .failure, observing: [\.standardErrorContent]) {
-            _ = try islandDecoded(IslandCodecs.text, [2, 0, 0, 0, 0xC3, 0x28])
+            _ = try islandDecoded(IslandCodecs.text, [0, 2, 0, 0, 0, 0xC3, 0x28])
         }
         #expect(endedWith(ended, "the island's answer holds text that is not UTF-8"))
     }
