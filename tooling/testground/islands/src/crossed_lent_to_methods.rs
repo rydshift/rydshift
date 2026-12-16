@@ -1,8 +1,9 @@
 //! Covers: fixtures_islands::island_lent_to_methods.
 //! Generic island functions that lend a method of the program's a value to change which crosses
-//! as bytes: the elements of a slice, as `Read::read` is lent a buffer, a vector it grows, text,
-//! a number, a record, an array, and one that holds values of the program's. What the method left
-//! is there as it returns, its capacity too, and where it panics.
+//! as bytes: the elements of a slice, as `Read::read` is lent a buffer, buffers of vectored io,
+//! whose views the method may move, a vector it grows, text, a number, a record, an array, and
+//! one that holds values of the program's. What the method left is there as it returns, its
+//! capacity too, and where it panics. Buffers of vectored io are handed to a writer too.
 
 use std::io::{self, BufRead, Read, Write};
 
@@ -204,6 +205,84 @@ pub fn failing<Fill: Filler>(filler: &mut Fill) {
     set_aside!();
     let mut watched = Watched(1);
     filler.fails(&mut watched.0);
+}
+
+/// A reader of the program's that reads into every buffer it is handed, then moves the first past
+/// a byte and turns the buffers around.
+pub struct Spread(u8);
+
+impl Read for Spread {
+    fn read(&mut self, buffer: &mut [u8]) -> io::Result<usize> {
+        self.read_vectored(&mut [io::IoSliceMut::new(buffer)])
+    }
+
+    fn read_vectored(&mut self, buffers: &mut [io::IoSliceMut<'_>]) -> io::Result<usize> {
+        let mut count = 0;
+        for buffer in buffers.iter_mut() {
+            for byte in buffer.iter_mut() {
+                self.0 += 1;
+                *byte = self.0;
+                count += 1;
+            }
+        }
+        if let Some(first) = buffers.first_mut() {
+            let past = first.len().min(1);
+            first.advance(past);
+        }
+        buffers.reverse();
+        Ok(count)
+    }
+}
+
+/// Reads a source by one vectored read into two buffers: what it read, the buffers, and what each
+/// element views once it returns.
+pub fn spread<Source: Read>(
+    source: &mut Source,
+) -> io::Result<(usize, Vec<u8>, Vec<u8>, Vec<Vec<u8>>)> {
+    set_aside!();
+    let mut first = [0_u8; 3];
+    let mut second = [0_u8; 2];
+    let (count, views) = {
+        let mut buffers = [
+            io::IoSliceMut::new(&mut first),
+            io::IoSliceMut::new(&mut second),
+        ];
+        let count = source.read_vectored(&mut buffers)?;
+        let views = buffers.iter().map(|buffer| buffer.to_vec()).collect();
+        (count, views)
+    };
+    Ok((count, first.to_vec(), second.to_vec(), views))
+}
+
+/// A writer of the program's that keeps each buffer of a vectored write apart.
+pub struct Gathered(Vec<Vec<u8>>);
+
+impl Write for Gathered {
+    fn write(&mut self, buffer: &[u8]) -> io::Result<usize> {
+        self.0.push(buffer.to_vec());
+        Ok(buffer.len())
+    }
+
+    fn write_vectored(&mut self, buffers: &[io::IoSlice<'_>]) -> io::Result<usize> {
+        let mut count = 0;
+        for buffer in buffers {
+            self.0.push(buffer.to_vec());
+            count += buffer.len();
+        }
+        Ok(count)
+    }
+
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
+
+/// Writes two buffers to a writer by one vectored write: what it wrote.
+pub fn gathered<Target: Write>(target: &mut Target) -> io::Result<usize> {
+    set_aside!();
+    let first = *b"gat";
+    let second = *b"hered";
+    target.write_vectored(&[io::IoSlice::new(&first), io::IoSlice::new(&second)])
 }
 
 pub fn main() {

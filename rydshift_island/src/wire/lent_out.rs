@@ -6,9 +6,10 @@
 use crate::__rydshift_extern_std::convert::TryFrom;
 use crate::__rydshift_extern_std::io::IoSliceMut;
 use crate::__rydshift_extern_std::{boxed::Box, io::Write, vec::Vec};
+use crate::__rydshift_extern_std::{ptr, slice};
 
 use super::island_values::{self, Table};
-use super::{Decode, Encode, Give, Input, Malformed, TooLong, handle};
+use super::{Decode, Encode, Give, Input, Malformed, TooLong, encode_length, handle};
 
 /// A place lent to the program, whose value is elsewhere until `settle` puts one back.
 pub struct LentOut<Back> {
@@ -157,4 +158,118 @@ pub fn lend_kept<'place, Value>(
     });
     handle::give(value).encode(input)?;
     Ok(lent)
+}
+
+/// Where a buffer of vectored io the program left views: bytes of a buffer the island lent, or
+/// bytes of the program's own, which only a buffer that lives as long as the run gives.
+enum View {
+    Lent {
+        buffer: usize,
+        start: usize,
+        length: usize,
+    },
+    Own(Box<[u8]>),
+}
+
+/// Lends the buffers of vectored io in `place`, as `Read::read_vectored` is handed them: the
+/// program writes into their bytes and may change what each element views among them. What it
+/// wrote goes back into the buffers, and each element is made a view of what it left there.
+pub fn lend_io_slices<'place, 'buffer>(
+    place: &'place mut [IoSliceMut<'buffer>],
+    input: &mut Vec<u8>,
+) -> Result<
+    LentOut<impl FnMut(&mut Input<'_>) -> Result<(), Malformed> + use<'place, 'buffer>>,
+    TooLong,
+> {
+    // Where each buffer starts and how long it is, which the program's views are of.
+    let buffers: Vec<(*mut u8, usize)> = place
+        .iter_mut()
+        .map(|buffer| (buffer.as_mut_ptr(), buffer.len()))
+        .collect();
+    encode_length(place.len(), input)?;
+    for buffer in place.iter() {
+        (**buffer).encode(input)?;
+    }
+    Ok(LentOut::of(move |left: &mut Input<'_>| {
+        for &(start, length) in &buffers {
+            let bytes = Box::<[u8]>::decode(left)?;
+            if bytes.len() != length {
+                return Err(Malformed::Length);
+            }
+            // SAFETY: the buffer is borrowed for `'buffer`, which outlives the call, and nothing
+            // else reaches its bytes while the program has them.
+            unsafe { ptr::copy_nonoverlapping(bytes.as_ptr(), start, length) };
+        }
+        if left.length()? != place.len() {
+            return Err(Malformed::Length);
+        }
+        let mut views = Vec::with_capacity(place.len());
+        for _ in 0..place.len() {
+            let buffer = usize::try_from(u64::decode(left)?).map_err(|_| Malformed::View)?;
+            views.push(if buffer == buffers.len() {
+                View::Own(Box::<[u8]>::decode(left)?)
+            } else {
+                let start = usize::try_from(u64::decode(left)?).map_err(|_| Malformed::View)?;
+                let length = usize::try_from(u64::decode(left)?).map_err(|_| Malformed::View)?;
+                let within = buffers.get(buffer).is_some_and(|&(_, whole)| {
+                    start.checked_add(length).is_some_and(|end| end <= whole)
+                });
+                if !within {
+                    return Err(Malformed::View);
+                }
+                View::Lent {
+                    buffer,
+                    start,
+                    length,
+                }
+            });
+        }
+        if !disjoint(&views) {
+            return Err(Malformed::View);
+        }
+        for (element, view) in place.iter_mut().zip(views) {
+            let bytes: &'buffer mut [u8] = match view {
+                View::Own(bytes) => Box::leak(bytes),
+                View::Lent {
+                    buffer,
+                    start,
+                    length,
+                } => match buffers.get(buffer) {
+                    // SAFETY: the view lies within the buffer, which lives for `'buffer`, and
+                    // no other view reaches its bytes.
+                    Some(&(base, _)) => unsafe {
+                        slice::from_raw_parts_mut(base.add(start), length)
+                    },
+                    None => return Err(Malformed::View),
+                },
+            };
+            *element = IoSliceMut::new(bytes);
+        }
+        Ok(())
+    }))
+}
+
+/// Whether no two of `views` that hold bytes view the same ones.
+fn disjoint(views: &[View]) -> bool {
+    let mut lent: Vec<(usize, usize, usize)> = views
+        .iter()
+        .filter_map(|view| match view {
+            View::Lent {
+                buffer,
+                start,
+                length,
+            } if *length > 0 => Some((*buffer, *start, *length)),
+            View::Lent { .. } | View::Own(_) => None,
+        })
+        .collect();
+    lent.sort_unstable();
+    lent.windows(2).all(|pair| match pair {
+        [(buffer, start, length), (next, next_start, _)] => {
+            buffer != next
+                || start
+                    .checked_add(*length)
+                    .is_some_and(|end| end <= *next_start)
+        }
+        _ => true,
+    })
 }
