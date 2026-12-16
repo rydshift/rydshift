@@ -24,9 +24,9 @@ interface PartialOrdAcross<Left, Right> {
 	ge?(left: Left, right: Right, at?: Location): boolean;
 }
 
-/** `Pin<P>` clones and formats exactly as `P` does. */
+/** `Pin<P>` clones as `P` does, its `clone_from` the provided one, as it derives `Clone`. */
 export function Clone<Pointer>(pointer: CloneRecord<Pointer>): CloneRecord<Pointer> {
-	return pointer;
+	return { clone: (value, at) => pointer.clone(value, at) };
 }
 
 export function Debug<Pointer>(pointer: DebugRecord<Pointer>): DebugRecord<Pointer> {

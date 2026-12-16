@@ -56,6 +56,7 @@ import {
 	REF_LE_VALUE,
 	REF_LT_VALUE,
 	REF_PARTIAL_CMP_VALUE,
+	REVERSE_CLONE_FROM_VALUE,
 	REVERSE_CLONE_VALUE,
 	REVERSE_EQ_VALUE,
 	REVERSE_GE_VALUE,
@@ -65,6 +66,8 @@ import {
 	REVERSE_PARTIAL_CMP_VALUE,
 } from "../lang/std-locations.ts";
 import { dropEach } from "../vec/element.ts";
+import { ref } from "../lang/ref.ts";
+import { cloneFromThrough, placed } from "../mem/clone-from.ts";
 import { debugTuple as debugTupleFormatter, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
 
 export type Ordering = "Less" | "Equal" | "Greater";
@@ -97,8 +100,18 @@ export function HashReverse<T>(inner: Hash<T>): Hash<Reverse<T>> {
   return { hash: (value, state: Hasher) => inner.hash(value[0], state) };
 }
 
-export function CloneReverse<T>(inner: Clone<T>): Clone<Reverse<T>> {
-  return { clone: (value) => new Reverse(inner.clone(value[0], stdAt(REVERSE_CLONE_VALUE))) };
+/** Its `clone_from` Rust's: what it holds cloned from what the source holds. */
+export function CloneReverse<T>(inner: Clone<T>, dropInner?: (value: T) => void): Clone<Reverse<T>> {
+  return {
+    clone: (value) => new Reverse(inner.clone(value[0], stdAt(REVERSE_CLONE_VALUE))),
+    cloneFrom: (target, source) => {
+      const reverse = placed(target);
+      const place = ref(() => reverse[0], (value: T) => {
+        reverse[0] = value;
+      });
+      return cloneFromThrough(inner, place, source[0], stdAt(REVERSE_CLONE_FROM_VALUE), dropInner);
+    },
+  };
 }
 
 export function DebugReverse<T>(inner: Debug<T>): Debug<Reverse<T>> {

@@ -12,6 +12,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "sliceIsSortedCompare" => Some("slices.sliceIsSortedCompare"),
         "sliceExtendFromSliceClone" => Some("slices.sliceExtendFromSliceClone"),
         "sliceFillCloneFrom" => Some("slices.sliceFillCloneFrom"),
+        "sliceCloneIntoElement" => Some("slices.sliceCloneIntoElement"),
         "sliceJoinSeparatorClone" => Some("slices.sliceJoinSeparatorClone"),
         "sliceSortCompare" => Some("slices.sliceSortCompare"),
         "sliceSortByKeyCompare" => Some("slices.sliceSortByKeyCompare"),
@@ -115,6 +116,16 @@ pub(super) fn slice_fill_clone_from() {
     values.fill(SliceFillProbe(std::rc::Rc::new(std::cell::RefCell::new(
         2_u8,
     ))));
+}
+
+pub(super) fn slice_clone_into_element() {
+    let borrowed = std::rc::Rc::new(std::cell::RefCell::new(0_u8));
+    let mut values = vec![SliceFillProbe(std::rc::Rc::clone(&borrowed))];
+    let source = [SliceFillProbe(std::rc::Rc::new(std::cell::RefCell::new(
+        1_u8,
+    )))];
+    let _borrow = borrowed.borrow_mut();
+    source[..].clone_into(&mut values);
 }
 
 pub(super) fn slice_join_separator_clone() {

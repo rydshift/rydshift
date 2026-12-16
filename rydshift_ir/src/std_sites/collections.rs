@@ -26,6 +26,7 @@ sites! {
         HashMapDisjointDuplicate,
         HashMapEqValue,
         HashMapCloneState,
+        HashMapCloneFromState,
         HashMapCloneEntry,
         VecDequeContainsElement,
         VecDequeEqSlice,

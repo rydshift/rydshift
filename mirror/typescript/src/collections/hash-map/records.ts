@@ -7,10 +7,13 @@ import { unwrapSome } from "../../option/option.ts";
 import { unwinding, withCleanup } from "../../lang/panic.ts";
 import type { BuildHasher } from "../../hash/build.ts";
 import type { EntryDrops } from "../entry-drops.ts";
-import { HashMap, get, len } from "./hash-map.ts";
+import { HashMap, clear, get, len } from "./hash-map.ts";
+import { ref } from "../../lang/ref.ts";
+import { replaceThrough } from "../../mem/mem.ts";
+import { cloneFromThrough, placed } from "../../mem/clone-from.ts";
 import type { Pair } from "./store/store.ts";
 import { stdAt } from "../../lang/std-site.ts";
-import { HASH_MAP_CLONE_ENTRY, HASH_MAP_CLONE_STATE, HASH_MAP_EQ_VALUE } from "../../lang/std-locations.ts";
+import { HASH_MAP_CLONE_ENTRY, HASH_MAP_CLONE_FROM_STATE, HASH_MAP_CLONE_STATE, HASH_MAP_EQ_VALUE } from "../../lang/std-locations.ts";
 
 /**
  * Equal lengths, then each entry's value equal to the value the other has for its key, looked up
@@ -59,6 +62,20 @@ export function CloneHashMap<K, V, S>(
     clone: (source) => {
       const state = stateClone.clone(source.state, stdAt(HASH_MAP_CLONE_STATE));
       return new HashMap(source.keyHash, source.keyEq, state, source.build, source.store.clone(copy, dropped));
+    },
+    // hashbrown's: the entries dropped first, then the source's cloned, then the state cloned from
+    // the source's.
+    cloneFrom: (target, source) => {
+      const map = placed(target);
+      clear(map, drops);
+      const store = source.store.clone(copy, dropped);
+      let state = map.state;
+      const place = ref(() => state, (value: S) => {
+        state = value;
+      });
+      cloneFromThrough(stateClone, place, source.state, stdAt(HASH_MAP_CLONE_FROM_STATE));
+      replaceThrough(target, new HashMap(source.keyHash, source.keyEq, state, source.build, store));
+      return undefined;
     },
   };
 }

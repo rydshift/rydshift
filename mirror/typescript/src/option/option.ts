@@ -17,11 +17,13 @@ import type { Ordering } from "../cmp/cmp.ts";
 import { stdAt } from "../lang/std-site.ts";
 import {
 	OPTION_CLONED_VALUE,
+	OPTION_CLONE_FROM_VALUE,
 	OPTION_CLONE_VALUE,
 	OPTION_EQ_VALUE,
 	OPTION_PARTIAL_CMP_VALUE,
 } from "../lang/std-locations.ts";
 import { type ArrayIter, Iter } from "../iter/iter.ts";
+import { cloneFromThrough, heldPlace, placed, replacedByClone } from "../mem/clone-from.ts";
 import { empty, of, once } from "../iter/sources.ts";
 import { writeStrFormatter } from "../fmt/fmt.ts";
 import { debugTuple as debugTupleFormatter, fieldDebugTuple, finishDebugTuple } from "../fmt/builders.ts";
@@ -336,10 +338,28 @@ export function Debug<T>(inner: Debug<T>): Debug<Option<T>> {
 		};
 	}
 
-export function Clone<T>(inner: Clone<T>): Clone<Option<T>> {
-		return {
+/**
+ * Its `clone_from` Rust's: the payload cloned from the source's where both hold one, otherwise the
+ * clone written over the place and the payload it held dropped by `dropPayload`.
+ */
+export function Clone<T>(inner: Clone<T>, dropPayload?: (value: T) => void): Clone<Option<T>> {
+		const record: Clone<Option<T>> = {
 			clone: (value) =>
 				present(value) ? some(inner.clone(unwrapSome(value), stdAt(OPTION_CLONE_VALUE))) : null,
+			cloneFrom: (target, source) => {
+				if (present(placed(target)) && present(source)) {
+					return cloneFromThrough(
+						inner,
+						heldPlace(target, (held: Option<T>) => unwrapSome<T>(held), (payload: T) => some(payload)),
+						unwrapSome<T>(source),
+						stdAt(OPTION_CLONE_FROM_VALUE),
+						dropPayload,
+					);
+				}
+				return replacedByClone(record, target, source, (replaced: Option<T>) => {
+					if (present(replaced)) dropPayload?.(unwrapSome<T>(replaced));
+				});
+			},
 		};
 	}
 

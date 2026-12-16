@@ -50,6 +50,25 @@ public enum Arrays<Held> {
             }
             return elements
         }
+
+        /// Rust's, `clone_from_slice`: each element cloned from the source's in place.
+        public static func cloneFrom(_ value: inout [Held], _ source: [Held], at location: Location) throws(Panic) {
+            for (index, from) in source.enumerated() {
+                try Element.cloneFrom(&value[index], from, at: StdLocations.current.library.arrayCloneFromElement)
+            }
+        }
+    }
+
+    /// `Clone` of an array of elements that are `Copy`, which the library's specializations copy
+    /// without their `clone`.
+    public enum CloneCopies<Element: CloneWitness>: CloneWitness where Element.Value == Held {
+        public typealias Value = [Held]
+
+        public static func clone(_ value: [Held], at location: Location) throws(Panic) -> [Held] { value }
+
+        public static func cloneFrom(_ value: inout [Held], _ source: [Held], at location: Location) throws(Panic) {
+            value = source
+        }
     }
 
     public enum Copy<Element: CopyWitness>: CopyWitness where Element.Value == Held {

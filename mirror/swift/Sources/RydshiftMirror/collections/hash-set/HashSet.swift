@@ -261,6 +261,10 @@ extension HashSet {
             HashSet(try HashMap<Held, (), Hasher>.Clone<Element, Copied<()>, State>.clone(
                 value.map, at: StdLocations.current.collections.hashMapCloneEntry))
         }
+
+        public static func cloneFrom(_ value: inout Value, _ source: Value, at location: Location) throws(Panic) {
+            try value.map.clonedFrom(source.map, Element.self, Copied<()>.self, State.self, .none)
+        }
     }
 
     /// `HashSet::default`: an empty set of the state `Making` makes, as `with_hasher` makes one.

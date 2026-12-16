@@ -251,6 +251,42 @@ fn option_sites() -> io::Result<()> {
     site("cursorEqInner", 2, 1, || {
         let _value = Cursor::new(Probe(0)) == Cursor::new(Probe(0));
     })?;
+    site("toOwnedCloneIntoValue", 12, 1, || {
+        let mut target = CloneFromProbe(0);
+        std::borrow::ToOwned::clone_into(&CloneFromProbe(1), &mut target);
+    })?;
+    site("cloneFromClone", 1, 1, || {
+        let mut target = Probe(0);
+        target.clone_from(&Probe(1));
+    })?;
+    site("optionCloneFromValue", 12, 1, || {
+        let mut target = Some(CloneFromProbe(0));
+        target.clone_from(&Some(CloneFromProbe(1)));
+    })?;
+    site("resultCloneFromOk", 12, 1, || {
+        let mut target: Result<CloneFromProbe, CloneFromProbe> = Ok(CloneFromProbe(0));
+        target.clone_from(&Ok(CloneFromProbe(1)));
+    })?;
+    site("resultCloneFromErr", 12, 1, || {
+        let mut target: Result<CloneFromProbe, CloneFromProbe> = Err(CloneFromProbe(0));
+        target.clone_from(&Err(CloneFromProbe(1)));
+    })?;
+    site("reverseCloneFromValue", 12, 1, || {
+        let mut target = Reverse(CloneFromProbe(0));
+        target.clone_from(&Reverse(CloneFromProbe(1)));
+    })?;
+    site("boxCloneFromValue", 12, 1, || {
+        let mut target = Box::new(CloneFromProbe(0));
+        target.clone_from(&Box::new(CloneFromProbe(1)));
+    })?;
+    site("boxSliceCloneFromElement", 12, 1, || {
+        let mut target: Box<[CloneFromProbe]> = Box::new([CloneFromProbe(0)]);
+        target.clone_from(&(Box::new([CloneFromProbe(1)]) as Box<[CloneFromProbe]>));
+    })?;
+    site("arrayCloneFromElement", 12, 1, || {
+        let mut target = [CloneFromProbe(0)];
+        target.clone_from(&[CloneFromProbe(1)]);
+    })?;
     site("optionEqValue", 2, 1, || {
         let _value = Some(Probe(0)) == Some(Probe(0));
     })?;

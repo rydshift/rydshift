@@ -26,7 +26,14 @@ export const StrPartialEqRustString = { eq: (left: string, right: RustString) =>
 export const PartialOrdRustString = { partialCmp: (left: RustString, right: RustString): Ordering => compare(left.text, right.text) } satisfies PartialOrd<RustString>;
 export const OrdRustString = { cmp: (left: RustString, right: RustString): Ordering => compare(left.text, right.text) } satisfies Ord<RustString>;
 export const HashRustString = { hash: (value: RustString, state: Hasher): undefined => HashStr.hash(value.text, state) } satisfies Hash<RustString>;
-export const CloneRustString = { clone: (value: RustString): RustString => from(value.text) } satisfies Clone<RustString>;
+/** Its `clone_from` Rust's, its bytes': cleared, then the source's pushed, keeping its room where that is enough. */
+export const CloneRustString = {
+	clone: (value: RustString): RustString => from(value.text),
+	cloneFrom: (target: RustString | Ref<RustString>, source: RustString): undefined => {
+		replaceThrough(target, pushStr(clear(placed(target)), source.text));
+		return undefined;
+	},
+} satisfies Clone<RustString>;
 export const DefaultRustString = { default: newString } satisfies Default<RustString>;
 export const DisplayRustString = {
 	fmt: (value: RustString, formatter: Formatter): FmtResult => DisplayStr.fmt(value.text, formatter),

@@ -23,7 +23,9 @@ extension Cow {
     }
 
     /// A borrow stays the borrow; what it owns is `to_owned` of its borrow.
-    public enum Clone<Owning: ToOwnedWitness>: CloneWitness where Owning.Value == Borrow, Owning.Owned == Owner {
+    /// Its `clone_from` Rust's: what one owns cloned into what the other owns, or the clone
+    /// written over the place and what it held dropped.
+    public enum Clone<Owning: ToOwnedWitness>: ClonesFromDropping where Owning.Value == Borrow, Owning.Owned == Owner {
         public typealias Value = Cow<Borrow, Owner>
 
         public static func clone(_ value: Cow<Borrow, Owner>, at location: Location) -> Cow<Borrow, Owner> {
@@ -31,6 +33,32 @@ extension Cow {
             case .Borrowed(let borrowed): return .Borrowed(borrowed)
             case .Owned(let owned): return .Owned(Owning.toOwned(Owning.borrow(owned), nil))
             }
+        }
+
+        public static func cloneFrom(_ value: inout Value, _ source: Value, at location: Location) {
+            cloneFrom(&value, source, dropping: nil, at: location)
+        }
+
+        public static func cloneFrom(
+            _ value: inout Value, _ source: Value, dropping: ((Value) -> Void)?,
+            at location: Location
+        ) {
+            if case .Owned(let owned) = value, case .Owned(let from) = source {
+                var held = owned
+                defer { value = .Owned(held) }
+                let place = MutRef(get: { held }, set: { (written: Owner) in held = written })
+                // A function, whose throwing is declared, where a closure's is inferred from its `try`.
+                let droppingOwned: ((Owner) -> Void)? = dropping.map { drop in
+                    func dropOwned(_ replaced: Owner) { drop(.Owned(replaced)) }
+                    return dropOwned
+                }
+                Owning.cloneInto(Owning.borrow(from), place, droppingOwned)
+                return
+            }
+            let made = clone(source, at: location)
+            let replaced = value
+            value = made
+            dropping?(replaced)
         }
     }
 

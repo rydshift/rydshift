@@ -181,15 +181,18 @@ impl<'a> TsCodegen<'_, 'a> {
 
 impl<'a> TsCodegen<'_, 'a> {
     /// `Clone::clone_from(&mut target, &source)`: the target takes a copy of the source, and
-    /// what it held is replaced.
+    /// what it held is replaced. An impl's own `clone_from` is handed `location`, and the clone
+    /// the library's makes the line it calls `clone` on.
     pub(crate) fn clone_from_call(
         &self,
         impls: &[Proof],
         arguments: &[&Expression],
+        location: Option<CallerLocation>,
         mut values: std::vec::IntoIter<JsExpression<'a>>,
         span: SpanId,
     ) -> JsExpression<'a> {
         let js = &self.js;
+        self.caller_consumed.set(true);
         let (Some(target), Some(source), Some(proof)) =
             (values.next(), values.next(), impls.first())
         else {
@@ -221,11 +224,16 @@ impl<'a> TsCodegen<'_, 'a> {
         };
         self.push(js.let_decl(&record_name, record_type, Some(record), true));
         let custom = |callee: JsExpression<'a>| {
-            js.expr_stmt(js.call(callee, [js.ident(&target_name), js.ident(&source_name)]))
+            let mut handed = vec![js.ident(&target_name), js.ident(&source_name)];
+            handed.extend(location.and_then(|location| self.caller_location(location, span)));
+            js.expr_stmt(js.call(callee, handed))
         };
         let copy = js.call(
             js.member(js.ident(&record_name), TraitMethod::Clone.as_str()),
-            [js.ident(&source_name)],
+            [
+                js.ident(&source_name),
+                self.std_location(StdPanicSite::Library(LibrarySite::CloneFromClone)),
+            ],
         );
         let replaced = self.memory_call(
             MemFunction::Replace,

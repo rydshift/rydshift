@@ -54,6 +54,7 @@ import { cloneArray, cloneChain, cloneFilter } from "../../iter/clone.ts";
 import { stdAt } from "../../lang/std-site.ts";
 import { HASH_MAP_EQUIVALENT_KEY, MAP_FOLD_FOLD, MAP_SIZE_HINT_SIZE_HINT } from "../../lang/std-locations.ts";
 import { cloneShared } from "../../lang/closure.ts";
+import { placed } from "../../mem/clone-from.ts";
 import { debugSet as debugSetFormatter, entriesDebugSet, finishDebugList } from "../../fmt/builders.ts";
 
 export class HashSet<T, S> implements Iterable<T> {
@@ -331,7 +332,10 @@ export function CloneHashSet<T, S>(element: Clone<T>, stateClone: Clone<S>, drop
     stateClone,
     dropElement === undefined ? undefined : { key: dropElement },
   );
-  return { clone: (source) => new HashSet(maps.clone(source.map)) };
+  return {
+    clone: (source) => new HashSet(maps.clone(source.map)),
+    cloneFrom: (target, source) => maps.cloneFrom?.(placed(target).map, source.map),
+  };
 }
 
 export function DebugHashSet<T, S>(element: Debug<T>): Debug<HashSet<T, S>> {

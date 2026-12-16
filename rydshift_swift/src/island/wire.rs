@@ -5,6 +5,7 @@
 //! written or read, so making one never recurses.
 
 mod collections;
+mod parts;
 mod records;
 
 use rydshift_ir::types::Tys;

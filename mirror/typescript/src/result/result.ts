@@ -12,6 +12,8 @@ import { stdAt } from "../lang/std-site.ts";
 import {
 	RESULT_CLONED_VALUE,
 	RESULT_CLONE_ERR,
+	RESULT_CLONE_FROM_ERR,
+	RESULT_CLONE_FROM_OK,
 	RESULT_CLONE_OK,
 	RESULT_EQ_ERR,
 	RESULT_EQ_OK,
@@ -34,6 +36,7 @@ import {
 	finishDebugTuple,
 } from "../fmt/builders.ts";
 import { empty, of, once } from "../iter/sources.ts";
+import { cloneFromThrough, heldPlace, placed, replacedByClone } from "../mem/clone-from.ts";
 
 export type Result<T, E> = { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: E };
 
@@ -202,7 +205,41 @@ export function Debug<T, E>(okRecord: Debug<T>, errorRecord: Debug<E>): Debug<Re
 /** The `Debug` of a `ControlFlow`, held as the result of what it continues with and what it breaks with. */
 export function DebugControlFlow<C, B>(continueRecord: Debug<C>, breakRecord: Debug<B>): Debug<Result<C, B>> { return { fmt: (value, formatter) => { if (value.ok) finishDebugTuple(fieldDebugTuple(debugTupleFormatter(formatter, "Continue"), value.value, continueRecord)); else finishDebugTuple(fieldDebugTuple(debugTupleFormatter(formatter, "Break"), value.error, breakRecord)); } }; }
 
-export function Clone<T, E>(okRecord: Clone<T>, errorRecord: Clone<E>): Clone<Result<T, E>> { return { clone: (value) => value.ok ? { ok: true, value: okRecord.clone(value.value, stdAt(RESULT_CLONE_OK)) } : { ok: false, error: errorRecord.clone(value.error, stdAt(RESULT_CLONE_ERR)) } }; }
+/** `Clone` of a `ControlFlow`, which derives it: its `clone_from` the provided one. */
+export function CloneControlFlow<T, E>(okRecord: Clone<T>, errorRecord: Clone<E>): Clone<Result<T, E>> {
+	return { clone: Clone(okRecord, errorRecord).clone };
+}
+
+/**
+ * Its `clone_from` Rust's: the payload cloned from the source's where both are of one variant,
+ * otherwise the clone written over the place and the payload it held dropped.
+ */
+export function Clone<T, E>(
+	okRecord: Clone<T>,
+	errorRecord: Clone<E>,
+	dropOk?: (value: T) => void,
+	dropErr?: (error: E) => void,
+): Clone<Result<T, E>> {
+	const record: Clone<Result<T, E>> = {
+		clone: (value) => value.ok ? { ok: true, value: okRecord.clone(value.value, stdAt(RESULT_CLONE_OK)) } : { ok: false, error: errorRecord.clone(value.error, stdAt(RESULT_CLONE_ERR)) },
+		cloneFrom: (target, source) => {
+			const held = placed(target);
+			if (held.ok && source.ok) {
+				const place = heldPlace(target, (value: Result<T, E>) => value.ok ? value.value : held.value, (value: T): Result<T, E> => ({ ok: true, value }));
+				return cloneFromThrough(okRecord, place, source.value, stdAt(RESULT_CLONE_FROM_OK), dropOk);
+			}
+			if (!held.ok && !source.ok) {
+				const place = heldPlace(target, (value: Result<T, E>) => value.ok ? held.error : value.error, (error: E): Result<T, E> => ({ ok: false, error }));
+				return cloneFromThrough(errorRecord, place, source.error, stdAt(RESULT_CLONE_FROM_ERR), dropErr);
+			}
+			return replacedByClone(record, target, source, (replaced: Result<T, E>) => {
+				if (replaced.ok) dropOk?.(replaced.value);
+				else dropErr?.(replaced.error);
+			});
+		},
+	};
+	return record;
+}
 
 export function Hash<T, E>(okRecord: Hash<T>, errorRecord: Hash<E>): Hash<Result<T, E>> { return { hash: (value, state: Hasher) => { writeIsizeHasher(state, value.ok ? 0 : 1); if (value.ok) okRecord.hash(value.value, state); else errorRecord.hash(value.error, state); return undefined; } }; }
 

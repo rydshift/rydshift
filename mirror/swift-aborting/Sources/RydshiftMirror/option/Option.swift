@@ -13,13 +13,34 @@ public enum Option<Subject> {
         }
     }
 
-    public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == Subject {
+    /// Its `clone_from` Rust's: one payload cloned from the other's, or the clone written over the
+    /// place and what it held dropped.
+    public enum Clone<Element: CloneWitness>: ClonesFromDropping where Element.Value == Subject {
         public typealias Value = Subject?
 
         public static func clone(_ value: Subject?, at location: Location) -> Subject? {
             guard let payload = value else { return nil }
             return Element.clone(
                 payload, at: StdLocations.current.library.optionCloneValue)
+        }
+
+        public static func cloneFrom(_ value: inout Subject?, _ source: Subject?, at location: Location) {
+            cloneFrom(&value, source, dropping: nil, at: location)
+        }
+
+        public static func cloneFrom(
+            _ value: inout Subject?, _ source: Subject?, dropping: ((Subject?) -> Void)?,
+            at location: Location
+        ) {
+            if var payload = value, let from = source {
+                defer { value = payload }
+                Element.cloneFrom(&payload, from, at: StdLocations.current.library.optionCloneFromValue)
+                return
+            }
+            let made = clone(source, at: location)
+            let replaced = value
+            value = made
+            dropping?(replaced)
         }
     }
 

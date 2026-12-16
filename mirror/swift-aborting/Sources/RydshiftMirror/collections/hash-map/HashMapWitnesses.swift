@@ -42,6 +42,10 @@ extension HashMap {
             }
             return HashMap(state, value.hashOf, value.keyEq, table)
         }
+
+        public static func cloneFrom(_ value: inout Value, _ source: Value, at location: Location) {
+            value.clonedFrom(source, Key.self, Valued.self, State.self, .none)
+        }
     }
 
     /// `HashMap::default`: an empty map of the state `Making` makes, as `with_hasher` makes one.

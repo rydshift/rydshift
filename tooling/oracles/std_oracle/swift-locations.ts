@@ -45,17 +45,38 @@ export function field(variant: string): string {
 	return `${variant.charAt(0).toLowerCase()}${variant.slice(1)}`;
 }
 
-/** The sites `family` declares, in order: each variant of its `sites!` enum. */
+/** The sites `family` declares, in order: each variant of its `sites!` enum. A family that is a
+ * directory declares the enum in `mod.rs`, and the macro it wraps it in adds the other files'. */
 export async function declared(family: Family): Promise<string[]> {
-	const source = await Deno.readTextFile(new URL(`rydshift_ir/src/std_sites/${family}.rs`, ROOT));
-	const body = source.slice(source.indexOf("pub enum"));
+	const directory = new URL(`rydshift_ir/src/std_sites/${family}/`, ROOT);
+	const files: URL[] = [];
+	try {
+		const others: string[] = [];
+		for await (const entry of Deno.readDir(directory)) {
+			if (entry.isFile && entry.name.endsWith(".rs") && entry.name !== "mod.rs") others.push(entry.name);
+		}
+		files.push(new URL("mod.rs", directory), ...others.sort().map((name) => new URL(name, directory)));
+	} catch (error) {
+		if (!(error instanceof Deno.errors.NotFound)) throw error;
+		files.push(new URL(`rydshift_ir/src/std_sites/${family}.rs`, ROOT));
+	}
+	const variants: string[] = [];
+	for (const file of files) variants.push(...enumerated(family, await Deno.readTextFile(file)));
+	return variants;
+}
+
+/** The variants the last enum `source` writes lists, past what a macro splices into it. */
+function enumerated(family: Family, source: string): string[] {
+	const start = source.lastIndexOf("pub enum");
+	if (start < 0) return [];
+	const body = source.slice(start);
 	const open = body.indexOf("{");
 	const close = body.indexOf("}");
 	if (open < 0 || close < open) throw new Error(`the sites of ${family} declare no enum`);
 	const variants: string[] = [];
 	for (const line of body.slice(open + 1, close).split("\n")) {
 		const trimmed = line.trim();
-		if (trimmed === "" || trimmed.startsWith("//")) continue;
+		if (trimmed === "" || trimmed.startsWith("//") || trimmed.startsWith("$")) continue;
 		const matched = /^([A-Z][A-Za-z0-9]*),$/.exec(trimmed);
 		if (matched === null || matched[1] === undefined) {
 			throw new Error(`a site of ${family} the generator cannot read: ${trimmed}`);

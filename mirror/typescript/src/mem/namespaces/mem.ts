@@ -16,3 +16,4 @@ export {
 	takeObject,
 	takeArray,
 } from "../mem.ts";
+export { CloneBox, CloneProvided } from "../clone-from.ts";

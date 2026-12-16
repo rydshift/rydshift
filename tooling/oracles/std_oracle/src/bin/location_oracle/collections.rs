@@ -105,6 +105,34 @@ impl Clone for OracleState {
     }
 }
 
+/// A hasher's state whose `clone_from` is its own and tracks its caller, which trips.
+struct CloneFromState {
+    marker: CloneFromValue,
+    state: RandomState,
+}
+
+impl Clone for CloneFromState {
+    fn clone(&self) -> Self {
+        Self {
+            marker: self.marker.clone(),
+            state: self.state.clone(),
+        }
+    }
+
+    #[track_caller]
+    fn clone_from(&mut self, source: &Self) {
+        self.marker.clone_from(&source.marker);
+    }
+}
+
+impl BuildHasher for CloneFromState {
+    type Hasher = <RandomState as BuildHasher>::Hasher;
+
+    fn build_hasher(&self) -> Self::Hasher {
+        self.state.build_hasher()
+    }
+}
+
 impl BuildHasher for OracleState {
     type Hasher = <RandomState as BuildHasher>::Hasher;
 
@@ -170,6 +198,7 @@ pub(super) fn field(name: &str) -> Option<&'static str> {
         "hashMapDisjointDuplicate" => Some("collections.hashMapDisjointDuplicate"),
         "hashMapEqValue" => Some("collections.hashMapEqValue"),
         "hashMapCloneState" => Some("collections.hashMapCloneState"),
+        "hashMapCloneFromState" => Some("collections.hashMapCloneFromState"),
         "hashMapCloneEntry" => Some("collections.hashMapCloneEntry"),
         "vecDequeContainsElement" => Some("collections.vecDequeContainsElement"),
         "linkedListContainsElement" => Some("collections.linkedListContainsElement"),
@@ -332,6 +361,17 @@ pub(super) fn record() -> io::Result<()> {
         panicking(1, || {
             let _cloned = map.clone();
         });
+    })?;
+    super::record_caught("hashMapCloneFromState", || {
+        let mut map = HashMap::<u8, u8, CloneFromState>::with_hasher(CloneFromState {
+            marker: CloneFromValue(0),
+            state: RandomState::new(),
+        });
+        let source = HashMap::<u8, u8, CloneFromState>::with_hasher(CloneFromState {
+            marker: CloneFromValue(1),
+            state: RandomState::new(),
+        });
+        panicking(1, || map.clone_from(&source));
     })?;
     super::record_caught("hashMapCloneEntry", || {
         let map = HashMap::from([(0_u8, OracleValue(1))]);

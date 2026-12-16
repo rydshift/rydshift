@@ -82,8 +82,36 @@ extension RustResult {
         }
     }
 
-    public enum Clone<Held: CloneWitness, Failure: CloneWitness>: CloneWitness
+    /// Its `clone_from` Rust's: a payload cloned from the other's of the same variant, or the
+    /// clone written over the place and what it held dropped.
+    public enum Clone<Held: CloneWitness, Failure: CloneWitness>: ClonesFromDropping
     where Held.Value == Element, Failure.Value == FailureType {
+        public static func cloneFrom(
+            _ value: inout RustResult<Element, FailureType>, _ source: RustResult<Element, FailureType>,
+            at location: Location
+        ) throws(Panic) {
+            try cloneFrom(&value, source, dropping: nil, at: location)
+        }
+
+        public static func cloneFrom(
+            _ value: inout RustResult<Element, FailureType>, _ source: RustResult<Element, FailureType>,
+            dropping: ((RustResult<Element, FailureType>) throws(Panic) -> Void)?, at location: Location
+        ) throws(Panic) {
+            switch (value, source) {
+            case (.ok(var held), .ok(let from)):
+                defer { value = .ok(held) }
+                try Held.cloneFrom(&held, from, at: StdLocations.current.library.resultCloneFromOk)
+            case (.err(var failure), .err(let from)):
+                defer { value = .err(failure) }
+                try Failure.cloneFrom(&failure, from, at: StdLocations.current.library.resultCloneFromErr)
+            case (.ok, .err), (.err, .ok):
+                let made = try clone(source, at: location)
+                let replaced = value
+                value = made
+                try dropping?(replaced)
+            }
+        }
+
         public typealias Value = RustResult<Element, FailureType>
 
         public static func clone(_ value: RustResult<Element, FailureType>, at location: Location) throws(Panic) -> RustResult<Element, FailureType> {

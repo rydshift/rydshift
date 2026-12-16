@@ -26,6 +26,11 @@ extension Reverse {
         public static func clone(_ value: Reverse<Element>, at location: Location) throws(Panic) -> Reverse<Element> {
             Reverse(try Held.clone(value._0, at: StdLocations.current.library.reverseCloneValue))
         }
+
+        /// Rust's: what it holds cloned from what the source holds.
+        public static func cloneFrom(_ value: inout Reverse<Element>, _ source: Reverse<Element>, at location: Location) throws(Panic) {
+            try Held.cloneFrom(&value._0, source._0, at: StdLocations.current.library.reverseCloneFromValue)
+        }
     }
 
     public enum Copy<Held: CopyWitness>: CopyWitness where Held.Value == Element {

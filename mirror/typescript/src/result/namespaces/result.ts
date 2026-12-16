@@ -42,5 +42,6 @@ export {
 	Debug,
 	DebugControlFlow,
 	Clone,
+	CloneControlFlow,
 	Hash,
 } from "../result.ts";

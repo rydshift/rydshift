@@ -7,6 +7,7 @@ use rydshift_ir::std_item::clone::CloneFunction;
 use rydshift_ir::std_sites::LibrarySite;
 use rydshift_ir::symbol::{SpanId, StdPanicSite};
 use rydshift_ir::types::Type;
+use rydshift_ir::types::clone_from::StdCloneFrom;
 
 use crate::SwiftCodegen;
 use crate::body::Lowering;
@@ -132,7 +133,7 @@ impl<'ir> Lowering<'ir, '_> {
         if !self.module.clones_from_by_default(proof) || object_uses_witness {
             let witness = self.witness(proof, span)?;
             let mut values = self.operands([target, source].into_iter(), out)?;
-            if object_uses_witness {
+            if object {
                 let place = values.first_mut()?;
                 *place = self.object_reference(place.clone(), pointee, span)?;
             }
@@ -337,7 +338,9 @@ impl SwiftCodegen<'_> {
                         })
                     })
             }
-            ProofSource::Standard | ProofSource::Builtin => standard_only(&proof.trait_ref.self_ty),
+            ProofSource::Standard | ProofSource::Builtin => {
+                proof.trait_ref.self_ty.std_clone_from() == StdCloneFrom::Provided
+            }
             ProofSource::EnclosingBound { .. }
             | ProofSource::AssociatedTypeBound { .. }
             | ProofSource::Vtable { .. }

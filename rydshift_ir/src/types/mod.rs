@@ -10,6 +10,7 @@ use super::host::HostType;
 use super::std_item::{StdTrait, StdType};
 use super::symbol::SymbolId;
 
+pub mod clone_from;
 pub mod constants;
 pub mod flags;
 pub mod folded;

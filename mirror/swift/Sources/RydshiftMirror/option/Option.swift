@@ -12,7 +12,9 @@ public enum Option<Subject> {
         }
     }
 
-    public enum Clone<Element: CloneWitness>: CloneWitness where Element.Value == Subject {
+    /// Its `clone_from` Rust's: one payload cloned from the other's, or the clone written over the
+    /// place and what it held dropped.
+    public enum Clone<Element: CloneWitness>: ClonesFromDropping where Element.Value == Subject {
         public typealias Value = Subject?
 
         public static func clone(_ value: Subject?, at location: Location) throws(Panic) -> Subject? {

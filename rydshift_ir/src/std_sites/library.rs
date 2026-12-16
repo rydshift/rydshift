@@ -238,6 +238,19 @@ sites! {
         CursorCloneInner,
         CursorCloneFromInner,
         CursorEqInner,
+        /// `clone_into`'s `clone_from` of a value's own, and the `clone` of the `clone_from` a
+        /// value does not override.
+        ToOwnedCloneIntoValue,
+        CloneFromClone,
+        /// The `clone_from` of what an `Option`, a `Result`, a `Reverse` and a `Box` hold, and of
+        /// an array's elements, which their own `clone_from` calls.
+        OptionCloneFromValue,
+        ResultCloneFromOk,
+        ResultCloneFromErr,
+        ReverseCloneFromValue,
+        BoxCloneFromValue,
+        BoxSliceCloneFromElement,
+        ArrayCloneFromElement,
         /// `env::Args`' `next` and `next_back` of an argument, and `env::Vars`' `next` of a
         /// variable's name and of its value, that is not UTF-8.
         EnvArgsNext,

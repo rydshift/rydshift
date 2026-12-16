@@ -6,6 +6,7 @@ use crate::body::{Block, Body, Statement};
 use crate::coercion::CoercionKind;
 use crate::expression::{Expression, ExpressionKind};
 use crate::pattern::Pattern;
+use crate::std_item::StdType;
 use crate::symbol::LocalId;
 use crate::types::Type;
 use crate::walk_ref::visit_expression;

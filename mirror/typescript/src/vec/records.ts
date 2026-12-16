@@ -1,4 +1,6 @@
 import { cloneEach, dropEach } from "./element.ts";
+import { cloneIntoSlice, copyIntoSlice } from "../borrow/clone-into.ts";
+import { placed, replacedByClone } from "../mem/clone-from.ts";
 import { unwinding } from "../lang/panic.ts";
 import type {
   Clone,
@@ -12,11 +14,14 @@ import type {
 import type { Formatter } from "../fmt/fmt.ts";
 import type { Hasher } from "../hash/hash.ts";
 import type { Ordering } from "../cmp/cmp.ts";
-import { checked, type Slice } from "./indexing.ts";
+import { checked, cloneFromSlice, type Slice } from "./indexing.ts";
 import { debugList as debugListFormatter, entriesDebugList, finishDebugList } from "../fmt/builders.ts";
 import { writeLengthPrefix as writeLengthPrefixHasher } from "../hash/hash.ts";
 import { stdAt } from "../lang/std-site.ts";
 import {
+	ARRAY_CLONE_ELEMENT,
+	ARRAY_CLONE_FROM_ELEMENT,
+	BOX_SLICE_CLONE_FROM_ELEMENT,
 	PARTIAL_EQ_NE_EQ,
 	SLICE_NE_ELEMENT,
 	SLICE_PARTIAL_COMPARE_ELEMENT,
@@ -130,6 +135,72 @@ export function Hash<T>(element: Hash<T>): Hash<T[]> {
 export function Clone<T>(element: Clone<T>, dropElement?: (value: T) => void, site: Location = stdAt(VEC_CLONE_ELEMENT)): Clone<T[]> {
   return {
     clone: (values) => made(cloneEach(values, (value) => element.clone(value, site), dropElement), layoutOf(values)),
+  };
+}
+
+/** `Clone` of a vector: its `clone_from` Rust's, the `clone_into` of the source's elements. */
+export function CloneVec<T>(element: Clone<T>, dropElement?: (value: T) => void): Clone<T[]> {
+  return {
+    ...Clone(element, dropElement),
+    cloneFrom: (target, source) => cloneIntoSlice(element, source, target, dropElement),
+  };
+}
+
+/** `Clone` of an array: its `clone_from` Rust's, `clone_from_slice`, each element's in place. */
+export function CloneArray<T>(element: Clone<T>, dropElement?: (value: T) => void): Clone<T[]> {
+  return {
+    ...Clone(element, dropElement, stdAt(ARRAY_CLONE_ELEMENT)),
+    cloneFrom: (target, source) =>
+      cloneFromSlice(placed(target), source, element, dropElement, stdAt(ARRAY_CLONE_FROM_ELEMENT)),
+  };
+}
+
+/**
+ * `Clone` of an array of elements that are `Copy`, which the library's specializations copy
+ * without their `clone`, by `copy` where a copy is not the value itself.
+ */
+export function CloneArrayCopies<T>(copy?: (value: T) => T): Clone<T[]> {
+  const copied = (values: readonly T[]): T[] => copy === undefined ? [...values] : values.map(copy);
+  return {
+    clone: (values) => made(copied(values), layoutOf(values)),
+    cloneFrom: (target, source) => {
+      const values = placed(target);
+      copied(source).forEach((value, index) => {
+        values[index] = value;
+      });
+      return undefined;
+    },
+  };
+}
+
+/**
+ * `Clone` of a boxed slice, its `to_vec`: its `clone_from` Rust's, of the source's length each
+ * element's in place, otherwise the clone written over the place and its elements dropped.
+ */
+export function CloneBoxedSlice<T>(element: Clone<T>, dropElement?: (value: T) => void): Clone<T[]> {
+  const record = Clone(element, dropElement);
+  return {
+    ...record,
+    cloneFrom: (target, source) => {
+      const values = placed(target);
+      if (values.length === source.length) {
+        return cloneFromSlice(values, source, element, dropElement, stdAt(BOX_SLICE_CLONE_FROM_ELEMENT));
+      }
+      return replacedByClone(record, target, source, (replaced: T[]) => {
+        if (dropElement !== undefined) dropEach(replaced, dropElement);
+      });
+    },
+  };
+}
+
+/**
+ * `Clone` of a vector of elements that are `Copy`, whose `clone_from` copies them, by `copy`
+ * where a copy is not the value itself.
+ */
+export function CloneCopies<T>(element: Clone<T>, copy?: (value: T) => T): Clone<T[]> {
+  return {
+    ...Clone(element),
+    cloneFrom: (target, source) => copyIntoSlice(source, target, copy),
   };
 }
 

@@ -12,6 +12,8 @@ import { made } from "../vec/capacity.ts";
 import { toVec } from "../vec/basics.ts";
 import { RustString } from "../string/rust-string.ts";
 import { from as fromRustString } from "../string/basics.ts";
+import { heldPlace, placed, replacedByClone } from "../mem/clone-from.ts";
+import { cloneInto } from "./clone-into.ts";
 
 /**
  * `alloc::borrow::Cow`: a borrow of `B`, or the value that owns one, which the `ToOwned` of `B`
@@ -90,12 +92,30 @@ function borrowed<B, O>(self: Cow<B, NoInfer<O>>, owned: ToOwned<B, O>): B {
 	return self.tag === "Borrowed" ? self[0] : owned.owned_0.borrow(self[0]);
 }
 
-/** `Clone`: a borrow stays the borrow; an owned value is `to_owned` of its borrow. */
+/**
+ * `Clone`: a borrow stays the borrow; an owned value is `to_owned` of its borrow. Its `clone_from`
+ * is Rust's: what one owns cloned into what the other owns, otherwise the clone written over the
+ * place and what it owned dropped.
+ */
 export function Clone<B, O>(owned: ToOwned<B, O>): Clone<Cow<B, O>> {
-	return {
+	const record: Clone<Cow<B, O>> = {
 		clone: (value) => value.tag === "Borrowed"
 			? { tag: "Borrowed", 0: value[0] }
 			: { tag: "Owned", 0: owned.toOwned(borrowed(value, owned)) },
+		cloneFrom: (target, source) => {
+			const held = placed(target);
+			if (held.tag === "Owned" && source.tag === "Owned") {
+				const place = heldPlace(
+					target,
+					(value: Cow<B, O>) => value.tag === "Owned" ? value[0] : held[0],
+					(value: O): Cow<B, O> => ({ tag: "Owned", 0: value }),
+				);
+				return cloneInto(owned, borrowed(source, owned), place);
+			}
+			return replacedByClone(record, target, source, (replaced: Cow<B, O>) => {
+				if (replaced.tag === "Owned") owned.Owned_drop?.(replaced[0]);
+			});
+		},
 	};
 }
 

@@ -112,13 +112,14 @@ public protocol CloneWitness {
 }
 
 extension CloneWitness {
-    /// `Clone::clone_from`'s default replaces the target with a clone of the source.
+    /// `Clone::clone_from`'s default replaces the target with a clone of the source, made on the
+    /// library's line.
     public static func cloneFrom(
         _ value: inout Value,
         _ source: Value,
         at location: Location
     ) {
-        value = clone(source, at: location)
+        value = clone(source, at: StdLocations.current.library.cloneFromClone)
     }
 
     /// Calls an overridden `clone_from` through a Rust mutable reference, writing back even when

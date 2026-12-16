@@ -199,6 +199,13 @@ public final class RustString {
         public static func clone(_ value: RustString, at location: Location) -> RustString {
             RustString(bytes: value.bytes, cap: Swift.UInt(value.bytes.count))
         }
+
+        /// Rust's, its bytes' `clone_from`: cleared, then the source's pushed, keeping its room
+        /// where that is enough.
+        public static func cloneFrom(_ value: inout RustString, _ source: RustString, at location: Location) {
+            value.clear()
+            value.pushStr(source.str)
+        }
     }
 
     public enum PartialEq: PartialEqWitness {

@@ -110,6 +110,11 @@ extension Box {
         public static func clone(_ value: Box<Subject>, at location: Location) throws(Panic) -> Box<Subject> {
             Box(try Held.clone(value.value, at: StdLocations.current.library.boxCloneValue))
         }
+
+        /// Rust's: what it holds cloned from what the source holds, in place.
+        public static func cloneFrom(_ value: inout Box<Subject>, _ source: Box<Subject>, at location: Location) throws(Panic) {
+            try Held.cloneFrom(&value.value, source.value, at: StdLocations.current.library.boxCloneFromValue)
+        }
     }
 
     /// `Clone` of a boxed slice: `to_vec` of its elements, boxed.
@@ -120,6 +125,10 @@ extension Box {
         public static func clone(_ value: Box<Subject>, at location: Location) throws(Panic) -> Box<Subject> {
             Box(try Vec<Element.Value>.clonedElements(
                 value.value, Element.self, at: StdLocations.current.collections.vecCloneElement)[...])
+        }
+
+        public static func cloneFrom(_ value: inout Box<Subject>, _ source: Box<Subject>, at location: Location) throws(Panic) {
+            try clonedFrom(&value, source, Element.self, nil)
         }
     }
 
@@ -135,6 +144,33 @@ extension Box {
             ) { (element: Element.Value) throws(Panic) in
                 try Glue.drop(element)
             }[...])
+        }
+
+        public static func cloneFrom(_ value: inout Box<Subject>, _ source: Box<Subject>, at location: Location) throws(Panic) {
+            try clonedFrom(&value, source, Element.self) { (element: Element.Value) throws(Panic) in
+                try Glue.drop(element)
+            }
+        }
+    }
+
+    /// A boxed slice's `clone_from`, Rust's: of the source's length, each element cloned from the
+    /// source's in place; otherwise the clone written over the place and its elements dropped.
+    static func clonedFrom<Element: CloneWitness>(
+        _ value: inout Box<Subject>, _ source: Box<Subject>, _ cloning: Element.Type,
+        _ dropping: ((Element.Value) throws(Panic) -> Void)?
+    ) throws(Panic) where Subject == ArraySlice<Element.Value> {
+        guard value.value.count == source.value.count else {
+            let made = Box(try Vec<Element.Value>.clonedElements(
+                source.value, Element.self, at: StdLocations.current.collections.vecCloneElement, dropping)[...])
+            let replaced = value
+            value = made
+            if let dropping { try Panics.dropAll(replaced.value, dropping) }
+            return
+        }
+        let start = value.value.startIndex
+        for (offset, from) in source.value.enumerated() {
+            try Element.cloneFrom(
+                &value.value[start + offset], from, at: StdLocations.current.library.boxSliceCloneFromElement)
         }
     }
 

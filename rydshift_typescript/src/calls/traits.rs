@@ -1,7 +1,9 @@
 //! Runtime records assembled from nested implementation proofs.
 
+mod clones;
 mod namespaces;
 
+use self::clones::held_clone;
 use self::namespaces::nested_std_namespace;
 
 use oxc_ast::ast::Expression as JsExpression;
@@ -199,6 +201,9 @@ impl<'a> TsCodegen<'_, 'a> {
         // A clone that panics drops the clones already made, with their glue.
         let glue = |part: Option<&Type>| part.and_then(|part| self.drop_function(part));
         match ty.peel_references() {
+            held if cloning && held_clone(held) => {
+                self.held_clone_record(held, records.into_iter().next()?, span)
+            }
             Type::Tuple(parts) => {
                 let mut arguments = vec![self.js.array(records)];
                 if cloning && parts.iter().any(|part| self.needs_drop(part)) {
@@ -349,9 +354,15 @@ impl<'a> TsCodegen<'_, 'a> {
                             | StdType::HashSet
                             | StdType::BTreeSet
                             | StdType::LinkedList
+                            | StdType::Option
+                            | StdType::Reverse
                     )
                 {
                     records.extend(glue(arguments.first()));
+                } else if cloning && *std_type == StdType::Result {
+                    // `clone_from` drops the payload of the variant it replaces.
+                    records.push(glue(arguments.first()).unwrap_or_else(|| self.js.undefined()));
+                    records.extend(glue(arguments.get(1)));
                 }
                 let member_name = if member == TraitRecordMember::Default
                     && *std_type == StdType::Atomic
@@ -367,6 +378,9 @@ impl<'a> TsCodegen<'_, 'a> {
                     "DefaultPtr"
                 } else if member == TraitRecordMember::Debug && *std_type == StdType::ControlFlow {
                     "DebugControlFlow"
+                } else if cloning && *std_type == StdType::ControlFlow {
+                    // It derives `Clone`: its `clone_from` is the provided one.
+                    "CloneControlFlow"
                 } else if member == TraitRecordMember::Display
                     && *std_type == StdType::Cow
                     && arguments.first() == Some(&Type::Str)

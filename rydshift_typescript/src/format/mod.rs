@@ -289,7 +289,10 @@ impl<'a> TsCodegen<'_, 'a> {
                 self.clone_call(impls, arguments, location, span, values)
             }
             StdItem::Clone(CloneFunction::CloneFrom) => {
-                self.clone_from_call(impls, arguments, values, span)
+                let location = impls
+                    .first()
+                    .and_then(|proof| self.record_caller(proof, caller, site));
+                self.clone_from_call(impls, arguments, location, values, span)
             }
             StdItem::Clone(CloneFunction::Default) => {
                 let Some(record) = impls
