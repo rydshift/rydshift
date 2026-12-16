@@ -77,12 +77,11 @@ impl<'ir> Lowering<'ir, '_> {
                 let owned = self.value(inner, out)?;
                 return Some(Runtime::MutSlice.value().call_labelled("boxed", owned));
             }
-            // Every other slice is lent through its reference or indexing operation before here.
-            self.module.error(
-                span,
-                "rydshift: a direct mutable slice borrow reached value lowering after lending",
-            );
-            return None;
+            // Any other is held by value where Swift names it, as the last field of an unsized
+            // struct is, and its elements are lent through that place.
+            let target = self.place(place, out)?;
+            let reference = self.place_reference(target, &place.ty, span)?;
+            return Some(Runtime::MutSlice.value().call_labelled("slice", reference));
         }
         let target = self.place(place, out)?;
         self.place_reference(target, &place.ty, span)
@@ -237,7 +236,11 @@ impl<'ir> Lowering<'ir, '_> {
     }
 
     /// The parameter declared the `inout` place itself that `inner` names, through any copy of it.
-    pub(super) fn inout_reference(&self, inner: &Expression, span: SpanId) -> Option<SwiftExpression> {
+    pub(super) fn inout_reference(
+        &self,
+        inner: &Expression,
+        span: SpanId,
+    ) -> Option<SwiftExpression> {
         if let ExpressionKind::Copy { operand, .. } = &inner.kind {
             return self.inout_reference(operand, span);
         }

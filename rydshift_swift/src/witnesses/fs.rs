@@ -10,7 +10,7 @@ use rydshift_ir::types::Type;
 
 use super::runtime_type;
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{FsName, Runtime};
 use crate::swift::Type as SwiftType;
 
 /// The name of the runtime's witness of `trait_id` a type of `std::fs` has. `TryLockError`'s
@@ -42,15 +42,15 @@ impl SwiftCodegen<'_> {
             return None;
         };
         let runtime = match fs {
-            FsType::File => Runtime::FsFile,
-            FsType::OpenOptions => Runtime::FsOpenOptions,
-            FsType::Metadata => Runtime::FsMetadata,
-            FsType::FileType => Runtime::FsFileType,
-            FsType::Permissions => Runtime::FsPermissions,
-            FsType::DirEntry => Runtime::FsDirEntry,
-            FsType::DirBuilder => Runtime::FsDirBuilder,
-            FsType::FileTimes => Runtime::FsFileTimes,
-            FsType::TryLockError => Runtime::FsTryLockError,
+            FsType::File => Runtime::Fs(FsName::File),
+            FsType::OpenOptions => Runtime::Fs(FsName::OpenOptions),
+            FsType::Metadata => Runtime::Fs(FsName::Metadata),
+            FsType::FileType => Runtime::Fs(FsName::FileType),
+            FsType::Permissions => Runtime::Fs(FsName::Permissions),
+            FsType::DirEntry => Runtime::Fs(FsName::DirEntry),
+            FsType::DirBuilder => Runtime::Fs(FsName::DirBuilder),
+            FsType::FileTimes => Runtime::Fs(FsName::FileTimes),
+            FsType::TryLockError => Runtime::Fs(FsName::TryLockError),
         };
         named(trait_id).map(|name| runtime_type(runtime, Vec::new()).member(name, Vec::new()))
     }

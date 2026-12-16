@@ -34,17 +34,17 @@ public final class Waker: @unchecked Sendable {
     /// `waker_fn`: a waker that calls `wakeup`, which `dropping` drops with the last of its clones.
     public convenience init(
         calling wakeup: @escaping () throws(Panic) -> Void,
-        dropping: ((() throws(Panic) -> Void) throws(Panic) -> Void)? = nil
+        dropping: ((@escaping () throws(Panic) -> Void) throws(Panic) -> Void)? = nil
     ) {
         self.init(CalledByWakers(wakeup, dropping: dropping), CalledByWakers.table)
     }
 
     /// `Waker::from(arc)`, which `Waking` wakes, and `dropping` drops what the last `Arc` held.
     public convenience init<Waking: WakeWitness>(
-        shared: Rc<Waking.Value>, by waking: Waking.Type,
+        shared: Rc<Waking.Value>, by waking: Waking.Type, cloned: ClonedTable,
         dropping: ((Waking.Value) throws(Panic) -> Void)? = nil
     ) {
-        self.init(raw: RawWaker(shared: shared, by: waking, dropping: dropping))
+        self.init(raw: RawWaker(shared: shared, by: waking, cloned: cloned, dropping: dropping))
     }
 
     /// `Waker::noop`.
@@ -119,6 +119,22 @@ public final class Waker: @unchecked Sendable {
 
         public static func clone(_ value: Waker, at location: Location) throws(Panic) -> Waker {
             Waker(raw: try value.raw.vtable.clone.function(value.raw.data))
+        }
+
+        /// Rust's: a clone of `source` in its place unless it wakes the same task, and the waker
+        /// it held dropped once the clone is there.
+        public static func cloneFrom(_ value: inout Waker, _ source: Waker, at location: Location) throws(Panic) {
+            if value.willWake(source) { return }
+            let made = try clone(source, at: location)
+            let replaced = value
+            value = made
+            try replaced.drop()
+        }
+
+        public static func cloneFrom(_ value: MutRef<Waker>, _ source: Waker, at location: Location) throws(Panic) {
+            var held = value.value
+            defer { value.value = held }
+            try cloneFrom(&held, source, at: location)
         }
     }
 

@@ -65,6 +65,19 @@ impl SwiftCodegen<'_> {
         )
     }
 
+    /// Whether a shared reference to `pointee` keeps the place it was made of, with its address:
+    /// one to a value Swift holds by value whose address the crate reads (`body/addressed_references.rs`).
+    pub(crate) fn addressed_pointee(&self, pointee: &Type) -> bool {
+        self.context.addressed.own().holds(pointee)
+            && matches!(self.pointer_addressing(pointee), Some(Addressing::Valued))
+    }
+
+    /// Whether `pointee` is a slice whose address the crate reads where an array was borrowed as
+    /// it, which the array's storage then gives (`body/coercions.rs`).
+    pub(crate) fn addressed_slice(&self, pointee: &Type) -> bool {
+        matches!(pointee, Type::Slice(_)) && self.context.addressed.own().holds(pointee)
+    }
+
     /// How a pointer to `pointee` has an address, if it does: a slice, a string and a trait
     /// object of the standard library's, each a view or a function of Swift's, have none.
     pub(crate) fn pointer_addressing(&self, pointee: &Type) -> Option<Addressing> {

@@ -12,7 +12,7 @@
 
 use std::collections::BTreeSet;
 
-use super::bodies::rewrite_bodies;
+use super::bodies::{expression_bodies, rewrite_bodies};
 use super::{Declaration, Expression, File, Param, Statement, Type};
 use tuples::{takes_tuple, tupled};
 
@@ -71,8 +71,10 @@ fn declaration_held(declaration: &mut Declaration) {
             *get = held(std::mem::take(get), &Scope::default());
         }
         Declaration::Deinit(body) => *body = held(std::mem::take(body), &Scope::default()),
+        Declaration::Static { value, .. } => {
+            expression_bodies(value, &mut |inner| held(inner, &Scope::default()));
+        }
         Declaration::Stored { .. }
-        | Declaration::Static { .. }
         | Declaration::AssociatedType { .. }
         | Declaration::TypeAlias { .. } => {}
     }
@@ -443,3 +445,6 @@ fn type_has_typed_throws(ty: &Type) -> bool {
         Type::Conforming | Type::Any => false,
     }
 }
+
+#[cfg(test)]
+mod tests;

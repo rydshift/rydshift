@@ -5,8 +5,8 @@ mod assigned;
 mod body;
 mod calls;
 mod capabilities;
-mod crate_generation;
 pub mod conformance;
+mod crate_generation;
 mod decisions;
 mod drops;
 mod entry;
@@ -262,6 +262,8 @@ pub(crate) struct SwiftCodegen<'ir> {
     pub(crate) machines_named: Cell<usize>,
     /// Cached drop-glue results for concrete types and generic ADTs.
     pub(crate) glue_cache: RefCell<drops::GlueCache>,
+    /// The span of the value whose glue is being found, which an error in it is reported at.
+    pub(crate) glue_at: std::cell::Cell<Option<SpanId>>,
 }
 
 impl<'ir> SwiftCodegen<'ir> {
@@ -314,6 +316,7 @@ impl<'ir> SwiftCodegen<'ir> {
             crossed_objects: RefCell::new(Vec::new()),
             machines_named: Cell::new(0),
             glue_cache: RefCell::new(drops::GlueCache::default()),
+            glue_at: std::cell::Cell::new(None),
         }
     }
 

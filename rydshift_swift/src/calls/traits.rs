@@ -227,7 +227,13 @@ impl<'ir> Lowering<'ir, '_> {
                 };
                 Some(writer.member(name).call(vec![value]).tried())
             }
-            StdTraitMethodName::Deref | StdTraitMethodName::DerefMut
+            // `DerefMut` lends the text to be written; `Deref` reads it.
+            StdTraitMethodName::DerefMut
+                if matches!(self_type, Some(Type::Std(StdType::String, _))) =>
+            {
+                Some(self.one(arguments, span, out)?.member("lentStr").call(Vec::new()))
+            }
+            StdTraitMethodName::Deref
                 if matches!(self_type, Some(Type::Std(StdType::String, _))) =>
             {
                 Some(self.one(arguments, span, out)?.member("str"))

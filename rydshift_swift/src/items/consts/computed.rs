@@ -103,13 +103,29 @@ impl<'ir> SwiftCodegen<'ir> {
         self.const_expression_type(key, scope, body, &expression.ty, span)
     }
 
-    /// The value of `expression`, a constant whose body is kept apart, where code reads it.
+    /// The value of `expression`, a constant whose body is kept apart, where code reads it: the
+    /// body computed there, where the witnesses of the bounds it reads through are in scope.
     pub(crate) fn computed_read(
         &self,
         expression: &Expression,
         key: &str,
         span: SpanId,
     ) -> Option<SwiftExpression> {
+        if let ExpressionKind::Computed {
+            key: computed,
+            constants,
+        } = &expression.kind
+        {
+            return Some(
+                SwiftExpression::Closure {
+                    params: Vec::new(),
+                    throws: None,
+                    output: self.swift_type(&expression.ty, Some(span))?,
+                    body: self.computed_body(computed, constants, span)?,
+                }
+                .call(Vec::new()),
+            );
+        }
         Some(
             SwiftExpression::TypeName(self.computed_const_type(expression, key, span)?)
                 .member("value")

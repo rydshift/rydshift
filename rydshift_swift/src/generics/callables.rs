@@ -223,6 +223,46 @@ impl SwiftCodegen<'_> {
         Some(wrapper.ty(parts))
     }
 
+    /// The type parameter a `<P as Deref>::Target` is the target of, where the item being
+    /// generated takes `P` as a function: a pointer to a callable points to the same function,
+    /// which the witness of its `Deref` is required to give.
+    fn pointed_callable(&self, ty: &Type) -> Option<Type> {
+        let Type::Projection {
+            trait_ref,
+            associated: AssociatedTypeId::Std(StdAssociatedType::Target),
+        } = ty
+        else {
+            return None;
+        };
+        let Type::Parameter(param) = &trait_ref.self_ty else {
+            return None;
+        };
+        (matches!(
+            trait_ref.trait_id,
+            TraitId::Std(StdTrait::Deref | StdTrait::DerefMut)
+        ) && self.is_erased(param))
+        .then(|| trait_ref.self_ty.clone())
+    }
+
+    /// The Swift type of a callable of `signature` that generic code takes as a function, with
+    /// the two locations it is handed: its `Owning` where `owning`, else the function.
+    pub(crate) fn located_callable_type(
+        &self,
+        signature: Signature,
+        owning: bool,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        if owning {
+            return self.callable_wrapper_type(Runtime::Owning, &signature.located(), Some(span));
+        }
+        let mut function = self.function_type(&signature.params, &signature.output, Some(span))?;
+        if let SwiftType::Function { params, .. } = &mut function {
+            params.push(Runtime::Location.ty(Vec::new()));
+            params.push(Runtime::Location.ty(Vec::new()));
+        }
+        Some(function)
+    }
+
     /// What the item being generated takes `param` as, where it takes it as a function.
     fn erased_as(&self, param: &GenericParamId) -> Option<ErasedAs> {
         self.erased
@@ -282,6 +322,9 @@ impl SwiftCodegen<'_> {
     /// What a value of `ty` takes and gives where it is a function value: a closure, a function,
     /// a `dyn Fn…`, or a type parameter the item being generated takes as a function.
     pub(crate) fn callable_signature(&self, ty: &Type) -> Option<(Tys, Type)> {
+        if let Some(pointer) = self.pointed_callable(ty) {
+            return self.callable_signature(&pointer);
+        }
         match ty {
             Type::Function { params, output, .. } => Some((params.clone(), (**output).clone())),
             Type::Parameter(param) => self
@@ -320,6 +363,9 @@ impl SwiftCodegen<'_> {
     /// takes: a `#[track_caller]` closure or function, or a type parameter the item being
     /// generated takes as a located function, in a box or behind a borrow.
     pub(crate) fn takes_locations(&self, ty: &Type) -> bool {
+        if let Some(pointer) = self.pointed_callable(ty) {
+            return self.takes_locations(&pointer);
+        }
         match ty {
             Type::Function { caller, .. } => caller.tracks(),
             Type::Parameter(param) => self.located_erased(param),
@@ -350,6 +396,9 @@ impl SwiftCodegen<'_> {
     /// Whether a value of `ty` is the runtime's `Owning`: a closure that owns a value with glue,
     /// a box of a function, or a type parameter the item being generated takes as one.
     pub(crate) fn is_owning(&self, ty: &Type) -> bool {
+        if let Some(pointer) = self.pointed_callable(ty) {
+            return self.is_owning(&pointer);
+        }
         match ty {
             Type::Function {
                 captures, cloning, ..

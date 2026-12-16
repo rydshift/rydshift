@@ -28,6 +28,7 @@ public struct CollectionsLocations: Sendable {
     public let hashMapDisjointDuplicate: Location
     public let hashMapEqValue: Location
     public let hashMapCloneState: Location
+    public let hashMapCloneFromState: Location
     public let hashMapCloneEntry: Location
     public let vecDequeContainsElement: Location
     public let vecDequeEqSlice: Location
@@ -84,6 +85,7 @@ public struct CollectionsLocations: Sendable {
         hashMapDisjointDuplicate: Location,
         hashMapEqValue: Location,
         hashMapCloneState: Location,
+        hashMapCloneFromState: Location,
         hashMapCloneEntry: Location,
         vecDequeContainsElement: Location,
         vecDequeEqSlice: Location,
@@ -139,6 +141,7 @@ public struct CollectionsLocations: Sendable {
         self.hashMapDisjointDuplicate = hashMapDisjointDuplicate
         self.hashMapEqValue = hashMapEqValue
         self.hashMapCloneState = hashMapCloneState
+        self.hashMapCloneFromState = hashMapCloneFromState
         self.hashMapCloneEntry = hashMapCloneEntry
         self.vecDequeContainsElement = vecDequeContainsElement
         self.vecDequeEqSlice = vecDequeEqSlice

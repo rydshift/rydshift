@@ -156,7 +156,8 @@ impl SwiftCodegen<'_> {
                 {
                     Glue::Runs
                 } else {
-                    self.error_unplaced(
+                    self.error_at(
+                        self.glue_at.get(),
                         "rydshift: standard projection drop analysis found neither its handed glue nor its witness glue",
                     );
                     Glue::Nothing
@@ -264,8 +265,11 @@ impl SwiftCodegen<'_> {
     }
 
     /// Whether a value of `ty` has glue to run, reporting at `span` glue that is not generated.
-    pub(crate) fn has_glue(&self, ty: &Type, _span: SpanId) -> Option<bool> {
-        Some(self.glue(ty) == Glue::Runs)
+    pub(crate) fn has_glue(&self, ty: &Type, span: SpanId) -> Option<bool> {
+        let outer = self.glue_at.replace(Some(span));
+        let glue = self.glue(ty);
+        self.glue_at.set(outer);
+        Some(glue == Glue::Runs)
     }
 
     /// What drops `value`, of `ty`: nothing where it has no glue.

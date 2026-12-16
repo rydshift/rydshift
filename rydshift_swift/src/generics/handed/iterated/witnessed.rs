@@ -190,6 +190,7 @@ impl SwiftCodegen<'_> {
                     callables: *callables,
                     owning: &owned,
                     programs: &[],
+                    instantiation: None,
                 };
                 self.proof_witness(&member.bound, found, &taken, span)
             }

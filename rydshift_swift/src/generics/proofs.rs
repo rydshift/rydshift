@@ -7,9 +7,10 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::callables::{asserted_function, callable};
+use super::crossed::Instantiation;
 use super::programs::ProgramCallable;
 use crate::SwiftCodegen;
-use crate::runtime::Runtime;
+use crate::runtime::{LendingName, Runtime};
 use crate::swift::{Expression, Type as SwiftType};
 use crate::witnesses::Witnessed;
 use crate::witnesses::owning::Held;
@@ -22,6 +23,9 @@ pub(crate) struct Taken<'taken> {
     pub(crate) callables: bool,
     pub(crate) owning: &'taken [GenericParamId],
     pub(crate) programs: &'taken [ProgramCallable],
+    /// What the call instantiates the callee at, where it is known: a parameter the callee takes
+    /// as a function is the callable the callee holds.
+    pub(crate) instantiation: Option<&'taken Instantiation>,
 }
 
 impl SwiftCodegen<'_> {
@@ -32,10 +36,17 @@ impl SwiftCodegen<'_> {
         bounds: impl Iterator<Item = &'bound TraitRef>,
         owning: &[GenericParamId],
         call: &Call,
-        programs: &[ProgramCallable],
+        (programs, instantiation): (&[ProgramCallable], &Instantiation),
         span: SpanId,
     ) -> Option<Vec<Expression>> {
-        self.proof_witnesses(bounds, owning, &call.proofs, programs, span)
+        self.witnesses_instantiated(
+            bounds,
+            &[],
+            owning,
+            (&call.proofs, programs),
+            Some(instantiation),
+            span,
+        )
     }
 
     /// The witness of each of `bounds` a call hands on, by `proofs`, one of each bound; the
@@ -61,6 +72,19 @@ impl SwiftCodegen<'_> {
         owning: &[GenericParamId],
         proofs: &[Proof],
         programs: &[ProgramCallable],
+        span: SpanId,
+    ) -> Option<Vec<Expression>> {
+        self.witnesses_instantiated(bounds, context, owning, (proofs, programs), None, span)
+    }
+
+    /// The same, where the call's instantiation of the callee may be known.
+    fn witnesses_instantiated<'bound>(
+        &self,
+        bounds: impl Iterator<Item = &'bound TraitRef>,
+        context: &[&TraitRef],
+        owning: &[GenericParamId],
+        (proofs, programs): (&[Proof], &[ProgramCallable]),
+        instantiation: Option<&Instantiation>,
         span: SpanId,
     ) -> Option<Vec<Expression>> {
         let own_bounds: Vec<&TraitRef> = bounds.collect();
@@ -98,6 +122,7 @@ impl SwiftCodegen<'_> {
                 callables,
                 owning,
                 programs,
+                instantiation,
             };
             witnesses.push(self.proof_witness(bound, proof, &taken, span)?);
             handed.push((bound, proof));
@@ -119,9 +144,17 @@ impl SwiftCodegen<'_> {
         taken: &Taken<'_>,
         span: SpanId,
     ) -> Option<SwiftType> {
+        // A shared borrow of a closure is called as the closure, and copied as it is.
+        let callable = match &proof.trait_ref.self_ty {
+            Type::Reference {
+                mutable: false,
+                pointee,
+            } if matches!(**pointee, Type::Function { .. }) => pointee,
+            held => held,
+        };
         let callable_clone = Witnessed::of(proof.trait_ref.trait_id).filter(|kind| {
             matches!(kind, Witnessed::Clone | Witnessed::Copy)
-                && matches!(proof.trait_ref.self_ty, Type::Function { .. })
+                && matches!(callable, Type::Function { .. })
         });
         let asserted_callable = taken
             .callables
@@ -130,6 +163,11 @@ impl SwiftCodegen<'_> {
         let asserted_wrapper = match proof.trait_ref.trait_id {
             TraitId::Std(StdTrait::Deref) => Some(Runtime::AssertUnwindSafeFunctionDeref),
             TraitId::Std(StdTrait::DerefMut) => Some(Runtime::AssertUnwindSafeFunctionDerefMut),
+            TraitId::Std(_) | TraitId::User(_) => None,
+        };
+        let pointer_identity = match proof.trait_ref.trait_id {
+            TraitId::Std(StdTrait::Deref) => Some(Runtime::Itself),
+            TraitId::Std(StdTrait::DerefMut) => Some(Runtime::Lending(LendingName::Held)),
             TraitId::Std(_) | TraitId::User(_) => None,
         };
         let program = if let Type::Parameter(param) = &bound.self_ty {
@@ -144,6 +182,17 @@ impl SwiftCodegen<'_> {
         } else if let (Some(signature), Some(wrapper)) = (asserted_callable, asserted_wrapper) {
             self.callable_wrapper_type(wrapper, &signature.located(), Some(span))
         } else if taken.located
+            && let Some(identity) = pointer_identity
+            && matches!(
+                proof.trait_ref.self_ty,
+                Type::Reference { .. } | Type::Std(StdType::Box, _)
+            )
+            && let Some(held) = self.held_callable(bound, proof, taken, span)
+        {
+            // A box or a borrow of a callable is the callable generic code holds, which it
+            // points to.
+            Some(identity.ty(vec![held?]))
+        } else if taken.located
             && let Some(kind) = callable_clone
         {
             let held = if matches!(&bound.self_ty, Type::Parameter(param) if taken.owning.contains(param))
@@ -152,9 +201,33 @@ impl SwiftCodegen<'_> {
             } else {
                 Held::AsItself
             };
-            self.closure_clone_witness(kind, &proof.trait_ref.self_ty, true, held, span)
+            self.closure_clone_witness(kind, callable, true, held, span)
         } else {
             self.witness_type(proof, span)
         }
+    }
+
+    /// The callable generic code holds of the box or borrow `proof` is of, as the callee of
+    /// `bound` holds it: as the call instantiates it where that is known, otherwise as the
+    /// callable's own signature says. `None` where it is of no callable.
+    fn held_callable(
+        &self,
+        bound: &TraitRef,
+        proof: &Proof,
+        taken: &Taken<'_>,
+        span: SpanId,
+    ) -> Option<Option<SwiftType>> {
+        if let (Type::Parameter(param), Some(instantiation)) = (&bound.self_ty, taken.instantiation)
+            && instantiation
+                .erased
+                .iter()
+                .any(|erased| erased.param == *param)
+        {
+            return Some(self.callee_type(&bound.self_ty, instantiation, span));
+        }
+        let signature = self.signature(&proof.trait_ref.self_ty)?;
+        let owning =
+            matches!(&bound.self_ty, Type::Parameter(param) if taken.owning.contains(param));
+        Some(self.located_callable_type(signature, owning, span))
     }
 }

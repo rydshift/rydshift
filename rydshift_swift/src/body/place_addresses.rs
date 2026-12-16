@@ -32,6 +32,8 @@ pub(crate) const UNPLACED: &str = "rydshift: a raw pointer, or a trait object, m
 pub(crate) struct PlaceAddresses {
     /// Each variable's storage: its name and its size in bytes.
     storage: BTreeMap<LocalId, (String, u64)>,
+    /// The storage of each temporary a borrow is made of, as the variables'.
+    temporaries: BTreeMap<BorrowSite, (String, u64)>,
     /// The reference locals a pointer or a trait object is made of what they refer to through.
     referring: BTreeSet<LocalId>,
     /// Each of those whose place is known, by the name of where it lies.
@@ -75,6 +77,7 @@ impl PlaceAddresses {
             .collect();
         PlaceAddresses {
             storage,
+            temporaries,
             referring,
             known: BTreeMap::new(),
             declared: false,
@@ -140,6 +143,7 @@ impl<'ir> Lowering<'ir, '_> {
         self.place_addresses
             .storage
             .values()
+            .chain(self.place_addresses.temporaries.values())
             .map(|(name, size)| Statement::Let {
                 name: name.clone(),
                 ty: None,
@@ -163,10 +167,39 @@ impl<'ir> Lowering<'ir, '_> {
         Some(raw("at").call(vec![lying, unsigned(within.offset)]))
     }
 
+    /// Where the place `place` the borrow `borrow` is made of lies, `within` its variable or
+    /// referent. A temporary lies in the storage the body keeps for the borrow, the same for each
+    /// time it is made, as rustc's slot for it is; or, in a body that keeps none, in storage that
+    /// lives as long as what refers to it. `None` where Swift cannot name it.
+    pub(crate) fn borrowed_address(
+        &self,
+        borrow: &'ir Expression,
+        place: &'ir Expression,
+        within: Option<PlaceWithin>,
+    ) -> Option<SwiftExpression> {
+        if !temporary(place) {
+            return self.place_address(place, within);
+        }
+        if let Some(size) = self.body.promoted(borrow.span) {
+            return Some(self.module.promoted_place(borrow.span, size));
+        }
+        if self.place_addresses.declared
+            && !self.suspending
+            && let Some((name, _)) = self.place_addresses.temporaries.get(&BorrowSite::of(borrow))
+        {
+            return Some(SwiftExpression::name(name));
+        }
+        let size = within.map_or(0, |within| within.size);
+        Some(raw("storage").call(vec![unsigned(size)]))
+    }
+
     /// Where what the reference `reference` refers to lies: `None` where Swift cannot name it.
     pub(crate) fn referent_address(&self, reference: &'ir Expression) -> Option<SwiftExpression> {
         let reference = reborrowed(without_copy(reference));
         match &reference.kind {
+            ExpressionKind::Borrow { place, .. } if temporary(place) => {
+                self.borrowed_address(reference, place, self.body.borrow_within(reference.span))
+            }
             ExpressionKind::Borrow { place, .. } => self.place_address(place, None),
             _ => self.root_address(&PlaceRoot::Referred(reference)),
         }
@@ -193,6 +226,25 @@ impl<'ir> Lowering<'ir, '_> {
                 if let Some(local) = pointer_local(inner) {
                     let name = self.locals.get(&local)?;
                     return Some(raw("placeAddress").call(vec![SwiftExpression::name(name)]));
+                }
+                // A `MutRef` of a place the crate reads the addresses of keeps where it lies.
+                if let Some(local) = referring_local(inner)
+                    && let Type::Reference {
+                        mutable: true,
+                        pointee,
+                    } = &inner.ty
+                    && self.module.addressed_pointee(pointee)
+                    && !self.inout_place(local)
+                {
+                    let name = self.locals.get(&local)?;
+                    return Some(raw("placeAddress").call(vec![SwiftExpression::name(name)]));
+                }
+                // What a box holds lies where the box keeps it, which its `{:p}` writes.
+                if let Some(local) = box_local(inner) {
+                    let name = self.locals.get(&local)?;
+                    return Some(
+                        raw("placeAddress").call_labelled("ofBox", SwiftExpression::name(name)),
+                    );
                 }
                 let name = self.place_addresses.known.get(&referring_local(inner)?)?;
                 Some(SwiftExpression::name(name))
@@ -246,8 +298,9 @@ impl<'ir> Lowering<'ir, '_> {
         if self.module.pointer_addressing(pointee) != Some(Addressing::Valued) {
             return Some(made);
         }
-        let lying = match &without_copy(operand).kind {
-            ExpressionKind::Borrow { place, .. } => self.place_address(place, within),
+        let borrow = without_copy(operand);
+        let lying = match &borrow.kind {
+            ExpressionKind::Borrow { place, .. } => self.borrowed_address(borrow, place, within),
             _ => self.referent_address(operand),
         };
         let Some(lying) = lying else {

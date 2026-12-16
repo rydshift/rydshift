@@ -22,6 +22,8 @@ pid_t rydshift_fork(void) {
 
 int rydshift_default_sigpipe(void) { return signal(SIGPIPE, SIG_DFL) == SIG_ERR ? -1 : 0; }
 
+int rydshift_ignore_sigpipe(void) { return signal(SIGPIPE, SIG_IGN) == SIG_ERR ? -1 : 0; }
+
 extern char **environ;
 
 int rydshift_execvp_in(const char *file, char *const argv[], char *const envp[]) {

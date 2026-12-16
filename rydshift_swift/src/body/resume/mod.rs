@@ -22,8 +22,8 @@ use super::suspend::poll_location;
 use crate::runtime::cancellation::cancels;
 use crate::runtime::thrown::panics;
 use crate::swift::{Catch, Expression, Function, Param, Statement, Thrown, Type};
-use scans::{leaves, suspends};
 pub(crate) use scans::suspends_in;
+use scans::{leaves, suspends};
 
 pub(crate) struct Machine {
     pub(crate) ended: Type,
@@ -309,10 +309,19 @@ impl Lowering<'_, '_> {
                 body,
             } => {
                 let iterator = self.fresh("iterator");
+                // The machine saves the iterator across a suspension, which needs a type that
+                // names no sequence: the iterator of any, of the loop's elements.
+                let any_iterator = |arguments| Type::Named {
+                    path: vec!["Swift".to_owned(), "AnyIterator".to_owned()],
+                    arguments,
+                };
                 out.push(Statement::Var {
                     name: iterator.clone(),
-                    ty: None,
-                    value: Some(sequence.member("makeIterator").call(Vec::new())),
+                    ty: Some(any_iterator(vec![ty.clone()])),
+                    value: Some(
+                        Expression::TypeName(any_iterator(Vec::new()))
+                            .call(vec![sequence.member("makeIterator").call(Vec::new())]),
+                    ),
                 });
                 let next = Expression::name(&iterator).member("next").call(Vec::new());
                 let held = self.fresh("next");

@@ -57,6 +57,18 @@ impl<'ir> Lowering<'ir, '_> {
             return self.process_iterated(function, call, arguments, span, out);
         }
         let mut values = self.operands(arguments.iter(), out)?;
+        // What a child runs before it executes is kept as a box of it is: the `Owning` of the
+        // callable, which a closure owning a value with glue is already.
+        if function == ProcessFunction::CommandPreExec
+            && let (Some(callable), Some(value)) = (arguments.get(1), values.get_mut(1))
+            && !self.module.is_owning(&callable.ty)
+        {
+            *value = if crate::types::is_pointer(&callable.ty) {
+                crate::runtime::owning::owning_of_pointer(value.clone())
+            } else {
+                crate::runtime::owning::owning_of(value.clone())
+            };
+        }
         // The stream is made a `Stdio` by the `Into` it is bound by, where it is not one.
         if let Some(site) = function.stream_site()
             && let (Some(argument), Some(value)) = (arguments.get(1), values.get_mut(1))

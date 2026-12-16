@@ -92,7 +92,7 @@ fn statement_bodies(
     }
 }
 
-fn expression_bodies(
+pub(super) fn expression_bodies(
     expression: &mut Expression,
     rewrite: &mut impl FnMut(Vec<Statement>) -> Vec<Statement>,
 ) {
@@ -184,8 +184,9 @@ pub(super) fn rewrite_declaration_bodies(
         Declaration::Initializer { body, .. }
         | Declaration::OverridingInitializer { body, .. }
         | Declaration::Deinit(body) => *body = rewrite(std::mem::take(body)),
+        // A static's value is made by a closure whose body is code as a function's is.
+        Declaration::Static { value, .. } => expression_bodies(value, rewrite),
         Declaration::Stored { .. }
-        | Declaration::Static { .. }
         | Declaration::AssociatedType { .. }
         | Declaration::TypeAlias { .. } => {}
     }

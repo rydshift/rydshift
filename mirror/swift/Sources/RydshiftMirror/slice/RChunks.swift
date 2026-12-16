@@ -47,7 +47,7 @@ public final class RChunks<Held>: Iter<ArraySlice<Held>> {
     }
 }
 
-public final class RChunksExact<Held>: Iter<ArraySlice<Held>> {
+public final class RChunksExact<Held>: Iter<ArraySlice<Held>>, LeftOverRuns {
     var slice: ArraySlice<Held>
     let size: Swift.Int
     /// The short head before the first run, which it never gives.
@@ -63,7 +63,7 @@ public final class RChunksExact<Held>: Iter<ArraySlice<Held>> {
     var left: Swift.UInt { Swift.UInt(slice.count / size) }
 
     /// `RChunksExact::remainder`: what is left over before the first run, whatever it has given.
-    public func chunksRemainder() -> ArraySlice<Held> { rem }
+    var leftOverRun: ArraySlice<Held> { rem }
 
     override func nextImpl() throws(Panic) -> ArraySlice<Held>? {
         guard slice.count >= size else { return nil }

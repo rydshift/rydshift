@@ -103,10 +103,22 @@ impl<'ir> Lowering<'ir, '_> {
                     Owner::Module | Owner::TraitImpl(_) | Owner::Trait(_) => Vec::new(),
                 };
                 owning.extend(owning_params(&function.generics));
+                let instantiated = match owner {
+                    Owner::Inherent(implementation) => Some(&implementation.generics),
+                    Owner::Module | Owner::TraitImpl(_) | Owner::Trait(_) => None,
+                };
+                let instantiation =
+                    self.module
+                        .call_instantiation(function, instantiated, &call.type_arguments);
                 (
                     callee,
-                    self.module
-                        .call_witnesses(bounds, &owning, call, &programs, span)?,
+                    self.module.call_witnesses(
+                        bounds,
+                        &owning,
+                        call,
+                        (&programs, &instantiation),
+                        span,
+                    )?,
                 )
             }
             Owner::TraitImpl(implementation) => {

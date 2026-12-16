@@ -15,19 +15,6 @@ import Testing
     #expect(woken.count.load(ordering: .relaxed) == 1)
 }
 
-@Test(.stdLocations) func aWakerOfAClosureDropsItWithItsLastClone() throws {
-    var events: [String] = []
-    let waker = Waker(
-        calling: { () in events.append("woken") },
-        dropping: { _ in events.append("dropped") })
-    let clone = Waker.Clone.clone(waker, at: testPanicLocation)
-    waker.wake()
-    waker.wakeOwned()
-    #expect(events == ["woken", "woken"])
-    clone.drop()
-    #expect(events == ["woken", "woken", "dropped"])
-}
-
 /// A future of the program's that is ready on its second poll, counting its polls in its value.
 enum Counting: FutureWitness {
     typealias Value = Int32

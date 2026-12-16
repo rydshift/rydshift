@@ -2,7 +2,7 @@
 /// elements of a mutable slice, each a window of it the program changes in place, stepped from
 /// either end as Rust's are. The runs are counted from the end the slice is anchored at, so a
 /// short run is the one farthest from it.
-public final class ChunksMut<Element>: Iter<MutSlice<Element>> {
+public final class ChunksMut<Element>: Iter<MutSlice<Element>>, LeftOverRuns {
     /// Which end the runs are counted from: the front for `chunks_mut`, the back for
     /// `rchunks_mut`, and so the end `next` takes a run from.
     enum Anchor {
@@ -15,17 +15,25 @@ public final class ChunksMut<Element>: Iter<MutSlice<Element>> {
     let anchor: Anchor
     /// What exact runs leave over, which they never give: nothing where the runs are not exact.
     let leftOver: MutSlice<Element>
+    /// Whether the short run is left out, which `Debug` writes as the type it makes.
+    let exact: Swift.Bool
+    /// Whether an `nth` asked past the end, which leaves Rust's `v` empty and dangling.
+    var emptied = false
 
-    init(_ rest: MutSlice<Element>, _ size: Swift.Int, _ anchor: Anchor, leftOver: MutSlice<Element>) {
+    init(
+        _ rest: MutSlice<Element>, _ size: Swift.Int, _ anchor: Anchor, exact: Swift.Bool,
+        leftOver: MutSlice<Element>
+    ) {
         self.rest = rest
         self.size = size
         self.anchor = anchor
+        self.exact = exact
         self.leftOver = leftOver
     }
 
     /// `ChunksExactMut::into_remainder` and `RChunksExactMut::into_remainder`: what is left over,
     /// lent mutably for as long as the slice was.
-    public func chunksIntoRemainder() -> MutSlice<Element> { leftOver }
+    var leftOverRun: MutSlice<Element> { leftOver }
 
     /// `len().div_ceil(size)`.
     var left: Swift.UInt {
@@ -70,6 +78,18 @@ public final class ChunksMut<Element>: Iter<MutSlice<Element>> {
         }
     }
 
+    override func nthImpl(_ index: Swift.UInt) throws(Panic) -> MutSlice<Element>? {
+        let found = try super.nthImpl(index)
+        if found == nil { emptied = true }
+        return found
+    }
+
+    override func nthBackImpl(_ index: Swift.UInt) throws(Panic) -> MutSlice<Element>? {
+        let found = try super.nthBackImpl(index)
+        if found == nil { emptied = true }
+        return found
+    }
+
     override func sizeHintImpl() throws(Panic) -> SizeHint { (left, left) }
     override func lenImpl() throws(Panic) -> Swift.UInt { left }
     override func countImpl() throws(Panic) -> Swift.UInt { left }
@@ -83,11 +103,15 @@ extension MutSlice {
     ) throws(Panic) -> ChunksMut<Subject> {
         guard size != 0 else { try Panics.raise("chunk size must be non-zero", at: location) }
         let whole = Swift.Int(clamping: size)
-        guard exact else { return ChunksMut(self, whole, anchor, leftOver: rest(count, 0)) }
+        guard exact else {
+            return ChunksMut(self, whole, anchor, exact: false, leftOver: rest(count, 0))
+        }
         let over = count % whole
         switch anchor {
-        case .front: return ChunksMut(rest(0, over), whole, anchor, leftOver: rest(count - over, 0))
-        case .back: return ChunksMut(rest(over, 0), whole, anchor, leftOver: rest(0, count - over))
+        case .front:
+            return ChunksMut(rest(0, over), whole, anchor, exact: true, leftOver: rest(count - over, 0))
+        case .back:
+            return ChunksMut(rest(over, 0), whole, anchor, exact: true, leftOver: rest(0, count - over))
         }
     }
 

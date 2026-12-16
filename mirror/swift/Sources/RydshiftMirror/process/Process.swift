@@ -6,6 +6,7 @@
 #if canImport(ObjectiveC)
     import ObjectiveC
 #endif
+import RydshiftSystem
 import Synchronization
 
 /// How a program's `main`, and a function the conformance runner calls as one, end the process.
@@ -29,6 +30,7 @@ public enum Process {
         _ main: () throws(Panic) -> Value,
         _ report: (Value) throws(Panic) -> Int32
     ) -> Never {
+        started()
         Panics.reportPanics()
         var status: Int32 = 0
         do {
@@ -42,6 +44,16 @@ public enum Process {
             Io.exit(panicStatus)
         }
         Io.exit(status)
+    }
+
+    /// What Rust's runtime does before `main`: a write to a pipe no one reads fails with
+    /// `BrokenPipe` rather than ending the process, as `SIGPIPE` is ignored. Rust aborts where
+    /// that cannot be set.
+    static func started() {
+        if rydshift_ignore_sigpipe() == -1 {
+            Io.writeStderr(Array("fatal runtime error: assertion failed: signal(libc::SIGPIPE, handler) != libc::SIG_ERR\n".utf8))
+            abort()
+        }
     }
 
     /// The status `()` ends the process with.
@@ -82,6 +94,7 @@ public enum Process {
     /// that ends it goes to `panicFile`, so it is read exactly and never mistaken for the
     /// program's own standard error.
     public static func runEntry(_ entry: () throws(Panic) -> Void, panicFile: Swift.String) -> Never {
+        started()
         entryPanicFile = panicFile
         do {
             try drained(entry)

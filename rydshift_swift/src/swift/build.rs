@@ -147,6 +147,53 @@ impl Type {
         }
     }
 
+    /// This type with each member of `Self` named first of a pair in `names` named second.
+    pub fn self_members_renamed(&self, names: &[(String, String)]) -> Type {
+        let each = |types: &[Type]| {
+            types
+                .iter()
+                .map(|ty| ty.self_members_renamed(names))
+                .collect()
+        };
+        match self {
+            Type::Member {
+                base,
+                name,
+                arguments,
+            } => Type::Member {
+                name: names
+                    .iter()
+                    .find(|(from, _)| matches!(**base, Type::Conforming) && from == name)
+                    .map_or_else(|| name.clone(), |(_, to)| to.clone()),
+                base: Box::new(base.self_members_renamed(names)),
+                arguments: each(arguments),
+            },
+            Type::Named { path, arguments } => Type::Named {
+                path: path.clone(),
+                arguments: each(arguments),
+            },
+            Type::Tuple(parts) => Type::Tuple(each(parts)),
+            Type::Metatype(base) => Type::Metatype(Box::new(base.self_members_renamed(names))),
+            Type::Existential(base) => {
+                Type::Existential(Box::new(base.self_members_renamed(names)))
+            }
+            Type::Opaque(protocols) => Type::Opaque(each(protocols)),
+            Type::Function {
+                params,
+                throws,
+                output,
+            } => Type::Function {
+                params: each(params),
+                throws: throws
+                    .as_ref()
+                    .map(|thrown| Box::new(thrown.self_members_renamed(names))),
+                output: Box::new(output.self_members_renamed(names)),
+            },
+            Type::Conforming => Type::Conforming,
+            Type::Any => Type::Any,
+        }
+    }
+
     /// This type with each `Self` in it `witness`.
     pub fn conforming_as(&self, witness: &Type) -> Type {
         let each = |parts: &[Type]| parts.iter().map(|ty| ty.conforming_as(witness)).collect();

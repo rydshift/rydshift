@@ -72,6 +72,16 @@ public final class TakeWhileIter<Item>: Iter<Item> {
         case .stop(let inner): return inner
         }
     }
+
+    /// As Rust's: a `try_fold` that cannot stop, so its predicate is called where `try_fold`
+    /// calls it.
+    override func foldImpl<Accumulated>(
+        _ initial: Accumulated, _ folder: (Accumulated, Item) -> Accumulated
+    ) -> Accumulated {
+        folded(tryFold(initial) { (accumulated: Accumulated, item: Item) -> Flow<Accumulated, Never> in
+            .proceed(folder(accumulated, item))
+        })
+    }
 }
 
 /// `skip_while`: its `next` is the source's `find` of the first item that fails.

@@ -5,6 +5,7 @@ use rydshift_ir::symbol::SpanId;
 use rydshift_ir::types::Type;
 
 use super::super::runtime_type;
+use super::state_debug::runtime_named;
 use crate::SwiftCodegen;
 use crate::runtime::{Reading, Runtime};
 use crate::swift::Type as SwiftType;
@@ -278,6 +279,10 @@ impl SwiftCodegen<'_> {
             StdIterator::Copied => {
                 Some(runtime_type(Runtime::CopiedIter, vec![item]).member("Debug", vec![held(0)?]))
             }
+            // What is left, its address read in the layout of the elements the site hands.
+            StdIterator::Borrowing(Lender::ChunksMut) => {
+                self.mutable_runs_debug(item_type, item, proof, span)
+            }
             // The `Debug` of the reader each holds.
             StdIterator::IoBytes => reader_debug(Reading::IoBytes),
             StdIterator::IoLines => reader_debug(Reading::IoLines),
@@ -303,7 +308,6 @@ impl SwiftCodegen<'_> {
                 | Lender::ChunksExact
                 | Lender::RChunks
                 | Lender::RChunksExact
-                | Lender::ChunksMut
                 | Lender::CharEscapeDebug
                 | Lender::OptionMut
                 | Lender::ResultMut
@@ -392,5 +396,57 @@ impl SwiftCodegen<'_> {
             return None;
         };
         self.swift_type(&item, Some(span))
+    }
+
+    /// `Debug` of a slice's mutable runs of `item_type`, `&mut [T]`: the runtime's, over the
+    /// `Debug` of `T` and the layout of `T` the proof's site hands, which its address reads.
+    fn mutable_runs_debug(
+        &self,
+        item_type: &Type,
+        item: SwiftType,
+        proof: &Proof,
+        span: SpanId,
+    ) -> Option<SwiftType> {
+        let Type::Reference { pointee, .. } = item_type else {
+            self.error(
+                span,
+                "rydshift: a slice's mutable runs whose item is no `&mut [T]`",
+            );
+            return None;
+        };
+        let Type::Slice(element) = pointee.as_ref() else {
+            self.error(
+                span,
+                "rydshift: a slice's mutable runs whose item is no `&mut [T]`",
+            );
+            return None;
+        };
+        let Some(site) = proof.layouts else {
+            self.error(
+                span,
+                "rydshift: the `Debug` of a slice's mutable runs without the layout of its elements",
+            );
+            return None;
+        };
+        let Some(element_debug) = proof.nested.first() else {
+            self.error(
+                span,
+                "rydshift: the `Debug` of a slice's mutable runs without its elements'",
+            );
+            return None;
+        };
+        // Its `Debug` writes where the runs lie, which an array's window has where it has storage.
+        self.context
+            .addresses
+            .borrow_mut()
+            .read(&Type::Slice(element.clone()));
+        let runs = runtime_named("ChunksMut", vec![self.swift_type(element, Some(span))?]).member(
+            "Debug",
+            vec![
+                self.witness_type(element_debug, span)?,
+                self.handed_layout_kind(site, span)?,
+            ],
+        );
+        Some(runtime_type(Runtime::IterDebug, vec![item, runs]))
     }
 }

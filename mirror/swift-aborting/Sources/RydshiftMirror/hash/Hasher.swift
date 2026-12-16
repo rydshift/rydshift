@@ -22,6 +22,9 @@ public protocol HasherWitness {
     static func writeIsize(_ hasher: MutRef<Value>, _ value: Swift.Int)
     static func writeLengthPrefix(_ hasher: MutRef<Value>, _ length: Swift.UInt)
     static func writeStr(_ hasher: MutRef<Value>, _ text: Str)
+    /// The drop of a hasher, which a hasher of the program's with glue has: code that builds one
+    /// drops it once it is finished.
+    static func _dropValue(_ hasher: Value)
 }
 
 /// The bytes of `value`, least significant first.
@@ -30,6 +33,8 @@ func littleEndian<Number: FixedWidthInteger>(_ value: Number) -> [UInt8] {
 }
 
 extension HasherWitness {
+    public static func _dropValue(_ hasher: Value) {}
+
     public static func writeU8(_ hasher: MutRef<Value>, _ value: UInt8) {
         write(hasher, [value][...])
     }

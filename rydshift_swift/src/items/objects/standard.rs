@@ -81,12 +81,8 @@ impl SwiftCodegen<'_> {
             pointee: Ty::new(viewed.clone()),
         };
         // What a dereference or an index gives, which the object's type binds.
-        let bound = |name: StdAssociatedType| match object
-            .associated
-            .iter()
-            .find(|(id, _)| *id == AssociatedTypeId::Std(name))
-        {
-            Some((_, ty)) => Some(ty),
+        let bound = |name: StdAssociatedType| match object.fixed_named(&AssociatedTypeId::Std(name)) {
+            Some(ty) => Some(ty),
             None => {
                 if let Some(span) = span {
                     self.error(span, "rydshift: a trait object without the type it binds its trait's associated type to");

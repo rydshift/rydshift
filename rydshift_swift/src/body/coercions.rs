@@ -197,6 +197,15 @@ impl<'ir> Lowering<'ir, '_> {
                     && matches!(**pointee, Type::Array { .. }) =>
             {
                 let array = self.value(operand, out)?;
+                // The window lies where the array does, where the crate reads where a slice lies.
+                let array = match (self.referent_address(operand), &**pointee) {
+                    (Some(lying), _) => array.member("placed").call_labelled("at", lying),
+                    (None, Type::Array { element, .. }) => {
+                        self.unplaced(&Type::Slice(element.clone()), span);
+                        array
+                    }
+                    (None, _) => array,
+                };
                 self.mutable_slice(array, pointee, span)
             }
             // A box of an array as one of a slice is a box of a view of all of it. The box's glue

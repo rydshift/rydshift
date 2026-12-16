@@ -312,7 +312,10 @@ impl<'ir> Lowering<'ir, '_> {
                     );
                     return None;
                 };
-                let method = if self.module.clones_from_by_default(proof) {
+                // The provided `clone_from` drops what each clone replaces; an element's own
+                // does as it writes it.
+                let by_default = self.module.clones_from_by_default(proof);
+                let method = if by_default {
                     "cloneFromSliceCloned"
                 } else {
                     "cloneFromSlice"
@@ -321,7 +324,9 @@ impl<'ir> Lowering<'ir, '_> {
                 values.push(SwiftExpression::Metatype(
                     self.module.witness_type(proof, span)?,
                 ));
-                values.extend(self.glue_drop(element, span)?);
+                if by_default {
+                    values.extend(self.glue_drop(element, span)?);
+                }
                 Some(values.remove(0).member(method).call(values).tried())
             }
         }

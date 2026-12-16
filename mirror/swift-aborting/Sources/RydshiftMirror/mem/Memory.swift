@@ -15,6 +15,14 @@ public enum Memory {
         Swift.UInt(bitPattern: ObjectIdentifier(object))
     }
 
+    /// `value` as `Made`, the type it is: a generic value at the instance a check of its type picked.
+    /// Generic here, as a bit cast to a class written where the class is named is one Swift warns
+    /// of.
+    @inlinable
+    public static func recast<Value, Made>(_ value: Value, to made: Made.Type) -> Made {
+        Swift.unsafeBitCast(value, to: made)
+    }
+
     @inlinable
     public static func swap<Element>(_ left: inout Element, _ right: inout Element) {
         Swift.swap(&left, &right)

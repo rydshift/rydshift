@@ -53,6 +53,14 @@ impl SwiftCodegen<'_> {
         if let Some((name, argument)) = self.library_parameter(bound, span)? {
             requirements.push(same(name, &argument)?);
         }
+        // A pointer generic code holds as a callable points to that callable, as a box or a
+        // borrow of a closure does: its target is the same function.
+        if bound.trait_id == TraitId::Std(StdTrait::Deref)
+            && let Type::Parameter(param) = &bound.self_ty
+            && self.is_erased(param)
+        {
+            requirements.push(same("Target", &bound.self_ty)?);
+        }
         // What `DerefMut` and `IndexMut` lend is a `&mut` of what the bound fixes them to borrow.
         if let Some(place) = self.lent_place(bound, projections, span)? {
             requirements.push(same(LENT, &place)?);

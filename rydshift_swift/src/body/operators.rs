@@ -96,6 +96,39 @@ impl Operator {
     }
 }
 
+/// `value`, of `ty`, read through each `&mut` of a value that is no object it is, unless it is the
+/// `inout` place itself: a shared borrow of a primitive is the primitive.
+fn read_through(value: SwiftExpression, ty: &Type, placed: bool) -> SwiftExpression {
+    match ty {
+        Type::Reference {
+            mutable: true,
+            pointee,
+        } if !mutable_reference_is_object(pointee) => {
+            let read = if placed { value } else { value.member("value") };
+            read_through(read, pointee, false)
+        }
+        Type::Reference { pointee, .. } => read_through(value, pointee, placed),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::TraitObject(_)
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::RawPointer { .. }
+        | Type::Host(_) => value,
+    }
+}
+
 pub(crate) fn infix(
     operator: &'static str,
     lhs: SwiftExpression,
@@ -239,12 +272,20 @@ impl<'ir> Lowering<'ir, '_> {
             );
             return None;
         };
+        // `PartialEq` and `PartialOrd` of a `&mut` compare what it refers to, which its `MutRef`
+        // holds and an `inout` parameter is.
+        let placed = [lhs, rhs].map(|operand| self.inout_reference(operand, span).is_some());
         let mut values = self.operands([lhs, rhs].into_iter(), out)?.into_iter();
         let (Some(left), Some(right)) = (values.next(), values.next()) else {
             self.module
                 .error(span, "rydshift: an operator with other than two operands");
             return None;
         };
+        let [left_placed, right_placed] = placed;
+        let (left, right) = (
+            read_through(left, &lhs.ty, left_placed),
+            read_through(right, &rhs.ty, right_placed),
+        );
         match Operator::of(op) {
             // A float's comparison is the runtime's, which Swift does not judge by its operands.
             Operator::Compare(_) if let Primitive::Float(float) = primitive => {

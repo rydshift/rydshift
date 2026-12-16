@@ -59,6 +59,7 @@ mod trees;
 mod unwind;
 mod vecs;
 mod views;
+mod waker_fn;
 
 use rydshift_ir::call::{Call, CallItem, Proof, ProofSource, TraitId, TraitMethodId};
 use rydshift_ir::expression::Expression;

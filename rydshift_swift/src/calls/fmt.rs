@@ -97,6 +97,11 @@ impl<'ir> Lowering<'ir, '_> {
                     return None;
                 };
                 let witness = self.witness(proof, span)?;
+                // The `MutRef` of an addressed reference is held as it is.
+                if let Some(kept) = self.pointer_argument(proof, arguments, span, out) {
+                    let held = self.spill(kept, out);
+                    return Some(self.written_held(Runtime::Argument, &witness, held));
+                }
                 let value = self.one(arguments, span, out)?;
                 self.fmt_argument(&witness, value, &proof.trait_ref.self_ty, span, out)
             }
@@ -309,8 +314,19 @@ impl<'ir> Lowering<'ir, '_> {
         out: &mut Vec<Statement>,
     ) -> Option<SwiftExpression> {
         let value = self.spill_typed(value, ty, span, out)?;
+        Some(self.written_held(wrapper, witness, value))
+    }
+
+    /// The runtime's `wrapper` that writes `value`, held where it was evaluated, by the
+    /// implementation `witness`.
+    fn written_held(
+        &mut self,
+        wrapper: Runtime,
+        witness: &SwiftExpression,
+        value: SwiftExpression,
+    ) -> SwiftExpression {
         let formatter = self.fresh("formatter");
-        Some(wrapper.value().call(vec![SwiftExpression::Closure {
+        wrapper.value().call(vec![SwiftExpression::Closure {
             params: vec![(formatter.clone(), Runtime::Formatter.ty(Vec::new()))],
             throws: Some(panics()),
             output: Runtime::FmtResult.ty(Vec::new()),
@@ -321,7 +337,7 @@ impl<'ir> Lowering<'ir, '_> {
                     .call(vec![value, SwiftExpression::Name(formatter)])
                     .tried(),
             ))],
-        }]))
+        }])
     }
 
     /// `value` as a `&dyn Debug`, which writes it by the impl `proof` selects.

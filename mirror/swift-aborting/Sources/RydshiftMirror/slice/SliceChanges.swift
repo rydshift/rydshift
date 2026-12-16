@@ -23,7 +23,8 @@ extension MutSlice {
             Panics.raise("destination and source slices have different lengths", at: location)
         }
         for position in 0..<count {
-            let made = Cloning.clone(source[source.startIndex + position], at: location)
+            let made = Cloning.clone(
+                source[source.startIndex + position], at: StdLocations.current.library.cloneFromClone)
             let replaced = self[position]
             self[position] = made
             dropping?(replaced)

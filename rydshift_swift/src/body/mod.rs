@@ -15,6 +15,7 @@ mod casts;
 mod checked;
 mod closures;
 mod coercions;
+mod compound;
 pub(crate) mod expressions;
 mod flow;
 mod framed;

@@ -215,6 +215,9 @@ impl<'ir> SwiftCodegen<'ir> {
     ) -> Option<Declaration> {
         let span = self.symbol_span(function.symbol);
         let (params, body) = match &function.code {
+            Code::Body { body, .. } if let Some(object) = self.holds_object(function) => {
+                return self.object_holds_binding(function, member, object, body);
+            }
             Code::Body { params, body } => (params, body),
             Code::Island(island) => {
                 // A slice of values the island keeps crosses as where they are, which the

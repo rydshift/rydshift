@@ -120,17 +120,28 @@ extension Iter {
 
     /// `Vec`'s `FromIterator`, as `SpecFromIter` chooses: a vector's own `IntoIter` kept as the
     /// vector it was where it has given up little of it, an `InPlaceIterable` adapter of one
-    /// gathered in that vector's buffer where the layouts allow, a `TrustedLen` iterator by a fold
+    /// gathered in that vector's buffer by a `try_fold` where the layouts allow, a `TrustedLen` iterator by a fold
     /// once its hint says how many, and any other by `next`, its hint asked after its first item
     /// and wherever the vector fills. The iterator is dropped once it is gathered.
     public func collectVec(_ growth: VecGrowth) -> Vec<Item> {
         if let elements = self as? Elements<Item>, elements.direct, let buffer = elements.buffer {
             return elements.collectedBack(growth, buffer)
         }
+        // `from_iter_in_place` writes each item into the source's buffer: read by position where
+        // the whole chain is `TrustedRandomAccessNoCoerce`, as many as its hint's lower bound, and
+        // otherwise by a `try_fold`.
         if let buffer = inPlace, let cap = Vec<Item>.inPlaceCap(buffer, growth) {
             let vector = Vec<Item>(elements: [], growth: growth, cap: cap)
             gathering(vector) { () in
-                forEach { (item: Item) in vector.elements.append(item) }
+                if access >= .positional {
+                    let (length, _) = sizeHint()
+                    for index in 0..<length { vector.elements.append(item(at: index)) }
+                    return
+                }
+                _ = tryFold(()) { (_: Void, item: Item) -> Flow<Void, Swift.Never> in
+                    vector.elements.append(item)
+                    return .proceed(())
+                }
             }
             dropGathered(vector)
             return vector

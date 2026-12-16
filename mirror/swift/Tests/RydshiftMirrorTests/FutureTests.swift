@@ -193,3 +193,10 @@ enum Counting: FutureWitness {
     try future.drop()
     #expect(dropped == [1])
 }
+
+@Test func aBoxedFutureMadeAnObjectKeepsTheLayoutItWasMadeWith() {
+    let boxed = Box(Stepped().future())
+    let made = boxed.laid(RustLayout(size: 24, align: 8))
+    #expect(made === boxed)
+    #expect(made.value.rustLayout() == RustLayout(size: 24, align: 8))
+}

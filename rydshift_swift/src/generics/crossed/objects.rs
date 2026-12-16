@@ -254,6 +254,7 @@ impl Lowering<'_, '_> {
                             callables: own.iter().any(|candidate| callable(candidate.trait_id)),
                             owning: &[],
                             programs: &[],
+                            instantiation: None,
                         };
                         self.module
                             .proof_witness(declared_bound, proof, &taken, span)
@@ -275,6 +276,7 @@ impl Lowering<'_, '_> {
                             callables: !instantiation.erased.is_empty(),
                             owning: &instantiation.owning,
                             programs: &instantiation.programs,
+                            instantiation: Some(instantiation),
                         };
                         let witness = self.module.proof_witness(&fixed, proof, &taken, span)?;
                         // A bound on an iterator the callee holds otherwise than the caller is

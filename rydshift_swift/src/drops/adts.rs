@@ -313,7 +313,7 @@ impl SwiftCodegen<'_> {
     fn adt_drop(&self, adt: &Adt, span: SpanId) -> Option<Declaration> {
         let fields = match &adt.representation {
             Representation::Fields(fields) => fields,
-            Representation::Opaque(opaque) => return self.released(opaque, span),
+            Representation::Opaque(opaque) => return self.released(adt, opaque, span),
         };
         let self_type = SwiftType::Conforming;
         let mut statements = Vec::new();
@@ -377,11 +377,31 @@ impl SwiftCodegen<'_> {
             }
         }
         statements.extend(drop_each(drops));
+        let Witnesses {
+            generics,
+            requirements,
+            params,
+        } = self.drop_parameters(adt, span)?;
+        Some(Declaration::Function(SwiftFunction {
+            name: DROP.to_owned(),
+            is_static: true,
+            generics,
+            params,
+            throws: Some(panics()),
+            output: SwiftType::unit(),
+            requirements,
+            body: Some(statements),
+        }))
+    }
+
+    /// What the `_drop` of `adt` takes: the value, then the kind of each const parameter, the
+    /// glue type of each type parameter whose values it may drop, and that of each projection.
+    fn drop_parameters(&self, adt: &Adt, span: SpanId) -> Option<Witnesses> {
         let mut params = vec![Param {
             escaping: true,
             label: None,
             name: "value".to_owned(),
-            ty: self_type,
+            ty: SwiftType::Conforming,
             inout: false,
         }];
         let mut generics = Vec::new();
@@ -437,13 +457,19 @@ impl SwiftCodegen<'_> {
     }
 
     /// The `_drop` of a type whose values stay in an island: the island drops the value whose
-    /// handle it is handed, through the type's drop export.
-    fn released(&self, opaque: &Opaque, span: SpanId) -> Option<Declaration> {
+    /// handle it is handed, through the type's drop export. It takes what any `_drop` of the type
+    /// does, as its callers hand it.
+    fn released(&self, adt: &Adt, opaque: &Opaque, span: SpanId) -> Option<Declaration> {
         let Some(export) = &opaque.drop else {
             self.error(span, "rydshift: drop glue of a value an island keeps");
             return None;
         };
         let release = self.island_release(export, Expression::name("value").member(HANDLE))?;
+        let Witnesses {
+            generics,
+            requirements,
+            params,
+        } = self.drop_parameters(adt, span)?;
         Some(Declaration::Function(SwiftFunction {
             name: DROP.to_owned(),
             is_static: true,
@@ -451,7 +477,7 @@ impl SwiftCodegen<'_> {
             params,
             throws: Some(panics()),
             output: SwiftType::unit(),
-            requirements: Vec::new(),
+            requirements,
             body: Some(vec![release]),
         }))
     }

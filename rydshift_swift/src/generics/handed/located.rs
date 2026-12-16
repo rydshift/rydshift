@@ -138,6 +138,53 @@ impl Lowering<'_, '_> {
         )
     }
 
+    /// `value`, a callable of `ty` the code being written holds, as a caller that hands it no
+    /// locations calls it: where it takes them, handed the library's, as the standard library's
+    /// own call of it reports.
+    pub(crate) fn called_by_library(
+        &mut self,
+        value: SwiftExpression,
+        ty: &Type,
+        span: SpanId,
+        out: &mut Vec<Statement>,
+    ) -> Option<SwiftExpression> {
+        if !self.module.takes_locations(ty) {
+            return Some(value);
+        }
+        if self.module.is_owning(ty) {
+            return self.unlocated_callable(value, ty, span, out);
+        }
+        let Some((params, output)) = self.module.called_signature(ty) else {
+            self.module.error(
+                span,
+                "rydshift: an erased callable argument reached Swift lowering without a callable signature",
+            );
+            return None;
+        };
+        let target = if self.settled(&value) {
+            value
+        } else {
+            self.spill(value, out)
+        };
+        let mut taken = Vec::new();
+        for param in &params {
+            taken.push((self.fresh("argument"), self.ty(param, span)?));
+        }
+        let library = || Runtime::Location.value().member("libraryCall");
+        let arguments = taken
+            .iter()
+            .map(|(name, _)| SwiftExpression::Name(name.clone()))
+            .chain([library(), library()])
+            .collect();
+        let given = self.ty(&output, span)?;
+        Some(SwiftExpression::Closure {
+            params: taken,
+            throws: Some(panics()),
+            output: given,
+            body: vec![Statement::Return(Some(target.call(arguments).tried()))],
+        })
+    }
+
     /// `value`, a function value of `ty`, as generic code that takes a type parameter as a
     /// function holds it: its `Owning`, handed the locations a call hands, which one that
     /// tracks nothing ignores.

@@ -55,6 +55,9 @@ public final class Cell<Subject> {
         self.place = place
     }
 
+    /// `Cell::from_mut`: a cell whose value is what `place` reaches.
+    public static func fromMut(_ place: MutRef<Subject>) -> Cell<Subject> { Cell(placed: place) }
+
     public func get() -> Subject { value }
 
     public func set(_ replacement: Subject) { value = replacement }

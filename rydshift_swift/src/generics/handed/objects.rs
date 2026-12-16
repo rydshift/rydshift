@@ -4,7 +4,7 @@
 
 use rydshift_ir::generics::GenericParam;
 use rydshift_ir::symbol::SpanId;
-use rydshift_ir::types::{AssociatedTypeId, Type};
+use rydshift_ir::types::{ObjectBinding, Type};
 
 use super::{Callee, Handed, declared};
 use crate::body::Lowering;
@@ -15,11 +15,7 @@ use crate::types::substituted::substituted;
 
 /// Each projection of `ty` that `bound`, what a trait object binds, names the type of, added to
 /// `normalized` with that type.
-fn bound_projections(
-    ty: &Type,
-    bound: &[(AssociatedTypeId, Type)],
-    normalized: &mut Vec<(Type, Type)>,
-) {
+fn bound_projections(ty: &Type, bound: &[ObjectBinding], normalized: &mut Vec<(Type, Type)>) {
     let found = std::cell::RefCell::new(Vec::new());
     ty.replaced(&|part| {
         if let Type::Projection {
@@ -27,7 +23,10 @@ fn bound_projections(
             associated,
         } = part
             && matches!(trait_ref.self_ty, Type::TraitObject(_))
-            && let Some((_, known)) = bound.iter().find(|(named, _)| named == associated)
+            && let Some(known) = bound
+                .iter()
+                .find(|binding| binding.associated == *associated)
+                .map(|binding| &binding.ty)
         {
             found.borrow_mut().push((part.clone(), known.clone()));
         }
@@ -46,7 +45,7 @@ impl Lowering<'_, '_> {
         values: &mut [SwiftExpression],
         argument_types: &[&Type],
         callee: &Callee<'_>,
-        (params, arguments, bound): (&[GenericParam], Vec<Type>, &[(AssociatedTypeId, Type)]),
+        (params, arguments, bound): (&[GenericParam], Vec<Type>, &[ObjectBinding]),
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<Handed> {

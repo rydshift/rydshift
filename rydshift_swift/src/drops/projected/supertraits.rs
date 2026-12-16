@@ -10,6 +10,7 @@ use rydshift_ir::types::{StdAssociatedType, Type};
 
 use super::{given, projected_of, projection};
 use crate::SwiftCodegen;
+use crate::generics::callables::callable;
 use crate::witnesses::associated::supertrait_bounds;
 
 /// A projection reached from a declared bound, directly or through its supertraits.
@@ -22,6 +23,18 @@ pub(crate) struct BoundProjection {
     pub(crate) supertraits: Vec<SupertraitStep>,
 }
 
+/// Whether `bound` is a `Deref` or `DerefMut` of a type parameter that a function-trait bound
+/// among `bounds` makes a callable, whose target generic code is handed no glue of: a function
+/// type drops what it holds itself, and no code moves a target out from behind a parameter.
+fn callable_target(bound: &TraitRef, bounds: &[&TraitRef]) -> bool {
+    matches!(
+        bound.trait_id,
+        TraitId::Std(StdTrait::Deref | StdTrait::DerefMut)
+    ) && bounds
+        .iter()
+        .any(|other| other.self_ty == bound.self_ty && callable(other.trait_id))
+}
+
 impl SwiftCodegen<'_> {
     /// What the declared `bounds` and their supertraits give that generic code may drop.
     pub(crate) fn expanded_projected_bounds<'bound>(
@@ -29,11 +42,12 @@ impl SwiftCodegen<'_> {
         bounds: impl Iterator<Item = &'bound TraitRef>,
         projections: &[ProjectionEquality],
     ) -> Vec<BoundProjection> {
+        let bounds: Vec<&TraitRef> = bounds.collect();
         let mut expanded = Vec::new();
-        for (index, bound) in bounds.enumerate() {
+        for (index, bound) in bounds.iter().copied().enumerate() {
             // What a bound of `Self` gives, the witness or the protocol holds the glue of.
             let handed = match &bound.self_ty {
-                Type::Parameter(param) => !param.is_self,
+                Type::Parameter(param) => !param.is_self && !callable_target(bound, &bounds),
                 ty => projected_of(ty).is_some_and(|param| self.declares_for_calls(param)),
             };
             if !handed {

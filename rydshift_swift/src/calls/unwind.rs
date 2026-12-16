@@ -93,6 +93,14 @@ impl<'ir> Lowering<'ir, '_> {
             return Some(lowered(value));
         }
         let value = self.one(arguments, span, out)?;
+        // A callable generic code holds with the locations a call hands is called by the
+        // runtime as the standard library calls it.
+        if let UnwindFunction::CatchUnwind = function
+            && let [argument] = arguments
+        {
+            let called = self.called_by_library(value, &argument.ty, span, out)?;
+            return Some(lowered(called));
+        }
         Some(lowered(value))
     }
 

@@ -3,8 +3,6 @@
 use rydshift_ir::places::Keeping;
 use rydshift_ir::call::ProofSource;
 use rydshift_ir::expression::{Expression, ExpressionKind, PlaceStep};
-use rydshift_ir::operator::BinaryOp;
-use rydshift_ir::std_item::StdType;
 use rydshift_ir::symbol::{LocalId, SpanId};
 use rydshift_ir::types::Type;
 
@@ -154,6 +152,7 @@ impl<'ir> Lowering<'ir, '_> {
                 self.deliver(SwiftExpression::Tuple(Vec::new()), &Type::Unit, dest, out)
             }
             ExpressionKind::Assign { target, value } => {
+                let target = scoped_local(target);
                 // Rust evaluates what is assigned before the place it goes to.
                 let value = self.value(value, out)?;
                 let value = if self.settled(&value) {
@@ -191,8 +190,13 @@ impl<'ir> Lowering<'ir, '_> {
                         target: SwiftExpression::name("_"),
                         value: object.member("replace").call_labelled("with", value),
                     },
+                    // A local declared without its value is given one whole as the optional
+                    // that holds it.
                     None => Statement::Assign {
-                        target: self.place(target, out)?,
+                        target: match self.unset_local(target) {
+                            Some(unset) => unset,
+                            None => self.place(target, out)?,
+                        },
                         value,
                     },
                 };
@@ -474,5 +478,25 @@ fn discarded(value: SwiftExpression, ty: &Type) -> Statement {
             target: SwiftExpression::name("_"),
             value,
         }
+    }
+}
+
+/// `expression` under the scopes around it.
+fn unscoped(expression: &Expression) -> &Expression {
+    if let ExpressionKind::Scope { value, .. } = &expression.kind {
+        unscoped(value)
+    } else {
+        expression
+    }
+}
+
+/// `target`, the place an assignment writes, as the local it is where scopes are all that is
+/// around one, which a local declared without its value is given whole through.
+fn scoped_local(target: &Expression) -> &Expression {
+    let inner = unscoped(target);
+    if matches!(inner.kind, ExpressionKind::Local(_)) {
+        inner
+    } else {
+        target
     }
 }

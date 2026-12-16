@@ -210,10 +210,8 @@ impl SwiftCodegen<'_> {
 fn object_item(ty: &Type) -> Option<Type> {
     match ty {
         Type::TraitObject(object) => object
-            .associated
-            .iter()
-            .find(|(id, _)| *id == AssociatedTypeId::Std(StdAssociatedType::Item))
-            .map(|(_, item)| item.clone()),
+            .fixed_named(&AssociatedTypeId::Std(StdAssociatedType::Item))
+            .cloned(),
         Type::Unit
         | Type::Never
         | Type::Bool

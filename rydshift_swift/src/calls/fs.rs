@@ -13,7 +13,7 @@ use rydshift_ir::types::{IntType, Type};
 
 use super::library::called::{Called, Panics};
 use crate::body::Lowering;
-use crate::runtime::Runtime;
+use crate::runtime::{FsName, Runtime};
 use crate::swift::{Expression as SwiftExpression, Statement};
 
 /// Whether `proof` is of `AsRef` of what `viewed` names, for `ty`.
@@ -97,7 +97,7 @@ impl<'ir> Lowering<'ir, '_> {
             Panics::Never
         };
         let made = self.runtime_call_values(
-            Called::Made(Runtime::Fs, function.runtime_name()),
+            Called::Made(Runtime::Fs(FsName::Fs), function.runtime_name()),
             panics,
             values,
             span,

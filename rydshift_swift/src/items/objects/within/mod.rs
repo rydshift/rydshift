@@ -16,7 +16,7 @@ use rydshift_ir::types::{TraitObject, Type};
 use super::made::{ObjectImpl, Pointer, unpinned};
 use crate::body::Lowering;
 use crate::runtime::Runtime;
-use crate::swift::{Argument, Expression as SwiftExpression, Statement};
+use crate::swift::{Argument, Cast, Expression as SwiftExpression, Statement};
 use crate::types::mutable_reference_is_object;
 
 /// What the value behind a pointer is made.
@@ -391,7 +391,13 @@ impl Lowering<'_, '_> {
                 output: self.module.pointer_target(made, Some(span))?,
                 body,
             };
-            return Some(pointer.member("map").call(vec![making]));
+            // A pointer made of a place may be its object, which only a cast makes the optional.
+            let optional = SwiftExpression::Cast {
+                value: Box::new(pointer),
+                ty: self.module.raw_pointer_type(pointee, Some(span))?,
+                cast: Cast::Up,
+            };
+            return Some(optional.member("map").call(vec![making]));
         }
         let (making, copied) = self.unsized_making(
             |read, place| {

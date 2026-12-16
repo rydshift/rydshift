@@ -96,3 +96,13 @@ private struct OtherLent: DynamicLayout {
     let at = RawPointers.fixed(held.value, at: PlaceAddress(held))
     #expect(RawPointers.Valued<Pair>.address(at) == RawPointers.objectAddress(held))
 }
+
+@Test(.stdLocations) func aPlaceInABoxLiesWhereTheBoxKeepsItAndAnotherBoxsDoesNot() {
+    let boxed = Box(Pair(first: 1, second: 2))
+    let other = Box(Pair(first: 1, second: 2))
+    let lying = RawPointers.placeAddress(ofBox: boxed)
+    #expect(lying?.address == boxed.lying.address)
+    #expect(lying?.address == RawPointers.placeAddress(ofBox: boxed)?.address)
+    #expect(lying?.address != RawPointers.placeAddress(ofBox: other)?.address)
+    #expect(RawPointers.at(lying, 4)?.address == boxed.lying.address + 4)
+}

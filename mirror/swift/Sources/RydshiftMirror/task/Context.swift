@@ -4,7 +4,7 @@
 public final class Context {
     public var waker: Waker
     public var localWaker: Waker
-    var data: DynAny?
+    var data: MutRef<DynAny>?
 
     /// `Context::from_waker`.
     public init(fromWaker waker: Waker) {
@@ -13,14 +13,15 @@ public final class Context {
         self.data = nil
     }
 
-    init(_ waker: Waker, local localWaker: Waker, data: DynAny?) {
+    init(_ waker: Waker, local localWaker: Waker, data: MutRef<DynAny>?) {
         self.waker = waker
         self.localWaker = localWaker
         self.data = data
     }
 
-    /// `Context::ext`: the data the context was built with, or `unit`, a `()` of the call's own.
-    public func ext(unit: DynAny) -> DynAny {
+    /// `Context::ext`: the data the context was built with, or `unit`, a `()` of the call's own,
+    /// each a `&mut dyn Any`.
+    public func ext(unit: MutRef<DynAny>) -> MutRef<DynAny> {
         data ?? unit
     }
 

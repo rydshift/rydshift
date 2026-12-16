@@ -149,10 +149,7 @@ impl SwiftCodegen<'_> {
             // `dyn Future<Output = T>` and `Item` of a `dyn Iterator<Item = T>`.
             ProofSource::Vtable { .. }
                 if let Type::TraitObject(object) = &proof.trait_ref.self_ty
-                    && let Some((_, fixed)) = object
-                        .associated
-                        .iter()
-                        .find(|(id, _)| *id == AssociatedTypeId::Std(associated)) =>
+                    && let Some(fixed) = object.fixed_named(&AssociatedTypeId::Std(associated)) =>
             {
                 Some(fixed.clone())
             }

@@ -46,6 +46,41 @@ impl SwiftCodegen<'_> {
     }
 }
 
+impl SwiftCodegen<'_> {
+    /// Whether `ty` is `TrivialClone`, which the standard library's clones of slices, vectors
+    /// and arrays specialize on to copy rather than call `clone`: what `Copy` is, but for a type
+    /// of the crate's, which is only where it derives both `Clone` and `Copy`.
+    pub(crate) fn trivially_clone(&self, ty: &Type) -> bool {
+        match ty {
+            Type::Tuple(parts) => parts.iter().all(|part| self.trivially_clone(part)),
+            Type::Array { element, .. } => self.trivially_clone(element),
+            Type::Std(StdType::Option, parts) => {
+                parts.iter().all(|part| self.trivially_clone(part))
+            }
+            Type::Adt(symbol, _, _) => self
+                .context
+                .index
+                .implements(*symbol, TraitId::Std(StdTrait::TrivialClone)),
+            Type::Unit
+            | Type::Never
+            | Type::Bool
+            | Type::Char
+            | Type::Int(_)
+            | Type::Float(_)
+            | Type::Reference { .. }
+            | Type::RawPointer { .. }
+            | Type::Str
+            | Type::Slice(_)
+            | Type::Function { .. }
+            | Type::TraitObject(_)
+            | Type::Std(..)
+            | Type::Parameter(_)
+            | Type::Projection { .. }
+            | Type::Host(_) => self.is_copy(ty),
+        }
+    }
+}
+
 /// Whether a value of `ty` holds a closure a clone makes again, which a copy of the value would
 /// have to make again too. What a reference refers to is shared by its copy, as Rust's is.
 pub(crate) fn holds_remade(ty: &Type) -> bool {

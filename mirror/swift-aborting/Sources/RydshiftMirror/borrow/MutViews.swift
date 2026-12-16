@@ -11,14 +11,15 @@ extension MutSlice {
         public static func deref(_ value: MutSlice<Subject>) -> ArraySlice<Subject> { value.shared }
     }
 
-    /// `AsMut<[T]>` and `BorrowMut<[T]>` of `&mut [T]`: the window it is, reborrowed.
-    public enum Lent: AsMutWitness, BorrowMutWitness {
+    /// `AsMut<[T]>`, `BorrowMut<[T]>` and `DerefMut` of `&mut [T]`: the window it is, reborrowed.
+    public enum Lent: AsMutWitness, BorrowMutWitness, DerefMutWitness {
         public typealias Value = MutSlice<Subject>
         public typealias Lent = MutSlice<Subject>
         public typealias Bound0 = Shared
 
         public static func asMut(_ value: MutRef<MutSlice<Subject>>) -> MutSlice<Subject> { value.value }
         public static func borrowMut(_ value: MutRef<MutSlice<Subject>>) -> MutSlice<Subject> { value.value }
+        public static func derefMut(_ value: MutRef<MutSlice<Subject>>) -> MutSlice<Subject> { value.value }
     }
 
     /// `AsMut<[T]>` and `BorrowMut<[T]>` when generic code names the target as `U`, whose

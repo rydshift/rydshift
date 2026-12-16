@@ -176,9 +176,14 @@ impl<'ir> Lowering<'ir, '_> {
             ))),
             // A `ManuallyDrop` is the value it holds, whose glue its type keeps from running, and
             // an `UnsafeCell` and a borrow of one are the value and the borrow of it.
-            MemFunction::ManuallyDrop | MemFunction::UnsafeCell | MemFunction::MaybeUninitNew => {
-                self.one(arguments, span, out)
-            }
+            MemFunction::ManuallyDrop | MemFunction::UnsafeCell => self.one(arguments, span, out),
+            // A `MaybeUninit` is the optional of its value, which an expression read in place
+            // takes only where its type is written.
+            MemFunction::MaybeUninitNew => Some(SwiftExpression::Cast {
+                value: Box::new(self.one(arguments, span, out)?),
+                ty: self.ty(ty, span)?,
+                cast: Cast::Up,
+            }),
         }
     }
 

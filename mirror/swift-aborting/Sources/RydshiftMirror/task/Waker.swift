@@ -35,17 +35,17 @@ public final class Waker: @unchecked Sendable {
     /// `waker_fn`: a waker that calls `wakeup`, which `dropping` drops with the last of its clones.
     public convenience init(
         calling wakeup: @escaping () -> Void,
-        dropping: ((() -> Void) -> Void)? = nil
+        dropping: ((@escaping () -> Void) -> Void)? = nil
     ) {
         self.init(CalledByWakers(wakeup, dropping: dropping), CalledByWakers.table)
     }
 
     /// `Waker::from(arc)`, which `Waking` wakes, and `dropping` drops what the last `Arc` held.
     public convenience init<Waking: WakeWitness>(
-        shared: Rc<Waking.Value>, by waking: Waking.Type,
+        shared: Rc<Waking.Value>, by waking: Waking.Type, cloned: ClonedTable,
         dropping: ((Waking.Value) -> Void)? = nil
     ) {
-        self.init(raw: RawWaker(shared: shared, by: waking, dropping: dropping))
+        self.init(raw: RawWaker(shared: shared, by: waking, cloned: cloned, dropping: dropping))
     }
 
     /// `Waker::noop`.
@@ -121,6 +121,22 @@ public final class Waker: @unchecked Sendable {
         public static func clone(_ value: Waker, at location: Location) -> Waker {
             Waker(raw: value.raw.vtable.clone.function(value.raw.data))
         }
+
+        /// Rust's: a clone of `source` in its place unless it wakes the same task, and the waker
+        /// it held dropped once the clone is there.
+        public static func cloneFrom(_ value: inout Waker, _ source: Waker, at location: Location) {
+            if value.willWake(source) { return }
+            let made = clone(source, at: location)
+            let replaced = value
+            value = made
+            replaced.drop()
+        }
+
+        public static func cloneFrom(_ value: MutRef<Waker>, _ source: Waker, at location: Location) {
+            var held = value.value
+            defer { value.value = held }
+            cloneFrom(&held, source, at: location)
+        }
     }
 
     /// Rust's `Debug`, the addresses of its data and its vtable.
@@ -128,13 +144,26 @@ public final class Waker: @unchecked Sendable {
         public typealias Value = Waker
 
         public static func fmt(_ value: Waker, _ formatter: Formatter) -> FmtResult {
-            Formatter.debugStruct(
-                formatter, Str("Waker"),
-                [
-                    (Str("data"), addressed(RawPointers.Erased.address(value.raw.data))),
-                    (Str("vtable"), addressed(value.raw.vtable.address)),
-                ])
+            value.written(Str("Waker"), formatter)
         }
+    }
+
+    /// `Debug` of a `LocalWaker`, which is a waker here, as it is a waker's `RawWaker` in Rust.
+    public enum LocalDebug: DebugWitness {
+        public typealias Value = Waker
+
+        public static func fmt(_ value: Waker, _ formatter: Formatter) -> FmtResult {
+            value.written(Str("LocalWaker"), formatter)
+        }
+    }
+
+    func written(_ name: Str, _ formatter: Formatter) -> FmtResult {
+        Formatter.debugStruct(
+            formatter, name,
+            [
+                (Str("data"), addressed(RawPointers.Erased.address(raw.data))),
+                (Str("vtable"), addressed(raw.vtable.address)),
+            ])
     }
 }
 

@@ -1,5 +1,5 @@
-//! The standard witnesses of `Pin<Pointer>`: the pointer's for cloning and formatting, and the
-//! pointed value's through `Deref` for comparison and hashing.
+//! The standard witnesses of `Pin<Pointer>`: the pointer's for cloning and formatting, its address
+//! included, and the pointed value's through `Deref` for comparison and hashing.
 
 use rydshift_ir::call::{Proof, TraitId};
 use rydshift_ir::std_item::fmt::FmtTrait;
@@ -42,9 +42,9 @@ impl SwiftCodegen<'_> {
         Some(match witnessed {
             Witnessed::Clone => self.nested_witness(proof, StdTrait::Clone, pointer, span)?,
             Witnessed::Copy => self.nested_witness(proof, StdTrait::Copy, pointer, span)?,
-            Witnessed::Format(format @ (FmtTrait::Debug | FmtTrait::Display)) => {
-                self.nested_witness(proof, StdTrait::Fmt(format), pointer, span)?
-            }
+            Witnessed::Format(
+                format @ (FmtTrait::Debug | FmtTrait::Display | FmtTrait::Pointer),
+            ) => self.nested_witness(proof, StdTrait::Fmt(format), pointer, span)?,
             Witnessed::PartialEq | Witnessed::PartialOrd => {
                 let Some(Type::Std(StdType::Pin, compared)) = proof.trait_ref.types().next() else {
                     self.error(

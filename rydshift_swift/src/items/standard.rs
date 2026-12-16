@@ -131,6 +131,14 @@ impl SwiftCodegen<'_> {
                     ty: self.witness_type(hashing, place)?,
                 });
             }
+            // The runtime's `hash_one` drops the hasher it built through its witness.
+            TraitId::Std(StdTrait::Hasher) if self.has_glue(&implementation.self_ty, place)? => {
+                members.push(self.associated_drop_function(
+                    VALUE,
+                    &implementation.self_ty,
+                    place,
+                )?);
+            }
             // Generic code that owns what `into_iter` made drops it through the witness, and an
             // iterable it never made into one too.
             TraitId::Std(StdTrait::IntoIterator) => {

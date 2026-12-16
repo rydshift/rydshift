@@ -20,28 +20,53 @@ extension WakeWitness {
 /// `From<Arc<W>>` of a `Waker`, which `Waking` wakes, and whose last `Arc` `Glue` drops.
 public enum WakerOfShared<Waking: WakeWitness, Glue: DropGlue>: FromWitness where Glue.Value == Waking.Value {
     public static func from(_ value: Rc<Waking.Value>) -> Waker {
-        Waker(shared: value, by: Waking.self, dropping: Glue.drop)
+        Waker(shared: value, by: Waking.self, cloned: .another, dropping: Glue.drop)
     }
 }
 
 /// `From<Arc<W>>` of a `RawWaker`.
 public enum RawWakerOfShared<Waking: WakeWitness, Glue: DropGlue>: FromWitness where Glue.Value == Waking.Value {
     public static func from(_ value: Rc<Waking.Value>) -> RawWaker {
-        RawWaker(shared: value, by: Waking.self, dropping: Glue.drop)
+        RawWaker(shared: value, by: Waking.self, cloned: .another, dropping: Glue.drop)
     }
 }
 
+/// `From<Rc<W>>` of a `LocalWaker`, which `Waking`, the `LocalWake` of `W`, wakes.
+public enum LocalWakerOfShared<Waking: WakeWitness, Glue: DropGlue>: FromWitness where Glue.Value == Waking.Value {
+    public static func from(_ value: Rc<Waking.Value>) -> Waker {
+        Waker(shared: value, by: Waking.self, cloned: .same, dropping: Glue.drop)
+    }
+}
+
+/// `From<Rc<W>>` of a `RawWaker`, of a `LocalWake`.
+public enum RawLocalWakerOfShared<Waking: WakeWitness, Glue: DropGlue>: FromWitness where Glue.Value == Waking.Value {
+    public static func from(_ value: Rc<Waking.Value>) -> RawWaker {
+        RawWaker(shared: value, by: Waking.self, cloned: .same, dropping: Glue.drop)
+    }
+}
+
+/// Whether a clone of a waker made of an allocation has the table of the waker it is cloned of:
+/// an `Arc`'s has another, as a program built as cargo builds it has a constant of its own for
+/// it, and an `Rc`'s has the same.
+public enum ClonedTable {
+    case another
+    case same
+}
+
 extension RawWaker {
-    /// `RawWaker::from(arc)`, whose data is the pointer `Arc::into_raw` gives. Its clones' table is
-    /// another, as the clone function's is a constant of its own in a program built as cargo
-    /// builds it.
+    /// `RawWaker::from(arc)` and `RawWaker::from(rc)`, whose data is the pointer `into_raw` gives,
+    /// and whose clones' table `cloned` says.
     public convenience init<Waking: WakeWitness>(
-        shared: Rc<Waking.Value>, by waking: Waking.Type,
+        shared: Rc<Waking.Value>, by waking: Waking.Type, cloned: ClonedTable,
         dropping: ((Waking.Value) -> Void)? = nil
     ) {
         let allocation = shared.allocation
-        let cloned = SharedTable<Waking>(allocation, kind: .sharedClone, clones: nil, dropping: dropping)
-        let made = SharedTable<Waking>(allocation, kind: .shared, clones: cloned, dropping: dropping)
+        let clones: SharedTable<Waking>? =
+            switch cloned {
+            case .another: SharedTable<Waking>(allocation, kind: .sharedClone, clones: nil, dropping: dropping)
+            case .same: nil
+            }
+        let made = SharedTable<Waking>(allocation, kind: .shared, clones: clones, dropping: dropping)
         self.init(RawPointers.Valued<Waking.Value>.erased(shared.intoRaw()), made.table())
     }
 }
@@ -88,12 +113,12 @@ private final class SharedTable<Waking: WakeWitness> {
 /// `Sync`, so any thread may call it.
 final class CalledByWakers: @unchecked Sendable {
     private let wakeup: () -> Void
-    private let dropping: ((() -> Void) -> Void)?
+    private let dropping: ((@escaping () -> Void) -> Void)?
     private let count = Atomic<Swift.UInt>(1)
 
     init(
         _ wakeup: @escaping () -> Void,
-        dropping: ((() -> Void) -> Void)?
+        dropping: ((@escaping () -> Void) -> Void)?
     ) {
         self.wakeup = wakeup
         self.dropping = dropping

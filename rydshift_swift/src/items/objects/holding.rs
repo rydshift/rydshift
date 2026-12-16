@@ -33,13 +33,8 @@ pub(crate) struct HeldTypes {
 impl HeldTypes {
     /// Of an object of the trait itself, which fixes each.
     pub(crate) fn of_object(object: &TraitObject) -> HeldTypes {
-        let fixed = |name: StdAssociatedType| {
-            object
-                .associated
-                .iter()
-                .find(|(id, _)| *id == AssociatedTypeId::Std(name))
-                .map(|(_, ty)| ty.clone())
-        };
+        let fixed =
+            |name: StdAssociatedType| object.fixed_named(&AssociatedTypeId::Std(name)).cloned();
         HeldTypes {
             argument: object.types().next().cloned(),
             output: fixed(StdAssociatedType::Output),
@@ -85,10 +80,7 @@ pub(crate) fn made_generic(declaring: &str, bound: &str) -> String {
 
 /// The `Hasher` a `BuildHasher` supertrait whose runtime's object is `object` makes.
 pub(super) fn made_hasher(object: &TraitObject) -> Option<MadeBound> {
-    let (_, hasher) = object
-        .associated
-        .iter()
-        .find(|(id, _)| *id == AssociatedTypeId::Std(StdAssociatedType::Hasher))?;
+    let hasher = object.fixed_named(&AssociatedTypeId::Std(StdAssociatedType::Hasher))?;
     Some(MadeBound {
         bound: TraitRef {
             trait_id: TraitId::Std(StdTrait::Hasher),

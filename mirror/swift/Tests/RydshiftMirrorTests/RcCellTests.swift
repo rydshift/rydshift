@@ -131,3 +131,13 @@ import Testing
         left, right, at: testPanicLocation))
     #expect(try RefCell<Int32>.Ord<Integer<Int32>.Ord>.cmp(left, right) == .Greater)
 }
+
+@Test func aCellMadeFromAMutableBorrowReadsAndWritesItsPlace() {
+    var held = Int32(4)
+    let made = Cell.fromMut(MutRef(get: { held }, set: { (written: Int32) in held = written }))
+    #expect(made.get() == 4)
+    made.set(9)
+    #expect(held == 9)
+    held = 2
+    #expect(made.get() == 2)
+}

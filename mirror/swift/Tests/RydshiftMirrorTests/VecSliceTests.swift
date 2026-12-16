@@ -202,3 +202,15 @@ enum ChangedClone: CloneWitness {
     #expect(dropped == [4, 2])
     #expect(failing == [4, 2, 9, 1])
 }
+
+@Test(.stdLocations) func exactRunsHeldAsTheirIteratorGiveWhatTheyLeaveOver() throws {
+    let values = Vec(elements: [Int32(1), 2, 3, 4, 5])
+    let lent: Iter<MutSlice<Int32>> = try MutSlice(vector: values).chunksExactMut(2, at: testPanicLocation)
+    let leftOver = lent.chunksIntoRemainder()
+    leftOver.place(0).value = 7
+    #expect(values.elements == [1, 2, 3, 4, 7])
+    let shared: Iter<ArraySlice<Int32>> = try Slices<Int32>.chunksExact([1, 2, 3, 4, 5], 2, at: testPanicLocation)
+    #expect(Array(shared.chunksRemainder()) == [5])
+    let backward: Iter<ArraySlice<Int32>> = try Slices<Int32>.rchunksExact([1, 2, 3, 4, 5], 2, at: testPanicLocation)
+    #expect(Array(backward.chunksRemainder()) == [1])
+}

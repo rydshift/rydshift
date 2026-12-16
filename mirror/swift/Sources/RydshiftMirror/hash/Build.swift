@@ -11,14 +11,23 @@ public protocol BuildHasherWitness {
 }
 
 extension BuildHasherWitness {
-    /// Rust's `BuildHasher::hash_one`: `value` hashed by a hasher `state` makes.
+    /// Rust's `BuildHasher::hash_one`: `value` hashed by a hasher `state` makes, which is dropped
+    /// once it is finished, and as a panic in hashing or finishing unwinds.
     public static func hashOne<Hashed, HashedBy: HashWitness>(
         _ state: Value, _ value: Hashed, _ hashed: HashedBy.Type
     ) throws(Panic) -> UInt64 where HashedBy.Value == Hashed {
         var hasher = try buildHasher(state)
         let place = MutRef<Hashing.Value>(get: { hasher }, set: { (written: Hashing.Value) in hasher = written })
-        try HashedBy.hash(value, place, Hashing.self)
-        return try Hashing.finish(hasher)
+        let hash: UInt64
+        do throws(Panic) {
+            try HashedBy.hash(value, place, Hashing.self)
+            hash = try Hashing.finish(hasher)
+        } catch let panic {
+            Panics.unwinding(panic) { () throws(Panic) in try Hashing._dropValue(hasher) }
+            throw panic
+        }
+        try Hashing._dropValue(hasher)
+        return hash
     }
 }
 

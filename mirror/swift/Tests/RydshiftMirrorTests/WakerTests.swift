@@ -25,9 +25,9 @@ private enum TaskWake: WakeWitness {
     let shared = Rc(Task(events: events))
     let dropping = { (value: Task) throws(Panic) in value.events.seen.append("dropped") }
     let waker = Waker(
-        shared: try Rc<Task>.Clone.clone(shared, at: testPanicLocation), by: TaskWake.self, dropping: dropping)
+        shared: try Rc<Task>.Clone.clone(shared, at: testPanicLocation), by: TaskWake.self, cloned: .another, dropping: dropping)
     let again = Waker(
-        shared: try Rc<Task>.Clone.clone(shared, at: testPanicLocation), by: TaskWake.self, dropping: dropping)
+        shared: try Rc<Task>.Clone.clone(shared, at: testPanicLocation), by: TaskWake.self, cloned: .another, dropping: dropping)
     #expect(waker.willWake(again))
     let clone = try Waker.Clone.clone(waker, at: testPanicLocation)
     #expect(!waker.willWake(clone))
@@ -42,6 +42,28 @@ private enum TaskWake: WakeWitness {
     #expect(events.seen == ["woken of 6", "woken of 5"])
     try clone.drop()
     #expect(events.seen == ["woken of 6", "woken of 5", "dropped"])
+}
+
+@Test(.stdLocations) func aLocalWakerOfAnRcWillWakeWithItsClonesAndCloneFromDropsWhatItReplaces() throws {
+    let events = Events()
+    let shared = Rc(Task(events: events))
+    let dropping = { (value: Task) throws(Panic) in value.events.seen.append("dropped") }
+    let local = try LocalWakerOfShared<TaskWake, NoGlue<Task>>.from(
+        try Rc<Task>.Clone.clone(shared, at: testPanicLocation))
+    let clone = try Waker.Clone.clone(local, at: testPanicLocation)
+    #expect(clone.willWake(local))
+    var slot = Waker(shared: shared, by: TaskWake.self, cloned: .same, dropping: dropping)
+    try Waker.Clone.cloneFrom(&slot, clone, at: testPanicLocation)
+    #expect(slot.willWake(clone))
+    try Waker.Clone.cloneFrom(&slot, Waker.noop, at: testPanicLocation)
+    // The noop waker's clone has the library's table, which a cargo build keeps apart from the one
+    // `Waker::noop` gives.
+    #expect(!slot.willWake(Waker.noop))
+    #expect(slot.willWake(try Waker.Clone.clone(Waker.noop, at: testPanicLocation)))
+    #expect(Rc<Task>.strongCount(shared) == 2)
+    try local.drop()
+    try clone.drop()
+    #expect(events.seen.isEmpty)
 }
 
 /// The table a raw waker's clone gives, once it is made.

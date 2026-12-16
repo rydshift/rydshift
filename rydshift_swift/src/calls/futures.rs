@@ -14,6 +14,33 @@ use crate::runtime::{Runtime, Wakers};
 use crate::swift::{Argument, Expression as SwiftExpression, Statement};
 use crate::types::{mutable_reference_is_object, runtime_future_output};
 
+/// The object of a trait of the crate's that `ty`, what a poll's proof is of, is or pins.
+fn user_object(ty: &Type) -> Option<&TraitObject> {
+    match ty {
+        Type::TraitObject(object) if matches!(object.trait_id, TraitId::User(_)) => Some(object),
+        Type::Std(StdType::Pin | StdType::Box, held) => held.first().and_then(user_object),
+        Type::Reference { pointee, .. } => user_object(pointee),
+        Type::Unit
+        | Type::Never
+        | Type::Bool
+        | Type::Char
+        | Type::Str
+        | Type::Int(_)
+        | Type::Float(_)
+        | Type::Parameter(_)
+        | Type::Projection { .. }
+        | Type::RawPointer { .. }
+        | Type::Tuple(_)
+        | Type::Array { .. }
+        | Type::Slice(_)
+        | Type::Function { .. }
+        | Type::Adt(..)
+        | Type::Std(..)
+        | Type::TraitObject(_)
+        | Type::Host(_) => None,
+    }
+}
+
 /// The runtime's waker, as a value.
 fn waker() -> SwiftExpression {
     Runtime::Wakers(Wakers::Waker).value()
@@ -71,6 +98,23 @@ impl<'ir> Lowering<'ir, '_> {
                 {
                     return Some(
                         held.member("poll")
+                            .call_with(vec![Argument::unlabelled(context), at])
+                            .tried(),
+                    );
+                }
+                // An object of the crate's trait with `Future` as a supertrait polls the runtime's
+                // future it views the value as.
+                if let Some(proof) = call.proofs.first()
+                    && let ProofSource::Vtable { supertraits, .. } = &proof.source
+                    && let Some(object) = user_object(&proof.trait_ref.self_ty)
+                {
+                    let placed = arguments.first().map_or(future.clone(), |argument| {
+                        future_place(&argument.ty, future)
+                    });
+                    let viewed = self.supertrait_object(placed, object, supertraits, None, span)?;
+                    return Some(
+                        viewed
+                            .member("poll")
                             .call_with(vec![Argument::unlabelled(context), at])
                             .tried(),
                     );
@@ -160,24 +204,8 @@ impl<'ir> Lowering<'ir, '_> {
             // What the closure holds is dropped with the last waker that calls it.
             FutureFunction::WakerFn => {
                 let wakeup = operand()?;
-                let dropping = match arguments.first() {
-                    Some(held) => self.glue_drop(&held.ty, span)?,
-                    None => None,
-                };
-                let calling = Argument {
-                    label: Some("calling".to_owned()),
-                    value: wakeup,
-                };
-                waker().call_with(match dropping {
-                    Some(dropping) => vec![
-                        calling,
-                        Argument {
-                            label: Some("dropping".to_owned()),
-                            value: dropping,
-                        },
-                    ],
-                    None => vec![calling],
-                })
+                let held = arguments.first().map(|held| &held.ty);
+                waker().call_with(self.waker_calling(wakeup, held, span, out)?)
             }
             // A pinned box is the box, which of a function is the function's `Owning`, as
             // `Box::new` makes it.

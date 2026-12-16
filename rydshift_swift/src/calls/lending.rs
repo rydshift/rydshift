@@ -26,14 +26,13 @@ impl<'ir> Lowering<'ir, '_> {
         span: SpanId,
         out: &mut Vec<Statement>,
     ) -> Option<()> {
-        let (Code::Body { params, .. } | Code::Declared { params, .. }) = &function.code else {
-            return Some(());
-        };
+        let params = function.parameter_types();
         let functions = erased(&function.generics, ErasedOf::Function);
         for (position, ((value, argument), param)) in
-            values.iter_mut().zip(arguments).zip(params).enumerate()
+            values.iter_mut().zip(arguments).zip(&params).enumerate()
         {
-            if crate::items::inout::passed_place(self.module.context, function, position).is_some() {
+            if crate::items::inout::passed_place(self.module.context, function, position).is_some()
+            {
                 continue;
             }
             // An argument of a trait object's type is a borrow of one, which the resolver makes
@@ -42,7 +41,7 @@ impl<'ir> Lowering<'ir, '_> {
                 Type::TraitObject(_) => Some(&argument.ty),
                 other => lent_pointee(other),
             };
-            let (Some(generic), Some(pointee)) = (lent_pointee(&param.ty), borrowed) else {
+            let (Some(generic), Some(pointee)) = (lent_pointee(param), borrowed) else {
                 continue;
             };
             if !matches!(generic, Type::Parameter(_) | Type::Projection { .. }) {
@@ -58,7 +57,7 @@ impl<'ir> Lowering<'ir, '_> {
             if matches!(argument.ty, Type::TraitObject(_)) {
                 *value = self.spilled_object_place(value.clone(), pointee, span, out)?;
             } else {
-                self.lend_generic_place(value, (&argument.ty, &param.ty), span, out)?;
+                self.lend_generic_place(value, (&argument.ty, param), span, out)?;
             }
         }
         Some(())

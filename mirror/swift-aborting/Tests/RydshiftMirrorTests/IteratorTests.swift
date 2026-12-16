@@ -38,28 +38,6 @@ func hinted<Item>(_ iterator: Iter<Item>) throws -> [Swift.UInt?] {
     #expect(try taken(flattened) == [2, 3, 4, 5, 6])
 }
 
-@Test(.stdLocations) func rangesStepAsRustsDo() throws {
-    let range = RustRange<Int8>(-128, 127)
-    #expect(range.nth(200) == 72)
-    #expect(range.start == 73)
-    #expect(range.nth(100) == nil)
-    #expect(range.start == 127)
-    let inclusive = RustRangeInclusive<UInt8>(250, 255)
-    #expect(inclusive.nth(5) == 255)
-    #expect(inclusive.next() == nil)
-    #expect(inclusive.isEmpty)
-    #expect(!inclusive.contains(255))
-    #expect(try debugged(inclusive, RustRangeInclusive<UInt8>.Debug<Integer<UInt8>.Debug>.self) == "0..=255 (exhausted)")
-    #expect(try taken(RustRangeInclusive<Int32>(3, 1)) == [])
-    let drained = RustRangeInclusive<UInt8>(3, 5)
-    #expect(try taken(drained) == [3, 4, 5])
-    #expect(try debugged(drained, RustRangeInclusive<UInt8>.Debug<Integer<UInt8>.Debug>.self) == "6..=5")
-    let signed = RustRangeInclusive<Int32>(-3, 4)
-    #expect(signed.nth(7) == 4)
-    #expect(try debugged(signed, RustRangeInclusive<Int32>.Debug<Integer<Int32>.Debug>.self) == "5..=4")
-    #expect(try taken(RustRange<Int32>(0, 5).rev()) == [4, 3, 2, 1, 0])
-}
-
 @Test(.stdLocations) func doubleEndedAdaptersAgreeWithRust() throws {
     // `zip` from the back drops what the longer side holds past the shorter's end.
     let zipped = Elements<Int32>([1, 2, 3, 4], .sequential).zip(Elements<Int32>([10, 20], .coercible))

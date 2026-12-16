@@ -38,6 +38,12 @@ impl<'ir> Lowering<'ir, '_> {
             }
             return self.text_sliced(text, range, TextSlice::Get, None, span, out);
         }
+        // `get_mut` lends the text by the witness of its `SliceIndex<str>`, which every range has.
+        if function == StringFunction::GetMut
+            && let [text, range] = arguments
+        {
+            return self.generic_got(&call.proofs, text, range, true, span, out);
+        }
         let mut values = self.operands(arguments.iter(), out)?;
         // A closure pattern that owns a value is dropped once the search ends, or held by the
         // split that steps it, by its searcher where a clone of the split clones it.
@@ -261,7 +267,7 @@ impl<'ir> Lowering<'ir, '_> {
             StringFunction::TrimEndMatches => {
                 self.searched(Searched::TrimEndMatches, values.collect(), arguments, span)?
             }
-            StringFunction::Index | StringFunction::Get => {
+            StringFunction::Index | StringFunction::Get | StringFunction::GetMut => {
                 self.module.error(
                     span,
                     "rydshift: resolved text indexing did not lower through the indexing path",

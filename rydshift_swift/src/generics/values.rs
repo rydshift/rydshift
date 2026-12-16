@@ -116,7 +116,8 @@ impl<'ir> Lowering<'ir, '_> {
             .enumerate()
         {
             let value = SwiftExpression::Name(name.clone());
-            let passed = crate::items::inout::passed_place(self.module.context, function, position).is_some();
+            let passed = crate::items::inout::passed_place(self.module.context, function, position)
+                .is_some();
             let mut value = handed(self.module.context, function, position, value);
             if !passed {
                 self.lend_generic_place(&mut value, (instantiated, declared), span, &mut body)?;
@@ -151,11 +152,14 @@ impl<'ir> Lowering<'ir, '_> {
             .chain(std::iter::once(&function.generics))
             .flat_map(owning_params)
             .collect();
+        let instantiation = self
+            .module
+            .call_instantiation(function, parent, &call.type_arguments);
         values.extend(self.module.call_witnesses(
             bounds(),
             &owning,
             call,
-            &handed.programs,
+            (&handed.programs, &instantiation),
             span,
         )?);
         values.extend(

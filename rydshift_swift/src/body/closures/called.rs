@@ -90,6 +90,15 @@ impl<'ir> Lowering<'ir, '_> {
                 held.member(&member),
                 self.operands(arguments.iter(), out)?.into_iter(),
             )
+        } else if !std::ptr::eq(borrowed, callee.as_ref()) {
+            // A callee the call borrows is read where it is, and owns nothing to drop.
+            let read = self.value(called, out)?;
+            let held = if self.settled(&read) {
+                read
+            } else {
+                self.spill(read, out)
+            };
+            (held, self.operands(arguments.iter(), out)?.into_iter())
         } else {
             let mut values = self
                 .operands(std::iter::once(called).chain(arguments), out)?

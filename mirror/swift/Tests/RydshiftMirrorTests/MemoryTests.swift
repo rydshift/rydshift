@@ -31,3 +31,14 @@ private struct PointedHolder {
     #expect(try Memory.take(&left, Integer<Int32>.Default.self) == 7)
     #expect(left == 0)
 }
+
+/// A generic value at the instance its type picked: a class is the same object.
+private func picked<Value>(_ value: Value) -> RustString {
+    Memory.recast(value, to: RustString.self)
+}
+
+@Test func aGenericValueIsRecastToTheTypeItIs() {
+    let text = RustString(Str("tide"))
+    #expect(picked(text) === text)
+    #expect(Memory.recast(Int64(-3), to: Int64.self) == -3)
+}

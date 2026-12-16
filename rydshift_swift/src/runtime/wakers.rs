@@ -10,6 +10,9 @@ pub(crate) enum Wakers {
     /// The `From<Arc<W>>` of a waker and of a raw one, generic at the `Wake` of `W` and its glue.
     WakerOfShared,
     RawWakerOfShared,
+    /// The `From<Rc<W>>` of a local waker and of a raw one, of a `LocalWake`.
+    LocalWakerOfShared,
+    RawLocalWakerOfShared,
 }
 
 impl Wakers {
@@ -21,6 +24,8 @@ impl Wakers {
             Self::WakeWitness => "WakeWitness",
             Self::WakerOfShared => "WakerOfShared",
             Self::RawWakerOfShared => "RawWakerOfShared",
+            Self::LocalWakerOfShared => "LocalWakerOfShared",
+            Self::RawLocalWakerOfShared => "RawLocalWakerOfShared",
         }
     }
 }

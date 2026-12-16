@@ -13,6 +13,7 @@ use rydshift_ir::types::Type;
 use super::proof_of;
 use crate::body::Lowering;
 use crate::calls::iterators::owning::Called;
+use crate::runtime::Runtime;
 use crate::swift::{Expression as SwiftExpression, Statement};
 use crate::types::{changed_in_place, mutable_reference_is_object};
 
@@ -178,6 +179,24 @@ impl<'ir> Lowering<'ir, '_> {
                     (true, true) => "mapObjects",
                 };
                 made(self, first)?.member(name).call(values).tried()
+            }
+            // A cell over the place the `&mut` reaches: a slice's elements, the object, or the
+            // `MutRef` the borrow is.
+            CellFunction::CellFromMut => {
+                let place = match arguments.first().map(|argument| &argument.ty) {
+                    Some(Type::Reference {
+                        mutable: true,
+                        pointee,
+                    }) if matches!(pointee.as_ref(), Type::Slice(_)) => receiver.member("lent"),
+                    Some(Type::Reference {
+                        mutable: true,
+                        pointee,
+                    }) if mutable_reference_is_object(pointee) => {
+                        self.object_reference(receiver, pointee, span)?
+                    }
+                    Some(_) | None => receiver,
+                };
+                Runtime::Cell.value().member("fromMut").call(vec![place])
             }
             CellFunction::CellGetMut | CellFunction::MutexGetMut | CellFunction::RwLockGetMut => {
                 let name = if object(first.and_then(held)) {

@@ -206,6 +206,7 @@ impl SwiftCodegen<'_> {
                         callables: callee.callables,
                         owning: &owning,
                         programs: &[],
+                        instantiation: None,
                     };
                     return self.proof_witness(on, proof, &taken, span);
                 }
@@ -237,6 +238,7 @@ impl SwiftCodegen<'_> {
                         callables: true,
                         owning: &held.within.owning,
                         programs: &[],
+                        instantiation: None,
                     };
                     return self.proof_witness(on, proof, &taken, span);
                 }

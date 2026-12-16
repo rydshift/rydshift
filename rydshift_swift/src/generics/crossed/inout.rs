@@ -160,9 +160,10 @@ impl Lowering<'_, '_> {
             });
         }
         // Swift's compiler crashes on a closure made in a `defer`: what writes the place back,
-        // which makes the closures it crosses, is made before it.
+        // which makes the closures it crosses, is made before it, as a local function, which
+        // reads an `inout` place without escaping it as a closure held in a constant would.
         let back = self.fresh("written_back");
-        made.push(Statement::Let {
+        made.push(Statement::Local(Function {
             name: back.clone(),
             is_static: false,
             generics: Vec::new(),

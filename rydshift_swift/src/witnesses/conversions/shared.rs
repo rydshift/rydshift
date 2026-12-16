@@ -25,18 +25,20 @@ impl SwiftCodegen<'_> {
         let (Type::Std(made, _), Type::Std(StdType::Rc, held)) = (target, source) else {
             return None;
         };
-        let waker = match made {
-            StdType::Waker | StdType::LocalWaker => Wakers::WakerOfShared,
-            StdType::RawWaker => Wakers::RawWakerOfShared,
-            _ => return None,
-        };
-        Some(self.shared_waker(waker, held.first()?, proof, span))
+        if !matches!(
+            made,
+            StdType::Waker | StdType::LocalWaker | StdType::RawWaker
+        ) {
+            return None;
+        }
+        Some(self.shared_waker(*made, held.first()?, proof, span))
     }
 
-    /// The witness of `waker`, made of an `Arc` of a `held`.
+    /// The witness of a `made`, made of an `Arc` or an `Rc` of a `held`: an `Rc`'s, of a
+    /// `LocalWake`, gives its clones its own table.
     fn shared_waker(
         &self,
-        waker: Wakers,
+        made: StdType,
         held: &Type,
         proof: &Proof,
         span: SpanId,
@@ -50,6 +52,13 @@ impl SwiftCodegen<'_> {
         let Some(wake) = wake else {
             self.error(span, "rydshift: a waker of an `Arc` without its `Wake`");
             return None;
+        };
+        let local = wake.trait_ref.trait_id == TraitId::Std(StdTrait::LocalWake);
+        let waker = match (made, local) {
+            (StdType::RawWaker, false) => Wakers::RawWakerOfShared,
+            (StdType::RawWaker, true) => Wakers::RawLocalWakerOfShared,
+            (_, false) => Wakers::WakerOfShared,
+            (_, true) => Wakers::LocalWakerOfShared,
         };
         Some(runtime_type(
             Runtime::Wakers(waker),

@@ -35,3 +35,14 @@ func words(_ text: Str?) -> Swift.String? {
     _ = try characters.next()
     #expect(words(characters.asStr()) == "")
 }
+
+@Test func getMutLendsTheTextItSelectsWhoseWritesReachTheText() throws {
+    var text = Str("café au lait")
+    let lent = MutRef(get: { text }, set: { written in text = written })
+    let part = Str.ByRange<RustRange<Swift.UInt>>.getMut(RustRange(0, 3), lent)
+    #expect(words(part?.value) == "caf")
+    if let part { part.value = Str("CAF") }
+    #expect(words(text) == "CAFé au lait")
+    #expect(Str.ByRange<RustRange<Swift.UInt>>.getMut(RustRange(0, 4), lent) == nil)
+    #expect(Str.ByRange<RustRange<Swift.UInt>>.getMut(RustRange(0, 20), lent) == nil)
+}

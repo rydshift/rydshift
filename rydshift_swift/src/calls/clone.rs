@@ -161,11 +161,18 @@ impl<'ir> Lowering<'ir, '_> {
         } else {
             self.spill(place, out)
         };
-        let clone = witness.member("clone").call(vec![cloned]).tried();
-        let clone = match caller {
-            Some(caller) => self.hand_runtime_caller(clone, caller, span)?,
-            None => clone,
-        };
+        // The provided `clone_from` makes the clone on the library's line, wherever it is called.
+        self.caller_consumed |= caller.is_some();
+        let clone = witness
+            .member("clone")
+            .call_with(vec![
+                Argument::unlabelled(cloned),
+                Argument {
+                    label: Some("at".to_owned()),
+                    value: std_location(StdPanicSite::Library(LibrarySite::CloneFromClone)),
+                },
+            ])
+            .tried();
         if drops {
             let replacement = self.fresh("cloned");
             out.push(Statement::Let {
@@ -364,31 +371,5 @@ impl SwiftCodegen<'_> {
             }
         }
         Some(false)
-    }
-}
-
-/// Whether `ty` holds nothing but the standard library's types and primitives, whose `Clone`
-/// runs no code of the crate's.
-fn standard_only(ty: &Type) -> bool {
-    match ty {
-        Type::Unit
-        | Type::Never
-        | Type::Bool
-        | Type::Char
-        | Type::Str
-        | Type::Int(_)
-        | Type::Float(_) => true,
-        Type::Reference { pointee, .. } | Type::RawPointer { pointee, .. } => {
-            standard_only(pointee)
-        }
-        Type::Tuple(fields) => fields.iter().all(standard_only),
-        Type::Array { element, .. } | Type::Slice(element) => standard_only(element),
-        Type::Std(_, arguments) => arguments.iter().all(standard_only),
-        Type::Function { .. }
-        | Type::TraitObject(_)
-        | Type::Adt(..)
-        | Type::Parameter(_)
-        | Type::Projection { .. }
-        | Type::Host(_) => false,
     }
 }

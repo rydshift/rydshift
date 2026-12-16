@@ -45,16 +45,22 @@ impl Instantiation {
     }
 
     pub(crate) fn instantiated(&self, declared: &Type) -> Type {
-        let instantiated = substituted(declared, &self.params, &self.arguments);
-        if self.normalized.is_empty() {
-            return instantiated;
+        let mut instantiated = substituted(declared, &self.params, &self.arguments);
+        // A projection known as another projection, which an impl's associated type naming its
+        // parameter's is, is followed to what that one is known as.
+        for _ in 0..=self.normalized.len() {
+            let replaced = instantiated.replaced(&|part| {
+                self.normalized
+                    .iter()
+                    .find(|(projection, _)| projection == part)
+                    .map(|(_, known)| known.clone())
+            });
+            if replaced == instantiated {
+                break;
+            }
+            instantiated = replaced;
         }
-        instantiated.replaced(&|part| {
-            self.normalized
-                .iter()
-                .find(|(projection, _)| projection == part)
-                .map(|(_, known)| known.clone())
-        })
+        instantiated
     }
 
     /// Adds to what is known each projection the types of a call of `callee` name that the caller

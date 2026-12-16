@@ -10,11 +10,12 @@ use rydshift_ir::types::{AssociatedTypeId, StdAssociatedType, Type};
 use super::associated::{associated_bound_member, bound_member, supertrait_bounds};
 use super::conversions::Library;
 use crate::SwiftCodegen;
+use crate::runtime::Runtime;
 use crate::runtime::thrown::{panic_type, panics};
 use crate::swift::{
     Declaration, Expression, Function as SwiftFunction, Param, Statement, Type as SwiftType,
 };
-use crate::types::parameter;
+use crate::types::{changed_in_place, parameter};
 
 /// The `ToOwnedWitness` overload that accepts the runtime's cleanup callback. A translated impl's
 /// MIR performs its own cleanup, so it forwards to the Rust method without using the callback.

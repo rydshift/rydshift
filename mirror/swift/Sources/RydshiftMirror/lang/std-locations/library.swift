@@ -179,6 +179,12 @@ public struct LibraryLocations: Sendable {
     public let fnCall: Location
     public let fnMutCallMut: Location
     public let fnOnceCallOnce: Location
+    public let fnRefCall: Location
+    public let fnRefCallMut: Location
+    public let fnRefCallOnce: Location
+    public let fnMutRefCallMut: Location
+    public let fnMutRefCallOnce: Location
+    public let assertUnwindSafeCallOnce: Location
     public let pinMapUnchecked: Location
     public let pinMapUncheckedMut: Location
     public let iteratorMaxByKeyCompare: Location
@@ -212,6 +218,15 @@ public struct LibraryLocations: Sendable {
     public let cursorCloneInner: Location
     public let cursorCloneFromInner: Location
     public let cursorEqInner: Location
+    public let toOwnedCloneIntoValue: Location
+    public let cloneFromClone: Location
+    public let optionCloneFromValue: Location
+    public let resultCloneFromOk: Location
+    public let resultCloneFromErr: Location
+    public let reverseCloneFromValue: Location
+    public let boxCloneFromValue: Location
+    public let boxSliceCloneFromElement: Location
+    public let arrayCloneFromElement: Location
     public let envArgsNext: Location
     public let envArgsNextBack: Location
     public let envVarsKey: Location
@@ -416,6 +431,12 @@ public struct LibraryLocations: Sendable {
         fnCall: Location,
         fnMutCallMut: Location,
         fnOnceCallOnce: Location,
+        fnRefCall: Location,
+        fnRefCallMut: Location,
+        fnRefCallOnce: Location,
+        fnMutRefCallMut: Location,
+        fnMutRefCallOnce: Location,
+        assertUnwindSafeCallOnce: Location,
         pinMapUnchecked: Location,
         pinMapUncheckedMut: Location,
         iteratorMaxByKeyCompare: Location,
@@ -449,6 +470,15 @@ public struct LibraryLocations: Sendable {
         cursorCloneInner: Location,
         cursorCloneFromInner: Location,
         cursorEqInner: Location,
+        toOwnedCloneIntoValue: Location,
+        cloneFromClone: Location,
+        optionCloneFromValue: Location,
+        resultCloneFromOk: Location,
+        resultCloneFromErr: Location,
+        reverseCloneFromValue: Location,
+        boxCloneFromValue: Location,
+        boxSliceCloneFromElement: Location,
+        arrayCloneFromElement: Location,
         envArgsNext: Location,
         envArgsNextBack: Location,
         envVarsKey: Location,
@@ -652,6 +682,12 @@ public struct LibraryLocations: Sendable {
         self.fnCall = fnCall
         self.fnMutCallMut = fnMutCallMut
         self.fnOnceCallOnce = fnOnceCallOnce
+        self.fnRefCall = fnRefCall
+        self.fnRefCallMut = fnRefCallMut
+        self.fnRefCallOnce = fnRefCallOnce
+        self.fnMutRefCallMut = fnMutRefCallMut
+        self.fnMutRefCallOnce = fnMutRefCallOnce
+        self.assertUnwindSafeCallOnce = assertUnwindSafeCallOnce
         self.pinMapUnchecked = pinMapUnchecked
         self.pinMapUncheckedMut = pinMapUncheckedMut
         self.iteratorMaxByKeyCompare = iteratorMaxByKeyCompare
@@ -685,6 +721,15 @@ public struct LibraryLocations: Sendable {
         self.cursorCloneInner = cursorCloneInner
         self.cursorCloneFromInner = cursorCloneFromInner
         self.cursorEqInner = cursorEqInner
+        self.toOwnedCloneIntoValue = toOwnedCloneIntoValue
+        self.cloneFromClone = cloneFromClone
+        self.optionCloneFromValue = optionCloneFromValue
+        self.resultCloneFromOk = resultCloneFromOk
+        self.resultCloneFromErr = resultCloneFromErr
+        self.reverseCloneFromValue = reverseCloneFromValue
+        self.boxCloneFromValue = boxCloneFromValue
+        self.boxSliceCloneFromElement = boxSliceCloneFromElement
+        self.arrayCloneFromElement = arrayCloneFromElement
         self.envArgsNext = envArgsNext
         self.envArgsNextBack = envArgsNextBack
         self.envVarsKey = envVarsKey

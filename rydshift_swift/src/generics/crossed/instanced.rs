@@ -12,11 +12,12 @@ use super::super::callables::{ErasedOf, erased, owning_params};
 use super::{Instantiation, Toward};
 use crate::SwiftCodegen;
 use crate::body::Lowering;
+use crate::runtime::Runtime;
 use crate::swift::{Argument, Expression, Statement, Type as SwiftType};
 
-/// `unsafeBitCast(value, to: ty.self)`: `value` as a type the instance picked makes its own.
+/// `Memory.recast(value, to: ty.self)`: `value` as a type the instance picked makes its own.
 fn recast(value: Expression, ty: SwiftType) -> Expression {
-    Expression::path("Swift", &["unsafeBitCast"]).call_with(vec![
+    Runtime::Memory.value().member("recast").call_with(vec![
         Argument::unlabelled(value),
         Argument {
             label: Some("to".to_owned()),
@@ -26,6 +27,34 @@ fn recast(value: Expression, ty: SwiftType) -> Expression {
 }
 
 impl SwiftCodegen<'_> {
+    /// What a call of `function`, an item of `parent`, instantiates it at: `arguments`, with the
+    /// parameters it takes as functions and as `Owning`s.
+    pub(crate) fn call_instantiation(
+        &self,
+        function: &Function,
+        parent: Option<&Generics>,
+        arguments: &[Type],
+    ) -> Instantiation {
+        let generics = || {
+            parent
+                .into_iter()
+                .chain(std::iter::once(&function.generics))
+        };
+        let params = generics()
+            .flat_map(|generics| &generics.params)
+            .cloned()
+            .collect();
+        let mut instantiation = Instantiation::plain(params, arguments.to_vec(), Vec::new());
+        instantiation.owning = generics().flat_map(owning_params).collect();
+        instantiation.erased = parent
+            .into_iter()
+            .flat_map(|generics| erased(generics, ErasedOf::Parent))
+            .chain(erased(&function.generics, ErasedOf::Function))
+            .collect();
+        self.know_called(&mut instantiation);
+        instantiation
+    }
+
     /// What `function`, an item of `parent`, reached as `island` says, is instantiated at by
     /// `instance`.
     pub(crate) fn instance_of(

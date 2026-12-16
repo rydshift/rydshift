@@ -405,6 +405,17 @@ impl SwiftCodegen<'_> {
             Type::Std(StdType::String, _) => {
                 Some(runtime_type(Runtime::RustString, Vec::new()).member("AsMutStr", Vec::new()))
             }
+            // A `&mut [T]` is the window it lends, reborrowed.
+            Type::Reference {
+                mutable: true,
+                pointee,
+            } if let Type::Slice(element) = &**pointee => Some(
+                runtime_type(
+                    Runtime::MutSlice,
+                    vec![self.swift_type(element, Some(span))?],
+                )
+                .member("Lent", Vec::new()),
+            ),
             Type::Reference {
                 mutable: true,
                 pointee,

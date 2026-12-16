@@ -140,10 +140,7 @@ impl<'ir> Lowering<'ir, '_> {
         if let Type::TraitObject(object) = iterator
             && matches!(object.trait_id, TraitId::User(_))
             && iterator_proof(proofs, iterator).is_none()
-            && let Some((_, item)) = object
-                .associated
-                .iter()
-                .find(|(id, _)| *id == AssociatedTypeId::Std(StdAssociatedType::Item))
+            && let Some(item) = object.fixed_named(&AssociatedTypeId::Std(StdAssociatedType::Item))
         {
             let base = self.object_base(Some(ty), value, span)?;
             let member = if matches!(ty, Type::Reference { mutable: true, .. }) {

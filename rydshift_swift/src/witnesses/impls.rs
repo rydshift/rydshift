@@ -177,6 +177,7 @@ impl SwiftCodegen<'_> {
                 callables: !erased.is_empty(),
                 owning: &owning,
                 programs: &[],
+                instantiation: None,
             };
             held.push(self.proof_witness(bound, proof, &taken, span)?);
             proved.push((bound, proof));

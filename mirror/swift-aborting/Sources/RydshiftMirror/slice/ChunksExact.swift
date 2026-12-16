@@ -2,7 +2,7 @@
 /// `slice::ChunksExact`: runs of exactly `size` elements of a slice, what is left over past the
 /// last never given, as Rust's steps them from either end. It knows how many are left, and is
 /// read by position wherever.
-public final class ChunksExact<Held>: Iter<ArraySlice<Held>> {
+public final class ChunksExact<Held>: Iter<ArraySlice<Held>>, LeftOverRuns {
     var slice: ArraySlice<Held>
     let size: Swift.Int
     /// What is left over past the last run, which it never gives.
@@ -23,7 +23,7 @@ public final class ChunksExact<Held>: Iter<ArraySlice<Held>> {
     var left: Swift.UInt { Swift.UInt(slice.count / size) }
 
     /// `ChunksExact::remainder`: what is left over past the last run, whatever it has given.
-    public func chunksRemainder() -> ArraySlice<Held> { rem }
+    var leftOverRun: ArraySlice<Held> { rem }
 
     override func nextImpl() -> ArraySlice<Held>? {
         guard slice.count >= size else { return nil }

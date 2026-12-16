@@ -279,6 +279,9 @@ private func islandEqual<Value: Equatable>(_ expected: Value) -> (Value) -> Swif
     try crosses("unbounded", "bound_u8", bounds, .Unbounded) { (read: Bound<UInt8>) in
         !read.isIncluded && !read.isExcluded
     }
+    let polls = IslandCodecs.poll(IslandCodecs.u8)
+    try crosses("ready", "poll_u8", polls, .ready(3)) { (read: Poll<UInt8>) in read.isReady && read.readyValue == 3 }
+    try crosses("pending", "poll_u8", polls, .pending) { (read: Poll<UInt8>) in read.isPending }
     try crosses("from", "range_from_u8", IslandCodecs.rangeFrom(IslandCodecs.u8, .checked), RustRangeFrom(4, .checked)) {
         (read: RustRangeFrom<UInt8>) in read.start == 4
     }

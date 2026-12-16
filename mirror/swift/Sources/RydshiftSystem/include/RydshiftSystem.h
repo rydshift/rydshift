@@ -14,6 +14,9 @@ pid_t rydshift_fork(void);
 /// `signal(SIGPIPE, SIG_DFL)`: -1 with `errno` set where it fails.
 int rydshift_default_sigpipe(void);
 
+/// `signal(SIGPIPE, SIG_IGN)`: -1 with `errno` set where it fails.
+int rydshift_ignore_sigpipe(void);
+
 /// `execvp` of `file` with `envp` as the environment where it is not null, put back after: the
 /// `errno` it failed with.
 int rydshift_execvp_in(const char *file, char *const argv[], char *const envp[]);

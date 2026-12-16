@@ -12,9 +12,11 @@ use super::{Holder, object_method_name, witness_value};
 use crate::SwiftCodegen;
 use crate::generics::own_bound;
 use crate::items::names::shim_name;
-use crate::items::objects::shape::ObjectMethod;
+use crate::items::objects::shape::{ObjectMethod, ObjectShape};
+use crate::swift::retyped::retype_function;
 use crate::swift::{Declaration, Expression, Function as SwiftFunction, Literal, Statement};
 use crate::swift::{Param, Type as SwiftType};
+use crate::witnesses::associated::bound_member;
 
 /// What a function taking `params` hands on of them, after its receiver.
 fn forwarded(params: &[Param]) -> Vec<Expression> {
@@ -60,12 +62,21 @@ impl<'ir> SwiftCodegen<'ir> {
     /// receiver.
     pub(super) fn bounded_object_requirement(
         &self,
+        shape: &ObjectShape<'ir>,
         method: &ObjectMethod<'ir>,
         trait_item: &'ir Trait,
         trait_name: &str,
         place: SpanId,
     ) -> Option<SwiftFunction> {
         let mut function = self.bounded_requirement(method, trait_item, true, place)?;
+        // The witness of a bound of the trait's parameters is the protocol's `BoundN`, and the
+        // object protocol's associated type named for it.
+        let names: Vec<(String, String)> = self
+            .named_parameter_bounds(shape)?
+            .into_iter()
+            .map(|named| (bound_member(named.position), named.member))
+            .collect();
+        retype_function(&mut function, &|ty| ty.self_members_renamed(&names));
         let (mut generics, mut params) = counted_receiver(method.receiver);
         generics.append(&mut function.generics);
         params.extend(function.params.into_iter().skip(1));
@@ -81,6 +92,7 @@ impl<'ir> SwiftCodegen<'ir> {
     /// impl's, on what the conformer holds, handed all the requirement is.
     pub(super) fn bounded_conformer_method(
         &self,
+        shape: &ObjectShape<'ir>,
         method: &ObjectMethod<'ir>,
         trait_item: &'ir Trait,
         trait_name: &str,
@@ -89,7 +101,7 @@ impl<'ir> SwiftCodegen<'ir> {
         place: SpanId,
     ) -> Option<SwiftFunction> {
         let mut function =
-            self.bounded_object_requirement(method, trait_item, trait_name, place)?;
+            self.bounded_object_requirement(shape, method, trait_item, trait_name, place)?;
         let called = match method.method.caller {
             RequirementCaller::ImplTracked => shim_name(&method.name),
             RequirementCaller::Own | RequirementCaller::Tracked => method.name.clone(),

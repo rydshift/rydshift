@@ -243,3 +243,26 @@ enum KeyTotal: OrdWitness {
     #expect(try skipped.next() == 3)
     #expect(try RustRange<Int32>(0, 10).stepBy(3).nth(2) == 6)
 }
+
+@Test(.stdLocations) func aChainOfCopiesCollectedInPlaceIsReadByPosition() throws {
+    var calls = 0
+    let counting = { (value: Int32) throws(Panic) -> Int32 in
+        calls += 1
+        return value * 2
+    }
+    let growth = VecGrowth(size: 4, align: 4)
+    let longer = Vec<Int32>(elements: [1, 2, 3], growth: growth, cap: 3)
+    let shorter = Vec<Int32>(elements: [10], growth: growth, cap: 1)
+    // Read by position, the map is called once for the one pair; stepped, it is called again
+    // for the item past the shorter side.
+    let paired = try longer.intoIter(.positional).map(counting).zip(shorter.intoIter(.positional))
+        .map { (pair: (Int32, Int32)) throws(Panic) -> Int32 in pair.0 + pair.1 }
+        .collectVec(VecGrowth(size: 4, align: 4))
+    #expect(paired.elements == [12] && calls == 1)
+    calls = 0
+    let stepped = try Vec<Int32>(elements: [1, 2, 3], growth: growth, cap: 3).intoIter(.sequential).map(counting)
+        .zip(Vec<Int32>(elements: [10], growth: growth, cap: 1).intoIter(.sequential))
+        .map { (pair: (Int32, Int32)) throws(Panic) -> Int32 in pair.0 + pair.1 }
+        .collectVec(VecGrowth(size: 4, align: 4))
+    #expect(stepped.elements == [12] && calls == 2)
+}

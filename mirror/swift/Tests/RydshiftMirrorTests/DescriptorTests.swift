@@ -107,7 +107,8 @@ private func drained(_ reader: ProcessPipeReader) throws(Panic) -> Swift.String 
     }
     #expect(IoError.rawOsError(error) == 13)
 
-    let missing = place(Process.commandNew(text("rydshift-no-such-program")))
+    // A path of its own, as a PATH entry the run may not search makes a lookup `PermissionDenied`.
+    let missing = place(Process.commandNew(text("/rydshift-no-such-directory/rydshift-no-such-program")))
     _ = Process.commandProcessGroup(missing, 0)
     guard case .err(let absent) = try Process.commandStatus(missing) else {
         Issue.record("the child ran")
