@@ -74,7 +74,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | StringFunction::TrimStartMatches
             | StringFunction::TrimEndMatches => Vec::new(),
             // Text is indexed by any `SliceIndex<str>`, whose impl generic code is handed.
-            StringFunction::Get | StringFunction::Index => {
+            StringFunction::Get | StringFunction::GetMut | StringFunction::Index => {
                 self.call_proofs(def_id, generic_args, span)
             }
             StringFunction::Parse => generic_args

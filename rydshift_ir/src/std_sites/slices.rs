@@ -12,6 +12,9 @@ sites! {
         SliceIsSortedCompare,
         SliceExtendFromSliceClone,
         SliceFillCloneFrom,
+        /// The `clone_from_slice` of `clone_into` of a slice, which hands an element's
+        /// `clone_from` its line.
+        SliceCloneIntoElement,
         SliceJoinSeparatorClone,
         SliceSortCompare,
         SliceSortByKeyCompare,

@@ -32,6 +32,8 @@ pub enum CellFunction {
     RefMutMap,
     /// `Cell::get_mut`.
     CellGetMut,
+    /// `Cell::from_mut`: a cell whose value is the place the `&mut` reaches.
+    CellFromMut,
     MutexGetMut,
     RwLockGetMut,
     /// The value behind a `Ref`.
@@ -67,6 +69,7 @@ impl CellFunction {
             }
             "core::cell::Cell::take" => Some(Self::CellTake),
             "core::cell::Cell::get_mut" => Some(Self::CellGetMut),
+            "core::cell::Cell::from_mut" => Some(Self::CellFromMut),
             "core::cell::RefCell::replace_with" => Some(Self::RefCellReplaceWith),
             "core::cell::RefCell::take" => Some(Self::RefCellTake),
             "core::cell::RefMut::map" => Some(Self::RefMutMap),

@@ -3791,6 +3791,36 @@ pub fn location(site: StdPanicSite) -> (SiteFile, u32, u32) {
             250,
             5,
         ),
+        StdPanicSite::Library(LibrarySite::FnRefCall) => (
+            SiteFile::Library("library/core/src/ops/function.rs"),
+            263,
+            22,
+        ),
+        StdPanicSite::Library(LibrarySite::FnRefCallMut) => (
+            SiteFile::Library("library/core/src/ops/function.rs"),
+            274,
+            22,
+        ),
+        StdPanicSite::Library(LibrarySite::FnRefCallOnce) => (
+            SiteFile::Library("library/core/src/ops/function.rs"),
+            287,
+            21,
+        ),
+        StdPanicSite::Library(LibrarySite::FnMutRefCallMut) => (
+            SiteFile::Library("library/core/src/ops/function.rs"),
+            298,
+            21,
+        ),
+        StdPanicSite::Library(LibrarySite::FnMutRefCallOnce) => (
+            SiteFile::Library("library/core/src/ops/function.rs"),
+            310,
+            21,
+        ),
+        StdPanicSite::Library(LibrarySite::AssertUnwindSafeCallOnce) => (
+            SiteFile::Library("library/core/src/panic/unwind_safe.rs"),
+            273,
+            9,
+        ),
         StdPanicSite::Library(LibrarySite::PinMapUnchecked) => {
             (SiteFile::Library("library/core/src/pin.rs"), 1544, 27)
         }

@@ -23,6 +23,18 @@ use crate::resolve::paths::{std_key, std_path};
 use crate::resolve::selection::type_key;
 
 impl<'tcx> ProofCx<'_, 'tcx> {
+    /// Whether `selected` is `Future` of what a call through an async function trait gives.
+    pub(super) fn called_future_bound(&self, selected: RustTraitRef<'tcx>) -> bool {
+        let lang = self.resolver.tcx.lang_items();
+        let TyKind::Alias(_, alias) = selected.self_ty().kind() else {
+            return false;
+        };
+        lang.future_trait() == Some(selected.def_id)
+            && alias.kind.try_to_projection().is_some_and(|associated| {
+                [lang.call_ref_future(), lang.call_once_future()].contains(&Some(associated))
+            })
+    }
+
     pub(super) fn associated_type_bound_source(
         &self,
         selected: RustTraitRef<'tcx>,

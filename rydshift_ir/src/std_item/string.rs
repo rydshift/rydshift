@@ -27,6 +27,8 @@ pub enum StringFunction {
     CharIndices,
     Bytes,
     Get,
+    /// `str::get_mut`, which lends the text a `SliceIndex<str>` selects.
+    GetMut,
     Find,
     Rfind,
     Split,
@@ -89,6 +91,7 @@ impl StringFunction {
             "core::str::str::char_indices" => Self::CharIndices,
             "core::str::str::bytes" => Self::Bytes,
             "core::str::str::get" => Self::Get,
+            "core::str::str::get_mut" => Self::GetMut,
             "core::str::str::find" => Self::Find,
             "core::str::str::rfind" => Self::Rfind,
             "core::str::str::split" => Self::Split,

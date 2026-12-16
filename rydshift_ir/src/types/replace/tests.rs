@@ -3,7 +3,9 @@ use crate::generics::{GenericParamId, ParamOwner, TraitRef};
 use crate::std_item::StdTrait;
 use crate::symbol::{CrateKey, SymbolId};
 
-use super::super::{AssociatedTypeId, IntType, StdAssociatedType, TraitObject, Type, Tys};
+use super::super::{
+    AssociatedTypeId, IntType, ObjectBinding, StdAssociatedType, TraitObject, Type, Tys,
+};
 
 fn parameter(name: &str) -> Type {
     Type::Parameter(GenericParamId {
@@ -32,7 +34,12 @@ fn iterator_of(item: Type) -> Type {
     Type::TraitObject(Box::new(TraitObject {
         trait_id: TraitId::Std(StdTrait::Iterator),
         arguments: Vec::new(),
-        associated: vec![(AssociatedTypeId::Std(StdAssociatedType::Item), item)],
+        associated: vec![ObjectBinding {
+            trait_id: TraitId::Std(StdTrait::Iterator),
+            arguments: Vec::new(),
+            associated: AssociatedTypeId::Std(StdAssociatedType::Item),
+            ty: item,
+        }],
     }))
 }
 

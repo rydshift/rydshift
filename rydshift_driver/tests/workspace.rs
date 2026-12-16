@@ -190,11 +190,14 @@ fn counted(expected: &[(&str, Session)]) -> Sessions {
 /// The exports of the island functions of the crate `krate` in the island at `path`.
 fn exports_of(path: &Path, krate: &str) -> Result<usize, String> {
     let bytes = std::fs::read(path).map_err(|error| format!("{}: {error}", path.display()))?;
-    let name = format!("rydshift:lib:{krate}:");
-    Ok(bytes
-        .windows(name.len())
-        .filter(|window| *window == name.as_bytes())
-        .count())
+    // A package's own crate is keyed by its name, a dependency by its name and version.
+    let count = |name: String| {
+        bytes
+            .windows(name.len())
+            .filter(|window| *window == name.as_bytes())
+            .count()
+    };
+    Ok(count(format!("rydshift:lib:{krate}:")) + count(format!("rydshift:lib:{krate}-")))
 }
 
 #[test]

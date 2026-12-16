@@ -9,7 +9,7 @@ use crate::item::{Code, Function, Item, Param};
 use crate::pattern::Pattern;
 
 /// Hands `visit` every expression of `module`'s items, each after the expressions in it.
-pub fn visit_module(module: &Module, visit: &mut dyn FnMut(&Expression)) {
+pub fn visit_module<'ir>(module: &'ir Module, visit: &mut dyn FnMut(&'ir Expression)) {
     for item in &module.items {
         visit_item(item, visit);
     }
@@ -19,7 +19,7 @@ pub fn visit_module(module: &Module, visit: &mut dyn FnMut(&Expression)) {
 }
 
 /// Hands `visit` every expression of `item`'s code, each after the expressions in it.
-pub fn visit_item(item: &Item, visit: &mut dyn FnMut(&Expression)) {
+pub fn visit_item<'ir>(item: &'ir Item, visit: &mut dyn FnMut(&'ir Expression)) {
     match item {
         Item::Constant(constant) => visit_expression(&constant.body.value, visit),
         Item::Function(function) => visit_function(function, visit),
@@ -43,7 +43,7 @@ pub fn visit_item(item: &Item, visit: &mut dyn FnMut(&Expression)) {
 }
 
 /// Hands `visit` every expression of `function`'s code, each after the expressions in it.
-pub fn visit_function(function: &Function, visit: &mut dyn FnMut(&Expression)) {
+pub fn visit_function<'ir>(function: &'ir Function, visit: &mut dyn FnMut(&'ir Expression)) {
     match &function.code {
         Code::Body { params, body } => {
             visit_params(params, visit);
@@ -59,17 +59,20 @@ pub fn visit_function(function: &Function, visit: &mut dyn FnMut(&Expression)) {
 }
 
 /// Hands `visit` every expression of `value` in post-order, recursing into nested closures.
-pub fn visit_expression(value: &Expression, visit: &mut dyn FnMut(&Expression)) {
+pub fn visit_expression<'ir>(value: &'ir Expression, visit: &mut dyn FnMut(&'ir Expression)) {
     visit_expression_impl(value, true, visit);
 }
 
 /// Hands `visit` every expression of `value` in post-order, stopping at nested closure bodies
 /// (still visiting their `captures` and `lent` expressions, which run in the enclosing scope).
-pub fn visit_expression_shallow(value: &Expression, visit: &mut dyn FnMut(&Expression)) {
+pub fn visit_expression_shallow<'ir>(
+    value: &'ir Expression,
+    visit: &mut dyn FnMut(&'ir Expression),
+) {
     visit_expression_impl(value, false, visit);
 }
 
-fn visit_params(params: &[Param], visit: &mut dyn FnMut(&Expression)) {
+fn visit_params<'ir>(params: &'ir [Param], visit: &mut dyn FnMut(&'ir Expression)) {
     for param in params {
         if let Some(pattern) = &param.pattern {
             visit_pattern(pattern, true, visit);
@@ -77,7 +80,11 @@ fn visit_params(params: &[Param], visit: &mut dyn FnMut(&Expression)) {
     }
 }
 
-fn visit_block(block: &Block, descend_closures: bool, visit: &mut dyn FnMut(&Expression)) {
+fn visit_block<'ir>(
+    block: &'ir Block,
+    descend_closures: bool,
+    visit: &mut dyn FnMut(&'ir Expression),
+) {
     for statement in &block.statements {
         match statement {
             Statement::Expression(value) => visit_expression_impl(value, descend_closures, visit),
@@ -101,7 +108,11 @@ fn visit_block(block: &Block, descend_closures: bool, visit: &mut dyn FnMut(&Exp
     }
 }
 
-fn visit_pattern(pattern: &Pattern, descend_closures: bool, visit: &mut dyn FnMut(&Expression)) {
+fn visit_pattern<'ir>(
+    pattern: &'ir Pattern,
+    descend_closures: bool,
+    visit: &mut dyn FnMut(&'ir Expression),
+) {
     match pattern {
         Pattern::DerefCall { call, pattern, .. } => {
             visit_expression_impl(call, descend_closures, visit);
@@ -141,16 +152,20 @@ fn visit_pattern(pattern: &Pattern, descend_closures: bool, visit: &mut dyn FnMu
     }
 }
 
-fn visit_slice(values: &[Expression], descend_closures: bool, visit: &mut dyn FnMut(&Expression)) {
+fn visit_slice<'ir>(
+    values: &'ir [Expression],
+    descend_closures: bool,
+    visit: &mut dyn FnMut(&'ir Expression),
+) {
     for value in values {
         visit_expression_impl(value, descend_closures, visit);
     }
 }
 
-fn visit_expression_impl(
-    value: &Expression,
+fn visit_expression_impl<'ir>(
+    value: &'ir Expression,
     descend_closures: bool,
-    visit: &mut dyn FnMut(&Expression),
+    visit: &mut dyn FnMut(&'ir Expression),
 ) {
     match &value.kind {
         ExpressionKind::Literal(_)

@@ -18,7 +18,7 @@ pub enum PlaceRoot<'ir> {
 }
 
 /// `expression` without the copies around it.
-fn uncopied(expression: &Expression) -> &Expression {
+pub(super) fn uncopied(expression: &Expression) -> &Expression {
     match &expression.kind {
         ExpressionKind::Copy { operand, .. } => uncopied(operand),
         _ => expression,
@@ -37,7 +37,8 @@ pub fn scoped_value(initializer: &Expression) -> &Expression {
     }
 }
 
-/// What `place` is a part of through fields alone, and whether it is a part of it.
+/// What `place` is a part of through fields and elements of arrays, and whether it is a part of
+/// it.
 pub fn place_root(place: &Expression) -> Option<(PlaceRoot<'_>, bool)> {
     let mut place = uncopied(place);
     let mut part = false;
@@ -47,8 +48,13 @@ pub fn place_root(place: &Expression) -> Option<(PlaceRoot<'_>, bool)> {
                 part = true;
                 place = uncopied(base);
             }
+            ExpressionKind::Index { base, .. } if matches!(base.ty, Type::Array { .. }) => {
+                part = true;
+                place = uncopied(base);
+            }
             ExpressionKind::Local(local) => return Some((PlaceRoot::Variable(*local), part)),
-            // What a borrow of a whole variable refers to, as `&*&variable`, is the variable.
+            // What a borrow of a place refers to, as the reborrow `&*&variable.field`, is that
+            // place, where the driver measures the offset through it.
             ExpressionKind::Deref(inner) => {
                 let ExpressionKind::Borrow {
                     place: borrowed, ..
@@ -56,13 +62,102 @@ pub fn place_root(place: &Expression) -> Option<(PlaceRoot<'_>, bool)> {
                 else {
                     return Some((PlaceRoot::Referred(inner), part));
                 };
-                return match place_root(borrowed)? {
-                    (root, false) => Some((root, part)),
-                    (_, true) => None,
-                };
+                let (root, borrowed_part) = place_root(borrowed)?;
+                return Some((root, part || borrowed_part));
             }
             _ => return None,
         }
+    }
+}
+
+/// A borrow in a body, by the identity of its expression, which the body keeps where it is.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub struct BorrowSite(usize);
+
+impl BorrowSite {
+    pub fn of(borrow: &Expression) -> Self {
+        Self(std::ptr::from_ref(borrow).addr())
+    }
+}
+
+/// The reference a reborrow `&mut *reference` or `&*reference` is made of, as far as they nest:
+/// each refers to what the one inside it does.
+pub fn reborrowed(reference: &Expression) -> &Expression {
+    let borrow = uncopied(reference);
+    match &borrow.kind {
+        ExpressionKind::Borrow { place, .. }
+            if let ExpressionKind::Deref(inner) = &uncopied(place).kind
+                && matches!(inner.ty, Type::Reference { .. }) =>
+        {
+            reborrowed(inner)
+        }
+        _ => borrow,
+    }
+}
+
+/// The borrow `reference` is, where it borrows a temporary.
+pub fn borrowed_temporary(reference: &Expression) -> Option<&Expression> {
+    let borrow = uncopied(reference);
+    match &borrow.kind {
+        ExpressionKind::Borrow { place, .. } if temporary(place) => Some(borrow),
+        _ => None,
+    }
+}
+
+/// Whether a borrow of `borrowed` borrows a temporary, a value made for it that no place names,
+/// which lies where nothing else does for as long as it lives.
+pub fn temporary(borrowed: &Expression) -> bool {
+    match &uncopied(borrowed).kind {
+        ExpressionKind::Scope { value, .. } => temporary(value),
+        // A place expression names a place that is there before the borrow.
+        ExpressionKind::Local(_)
+        | ExpressionKind::Static(_)
+        | ExpressionKind::StaticMut(_)
+        | ExpressionKind::Deref(_)
+        | ExpressionKind::Index { .. }
+        | ExpressionKind::TupleField { .. }
+        | ExpressionKind::Field { .. }
+        | ExpressionKind::StdField { .. }
+        | ExpressionKind::Copy { .. } => false,
+        ExpressionKind::Literal(_)
+        | ExpressionKind::Computed { .. }
+        | ExpressionKind::Item(_)
+        | ExpressionKind::Function(_)
+        | ExpressionKind::Constructor { .. }
+        | ExpressionKind::Constant { .. }
+        | ExpressionKind::TraitFunction { .. }
+        | ExpressionKind::Unary { .. }
+        | ExpressionKind::Cast(..)
+        | ExpressionKind::Coerce { .. }
+        | ExpressionKind::Binary { .. }
+        | ExpressionKind::Logical { .. }
+        | ExpressionKind::Let { .. }
+        | ExpressionKind::Call { .. }
+        | ExpressionKind::CallValue { .. }
+        | ExpressionKind::Closure { .. }
+        | ExpressionKind::Yield(..)
+        | ExpressionKind::Try { .. }
+        | ExpressionKind::Temporary { .. }
+        | ExpressionKind::If { .. }
+        | ExpressionKind::Match { .. }
+        | ExpressionKind::For { .. }
+        | ExpressionKind::Loop { .. }
+        | ExpressionKind::Labelled { .. }
+        | ExpressionKind::Break { .. }
+        | ExpressionKind::Continue { .. }
+        | ExpressionKind::Block(_)
+        | ExpressionKind::Assign { .. }
+        | ExpressionKind::AssignOp { .. }
+        | ExpressionKind::Return(_)
+        | ExpressionKind::Borrow { .. }
+        | ExpressionKind::Tuple(_)
+        | ExpressionKind::Array(_)
+        | ExpressionKind::Repeat { .. }
+        | ExpressionKind::Adt { .. }
+        | ExpressionKind::StdAdt { .. }
+        | ExpressionKind::Range { .. }
+        | ExpressionKind::FormatArguments { .. }
+        | ExpressionKind::IntegerCrossing { .. } => true,
     }
 }
 
@@ -70,6 +165,16 @@ pub fn place_root(place: &Expression) -> Option<(PlaceRoot<'_>, bool)> {
 pub fn referring_local(inner: &Expression) -> Option<LocalId> {
     match &uncopied(inner).kind {
         ExpressionKind::Local(local) if matches!(inner.ty, Type::Reference { .. }) => Some(*local),
+        _ => None,
+    }
+}
+
+/// The box local a place is reached through where `inner` is it.
+pub fn box_local(inner: &Expression) -> Option<LocalId> {
+    match &uncopied(inner).kind {
+        ExpressionKind::Local(local) if matches!(inner.ty, Type::Std(StdType::Box, _)) => {
+            Some(*local)
+        }
         _ => None,
     }
 }
@@ -110,11 +215,13 @@ fn borrowed_through(reference: &Expression) -> Option<LocalId> {
 }
 
 /// The variables of a body that pointers or trait objects are made of places of, each with the
-/// size of its storage, and the reference locals they are made through.
+/// size of its storage, the reference locals they are made through, and the borrows of
+/// temporaries they are made of, each lying in storage of its own as rustc gives it a slot.
 #[derive(Default)]
 pub struct AddressedPlaces {
     pub storage: BTreeMap<LocalId, u64>,
     pub referring: BTreeSet<LocalId>,
+    pub temporaries: BTreeMap<BorrowSite, u64>,
 }
 
 impl AddressedPlaces {
@@ -155,9 +262,22 @@ impl AddressedPlaces {
                         within.map_or(0, |within| within.size)
                     }
                     CoercionKind::TraitObject { .. } => 0,
+                    // A borrow of an array as a slice whose address the crate reads, as the
+                    // `Debug` of its mutable runs does, lies where the array does.
+                    CoercionKind::Unsize
+                        if let Type::Reference { pointee, .. } = &operand.ty
+                            && let Type::Array { element, .. } = &**pointee
+                            && addressed(&Type::Slice(element.clone())) =>
+                    {
+                        0
+                    }
                     _ => return,
                 };
-                if let Some(local) = borrowed_variable(operand) {
+                let operand = reborrowed(operand);
+                if let Some(borrow) = borrowed_temporary(operand) {
+                    let held = temporaries.entry(BorrowSite::of(borrow)).or_insert(0);
+                    *held = (*held).max(size);
+                } else if let Some(local) = borrowed_variable(operand) {
                     let held = storage.entry(local).or_insert(0);
                     *held = (*held).max(size);
                 } else if let Some(local) = borrowed_through(operand) {
@@ -203,6 +323,10 @@ impl AddressedPlaces {
                 }
             }
         }
-        AddressedPlaces { storage, referring }
+        AddressedPlaces {
+            storage,
+            referring,
+            temporaries,
+        }
     }
 }

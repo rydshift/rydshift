@@ -128,9 +128,9 @@ pub(in crate::resolve) fn enclosed_in<'tcx>(
                 _ => break,
             };
             let field_ty = tcx
-                .try_normalize_erasing_regions(self.typing_env, Unnormalized::new_wip(written))
+                .try_normalize_erasing_regions(typing_env, Unnormalized::new_wip(written))
                 .unwrap_or(written);
-            if field_ty.is_sized(tcx, self.typing_env) {
+            if field_ty.is_sized(tcx, typing_env) {
                 break;
             }
             let step = if within.is_some() {
@@ -157,8 +157,7 @@ pub(in crate::resolve) fn enclosed_in<'tcx>(
                 }
             };
             let Ok(layout) = tcx.layout_of(
-                self.typing_env
-                    .as_query_input(tcx.erase_and_anonymize_regions(current)),
+                typing_env.as_query_input(tcx.erase_and_anonymize_regions(current)),
             ) else {
                 return Ok(None);
             };

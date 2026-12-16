@@ -33,6 +33,8 @@ pub enum StdTraitMethodName {
     View(ViewTrait),
     ToString,
     ToOwned,
+    /// `ToOwned::clone_into` of what generic code knows only is `ToOwned`.
+    CloneInto,
     /// `Iterator::sum` and `product` into a type, and `Extend::extend` of one, where a bound
     /// or an impl of the crate's makes them: the resolver makes these calls itself.
     Sum,

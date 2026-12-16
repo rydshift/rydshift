@@ -2,7 +2,7 @@
 //! by the size of the type they sort and by whether it is `Copy` and `Freeze`, so the order they
 //! compare in, and where an unstable sort leaves equal elements, follow it.
 
-use rustc_middle::ty::{GenericArgsRef, Ty, TyKind};
+use rustc_middle::ty::{GenericArgsRef, Ty, TyKind, TypeVisitableExt};
 use rustc_span::Span;
 use rydshift_ir::layout::LayoutSite;
 use rydshift_ir::std_item::StdType;
@@ -300,6 +300,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         }
         if item == StdItem::Iter(IterFunction::Partition) {
             return Some(vec![self.vector_element(types.nth(1)?)?]);
+        }
+        // What `mem::take` leaves in a vector's place is an empty vector, made as `Vec::new()`.
+        if item == StdItem::Mem(MemFunction::Take) {
+            return Some(vec![self.vector_element(types.next()?)?]);
         }
         if item == StdItem::Iter(IterFunction::Unzip) {
             let (left, right) = (types.nth(3)?, types.next()?);

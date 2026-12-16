@@ -280,7 +280,9 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 sliced(*pointee)
             }
             TyKind::Ref(_, pointee, _) if formatted(FmtTrait::Pointer) => sliced(*pointee),
-            TyKind::Adt(adt, arguments) => match StdType::parse(&std_path(tcx, adt.did())) {
+            TyKind::Adt(adt, arguments) => match StdType::parse(&std_path(tcx, adt.did()))
+                .or_else(|| StdIterator::parse(&std_path(tcx, adt.did())).map(StdType::Iterated))
+            {
                 Some(StdType::Box) if formatted(FmtTrait::Pointer) => {
                     sliced(arguments.types().next()?)
                 }

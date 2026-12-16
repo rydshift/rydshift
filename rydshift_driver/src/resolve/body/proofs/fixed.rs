@@ -45,6 +45,25 @@ impl<'tcx> ProofCx<'_, 'tcx> {
                 .into_iter()
                 .map(|supertrait| (supertrait, depth))
                 .collect();
+            // A trait of the program's where clauses on other types, as `u8: TryFrom<Self>`, fix
+            // theirs too, which its default methods' types name. One on its own associated type
+            // names a larger type each time, and is followed as far as those bounds are.
+            if self.resolver.is_user(current.def_id)
+                && let Some(deeper) = depth.checked_sub(1)
+            {
+                reached.extend(
+                    self.resolver
+                        .clauses(current.def_id, current.args)
+                        .into_iter()
+                        .filter_map(|clause| clause.as_trait_clause())
+                        .map(|clause| {
+                            (
+                                tcx.instantiate_bound_regions_with_erased(clause).trait_ref,
+                                deeper,
+                            )
+                        }),
+                );
+            }
             for associated in tcx.associated_items(current.def_id).in_definition_order() {
                 if tcx.def_kind(associated.def_id) != DefKind::AssocTy
                     || !tcx.generics_of(associated.def_id).own_params.is_empty()

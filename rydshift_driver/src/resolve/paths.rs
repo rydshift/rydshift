@@ -136,3 +136,10 @@ fn self_type_key(tcx: TyCtxt<'_>, self_ty: Ty<'_>) -> String {
         _ => self_ty.to_string(),
     }
 }
+
+/// Whether `krate` is one of the standard library's crates, `core`, `alloc` or `std`, which move
+/// items between one another from release to release.
+pub(in crate::resolve) fn in_standard_library(tcx: TyCtxt<'_>, krate: CrateNum) -> bool {
+    [rustc_span::sym::core, rustc_span::sym::alloc, rustc_span::sym::std]
+        .contains(&tcx.crate_name(krate))
+}

@@ -2,6 +2,7 @@
 //! items as its own generated code has them. The session that analysed the crate writes it; the
 //! session of each crate that depends on it reads it.
 
+mod addressed;
 mod header;
 mod held;
 mod store;
@@ -12,6 +13,7 @@ pub use held::{
     BodyWriter, bodies_file_name, read_crate, read_crate_declarations, read_library,
     restore_bodies, restore_bodies_for, write_library,
 };
+pub use addressed::{read_addressed, write_addressed};
 pub use store::{Extras, ItemEntry, LinkedItems, ModuleEntry};
 
 use crate::Program;

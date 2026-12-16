@@ -189,9 +189,15 @@ fn associated_concrete_proofs<'tcx>(
         value,
     });
     let cx = ProofCx::associated_value(resolver, impl_id, associated_declaration, args);
-    cx.associated_runtime_clauses(associated_declaration, args)
+    // The bounds are listed as the declaration lists them, at its own parameters, and proved at
+    // the impl's: a concrete bound implies no records, and the back ends read them by place.
+    let identity = GenericArgs::identity_for_item(tcx, associated_declaration);
+    cx.associated_runtime_clauses(associated_declaration, identity)
         .into_iter()
         .map(|(_, bound, bound_span)| {
+            let bound = EarlyBinder::bind(tcx, bound)
+                .instantiate(tcx, args)
+                .skip_normalization();
             let proof_span = if bound_span.is_dummy() {
                 span
             } else {

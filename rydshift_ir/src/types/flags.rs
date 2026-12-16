@@ -81,8 +81,10 @@ impl TypeFlags {
             }
             Type::TraitObject(object) => {
                 let mut flags = Self::of_generic_arguments(&object.arguments);
-                for (_, associated) in &object.associated {
-                    flags = flags.union(Self::of_type(associated));
+                for binding in &object.associated {
+                    flags = flags
+                        .union(Self::of_generic_arguments(&binding.arguments))
+                        .union(Self::of_type(&binding.ty));
                 }
                 flags
             }

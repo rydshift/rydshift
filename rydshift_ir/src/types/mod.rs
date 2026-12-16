@@ -180,7 +180,18 @@ pub enum AssociatedTypeId {
 pub struct TraitObject {
     pub trait_id: TraitId,
     pub arguments: Vec<GenericArgument>,
-    pub associated: Vec<(AssociatedTypeId, Type)>,
+    pub associated: Vec<ObjectBinding>,
+}
+
+/// An associated type a trait object fixes, of its trait or of a supertrait: two supertraits may
+/// each declare one of the same name, as `Index` and `Future` each have an `Output`.
+#[derive(serde::Serialize, serde::Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
+pub struct ObjectBinding {
+    /// The trait that declares it, at its arguments after `Self`.
+    pub trait_id: TraitId,
+    pub arguments: Vec<GenericArgument>,
+    pub associated: AssociatedTypeId,
+    pub ty: Type,
 }
 
 impl TraitObject {
@@ -209,10 +220,69 @@ impl TraitObject {
         ) {
             return None;
         }
+        self.fixed_by(
+            TraitId::Std(StdTrait::Iterator),
+            &AssociatedTypeId::Std(StdAssociatedType::Item),
+        )
+    }
+
+    /// What the object fixes `associated` of `trait_ref` at, the object being its `Self`.
+    pub fn fixed(&self, trait_ref: &TraitRef, associated: &AssociatedTypeId) -> Option<&Type> {
+        fixed_among(&self.associated, trait_ref, associated)
+    }
+
+    /// What the object fixes `associated` at, by its name alone: of an object whose traits
+    /// declare no two associated types of one name, as a standard trait's and its supertraits'.
+    pub fn fixed_named(&self, associated: &AssociatedTypeId) -> Option<&Type> {
         self.associated
             .iter()
-            .find(|(id, _)| *id == AssociatedTypeId::Std(StdAssociatedType::Item))
-            .map(|(_, item)| item)
+            .find(|binding| binding.associated == *associated)
+            .map(|binding| &binding.ty)
+    }
+
+    /// What the object fixes `associated` of `trait_id`, at its one instance, at.
+    pub fn fixed_by(&self, trait_id: TraitId, associated: &AssociatedTypeId) -> Option<&Type> {
+        self.associated
+            .iter()
+            .find(|binding| binding.trait_id == trait_id && binding.associated == *associated)
+            .map(|binding| &binding.ty)
+    }
+
+    /// The types the object fixes its associated types at.
+    pub fn fixed_types(&self) -> impl Iterator<Item = &Type> {
+        self.associated.iter().map(|binding| &binding.ty)
+    }
+}
+
+/// What `bindings`, an object's, fix `associated` of `trait_ref` at, the object being its `Self`.
+pub fn fixed_among<'binding>(
+    bindings: &'binding [ObjectBinding],
+    trait_ref: &TraitRef,
+    associated: &AssociatedTypeId,
+) -> Option<&'binding Type> {
+    let declared = |binding: &&ObjectBinding| {
+        binding.trait_id == trait_ref.trait_id && binding.associated == *associated
+    };
+    let mut candidates = bindings.iter().filter(declared);
+    let first = candidates.next()?;
+    // Only one trait declared at two instances takes its arguments to tell them apart.
+    match candidates.next() {
+        None => Some(&first.ty),
+        Some(_) => bindings
+            .iter()
+            .filter(declared)
+            .find(|binding| binding.arguments == trait_ref.arguments)
+            .map(|binding| &binding.ty),
+    }
+}
+
+impl ObjectBinding {
+    /// The types it names: its trait's arguments, and what it fixes.
+    pub fn types(&self) -> impl Iterator<Item = &Type> {
+        self.arguments
+            .iter()
+            .filter_map(GenericArgument::as_type)
+            .chain(std::iter::once(&self.ty))
     }
 }
 

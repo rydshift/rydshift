@@ -11,7 +11,7 @@ use rydshift_ir::types::Ty as IrTy;
 use rydshift_ir::types::tried::standard_projection;
 use rydshift_ir::types::{
     ArrayLength, AssociatedTypeId, CallerTracking, Captures, Cloning, ComputedLength, FloatType,
-    IntType, StdAssociatedType, TraitObject, Type, Tys,
+    IntType, StdAssociatedType, ObjectBinding, TraitObject, Type, Tys,
 };
 
 use super::Resolver;
@@ -299,15 +299,23 @@ impl<'tcx> Resolver<'tcx> {
                     let Some(trait_id) = trait_id else {
                         return self.unresolved_type(ty, span);
                     };
+                    // Each binding names the trait that declares it, at that trait's arguments.
                     let associated = predicates
                         .projection_bounds()
                         .filter_map(|projection| {
                             let projection =
                                 self.tcx.instantiate_bound_regions_with_erased(projection);
-                            Some((
-                                associated_type_id(self, projection.def_id)?,
-                                self.resolve_type(projection.term.as_type()?, span),
-                            ))
+                            let declaring = self.tcx.parent(projection.def_id);
+                            let declared = self.tcx.generics_of(declaring).count();
+                            Some(ObjectBinding {
+                                trait_id: self.resolve_trait_id(declaring, span)?,
+                                arguments: self.generic_arguments(
+                                    projection.args.iter().take(declared.saturating_sub(1)),
+                                    span,
+                                ),
+                                associated: associated_type_id(self, projection.def_id)?,
+                                ty: self.resolve_type(projection.term.as_type()?, span),
+                            })
                         })
                         .collect();
                     let arguments = self.generic_arguments(principal.args.iter(), span);

@@ -247,6 +247,11 @@ impl<'r, 'tcx> ProofCx<'r, 'tcx> {
             {
                 ProofSource::Platform
             }
+            // The future a call through an async function trait gives is the runtime's, whose
+            // `Future` is the one a coroutine has.
+            Some(SelectedImpl::Enclosing) if self.called_future_bound(selected) => {
+                ProofSource::Builtin
+            }
             Some(SelectedImpl::Enclosing) => {
                 if let Some(source) = self.associated_type_bound_source(selected, span) {
                     source

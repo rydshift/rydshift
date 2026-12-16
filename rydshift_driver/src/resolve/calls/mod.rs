@@ -9,12 +9,15 @@ mod cells;
 mod clone_into;
 mod collection;
 mod contexts;
-mod enclosed;
+mod each_call;
+pub(in crate::resolve) mod element_layouts;
+pub(in crate::resolve) mod enclosed;
+mod framings;
 mod function_uses;
 mod impls;
 pub(in crate::resolve) mod instances;
 mod iterator;
-mod layouts;
+pub(in crate::resolve) mod layouts;
 mod library_impls;
 mod library_sites;
 mod manual_drops;
@@ -156,6 +159,26 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         generic_args: GenericArgsRef<'tcx>,
         operands: CallOperands<'_>,
     ) -> Expression {
+        let mark = self.pending_mark();
+        let made = self.call_item_made(site, def_id, generic_args, operands);
+        // A back end finds what the call recorded by the span of the call it writes.
+        let mut called = None;
+        rydshift_ir::walk_ref::visit_expression(&made, &mut |expression| {
+            if matches!(expression.kind, ExpressionKind::Call { .. }) {
+                called = Some(expression.span);
+            }
+        });
+        self.claim_pending(mark, called);
+        made
+    }
+
+    fn call_item_made(
+        &mut self,
+        site: &CallSite<'tcx>,
+        def_id: DefId,
+        generic_args: GenericArgsRef<'tcx>,
+        operands: CallOperands<'_>,
+    ) -> Expression {
         // `try_collect` is `collect` through `&mut self` into what it gives, as the standard
         // library's is: the collection of the outputs, stopped at the first residual.
         // Through a bound, it reaches the impl's own where the impl writes one.
@@ -208,6 +231,10 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             Err(operands) => operands,
         };
         let operands = match self.slot_call(site, callee, operands) {
+            Ok(made) => return made,
+            Err(operands) => operands,
+        };
+        let operands = match self.reference_pointer(site, callee, operands) {
             Ok(made) => return made,
             Err(operands) => operands,
         };
@@ -305,194 +332,9 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 None => return self.unsupported_call(site, "a call to an unresolved item"),
             }
         } else {
-            let path = external_path.unwrap_or_else(|| std_key(self.resolver.tcx, def_id));
-            // What the back end expresses is resolved as any call is; any other need was set
-            // aside or rejected before resolution.
-            if let Some(need) = Need::of_std_function(&path)
-                && !self.resolver.expresses(need)
-            {
-                self.resolver.need(span, need);
-                return self.unsupported_value(site);
-            }
-            if SpecialCall::parse(&path) == Some(SpecialCall::FormatArguments) {
-                let template = match operands {
-                    CallOperands::Thir(args) => self.format_arguments(args),
-                    CallOperands::Resolved(_) => None,
-                };
-                match template {
-                    Some(kind) => kind,
-                    None => return self.unsupported_call(site, "this format template"),
-                }
-            } else if let Some(method) = StdTraitMethod::parse(&path)
-                && !self.writes_to_std_writer(method, generic_args)
-            {
-                match self.std_trait_method_call(method, def_id, generic_args, site, operands) {
-                    Ok(kind) => kind,
-                    Err(unsupported) => return *unsupported,
-                }
-            } else {
-                match StdItem::parse(&path)
-                    .map(|item| self.of_static(item))
-                    .or_else(|| self.io_write_item(&path, generic_args))
-                {
-                    // An operator the standard library implements for a `NonZero` is its
-                    // integer's, applied to what each `NonZero` holds.
-                    Some(item)
-                        if let Some(operation) = self.non_zero_operation(item, generic_args) =>
-                    {
-                        return self.non_zero_operated(
-                            operation,
-                            def_id,
-                            generic_args,
-                            site,
-                            operands,
-                        );
-                    }
-                    Some(item)
-                        if let Some(call) =
-                            self.recorded_accumulation(item, generic_args, site) =>
-                    {
-                        // The impl is handed what it takes as it is, and makes it an iterator
-                        // itself, if ever.
-                        ExpressionKind::Call {
-                            call,
-                            arguments: self.resolved_operands(operands),
-                        }
-                    }
-                    Some(StdItem::Iter(
-                        general @ (IterFunction::TryFold
-                        | IterFunction::TryForEach
-                        | IterFunction::TryRfold
-                        | IterFunction::TryFind
-                        | IterFunction::TryReduce),
-                    )) => {
-                        // Each by what its closure gives: a `ControlFlow` is held as a `Result`
-                        // is, `Continue` first.
-                        let (option, result) = if general == IterFunction::TryFold {
-                            (IterFunction::TryFoldOption, IterFunction::TryFoldResult)
-                        } else if general == IterFunction::TryRfold {
-                            (IterFunction::TryRfoldOption, IterFunction::TryRfoldResult)
-                        } else if general == IterFunction::TryFind {
-                            (IterFunction::TryFindOption, IterFunction::TryFindResult)
-                        } else if general == IterFunction::TryReduce {
-                            (IterFunction::TryReduceOption, IterFunction::TryReduceResult)
-                        } else {
-                            (
-                                IterFunction::TryForEachOption,
-                                IterFunction::TryForEachResult,
-                            )
-                        };
-                        let function = match self.ty(site.output, span).peel_references() {
-                            Type::Std(StdType::Option, _) => option,
-                            Type::Std(StdType::Result | StdType::ControlFlow, _) => result,
-                            Type::Unit
-                            | Type::Never
-                            | Type::Bool
-                            | Type::Char
-                            | Type::Str
-                            | Type::Int(_)
-                            | Type::Float(_)
-                            | Type::Reference { .. }
-                            | Type::RawPointer { .. }
-                            | Type::Tuple(_)
-                            | Type::Array { .. }
-                            | Type::Slice(_)
-                            | Type::Function { .. }
-                            | Type::TraitObject(_)
-                            | Type::Host(_)
-                            | Type::Adt(..)
-                            | Type::Std(_, _)
-                            | Type::Parameter(_)
-                            | Type::Projection { .. } => {
-                                self.resolver.error(
-                                    span,
-                                    "rydshift: a short-circuiting iterator method supports Option, Result and ControlFlow residuals",
-                                );
-                                general
-                            }
-                        };
-                        let item = StdItem::Iter(function);
-                        ExpressionKind::Call {
-                            call: Call {
-                                item: CallItem::Std(item),
-                                type_arguments: Vec::new(),
-                                selected_self_ty: None,
-                                const_arguments: Vec::new(),
-                                proofs: self.std_impls(item, def_id, generic_args, site),
-                                layouts: self.requirement_site(def_id, generic_args, span),
-                                caller: None,
-                                site: None,
-                                provided: None,
-                            },
-                            arguments: self.std_arguments(def_id, generic_args, site, operands),
-                        }
-                    }
-                    // A fuse keeps a fused iterator once it ends, and drops any other: `fuse`'s,
-                    // and the one `flatten` and `flat_map` hold what they flatten through.
-                    Some(StdItem::Iter(
-                        function @ (IterFunction::Fuse
-                        | IterFunction::Flatten
-                        | IterFunction::FlatMap),
-                    )) => {
-                        let item = StdItem::Iter(
-                            if generic_args
-                                .types()
-                                .next()
-                                .is_some_and(|iterator| self.is_fused(iterator))
-                            {
-                                function.of_fused()
-                            } else {
-                                function
-                            },
-                        );
-                        ExpressionKind::Call {
-                            call: Call {
-                                item: CallItem::Std(item),
-                                type_arguments: Vec::new(),
-                                selected_self_ty: None,
-                                const_arguments: Vec::new(),
-                                proofs: self.std_impls(item, def_id, generic_args, site),
-                                layouts: None,
-                                caller: None,
-                                site: None,
-                                provided: None,
-                            },
-                            arguments: self.std_arguments(def_id, generic_args, site, operands),
-                        }
-                    }
-                    // A value whose type ends in an unsized one inside others is measured by
-                    // its tail.
-                    Some(item)
-                        if let Some(measured) = enclosed::Measured::of(item)
-                            && let Some(pointee) = generic_args.types().next() =>
-                    {
-                        match self.enclosed(pointee) {
-                            Ok(Some(enclosed)) => match self.enclosed_layout(
-                                measured,
-                                enclosed,
-                                (def_id, generic_args),
-                                site,
-                                operands,
-                            ) {
-                                Ok(kind) => kind,
-                                Err(refused) => return *refused,
-                            },
-                            Ok(None) => self.std_call(item, def_id, generic_args, site, operands),
-                            Err(what) => return self.unsupported_call(site, what),
-                        }
-                    }
-                    Some(item) => self.std_call(item, def_id, generic_args, site, operands),
-                    None => {
-                        self.resolver.error(
-                            span,
-                            format!(
-                                "rydshift: `{}` is not supported",
-                                self.resolver.tcx.def_path_str(def_id)
-                            ),
-                        );
-                        return self.unsupported_value(site);
-                    }
-                }
+            match self.std_library_call(site, (def_id, generic_args), operands, external_path) {
+                Ok(kind) => kind,
+                Err(unsupported) => return *unsupported,
             }
         };
         let mut kind = kind;

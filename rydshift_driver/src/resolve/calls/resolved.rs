@@ -92,8 +92,31 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         {
             return None;
         }
+        // An impl's method whose own bounds are proved at the impl where the trait's method
+        // declares them of its parameters is called as the trait's: what it takes is the
+        // requirement's.
+        if self.resolver.is_user(trait_def)
+            && target != def_id
+            && self.own_records(def_id, generic_args) != self.own_records(target, instance.args)
+        {
+            return None;
+        }
         self.resolver
             .symbol_of(target)
             .map(|symbol| (symbol, target, instance.args))
+    }
+
+    /// How many of the bounds `def_id` declares itself take a record at `generic_args`.
+    fn own_records(&self, def_id: DefId, generic_args: GenericArgsRef<'tcx>) -> usize {
+        let tcx = self.resolver.tcx;
+        self.resolver
+            .own_elaborated_trait_refs(def_id, generic_args, tcx.def_span(def_id))
+            .into_iter()
+            .filter(|trait_ref| {
+                self.resolver.is_user(trait_ref.def_id)
+                    || StdTrait::parse(&std_path(tcx, trait_ref.def_id))
+                        .is_some_and(|trait_id| !trait_id.is_marker())
+            })
+            .count()
     }
 }

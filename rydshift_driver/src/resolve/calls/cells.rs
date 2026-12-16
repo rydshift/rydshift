@@ -52,6 +52,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
             | CellFunction::RefCellReplaceWith
             | CellFunction::RefMutMap
             | CellFunction::CellGetMut
+            | CellFunction::CellFromMut
             | CellFunction::MutexGetMut
             | CellFunction::RwLockGetMut
             | CellFunction::RefDeref

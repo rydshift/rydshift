@@ -4,7 +4,7 @@
 use super::{References, proofs_symbols};
 use crate::call::TraitId;
 use crate::pattern::{BindingRead, Pattern};
-use crate::types::{AssociatedTypeId, Type};
+use crate::types::{AssociatedTypeId, ObjectBinding, Type};
 
 pub(super) fn pattern_symbols(pattern: &Pattern, symbols: &mut dyn References) {
     match pattern {
@@ -99,8 +99,8 @@ pub fn type_symbols(ty: &Type, symbols: &mut dyn References) {
             for argument in object.types() {
                 type_symbols(argument, symbols);
             }
-            for (_, associated) in &object.associated {
-                type_symbols(associated, symbols);
+            for named in object.associated.iter().flat_map(ObjectBinding::types) {
+                type_symbols(named, symbols);
             }
         }
         Type::Std(_, arguments) => {

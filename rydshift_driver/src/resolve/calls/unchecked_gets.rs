@@ -19,7 +19,7 @@ use super::super::paths::std_key;
 use super::site::{CallOperands, CallSite};
 
 /// The key of each unchecked access, with the access it is on the author's word.
-const UNCHECKED: [(&str, StdItem); 3] = [
+const UNCHECKED: [(&str, StdItem); 4] = [
     (
         "core::slice::slice::get_unchecked",
         StdItem::Slice(SliceFunction::Get),
@@ -31,6 +31,10 @@ const UNCHECKED: [(&str, StdItem); 3] = [
     (
         "core::str::str::get_unchecked",
         StdItem::String(StringFunction::Get),
+    ),
+    (
+        "core::str::str::get_unchecked_mut",
+        StdItem::String(StringFunction::GetMut),
     ),
 ];
 

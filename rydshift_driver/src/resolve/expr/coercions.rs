@@ -360,5 +360,6 @@ fn standard_object(trait_id: StdTrait) -> bool {
             | StdTrait::BuildHasher
             | StdTrait::IntoIterator
             | StdTrait::SliceIndex
+            | StdTrait::Descriptor(_)
     )
 }

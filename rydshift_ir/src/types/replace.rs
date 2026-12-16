@@ -6,7 +6,7 @@ mod arguments;
 use crate::call::ConstArgument;
 use crate::generics::{GenericArgument, GenericParamId, TraitRef};
 
-use super::{Captures, TraitObject, Ty, Type, TypeFlags, Tys};
+use super::{Captures, ObjectBinding, TraitObject, Ty, Type, TypeFlags, Tys};
 
 /// Maps `parts` with `map_ty`, returning `None` when every element is unchanged (structural sharing).
 fn try_map_tys(parts: &Tys, map_ty: &impl Fn(&Type) -> Option<Type>) -> Option<Tys> {
@@ -55,20 +55,30 @@ fn try_map_generic_args(
     None
 }
 
+/// Maps the types `associated` fixes and the arguments of the traits that declare them,
+/// returning `None` when every binding is unchanged.
 fn try_map_associated(
-    associated: &[(super::AssociatedTypeId, Type)],
+    associated: &[ObjectBinding],
     map_ty: &impl Fn(&Type) -> Option<Type>,
-) -> Option<Vec<(super::AssociatedTypeId, Type)>> {
-    for (index, (id, ty)) in associated.iter().enumerate() {
-        if let Some(first_changed) = map_ty(ty) {
+    map_const: &impl Fn(&ConstArgument) -> Option<ConstArgument>,
+) -> Option<Vec<ObjectBinding>> {
+    let mapped = |binding: &ObjectBinding| {
+        let arguments = try_map_generic_args(&binding.arguments, map_ty, map_const);
+        let ty = map_ty(&binding.ty);
+        (arguments.is_some() || ty.is_some()).then(|| ObjectBinding {
+            trait_id: binding.trait_id,
+            arguments: arguments.unwrap_or_else(|| binding.arguments.clone()),
+            associated: binding.associated.clone(),
+            ty: ty.unwrap_or_else(|| binding.ty.clone()),
+        })
+    };
+    for (index, binding) in associated.iter().enumerate() {
+        if let Some(first_changed) = mapped(binding) {
             let mut out = Vec::with_capacity(associated.len());
             out.extend(associated.iter().take(index).cloned());
-            out.push((id.clone(), first_changed));
-            for (rest_id, rest_ty) in associated.iter().skip(index.saturating_add(1)) {
-                out.push((
-                    rest_id.clone(),
-                    map_ty(rest_ty).unwrap_or_else(|| rest_ty.clone()),
-                ));
+            out.push(first_changed);
+            for rest in associated.iter().skip(index.saturating_add(1)) {
+                out.push(mapped(rest).unwrap_or_else(|| rest.clone()));
             }
             return Some(out);
         }
@@ -141,7 +151,7 @@ impl Type {
             }
             Type::TraitObject(object) => {
                 let new_args = try_map_generic_args(&object.arguments, &step, &|_| None);
-                let new_assoc = try_map_associated(&object.associated, &step);
+                let new_assoc = try_map_associated(&object.associated, &step, &|_| None);
                 if new_args.is_none() && new_assoc.is_none() {
                     return None;
                 }
@@ -300,7 +310,7 @@ impl Type {
             }
             Type::TraitObject(object) => {
                 let new_args = try_map_generic_args(&object.arguments, &step, &|_| None);
-                let new_assoc = try_map_associated(&object.associated, &step);
+                let new_assoc = try_map_associated(&object.associated, &step, &|_| None);
                 if new_args.is_none() && new_assoc.is_none() {
                     return None;
                 }

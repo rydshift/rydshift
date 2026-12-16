@@ -351,13 +351,37 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 let mutable = matches!(borrow_kind, BorrowKind::Mut { .. });
                 return self.object_borrowed(*arg, mutable, expr.ty, span);
             }
-            ExprKind::Borrow { borrow_kind, arg } => ExpressionKind::Borrow {
-                mutable: match borrow_kind {
-                    BorrowKind::Mut { .. } => true,
-                    BorrowKind::Shared | BorrowKind::Fake(_) => false,
-                },
-                place: Box::new(self.place_operand(*arg)),
-            },
+            ExprKind::Borrow { borrow_kind, arg } => {
+                let mutable = matches!(borrow_kind, BorrowKind::Mut { .. });
+                let place = Box::new(self.place_operand(*arg));
+                // The borrow is found by its span, so it and the borrow share one.
+                let borrowed = Expression {
+                    kind: ExpressionKind::Borrow { mutable, place },
+                    ty: self.ty(expr.ty, span),
+                    span: self.resolver.span(span),
+                };
+                if self.is_part(*arg)
+                    && let Some(within) = self.within(*arg)
+                {
+                    self.placed_borrows
+                        .push(rydshift_ir::body::PlacedBorrow {
+                            span: borrowed.span,
+                            within,
+                        });
+                }
+                if let ExpressionKind::Borrow { place, .. } = &borrowed.kind
+                    && rydshift_ir::places::temporary(place)
+                    && self.promoted(span)
+                    && let Some(size) = self.size_of(thir[*arg].ty)
+                {
+                    self.promoted_borrows
+                        .push(rydshift_ir::body::PromotedBorrow {
+                            span: borrowed.span,
+                            size,
+                        });
+                }
+                return borrowed;
+            }
             ExprKind::Deref { .. }
                 if let Some(def_id) = static_mut_place(self.resolver.tcx, thir, expr) =>
             {

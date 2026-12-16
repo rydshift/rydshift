@@ -4,7 +4,7 @@ use rustc_hir::MatchSource;
 use rustc_middle::mir::BinOp;
 use rustc_middle::thir::{ArmId, ExprId, ExprKind, StmtKind};
 use rustc_middle::ty::TyKind;
-use rydshift_ir::expression::{Expression, ExpressionKind, MatchArm};
+use rydshift_ir::expression::{Expression, ExpressionKind, Literal, MatchArm};
 
 use super::super::body::BodyResolver;
 use super::super::classify::crossing::proxies::adapters::takes_original;
@@ -35,7 +35,7 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
         let kind = match &expr.kind {
             // The body an adapted function has in the crate, which the island alone runs.
             ExprKind::If { then, .. } if self.keeps_original(*then) => {
-                ExpressionKind::Tuple(Vec::new())
+                ExpressionKind::Literal(Literal::Unit)
             }
             ExprKind::If {
                 if_then_scope,

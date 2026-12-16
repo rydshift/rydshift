@@ -9,7 +9,9 @@ use rustc_span::{Span, Symbol};
 use rydshift_ir::body::Body;
 use rydshift_ir::expression::{Expression, ExpressionKind, Literal};
 use rydshift_ir::island::classification::crossing::{Access, Borrowed};
-use rydshift_ir::island::classification::proxies::{Answered, Handed, Place, Receiver};
+use rydshift_ir::island::classification::proxies::{
+    Answered, Handed, Place, ReferenceIn, Receiver,
+};
 use rydshift_ir::island::home::{FixedParameter, Proxied, ProxiedMethod, SlotCopy};
 use rydshift_ir::types::Ty as IrTy;
 use rydshift_ir::types::{CallerTracking, Captures, Cloning, Type};
@@ -234,6 +236,13 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                     }
                     (None, _, Access::Mutable) => Handed::Changed(match held.kind() {
                         ty::Str => Place::Text,
+                        // Each buffer is lent with its bytes, and what it views among them comes
+                        // back.
+                        ty::Slice(element)
+                            if std_type_of(tcx, *element) == Some(StdType::IoSliceMut) =>
+                        {
+                            Place::IoSlices
+                        }
                         ty::Slice(_) => Place::Elements,
                         _ => Place::Whole,
                     }),
@@ -244,8 +253,15 @@ impl<'tcx> BodyResolver<'_, 'tcx> {
                 (body.ty(*input, span), handed)
             })
             .collect();
-        let referenced = match called.output.kind() {
-            ty::Ref(region, held, mutability) if !region.is_static() => {
+        // A reference to a value of a slot, or one an option holds.
+        let (referred, within) = match called.output.kind() {
+            ty::Adt(_, arguments) if std_type_of(tcx, called.output) == Some(StdType::Option) => {
+                (arguments.types().next(), ReferenceIn::Option)
+            }
+            _ => (Some(called.output), ReferenceIn::Answer),
+        };
+        let referenced = match referred.map(|referred| referred.kind()) {
+            Some(ty::Ref(region, held, mutability)) if !region.is_static() => {
                 place_of(*held).map(|slot| Answered::Referenced {
                     slot,
                     borrowed: if mutability.is_mut() {

@@ -166,28 +166,32 @@ impl<'tcx> Resolver<'tcx> {
         trait_ref: RustTraitRef<'tcx>,
         span: Span,
     ) -> Option<TraitRef> {
-        let trait_id = if self.is_user(trait_ref.def_id) {
-            TraitId::User(self.symbol_of(trait_ref.def_id)?)
-        } else {
-            let path = super::paths::std_path(self.tcx, trait_ref.def_id);
-            let Some(trait_id) = StdTrait::parse(&path) else {
-                self.error(
-                    span,
-                    format!(
-                        "rydshift: trait `{}` is not supported",
-                        self.tcx.def_path_str(trait_ref.def_id)
-                    ),
-                );
-                return None;
-            };
-            TraitId::Std(trait_id)
-        };
+        let trait_id = self.resolve_trait_id(trait_ref.def_id, span)?;
         let self_ty = self.resolve_type(trait_ref.args.types().next()?, span);
         Some(TraitRef {
             trait_id,
             self_ty,
             arguments: self.generic_arguments(trait_ref.args.iter().skip(1), span),
         })
+    }
+
+    /// The trait `def`, of the crate or of the standard library.
+    pub(super) fn resolve_trait_id(&self, def: DefId, span: Span) -> Option<TraitId> {
+        if self.is_user(def) {
+            return self.symbol_of(def).map(TraitId::User);
+        }
+        let path = super::paths::std_path(self.tcx, def);
+        let Some(trait_id) = StdTrait::parse(&path) else {
+            self.error(
+                span,
+                format!(
+                    "rydshift: trait `{}` is not supported",
+                    self.tcx.def_path_str(def)
+                ),
+            );
+            return None;
+        };
+        Some(TraitId::Std(trait_id))
     }
 
     /// A bound on a parameter or a projection by a standard trait takes, beside its own
@@ -440,12 +444,13 @@ fn trait_ref_of<'tcx>(
     )
 }
 
-/// Dictionary parameters exist for a bound that names a type or const parameter or a projection
-/// anywhere, in its type or its arguments, which only the caller can prove. A concrete bound, one
-/// that names no parameter but a lifetime among them, is proved where it is written and is not a
-/// record the item receives.
+/// Dictionary parameters exist for a bound that names a type or const parameter anywhere, in its
+/// type, its arguments or a projection among them, which only the caller can prove. A concrete
+/// bound, one that names no parameter but a lifetime among them, is proved where it is written and
+/// is not a record the item receives: a projection of concrete types, as `<f64 as FromStr>::Err`,
+/// is the concrete type it normalizes to.
 fn dictionary_bound(trait_ref: RustTraitRef<'_>) -> bool {
-    trait_ref.args.has_non_region_param() || trait_ref.args.has_aliases()
+    trait_ref.args.has_non_region_param()
 }
 
 /// Whether `path` is of a trait a short-circuiting fold an impl writes its own of bounds its result
